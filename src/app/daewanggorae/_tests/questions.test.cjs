@@ -33,7 +33,7 @@ test('public tree contains neither private authoring source nor orphaned answer 
  }
 });
 
-test('0.9.2 notes fail closed on changed source and never enter attempt snapshots',async()=>{
+test('source notes fail closed on changed source and never enter attempt snapshots',async()=>{
  const notes=read('compiled/question-presentation-index.json');
  let count=0,total=0;
  for(const [id,entry] of Object.entries(notes)){
@@ -52,4 +52,27 @@ test('0.9.2 notes fail closed on changed source and never enter attempt snapshot
  const saved=attemptSnapshot(q,{answer:q.options[0].id});
  assert.equal(saved.question.presentation,undefined);assert.equal(saved.question.prompt,raw.stem);
  console.log('Verified presentations:',count,'notes:',total);
+});
+
+test('SVG label defaults never override the sizes authored in anatomical plates',()=>{
+ const css=require('../_lib/questions/generated/question-evidence-css.json');
+ assert.match(css,/:where\(\.c06-batch \.evidence>svg text\)/);
+ const notes=read('compiled/question-presentation-index.json');
+ for(const id of ['question.neonatology.transition.circulation.001','question.neuroanatomy.spinal-cord.tracts.001']){
+  const p=read('compiled/question-presentation/'+notes[id].index+'.json');
+  const html=p.evidenceMarkup.join('');
+  assert.match(html,/class="[^"]*v097-plate/);
+  assert.match(html,/\.t97\s*\{[^}]*font-size:\s*8px/);
+  assert.match(html,/\.a97\s*\{[^}]*font-size:\s*7px/);
+ }
+});
+
+test('bank titles use clean display text while source notices remain available',()=>{
+ const notes=read('compiled/question-presentation-index.json');
+ for(const q of catalog.questions){
+  if(!notes[q.id])continue;
+  const p=read('compiled/question-presentation/'+notes[q.id].index+'.json');
+  assert.equal(q.title,p.displayStem,q.id);
+  assert.ok(p.notes.length>0,q.id);
+ }
 });

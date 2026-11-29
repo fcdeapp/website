@@ -918,7 +918,7 @@ a.row:hover .rowText > strong {
 /* Shared reading and assessment typography. */
 .questionHeader h1 { display:flex; align-items:baseline; }
 .noteMarker { display:inline-flex; min-width:44px; min-height:44px; justify-content:center; font-size:18px; color:var(--muted); text-decoration:none; }
-.questionFootnotes { display:flex; gap:8px; margin:20px 0 28px; padding-top:12px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; line-height:1.75; scroll-margin-top:100px; }
+.questionFootnotes { margin:20px 0 28px; padding-top:12px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; line-height:1.75; scroll-margin-top:100px; }
 .questionFootnotes ul { list-style:none; margin:0; padding:0; }
 .questionFootnotes li + li { margin-top:6px; }
 .questionFootnotes a { margin-left:8px; color:inherit; text-decoration:underline; text-underline-offset:3px; }
@@ -957,3 +957,7 @@ a.row:hover .rowText > strong {
 
 .option .optionNumber { flex:0 0 24px; color:var(--ink); font-size:17px; }
 .option .optionCopy { font-size:16px; line-height:1.8; }
+
+.questionFootnotes summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; width:fit-content; }
+.questionFootnotes[open] ul { margin-top:8px; }
+.questionFootnotes summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }

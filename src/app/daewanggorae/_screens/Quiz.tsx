@@ -107,7 +107,10 @@ function Question({
   return (
     <div className={s.question}>
       <div className={s.questionHeader}>
-        <h1>{position + 1}번{q.presentation?.notes.length ? <sup><a className={s.noteMarker} href={"#" + noteId} aria-label="출처와 자료 안내 보기">*</a></sup> : null}</h1>
+        <h1>{position + 1}번{q.presentation?.notes.length ? <sup><a className={s.noteMarker} href={"#" + noteId} aria-label="출처와 자료 안내 보기" onClick={() => {
+          const notes = document.getElementById(noteId);
+          if (notes instanceof HTMLDetailsElement) notes.open = true;
+        }}>*</a></sup> : null}</h1>
         {total > 1 && <span className={s.muted}>전체 {total}문항</span>}
       </div>
       {!!profileLabel(q.profile) && <p className={s.muted}>{profileLabel(q.profile)}</p>}
