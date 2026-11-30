@@ -8,6 +8,7 @@ import { countries } from '../constants/countries';
 import CountrySelector, { Country } from './CountrySelector';
 import CustomMapView from './CustomMapView';
 import styles from '../styles/components/BuddyCreateModal.module.css';
+import AbrodyIcon from "./AbrodyIcon";
 
 interface BuddyCreateModalProps {
   visible: boolean;
@@ -211,7 +212,7 @@ const BuddyCreateModal: React.FC<BuddyCreateModalProps> = ({ visible, onClose, S
       <div className={styles.modalContainer}>
         <div className={styles.scrollContainer}>
           <button className={styles.closeButton} onClick={onClose}>
-            <img src={getLocalImage('delete-icon-big.png')} alt="close" className={styles.closeIcon} />
+            <AbrodyIcon name="close" color="var(--site-muted)" className={styles.closeIcon} label="Close" />
           </button>
           <h2 className={styles.title}>{t('create_buddy')}</h2>
           <input
@@ -266,7 +267,7 @@ const BuddyCreateModal: React.FC<BuddyCreateModalProps> = ({ visible, onClose, S
           ) : (
             <div className={styles.imagePickerContainer}>
               <button className={styles.imagePicker} onClick={pickImage}>
-                <img src={getLocalImage('image-icon-dark.png')} alt="Pick" className={styles.imageIcon} />
+                <AbrodyIcon name="photo" color="var(--site-muted)" className={styles.imageIcon} />
                 <p className={styles.imagePickerText}>{t('select_image')}</p>
               </button>
             </div>

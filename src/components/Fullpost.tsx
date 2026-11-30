@@ -14,6 +14,7 @@ import AnimatedMarker from './AnimatedMarker';
 import LoginDecisionOverlay from '../overlays/LoginDecisionOverlay';
 import ReportOverlay from './ReportOverlay';
 import styles from '../styles/pages/Fullpost.module.css';
+import AbrodyIcon from "./AbrodyIcon";
 
 // 모든 라우트 파라미터를 문자열로 받도록 타입 정의 (추후 내부에서 변환)
 type FullpostRouteParams = {
@@ -776,12 +777,12 @@ const Fullpost: React.FC = () => {
               </div>
               <button onClick={handleLikePress} className={styles.iconButton}>
                 <div className={styles.iconInfo}>
-                  <img src={liked ? '/assets/like-colored.png' : '/assets/like-icon.png'} className={styles.icon} alt="Like" />
+                  <AbrodyIcon name="heart" color={liked ? "var(--site-accent)" : "var(--site-muted)"} className={styles.icon} label="Like" />
                   <p className={styles.iconText}>{likeCount}</p>
                 </div>
               </button>
               <div className={styles.iconInfo}>
-                <img src={commented ? '/assets/comment-colored.png' : '/assets/comment-icon.png'} className={styles.icon} alt="Comment" />
+                <AbrodyIcon name="reply" color={commented ? "var(--site-accent)" : "var(--site-muted)"} className={styles.icon} label="Comment" />
                 <p className={styles.iconText}>{commentCount}</p>
               </div>
             </div>
@@ -919,7 +920,7 @@ const Fullpost: React.FC = () => {
         <div className={styles.menuOverlay} onClick={toggleMenu}>
           <div className={styles.menuContainer} onClick={(e) => e.stopPropagation()}>
             <button className={styles.menuItem} onClick={toggleMenu}>
-              <img src="/assets/delete-icon-big.png" className={styles.menuIcon} alt="Close" />
+              <AbrodyIcon name="close" color="var(--site-muted)" className={styles.menuIcon} label="Close" />
             </button>
             {userId === postUserId && (
               <button className={styles.menuItem} onClick={handleDeletePost}>

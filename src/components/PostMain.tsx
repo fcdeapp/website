@@ -9,6 +9,7 @@ import ProfileWithFlag from "../components/ProfileWithFlag";
 import { formatTimeDifference, formatTimeUntil } from "../utils/timeUtils";
 import { calculateDistance } from "../utils/distanceUtils";
 import styles from "../styles/components/PostMain.module.css";
+import AbrodyIcon from "./AbrodyIcon";
 
 // ─────────────────────────────────────────────────────────────
 // Helper: 동적 이미지 URL 처리 함수  
@@ -624,15 +625,7 @@ const PostMain: React.FC<PostMainProps> = ({
                   }}
                   style={{ backgroundColor: "transparent", borderRadius: 8 }}
                 >
-                  <img
-                    src={
-                      liked
-                        ? getFullImageUrl("like-colored.png")
-                        : getFullImageUrl("like-icon.png")
-                    }
-                    alt="like"
-                    className={styles.icon}
-                  />
+                  <AbrodyIcon name="heart" color={liked ? "var(--site-accent)" : "var(--site-muted)"} className={styles.icon} label="like" />
                   <p className={styles.iconText}>{likeCount}</p>
                 </div>
                 <div className={styles.floatingHeartsContainer}>
@@ -648,11 +641,7 @@ const PostMain: React.FC<PostMainProps> = ({
                   }}
                   style={{ backgroundColor: "transparent", borderRadius: 8 }}
                 >
-                  <img
-                    src={getFullImageUrl("comment-icon.png")}
-                    alt="comment"
-                    className={styles.icon}
-                  />
+                  <AbrodyIcon name="reply" color="var(--site-muted)" className={styles.icon} label="comment" />
                   <p className={styles.iconText}>{comments}</p>
                 </div>
               </div>

@@ -5,7 +5,7 @@ import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { useConfig } from "../context/ConfigContext";
 import styles from "../styles/components/FindIdModal.module.css";
-import deleteIcon from "/assets/delete-icon-big.png"; // public/assets/ 에 위치
+import AbrodyIcon from "./AbrodyIcon";
 
 interface FindIdModalProps {
   visible: boolean;
@@ -116,7 +116,7 @@ const FindIdModal: React.FC<FindIdModalProps> = ({ visible, onClose, onResult, o
       <div className={styles.keyboardAvoidingView} onClick={(e) => e.stopPropagation()}>
         <div className={styles.overlayContent}>
           <button className={styles.deleteIconWrapper} onClick={onClose}>
-            <img src={deleteIcon.src} alt="Delete" className={styles.deleteIcon} />
+            <AbrodyIcon name="close" color="var(--site-muted)" className={styles.deleteIcon} label="Close" />
           </button>
           <h2 className={styles.overlayTitle}>{t("find_id")}</h2>
           <div className={styles.inputWithButton}>

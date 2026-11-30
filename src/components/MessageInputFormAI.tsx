@@ -13,6 +13,7 @@ import styles from "../styles/components/MessageInputFormAI.module.css";
 
 import { useTranslation } from "react-i18next";
 import LoginDecisionOverlay from "../overlays/LoginDecisionOverlay";
+import AbrodyIcon from "./AbrodyIcon";
 
 export interface MessageArgs {
   text?: string;
@@ -170,12 +171,7 @@ const MessageInputFormAI: React.FC<Props> = ({
               disabled={sending}
               onClick={pickImage}
             >
-              <img
-                src="/assets/AbrodyImage.png"
-                alt="img"
-                width={24}
-                height={24}
-              />
+              <AbrodyIcon name="photo" color="var(--site-muted)" label="Select image" />
             </button>
           </>
         ) : (
@@ -204,16 +200,7 @@ const MessageInputFormAI: React.FC<Props> = ({
             onClick={onToggleVoiceChatMode}
             disabled={sending}
           >
-            <img
-              src={
-                isVoiceChatMode
-                  ? "/assets/AbrodyVoiceIdleOn.png"
-                  : "/assets/AbrodyVoiceIdle.png"
-              }
-              alt="voice"
-              width={24}
-              height={24}
-            />
+            <AbrodyIcon name="record" color={isVoiceChatMode ? "var(--site-accent)" : "var(--site-muted)"} label="voice" />
           </button>
         ) : (
           <button
@@ -223,12 +210,7 @@ const MessageInputFormAI: React.FC<Props> = ({
             onClick={handleSend}
             disabled={sending}
           >
-            <img
-              src="/assets/AbrodySend.png"
-              alt="send"
-              width={24}
-              height={24}
-            />
+            <AbrodyIcon name="send" color="var(--site-accent)" label="send" />
           </button>
         )}
       </div>

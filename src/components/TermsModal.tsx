@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import axios from "axios";
 import { useConfig } from "../context/ConfigContext";
 import styles from "../styles/components/TermsModal.module.css";
+import AbrodyIcon from "./AbrodyIcon";
 
 interface TermsModalProps {
   visible: boolean;
@@ -89,7 +90,7 @@ const TermsModal: React.FC<TermsModalProps> = ({ visible, type, onClose }) => {
     <div className={styles.modalOverlay} onClick={onClose}>
       <div className={styles.modalContainer} onClick={(e) => e.stopPropagation()}>
         <button className={styles.overlayCloseIcon} onClick={onClose}>
-          <img src="/assets/delete-icon-big.png" alt="Close" className={styles.closeIcon} />
+          <AbrodyIcon name="close" color="var(--site-muted)" className={styles.closeIcon} label="Close" />
         </button>
         <h2 className={styles.overlayTitle}>
           {type === "service" && t("terms_of_service")}

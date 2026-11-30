@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useConfig } from "../context/ConfigContext";
 import { useTranslation } from "react-i18next";
 import styles from "../styles/overlays/MySubjectOrderChangeOverlay.module.css";
+import AbrodyIcon from "../components/AbrodyIcon";
 
 // Define the Topic type.
 export interface Topic {
@@ -243,7 +244,7 @@ const MySubjectOrderChangeOverlay: React.FC<MySubjectOrderChangeOverlayProps> = 
             </button>
           </div>
           <button className={styles.closeButton} onClick={onClose}>
-            <img src="/assets/delete-icon-big.png" alt="Close" className={styles.deleteIcon} />
+            <AbrodyIcon name="close" color="var(--site-muted)" className={styles.deleteIcon} label="Close" />
           </button>
         </div>
 

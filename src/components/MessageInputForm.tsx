@@ -7,6 +7,7 @@ import { useConfig } from "../context/ConfigContext";
 import { useRouter } from "next/navigation";
 import ProfileWithFlag from "./ProfileWithFlag";
 import styles from "../styles/components/MessageInputForm.module.css";
+import AbrodyIcon from "./AbrodyIcon";
 
 interface SendMessagePayload {
   text: string;
@@ -111,11 +112,7 @@ const MessageInputForm: React.FC<MessageInputFormProps> = ({
               className={styles.closePreviewButton}
               onClick={() => setSelectedImage(null)}
             >
-              <img
-                src="/assets/delete-icon-big.png"
-                alt="Close Preview"
-                className={styles.closeIcon}
-              />
+              <AbrodyIcon name="close" size={20} color="var(--site-ink)" label="Close Preview" />
             </button>
           </div>
         </div>
@@ -124,11 +121,7 @@ const MessageInputForm: React.FC<MessageInputFormProps> = ({
       <div className={styles.chattingFormFrame}>
         {showPhotoIcon ? (
           <button className={styles.photoButton} onClick={handleSelectPhoto}>
-            <img
-              src="/assets/message-photo-icon.png"
-              alt="Select Photo"
-              className={styles.chatIcon}
-            />
+            <AbrodyIcon name="photo" color="var(--site-muted)" className={styles.chatIcon} label="Select Photo" />
           </button>
         ) : (
           <div className={styles.placeholderIconSpace} />
@@ -149,11 +142,7 @@ const MessageInputForm: React.FC<MessageInputFormProps> = ({
         />
 
         <button className={styles.sendButton} onClick={handleSend}>
-          <img
-            src="/assets/message-send-icon.png"
-            alt="Send"
-            className={styles.chatIcon}
-          />
+          <AbrodyIcon name="send" color="var(--site-accent)" className={styles.chatIcon} label="Send" />
         </button>
       </div>
       

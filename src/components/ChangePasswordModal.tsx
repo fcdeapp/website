@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useConfig } from "../context/ConfigContext";
 import { useRouter } from "next/navigation";
 import styles from "../styles/components/ChangePasswordModal.module.css";
+import AbrodyIcon from "./AbrodyIcon";
 
 // 정규식
 const codeRegex = /^\d{6}$/;
@@ -187,7 +188,7 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
     <div className={styles.modalOverlay}>
       <div className={styles.modalContainer}>
         <button className={styles.deleteIconWrapper} onClick={onClose}>
-          <img src="/assets/delete-icon-big.png" alt="Delete" className={styles.deleteIcon} />
+          <AbrodyIcon name="close" color="var(--site-muted)" className={styles.deleteIcon} label="Close" />
         </button>
         <h2 className={styles.overlayTitle}>
           {isPasswordOutdated ? t("password_outdated") : t("change_password")}

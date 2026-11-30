@@ -19,6 +19,7 @@ import countryFlags from "../../constants/countryFlags";
 import languageFlags from "../../constants/languageFlags";
 
 import styles from "../../styles/pages/MyProfile.module.css";
+import AbrodyIcon from "../../components/AbrodyIcon";
 
 // 사용자 응답 타입 (앱과 동일)
 export interface UserResponse {
@@ -432,7 +433,7 @@ const MyProfile: React.FC = () => {
     <div className={styles.container}>
       <header className={styles.header}>
         <button className={styles.backButton} onClick={() => router.back()}>
-          <img src="/assets/back-light.png" alt="Back" width={24} height={24} />
+          <AbrodyIcon name="chevron-left" color="var(--site-ink)" label="Back" />
         </button>
         <h1 className={styles.headerTitle}>{t("my_profile")}</h1>
         <button className={styles.logoutButton} onClick={handleLogout}>

@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useConfig } from "../context/ConfigContext";
 import FriendSearchItem from "./FriendSearchItem";
 import styles from "../styles/components/CreateNotificationModal.module.css";
+import AbrodyIcon from "./AbrodyIcon";
 
 interface CreateNotificationModalProps {
   visible: boolean;
@@ -230,7 +231,7 @@ const CreateNotificationModal: React.FC<CreateNotificationModalProps> = ({
     <div className={styles.modalOverlay}>
       <div className={styles.modalContainer}>
         <button className={styles.deleteIconWrapper} onClick={onClose}>
-          <img src="/assets/delete-icon-big.png" alt="Delete" className={styles.deleteIcon} />
+          <AbrodyIcon name="close" color="var(--site-muted)" className={styles.deleteIcon} label="Close" />
         </button>
         <h2 className={styles.modalTitle}>Create Notification</h2>
         <div className={styles.modalSelection}>

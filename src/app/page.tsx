@@ -3,9 +3,10 @@
 import Head from "next/head";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
-import { Box, Volume2, X } from "lucide-react";
+import { Box } from "lucide-react";
 import styles from "../styles/Home.module.css";
 import WebFooter from "../components/WebFooter";
+import AbrodyIcon from "../components/AbrodyIcon";
 
 type IVItem = {
   label: string;
@@ -423,7 +424,7 @@ export default function Home() {
                         onClick={pronounce}
                         aria-label={`Hear ${word.label} in English`}
                       >
-                        <Volume2 size={22} aria-hidden="true" />
+                        <AbrodyIcon name="sound-on" size={22} />
                       </button>
                     )}
                   </div>
@@ -607,7 +608,7 @@ export default function Home() {
                 onClick={() => setPreview(null)}
                 aria-label="Close preview"
               >
-                <X size={23} aria-hidden="true" />
+                <AbrodyIcon name="close" size={23} />
               </button>
             </div>
             {preview.kind === "model" ? (

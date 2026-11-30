@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import classNames from "classnames";
-import { FiCheck, FiX } from "react-icons/fi";
+
 import { useTranslation } from "react-i18next";
 import styles from "../styles/components/MultipleChoiceOptions.module.css";
+import AbrodyIcon from "./AbrodyIcon";
 
 export interface Choice {
   text: string;
@@ -101,9 +102,9 @@ const MultipleChoiceOptions: React.FC<Props> = ({
               {selected && (
                 <span className={styles.resultIcon}>
                   {correct ? (
-                    <FiCheck size={18} color="#31A24C" />
+                    <AbrodyIcon name="accept" size={18} color="#31A24C" />
                   ) : (
-                    <FiX size={18} color="#B24242" />
+                    <AbrodyIcon name="reject" size={18} color="#B24242" />
                   )}
                 </span>
               )}

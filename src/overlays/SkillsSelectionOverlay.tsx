@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useConfig } from "../context/ConfigContext";
 import styles from "../styles/overlays/SkillsSelectionOverlay.module.css";
 import { defaultSkills } from "../constants/defaultSkills";
+import AbrodyIcon from "../components/AbrodyIcon";
 
 export interface Skill {
   key: string;
@@ -104,11 +105,7 @@ const SkillsSelectionOverlay: React.FC<SkillsSelectionOverlayProps> = ({
         <div className={styles.header}>
           <h2 className={styles.headerTitle}>{t("select_skills")}</h2>
           <button className={styles.closeButton} onClick={onClose}>
-            <img
-              src="/assets/delete-icon-big.png"
-              alt="Close"
-              className={styles.deleteIcon}
-            />
+            <AbrodyIcon name="close" color="var(--site-muted)" className={styles.deleteIcon} label="Close" />
           </button>
         </div>
         <div className={styles.scrollContent}>

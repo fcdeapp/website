@@ -66,7 +66,6 @@ import * as freqStore from "../../context/freqStore";
 import languageFlags from "../../constants/languageFlags";
 import useMeasure from "../../hooks/useMeasure";
 import { ensureIndexedIssues, applyIssues } from "../../utils/grammarUtils";
-import { ChevronDown } from "lucide-react";
 
 /* Reused components */
 import MessageBubble from "../../components/MessageBubble";
@@ -81,6 +80,7 @@ import MoveQuiz from "../../components/MoveQuiz";
 import FillQuiz from "../../components/FillQuiz";
 import BuddyProfileWithFlag from "../../components/BuddyProfileWithFlag";
 import ChattingListWeb from "../../components/ChattingListWeb";
+import AbrodyIcon from "../../components/AbrodyIcon";
 
 interface ChatMessage {
   _id: string;
@@ -1364,7 +1364,7 @@ function ChattingRoomPageInner() {
         aria-label="Open chat list"
         title="Chats"
       >
-        <img src="/assets/newChat.png" alt="Chats" width={24} height={24} />
+        <AbrodyIcon name="chat" color="var(--site-ink)" />
       </button>
 
         <button
@@ -1384,14 +1384,14 @@ function ChattingRoomPageInner() {
               ? `${chatTitle} (${chat?.userIds?.length || 0})`
               : savedAssistant || nickname || savedPersona?.name || ""}
           </span>
-          <ChevronDown size={14} aria-hidden="true" className={styles.chevIcon} />
+          <AbrodyIcon name="chevron-down" size={14} className={styles.chevIcon} />
         </button>
 
         {buddyGroupId ? (
           <BuddyProfileWithFlag buddyGroupId={buddyGroupId} buddyPhoto={""} activityCountry={""} size={32} />
         ) : (
           <button className={styles.iconBtn} onClick={() => setMenuVisible(true)} aria-label="Menu">
-            <img src="/assets/full-post-menu-icon.png" alt="menu" width={28} height={28} />
+            <AbrodyIcon name="menu" color="var(--site-ink)" />
           </button>
         )}
       </header>
@@ -1618,7 +1618,7 @@ function ChattingRoomPageInner() {
 
           {noMessages && (
             <div className={styles.empty}>
-              <img src="/assets/plus-icon.png" alt="" width={16} height={16} />
+              <AbrodyIcon name="plus" size={16} />
               <span>{t("start_first_message")}</span>
             </div>
           )}

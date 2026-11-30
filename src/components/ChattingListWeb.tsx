@@ -14,6 +14,7 @@ import useMeasure from "../hooks/useMeasure";
 import BuddyProfileWithFlag from "../components/BuddyProfileWithFlag";
 import ProfileWithFlag from "../components/ProfileWithFlag";
 import { formatTimeDifference } from "../utils/timeUtils";
+import AbrodyIcon from "./AbrodyIcon";
 
 /* ───────────────────── Types ───────────────────── */
 type TabKey = "personal" | "buddy";
@@ -270,7 +271,7 @@ export default function ChattingListWeb({ open, onClose, onSelectChat }: Props) 
         {/* Header */}
         <div className={styles.header}>
           <button className={styles.iconBtn} onClick={onClose} aria-label="Close">
-            <img src="/assets/BackIcon.png" alt="close" width={24} height={24} />
+            <AbrodyIcon name="chevron-left" color="var(--site-ink)" />
           </button>
           <div className={styles.headerTitle}>{t("chatting_list")}</div>
           <button
@@ -281,7 +282,7 @@ export default function ChattingListWeb({ open, onClose, onSelectChat }: Props) 
             }}
             aria-label="New chat"
           >
-            <img src="/assets/newChat.png" alt="new" width={24} height={24} />
+            <AbrodyIcon name="plus" color="var(--site-ink)" />
           </button>
         </div>
 
@@ -336,7 +337,7 @@ export default function ChattingListWeb({ open, onClose, onSelectChat }: Props) 
                     <img src="/assets/no_globe.png" alt="" width={120} height={120} />
                     <div className={styles.emptyText}>{t("no_personal_chats")}</div>
                     <button className={styles.ctaBtn} onClick={() => router.push("/search")}>
-                      <img src="/assets/plus-icon.png" alt="" width={16} height={16} />
+                      <AbrodyIcon name="plus" size={16} />
                       <span>{t("search_friends")}</span>
                     </button>
                   </div>
@@ -456,7 +457,7 @@ function CreateBuddyButton() {
   };
   return (
     <button className={styles.ctaBtn} onClick={onClick}>
-      <img src="/assets/plus-icon.png" alt="" width={16} height={16} />
+      <AbrodyIcon name="plus" size={16} />
       <span>{t("create_buddy_group")}</span>
     </button>
   );
