@@ -283,21 +283,21 @@ export default function BusinessPage() {
   const flowSteps: FlowStep[] = [
     {
       kicker: "Study",
-      img: "/journey/iPhoneEN2612012.jpg",
+      img: "/journey/iPhoneEN261202S2.png",
       title: "Capture what you see",
       desc: "Start from a real object or place. Abrody turns it into a visual learning moment.",
       alt: "Abrody study feature preview",
     },
     {
       kicker: "Quiz",
-      img: "/journey/iPhoneEN261201.jpg",
+      img: "/journey/iPhoneEN261202S.png",
       title: "Review with quick drills",
       desc: "Practice vocabulary and expressions through lightweight quizzes made for fast recall.",
       alt: "Abrody quiz feature preview",
     },
     {
       kicker: "Explore",
-      img: "/journey/iPhoneEN2612013.jpg",
+      img: "/journey/iPhoneEN261202S3.png",
       title: "Learn through visual memory",
       desc: "3D-style visuals make words feel closer to the things you actually experienced.",
       alt: "Abrody visual exploration preview",
@@ -464,7 +464,7 @@ export default function BusinessPage() {
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           aria-hidden
         >
-          {["/journey/iPhoneEN2612012.jpg", "/journey/iPhoneEN261201.jpg", "/journey/iPhoneEN2612013.jpg"].map((src, i) => (
+          {["/journey/iPhoneEN261202S2.png", "/journey/iPhoneEN261202S.png", "/journey/iPhoneEN261202S3.png"].map((src, i) => (
             <img key={src} src={src} alt="" className={styles[`heroShot${i}`]} loading="eager" decoding="async" />
           ))}
         </motion.div>

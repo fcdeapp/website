@@ -26,7 +26,7 @@ const COPY = {
     heroTitle: ["찍은 사진이", "오늘의 단어가 돼요"],
     heroLead:
       "책상 위 컵, 길에서 본 간판. 사진을 찍으면 Abrody가 사물을 오려 내고 배우는 언어로 이름을 붙여 줘요.",
-    shots: ["/journey/iPhoneKR2612012.jpg", "/journey/iPhoneKR261201.jpg", "/journey/iPhoneKR2612013.jpg"],
+    shots: ["/journey/iPhoneEN261202S2.png", "/journey/iPhoneEN261202S.png", "/journey/iPhoneEN261202S3.png"],
     shotAlt: ["사진에서 오려 낸 단어 카드", "Abrody 홈 화면", "3D로 살펴보는 단어"],
     listTitle: "Abrody에서 하는 일",
     list: [
@@ -46,7 +46,7 @@ const COPY = {
     heroTitle: ["Your photos become", "today's words"],
     heroLead:
       "A mug on your desk, a sign down the street. Take a photo and Abrody cuts out the object and names it in the language you're learning.",
-    shots: ["/journey/iPhoneEN2612012.jpg", "/journey/iPhoneEN261201.jpg", "/journey/iPhoneEN2612013.jpg"],
+    shots: ["/journey/iPhoneEN261202S2.png", "/journey/iPhoneEN261202S.png", "/journey/iPhoneEN261202S3.png"],
     shotAlt: ["A word card cut out of a photo", "Abrody home screen", "Looking at a word in 3D"],
     listTitle: "What you do in Abrody",
     list: [
