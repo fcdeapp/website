@@ -98,17 +98,17 @@ const SCREENS = [
   {
     title: "A little learning, every day.",
     caption: "Lessons and short quizzes, together in one place.",
-    src: "/journey/AppStoreImageiPhoneEN2605011.jpg",
+    src: "/journey/iPhoneEN261201.jpg",
   },
   {
     title: "Keep the words you find.",
     caption: "Build a vocabulary collection from your own photos.",
-    src: "/journey/AppStoreImageiPhoneEN2605012.jpg",
+    src: "/journey/iPhoneEN2612012.jpg",
   },
   {
     title: "Look a little closer.",
     caption: "Explore selected objects in 3D, from every angle.",
-    src: "/journey/AppStoreImageiPhoneEN2605013.jpg",
+    src: "/journey/iPhoneEN2612013.jpg",
   },
 ];
 
