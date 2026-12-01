@@ -1,0 +1,438 @@
+/* Abrody about page — the app's design language: paper, soft surfaces, generous rounding, one rose accent. */
+.page {
+  --paper: #ffffff;
+  --surface: #f7f5f6;
+  --ink: #272529;
+  --secondary: #686168;
+  --muted: #756d74;
+  --accent: #a44765;
+  --accent-soft: #faf0f3;
+  --accent-muted: #a87989;
+  --brand-dot: #9e4039;
+  --round: "Sour Gummy", var(--font-pretendard), system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-pretendard), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dot {
+  color: var(--brand-dot);
+}
+
+/* ───────── Hero ───────── */
+.hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 24px 56px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 48px;
+  min-height: min(760px, calc(100vh - 64px));
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brandPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin-bottom: 28px;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(38px, 5.4vw, 64px);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.heroTitleSoft {
+  color: var(--accent);
+}
+
+.heroLead {
+  margin: 24px 0 0;
+  max-width: 30em;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.75;
+  color: var(--secondary);
+  word-break: keep-all;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.primary,
+.secondary,
+.secondaryOnSoft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.5s var(--ease), background-color 0.4s var(--ease), box-shadow 0.5s var(--ease);
+  will-change: transform;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 24px -14px rgba(164, 71, 101, 0.7);
+}
+
+.secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.secondaryOnSoft {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.primary:hover,
+.secondary:hover,
+.secondaryOnSoft:hover {
+  transform: translateY(-2px);
+}
+
+.primary:hover {
+  box-shadow: 0 16px 30px -16px rgba(164, 71, 101, 0.75);
+}
+
+.secondary:hover {
+  background: #f1edef;
+}
+
+.primary:active,
+.secondary:active,
+.secondaryOnSoft:active {
+  transform: scale(0.98);
+  transition-duration: 0.2s;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.secondaryOnSoft:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 3px;
+}
+
+/* Hero visual: the shareable word card from the app */
+.heroVisual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.stickerCard {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 340px);
+  aspect-ratio: 4 / 5;
+  padding: 12px;
+  border-radius: 36px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 12px var(--surface),
+    0 40px 80px -40px rgba(39, 37, 41, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+
+.stickerPlate {
+  flex: 1;
+  border-radius: 26px;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.stickerShape {
+  width: 70%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgba(30, 26, 29, 0.14));
+}
+
+.stickerWord {
+  margin: 18px 0 0;
+  text-align: center;
+  font-family: var(--round);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.stickerMeaning {
+  margin: 6px 0 0;
+  text-align: center;
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+.stickerFoot {
+  display: flex;
+  justify-content: flex-start;
+  padding: 18px 14px 8px;
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.5px;
+}
+
+.floatWord {
+  position: absolute;
+  z-index: 2;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 30px -18px rgba(39, 37, 41, 0.35);
+  font-family: var(--round);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink);
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+.float0 { top: 10%; left: 2%; }
+.float1 { top: 24%; right: 0; color: var(--accent); }
+.float2 { bottom: 26%; left: -2%; }
+.float3 { bottom: 8%; right: 6%; color: var(--accent-muted); }
+
+/* ───────── Sections ───────── */
+.section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.sectionLead {
+  margin: 16px 0 0;
+  max-width: 36em;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--secondary);
+  word-break: keep-all;
+}
+
+.features {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.feature {
+  padding: 28px 24px 30px;
+  border-radius: 30px;
+  background: var(--surface);
+  transition: transform 0.6s var(--ease), background-color 0.5s var(--ease);
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  background: #f3f0f2;
+}
+
+.feature h3 {
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.feature p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--secondary);
+  word-break: keep-all;
+}
+
+/* Round icon island, as in the app */
+.island {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: #cc6577;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.steps {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.step {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 26px 24px;
+  border-radius: 30px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--surface);
+}
+
+.stepNum {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--round);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.step h3 {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.step p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--secondary);
+  word-break: keep-all;
+}
+
+.endCard {
+  padding: 64px 32px;
+  border-radius: 40px;
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.endTitle {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.endLead {
+  margin: 12px 0 0;
+  font-size: 16px;
+  color: var(--secondary);
+}
+
+.endCard .ctas {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: 48px;
+    gap: 24px;
+  }
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero,
+  .section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .features {
+    grid-template-columns: 1fr;
+  }
+  .stickerCard {
+    width: min(100%, 280px);
+  }
+  .floatWord {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+  .float2 { left: 0; }
+  .endCard {
+    padding: 48px 20px;
+    border-radius: 32px;
+  }
+  .ctas a {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary,
+  .secondaryOnSoft,
+  .feature {
+    transition: none;
+  }
+}
