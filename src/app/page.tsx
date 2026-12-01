@@ -4,6 +4,7 @@ import Head from "next/head";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { Box } from "lucide-react";
+import { motion, MotionConfig, type Variants } from "framer-motion";
 import styles from "../styles/Home.module.css";
 import WebFooter from "../components/WebFooter";
 import AbrodyIcon from "../components/AbrodyIcon";
@@ -111,6 +112,34 @@ const SCREENS = [
     src: "/journey/iPhoneEN2612013.jpg",
   },
 ];
+
+/* The Abrody app's motion: long, soft ease-out with a small lift. */
+const EASE = [0.22, 1, 0.36, 1] as const;
+const rise: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+};
+const group: Variants = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
+const inView = { initial: "hidden", whileInView: "visible", viewport: { once: true, amount: 0.25 } } as const;
+
+function AppleMark() {
+  return (
+    <svg width="16" height="18" viewBox="0 0 16 19" aria-hidden="true" fill="currentColor">
+      <path d="M13.2 10.1c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8C3.6 4.8 2.1 5.7 1.3 7.2c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 2.9 2.4 1.2 0 1.6-.8 3-.8 1.4 0 1.8.8 3.1.7 1.3 0 2.1-1.2 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.4-3.9ZM10.9 3c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3Z" />
+    </svg>
+  );
+}
+
+function PlayMark() {
+  return (
+    <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
+      <path d="M1 1.2 9.3 9 1 16.8c-.3-.2-.5-.6-.5-1V2.2c0-.4.2-.8.5-1Z" fill="currentColor" opacity=".9" />
+      <path d="m12 6.4-2.7 2.6L12 11.6l3-1.7c.7-.4.7-1.4 0-1.8L12 6.4Z" fill="currentColor" opacity=".7" />
+      <path d="M1 1.2c.3-.3.8-.3 1.2-.1L12 6.4 9.3 9 1 1.2Z" fill="currentColor" opacity=".8" />
+      <path d="M9.3 9 12 11.6l-9.8 5.3c-.4.2-.9.2-1.2-.1L9.3 9Z" fill="currentColor" opacity=".6" />
+    </svg>
+  );
+}
 
 function ModelPreview({ word }: { word: IVItem }) {
   const viewerRef = useRef<HTMLElement | null>(null);
@@ -307,31 +336,36 @@ export default function Home() {
           content="Abrody visual language learning app"
         />
       </Head>
+      <MotionConfig reducedMotion="user">
       <div className={styles.page}>
         <section className={styles.hero} aria-labelledby="home-title">
-          <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Visual language learning</p>
-            <h1 id="home-title">
+          <motion.div className={styles.heroCopy} initial="hidden" animate="visible" variants={group}>
+            <motion.h1 id="home-title" variants={rise}>
               Learn the words
               <br />
               around you.
-            </h1>
-            <p className={styles.heroText}>
+            </motion.h1>
+            <motion.p className={styles.heroText} variants={rise}>
               A bowl on the table. A pair of shoes by the door. Turn the things
               around you into words you’ll remember.
-            </p>
-            <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href="#download">
-                Get Abrody
+            </motion.p>
+            <motion.div className={styles.heroActions} variants={rise}>
+              <a className={styles.storeDark} href={IOS_LINKS[0].href} target="_blank" rel="noopener noreferrer">
+                <AppleMark /> App Store
               </a>
-              <a className={styles.textLink} href="#how">
-                How it works
+              <a className={styles.storeLight} href={ANDROID_LINK} target="_blank" rel="noopener noreferrer">
+                <PlayMark /> Google Play
               </a>
-            </div>
-            <p className={styles.platformNote}>For iOS and Android</p>
-          </div>
+            </motion.div>
+            <motion.a className={styles.textLink} href="#how" variants={rise}>
+              How it works
+            </motion.a>
+          </motion.div>
 
-          <div
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
             className={styles.demo}
             id="product"
             aria-label="Interactive vocabulary sample"
@@ -455,58 +489,52 @@ export default function Home() {
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </section>
 
         <section className={styles.how} id="how" aria-labelledby="how-title">
-          <div className={styles.sectionIntro}>
-            <p className={styles.eyebrow}>From seeing to remembering</p>
+          <motion.div className={styles.sectionIntro} {...inView} variants={rise}>
             <h2 id="how-title">
               Start with something
               <br />
               you already know.
             </h2>
-          </div>
-          <div className={styles.steps}>
-            <article>
+          </motion.div>
+          <motion.div className={styles.steps} {...inView} variants={group}>
+            <motion.article variants={rise}>
               <h3>Take a photo.</h3>
               <p>
                 Your morning coffee, your desk, the view outside. Start with a
                 moment from your day.
               </p>
-            </article>
-            <article>
+            </motion.article>
+            <motion.article variants={rise}>
               <h3>Find the words.</h3>
               <p>
                 Explore objects in your photo, learn their meanings, and see how
                 to use them in a sentence.
               </p>
-            </article>
-            <article>
+            </motion.article>
+            <motion.article variants={rise}>
               <h3>Come back to them.</h3>
               <p>
                 Save your vocabulary and revisit it in short quizzes. A few
                 words at a time.
               </p>
-            </article>
-          </div>
+            </motion.article>
+          </motion.div>
         </section>
 
         <section className={styles.appSection} aria-labelledby="app-title">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>Inside Abrody</p>
-              <h2 id="app-title">See it. Keep it. Use it.</h2>
-            </div>
-            <p>
-              Your photos become a collection
-              <br />
-              of things you can say.
-            </p>
-          </div>
-          <div className={styles.screens}>
+          <motion.div className={styles.sectionHeading} {...inView} variants={group}>
+            <motion.h2 id="app-title" variants={rise}>See it. Keep it. Use it.</motion.h2>
+            <motion.p variants={rise}>
+              Your photos become a collection of things you can say.
+            </motion.p>
+          </motion.div>
+          <motion.div className={styles.screens} {...inView} variants={group}>
             {SCREENS.map((screen) => (
-              <figure key={screen.src}>
+              <motion.figure key={screen.src} variants={rise}>
                 <button
                   type="button"
                   className={styles.screenButton}
@@ -527,15 +555,15 @@ export default function Home() {
                     unoptimized
                     loading="lazy"
                   />
-                  <span>View screen</span>
+                  <span aria-hidden="true">View</span>
                 </button>
                 <figcaption>
                   <h3>{screen.title}</h3>
                   <p>{screen.caption}</p>
                 </figcaption>
-              </figure>
+              </motion.figure>
             ))}
-          </div>
+          </motion.div>
         </section>
 
         <section
@@ -543,46 +571,32 @@ export default function Home() {
           id="download"
           aria-labelledby="download-title"
         >
-          <div>
-            <p className={styles.eyebrow}>Take it with you</p>
-            <h2 id="download-title">
-              Learn wherever
-              <br />
-              you are.
-            </h2>
-            <p>Available on iPhone, iPad, and Android.</p>
-          </div>
-          <div className={styles.stores}>
-            <div className={styles.storeRow}>
-              <h3>iPhone & iPad</h3>
-              <p>Choose your App Store</p>
-              <div className={styles.countryLinks}>
+          <motion.div className={styles.downloadInner} {...inView} variants={group}>
+            <motion.div variants={rise}>
+              <h2 id="download-title">Learn wherever you are.</h2>
+              <p>Available on iPhone, iPad, and Android.</p>
+            </motion.div>
+            <motion.div className={styles.stores} variants={rise}>
+              <div className={styles.storeButtons}>
+                <a className={styles.storeDark} href={IOS_LINKS[0].href} target="_blank" rel="noopener noreferrer">
+                  <AppleMark /> App Store
+                </a>
+                <a className={styles.storeLight} href={ANDROID_LINK} target="_blank" rel="noopener noreferrer">
+                  <PlayMark /> Google Play
+                </a>
+              </div>
+              <div className={styles.countryLinks} aria-label="Other App Store regions">
                 {IOS_LINKS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
                     {link.label}
                   </a>
                 ))}
               </div>
-            </div>
-            <div className={styles.storeRow}>
-              <h3>Android</h3>
-              <a
-                className={styles.primaryButton}
-                href={ANDROID_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Get it on Google Play
-              </a>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
       </div>
+      </MotionConfig>
       <WebFooter />
       {preview && (
         <dialog
