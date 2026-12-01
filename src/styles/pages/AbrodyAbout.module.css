@@ -1,15 +1,13 @@
-/* Abrody about page — the app's design language: paper, soft surfaces, generous rounding, one rose accent. */
+/* Abrody about page: quiet paper, soft rounded surfaces, ink type, one rose accent used sparingly. */
 .page {
   --paper: #ffffff;
   --surface: #f7f5f6;
+  --surface-2: #f1edef;
   --ink: #272529;
   --secondary: #686168;
-  --muted: #756d74;
+  --muted: #8a8389;
+  --line: #ece6e9;
   --accent: #a44765;
-  --accent-soft: #faf0f3;
-  --accent-muted: #a87989;
-  --brand-dot: #9e4039;
-  --round: "Sour Gummy", var(--font-pretendard), system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   background: var(--paper);
@@ -19,420 +17,313 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.dot {
-  color: var(--brand-dot);
-}
-
 /* ───────── Hero ───────── */
 .hero {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 72px 24px 56px;
+  max-width: 1160px;
+  margin: 24px auto 0;
+  padding: 0 24px;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: 48px;
-  min-height: min(760px, calc(100vh - 64px));
+  gap: 32px;
 }
 
 .heroText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.brandPill {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
-  margin-bottom: 28px;
+  padding: 40px 0;
 }
 
 .heroTitle {
   margin: 0;
-  font-size: clamp(38px, 5.4vw, 64px);
-  line-height: 1.18;
-  letter-spacing: -0.035em;
+  font-size: clamp(40px, 5.2vw, 66px);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
   font-weight: 700;
   word-break: keep-all;
 }
 
-.heroTitleSoft {
-  color: var(--accent);
-}
-
 .heroLead {
-  margin: 24px 0 0;
-  max-width: 30em;
-  font-size: clamp(16px, 1.5vw, 18px);
-  line-height: 1.75;
+  margin: 22px 0 0;
+  max-width: 25em;
+  font-size: 18px;
+  line-height: 1.7;
   color: var(--secondary);
   word-break: keep-all;
 }
 
-.ctas {
+.stores {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 36px;
+  gap: 10px;
+  margin-top: 32px;
 }
 
-.primary,
-.secondary,
-.secondaryOnSoft {
+.storeDark,
+.storeLight {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  height: 56px;
-  padding: 0 28px;
-  border-radius: 999px;
-  font-size: 16px;
-  font-weight: 700;
+  gap: 10px;
+  height: 52px;
+  padding: 0 22px 0 20px;
+  border-radius: 26px;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
-  transition: transform 0.5s var(--ease), background-color 0.4s var(--ease), box-shadow 0.5s var(--ease);
-  will-change: transform;
+  white-space: nowrap;
+  transition: transform 0.6s var(--ease), background-color 0.5s var(--ease);
 }
 
-.primary {
-  background: var(--accent);
+.storeDark {
+  background: var(--ink);
   color: #fff;
-  box-shadow: 0 10px 24px -14px rgba(164, 71, 101, 0.7);
 }
 
-.secondary {
+.storeLight {
   background: var(--surface);
   color: var(--ink);
 }
 
-.secondaryOnSoft {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.primary:hover,
-.secondary:hover,
-.secondaryOnSoft:hover {
+.storeDark:hover,
+.storeLight:hover {
   transform: translateY(-2px);
 }
 
-.primary:hover {
-  box-shadow: 0 16px 30px -16px rgba(164, 71, 101, 0.75);
+.storeLight:hover {
+  background: var(--surface-2);
 }
 
-.secondary:hover {
-  background: #f1edef;
-}
-
-.primary:active,
-.secondary:active,
-.secondaryOnSoft:active {
+.storeDark:active,
+.storeLight:active {
   transform: scale(0.98);
   transition-duration: 0.2s;
 }
 
-.primary:focus-visible,
-.secondary:focus-visible,
-.secondaryOnSoft:focus-visible {
-  outline: 3px solid var(--accent-soft);
+.storeDark:focus-visible,
+.storeLight:focus-visible {
+  outline: 3px solid #f3dfe6;
   outline-offset: 3px;
 }
 
-/* Hero visual: the shareable word card from the app */
-.heroVisual {
+/* Screenshots: a soft rounded backdrop with three fanned phones */
+.stack {
   position: relative;
-  display: flex;
-  justify-content: center;
-  padding: 40px 0;
+  height: clamp(460px, 52vw, 640px);
+  border-radius: 44px;
+  background: var(--surface);
+  overflow: hidden;
 }
 
-.stickerCard {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 340px);
-  aspect-ratio: 4 / 5;
-  padding: 12px;
-  border-radius: 36px;
-  background: var(--paper);
-  box-shadow:
-    0 0 0 12px var(--surface),
-    0 40px 80px -40px rgba(39, 37, 41, 0.28);
-  display: flex;
-  flex-direction: column;
-}
-
-.stickerPlate {
-  flex: 1;
+/* Phones sit high in the backdrop and run past its bottom edge, so the crop reads as intentional. */
+.shot {
+  position: absolute;
+  top: 8%;
+  width: 40%;
   border-radius: 26px;
-  background: var(--accent-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 30px 60px -36px rgba(39, 37, 41, 0.45), 0 0 0 1px rgba(39, 37, 41, 0.04);
 }
 
-.stickerShape {
-  width: 70%;
+.shot img {
+  display: block;
+  width: 100%;
   height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 10px 14px rgba(30, 26, 29, 0.14));
 }
 
-.stickerWord {
-  margin: 18px 0 0;
-  text-align: center;
-  font-family: var(--round);
-  font-weight: 700;
-  font-size: 34px;
-  line-height: 1.15;
+.shot0 { left: 0%; top: 20%; z-index: 1; }
+.shot1 { left: 30%; z-index: 2; }
+.shot2 { left: 60%; top: 20%; z-index: 1; }
+
+/* ───────── List ───────── */
+.listSection {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 120px 24px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px;
+}
+
+.listTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
   letter-spacing: -0.01em;
 }
 
-.stickerMeaning {
-  margin: 6px 0 0;
-  text-align: center;
-  color: var(--secondary);
-  font-size: 15px;
-}
-
-.stickerFoot {
-  display: flex;
-  justify-content: flex-start;
-  padding: 18px 14px 8px;
-}
-
-.wordmark {
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: -0.5px;
-}
-
-.floatWord {
-  position: absolute;
-  z-index: 2;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 14px 30px -18px rgba(39, 37, 41, 0.35);
-  font-family: var(--round);
-  font-weight: 700;
-  font-size: 17px;
-  color: var(--ink);
-  white-space: nowrap;
-  backdrop-filter: blur(6px);
-}
-
-.float0 { top: 10%; left: 2%; }
-.float1 { top: 24%; right: 0; color: var(--accent); }
-.float2 { bottom: 26%; left: -2%; }
-.float3 { bottom: 8%; right: 6%; color: var(--accent-muted); }
-
-/* ───────── Sections ───────── */
-.section {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 72px 24px;
-}
-
-.sectionTitle {
+.list {
+  list-style: none;
   margin: 0;
-  font-size: clamp(28px, 3.4vw, 40px);
-  line-height: 1.3;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-  word-break: keep-all;
+  padding: 0;
 }
 
-.sectionLead {
-  margin: 16px 0 0;
-  max-width: 36em;
-  font-size: 17px;
+.row {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 28px;
+  margin: 0 -28px;
+  border-radius: 28px;
+  transition: background-color 0.6s var(--ease);
+}
+
+.row {
+  position: relative;
+}
+
+/* Straight hairline between rows, inset to the text; it fades out under a hovered row. */
+.row + .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: var(--line);
+  transition: opacity 0.5s var(--ease);
+}
+
+.row:hover {
+  background: var(--surface);
+}
+
+.row:hover::before,
+.row:hover + .row::before {
+  opacity: 0;
+}
+
+.row h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+
+.row p {
+  margin: 0;
+  font-size: 16px;
   line-height: 1.75;
   color: var(--secondary);
   word-break: keep-all;
 }
 
-.features {
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+.note {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 72px 24px 96px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: keep-all;
 }
 
-.feature {
-  padding: 28px 24px 30px;
-  border-radius: 30px;
+/* ───────── End ───────── */
+.end {
+  max-width: 1160px;
+  margin: 0 auto 96px;
+  padding: 0 24px;
+}
+
+.endInner {
+  padding: 56px;
+  border-radius: 44px;
   background: var(--surface);
-  transition: transform 0.6s var(--ease), background-color 0.5s var(--ease);
-}
-
-.feature:hover {
-  transform: translateY(-4px);
-  background: #f3f0f2;
-}
-
-.feature h3 {
-  margin: 22px 0 0;
-  font-size: 18px;
-  line-height: 1.4;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.feature p {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--secondary);
-  word-break: keep-all;
-}
-
-/* Round icon island, as in the app */
-.island {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--paper);
-  color: #cc6577;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.steps {
-  list-style: none;
-  margin: 40px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.step {
   display: flex;
-  gap: 18px;
-  align-items: flex-start;
-  padding: 26px 24px;
-  border-radius: 30px;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1.5px var(--surface);
-}
-
-.stepNum {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  font-family: var(--round);
-  font-weight: 700;
-  font-size: 22px;
-}
-
-.step h3 {
-  margin: 4px 0 0;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.step p {
-  margin: 8px 0 0;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--secondary);
-  word-break: keep-all;
-}
-
-.endCard {
-  padding: 64px 32px;
-  border-radius: 40px;
-  background: var(--accent-soft);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  justify-content: space-between;
+  gap: 24px 40px;
 }
 
 .endTitle {
   margin: 0;
-  font-size: clamp(26px, 3.2vw, 36px);
+  font-size: clamp(24px, 2.8vw, 32px);
   line-height: 1.35;
   letter-spacing: -0.03em;
   font-weight: 700;
   word-break: keep-all;
 }
 
-.endLead {
-  margin: 12px 0 0;
-  font-size: 16px;
-  color: var(--secondary);
+.endInner .stores {
+  margin-top: 0;
 }
 
-.endCard .ctas {
-  justify-content: center;
-  margin-top: 28px;
+.endInner .storeLight {
+  background: var(--paper);
 }
 
 /* ───────── Responsive ───────── */
 @media (max-width: 960px) {
   .hero {
     grid-template-columns: 1fr;
-    min-height: 0;
-    padding-top: 48px;
-    gap: 24px;
+    margin-top: 8px;
+    gap: 8px;
   }
-  .features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .heroText {
+    padding: 32px 0 24px;
   }
-  .steps {
+  .stack {
+    height: clamp(380px, 92vw, 560px);
+    border-radius: 36px;
+  }
+  .listSection {
     grid-template-columns: 1fr;
+    padding-top: 88px;
+    gap: 12px;
   }
 }
 
 @media (max-width: 560px) {
   .hero,
-  .section {
+  .listSection,
+  .note,
+  .end {
     padding-left: 16px;
     padding-right: 16px;
   }
-  .section {
-    padding-top: 48px;
-    padding-bottom: 48px;
-  }
-  .features {
-    grid-template-columns: 1fr;
-  }
-  .stickerCard {
-    width: min(100%, 280px);
-  }
-  .floatWord {
-    font-size: 14px;
-    padding: 8px 14px;
-  }
-  .float2 { left: 0; }
-  .endCard {
-    padding: 48px 20px;
+  .stack {
+    height: 112vw;
     border-radius: 32px;
   }
-  .ctas a {
+  .shot {
+    width: 46%;
+    border-radius: 18px;
+    top: 7%;
+  }
+  .shot0 { left: -14%; top: 19%; }
+  .shot1 { left: 27%; }
+  .shot2 { left: 68%; top: 19%; }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 22px 20px;
+    margin: 0 -20px;
+  }
+  .row + .row::before {
+    left: 20px;
+    right: 20px;
+  }
+  .note {
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+  .endInner {
+    padding: 36px 24px;
+    border-radius: 32px;
+  }
+  .stores a {
     flex: 1 1 auto;
+    justify-content: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .primary,
-  .secondary,
-  .secondaryOnSoft,
-  .feature {
+  .storeDark,
+  .storeLight,
+  .row {
     transition: none;
   }
 }
