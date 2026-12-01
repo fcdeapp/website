@@ -60,7 +60,7 @@ export default function WebFooter() {
       <div className={styles.footerShell}>
         <div className={styles.brandPanel}>
           <Link href="/" className={styles.wordmark}>
-            Abrody.
+            Abrody<span>.</span>
           </Link>
           <p className={styles.brandText}>
             Language learning through photos,

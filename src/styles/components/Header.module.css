@@ -134,3 +134,82 @@
     padding: 8px 0;
   }
 }
+
+/* Soft, rounded Abrody look: translucent paper, pill links and pill actions. */
+.header {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 0;
+}
+.inner {
+  min-height: 68px;
+  gap: 32px;
+}
+.links {
+  align-self: center;
+  gap: 4px;
+}
+.links a {
+  padding: 8px 14px;
+  border-bottom: 0;
+  border-radius: 18px;
+  font-size: 14px;
+  color: #686168;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.links a:hover,
+.links a[aria-current] {
+  color: #272529;
+  border-bottom-color: transparent;
+  background: #f7f5f6;
+}
+.actions {
+  gap: 8px;
+  font-size: 14px;
+}
+.login {
+  padding: 9px 16px;
+  border-radius: 20px;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.login:hover {
+  text-decoration: none;
+  background: #f7f5f6;
+}
+.actions .signup {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: #272529;
+  font-weight: 600;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.actions .signup:hover {
+  background: #3a363c;
+  transform: translateY(-1px);
+}
+.menuButton {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #f7f5f6;
+}
+@media (max-width: 768px) {
+  .links {
+    gap: 6px;
+  }
+  .links a {
+    padding: 10px 16px;
+    background: #f7f5f6;
+  }
+  .links.open {
+    animation: headerMenuIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes headerMenuIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .links.open { animation: none; }
+}

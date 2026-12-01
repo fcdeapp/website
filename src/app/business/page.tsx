@@ -1,14 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  Variants,
-} from "framer-motion";
+import { AnimatePresence, motion, MotionConfig, Variants } from "framer-motion";
 import styles from "../../styles/pages/Business.module.css";
 import ChainQuizzesSection from "../../components/ChainQuizzesSection";
 
@@ -97,28 +90,28 @@ function buildPathFromPoints(
 }
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 52 },
+  hidden: { opacity: 0, y: 18 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
     transition: {
       delay: i * 0.08,
-      duration: 0.18,
-      ease: "easeOut",
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
     },
   }),
 };
 
 const zoomIn: Variants = {
-  hidden: { opacity: 0, y: 28, scale: 0.96 },
+  hidden: { opacity: 0, y: 18, scale: 0.98 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
       delay: i * 0.08,
-      duration: 0.18,
-      ease: "easeOut",
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
     },
   }),
 };
@@ -128,7 +121,7 @@ const titleReveal: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.18, ease: "easeOut" },
+    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -138,7 +131,7 @@ const wordReveal: Variants = {
     opacity: 1,
     y: 0,
     filter: "none",
-    transition: { duration: 0.18, ease: "easeOut" },
+    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -152,7 +145,6 @@ const heroParent: Variants = {
   },
 };
 
-const floatOrb: Variants = { initial: {}, animate: {} };
 
 function FeatureCard({
   item,
@@ -196,7 +188,7 @@ function FeatureCard({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             {item.value}
           </motion.p>
@@ -207,7 +199,7 @@ function FeatureCard({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             {item.feature}
           </motion.p>
@@ -291,21 +283,21 @@ export default function BusinessPage() {
   const flowSteps: FlowStep[] = [
     {
       kicker: "Study",
-      img: "/images/AbrodyStudy.png",
+      img: "/journey/iPhoneEN2612012.jpg",
       title: "Capture what you see",
       desc: "Start from a real object or place. Abrody turns it into a visual learning moment.",
       alt: "Abrody study feature preview",
     },
     {
       kicker: "Quiz",
-      img: "/images/AbrodyQuiz.png",
+      img: "/journey/iPhoneEN261201.jpg",
       title: "Review with quick drills",
       desc: "Practice vocabulary and expressions through lightweight quizzes made for fast recall.",
       alt: "Abrody quiz feature preview",
     },
     {
       kicker: "Explore",
-      img: "/images/AbrodyGyro.png",
+      img: "/journey/iPhoneEN2612013.jpg",
       title: "Learn through visual memory",
       desc: "3D-style visuals make words feel closer to the things you actually experienced.",
       alt: "Abrody visual exploration preview",
@@ -409,54 +401,8 @@ export default function BusinessPage() {
 
   const krw = (n: number) => `₩${n.toLocaleString("en-US")}`;
 
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-
-  const sx = useSpring(mx, {
-    stiffness: 120,
-    damping: 18,
-    mass: 0.25,
-  });
-
-  const sy = useSpring(my, {
-    stiffness: 120,
-    damping: 18,
-    mass: 0.25,
-  });
-
-  const tiltX = useTransform(sy, (v) => v / -8);
-  const tiltY = useTransform(sx, (v) => v / 8);
-
-  const layerSlow = {
-    x: useTransform(sx, (v) => v * -0.25),
-    y: useTransform(sy, (v) => v * -0.25),
-  };
-
-  const layerMed = {
-    x: useTransform(sx, (v) => v * -0.5),
-    y: useTransform(sy, (v) => v * -0.5),
-  };
-
-  const layerFast = {
-    x: useTransform(sx, (v) => v * 0.8),
-    y: useTransform(sy, (v) => v * 0.8),
-  };
-
-  function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const relX = ((e.clientX - rect.left) / rect.width - 0.5) * 80;
-    const relY = ((e.clientY - rect.top) / rect.height - 0.5) * 80;
-
-    mx.set(relX);
-    my.set(relY);
-  }
-
-  function handleMouseLeave() {
-    mx.set(0);
-    my.set(0);
-  }
-
   return (
+    <MotionConfig reducedMotion="user">
     <motion.main
       className={styles.wrapper}
       initial="hidden"
@@ -469,14 +415,7 @@ export default function BusinessPage() {
         },
       }}
     >
-      <section
-        className={styles.heroSection}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
-        <motion.div aria-hidden className={styles.fxMesh} style={layerSlow} />
-        <motion.div aria-hidden className={styles.fxBeams} style={layerMed} />
-        <motion.div aria-hidden className={styles.fxGrid} />
+      <section className={styles.heroSection}>
 
         <motion.div
           className={styles.heroInner}
@@ -484,7 +423,6 @@ export default function BusinessPage() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.7 }}
           variants={heroParent}
-          style={{ rotateX: tiltX, rotateY: tiltY }}
         >
           <p className={styles.heroEyebrow}>Abrody Business</p>
 
@@ -520,14 +458,16 @@ export default function BusinessPage() {
         </motion.div>
 
         <motion.div
-          className={styles.orb}
-          variants={floatOrb}
-          initial="initial"
-          animate="animate"
-          style={layerFast}
+          className={styles.heroShots}
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
           aria-hidden
-        />
-        <div className={styles.orbGlow} aria-hidden />
+        >
+          {["/journey/iPhoneEN2612012.jpg", "/journey/iPhoneEN261201.jpg", "/journey/iPhoneEN2612013.jpg"].map((src, i) => (
+            <img key={src} src={src} alt="" className={styles[`heroShot${i}`]} loading="eager" decoding="async" />
+          ))}
+        </motion.div>
       </section>
 
       <section id="why" className={styles.section}>
@@ -1110,5 +1050,6 @@ export default function BusinessPage() {
         </div>
       </section>
     </motion.main>
+    </MotionConfig>
   );
 }

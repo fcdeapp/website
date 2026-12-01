@@ -85,3 +85,41 @@
     display: none;
   }
 }
+
+/* Soft, rounded Abrody look: the footer is a quiet rounded surface instead of a ruled band. */
+.footer {
+  margin: 0 max(16px, calc((100vw - 1160px) / 2 - 24px)) 24px;
+  padding: 48px 40px 28px;
+  border-top: 0;
+  border-radius: 40px;
+  background: #f7f5f6;
+}
+.wordmark span,
+.wordmark :global(span) {
+  color: #9e4039;
+}
+.footerLinks a {
+  display: inline-flex;
+  margin: -4px -10px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  color: #686168;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.footerLinks a:hover {
+  text-decoration: none;
+  background: #ffffff;
+  color: #272529;
+}
+.footerBottom {
+  border-top: 0;
+  margin-top: 36px;
+  padding-top: 0;
+}
+@media (max-width: 768px) {
+  .footer {
+    margin: 0 12px 12px;
+    padding: 36px 24px 24px;
+    border-radius: 32px;
+  }
+}

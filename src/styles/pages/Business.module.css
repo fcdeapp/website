@@ -1186,3 +1186,218 @@
 .valueCard {
   min-height: 0;
 }
+
+/* ═════════ Soft, rounded Abrody look (matches the app and the home/about pages) ═════════ */
+.wrapper {
+  --paper: #ffffff;
+  --surface: #f7f5f6;
+  --surface-2: #f1edef;
+  --ink: #272529;
+  --secondary: #686168;
+  --muted: #8a8389;
+  --line: #ece6e9;
+  --accent: #a44765;
+  --accent-soft: #faf0f3;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: clip;
+  overflow-y: visible;
+  font-family: var(--font-pretendard), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero: copy on the left, three fanned store screenshots on a soft rounded backdrop */
+.heroSection {
+  max-width: 1160px;
+  margin: 24px auto 0;
+  padding: 0 24px;
+  border-bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 40px;
+}
+.heroInner { padding: 40px 0; }
+.heroEyebrow,
+.sectionHeader .sectionKicker { display: none; }
+.heroTitle {
+  max-width: 14ch;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.wordAlt { color: inherit; }
+.wordAlt::after { display: none; }
+.heroLead {
+  max-width: 26em;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--secondary);
+}
+.heroCtas { gap: 10px; margin-top: 32px; }
+
+.heroShots {
+  position: relative;
+  height: clamp(440px, 48vw, 600px);
+  border-radius: 44px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.heroShot0,
+.heroShot1,
+.heroShot2 {
+  position: absolute;
+  width: 40%;
+  height: auto;
+  border-radius: 26px;
+  box-shadow: 0 30px 60px -36px rgba(39, 37, 41, 0.45), 0 0 0 1px rgba(39, 37, 41, 0.04);
+}
+.heroShot0 { left: 0%; top: 20%; z-index: 1; }
+.heroShot1 { left: 30%; top: 8%; z-index: 2; }
+.heroShot2 { left: 60%; top: 20%; z-index: 1; }
+
+/* Buttons: pills */
+.primaryCta,
+.secondaryCta,
+.statusToggle,
+.storeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 26px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.6s var(--ease), background-color 0.5s var(--ease);
+}
+.primaryCta,
+.storeButton { background: var(--ink); color: #fff; }
+.secondaryCta,
+.statusToggle { background: var(--surface); color: var(--ink); }
+.primaryCta:hover,
+.secondaryCta:hover,
+.statusToggle:hover,
+.storeButton:hover { transform: translateY(-2px); }
+.secondaryCta:hover,
+.statusToggle:hover { background: var(--surface-2); }
+.primaryCta:active,
+.secondaryCta:active,
+.statusToggle:active { transform: scale(0.98); transition-duration: 0.2s; }
+
+/* Sections: no rules between them, just space */
+.section,
+.sectionAlt,
+.sectionRoad {
+  max-width: 1160px;
+  padding: 96px 24px 24px;
+  border-bottom: 0;
+}
+.sectionHeader {
+  display: block;
+  margin-bottom: 36px;
+}
+.sectionTitle { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.25; }
+.sectionLead { color: var(--secondary); font-size: 17px; line-height: 1.75; }
+.sectionNote { color: var(--muted); font-size: 14px; margin-top: 20px; }
+
+/* Cards: soft rounded surfaces */
+.valueGrid,
+.featureGrid,
+.flowGrid { gap: 16px; }
+.valueCard,
+.featureCard,
+.flowCard {
+  padding: 28px 26px 30px;
+  border: 0;
+  border-top: 0;
+  border-radius: 30px;
+  background: var(--surface);
+  transition: background-color 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.valueCard:hover,
+.featureCard:hover,
+.flowCard:hover { background: var(--surface-2); }
+.featureCard { cursor: pointer; }
+.featureCardOpen { background: var(--accent-soft); }
+.featureBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.valueCard h3,
+.featureTop h3,
+.flowCard h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.valueCard p,
+.featureValue,
+.featureDetail,
+.flowCard p { color: var(--secondary); font-size: 15px; line-height: 1.7; }
+
+/* How it works: store screenshots rising from a rounded tile */
+.flowKicker { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0; margin-bottom: 14px; }
+.flowImageWrap {
+  height: 300px;
+  padding: 22px 22px 0;
+  border-radius: 24px;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: none;
+}
+.flowImage {
+  width: 100%;
+  height: auto;
+  border-radius: 18px 18px 0 0;
+  object-fit: cover;
+  box-shadow: 0 20px 40px -28px rgba(39, 37, 41, 0.45);
+  transition: transform 0.8s var(--ease);
+}
+.flowCard:hover .flowImage { transform: translateY(-6px); }
+
+/* Metrics and roadmap: rounded panels and pills */
+.chartWrapper,
+.statusSummary div,
+.milestoneCard {
+  border: 0;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.chartTooltip { border-radius: 16px; border: 0; box-shadow: 0 16px 32px -20px rgba(39, 37, 41, 0.4); }
+.milePill { border-radius: 999px; border: 0; }
+.statusPanel { transition: grid-template-rows 0.6s var(--ease), opacity 0.6s var(--ease); }
+
+@media (max-width: 960px) {
+  .heroSection {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .heroShots { height: clamp(380px, 92vw, 540px); border-radius: 36px; }
+}
+@media (max-width: 560px) {
+  .heroSection,
+  .section,
+  .sectionAlt,
+  .sectionRoad { padding-left: 16px; padding-right: 16px; }
+  .section,
+  .sectionAlt,
+  .sectionRoad { padding-top: 64px; }
+  .heroShots { height: 112vw; border-radius: 32px; }
+  .heroShot0,
+  .heroShot1,
+  .heroShot2 { width: 46%; border-radius: 18px; }
+  .heroShot0 { left: -14%; top: 19%; }
+  .heroShot1 { left: 27%; top: 7%; }
+  .heroShot2 { left: 68%; top: 19%; }
+  .heroCtas a { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primaryCta, .secondaryCta, .statusToggle, .valueCard, .featureCard, .flowCard, .flowImage { transition: none; }
+}
