@@ -108,10 +108,6 @@ export default function Library() {
           </tbody>
         </table>
       </div>
-      <p className={s.muted}>
-        단원은 주 출제 주제를 기준으로 한 편집 분류입니다. 개념서와 검수된
-        해설은 현재 제공되지 않습니다.
-      </p>
     </>
   );
 }

@@ -284,7 +284,6 @@ export default function QuestionBank({ unitId }: { unitId?: string }) {
         {[
           ["bookmark", "북마크만"],
           ["due", "복습 예정만"],
-          ["review", "검수 필요만"],
         ].map(([key, label]) => (
           <label className={s.check} key={key}>
             <input

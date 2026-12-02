@@ -213,9 +213,6 @@ function Question({
         </p>
       )}
       {q.format === "v2" && <button onClick={() => {try {openQuestionPrint([q]);} catch(e) {setError(String(e));}}}>문항 인쇄</button>}
-      <p className={s.notice}>
-        자체 제작 학습 문항
-      </p>
     </div>
   );
 }

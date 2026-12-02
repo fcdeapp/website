@@ -118,7 +118,6 @@ export function Home() {
             로그인 없이도 학습할 수 있습니다. 학습 기록은 이 브라우저에
             저장됩니다.
           </p>
-          <p className={s.notice}>현재 교과서는 전문의 검수 전 초안입니다.</p>
         </aside>
       </div>
     </>
@@ -155,12 +154,11 @@ export function Textbook() {
                   key={x.id}
                   number={String(i + 1).padStart(2, "0")}
                   title={x.title}
-                  detail={`${r.data!.lessons.filter((l) => l.subjectId === x.id).length}개 작성 단원 · 초안`}
+                  detail={`${r.data!.lessons.filter((l) => l.subjectId === x.id).length}개 단원`}
                   href={url("subject", x.id)}
                 />
               ))}
           </div>
-          <p className={s.notice}>전체 교육과정의 일부만 작성되어 있습니다.</p>
         </>
       ) : (
         <State error={r.error} retry={r.retry} />
@@ -200,18 +198,6 @@ export function Subject() {
             />
           );
         })}
-      {c.planned.some(
-        (x) => x.subjectId === id && x.status === "unwritten",
-      ) && (
-        <section className={s.section}>
-          <h2>준비 중인 학습 범위</h2>
-          {c.planned
-            .filter((x) => x.subjectId === id && x.status === "unwritten")
-            .map((x) => (
-              <Row key={x.id} title={x.title} meta="준비 중" />
-            ))}
-        </section>
-      )}
     </>
   );
 }
@@ -262,7 +248,6 @@ export function Chapter() {
             href={url("lesson", x.id)}
           />
         ))}
-      <p className={s.notice}>전문의 검수 전 초안</p>
     </>
   );
 }

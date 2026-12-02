@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { getCatalog, getLesson } from "../_lib/content";
 import { useLoad } from "../_lib/hooks";
 import { useRecords, saveRecord, study } from "../_lib/store";
-import { verificationLabel } from "../_lib/labels";
 import { Block, Structured } from "../_components/Blocks";
 import { State, url } from "../_components/UI";
 import SceneViewer from "../_components/SceneViewer";
@@ -191,7 +190,6 @@ function Reader({ id }: { id: string }) {
           </div>
           <h1>{l.title.ko}</h1>
           <p className={s.muted}>{l.title.en}</p>
-          <p className={s.notice}>{verificationLabel(l.verification.status)}</p>
           <details>
             <summary>학습 목표 · {l.learningObjectives.length}</summary>
             <ol>
@@ -418,16 +416,6 @@ function Reader({ id }: { id: string }) {
               관련 문항 풀기
             </Link>
           </div>
-          {!!l.verification.unresolvedIssues.length && (
-            <details>
-              <summary>검수 범위</summary>
-              <ul>
-                {l.verification.unresolvedIssues.map((text, i) => (
-                  <li key={i}>{text}</li>
-                ))}
-              </ul>
-            </details>
-          )}
           <div className={s.endLinks}>
             {siblings[position - 1] ? (
               <Link href={url("lesson", siblings[position - 1].id)}>

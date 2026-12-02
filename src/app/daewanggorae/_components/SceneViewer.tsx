@@ -58,10 +58,7 @@ export function conceptScene(c: Concept, models: ModelIndex): Scene {
     easing: "easeInOut",
     educationalPurpose: c.nameKo || c.nameEn,
     verificationStatus: "metadata_checked",
-    visualizationLimitations: [
-      "정적 해부학 모델입니다. 실제 생리적 움직임이나 병변을 표현하지 않습니다.",
-      "한국어 용어와 구조 매핑은 전문 검수 전입니다.",
-    ],
+    visualizationLimitations: [],
     dynamicAnatomyIncluded: false,
   };
 }
@@ -389,11 +386,6 @@ function Viewer({
           ))}
         </details>
       )}
-      {scene.visualizationLimitations.map((text, i) => (
-        <p key={i} className={s.notice}>
-          {text}
-        </p>
-      ))}
       <p className={s.muted}>
         BodyParts3D, © The Database Center for Life Science licensed under CC
         Attribution 4.0 International

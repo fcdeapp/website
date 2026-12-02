@@ -307,21 +307,11 @@ export default function QuestionStudy({ id }: { id: string }) {
                   <Link href={sectionHref(sec.id)}>{sec.title}</Link>
                 </p>
               ))}
-            <p className={s.muted}>
-              같은 단원의 학습 절입니다. 출제 연관성은 검수 전입니다.
-            </p>
           </section>
           <details>
-            <summary>문항 정보 및 검수 상태</summary>
-            <p>{question.id}</p>
+            <summary>문항 출처</summary>
             <p>
-              출처: {question.source.questionPdf} · {question.source.page}쪽
-            </p>
-            <p>분류: 편집 분류 (공식 영역 코드 아님)</p>
-            <p>검수 표시: {question.reviewFlags.join(", ") || "없음"}</p>
-            <p>
-              자동 추출 자료로, 모든 문항의 수동 원본 대조가 완료된 것은
-              아닙니다.
+              {question.source.questionPdf} · {question.source.page}쪽
             </p>
           </details>
         </aside>
@@ -350,7 +340,6 @@ export default function QuestionStudy({ id }: { id: string }) {
         <div className={s.twoColumns}>
           <section className={s.section}>
             <h2>풀이 기록</h2>
-            <p className={s.muted}>검수된 해설은 제공되지 않았습니다.</p>
             <ul className={s.rows}>
               {history.map((a) => (
                 <li key={a.id}>

@@ -35,7 +35,7 @@ export default function Questions() {
   );
   return (
     <>
-      <Heading title="문제은행" detail="과목과 단원별로 풀어보는 자체 제작 학습 문항" />
+      <Heading title="문제은행" detail="과목과 단원별로 풀어보는 학습 문항" />
       <Link className={s.button} href={url("history")}>학습 기록</Link>
       <label className={s.field}>
         문항 검색

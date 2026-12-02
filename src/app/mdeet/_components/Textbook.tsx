@@ -68,11 +68,6 @@ export function TextbookShelf() {
             ))}
         </div>
       </section>
-      <p className={e.statusNote}>
-        수록 이론은 독립 검수가 완료되지 않은 초안입니다. 전체 출제 범위의
-        완전한 수록을 보장하지 않으며, 각 절의 참고 자료와 검수 상태를 함께
-        제공합니다.
-      </p>
     </>
   );
 }
@@ -181,9 +176,6 @@ export function ChapterOpening({ id }: { id: string }) {
             </Link>
             <Link href={`/mdeet/textbook/${c.book}`}>전체 목차</Link>
           </div>
-          <p className={e.statusNote}>
-            관련 기출문제는 단원·키워드에 따른 연결 후보입니다.
-          </p>
         </div>
         <SectionList ids={c.sections} />
       </div>
@@ -411,10 +403,6 @@ export function TextbookReader({ id }: { id: string }) {
         </section>
         <section className={e.readingSection}>
           <h2>관련 기출문제</h2>
-          <p className={e.statusNote}>
-            단원·키워드 기반 연결 후보이며, 직접적인 출제 연관성은 검수
-            전입니다.
-          </p>
           <ol className={e.sectionList}>
             {section.relatedQuestionIds.map((qid) => {
               const q = questions.find((x) => x.id === qid);
@@ -457,12 +445,9 @@ export function TextbookReader({ id }: { id: string }) {
             })}
           </ul>
           <p className={e.statusNote}>
-            독립 검수 전 초안 ·{" "}
             {section.scope.includes("historical")
               ? "과거 시험 범위"
-              : "출제 범위 후보"}
-            <br />
-            {references.note}
+              : "출제 범위"}
           </p>
         </section>
         <footer className={e.readingFooter}>

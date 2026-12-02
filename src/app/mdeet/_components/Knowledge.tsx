@@ -324,7 +324,6 @@ export default function Knowledge() {
                   <Link href={sectionHref(current.sectionId)}>
                     교과서 본문 확인
                   </Link>
-                  <p className={e.statusNote}>독립 검수 전 학습 자료</p>
                 </div>
               )}
               <div className={e.memoryActions}>
@@ -370,8 +369,7 @@ export default function Knowledge() {
       ) : (
         <>
           <p className={e.statusNote}>
-            {filtered.length}개 지식 · 모든 항목은 원본 학습 절로 연결됩니다.
-            수록 내용은 독립 검수 전 초안입니다.
+            {filtered.length}개 지식
           </p>
           <ol className={e.knowledgeRows}>
             {filtered
