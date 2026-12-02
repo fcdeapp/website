@@ -497,13 +497,13 @@ const PostMain: React.FC<PostMainProps> = ({
                 <div className={styles.profileImage}>
                   {nicknameOption === "AI" ? (
                     <img
-                      src={getFullImageUrl("AbrodyHuman.png")}
+                      src="/icons/abrody/profile.svg"
                       alt="AI"
                       style={{
                         width: 48,
                         height: 48,
                         borderRadius: 24,
-                        objectFit: "cover",
+                        objectFit: "contain",
                       }}
                     />
                   ) : (

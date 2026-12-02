@@ -1378,3 +1378,18 @@
   margin-right: 0;
   text-align: left;
 }
+
+/* App feature symbols use the same SVG artwork as the mobile app. */
+.featureIconWrap {
+  display: grid;
+  place-items: center;
+  min-height: 144px;
+  padding: 32px;
+}
+
+.featureIcon {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}

@@ -51,7 +51,7 @@ const MODEL_VIEWER_SRC =
   "https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js";
 
 const BG_IMG = "/assets/AbrodyFoxBB.png";
-const START_STUDY_IMG = "/images/AbrodyStudy.png";
+const START_STUDY_IMG = "/icons/abrody/daily-learning.svg";
 
 const WORD_ASSETS: WordAsset[] = [
   {

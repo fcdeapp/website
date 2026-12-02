@@ -304,7 +304,7 @@ const Fullpost: React.FC = () => {
 
   const renderAuthorProfile = () => {
     if (postNicknameOption === 'AI') {
-      return <img className={styles.friendProfileImage} src="/assets/AbrodyHuman.png" alt="AI" />;
+      return <img className={styles.friendProfileImage} src="/icons/abrody/profile.svg" alt="AI" />;
     } else {
       return (
         <ProfileWithFlag

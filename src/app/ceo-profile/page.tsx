@@ -208,19 +208,19 @@ const releaseNotes: TLItem[] = [
 const appScreens = [
   {
     label: "Study",
-    image: "/images/AbrodyStudy.png",
+    image: "/icons/abrody/daily-learning.svg",
     title: "Start with today’s lesson",
     desc: "Keep learning light with daily lessons, level selection, and simple routines.",
   },
   {
     label: "Quiz",
-    image: "/images/AbrodyQuiz.png",
+    image: "/icons/abrody/quiz.svg",
     title: "Practice in quick quizzes",
     desc: "Review words and expressions through fast, focused exercises.",
   },
   {
     label: "Explore",
-    image: "/images/AbrodyGyro.png",
+    image: "/icons/abrody/gyro.svg",
     title: "Explore words visually",
     desc: "Turn real objects into visual vocabulary and interact with them in a 3D-style view.",
   },
@@ -916,13 +916,13 @@ export default function Profile() {
                 variants={fadeUp}
                 custom={index}
               >
-                <div className={styles.screenImageWrap}>
+                <div className={styles.featureIconWrap}>
                   <img
                     src={item.image}
                     alt={item.title}
-                    width={720}
-                    height={1440}
-                    className={styles.screenImage}
+                    width={80}
+                    height={80}
+                    className={styles.featureIcon}
                     loading={index === 0 ? "eager" : "lazy"}
                     decoding="async"
                   />
