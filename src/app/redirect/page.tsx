@@ -18,7 +18,6 @@ function detectOS(): "ios" | "android" | "other" {
   // iPadOS가 Macintosh로 나오는 케이스 보완: Mac + touch
   const isiPadOnMac =
     (navigator.platform === "MacIntel" &&
-      // @ts-ignore
       (navigator.maxTouchPoints || 0) > 1) ||
     /ipad/.test(ua);
 
@@ -73,52 +72,50 @@ export default function RedirectLanding() {
       </Head>
 
       <main className={styles.container}>
-        <section className={styles.card}>
-          <h1 className={styles.title}>앱/웹으로 이동</h1>
+        <section className={styles.card} aria-labelledby="redirect-title">
+          <div className={styles.iconIsland} aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/AppIcon.png" alt="" width={56} height={56} />
+          </div>
+          <h1 id="redirect-title" className={styles.title}>Abrody로 이동</h1>
           <p className={styles.lead}>
-            사용 중인 기기의 앱스토어를 선택하거나 웹에서 Abrody를 살펴보세요.
+            사용 중인 기기의 스토어를 고르거나, 웹에서 Abrody를 먼저 살펴보세요.
           </p>
 
-          <div className={styles.buttons}>
-            <a className={styles.primaryBtn} href={IOS_APP_URL} rel="noopener">
-              iOS 앱스토어로 이동
-            </a>
-            <a
-              className={styles.primaryBtn}
-              href={ANDROID_APP_URL}
-              rel="noopener"
-            >
-              안드로이드 플레이스토어로 이동
-            </a>
-            <a
-              className={styles.secondaryBtn}
-              href={FALLBACK_URL}
-              rel="noopener"
-            >
-              웹페이지로 이동
-            </a>
-          </div>
-
-          <div className={styles.recoWrap}>
-            <span className={styles.badge}>권장</span>
-            <span className={styles.recoText}>
-              현재 기기 기준 추천 대상:{" "}
-              <strong style={{ color: "#0b1220" }}>{labelFor(os)}</strong> →{" "}
-              <code className={styles.code}>{recommendedUrl}</code>
-            </span>
+          <div className={styles.rows}>
+            {DESTINATIONS.map((d) => {
+              const recommended = d.os === os;
+              return (
+                <a key={d.os} className={`${styles.row} ${recommended ? styles.rowRecommended : ""}`}
+                  href={d.url} rel="noopener">
+                  <span className={styles.rowIcon} aria-hidden="true">{d.icon}</span>
+                  <span className={styles.rowText}>
+                    <span className={styles.rowLabel}>{d.label}</span>
+                    <span className={`${styles.rowHint} ${recommended ? styles.rowHintShown : ""}`}>
+                      지금 기기에 맞는 곳이에요
+                    </span>
+                  </span>
+                  <span className={styles.chevron} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6" /></svg>
+                  </span>
+                </a>
+              );
+            })}
           </div>
 
           <details className={styles.details}>
             <summary className={styles.summary}>
-              자동 이동이 필요하나요?
+              <span>자동으로 이동하고 싶다면</span>
+              <svg className={styles.summaryChevron} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
             </summary>
-            <p className={styles.note}>
-              URL에 <code className={styles.code}>?auto=1</code> 을 붙이면 자동
-              이동이 실행됩니다. 예){" "}
-              <code className={styles.code}>
-                https://website.fcde.app/redirect?auto=1
-              </code>
-            </p>
+            <div className={styles.detailsBody}>
+              <p className={styles.note}>
+                주소 끝에 <code className={styles.code}>?auto=1</code> 을 붙이면 기기에 맞는 곳으로 바로 이동해요.
+              </p>
+              <p className={styles.note}>
+                <code className={styles.code}>website.fcde.app/redirect?auto=1</code>
+              </p>
+            </div>
           </details>
         </section>
       </main>
@@ -126,8 +123,19 @@ export default function RedirectLanding() {
   );
 }
 
-function labelFor(os: "ios" | "android" | "other") {
-  if (os === "ios") return "iOS 앱스토어";
-  if (os === "android") return "안드로이드 플레이스토어";
-  return "웹페이지";
-}
+const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+
+const DESTINATIONS: { os: "ios" | "android" | "other"; label: string; url: string; icon: React.ReactNode }[] = [
+  {
+    os: "ios", label: "App Store에서 받기", url: IOS_APP_URL,
+    icon: <svg viewBox="0 0 24 24" width="20" height="20" {...stroke}><rect x="6.5" y="2.8" width="11" height="18.4" rx="3" /><path d="M10.5 18h3" /></svg>,
+  },
+  {
+    os: "android", label: "Google Play에서 받기", url: ANDROID_APP_URL,
+    icon: <svg viewBox="0 0 24 24" width="20" height="20" {...stroke}><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z" /></svg>,
+  },
+  {
+    os: "other", label: "웹에서 살펴보기", url: FALLBACK_URL,
+    icon: <svg viewBox="0 0 24 24" width="20" height="20" {...stroke}><circle cx="12" cy="12" r="8.6" /><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.4 5.3 3.4 8.6s-1 6.2-3.4 8.6c-2.4-2.4-3.4-5.3-3.4-8.6s1-6.2 3.4-8.6z" /></svg>,
+  },
+];
