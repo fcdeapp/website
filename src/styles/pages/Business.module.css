@@ -1401,3 +1401,138 @@
 @media (prefers-reduced-motion: reduce) {
   .primaryCta, .secondaryCta, .statusToggle, .valueCard, .featureCard, .flowCard, .flowImage { transition: none; }
 }
+
+/* ───────── Company page ───────── */
+
+.companyHero {
+  padding: clamp(7rem, 14vw, 11rem) 1.25rem clamp(4.5rem, 9vw, 7rem);
+  background: var(--site-paper);
+}
+
+.companyHeroInner {
+  width: min(100%, 52rem);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.companyTitle {
+  margin: 0;
+  color: var(--site-ink);
+  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 18px;
+  border: 1px solid rgba(17, 24, 39, 0.07);
+  background: #ffffff;
+}
+
+.productKind {
+  color: var(--site-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.productCard h3 {
+  margin: 0.4rem 0 0.75rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.03em;
+}
+
+.productCard p {
+  margin: 0;
+  color: var(--site-muted);
+  line-height: 1.75;
+}
+
+.productLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  margin-top: auto;
+  padding-top: 1.6rem;
+}
+
+.productLinks a {
+  color: var(--site-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.productLinks a:hover {
+  text-decoration: underline;
+}
+
+.factList {
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  border-top: 1px solid rgba(17, 24, 39, 0.1);
+}
+
+.factRow {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.05rem 0.25rem;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.factRow dt {
+  color: var(--site-muted);
+  font-size: 0.92rem;
+}
+
+.factRow dd {
+  margin: 0;
+  color: var(--site-ink);
+  overflow-wrap: anywhere;
+}
+
+.factRow a {
+  color: inherit;
+}
+
+.historyList {
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.historyList li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+.historyDate {
+  color: var(--site-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .productGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .factRow,
+  .historyList li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
