@@ -1,0 +1,99 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.viruses.phage-replication",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "viruses",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "파지의 증식과 1단계 증식 곡선",
+  "en": "Phage Replication and the One-Step Growth Curve"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.lo.01",
+   "text": "용균성 증식의 단계를 설명한다."
+  },
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.lo.02",
+   "text": "1단계 증식 곡선에서 암흑기, 잠복기, 방출 수를 읽는다."
+  },
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.lo.03",
+   "text": "용균성과 용원성 생활사를 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.b.7048e24db903",
+   "type": "heading",
+   "level": 2,
+   "text": "용균성 증식"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.b.229dd047d14a",
+   "type": "paragraph",
+   "markdown": "용균성 파지는 숙주 세균 표면에 흡착해 유전체만 주입하고, 숙주의 효소와 리보솜으로 파지 유전자를 발현해 유전체를 복제하고 단백질 껍질을 만든다. 조립된 입자는 파지 효소가 세포벽을 분해하면서 한꺼번에 방출된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.b.329d7acdb823",
+   "type": "heading",
+   "level": 2,
+   "text": "1단계 증식 곡선"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.b.bdd123d65791",
+   "type": "paragraph",
+   "markdown": "모든 세균이 거의 동시에 감염되도록 짧게 감염시킨 뒤 감염성 입자 수를 시간에 따라 잰다. 감염된 세포 하나는 깨지기 전까지 플라크 하나를 만들므로 처음 값은 감염 세포 수와 같다. 세포를 인위적으로 깨뜨려 재면, 주입 직후에는 완전한 입자가 없어 값이 크게 떨어지는 암흑기가 보인다. 세포가 자연히 용해되기 전까지의 기간을 잠복기라 하고, 용해 후 값의 증가 배수가 세포 하나당 방출 수이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.b.a6c636751b7c",
+   "type": "paragraph",
+   "markdown": "용원성 파지는 유전체를 숙주 염색체에 끼워 넣어(프로파지) 숙주와 함께 복제되다가, 자외선 같은 자극을 받으면 빠져나와 용균성 증식으로 전환한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.phage-replication.b.dfa65d4f3070",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 로그 눈금의 감염성 입자 수 곡선 두 개(그대로 측정, 세포를 깨뜨려 측정)가 나온다. 두 곡선이 갈라지는 구간과 다시 만나는 구간을 표시하고, 처음과 끝 값의 비로 방출 수를 구한다."
+  }
+ ],
+ "keyFacts": [
+  "암흑기: 세포 안에도 완전한 입자가 없음",
+  "잠복기: 용해 전까지",
+  "방출 수 = 최종 값 / 감염 세포 수"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.burst-size",
+   "ko": "방출 수",
+   "en": "burst size",
+   "definition": "감염 세포 하나가 용해되며 내놓는 파지 수"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.phage-one-step-growth.001"
+ ],
+ "relatedLessons": [
+  "mdeet-microbiology.viruses.lysogeny",
+  "mdeet-microbiology.viruses.virus-genomes",
+  "mdeet-microbiology.viruses.retroviruses",
+  "mdeet-microbiology.viruses.influenza-antigenic-change",
+  "mdeet-microbiology.viruses.virus-entry"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/viruses/sections/mdeet-microbiology.viruses.phage-replication.json",
+ "prerequisites": []
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers",
+  "subjectId": "diagnostic-pathology",
+  "chapterId": "integrated-diagnosis",
+  "title": {
+    "ko": "예측·예후 표지자와 판독 맥락",
+    "en": "Predictive and Prognostic Biomarkers in Context"
+  },
+  "learningObjectives": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.lo.01",
+      "text": "진단·예측·예후 표지자와 동반진단의 사용 맥락을 구별한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.lo.02",
+      "text": "검사법·점수체계·세포 분모와 판정 조건을 설명한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.lo.03",
+      "text": "공간·시간 이질성과 음성·VUS의 한계를 해석한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.001",
+      "type": "heading",
+      "text": "표지자의 역할은 임상 질문으로 정해진다",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.002",
+      "type": "paragraph",
+      "markdown": "생체표지자는 정상 또는 병적 과정과 개입에 대한 반응을 나타내는 측정 가능한 특성이다. 병리에서는 세포 형태, 단백질 발현과 유전 변화가 각각 표지자가 될 수 있다. 진단 표지자는 질환이나 아형을 식별하는 데 쓰이고, 예후 표지자는 이미 질환이 있는 집단에서 진행이나 재발 같은 결과의 가능성과 관련된다. 예측 표지자는 특정 치료나 노출에 따른 효과가 달라질 가능성을 구별한다. 같은 분자 변화도 어느 질문에 쓰는지에 따라 여러 역할을 가질 수 있다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.003",
+      "type": "paragraph",
+      "markdown": "표적 단백질이 종양에서 발현된다는 관찰과 그 단백질을 차단했을 때 임상적 이득이 생긴다는 주장은 서로 다른 근거를 요구한다. 신호 경로의 활성화가 성장에 관여하더라도 다른 경로가 이를 대신하거나 약물이 충분히 도달하지 못할 수 있다. 진단에 유용한 높은 특이도 역시 치료 반응을 자동으로 입증하지 않는다. 보고서에서는 계통 분류를 지지하는 결과와 약제 선택에 사용할 수 있는 결과를 목적에 맞게 구별하여 제시해야 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.004",
+      "type": "paragraph",
+      "markdown": "특정 표지자가 있는 환자들이 치료 뒤 좋은 경과를 보였다는 관찰만으로 치료 효과의 예측성을 확정하기 어렵다. 원래 병의 경과가 좋았거나 비교 집단의 병기와 치료가 달랐을 수 있기 때문이다. 예측 역할을 평가하려면 표지자에 따른 치료 효과의 차이를 적절한 비교 안에서 검토한다. 임상적으로 쓰는 표지자는 분석적 타당성과 질환 연관성뿐 아니라 해당 치료 상황에서 결과를 어떻게 사용할지 뒷받침하는 근거가 필요하다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.005",
+      "type": "heading",
+      "text": "동반진단의 단위는 표지자 이름보다 구체적이다",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.006",
+      "type": "paragraph",
+      "markdown": "동반진단(companion diagnostic)은 특정 치료제의 안전하고 효과적인 사용에 필수적인 정보를 제공하는 검사다. 단순히 같은 유전자를 다루거나 같은 단백질에 대한 항체를 쓴다는 사실로 동일한 동반진단이 되지는 않는다. 검체 종류, 검사 방식과 판정체계, 암종 및 연결된 치료 목적이 함께 정의되어야 한다. 미국 FDA의 허가 맥락과 국내 허가·급여는 서로 다른 체계이므로 한 국가의 표지자-약제 연결을 다른 국가의 적용 조건으로 그대로 옮기지 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.007",
+      "type": "paragraph",
+      "markdown": "보완적인 표지자는 치료 선택에 참고할 정보를 제공해도 특정 약물 사용에 필수 조건이 아닐 수 있다. 따라서 보고된 표지자가 음성이라는 이유로 같은 계열의 모든 치료를 일괄 배제하면 검사 의도를 벗어난다. 반대로 연구에서 유망한 표적이 발견되었다는 이유만으로 승인된 적응증과 같은 수준의 치료 근거를 부여할 수도 없다. 검사 결과를 치료로 연결할 때에는 어떤 변이, 암종, 치료 시점과 병용요법에서 근거가 형성되었는지 확인한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.008",
+      "type": "paragraph",
+      "markdown": "검사실 자체 개발 검사도 임상 용도에 맞는 성능 검증이 필요하다. 공인된 검사와 양성률이 비슷하다는 비교만으로 경계 부근 사례의 분류까지 동일하다고 보기는 어렵다. 치료 선택이 특정 기준을 넘는지에 달려 있다면 그 주변의 약한 발현과 낮은 분율 사례가 실제로 구별되는지 확인해야 한다. 검사법이 바뀌거나 점수체계를 다른 장기에 적용할 때에도 해당 조합의 검증을 확인한다. 검사 도입의 기술적 가능성과 임상적 대체 가능성은 별도로 평가한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.009",
+      "type": "heading",
+      "text": "분모가 달라지는 단백질 발현 점수",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.010",
+      "type": "paragraph",
+      "markdown": "PD-L1은 같은 표지자라도 종양과 검사 목적에 따라 점수체계가 달라지는 예다. 종양비율점수(tumor proportion score, TPS)는 살아 있는 종양세포 중 정의에 맞는 막 발현을 보이는 종양세포의 비율을 평가한다. 복합양성점수(combined positive score, CPS)는 정해진 양성 종양세포와 관련 림프구·대식세포를 분자에 포함하고 살아 있는 종양세포를 분모로 삼는다. 따라서 CPS의 분모를 표본 안의 모든 면역세포까지 포함한 전체 세포 수로 잡으면 다른 계산이 된다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.011",
+      "type": "paragraph",
+      "markdown": "점수 계산에 앞서 실제 종양 영역과 평가 가능한 세포를 확인한다. 괴사성 잔해, 압착되어 세포 경계를 알기 어려운 부위, 배경 착색은 적절한 양성 세포 수를 정하는 데 방해가 된다. 종양세포 주변의 면역세포가 강하게 염색되면 이를 종양세포의 발현으로 잘못 셀 수 있다. 형태 절편과 대응하여 세포를 구별해야 하며, 각 검사에서 정한 국소화와 포함·제외 규칙을 적용한다. 좋은 수치 정밀도는 잘못된 세포 선택을 보완하지 못한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.012",
+      "type": "paragraph",
+      "markdown": "동일한 PD-L1 양성이라는 표현도 항체, 플랫폼, 점수체계와 판정 기준이 없으면 재현할 수 없다. 특정 암종에서 사용한 기준을 다른 암종에 가져오거나 TPS와 CPS의 숫자를 같은 척도로 비교하면 의미가 바뀐다. 보고에는 사용한 검사와 실제 점수 및 해석 조건을 남겨 이후 치료 상황에서 다시 확인할 수 있게 한다. 검체의 세포 수가 평가 요건에 부족하면 낮은 발현으로 확정하기보다 해석 가능 여부를 구분하는 것이 먼저다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.013",
+      "type": "heading",
+      "text": "DNA·단백질·기능의 서로 다른 층위",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.014",
+      "type": "paragraph",
+      "markdown": "불일치복구결핍(dMMR)과 현미부수체불안정성(MSI)은 연관되지만 서로 다른 현상을 측정한다. 면역염색은 복구 단백질의 발현을, MSI 검사는 반복서열의 불안정성을 평가한다. 단백질이 존재해도 기능이 손상될 수 있고, 일부 검사법의 성능은 종양 유형과 분석 범위에 따라 달라진다. 따라서 결과가 일치하지 않을 때 한쪽을 임의로 삭제하지 말고 종양 영역, 내부 대조, 검출 방식과 해당 암종에서의 검증을 검토한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.015",
+      "type": "paragraph",
+      "markdown": "MMR 단백질 소실은 유전성 암 소인을 의심하게 하는 단서가 될 수 있지만 그 자체가 생식세포계열 변이의 확정은 아니다. 종양에서만 일어난 변화나 후성유전적 억제도 관련될 수 있어 소실 패턴과 임상 정보를 바탕으로 후속 평가를 정한다. 종양 단독 서열검사에서 유전성 가능성이 제기될 때에도 적절한 정상 검체의 확인이 필요하다. 치료 관련 판정과 가족의 유전 위험 평가가 같은 결과에서 시작하더라도 각각의 질문과 확인 경로를 유지해야 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.016",
+      "type": "paragraph",
+      "markdown": "종양변이부담(TMB)은 분석한 영역에서 정해진 종류의 변이를 얼마나 검출했는지에 관한 지표로, MMR 단백질 소실이나 MSI와 동일한 검사가 아니다. 패널의 크기와 포함 영역, 배경 변이 제거 및 계산 규칙이 값에 영향을 준다. 유전자 하나의 병적 변이와 여러 변이를 요약한 지표의 의미도 다르다. 따라서 한 지표가 높거나 낮다는 이유만으로 다른 검사까지 시행한 것으로 간주하지 않으며, 치료 적용은 해당 검사와 적응증의 근거 안에서 검토한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.017",
+      "type": "heading",
+      "text": "공간·시간 이질성과 다시 검사할 이유",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.018",
+      "type": "paragraph",
+      "markdown": "경계값 부근에서 결과가 달라지는 것은 단백질이나 변이가 생물학적으로 갑자기 생기고 사라진다는 뜻이 아니다. 연속적인 발현량을 치료 연구의 판정 기준으로 나누면 그 부근에서는 표본 선택과 관찰 오차가 분류를 바꿀 수 있다. 이런 사례는 원래의 수치와 평가 조건을 남겨야 재검 결과를 비교할 수 있다. 기준을 넘기기 위해 임의로 가장 강한 영역만 선택하거나 유효하지 않은 반복 결과 중 원하는 값만 채택하면 검증된 판정체계를 벗어난다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.019",
+      "type": "paragraph",
+      "markdown": "예후 모형에 여러 유전자 발현이 포함되는 경우에는 개별 유전자의 양성과 음성을 조합해 원래 점수를 임의로 재구성할 수 없다. 모형의 가중치와 입력값 정규화, 적용 집단이 결과의 의미를 만든다. 특정 병기와 치료를 받은 환자에서 검증된 모형을 다른 치료 상황에 쓰면 예상 위험이 달라질 수 있다. 분자적 측정이 정밀하다는 사실과 그 점수가 해당 환자의 임상 결과를 잘 예측한다는 사실은 별도로 검토하며, 모형의 사용 범위를 보고에 반영한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.020",
+      "type": "paragraph",
+      "markdown": "같은 유전자에서 발견된 변화도 기능과 치료 관련성은 다를 수 있다. 활성화 변이, 기능 상실 변이와 의미가 확인되지 않은 변화는 유전자 이름만 같다고 묶을 수 없다. 치료 표적이 되는 변화의 정확한 위치와 종류를 확인하고 종양 맥락에서 해석한다. 검사 보고에 유전자 이름만 남고 변이 표기와 해석 근거가 사라지면 재발 시 새로운 결과와 비교하기 어렵다. 표지자의 명칭보다 실제 측정된 특성을 보존하는 기록이 이후 판단의 토대가 된다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.021",
+      "type": "paragraph",
+      "markdown": "한 종양 안에서도 단백질 발현과 유전적 하위집단은 균일하지 않을 수 있다. 작은 생검이 음성이면 실제로 낮은 발현을 보이는 영역만 채취했을 가능성이 있고, 양성이더라도 그 변화가 모든 전이 부위에 있다는 뜻은 아니다. 이질성을 평가하려면 어떤 영역을 검사했고 다른 부위와 형태가 어떻게 다른지 알아야 한다. 한 블록의 다른 절편을 반복하는 일과 별도 병변을 채취하는 일은 표본의 독립성이 달라 같은 확인으로 취급하지 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.022",
+      "type": "paragraph",
+      "markdown": "치료는 감수성이 다른 세포집단에 선택압을 가하므로 재발 검체는 치료 전 검체와 다른 구성을 보일 수 있다. 새로운 표지자 결과가 과거 결과와 다르면 생물학적 변화와 함께 검체 위치, 고정 상태, 검사 플랫폼 및 기준 변경을 비교한다. 시간 변화가 가능하다는 사실만으로 모든 불일치를 내성 획득으로 설명해서는 안 된다. 재검은 현재 치료 질문에 답할 수 있는 대표 검체를 고르고 이전 검사에서 확인한 범위와 비교하는 과정이다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.023",
+      "type": "paragraph",
+      "markdown": "음성 결과는 유효한 검사에서 표적이 확인되지 않았다는 정보이지만 치료 선택지가 전혀 없다는 총괄 판정은 아니다. 검사에 포함되지 않은 변이형과 표적, 품질 부족 영역이 남을 수 있다. 의미불명변이(VUS) 역시 약한 양성이나 치료 표적의 임시 확정이 아니라 임상적 해석 근거가 부족하다는 분류다. 결과를 전달할 때에는 확인된 표적의 역할과 근거 수준, 미검출의 범위, 추가 확인으로 답할 수 있는 질문을 나누어 제시한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.024",
+      "type": "table",
+      "data": {
+        "columns": [
+          "결과를 읽는 질문",
+          "확인할 조건",
+          "해석 범위"
+        ],
+        "rows": [
+          [
+            "치료 예측성",
+            "치료·암종·검사와 근거",
+            "발현만으로 효과 확정 불가"
+          ],
+          [
+            "PD-L1 점수",
+            "TPS/CPS와 세포 분자·분모",
+            "점수체계 간 숫자 직접 비교 불가"
+          ],
+          [
+            "미검출",
+            "분석 범위·품질·이질성",
+            "모든 표적·치료 선택의 부재로 확대 불가"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 병리 전문의 검수 미실시",
+      "핵심 원리·해석 범위의 선택적 근거 대조이며 개별 암종 분류·치료 적응증 전수 검증은 아님"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.predictive-markers.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "diagnostic-pathology.integrated-diagnosis.stains-panels",
+    "diagnostic-pathology.integrated-diagnosis.molecular-methods"
+  ],
+  "relatedLessons": [
+    "diagnostic-pathology.integrated-diagnosis.report-discordance",
+    "oncology.principles.staging-and-response"
+  ]
+}

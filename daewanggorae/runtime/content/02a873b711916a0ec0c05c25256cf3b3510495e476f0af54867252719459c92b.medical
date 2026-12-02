@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "hepatology.liver-diagnostics.test-patterns",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.002",
+      "sourceSha256": "18ec866932534f1f957b7564d3443ed636d1cde36fdbdcc2c90b4eada8dd1674",
+      "sourceLengthUtf16": 285,
+      "annotations": [
+        {
+          "id": "ann.c90313e054f24ffb219a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 164,
+            "end": 168,
+            "exact": "담즙정체",
+            "prefix": "분해효소(ALP)와 감마글루타밀전이효소(GGT)는 ",
+            "suffix": "의 단서를 제공한다. 알부민과 PT/INR은 단백질"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B02.cholestasis",
+          "targetDocumentId": "hepatology.liver-diagnostics.cholestatic-jaundice"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.003",
+      "sourceSha256": "16db2864543cb7b22d1b6ca75e5c96046962f499991d941791a290d324fced57",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.005",
+      "sourceSha256": "8faa61d0323a092dcac8607cae81f5f8457fdbfc796a913aa49a071d09c9e228",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.006",
+      "sourceSha256": "dc96e5ff7ca04cb42dd11340448d885683ea07226957ffc8e1809eb8ab5b6d02",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.76d94733be14cee3b709",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 71,
+            "end": 74,
+            "exact": "간경변",
+            "prefix": "가 상대적으로 높은 양상이 흔하지만, 다른 원인의 ",
+            "suffix": "이나 근육 손상에서도 비슷한 결과가 나타날 수 있다"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.6d744dfb433ff485",
+          "targetDocumentId": "hepatology.cirrhosis.portal-hypertension"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.007",
+      "sourceSha256": "36773a4816938f366cb182138b83d7eb367c7a7958dc3ccd4638e156630ba07f",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.009",
+      "sourceSha256": "66ae215f1f39cd1a2fe92b0e6ab9b334156779f5583ad1efec1613cd45de1a24",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.010",
+      "sourceSha256": "10802a3022723ded9969e95ac97e4f50241b3f0fc5e39c9ccdd7df25f3cf04d4",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.011",
+      "sourceSha256": "b623a951e3a7e1e8ed3e5db1d506b4e6c83a629ff6278359a949b170e74c7281",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.013",
+      "sourceSha256": "0fa5768300082a92421acee4962ee3a6d31634100b116e3b614b72d68a6be6fc",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.9d5d42f62f0b32d546b9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 123,
+            "end": 162,
+            "exact": "R값은 ALT의 정상상한 배수를 ALP의 정상상한 배수로 나눈 값이다.",
+            "prefix": " 보이더라도 서로 다른 정상범위를 무시하게 된다. ",
+            "suffix": " 빌리루빈과 INR은 이 계산에 들어가지 않으므로 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "효소별 정상상한 보정의 필요성",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.014",
+      "sourceSha256": "8579c495a1a4acbf81c58e000d1bf366b736dc234582f738e16ecacf75a24f7b",
+      "sourceLengthUtf16": 229,
+      "annotations": [
+        {
+          "id": "ann.eb4fa5f8b6f90d761dfc",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 8,
+            "exact": "약물유발 간손상",
+            "prefix": "",
+            "suffix": "을 분류할 때 사용하는 AASLD 지침의 구분에 따"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B02.dili",
+          "targetDocumentId": "hepatology.liver-diagnostics.liver-injury-workup"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.015",
+      "sourceSha256": "2dab81229999447fa7a3555e127bf16143ebf3a44f9f6d0ee0e23e0bb97c6b31",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.016",
+      "sourceSha256": "5306056184f6a98c444542d157326fb2d750ea9d78e85c11a7a16db0eff2b7a5",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.018",
+      "sourceSha256": "a5f696f03a12c4d4ff138f8c737e532a9ce760887a0f48271ffa81a126a253c2",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.019",
+      "sourceSha256": "037e575a038956b74e3a7b369aec6a47144782d828d415318cbdd1ce932d4a71",
+      "sourceLengthUtf16": 204,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.020",
+      "sourceSha256": "ee27b5cfa592041d176cf3d18e33681b34cad633e10ab65e174ee932349eb197",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.374045b52f9a897aeaee",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 44,
+            "end": 114,
+            "exact": "PT/INR은 이 전체 균형을 모두 반영하지 않으므로 수치가 연장되었다는 사실에서 실제 출혈 위험을 일대일로 환산할 수 없다.",
+            "prefix": "항응고 인자, 혈소판과 내피 기능이 함께 변한다. ",
+            "suffix": " 반면 급성 간손상에서 INR이 악화되는 경과는 기"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "합성기능 평가와 전체 지혈 위험의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.022",
+      "sourceSha256": "c100b9e92290b07124b36131198ae4f1667a53d023f9fff181d6aac6631910d8",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.107b5d1a4e5f0ee5e41d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 48,
+            "end": 59,
+            "exact": "Gilbert 증후군",
+            "prefix": "지만 생성량과 포합능에도 영향을 받는다. 용혈이나 ",
+            "suffix": " 때문에 높은 총 빌리루빈을 간세포 기능 상실의 정"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B02.gilbert-syndrome",
+          "targetDocumentId": "hepatology.liver-diagnostics.unconjugated-jaundice"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.023",
+      "sourceSha256": "83246d6936a6c26ca2f5765fac67068e14df2bba919596fe3ec7aadf1fc5f114",
+      "sourceLengthUtf16": 221,
+      "annotations": [
+        {
+          "id": "ann.c7ee21fdddb9dc62c5c8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 171,
+            "end": 221,
+            "exact": "수치의 변화 방향보다 손상 신호와 실제 기능이 함께 호전하는지가 경과 해석의 기준이 된다.",
+            "prefix": "기면 효소 감소를 회복의 증거로 사용하기 어렵다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "효소 감소의 두 가지 의미를 기능 지표와 대조",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.024",
+      "sourceSha256": "35fda745a71a1a6f48c0a4e531daa8746a3d2412607ed4eb138c7ee5e9af382a",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.026",
+      "sourceSha256": "90c4569161cd9e81b32565da4505eae5b1bb7a872e0c3ce31b8a383df4acf8e7",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.test-patterns.b.027",
+      "sourceSha256": "180b1e191ab57ce7cb38cdc3972bb6a7e024bd0f3da3db587b7a1452f20b7bb9",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    }
+  ]
+}

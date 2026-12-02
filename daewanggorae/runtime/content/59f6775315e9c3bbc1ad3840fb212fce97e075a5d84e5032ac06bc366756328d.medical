@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "alkene-reactions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "콘주게이션 다이엔",
+  "en": "Conjugated Dienes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.lo.01",
+   "text": "콘주게이션 다이엔의 안정성을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.lo.02",
+   "text": "1,2-첨가와 1,4-첨가 생성물을 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.lo.03",
+   "text": "딜스–알더 반응의 생성물을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.b.9493c1ca276f",
+   "type": "heading",
+   "level": 2,
+   "text": "번갈아 놓인 이중 결합"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.b.9f7db0b90e39",
+   "type": "paragraph",
+   "markdown": "단일 결합 하나를 사이에 두고 이중 결합 두 개가 놓인 다이엔을 콘주게이션 다이엔이라 한다. 네 탄소의 p 오비탈이 나란히 겹쳐 π 전자가 넓게 퍼지므로, 이중 결합이 떨어져 있는 다이엔보다 안정하다. 수소 첨가 엔탈피가 예상보다 작게 나타나는 것이 그 증거이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.b.704858028225",
+   "type": "heading",
+   "level": 2,
+   "text": "1,2-첨가와 1,4-첨가"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.b.02ca95c40f7a",
+   "type": "paragraph",
+   "markdown": "1,3-뷰타다이엔에 HBr이 첨가되면 먼저 H⁺가 끝 탄소에 붙어 알릴 양이온이 생긴다. 이 양이온은 양전하가 2번과 4번 탄소에 나뉜 공명 구조를 가지므로 Br⁻가 2번에 붙으면 1,2-첨가 생성물, 4번에 붙으면 1,4-첨가 생성물이 된다. 낮은 온도에서는 빨리 생기는 1,2-생성물(속도 지배)이, 높은 온도에서는 더 안정한 1,4-생성물(열역학 지배)이 주로 얻어진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.b.aa756a71e73f",
+   "type": "paragraph",
+   "markdown": "콘주게이션 다이엔은 알켄(친다이엔체)과 한 단계로 고리를 만드는 딜스–알더 반응을 한다. 두 개의 새 σ 결합이 동시에 생기며 사이클로헥센 고리가 만들어지고, 친다이엔체의 치환기 배열(cis/trans)은 생성물에 그대로 보존된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.b.0a460eeb9d83",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 첨가 생성물을 물으면 먼저 생기는 양이온의 공명 구조를 모두 그린 뒤 각 양전하 자리에 친핵체를 붙여 본다. 조건(온도)이 주어지면 속도 지배와 열역학 지배를 구별한다."
+  }
+ ],
+ "keyFacts": [
+  "콘주게이션 → π 전자 비편재화로 안정",
+  "알릴 양이온 → 1,2-첨가(저온)·1,4-첨가(고온)",
+  "딜스–알더: 다이엔 + 친다이엔체 → 육원 고리"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.diels-alder-reaction",
+   "ko": "딜스–알더 반응",
+   "en": "Diels–Alder reaction",
+   "definition": "콘주게이션 다이엔과 알켄이 한 단계로 육원 고리를 만드는 고리 첨가 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.alkene-addition-oxidation.001",
+  "question.mdeet.chem.organic.diene-kinetic-thermodynamic.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.alkene-reactions.alkene-stability",
+  "mdeet-organic-chemistry.alkene-reactions.pericyclic",
+  "mdeet-organic-chemistry.alkene-reactions.addition-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.alkyne-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.oxidative-cleavage",
+  "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/alkene-reactions/sections/mdeet-organic-chemistry.alkene-reactions.conjugated-dienes.json",
+ "prerequisites": []
+}

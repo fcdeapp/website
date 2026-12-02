@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hematology.hemolysis.pnh",
+  "subjectId": "hematology",
+  "chapterId": "hemolysis",
+  "title": {
+    "ko": "발작성야간혈색소뇨증",
+    "en": "Paroxysmal Nocturnal Hemoglobinuria"
+  },
+  "learningObjectives": [
+    {
+      "id": "hematology.hemolysis.pnh.lo.01",
+      "text": "후천적 GPI 결핍 클론과 용혈·혈전·골수부전을 연결한다."
+    },
+    {
+      "id": "hematology.hemolysis.pnh.lo.02",
+      "text": "계열별 유세포 분모와 수혈·선택적 생존·치료 효과를 해석한다."
+    },
+    {
+      "id": "hematology.hemolysis.pnh.lo.03",
+      "text": "말단·상위 보체 억제 후 남은 빈혈과 돌파 용혈, 감염 예방을 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "후천적 조혈 클론과 표면 보호 소실",
+      "id": "hematology.hemolysis.pnh.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "발작성야간혈색소뇨증(paroxysmal nocturnal hemoglobinuria, PNH)은 조혈줄기세포에 생긴 후천적 결함에서 유래하는 클론성 질환이다. 대표적인 PIGA 체세포 변이는 glycosylphosphatidylinositol(GPI) 연결체의 합성을 손상시켜 그 연결체에 의존하는 여러 표면 단백질을 줄인다. PIGA가 X염색체에 있다는 사실은 이 질환을 일반적인 유전성 X연관 용혈로 분류하라는 뜻이 아니다. 변이는 일부 조혈세포 계통에 생겨 정상과 결함 클론이 함께 존재하며 남녀 모두에서 발생할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "CD55는 보체 전환효소의 해체를 촉진하고 CD59는 말단 막공격복합체 형성을 제한한다. GPI 연결이 부족한 적혈구는 이 두 보호 기능을 잃어 순환 중 보체에 취약해진다. 보체가 활성화되는 감염 등의 상황에서 파괴가 커질 수 있으나, 항적혈구 자가항체가 있어야 하는 과정은 아니다. 치료 전 전형적 PNH의 DAT가 대개 음성인 이유도 이 기전에 있다. 이름과 달리 용혈은 낮에도 일어나고 뚜렷한 혈색소뇨가 없는 환자도 있으므로 야간 증상을 진단의 필수 조건으로 삼지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "작은 GPI 결핍 집단의 존재와 임상적으로 중요한 PNH는 같은 범위가 아니다. 면역성 골수부전 환경에서 결함 클론이 상대적으로 선택되는 과정이 논의되지만, 변이 하나만으로 모든 클론의 확장과 골수부전을 설명하기는 어렵다. 재생불량빈혈 환자에서 작은 집단이 검출되어도 빈혈의 주원인은 생산 저하일 수 있다. 클론 검출 여부와 크기, 현재 용혈 및 골수의 생산 능력을 각각 평가한다. 이 구분은 보체 억제를 시작할지와 골수부전 치료가 필요한지를 가르는 데 중요하다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.004"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "용혈·혈전·골수부전의 세 축",
+      "id": "hematology.hemolysis.pnh.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "혈관내 파괴로 유리된 헤모글로빈은 소변으로 철 손실을 만들고 신장 손상에 기여할 수 있다. 혈장 유리 헤모글로빈에 의한 산화질소 소모는 평활근 긴장 변화와 관련되어 복통, 삼킴곤란 등의 증상을 설명하는 경로로 제시된다. 다만 복통이나 두통을 모두 이 경로로 돌려서는 안 된다. PNH에서는 복부와 뇌 정맥 등 비전형적 부위의 혈전도 발생하므로 새롭거나 심한 국소 증상은 혈전 가능성을 함께 평가하게 한다. 기전의 개연성과 개별 증상의 원인 확인을 구별한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "혈전 위험에는 보체 활성, 용혈과 혈구·내피 반응 등이 복합적으로 관여한다. 큰 정맥뿐 아니라 동맥 혈전도 가능하고, 혈색소뇨가 뚜렷하지 않더라도 위험이 사라지는 것은 아니다. 혈소판이 낮은 환자에게도 혈전이 생길 수 있어 수가 적다는 사실을 자연 항응고 상태로 해석하지 않는다. 혈전이 확인되면 항응고의 필요와 출혈 위험, 혈소판 수 및 보체 억제를 함께 검토한다. 모든 무증상 작은 클론에 같은 예방적 항응고 전략을 적용하는 방식은 피한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "골수부전이 동반되면 망상적혈구의 증가가 용혈의 심도에 비해 작을 수 있고 백혈구와 혈소판도 감소한다. 혈관내 파괴가 심한 고전적 PNH와 생산 장애가 중심인 재생불량빈혈 연관 PNH는 치료의 비중이 다르다. 골수검사는 표면 결함 자체를 진단하기 위한 필수 검사는 아니지만, 다른 혈구 감소와 생산 저하의 원인을 밝히는 데 필요할 수 있다. 보체 억제는 파괴를 줄여도 부족한 줄기세포를 직접 회복시키지 않으므로 남은 빈혈의 원인을 별도로 평가한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.008"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "유세포검사의 계열과 분모",
+      "id": "hematology.hemolysis.pnh.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "PNH 진단의 중심은 말초혈액 유세포분석으로 GPI 관련 표면 결핍 집단을 확인하는 것이다. 계열 표지와 복수의 GPI 관련 표지를 조합하여 과립구·단핵구와 적혈구를 구별한다. FLAER는 GPI 연결체 관련 구조를 인식하는 시약으로 백혈구 계열 평가에 사용되며, 적혈구 검사에 동일한 표지 조합을 그대로 적용하지 않는다. 하나의 표지 저발현만으로 결론내리면 기술적 문제나 계열 선택 오류를 클론으로 오인할 수 있다. 적절한 세포 게이팅과 검체의 질이 필요하다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "적혈구는 표면 보호 단백질이 보존된 정상형, 부분 결핍형과 완전 결핍형으로 구분할 수 있다. 부분 결핍과 완전 결핍은 보체 취약성이 같지 않고, 실제 순환 중 비율은 생성량과 생존 기간의 결과다. 과립구의 결함 비율은 적혈구 선택적 파괴의 영향을 덜 받아 조혈 클론의 크기를 평가하는 데 유용하다. 각 계열의 백분율은 서로 다른 분모에 대한 값이므로 합산하거나 평균하여 하나의 클론 수치로 만들지 않는다. 결과를 보고할 때도 분석한 계열을 명확히 남긴다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "수혈 직후에는 정상 공여 적혈구가 분모에 더해져 PNH 적혈구 비율이 낮아질 수 있다. 동시에 환자의 결함 적혈구는 선택적으로 파괴되므로 적혈구 비율이 과립구·단핵구 비율보다 작아도 모순이 아니다. 반대로 보체 억제 후에는 결함 적혈구의 생존이 길어져 그 비율이 증가할 수 있다. 이것을 곧바로 줄기세포 클론의 악성 확장으로 해석하지 않는다. 수혈과 치료 전후의 시점, 계열별 변화와 임상 용혈의 크기를 함께 비교해야 한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "아주 작은 집단의 해석에는 검출한계와 정량한계를 나누어 확인한다. 검출되지만 정확한 비율을 안정적으로 정량하기 어려운 구간이 있을 수 있고, 계열별 확보 세포 수가 부족하면 분석 감도가 떨어진다. 심한 호중구감소와 검체 손상은 이러한 한계를 키운다. 음성 보고서를 읽을 때도 어떤 계열을 어느 감도로 분석했는지 확인해야 한다. 작은 집단을 반복 확인하고 임상적 의미를 추적하는 일과 즉시 용혈성 PNH 치료 대상으로 분류하는 일은 구별한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.013"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "보체 차단 뒤 달라지는 용혈",
+      "id": "hematology.hemolysis.pnh.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "C5 억제는 말단 보체 활성화를 차단하여 PNH의 혈관내 용혈을 줄인다. 에쿨리주맙과 라불리주맙 등이 이 원리로 사용되며 약제에 따라 투여 방식과 간격이 다르다. 치료 목표는 LDH 감소만이 아니라 증상과 수혈 부담, 용혈 관련 합병증의 개선이다. 그러나 표면 CD55의 결핍과 상위 보체 활성은 남을 수 있다. 혈관내 용해를 막아 생존한 적혈구에 C3 조각이 침착하면 대식세포에 의한 혈관외 제거가 나타나 지속 빈혈에 기여한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "C5 억제 중 LDH가 조절되는데 망상적혈구와 간접 빌리루빈이 높고 빈혈이 지속되면 혈관외 용혈을 평가한다. 이때 C3 관련 DAT 양성이 생겨도 치료 전 질환을 온난 자가면역용혈성빈혈로 다시 분류하는 근거가 되지는 않는다. 철 결핍과 출혈, 골수부전도 같은 지속 빈혈의 원인일 수 있어 함께 확인한다. C3나 대체경로의 factor B·D 등 더 상위 단계를 겨냥하는 약제는 이러한 제거 경로를 줄이는 선택지지만, 약제별 병용 여부와 승인 대상은 서로 다르다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "돌파 용혈은 보체 억제 치료 중 다시 임상적으로 의미 있는 혈관내 파괴가 나타나는 상태다. 약물 노출이 충분하지 않은 경우와 감염 등 보체 활성화가 크게 증가한 경우를 구별한다. 복약·투여 일정, 새 노출과 감염, LDH 및 증상의 시간 관계를 확인하면 치료 조정의 방향을 정하는 데 도움이 된다. 상위 보체 억제 중에는 보호되어 생존하던 취약 세포가 많을 수 있어 갑작스러운 억제 소실의 결과도 고려해야 한다. 임의 중단 뒤 검사 수치만 관찰하며 기다리는 방식으로 관리하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.017"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "감염 예방과 남은 치료 목표",
+      "id": "hematology.hemolysis.pnh.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "보체 억제는 병적 용혈을 줄이는 동시에 수막구균 등에 대한 숙주 방어를 약하게 한다. CDC는 보체 억제제를 투여받는 환자에게 MenACWY와 MenB 백신을 권고하며 가능하면 시작 적어도 2주 전에 접종을 완료하거나 갱신하도록 한다. 긴급 치료에서는 지연 위험과 감염 위험을 비교하여 예방적 항균 조치를 함께 계획한다. 이는 미국 권고의 원칙이며 실제 제형·연령과 국내 일정은 별도로 확인한다. 접종이나 예방 항균제가 모든 감염을 막지 못하므로 발열과 패혈증 의심 증상에는 신속히 대응한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "장기 추적에서는 예방접종의 추가 접종과 감염 대처 계획을 치료 일정과 함께 관리한다. 빈혈이 호전되어도 약물 노출과 감염 위험이 계속될 수 있다. 철은 혈색소뇨에 의한 손실이 줄면 요구량이 달라지고, 반복 수혈 환자에서는 과부하가 남을 수 있어 저장량에 따라 조절한다. 엽산·비타민 공급과 수혈은 확인된 필요에 맞추며 보체 억제와 다른 목표를 가진다. 혈전이 있었던 환자의 항응고 지속 여부도 용혈 억제 정도, 혈전 경과와 출혈 위험을 재평가하여 결정한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "중증 골수부전이 중심이면 재생불량빈혈에 대한 면역억제나 조혈모세포이식의 적응을 별도로 판단한다. 이식은 결함 조혈계를 대체할 수 있지만 치료 관련 위험이 커 모든 용혈성 PNH에서 우선하는 방식은 아니다. 안정적인 환자에서도 혈색소와 LDH, 망상적혈구, 다른 혈구계열 및 계열별 클론 변화를 함께 남긴다. 증상 악화가 파괴 증가, 생산 감소 또는 혈전 중 어느 축에 해당하는지 구별하면 다음 검사의 목적이 명확해진다. 작은 클론의 단순 검출과 치료가 필요한 질환 활성은 계속 분리하여 평가한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.021"
+    },
+    {
+      "type": "table",
+      "data": {
+        "title": "PNH 치료 중 빈혈을 다시 분류하기",
+        "columns": [
+          "관찰",
+          "검토할 경로",
+          "대조할 자료"
+        ],
+        "rows": [
+          [
+            "LDH 재상승과 새 증상",
+            "돌파 혈관내 용혈",
+            "투여·복약·감염·용혈의 시간 관계"
+          ],
+          [
+            "LDH 조절, 망상적혈구·빌리루빈 증가",
+            "C3 관련 혈관외 제거",
+            "DAT·생산·수혈 및 다른 원인"
+          ],
+          [
+            "부족한 생산, 다른 계열 감소",
+            "골수부전",
+            "망상적혈구·전혈구·필요시 골수"
+          ],
+          [
+            "적혈구 클론 비율 변화",
+            "수혈·선택적 생존 변화",
+            "계열별 분모·수혈 및 치료 시점"
+          ]
+        ]
+      },
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.pnh.b.022"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 혈액내과 전문의의 문장별 검수 미실시",
+      "국내 약제별 허가·급여·특수대상 용법을 확정하는 처방 지침은 범위 밖"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.pnh.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "hematology.anemia.reticulocytes",
+    "hematology.hemostasis.platelet-coagulation"
+  ]
+}

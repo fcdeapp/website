@@ -1,0 +1,133 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "정량 분석 실험: 기체 포집과 무게 분석",
+  "en": "Quantitative Experiments: Gas Collection and Gravimetry"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.lo.01",
+   "text": "수상 치환으로 모은 기체의 양을 부분 압력 보정으로 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.lo.02",
+   "text": "침전의 질량으로 시료의 조성을 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.lo.03",
+   "text": "실험 조작의 오차가 계산 결과를 어느 쪽으로 바꾸는지 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.ee85e4181347",
+   "type": "heading",
+   "level": 2,
+   "text": "실험 문항을 읽는 순서"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.49b3ddee5069",
+   "type": "paragraph",
+   "markdown": "정량 실험 문항은 측정한 양(부피, 질량, 온도 변화)에서 물질의 양(mol)을 구하고, 화학 반응식의 계수로 다른 물질의 양으로 옮긴 뒤, 원자량이나 질량 백분율 같은 최종 값을 구하는 세 단계로 되어 있다. 각 단계에서 무엇을 측정했고 무엇을 가정했는지를 구별하면 오차 문제도 같은 틀로 풀 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.c6883694c7b5",
+   "type": "heading",
+   "level": 2,
+   "text": "수상 치환으로 모은 기체"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.5e613f70266d",
+   "type": "paragraph",
+   "markdown": "물에 잘 녹지 않는 기체(H₂, O₂, N₂)는 물을 채워 거꾸로 세운 용기에 모은다. 모은 기체에는 그 온도의 포화 수증기가 섞여 있으므로, 용기 안팎의 수면을 맞추어 전체 압력을 대기압과 같게 한 뒤 물의 증기 압력을 빼서 기체의 부분 압력을 구한다. 그다음 이상 기체 방정식으로 몰수를 계산한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.6a7378d4531d",
+   "type": "equation",
+   "latex": "P_{\\mathrm{gas}} = P_{\\mathrm{atm}} - P_{\\mathrm{H_2O}},\\qquad n = \\dfrac{P_{\\mathrm{gas}}V}{RT}",
+   "caption": "수상 치환에서 기체의 몰수"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.ab665b54568d",
+   "type": "paragraph",
+   "markdown": "금속과 산의 반응으로 금속의 원자량을 구할 때 수증기압을 빼지 않으면 기체의 몰수가 실제보다 크게 계산되고, 원자량(= 금속 질량 / 몰수)은 작게 구해진다. 안쪽 수면이 바깥보다 높은 채로 부피를 읽으면 안쪽 기체의 압력은 대기압보다 작으므로 같은 방식으로 따져야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.bbc1b5fdf475",
+   "type": "heading",
+   "level": 2,
+   "text": "침전 무게 분석"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.e3b1c10e9e48",
+   "type": "paragraph",
+   "markdown": "용액 속 이온을 녹지 않는 침전으로 모두 바꾸어 거르고, 씻고, 일정한 질량이 될 때까지 건조한 뒤 질량을 잰다. 황산 이온은 BaSO₄, 염화 이온은 AgCl로 침전시키는 것이 대표적이다. 침전시키는 시약은 과량 넣어야 하고, 침전에 묻은 다른 이온은 충분히 씻어 내야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.228fa20fe2dd",
+   "type": "paragraph",
+   "markdown": "침전이 덜 씻기거나 덜 마르면 측정 질량이 커져 분석하려는 성분의 양이 크게 구해진다. 거르는 동안 침전 일부가 거름종이를 빠져나가면 작게 구해진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.quantitative-analysis.b.59874a0f288b",
+   "type": "dataReading",
+   "styleCodes": [
+    "C8",
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 실험 장치 그림에서는 측정하는 양이 무엇인지(부피, 질량, 온도)와 그 양에 섞여 있는 다른 기여(수증기, 남은 시약, 열량계의 열용량)를 먼저 표시한다. 오차 선택지는 측정값이 커지는지 작아지는지를 정한 뒤 최종 식에서 분자인지 분모인지로 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "수상 치환: P(기체) = P(대기) − P(수증기)",
+  "측정량 → mol → 계수로 변환 → 원자량·질량 백분율",
+  "오차: 측정값이 식의 분자인지 분모인지로 방향 판단"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.collection-over-water",
+   "ko": "수상 치환",
+   "en": "collection over water",
+   "definition": "물을 채운 용기에 기체를 모아 물을 밀어내게 하는 기체 포집 방법"
+  },
+  {
+   "conceptId": "concept.mdeet.gravimetric-analysis",
+   "ko": "무게 분석",
+   "en": "gravimetric analysis",
+   "definition": "분석할 성분을 순수한 침전으로 바꾸어 그 질량으로 양을 구하는 분석법"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.mg-atomic-mass-gas-collection.001",
+  "question.mdeet.chem.general.sulfate-gravimetric.001",
+  "question.mdeet.chem.general.kno3-recrystallization.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.chemical-equilibrium.gas-phase",
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.quantitative-analysis.json",
+ "prerequisites": []
+}

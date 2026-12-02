@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.neuron.autonomic",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "neuron",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "자율 신경계",
+  "en": "The Autonomic Nervous System"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.lo.01",
+   "text": "교감 신경과 부교감 신경의 구조와 신경 전달 물질을 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.lo.02",
+   "text": "주요 기관에 대한 두 신경의 작용을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.lo.03",
+   "text": "수용체 차단제 실험으로 자율 신경의 기여를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.b.163f0afec2eb",
+   "type": "heading",
+   "level": 2,
+   "text": "두 개의 뉴런, 두 가지 전달 물질"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.b.c35b82c167d9",
+   "type": "paragraph",
+   "markdown": "자율 신경은 중추에서 나와 신경절에서 한 번 시냅스를 이룬 뒤 효과기에 이른다. 교감 신경과 부교감 신경 모두 신경절 이전 뉴런은 아세틸콜린을 분비하고, 신경절 이후 뉴런은 교감 신경이 주로 노르에피네프린, 부교감 신경이 아세틸콜린을 분비한다. 교감 신경은 척수의 가슴·허리 부분에서, 부교감 신경은 뇌줄기와 척수의 엉치 부분에서 나온다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.b.12e386b4f38c",
+   "type": "paragraph",
+   "markdown": "효과기의 반응은 수용체가 정한다. 노르에피네프린은 α, β 수용체에, 효과기의 아세틸콜린은 무스카린 수용체에 결합한다. 아트로핀은 무스카린 수용체를, 프로프라놀롤 같은 β 차단제는 β 수용체를 막는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.b.b50fe168a0ee",
+   "type": "heading",
+   "level": 2,
+   "text": "길항 작용"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.b.50d4dba27108",
+   "type": "paragraph",
+   "markdown": "대부분의 기관은 두 신경의 지배를 함께 받으며 서로 반대로 작용한다. 교감 신경은 심장 박동을 빠르게 하고 동공을 확대하며 기관지를 넓히고 소화 운동을 억제한다. 부교감 신경은 심장 박동을 늦추고 동공을 수축시키며 소화 운동을 촉진한다. 휴식 중의 심장은 부교감 신경의 억제를 강하게 받고 있어, 동방 결절 자체의 빈도(약 100회/분)보다 느리게 뛴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.autonomic.b.0473b36decba",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 차단제 실험에서는 한 신경의 작용을 막았을 때 나타나는 변화가 그 신경이 원래 하던 일의 반대 방향이라는 점을 이용한다. 두 신경을 모두 막은 값이 기준(고유 빈도)이 된다."
+  }
+ ],
+ "keyFacts": [
+  "신경절 이전: 둘 다 ACh / 신경절 이후: 교감 NE, 부교감 ACh",
+  "아트로핀: 무스카린 차단 / β 차단제: 교감 작용 차단",
+  "휴식 시 심장은 부교감 신경 우세"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.muscarinic-receptor",
+   "ko": "무스카린 수용체",
+   "en": "muscarinic receptor",
+   "definition": "부교감 신경 말단에서 분비된 아세틸콜린이 효과기에 작용할 때 결합하는 G 단백질 연결 수용체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.autonomic-blockade.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-animal-physiology.neuron.synaptic-integration",
+  "mdeet-animal-physiology.neuron.resting-potential",
+  "mdeet-animal-physiology.neuron.myelin-conduction",
+  "mdeet-animal-physiology.neuron.neuromuscular-junction",
+  "mdeet-animal-physiology.neuron.refractory-period"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/neuron/sections/mdeet-animal-physiology.neuron.autonomic.json",
+ "prerequisites": []
+}

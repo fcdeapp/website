@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "nomenclature-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "알코올과 에테르",
+  "en": "Alcohols and Ethers"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.lo.01",
+   "text": "1차·2차·3차 알코올을 분류하고 산화 생성물을 예측한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.lo.02",
+   "text": "알코올과 에테르의 물리적 성질을 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.lo.03",
+   "text": "반응성 자료로 이성질체를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.b.f9366036f598",
+   "type": "heading",
+   "level": 2,
+   "text": "분류와 산화"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.b.a9690b3c48e0",
+   "type": "paragraph",
+   "markdown": "OH가 결합한 탄소에 다른 탄소가 1개, 2개, 3개 붙어 있으면 각각 1차, 2차, 3차 알코올이다. 산성 다이크로뮴산 칼륨 같은 산화제로 1차 알코올은 알데하이드를 거쳐 카복실산까지, 2차 알코올은 케톤까지 산화된다. 3차 알코올은 OH가 붙은 탄소에 H가 없어 이 조건에서 산화되지 않는다. 알데하이드는 은거울 반응을 하지만 케톤은 하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.b.1b74cd4c05db",
+   "type": "heading",
+   "level": 2,
+   "text": "수소 결합의 차이"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.b.c8fd67ef0308",
+   "type": "paragraph",
+   "markdown": "알코올은 O–H를 가지므로 분자끼리 수소 결합을 하여 분자량이 비슷한 에테르나 알케인보다 끓는점이 높고, 탄소 수가 적을수록 물에 잘 녹는다. 에테르는 O에 H가 없어 분자끼리 수소 결합을 하지 못하지만 물의 H와는 수소 결합할 수 있다. 알코올은 Na과 반응해 H₂를 내지만 에테르는 반응하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.b.35780c9e20b9",
+   "type": "paragraph",
+   "markdown": "분자식이 같은 알코올과 에테르는 서로 구조 이성질체이다. C₄H₁₀O에는 알코올 4가지와 에테르 3가지가 있으며, 그중 뷰탄-2-올만 비대칭 탄소를 가진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.b.caf7c4eb1386",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** Na 반응으로 알코올과 에테르를 먼저 나누고, 산화 여부로 3차를, 산화 생성물의 은거울 반응으로 1차와 2차를 가른다."
+  }
+ ],
+ "keyFacts": [
+  "1차 → 알데하이드 → 카복실산, 2차 → 케톤, 3차 → 산화 안 됨",
+  "알코올은 수소 결합으로 끓는점↑",
+  "Na과 H₂ 발생: 알코올 ○, 에테르 ×"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.tertiary-alcohol",
+   "ko": "3차 알코올",
+   "en": "tertiary alcohol",
+   "definition": "OH가 결합한 탄소에 탄소 3개가 결합한 알코올"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.c4h10o-isomers.001",
+  "question.mdeet.chem.organic.bp-solubility-comparison.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.bonding.intermolecular-forces",
+  "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature",
+  "mdeet-organic-chemistry.nomenclature-structure.conformations",
+  "mdeet-organic-chemistry.nomenclature-structure.spectroscopy",
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-organic-chemistry.nomenclature-structure.epoxides"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/nomenclature-structure/sections/mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers.json",
+ "prerequisites": []
+}

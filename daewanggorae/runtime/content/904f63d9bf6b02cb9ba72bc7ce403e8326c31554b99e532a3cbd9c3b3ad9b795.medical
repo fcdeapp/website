@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radiology.chest-reading.projection-quality",
+  "subjectId": "radiology",
+  "chapterId": "chest-reading",
+  "title": {
+    "ko": "흉부 단순촬영의 투사와 영상 품질",
+    "en": "Chest Radiographic Projection and Image Quality"
+  },
+  "learningObjectives": [
+    {
+      "id": "radiology.chest-reading.projection-quality.lo.01",
+      "text": "투사 기하와 자세가 심장·종격동의 크기 및 흉막 분포를 바꾸는 이유를 설명한다."
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.lo.02",
+      "text": "회전·흡기·투과도와 인공물이 실제 병변을 모방하거나 가리는 경로를 구분한다."
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.lo.03",
+      "text": "체계적 관찰과 이전 영상 비교에서 남는 제한에 맞추어 추가 검사 질문을 정한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "radiology.chest-reading.projection-quality.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "투사영상에 남는 깊이 정보"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.002",
+      "type": "paragraph",
+      "markdown": "흉부 단순촬영은 엑스선이 가슴을 통과하는 동안 생긴 감쇠를 하나의 평면에 겹쳐 나타낸다. 화면의 한 위치에는 피부와 갈비뼈, 폐혈관, 폐실질과 뒤쪽 구조의 영향이 함께 담긴다. 따라서 하얀 부위가 보이면 그 자리에 조직이 늘었는지뿐 아니라 정상 구조가 더 두껍게 겹쳤는지 검토한다. 공기가 많은 폐는 상대적으로 어둡고 연부조직과 뼈는 밝게 보이지만, 명암의 차이는 물질의 성질과 통과한 두께의 결과이다. 병변의 깊이를 추론하려면 윤곽과 투사 방향을 함께 이용해야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.003",
+      "type": "paragraph",
+      "markdown": "후전방촬영(posteroanterior projection, PA)에서는 엑스선이 등에서 앞가슴 방향으로 지나며 검출기는 앞쪽에 놓인다. 심장은 가슴 앞쪽의 구조이므로 이 배치에서는 심장과 검출기의 거리가 비교적 짧다. 전후방촬영(anteroposterior projection, AP)에서는 심장이 검출기에서 더 멀어져 확대되기 쉽고, 이동형 촬영의 짧은 선원 거리도 확대에 기여할 수 있다. 같은 심장이 두 영상에서 다른 폭으로 보이는 것은 이러한 기하학적 차이로 설명될 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.004",
+      "type": "paragraph",
+      "markdown": "심장 음영의 크기를 비교할 때에는 심장 자체의 변화와 투사 확대를 분리한다. 충분히 흡기한 선 자세의 PA와 침상 AP를 직접 비교하여 심부전이 악화했다고 결론 내리면 촬영 조건을 질환의 변화로 읽게 된다. AP에서도 심장 윤곽의 형태와 이전의 같은 조건 영상은 유용하지만, PA에서 사용하는 크기 판단을 그대로 옮기기는 어렵다. 커진 심장 음영에는 심장방 확장 외에 심낭액도 기여하므로 실제 심장 상태를 묻는 경우에는 다른 임상·영상 정보를 연결한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.005",
+      "type": "paragraph",
+      "markdown": "PA와 AP는 엑스선의 진행 방향이고, 선 자세·앉은 자세·누운 자세는 환자의 위치이다. 두 정보는 자주 함께 바뀌지만 같은 말이 아니다. AP 앉은 자세와 AP 누운 자세에서도 흉막액과 공기의 분포는 달라질 수 있다. 영상의 표기와 촬영 기록에서 투사 방향·자세를 따로 확인하면 심장 확대와 흉수, 기흉의 해석에 어떤 조건이 작용했는지 설명할 수 있다. 견갑골이 폐에 겹치는 정도는 단서가 되지만 표시가 불명확한 영상을 외형만으로 확정해서는 안 된다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "측면영상이 보완하는 위치"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.007",
+      "type": "paragraph",
+      "markdown": "정면영상에서는 오른쪽과 왼쪽은 구별되지만 앞뒤에 놓인 구조가 겹친다. 측면영상은 이를 다른 방향에서 투사하여 심장 뒤와 흉골 뒤, 뒤쪽 갈비가로막각의 관찰을 보완한다. 일반적인 왼쪽 측면촬영에서는 심장을 검출기에 가깝게 두어 확대를 줄인다. 두 폐가 서로 겹치므로 측면의 음영 하나만으로 좌우를 정하기는 어렵고, 정면에서 확인한 쪽과 경계의 소실을 함께 대조하여 병변의 위치를 좁힌다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.008",
+      "type": "paragraph",
+      "markdown": "측면에서 아래쪽 흉추는 정상적으로 공기가 많은 폐와 겹치면서 상대적으로 더 잘 투과되어 보인다. 아래로 갈수록 오히려 음영이 짙어지면 뒤아래쪽 폐의 병변이나 주변 구조의 이상을 검토할 수 있다. 흉골 뒤 투과성 공간의 감소와 뒤쪽 가로막 윤곽의 소실도 서로 다른 구획의 변화를 시사한다. 다만 팔과 연부조직, 회전으로 생긴 겹침이 관찰을 제한할 수 있어 정상적인 명암의 기울기와 촬영 상태를 먼저 확인한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "회전과 호흡 위상의 효과"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.010",
+      "type": "paragraph",
+      "markdown": "회전은 가슴의 좌우 구조가 검출기에서 떨어진 거리와 엑스선이 통과하는 조직 두께를 다르게 만든다. 가시돌기(극돌기)와 양쪽 빗장뼈 안쪽 끝의 상대적 위치를 보면 회전의 단서를 얻을 수 있다. 한쪽 폐가 더 하얗게 보이거나 기관·종격동이 치우쳐 보이는 현상을 해석할 때에는 이 비대칭이 촬영 자체로 설명되는지 살핀다. 가시돌기 위치를 확인하는 목적은 정렬에 점수를 매기는 데 있지 않고, 병변에 의한 실제 이동을 구분하는 데 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.011",
+      "type": "paragraph",
+      "markdown": "유방과 흉벽의 두께 차이는 폐실질의 좌우 음영 차이를 만들 수 있다. 회전이 여기에 더해지면 한쪽 아래 폐가 상대적으로 짙어지고 갈비가로막각이 가려질 수 있다. 양측 폐의 대비만 보면 짙은 쪽을 병변으로 선택하기 쉽지만, 더 어두운 쪽의 공기 증가나 연부조직 감소가 원인인 경우도 있다. 폐혈관이 이어지는 양상과 흉벽 윤곽, 환자의 수술력 및 이전 영상을 대조하여 비대칭의 출발점을 정한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.012",
+      "type": "paragraph",
+      "markdown": "흡기가 충분하지 않으면 폐의 공기량이 줄고 폐혈관과 기관지의 음영이 좁은 공간에 모인다. 가로막이 올라오면서 심장이 상대적으로 넓어지고 폐기저부의 겹침도 증가한다. 이 조합은 폐울혈과 기저부 침윤처럼 보일 수 있다. 양쪽 가로막의 높이와 형태, 갈비뼈의 배열 및 이전의 흡기 상태를 함께 관찰하면 실제 새 음영과 저흡기의 효과를 구별하는 데 도움이 된다. 갈비뼈 수 하나만으로 다양한 체형의 영상을 정상·비정상으로 나누지는 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.013",
+      "type": "paragraph",
+      "markdown": "낮은 폐용적이 관찰되면 협조 부족뿐 아니라 통증, 수술 후 얕은 호흡과 실제 무기폐도 고려한다. 기술적으로 불충분한 흡기와 질환에 의한 폐용적 감소가 한 영상에 함께 나타날 수 있기 때문이다. 반대로 가로막이 평평하고 공기가 많아 보이는 영상에서는 과팽창을 기술할 수 있지만 이것만으로 기류 제한을 확진하지 않는다. 폐의 구조와 유량의 관계는 기존 「COPD의 기도·폐실질 변화와 기능 평가」에서 다루는 기능 검사와 연결하여 판단한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.014",
+      "type": "heading",
+      "level": 2,
+      "text": "투과도와 디지털 표시"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.015",
+      "type": "paragraph",
+      "markdown": "심장 뒤를 통과한 엑스선 신호가 충분하지 않으면 해당 부위의 폐와 척추를 구별하기 어려워진다. 영상이 전반적으로 하얗다는 인상보다 심장 뒤·가로막 아래까지 구조를 추적할 수 있는지 확인하는 편이 실제 해석에 유용하다. 표시 조건을 바꾸어 가려진 구조가 드러나기도 하지만, 원래 기록되지 않은 세부 정보까지 되살아나는 것은 아니다. 평가가 제한된 부위를 명시하면 음영이 없다는 판단이 적용되는 범위를 분명하게 전달할 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.016",
+      "type": "paragraph",
+      "markdown": "디지털 영상의 화면 밝기는 획득 뒤 처리와 표시 설정의 영향을 받는다. 따라서 밝아 보인다는 이유만으로 촬영 선량이 부족했다거나 어둡다는 이유만으로 과다 노출이라고 판단하지 않는다. 관찰 가능한 대비와 잡음, 움직임 및 구조의 중첩을 각각 평가해야 한다. 폐 주변의 가는 선을 찾는 질문과 심한 폐부종의 유무를 묻는 질문은 필요한 세부 정보가 다르므로, 영상 품질의 적절성도 현재 임상 질문에 맞추어 기술한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.017",
+      "type": "paragraph",
+      "markdown": "움직임은 갈비뼈·가로막과 혈관 경계를 흐리게 하여 실제 음영의 범위를 넓혀 보이게 할 수 있다. 산소관과 전극, 옷의 금속 성분은 실제 폐 안 병변과 겹치고, 피부 주름은 기흉의 흉막선과 비슷한 선을 만든다. 이런 경우에는 선이 흉곽 밖으로 이어지는지, 그 바깥에 폐혈관이 보이는지, 다른 구조에도 같은 흔들림이 있는지 확인한다. 기구가 보인다는 사실과 그 위치·주변 합병증이 적절히 평가되었다는 결과도 구별한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "놓치기 쉬운 공간과 비교 순서"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.019",
+      "type": "paragraph",
+      "markdown": "체계적 관찰은 기관과 종격동, 양쪽 폐와 폐문, 흉막과 가로막, 뼈·연부조직을 일정한 순서로 확인하는 방식이다. 순서 자체보다 한 이상을 발견한 뒤에도 나머지 공간을 계속 관찰하는 목적이 중요하다. 폐첨부와 폐문, 심장 뒤와 가로막 아래에 겹치는 폐는 정상 구조가 병변을 가리기 쉬워 별도로 다시 살핀다. 같은 높이의 좌우를 비교하는 관찰에 각 폐 안의 위아래·주변과의 비교를 더하면 양측성 병변도 평가할 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.020",
+      "type": "paragraph",
+      "markdown": "촬영 시각은 급성 흉부 변화의 해석에 직접 관여한다. 같은 날의 두 영상이라도 삽관, 체위 변경이나 치료 전후의 어느 시점인지에 따라 새 음영의 의미가 달라진다. 이전 영상과 비교할 때에는 환자 식별과 날짜를 먼저 맞추고 투사·자세·흡기 조건이 유사한지 확인한다. 조건이 달라진 부분을 설명한 뒤에도 남는 국소 변화가 있는지 찾으면 기술적 차이와 실제 진행을 더 정확히 구분할 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.projection-quality.b.021",
+      "type": "paragraph",
+      "markdown": "제한된 침상 영상에서도 큰 기흉이나 심한 비대칭, 중요한 기구 위치 이상은 보일 수 있다. 품질이 낮다는 이유로 영상을 먼저 버리면 급한 단서를 놓칠 수 있고, 반대로 모든 부위가 충분히 평가되었다고 기술하면 추가 검사의 필요성을 숨기게 된다. 먼저 현재 확인 가능한 위험 소견을 전달하고, 남은 질문을 해결할 재촬영·초음파·CT의 필요성을 판단한다. 이때 추가 검사는 불완전한 사진 자체가 아니라 해결되지 않은 임상 질문을 대상으로 선택한다.",
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "영상의학과 전문의의 독립 문단별 의학 검수 미실시",
+      "전용 외부 표절 탐지와 법률 검토 미실시",
+      "실서비스 호스트의 실제 라우트·클릭·스크롤 복원 미검증"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/radiology/chapters/chest-reading/sections/radiology.chest-reading.projection-quality.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

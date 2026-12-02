@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "atomic-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "양자수와 오비탈의 모양",
+  "en": "Quantum Numbers and Orbital Shapes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.lo.01",
+   "text": "세 양자수의 허용 값과 의미를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.lo.02",
+   "text": "오비탈의 방사 방향 마디와 각 방향 마디 수를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.lo.03",
+   "text": "수소 원자와 다전자 원자에서 오비탈 에너지 순서를 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.b.8f5472e1cf36",
+   "type": "heading",
+   "level": 2,
+   "text": "세 양자수"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.b.631f184ea130",
+   "type": "paragraph",
+   "markdown": "주 양자수 <i>n</i>(1, 2, 3, …)은 오비탈의 크기와 에너지의 대략을 정한다. 방위 양자수 <i>l</i>은 0부터 <i>n</i> − 1까지의 정수로 오비탈의 모양을 정하며, 0, 1, 2, 3을 각각 s, p, d, f로 부른다. 자기 양자수 <i>m</i><sub><i>l</i></sub>은 −<i>l</i>부터 +<i>l</i>까지의 정수로 공간에서의 방향을 정하므로 한 부껍질에는 2<i>l</i> + 1개의 오비탈이 있다. 오비탈 하나에는 스핀이 반대인 전자가 최대 2개 들어간다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.b.6e3ebbedc44e",
+   "type": "heading",
+   "level": 2,
+   "text": "마디"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.b.c735702f0b0c",
+   "type": "paragraph",
+   "markdown": "오비탈에는 전자를 발견할 확률이 0인 마디가 <i>n</i> − 1개 있다. 그중 <i>l</i>개는 핵을 지나는 평면이나 원뿔 모양의 각 방향 마디이고, 나머지 <i>n</i> − <i>l</i> − 1개는 핵을 둘러싼 구면 모양의 방사 방향 마디이다. 예를 들어 3s 오비탈은 방사 방향 마디만 2개, 3d 오비탈은 각 방향 마디만 2개를 가진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.b.869aec7737f1",
+   "type": "paragraph",
+   "markdown": "수소 원자처럼 전자가 하나인 경우 오비탈 에너지는 <i>n</i>에만 의존하므로 3s, 3p, 3d의 에너지가 같다. 다전자 원자에서는 전자 사이의 가림 효과 때문에 같은 <i>n</i>이라도 <i>l</i>이 클수록 에너지가 높아진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.quantum-numbers.b.6d7a3f162add",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 양자수 표가 나오면 각 오비탈 이름(예: 3d)을 먼저 적어 두고, 마디 수는 n − l − 1(방사)과 l(각 방향)로 나누어 계산한다. 수소 원자인지 다전자 원자인지가 에너지 비교 보기의 핵심 조건이다."
+  }
+ ],
+ "keyFacts": [
+  "l = 0 ~ n − 1, ml = −l ~ +l",
+  "방사 방향 마디 n − l − 1, 각 방향 마디 l",
+  "수소 원자: 에너지는 n에만 의존"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.radial-node",
+   "ko": "방사 방향 마디",
+   "en": "radial node",
+   "definition": "핵을 중심으로 한 구면에서 전자 발견 확률이 0인 곳"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.quantum-numbers.001",
+  "question.mdeet.chem.general.orbital-nodes.001",
+  "question.mdeet.chem.general.radial-distribution.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.periodic-trends",
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum",
+  "mdeet-general-chemistry.atomic-structure.successive-ionization",
+  "mdeet-general-chemistry.atomic-structure.photoelectric",
+  "mdeet-general-chemistry.atomic-structure.wave-particle"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/atomic-structure/sections/mdeet-general-chemistry.atomic-structure.quantum-numbers.json",
+ "prerequisites": []
+}

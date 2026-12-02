@@ -1,0 +1,51 @@
+{
+  "id": "diagnostic-pathology.chapter.integrated-diagnosis",
+  "subjectId": "diagnostic-pathology",
+  "title": {
+    "ko": "형태·면역·분자 자료를 통합하는 병리 진단",
+    "en": "Integrated Morphologic, Immunophenotypic and Molecular Diagnosis"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns",
+      "title": {
+        "ko": "조직 구조·세포 형태와 진단 추론",
+        "en": "Tissue Architecture, Cytomorphology and Diagnostic Reasoning"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.morphology-patterns.json"
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.stains-panels",
+      "title": {
+        "ko": "특수염색과 면역조직화학 패널",
+        "en": "Special Stains and Immunohistochemical Panels"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.stains-panels.json"
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods",
+      "title": {
+        "ko": "분자병리 검사의 원리와 검체 조건",
+        "en": "Molecular Pathology Methods and Specimen Requirements"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.molecular-methods.json"
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.predictive-markers",
+      "title": {
+        "ko": "예측·예후 표지자와 판독 맥락",
+        "en": "Predictive and Prognostic Biomarkers in Context"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.predictive-markers.json"
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance",
+      "title": {
+        "ko": "통합 병리보고서와 불일치의 재평가",
+        "en": "Integrated Pathology Reports and Discordance Review"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.report-discordance.json"
+    }
+  ]
+}

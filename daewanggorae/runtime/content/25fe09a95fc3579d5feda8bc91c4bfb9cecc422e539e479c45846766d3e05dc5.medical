@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "endocrinology.adrenal.adrenal-insufficiency",
+  "subjectId": "endocrinology",
+  "chapterId": "adrenal",
+  "title": {
+    "ko": "부신기능저하증의 기전과 진단",
+    "en": "Mechanisms and Diagnosis of Adrenal Insufficiency"
+  },
+  "learningObjectives": [
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.lo.01",
+      "text": "일차성·중추성 및 외인성 스테로이드 관련 결핍을 구별한다."
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.lo.02",
+      "text": "기저 채혈과 자극검사를 시간·분석법·임상 맥락에 맞게 해석한다."
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.lo.03",
+      "text": "원인 평가와 약물 감량 중 축 회복 평가의 순서를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.001",
+      "type": "heading",
+      "text": "결핍 위치에 따라 달라지는 임상상",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.002",
+      "type": "paragraph",
+      "markdown": "부신기능저하증은 생리적 요구에 비해 코르티솔 공급이 부족한 상태이다. 일차성에서는 부신겉질 자체의 손상으로 분비 능력이 떨어지며, 중추성에서는 뇌하수체의 ACTH 또는 시상하부 자극이 부족하다. 중추성 범주에는 뇌하수체 질환과 장기간 외인성 글루코코르티코이드 사용 후의 축 억제가 포함된다. 평상시 증상이 경미해도 감염이나 수술 때 필요한 분비 증가를 만들지 못하면 부신위기로 급격히 악화할 수 있다. 기저 농도와 스트레스 시 예비능을 함께 고려해야 하는 질환이다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.003",
+      "type": "paragraph",
+      "markdown": "일차성 부신기능저하증에서는 코르티솔 감소에 대한 되먹임이 약해져 ACTH가 증가한다. ACTH 전구체인 프로오피오멜라노코르틴 계열의 신호 증가와 멜라노코르틴수용체 자극은 피부 및 점막 색소침착과 연결된다. 알도스테론 결핍이 동반되면 신장의 나트륨 소실, 유효순환혈량 감소와 기립성 저혈압이 더해진다. 다만 초기 질환이나 일부 원인에서는 두 호르몬의 결핍 정도가 같지 않을 수 있어, 색소침착이나 고칼륨혈증이 없는 것만으로 일차성 장애를 배제하지 않는다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.004",
+      "type": "paragraph",
+      "markdown": "중추성에서는 ACTH가 낮거나 코르티솔 농도에 비해 부적절하게 정상이다. 토리층의 레닌·칼륨 조절은 대체로 유지되므로 뚜렷한 고칼륨혈증은 전형적 소견이 아니다. 그러나 코르티솔 결핍에 따른 바소프레신 억제의 소실과 수분 배설 장애로 저나트륨혈증이 생길 수 있다. 이때 다른 체액 상태와 내분비 원인을 확인하지 않고 항이뇨호르몬부적절분비증후군으로 분류하면 코르티솔 결핍을 놓칠 수 있다. 뇌하수체 질환에서는 다른 전엽호르몬 결핍의 징후도 함께 찾는다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.005",
+      "type": "paragraph",
+      "markdown": "피로, 식욕부진, 체중 감소, 구역과 복통은 흔하지만 원인을 특정하는 힘은 낮다. 저혈압이나 저나트륨혈증이 동반되거나, 스테로이드를 중단한 뒤 악화하고 감염 때 반복적으로 허탈해지는 시간적 양상이 있으면 의심이 높아진다. 저혈당은 코르티솔의 포도당 생성 지원이 부족하고 섭취가 감소할 때 나타날 수 있다. 성인에서는 모든 환자에게 관찰되는 소견은 아니며, 당뇨병 치료 중 필요 인슐린이 갑자기 줄어드는 변화도 임상 맥락에 따라 단서가 된다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.006",
+      "type": "heading",
+      "text": "기저 채혈과 자극검사의 역할",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.007",
+      "type": "paragraph",
+      "markdown": "안정된 환자의 초기 평가는 수면 주기를 고려한 아침 혈청 코르티솔과 혈장 ACTH를 짝지어 시행한다. 평소 보충제를 언제 복용했는지, 최근 주사나 흡입 스테로이드를 사용했는지, 검체를 어떤 분석법으로 측정하는지도 기록한다. 매우 낮은 아침 코르티솔은 결핍 가능성을 높이지만 중간 범위의 값은 예비능을 충분히 설명하지 못한다. ACTH가 참고범위 안이라는 표현만 보고 축이 정상이라고 판단하지 않고, 그 농도가 낮은 코르티솔에 대한 적절한 보상인지를 평가한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.008",
+      "type": "paragraph",
+      "markdown": "성인의 표준 코신트로핀 자극검사는 합성 ACTH 250 µg을 정맥으로 투여하고 통상 투여 전 및 30분이나 60분의 코르티솔 반응을 확인한다. 이는 부신이 외부 ACTH 자극에 반응하여 코르티솔을 생성할 수 있는지를 보는 검사다. 높은 자극 후에도 반응이 부족하면 일차성 손상 또는 지속된 중추성 자극 부족으로 인한 피질 위축을 생각한다. 검사 과정에서 기저 ACTH를 별도로 확보하면 반응 저하의 발생 위치를 분류하는 데 도움이 된다. 자극검사 수치만으로 원인을 모두 정할 수 있는 것은 아니다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.009",
+      "type": "paragraph",
+      "markdown": "자극 후 코르티솔의 판정 기준은 분석법에 의존한다. 과거의 다클론항체 검사에서 널리 사용하던 약 18 µg/dL 기준을 더 특이적인 단클론항체 검사나 액체크로마토그래피-질량분석법에 그대로 적용하면 결핍을 과다 진단할 수 있다. 분석법 비교 연구에서는 일부 검사에 약 14~15 µg/dL의 낮은 기준이 제안되었지만, 이를 모든 장비와 채혈 시각에 공통인 새 절대값으로 사용해서도 안 된다. 실제 판정에는 검사실이 검증한 방법별 기준과 투여 후 채혈 시점이 필요하다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.010",
+      "type": "paragraph",
+      "markdown": "최근 발생한 뇌하수체 손상에서는 부신이 아직 위축되지 않아 코신트로핀에 정상적으로 반응할 수 있다. 따라서 뇌하수체 수술이나 출혈 직후의 정상 자극검사는 장기간의 ACTH 공급이 보존되었다는 증거가 되지 못한다. 임상 위험에 따라 보충을 유지하고 적절한 시점에 재평가하거나 다른 축 검사로 확인한다. 인슐린 저혈당검사처럼 축 전체에 스트레스를 주는 검사는 자극의 성격이 다르며, 저혈당 유발 자체의 위험과 금기를 고려하여 경험 있는 환경에서 선택한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.011",
+      "type": "paragraph",
+      "markdown": "코르티솔 결합단백질 변화는 기저검사와 자극검사 모두에 영향을 준다. 경구 에스트로겐 사용자는 총코르티솔이 높아 결핍이 가려질 수 있고, 저알부민혈증이나 CBG 저하에서는 자유형의 부족보다 총농도의 저하가 두드러질 수 있다. 또한 하이드로코르티손은 측정 대상인 코르티솔 자체이며 일부 합성 스테로이드는 면역측정에 교차반응한다. 검사 전 약물 간격은 작용시간과 분석법, 보충 중단의 안전성을 함께 고려하여 정한다. 필요한 보충을 위험하게 끊어 검사를 성립시키려 해서는 안 된다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.012",
+      "type": "heading",
+      "text": "원인을 밝히는 후속 평가",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.013",
+      "type": "paragraph",
+      "markdown": "생화학적으로 일차성 결핍을 확인하면 21-수산화효소 자가항체 등으로 자가면역 원인을 평가한다. 자가면역성 부신염은 갑상샘 자가면역질환이나 1형당뇨병 등과 동반될 수 있어 증상과 위험에 맞는 추가 평가가 필요하다. 항체가 음성이거나 발병 양상이 비전형적이면 결핵을 포함한 감염, 출혈, 전이 및 침윤 질환의 가능성을 살핀다. 영상검사는 이 원인 탐색에 사용하며, 영상에서 부신이 정상 크기라는 이유로 이미 확인된 기능 결핍을 취소하지 않는다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.014",
+      "type": "paragraph",
+      "markdown": "혈장 레닌과 알도스테론은 미네랄코르티코이드 결핍을 평가한다. 체액량 감소와 높은 레닌에도 알도스테론이 낮거나 충분히 증가하지 않으면 토리층의 반응 부족을 시사한다. 다만 이뇨제, 레닌-안지오텐신계 약물, 자세와 염분 섭취의 영향을 함께 검토한다. 중추성 결핍에서는 뇌하수체 영상과 다른 호르몬 축의 평가가 원인 분류에 중요하며, 두통·시야 변화나 급성 출혈을 시사하는 증상이 있으면 시급성이 달라진다. 검사 순서는 결핍의 존재, 발생 위치, 원인이라는 서로 다른 질문에 맞추어 정한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.015",
+      "type": "heading",
+      "text": "외인성 스테로이드와 회복 평가",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.016",
+      "type": "paragraph",
+      "markdown": "장기간 글루코코르티코이드 치료는 CRH와 ACTH를 억제하여 내인성 코르티솔 예비능을 낮춘다. 2024년 유럽내분비학회·미국내분비학회 공동 지침은 경구 치료에서 생리적 용량을 넘는 노출이 대략 3~4주 이상 지속되는 상황을 주요 위험으로 다룬다. 투여 경로와 용량, 반복 사용 및 약물 상호작용에 따라 위험은 달라진다. 흡입제·국소제·관절 내 주사도 여러 제제를 함께 쓰거나 강한 대사 억제제와 병용할 때 전신 노출에 기여할 수 있어 경구약 이력만 확인해서는 부족하다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.017",
+      "type": "paragraph",
+      "markdown": "원질환의 염증을 억제하려고 아직 초생리적 용량이 필요한 단계에서는 코르티솔 검사를 반복하여 중단 가능성을 판정하는 의미가 제한적이다. 원질환이 조절되어 감량할 수 있을 때 생리적 보충 수준에 접근하고, 이후 임상 경과와 필요 시 아침 코르티솔로 회복을 평가한다. 공동 지침의 회복 평가에서는 아침 코르티솔이 300 nmol/L를 넘는 것을 중단 가능성을 뒷받침하는 지표로 제시하지만, 이는 해당 감량 상황의 안내값이다. 치료 전 모든 부신기능저하증의 단일 배제 기준으로 확대 적용하지 않는다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.018",
+      "type": "paragraph",
+      "markdown": "감량 중 근육통, 피로와 권태는 글루코코르티코이드 금단증후군, 원질환 재활성화, 실제 코르티솔 결핍에서 겹칠 수 있다. 혈압·전해질·섭취와 증상 발생 시점, 현재 용량을 함께 보아야 감량 속도를 조정할 수 있다. 회복이 확인되지 않은 상태에서는 감염이나 시술 때 스트레스 보충이 필요할 수 있으며, 축 억제의 회복 속도는 개인마다 다르다. 일차성 결핍에서의 장기 보충과 약물 유발 억제에서의 회복 평가는 목표가 다르므로 추적 계획도 구분하여 수립한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-insufficiency.b.019",
+      "type": "table",
+      "data": {
+        "columns": [
+          "관찰 항목",
+          "일차성 결핍",
+          "중추성 결핍",
+          "해석 조건"
+        ],
+        "rows": [
+          [
+            "ACTH",
+            "보통 증가",
+            "낮거나 부적절하게 정상",
+            "낮은 코르티솔에 대한 반응으로 판정"
+          ],
+          [
+            "알도스테론",
+            "결핍 가능",
+            "대체로 보존",
+            "레닌·체액량·약물과 함께 평가"
+          ],
+          [
+            "칼륨",
+            "증가할 수 있음",
+            "다른 원인이 없으면 대체로 보존",
+            "정상 칼륨으로 결핍 배제 불가"
+          ],
+          [
+            "최근 발생 시 자극반응",
+            "부신 손상 정도에 좌우",
+            "정상 반응이 남을 수 있음",
+            "발병 시점과 추적 평가 필요"
+          ]
+        ]
+      },
+      "verificationStatus": "independently_composed_from_checked_facts"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 내분비 전문의 검수 미실시",
+      "의학적 핵심 주장과 수치의 선택적 근거 대조이며 모든 임상 상황·국내 허가사항의 전수 검증은 아님"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/endocrinology/chapters/adrenal/sections/endocrinology.adrenal.adrenal-insufficiency.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "endocrinology.adrenal.steroid-axes"
+  ],
+  "relatedLessons": [
+    "endocrinology.adrenal.adrenal-crisis"
+  ]
+}

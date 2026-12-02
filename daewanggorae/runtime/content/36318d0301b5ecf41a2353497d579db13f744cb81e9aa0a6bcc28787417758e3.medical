@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.bonding.molecular-polarity",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "bonding",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "분자의 극성",
+  "en": "Molecular Polarity"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.lo.01",
+   "text": "결합의 극성과 분자의 극성을 구별한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.lo.02",
+   "text": "분자 모양으로 쌍극자 모멘트의 상쇄 여부를 판단한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.lo.03",
+   "text": "분자의 극성이 물리적 성질에 주는 영향을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.b.f624b4971fe7",
+   "type": "heading",
+   "level": 2,
+   "text": "결합의 극성"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.b.70baf07b1844",
+   "type": "paragraph",
+   "markdown": "전기 음성도가 다른 두 원자가 공유 결합하면 전자쌍이 전기 음성도가 큰 원자 쪽으로 치우쳐 부분 전하가 생긴다. 이 치우침을 크기와 방향을 가진 결합 쌍극자로 나타낸다. 같은 원자끼리의 결합에는 쌍극자가 없다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.b.53254d358df2",
+   "type": "heading",
+   "level": 2,
+   "text": "모양이 극성을 정한다"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.b.1e442e49d14a",
+   "type": "paragraph",
+   "markdown": "분자 전체의 쌍극자 모멘트는 결합 쌍극자들을 벡터로 더한 값이다. 중심 원자에 비공유 전자쌍이 없고 같은 원자들이 대칭으로 둘러싼 직선형, 평면 삼각형, 정사면체 분자는 결합이 극성이어도 쌍극자가 서로 상쇄되어 무극성 분자가 된다. CO₂, BF₃, CCl₄가 그 예이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.b.d1917229d14f",
+   "type": "paragraph",
+   "markdown": "중심 원자에 비공유 전자쌍이 있으면 분자가 굽은형이나 삼각뿔형이 되어 쌍극자가 상쇄되지 않는다. H₂O, SO₂, NH₃, NF₃가 극성 분자이다. 대칭 구조라도 둘러싼 원자의 종류가 다르면 극성이 된다. CH₂Cl₂가 그 예이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.b.efc9eaede91f",
+   "type": "paragraph",
+   "markdown": "극성 분자 사이에는 쌍극자–쌍극자 힘이 작용하므로 분자량이 비슷한 무극성 분자보다 끓는점이 높고, 극성 용매에 잘 녹는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.molecular-polarity.b.69b7c5444b0c",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 분자의 극성은 중심 원자의 전자쌍 수(결합한 원자 수 + 비공유 전자쌍 수)로 전자쌍 배치를 정하고, 비공유 전자쌍 유무와 주위 원자의 종류로 대칭 여부를 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "결합 쌍극자의 벡터 합 = 분자 쌍극자 모멘트",
+  "비공유 전자쌍 없음 + 같은 원자 대칭 → 무극성",
+  "비공유 전자쌍 있음 → 굽은형·삼각뿔형 → 극성"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.dipole-moment",
+   "ko": "쌍극자 모멘트",
+   "en": "dipole moment",
+   "definition": "부분 전하의 크기와 그 사이 거리의 곱으로 나타내는 전하 분리의 정도"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.molecular-polarity.001",
+  "question.mdeet.chem.general.hydrogen-halide-bond-data.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-general-chemistry.bonding.mo-theory",
+  "mdeet-general-chemistry.bonding.intermolecular-forces",
+  "mdeet-general-chemistry.bonding.resonance-formal-charge",
+  "mdeet-general-chemistry.bonding.hybridization",
+  "mdeet-general-chemistry.bonding.ionic-lattice"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/bonding/sections/mdeet-general-chemistry.bonding.molecular-polarity.json",
+ "prerequisites": []
+}

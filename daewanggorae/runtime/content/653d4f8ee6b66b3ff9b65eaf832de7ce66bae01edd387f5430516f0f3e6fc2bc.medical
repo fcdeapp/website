@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "hepatology.liver-diagnostics.bilirubin-transport",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.002",
+      "sourceSha256": "bbab0ea8e7645a4e5bc18b660d7cbae456a48948c683a905a2ff5bde4951e06a",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.003",
+      "sourceSha256": "2b841b91baed8c83f23883254a98b35f3bf56ca78f3b0530d236e5193dee5be0",
+      "sourceLengthUtf16": 246,
+      "annotations": [
+        {
+          "id": "ann.ac79f9e82051e12ce88d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 174,
+            "end": 178,
+            "exact": "헴 분해",
+            "prefix": " 혈액에서 뚜렷한 용혈이 관찰되지 않아도 골수 내 ",
+            "suffix": "가 증가할 수 있다. 이 차이는 빈혈과 황달을 함께"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.biochemistry.heme.synthesis-breakdown",
+          "targetDocumentId": "biochemistry.heme.synthesis-breakdown"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.004",
+      "sourceSha256": "00b45ed858a29bc74e20e1faf8d813401eb2f159e900d66cd9f76f4c45d86665",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.006",
+      "sourceSha256": "95cc964ecfbf1f6501bf7d145fc6bc3a6a4c821e12aff434686d23dbf2313afd",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.4426d2cb46020339a99c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 60,
+            "end": 147,
+            "exact": "비포합(unconjugated)은 글루쿠론산이 붙지 않았다는 화학적 상태를 뜻하고, 비결합(unbound)은 알부민에 붙어 있지 않다는 결합 상태를 뜻한다.",
+            "prefix": "로 알부민에 비공유결합한 상태로 운반된다. 여기서 ",
+            "suffix": " 비포합 빌리루빈 전체를 자유롭게 조직으로 이동하는"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "포합 여부와 알부민 결합 상태의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.007",
+      "sourceSha256": "bdaa6654fcd980abcd0babe8809bbab9c2c2580bc814faab1bdfa5ecf0ff8f1a",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.008",
+      "sourceSha256": "cbeb6d542da59077d751e7c40d31b4d6c238d1a7c0ed58d2811ecf66ab25d2f1",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.010",
+      "sourceSha256": "55f85956529c132923500dd47d163afc1e9af3feb0066dc1d0221a6182330021",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.011",
+      "sourceSha256": "b9da75b4d9bea3790cd2b1a64078deaeb8e9d5b522fe0c118ef9535706ec1b30",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.012",
+      "sourceSha256": "6a516acd7c0e0e4bca01f572047b6a0c19de102470b15f54e449193b936a40bd",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.4c2ecdbb7376b33a7a0c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 106,
+            "end": 117,
+            "exact": "비포합 고빌리루빈혈증",
+            "prefix": "임상 상태에 따라 의미가 달라진다. 성인의 고립성 ",
+            "suffix": "을 평가하는 방식이나 성인 검사실 참고범위를 신생아"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hepatology.liver-diagnostics.unconjugated-jaundice",
+          "targetDocumentId": "hepatology.liver-diagnostics.unconjugated-jaundice"
+        },
+        {
+          "id": "ann.e410cb7a216aae5372ef",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 187,
+            "end": 196,
+            "exact": "생후 시간별 평가",
+            "prefix": "는 이유다. 신경독성 위험 평가와 광선치료 역치는 ",
+            "suffix": " 단원의 대상이며, 포합 기전의 설명과 치료 기준의"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.neonatology.bilirubin.hours-risk-assessment",
+          "targetDocumentId": "neonatology.bilirubin.hours-risk-assessment"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.014",
+      "sourceSha256": "50bb791174ddffbaa1a617cff46929f564698e1599d7299752ef12b474b72405",
+      "sourceLengthUtf16": 222,
+      "annotations": [
+        {
+          "id": "ann.9067f1504a83dee1b9a7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 96,
+            "end": 146,
+            "exact": "포합이 정상적으로 이루어져도 이 배출 단계가 막히면 포합체가 혈액 쪽으로 증가할 수 있다.",
+            "prefix": "송체로, 단순한 농도 차에 따른 확산과 구별된다. ",
+            "suffix": " 따라서 직접 빌리루빈 상승은 포합효소의 기능이 없"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "포합 후 배출 장애의 분획 결과",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.015",
+      "sourceSha256": "de154705bb5d61eb5ae3d893466bfe1d1872ad87c91de4df2ba2cb0ccfc1bb8b",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.016",
+      "sourceSha256": "1c5884e22c3ce68767fbd4891e2e5393f76a52a4ed532dc5f04e94200edc488a",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.018",
+      "sourceSha256": "7e8dd8789424401842439edad52c5623a2852f725e2f6b65ba704ef1494a2b2b",
+      "sourceLengthUtf16": 200,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.019",
+      "sourceSha256": "835178ff8096bac64afc4790724187f5289a829d4a645ca5f83d2598f54685a1",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.020",
+      "sourceSha256": "542529aa10348341cc9bc76b16ac211ed9be3d32901385fa42586df7a00368ac",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.022",
+      "sourceSha256": "74a180e41620f64bbfd61dcfa45342916ada2572c87ef243c49ca62611fe39c7",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.023",
+      "sourceSha256": "ad40ee50298797df52605d3b3feeb34da5fb1a30414233a6e14cc9211475c7a2",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.1b14faed0ae8b2babf3b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 34,
+            "exact": "델타 빌리루빈은 포합 빌리루빈이 알부민에 공유결합한 분획이다.",
+            "prefix": "",
+            "suffix": " 담즙정체가 지속되는 동안 형성되며 알부민의 제거 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "직접 분획의 회복 지연을 설명하는 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.2de53d5360d17952ced3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 35,
+            "end": 39,
+            "exact": "담즙정체",
+            "prefix": "은 포합 빌리루빈이 알부민에 공유결합한 분획이다. ",
+            "suffix": "가 지속되는 동안 형성되며 알부민의 제거 속도를 따"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B02.cholestasis",
+          "targetDocumentId": "hepatology.liver-diagnostics.cholestatic-jaundice"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.024",
+      "sourceSha256": "61a40e4b2b33d16d5f1a953206cee5ce3bbbc7fab342ae35488b1dccfc3933ef",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.026",
+      "sourceSha256": "b3a1f104eb37b4036d24e8b4896ad14847f319795a60e60dc758f3734b38dd87",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.bilirubin-transport.b.027",
+      "sourceSha256": "69b698e39ce2a56a295b92533f691f2984fd80588c21aabe1337b693e4bb184b",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    }
+  ]
+}

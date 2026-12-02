@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.muscle.cardiac-muscle",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "muscle",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "심근의 흥분–수축 연관",
+  "en": "Cardiac Excitation–Contraction Coupling"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.muscle.cardiac-muscle.lo.01",
+   "text": "심근과 골격근의 Ca²⁺ 방출 방식을 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.cardiac-muscle.lo.02",
+   "text": "심근에서 강축이 일어나지 않는 까닭을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.muscle.cardiac-muscle.b.b4547e205fdb",
+   "type": "heading",
+   "level": 2,
+   "text": "Ca²⁺에 의한 Ca²⁺ 방출"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.cardiac-muscle.b.957ce57bb8d9",
+   "type": "paragraph",
+   "markdown": "골격근에서는 T관 막의 DHP 수용체(L형 Ca²⁺ 통로)가 전압 감지기로서 근소포체의 라이아노딘 수용체와 기계적으로 연결되어 있어, 탈분극만으로 Ca²⁺ 방출 통로가 열린다. 그래서 세포 밖 Ca²⁺가 없어도 수축한다. 심근에서는 활동 전위의 고원기에 L형 Ca²⁺ 통로로 들어온 Ca²⁺가 라이아노딘 수용체를 열어 근소포체의 Ca²⁺를 끌어낸다. 따라서 세포 밖 Ca²⁺를 없애거나 L형 통로를 막으면 심근은 수축하지 못한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.cardiac-muscle.b.0960181f0991",
+   "type": "heading",
+   "level": 2,
+   "text": "긴 불응기"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.cardiac-muscle.b.bc97b2f60af8",
+   "type": "paragraph",
+   "markdown": "심근의 활동 전위는 Ca²⁺ 유입으로 생기는 고원기가 있어 200 ms 이상 이어지며, 불응기가 수축이 거의 끝날 때까지 계속된다. 그래서 수축이 겹치는 가중이나 강축이 일어나지 않고, 심장은 매번 이완하며 혈액을 채운다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.cardiac-muscle.b.eea37f9a113f",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 세포 밖 Ca²⁺ 의존성과 강축 여부를 함께 보면 심근과 골격근을 구별한다."
+  }
+ ],
+ "keyFacts": [
+  "골격근: DHP 수용체–라이아노딘 수용체 기계적 연결",
+  "심근: Ca²⁺ 유입이 Ca²⁺ 방출을 일으킴",
+  "심근은 강축 없음"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.ryanodine-receptor",
+   "ko": "라이아노딘 수용체",
+   "en": "ryanodine receptor",
+   "definition": "근소포체 막의 Ca²⁺ 방출 통로"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.cardiac-skeletal-calcium.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-animal-physiology.muscle.excitation-contraction",
+  "mdeet-animal-physiology.neuron.refractory-period",
+  "mdeet-animal-physiology.muscle.summation-tetanus",
+  "mdeet-animal-physiology.muscle.sliding-filament",
+  "mdeet-animal-physiology.muscle.smooth-muscle"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/muscle/sections/mdeet-animal-physiology.muscle.cardiac-muscle.json",
+ "prerequisites": []
+}

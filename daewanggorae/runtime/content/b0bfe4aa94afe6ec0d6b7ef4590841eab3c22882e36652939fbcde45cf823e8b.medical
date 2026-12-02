@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rheumatology.crystals.urate-deposition",
+  "subjectId": "rheumatology",
+  "chapterId": "crystals",
+  "title": {
+    "ko": "요산 대사와 요산염 결정 침착",
+    "en": "Urate Metabolism and Monosodium Urate Deposition"
+  },
+  "path": "domains/05-internal-medicine/subjects/rheumatology/chapters/crystals/sections/rheumatology.crystals.urate-deposition.json",
+  "learningObjectives": [
+    {
+      "id": "rheumatology.crystals.urate-deposition.lo.01",
+      "text": "요산 생성·콩팥 및 장관 배설의 수지를 설명한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.lo.02",
+      "text": "과포화·핵생성·조직 환경을 결정 침착의 시간 경과와 연결한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.lo.03",
+      "text": "결정 인식과 IL-1·호중구 반응 및 염증 해소를 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "용질의 수지와 조직의 결정"
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.002",
+      "type": "paragraph",
+      "markdown": "요산은 사람의 퓨린 분해가 도달하는 주요 최종산물이다. 아데닌과 구아닌에서 나온 대사산물은 하이포잔틴·잔틴 계통을 거쳐 요산으로 전환된다. 잔틴산화환원효소는 이 마지막 산화 과정에 관여한다. 사람에서는 요산을 알란토인으로 더 분해하는 요산산화효소의 기능이 소실되어 있으므로, 생성된 요산의 처리는 주로 몸 밖으로 배설하는 경로에 의존한다. 혈중 요산 농도를 이해할 때에는 식사에서 들어오는 퓨린뿐 아니라 지속적인 체내 핵산 회전과 장관·콩팥의 제거 능력을 함께 고려한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.003",
+      "type": "paragraph",
+      "markdown": "혈액검사의 요산 값은 채혈 순간 혈장에 녹아 있는 농도이고, 조직에 남아 있는 요산염 결정의 총량을 직접 계수한 값은 아니다. 생성과 배설이 장기간 비슷한 수준을 유지하면 혈중 농도도 일정해질 수 있지만, 그 수준이 결정의 안정한 용해를 허용하는지는 별개의 물리화학적 문제다. 농도가 높은 상태가 오래 지속될수록 침착 기회가 누적되며, 이미 형성된 결정은 이후 한 차례 정상 범위의 검사값이 나왔다고 즉시 소실되지 않는다. 현재 농도와 누적 결정 부담을 분리하면 무증상 고요산혈증과 발작 사이의 시간차를 설명할 수 있다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.004",
+      "type": "paragraph",
+      "markdown": "요산저하치료가 생성 속도를 줄이거나 배설을 늘리는 데 비해, 발작 치료제는 결정이 유발한 염증 반응을 억제한다. 따라서 혈중 요산과 통증이 서로 다른 속도로 변하는 것은 예상 가능한 현상이다. 항염증제로 며칠 사이 관절의 열감이 사라져도 결정 저장량은 남을 수 있다. 반대로 요산이 낮아지는 치료를 시작한 직후에는 기존 침착물의 변화와 관련하여 발작이 생길 수 있다. 이 두 시간축을 섞으면 항염증 반응을 완치로 판단하거나 치료 초기 발작을 요산저하 실패로 오인하게 된다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "콩팥과 장관이 나누어 맡는 배설"
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.006",
+      "type": "paragraph",
+      "markdown": "콩팥의 요산 취급에는 사구체여과와 근위세뇨관의 재흡수·분비가 함께 참여한다. 소변으로 나가는 요산은 여과된 양에서 재흡수량을 빼고 분비량을 더한 순수지의 결과다. 근위세뇨관 관강 쪽의 URAT1은 유기 음이온과 요산을 교환하여 요산 재흡수에 관여하며, 혈액 쪽으로의 이동에는 GLUT9 등 다른 운반 경로가 연결된다. 어느 한 수송체의 기능만으로 최종 배설량 전체를 설명하기 어려운 이유는 상피세포의 양쪽 막을 지나는 이동과 반대 방향의 분비가 동시에 작동하기 때문이다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.007",
+      "type": "paragraph",
+      "markdown": "ABCG2는 요산을 세포 밖으로 내보내는 수송체로 콩팥뿐 아니라 장관 배설에도 관여한다. 장관으로 나가는 양이 감소하면 콩팥으로 처리해야 할 부하가 커질 수 있다. 이때 하루 소변 요산 배설량이 높아졌다는 소견을 모두 요산 과잉 생성으로 해석하면 신장 외 배설 저하를 놓친다. 사람의 유전적 연관 자료와 수송 기능 실험, 동물의 장관 배설 관찰은 이 경로가 고요산혈증에 기여함을 뒷받침한다. 다만 각 경로의 기여도를 특정 환자에서 유전자형 하나로 정확히 환산할 수 있는 것은 아니다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.008",
+      "type": "paragraph",
+      "markdown": "만성콩팥병에서는 전체 여과 능력 감소와 세뇨관 운반의 변화가 요산 제거에 영향을 준다. 같은 사구체여과율에서도 약물과 체액 상태, 수송체 기능에 따라 요산 농도가 다를 수 있다. 여과율을 요산 배설 능력과 일대일로 대응시키거나, 높은 요산을 근거로 콩팥 손상의 원인을 거꾸로 확정해서는 안 된다. 소변 배설량이나 요산 분획배설률을 측정했다면 식사·약물·채뇨의 완전성과 검사 당시의 생리 상태가 해석 조건이 된다. 만성콩팥병의 평가는 손상의 만성성과 여과율·알부민뇨를 별도로 확인하는 과정이다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "생성 증가와 제거 감소의 임상적 배경"
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.010",
+      "type": "paragraph",
+      "markdown": "핵산이 빠르게 분해되는 상황에서는 요산 생성 부하가 증가할 수 있다. 세포 회전이 큰 혈액질환이나 항암치료 후의 급격한 세포 붕괴는 일상적인 식이 관련 상승과 구분해야 한다. 드문 선천성 퓨린 대사 이상도 심한 고요산혈증의 원인이 될 수 있으므로 어린 연령의 발병과 현저한 가족력, 신경학적 이상 같은 동반 소견은 원인 평가의 방향을 바꾼다. 그러나 대부분의 성인 통풍에서 모든 환자에게 희귀 대사질환 검사를 시행하는 접근은 적절하지 않다. 생성 부하의 크기와 흔한 배설 장애를 병력에 따라 비교한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.011",
+      "type": "paragraph",
+      "markdown": "이뇨제는 체액 상태와 세뇨관의 요산 취급을 바꾸어 요산 농도를 높일 수 있다. 저용량 아스피린이나 칼시뉴린 억제제 등도 약물력에서 확인할 대상이다. 약물이 기여한다고 판단하더라도 그 약물의 원래 적응증과 대체 가능성을 따져야 한다. 예를 들어 심혈관 예방 목적의 아스피린을 요산 수치만 보고 중단하면 다른 임상 이득을 잃는다. 고혈압 약제를 조정할 수 있는 경우와 심부전의 체액 조절 때문에 이뇨제가 필요한 경우는 같은 처방 문제로 다루기 어렵다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.012",
+      "type": "paragraph",
+      "markdown": "비만과 대사 이상, 과도한 음주와 특정 식습관은 통풍 위험과 관련된다. 알코올은 퓨린 부하와 대사 과정, 배설 환경에 여러 방식으로 작용하며, 과당의 빠른 대사는 ATP 소모와 퓨린 분해를 증가시키는 방향으로 연결될 수 있다. 이런 기전은 식이 조절의 근거가 되지만 개별 발작을 특정 음식 한 번의 섭취로 모두 설명하지는 못한다. 유전적 수송 능력과 콩팥 기능, 약물 노출이 오랫동안 누적된 배경 위에 생활 요인이 더해진다. 통풍을 식습관의 잘못만으로 규정하면 원인 평가와 지속 치료가 모두 좁아진다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "과포화에서 침착까지"
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.014",
+      "type": "paragraph",
+      "markdown": "생리적 조건에서 요산은 주로 이온화된 요산염으로 존재한다. 통풍에서 관찰되는 주된 침착물은 일나트륨요산염 결정(monosodium urate, MSU)이다. 용질 농도가 용해 평형을 넘어선 과포화 상태는 결정 형성의 배경이지만, 곧바로 모든 관절에 결정이 생긴다는 뜻은 아니다. 새로운 결정핵의 형성, 기존 결정 표면에서의 성장, 국소 조직의 조건이 침착 속도를 좌우한다. 실험 용액에서 얻은 하나의 용해도 값을 모든 조직의 발병 경계로 적용하기보다, 농도와 노출 기간 및 조직 환경을 함께 해석해야 한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.015",
+      "type": "paragraph",
+      "markdown": "말초 관절의 낮은 온도는 요산염의 용해에 불리한 조건이 될 수 있고, 연골과 관절주위 조직의 표면은 결정 형성의 장소가 된다. 첫째 중족지관절에 통풍이 흔한 현상에는 이러한 국소 조건과 반복되는 기계적 부하가 관련된다. 다만 이 설명이 발의 통증을 모두 통풍으로 분류하는 진단 기준이 되지는 않는다. 침착은 무증상 관절이나 힘줄에서도 확인될 수 있으며, 통증 부위와 침착 부위가 언제나 완전히 일치하지 않는다. 영상은 증상이 있는 부위와 질환에서 흔히 침범하는 부위를 함께 평가할 때 정보를 더한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.016",
+      "type": "paragraph",
+      "markdown": "결정의 용해 역시 시간에 의존한다. 혈중 요산을 지속적으로 낮추면 조직액과 침착물 사이의 평형이 용해 쪽으로 이동하지만, 큰 침착물이 줄어드는 데에는 작은 침착물보다 긴 시간이 필요할 수 있다. 채혈 때만 농도가 낮고 그 사이에는 다시 높은 상태로 돌아간다면 용해를 유지하기 어렵다. 장기 관리에서 반복 측정값과 복용 지속성을 확인하는 이유가 여기에 있다. 발작 사이에 진찰이 정상에 가까워도 결정이 남아 있을 수 있으므로, 임상 증상의 유무만으로 요산 저장량의 변화를 판단하지 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.017",
+      "type": "heading",
+      "level": 2,
+      "text": "결정을 인식하는 선천면역"
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.018",
+      "type": "paragraph",
+      "markdown": "조직에 존재하는 MSU 결정이 식세포에 섭취되면 세포 내 위험 신호가 형성되어 NLRP3 인플라마좀의 활성화와 연결될 수 있다. 이 복합체는 caspase-1을 통한 전구 사이토카인의 가공에 관여하고, 활성 IL-1β는 염증세포 유입과 국소 혈관 반응을 촉진한다. 결정의 존재와 충분한 염증 반응 사이에는 세포의 준비 상태와 주변 염증 환경이 개입한다. 그래서 같은 정도의 침착이 있어도 어떤 시점에는 격렬한 발작이 나타나고 다른 시점에는 증상이 거의 없을 수 있다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.019",
+      "type": "paragraph",
+      "markdown": "호중구가 대량 유입되면 결정 섭취와 염증 매개물질 방출이 이어지면서 관절의 급격한 부종과 통증이 증폭된다. 이 반응은 항원 특이 항체가 있어야만 시작되는 과정이 아니므로, 통풍을 전형적인 자가항체 매개 관절염의 틀에 맞추면 병태생리를 놓친다. 한편 무균성 결정 자극과 세균 감염은 호중구 유입과 IL-1 계통을 일부 공유한다. 관절액이 탁하거나 발열과 염증 수치 상승이 있다는 사실은 염증의 강도를 알려주지만, 미생물의 존재 여부에 대한 검사를 대신하지 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.020",
+      "type": "paragraph",
+      "markdown": "발작이 자연히 가라앉는 과정에는 염증의 증폭을 제한하는 기전도 참여한다. 연구에서는 높은 호중구 밀도에서 형성된 응집된 호중구세포외덫이 일부 사이토카인과 케모카인을 분해하는 현상이 관찰되었다. 이는 자극 물질이 남아 있어도 염증이 줄 수 있다는 설명을 제공하지만, 모든 통풍 발작의 종료를 하나의 경로로 환원하는 근거는 아니다. 염증 해소와 결정 제거가 서로 다른 과정이라는 점은 항염증제 중단 시점과 요산저하치료의 장기 지속 여부를 나누어 판단하는 바탕이 된다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.021",
+      "type": "paragraph",
+      "markdown": "장기간 결정이 축적되면 중심의 결정 집합과 이를 둘러싼 세포 반응이 결절을 이루며, 연부조직과 뼈의 구조 손상으로 이어질 수 있다. 통풍결절은 단지 과거 발작의 흔적이 아니라 지속되는 조직 침착의 임상적 표현이다. 관절의 가동 범위가 줄고 신발 착용이나 손 사용이 어려워지는 경우에는 현재 염증의 세기와 구조적 장애를 구분해 기록한다. 결정의 누적 부담을 줄이는 치료는 이후 염증의 재발 기회를 낮추는 동시에 이러한 장기 합병증의 기반을 바꾸는 것을 목표로 한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.022",
+      "type": "table",
+      "data": {
+        "columns": [
+          "수지의 변화",
+          "주된 해석",
+          "같이 확인할 조건"
+        ],
+        "rows": [
+          [
+            "생성 부하 증가",
+            "핵산 회전·퓨린 대사에서 유입 증가",
+            "세포 붕괴·관련 질환·시간 경과"
+          ],
+          [
+            "콩팥 순배설 감소",
+            "여과·재흡수·분비의 순수지 변화",
+            "신기능·체액·병용 약물"
+          ],
+          [
+            "장관 배설 감소",
+            "콩팥에 도달하는 처리 부하 증가 가능",
+            "신장 외 배설·ABCG2 관련 근거"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rheumatology.crystals.urate-deposition.b.023",
+      "type": "equation",
+      "latex": "\\frac{dM_{\\mathrm{urate}}}{dt}=P_{\\mathrm{urate}}-E_{\\mathrm{renal}}-E_{\\mathrm{intestinal}}",
+      "variables": {
+        "M_{urate}": "체내 총 요산량; 혈중 농도 자체가 아님",
+        "P_{urate}": "단위 시간당 생성량",
+        "E_{renal}": "단위 시간당 콩팥 순배설량",
+        "E_{intestinal}": "단위 시간당 장관 순배설량"
+      },
+      "assumptions": [
+        "생성량과 배설량은 같은 질량/시간 단위로 비교한다.",
+        "요산의 수지를 설명하는 단순화 모형으로, 각 경로의 환자별 비율을 고정하지 않는다.",
+        "농도만으로 총량을 환산하려면 분포와 조직 침착을 별도로 고려해야 한다."
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 류마티스 전문의 검수 미실시",
+      "국내 제제별 허가·급여 및 모든 특수군 처방의 전수 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "biochemistry.nucleotides.purine-pyrimidine",
+    "nephrology.ckd.evaluation"
+  ],
+  "relatedLessons": [
+    "rheumatology.crystals.gout-diagnosis",
+    "rheumatology.crystals.gout-flares",
+    "rheumatology.crystals.urate-lowering",
+    "rheumatology.crystals.cppd"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.endocrine.growth-hormone",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "endocrine",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "성장 호르몬과 IGF-1",
+  "en": "Growth Hormone and IGF-1"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.growth-hormone.lo.01",
+   "text": "GH–IGF-1 축의 조절과 음성 피드백을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.growth-hormone.lo.02",
+   "text": "호르몬 농도와 투여 반응으로 분비 결핍과 수용체 이상을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.growth-hormone.b.434495b72506",
+   "type": "heading",
+   "level": 2,
+   "text": "GH–IGF-1 축"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.growth-hormone.b.b6a19164fab3",
+   "type": "paragraph",
+   "markdown": "시상 하부의 GHRH는 뇌하수체 전엽의 GH 분비를 촉진하고 소마토스타틴은 억제한다. GH는 간과 여러 조직의 GH 수용체에 작용하여 IGF-1을 만들게 하고, IGF-1이 연골 세포의 증식을 촉진하여 뼈의 길이 성장을 일으킨다. GH 자체도 지방 분해와 혈당 상승 같은 대사 작용을 한다. IGF-1과 GH는 시상 하부와 뇌하수체에 작용하여 GH 분비를 억제한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.growth-hormone.b.6942e475e79b",
+   "type": "heading",
+   "level": 2,
+   "text": "결핍과 저항성"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.growth-hormone.b.45c38d448b2f",
+   "type": "paragraph",
+   "markdown": "GH 분비가 부족하면 GH와 IGF-1이 모두 낮고, GH를 투여하면 IGF-1이 늘어 성장이 회복된다. GH 수용체에 이상이 있으면 IGF-1이 낮아 음성 피드백이 약해지므로 GH는 오히려 높으며, GH를 투여해도 반응이 없어 IGF-1을 직접 투여해야 한다. 성장판이 닫히기 전 GH가 과다하면 거인증, 닫힌 뒤에는 말단 비대증이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.growth-hormone.b.d6c371179b90",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 호르몬과 그 하위 물질이 함께 낮으면 분비 결핍, 호르몬은 높고 하위 물질이 낮으면 수용체 이상을 의심한다."
+  }
+ ],
+ "keyFacts": [
+  "GH → 간 IGF-1 → 뼈 성장",
+  "GH 수용체 이상: GH ↑, IGF-1 ↓, GH 투여 무반응"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.insulin-like-growth-factor-1",
+   "ko": "IGF-1",
+   "en": "insulin-like growth factor 1",
+   "definition": "GH의 자극으로 주로 간에서 만들어져 성장을 촉진하는 펩타이드 호르몬"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.growth-hormone-igf1.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.endocrine.feedback-axes",
+  "mdeet-animal-physiology.endocrine.glucose-homeostasis",
+  "mdeet-animal-physiology.endocrine.calcium-homeostasis",
+  "mdeet-animal-physiology.endocrine.thyroid-axis",
+  "mdeet-animal-physiology.endocrine.appetite-regulation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/endocrine/sections/mdeet-animal-physiology.endocrine.growth-hormone.json",
+ "prerequisites": []
+}

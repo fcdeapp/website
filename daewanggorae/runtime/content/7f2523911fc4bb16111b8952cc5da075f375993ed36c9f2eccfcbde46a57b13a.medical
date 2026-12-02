@@ -1,0 +1,98 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.enzymes.temperature-ph",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "enzymes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "온도, pH와 효소의 변성",
+  "en": "Temperature, pH, and Enzyme Denaturation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.lo.01",
+   "text": "온도와 pH가 효소 반응 속도에 주는 영향을 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.lo.02",
+   "text": "가역적 활성 변화와 비가역적 변성을 구별한다."
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.lo.03",
+   "text": "최적 온도와 최적 pH의 의미를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.b.1c142357579e",
+   "type": "heading",
+   "level": 2,
+   "text": "최적 조건"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.b.c1d7e48ad7bb",
+   "type": "paragraph",
+   "markdown": "온도가 오르면 분자 운동이 활발해져 효소 반응 속도가 커지지만, 일정 온도를 넘으면 효소의 입체 구조를 유지하는 수소 결합, 이온 결합, 소수성 상호작용이 끊어져 활성이 급격히 떨어진다. 그래서 반응 속도는 어떤 온도에서 최대가 되며 이를 최적 온도라 한다. 사람 효소는 대개 체온 부근이 최적이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.b.633114bf844f",
+   "type": "paragraph",
+   "markdown": "pH가 바뀌면 활성 부위와 기질의 이온화 상태가 달라져 결합과 촉매 작용이 영향을 받는다. 위에서 작용하는 펩신은 pH 2 부근, 소장에서 작용하는 트립신은 pH 8 부근이 최적이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.b.465b91f687e1",
+   "type": "heading",
+   "level": 2,
+   "text": "되돌릴 수 있는가"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.b.0a081fc29eb6",
+   "type": "paragraph",
+   "markdown": "낮은 온도에서는 효소가 망가지지 않고 반응만 느려지므로 온도를 되돌리면 활성이 회복된다. 최적 pH에서 크게 벗어나지 않은 pH 변화도 많은 경우 되돌릴 수 있다. 반면 높은 열로 입체 구조가 완전히 풀리면 서로 엉겨 붙어 원래대로 돌아오지 못한다. 변성은 펩타이드 결합이 끊어지는 것이 아니므로 1차 구조는 유지된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.temperature-ph.b.bbf11ea2605e",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 처리 조건과 측정 조건이 다른 표에서는 '처리 중 활성'과 '되돌린 뒤 활성'을 따로 읽는다. 되돌린 뒤에도 낮으면 비가역적 변성이다."
+  }
+ ],
+ "keyFacts": [
+  "낮은 온도: 느려질 뿐 회복 가능",
+  "고온: 입체 구조 붕괴, 비가역적",
+  "변성은 1차 구조를 끊지 않는다"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.denaturation",
+   "ko": "변성",
+   "en": "denaturation",
+   "definition": "단백질의 입체 구조가 풀려 기능을 잃는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.biochem.enzyme-denaturation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.enzymes.kinetics-inhibition",
+  "mdeet-biochemistry.enzymes.allosteric-regulation",
+  "mdeet-biochemistry.enzymes.cofactors",
+  "mdeet-biochemistry.enzymes.catalytic-efficiency"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/enzymes/sections/mdeet-biochemistry.enzymes.temperature-ph.json",
+ "prerequisites": []
+}

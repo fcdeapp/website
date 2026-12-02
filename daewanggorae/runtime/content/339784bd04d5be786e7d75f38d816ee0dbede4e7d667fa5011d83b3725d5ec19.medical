@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "transfusion-medicine",
+  "title": {
+    "ko": "수혈의학"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "transfusion-medicine.chapter.compatibility",
+      "path": "domains/09-clinical-diagnostics/subjects/transfusion-medicine/chapters/compatibility/chapter.json"
+    },
+    {
+      "id": "transfusion-medicine.chapter.reactions",
+      "path": "domains/09-clinical-diagnostics/subjects/transfusion-medicine/chapters/reactions/chapter.json"
+    },
+    {
+      "id": "transfusion-medicine.chapter.patient-blood-management",
+      "path": "domains/09-clinical-diagnostics/subjects/transfusion-medicine/chapters/patient-blood-management/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "transfusion-medicine.plan.001",
+    "transfusion-medicine.plan.002",
+    "transfusion-medicine.plan.003",
+    "transfusion-medicine.plan.004",
+    "transfusion-medicine.plan.005",
+    "transfusion-medicine.plan.006",
+    "transfusion-medicine.compatibility.components-reactions",
+    "transfusion-medicine.reactions.initial-differential",
+    "transfusion-medicine.patient-blood-management.anemia-oxygen-decisions",
+    "transfusion-medicine.patient-blood-management.platelet-support",
+    "transfusion-medicine.patient-blood-management.plasma-fibrinogen",
+    "transfusion-medicine.patient-blood-management.major-hemorrhage",
+    "transfusion-medicine.patient-blood-management.blood-conservation"
+  ]
+}

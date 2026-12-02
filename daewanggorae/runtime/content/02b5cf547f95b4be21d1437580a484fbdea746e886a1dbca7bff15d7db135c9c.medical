@@ -1,0 +1,89 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.kinetics.consecutive-reactions",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "kinetics",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "연속 반응과 중간체",
+  "en": "Consecutive Reactions"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.consecutive-reactions.lo.01",
+   "text": "연속 1차 반응에서 반응물, 중간체, 생성물의 농도 변화를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.consecutive-reactions.lo.02",
+   "text": "중간체 농도가 최대일 때의 조건으로 속도 상수를 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.consecutive-reactions.b.bc8f101a0074",
+   "type": "heading",
+   "level": 2,
+   "text": "A → B → C"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.consecutive-reactions.b.35f374e0781a",
+   "type": "paragraph",
+   "markdown": "A가 B를 거쳐 C로 되는 연속 반응에서 각 단계가 1차 반응이면 [A]는 지수적으로 줄고, B는 생성 속도 k₁[A]와 소모 속도 k₂[B]의 차만큼 늘거나 준다. 처음에는 [B]가 늘다가 두 속도가 같아지는 순간 최대가 되고 이후 줄어든다. 전체 물질의 양은 보존되므로 [A] + [B] + [C]는 항상 [A]₀이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.consecutive-reactions.b.7fb748d8c59a",
+   "type": "equation",
+   "latex": "\\dfrac{d[B]}{dt} = k_1[A] - k_2[B] = 0 \\quad (\\text{[B]가 최대일 때})",
+   "caption": ""
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.consecutive-reactions.b.1dd2e1d640b4",
+   "type": "paragraph",
+   "markdown": "k₂가 k₁보다 훨씬 크면 B는 생기자마자 소모되어 거의 쌓이지 않고 C의 생성 속도는 첫 단계가 정한다. 반대로 k₁이 훨씬 크면 A가 빨리 B로 바뀌어 B가 많이 쌓이고 두 번째 단계가 속도 결정 단계가 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.consecutive-reactions.b.735a87867dc4",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** [B]가 최대인 시점에서 [A]와 [B]를 읽어 k₁[A] = k₂[B]에 넣으면 두 속도 상수의 비를 구한다."
+  }
+ ],
+ "keyFacts": [
+  "[B] 최대: k₁[A] = k₂[B]",
+  "[A] + [B] + [C] = [A]₀"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.reaction-intermediate",
+   "ko": "반응 중간체",
+   "en": "reaction intermediate",
+   "definition": "반응 도중 생겼다가 소모되어 전체 반응식에는 나타나지 않는 화학종"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.consecutive-first-order.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.rate-law",
+  "mdeet-general-chemistry.kinetics.integrated-rate-laws",
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.kinetics.reaction-mechanisms",
+  "mdeet-general-chemistry.kinetics.catalysis"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/kinetics/sections/mdeet-general-chemistry.kinetics.consecutive-reactions.json",
+ "prerequisites": []
+}

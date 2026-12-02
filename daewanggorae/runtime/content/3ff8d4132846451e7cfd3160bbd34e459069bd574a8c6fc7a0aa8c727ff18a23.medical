@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "diagnostic-pathology.integrated-diagnosis.report-discordance",
+  "subjectId": "diagnostic-pathology",
+  "chapterId": "integrated-diagnosis",
+  "title": {
+    "ko": "통합 병리보고서와 불일치의 재평가",
+    "en": "Integrated Pathology Reports and Discordance Review"
+  },
+  "learningObjectives": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.lo.01",
+      "text": "형태·임상·영상·분자 근거의 합치와 독립성을 평가한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.lo.02",
+      "text": "불일치를 검체·분석·해석·생물학적 층위로 나누어 재검토한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.lo.03",
+      "text": "검체 정체성·진단 범위·추가 확인·수정 전달을 보고에 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.001",
+      "type": "heading",
+      "text": "관찰·해석·진단을 구분하여 전달하기",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.002",
+      "type": "paragraph",
+      "markdown": "통합 병리보고서는 같은 검체에서 얻은 형태, 면역표현형과 분자 결과를 임상 질문에 맞추어 연결한다. 관찰은 실제로 보인 구조와 검출된 신호이고, 해석은 그 소견이 어느 진단을 얼마나 지지하는가에 관한 판단이다. 최종 진단에는 검체에서 확립한 범위가 반영되어야 한다. 제한된 세포집단에서 계통만 확인되었는데 원발장기와 세부 아형까지 확정하면 관찰의 범위를 넘어선다. 반대로 충분히 일치하는 근거가 있는데 검사를 나열하기만 하면 임상적으로 필요한 결론이 전달되지 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.003",
+      "type": "paragraph",
+      "markdown": "보고의 첫 부분에는 환자와 검체의 식별 정보, 채취 부위와 방법, 주요 진단을 명확하게 둔다. 보조검사 결과는 진단을 지지한 이유와 남은 감별을 설명하는 위치에 연결한다. 형태학적 진단이 가능한 상태에서 치료 표지자 검사가 진행 중이라면 어떤 부분이 확정되었고 무엇이 아직 추가될지 구분한다. 결과가 뒤늦게 도착할 때에는 기존 진단과의 관계가 드러나야 하며 검사 수치만 별도 문서에 남아 해석이 분리되지 않도록 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.004",
+      "type": "paragraph",
+      "markdown": "결과가 없다는 상태에도 여러 의미가 있다. 검사를 시행하지 않았는지, 적합한 종양이 없어 평가하지 못했는지, 기술적 실패가 있었는지, 유효한 검사에서 음성이었는지를 구별해야 한다. 예를 들어 분자 패널의 일부 영역만 품질을 충족하지 못했다면 전체 검사 실패와도 다르고 모든 영역의 음성과도 다르다. 이 차이는 다음 검체에서 무엇을 보완할지 결정한다. 보고서의 공란을 정상 또는 음성으로 해석하게 두지 않고 평가 범위를 명시한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.005",
+      "type": "heading",
+      "text": "합치하는 결과의 무게와 근거의 독립성",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.006",
+      "type": "paragraph",
+      "markdown": "서로 다른 자료가 같은 가설을 지지하면 진단의 설득력이 커지지만 검사 수만 세어 확신을 정할 수는 없다. 같은 단백질에 대한 두 항체가 모두 양성이어도 같은 항원 보존과 교차 반응의 영향을 공유할 수 있다. 같은 추출물로 반복한 분자검사도 검체 오염이나 병변 선택 오류를 함께 물려받을 수 있다. 확인하려는 문제가 형태의 오인인지, 분석 오류인지, 표본의 대표성인지에 따라 독립적으로 보완할 자료가 달라진다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.007",
+      "type": "paragraph",
+      "markdown": "형태와 단백질 발현, 핵산 결과의 합치는 질환의 정의에 비추어 해석한다. 특정 변화가 넓은 종양군에서 공유된다면 양성 결과는 세부 아형을 하나로 지정하지 못한다. 반대로 어떤 종양에서는 분자적 이상이 분류의 필수 요소가 될 수 있어 형태만으로 세부 진단을 완료하기 어렵다. 이때 검사 결과의 진단적 무게는 그 질환에서의 특이도와 분류 규칙에 달려 있다. 최신 분류의 세부 기준이 필요한 경우 해당 종양 체계를 확인하고 다른 장기의 규칙을 섞지 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.008",
+      "type": "paragraph",
+      "markdown": "전이와 새로운 원발종양을 구분할 때에는 이전 종양과 현재 병변을 나란히 비교하는 자료가 유용하다. 공통된 형태와 드문 분자 특성은 관계를 지지할 수 있으나 흔한 변이가 같다는 이유만으로 두 병변의 기원이 같다고 확정할 수는 없다. 치료 뒤 형태와 발현이 달라졌을 가능성도 검토한다. 과거 병리진단명이 같다는 기록보다 실제 절편과 검사 범위를 확보하는 것이 해석에 더 직접적인 정보를 줄 수 있다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.009",
+      "type": "heading",
+      "text": "불일치가 생긴 층위를 찾는 순서",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.010",
+      "type": "paragraph",
+      "markdown": "불일치는 임상·영상이 가리키는 병변, 제출된 조직, 형태 판독, 보조검사의 대상과 신호 사이 어느 단계에서도 생길 수 있다. 먼저 같은 환자의 같은 부위와 시점 자료를 비교하는지 확인하고, 절편에 임상 질문의 병변이 있는지 본다. 이후 염색 대조와 핵산 품질, 표적 범위 및 판정 기준을 점검한다. 마지막으로 모든 검사가 적합한데도 남는 차이가 질환의 이질성이나 알려진 예외로 설명되는지 검토한다. 생물학적 예외는 검체와 기술 검토를 생략하는 설명이 아니다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.011",
+      "type": "paragraph",
+      "markdown": "가상의 예로 영상에서 커지는 종괴가 있는데 생검에는 염증과 섬유화만 보인 상황을 생각할 수 있다. 현미경 판독은 제출된 조직의 소견으로서 옳을 수 있으나 그 조직이 종괴의 주된 병변을 대표하는지는 남아 있다. 바늘이 지나간 위치, 종괴 내부의 괴사와 살아 있는 부분, 표본의 깊이 등을 함께 검토한다. 추가 검체를 얻는다면 최초 표본과 다른 정보를 얻을 위치를 정해야 하며, 기존 조직에 염색을 더하는 것만으로 채취하지 않은 병변을 확인할 수는 없다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.012",
+      "type": "paragraph",
+      "markdown": "면역염색과 형태가 맞지 않으면 병변 세포를 제대로 선택했는지 먼저 확인한다. 종양 주변의 정상 상피가 양성인데 이를 종양 발현으로 읽었거나, 작은 종양이 연속 절편에서 사라졌을 수 있다. 대조가 부적절하면 음성 결과를 확정하지 않고 해당 항원과 검체 조건의 검증 범위를 검토한다. 재염색은 반응 조건이나 기술적 실패가 의심될 때 유용하다. 같은 부적합 표본에 같은 조건을 반복하면 같은 오류가 재현될 수 있어 재검의 목적을 분명하게 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.013",
+      "type": "paragraph",
+      "markdown": "형태상 의심한 재배열이 FISH 또는 서열검사에서 확인되지 않으면 두 방법의 검출 범위와 판독 가능한 종양세포를 비교한다. 탐침 바깥의 변화, 패널이 포괄하지 않는 절단 위치, 낮은 종양함량과 품질 저하가 서로 다른 방식으로 미검출을 만들 수 있다. 양성인 방법이 항상 더 민감하거나 더 정확한 것은 아니며, 양성 신호의 배경 오류도 검토한다. 다른 원리를 이용한 확인은 최초 결과의 어떤 가정을 검증하는지 정한 뒤 시행한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.014",
+      "type": "heading",
+      "text": "검체 정체성과 교차 오염의 재확인",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.015",
+      "type": "paragraph",
+      "markdown": "임상적으로 매우 이례적인 결과가 나오면 검체 정체성도 점검 대상이 된다. 의뢰서와 용기, 카세트, 블록, 절편 및 추출 튜브의 식별 정보가 이어지는지 확인하고 채취 위치와 좌우를 비교한다. 같은 환자의 서로 다른 부위가 바뀐 경우에는 환자 식별자만 일치해도 문제가 남는다. 바코드는 추적을 돕지만 처음 잘못 부착한 정보를 스스로 바로잡지는 못하므로 기록의 연속성과 실제 조직의 종류를 함께 검토한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.016",
+      "type": "paragraph",
+      "markdown": "다른 검체의 작은 조직 조각이나 핵산이 섞이면 원래 병변과 맞지 않는 신호가 나타날 수 있다. 떠 있는 이물 조직이 의심되면 원래 절편의 위치와 주변 구조, 다른 절편과 블록에서의 재현을 살핀다. 분자검사에서는 작업 기록과 음성 대조, 추출 및 분석 과정을 확인한다. 오염을 의심한다는 이유만으로 불편한 양성을 임의로 제외하지 않고 근거를 기록해야 한다. 반대로 반복 검사 양성도 같은 오염원을 공유했다면 정체성의 독립 확인이 되지 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.017",
+      "type": "paragraph",
+      "markdown": "선택적 정체성 확인 검사가 필요한 경우에는 대조할 검체와 비교 목적을 적절히 정한다. 분자 양상이 다르다는 사실만으로 환자가 다르다고 판단하면 종양 진화나 분석 범위 차이를 정체성 오류로 오인할 수 있다. 필요한 비교는 환자 식별을 위한 것인지, 두 종양의 클론 관계를 보기 위한 것인지 구분한다. 검체 바뀜이 확인되면 영향받은 결과와 전달 경로를 추적하고 수정 보고와 임상 연락을 연결해야 하며, 잘못된 결과가 남지 않도록 변경 이력을 보존한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.018",
+      "type": "heading",
+      "text": "불확실성을 줄이는 다음 행동",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.019",
+      "type": "paragraph",
+      "markdown": "구조화된 보고 항목은 평가 여부를 빠뜨리지 않게 돕지만 설명이 필요한 예외까지 대체하지는 못한다. 정형 칸에 음성과 평가 불가를 같은 값으로 입력하면 전산상으로는 완성된 보고처럼 보여도 해석의 한계가 사라진다. 필수 결론과 함께 검체 제한, 불일치의 요지 및 진행 중 검사를 간결한 주석으로 연결한다. 어떤 추가 정보가 오면 현재 결론이 달라질 수 있는지도 명확히 하면 후속 결과가 처음 보고와 단절되는 일을 줄일 수 있다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.020",
+      "type": "paragraph",
+      "markdown": "검사가 필요한 순서와 결과를 기다릴 수 있는 시간은 임상 질문에 따라 다르다. 빠른 계통 확인이 우선인 상황과 충분한 조직으로 여러 치료 표지를 함께 평가해야 하는 상황을 같은 검사의 반복으로 처리하지 않는다. 재채취가 어렵다면 남은 절편과 블록을 어떤 검사에 사용할지 의뢰팀과 조정한다. 신속성을 위해 확인되지 않은 세부 진단을 앞당겨 확정하는 대신 우선 답할 수 있는 범위를 전달하고, 최종 분류에 필요한 조건을 구체적으로 남긴다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.021",
+      "type": "paragraph",
+      "markdown": "불일치가 해결되어 결과가 바뀌면 수정된 진단명만 전산에 덮어쓰는 것으로 전달이 완료되지는 않는다. 어떤 결과가 변경되었고 환자 관리에 어떤 차이가 있는지 담당 진료팀이 알 수 있어야 한다. 검체 정체성 문제라면 같은 처리 경로에 있던 다른 결과에도 영향이 있는지 검토한다. 변경 근거와 연락 내용을 기록하면 과거 보고를 이용하던 사람이 서로 다른 결론을 동시에 적용하는 혼선을 줄일 수 있다. 구체적인 수정 절차는 기관의 품질관리 체계 안에서 시행한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.022",
+      "type": "paragraph",
+      "markdown": "불확실한 보고는 막연히 가능성을 늘어놓기보다 현재 확실한 범위와 다음에 풀 질문을 제시한다. 계통은 확인되었으나 아형을 정할 조직 구조가 부족한지, 분류는 가능하지만 치료 표지자 검체가 부족한지에 따라 추가 채취의 목적이 다르다. 추가 검사가 실제 관리에 영향을 줄 가능성과 조직 소모, 재채취의 위험 및 결과 소요시간을 함께 고려한다. 임상진료팀과의 논의는 불완전한 근거를 완전한 진단처럼 포장하지 않으면서 필요한 결정을 돕는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.023",
+      "type": "paragraph",
+      "markdown": "독립적인 재검토는 동일한 슬라이드를 다시 보는 것 외에 임상 정보와 감별의 적절성, 대조와 기술 조건까지 평가하는 과정이다. 의견 차이가 나면 단순한 진단명 불일치인지 치료에 영향을 주는 차이인지 구별하고, 필요한 자료를 제때 확보한다. 검토 과정과 수정 근거를 문서화하면 비슷한 오류가 반복되는 영역을 찾을 수 있다. 검토는 치료가 이미 끝난 뒤의 통계에 그치지 않고 환자 관리에 반영될 시점에 이루어져야 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.024",
+      "type": "paragraph",
+      "markdown": "분자 결과가 추가되거나 새로운 지식으로 기존 변이의 의미가 달라졌을 때에는 해석 시점과 변경 내용을 명확히 한다. 같은 결과를 다시 해석한 것인지 새 검체에서 다른 변화를 확인한 것인지가 구분되어야 시간에 따른 종양 변화와 지식의 변화를 혼동하지 않는다. 완성된 통합 보고서는 관찰한 범위에서 진단의 근거를 설명하고, 남은 한계가 어느 결정에 영향을 주는지 드러낸다. 이후 결과가 들어오면 그 질문을 이어서 평가할 수 있는 구조를 유지한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "불일치 위치",
+          "다시 볼 자료",
+          "추가 확인의 목적"
+        ],
+        "rows": [
+          [
+            "표본 대표성",
+            "채취 위치·영상·유효 병변",
+            "질문을 대표하는 조직 확보"
+          ],
+          [
+            "검사 적합성",
+            "대조·핵산·표적과 판정 범위",
+            "기술적 실패와 유효 미검출 구별"
+          ],
+          [
+            "정체성",
+            "환자·부위·블록·슬라이드·추출 기록",
+            "바뀜/오염과 생물학 차이 구별"
+          ],
+          [
+            "해석",
+            "이전 절편·다른 원리·독립 검토",
+            "진단 범위와 수정 필요성 판단"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 병리 전문의 검수 미실시",
+      "핵심 원리·해석 범위의 선택적 근거 대조이며 개별 암종 분류·치료 적응증 전수 검증은 아님"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.report-discordance.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "diagnostic-pathology.integrated-diagnosis.morphology-patterns",
+    "diagnostic-pathology.integrated-diagnosis.stains-panels",
+    "diagnostic-pathology.integrated-diagnosis.molecular-methods"
+  ],
+  "relatedLessons": [
+    "diagnostic-pathology.specimen.interpretation"
+  ]
+}

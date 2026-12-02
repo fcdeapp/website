@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.replication-expression.telomeres",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "replication-expression",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "텔로미어와 텔로머레이스",
+  "en": "Telomeres and Telomerase"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.lo.01",
+   "text": "선형 염색체의 말단 복제 문제를 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.lo.02",
+   "text": "텔로머레이스의 구성과 작용을 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.lo.03",
+   "text": "세포 종류에 따른 텔로미어 길이 변화를 해석한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.b.91ec471887cf",
+   "type": "heading",
+   "level": 2,
+   "text": "말단 복제 문제"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.b.a3de1e174aac",
+   "type": "paragraph",
+   "markdown": "DNA 중합 효소는 이미 있는 3′-OH에만 뉴클레오타이드를 붙인다. 선형 염색체의 끝에서 지연 가닥의 마지막 RNA 프라이머가 제거되면 그 자리를 채울 3′-OH가 없어서 새 가닥의 5′ 끝이 짧아진다. 그래서 복제할 때마다 염색체 끝이 조금씩 줄어든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.b.ea62f6966c4f",
+   "type": "paragraph",
+   "markdown": "염색체 끝에는 TTAGGG 같은 짧은 서열이 수천 번 반복된 텔로미어가 있어 유전자가 직접 잘려 나가는 것을 막는다. 텔로미어가 일정 길이 이하로 짧아지면 세포는 분열을 멈추는데, 사람 섬유아세포를 배양하면 50~70회 정도 분열한 뒤 멈추는 것도 이와 관련이 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.b.170a63fe9f20",
+   "type": "heading",
+   "level": 2,
+   "text": "텔로머레이스"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.b.ae857adf5453",
+   "type": "paragraph",
+   "markdown": "텔로머레이스는 단백질 소단위체(TERT)와 RNA로 이루어진 효소로, 자신의 RNA를 주형으로 DNA의 3′ 끝에 반복 서열을 덧붙인다. RNA를 주형으로 DNA를 만드므로 역전사 효소의 일종이다. 늘어난 3′ 끝을 주형으로 프라이머가 다시 붙어 상대 가닥도 채워진다. 생식세포와 줄기세포, 대부분의 암세포에는 텔로머레이스 활성이 있고, 분화한 체세포에는 거의 없다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.telomeres.b.35272d49a1e5",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 분열 횟수에 따른 길이 표에서는 텔로머레이스 활성 유무와 길이 변화, 분열 지속 여부를 한 줄씩 대응시킨다."
+  }
+ ],
+ "keyFacts": [
+  "지연 가닥 끝 프라이머 자리 → 말단이 짧아짐",
+  "텔로머레이스 = TERT + RNA 주형(역전사 효소)",
+  "생식세포·줄기세포·암세포에서 활성"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.telomere",
+   "ko": "텔로미어",
+   "en": "telomere",
+   "definition": "선형 염색체 끝에 있는 짧은 반복 서열과 그에 결합한 단백질 구조"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.telomerase-tert.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.pcr-restriction",
+  "mdeet-genetics.replication-expression.transcription-translation",
+  "mdeet-genetics.replication-expression.semiconservative",
+  "mdeet-genetics.replication-expression.genetic-code-mutations",
+  "mdeet-genetics.replication-expression.replication-enzymes",
+  "mdeet-genetics.replication-expression.rna-splicing"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/replication-expression/sections/mdeet-genetics.replication-expression.telomeres.json",
+ "prerequisites": []
+}

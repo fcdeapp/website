@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "membrane-transport",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "삼투와 장성",
+  "en": "Osmosis and Tonicity"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.lo.01",
+   "text": "삼투 농도를 용질의 해리를 고려해 계산한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.lo.02",
+   "text": "삼투 농도와 장성을 구별한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.lo.03",
+   "text": "용액에 넣은 세포의 부피 변화를 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.b.785f1c35c41f",
+   "type": "heading",
+   "level": 2,
+   "text": "삼투 농도"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.b.101b03660c8b",
+   "type": "paragraph",
+   "markdown": "삼투는 반투과성 막을 사이에 두고 물이 용질 입자 농도가 낮은 쪽에서 높은 쪽으로 이동하는 현상이다. 삼투 농도는 용질 입자의 총 농도이므로 이온화하는 물질은 입자 수를 곱한다. 0.15 M NaCl은 Na⁺과 Cl⁻로 나뉘어 약 300 mOsm/L가 되고, 이는 사람 체액의 삼투 농도와 비슷하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.b.7f545592b4b3",
+   "type": "heading",
+   "level": 2,
+   "text": "장성은 막을 통과하지 못하는 용질이 정한다"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.b.6d5877125bd6",
+   "type": "paragraph",
+   "markdown": "장성은 세포를 용액에 넣었을 때 세포 부피가 어떻게 변하는지로 정의한다. 막을 자유롭게 통과하는 용질(요소, 글리세롤 등)은 결국 세포 안팎 농도가 같아지므로 물의 순이동을 지속시키지 못한다. 그래서 삼투 농도가 세포와 같은 요소 용액이라도 요소가 세포 안으로 들어가면 세포 내부 입자가 늘어 물이 따라 들어가고, 적혈구는 부풀어 터진다(용혈). 이 용액은 등삼투이지만 저장액이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.b.d0ade6aa3e57",
+   "type": "paragraph",
+   "markdown": "고장액에 넣은 동물 세포는 물이 빠져나가 쭈그러들고, 저장액에서는 부풀어 터질 수 있다. 식물 세포는 세포벽 때문에 저장액에서 터지지 않고 팽압이 생기며, 고장액에서는 원형질 분리가 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.osmosis-tonicity.b.fdb09e345c1d",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 용액 이름이 가려진 채 관찰 결과가 표로 나온다. 각 용액의 삼투 농도를 계산하고, 그 용질이 막을 통과하는지를 따로 표시한 뒤 결과와 짝짓는다."
+  }
+ ],
+ "keyFacts": [
+  "삼투 농도 = 용질 입자의 총 농도",
+  "막 투과성 용질은 장성에 기여하지 않는다.",
+  "등삼투 요소 용액은 저장액으로 작용한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.tonicity",
+   "ko": "장성",
+   "en": "tonicity",
+   "definition": "용액이 세포의 부피 변화에 미치는 효과"
+  },
+  {
+   "conceptId": "concept.mdeet.hemolysis",
+   "ko": "용혈",
+   "en": "hemolysis",
+   "definition": "적혈구가 부풀어 터지는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.tonicity-red-cells.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.secondary-active",
+  "mdeet-cell-biology.membrane-transport.transport-kinetics",
+  "mdeet-cell-biology.membrane-transport.endocytosis",
+  "mdeet-cell-biology.membrane-transport.na-k-pump",
+  "mdeet-cell-biology.membrane-transport.water-channels",
+  "mdeet-cell-biology.membrane-transport.lipid-permeability"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/membrane-transport/sections/mdeet-cell-biology.membrane-transport.osmosis-tonicity.json",
+ "prerequisites": []
+}

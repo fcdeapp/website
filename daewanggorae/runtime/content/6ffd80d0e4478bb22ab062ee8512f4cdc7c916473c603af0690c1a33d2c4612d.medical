@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.neuron.neuromuscular-junction",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "neuron",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "신경–근육 접합부",
+  "en": "The Neuromuscular Junction"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.lo.01",
+   "text": "신경–근육 접합부에서 흥분이 전달되는 과정을 순서대로 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.lo.02",
+   "text": "접합부에 작용하는 물질을 작용 지점에 따라 분류한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.lo.03",
+   "text": "측정 자료로 물질의 작용 지점을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.b.7f991ccca7bb",
+   "type": "heading",
+   "level": 2,
+   "text": "전달 과정"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.b.0ea468732dcb",
+   "type": "paragraph",
+   "markdown": "운동 뉴런의 활동 전위가 축삭 말단에 이르면 전압 개폐성 Ca²⁺ 통로가 열려 Ca²⁺이 들어오고, ACh가 든 시냅스 소포가 세포막과 융합하여 ACh를 내보낸다. ACh는 근육 세포막의 니코틴성 ACh 수용체에 결합하여 양이온 통로를 열고, 근육 세포막이 탈분극되어 종판 전위가 생긴다. 종판 전위가 역치를 넘으면 근육 세포에 활동 전위가 생겨 수축이 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.b.a6108c3dda13",
+   "type": "paragraph",
+   "markdown": "시냅스 틈의 ACh는 아세틸콜린에스터레이스에 의해 빠르게 분해되어 한 번의 자극에 한 번의 반응만 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.b.fd119aa23279",
+   "type": "heading",
+   "level": 2,
+   "text": "작용 지점에 따른 물질"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.b.1714b2baf2c7",
+   "type": "paragraph",
+   "markdown": "보툴리눔 독소는 소포의 융합을 막아 ACh 방출을 줄인다. 쿠라레는 수용체에 ACh 대신 결합하여 종판 전위를 줄이지만 ACh 방출량은 그대로이다. 네오스티그민 같은 아세틸콜린에스터레이스 억제제는 ACh의 분해를 늦춰 종판 전위를 크고 길게 만들며, 쿠라레의 작용을 일부 되돌린다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.neuromuscular-junction.b.fdc3997c2af4",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 표에서 ACh 방출량, 종판 전위, 수축을 차례로 비교한다. 방출량이 줄면 축삭 말단, 방출량은 같고 종판 전위만 줄면 수용체, 종판 전위가 커지면 분해 단계의 문제이다."
+  }
+ ],
+ "keyFacts": [
+  "Ca²⁺ 유입 → 소포 융합 → ACh → 니코틴성 수용체 → 종판 전위",
+  "보툴리눔 독소: 방출 억제",
+  "쿠라레: 수용체 차단",
+  "AChE 억제제: 분해 억제, 종판 전위 증가"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.end-plate-potential",
+   "ko": "종판 전위",
+   "en": "end-plate potential",
+   "definition": "신경–근육 접합부에서 ACh에 의해 근육 세포막에 생기는 국소 탈분극"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.neuromuscular-junction-drugs.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-animal-physiology.neuron.synaptic-integration",
+  "mdeet-animal-physiology.neuron.resting-potential",
+  "mdeet-animal-physiology.neuron.myelin-conduction",
+  "mdeet-animal-physiology.neuron.autonomic",
+  "mdeet-animal-physiology.neuron.refractory-period"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/neuron/sections/mdeet-animal-physiology.neuron.neuromuscular-junction.json",
+ "prerequisites": []
+}

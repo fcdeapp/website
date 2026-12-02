@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "substitution-elimination",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "친핵성과 용매 효과",
+  "en": "Nucleophilicity and Solvent Effects"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.lo.01",
+   "text": "친핵성과 염기도의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.lo.02",
+   "text": "양성자성 용매와 비양성자성 용매가 SN2 반응에 주는 영향을 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.lo.03",
+   "text": "용매에 따라 할로젠화 이온의 친핵성 순서가 달라지는 까닭을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.b.1b464dab4d13",
+   "type": "heading",
+   "level": 2,
+   "text": "친핵성과 염기도"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.b.86897d64e96c",
+   "type": "paragraph",
+   "markdown": "친핵성은 전자쌍으로 탄소를 공격하는 속도, 염기도는 H⁺와 결합하려는 평형의 정도이다. 같은 주기에서는 둘이 대체로 같은 순서이지만, 같은 족에서는 용매에 따라 순서가 뒤바뀔 수 있다. 공격하는 원자가 클수록 전자 구름이 쉽게 변형되어(편극성) 멀리서도 탄소와 결합을 만들기 쉽다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.b.33cd8f1a532a",
+   "type": "heading",
+   "level": 2,
+   "text": "용매가 음이온을 붙잡는다"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.b.82d0bf7c1b4f",
+   "type": "paragraph",
+   "markdown": "물과 알코올 같은 양성자성 용매는 O–H로 음이온과 수소 결합을 하여 둘러싼다. 전하가 작은 부피에 몰린 F⁻가 가장 강하게 붙잡혀 반응성이 크게 떨어지므로, 양성자성 용매에서 할로젠화 이온의 친핵성은 I⁻ > Br⁻ > Cl⁻ > F⁻ 순이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.b.c03dfaca6777",
+   "type": "paragraph",
+   "markdown": "DMF, DMSO, 아세톤, 아세토나이트릴 같은 극성 비양성자성 용매는 양이온은 잘 용매화하지만 음이온과는 수소 결합을 하지 못한다. 음이온이 거의 맨몸으로 남아 SN2 반응이 빨라지고, 친핵성 순서는 염기도 순서인 F⁻ > Cl⁻ > Br⁻ > I⁻에 가까워진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.b.03fe267627e1",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 용매 이름이 나오면 O–H나 N–H가 있는지부터 확인해 양성자성인지 비양성자성인지 정한다. 그다음 할로젠화 이온 순서가 크기 순서인지 염기도 순서인지 대응시킨다."
+  }
+ ],
+ "keyFacts": [
+  "양성자성 용매: 작은 음이온일수록 강하게 용매화",
+  "양성자성: I⁻ > Br⁻ > Cl⁻ > F⁻",
+  "극성 비양성자성: 염기도 순서, SN2 가속"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.polar-aprotic-solvent",
+   "ko": "극성 비양성자성 용매",
+   "en": "polar aprotic solvent",
+   "definition": "극성이 크지만 O–H나 N–H가 없어 수소 결합 주개가 되지 못하는 용매"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.nucleophile-solvent.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.bonding.intermolecular-forces",
+  "mdeet-organic-chemistry.substitution-elimination.sn1-sn2",
+  "mdeet-organic-chemistry.substitution-elimination.e2-regioselectivity",
+  "mdeet-organic-chemistry.substitution-elimination.e1-rearrangement",
+  "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions",
+  "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/substitution-elimination/sections/mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent.json",
+ "prerequisites": []
+}

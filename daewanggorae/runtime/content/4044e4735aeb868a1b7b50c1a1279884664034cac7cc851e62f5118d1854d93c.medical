@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "hematology.hemolysis.enzyme-disorders",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.002",
+      "sourceSha256": "10ba5e0908c0ddf8e51a134e7cb8b6d6e3d6a56c30711187ab24e89653c097f6",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.003",
+      "sourceSha256": "2eb770a1f56edb3e23fd58f4c52b29d895e7feed0d583310965abdc8f523eebb",
+      "sourceLengthUtf16": 293,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.004",
+      "sourceSha256": "b725f9792ff7e180bb82c54353a5e1ecf06929d3f522b4ce604945edddb6017d",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.a2d8edf8954301348749",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 104,
+            "end": 155,
+            "exact": "전체 적혈구의 평균 효소 활성이 참고범위 안에 있더라도 취약한 세포 집단이 존재할 수 있다.",
+            "prefix": " 결핍 세포가 섞이며 그 비중이 사람마다 다르다. ",
+            "suffix": " 성별이나 가족력만으로 임상 위험을 고정하지 않고 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.006",
+      "sourceSha256": "de51fd09e6a57c80f1ff7a4a254c363e7fa86d5db8ee1c1fb65738b84e9970f4",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.007",
+      "sourceSha256": "d9cb612897eb97ad782c86f17a6b522c59a9e7bdcaa67949b2c032b685116dba",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.008",
+      "sourceSha256": "5bd8a079af88951c3235fbf0744466bb9e69f6d0904d8b61f2cbc54b735ba8a7",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.010",
+      "sourceSha256": "0daef980f2bbfb4be9ce63b247f750d7c9a84d1c73fd1d380701c87cefcc4ffd",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.e32aec3a55b17960d2b6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 74,
+            "exact": "급성 용혈 중 또는 직후에 시행한 G6PD 활성 검사는 가장 취약한 세포가 이미 소실되고 망상적혈구가 증가하여 결핍을 가릴 수 있다.",
+            "prefix": "",
+            "suffix": " 최근 수혈은 정상 공여 적혈구를 섞어 평균 활성치"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.b915215efceadf203b1d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 50,
+            "end": 55,
+            "exact": "망상적혈구",
+            "prefix": "D 활성 검사는 가장 취약한 세포가 이미 소실되고 ",
+            "suffix": "가 증가하여 결핍을 가릴 수 있다. 최근 수혈은 정"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.fec5506483a11f5d",
+          "targetDocumentId": "hematology.anemia.reticulocytes"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.011",
+      "sourceSha256": "6c8d31b2c42ae7ec92d94b88dfedb377f5d55225ac6ef333332ff9b0c8007eb4",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.012",
+      "sourceSha256": "f6328967ed650dde546598d426800490baf31ed51f8e33788cfa63172458c716",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.014",
+      "sourceSha256": "38d5f02b9df212e7d10e107cb0b7f8aab65569a907bffded5e4b9fda72dbcccc",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.214a65c4ad1a7c10ae07",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 215,
+            "end": 219,
+            "exact": "막 질환",
+            "prefix": "이 뚜렷하지 않은 비면역성 비구형적혈구성 용혈에서 ",
+            "suffix": "과 헤모글로빈 이상을 평가한 뒤 PK 결핍을 고려한"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hematology.hemolysis.membrane-disorders",
+          "targetDocumentId": "hematology.hemolysis.membrane-disorders"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.015",
+      "sourceSha256": "640293a701b8fe25332458b19da65deeb30a927eeb14182fffd2e66c2bc1bee4",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.016",
+      "sourceSha256": "9856c2dff40d62982276a7da996a93e4745c1ae04be42f5f44db9113e799dbbf",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.91f459c33cadea433ed2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 60,
+            "end": 93,
+            "exact": "수혈 횟수가 적다고 철 축적 가능성이 사라지는 것은 아니다.",
+            "prefix": "화 및 반복 수혈이 철 과부하에 기여할 수 있다. ",
+            "suffix": " 빈혈의 정도만 추적하면 간의 철 부하와 담석, 골"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.018",
+      "sourceSha256": "d1b2e36383732926fe5a42ab527fdc16f4918b8361bdccfad180e956688a3500",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.019",
+      "sourceSha256": "cf874820b84425ff6be466558ec5cf23bc37e27da87deeae921bab57e7a748bc",
+      "sourceLengthUtf16": 330,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.020",
+      "sourceSha256": "b9091546d8f7dd3c5174eeaa8d717445b791ae7b69fba399e48c83d4d689a225",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.enzyme-disorders.b.021",
+      "sourceSha256": "806bdc3485108beb71d1e63420b116032ad1a0bc6ff85b3219695b9569a13c02",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    }
+  ]
+}

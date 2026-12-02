@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "anesthesiology.general-anesthesia.physiology-emergence",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.002",
+      "sourceSha256": "634ddff1653ab52891e3b394cae2a40f391365fd9ec1296742254df64b546c72",
+      "sourceLengthUtf16": 277,
+      "annotations": [
+        {
+          "id": "ann.d0c2f8068e1b674f3842",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 106,
+            "end": 109,
+            "exact": "최면제",
+            "prefix": "꾸므로 동일한 수치도 시점에 따라 의미가 다르다. ",
+            "suffix": "를 투여한 직후 혈압이 떨어지는 상황과 수술 중 갑"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.intravenous-kinetics",
+          "targetDocumentId": "anesthesiology.general-anesthesia.intravenous-kinetics"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.003",
+      "sourceSha256": "b40ef14b987b2f59ef3901e38ac30d28f63874dc59d96a7867ae7a2a2b116f80",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.004",
+      "sourceSha256": "1d12e495a432babe3c25d66edfbbc7c1dff1be1c8a2dfe5b61ee3edaa073d267",
+      "sourceLengthUtf16": 267,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.005",
+      "sourceSha256": "4fc86fc3b8b2c8c57b1b8ac07e49f4743ffa831790a217aba1f4d8f824da1f71",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.007",
+      "sourceSha256": "0cd8bda8640d56d7c1d7969c5d99f234e23036d06b1c42685d7e0a05f79f6bae",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.008",
+      "sourceSha256": "341f74ab50942c1dd71c066215bb3d53c67cb08c9b450fca271318ae262ab73d",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.77f1433a7d8c1e533aa2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 38,
+            "exact": "호기말 이산화탄소는 동맥혈 이산화탄소분압을 직접 측정한 값이 아니다.",
+            "prefix": "",
+            "suffix": " 환기·관류 불균형이나 사강 증가가 있으면 두 값의"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.009",
+      "sourceSha256": "d27f19d8931c9c7724787b4c69e35c753adf2c808369dbe352d4c3c9bdbedd49",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.010",
+      "sourceSha256": "97411d008b070997c1ab8c00a437322a2c305ba281362afd002962e7dbc1e117",
+      "sourceLengthUtf16": 268,
+      "annotations": [
+        {
+          "id": "ann.4aa1eb741b8b33b99d19",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 99,
+            "end": 105,
+            "exact": "호기말 양압",
+            "prefix": "·관류 불균형이 나타나 산소화가 나빠질 수 있다. ",
+            "suffix": "은 일부 폐포의 개방을 유지하는 데 도움을 줄 수 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.critical-care.respiratory.ventilation-oxygenation",
+          "targetDocumentId": "critical-care.respiratory.ventilation-oxygenation"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.012",
+      "sourceSha256": "f694beb5851701cf304f343816bfcbb9a761884e6ca348b3600dd71e15517916",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.b7c000371391a09240ec",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 52,
+            "exact": "마취 후 초기 중심체온 감소에는 피부를 통한 열 손실뿐 아니라 몸 안의 열 재분포가 관여한다.",
+            "prefix": "",
+            "suffix": " 혈관 확장과 체온조절 반응의 억제로 중심부 열이 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.013",
+      "sourceSha256": "6385d641cdcd5d622b4987f2271848bd5629ef79b268416c8ef0a6280edcd7b1",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.014",
+      "sourceSha256": "58db77d4bf14008cac99c62688017f0e3977cd92473be2b9ecc26d26f4eac9cd",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.016",
+      "sourceSha256": "9e788c6f748d41379a2ce0dd10f15e4e7bda2e11555d2f4fbd292af3d2edc68d",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.017",
+      "sourceSha256": "cdaed5f4512829ae9bffa3677479d999c505cdde7436cd3f00314839ef674c03",
+      "sourceLengthUtf16": 280,
+      "annotations": [
+        {
+          "id": "ann.eace25e0dc54957f0819",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 177,
+            "end": 218,
+            "exact": "약물이 흔한 원인이라는 사실은 약물 이외의 원인을 배제하는 근거가 아니다.",
+            "prefix": " 교정 가능한 원인도 환자 상태에 맞게 점검한다. ",
+            "suffix": " 신경근차단 때문에 움직이지 못하는 상태를 깊은 무"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.484008ac9ed93c5f0f44",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 219,
+            "end": 224,
+            "exact": "신경근차단",
+            "prefix": "실은 약물 이외의 원인을 배제하는 근거가 아니다. ",
+            "suffix": " 때문에 움직이지 못하는 상태를 깊은 무의식으로 잘"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.neuromuscular-recovery",
+          "targetDocumentId": "anesthesiology.general-anesthesia.neuromuscular-recovery"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.018",
+      "sourceSha256": "5a55f65a643dccc291a7b16b17462778d7aefb3a4e8e047b78b56f8f0417e52f",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.020",
+      "sourceSha256": "9509dc891040d3c3b27f8dab2ea77602730022d9d565888da865692b992043d2",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.021",
+      "sourceSha256": "42485b4dc6fcb5f98f15ce03eebc1e88cc79aadf62d588d759ef3ca1148785b9",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.022",
+      "sourceSha256": "0617b1c9b4d85520470022c2f76f4f42b49804720825ac3abaf3425c64604416",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.physiology-emergence.b.023",
+      "sourceSha256": "85d3a78f93f7bb8c24fd92535f8cfbd52d6529d38cc7ba4195ff4ae64d1b7985",
+      "sourceLengthUtf16": 284,
+      "annotations": []
+    }
+  ]
+}

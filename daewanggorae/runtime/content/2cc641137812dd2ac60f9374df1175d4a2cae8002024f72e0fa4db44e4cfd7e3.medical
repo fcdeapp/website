@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "endocrinology.adrenal.adrenal-crisis",
+  "subjectId": "endocrinology",
+  "chapterId": "adrenal",
+  "title": {
+    "ko": "부신위기의 병태생리와 초기 대응",
+    "en": "Pathophysiology and Initial Management of Adrenal Crisis"
+  },
+  "learningObjectives": [
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.lo.01",
+      "text": "부신위기의 순환·전해질·대사 변화를 유발 요인과 연결한다."
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.lo.02",
+      "text": "성인 위기에서 채혈·비경구 보충·수액의 우선순위와 조건을 설명한다."
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.lo.03",
+      "text": "회복 감시와 경구 전환·재발 예방의 목표를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.001",
+      "type": "heading",
+      "text": "급성 스트레스에서 무너지는 순환과 대사",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.002",
+      "type": "paragraph",
+      "markdown": "부신위기(adrenal crisis)는 코르티솔 공급 부족이 급성 순환 장애와 전신 악화로 이어지는 응급상태이다. 알려진 부신기능저하증 환자에게만 생기는 것은 아니며, 처음 위기로 내원한 뒤 기저 질환이 확인되기도 한다. 저혈압, 구토와 복통, 심한 무력감, 발열이나 의식 변화가 함께 나타날 수 있다. 이러한 소견은 패혈증과 급성 복부질환에서도 관찰되므로, 부신 위험요인을 찾는 평가와 다른 응급 원인의 치료를 동시에 진행한다. 진단명이 한 가지라는 가정 아래 감염이나 출혈의 평가를 중단해서는 안 된다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.003",
+      "type": "paragraph",
+      "markdown": "코르티솔은 혈관의 카테콜아민 반응성을 유지하고 과도한 염증성 혈관 확장 반응을 조절하는 데 관여한다. 결핍되면 같은 혈관수축 자극에 대한 반응이 약해지고 저혈압이 지속될 수 있다. 일차성 결핍에서 알도스테론 부족까지 겹치면 신장의 나트륨 소실이 순환혈량 감소를 가중한다. 여기에 구토·설사와 경구 섭취 감소가 더해지면 혈관 긴장도 저하와 혈량 부족이 함께 진행한다. 수액을 투여하는 동시에 호르몬을 보충해야 하는 이유는 이 두 기전을 함께 교정하기 위해서다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.004",
+      "type": "paragraph",
+      "markdown": "저나트륨혈증에는 나트륨 소실뿐 아니라 코르티솔 결핍에 따른 바소프레신 증가와 자유수 배설 저하가 기여한다. 따라서 중추성 부신기능저하증에서도 위기와 저나트륨혈증이 발생한다. 고칼륨혈증은 일차성 알도스테론 결핍을 시사하지만 구토, 이뇨제와 신장 기능, 이미 받은 수액에 따라 관찰되지 않을 수 있다. 고칼륨혈증을 위기 진단의 필수 조건으로 두면 중추성 환자와 전형적 전해질 조합이 없는 일차성 환자에서 치료가 늦어진다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.005",
+      "type": "paragraph",
+      "markdown": "포도당신생을 지원하는 코르티솔 작용이 감소하고 섭취가 중단되면 저혈당 위험이 커진다. 심한 저혈당은 의식 변화를 만들 수 있으므로 혈압만 추적해서는 대사 악화를 충분히 감시할 수 없다. 반대로 기존 당뇨병, 감염과 교감신경 반응 때문에 혈당이 높게 측정되는 경우도 있다. 저혈당의 부재는 위기를 배제하는 자료가 아니며, 혈당은 현재 이상을 교정하고 반복 관찰해야 할 별도 생리 변수이다. 전해질, 신장 기능과 혈당을 같은 시점의 순환 상태에 연결해 해석한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.006",
+      "type": "heading",
+      "text": "유발 요인과 치료 공백의 확인",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.007",
+      "type": "paragraph",
+      "markdown": "감염과 위장관 질환은 스트레스 요구를 증가시키면서 약물 흡수와 섭취를 방해한다. 평소와 같은 경구 용량을 복용했다는 사실만으로 충분한 호르몬이 공급되었다고 판단할 수 없다. 반복 구토로 약이 흡수되기 전에 배출되거나, 금식 중 보충 처방이 누락되면 필요한 양과 실제 도달량의 차이가 커진다. 수술, 외상과 장정결 같은 상황에서도 이 차이가 생길 수 있다. 약을 마지막으로 복용한 시각뿐 아니라 삼킨 뒤 유지했는지, 평소보다 증량했는지, 어떤 경로로 투여했는지를 확인한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.008",
+      "type": "paragraph",
+      "markdown": "외인성 스테로이드를 갑자기 중단하거나 장기 치료의 축 억제가 남은 상태에서 감염이 생기면 중추성 기전의 위기가 발생할 수 있다. 코르티솔 생성 억제 약물, 부신 수술, 급성 뇌하수체 질환도 발병 상황에 포함된다. 복용 중인 효소 유도제가 스테로이드의 제거를 증가시키는 경우에는 이전과 같은 처방이 충분하지 않을 수 있다. 반대로 강한 대사 억제제와 함께 사용하던 제제가 중단되면 전신 노출이 달라질 수 있어 최근의 처방 변경까지 살펴야 한다. 병력에서 약 이름과 용량을 확인하는 일은 유발 기전을 찾는 과정이다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.009",
+      "type": "heading",
+      "text": "치료 전 검체와 지연하지 않아야 할 처치",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.010",
+      "type": "paragraph",
+      "markdown": "응급 평가에서는 기도·호흡·순환, 의식과 현장 혈당을 우선 확인하고 정맥로를 확보한다. 치료를 지연하지 않는 범위에서 하이드로코르티손 투여 전에 혈청 코르티솔과 혈장 ACTH를 짝지어 채혈하면 이후 원인 분류에 유용하다. 함께 채취하는 전해질, 요소질소와 크레아티닌, 혈구검사 및 감염에 대한 검체는 순환 장애와 유발 질환을 평가한다. 그러나 정맥로 확보나 검체 운반, 검사 처방이 늦어진다는 이유로 호르몬 투여를 미루지 않는다. 불안정한 환자에게 자극검사 완료를 기다리는 순서는 적절하지 않다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.011",
+      "type": "paragraph",
+      "markdown": "성인의 의심되는 부신위기에는 하이드로코르티손 100 mg을 즉시 정맥 또는 근육으로 투여하고, 이어 24시간 동안 200 mg을 지속 정맥주입하거나 50 mg씩 6시간 간격으로 비경구 투여하는 응급 요법을 사용한다. 이 용량은 안정된 외래 환자의 유지 보충량과 목적이 다르다. 정맥 접근이 지연되면 근육주사가 초기 투여 경로가 될 수 있다. 이후의 감량은 혈역학과 섭취 회복, 유발 질환의 경과에 맞춘다. 이 성인 요법을 소아에게 체중이나 체표면적 조정 없이 적용하지 않는다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.012",
+      "type": "paragraph",
+      "markdown": "혈량 부족에는 등장성 결정질 수액을 투여한다. 일반 성인의 초기 처치로 첫 1시간에 0.9% 염화나트륨액 약 1 L를 투여하는 지침이 있지만, 심부전·신장 기능 저하나 고령에서는 더 면밀한 관찰과 개별 조정이 필요하다. 이후 투여량은 혈압뿐 아니라 말초 관류, 소변량, 전해질과 폐울혈을 보며 정한다. 저혈당이 있으면 정맥 포도당을 별도로 공급하고 재측정한다. 포도당 함유 수액이 필요하더라도 포도당 용액만으로 순환혈량 보충을 모두 대체할 수 있는 것은 아니다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.013",
+      "type": "heading",
+      "text": "회복 중 달라지는 감시 목표",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.014",
+      "type": "paragraph",
+      "markdown": "초기 치료 뒤 혈압이 오르면 실제 관류가 회복되는지도 확인한다. 소변량, 크레아티닌 추세, 의식과 말초 온도는 서로 다른 측면의 정보를 제공한다. 호르몬 보충과 수액으로 물 배설이 회복되면 혈청 나트륨이 빠르게 증가할 수 있으므로, 특히 오래 지속된 심한 저나트륨혈증에서는 반복 측정과 교정 속도 관리가 필요하다. 혈압의 호전만으로 모든 전해질 위험이 끝난 것으로 보지 않는다. 중추성 질환에서 함께 가려져 있던 바소프레신 결핍이 드러나는 경우에도 소변량과 나트륨의 변화를 주의해서 해석한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.015",
+      "type": "paragraph",
+      "markdown": "치료 후 혈청 코르티솔은 투여한 하이드로코르티손을 포함하므로 초기 진단검사와 같은 방식으로 읽을 수 없다. ACTH와 내인성 분비도 치료의 되먹임에 영향을 받는다. 진단을 뒷받침할 투여 전 검체가 없다면 안정화 뒤 투약 조건을 조정하여 원인을 다시 평가한다. 일시적인 호전은 치료의 적절성을 지지할 수 있지만 다른 쇼크 원인을 모두 배제하지는 않는다. 감염이 유발했다면 항균제와 감염원 관리가, 출혈이나 급성 뇌하수체 병변이 원인이면 그에 맞는 처치가 계속 필요하다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.016",
+      "type": "paragraph",
+      "markdown": "고용량 하이드로코르티손은 미네랄코르티코이드 작용도 제공하므로 초기 위기 단계에서 플루드로코르티손을 즉시 추가해야 하는 것은 아니다. 일차성 결핍에서 스트레스 용량을 줄여 유지 치료로 전환할 때에는 알도스테론 결핍에 대한 장기 보충을 다시 검토한다. 중추성 결핍에서는 보통 이 약이 필요하지 않다. 경구 전환은 구토가 멎었다는 사실 외에 약물 흡수와 섭취가 유지되는지, 순환이 안정적인지, 기저 질환의 스트레스가 얼마나 남아 있는지를 고려하여 시행한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.017",
+      "type": "heading",
+      "text": "위기를 예방하는 장기 치료의 연결",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.018",
+      "type": "paragraph",
+      "markdown": "안정기 보충은 정상의 시간 패턴을 가능한 범위에서 모방하면서 과다 노출을 줄이는 것이 목적이다. 일차성 성인에서 하이드로코르티손을 하루 총 15~25 mg 정도로 나누어 복용하는 요법이 흔히 쓰이지만, 체격과 동반질환, 증상에 따라 조절한다. 피로가 있다는 이유만으로 지속적으로 용량을 올리면 체중 증가, 고혈압과 당대사 악화를 만들 수 있다. 반대로 식욕·체중 감소와 기립성 증상, 반복 위기는 보충 부족이나 복용·흡수 문제를 검토할 단서가 된다. 추적의 목표는 ACTH를 무조건 정상화하는 것이 아니라 임상적으로 적절한 대체를 유지하는 것이다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.019",
+      "type": "paragraph",
+      "markdown": "재발 예방에는 발열 때의 경구 증량 계획과 지속 구토·금식 때의 비경구 전환 계획을 구분하여 기록한다. 응급 주사제와 의료 경고 표지, 가족의 주사 사용 교육은 의료기관에 도착하기 전 치료 공백을 줄이기 위한 수단이다. 퇴원 전에 실제 약물 공급, 주사 사용 가능성, 시술 시 보충 계획의 전달 여부를 확인한다. 단순히 교육을 받았다는 기록보다 환자가 상황별 대응을 설명하고 필요한 약을 사용할 수 있는지가 실행 가능성을 보여준다. 회복이 확인되지 않은 약물 유발 축 억제 환자에게도 해당 기간의 스트레스 대응 계획이 필요하다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.adrenal-crisis.b.020",
+      "type": "table",
+      "data": {
+        "columns": [
+          "초기 판단",
+          "처치의 목적",
+          "성인 적용의 주의점"
+        ],
+        "rows": [
+          [
+            "의심되는 위기와 불안정 순환",
+            "즉시 비경구 하이드로코르티손",
+            "채혈·자극검사 때문에 지연하지 않음"
+          ],
+          [
+            "혈량 부족",
+            "등장성 수액으로 관류 회복",
+            "심장·신장 기능 및 울혈을 반복 평가"
+          ],
+          [
+            "저혈당",
+            "정맥 포도당과 재측정",
+            "혈압 호전과 독립적으로 감시"
+          ],
+          [
+            "회복 중 저나트륨 변화",
+            "과속 교정과 물 배설 회복 감시",
+            "소변량과 혈청 나트륨 추세를 함께 확인"
+          ]
+        ]
+      },
+      "verificationStatus": "independently_composed_from_checked_facts"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 내분비 전문의 검수 미실시",
+      "의학적 핵심 주장과 수치의 선택적 근거 대조이며 모든 임상 상황·국내 허가사항의 전수 검증은 아님"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/endocrinology/chapters/adrenal/sections/endocrinology.adrenal.adrenal-crisis.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "endocrinology.adrenal.adrenal-insufficiency"
+  ],
+  "relatedLessons": [
+    "endocrinology.adrenal.adrenal-insufficiency"
+  ]
+}

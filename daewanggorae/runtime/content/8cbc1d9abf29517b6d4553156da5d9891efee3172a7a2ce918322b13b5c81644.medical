@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.replication-expression.semiconservative",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "replication-expression",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "DNA의 반보존적 복제",
+  "en": "Semiconservative DNA Replication"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.lo.01",
+   "text": "반보존적·보존적·분산적 복제 모델의 예측을 비교한다."
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.lo.02",
+   "text": "밀도 기울기 원심 분리 결과를 세대별로 해석한다."
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.lo.03",
+   "text": "복제 분기점에서 선도 가닥과 지연 가닥을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.b.b6e56faab693",
+   "type": "heading",
+   "level": 2,
+   "text": "세 모델과 실험"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.b.fa3c1335b136",
+   "type": "paragraph",
+   "markdown": "DNA가 복제될 때 옛 가닥이 어떻게 나뉘는지에 대해 세 모델이 있었다. 보존적 모델은 옛 이중 가닥이 그대로 남고 완전히 새 이중 가닥이 생긴다고 보았고, 반보존적 모델은 두 가닥이 갈라져 각각 새 가닥의 주형이 된다고 보았으며, 분산적 모델은 옛 부분과 새 부분이 섞인다고 보았다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.b.fbb45f5413cb",
+   "type": "paragraph",
+   "markdown": "무거운 동위 원소 ¹⁵N으로 표지한 세균을 ¹⁴N 배지로 옮기고 세대마다 DNA를 밀도 기울기 원심 분리하면 모델을 구별할 수 있다. 1세대에 중간 밀도 띠 하나만 나오면 보존적 모델이 배제되고, 2세대에 중간과 가벼운 띠가 1:1로 나오면 분산적 모델이 배제된다. n세대 뒤 중간 밀도 DNA 비율은 2/2ⁿ이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.b.150d4692fc12",
+   "type": "heading",
+   "level": 2,
+   "text": "복제 분기점"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.b.a59d6e7d2b71",
+   "type": "paragraph",
+   "markdown": "DNA 중합 효소는 5′→3′ 방향으로만 가닥을 늘린다. 그래서 분기점이 진행하는 방향으로 연속 합성되는 선도 가닥과, 반대 방향으로 짧은 오카자키 절편을 이어 붙이는 지연 가닥이 생긴다. 각 절편은 RNA 프라이머에서 시작하며, 프라이머가 DNA로 바뀐 뒤 DNA 연결 효소가 틈을 잇는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.replication-expression.semiconservative.b.53c876d432d0",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 세대별 띠 위치와 비율이 표로 주어지고 세대나 띠의 정체가 가려진다. 어느 세대에도 나타나지 않는 위치, 비율이 1인 시료, 비율이 절반씩 줄어드는 순서를 차례로 찾는다."
+  }
+ ],
+ "keyFacts": [
+  "1세대: 중간 밀도 띠만",
+  "n세대 중간 밀도 비율 = 2/2ⁿ",
+  "지연 가닥은 오카자키 절편으로 합성된다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.semiconservative-replication",
+   "ko": "반보존적 복제",
+   "en": "semiconservative replication",
+   "definition": "새 DNA가 옛 가닥 하나와 새 가닥 하나로 이루어지는 복제"
+  },
+  {
+   "conceptId": "concept.mdeet.okazaki-fragment",
+   "ko": "오카자키 절편",
+   "en": "Okazaki fragment",
+   "definition": "지연 가닥에서 짧게 합성되는 DNA 조각"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.semiconservative-density.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.pcr-restriction",
+  "mdeet-genetics.replication-expression.transcription-translation",
+  "mdeet-genetics.replication-expression.genetic-code-mutations",
+  "mdeet-genetics.replication-expression.replication-enzymes",
+  "mdeet-genetics.replication-expression.rna-splicing",
+  "mdeet-genetics.replication-expression.telomeres"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/replication-expression/sections/mdeet-genetics.replication-expression.semiconservative.json",
+ "prerequisites": []
+}

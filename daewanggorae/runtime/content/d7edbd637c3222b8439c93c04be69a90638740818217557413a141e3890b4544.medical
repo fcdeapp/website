@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "excretion",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "포도당의 재흡수와 신장 역치",
+  "en": "Glucose Reabsorption and the Renal Threshold"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.lo.01",
+   "text": "포도당의 여과량, 재흡수량, 배설량을 혈장 농도에 따라 구한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.lo.02",
+   "text": "재흡수 최대량과 신장 역치의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.lo.03",
+   "text": "SGLT 억제가 포도당 배설에 미치는 영향을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.b.0b697983d1e2",
+   "type": "heading",
+   "level": 2,
+   "text": "운반체의 포화"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.b.7debd46739c8",
+   "type": "paragraph",
+   "markdown": "포도당은 사구체에서 자유롭게 여과되고, 근위 세뇨관의 Na⁺–포도당 공동 수송체(SGLT)에 의해 재흡수된다. 여과량은 사구체 여과율과 혈장 농도의 곱이어서 혈장 농도에 비례한다. 재흡수량은 처음에 여과량과 같지만, 운반체가 모두 쓰이면 재흡수 최대량(Tm)에서 더 늘지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.b.c7eaabcc9e6b",
+   "type": "paragraph",
+   "markdown": "여과량이 Tm을 넘는 혈장 농도부터 포도당이 소변으로 나오기 시작하며, 이 농도를 신장 역치라 한다. 그 이상에서 배설량은 여과량 − Tm으로, 여과량과 평행하게 늘어난다. 실제로는 네프론마다 Tm이 조금씩 달라 꺾이는 부분이 완만하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.b.a89cd7bc9058",
+   "type": "heading",
+   "level": 2,
+   "text": "당뇨와 SGLT 억제제"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.b.ff058826ce9b",
+   "type": "paragraph",
+   "markdown": "당뇨병에서 혈당이 신장 역치를 넘으면 소변에 포도당이 나오고, 포도당이 물을 끌고 나가 소변량이 늘어난다. SGLT2 억제제는 재흡수 최대량을 낮춰 더 낮은 혈당에서도 포도당을 배설시키므로 혈당을 낮추는 약으로 쓰인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glucose-transport-maximum.b.95d6c794cdf2",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 적정 곡선에서는 재흡수 곡선이 꺾이는 높이(Tm)와 그때의 혈장 농도(역치)를 먼저 읽고, 배설량은 여과량에서 Tm을 빼서 구한다."
+  }
+ ],
+ "keyFacts": [
+  "여과량 = GFR × 혈장 농도",
+  "재흡수는 Tm에서 포화",
+  "배설량 = 여과량 − Tm(역치 이상)",
+  "SGLT 억제 → 역치 낮아짐"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.transport-maximum",
+   "ko": "재흡수 최대량",
+   "en": "transport maximum",
+   "definition": "세뇨관 운반체가 포화되었을 때의 최대 재흡수 속도"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.glucose-transport-maximum.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.excretion.glomerular-filtration",
+  "mdeet-animal-physiology.excretion.renal-clearance",
+  "mdeet-animal-physiology.excretion.nephron-transport",
+  "mdeet-animal-physiology.excretion.adh-aldosterone",
+  "mdeet-animal-physiology.excretion.diuretics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/excretion/sections/mdeet-animal-physiology.excretion.glucose-transport-maximum.json",
+ "prerequisites": []
+}

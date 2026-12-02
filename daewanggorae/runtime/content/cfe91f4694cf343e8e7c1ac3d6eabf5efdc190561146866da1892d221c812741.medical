@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "obstetrics.labor.dystocia-augmentation",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.002",
+      "sourceSha256": "cc4efa995a8a61f43b1a6e4fc35aba4979a79f50bf8511ddf289a348b81a7dd4",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.003",
+      "sourceSha256": "40115e36a339a4f19c0e79021d605b14ecf02e37816b1aa44001617d34fceafc",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.a78294108c59edbcd594",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 80,
+            "end": 82,
+            "exact": "태향",
+            "prefix": ". 수축 빈도·지속시간과 이완, 태아의 크기·태세·",
+            "suffix": ", 진입·하강과 주형 및 골반과 연부조직의 상태를 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B09.fetal-position",
+          "targetDocumentId": "obstetrics.labor.mechanism-presentation"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.004",
+      "sourceSha256": "b1d17bb6eb34888207377d76be29b6974435d9bdd7e1450eb564ff24c9244a08",
+      "sourceLengthUtf16": 230,
+      "annotations": [
+        {
+          "id": "ann.a7218f73e1bf0cd3a626",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 130,
+            "end": 135,
+            "exact": "태아 심박",
+            "prefix": " 저항을 의심한다. 새 출혈이나 지속 통증·발열, ",
+            "suffix": " 악화가 있으면 단순한 진행 속도 평가보다 현재 위"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.labor.fetal-monitoring",
+          "targetDocumentId": "obstetrics.labor.fetal-monitoring"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.006",
+      "sourceSha256": "f88ad9f835f88a8ce2a50b8e55b89bc75490cae3f811d74d581f0e3603525020",
+      "sourceLengthUtf16": 254,
+      "annotations": [
+        {
+          "id": "ann.6b40e85c1ee7a27bdb2a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 157,
+            "end": 182,
+            "exact": "두 시간 조건은 수축의 적절성에 따라 나뉜다.",
+            "prefix": "6시간 동안 개대가 변하지 않는 경우를 제시한다. ",
+            "suffix": " 4시간 관찰에 불충분 수축의 일부 시간을 임의로 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.007",
+      "sourceSha256": "da3dbdfa44975bf4acf3a099b7971c49b84eb90319991cbf92b27c9a38db7bd5",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.008",
+      "sourceSha256": "d6ff50cf7d4a4c242934c100cad666919e59e69007c352130d1da9bb49f1d3f7",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.010",
+      "sourceSha256": "4b1dab974fcfed822f624f236d3ea2d5fd42721feb79623833f39e6b672bb98c",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.011",
+      "sourceSha256": "c92884ebbd01e80dd503eb3a8302e34fa619bbd5883e38531583c544cf751268",
+      "sourceLengthUtf16": 302,
+      "annotations": [
+        {
+          "id": "ann.aacc489922ac6f5f2137",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 147,
+            "end": 184,
+            "exact": "이 지표는 수축 횟수만 센 값이나 압력-시간 곡선의 면적과 다르다.",
+            "prefix": "네 번 있었다고 가정하면 합은 200 MVU이다. ",
+            "suffix": " ACOG는 적절한 수축을 평가할 때 약 200 M"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.012",
+      "sourceSha256": "df3b7fcf833e3e85773ef592836722c5b1aab712f0f3a9e8c3a2cd8ee0f8c5ba",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.014",
+      "sourceSha256": "5bce657c6f9f2dbe0d29399b35443ef92c883ed49b8c1476ccd17ecec289ed5b",
+      "sourceLengthUtf16": 266,
+      "annotations": [
+        {
+          "id": "ann.3b480da9d21219211b19",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 207,
+            "end": 266,
+            "exact": "촉진의 목표는 관찰된 동력의 부족을 보완하는 것이며 기계적인 폐색이나 감염의 원인 치료를 대신하지 않는다.",
+            "prefix": "토신을 관행적으로 조합하여 시간을 줄이지 않는다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.015",
+      "sourceSha256": "9457d603e7a1e63a6fd83cceb8784151e78efa170e0cc0b4b4065eb74fb33ac1",
+      "sourceLengthUtf16": 291,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.016",
+      "sourceSha256": "a1e6dd98fc5a5dacfd7310053218339a0ec75bba2be9f57349ae7cb90a741988",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.017",
+      "sourceSha256": "e8ad61acb83c61a968d7a41b8bba5cf1f46636a0354449b0bae82db112bac437",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.018",
+      "sourceSha256": "a68fb0eb41d9adc72f73af077bfcd5aba6e18b432bda3b4bbe464092c83561a0",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.020",
+      "sourceSha256": "550e921a463e772451c3e15f192597955a519cd9b7f73432d63a27e8f778b73f",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.021",
+      "sourceSha256": "0dbbb614c46adb017dc93b586ece8cef7f84ac8fb4a1e8ace9fea889a11baedd",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.7e741146ac6e61624725",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 65,
+            "end": 70,
+            "exact": "진통 완화",
+            "prefix": " 하강도, 정확한 태향과 적합성을 확인해야 한다. ",
+            "suffix": "와 동의, 숙련된 시행자 및 실패 시 제왕절개로 전"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B09.analgesia",
+          "targetDocumentId": "obstetrics.labor.maternal-intrapartum-care"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.022",
+      "sourceSha256": "442e2fc330af4acd851260be74a0db258cb9afe20809f4b1f6100b897c37e240",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.dystocia-augmentation.b.023",
+      "sourceSha256": "f9955add5be29b6c36cf3edfdfd5094ce5203a5388de1df3654a1a15faec0033",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    }
+  ]
+}

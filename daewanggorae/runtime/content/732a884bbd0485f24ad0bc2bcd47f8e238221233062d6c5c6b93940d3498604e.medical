@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.reproduction-development.mesoderm-induction",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "reproduction-development",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "중배엽 유도",
+  "en": "Mesoderm Induction"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.mesoderm-induction.lo.01",
+   "text": "포배에서 식물극 세포가 동물극 세포에 중배엽을 유도하는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.mesoderm-induction.lo.02",
+   "text": "등쪽과 배쪽 중배엽이 만들어지는 신호를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.mesoderm-induction.b.f1c6e12981fc",
+   "type": "heading",
+   "level": 2,
+   "text": "식물극에서 오는 신호"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.mesoderm-induction.b.fa635b1287f0",
+   "type": "paragraph",
+   "markdown": "양서류 포배의 동물극 조각은 따로 배양하면 표피만 되고, 식물극 조각은 내배엽만 된다. 두 조각을 붙여 배양하면 동물극 세포가 근육, 척삭, 혈구 같은 중배엽 조직으로 분화한다. 식물극 세포가 분비하는 Nodal 계열 단백질이 동물극 쪽 세포의 수용체에 결합하여 중배엽 유전자를 켠 결과이며, 수용체가 작동하지 않는 동물극 세포는 유도되지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.mesoderm-induction.b.ff766d786505",
+   "type": "heading",
+   "level": 2,
+   "text": "등쪽과 배쪽"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.mesoderm-induction.b.a10a0449f20c",
+   "type": "paragraph",
+   "markdown": "수정 후 표층 회전으로 등쪽에 β-카테닌이 쌓이며, 등쪽 식물극 세포(니우코프 중심)는 Nodal 신호를 강하게 내어 이웃 세포에 척삭 같은 등쪽 중배엽과 형성체를 유도한다. 배쪽 식물극 세포는 혈구와 중간엽 같은 배쪽 중배엽을 유도한다. 등쪽 식물극 세포에서 β-카테닌을 없애면 배쪽 중배엽만 유도된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.mesoderm-induction.b.a3d5ce7ca24d",
+   "type": "dataReading",
+   "styleCodes": [
+    "B8"
+   ],
+   "markdown": "**자료 해석 포인트.** 조각을 붙인 실험에서는 표지한 조각이 무엇으로 분화했는지와, 신호를 내는 쪽과 받는 쪽 중 어디를 조작했는지를 구별한다."
+  }
+ ],
+ "keyFacts": [
+  "동물극 단독 → 표피, 식물극과 결합 → 중배엽",
+  "Nodal 신호 필요",
+  "β-카테닌 있는 등쪽 식물극 → 등쪽 중배엽"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.nieuwkoop-center",
+   "ko": "니우코프 중심",
+   "en": "Nieuwkoop center",
+   "definition": "양서류 포배의 등쪽 식물극 세포로, 형성체를 유도하는 신호 중심"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.development.mesoderm-induction-conjugate.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.signal-transduction.wnt-pathway",
+  "mdeet-animal-physiology.reproduction-development.induction-organizer",
+  "mdeet-animal-physiology.reproduction-development.menstrual-cycle",
+  "mdeet-animal-physiology.reproduction-development.male-hormones",
+  "mdeet-animal-physiology.reproduction-development.fertilization",
+  "mdeet-animal-physiology.reproduction-development.cell-fate-determinants"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/reproduction-development/sections/mdeet-animal-physiology.reproduction-development.mesoderm-induction.json",
+ "prerequisites": []
+}

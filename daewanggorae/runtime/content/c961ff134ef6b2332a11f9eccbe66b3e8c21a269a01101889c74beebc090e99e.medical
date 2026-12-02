@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dermatology.eczema-psoriasis.atopic-dermatitis",
+  "subjectId": "dermatology",
+  "chapterId": "eczema-psoriasis",
+  "title": {
+    "ko": "아토피피부염의 기전과 평가",
+    "en": "Mechanisms and Assessment of Atopic Dermatitis"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/dermatology/chapters/eczema-psoriasis/sections/dermatology.eczema-psoriasis.atopic-dermatitis.json",
+  "learningObjectives": [
+    {
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.lo.01",
+      "text": "장벽 이상과 제2형 염증의 상호작용 및 연령별 표현형을 설명한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.lo.02",
+      "text": "임상 진단·중증도·생활 부담과 감염/접촉 질환의 중첩을 구분한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.lo.03",
+      "text": "단계적 국소·전신 치료의 작용점과 약제별 위해 평가를 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "장벽과 제2형 염증의 상호 증폭",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "아토피피부염은 가려움과 재발성 습진을 특징으로 하며 장벽 이상과 면역 반응이 서로 영향을 주는 질환이다. 필라그린 기능 저하와 같은 유전 요인이 일부 환자의 취약성에 기여하지만 모든 환자에서 같은 변이가 확인되는 것은 아니다. 유전적 배경에 환경 노출과 염증이 결합하므로 정상 유전자 검사나 뚜렷하지 않은 가족력만으로 질환을 배제할 수 없다. 외부 자극이 시작한 장벽 손상과 염증이 초래한 장벽 기능 저하도 함께 작용할 수 있다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "제2형 염증에서는 IL-4와 IL-13이 중요한 역할을 하며 각질세포의 분화와 장벽 관련 단백질·지질 환경에도 영향을 준다. 각질세포는 단순한 수동적 표적이 아니라 손상에 반응하여 면역세포와 신호를 주고받는다. 따라서 아토피피부염을 피부가 마른 병 또는 알레르기 항체가 많은 병 중 하나로만 설명하기 어렵다. 장벽과 염증 사이의 되먹임은 보습만으로 조절되지 않는 병변에서 항염증 치료를 병행하는 근거가 된다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "IL-31을 비롯한 가려움 관련 신호와 감각신경의 반응은 긁음과 수면 장애로 이어질 수 있다. 밤에 심하게 긁은 뒤 다음 날 병변이 늘어나는 상황에서는 염증·장벽 손상·행동의 연속성을 평가한다. 제2형 염증이 중심적이라는 설명도 모든 환자의 모든 병변이 같은 세포와 사이토카인으로만 유지된다는 뜻은 아니다. 환자별 표현형과 치료 반응이 달라지는 이유를 한 개의 혈액검사나 단일 신호의 높낮이로 환원해서는 안 된다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.004"
+    },
+    {
+      "type": "heading",
+      "text": "연령별 분포와 임상 진단",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "영아에서는 얼굴과 머리, 팔다리의 신측 병변이 두드러질 수 있고, 성장하면서 팔오금·오금 같은 굴측의 만성 습진이 흔해진다. 성인에서는 손과 얼굴·목의 병변 또는 비교적 국소적인 만성 피부염으로 나타나기도 한다. 이런 연령별 경향은 진단을 돕지만 필수적인 단일 지도는 아니다. 기저귀 부위의 분포, 가려움의 정도, 수면 변화와 다른 부위의 건조를 함께 보아 지루피부염이나 자극성 피부염 등과 구별한다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "진단은 가려운 습진의 형태와 만성·재발 경과, 분포 및 동반 소견을 종합하여 내린다. 천식·알레르기비염의 병력은 아토피 배경을 지지하지만 없다고 진단이 불가능한 것은 아니다. 혈청 총 IgE가 높거나 특정 항원에 대한 감작이 확인되어도 그것만으로 현재 피부염의 원인이 입증되지는 않는다. 반대로 IgE가 높지 않은 임상적 아토피피부염도 있으므로 혈액검사 수치를 진단의 필수 문턱이나 피부 중증도의 대리값으로 사용하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "특정 음식을 먹은 직후 반복되는 두드러기·호흡기 증상 등은 별도의 음식 알레르기 평가가 필요한 단서이다. 그러나 습진이 있다는 이유만으로 광범위한 감작 검사를 하고 양성 식품을 모두 제한하면 검사 결과와 실제 반응의 구별이 사라진다. 특히 성장기에는 불필요한 제한의 영양 부담도 고려해야 한다. 음식과 피부 악화의 관련성은 섭취 시점·재현성·동반 증상 및 전문적인 평가를 통해 판단하며, 피부염 치료의 부족을 식품 회피로 대신하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.008"
+    },
+    {
+      "type": "heading",
+      "text": "병변의 중증도와 생활 부담",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "중증도 평가는 병변의 넓이와 염증의 강도, 가려움·수면·기능 부담을 구분하여 기록한다. EASI는 부위별 침범 면적과 발적·부종 또는 구진·긁은 자국·태선화 같은 관찰 소견을 반영하지만 환자가 느끼는 수면 장애를 직접 포함하는 지표는 아니다. SCORAD에는 주관적 증상 요소가 포함되며, POEM은 환자가 보고한 증상의 빈도를 다룬다. 서로 다른 도구의 점수를 같은 단위의 수치처럼 바꾸거나 관찰자 지표만으로 생활 부담이 없다고 결론내리지 않는다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "손가락 끝의 균열이나 눈꺼풀의 반복 염증은 면적이 작아도 작업·학습·외모와 관련한 부담이 클 수 있다. 초기 평가 때 병변 사진이나 위치 기록, 가려움과 수면의 기준 상태를 남기면 이후 반응을 비교하기 쉽다. 피부색에 따라 발적이 덜 선명하게 보일 수 있으므로 두께와 부종·미란·긁음 및 증상을 함께 평가한다. 개선 여부는 한 번의 점수뿐 아니라 악화 빈도, 치료 사용량, 일상 기능의 시간적 변화에서 판단한다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.011"
+    },
+    {
+      "type": "heading",
+      "text": "악화 요인과 중첩 질환의 재평가",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "충분히 치료했는데 특정 부위만 지속되거나 새 제품 사용 뒤 분포가 달라지면 알레르기접촉피부염의 중첩을 고려한다. 보습제와 국소 약물도 향료·보존제·기제 또는 유효 성분에 대한 접촉 반응의 원인이 될 수 있다. 이때 첩포검사는 지연형 접촉 알레르기라는 질문에 답하도록 선택하고, 양성 결과가 현재 사용하는 제품 및 병변 부위와 맞는지 확인한다. 아토피피부염 병력이 있다는 이유로 새 노출의 의미를 무시해서는 안 된다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료 저항성을 판단하기 전에는 실제 사용한 제형·강도·도포 부위와 횟수, 양, 자극감과 사용을 중단한 이유를 확인한다. 약이 닿지 않았거나 너무 짧게 사용한 병변을 약물 기전의 실패로 분류하면 불필요한 전신 치료로 이어질 수 있다. 반대로 적절한 치료에도 한쪽에만 진행하는 판이나 비전형적 병변은 진균 검사 또는 생검 등 진단 재평가가 필요할 수 있다. 기존 진단명을 유지하는 것과 현재 병변의 원인을 설명하는 것은 별개의 판단이다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.014"
+    },
+    {
+      "type": "heading",
+      "text": "세균 집락화와 감염의 구별",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "아토피피부염의 피부에서 황색포도알균이 검출되는 것은 흔하지만 집락화와 임상적 감염은 동일하지 않다. 진물이나 가피도 비감염성 급성 염증에서 생길 수 있다. 감염 여부는 새로운 농포·통증·빠른 악화·주변으로 퍼지는 발적, 발열과 전신 상태를 함께 보아 판단한다. 전신 상태가 양호한 단순 악화에 항생제를 일률적으로 추가하지 않으며, 감염 치료가 필요하더라도 기저의 염증과 장벽 손상에 대한 치료 계획을 함께 유지한다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "빠르게 악화하는 통증성 피부염에 크기가 비슷한 수포나 도려낸 듯한 미란이 모여 나타나면 포진상 습진을 의심한다. 이는 단순한 세균성 가피와 구별해야 하는 단순포진바이러스 감염의 확산이다. 특히 소아에서 의심되면 당일 전문 평가와 즉각적인 전신 항바이러스 치료가 필요하고, 눈 주변 침범은 안과 평가도 함께 요구한다. 확진 검사를 기다리며 항생제만으로 경과를 관찰하는 방식은 이 감염의 진행 위험을 다루지 못한다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.017"
+    },
+    {
+      "type": "heading",
+      "text": "국소 치료의 목표와 유지 전략",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기본 치료는 자극을 줄이는 세정과 적합한 보습을 바탕으로 활동성 염증을 충분히 억제하는 것이다. 국소 스테로이드는 병변의 부위와 강도에 맞춰 사용하며, 제품에 적힌 농도 숫자만으로 서로 다른 성분의 역가를 비교하지 않는다. 칼시뉴린 억제제는 피부 위축을 피하면서 염증을 조절할 수 있는 선택지지만 초기 작열감이 생길 수 있다. 제형의 자극, 사용 부위, 연령별 허가를 고려하여 효과가 있어도 실제 지속 사용이 가능한지 평가한다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "반복적으로 재발하는 부위에서는 급성 염증을 가라앉힌 뒤 간헐적인 항염증 유지 치료를 보습과 결합할 수 있다. 이는 병변이 심해질 때마다 처음부터 대응하는 방식과 구별되며, 이미 조절된 피부에 강한 약을 무기한 매일 바르는 것과도 다르다. 습포나 밀폐 요법은 수화를 돕지만 약물 흡수도 증가시킬 수 있어 부위와 기간, 감염 상태를 고려해야 한다. 치료 계획은 악화 시 단계와 호전 뒤 단계를 모두 포함해야 한다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.020"
+    },
+    {
+      "type": "heading",
+      "text": "전신 치료는 표적과 위해를 함께 선택한다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "적절한 국소 치료로도 넓은 염증과 생활 부담이 지속되면 광선치료 또는 전신 치료를 검토한다. IL-4 수용체의 공통 소단위를 차단하여 IL-4·IL-13 신호를 줄이는 치료, IL-13을 표적으로 하는 치료, IL-31 수용체를 겨냥하는 치료는 각각 차단 위치가 다르다. 사이토카인 수용체 뒤의 세포내 신호를 억제하는 경구 JAK 억제제도 별도 기전이다. 가려움의 빠른 감소와 피부 염증의 장기 조절은 관련되지만 같은 평가 항목은 아니다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전신 약제를 선택할 때에는 감염 병력과 예방접종, 동반질환, 임신 계획 및 필요한 검사·추적의 가능성을 함께 평가한다. 일부 생물학적 제제에서는 결막염 등 눈 증상을 관찰하고, 경구 JAK 억제제에서는 감염·혈액검사 이상과 함께 혈전·심혈관 사건·악성종양의 위험 배경을 검토한다. JAK 계열 경고의 핵심 자료가 특정 고위험 류마티스관절염 집단에서 나왔다는 점과 개별 아토피 환자의 절대 위험은 구분하되, 이를 경고를 무시하는 근거로 삼지 않는다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "경구 JAK 억제제의 위해를 모든 국소 제제의 동일한 노출 위험으로 옮기거나, 생물학적 제제를 모두 같은 감염 위험을 가진 약으로 취급하지 않는다. 약물별 대상 연령과 허가·급여는 별도로 확인해야 한다. 전신 스테로이드는 중단 뒤 반동 악화와 누적 위해 때문에 아토피피부염의 통상적인 장기 조절 수단으로 권장되지 않는다. 일시적인 호전의 속도보다 중단·전환 계획과 지속 가능한 안전성을 포함해 치료의 성공을 평가한다.",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.024"
+    },
+    {
+      "type": "table",
+      "id": "dermatology.eczema-psoriasis.atopic-dermatitis.b.025",
+      "data": {
+        "columns": [
+          "평가 항목",
+          "관찰 대상",
+          "혼동을 피할 점"
+        ],
+        "rows": [
+          [
+            "EASI",
+            "면적과 네 가지 관찰 소견",
+            "수면·생활 부담을 직접 대체하지 않음"
+          ],
+          [
+            "SCORAD",
+            "범위·관찰 소견과 가려움/수면",
+            "객관 요소만 있는 도구와 구분"
+          ],
+          [
+            "POEM",
+            "환자 보고 증상의 빈도",
+            "검사실 IgE나 병변 면적과 다른 축"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 피부과 전문의 의학 검수 미실시",
+      "국내 허가·급여·기관별 진료 적용과 실제 호스트 앱 화면 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "infectious-diseases.sepsis.perfusion-assessment",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.002",
+      "sourceSha256": "af26b91caf6e8e2ec36266cfce051144bde08b95615892b08fac4a043d355230",
+      "sourceLengthUtf16": 277,
+      "annotations": [
+        {
+          "id": "ann.44a383518343c9f371d7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 204,
+            "end": 221,
+            "exact": "쇼크와 산소전달의 생리학적 접근",
+            "prefix": "다고 단정할 수 없다. 기본적인 압력·유량 관계는 ",
+            "suffix": "에서 다룬다. 패혈증에서는 이 관계에 미세혈류의 불"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.critical-care.shock.hemodynamics",
+          "targetDocumentId": "critical-care.shock.hemodynamics"
+        },
+        {
+          "id": "ann.2a030682ad29d2d56aef",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 229,
+            "end": 232,
+            "exact": "패혈증",
+            "prefix": "계는 쇼크와 산소전달의 생리학적 접근에서 다룬다. ",
+            "suffix": "에서는 이 관계에 미세혈류의 불균일성과 변화하는 대"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B06.sepsis",
+          "targetDocumentId": "infectious-diseases.sepsis.dysregulated-response"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.003",
+      "sourceSha256": "879da922ca9eb58d45de267eab138015ffd47b896618d541f5f4adf3d423effc",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.004",
+      "sourceSha256": "4c1784566b5334d76ca4a21f0bd25a735034d5f9bfe5aa445f7c52008748c7ac",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.005",
+      "sourceSha256": "860bb1c9a8944ec4d81f3b60f342afa020541b247af79a0f8e2dddee45d48fe7",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.007",
+      "sourceSha256": "82c64a81073e1a2e8c110f909b7b7c6aba1ffec5abd367ee529b15f42d4ba105",
+      "sourceLengthUtf16": 282,
+      "annotations": [
+        {
+          "id": "ann.79f6828007c27f46796e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 135,
+            "end": 176,
+            "exact": "한 번 측정한 농도만으로 생성 속도와 제거 속도를 분리할 수 없는 이유다.",
+            "prefix": "소해도 상승하며 두 변화가 함께 나타날 수 있다. ",
+            "suffix": " 따라서 젖산이 높다는 결과는 전신 관류 평가의 필"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.008",
+      "sourceSha256": "b630b4d6bc325e94ccc2a0937578817d9add87039f884860fff9a600f5ad8722",
+      "sourceLengthUtf16": 284,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.009",
+      "sourceSha256": "3adf829212f799296aec7ab704ebaa345cc37f8aedc2b7859232a8e7e4167184",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.010",
+      "sourceSha256": "b86814236789e516fb2cb58eb0aa2a3fcbab62a6c48f37233334c452526a4c40",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.012",
+      "sourceSha256": "7816243efb44dd33314678c3a23726d87b321ddbfaf649b5ff1135be6c77ed38",
+      "sourceLengthUtf16": 261,
+      "annotations": [
+        {
+          "id": "ann.eba4b9a79f6f80e4603b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 107,
+            "end": 143,
+            "exact": "젖산이 정상화될 때까지 계속 수액을 주어서는 안 된다고 설명한다.",
+            "prefix": " 뒤에는 개별 상태에 따라 추가 수액을 조정하고, ",
+            "suffix": " 예를 들어 피부 관류와 의식이 좋아지고 혈압이 안"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.013",
+      "sourceSha256": "b9a134937d69ef2bd4b159109e912eb36a6e792e59c02327e54fc0a363b83065",
+      "sourceLengthUtf16": 277,
+      "annotations": [
+        {
+          "id": "ann.6c0b9f386d32fd9566c7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 206,
+            "end": 277,
+            "exact": "반응성이라는 생리적 관찰을 치료 적응증과 구별하면, 검사 결과가 양성이라는 이유로 불필요한 수액을 반복하는 일을 줄일 수 있다.",
+            "prefix": "개선의 필요, 체액을 견딜 여유가 모두 포함된다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.014",
+      "sourceSha256": "b9097afd7bf9578085e1cbb4f6ab5042cb9de3eb28bc90ee9c832d62be218b8c",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.015",
+      "sourceSha256": "6ccc54897406a0d14059012d48d8abacce2732900549fe46d8bc85cfccfaded3",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.017",
+      "sourceSha256": "e3416ce16f20c81e178c0ca9185f63c1c17d33c75536c4f43bc66159f1c52edd",
+      "sourceLengthUtf16": 315,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.018",
+      "sourceSha256": "bbe955e5f2151a6be7ec8c2c28b3507943cfad18e15896abb0a32ea1f6c71539",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.perfusion-assessment.b.019",
+      "sourceSha256": "87c06c355a8e64c53c9b7df6e1915269a5f214f5eb47e2b2d3869868254a4416",
+      "sourceLengthUtf16": 281,
+      "annotations": [
+        {
+          "id": "ann.6902b5ed27461143e4bf",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 228,
+            "end": 245,
+            "exact": "순환 보조와 장기 지지의 재평가",
+            "prefix": "정상화만을 목표로 한 반복 처치를 줄일 수 있다. ",
+            "suffix": "는 이 정보를 바탕으로 지지를 늘리거나 줄이는 판단"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.infectious-diseases.sepsis.organ-support-reassessment",
+          "targetDocumentId": "infectious-diseases.sepsis.organ-support-reassessment"
+        }
+      ]
+    }
+  ]
+}

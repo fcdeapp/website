@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "thermochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "자유 에너지와 평형 상수",
+  "en": "Free Energy and the Equilibrium Constant"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.lo.01",
+   "text": "ΔG°와 평형 상수의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.lo.02",
+   "text": "ΔG = ΔG° + RT ln Q로 주어진 조건에서 반응 방향을 판단한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.lo.03",
+   "text": "ΔG°의 부호와 K의 크기를 연결한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.b.20979a370a60",
+   "type": "heading",
+   "level": 2,
+   "text": "표준 상태와 실제 조건"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.b.c4b9931c2cd5",
+   "type": "paragraph",
+   "markdown": "ΔG°는 모든 물질이 표준 상태(기체 1 bar, 용액 1 M)에 있을 때의 자유 에너지 변화이다. 실제 반응 용기의 조성은 표준 상태와 다르므로, 그 조건에서 반응이 어느 쪽으로 진행할지는 ΔG로 판단한다. ΔG는 ΔG°에 반응 지수 Q에 따른 항을 더한 값이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.b.8a780836b989",
+   "type": "equation",
+   "latex": "\\Delta G = \\Delta G^\\circ + RT\\ln Q",
+   "caption": "임의 조성에서의 자유 에너지 변화"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.b.1b7b55aa1ced",
+   "type": "paragraph",
+   "markdown": "ΔG < 0이면 정반응, ΔG > 0이면 역반응이 자발적이고, ΔG = 0이면 평형이다. 평형에서는 Q = K이므로 ΔG° = −RT ln K가 된다. ΔG°가 음수이면 K > 1, 양수이면 K < 1이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.b.6950b9b4b153",
+   "type": "heading",
+   "level": 2,
+   "text": "반응물이 적을 때"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.b.4b6280b242a0",
+   "type": "paragraph",
+   "markdown": "ΔG°가 음수인 반응도 생성물이 많고 반응물이 적으면 Q가 커져 ΔG가 양수가 되고 역반응이 일어난다. 반대로 ΔG°가 양수인 반응도 생성물을 계속 제거하면 정반응이 진행한다. 기체 반응에서 Q의 각 항은 부분 압력을 계수만큼 거듭제곱하여 넣는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.b.b56954137d90",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** Q를 계산할 때는 거듭제곱을 빠뜨리지 않도록 반응식의 계수를 먼저 적고, ln Q는 log Q × 2.3으로 바꾸어 RT와 곱한다."
+  }
+ ],
+ "keyFacts": [
+  "ΔG = ΔG° + RT ln Q",
+  "평형: Q = K, ΔG° = −RT ln K",
+  "ΔG° < 0 ⇔ K > 1"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.reaction-quotient",
+   "ko": "반응 지수",
+   "en": "reaction quotient",
+   "definition": "평형 상수 식에 현재 농도나 부분 압력을 넣어 계산한 값"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.nonstandard-delta-g.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+  "mdeet-general-chemistry.chemical-equilibrium.gas-phase",
+  "mdeet-general-chemistry.thermochemistry.hess-law",
+  "mdeet-general-chemistry.thermochemistry.phase-change-heat",
+  "mdeet-general-chemistry.thermochemistry.calorimetry",
+  "mdeet-general-chemistry.thermochemistry.bond-enthalpy"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/thermochemistry/sections/mdeet-general-chemistry.thermochemistry.free-energy-equilibrium.json",
+ "prerequisites": []
+}

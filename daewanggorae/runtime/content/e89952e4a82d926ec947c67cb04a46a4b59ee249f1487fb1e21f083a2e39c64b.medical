@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "lymphocytes-antibodies",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "ABO식과 Rh식 혈액형",
+  "en": "ABO and Rh Blood Groups"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.lo.01",
+   "text": "응집원과 응집소의 관계로 ABO식 혈액형을 판정한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.lo.02",
+   "text": "수혈 가능 여부를 판단한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.lo.03",
+   "text": "Rh식 혈액형과 신생아 용혈성 질환을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.b.99f50a48b35b",
+   "type": "heading",
+   "level": 2,
+   "text": "응집원과 응집소"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.b.f830b7396938",
+   "type": "paragraph",
+   "markdown": "적혈구 표면에는 당 사슬로 이루어진 응집원 A와 B가 있을 수 있고, 혈장에는 자신에게 없는 응집원에 결합하는 응집소 α(항A)와 β(항B)가 있다. A형은 응집원 A와 응집소 β, B형은 응집원 B와 응집소 α, AB형은 응집원 A와 B만, O형은 응집소 α와 β만 가진다. 응집원 A와 응집소 α가 만나면 적혈구가 엉겨 붙는 응집 반응이 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.b.8d7b1c7c6050",
+   "type": "paragraph",
+   "markdown": "혈액형은 적혈구를 항A 혈청, 항B 혈청과 각각 섞어 응집 여부로 판정한다. 수혈할 때는 주는 사람의 적혈구가 받는 사람의 응집소와 반응하지 않아야 한다. 그래서 응집원이 없는 O형 적혈구는 소량이라면 다른 혈액형에 줄 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.b.f2833d688e0b",
+   "type": "paragraph",
+   "markdown": "ABO식 혈액형은 대립유전자 I<sup>A</sup>, I<sup>B</sup>, i로 결정되며 I<sup>A</sup>와 I<sup>B</sup>는 공동 우성, i는 둘에 대해 열성이다. A형이나 B형 부모가 각각 i를 가지고 있으면 O형 자녀가 태어날 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.b.b595bcc2af6e",
+   "type": "heading",
+   "level": 2,
+   "text": "Rh식 혈액형"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.b.dc1fdb088234",
+   "type": "paragraph",
+   "markdown": "적혈구에 Rh 응집원이 있으면 Rh⁺, 없으면 Rh⁻이다. ABO식과 달리 Rh⁻인 사람은 Rh 응집원에 노출된 뒤에야 응집소를 만든다. Rh⁻ 어머니가 Rh⁺ 아이를 낳을 때 만들어진 응집소(IgG)는 다음 임신 때 태반을 지나 Rh⁺ 태아의 적혈구를 파괴할 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.blood-groups.b.63f47bc6b750",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 응집 표에서는 항A, 항B 혈청에 대한 반응으로 응집원을 먼저 정하고, 혈장의 응집소는 자신에게 없는 응집원에 대한 것으로 채운다."
+  }
+ ],
+ "keyFacts": [
+  "A형: A·β / B형: B·α / AB형: A, B / O형: α·β",
+  "판정: 항A·항B 혈청과 적혈구의 응집 여부",
+  "Rh⁻: 노출 후 응집소 생성 → 신생아 용혈성 질환"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.agglutinogen",
+   "ko": "응집원",
+   "en": "agglutinogen",
+   "definition": "적혈구 표면에 있어 응집소와 결합하여 응집 반응을 일으키는 항원"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.abo-agglutination.001",
+  "question.mdeet.bio.immunity.rh-hemolytic-disease.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.lymphocytes-antibodies.humoral-cellular",
+  "mdeet-immunology.lymphocytes-antibodies.antibody-structure",
+  "mdeet-immunology.lymphocytes-antibodies.mhc-restriction",
+  "mdeet-immunology.lymphocytes-antibodies.clonal-selection",
+  "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets",
+  "mdeet-immunology.lymphocytes-antibodies.transplant-rejection"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/lymphocytes-antibodies/sections/mdeet-immunology.lymphocytes-antibodies.blood-groups.json",
+ "prerequisites": []
+}

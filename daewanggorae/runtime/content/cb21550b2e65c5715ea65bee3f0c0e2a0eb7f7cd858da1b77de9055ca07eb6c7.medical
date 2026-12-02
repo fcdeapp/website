@@ -1,0 +1,51 @@
+{
+  "id": "anesthesiology.chapter.general-anesthesia",
+  "subjectId": "anesthesiology",
+  "title": {
+    "ko": "전신마취의 구성과 생리적 감시",
+    "en": "Components and Physiological Monitoring of General Anesthesia"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "anesthesiology.general-anesthesia.components-depth",
+      "title": {
+        "ko": "전신마취의 구성 요소와 깊이 평가",
+        "en": "Components of General Anesthesia and Assessment of Depth"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/general-anesthesia/sections/anesthesiology.general-anesthesia.components-depth.json"
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.intravenous-kinetics",
+      "title": {
+        "ko": "정맥마취제의 효과처 농도와 회복",
+        "en": "Effect-Site Concentrations and Recovery with Intravenous Anesthetics"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/general-anesthesia/sections/anesthesiology.general-anesthesia.intravenous-kinetics.json"
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.inhaled-uptake",
+      "title": {
+        "ko": "흡입마취제의 흡수·분포와 폐포 농도",
+        "en": "Uptake, Distribution and Alveolar Concentrations of Inhaled Anesthetics"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/general-anesthesia/sections/anesthesiology.general-anesthesia.inhaled-uptake.json"
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.neuromuscular-recovery",
+      "title": {
+        "ko": "신경근차단의 감시와 회복",
+        "en": "Monitoring and Recovery of Neuromuscular Blockade"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/general-anesthesia/sections/anesthesiology.general-anesthesia.neuromuscular-recovery.json"
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.physiology-emergence",
+      "title": {
+        "ko": "마취 중 생리 변화와 각성기의 평가",
+        "en": "Physiological Changes During Anesthesia and Emergence"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/general-anesthesia/sections/anesthesiology.general-anesthesia.physiology-emergence.json"
+    }
+  ]
+}

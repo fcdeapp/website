@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gastroenterology.esophagus.structural-obstruction",
+  "subjectId": "gastroenterology",
+  "chapterId": "esophagus",
+  "title": {
+    "ko": "식도 협착과 구조적 폐색",
+    "en": "Structural Esophageal Obstruction"
+  },
+  "learningObjectives": [
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.lo.01",
+      "text": "고정 협착·고리·외부 압박이 음식 통과를 제한하는 기전을 설명한다."
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.lo.02",
+      "text": "진행성 폐색과 음식 걸림에서 악성 병변·호산구성 염증의 평가 원칙을 적용한다."
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.lo.03",
+      "text": "확장으로 개선되는 기계적 저항과 원인 치료 및 재평가의 목표를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "내강 제한과 벽의 팽창 능력"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.002",
+      "type": "paragraph",
+      "markdown": "식도의 구조적 폐색은 내강을 차지하는 병변, 벽의 두꺼워짐과 섬유화, 또는 바깥 구조의 압박으로 음식 통과가 제한되는 상태이다. 같은 직경이라도 벽이 늘어나는 정도와 병변의 길이, 음식덩이의 크기에 따라 증상이 달라진다. 액체는 남은 공간을 통과하지만 큰 고형식은 걸릴 수 있어 초기에는 선택적인 고형식 삼킴곤란으로 나타난다. 좁은 부위 앞에서 충분한 연동이 일어나더라도 출구의 기계적 저항이 크면 음식이 저류하고 식사 중 역류가 생긴다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.003",
+      "type": "paragraph",
+      "markdown": "내시경에서 관찰하는 내강의 모양과 벽 전체의 성질은 구분하여 평가한다. 짧은 환상 병변, 긴 불규칙 협착, 매끈한 외부 압박은 원인이 다를 가능성이 높다. 내시경이 통과했다는 사실은 그 기구보다 큰 음식이 충분히 이동한다는 뜻이 아니며, 공기를 넣어 확장한 관찰 상태가 평상시의 관강 상태를 그대로 반영하지도 않는다. 통과의 어려움을 호소하는 환자에서는 점막 소견과 함께 내강의 최대 협착 부위, 병변 길이와 저항을 기록해야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.004",
+      "type": "heading",
+      "level": 2,
+      "text": "반흔성 협착이 형성되는 경로"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.005",
+      "type": "paragraph",
+      "markdown": "소화성 협착은 반복되는 역류 손상이 치유되는 과정에서 섬유성 조직이 축적되어 발생한다. 흔히 원위부 식도에서 관찰되며 산 노출에 의한 점막 염증과 치유 후 남은 고정 협착이 함께 존재할 수 있다. 산 억제로 염증과 통증이 좋아져도 이미 형성된 섬유성 내강 제한이 충분히 회복되지 않는 이유가 여기에 있다. 반대로 내강만 넓혀도 역류 손상이 지속되면 다시 좁아질 수 있으므로 폐색의 완화와 원인 손상의 억제를 연결한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.006",
+      "type": "paragraph",
+      "markdown": "부식성 물질에 의한 손상, 방사선치료와 수술 후 문합부에서도 반흔성 협착이 생긴다. 손상이 깊거나 범위가 넓으면 짧고 유연한 협착과 다른 형태를 보일 수 있다. 문합부에는 수술로 달라진 각도와 국소 혈류 및 이전 누출의 영향이 더해진다. 이런 병력을 가진 환자에서는 협착이 양성이라는 예상만으로 시술 위험을 낮게 보지 않는다. 손상의 시점과 이전 치료 기록, 협착의 길이·굽음·직경을 확인하면 조영검사와 확장의 접근을 계획하는 데 도움이 된다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.007",
+      "type": "paragraph",
+      "markdown": "호산구성 식도염에서는 점막 염증과 함께 벽의 재형성이 진행하여 여러 고리와 긴 구간의 좁은 식도를 만들 수 있다. 내시경에서 한 지점의 뚜렷한 협착이 없더라도 관 전체의 팽창성이 감소하면 음식이 걸린다. 이런 경우 내강 확대는 기계적인 통과를 개선하지만 원래의 면역 염증을 치료하지 못한다. 점막 염증과 손상 단원에서 다루는 항염증 치료와 확장이 상보적인 이유이며, 반복되는 고형식 걸림을 단순한 식사 습관으로 해석하지 않는 근거가 된다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.008",
+      "type": "heading",
+      "level": 2,
+      "text": "고리와 막의 임상 양상"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.009",
+      "type": "paragraph",
+      "markdown": "식도고리(ring)는 원주 방향의 얇은 좁아짐으로, 원위부 식도위접합부 부근의 Schatzki 고리가 대표적이다. 내강이 어느 정도 유지되어 있으면 평상시 부드러운 음식은 잘 먹다가 큰 고기 조각처럼 충분히 씹히지 않은 고형식에서 갑자기 걸릴 수 있다. 증상이 간헐적이라는 사실은 구조적 원인을 배제하지 않는다. 작은 고리는 내시경의 팽창과 관찰 각도에 따라 두드러지지 않을 수 있어 증상과 내시경 소견이 맞지 않으면 조영검사의 역할을 검토한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.010",
+      "type": "paragraph",
+      "markdown": "막(web)은 식도 내강으로 돌출하는 얇은 점막성 병변으로, 특히 상부 식도에서 관찰될 수 있다. 철결핍빈혈과 상부 식도막 및 삼킴곤란이 함께 나타나는 임상 양상이 알려져 있으나, 철결핍이 있는 모든 환자에게 막이 존재하는 것은 아니다. 빈혈의 원인과 실제 폐색 병변을 각각 확인한다. 구인두 증상과 상부 식도의 고형식 통과 장애가 겹쳐 보이면 삼킴이 시작되는 시점, 음식의 성상과 검사에서 확인한 병변 위치를 대조해야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.011",
+      "type": "paragraph",
+      "markdown": "고리나 막이 발견되어도 그것이 모든 증상의 원인인지 판단하려면 관찰된 협착의 정도와 호소하는 통과 장애가 서로 부합해야 한다. 우연히 발견한 작은 고리는 액체 역류와 야간 저류를 충분히 설명하지 못할 수 있다. 또 고리와 호산구성 식도염은 함께 존재할 수 있으므로 고리 하나를 발견한 것으로 조직 평가가 언제나 끝나는 것은 아니다. 증상이 반복되거나 음식 걸림 병력이 있으면 병변의 기계적 효과와 동반 점막 질환을 구분하여 확인한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.012",
+      "type": "heading",
+      "level": 2,
+      "text": "종양과 외부 압박의 감별"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.013",
+      "type": "paragraph",
+      "markdown": "식도암은 내강으로 자라거나 벽을 침윤하여 협착을 만들며, 점차 악화하는 삼킴곤란과 체중 감소의 중요한 원인이다. 편평세포암과 선암은 발생 배경과 흔한 위치가 다르지만 증상 양상만으로 조직형을 정하지 않는다. 흡연·음주와 오래된 역류 및 바렛식도 같은 병력을 확인하되 위험인자의 부재가 악성 병변을 배제하지는 않는다. 내시경에서는 병변의 위치·범위·표면과 통과 가능성을 평가하고 적절한 조직으로 진단을 확인한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.014",
+      "type": "paragraph",
+      "markdown": "협착에서는 육안 소견이 양성처럼 보여도 조직검사로 악성 병변을 평가하고, 임상 맥락에 따라 호산구성 식도염도 확인한다. 처음 얻은 표본이 표면의 염증만 포함할 수 있고, 점막 아래에서 자라는 병변은 표면 생검의 진단 수율이 낮을 수 있다. 의심 소견이 지속되면 표본의 위치와 충분성을 재평가하고 재생검이나 내시경초음파·단면 영상을 고려한다. 한 번의 음성 생검과 반복되는 진행성 증상의 불일치는 검사 결과를 임상 경과와 다시 연결해야 할 이유가 된다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.015",
+      "type": "paragraph",
+      "markdown": "식도위접합부의 침윤성 종양은 괄약근 부근의 저항을 높여 이완불능증과 유사한 저류·확장 소견을 만들 수 있다. 비교적 짧은 기간에 심한 체중 감소와 삼킴곤란이 생겼거나 접합부를 내시경이 통과할 때 예상보다 큰 저항이 있으면 가성이완불능증을 검토한다. 내압검사의 운동 양상만으로 병인을 양성 신경근 질환으로 확정하지 않는다. 조직 진단이 필요한 기계적 병변을 놓치면 출구 근육을 이완시키는 치료의 적응 판단도 달라진다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.016",
+      "type": "paragraph",
+      "markdown": "외부 압박은 종격동의 종괴와 림프절, 혈관 또는 인접 장기의 변화로 생길 수 있다. 내시경에서는 표면이 비교적 매끈한 채 눌려 보일 수 있고 점막 생검으로 원인이 드러나지 않을 수 있다. 이 경우 단면 영상은 식도벽 밖의 구조와 압박의 범위를 보여 준다. 실제 혈관과 식도의 관계가 개인마다 다르고 정상적인 접촉도 존재하므로, 영상에서 가까이 보인다는 사실보다 통과 장애와 변형의 대응이 중요하다. 수술 해부의 상세는 기존 「식도의 벽·혈관·신경과 수술 해부」 단원에 연결한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.017",
+      "type": "heading",
+      "level": 2,
+      "text": "음식 걸림과 초기 평가"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.018",
+      "type": "paragraph",
+      "markdown": "음식덩이 걸림(food bolus impaction)은 기존 협착, 고리나 호산구성 식도염을 드러내는 첫 사건일 수 있다. 완전 폐색에서는 분비물을 삼키지 못하고 흡인 위험이 커지므로 기도와 호흡 상태를 우선 평가한다. 급성 흉통과 발열 또는 천공을 의심할 소견이 있으면 합병증 평가가 함께 필요하다. 약물로 음식이 내려갈 가능성을 기대하는 동안 필요한 내시경을 지연하지 않으며, 통과 장애의 정도와 환자 상태에 따라 응급성을 판단한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.019",
+      "type": "paragraph",
+      "markdown": "내시경으로 걸린 음식을 해결한 뒤에는 음식이 왜 머물렀는지 확인한다. 점막 손상, 협착과 고리를 관찰하고 필요에 따라 생검하여 기저 질환을 평가한다. 음식이 내려가 증상이 사라진 사실은 원래 질환이 치료되었다는 의미가 아니다. 급성 압박과 염증으로 점막이 약해졌다면 같은 시점의 확장이 적절한지 별도로 판단해야 한다. 원인 질환의 평가와 추후 치료 계획을 남겨야 반복 걸림과 식사 회피를 줄이는 장기 관리로 이어질 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "확장 치료의 목적과 재평가"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.021",
+      "type": "paragraph",
+      "markdown": "양성 협착의 내시경 확장은 내강 저항을 줄여 음식 통과를 개선하는 치료이다. 풍선은 병변에서 팽창하여 힘을 전달하고, 부지는 기구가 좁은 구간을 지나면서 확장 효과를 만든다. 기구와 유도 방식은 병변의 길이, 굽음, 원인과 시술 환경에 맞추어 선택한다. 식도를 넓힐수록 무조건 더 좋은 결과가 생기는 것은 아니며 점막과 벽 손상, 출혈·천공 위험을 함께 고려하여 단계적으로 시행한다. 급격한 확장으로 남은 저항을 한 번에 없애려는 접근은 위험할 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.022",
+      "type": "paragraph",
+      "markdown": "시술 후에는 흉통의 양상과 지속, 호흡·순환과 발열을 확인하여 예상되는 불편과 합병증을 구별한다. 실제로 어떤 음식까지 먹을 수 있게 되었는지와 수분·영양 상태도 추적한다. 도구가 통과한 직경은 시술의 기술적 결과이고 일상적인 식사 회복은 기능적 결과이다. 반복되는 증상에서는 재협착 외에도 동반 운동 이상, 지속 염증과 식사 행동을 살펴야 한다. 협착이 길고 복잡하거나 반복 치료에도 유지되지 않는 경우에는 이전 시술 기록과 원인 평가를 다시 검토한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction.b.023",
+      "type": "paragraph",
+      "markdown": "재발성 협착에서는 원인이 계속 작용하는지부터 확인한다. 소화성 협착의 산 억제, 호산구성 식도염의 항염증 치료, 원인 약물의 조정은 동일한 확장을 반복하는 것과 다른 치료 표적을 가진다. 스텐트나 다른 추가 중재는 모든 양성 협착에 일률적으로 적용하는 첫 단계가 아니다. 이전 치료 반응, 해부학적 특성과 위해를 검토하여 선택한다. 악성 병변이 의심되거나 확인된 경우에는 조직 진단과 범위 평가를 바탕으로 별도의 종양 진료 경로를 마련하며 병기별 치료의 상세는 이 절의 범위를 벗어난다.",
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "소화기내과 전문의의 독립적인 문단별 의학 검수 미실시",
+      "실서비스 호스트의 실제 라우트·클릭·스크롤 복원 미검증",
+      "독립 집필 및 내부 중복 대조는 수행했으나 전용 표절 검사·법률 검토 미실시"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.structural-obstruction.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

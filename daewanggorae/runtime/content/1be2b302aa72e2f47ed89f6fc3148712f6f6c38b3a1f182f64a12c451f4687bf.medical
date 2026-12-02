@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "substitution-elimination",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "사이클로헥세인 고리의 E2 반응",
+  "en": "E2 Reactions of Cyclohexanes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.lo.01",
+   "text": "E2 반응의 anti-periplanar 조건을 의자 형태에 적용한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.lo.02",
+   "text": "입체 이성질체에 따라 E2 생성물이 달라지는 까닭을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.lo.03",
+   "text": "반응성 형태의 안정성으로 반응 속도를 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.b.7f6341c01561",
+   "type": "heading",
+   "level": 2,
+   "text": "두 축 방향이 필요하다"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.b.75f7020b0004",
+   "type": "paragraph",
+   "markdown": "E2 반응에서는 이탈기와 제거되는 β 수소가 같은 평면에서 서로 반대쪽(anti-periplanar)에 있어야 한다. 사이클로헥세인 의자 형태에서 이 조건을 만족하려면 이탈기와 β 수소가 모두 축 방향에 있어야 한다. 적도 방향의 이탈기는 고리 결합과 anti 관계이므로 제거가 일어나지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.b.5f460deab7f6",
+   "type": "paragraph",
+   "markdown": "그래서 고리 화합물의 E2 생성물은 Zaitsev 규칙만으로 정해지지 않는다. 이탈기가 축 방향일 때 이웃 탄소에 축 방향 수소가 있는 쪽으로만 이중 결합이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.b.65e54f771522",
+   "type": "heading",
+   "level": 2,
+   "text": "입체 이성질체의 비교"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.b.0b365868bf4b",
+   "type": "paragraph",
+   "markdown": "cis-1-bromo-2-methylcyclohexane은 Br가 축 방향일 때 CH₃가 적도 방향이어서 이 형태가 비교적 안정하고, C2와 C6 모두에 축 방향 H가 있어 더 치환된 1-methylcyclohexene이 주로 생긴다. trans 이성질체는 Br가 축 방향이면 CH₃도 축 방향이어야 하므로 이 형태의 비율이 작아 반응이 느리고, C2에는 축 방향 H가 없어 3-methylcyclohexene이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.b.48622f1eec4d",
+   "type": "dataReading",
+   "styleCodes": [
+    "C11"
+   ],
+   "markdown": "**자료 해석 포인트.** 의자 형태를 그린 뒤 이탈기를 축 방향에 두고, 이웃한 두 탄소에서 축 방향 H가 있는지 하나씩 표시한다."
+  }
+ ],
+ "keyFacts": [
+  "E2: 이탈기와 β-H가 anti-periplanar",
+  "고리에서는 둘 다 축 방향",
+  "반응성 형태가 불안정하면 반응이 느림"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.anti-periplanar",
+   "ko": "anti-periplanar",
+   "en": "anti-periplanar",
+   "definition": "두 결합이 같은 평면에서 이면각 180°로 서로 반대쪽을 향하는 배열"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.cyclohexane-e2-antiperiplanar.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.sn1-sn2",
+  "mdeet-organic-chemistry.substitution-elimination.e2-regioselectivity",
+  "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent",
+  "mdeet-organic-chemistry.substitution-elimination.e1-rearrangement",
+  "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions",
+  "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/substitution-elimination/sections/mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes.json",
+ "prerequisites": []
+}

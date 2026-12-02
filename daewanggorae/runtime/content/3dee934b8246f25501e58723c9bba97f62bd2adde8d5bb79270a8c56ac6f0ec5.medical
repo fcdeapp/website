@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.membrane-transport.water-channels",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "membrane-transport",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "아쿠아포린과 물의 이동",
+  "en": "Aquaporins and Water Movement"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.lo.01",
+   "text": "물이 막을 통과하는 두 경로를 구별한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.lo.02",
+   "text": "난모세포 발현 실험으로 통로 단백질의 기능을 확인하는 방법을 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.lo.03",
+   "text": "아쿠아포린의 선택성과 조절을 예로 든다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.b.e7a5518beabd",
+   "type": "heading",
+   "level": 2,
+   "text": "인지질 막과 물 통로"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.b.43ebfcd9f368",
+   "type": "paragraph",
+   "markdown": "물 분자는 작아서 인지질 이중층을 조금씩 통과하지만, 그 속도는 세포마다 크게 다르다. 적혈구나 콩팥 집합관 세포처럼 물이 빨리 드나드는 세포의 막에는 물만 통과시키는 통로 단백질인 아쿠아포린이 많다. 아쿠아포린을 지나는 물의 이동도 삼투에 의한 수동 수송이며, 이동 방향은 막 양쪽의 삼투 농도 차이로 정해진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.b.ef9668b9346a",
+   "type": "paragraph",
+   "markdown": "아쿠아포린의 통로는 좁고, 가운데에 양전하를 띤 아미노산이 있어 H₃O⁺ 같은 양이온은 지나가지 못한다. 수은 화합물은 통로 입구의 시스테인에 결합하여 물의 이동을 막는데, 이 억제는 환원제를 처리하면 풀린다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.b.621944a616f0",
+   "type": "heading",
+   "level": 2,
+   "text": "개구리 난모세포 실험"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.b.14d0e8f45ba3",
+   "type": "paragraph",
+   "markdown": "개구리 난모세포는 원래 물 투과성이 매우 낮다. 여기에 특정 단백질의 mRNA를 주입하여 단백질을 막에 발현시킨 뒤 저장액에 옮기면, 그 단백질이 물 통로일 때에만 세포가 빠르게 부풀어 터진다. 물만 주입한 대조군과 비교하고 억제제 처리군을 함께 두면 부피 변화가 통로 단백질에서 온 것인지 확인한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.b.fdc1eeeb0642",
+   "type": "paragraph",
+   "markdown": "콩팥 집합관의 아쿠아포린-2는 평소 세포 안 소낭 막에 있다가 항이뇨 호르몬(ADH)의 신호를 받으면 관강 쪽 세포막으로 옮겨 가 물의 재흡수를 늘린다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.water-channels.b.1034d3a9d262",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 부피-시간 그래프에서는 곡선의 기울기를 물 투과성으로 읽고, 처리 조건마다 기울기가 어떻게 바뀌었는지 대조군과 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "아쿠아포린: 물만 통과, 이동은 삼투 농도 차이를 따름(수동 수송)",
+  "난모세포에 mRNA 주입 → 저장액에서 빠른 팽창",
+  "Hg²⁺ 억제, 환원제로 회복",
+  "ADH → 아쿠아포린-2 막 삽입"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.aquaporin",
+   "ko": "아쿠아포린",
+   "en": "aquaporin",
+   "definition": "물 분자를 선택적으로 통과시키는 막 통로 단백질"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.aquaporin-oocyte.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.osmosis-tonicity",
+  "mdeet-cell-biology.membrane-transport.secondary-active",
+  "mdeet-cell-biology.membrane-transport.transport-kinetics",
+  "mdeet-cell-biology.membrane-transport.endocytosis",
+  "mdeet-cell-biology.membrane-transport.na-k-pump",
+  "mdeet-cell-biology.membrane-transport.lipid-permeability"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/membrane-transport/sections/mdeet-cell-biology.membrane-transport.water-channels.json",
+ "prerequisites": []
+}

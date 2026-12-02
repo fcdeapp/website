@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "anesthesiology.general-anesthesia.inhaled-uptake",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.002",
+      "sourceSha256": "5d6e865050c04d77aac78d915c19b602564eaf3a3ba59e573b41c97877c956f0",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.003",
+      "sourceSha256": "a671a62a1a8a49226ab28317416ee646fc0f5b95694cbb18a7f14197af29353a",
+      "sourceLengthUtf16": 269,
+      "annotations": [
+        {
+          "id": "ann.e9de96934940dbcaa0d1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 50,
+            "end": 104,
+            "exact": "평형이라는 말은 두 구획의 분압이 같다는 뜻이지, 같은 부피에 담긴 약물량이 같다는 뜻이 아니다.",
+            "prefix": "과 기체에 들어 있는 약물 농도의 비를 나타낸다. ",
+            "suffix": " 혈액에 잘 녹는 약물은 혈액 분압을 올리기 전에 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.004",
+      "sourceSha256": "4edde1c5299c259a1aa2c6e1028a17657393f1cc84a0f497528e6bacd1954957",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.006",
+      "sourceSha256": "862e3773e0968f1c5bb030f6fc026e06bfa3b53c20d9e18debee021f39bb9c13",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.007",
+      "sourceSha256": "d9fb2bea2301a64a79660a5a56fa1177c9599b82ea13acbf7afe28ab3fd1eb89",
+      "sourceLengthUtf16": 283,
+      "annotations": [
+        {
+          "id": "ann.f63eaf4689ec77bff708",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 247,
+            "end": 251,
+            "exact": "정맥마취",
+            "prefix": "의도한 공급과 실제 도달한 농도를 구분하는 원리는 ",
+            "suffix": "에서 펌프 설정과 약물 전달을 나누어 평가하는 것과"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.intravenous-kinetics",
+          "targetDocumentId": "anesthesiology.general-anesthesia.intravenous-kinetics"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.008",
+      "sourceSha256": "dc1084622cbab33f5907dcefc34854ea877a78de5ef99e5c32a5fc2c552df4be",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.009",
+      "sourceSha256": "f67de9cef306a570b07bbd1196f05afc6c1432d290cd2ae2d33e8835db540043",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.010",
+      "sourceSha256": "595f9591037acb51caad123f64acfbfd15e090b5f4f9de826d60aaa402b8f30b",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.012",
+      "sourceSha256": "1c08cf34dd005cacfd7e1997fdc56c239eb20cf9814990406e28aedaab42da6d",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.c18d4a18f4cd9c57c481",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 173,
+            "end": 202,
+            "exact": "따라서 호기말 값은 뇌 농도의 직접 측정치가 아니다.",
+            "prefix": "달되는 동맥혈의 분압 사이 차이가 커질 수 있다. ",
+            "suffix": " 표본 채취 상태와 순환 조건, 최근 농도 변경을 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.013",
+      "sourceSha256": "b85faaf707103f0459c3eba973467ae2511cee39273d89f8deaf064a2a0a1889",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.014",
+      "sourceSha256": "109ad72d63f60666add1bf3ca35752a9ed45b3b4d76fa6f6d84ed287e4d37f2a",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.016",
+      "sourceSha256": "20eb8098eeeeda621623d33d43604d889cdd378b064227c86a1fe32a0e146fe2",
+      "sourceLengthUtf16": 269,
+      "annotations": [
+        {
+          "id": "ann.39605a8842b35148f968",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 56,
+            "end": 119,
+            "exact": "이는 집단에서 정의한 부동 효과의 기준이며, 모든 환자에게 충분한 최면·기억 억제·진통을 보장하는 농도가 아니다.",
+            "prefix": "상자의 절반에서 움직임을 억제하는 폐포 농도이다. ",
+            "suffix": " 특히 움직임 억제에는 척수 수준의 작용이 크게 관"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.f2861430b5ad04d70ad2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 181,
+            "end": 187,
+            "exact": "신경근차단제",
+            "prefix": "AC을 그대로 대뇌 의식의 척도로 바꿀 수 없다. ",
+            "suffix": "를 병용하여 움직임이 없어졌다고 해서 흡입마취제의 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.neuromuscular-recovery",
+          "targetDocumentId": "anesthesiology.general-anesthesia.neuromuscular-recovery"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.017",
+      "sourceSha256": "0326bd751ebb150c0530dfe61389c7ed97d472ae51535a59d70416b732839260",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.018",
+      "sourceSha256": "fc4be8aa9b43c52f6537a75d5927c8438b4e74d2d3812f0ec2e7a5c67f03d861",
+      "sourceLengthUtf16": 279,
+      "annotations": [
+        {
+          "id": "ann.15e04fc49fbc654b09b0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 26,
+            "end": 28,
+            "exact": "뇌파",
+            "prefix": "평형에 가까운 유지기에는 호기말 마취제 농도와 ",
+            "suffix": " 정보를 서로 보완하여 해석할 수 있다. 호기말 농"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.components-depth",
+          "targetDocumentId": "anesthesiology.general-anesthesia.components-depth"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.020",
+      "sourceSha256": "a60ff1d91a62020b6be43e204542dcc91cda8e548fd907af893e70a318a101ee",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.021",
+      "sourceSha256": "6a8737e988545d3484b6d5180d058cc8a9a70b649b743843c3fa7a72527f9057",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.022",
+      "sourceSha256": "76089b18fdd6f923112cc3f75397328fb80aa97c7ab08548d222b46aa6f84cbe",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.inhaled-uptake.b.023",
+      "sourceSha256": "c7a2792724aeab48137c2c5956612486d65d242e26958a44191ed7cbe82619ef",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    }
+  ]
+}

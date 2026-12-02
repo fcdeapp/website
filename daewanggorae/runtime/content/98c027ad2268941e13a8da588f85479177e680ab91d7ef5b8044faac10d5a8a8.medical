@@ -1,0 +1,115 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.titration-analysis",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "중화 적정을 이용한 정량",
+  "en": "Quantitative Analysis by Acid-Base Titration"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.lo.01",
+   "text": "1차 표준 물질로 적정액의 농도를 정한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.lo.02",
+   "text": "희석한 시료의 적정 결과로 원래 시료의 농도를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.lo.03",
+   "text": "실험 조작이 결과값을 어느 쪽으로 바꾸는지 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.b.c98c0c6f23f1",
+   "type": "heading",
+   "level": 2,
+   "text": "적정액의 농도부터 정한다"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.b.5169e2eb8929",
+   "type": "paragraph",
+   "markdown": "NaOH는 공기 중의 수분과 CO₂를 흡수하므로 무게를 달아 정확한 농도의 용액을 만들기 어렵다. 그래서 순수하고 안정하며 정확히 달 수 있는 1차 표준 물질로 먼저 적정하여 농도를 정한다. 산의 1차 표준 물질로는 프탈산 수소 칼륨(KHP)이 흔히 쓰인다. KHP는 1가 산이므로 종말점에서 KHP의 양(mol)과 넣은 NaOH의 양(mol)이 같다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.b.db1a8c963758",
+   "type": "heading",
+   "level": 2,
+   "text": "시료의 농도 구하기"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.b.01a1364ba6a5",
+   "type": "paragraph",
+   "markdown": "식초처럼 농도가 진한 시료는 부피 플라스크로 정확히 희석한 뒤 일부를 덜어 적정한다. 적정에 쓴 NaOH의 양으로 덜어 낸 용액 속 산의 양을 구하고, 희석 배수를 곱해 원래 시료의 농도를 구한다. 종말점은 반응한 산과 염기의 양으로 정해지므로, 시료를 녹이거나 덜어 낸 뒤 물을 더 넣어도 적정 부피는 변하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.b.4998e223ae08",
+   "type": "equation",
+   "latex": "c_{\\mathrm{NaOH}} V_{\\mathrm{NaOH}} = n_{\\mathrm{acid}} \\ (\\text{1가 산})",
+   "caption": "종말점에서의 양적 관계"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.b.9560941d9ca2",
+   "type": "heading",
+   "level": 2,
+   "text": "오차의 방향"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.b.86c9a0acf8b8",
+   "type": "paragraph",
+   "markdown": "뷰렛을 증류수로 씻은 뒤 적정액으로 헹구지 않으면 적정액이 묽어져 더 많은 부피가 필요하다. 표준화 단계에서 이런 일이 생기면 NaOH의 농도가 실제보다 작게 구해지고, 이 값으로 계산한 시료의 농도도 달라진다. 반대로 삼각 플라스크에 물이 남아 있는 것은 산의 양을 바꾸지 않으므로 결과에 영향이 없다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.titration-analysis.b.d3328cc9182f",
+   "type": "dataReading",
+   "styleCodes": [
+    "C8",
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 실험 과정의 숫자를 측정값(질량, 부피)과 조작값(희석, 덜어 낸 부피)으로 나누어 표시하고, 몰수 → 희석 배수 → 농도 순서로 계산한다."
+  }
+ ],
+ "keyFacts": [
+  "1차 표준 물질(KHP)로 NaOH 표준화",
+  "덜어 낸 부피와 희석 배수로 원래 농도 환산",
+  "물을 더 넣어도 종말점 부피는 그대로"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.primary-standard",
+   "ko": "1차 표준 물질",
+   "en": "primary standard",
+   "definition": "순도가 높고 안정하여 질량으로 양을 정확히 정할 수 있는 적정 기준 물질"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.vinegar-titration.001",
+  "question.mdeet.chem.general.antacid-back-titration.001",
+  "question.mdeet.chem.general.permanganate-iron-titration.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.acid-base.weak-acid-titration",
+  "mdeet-general-chemistry.acid-base.buffers",
+  "mdeet-general-chemistry.acid-base.polyprotic",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.acid-base.indicators",
+  "mdeet-general-chemistry.acid-base.acid-strength-structure"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.titration-analysis.json",
+ "prerequisites": []
+}

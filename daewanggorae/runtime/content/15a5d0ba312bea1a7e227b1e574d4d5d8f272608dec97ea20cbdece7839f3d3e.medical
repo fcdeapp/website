@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiology.chest-reading.localization-signs",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.002",
+      "sourceSha256": "42d513e4d504ff2f6446b06d291c1e8f732a29c1d6ba030f07bc340162a027fe",
+      "sourceLengthUtf16": 229,
+      "annotations": [
+        {
+          "id": "ann.d4012d10ad3d8027dd0c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 9,
+            "end": 60,
+            "exact": "위·중간·아래 폐야는 화면을 기술하기 위한 구역이며 실제 상엽·중엽·하엽과 일치하지 않는다.",
+            "prefix": "정면 흉부영상의 ",
+            "suffix": " 하엽은 뒤쪽으로 넓게 뻗고 그 위쪽 부분이 정면영"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.003",
+      "sourceSha256": "3297dad8d2beaa0895a3e73b01c26f15c1b57a677330d5f23738dd2537678308",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.004",
+      "sourceSha256": "ffbf689f41aa001a112e419532ff4e80d4b39d79250606792b7d94c826c84178",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.ce3e5117a528e859bc95",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 195,
+            "end": 209,
+            "exact": "폐·허파문·가슴막과 폐구역",
+            "prefix": ". 구역의 명칭과 폐문 혈관의 입체 관계는 기존 「",
+            "suffix": "」의 해부를 전제로 연결한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anatomy.thorax.lungs-pleura",
+          "targetDocumentId": "anatomy.thorax.lungs-pleura"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.006",
+      "sourceSha256": "3195c1e7a129448329903584052ff850e7d334edc234e3fa1c2cc336898e2e0e",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.81cd2fd5c9e047ef9a44",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 183,
+            "end": 200,
+            "exact": "병변이 특정 구조와 접할 가능성",
+            "prefix": "곽이 사라질 수 있다. 이 징후가 알려 주는 것은 ",
+            "suffix": "이며, 접촉한 병변의 미생물이나 조직형까지는 포함하"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.007",
+      "sourceSha256": "ad2947583f3399fedd7e0469137ba95db485b57ad9004013eb91994180247ce7",
+      "sourceLengthUtf16": 205,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.008",
+      "sourceSha256": "1338258c5222c740148cbf9827edd582e778c0d85e6b28f132001a7e25cf1165",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.009",
+      "sourceSha256": "e6fe03d481f88c830ffb24feac8d1770e353e1c6b7f478e7cca7126afc06f077",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.011",
+      "sourceSha256": "30b92f21ce81c9b8f80e23f20db8139e6aa543ca6e558fbab9e29d701c7c76cc",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.012",
+      "sourceSha256": "c7aae754bc4296ba3454717017b2ce12e04e89973b971ff68648b720ca526415",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.13715640da66e8b10fa5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 27,
+            "end": 62,
+            "exact": "폐부종·출혈·종양성 공기공간 충만과 일부 무기폐에서도 나타난다.",
+            "prefix": "공기기관지음영은 폐렴의 경화를 지지할 수 있지만 ",
+            "suffix": " 반대로 기관지가 분비물로 차거나 완전히 막히면 주"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.374cb341e2bcbd0d522a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 50,
+            "end": 53,
+            "exact": "무기폐",
+            "prefix": " 있지만 폐부종·출혈·종양성 공기공간 충만과 일부 ",
+            "suffix": "에서도 나타난다. 반대로 기관지가 분비물로 차거나 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C01.atelectasis",
+          "targetDocumentId": "radiology.chest-reading.volume-loss-pleura"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.013",
+      "sourceSha256": "e03fd4d5bb4260ddc63fe539f13036fb65936853e38f24231261b4155947a63e",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.015",
+      "sourceSha256": "1c1ec0dcb5b25cc32a0ba974fab6cbd1ca36785dda51ca56d4cc5b0f8b44874f",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.016",
+      "sourceSha256": "bd41b8e2ba3c74393b1d9f8e9eb315be85f94be4d6091512a4d0a20f72ab767d",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.017",
+      "sourceSha256": "791ca333517fff2c5babb6db6ff098cb9ec59496077a2a2b9b35ddfbcc65d939",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.019",
+      "sourceSha256": "3bbf058c859fa6872ecf4bdc646a3ae2c5610530e41c5ed67a726a8a312f1dd0",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.020",
+      "sourceSha256": "2f371eb961161b6751f16f86986d1635603d621070ef2a8f0979a6709495d5df",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.022",
+      "sourceSha256": "5f3a905bca9b51d48f9baf2460f131ebd720d3e56306d5f3bf4c25e36f2806ab",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.localization-signs.b.023",
+      "sourceSha256": "d66b427d559f8d02e894210d67b0b7fede61f6c502e846178c678c036fdbc3d0",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.signal-transduction.gpcr-camp",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "signal-transduction",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "G 단백질 연결 수용체와 cAMP",
+  "en": "GPCR and cAMP Signaling"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.lo.01",
+   "text": "GPCR 신호 전달의 단계를 순서대로 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.lo.02",
+   "text": "G 단백질의 켜짐과 꺼짐을 GTP 결합 상태로 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.lo.03",
+   "text": "돌연변이·약물 실험 결과로 결함 단계를 추론한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.b.1ddad50a15ac",
+   "type": "heading",
+   "level": 2,
+   "text": "신호가 세포 안으로 들어오는 경로"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.b.eeed77ccb51d",
+   "type": "paragraph",
+   "markdown": "G 단백질 연결 수용체(GPCR)는 세포막을 7번 관통하는 수용체다. 세포 밖에서 리간드가 결합하면 수용체의 입체 구조가 바뀌고, 세포 안쪽 면에 붙어 있는 이종 삼량체 G 단백질(α, β, γ 소단위)을 활성화한다. 활성화된 Gα는 효소인 아데닐산 고리화 효소(AC)를 자극해 ATP로부터 cAMP를 만들게 한다. cAMP는 단백질 인산화 효소 A(PKA)의 조절 소단위에 결합해 촉매 소단위를 풀어 주고, PKA는 표적 단백질을 인산화한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.b.3d14c0ac30b9",
+   "type": "heading",
+   "level": 2,
+   "text": "스위치로서의 G 단백질"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.b.fafbcf20c52b",
+   "type": "paragraph",
+   "markdown": "Gα는 GDP가 결합해 있을 때 꺼져 있고, GTP가 결합해 있을 때 켜져 있다. 리간드가 결합한 수용체는 Gα의 GDP를 내보내고 GTP가 들어오게 하는 교환 인자로 작용한다. Gα는 스스로 GTP를 GDP로 가수분해하는 활성을 가지고 있어 일정 시간이 지나면 다시 꺼진다. 따라서 GTP를 가수분해하지 못하는 Gα는 리간드가 없어도 계속 켜진 상태로 남는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.b.56d295b52ba3",
+   "type": "paragraph",
+   "markdown": "신호의 세기는 만드는 쪽과 없애는 쪽의 균형으로 정해진다. cAMP는 포스포다이에스터레이스(PDE)에 의해 AMP로 분해되므로, PDE를 억제하면 같은 자극에서도 cAMP가 더 오래 높게 유지된다. 한 단계가 고장 났을 때 그보다 아래 단계의 물질을 직접 넣어 주면 신호가 회복되는지 확인하는 방식으로 결함 위치를 찾을 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.gpcr-camp.b.a132d4e5303a",
+   "type": "dataReading",
+   "styleCodes": [
+    "B11",
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 경로 흐름도와 '처리 전·후' 표가 함께 나오면, 표에서 ① 자극 없이도 신호가 높은 경우(구성적 활성), ② 자극을 줘도 오르지 않는 경우(상류 결함), ③ 하류 물질로 회복되는 경우를 구분한다. 구성적 활성은 스위치가 꺼지지 않는 돌연변이, 반응 없음은 그 지점 또는 그 위의 결함을 뜻한다."
+  }
+ ],
+ "keyFacts": [
+  "Gα는 GTP 결합 시 활성, GDP 결합 시 비활성이다.",
+  "GTP 가수분해 결함은 구성적 신호를 만든다.",
+  "cAMP는 PDE에 의해 분해된다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.adenylyl-cyclase",
+   "ko": "아데닐산 고리화 효소",
+   "en": "adenylyl cyclase",
+   "definition": "ATP를 cAMP로 바꾸는 막 효소"
+  },
+  {
+   "conceptId": "concept.mdeet.phosphodiesterase",
+   "ko": "포스포다이에스터레이스",
+   "en": "phosphodiesterase",
+   "definition": "cAMP를 AMP로 분해하는 효소"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.signaling.gpcr-camp-mutants.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.signal-transduction.intracellular-receptors",
+  "mdeet-biochemistry.signal-transduction.rtk-ras",
+  "mdeet-biochemistry.signal-transduction.ip3-calcium",
+  "mdeet-biochemistry.signal-transduction.insulin-signaling",
+  "mdeet-biochemistry.signal-transduction.no-cgmp",
+  "mdeet-biochemistry.signal-transduction.wnt-pathway"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/signal-transduction/sections/mdeet-biochemistry.signal-transduction.gpcr-camp.json",
+ "prerequisites": []
+}

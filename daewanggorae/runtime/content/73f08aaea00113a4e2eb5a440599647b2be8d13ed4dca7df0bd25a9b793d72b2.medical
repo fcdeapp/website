@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "obstetrics.labor.onset-stages",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.002",
+      "sourceSha256": "90a0b16666b15777fab741411f623320c812b2d720344f956609522dfb7d9509",
+      "sourceLengthUtf16": 247,
+      "annotations": [
+        {
+          "id": "ann.8c173bcfb52febb09183",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 198,
+            "end": 247,
+            "exact": "입원 시각, 처음 통증을 느낀 시각, 진찰로 진행을 확인한 시각은 서로 다른 관찰점이다.",
+            "prefix": "변화를 확인해야 임상적인 진통을 판단할 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.003",
+      "sourceSha256": "8482a0dbc839a7d7bf61955d3f83df53dd6543007b088c82fc59aa034bdf1869",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.004",
+      "sourceSha256": "b9c34ef87e8fcb8364ace4fc941fca2a6071a4675d4ce28699156e42daf7fdb1",
+      "sourceLengthUtf16": 292,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.005",
+      "sourceSha256": "a1eab8b926572f3be84bfcb644bd6c12928b7ffc9129dfab5642a31b611ba31e",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.007",
+      "sourceSha256": "d83ae29fcd0e4a84f2be6ab8ee20b636b67a1c8318694ff90824b595ec2d9b55",
+      "sourceLengthUtf16": 286,
+      "annotations": [
+        {
+          "id": "ann.4984f5284be93e5ba009",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 90,
+            "end": 166,
+            "exact": "경부 소실(effacement)은 경부의 길이가 짧아지고 얇아지는 변화이며, 개대(dilatation)는 경부 구멍이 넓어지는 변화이다.",
+            "prefix": "이 바뀌어 조직이 부드러워지고 늘어나기 쉬워진다. ",
+            "suffix": " 같은 개대라도 경부가 길고 단단한 경우와 얇고 부"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.008",
+      "sourceSha256": "7b44ce79f3b4bd00aaaf2f508e97f5bf7bd5b80248608b3c25ac7f19554ac8bf",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.5b299ee53fefd88730a6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 126,
+            "end": 136,
+            "exact": "선진부의 자세·위치",
+            "prefix": "접촉 관계가 더 중요해진다. 경부에 가해지는 힘은 ",
+            "suffix": "와 산도의 저항에 영향을 받는다. 수축 횟수가 같은"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.labor.mechanism-presentation",
+          "targetDocumentId": "obstetrics.labor.mechanism-presentation"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.009",
+      "sourceSha256": "2523edd723a62d484bf15009391c2d2a55828b0bb37ed45a08757447a656fb54",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.011",
+      "sourceSha256": "37780d878c82fdca422df46af3816de64ded8295dd654a66d504d9e449c5392a",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.012",
+      "sourceSha256": "79fa9f8a79a75f5b7ef6e83f6a14a6aa36e6f559cdca0713bb397ad373c0cf61",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.b622894b8377b575b65e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 175,
+            "end": 181,
+            "exact": "활동기 정지",
+            "prefix": " 영향을 준다. 특히 잠복기에 오래 머무는 상황을 ",
+            "suffix": "와 같은 진단으로 처리하면 충분히 진행할 가능성이 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B09.labor-arrest",
+          "targetDocumentId": "obstetrics.labor.dystocia-augmentation"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.013",
+      "sourceSha256": "06358284261e91982bd17f686e963decee219ccb23fd1eac57bbdcada76a1d05",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.015",
+      "sourceSha256": "2cc2ec13dc928fd2a79bd4ec946250e2f63ec9a06d98aa7c8afe0317fa027d32",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.016",
+      "sourceSha256": "8cb0d4a0a5fd709eb96b8d78c588cb215a1875977a9dbe731b44b3922d973381",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.fcdee8052a073c985a4e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 150,
+            "end": 201,
+            "exact": "어느 지침의 경부 기준에 다른 지침의 시간 제한만 붙이면 원래 검증된 판단 체계와 달라진다.",
+            "prefix": ", 관찰 기간과 모체·태아 상태를 함께 확인한다. ",
+            "suffix": " 진료기록에는 적용한 정의와 실제 관찰의 시간축을 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.017",
+      "sourceSha256": "1f5adac6846909b568f4b9a87f89816c2730cff059c0abbcfaf67f0ce05aa13a",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.019",
+      "sourceSha256": "75ac534e03ec7cdb3dc35cf10a259cc84601d26802f095d46515b9619557501c",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.020",
+      "sourceSha256": "0e2739ed213022ef7b0e11e30fbe29cab0980de1651a08a1fb2e70b52048d756",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.021",
+      "sourceSha256": "d996d5de61327734568800d7e3b981996213e57e35296eb6e55de61c68db5e06",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.50391490d4f38b464172",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 162,
+            "end": 170,
+            "exact": "태아 심박 변화",
+            "prefix": "의로 추정하면 경과가 왜곡된다. 모체의 활력징후와 ",
+            "suffix": "는 진행 기록과 같은 시각에 놓아야 하며, 진행이 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B09.fetal-monitoring",
+          "targetDocumentId": "obstetrics.labor.fetal-monitoring"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.onset-stages.b.022",
+      "sourceSha256": "8c87581466aa3c3df5c58630a1f689dc0b1b1806e3774ea0879821fd32216f95",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "oncology.emergencies.febrile-neutropenia",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.002",
+      "sourceSha256": "53582e8d3c3761c37b6f8d6aa6e389e88cc2ea50da4818b30c57c348e34fa0a1",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.003",
+      "sourceSha256": "a490f926840bb2457701e6e887f3e9a6b2986233696d770ddbfd2d22f8638213",
+      "sourceLengthUtf16": 189,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.004",
+      "sourceSha256": "6ea0041d4634edb385307dc54977b4fd214b37563a0d02b85ce1d692d6914713",
+      "sourceLengthUtf16": 188,
+      "annotations": [
+        {
+          "id": "ann.f72cae0b02f5454b3f26",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 50,
+            "exact": "감염 위험은 호중구 수가 얼마나 낮은지와 그 상태가 얼마나 오래 이어질지에 따라 달라진다.",
+            "prefix": "",
+            "suffix": " 항암제 투여일만으로 모든 환자의 최저점과 회복일을"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.005",
+      "sourceSha256": "93e8d998d19e04bf2e2214ebc58de9465c5c1140cfef7996aba736ee935610ca",
+      "sourceLengthUtf16": 199,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.007",
+      "sourceSha256": "1f0dcf2e299880b80e63ee610ed391bb1214051130f25112c5c4de5ab181331f",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.008",
+      "sourceSha256": "964ec8d9f3f96cc1d41345f82240aee1ac4ed92299ef327b937260db482f75ae",
+      "sourceLengthUtf16": 197,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.009",
+      "sourceSha256": "4935a316ce9a3923473a76873cf8b1e70060a1ea604b580ccac29913555f2810",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.010",
+      "sourceSha256": "35fffe60a42a27deb42e1daef465661ae79abfb92018f0827aac3068d4b4b060",
+      "sourceLengthUtf16": 200,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.012",
+      "sourceSha256": "8d8da041cfead1f6b2f8666ffcf4c318b6e9128a6d4baee97dee8409380c432f",
+      "sourceLengthUtf16": 203,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.013",
+      "sourceSha256": "b00bdb85ddf1e68a140f003510932f54da4de501accb9a2b66362350c722602f",
+      "sourceLengthUtf16": 207,
+      "annotations": [
+        {
+          "id": "ann.96b03029388e0e51c74c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 107,
+            "end": 161,
+            "exact": "다만 채혈이 어렵거나 모든 내강의 검체 확보가 지연될 때 항균제 시작을 계속 미루어서는 안 된다.",
+            "prefix": "는 방식이 원인과 감염 경로 평가에 도움이 된다. ",
+            "suffix": " 검체의 질과 신속한 투여를 동시에 달성하도록 채혈"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.014",
+      "sourceSha256": "aa815c86963eac6259c54e66f67ba2e92fdbad5f057d06f5769cbb48ddf1b6e7",
+      "sourceLengthUtf16": 204,
+      "annotations": [
+        {
+          "id": "ann.2c98bc6f526ab569b01f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 17,
+            "end": 20,
+            "exact": "내성균",
+            "prefix": "최근 항암치료와 항균제 사용, ",
+            "suffix": " 보균·감염, 약물 알레르기, 중심정맥관, 이전 배"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.bacteriology.genetics.antimicrobial-resistance",
+          "targetDocumentId": "bacteriology.genetics.antimicrobial-resistance"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.015",
+      "sourceSha256": "dd653623425740df480084c3165111f449da6f532495786b341600d49aa60b99",
+      "sourceLengthUtf16": 196,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.016",
+      "sourceSha256": "bfb4123deae51c47d87ef33e10a5511a9b93f2d6e47780cd456202d4eecd114f",
+      "sourceLengthUtf16": 197,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.018",
+      "sourceSha256": "19274cbe980e2d4abbacfe006250f1ce02ceed0525b65bd25e8ad90e79adb126",
+      "sourceLengthUtf16": 202,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.019",
+      "sourceSha256": "225785499c7164aa9590efe551fa0a0fbb95ff3421370147f90f7515315e3c25",
+      "sourceLengthUtf16": 186,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.020",
+      "sourceSha256": "b65dfd275122adbafe2fecc7deeb0d25fdac27982bc1c7f5919f42429d61dce1",
+      "sourceLengthUtf16": 199,
+      "annotations": [
+        {
+          "id": "ann.b80c07adb0417ea8783f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 118,
+            "end": 154,
+            "exact": "이 관찰 시간은 모든 환자의 안전을 보증하는 통과 기준이 아니다.",
+            "prefix": "투여 후 퇴원 전 적어도 4시간 관찰을 권고한다. ",
+            "suffix": " 치료 중 악화에 대응할 수 있는 환자 상태와 생활"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.022",
+      "sourceSha256": "d3114bce256982ca4a134985b05ce35d80e2818fa9aade5623e3bdc63fef14d3",
+      "sourceLengthUtf16": 193,
+      "annotations": [
+        {
+          "id": "ann.9bb6e7cf933e3b7d5bdc",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 41,
+            "end": 45,
+            "exact": "베타락탐",
+            "prefix": " 치료는 녹농균을 포함한 그람음성균에 활성이 있는 ",
+            "suffix": "을 중심으로 정한다. 세페핌, 피페라실린–타조박탐 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.systemic-pharmacology.antimicrobials.beta-lactams",
+          "targetDocumentId": "systemic-pharmacology.antimicrobials.beta-lactams"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.023",
+      "sourceSha256": "7b3df1e31f06fdbba5655bfc758d9f758305f93c6755903f9744293c8aee9142",
+      "sourceLengthUtf16": 185,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.024",
+      "sourceSha256": "91a101b1c98ee991b21aa8f26d051c9151ed0bf429fda4f8f4fe48a2486eb68e",
+      "sourceLengthUtf16": 197,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.026",
+      "sourceSha256": "6d96bce377e2afe0385256618fb8c52e0ec0c86e29e160eae6e917c7ef95971a",
+      "sourceLengthUtf16": 187,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.027",
+      "sourceSha256": "3f0df63a2b57796300a071502eb61d481059f6ad39e0abe5608e8b160ce882ed",
+      "sourceLengthUtf16": 171,
+      "annotations": [
+        {
+          "id": "ann.227469e5a29872af4a33",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 99,
+            "end": 116,
+            "exact": "항균제 선택과 미생물검사의 통합",
+            "prefix": " 농양 등 감염원의 제거·배액 필요성도 확인한다. ",
+            "suffix": "은 이 단계에서 중요하다. 호중구가 적다는 사실이 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.infectious-diseases.antibiotics.stewardship",
+          "targetDocumentId": "infectious-diseases.antibiotics.stewardship"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.028",
+      "sourceSha256": "e3aab35ee4da2de9d0fcc1b56a3ae47bfca08eaf7a795220af05c2ea8027abe8",
+      "sourceLengthUtf16": 197,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.029",
+      "sourceSha256": "c3c85fe29806a73a82f659d1ad900ebb108ac7222e37810d9c3b1001266354ad",
+      "sourceLengthUtf16": 195,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.031",
+      "sourceSha256": "136ec770ccf2dd12623e298b9f787b497fde3051b5507b3bb8fd9cd8a3399df8",
+      "sourceLengthUtf16": 192,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.febrile-neutropenia.b.032",
+      "sourceSha256": "4256047896fdaa06e443b20333a0e0df6e01df85daebaf194ffe81a729a91b2b",
+      "sourceLengthUtf16": 209,
+      "annotations": []
+    }
+  ]
+}

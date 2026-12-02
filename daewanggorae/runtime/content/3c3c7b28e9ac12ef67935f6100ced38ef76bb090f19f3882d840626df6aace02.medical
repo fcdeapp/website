@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrinology.adrenal.steroid-axes",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.002",
+      "sourceSha256": "ef7a28430f4ca4a9432c2093b39cd66cb862ac85d1615fb080413d1981fdfa70",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.d783a7d2cb04a8d31394",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 208,
+            "end": 211,
+            "exact": "뒤배벽",
+            "prefix": " 증가했는지를 정할 수 없는 이유도 여기에 있다. ",
+            "suffix": "에서 부신정맥이 주위 큰 혈관과 연결되는 관계는 호"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anatomy.retroperitoneum.kidney-ureter",
+          "targetDocumentId": "anatomy.retroperitoneum.kidney-ureter"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.003",
+      "sourceSha256": "2b43597cbb494d23d5e1945777055bcf159dc5ed6b88ef30074eb983adc55dd2",
+      "sourceLengthUtf16": 296,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.004",
+      "sourceSha256": "eda7264790b4bccbdb360fbc7d07fec2730449722b5eaed6fff9e04ef589f74b",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.005",
+      "sourceSha256": "c671c9310020a536ec3003687a590ef5237885c057f330869e84e0d59a653f48",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.007",
+      "sourceSha256": "7a8d29d155291b8d79ae15284b882b1f3995289cec1a36e8a054e8bdd47201f5",
+      "sourceLengthUtf16": 276,
+      "annotations": [
+        {
+          "id": "ann.ca2303040a90af74930f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 200,
+            "end": 216,
+            "exact": "시상하부-뇌하수체 축과 되먹임",
+            "prefix": "서는 코르티솔 증가 뒤 ACTH 자극이 줄어든다. ",
+            "suffix": "의 일반 원리를 부신에 적용하면 말초 생성 장애와 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.endocrinology.pituitary.feedback",
+          "targetDocumentId": "endocrinology.pituitary.feedback"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.008",
+      "sourceSha256": "faace32918c3a7d66ce94a7994beb0a018a38fbb40ca79a24ce0313fabf10dd8",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.009",
+      "sourceSha256": "ff08b468f935c8a1530c83ef543a5d062b2384d0830ca3a3f7a8f1372337c426",
+      "sourceLengthUtf16": 267,
+      "annotations": [
+        {
+          "id": "ann.5db6b348c3a6f9811be0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 17,
+            "end": 32,
+            "exact": "레닌-안지오텐신-알도스테론계",
+            "prefix": "알도스테론의 지속적인 조절에는 ",
+            "suffix": "와 혈중 칼륨이 중심적으로 관여한다. 신장 관류나 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.9a257c716be9894a",
+          "targetDocumentId": "physiology.renal.raas"
+        },
+        {
+          "id": "ann.ac714a9a6d989ce286f4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 149,
+            "end": 214,
+            "exact": "ACTH가 알도스테론에 영향을 주더라도 이 사실이 알도스테론을 ACTH 의존 호르몬으로 분류하는 근거는 되지 않는다.",
+            "prefix": "혈중 칼륨 상승도 토리층을 직접 자극할 수 있다. ",
+            "suffix": " 중추성 ACTH 결핍에서 알도스테론 분비가 대체로"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "코르티솔 축과 알도스테론 조절을 구분하는 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.010",
+      "sourceSha256": "7fe9a308c254c82d39c52cbf21aeee54fc412e3a5d214a83ab8ce95548414ba2",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.b775aec79d9964b0efcd",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 136,
+            "end": 144,
+            "exact": "원발알도스테론증",
+            "prefix": "성화된 레닌과 동반되는지에 따라 의미가 달라진다. ",
+            "suffix": "에서는 체액량 증가에 따른 레닌 억제에도 알도스테론"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.endocrinology.adrenal.aldosterone-excess",
+          "targetDocumentId": "endocrinology.adrenal.aldosterone-excess"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.012",
+      "sourceSha256": "b9c70daa7a4d75ae6ee5d0aa0c5b6fa584c60029aa82b639675ebaddf7465a1e",
+      "sourceLengthUtf16": 255,
+      "annotations": [
+        {
+          "id": "ann.2a74621b1dac66ad7dac",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 204,
+            "end": 255,
+            "exact": "검사 결과가 증상이나 다른 축 검사와 맞지 않을 때에는 결합 상태와 분석법을 먼저 확인한다.",
+            "prefix": "합단백질이 감소하면 총농도가 낮아 보일 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "총농도 해석에서 운반단백질과 분석법의 의미",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.013",
+      "sourceSha256": "4ceb6d411e81287fc4f95353fd72db805e7a9f9bfd5271e40a1609bf382fb349",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.014",
+      "sourceSha256": "4732accd9ddd4a0bfdb59a8a67850d89bc2610ad7c75f2d916ee3fedad5b3860",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.015",
+      "sourceSha256": "24217d5e1e646f9c5b4cf47af43711f33c3a9973d68452fb441ca75855095b86",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.017",
+      "sourceSha256": "408e2bcf5915b8cc34c9776236791e15a4da8de9e034fe4fb922f30e6d1cb603",
+      "sourceLengthUtf16": 284,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.steroid-axes.b.018",
+      "sourceSha256": "648e9747031b12cf8a8a20141a170d33f03a5c99afb4b617ae08fefb044be3d1",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    }
+  ]
+}

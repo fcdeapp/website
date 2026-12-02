@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "이상 기체 방정식과 실제 기체",
+  "en": "Ideal Gas Law and Real Gases"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.lo.01",
+   "text": "이상 기체 방정식으로 분자량과 기체 밀도를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.lo.02",
+   "text": "압축 인자로 실제 기체의 거동을 해석한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.lo.03",
+   "text": "반데르발스 상수 a, b의 의미를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.b.9044567e16ec",
+   "type": "heading",
+   "level": 2,
+   "text": "이상 기체 방정식의 활용"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.b.5062f3e6914f",
+   "type": "paragraph",
+   "markdown": "이상 기체 방정식 <i>PV</i> = <i>nRT</i>에서 <i>n</i> = <i>m</i>/<i>M</i>을 넣으면 기체의 밀도 <i>d</i> = <i>PM</i>/<i>RT</i>를 얻는다. 같은 온도와 압력에서 기체의 밀도는 몰 질량에 비례하므로, 밀도를 측정하면 몰 질량을 구할 수 있다. 원소 분석으로 얻은 실험식의 식량과 비교하면 분자식이 정해진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.b.8612766af5b6",
+   "type": "heading",
+   "level": 2,
+   "text": "실제 기체"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.b.122617ed01be",
+   "type": "paragraph",
+   "markdown": "실제 기체는 분자 자체가 부피를 차지하고 분자 사이에 인력이 작용하므로 이상 기체에서 벗어난다. 벗어난 정도는 압축 인자 <i>Z</i> = <i>PV</i>/<i>nRT</i>로 나타낸다. 인력이 우세하면 분자가 서로 끌어당겨 <i>Z</i> < 1, 분자 부피의 효과가 우세하면 <i>Z</i> > 1이다. 분자가 크고 분자 사이 인력이 큰 기체일수록, 낮은 온도와 높은 압력일수록 이상 기체에서 많이 벗어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.b.e874e4017178",
+   "type": "paragraph",
+   "markdown": "반데르발스 식은 이 두 효과를 보정한다. 상수 <i>a</i>는 분자 사이 인력의 크기, <i>b</i>는 분자 자체의 부피를 반영한다. He처럼 인력이 매우 작은 기체는 <i>a</i>가 작아 높은 압력에서 <i>Z</i>가 1보다 커지고, CH₄나 CO₂처럼 인력이 큰 기체는 중간 압력에서 <i>Z</i>가 1보다 작다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.b.1bce24855726",
+   "type": "equation",
+   "latex": "\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT",
+   "caption": "반데르발스 식"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.ideal-real-gases.b.3a21c50a6550",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** Z 값 자료에서는 1보다 작은지 큰지로 우세한 효과를 판단하고, 고온·저압으로 갈수록 모든 기체의 Z가 1에 가까워진다는 점을 기준으로 삼는다."
+  }
+ ],
+ "keyFacts": [
+  "d = PM/RT → 몰 질량, 실험식과 비교해 분자식",
+  "Z < 1: 인력 우세 / Z > 1: 분자 부피 우세",
+  "고온·저압일수록 이상 기체에 가까움"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.compressibility-factor",
+   "ko": "압축 인자",
+   "en": "compressibility factor",
+   "definition": "실제 기체의 PV/nRT 값으로, 이상 기체에서 벗어난 정도를 나타낸다"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.real-gas-compressibility.001",
+  "question.mdeet.chem.general.gas-density-formula.001",
+  "question.mdeet.chem.general.stopcock-gas-mixing.001",
+  "question.mdeet.chem.general.charles-law-extrapolation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.states-solutions.combustion-analysis",
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.ideal-real-gases.json",
+ "prerequisites": []
+}

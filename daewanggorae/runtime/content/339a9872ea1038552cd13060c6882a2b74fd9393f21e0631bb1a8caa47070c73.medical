@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "hematology.hemolysis.pnh",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "hematology.hemolysis.pnh.b.002",
+      "sourceSha256": "19bdd535b7bca24b9f500c1a0492d51f84c153bb25e073d11feffab6cb046d99",
+      "sourceLengthUtf16": 295,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.003",
+      "sourceSha256": "19d9f86fdb5052a5132dce1190ac76e2db0040703c0e75d35bcac042ae211a47",
+      "sourceLengthUtf16": 267,
+      "annotations": [
+        {
+          "id": "ann.84673cd6a50d922ecb23",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 4,
+            "exact": "CD55",
+            "prefix": "",
+            "suffix": "는 보체 전환효소의 해체를 촉진하고 CD59는 말단"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.innate.complement-surface-regulation",
+          "targetDocumentId": "immunology.innate.complement-surface-regulation"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.004",
+      "sourceSha256": "a367db8e1280658cc23428a7f8763202d395fdc30d3d4f6f8c4e04787d60846c",
+      "sourceLengthUtf16": 259,
+      "annotations": [
+        {
+          "id": "ann.4d3c05a54a101500306e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 44,
+            "exact": "작은 GPI 결핍 집단의 존재와 임상적으로 중요한 PNH는 같은 범위가 아니다.",
+            "prefix": "",
+            "suffix": " 면역성 골수부전 환경에서 결함 클론이 상대적으로 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.006",
+      "sourceSha256": "e07365413833862cf3811c4dc5e2e1db9a1785ff293290a7a1c8eecf9d5dbf41",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.007",
+      "sourceSha256": "f90a1b369ebdca1af646b42aa82ba953902226e60062e823f5efab48054c7495",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.008",
+      "sourceSha256": "c171bde3b6ffff50c873c88583e5b65f82a1179efcd705e7c44ebdfe27a4c270",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.773a66a57c4b5dc32563",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 11,
+            "end": 16,
+            "exact": "망상적혈구",
+            "prefix": "골수부전이 동반되면 ",
+            "suffix": "의 증가가 용혈의 심도에 비해 작을 수 있고 백혈구"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.fec5506483a11f5d",
+          "targetDocumentId": "hematology.anemia.reticulocytes"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.010",
+      "sourceSha256": "d6a66e547203df539adadeb675863a48fbfd540c56d91c67fbd4ed145153ee69",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.011",
+      "sourceSha256": "dcea3705cea6f961d63cb8a10efdec536694c0467e1d9eb373d9e739404d51ff",
+      "sourceLengthUtf16": 254,
+      "annotations": [
+        {
+          "id": "ann.4646bdb1cedbaf184a44",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 167,
+            "end": 226,
+            "exact": "각 계열의 백분율은 서로 다른 분모에 대한 값이므로 합산하거나 평균하여 하나의 클론 수치로 만들지 않는다.",
+            "prefix": " 받아 조혈 클론의 크기를 평가하는 데 유용하다. ",
+            "suffix": " 결과를 보고할 때도 분석한 계열을 명확히 남긴다."
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.012",
+      "sourceSha256": "515330d14a3e3bf29c60ec7ba41697e5fb79abbc07fc9a7178f4e1470853300c",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.013",
+      "sourceSha256": "581fbe9a5a61551eb1d73532f9c622df5e2e38a25832fff072681436e35cadb1",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.015",
+      "sourceSha256": "abbcb6561a33cda82a7b71f75ea2e555e4327f2ef1801d81318de473d928fa0a",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.e9cd781f3186d93baa90",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 175,
+            "end": 240,
+            "exact": "혈관내 용해를 막아 생존한 적혈구에 C3 조각이 침착하면 대식세포에 의한 혈관외 제거가 나타나 지속 빈혈에 기여한다.",
+            "prefix": "D55의 결핍과 상위 보체 활성은 남을 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.016",
+      "sourceSha256": "3fc96e51e14a25c6c5bf5d374b7021191362c80708da880289a1fb6265086db8",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.71f9ee7165a71215f072",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 47,
+            "end": 53,
+            "exact": "혈관외 용혈",
+            "prefix": "망상적혈구와 간접 빌리루빈이 높고 빈혈이 지속되면 ",
+            "suffix": "을 평가한다. 이때 C3 관련 DAT 양성이 생겨도"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hematology.hemolysis.mechanisms-markers",
+          "targetDocumentId": "hematology.hemolysis.mechanisms-markers"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.017",
+      "sourceSha256": "8e0016c77584c885e402146de0399069ccce6ceb8df8f3a4510ad683888c7fa8",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.019",
+      "sourceSha256": "1cba8c96d54fe53fcb939e66d6eee7f4731c6bd670cdafd3aef3a6c0cbaa140b",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.020",
+      "sourceSha256": "8ce1170678182787be4c7100f8e22f9ad5ca95d7eaa7d18ecbbc7d999a361ce9",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.pnh.b.021",
+      "sourceSha256": "6571d17de1f551b4b05c4f53fbcb357520816c244bace302536daa4f8c9a60b1",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    }
+  ]
+}

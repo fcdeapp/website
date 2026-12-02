@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "hematology.hemolysis.fragmentation-hemolysis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.002",
+      "sourceSha256": "eb8e7175df9c30eebba30082f350ecef902c8edb8af69d174ed08c1b5fe64a33",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.003",
+      "sourceSha256": "ccbfea85c07370cf45c5ac8c5454bea736f61c6128c7186c8d51668970282691",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.004",
+      "sourceSha256": "b824936b54b3621f695585e6384f9c2a49222a9541f638a57ec6dcc0dab5df20",
+      "sourceLengthUtf16": 293,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.006",
+      "sourceSha256": "6cdd1d68fc3d2f71c20284c1afa2b14f8fd838efcd2ef6bacaf71ee2d4f5e5ef",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.0bfccc05b1e4ca12ae39",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 133,
+            "end": 183,
+            "exact": "혈소판 감소와 설명되지 않는 MAHA만으로도 TTP를 포함한 긴급 평가가 필요할 수 있다.",
+            "prefix": " 손상이 모두 갖춰질 때까지 기다릴 필요는 없다. ",
+            "suffix": " 진단 검체의 확보, 전문 치료 연결과 순환 지지는"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.007",
+      "sourceSha256": "2b2b3ff2093f467d9d43e7c8db254fd4a29eb68b5301275a44de53bbc7889c93",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.008",
+      "sourceSha256": "3e6b5115cfdd8617b3b9ddc247639189e20e5e5ceb14bf6e43769ecea2970669",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.7da729e964bae07fa1b0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 39,
+            "end": 77,
+            "exact": "공여 혈장이 효소 활성을 높여 원래의 결핍을 가릴 수 있기 때문이다.",
+            "prefix": "는 가능하면 혈장교환과 혈장 투여 전에 확보한다. ",
+            "suffix": " 그러나 검체 채취와 결과 대기를 이유로 의심도가 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.009",
+      "sourceSha256": "3161322348f72279a52afbef2f379582798656ffb1f17453e8494ae687505494",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.010",
+      "sourceSha256": "ef07784a34a3341579b230779857b826f2cd46fbbf36de282d10d6de795a782c",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.012",
+      "sourceSha256": "8448bb2d8a0dc65c220a6d8e2da56f2d39a00363a149cffa5b5c94d0eecfbba6",
+      "sourceLengthUtf16": 296,
+      "annotations": [
+        {
+          "id": "ann.b0222fbd23585da0fc6d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 7,
+            "exact": "파종혈관내응고",
+            "prefix": "",
+            "suffix": "(disseminated intravascular "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hematology.hemostasis.platelet-coagulation",
+          "targetDocumentId": "hematology.hemostasis.platelet-coagulation"
+        },
+        {
+          "id": "ann.139dbc252185b22a00ca",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 265,
+            "end": 296,
+            "exact": "응고검사 한 항목으로 두 질환군을 절대 구분하지 않는다.",
+            "prefix": "는 경향이 있으나 중증 질환에서 겹침이 가능하다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.013",
+      "sourceSha256": "63d7ec0db4a6dcacdf2c03e274a0184a6b104987264a77a41d66dd233938be3a",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.014",
+      "sourceSha256": "4dd8c5f0df9b9c5cc9df81f0971f2d14fcf5c0919a8b6843d15f56c7ad4d2423",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.015",
+      "sourceSha256": "47f376e7b2091defe8b69697609353bc82fc104ae5b1a9bc80e0babbde1cf21b",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.017",
+      "sourceSha256": "865999ce4f8b2673b1b5ce28bcd8e96328cee4bb98566eee83714991734b79cd",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.018",
+      "sourceSha256": "d54587abcc2f1cca99c48ec5ba1958505215d98f9e563091dba679ac63783a1e",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.020",
+      "sourceSha256": "ff2d5629dbb3daf974d11c2bb36e4672849a79b0942a7e18ddd154d34bec5bba",
+      "sourceLengthUtf16": 255,
+      "annotations": [
+        {
+          "id": "ann.4ae4aab2f92d1cb480b1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 18,
+            "end": 23,
+            "exact": "산화 손상",
+            "prefix": "비면역성 용혈에는 파편화 외에도 ",
+            "suffix": ", 열 손상과 감염에 의한 직접 손상이 포함된다. "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hematology.hemolysis.enzyme-disorders",
+          "targetDocumentId": "hematology.hemolysis.enzyme-disorders"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.fragmentation-hemolysis.b.021",
+      "sourceSha256": "4b07202364cf388d1a6430e693a977ee58c0373bbcb2e06e5d7946a32f4bbf70",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    }
+  ]
+}

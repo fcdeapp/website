@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hepatology.liver-diagnostics.unconjugated-jaundice",
+  "subjectId": "hepatology",
+  "chapterId": "liver-diagnostics",
+  "title": {
+    "ko": "비포합 고빌리루빈혈증",
+    "en": "Unconjugated Hyperbilirubinemia"
+  },
+  "learningObjectives": [
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.lo.01",
+      "text": "비포합 우세 황달에서 생성 증가와 섭취·포합 저하를 감별한다."
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.lo.02",
+      "text": "용혈 검사 조합과 골수 반응의 제한을 해석한다."
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.lo.03",
+      "text": "Gilbert와 Crigler–Najjar 증후군의 기능·발현·위험을 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.001",
+      "type": "heading",
+      "text": "비포합 우세라는 결과에서 출발하기",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.002",
+      "type": "paragraph",
+      "markdown": "비포합 고빌리루빈혈증은 빌리루빈 생성이 간의 처리량을 넘거나 간세포의 섭취·포합이 저하될 때 발생한다. 평가의 첫 질문은 간세포가 손상되었는지보다 색소의 어느 처리 단계에 부담이 생겼는지이다. 총농도와 직접 분획을 함께 확인하고 AST·ALT·ALP의 동반 이상을 구별한다. 다른 간검사가 보존된 고립성 비포합 상승은 간세포 괴사와 다른 경로의 감별을 요구한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.003",
+      "type": "paragraph",
+      "markdown": "황달이 시작된 시기와 반복 양상은 분획만큼 유용하다. 영아기부터 심한 황달이 있었다면 선천적 포합능 결함을 고려하고, 청소년기 이후 건강검진에서 경미한 상승이 반복되었다면 Gilbert 증후군의 가능성을 검토한다. 최근 수혈·감염·약물 사용이나 빈혈의 발생은 새로 증가한 색소 생성의 단서가 된다. 오래된 경미한 이상과 이번에 나타난 임상 악화를 시간상 분리해야 기존 질환이 모든 변화를 설명하는 것처럼 보이지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.004",
+      "type": "paragraph",
+      "markdown": "비포합 우세는 원인이 하나라는 뜻이 아니다. 포합능이 원래 낮은 사람이 용혈을 함께 겪으면 어느 한 원인만 있을 때보다 농도가 높아질 수 있다. 한편 간질환에서 여러 처리 단계가 동시에 손상되면 초기에는 비포합 분획의 기여가 두드러져도 이후 혼합 양상으로 바뀔 수 있다. 최초의 결과로 분류한 범주를 고정하기보다 반복 검사와 동반 지표에서 같은 설명이 계속 성립하는지 확인한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.005",
+      "type": "heading",
+      "text": "생성 증가를 확인하는 검사 조합",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.006",
+      "type": "paragraph",
+      "markdown": "용혈이 의심될 때에는 혈색소, 망상적혈구와 LDH, 합토글로빈을 묶어 해석한다. 적혈구 파괴 증가에 대한 골수 반응은 망상적혈구 증가로, 헴 처리 부담은 비포합 빌리루빈 증가로 나타날 수 있다. 혈관 내에서 유리된 혈색소를 결합하는 합토글로빈은 소모되어 감소할 수 있다. 각 검사는 서로 다른 과정을 반영하므로 여러 지표가 같은 기전을 지지하는지 살피는 것이 한 검사만을 선택하는 것보다 타당하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.007",
+      "type": "paragraph",
+      "markdown": "망상적혈구는 파괴 속도 자체가 아니라 골수의 보상 반응을 반영한다. 용혈이 막 시작된 시점에는 증가가 충분히 나타나지 않을 수 있고, 철이나 비타민의 부족, 골수 억제와 신장질환이 함께 있으면 반응이 약해질 수 있다. 반대로 망상적혈구가 높더라도 출혈 뒤의 회복일 수 있다. 빈혈 단원에서 다루는 생산 반응을 연결하여, 비포합 빌리루빈 상승과 적혈구 생산·손실의 균형을 함께 해석한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.008",
+      "type": "paragraph",
+      "markdown": "LDH 상승과 합토글로빈 감소도 용혈만의 소견은 아니다. LDH는 다른 조직 손상에서 증가할 수 있고, 합토글로빈은 간의 합성 저하나 염증의 영향을 받는다. 염증에서 합토글로빈이 높아지는 반응은 용혈에 의한 소모를 일부 가릴 수 있다. 말초도말, 임상 상황과 다른 혈구계열을 함께 검토하면 분석값 사이의 불일치를 설명할 수 있다. 여기서 용혈 여부를 지지한 뒤 면역성·막·효소 원인의 세부 감별은 혈액학 평가로 이어진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.009",
+      "type": "paragraph",
+      "markdown": "혈관 외 용혈과 혈관 내 용혈은 모두 빌리루빈 생성을 늘릴 수 있지만 소변 소견은 같지 않다. 대식세포에서 처리되는 적혈구가 늘어나는 경우에는 혈색소가 혈중으로 대량 방출되지 않을 수 있다. 혈관 내 용혈에서는 혈색소뇨가 동반될 수 있지만 이는 비포합 빌리루빈이 신장으로 빠져나온 결과가 아니다. 소변 빌리루빈과 혈색소를 구분하면 짙은 소변이 있다는 사실과 비포합 우세의 혈청 결과가 모순처럼 보이지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.010",
+      "type": "heading",
+      "text": "말초 용혈 밖의 헴 처리 부담",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.011",
+      "type": "paragraph",
+      "markdown": "큰 혈종이 흡수되는 동안에는 혈관 밖에 모여 있던 적혈구의 혈색소가 분해되어 색소 생성이 증가한다. 최근의 외상이나 수술, 출혈 부위를 확인하면 새 황달을 간의 약물 손상으로만 해석하는 오류를 줄일 수 있다. 다만 수술 후에는 수혈, 저관류와 약물 노출도 함께 작용할 수 있다. 혈종의 존재는 가능한 기전의 하나이며 간세포성 효소 상승이나 기능 악화를 모두 설명하지는 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.012",
+      "type": "paragraph",
+      "markdown": "비효율적 조혈에서는 만들어지던 적혈구 전구세포가 골수 안에서 소실되어 헴 분해가 증가한다. 이때 말초로 방출되는 성숙 적혈구 생산은 부족할 수 있어 빈혈과 높은 LDH, 비포합 빌리루빈 증가가 망상적혈구의 충분한 증가 없이 나타날 수 있다. 조혈에 필요한 영양소 결핍이나 골수 질환의 단서가 있으면 이를 평가한다. 색소 생성 증가가 항상 말초 적혈구의 수명 단축만을 의미하지 않는다는 점이 감별의 출발점이 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.013",
+      "type": "heading",
+      "text": "섭취·포합을 방해하는 약물과 상황",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.014",
+      "type": "paragraph",
+      "markdown": "약물은 간세포를 손상시키는 방식뿐 아니라 빌리루빈 처리 경로를 선택적으로 억제하는 방식으로도 황달을 일으킨다. 예를 들어 atazanavir는 UGT를 억제하여 빌리루빈의 포합을 감소시키고 비포합 분획을 증가시킬 수 있다. 이런 양상을 아미노전달효소 상승을 동반한 간세포 손상과 구분해야 한다. 동시에 AST·ALT가 악화되거나 임상 증상이 새로 나타나면 기존의 선택적 포합 억제만으로 설명하지 말고 다른 원인을 평가한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.015",
+      "type": "paragraph",
+      "markdown": "약물력을 확인할 때에는 현재 처방 목록뿐 아니라 시작·중단 시점, 복용량의 변경과 병용 약물을 정리한다. 약물 시작과 황달의 시간적 연관은 기전을 추정하는 단서이지만 단독으로 인과를 확정하지는 않는다. 복용을 중단한 뒤 농도가 감소하는 경과도 동반 질환의 회복이나 식사량 변화의 영향을 받을 수 있다. 선택적 포합 억제와 실제 약물유발 간손상을 구별하면 필요한 치료를 불필요하게 중단하는 판단과 중대한 손상을 간과하는 판단을 함께 줄일 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.016",
+      "type": "heading",
+      "text": "Gilbert 증후군의 임상적 범위",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.017",
+      "type": "paragraph",
+      "markdown": "Gilbert 증후군은 UGT1A1 관련 포합능 감소로 경미한 비포합 고빌리루빈혈증이 반복되는 상태이다. 대개 다른 간검사와 합성기능은 보존되어 있으며 지속적인 간세포 파괴를 전제로 하지 않는다. 황달은 항상 뚜렷하게 보이지 않을 수 있고, 건강검진이나 다른 질환으로 검사하는 과정에서 발견되기도 한다. 질환의 이름보다 고립성·경미함·반복성이라는 실제 검사 양상이 판단의 근거가 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.018",
+      "type": "paragraph",
+      "markdown": "금식과 식사량 감소, 급성 질환 등은 빌리루빈 농도의 변동을 유발할 수 있다. 평소 검사값이 정상이었다는 사실만으로 Gilbert 증후군을 배제하기 어려운 이유다. 반대로 식사를 거른 뒤 수치가 올랐다는 병력만으로 이를 확진하지 않는다. 동반 용혈의 근거와 약물 노출을 검토하고, 포합 우세나 효소·기능 지표의 이상이 있다면 설명 범위를 벗어난 소견으로 다룬다. 진단을 확인하기 위해 고의로 금식시키는 유발검사를 일상적으로 시행할 필요는 없다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.019",
+      "type": "paragraph",
+      "markdown": "가족력과 유전변이는 포합능의 차이를 이해하는 데 도움이 되지만 모든 사람에게 동일한 한 변이가 존재하는 것은 아니다. UGT1A1의 조절 부위와 단백질을 바꾸는 변이는 집단에 따라 분포가 다르고 표현형에도 영향을 준다. 임상 양상이 전형적인 성인에서 광범위한 유전자검사를 먼저 시행할 필요성은 낮다. 비전형적인 중증도나 이른 발현, 치료와 관련된 약물대사 질문이 있을 때에는 검사가 답할 구체적인 목적을 정한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.020",
+      "type": "paragraph",
+      "markdown": "Gilbert 증후군을 확인한 뒤에는 간세포 기능이 점차 상실되는 질환으로 잘못 설명하지 않는 것이 중요하다. 동시에 이 진단이 이후 발생하는 모든 황달을 설명하는 표지가 되어서는 안 된다. 반복적으로 안정적이던 환자에게 직접 분획 상승, 소양감이나 빈혈이 새로 나타나면 그 변화에 맞는 평가가 다시 필요하다. 기저의 선택적 포합능 감소와 새 질환의 발생 가능성은 함께 존재할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.021",
+      "type": "heading",
+      "text": "Crigler–Najjar 증후군과의 구별",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.022",
+      "type": "paragraph",
+      "markdown": "Crigler–Najjar 증후군은 UGT1A1 기능이 현저히 감소하거나 소실되어 나타나는 더 심한 비포합 고빌리루빈혈증이다. 제1형은 효소 기능이 사실상 없고 제2형에는 일부 기능이 남아 있다. 두 형태는 발현 시기와 농도, 신경독성 위험에서 차이를 보이지만 경중의 이름만으로 개별 환자의 상태를 평가하지 않는다. 특히 영아기의 심한 지속 황달은 성인의 경미한 간헐적 황달과 다른 시간적 긴급성을 갖는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.023",
+      "type": "paragraph",
+      "markdown": "비포합 빌리루빈의 신경독성은 알부민에 결합하지 않은 분획의 조직 접근과 관련된다. 총농도 외에 결합 능력과 동반 질환이 영향을 주므로 동일한 총농도에서 모든 환자의 위험이 같지는 않다. 심한 포합 장애가 있는 영아나 임상적으로 불안정한 환자에서 의식·근긴장·수유 변화가 동반되면 대사 이상과 신경학적 손상을 함께 평가한다. 성인의 Gilbert 증후군에서 보이는 안정적인 경미한 상승과 이 상황을 같은 관리 범주로 취급하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.024",
+      "type": "paragraph",
+      "markdown": "이러한 유전성 질환의 비교에서는 포합능의 잔존 정도와 증상의 경과를 우선 연결한다. 신생아 시기의 황달이라는 공통점만으로 생리적 황달이나 모든 용혈성 황달을 같은 기전으로 묶을 수 없다. 부모와 형제의 병력, 빈혈과 다른 간검사, 필요할 때의 유전학적 확인을 결합한다. 광선치료의 적용과 이식 등 특수 치료의 선택은 중증도별 별도 진료 범위이며, 성인의 고립성 비포합 상승에서 자동으로 따라오는 조치는 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.025",
+      "type": "heading",
+      "text": "고립성 상승의 평가를 마무리하는 조건",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.026",
+      "type": "paragraph",
+      "markdown": "비포합 분획이 주로 상승한 성인에서 용혈과 약물의 기여를 배제하고 다른 간검사가 반복해서 보존된다면 선택적 포합능 감소로 설명할 수 있는지 판단한다. 이때 침습적 검사나 담관 중재는 해당 기전을 확인하는 검사가 아니다. 불필요한 검사를 줄이려면 단순히 낮은 위험이라고 이름 붙이는 데 그치지 않고, 무엇이 정상으로 확인되었고 어느 소견이 생기면 기존 설명을 재검토할지를 정리해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.027",
+      "type": "paragraph",
+      "markdown": "예를 들어 간검사에서 간접 분획 상승을 확인했으나 빈혈과 망상적혈구 증가가 함께 있다면 색소의 생성 부담을 먼저 평가하는 편이 합리적이다. 반면 혈구와 용혈 지표가 안정적이고 수년간 간헐적인 고립성 상승이 있었다면 포합능의 차이가 더 잘 맞는다. 실제 환자에서는 두 양상이 겹칠 수 있어 한 가지 기준값보다 검사들의 조합이 원인 추론을 지지한다. 혈청 분획은 감별의 방향을 정하지만 최종 원인은 그 방향에서 얻은 근거로 결정한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice.b.028",
+      "type": "table",
+      "data": {
+        "title": "고립성 비포합 상승의 비교",
+        "columns": [
+          "상황",
+          "기전의 중심",
+          "감별에 유용한 연결"
+        ],
+        "rows": [
+          [
+            "생성 증가",
+            "용혈·비효율적 조혈·혈종 흡수",
+            "혈구·망상적혈구·LDH·합토글로빈과 병력"
+          ],
+          [
+            "Gilbert 증후군",
+            "UGT1A1 포합능의 경미한 감소",
+            "다른 간검사 보존, 간헐적 변동; 대체 원인 제외"
+          ],
+          [
+            "Crigler–Najjar 제1형",
+            "포합효소 기능의 사실상 소실",
+            "영아기 심한 지속 황달과 신경독성 위험"
+          ],
+          [
+            "Crigler–Najjar 제2형",
+            "일부 잔존 포합효소 기능",
+            "제1형보다 경한 경과이나 개별 위험 평가 필요"
+          ],
+          [
+            "선택적 약물 영향",
+            "포합 경로 억제 등",
+            "노출 시점과 효소·기능 지표의 동반 변화를 확인"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 의학 전문가 검수 미실시",
+      "전체 간담췌 질환 교육과정 및 특수군·세부 치료 요법의 완결 본문이 아님"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/hepatology/chapters/liver-diagnostics/sections/hepatology.liver-diagnostics.unconjugated-jaundice.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

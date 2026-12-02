@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.biotech-methods.quantitative-pcr",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "biotech-methods",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "정량 PCR",
+  "en": "Quantitative PCR"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.lo.01",
+   "text": "정량 PCR의 증폭 곡선과 Ct 값의 의미를 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.lo.02",
+   "text": "Ct 값의 차이로 처음 주형의 양을 비교한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.lo.03",
+   "text": "역전사 정량 PCR에서 대조 유전자를 쓰는 까닭을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.b.059c25c8073c",
+   "type": "heading",
+   "level": 2,
+   "text": "증폭을 실시간으로 본다"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.b.668455c291f8",
+   "type": "paragraph",
+   "markdown": "정량 PCR은 이중 가닥 DNA에 결합하는 형광 물질이나 형광 탐침을 넣고 주기마다 형광을 측정한다. 처음에는 산물이 적어 형광이 보이지 않다가, 산물이 충분히 쌓이면 형광이 지수적으로 늘고, 재료가 떨어지면 일정해진다. 형광이 정해 둔 역치에 이른 주기 수를 Ct라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.b.b27ac17ba82b",
+   "type": "paragraph",
+   "markdown": "증폭 효율이 100%이면 한 주기마다 산물이 2배가 되므로 처음 주형이 2배 많으면 Ct가 1 작고, 10배 많으면 약 3.3 작다. 따라서 Ct가 작을수록 처음 주형이 많다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.b.6973f79cddeb",
+   "type": "heading",
+   "level": 2,
+   "text": "mRNA 양 비교"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.b.8caca8737190",
+   "type": "paragraph",
+   "markdown": "유전자 발현량을 비교할 때는 RNA를 역전사하여 cDNA를 만든 뒤 정량 PCR을 한다. 시료마다 넣은 RNA 양이나 역전사 효율이 조금씩 다르므로, 조직에 관계없이 발현량이 일정한 대조 유전자의 Ct를 함께 재어 보정한다. 대조 유전자의 Ct가 같다면 목표 유전자의 Ct 차이 n은 발현량 2ⁿ배의 차이이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.quantitative-pcr.b.28ef0c7c7cc4",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 증폭 곡선에서는 역치선과 만나는 주기 수를 먼저 읽고, 대조 유전자로 보정한 뒤 2의 거듭제곱으로 배수를 구한다."
+  }
+ ],
+ "keyFacts": [
+  "Ct: 형광이 역치에 이른 주기 수",
+  "Ct 1 차이 = 처음 양 2배 차이(효율 100%)",
+  "대조 유전자로 시료 간 보정"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.threshold-cycle",
+   "ko": "Ct",
+   "en": "threshold cycle",
+   "definition": "정량 PCR에서 형광 신호가 역치에 도달한 주기 수"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.rt-qpcr-ct.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.pcr-restriction",
+  "mdeet-genetics.biotech-methods.dna-sequencing",
+  "mdeet-genetics.biotech-methods.blotting",
+  "mdeet-genetics.biotech-methods.cloning-vectors",
+  "mdeet-genetics.biotech-methods.monoclonal-antibodies",
+  "mdeet-genetics.biotech-methods.genome-editing"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/biotech-methods/sections/mdeet-genetics.biotech-methods.quantitative-pcr.json",
+ "prerequisites": []
+}

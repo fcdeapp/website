@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.excretion.nephron-transport",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "excretion",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "네프론 구간별 수송과 오줌 농축",
+  "en": "Nephron Segment Transport and Urine Concentration"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.lo.01",
+   "text": "네프론 구간별로 물과 용질의 재흡수 특징을 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.lo.02",
+   "text": "헨레 고리의 역류 증폭으로 수질 삼투 기울기가 생기는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.lo.03",
+   "text": "ADH가 집합관의 물 재흡수를 조절하는 방식을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.b.99a7bb413f82",
+   "type": "heading",
+   "level": 2,
+   "text": "구간마다 다른 투과성"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.b.c32055c08a0b",
+   "type": "paragraph",
+   "markdown": "근위 세뇨관에서는 여과된 Na⁺, 포도당, 아미노산의 대부분이 재흡수되고 물도 함께 따라가므로 세뇨관액의 삼투 농도는 혈장과 비슷하게 유지된다. 헨레 고리 하행지는 물을 잘 통과시키지만 염은 잘 통과시키지 않아, 삼투 농도가 높은 수질을 지나며 물이 빠져나가 세뇨관액이 농축된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.b.32140cda2abe",
+   "type": "paragraph",
+   "markdown": "헨레 고리 상행지는 물을 통과시키지 않으면서 Na⁺와 Cl⁻를 내보낸다. 특히 굵은 상행지에서는 Na⁺-K⁺-2Cl⁻ 공동 수송체가 능동적으로 염을 재흡수한다. 그 결과 세뇨관액은 원위 세뇨관에 이를 때 혈장보다 묽어지고, 내보낸 염은 수질의 간질액을 진하게 만든다. 하행지와 상행지의 반대 방향 흐름이 이 차이를 깊은 수질 쪽으로 쌓아 올리는 것을 역류 증폭이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.b.e535a0e2ae7e",
+   "type": "heading",
+   "level": 2,
+   "text": "ADH와 집합관"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.b.ca8ba221407d",
+   "type": "paragraph",
+   "markdown": "집합관은 수질의 높은 삼투 기울기를 지나간다. ADH가 있으면 집합관 세포의 막에 아쿠아포린-2가 삽입되어 물이 빠져나가고 진한 오줌이 만들어진다. ADH가 없으면 집합관은 물을 거의 통과시키지 않으므로 원위 세뇨관의 묽은 세뇨관액이 더 묽어진 채 배출된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.nephron-transport.b.be8d18c33a0a",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 구간별 삼투 농도 그래프에서는 기울기의 방향을 본다. 올라가면 물이 용질보다 더 큰 비율로 빠져나간 것이고, 내려가면 용질이 더 큰 비율로 빠져나간 것이며, 평평하면 물과 용질이 같은 비율로 재흡수된 것이다."
+  }
+ ],
+ "keyFacts": [
+  "하행지: 물 투과 → 농축",
+  "상행지: 물 불투과, 염 재흡수 → 희석",
+  "ADH↑ → 집합관 물 재흡수↑ → 진한 오줌"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.countercurrent-multiplication",
+   "ko": "역류 증폭",
+   "en": "countercurrent multiplication",
+   "definition": "헨레 고리의 반대 방향 흐름과 상행지의 염 수송으로 수질 삼투 기울기가 만들어지는 과정"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.nephron-osmolarity.001",
+  "question.mdeet.bio.physiology.renal-acid-excretion.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.osmosis-tonicity",
+  "mdeet-animal-physiology.excretion.renal-clearance",
+  "mdeet-animal-physiology.excretion.adh-aldosterone",
+  "mdeet-animal-physiology.excretion.glomerular-filtration",
+  "mdeet-animal-physiology.excretion.glucose-transport-maximum",
+  "mdeet-animal-physiology.excretion.diuretics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/excretion/sections/mdeet-animal-physiology.excretion.nephron-transport.json",
+ "prerequisites": []
+}

@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.membrane-transport.transport-kinetics",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "membrane-transport",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "단순 확산과 운반체 매개 수송",
+  "en": "Simple Diffusion and Carrier-Mediated Transport"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.transport-kinetics.lo.01",
+   "text": "단순 확산과 촉진 확산의 농도-속도 관계를 비교한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.transport-kinetics.lo.02",
+   "text": "운반체 수송의 포화와 특이성을 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.transport-kinetics.lo.03",
+   "text": "그래프에서 수송 방식을 판별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.transport-kinetics.b.d112d1e227fc",
+   "type": "heading",
+   "level": 2,
+   "text": "직선과 포화 곡선"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.transport-kinetics.b.af1b13f23663",
+   "type": "paragraph",
+   "markdown": "작고 소수성인 분자(O₂, CO₂, 스테로이드)는 인지질 이중층을 직접 통과하며, 그 속도는 막 양쪽의 농도 차에 비례한다. 그래서 농도-속도 그래프가 원점을 지나는 직선이 된다. 단백질의 도움이 없으므로 운반체 억제제나 운반체 수의 영향을 받지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.transport-kinetics.b.d56ecc231201",
+   "type": "paragraph",
+   "markdown": "포도당 같은 극성 분자는 운반체 단백질에 결합해 이동한다. 운반체 수가 정해져 있으므로 농도가 높아지면 모든 운반체가 바빠져 속도가 최대값에 가까워진다(포화). 최대 속도의 절반이 되는 농도가 작을수록 운반체의 친화도가 높다. 비슷한 구조의 물질은 같은 운반체를 두고 경쟁한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.transport-kinetics.b.f7aadfb799cd",
+   "type": "paragraph",
+   "markdown": "촉진 확산은 농도 기울기를 따라가므로 ATP가 필요 없고, 능동 수송은 같은 포화 곡선을 보이지만 농도 기울기를 거슬러 이동하므로 에너지가 필요하다. 대사 억제제 처리 여부로 두 수송을 구별한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.transport-kinetics.b.dc8e87d608ae",
+   "type": "dataReading",
+   "styleCodes": [
+    "B3"
+   ],
+   "markdown": "**자료 해석 포인트.** 농도에 따른 흡수 속도 곡선이 두 개 이상 나온다. 직선인지 포화되는지 먼저 보고, 교차점 전후에서 어느 쪽이 큰지는 그래프의 눈금으로 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "단순 확산: 농도에 비례하는 직선",
+  "운반체 수송: 포화 곡선",
+  "능동 수송은 대사 억제제에 의해 멈춘다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.saturation",
+   "ko": "포화",
+   "en": "saturation",
+   "definition": "운반체가 모두 사용되어 속도가 더 늘지 않는 상태"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.transport-kinetics.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.secondary-active",
+  "mdeet-cell-biology.membrane-transport.osmosis-tonicity",
+  "mdeet-cell-biology.membrane-transport.endocytosis",
+  "mdeet-cell-biology.membrane-transport.na-k-pump",
+  "mdeet-cell-biology.membrane-transport.water-channels",
+  "mdeet-cell-biology.membrane-transport.lipid-permeability"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/membrane-transport/sections/mdeet-cell-biology.membrane-transport.transport-kinetics.json",
+ "prerequisites": []
+}

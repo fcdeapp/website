@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "dermatology.eczema-psoriasis.seborrheic-patterns",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.002",
+      "sourceSha256": "964a79121b9c7dc677571914c82c86cb27a481769050b9f6f7ac10d3b1de2adb",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.003",
+      "sourceSha256": "9fcce60ddd4d4a45ffca8557fa5f531b72c42eb77852290cfb5c2aa5ecdb9dac",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.ec0b6f84a4a139d0c0c6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 74,
+            "exact": "말라세지아는 정상 피부에도 존재하는 효모이며, 피지 지질과 미생물의 대사, 장벽과 숙주 염증 반응의 상호작용이 지루피부염에 관여한다.",
+            "prefix": "",
+            "suffix": " 따라서 균이 검출되었다는 사실만으로 병변의 원인이"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.004",
+      "sourceSha256": "c3b0d6254a86a7666140ab35f860ee75101853713a3fed5acf20d605c743053c",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.73b17dd76221460487e1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 62,
+            "end": 68,
+            "exact": "아토피피부염",
+            "prefix": "접힘 부위와 기저귀 부위가 함께 침범되기도 한다. ",
+            "suffix": "에서는 더 뚜렷한 가려움과 건조, 연령에 따른 다른"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C09.atopic-dermatitis",
+          "targetDocumentId": "dermatology.eczema-psoriasis.atopic-dermatitis"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.006",
+      "sourceSha256": "2f3c2589799614a2d1735334e297ef3f95708870fcdb54a22a04821601b556bb",
+      "sourceLengthUtf16": 229,
+      "annotations": [
+        {
+          "id": "ann.ed6825346f675fa5ef2f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 60,
+            "end": 62,
+            "exact": "건선",
+            "prefix": "거나 다른 부위의 전형적 판·손발톱 변화가 있으면 ",
+            "suffix": "을 고려한다. 지루피부염과 건선의 특징이 겹치는 양"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C09.psoriasis",
+          "targetDocumentId": "dermatology.eczema-psoriasis.psoriasis"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.007",
+      "sourceSha256": "58cd2e68d6faadaa68900bc008e8bc5a13b7e72169766d3030e130a081fdc52d",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.cee1c81aa786aab9d37e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 96,
+            "end": 102,
+            "exact": "접촉 피부염",
+            "prefix": "뒤 귀와 목, 이마 경계를 따라 악화하는 경우에는 ",
+            "suffix": "의 노출 경로를 조사한다. 얼굴의 지속적인 인설도 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.dermatology.eczema-psoriasis.contact-dermatitis",
+          "targetDocumentId": "dermatology.eczema-psoriasis.contact-dermatitis"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.008",
+      "sourceSha256": "9cb6b9a322dbe5b373c922d8797f457db20baa94a4312881fdfb56b81af90044",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.010",
+      "sourceSha256": "ba063caaeb33cab347f0906c2e01f7e064998a530fad0b79203d0383269a5963",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.011",
+      "sourceSha256": "759b5a160ca0fb43422f6833c3c4b04052a3b56bf2da1145fa13e6a0bd5df4c4",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.012",
+      "sourceSha256": "e3e0ef64b038fcf03d71d47df2c9dc676b77fc87f862f53958173aa5a701ab38",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.014",
+      "sourceSha256": "79e4de70c01a1e16838e4aac9b8e3b82cb71b2eee288afb044ea844686db3117",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.015",
+      "sourceSha256": "9973eda51839cfc35b7d42f7a82db09e232fc5033010077177ac10c7849e464b",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.016",
+      "sourceSha256": "539a5c82b938e6a3cfda80f1f15c31b98881640ebba68a346049fd7f9a13c6c0",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.adc6cf9bac2cb7b63761",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 50,
+            "exact": "울체피부염의 국소 항염증 치료는 피부 반응을 줄이지만 정맥 고혈압 자체를 해결하지 않는다.",
+            "prefix": "",
+            "suffix": " 부종 관리와 가능한 범위의 보행·다리 올리기, 적"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.017",
+      "sourceSha256": "c6c3fc9745942cea08d15d9455c55ce513af0dd2c1a49309dec16c5ddaa44425",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.a1d8bd4c1d92e9ebec54",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 173,
+            "end": 177,
+            "exact": "압박손상",
+            "prefix": "가를 구분한다. 뼈 돌출부의 압력과 전단이 중심인 ",
+            "suffix": "의 기전과 달리, 울체피부염에서는 정맥 환류 장애가"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.dermatology.pressure-injury.tissue-loading",
+          "targetDocumentId": "dermatology.pressure-injury.tissue-loading"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.019",
+      "sourceSha256": "d1907a7a2fec2d3fe66fa4df214436e1104020278b805f0a656c5f37da2d343e",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.020",
+      "sourceSha256": "28b3dcd6bef283f1ba07251890688cf8a9ba10e4c69d6a5011e5b1221a5d6f58",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.021",
+      "sourceSha256": "2e7ea76f8f7c9d31b3155a7cef61bf6674550a7448bd7ac660a00ea7ab182651",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.023",
+      "sourceSha256": "61415745d5e9232ea9d1f10cd640a66f4554a27b8fcccf846cb4600d2cae9b0a",
+      "sourceLengthUtf16": 242,
+      "annotations": [
+        {
+          "id": "ann.e223b36255af9aa87133",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 76,
+            "end": 112,
+            "exact": "어느 검사도 국소 피부염의 모든 원인을 한 번에 가려내지 못한다.",
+            "prefix": " 생검은 어떤 조직 반응이 있는지를 각각 묻는다. ",
+            "suffix": " 검사를 선택할 때에는 표적 병변과 이전 항염증·항"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.seborrheic-patterns.b.024",
+      "sourceSha256": "a4074488e12daa0c7c8e2eca51bc7e6cc6b93b0e785630f2fafd03e4b80b0795",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    }
+  ]
+}

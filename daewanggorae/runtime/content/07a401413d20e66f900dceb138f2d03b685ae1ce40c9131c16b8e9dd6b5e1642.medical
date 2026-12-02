@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.atomic-structure.wave-particle",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "atomic-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "물질파와 불확정성 원리",
+  "en": "Matter Waves and the Uncertainty Principle"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.lo.01",
+   "text": "드브로이 파장을 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.lo.02",
+   "text": "입자의 질량과 에너지에 따른 파장 변화를 비교한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.lo.03",
+   "text": "불확정성 원리가 원자 모형에 주는 의미를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.b.35ca74060ebc",
+   "type": "heading",
+   "level": 2,
+   "text": "입자도 파동이다"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.b.897ba7c0ba88",
+   "type": "paragraph",
+   "markdown": "드브로이는 빛이 입자의 성질을 갖듯이 전자 같은 입자도 파동의 성질을 가진다고 제안했다. 운동량이 <i>p</i> = <i>mv</i>인 입자의 파장은 λ = <i>h</i>/<i>p</i>이다. 전자를 결정에 쏘았을 때 X선처럼 회절 무늬가 나타나 이 생각이 확인되었고, 전자 현미경은 전자의 짧은 파장을 이용해 빛보다 훨씬 작은 구조를 본다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.b.f7d6661ac329",
+   "type": "paragraph",
+   "markdown": "운동 에너지 <i>E</i>로 나타내면 λ = <i>h</i>/√(2<i>mE</i>)이다. 그래서 같은 속력에서 파장은 질량에 반비례하고, 같은 에너지에서는 질량의 제곱근에 반비례한다. 에너지를 4배로 올려도 파장은 절반으로만 줄어든다. 야구공처럼 무거운 물체의 파장은 너무 짧아 파동성이 드러나지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.b.59e784ef5adb",
+   "type": "heading",
+   "level": 2,
+   "text": "위치와 운동량을 함께 알 수 없다"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.b.19d7198496e9",
+   "type": "paragraph",
+   "markdown": "하이젠베르크의 불확정성 원리에 따르면 입자의 위치와 운동량을 동시에 정확히 정할 수 없으며, 두 불확정도의 곱은 <i>h</i>/4π보다 작아질 수 없다. 그래서 원자 속 전자가 정해진 궤도를 따라 돈다는 보어 모형은 맞지 않고, 전자는 어디에서 발견될 확률이 얼마인지로만 나타낼 수 있다. 이 확률 분포가 오비탈이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.wave-particle.b.644d49843648",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 드브로이 파장 비교는 조건이 같은 속력인지 같은 에너지인지 먼저 확인하고, λ ∝ 1/m 또는 λ ∝ 1/√(mE)를 골라 비를 구한다."
+  }
+ ],
+ "keyFacts": [
+  "λ = h/mv = h/√(2mE)",
+  "같은 속력: λ ∝ 1/m / 같은 에너지: λ ∝ 1/√m",
+  "불확정성 원리 → 궤도 대신 오비탈(확률)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.de-broglie-wavelength",
+   "ko": "드브로이 파장",
+   "en": "de Broglie wavelength",
+   "definition": "운동하는 입자가 가지는 파장으로, 플랑크 상수를 운동량으로 나눈 값"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.de-broglie-wavelength.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.periodic-trends",
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.atomic-structure.quantum-numbers",
+  "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum",
+  "mdeet-general-chemistry.atomic-structure.successive-ionization",
+  "mdeet-general-chemistry.atomic-structure.photoelectric"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/atomic-structure/sections/mdeet-general-chemistry.atomic-structure.wave-particle.json",
+ "prerequisites": []
+}

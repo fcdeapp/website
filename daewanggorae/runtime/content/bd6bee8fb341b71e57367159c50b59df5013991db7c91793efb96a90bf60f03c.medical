@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "infectious-diseases.sepsis.microbiology-source-control",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.002",
+      "sourceSha256": "ebc1e59c2b0522a730f9c4d09ff9851b9cedca0628ec01d10c5e2cfd5a6f81d2",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.f4fa1008d7141191ef1e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 3,
+            "exact": "패혈증",
+            "prefix": "",
+            "suffix": "의 원인 치료에는 병원체에 대한 항균치료와 감염이 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B06.sepsis",
+          "targetDocumentId": "infectious-diseases.sepsis.dysregulated-response"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.003",
+      "sourceSha256": "39ecf39d0439443ecacbe3c2f930a90235a1fe17f23736269c732cde0d3ec4b9",
+      "sourceLengthUtf16": 272,
+      "annotations": [
+        {
+          "id": "ann.8f75303011b80045adf8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 215,
+            "end": 272,
+            "exact": "이미 항균제가 들어갔더라도 필요한 검체 채취를 포기하지 않고 약제와 투여 시각을 결과 해석에 반영한다.",
+            "prefix": "으면 채취와 약제 준비를 병행하고 지연을 줄인다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.004",
+      "sourceSha256": "9457f3f59b9d3fd9e7329159fe93ec61cb91d4638e79a4b97e98365c3ac825e2",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.005",
+      "sourceSha256": "f92f211c8d46bffbad7cab2ac4fd6ae841fb388ba51eafe950a89cd5e8a6e2e4",
+      "sourceLengthUtf16": 290,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.007",
+      "sourceSha256": "d60a3449738bc7c607574bf2e6d9552eb1a3abf745ee0c7d5be3120bb8fbc8cb",
+      "sourceLengthUtf16": 281,
+      "annotations": [
+        {
+          "id": "ann.e1e999345901cdb3afc9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 13,
+            "end": 19,
+            "exact": "패혈성 쇼크",
+            "prefix": "2026년 성인 지침은 ",
+            "suffix": "가 가능하거나 유력하거나 확인된 경우 항균제를 즉시"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B06.septic-shock",
+          "targetDocumentId": "infectious-diseases.sepsis.recognition-differential"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.008",
+      "sourceSha256": "4eefa02d78f049057649754aa809583358ced8a63b1e449f9c18b50067ad0c48",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.009",
+      "sourceSha256": "6a63c1d7ecee1f29cfdf19818d21172f02137e42171c3a9af20c563f9c07977f",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.011",
+      "sourceSha256": "6f628fa428e2a1d31e177eae113a3cb2853601317bc9f618ffd052730774c9f6",
+      "sourceLengthUtf16": 287,
+      "annotations": [
+        {
+          "id": "ann.5c000ec590d07dea90ac",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 233,
+            "end": 250,
+            "exact": "항균제 선택과 미생물검사의 통합",
+            "prefix": "판단한다. 선택의 일반 원리와 배양 결과의 해석은 ",
+            "suffix": "에서 다루며, 여기서는 패혈증의 시간 흐름 속 연결"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.infectious-diseases.antibiotics.stewardship",
+          "targetDocumentId": "infectious-diseases.antibiotics.stewardship"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.012",
+      "sourceSha256": "2c821de622d22a03e3c3a59b9b8733be686ab3312914a3ff4c5ad41877aedc4e",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.013",
+      "sourceSha256": "64242864c6b78a7410be3a07c326239380297bc49ff906f97eab3b99b8c2e7ed",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.015",
+      "sourceSha256": "65d34d083c8b00d35c999a9ff15e653e194ae8c99bd7b808218ebb5be453d911",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.016",
+      "sourceSha256": "f3c73e8a740c4d77343784a19c9994a03210c53226c3cebbf9bb84608a3d4f90",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.017",
+      "sourceSha256": "d0b8d00859c83f237c1d54c88ae10fc81b1430638e5e4004704d447257ab60bb",
+      "sourceLengthUtf16": 270,
+      "annotations": [
+        {
+          "id": "ann.8ab7c153ab4db5337545",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 45,
+            "exact": "감염원 조절의 적절성과 항균제의 적절성은 치료 반응을 설명하는 서로 다른 축이다.",
+            "prefix": "",
+            "suffix": " 병원체에 활성인 약을 쓰는데도 쇼크가 지속되면 내"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.019",
+      "sourceSha256": "4fb97c0fdf91ab61eaeec8381e790d257c87b8025293b4d9e56c034156e1c42f",
+      "sourceLengthUtf16": 271,
+      "annotations": [
+        {
+          "id": "ann.2098ec3b49c74ed3c8aa",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 160,
+            "end": 209,
+            "exact": "축소는 처음의 판단이 틀렸다는 선언이 아니라 정보가 늘어난 뒤 치료를 조정하는 과정이다.",
+            "prefix": "게 의심되면 경험적 항균제를 중단할 이유가 된다. ",
+            "suffix": " 초기 중증도가 높았다는 사실만으로 위험이 낮아진 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.microbiology-source-control.b.020",
+      "sourceSha256": "575c24c84132d1438dd3d6c9862badc640d8933fbe10437356e89fae42dcba08",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    }
+  ]
+}

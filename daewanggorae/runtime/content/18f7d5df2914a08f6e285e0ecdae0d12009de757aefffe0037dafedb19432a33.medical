@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.biotech-methods.pcr-restriction",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "biotech-methods",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "PCR과 제한 효소 분석",
+  "en": "PCR and Restriction Analysis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.lo.01",
+   "text": "PCR의 원리와 단계를 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.lo.02",
+   "text": "제한 효소 절단 산물의 크기를 계산한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.lo.03",
+   "text": "전기영동 띠로 유전자형을 판정한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.b.2f8fe1281300",
+   "type": "heading",
+   "level": 2,
+   "text": "원하는 부분만 늘리기"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.b.eff341619e33",
+   "type": "paragraph",
+   "markdown": "중합 효소 연쇄 반응(PCR)은 변성(약 95 ℃에서 두 가닥 분리), 결합(프라이머가 표적 양 끝에 상보적으로 결합), 신장(내열성 DNA 중합 효소가 프라이머 3′ 끝에서 합성)의 세 단계를 반복한다. 두 프라이머 사이 구간이 주기마다 대략 2배로 늘어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.b.7c6e88a72ed1",
+   "type": "heading",
+   "level": 2,
+   "text": "자르고 크기로 나누기"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.b.aeafdd0510d6",
+   "type": "paragraph",
+   "markdown": "제한 효소는 특정한 짧은 서열을 인식해 자른다. 증폭 구간에 인식 자리가 k개 있으면 k+1개의 조각이 생기며, 조각 길이의 합은 원래 길이와 같다. 한 염기의 차이가 인식 자리를 만들거나 없애면 대립유전자마다 절단 양상이 달라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.b.33e6b6286f6b",
+   "type": "paragraph",
+   "markdown": "겔 전기영동에서 음전하를 띤 DNA는 (+)극 쪽으로 이동하며 작은 조각일수록 멀리 간다. 이형 접합자는 두 대립유전자의 띠를 모두 가지고, 두 대립유전자에 공통인 조각은 한 띠로 겹친다. 띠의 진하기는 그 조각을 만드는 대립유전자 수에 비례한다고 보는 조건이 붙기도 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.pcr-restriction.b.fba82e21b595",
+   "type": "dataReading",
+   "styleCodes": [
+    "B9",
+    "B6"
+   ],
+   "markdown": "**자료 해석 포인트.** 구간 지도(프라이머 화살표, 인식 자리 ▼, bp 눈금)와 젤 사진(M 레인 크기 표지)이 함께 나온다. ① 동형 접합 레인으로 각 대립유전자의 조각을 확정하고, ② 이형 접합 레인이 그 합인지 확인한 뒤, ③ 조각 길이 합이 구간 길이와 같은지 검산한다."
+  }
+ ],
+ "keyFacts": [
+  "PCR은 변성-결합-신장을 반복한다.",
+  "인식 자리 k개 → 조각 k+1개",
+  "작은 DNA 조각이 겔에서 더 멀리 이동한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.primer",
+   "ko": "프라이머",
+   "en": "primer",
+   "definition": "DNA 합성이 시작되는 짧은 단일 가닥 핵산"
+  },
+  {
+   "conceptId": "concept.mdeet.restriction-enzyme",
+   "ko": "제한 효소",
+   "en": "restriction enzyme",
+   "definition": "특정 염기 서열을 인식해 DNA를 자르는 효소"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.pcr-rflp-family.001",
+  "question.mdeet.bio.genetics.restriction-mapping.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.dna-sequencing",
+  "mdeet-genetics.biotech-methods.blotting",
+  "mdeet-genetics.biotech-methods.cloning-vectors",
+  "mdeet-genetics.biotech-methods.monoclonal-antibodies",
+  "mdeet-genetics.biotech-methods.genome-editing",
+  "mdeet-genetics.biotech-methods.quantitative-pcr"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/biotech-methods/sections/mdeet-genetics.biotech-methods.pcr-restriction.json",
+ "prerequisites": []
+}

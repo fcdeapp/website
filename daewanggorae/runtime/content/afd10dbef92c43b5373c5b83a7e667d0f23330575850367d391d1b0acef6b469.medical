@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gastroenterology.esophagus.motility-disorders",
+  "subjectId": "gastroenterology",
+  "chapterId": "esophagus",
+  "title": {
+    "ko": "식도운동질환과 이완불능증",
+    "en": "Esophageal Motility Disorders and Achalasia"
+  },
+  "learningObjectives": [
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.lo.01",
+      "text": "연동·가압·접합부 이완을 구별하여 HRM의 의미를 설명한다."
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.lo.02",
+      "text": "CC4.0의 이완불능증 아형과 EGJOO를 증상·해부·보완 검사에 연결한다."
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.lo.03",
+      "text": "확장·근절개·독소 주입의 표적과 한계 및 치료 후 재평가 원칙을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "연동과 이완을 함께 측정하는 이유"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.002",
+      "type": "paragraph",
+      "markdown": "식도운동은 삼킴에 맞춘 억제와 그 뒤의 흥분성 수축이 시간적으로 배열되어 만들어진다. 위쪽의 골격근과 아래쪽의 평활근은 신경 조절 방식이 다르며, 평활근 구간에서는 근육층 사이 신경얼기의 억제성·흥분성 경로가 연동과 접합부 이완을 조절한다. 수축이 강해도 너무 일찍 발생하거나 출구가 충분히 이완하지 않으면 효율적인 운반이 이루어지지 않는다. 운동의 평가는 압력의 높이뿐 아니라 시작 시점, 지속 시간과 공간적 연속성을 포함한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.003",
+      "type": "paragraph",
+      "markdown": "고해상도 식도내압검사(high-resolution manometry, HRM)는 여러 지점의 압력을 시간에 따라 기록하여 삼킴 뒤의 전도 양상과 식도위접합부의 이완을 분석한다. 압력 지형도에서 나타나는 고압은 근육의 수축 외에도 닫힌 공간에 갇힌 음식이나 액체가 가압된 결과일 수 있다. 따라서 식도 전체가 동시에 높은 압력을 보인다는 사실을 모든 부위의 근육이 동시에 수축한 것으로 읽지 않는다. 몸통의 연동과 관강 내 가압, 접합부 잔여 저항을 구분해야 병태생리를 해석할 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.004",
+      "type": "paragraph",
+      "markdown": "통합이완압(integrated relaxation pressure, IRP)은 삼킴 후 식도위접합부의 이완을 평가하는 지표이다. 적절한 이완 시간 구간의 압력을 분석하므로 단순한 안정 시 괄약근 압력과 다르다. 정상 상한은 검사 시스템과 체위에 따라 달라지며, 카테터의 접촉이나 해부학적 굽음도 측정에 영향을 줄 수 있다. 식도위접합부 부근의 수치 하나가 높다고 곧바로 근육을 절개하는 치료가 필요한 것은 아니다. 구조적 폐색을 먼저 평가하고 증상·다른 검사와의 대응을 확인한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "이완불능증에서 생기는 저류"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.006",
+      "type": "paragraph",
+      "markdown": "이완불능증(achalasia)은 식도위접합부 이완 장애와 정상적인 식도 연동의 소실을 특징으로 하는 질환이다. 원발성 이완불능증에서는 원위 식도와 하부식도괄약근의 억제성 신경 기능 소실이 중요한 기전으로 여겨진다. 산화질소와 혈관작용장펩티드에 의한 억제가 약해지면 삼킴 후 출구가 적절히 열리지 않고 몸통의 순차적인 수축도 손상된다. 내용물이 아래로 충분히 이동하지 못하면서 잔류, 역류와 점진적인 식도 확장이 나타날 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.007",
+      "type": "paragraph",
+      "markdown": "삼킴곤란은 고형식과 액체에서 함께 나타날 수 있고 소화되지 않은 음식의 역류, 흉통과 체중 감소가 동반되기도 한다. 밤에 저류물이 올라오면 기침과 흡인 문제가 생길 수 있다. 환자가 말하는 속쓰림에는 저류와 발효, 식도 감각의 변화가 관여할 수 있어 이를 전형적인 산 역류로만 취급하면 진단이 늦어질 수 있다. 산 억제 치료에도 남는 삼킴곤란과 음식 역류에서는 식도 내부의 저류와 출구 통과 장애를 다시 검토한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.008",
+      "type": "paragraph",
+      "markdown": "내시경에서는 남아 있는 침과 음식, 확장된 식도와 단단히 닫힌 접합부가 단서가 되지만 초기에는 뚜렷하지 않을 수 있다. 조영검사에서는 원위부가 좁아지고 그 위가 확장되거나 시간이 지나도 조영제가 남는 양상을 평가한다. 전형적인 끝부분의 모양은 진단을 지지하지만 원인을 단독으로 확정하지 않는다. 가성이완불능증을 일으키는 종양이나 다른 기계적 병변을 배제하기 위해 내시경과 필요한 조직·영상 평가를 포함한다. 운동검사는 이러한 구조 평가에 이어 진단을 구체화한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "내압 아형의 의미"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.010",
+      "type": "paragraph",
+      "markdown": "시카고 분류 4.0에서 제1형 이완불능증은 비정상적인 중앙값 IRP와 모든 평가 삼킴에서의 연동 실패를 보이며, 제2형을 특징짓는 범식도 가압은 뚜렷하지 않다. 제2형은 같은 이완·연동 장애에 더하여 평가 삼킴의 20% 이상에서 범식도 가압이 나타난다. 이 가압은 출구가 열리지 않는 상태에서 내용물이 식도 안에 갇히는 압력 현상으로 해석한다. 아형은 증상의 호소만으로 정하지 않으며 적절한 검사 프로토콜에서 압력 양상을 확인한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.011",
+      "type": "paragraph",
+      "markdown": "제3형은 비정상적인 중앙값 IRP와 정상 연동의 부재에 더하여 평가 삼킴의 20% 이상에서 조기 또는 경련성 수축이 나타나는 양상이다. 조기 수축의 시간 관계를 평가해야 하므로 압력이 높다는 인상만으로 분류하지 않는다. 이완 장애가 경계이거나 검사 체위에 따라 결과가 다른 경우에는 확정 진단과 불확정 소견을 구분한다. 시카고 분류는 정상 앞창자(foregut) 해부를 전제로 하며 큰 열공탈장이나 이전 수술로 해부가 달라진 환자에게 수치 기준을 그대로 적용하기 어렵다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.012",
+      "type": "paragraph",
+      "markdown": "식도위접합부 유출폐색(EGJ outflow obstruction)은 접합부 저항을 시사하는 내압 소견이 있으면서 이완불능증의 전체 기준을 충족하지 않는 양상이다. 일부에서는 연동이 남아 있다. 기계적 병변, 약물 영향과 측정 인공물이 원인일 수 있으므로 임상적으로 의미 있는 폐색인지 추가로 확인한다. 삼킴곤란이나 비심장성 흉통 같은 대응 증상과 시간측정 바륨검사 또는 관강 확장성 검사의 지지가 있어야 치료 표적을 더 분명하게 정할 수 있다. 내압 소견의 이름과 침습적 치료의 적응증을 같은 것으로 취급하지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "보완 검사가 제공하는 정보"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.014",
+      "type": "paragraph",
+      "markdown": "시간측정 바륨검사는 정해진 조건에서 마신 조영제가 식도에 남는 양상과 배출을 연속적으로 비교한다. 내압검사가 압력의 패턴을 보여 준다면 이 검사는 그 결과가 실제 통과 지연으로 이어지는지를 확인하는 데 도움을 준다. 정해진 촬영 시점과 자세, 투여 조건을 기록해야 전후 비교가 가능하다. 치료 뒤에도 증상이 남는 경우에는 주관적인 호전 정도 외에 식도 배출을 확인할 수 있다. 조영제가 잘 내려간다는 결과와 모든 점막 질환의 부재는 각각 다른 관찰이다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.015",
+      "type": "paragraph",
+      "markdown": "기능성 관강 영상 탐침(functional lumen imaging probe, FLIP)은 풍선 팽창 중의 압력과 단면적 변화를 이용하여 접합부의 확장성을 평가한다. 압력이 낮아 보여도 실제로 잘 늘어나지 않는 출구를 파악하는 데 도움을 줄 수 있으며, 내압 결과가 경계인 환자에서 보완적으로 사용한다. 풍선의 충전 조건과 진정 상태 및 해석 기준을 고려해야 한다. 검사 수치와 연동·조영 배출이 서로 다른 기능을 측정한다는 점을 이해하면 불일치가 있을 때 어떤 질문을 더 확인해야 하는지 정할 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "치료가 바꾸는 기능"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.017",
+      "type": "paragraph",
+      "markdown": "이완불능증 치료는 손실된 신경을 정상으로 재생시키기보다 식도위접합부의 저항을 줄여 내용물 배출을 돕는 데 목적이 있다. 출구를 열어도 몸통 연동이 모두 회복되는 것은 아니므로 식도 확장과 저류가 진행한 환자에서는 치료 후 기능적 한계가 남을 수 있다. 치료의 선택에는 내압 아형, 식도 형태와 증상 부담, 이전 치료, 마취·수술 위험 및 시행 기관의 숙련도를 반영한다. 장기적인 배출 개선과 함께 역류와 재치료의 부담도 비교해야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.018",
+      "type": "paragraph",
+      "markdown": "공기압 풍선확장술은 접합부 근육의 저항을 기계적으로 줄인다. 일반적인 반흔성 협착의 확장과 대상 조직과 치료 목표가 다르며, 식도천공 위험에 대응할 수 있는 환경에서 시행해야 한다. 일부 환자에서는 단계적 또는 반복 치료가 필요하다. 복강경 Heller 근절개술은 하부식도괄약근 부근의 근육을 절개하며 통상 역류를 줄이기 위한 부분 위저부주름술을 함께 고려한다. 절개의 범위와 항역류 구성은 배출을 개선하면서 새로운 저항이나 역류를 줄이려는 균형과 연결된다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.019",
+      "type": "paragraph",
+      "markdown": "경구내시경근절개술(POEM)은 점막하 통로를 통해 근육층을 절개하는 접근으로, 필요에 따라 식도 몸통의 경련 구간까지 절개 범위를 조절할 수 있다. 이 점은 경련성 요소가 있는 환자에서 고려하는 치료 원리이다. 반면 접합부의 역류 장벽을 낮추므로 시술 후 역류성 손상이 문제가 될 수 있다. 시술 방식 하나를 모든 아형과 모든 환자에서 우월한 것으로 고정하기보다 기대 효과와 역류 위험, 마취 적합성과 기관 경험을 함께 비교한다. 구체적인 술기와 외과적 선택의 상세는 기존 「이완불능증의 기능과 중재 선택」에 연결한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.020",
+      "type": "paragraph",
+      "markdown": "보툴리눔독소 주입은 콜린성 신경 전달을 억제하여 괄약근의 저항을 낮추지만 효과가 오래 유지되지 않을 수 있다. 보다 지속적인 치료가 어렵거나 부담이 큰 환자에서 활용을 검토한다. 평활근 이완 약물은 전신 부작용과 제한적인 효과 때문에 모든 환자에게 표준적인 근본 치료를 대신하지 못한다. 치료 뒤 삼킴곤란이 재발하면 불충분한 출구 이완, 반흔, 진행된 식도 변형과 역류성 협착 등을 나누어 평가한다. 처음의 진단명이 같아도 재발 증상의 현재 기전은 다시 확인해야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.021",
+      "type": "heading",
+      "level": 2,
+      "text": "다른 연동 장애와 임상적 관련성"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.022",
+      "type": "paragraph",
+      "markdown": "원위식도경련은 출구 이완과 함께 수축의 시간 배열을 평가하는 질환이다. 조기 수축과 삼킴곤란 또는 비심장성 흉통의 관련성을 확인하며, 단지 빠르게 보이는 조영 소견이나 높은 수축 압력 하나만으로 확정하지 않는다. 과수축식도는 강한 수축 양상이 중심이지만 우선 기계적 폐색에 대항한 이차 반응을 배제해야 한다. 약물, 특히 아편유사제 노출은 경련과 접합부 이완 이상에 영향을 줄 수 있어 검사 전 복용력을 확인하고 검사 결과의 해석에 포함한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders.b.023",
+      "type": "paragraph",
+      "markdown": "비효율적 식도운동은 충분하지 않은 수축이 반복되어 청소와 운반이 저하되는 양상이고, 수축소실은 정상 범위의 접합부 이완과 함께 평가한 삼킴 모두에서 연동 실패를 보이는 양상이다. 전신경화증 같은 전신질환에서는 약한 몸통 수축과 낮은 역류 장벽이 함께 나타날 수 있다. 증상을 특정 내압 소견 하나에 곧바로 귀속하기보다 역류·구조·점막의 동반 문제를 평가한다. 주요 폐색과 염증을 배제한 뒤에야 기능성 증상과 감각 과민을 치료 계획에 반영할 수 있다.",
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "소화기내과 전문의의 독립적인 문단별 의학 검수 미실시",
+      "실서비스 호스트의 실제 라우트·클릭·스크롤 복원 미검증",
+      "독립 집필 및 내부 중복 대조는 수행했으나 전용 표절 검사·법률 검토 미실시"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.motility-disorders.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

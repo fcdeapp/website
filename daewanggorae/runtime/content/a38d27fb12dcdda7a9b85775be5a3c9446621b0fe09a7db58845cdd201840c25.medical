@@ -1,0 +1,84 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.solid-types",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "고체의 종류와 성질",
+  "en": "Types of Crystalline Solids"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.solid-types.lo.01",
+   "text": "이온 결정, 공유 결정, 금속 결정, 분자 결정을 이루는 입자와 힘을 구별한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.solid-types.lo.02",
+   "text": "녹는점과 전기 전도성으로 고체의 종류를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.solid-types.b.c1ac322d698c",
+   "type": "heading",
+   "level": 2,
+   "text": "입자와 힘으로 나누는 고체"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.solid-types.b.2f70d18978f6",
+   "type": "paragraph",
+   "markdown": "이온 결정(NaCl)은 양이온과 음이온이 정전기적 인력으로 배열되어 녹는점이 높고 단단하지만 잘 부서진다. 고체에서는 이온이 움직이지 못해 전기가 통하지 않지만, 녹이거나 물에 녹이면 전기가 통한다. 공유 결정(다이아몬드, SiO₂)은 원자 전체가 공유 결합으로 연결되어 녹는점이 매우 높고, 흑연을 빼면 전기가 통하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.solid-types.b.1e944e5b81d6",
+   "type": "paragraph",
+   "markdown": "금속 결정(Cu)은 양이온 사이를 자유 전자가 채워 고체와 액체에서 모두 전기가 잘 통하고, 펴지고 늘어나는 성질이 있다. 분자 결정(I₂, 얼음)은 분자 사이의 약한 힘으로 이루어져 녹는점이 낮고 전기가 통하지 않는다. 분자 결정을 녹일 때는 분자 안의 공유 결합이 끊어지지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.solid-types.b.35491f03fcbf",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 고체·액체의 전기 전도성을 먼저 보고 금속과 이온 결정을 가린 뒤, 녹는점으로 공유 결정과 분자 결정을 나눈다."
+  }
+ ],
+ "keyFacts": [
+  "고체·액체 모두 전도: 금속",
+  "액체만 전도: 이온 결정",
+  "녹는점 매우 높고 전도 없음: 공유 결정"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.covalent-network-solid",
+   "ko": "공유 결정",
+   "en": "covalent network solid",
+   "definition": "원자들이 공유 결합으로 끝없이 연결되어 결정 전체가 하나의 거대 분자인 고체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.solid-types-properties.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory",
+  "mdeet-general-chemistry.states-solutions.crystal-structures"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.solid-types.json",
+ "prerequisites": []
+}

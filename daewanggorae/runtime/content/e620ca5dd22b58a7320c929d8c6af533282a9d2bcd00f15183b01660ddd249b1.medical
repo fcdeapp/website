@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nephrology.glomerular.nephrotic-consequences",
+  "subjectId": "nephrology",
+  "chapterId": "glomerular",
+  "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.nephrotic-consequences.json",
+  "title": {
+    "ko": "신증후군의 전신 영향과 평가",
+    "en": "Systemic Consequences and Assessment of Nephrotic Syndrome"
+  },
+  "learningObjectives": [
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.lo.01",
+      "text": "저알부민혈증·나트륨 저류와 부종의 관계를 혈관 내 용적 평가에 연결한다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.lo.02",
+      "text": "혈전·감염·지질 이상과 약물·영양 변화의 기전을 설명한다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.lo.03",
+      "text": "단백뇨 정량의 단위·수집 오류·분모의 영향을 고려하여 원인과 치료 반응을 평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.001",
+      "type": "heading",
+      "text": "단백질 손실과 체액 분포",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.002",
+      "type": "paragraph",
+      "markdown": "신증후군의 전신 영향은 소변으로 나간 단백질의 양과 종류, 손실 기간, 간의 합성과 신장의 나트륨 처리 능력이 함께 결정한다. 혈청 알부민은 요단백 배설량의 단순한 역수가 아니다. 염증, 영양 상태, 간질환, 혈액 희석도 농도를 바꾸므로 같은 단백뇨에서도 알부민 값은 다를 수 있다. 심한 저알부민혈증과 부종이 확인되면 신장으로의 손실을 정량화하면서 다른 감소 요인이 겹치는지 살펴야 전신 상태를 정확히 해석할 수 있다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.003",
+      "type": "paragraph",
+      "markdown": "혈장 교질삼투압이 낮아지면 모세혈관에서 간질로 이동하는 수분이 늘기 쉬워진다. 일부 환자에서는 혈관 내 유효 순환량이 감소하여 레닌·안지오텐신·알도스테론계와 교감신경의 반응이 나트륨 저류를 강화한다. 이 기전이 두드러지는 경우는 심한 부종이 있어도 저혈압, 기립 증상, 말초 관류 저하를 보일 수 있다. 눈에 보이는 조직의 수분 과잉과 신장에 전달되는 유효 관류가 서로 다를 수 있다는 점이 이뇨 치료 중 관찰의 출발점이다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.004",
+      "type": "paragraph",
+      "markdown": "다른 환자에서는 순환량 감소가 뚜렷하지 않아도 신장 자체의 나트륨 재흡수가 증가한다. 여과장벽을 통과한 플라스미노겐이 세뇨관 안에서 플라스민으로 전환되고 상피나트륨통로의 활성을 높이는 기전은 이를 설명하는 근거 중 하나다. 실험과 환자 관찰에서 확인된 연결이지만 모든 부종을 이 경로 하나로 설명하지는 못한다. 저알부민혈증, 나트륨 저류, 모세혈관과 림프 배액의 조건이 함께 작용하므로 부종의 정도만으로 혈관 내 용적을 단정하기 어렵다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.005",
+      "type": "paragraph",
+      "markdown": "부종 평가는 체중 변화, 혈압과 기립 반응, 경정맥과 폐 소견, 소변량을 함께 사용한다. 흉수나 복수가 있으면 호흡과 복부 증상까지 살피고, 갑자기 악화한 호흡곤란은 단순한 체액 저류와 폐혈전색전증을 구별해야 한다. 이뇨 후 체중이 줄어도 크레아티닌 상승과 어지럼이 동반된다면 관류 저하를 검토한다. 반대로 혈압 상승과 폐울혈이 지속된다면 부종이 남았다는 사실보다 실제 나트륨 배설과 투약 반응이 적절한지가 중요하다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.006",
+      "type": "paragraph",
+      "markdown": "나트륨 섭취 조절과 고리이뇨제가 부종 관리의 중심이며 반응이 부족하면 복용 여부, 장관 흡수 저하, 신기능과 병용약을 먼저 확인한다. 순차적인 세뇨관 차단을 위해 다른 부위에 작용하는 이뇨제를 병용할 수 있으나 저나트륨혈증, 저칼륨혈증과 관류 저하 위험이 커진다. 알부민 주입은 효과가 일시적일 수 있고 혈관 내 용적을 급격히 늘릴 수 있으므로 낮은 알부민 수치 자체를 정상화하려는 목적으로 일률적으로 시행하지 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.007",
+      "type": "heading",
+      "text": "혈전과 감염의 위험",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.008",
+      "type": "paragraph",
+      "markdown": "혈전 위험은 항응고 단백질의 요중 소실, 응고인자와 섬유소원의 변화, 혈소판과 섬유소용해의 이상, 혈액 농축과 움직임 감소가 결합한 결과다. 항트롬빈 감소는 가능한 기전이지만 개별 환자의 위험을 그 농도 하나로 설명할 수 없다. 특히 막신병증의 신증후군에서는 정맥혈전 위험을 주의 깊게 평가한다. 낮은 알부민과 지속적인 심한 단백뇨, 이전 혈전, 악성종양이나 장기 부동은 위험 판단에 함께 들어가는 임상 자료다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.009",
+      "type": "paragraph",
+      "markdown": "막신병증 환자 관찰 연구에서 저알부민혈증은 혈전 발생과 연관되었지만, 연구에서 도출된 특정 농도를 모든 환자의 항응고 시작선으로 옮겨서는 안 된다. 관찰 연구는 치료 효과와 출혈 위해를 직접 비교한 무작위시험이 아니며, 알부민 측정법에 따라서도 같은 검체의 값이 달라질 수 있다. 예방적 항응고를 검토할 때는 질환과 저알부민혈증의 정도뿐 아니라 출혈 병력, 신기능, 다른 약물, 예정된 생검이나 시술과 환자의 선호를 함께 평가한다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.010",
+      "type": "paragraph",
+      "markdown": "신정맥혈전증은 옆구리 통증과 혈뇨, 갑작스러운 신기능 저하로 나타날 수 있으나 임상 표현이 비특이적일 때도 있다. 한쪽 다리의 통증성 종창은 심부정맥혈전증을, 설명되지 않는 빈맥·저산소증·흉통은 폐혈전색전증을 의심하게 한다. 이런 변화가 생기면 신증후군 자체의 부종이라는 설명에 머무르지 않고 적절한 영상검사를 선택한다. 이미 발생한 혈전의 치료와 아직 혈전이 없는 환자의 예방적 항응고는 서로 다른 임상 결정이다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.011",
+      "type": "paragraph",
+      "markdown": "감염 위험에는 면역글로불린과 보체 관련 단백질의 손실, 부종 조직의 국소 방어 저하, 원인 질환과 면역억제 치료가 함께 관여한다. 봉와직염, 폐렴과 같은 감염은 부종이나 권태감의 악화로 먼저 드러날 수 있다. 발열이 뚜렷하지 않더라도 국소 통증, 저혈압, 의식 변화나 새로운 호흡 증상이 있으면 감염을 평가한다. 배양검사와 감염원 확인을 진행하면서, 원인 질환의 재발로만 해석하여 면역억제 강도를 올리는 오류를 피해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.012",
+      "type": "paragraph",
+      "markdown": "예방접종 계획은 면역억제 시작 전에 검토하는 편이 유리하다. 약물의 종류와 치료 시점에 따라 백신 반응이 줄어들 수 있고 생백신 사용에도 제한이 생긴다. 폐포자충 예방이나 잠복감염 검사는 모든 신증후군 환자에게 동일하게 적용하는 항목이 아니라, 예상되는 면역억제 강도와 기간, 병용 치료와 개인의 노출 위험에 맞추어 결정한다. 신증후군 자체가 감염을 증가시키는 경로와 치료가 추가하는 위험을 나누어 기록하면 예방 전략을 구체화하기 쉽다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.013",
+      "type": "heading",
+      "text": "지질·영양·약물의 해석",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.014",
+      "type": "paragraph",
+      "markdown": "신증후군의 지질 이상은 간의 합성 증가만으로 설명되지 않는다. 아포지단백 B를 포함한 입자의 증가와 지단백분해효소·간성 리파아제 기능의 저하 등 청소 과정의 변화가 함께 관여하여 콜레스테롤과 중성지방이 높아질 수 있다. 지질뇨에서 보이는 지방방울이나 난원지방체는 이런 단백질·지질 이동과 관련된 소견이다. 소변의 지방 성분은 신증후군성 손상을 뒷받침하지만 그 자체로 미세변화질환, 국소분절사구체경화증(FSGS)과 막신병증을 구별해 주지는 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.015",
+      "type": "paragraph",
+      "markdown": "지질 수치는 원인 질환이 관해되며 호전될 수 있으나 신증후군이 지속되면 심혈관 위험도 함께 고려한다. 지질저하제의 필요성은 연령, 기존 심혈관질환, 신기능과 전체 위험을 바탕으로 판단하고 면역억제제 등과의 상호작용을 점검한다. 저알부민혈증을 보상하려고 과도한 고단백 식이를 권하면 사구체 부하와 단백뇨가 증가할 수 있다. 섭취 부족과 실제 단백질 손실을 구별하면서 충분한 에너지와 적절한 단백질 섭취를 확보하는 방향으로 접근한다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.016",
+      "type": "paragraph",
+      "markdown": "알부민에 많이 결합하는 약물은 저알부민혈증에서 유리 분율이 달라질 수 있다. 총 혈중 농도가 낮아도 활성 약물의 노출이 같은 비율로 낮아지는 것은 아니며, 신기능 저하와 청소율 변화가 겹치면 해석이 더 복잡해진다. 항응고제나 면역억제제처럼 치료 범위가 좁은 약물은 효과·독성 지표를 함께 살핀다. 비타민 D 결합단백질이나 호르몬 결합단백질의 소실도 총 농도에 영향을 줄 수 있어 검사값과 실제 생리적 결핍을 구별해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.017",
+      "type": "heading",
+      "text": "손실을 정량화하고 원인을 찾는 평가",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.018",
+      "type": "paragraph",
+      "markdown": "일회뇨 단백질/크레아티닌비는 채뇨가 간편하고 추적에 유용하지만 하루 배설량의 정확한 대용값은 아니다. 소변 크레아티닌 배설이 적은 사람이나 근육량이 큰 사람에서는 같은 비율의 의미가 달라지며 시간대와 활동도 영향을 준다. 알부민/크레아티닌비는 알부민 손실을 민감하게 반영하고, 총단백 비율은 알부민 이외의 단백질도 포함한다. 검사 목적에 맞는 지표를 고르고 단위가 mg/g인지 g/g인지 확인한 뒤 이전 값과 비교한다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.019",
+      "type": "paragraph",
+      "markdown": "24시간 채뇨는 배설량을 직접 평가할 수 있으나 누락이나 수집 시간의 오류에 취약하다. 하루의 일부 소변을 빠뜨렸다면 낮게 측정된 값을 치료 반응으로 해석할 수 없다. 치료의 중대한 변경을 결정하는 시점이나 일회뇨 수치와 임상 상태가 맞지 않을 때는 수집 방법을 점검하고 정량을 확인한다. 발열, 격한 운동, 요로 감염이나 육안혈뇨가 측정에 영향을 줄 수 있으므로 반복 검사의 조건을 가능한 한 일정하게 맞춘다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.020",
+      "type": "paragraph",
+      "markdown": "원인 평가는 당뇨병의 경과, 약물과 보충제, 만성 감염, 자가면역 증상, 악성종양의 단서와 가족력을 검토하는 데서 시작한다. 성인의 새 신증후군을 외형만으로 미세변화질환이라고 판단해서는 안 된다. 생검이나 질환 특이 혈청검사를 통해 원인에 접근하며, 급격한 신기능 저하가 있으면 혈역학 변화, 세뇨관 손상, 혈전과 동반 염증을 함께 평가한다. 치료 반응은 단백뇨 감소에 알부민 회복과 안정된 신기능이 동반되는지 확인하여 판정한다."
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences.b.021",
+      "type": "table",
+      "data": {
+        "title": "신증후군의 변화와 평가 초점",
+        "columns": [
+          "변화",
+          "기전의 연결",
+          "평가 초점"
+        ],
+        "rows": [
+          [
+            "부종",
+            "교질삼투압·신장 나트륨 저류",
+            "조직 수분과 유효 관류를 함께 확인"
+          ],
+          [
+            "혈전",
+            "응고·항응고 균형과 임상 위험의 변화",
+            "질환·알부민·기왕력·출혈 위해"
+          ],
+          [
+            "감염",
+            "방어 단백 손실·부종·면역억제",
+            "감염원·치료 강도·예방 계획"
+          ],
+          [
+            "지질 이상",
+            "합성과 지단백 청소의 변화",
+            "지속 기간·관해·심혈관 위험"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "신장내과 전문의의 독립 검수 및 학습자 대상 검토 미실시.",
+      "약제별 국내 허가·급여·처방 용량은 이 초안의 확인 범위에 포함하지 않음."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "physiology.renal.filtration",
+    "immunology.autoimmunity.renal-immunofluorescence",
+    "nephrology.acute.aki",
+    "nephrology.ckd.evaluation"
+  ]
+}

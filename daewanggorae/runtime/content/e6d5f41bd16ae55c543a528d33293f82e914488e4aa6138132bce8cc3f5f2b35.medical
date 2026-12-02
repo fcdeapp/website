@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.002",
+      "sourceSha256": "ccc1ea52c37b696587774ab2e67748334cf0525bb69a7037262e3e59a05147b4",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.003",
+      "sourceSha256": "0bb0641813e2fe38d86179b02be0b61189b9100a181857fe2d75a55ed59079a5",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.2b2664a40d89bfb793b0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 218,
+            "end": 230,
+            "exact": "병변 전체에 대한 추론",
+            "prefix": " 부위를 복구할 수는 없다. 관찰한 단면의 정보와 ",
+            "suffix": "을 구별해야 한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.diagnostic-pathology.specimen.interpretation",
+          "targetDocumentId": "diagnostic-pathology.specimen.interpretation"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.004",
+      "sourceSha256": "bbc72e6099f9624adf6c08b6181849a0070212f623000702f6759ddf409c7de8",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.005",
+      "sourceSha256": "5148e878c6bb984cb812148355510fb614fde006a1ca8b9e5b6ae0f765759f31",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.007",
+      "sourceSha256": "bfd70c2f379e7e3ab08ccf04a72c04d203877933ad9c328b7200212dae6ba5d2",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.008",
+      "sourceSha256": "9a9c85453431da35f634c0393adb85ba8d0d461163de5f97b2947b32c5c8b924",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.009",
+      "sourceSha256": "fc8c38ccc994f7c36f4f67cd06e37227ce0f21275711d874b3bfe6ad0cd90e6b",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.15d0266ac04e46603aa7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 49,
+            "exact": "분화는 종양이 특정 정상 조직의 구조나 기능적 성질을 얼마나 나타내는가에 관한 개념이다.",
+            "prefix": "",
+            "suffix": " 샘 형성, 각질화와 세포접착, 특정 계통의 단백질"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "분화와 형태·기능의 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.0aebfba567400ce7cbd4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 228,
+            "end": 231,
+            "exact": "분화도",
+            "prefix": "양 종류마다 정해진 평가 요소와 체계를 적용하며, ",
+            "suffix": "는 그중 일부를 구성할 수 있다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.oncology.principles.staging-and-response",
+          "targetDocumentId": "oncology.principles.staging-and-response"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.010",
+      "sourceSha256": "02bed6c7d8312514929ae1941fa544232e6bae2279039a223464e9227fc51965",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.4887e1cce09506a4fc4f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 207,
+            "end": 233,
+            "exact": "형태의 구체성이 검사 선택의 구체성을 결정한다.",
+            "prefix": "떤 결과가 각 가설을 지지하거나 약화할지 정한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "형태에서 검사 가설로의 연결",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.012",
+      "sourceSha256": "86641ec9a3f20e5364ca93ddf601c5bd898b0dc058eca14774588b1783f91806",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.013",
+      "sourceSha256": "db7001b83fc99084081b725c911796ca929de2d4abc44e717b12b508df23a94e",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.014",
+      "sourceSha256": "50a38fa65d5c09264689847f5ad21f4d3afb8b66a1e02114a0eb1b23b2872323",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.015",
+      "sourceSha256": "3e578161518bf377c27d36108145a8346010b6818ca7dbd31b0a53b7609f6c8d",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.016",
+      "sourceSha256": "740fc52c91d9032a035c40a407ab353882dd1f8330b9a9255515a661726a7106",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.017",
+      "sourceSha256": "e2a9cf8c56729203827daed8658e62d0180e51d27f1ff44b80e245516ea6b586",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.019",
+      "sourceSha256": "133af33ed5be354b379c9e065ad7193eb6878595772a5d0fc93ba0892c5628e4",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.020",
+      "sourceSha256": "ade5a84a4629819d185327b6881bcefc6c35e884f6a88991c9a79289ab5b4c66",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.021",
+      "sourceSha256": "cd60d201a291d8f6b7daeac42407494e04bf5230f03d7d5537943f850041947d",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.e9592719ef6db7b8ea23",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 139,
+            "end": 169,
+            "exact": "대표성은 유효한 세포가 있다는 적합성과 별도의 문제다.",
+            "prefix": "지하는 비율을 작은 생검만으로 추정할 수도 없다. ",
+            "suffix": " 결과가 영상의 크기나 진행 속도를 설명하지 못하면"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "표본 적합성과 임상 질문의 대표성 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.022",
+      "sourceSha256": "14bc6793c1367a7ed77917f19c948f32a848588b0925e44aee282f7efbdd067f",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    }
+  ]
+}

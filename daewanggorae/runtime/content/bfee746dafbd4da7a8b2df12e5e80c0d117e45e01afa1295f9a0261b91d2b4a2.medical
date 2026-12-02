@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.alkene-reactions.dihydroxylation",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "alkene-reactions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "알켄의 다이하이드록시화",
+  "en": "Dihydroxylation of Alkenes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.dihydroxylation.lo.01",
+   "text": "OsO₄에 의한 syn 첨가와 에폭사이드 개환에 의한 anti 첨가를 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.dihydroxylation.lo.02",
+   "text": "출발 알켄의 기하 구조로 생성 다이올의 입체 화학을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.dihydroxylation.b.49ece068935d",
+   "type": "heading",
+   "level": 2,
+   "text": "syn 다이하이드록시화"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.dihydroxylation.b.7695bd61ab50",
+   "type": "paragraph",
+   "markdown": "OsO₄는 알켄과 협동적으로 반응하여 고리 모양의 오스뮴산 에스터를 만들고, 이를 NaHSO₃ 등으로 처리하면 두 OH가 이중 결합의 같은 쪽에 붙은 1,2-다이올이 생긴다. 차가운 묽은 KMnO₄도 같은 입체 화학을 준다. cis-2-뷰텐에서는 대칭면을 가진 메소-뷰테인-2,3-다이올이, trans-2-뷰텐에서는 (2R,3R)과 (2S,3S)의 라세미 혼합물이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.dihydroxylation.b.8ccd7d28d974",
+   "type": "heading",
+   "level": 2,
+   "text": "anti 다이하이드록시화"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.dihydroxylation.b.def6690afba1",
+   "type": "paragraph",
+   "markdown": "과산(mCPBA)은 알켄에 O 하나를 syn으로 붙여 에폭사이드를 만든다. 산 수용액에서 물이 양성자화된 에폭사이드의 탄소를 산소 반대쪽에서 공격하면 두 OH는 서로 반대쪽에 놓인다. 그래서 cis-2-뷰텐에서는 라세미 혼합물, trans-2-뷰텐에서는 메소 화합물이 생겨 OsO₄와 반대 결과가 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.dihydroxylation.b.32b194859005",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12"
+   ],
+   "markdown": "**자료 해석 포인트.** cis + syn, trans + anti는 메소, cis + anti, trans + syn은 라세미로 정리해 두면 2-뷰텐 계열 문제를 빠르게 푼다."
+  }
+ ],
+ "keyFacts": [
+  "OsO₄: syn 첨가",
+  "mCPBA 후 H₃O⁺: anti 첨가",
+  "cis-2-뷰텐 + syn → 메소"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.meso-compound",
+   "ko": "메소 화합물",
+   "en": "meso compound",
+   "definition": "키랄 중심이 있지만 분자 안에 대칭면이 있어 광학 비활성인 화합물"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.cis-butene-dihydroxylation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.nomenclature-structure.epoxides",
+  "mdeet-organic-chemistry.alkene-reactions.addition-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.alkyne-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.oxidative-cleavage",
+  "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/alkene-reactions/sections/mdeet-organic-chemistry.alkene-reactions.dihydroxylation.json",
+ "prerequisites": []
+}

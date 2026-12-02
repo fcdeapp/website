@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.kinetic-theory",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "기체 분자 운동론과 속력 분포",
+  "en": "Kinetic Molecular Theory and Speed Distributions"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.lo.01",
+   "text": "기체 분자의 평균 운동 에너지와 온도의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.lo.02",
+   "text": "맥스웰-볼츠만 분포의 모양 변화를 해석한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.lo.03",
+   "text": "분자량에 따른 평균 속력을 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.b.2c434509e926",
+   "type": "heading",
+   "level": 2,
+   "text": "평균 운동 에너지"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.b.957d22b7c060",
+   "type": "paragraph",
+   "markdown": "기체 분자 운동론에 따르면 기체 분자는 끊임없이 무질서하게 움직이며, 분자 1 mol의 평균 운동 에너지는 (3/2)RT로 절대 온도에만 비례한다. 같은 온도에서는 기체 종류와 관계없이 평균 운동 에너지가 같다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.b.9f30b2d3feca",
+   "type": "equation",
+   "latex": "u_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}",
+   "caption": "M은 몰 질량(kg/mol)이다. 가벼운 분자일수록 빠르다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.b.2b49aec70328",
+   "type": "heading",
+   "level": 2,
+   "text": "속력 분포"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.b.bc6812a11b82",
+   "type": "paragraph",
+   "markdown": "분자 속력은 하나의 값이 아니라 분포를 이룬다. 온도가 높아지거나 몰 질량이 작아지면 분포의 봉우리가 오른쪽(빠른 쪽)으로 이동하고 낮고 넓게 퍼진다. 곡선 아래 넓이는 전체 분자 수에 해당하므로 분자 수가 같으면 변하지 않는다. 활성화 에너지를 넘는 빠른 분자의 비율이 온도에 따라 크게 늘어나는 것이 반응 속도가 온도에 민감한 이유이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.kinetic-theory.b.d2564f26701b",
+   "type": "dataReading",
+   "styleCodes": [
+    "C3"
+   ],
+   "markdown": "**자료 해석 포인트.** 두 분포 곡선이 겹쳐 나온다. 봉우리 위치와 퍼짐으로 온도나 몰 질량을 비교하고, 넓이 보기는 분자 수가 같은지 먼저 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "평균 운동 에너지 ∝ 절대 온도",
+  "고온·가벼운 분자 → 분포가 오른쪽으로 넓게",
+  "곡선 아래 넓이 = 분자 수"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.maxwell-boltzmann-distribution",
+   "ko": "맥스웰-볼츠만 분포",
+   "en": "Maxwell–Boltzmann distribution",
+   "definition": "기체 분자 속력의 확률 분포"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.maxwell-boltzmann.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.crystal-structures"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.kinetic-theory.json",
+ "prerequisites": []
+}

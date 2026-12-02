@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pediatrics.nutrition.complementary-feeding",
+  "subjectId": "pediatrics",
+  "chapterId": "nutrition",
+  "title": {
+    "ko": "보충식과 미량영양소",
+    "en": "Complementary Feeding and Micronutrients"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/pediatrics/chapters/nutrition/sections/pediatrics.nutrition.complementary-feeding.json",
+  "learningObjectives": [
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.lo.01",
+      "text": "보충식 시작을 발달 준비와 영양 요구에 연결한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.lo.02",
+      "text": "영양 밀도·식품 다양성·질감과 반응적 먹이기의 관계를 설명한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.lo.03",
+      "text": "철·비타민 D·B12 등의 공급 경로와 제한식 위험을 평가한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.lo.04",
+      "text": "WHO와 미국 권고의 적용 범위 및 질식·감염·알레르기 위험을 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.001",
+      "type": "heading",
+      "text": "유즙에서 다양한 식사로 옮겨 가는 시기",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.002",
+      "type": "paragraph",
+      "markdown": "보충식(complementary feeding)은 모유나 조제유만으로 충족하기 어려워지는 영양 요구를 다른 식품으로 보완하는 과정이다. 시작과 동시에 유즙을 모두 대체하는 뜻은 아니다. 생후 후반에는 빠른 성장에 필요한 영양소 공급과 새로운 먹기 기술의 습득이 겹친다. 따라서 시작 시기, 식품의 영양 밀도와 질감, 유즙을 포함한 전체 식사의 관계를 함께 평가한다. 보충식을 얼마나 많이 먹었는지만으로 적절성을 판정하기 어렵다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.003",
+      "type": "paragraph",
+      "markdown": "WHO의 일반적인 공중보건 권고는 생후 6개월부터 보충식을 제공하면서 모유수유를 지속하는 것이다. CDC도 대체로 생후 6개월 무렵을 안내하며 생후 4개월 이전의 시작은 권하지 않는다. 실제 먹기에는 머리·목 조절, 지지하여 앉기, 음식을 입 뒤쪽으로 보내 삼키는 능력 등이 필요하다. 달력상의 연령은 평가의 기준이지만 발달 준비가 부족하거나 특정 질환이 있는 영아에게 같은 질감과 먹이기 방법을 적용할 수는 없다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.004",
+      "type": "paragraph",
+      "markdown": "초기 보충식은 섭취량이 작아 매 끼니의 선택이 전체 영양 구성에 큰 영향을 준다. 유즙을 지나치게 빨리 줄인 뒤 묽고 영양 밀도가 낮은 음식으로 대체하면 부피는 충분해 보여도 에너지와 단백질이 부족할 수 있다. 반대로 유즙이나 달콤한 음료를 계속 마시면 식품을 먹을 기회가 줄어든다. 성장과 실제 식사량을 보며 유즙과 고형식의 비중이 발달 단계에 맞게 옮겨 가도록 조정한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.005",
+      "type": "heading",
+      "text": "영양 밀도와 식품 다양성",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.006",
+      "type": "paragraph",
+      "markdown": "영양 밀도는 일정한 에너지나 부피에 포함된 영양소의 양을 가리킨다. 영아는 한 번에 많은 양을 먹기 어려우므로 물을 많이 섞은 곡물죽만으로 성장 요구를 충족하기 어렵다. 곡류를 제공할 때에도 단백질 식품과 채소 등 다른 식품군이 어떻게 함께 들어가는지 살핀다. 에너지 밀도와 철·아연 등의 밀도는 같은 척도가 아니어서 열량을 올리는 재료만 추가하면 모든 결핍 위험이 해결되는 것은 아니다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.007",
+      "type": "paragraph",
+      "markdown": "식품 다양성은 특정 식품의 이름을 많이 기록하는 것보다 서로 다른 영양 공급원을 경험하고 실제로 섭취하는 데 의미가 있다. 고기·생선·달걀 등과 콩류, 다양한 채소·과일, 곡류는 서로 다른 영양소 조합을 제공한다. 문화와 식품 접근성에 따라 구성은 달라질 수 있지만 한두 가지 익숙한 식품에만 의존하면 빠지는 영양소가 있는지 확인해야 한다. 같은 재료의 여러 가공품을 먹는 것을 식품군의 다양성과 동일하게 세지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.008",
+      "type": "paragraph",
+      "markdown": "과일이나 채소를 거부했다는 초기 반응은 맛, 냄새와 질감에 대한 낯섦일 수 있다. 안전한 형태로 반복하여 접할 기회를 주되 억지로 입에 넣거나 먹은 양을 보상의 조건으로 삼으면 식사 갈등이 커질 수 있다. 익숙한 식품과 새 식품을 함께 제공하고 실제로 맛보고 삼키는 반응을 관찰한다. 특정 횟수만 시도하면 반드시 선호하게 된다는 식의 고정된 성공 기준은 개별 영아의 반응을 설명하지 못한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.009",
+      "type": "heading",
+      "text": "질감·자율성과 반응적 먹이기",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.010",
+      "type": "paragraph",
+      "markdown": "먹기 기술이 발달하면서 으깬 음식, 부드러운 덩어리와 손으로 잡는 음식 등 경험을 넓혀 간다. 너무 오래 한 가지 매끄러운 질감만 제공하면 이후 가족 식사로 옮겨 가는 데 필요한 경험이 제한될 수 있다. 다만 질감을 올리는 속도는 씹기·혀 움직임과 자세, 삼키기의 안전성에 맞춘다. 이가 났다는 사실만으로 모든 단단한 식품을 안전하게 먹을 수 있는 것은 아니며 잇몸과 구강운동의 기능도 함께 본다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.011",
+      "type": "paragraph",
+      "markdown": "반응적 먹이기(responsive feeding)는 영아의 배고픔과 포만 신호를 알아차리고 적절히 반응하면서, 발달에 맞는 식사 구조를 제공하는 방식이다. 입을 벌리고 음식에 다가가는 반응과 고개 돌리기·입 다물기 등을 식사 맥락에서 읽는다. 식품과 시간·장소를 준비하는 돌봄자의 역할이 사라지는 것은 아니다. 무제한으로 음식을 두는 방식과 강압적으로 정해진 양을 다 먹이는 방식 모두 영아의 신호를 반영하기 어렵다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.012",
+      "type": "paragraph",
+      "markdown": "스스로 먹는 경험과 숟가락으로 먹여 주는 경험은 필요에 따라 함께 사용할 수 있다. 어느 한 방식의 이름만으로 충분한 영양이나 흡인 예방이 보장되지는 않는다. 손으로 먹는 양이 적다면 영양 밀도를 높이는 선택과 보조가 필요하고, 먹여 주는 동안에도 영아의 중단 신호와 삼킴을 확인한다. 기침과 숨참, 반복적인 질감 거부가 지속되면 일반적인 편식으로만 다루기보다 먹기 기능의 평가와 연결한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.013",
+      "type": "heading",
+      "text": "철 공급을 식사 전환에 연결하기",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.014",
+      "type": "paragraph",
+      "markdown": "출생 때의 철 저장량, 성장속도와 수유 형태는 보충식 시기의 철 공급에 영향을 준다. 생후 후반에 식품 섭취가 늘면서 철이 풍부한 재료나 철 강화식품을 포함하는 계획이 필요하다. 모유에 있는 철의 이용률이 좋다는 사실은 절대 공급량이 모든 성장 단계에서 충분하다는 뜻이 아니다. 조제유의 철 강화 여부와 실제 먹는 양도 확인하여 유즙과 보충식에서 들어오는 공급을 함께 평가한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.015",
+      "type": "paragraph",
+      "markdown": "육류의 헴철과 곡류·콩류 등에 있는 비헴철은 흡수에 영향을 주는 조건이 다르다. 비타민 C를 포함한 식품은 비헴철의 이용에 도움을 줄 수 있다. 철을 공급한다는 이유로 한 재료만 반복하기보다 단백질 식품, 강화 곡류와 채소·과일을 조합하여 전체 식사의 다양성을 확보한다. 이미 철 결핍이 의심되거나 빈혈이 있는 아동에서는 식품 선택만으로 치료가 끝나지 않으며 소아 철 결핍과 빈혈의 기전·검사에 연결하여 평가한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.016",
+      "type": "paragraph",
+      "markdown": "미숙 출생, 낮은 출생체중과 빠른 성장에서는 일반적인 만삭아보다 별도의 철 보충 계획이 필요할 수 있다. 보충식 시작을 앞당기기만 하면 고위험 영아의 철 결핍이 충분히 예방된다는 근거는 없다. 예방 보충과 결핍 치료는 용량과 목적이 다르므로 실제 공급원, 검사와 경과에 맞추어 결정한다. 식사력이 좋아 보이더라도 철 저장과 기능을 시사하는 임상 소견이 있으면 해당 평가를 별도로 진행한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.017",
+      "type": "heading",
+      "text": "비타민과 제한식의 공급 경로",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.018",
+      "type": "paragraph",
+      "markdown": "비타민 D는 칼슘 흡수와 골격의 무기질화에 관여하며 모유만으로 필요한 양을 얻기 어려울 수 있다. CDC의 영아 안내는 생후 12개월 미만의 하루 필요량을 400 IU로 제시하고, 모유 또는 혼합 수유 영아에게 출생 직후부터 매일 400 IU 보충을 권한다. 이 수치는 미국의 건강 영아 예방 안내이며 결핍이나 구루병의 치료 용량이 아니다. 조제유의 강화 함량과 실제 섭취량도 함께 확인해야 중복과 부족을 줄일 수 있다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.019",
+      "type": "paragraph",
+      "markdown": "조제유만 먹는 영아의 추가 보충 여부는 제품에서 얻는 비타민 D와 총 섭취량에 따라 달라진다. 같은 부피라도 제품의 강화 함량이 다를 수 있으므로 한 가지 수유량 경계를 모든 제품과 국가에 기계적으로 적용하지 않는다. 성장기 뼈에는 칼슘 공급도 필요하여 비타민 D만 보충하고 칼슘이 부족한 식사를 그대로 두면 영양 관리가 완성되지 않는다. 골격 증상과 검사 이상이 있는 경우에는 예방 계획을 넘어 원인과 치료를 평가한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.020",
+      "type": "paragraph",
+      "markdown": "동물성 식품을 제한할 때에는 비타민 B12를 실제로 제공하는 강화식품이나 보충제가 있는지 확인한다. 모체의 결핍은 모유수유 영아의 공급에도 영향을 주며 신경학적 문제와 성장 저하를 유발할 수 있다. 요오드는 필요하지만 해조류와 고함량 보충제를 더할수록 유리한 영양소는 아니다. 제한식의 보완은 빠진 식품을 다른 식품으로 대체하는 과정과 특정 영양소를 정량적으로 보충하는 과정을 구별하여 계획한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.021",
+      "type": "heading",
+      "text": "우유·대체 음료와 권고의 적용 범위",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.022",
+      "type": "paragraph",
+      "markdown": "일반 우유와 영아용 조제유는 동등한 대체물이 아니다. 미국 CDC는 생후 12개월 이전에 일반 우유를 주된 음료로 사용하는 것을 권하지 않으며, 철을 포함한 영양 구성과 신장에 대한 부담 등을 고려한다. 이는 보충식의 일부로 유제품을 경험하는 문제와 구별된다. 우유가 식품의 작은 구성 성분인지, 유즙 수유를 대신하는 주된 음료인지 명확히 해야 같은 식품 이름을 두고 서로 다른 지침을 혼동하지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.023",
+      "type": "paragraph",
+      "markdown": "WHO의 2023년 지침은 모유 외의 유즙을 먹는 6–11개월 영아에게 조제유 또는 동물성 유즙을 사용할 수 있다는 조건부 권고를 제시한다. 전 세계의 식품 접근성과 비용·안전성을 함께 고려한 권고이며 근거 확실성은 낮다. 이 범위를 미국의 일반 우유 권고와 합쳐 하나의 절대적 연령 규칙으로 만들지 않는다. 국내 임상 적용에서는 영아의 철 공급과 전체 식사, 조제유 접근성 및 현행 지역 권고를 명시하여 선택해야 한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.024",
+      "type": "paragraph",
+      "markdown": "식물성 음료도 원료에 따라 단백질, 에너지와 강화 성분이 달라 같은 부류로 대체량을 정할 수 없다. 영아용으로 조정된 제품과 일반 음료를 구별하고, 유제품을 제한할 때는 칼슘·비타민 D뿐 아니라 단백질과 에너지의 공백을 확인한다. 생후 12개월 이후에도 우유나 다른 음료가 식사의 대부분을 차지하면 다양한 음식의 섭취 기회가 줄 수 있다. 제품 선택은 실제 식사에서 무엇을 대신하는지에 따라 평가한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "상황",
+          "권고의 적용 범위",
+          "혼동을 피할 지점"
+        ],
+        "rows": [
+          [
+            "WHO 2023 일반 보충식",
+            "생후 6개월 시작·유즙 병행",
+            "시작 즉시 유즙을 모두 중단하는 뜻이 아님"
+          ],
+          [
+            "WHO 2023 비모유 유즙",
+            "6–11개월 조제유 또는 동물성 유즙: 조건부·낮은 근거 확실성",
+            "전 세계 접근성·전체 식사와 안전 조건 고려"
+          ],
+          [
+            "미국 CDC 일반 우유",
+            "12개월 이전 주된 음료로 비권장",
+            "보충식 일부의 유제품과 주된 유즙 대체를 구별"
+          ],
+          [
+            "철 결핍 고위험 영아",
+            "출생 상태·수유 구성에 따른 별도 평가",
+            "보충식 조기 시작만으로 예방을 대체하지 않음"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.026",
+      "type": "heading",
+      "text": "안전성과 알레르기 위험을 분리하여 평가하기",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.027",
+      "type": "paragraph",
+      "markdown": "식품의 영양 가치와 질식 위험은 별개의 축이다. 통견과류, 둥글고 단단한 식품이나 끈적한 큰 덩어리는 기도를 막을 수 있어 연령과 먹기 기능에 맞게 형태를 바꾼다. 앉은 자세에서 식사하고 먹는 동안 관찰하는 조건도 중요하다. 영아가 스스로 잡아 먹는다는 사실이나 식품이 잘게 보인다는 인상만으로 안전을 보장할 수 없으며, 크기와 단단함·형태를 함께 확인한다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.028",
+      "type": "paragraph",
+      "markdown": "꿀은 생후 12개월 미만에서 영아 보툴리눔독소증 위험 때문에 피하며, 영양 보충 목적으로 수유나 음식에 섞지 않는다. 비살균 유제품과 충분히 익히지 않은 식품은 감염 위험을 고려한다. 당이나 소금을 더하여 잘 먹게 만드는 방법은 영양 밀도와 기호 형성 측면에서 적절한 해결이 아니다. 위생과 보관, 조리 상태의 검토는 에너지와 영양소가 충분한 식사에서도 별도로 필요하다."
+    },
+    {
+      "id": "pediatrics.nutrition.complementary-feeding.b.029",
+      "type": "paragraph",
+      "markdown": "알레르기를 우려하여 모든 잠재적 알레르기 식품의 도입을 일률적으로 늦추는 방식은 영양적 제한을 늘릴 수 있다. 일반적인 식품 도입과 이미 반응이 있었던 영아의 재노출은 구별하며, 심한 습진이나 특정 알레르기가 있으면 위험에 맞는 평가가 필요하다. 검사의 감작 결과만으로 여러 식품을 장기간 제거하지 않는다. 소아 식품 반응·감작과 알레르기에 연결하여 실제 임상 반응을 평가하고, 필요한 회피에는 대체 영양 공급을 함께 마련한다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 소아청소년과/영양 전문가의 의학적 검수 미실시.",
+      "국가·기관별 세부 처방과 제품별 강화 함량은 적용 시 확인이 필요하며 이번 절은 개별 처방표를 제공하지 않는다."
+    ]
+  },
+  "relatedLessons": [
+    "pediatrics.nutrition.milk-feeding",
+    "pediatrics.hematology.iron-deficiency",
+    "pediatrics.allergy.food-reactions"
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

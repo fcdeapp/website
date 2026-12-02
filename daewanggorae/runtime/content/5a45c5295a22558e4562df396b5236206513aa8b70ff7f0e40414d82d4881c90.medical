@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "urology.urinary-stones.management-selection",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.002",
+      "sourceSha256": "891a05ad1d1764bcb586d8b87bc1966e31c2c0767b1ac035b661606811ad1244",
+      "sourceLengthUtf16": 200,
+      "annotations": [
+        {
+          "id": "ann.a92cf4efafe0521d8552",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 48,
+            "end": 93,
+            "exact": "감염된 폐쇄 요로를 배액하는 처치는 결석을 완전히 제거하는 수술과 목적이 다르다.",
+            "prefix": "와 결석 자체를 없애는 조치를 구분하여 계획한다. ",
+            "suffix": " 작은 결석이라고 언제나 기다릴 수 있는 것도 아니"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 조건과 한계를 담은 핵심 구간",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.003",
+      "sourceSha256": "a3439a85e9ec2ec26cd88fc05ba0666d12b8f4ffa3b25c83558a37fe4c903b90",
+      "sourceLengthUtf16": 198,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.004",
+      "sourceSha256": "a31a42e459f9e1498463b5a8fb5330692402fe7b1277d8d0c0542cbfee53f23f",
+      "sourceLengthUtf16": 199,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.005",
+      "sourceSha256": "1996b48cea5589bc0bbbcfadd0423df5ae03bc2f6df2a9550c9269a978d9ec44",
+      "sourceLengthUtf16": 178,
+      "annotations": [
+        {
+          "id": "ann.d239502b5f9d2cfe2484",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 14,
+            "end": 18,
+            "exact": "요관산통",
+            "prefix": "신장 안의 무증상 결석은 ",
+            "suffix": "을 일으키는 폐쇄성 결석과 구분한다. 일부는 크기와"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.urology.urinary-stones.colic-obstruction",
+          "targetDocumentId": "urology.urinary-stones.colic-obstruction"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.007",
+      "sourceSha256": "1c6dd08480c85ad6b9231f50c8132387dcb72479da46dc44701a31fda9d72407",
+      "sourceLengthUtf16": 183,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.008",
+      "sourceSha256": "b9f7511851f08ce9eba2f1bb0793404e8bbb9db308c91fe03e5e94c490f23de5",
+      "sourceLengthUtf16": 187,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.009",
+      "sourceSha256": "9001aa2f3115c5735693740ac047b70bb20f90633eb6dc27251f4ac89381b966",
+      "sourceLengthUtf16": 210,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.010",
+      "sourceSha256": "d665b1b09e01d0b6e643de96c7a437fa9a12aaae6553d8ef6aec9cc2a1b5330d",
+      "sourceLengthUtf16": 192,
+      "annotations": [
+        {
+          "id": "ann.b4a6c29b7da0a76b6d52",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 94,
+            "end": 154,
+            "exact": "치료 중 감염, 조절되지 않는 통증이나 신기능 악화가 생기면 계속 기다리는 전략을 중단하고 개입을 검토한다.",
+            "prefix": "상반응, 병용약 및 환자의 활동 여건도 고려한다. ",
+            "suffix": " 알파차단제를 처방했다는 이유로 배출 확인과 추적을"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 조건과 한계를 담은 핵심 구간",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.012",
+      "sourceSha256": "201cc2f267e7c7b63094456eee49a2d8c58883b3b4c544a5f1e111b37b1f87ae",
+      "sourceLengthUtf16": 179,
+      "annotations": [
+        {
+          "id": "ann.4c26e00330c1eff4ce13",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 60,
+            "end": 67,
+            "exact": "경험적 항균제",
+            "prefix": "요한 비뇨의학적 응급이다. 배양을 확보하고 적절한 ",
+            "suffix": "를 시작하면서 소변이 빠져나갈 경로를 마련한다. 항"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.infectious-diseases.antibiotics.stewardship",
+          "targetDocumentId": "infectious-diseases.antibiotics.stewardship"
+        },
+        {
+          "id": "ann.d221093e17d12a0387a7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 94,
+            "end": 132,
+            "exact": "항균제만으로 막힌 공간의 감염원이 충분히 조절된다고 기대할 수 없다.",
+            "prefix": "제를 시작하면서 소변이 빠져나갈 경로를 마련한다. ",
+            "suffix": " 감염과 장기 기능이 안정된 뒤 결석의 최종 제거를"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 조건과 한계를 담은 핵심 구간",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.013",
+      "sourceSha256": "aa175b6ad7b6e0116ae758ea235a30a6ead2db1d812164a6c4617dfca388e115",
+      "sourceLengthUtf16": 197,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.014",
+      "sourceSha256": "df9551ff2026ccfd4a7639766aae2d54e9e494c7ed692b24a9de6c75fbbb0bf9",
+      "sourceLengthUtf16": 188,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.015",
+      "sourceSha256": "b4fa8e3455e03773dbd88a1e224fa4b07fe1887eb94458e4d37d58a1671871fe",
+      "sourceLengthUtf16": 174,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.017",
+      "sourceSha256": "768a2df63343b7e912e46800227569a655f5ebd3dc52e1c35fa30ed6923af16b",
+      "sourceLengthUtf16": 196,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.018",
+      "sourceSha256": "3751aaea22c003b4c364c98865908b7d2b722f2855985e1c839cb2d97fbdb4d4",
+      "sourceLengthUtf16": 171,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.019",
+      "sourceSha256": "03541bc804ad52e7249029ff4e737ed5d6a8cd8e171fbc3f401bbc4d88ee7f37",
+      "sourceLengthUtf16": 181,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.021",
+      "sourceSha256": "bba53edfb421df3a6897a73c100e44e822aeb4ef9d1a171b94d0bf77ef1ef03c",
+      "sourceLengthUtf16": 202,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.022",
+      "sourceSha256": "33a549bb3f7e09269d1ac704065cfef923834cca7360568af28f9ef00d02f770",
+      "sourceLengthUtf16": 177,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.023",
+      "sourceSha256": "48473fe39b9cb4ea1c7e89cdd707cc97ad9375577e842e4a5b8f128fec132f11",
+      "sourceLengthUtf16": 192,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.025",
+      "sourceSha256": "65f4215e31059bc49ced0c3f90cc21c3c1e36776ebf3d628477a8c60dc13aea7",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.026",
+      "sourceSha256": "9c77cf45b92449f5e30429a387f99fac8d4a965b921890bf9465d42398123697",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.027",
+      "sourceSha256": "6a9747f2d944db757c4099804f6b399e8c17b49cbed34c50222349bf884e34b7",
+      "sourceLengthUtf16": 170,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.029",
+      "sourceSha256": "b1a4fb534516b5b3a624f094df7320e23dbca2b8dd6422501d2eeb71a81e0cfd",
+      "sourceLengthUtf16": 175,
+      "annotations": [
+        {
+          "id": "ann.f215ec7ffe19ea2273d8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 3,
+            "end": 6,
+            "exact": "요산석",
+            "prefix": "순수 ",
+            "suffix": "은 소변 알칼리화를 통한 경구 용해를 고려할 수 있"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C10.uric-acid-stone",
+          "targetDocumentId": "urology.urinary-stones.composition-causes"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.030",
+      "sourceSha256": "1f67c4e3b0cee877f0e6654de0cce11d6feb16f95efacac836da0ea6b7027f42",
+      "sourceLengthUtf16": 200,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.management-selection.b.031",
+      "sourceSha256": "82061fdae0e6fd783b0d94ae3eafa3eee3fa49febea72fe11f4d0ff5abcc6a31",
+      "sourceLengthUtf16": 187,
+      "annotations": []
+    }
+  ]
+}

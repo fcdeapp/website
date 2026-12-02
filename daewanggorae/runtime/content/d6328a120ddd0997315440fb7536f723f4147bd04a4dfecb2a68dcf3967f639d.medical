@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.amino-acid-titration",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "아미노산의 적정과 등전점",
+  "en": "Titration of Amino Acids"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.amino-acid-titration.lo.01",
+   "text": "아미노산 적정 곡선의 두 완충 구간과 당량점을 해석한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.amino-acid-titration.lo.02",
+   "text": "등전점을 두 pKa로 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.amino-acid-titration.b.418a679ba0c6",
+   "type": "heading",
+   "level": 2,
+   "text": "두 개의 이온화 단계"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.amino-acid-titration.b.0c94e18631b1",
+   "type": "paragraph",
+   "markdown": "글리신을 강산에 녹이면 H₃N⁺CH₂COOH 형태가 된다. 염기를 넣으면 먼저 –COOH(pKa1 2.34)가, 이어서 –NH₃⁺(pKa2 9.60)이 중화된다. 반당량점에서는 산과 짝염기의 농도가 같아 pH = pKa이고, 이 부근은 pH가 잘 변하지 않는 완충 구간이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.amino-acid-titration.b.289ee84009aa",
+   "type": "equation",
+   "latex": "\\text{pI} = \\dfrac{\\text{p}K_{a1} + \\text{p}K_{a2}}{2}",
+   "caption": "곁사슬에 이온화기가 없는 아미노산"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.amino-acid-titration.b.cbc99d7b9e1b",
+   "type": "paragraph",
+   "markdown": "첫째 당량점에서 대부분의 글리신은 알짜 전하가 0인 쯔비터 이온 H₃N⁺CH₂COO⁻이며, 이 pH를 등전점(pI)이라 한다. 등전점에서는 전기장을 걸어도 분자가 이동하지 않는다. 곁사슬에 산성기나 염기성기가 있는 아미노산은 알짜 전하가 0인 형태의 양쪽 pKa를 평균하여 등전점을 구한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.amino-acid-titration.b.a6d0f02e293a",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** x축의 0.5, 1.0, 1.5 당량에서 각각 pKa1, pI, pKa2를 읽고, 각 점에서 우세한 화학종을 적는다."
+  }
+ ],
+ "keyFacts": [
+  "반당량점: pH = pKa",
+  "첫째 당량점: 쯔비터 이온, pH = pI",
+  "pI = (pKa1 + pKa2)/2"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.isoelectric-point",
+   "ko": "등전점",
+   "en": "isoelectric point",
+   "definition": "분자의 평균 알짜 전하가 0이 되는 pH"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.glycine-titration-curve.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.acid-base.indicators",
+  "mdeet-general-chemistry.acid-base.weak-acid-titration",
+  "mdeet-general-chemistry.acid-base.buffers",
+  "mdeet-general-chemistry.acid-base.polyprotic",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.acid-base.acid-strength-structure"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.amino-acid-titration.json",
+ "prerequisites": []
+}

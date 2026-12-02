@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anesthesiology.general-anesthesia.physiology-emergence",
+  "subjectId": "anesthesiology",
+  "chapterId": "general-anesthesia",
+  "title": {
+    "ko": "마취 중 생리 변화와 각성기의 평가",
+    "en": "Physiological Changes During Anesthesia and Emergence"
+  },
+  "learningObjectives": [
+    {
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.lo.01",
+      "text": "혈압·환기·호기말 이산화탄소·산소화·체온 추세를 수술 및 약물 사건과 연결한다."
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.lo.02",
+      "text": "각성 지연과 호흡저하에서 약물·대사·신경학적 원인을 병렬로 평가한다."
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.lo.03",
+      "text": "통증·오심·초조의 재평가와 회복실 인계·퇴실 평가 원리를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "마취 중 생리 변화의 맥락",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "마취 중 생리적 감시는 수치를 정상 범위에 맞추는 작업에 그치지 않는다. 유도, 수술 자극, 체위 변경과 각성은 약물 효과와 부하 조건을 바꾸므로 동일한 수치도 시점에 따라 의미가 다르다. 최면제를 투여한 직후 혈압이 떨어지는 상황과 수술 중 갑자기 혈압이 떨어지는 상황은 같은 원인으로 단정할 수 없다. 약물 투여 및 기체 농도 변경 시각을 수술 사건과 함께 기록하고 생리 신호를 연결해야 한다. 목표는 이상을 발견하는 데서 더 나아가 어떤 기능이 변했고 무엇을 먼저 확인할지 판단하는 것이다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "흔히 사용하는 전신마취제는 혈관 긴장도와 심근 기능, 자율신경 보상 반응에 영향을 주어 혈압을 낮출 수 있다. 여기에 양압환기로 흉강 내 압력이 증가하면 정맥환류가 감소하는 영향이 더해질 수 있다. 이미 순환혈액량이 부족하거나 심장 예비력이 낮은 환자에서는 여러 변화가 겹쳐 나타난다. 따라서 마취 후 저혈압을 언제나 최면제가 과도하다는 뜻으로 읽거나 수액 부족 하나로만 설명해서는 안 된다. 약물, 환기, 출혈과 기계적 조건을 같은 시간축에서 검토해야 한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "혈압이 갑자기 변하면 실제 순환 변화와 측정 문제를 함께 확인한다. 비침습적 커프의 위치와 압박, 동맥압 측정 장치의 기준 높이와 파형 상태가 결과에 영향을 줄 수 있다. 맥박수, 심전도, 말초 관류와 수술 상황을 함께 보면 한 숫자만으로는 보이지 않던 일관성이나 불일치를 찾을 수 있다. 다만 다른 신호가 아직 안정적이라는 이유로 새 저혈압을 장비 오류로 미리 결론 내려서는 안 된다. 환자의 상태를 확인하고 필요한 지지를 제공하면서 측정의 타당성도 점검하는 접근이 필요하다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "혈압 상승과 빈맥도 전신마취가 얕다는 단일 신호는 아니다. 유해 자극, 환기 이상과 약물 작용 등 여러 요인이 비슷한 변화를 만들 수 있다. 반대로 베타차단제 사용이나 자율신경 기능 저하가 있으면 자극에 대한 심박수 반응이 뚜렷하지 않을 수 있다. 공급 중인 최면제와 진통제, 최근 수술 자극 및 가스교환 상태를 함께 평가한 뒤 원인에 맞추어 조절해야 한다. 혈압을 낮추기 위해 최면만 늘리거나 맥박이 안정적이라는 이유로 충분한 최면을 추정하는 것은 각각 다른 정보를 혼동하는 해석이다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.005"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "환기·관류·산소화를 함께 읽기",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "호기말 이산화탄소는 폐포환기뿐 아니라 조직의 이산화탄소 생성과 폐로의 혈류 전달에 영향을 받는다. 환기가 유지되는 상황에서 값이 갑자기 낮아졌다면 과환기 외에도 회로 이탈, 표본 채취 문제와 폐혈류 감소를 고려해야 한다. 반대로 상승은 저환기뿐 아니라 재호흡이나 대사 증가와도 연결될 수 있다. 숫자에 반응해 곧바로 호흡량을 바꾸기 전에 파형의 존재와 모양, 환자 움직임 및 순환 신호를 함께 살핀다. 이산화탄소가 어떤 과정을 거쳐 측정 위치까지 도달했는지를 생각해야 원인을 좁힐 수 있다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "호기말 이산화탄소는 동맥혈 이산화탄소분압을 직접 측정한 값이 아니다. 환기·관류 불균형이나 사강 증가가 있으면 두 값의 차이가 커질 수 있으며, 심박출량 변화 역시 관계를 바꿀 수 있다. 호기말 값이 낮다는 사실만으로 동맥혈의 이산화탄소 축적이 없다고 결론 내릴 수 없는 이유이다. 수치가 임상 경과와 맞지 않거나 정확한 동맥혈 평가가 필요한 경우에는 혈액가스검사 등을 통해 확인한다. 특히 폐혈류가 변하는 상황에서 환기를 조절하려면 농도 변화와 순환 변화가 섞여 있다는 점을 기억해야 한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "산소포화도는 산소화에 관한 정보를 제공하지만 환기량이나 이산화탄소 배출을 직접 보여 주지 않는다. 산소를 투여하는 각성기 환자는 호흡이 느려져도 한동안 포화도가 유지될 수 있다. 반대로 포화도가 떨어지면 저환기 외에도 무기폐, 환기·관류 불균형과 상기도 폐쇄 등을 생각해야 한다. 따라서 산소포화도와 호흡수만 기록하는 것으로 평가를 끝내지 않고 실제 호흡 깊이, 흉곽 움직임과 기도 상태를 관찰한다. 필요한 상황에서는 이산화탄소 감시를 더하여 산소화와 환기를 분리해 판단한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전신마취에서는 근긴장 감소와 체위의 영향으로 기능적 잔기용량이 줄고 의존 부위의 기도가 닫히기 쉬워진다. 그 결과 무기폐와 환기·관류 불균형이 나타나 산소화가 나빠질 수 있다. 호기말 양압은 일부 폐포의 개방을 유지하는 데 도움을 줄 수 있지만, 기도압 상승이 순환에 미치는 영향도 함께 평가해야 한다. 산소포화도만 좋아졌다고 환기 전략의 모든 효과가 유리하다고 단정하지 않는다. 기존 폐질환, 체위와 수술 조건을 고려하면서 호흡역학과 순환 반응을 동시에 확인하는 것이 중요하다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.010"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "체온 변화의 두 방향",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "마취 후 초기 중심체온 감소에는 피부를 통한 열 손실뿐 아니라 몸 안의 열 재분포가 관여한다. 혈관 확장과 체온조절 반응의 억제로 중심부 열이 말초로 이동하면 전체 열량이 크게 줄기 전에도 중심체온이 떨어질 수 있다. 이후에는 노출과 수술 환경에 따른 열 손실도 지속된다. 그러므로 수술실이 춥다는 설명만으로 초기 변화 전부를 이해하기 어렵다. 체온을 실제로 측정하고, 보온과 가온을 환자의 경과에 맞추어 적용해야 변화의 원인과 예방을 연결할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "저체온은 약물 제거와 신경근 기능에 영향을 주어 회복을 늦출 수 있으며 떨림은 산소 소비와 환자의 불편을 증가시킨다. 각성이 늦는 환자에서는 체온을 단순한 부가 정보가 아니라 약물 효과와 회복 능력을 바꾸는 조건으로 읽어야 한다. 가온 중에도 측정 위치와 장비의 타당성을 확인하고 다른 원인을 함께 평가한다. 체온이 낮다는 사실 하나로 모든 의식 저하를 설명해서는 안 되며, 체온이 회복되기를 기다리는 동안 필요한 호흡과 순환 지지를 중단해서도 안 된다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "체온 상승 역시 환경이나 감염 등 여러 원인이 있지만, 유발 약제에 노출된 뒤 설명하기 어려운 이산화탄소 증가와 빈맥, 근강직이 동반되면 악성고열 같은 과대사 상황을 신속히 고려한다. 환기를 늘려 호기말 이산화탄소 숫자만 낮추는 대응은 생성 증가의 원인을 해결하지 못한다. 뚜렷한 고열 하나가 있어야만 의심할 수 있는 것도 아니다. 여러 생리 신호의 변화 방향과 발생 시점을 연결하여 전문 대응을 시작하고, 단순한 각성 반응이나 수술 자극으로 치부하지 않는 것이 중요하다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.014"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "각성 지연의 병렬 평가",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "각성은 최면제 농도가 줄어드는 사건과 의식·호흡·운동 기능이 회복되는 과정을 함께 포함한다. 수술이 끝났다는 시각이나 약물 주입을 중단한 시각만으로 회복을 판정하지 않는다. 사용한 약제, 주입 기간, 환자의 장기 기능과 체온을 바탕으로 예상 경과를 세우되 실제 반응이 기대와 다르면 다시 평가해야 한다. 모든 환자에게 동일한 대기 시간을 정해 놓는 방식은 새로운 신경학적 문제를 늦게 발견할 수 있다. 회복의 속도뿐 아니라 반응이 개선되는 방향인지, 다른 이상이 새로 나타나는지도 살핀다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "각성이 늦을 때에는 잔여 최면제와 아편유사제, 다른 진정 약제의 영향을 먼저 검토하면서 저산소혈증, 환기 이상, 저체온과 대사 이상을 병렬로 평가한다. 마지막 투여량만이 아니라 전체 투여 경과와 주입 장치, 남은 약물 전달 가능성을 확인해야 한다. 혈당과 전해질 같은 교정 가능한 원인도 환자 상태에 맞게 점검한다. 약물이 흔한 원인이라는 사실은 약물 이외의 원인을 배제하는 근거가 아니다. 신경근차단 때문에 움직이지 못하는 상태를 깊은 무의식으로 잘못 분류하지 않는 것도 이 단계의 중요한 과제이다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "국소 신경학적 이상이나 예상하지 못한 의식 경과, 발작이 의심되는 변화가 있으면 신경학적 평가를 지체하지 않는다. 약제가 모두 제거될 때까지 기다린 뒤에야 뇌혈관질환 등을 고려하는 순차적 접근은 적절하지 않다. 기도와 산소화·환기를 지지하면서 관련 평가와 협진을 진행해야 한다. 또한 아편유사제 관련 호흡저하를 길항했더라도 원인 약물의 효과가 남아 다시 억제가 나타날 수 있어 지속 관찰이 필요하다. 일시적으로 반응이 좋아진 한 시점을 전체 회복의 끝으로 취급하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.018"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "통증·오심·불안정한 행동의 재평가",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "각성기 통증은 회복을 방해하지만 진통을 늘릴 때에는 호흡억제와 진정 심화도 함께 고려해야 한다. 짧게 작용하는 진통제를 중단하면 수술 자극의 영향이 빠르게 드러날 수 있으므로 종료 후 진통 계획을 미리 연결한다. 환자가 불편을 호소할 때에는 수술 부위 통증과 함께 저산소혈증, 기도 폐쇄나 다른 합병증이 없는지 확인한다. 여러 기전의 진통법을 조합해 아편유사제 부담을 줄이는 원리를 활용하되, 각 방법의 적응증과 금기는 환자의 수술 및 장기 기능에 맞추어 판단한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "수술 후 오심·구토는 여성, 과거 오심·구토나 멀미 병력, 비흡연과 수술 후 아편유사제 사용 같은 요인에 영향을 받는다. 위험을 평가하되 낮게 추정된 위험이 증상 부재를 보장한다고 보지는 않는다. 예방은 필요에 따라 서로 다른 기전의 방법을 조합하고 마취 및 진통 전략에서 기본 위험을 줄이는 접근을 포함한다. 이미 예방약을 사용했는데 증상이 생겼다면 약제와 투여 시점을 확인하고 다른 계열의 구제 치료 등을 검토한다. 같은 약을 무조건 반복하기보다 발생 원인과 기존 예방 효과를 다시 살핀다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "초조하거나 혼란스러운 각성기 행동을 모두 통증이나 성격의 문제로 해석해서는 안 된다. 저산소혈증, 이산화탄소 축적과 기도 불편, 약물 효과를 확인하고 환자의 지남력과 신경학적 상태를 평가한다. 움직임이 많다는 사실은 효과적인 환기를 보장하지 않으며, 진정제를 더 주면 관찰 가능한 증상이 줄어도 호흡 문제는 악화될 수 있다. 환자와 장비를 보호하면서 원인에 맞추어 대응하고, 단순히 조용해졌다는 결과보다 산소화·환기 및 의식 경과가 개선되는지를 확인한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "회복실 인계에는 수술 전 위험 조건, 수술 및 마취 경과, 마지막 약물과 신경근 회복, 현재 호흡·순환·체온 상태를 연결하여 전달한다. 수술실에서 안정적이었다는 말만으로 이동 중과 도착 후 평가를 대신할 수 없다. 회복실에서도 산소화, 환기, 순환, 의식과 체온을 계속 확인하고 통증과 오심을 평가한다. 퇴실 점수는 판단을 돕지만 목적지와 환자 상태에 맞는 기준 및 책임 있는 임상 평가와 함께 사용해야 한다. 기능 회복을 확인하고 다음 진료팀이 남은 위험을 이해하도록 전달하는 과정까지가 마취 후 관리이다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.023"
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.physiology-emergence.b.024",
+      "type": "table",
+      "data": {
+        "title": "각성기 신호를 원인에 연결하기",
+        "columns": [
+          "관찰",
+          "함께 평가할 축",
+          "남는 질문"
+        ],
+        "rows": [
+          [
+            "산소포화도 유지",
+            "산소 공급·호흡 깊이·기도",
+            "이산화탄소 배출도 적절한가"
+          ],
+          [
+            "호기말 이산화탄소 변화",
+            "파형·환기·폐혈류·대사",
+            "동맥혈 값과 차이가 커졌는가"
+          ],
+          [
+            "반응 지연",
+            "약물·체온·대사·신경학적 상태",
+            "잔여차단과 의식 저하를 구분했는가"
+          ],
+          [
+            "예방 후 오심",
+            "예방약 계열·시점·기본 위험",
+            "다른 계열의 구제 치료가 필요한가"
+          ]
+        ]
+      },
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 마취통증의학 전문의의 문장별 검수 미실시",
+      "국내 제품별 허가·특수대상 용법 및 개별 환자의 처방 계획 검토는 범위 밖"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/general-anesthesia/sections/anesthesiology.general-anesthesia.physiology-emergence.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "anesthesiology.regional.local-anesthetic",
+    "general-surgery.assessment.cardiopulmonary-reserve",
+    "critical-care.respiratory.ventilation-oxygenation"
+  ]
+}

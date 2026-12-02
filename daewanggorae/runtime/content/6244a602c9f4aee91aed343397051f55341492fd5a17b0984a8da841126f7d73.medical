@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "oncology.emergencies.febrile-neutropenia",
+  "subjectId": "oncology",
+  "chapterId": "emergencies",
+  "title": {
+    "ko": "발열성 호중구감소증",
+    "en": "Febrile Neutropenia"
+  },
+  "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.febrile-neutropenia.json",
+  "learningObjectives": [
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.lo.01",
+      "text": "호중구 감소의 깊이·기간과 점막 손상을 감염 위험에 연결한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.lo.02",
+      "text": "발열·ANC의 정의와 정의 밖에서도 즉시 평가해야 할 전신 악화를 구별한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.lo.03",
+      "text": "배양·초기 항균치료·위험 층화·치료 장소 선택의 조건을 설명한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.lo.04",
+      "text": "지속 발열 재평가·항균제 조정·예방요법을 환자 위험과 근거에 따라 판단한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.001",
+      "type": "heading",
+      "text": "염증 소견이 적어도 감염은 빠르게 진행할 수 있다",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.002",
+      "type": "paragraph",
+      "markdown": "발열성 호중구감소증(febrile neutropenia, FN)은 호중구 방어가 약해진 상태에서 발열이 생긴 상황으로, 항암치료 중 발생하면 감염을 신속히 평가하고 경험적 항균치료를 시작해야 한다. 호중구는 침입한 미생물의 증식을 억제하고 국소 염증 반응을 만드는 데 관여한다. 수가 크게 줄면 심한 감염에서도 발적이나 고름 같은 소견이 약할 수 있어, 진찰이 조용하다는 사실을 낮은 위험의 근거로 삼기 어렵다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.003",
+      "type": "paragraph",
+      "markdown": "세포독성 치료는 골수의 호중구 생성을 억제하는 동시에 구강과 장의 점막 장벽을 손상시킬 수 있다. 피부와 점막에 존재하던 미생물이 조직이나 혈류로 들어오기 쉬워지는 반면, 이를 제거할 방어 능력은 감소한다. 중심정맥관과 입원 환경, 최근 항균제 노출도 감염의 경로와 예상 균종에 영향을 준다. 호중구 수와 점막 상태를 함께 보는 이유이다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.004",
+      "type": "paragraph",
+      "markdown": "감염 위험은 호중구 수가 얼마나 낮은지와 그 상태가 얼마나 오래 이어질지에 따라 달라진다. 항암제 투여일만으로 모든 환자의 최저점과 회복일을 고정할 수 없으므로, 치료 종류와 이전 주기의 혈구 변화, 골수 질환 및 성장인자 사용을 확인한다. 현재 수가 비교적 높더라도 곧 심하게 감소할 것으로 예상되면 이후의 방어 능력을 고려해야 한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.005",
+      "type": "paragraph",
+      "markdown": "면역저하는 호중구 수로만 표현되지 않는다. 혈액종양의 기능적 호중구 이상, 스테로이드나 이식 관련 면역억제, 림프구 기능 저하가 함께 있을 수 있다. 같은 절대호중구수에서도 감염의 종류와 경과가 다른 이유이다. 반대로 발열의 원인은 약물, 수혈, 종양 자체 등 비감염성일 수도 있으나, 초기부터 감염 가능성을 낮게 보고 처치를 미루는 근거가 되지는 않는다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.006",
+      "type": "heading",
+      "text": "발열의 정의와 그 밖의 위험 신호",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.007",
+      "type": "paragraph",
+      "markdown": "IDSA의 전통적인 정의에서 발열은 구강 체온이 한 번 38.3°C 이상이거나, 38.0°C 이상으로 1시간 지속되는 경우이다. 호중구감소증은 절대호중구수(absolute neutrophil count, ANC)가 500/µL 미만이거나 48시간 이내에 그 아래로 떨어질 것으로 예상되는 경우를 포함한다. 다른 지침은 정의를 조금 다르게 사용할 수 있으므로, 적용한 측정 부위와 기준을 명확히 기록한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.008",
+      "type": "paragraph",
+      "markdown": "ANC는 총백혈구수에 분절호중구와 띠호중구 비율의 합을 곱해 계산한다. 총백혈구수만 확인하면 호중구가 얼마나 남아 있는지 오판할 수 있다. 예를 들어 백혈구 1,000/µL에서 두 호중구 비율의 합이 20%라면 ANC는 200/µL이다. 이는 계산 원리를 설명하기 위한 값이며, 실제 치료에서는 연속 혈구 수와 앞으로의 감소·회복 전망을 함께 해석한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.009",
+      "type": "paragraph",
+      "markdown": "해열제와 스테로이드가 발열을 가리거나, 심한 감염에서도 체온 상승이 뚜렷하지 않을 수 있다. 저혈압, 오한, 의식 변화, 새 호흡곤란, 저체온 또는 설명되지 않는 전신 악화가 있으면 발열의 숫자를 채울 때까지 기다리지 않는다. NICE의 호중구감소성 패혈증 권고도 항암치료 환자의 호중구감소와 임상적으로 유의한 패혈증 소견을 함께 다룬다. 발열성 호중구감소증과 모든 호중구감소성 감염이 완전히 같은 집합은 아니다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.010",
+      "type": "paragraph",
+      "markdown": "호중구가 적은 환자에서는 점막 손상을 피하기 위해 직장 체온 측정이나 불필요한 직장 내 조작을 피한다. 항문 주위 통증이 있으면 겉으로 보이는 변화가 적어도 감염 가능성을 평가하되, 검사 방법을 신중히 정한다. 점막 장벽을 보호하는 원칙과 감염 부위를 찾는 목적을 함께 충족해야 한다. 필요한 검사를 생략하는 것과 손상을 줄이는 검사를 선택하는 것은 다르다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.011",
+      "type": "heading",
+      "text": "첫 평가와 항균제 투여를 병렬로 진행하기",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.012",
+      "type": "paragraph",
+      "markdown": "초기에는 호흡과 순환, 의식, 소변량 및 장기 기능 이상을 확인하고 불안정한 환자는 즉시 소생 치료를 병행한다. 일반적인 패혈증 대응과 겹치는 부분이 있지만, 호중구감소 환자에서는 감염 초점이 불분명해도 빠른 경험적 항균치료가 필요하다. 혈구 검사 결과가 늦어지더라도 치료력과 전신 상태로 위험이 높다고 판단되면 결과 확인을 이유로 필요한 처치를 보류하지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.013",
+      "type": "paragraph",
+      "markdown": "혈액배양은 가능한 한 항균제 투여 전에 채취한다. IDSA는 두 세트 이상을 권고하며, 중심정맥관이 있으면 각 내강과 말초혈액에서 함께 채취하는 방식이 원인과 감염 경로 평가에 도움이 된다. 다만 채혈이 어렵거나 모든 내강의 검체 확보가 지연될 때 항균제 시작을 계속 미루어서는 안 된다. 검체의 질과 신속한 투여를 동시에 달성하도록 채혈과 투약 준비를 병렬로 진행한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.014",
+      "type": "paragraph",
+      "markdown": "최근 항암치료와 항균제 사용, 내성균 보균·감염, 약물 알레르기, 중심정맥관, 이전 배양 결과를 확인한다. 진찰에서는 구강, 피부와 도관 주위, 호흡기, 복부 등 가능한 입구와 감염 부위를 살핀다. 호중구감소 때문에 염증 소견이 약할 수 있으므로 새로운 통증이나 기능 변화도 단서가 된다. 모든 부위를 같은 방식으로 배양하기보다 증상과 위험에 맞춰 검체를 선택한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.015",
+      "type": "paragraph",
+      "markdown": "혈구 수와 신장·간 기능, 전해질 등은 감염 중증도와 약제 선택에 필요하다. 호흡기 증상이나 저산소혈증이 있으면 흉부 영상을 시행하고, 단순촬영이 뚜렷하지 않아도 임상적으로 필요하면 더 민감한 검사를 검토한다. 복통이나 설사가 있으면 장 점막 손상과 호중구감소성 장염 등을 고려한다. 새로운 국소 증상은 배양 결과를 기다리는 동안에도 재평가해야 한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.016",
+      "type": "paragraph",
+      "markdown": "ASCO/IDSA의 성인 외래 관리 지침은 초기 분류 후 1시간 이내의 경험적 항균제 투여를 권고한다. 이 시간은 검사를 끝낸 다음부터 세는 것이 아니며, 불안정한 환자에서는 즉각적인 처치가 필요하다. 한편 특정 시간 목표를 달성했다는 사실만으로 충분한 치료가 되지는 않는다. 예상 균종에 맞는 약제가 실제로 투여되었는지와 이후의 임상 반응을 확인한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.017",
+      "type": "heading",
+      "text": "입원 치료와 외래 관리의 경계",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.018",
+      "type": "paragraph",
+      "markdown": "깊고 오래 지속될 호중구감소, 혈역학적 불안정, 폐렴, 새 복통이나 신경 증상, 중요한 동반 질환은 고위험을 시사한다. IDSA는 예상되는 ANC 100/µL 이하의 심한 감소와 7일을 초과하는 지속 기간 등을 고위험 판단에 사용한다. 현재 체온이 내려갔어도 이런 위험이 사라지는 것은 아니다. 고위험 환자는 입원하여 정맥 항균치료와 감시를 받는 것이 원칙이다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.019",
+      "type": "paragraph",
+      "markdown": "MASCC 위험지수 같은 검증된 도구는 합병증 위험을 구조화하는 데 도움이 된다. 그러나 점수가 저위험 범주라는 이유로 저혈압이나 중요한 감염 초점을 무시할 수 없다. 점수의 적용 대상과 현재 임상 상태를 확인하고, 경구 섭취와 약물 흡수가 가능한지도 평가한다. 위험 도구는 치료 장소를 정하는 임상 판단을 보완하며 대신하지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.020",
+      "type": "paragraph",
+      "markdown": "외래 관리는 의학적으로 저위험인 환자 가운데 신속한 재내원, 연락과 추적 평가, 약물 복용을 안정적으로 수행할 여건이 있을 때 선택한다. ASCO/IDSA는 첫 투여 후 퇴원 전 적어도 4시간 관찰을 권고한다. 이 관찰 시간은 모든 환자의 안전을 보증하는 통과 기준이 아니다. 치료 중 악화에 대응할 수 있는 환자 상태와 생활 여건이 함께 충족되어야 한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.021",
+      "type": "heading",
+      "text": "경험적 범위를 정하고 불필요한 추가를 줄이기",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.022",
+      "type": "paragraph",
+      "markdown": "고위험 환자의 초기 정맥 치료는 녹농균을 포함한 그람음성균에 활성이 있는 베타락탐을 중심으로 정한다. 세페핌, 피페라실린–타조박탐 또는 적절한 카르바페넴이 선택지가 될 수 있으나, 병원의 내성 양상과 이전 균 배양, 알레르기, 장기 기능에 따라 달라진다. 약제 이름만 맞추는 것보다 실제 예상 병원체를 치료할 수 있는지 확인하는 과정이 필요하다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.023",
+      "type": "paragraph",
+      "markdown": "반코마이신 등 내성 그람양성균을 겨냥한 약제를 모든 환자에게 자동으로 추가하지 않는다. 도관 감염, 피부·연조직 감염, 폐렴, 혈역학적 불안정 또는 특정 내성균 위험 같은 적응증이 있을 때 선택한다. 그람양성균을 더 넓게 덮는다고 부적절한 그람음성균 치료가 보완되는 것은 아니다. 추가한 이유가 사라지면 계속 필요한지도 재검토한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.024",
+      "type": "paragraph",
+      "markdown": "선택된 저위험 환자의 경구 경험적 치료에는 플루오로퀴놀론과 아목시실린–클라불란산 병용이 사용될 수 있다. 그러나 발열 전에 플루오로퀴놀론 예방요법을 받았다면 같은 전략을 그대로 적용하지 않는다. 최근 항균제 노출이 예상 내성과 치료 실패 위험을 바꾸기 때문이다. 경구 치료가 가능하다는 판단에는 구토, 심한 점막염과 복통, 흡수 장애 가능성도 포함한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.025",
+      "type": "heading",
+      "text": "열이 남아 있을 때 다시 확인할 것",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.026",
+      "type": "paragraph",
+      "markdown": "처음 배양이 음성이어도 감염이 배제되지는 않는다. 이미 항균제를 받았거나 혈류감염이 아닌 부위의 감염일 수 있다. 지속 발열에서는 활력징후와 장기 기능, 새 증상 및 배양·영상 정보를 다시 모은다. 임상적으로 안정된 환자에게 열이 남았다는 이유만으로 항균제를 무조건 넓히기보다, 현재 약제의 적절성과 새로운 감염 초점을 먼저 검토한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.027",
+      "type": "paragraph",
+      "markdown": "반대로 순환 불안정이나 호흡 악화, 새 국소 병변이 생기면 초기 계획이 충분한지 즉시 재평가한다. 항균제 감수성뿐 아니라 도관, 농양 등 감염원의 제거·배액 필요성도 확인한다. 항균제 선택과 미생물검사의 통합은 이 단계에서 중요하다. 호중구가 적다는 사실이 원인 병변에 대한 처치 필요성을 없애지는 않는다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.028",
+      "type": "paragraph",
+      "markdown": "호중구감소가 오래 지속되는 고위험 환자에서 적절한 항균치료에도 발열이 지속되면 침습성 진균감염 등을 평가한다. 이전의 항진균 예방요법, 영상과 미생물·항원검사, 장기 기능을 반영해 경험적 또는 진단 기반 치료 전략을 선택한다. 한 번의 발열이나 짧은 호중구감소만으로 모든 환자에게 동일한 항진균제를 추가하는 방식은 위험과 예상 병원체를 반영하지 못한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.029",
+      "type": "paragraph",
+      "markdown": "항균제 중단과 경구 전환은 감염원이 확인되었는지, 임상적으로 회복했는지, 배양 결과와 면역저하가 어떤지에 따라 결정한다. 원인 불명 발열의 경험적 치료 중단 시점은 지침과 대상군에 차이가 있으며, 확인된 감염의 치료 기간과도 구분해야 한다. ANC 회복 하나만으로 모든 결정을 자동화하거나, 해열만으로 고위험 환자의 치료를 일률적으로 끝내지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.030",
+      "type": "heading",
+      "text": "다음 치료 주기의 위험을 낮추기",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.031",
+      "type": "paragraph",
+      "markdown": "예방 계획은 이전 발열성 호중구감소증과 치료 관련 위험을 반영해 조정한다. 과립구집락자극인자(G-CSF)는 선택된 환자에서 호중구감소의 정도와 지속 기간을 줄이는 데 사용되지만, 이미 발생한 감염에 대한 경험적 항균치료를 대신하지 않는다. 예방 투여와 발열 후 추가 투여는 목적과 적응증이 다르므로 모든 발열 환자에게 자동으로 적용하지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.032",
+      "type": "paragraph",
+      "markdown": "항균제 예방요법은 예상되는 호중구감소의 깊이와 지속 기간, 치료 종류 및 내성 위험에 따라 선택한다. 이득이 예상되는 고위험군과 짧은 호중구감소가 예상되는 환자를 구분하며, 불필요한 예방 투여는 내성과 약물 부작용의 부담을 늘릴 수 있다. 다음 주기 전에는 이전 배양과 약물 반응을 정리하고, 발열·전신 악화 발생 시 지체 없이 평가받을 수 있는 연락·진료 경로를 확보한다."
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.033",
+      "type": "table",
+      "data": {
+        "columns": [
+          "시점",
+          "평가와 행동",
+          "해석의 주의점"
+        ],
+        "rows": [
+          [
+            "초기 접촉",
+            "전신 안정성·치료력·ANC·배양과 경험적 항균제",
+            "검체 확보 때문에 투여를 계속 미루지 않음"
+          ],
+          [
+            "치료 장소 결정",
+            "임상 위험·예상 감소 기간·경구 섭취·생활 여건",
+            "저위험 점수만으로 퇴원하지 않음"
+          ],
+          [
+            "발열 지속",
+            "새 초점·장기 기능·배양·약제 적절성 재평가",
+            "안정된 지속 발열과 전신 악화를 구분"
+          ],
+          [
+            "회복 및 다음 주기",
+            "확인 감염·회복 상태·예방 적응증",
+            "일률적인 ANC 또는 시간 기준만으로 결정하지 않음"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia.b.034",
+      "type": "equation",
+      "latex": "ANC=WBC\\times\\frac{N_{seg}+N_{band}}{100}",
+      "variables": {
+        "ANC": "절대호중구수, /µL",
+        "WBC": "총백혈구수, /µL",
+        "N_{seg}": "분절호중구 비율, %",
+        "N_{band}": "띠호중구 비율, %"
+      },
+      "assumptions": [
+        "같은 검체의 혈구 수와 백혈구 감별 비율을 사용한다.",
+        "비율은 분율이 아닌 백분율로 입력한다."
+      ]
+    }
+  ],
+  "relatedLessons": [
+    "infectious-diseases.antibiotics.stewardship",
+    "systemic-pharmacology.antimicrobials.beta-lactams",
+    "bacteriology.genetics.antimicrobial-resistance"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "감염·혈액종양 독립 검수 미실시; 국내 기관 내성 자료와 고위험 이식 프로토콜은 별도 확인 대상이다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

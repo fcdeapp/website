@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiology.chest-reading.projection-quality",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.002",
+      "sourceSha256": "10d49492805388db123fc78ec3d5ca7d6fdce540d9762e6598396cc8b4d61ac4",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.003",
+      "sourceSha256": "a1e1100bf5cdca8df3d3042bd4dd286c0edbae16f505b49e5392a2fdd23a1607",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.004",
+      "sourceSha256": "82b6ea0c38ffc0adc19a09be134eea337b9016d5b0a2b444a5895e400f1dc87f",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.2a271f27d5f07af30ae2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 19,
+            "end": 42,
+            "exact": "심장 자체의 변화와 투사 확대를 분리한다.",
+            "prefix": "심장 음영의 크기를 비교할 때에는 ",
+            "suffix": " 충분히 흡기한 선 자세의 PA와 침상 AP를 직접"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.005",
+      "sourceSha256": "d9608842c413c5f46c43d7dc3e4bfde1a55b05b0094afee876dc2fcb64b3f04a",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.007",
+      "sourceSha256": "00c5ab6dcad42e3ff15ceb8c045d5a1d2f9bbce88c68cb29aec09667bf421927",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.008",
+      "sourceSha256": "d9f15bdb8c4cd8a8d262e50d1e93217e4c53aa92f532dc624c1c03d6f7268439",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.010",
+      "sourceSha256": "f019c8d68ca8a4ddc547386236c75847e33e3eb82934f57a4ecf6e6fcf60eaea",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.011",
+      "sourceSha256": "49b8f48ac24009eccd9b97246426c032392468b3f10b9a55a5a77a1e1417b1e1",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.012",
+      "sourceSha256": "57ff59f95b1c521aa48cdd28e508e576e378f349cf3c512247ce4fee36853761",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.4966dae13d535611de46",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 24,
+            "end": 49,
+            "exact": "폐혈관과 기관지의 음영이 좁은 공간에 모인다.",
+            "prefix": "흡기가 충분하지 않으면 폐의 공기량이 줄고 ",
+            "suffix": " 가로막이 올라오면서 심장이 상대적으로 넓어지고 폐"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.013",
+      "sourceSha256": "5ad89c61d3d634fe4f5123738091422e81e46d4d60c901e130e6461ff967899f",
+      "sourceLengthUtf16": 243,
+      "annotations": [
+        {
+          "id": "ann.7ddcfd0e2f97e81704f2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 43,
+            "end": 46,
+            "exact": "무기폐",
+            "prefix": " 부족뿐 아니라 통증, 수술 후 얕은 호흡과 실제 ",
+            "suffix": "도 고려한다. 기술적으로 불충분한 흡기와 질환에 의"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C01.atelectasis",
+          "targetDocumentId": "radiology.chest-reading.volume-loss-pleura"
+        },
+        {
+          "id": "ann.717480343842d7b1ae72",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 196,
+            "end": 218,
+            "exact": "COPD의 기도·폐실질 변화와 기능 평가",
+            "prefix": "진하지 않는다. 폐의 구조와 유량의 관계는 기존 「",
+            "suffix": "」에서 다루는 기능 검사와 연결하여 판단한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pulmonology.obstruction.copd",
+          "targetDocumentId": "pulmonology.obstruction.copd"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.015",
+      "sourceSha256": "7cb10d2e5ecba55b884b30928e95ec17c03ba58794b8c1ad40c67bcb2164af05",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.016",
+      "sourceSha256": "feac0817d0d5e40edacd85176dd91b4491af4cd07fef4db3acbfd30435b8effc",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.017",
+      "sourceSha256": "8f3e1a7cfa29e27021a101b2a1acfb9801e234ea6fdd72e83f120956c717d787",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.bf5889ec63b17584f111",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 96,
+            "end": 98,
+            "exact": "기흉",
+            "prefix": " 성분은 실제 폐 안 병변과 겹치고, 피부 주름은 ",
+            "suffix": "의 흉막선과 비슷한 선을 만든다. 이런 경우에는 선"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.15d1dae316ad8011",
+          "targetDocumentId": "thoracic-surgery.pleura.pneumothorax"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.019",
+      "sourceSha256": "707a988ae4255ed2519d4cf7fdd32fc98f7ec76d04b38845c2f3364f335fdc0e",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.020",
+      "sourceSha256": "dc46b4a94b8d5dc5441c3bb40de19f724f5fcd5741574276d05766b4cc1f1e54",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.projection-quality.b.021",
+      "sourceSha256": "9b9b096d6c2a1dff07dcb95e7e876b8566c5d92161130e6d86995184f60c2b90",
+      "sourceLengthUtf16": 248,
+      "annotations": [
+        {
+          "id": "ann.9f919ba384f33baae511",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 137,
+            "end": 196,
+            "exact": "먼저 현재 확인 가능한 위험 소견을 전달하고, 남은 질문을 해결할 재촬영·초음파·CT의 필요성을 판단한다.",
+            "prefix": "다고 기술하면 추가 검사의 필요성을 숨기게 된다. ",
+            "suffix": " 이때 추가 검사는 불완전한 사진 자체가 아니라 해"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    }
+  ]
+}

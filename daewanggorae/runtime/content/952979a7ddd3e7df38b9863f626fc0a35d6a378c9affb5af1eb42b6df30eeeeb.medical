@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "gastroenterology.esophagus.structural-obstruction",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.002",
+      "sourceSha256": "bdd4d9db60718417adebbab8d797f4b9ae7982b7a862a9bed089820e57eabc16",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.003",
+      "sourceSha256": "2ccf527685c2643b39d16e4d1caebb08f6c16bc7b849a9c51c7a0174f9c76f80",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.005",
+      "sourceSha256": "501a2b071f2b566c8a1c84d485a4f9d377e7aabed0f36d18c5ab26966c69fddb",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.006",
+      "sourceSha256": "348b1ec4854809ca1ce7e27d91a0d58b29de4f89f8d0c405ca47414f0dbb6d89",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.007",
+      "sourceSha256": "4215f4df7fe23f9871caadfb337e97d36a6264691658a441ab8fcbd9f1783e7b",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.be64a03e530b19d65e1c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 8,
+            "exact": "호산구성 식도염",
+            "prefix": "",
+            "suffix": "에서는 점막 염증과 함께 벽의 재형성이 진행하여 여"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B01.eoe",
+          "targetDocumentId": "gastroenterology.esophagus.mucosal-esophagitis"
+        },
+        {
+          "id": "ann.90a243d5ab3d184cf8d5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 120,
+            "end": 162,
+            "exact": "내강 확대는 기계적인 통과를 개선하지만 원래의 면역 염증을 치료하지 못한다.",
+            "prefix": "체의 팽창성이 감소하면 음식이 걸린다. 이런 경우 ",
+            "suffix": " 점막 염증과 손상 단원에서 다루는 항염증 치료와 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.009",
+      "sourceSha256": "1a8efcde79a0aba6beabd19e97c7f88c1a09073d42d0b3c8f6be314bf39bfe7c",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.010",
+      "sourceSha256": "10ddf6d16909dd1f20e283ed5da1c6e15caf37c5d9a3e2b2d3cf189012940c11",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.011",
+      "sourceSha256": "8e0bfcc7dac33cf3950ceff314ed69ab61571d9dbe832206bd563784c9239c9d",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.013",
+      "sourceSha256": "69288ea8e4a8479b7aebcbec236d6f3bf84fb30ca1757ce2e65c083a9758af5f",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.014",
+      "sourceSha256": "70b782a94bfba41262b3353d8566d70f045cb42a17bf67770bdf51b462bfedac",
+      "sourceLengthUtf16": 252,
+      "annotations": [
+        {
+          "id": "ann.7abd2bf61404e7b7f46c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 191,
+            "end": 252,
+            "exact": "한 번의 음성 생검과 반복되는 진행성 증상의 불일치는 검사 결과를 임상 경과와 다시 연결해야 할 이유가 된다.",
+            "prefix": "고 재생검이나 내시경초음파·단면 영상을 고려한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.015",
+      "sourceSha256": "c3fcf8e51c3b914f6dec02185adb8cfdfa4410a9ac35771cd3d8299ec6bef4f2",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.2afd79944f9401801c36",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 31,
+            "end": 36,
+            "exact": "이완불능증",
+            "prefix": "접합부의 침윤성 종양은 괄약근 부근의 저항을 높여 ",
+            "suffix": "과 유사한 저류·확장 소견을 만들 수 있다. 비교적"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B01.achalasia",
+          "targetDocumentId": "gastroenterology.esophagus.motility-disorders"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.016",
+      "sourceSha256": "4d20648047d6b97f79200505cf800d9ae776e7154de68203c2df89b94e41d4ac",
+      "sourceLengthUtf16": 267,
+      "annotations": [
+        {
+          "id": "ann.fb117f5cd51d7c857773",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 238,
+            "end": 256,
+            "exact": "식도의 벽·혈관·신경과 수술 해부",
+            "prefix": "형의 대응이 중요하다. 수술 해부의 상세는 기존 「",
+            "suffix": "」 단원에 연결한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.gi-surgery.esophagus.structure-function",
+          "targetDocumentId": "gi-surgery.esophagus.structure-function"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.018",
+      "sourceSha256": "b4e3d11665e9717efa7580194b9cae2850c070d7350502fdb692679466cb8ed3",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.019",
+      "sourceSha256": "df85177e3842335833cc3e11af93063c28f6508128fe9c41d00b605108003f07",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.5eeeba6dd349795728ff",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 84,
+            "end": 126,
+            "exact": "음식이 내려가 증상이 사라진 사실은 원래 질환이 치료되었다는 의미가 아니다.",
+            "prefix": "하고 필요에 따라 생검하여 기저 질환을 평가한다. ",
+            "suffix": " 급성 압박과 염증으로 점막이 약해졌다면 같은 시점"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.021",
+      "sourceSha256": "1fe05d17b1544b08d105dbb2699a0fc5d95fa0feba127da914ebee9965d1db15",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.022",
+      "sourceSha256": "6e5db8cd8d1a0b50e70b24e3a361887670cf4de0cdc2f60eccf3e7c7122dc96f",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.structural-obstruction.b.023",
+      "sourceSha256": "cb6af600f79c70baffa87b45f4291bf20af24403dfe9cc5ff5a95e1ad63c3063",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    }
+  ]
+}

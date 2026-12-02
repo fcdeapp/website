@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.henry-law",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "기체의 용해도와 헨리 법칙",
+  "en": "Gas Solubility and Henry's Law"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.lo.01",
+   "text": "헨리 법칙을 설명하고 기체 용해량을 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.lo.02",
+   "text": "온도에 따른 기체 용해도 변화를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.lo.03",
+   "text": "헨리 법칙이 적용되지 않는 경우를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.b.fd09feaa4c9b",
+   "type": "heading",
+   "level": 2,
+   "text": "압력에 비례한다"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.b.2155faf92271",
+   "type": "paragraph",
+   "markdown": "일정한 온도에서 일정량의 용매에 녹는 기체의 양(몰수, 질량)은 용액과 접한 그 기체의 부분 압력에 비례한다. 이를 헨리 법칙이라 한다. 부분 압력이 커지면 단위 시간에 액체 표면으로 들어오는 분자 수가 늘어, 더 많은 분자가 녹은 상태에서 평형을 이룬다. 탄산음료는 높은 CO₂ 압력으로 CO₂를 녹여 두었다가 뚜껑을 열면 압력이 낮아져 거품이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.b.6ceb7308d553",
+   "type": "equation",
+   "latex": "C = k_{\\mathrm{H}}\\,P",
+   "caption": "헨리 법칙: 녹는 기체의 농도는 부분 압력에 비례"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.b.a7e235f61b07",
+   "type": "paragraph",
+   "markdown": "녹는 기체의 몰수는 압력에 비례하지만, 녹은 기체를 그 압력에서 잰 부피는 압력과 상관없이 일정하다. 압력이 2배면 몰수도 2배이고, 같은 압력에서 기체 부피는 압력에 반비례하기 때문이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.b.8d343e52b68a",
+   "type": "heading",
+   "level": 2,
+   "text": "온도와 예외"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.b.b99a08455695",
+   "type": "paragraph",
+   "markdown": "기체가 물에 녹는 과정은 대개 발열 과정이므로 온도가 높아지면 기체의 용해도가 줄어든다. 여름에 물고기가 수면 가까이 올라오는 것도 수온이 올라 녹은 O₂가 줄었기 때문이다. NH₃나 HCl처럼 물과 반응하거나 이온화하는 기체는 녹는 양이 매우 크고 헨리 법칙을 잘 따르지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.henry-law.b.87869fd83750",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 용해도 표에서는 온도가 같은 행끼리 압력에 비례하는지 확인해 헨리 법칙을 쓰고, 압력이 같은 행끼리 비교해 용해 과정의 발열·흡열을 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "녹는 몰수 ∝ 부분 압력 (온도 일정)",
+  "그 압력에서 잰 녹은 기체 부피는 일정",
+  "기체 용해는 대개 발열 → 온도↑ 용해도↓"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.henry-s-law",
+   "ko": "헨리 법칙",
+   "en": "Henry's law",
+   "definition": "일정한 온도에서 액체에 녹는 기체의 양이 그 기체의 부분 압력에 비례한다는 법칙"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.henry-law.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.chemical-equilibrium.gas-phase",
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.henry-law.json",
+ "prerequisites": []
+}

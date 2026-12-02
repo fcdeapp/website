@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "infectious-diseases.sepsis.dysregulated-response",
+  "subjectId": "infectious-diseases",
+  "chapterId": "sepsis",
+  "path": "domains/05-internal-medicine/subjects/infectious-diseases/chapters/sepsis/sections/infectious-diseases.sepsis.dysregulated-response.json",
+  "title": {
+    "ko": "감염 반응과 패혈증의 장기 손상",
+    "en": "Dysregulated Infection Response and Organ Dysfunction"
+  },
+  "learningObjectives": [
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.lo.01",
+      "text": "균혈증과 패혈증을 감염 및 기능장애의 관점에서 구분한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.lo.02",
+      "text": "내피·미세순환 이상이 전신 혈역학과 어긋날 수 있는 이유를 설명한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.lo.03",
+      "text": "염증 활성과 면역 기능 저하가 공존할 수 있음을 설명한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.lo.04",
+      "text": "대사 변화 및 장기 기능 저하를 고정된 세포 괴사와 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "감염의 존재와 숙주 반응의 실패"
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.002",
+      "type": "paragraph",
+      "markdown": "패혈증은 감염에 대한 숙주 반응이 조절을 잃어 생명을 위협하는 장기 기능장애를 일으킨 상태다. 이 정의에서 감염과 장기 기능장애는 서로 떨어진 두 조건이 아니다. 감염이 현재의 기능 저하를 어떻게 설명하는지 판단해야 한다. 폐렴 환자의 저산소혈증, 요로감염 환자의 의식 변화와 급성 신손상은 이러한 연결을 검토하는 출발점이다. 반대로 감염이 있는 환자의 모든 이상을 패혈증에 귀속하면 동반 출혈이나 약물 독성을 놓칠 수 있다. 감염의 위치, 숙주의 반응, 기능 저하의 시간적 경과를 함께 해석해야 병태생리적 설명이 성립한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.003",
+      "type": "paragraph",
+      "markdown": "균혈증은 혈액 안에 살아 있는 세균이 존재한다는 미생물학적 개념이다. 균혈증이 있어도 생명을 위협하는 장기 기능장애가 없으면 그 사실만으로 패혈증이라 하지 않는다. 반대로 폐나 복강에 국한된 감염에서도 전신의 숙주 반응을 통해 패혈증이 발생할 수 있으므로 혈액배양 양성이 정의의 필수 조건은 아니다. 검체 채취 전에 투여된 항균제나 배양으로 검출하기 어려운 병원체도 결과에 영향을 준다. 따라서 배양 결과는 감염 가설의 강도를 바꾸는 자료이며, 패혈증의 존재 여부를 단독으로 결정하는 스위치가 아니다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.004",
+      "type": "paragraph",
+      "markdown": "국소 감염에서 염증은 병원체를 제한하고 손상된 조직을 복구하는 데 필요하다. 문제는 방어 반응의 크기만이 아니라 반응이 일어나는 장소와 지속 시간, 억제와 회복의 균형에 있다. 혈관 안에서 활성화된 백혈구와 내피의 상호작용, 혈류의 재분배, 장벽 기능의 변화가 서로 영향을 주면 원래 감염 부위에서 멀리 떨어진 장기도 영향을 받는다. 같은 병원체에 노출되어도 기존 장기 기능과 면역 상태가 다른 환자는 서로 다른 경과를 보인다. 병원체의 양 하나로 장기 손상의 정도를 환산할 수 없는 이유다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.005",
+      "type": "paragraph",
+      "markdown": "감염 초기의 발열과 빈맥은 대사 수요와 순환 반응의 변화를 보여 주지만 그 자체가 비가역적 장기 손상을 뜻하지는 않는다. 더 우려할 변화는 평소 유지하던 산소화, 의식, 배설, 순환 기능을 새롭게 유지하지 못하는 것이다. 이때 검사 이상이 얼마나 큰지와 함께 얼마나 빠르게 변하는지를 살펴야 한다. 만성 신질환 환자의 높은 크레아티닌과 정상 신기능이던 환자의 급격한 상승은 같은 값이어도 의미가 다르다. 패혈증의 장기 손상은 절대 수치와 기저 상태 사이의 차이를 통해 읽어야 한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "병원체 인식과 혈관 안의 방어 반응"
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.007",
+      "type": "paragraph",
+      "markdown": "숙주가 병원체를 인식하는 출발점에는 미생물의 보존된 성분을 감지하는 수용체가 있다. 그람음성균의 지질다당류인 LPS와 Toll 유사 수용체 4(TLR4)의 관계가 한 예다. Tlr4 변이가 있는 생쥐에서는 LPS에 대한 반응이 약한 동시에 그람음성 감염에 취약한 모습이 관찰되었다. 염증 반응을 낮추는 것과 병원체를 효과적으로 제거하는 것이 항상 같은 방향의 효과를 내지는 않는다는 점을 보여 준다. 이 기전은 숙주 반응을 무조건 억제하면 된다는 설명의 한계를 드러내며, 인간 패혈증의 모든 원인을 LPS 하나로 설명하는 근거는 아니다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.008",
+      "type": "paragraph",
+      "markdown": "혈관 안의 백혈구 반응은 응고와도 연결된다. 호중구가 내놓는 세포외 덫은 DNA와 단백질로 이루어진 구조로 병원체를 포획하는 데 관여하지만, 실험적 패혈증에서는 혈소판 및 응고 반응과 함께 미세혈류 장애에 기여했다. 방어가 이루어지는 표면이 혈류를 방해하는 장소가 될 수 있다는 뜻이다. 이러한 연구는 면역과 응고를 분리해서만 보기 어려운 이유를 제공한다. 다만 특정 분자 경로의 차단이 인간 환자의 생존을 개선한다고 입증한 것은 아니며, 이 기전만으로 일률적인 항응고 또는 덫 분해 치료를 선택할 수는 없다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "내피 장벽과 미세혈류의 불균형"
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.010",
+      "type": "paragraph",
+      "markdown": "혈관 내피는 혈액과 조직을 구분하는 수동적인 벽이 아니다. 혈관 투과성과 백혈구의 부착, 혈관 긴장 및 혈액과 조직 사이의 물질 이동을 조절하는 표면이다. 패혈증에서는 이러한 기능이 함께 흔들릴 수 있다. 내피 장벽을 통한 체액 이동이 증가하면 혈관 안에서 이용할 수 있는 용적이 부족해지는 한편 조직에는 부종이 생긴다. 겉으로 부어 있다는 소견이 혈관 안의 유효한 충만이 충분하다는 뜻은 아니다. 그렇다고 부종이 있는 모든 환자에게 수액이 필요한 것도 아니다. 혈관 내 분포와 조직 내 축적을 구분해야 한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.011",
+      "type": "paragraph",
+      "markdown": "내피 표면의 당질층인 글리코칼릭스는 혈액 성분과 내피 사이의 접촉을 조절하는 구조 중 하나다. 실험적 패혈증에서는 이 층의 분해와 백혈구 부착, 폐 손상이 연결되어 관찰되었다. 다만 동물에서 특정 분해 경로를 억제했을 때의 효과를 인간 패혈증의 표준 치료로 옮길 수는 없다. 이러한 연구의 임상적 가치는 혈관 장벽 손상을 단순한 물의 누출 이상으로 이해하게 한다는 데 있다. 염증과 부착, 장벽 기능이 한 표면에서 연결되므로 순환량만 보충해도 모든 이상이 곧 회복될 것이라고 기대하기 어렵다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.012",
+      "type": "paragraph",
+      "markdown": "패혈증의 미세순환에서는 모든 모세혈관의 혈류가 같은 비율로 감소하는 단순한 형태만 나타나지 않는다. 혈류가 유지되는 구역과 정체되는 구역이 섞이면 전체 유입량이 충분해 보여도 일부 조직의 산소 공급은 부족할 수 있다. 임상 미세혈류 관찰 연구에서도 전신 혈역학 지표가 비교적 유지된 환자에게 미세혈류 이상이 확인되었다. 이것은 정상 혈압을 무시하라는 의미가 아니다. 혈압이 회복되었다는 사실과 조직 수준의 교환이 회복되었다는 판단 사이에 추가적인 관찰이 필요하다는 뜻이다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.013",
+      "type": "paragraph",
+      "markdown": "부종은 산소와 영양분이 혈관에서 세포로 이동하는 환경도 바꾼다. 폐에서는 혈관 밖 체액 증가가 가스 교환의 부담이 되고, 다른 장기에서도 조직 압력과 정맥 배출의 문제가 겹칠 수 있다. 이미 혈관 밖으로 이동한 체액은 수액을 추가한다고 즉시 혈관 안으로 돌아오지 않는다. 따라서 수액 투여 뒤 혈압이 잠시 상승하더라도 호흡 상태와 조직 관류가 함께 좋아지는지 확인해야 한다. 효과가 짧거나 울혈이 늘어나는 경우에는 반복 투여의 근거가 약해진다. 조직 관류와 젖산의 해석은 이러한 전신 지표와 조직 반응의 차이를 다룬다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.014",
+      "type": "heading",
+      "level": 2,
+      "text": "면역 활성과 방어 능력 저하의 공존"
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.015",
+      "type": "paragraph",
+      "markdown": "패혈증을 염증이 지나치게 강한 상태 하나로만 설명하면 감염이 지속되거나 새로운 감염이 생기는 경과를 이해하기 어렵다. 염증을 촉진하는 신호와 억제하는 신호는 엄격히 분리된 순서로만 작동하지 않으며, 한 환자 안에서도 장기와 세포 종류에 따라 반응이 다를 수 있다. 혈중 염증 지표가 높다는 사실은 모든 면역세포의 병원체 제거 능력이 충분하다는 뜻이 아니다. 반대로 염증 지표가 낮아졌다고 면역 기능이 정상화되었다고 단정할 수도 없다. 측정한 신호가 방어 체계의 어느 부분을 반영하는지 구분해야 한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.016",
+      "type": "paragraph",
+      "markdown": "패혈증으로 사망한 환자의 조직을 조사한 연구에서는 면역세포의 자극에 대한 반응 저하와 억제성 신호, 일부 세포 집단의 소실이 관찰되었다. 이는 임상 패혈증에서 면역 억제가 실제로 존재할 수 있음을 뒷받침하지만 모든 환자가 같은 면역 상태라는 증거는 아니다. 사망 시점에 얻은 조직은 회복한 환자의 상태나 발병 초기의 상태를 그대로 대표하지 못한다. 그러므로 이런 관찰에서 곧바로 특정 면역 자극 치료의 유효성을 도출할 수 없다. 생물학적 개연성, 환자 선별, 치료 효과의 검증은 서로 다른 단계다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.017",
+      "type": "paragraph",
+      "markdown": "방어 능력 저하는 초기 감염의 제거 지연뿐 아니라 치료 과정 중 새 감염을 구분해야 할 이유가 된다. 한동안 안정되던 환자에게 다시 발열과 순환 악화가 나타나면 최초 병원체에 대한 약제 내성만을 가정하지 않는다. 남아 있는 감염원, 새로 삽입된 기구, 다른 부위의 감염, 비감염성 약물 반응을 함께 검토한다. 원래 진단이 맞았다는 사실이 이후 모든 악화의 원인이 같다는 보장은 아니다. 감염과 숙주 반응을 시간에 따라 다시 연결하는 과정이 필요하며, 재평가는 최초 치료의 실패 여부를 판정하는 데 그치지 않는다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "대사 변화와 장기 기능장애의 해석"
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.019",
+      "type": "paragraph",
+      "markdown": "젖산 상승은 패혈증의 중증도를 평가하는 중요한 단서지만, 그 생성 경로를 모두 산소 부족으로 설명할 수는 없다. 순환 저하에 따른 산소 공급 부족과 함께 교감신경 자극에 의한 해당 흐름 증가, 제거 능력의 변화가 관여할 수 있다. 실험 연구는 아드레날린성 자극이 근육의 젖산 생성에 기여할 수 있음을 보여 주었다. 그러나 개별 환자의 젖산 가운데 각 경로가 차지하는 비율을 일상 검사로 정확히 나누기는 어렵다. 높은 값은 원인을 찾고 경과를 추적할 이유가 되며, 특정 처치 하나의 적응증을 자동으로 만들어 주지는 않는다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.020",
+      "type": "paragraph",
+      "markdown": "장기 기능장애는 대량의 세포 괴사와 항상 같은 뜻이 아니다. 세포의 대사와 기능 조절, 조직의 관류 분포, 장기 사이의 상호작용이 변해 기능이 저하될 수 있다. 이런 점은 회복 가능성을 설명하지만 가역성을 미리 보장하지는 않는다. 기능을 유지하기 위한 지지가 길어질수록 기계 환기, 부동, 체액 축적과 같은 치료 과정의 부담도 쌓인다. 초기에는 생존에 필요한 지지가 나중에는 회복을 방해하는 요인이 될 수 있으므로, 장기 기능의 변화와 지지 치료의 필요성을 같은 속도로 재평가해야 한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.021",
+      "type": "paragraph",
+      "markdown": "예를 들어 감염 환자에서 저혈압과 소변량 감소가 동반되면 관류 저하를 우선 검토해야 한다. 그러나 혈압을 올린 뒤에도 소변량이 회복되지 않는다고 해서 계속 혈압과 수액량을 높이는 것이 정답은 아니다. 이미 발생한 신손상, 정맥 울혈, 폐쇄, 약물의 영향처럼 서로 다른 설명이 남아 있다. 한 장기의 지표를 정상화하려는 처치가 다른 장기에 부담을 줄 수 있으므로 치료 반응을 여러 장기의 변화로 판단한다. 원인에 대한 가설과 처치 후 예상했던 반응을 함께 기록하면 다음 판단에서 가설을 수정하기 쉽다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.dysregulated-response.b.022",
+      "type": "paragraph",
+      "markdown": "이러한 병태생리는 패혈증을 하나의 고정된 모습으로 분류하기보다 변화하는 기능장애로 다룰 근거가 된다. 감염을 줄이는 치료와 순환·호흡을 유지하는 치료는 서로 대체되지 않는다. 감염원이 남아 있으면 적절한 장기 지지만으로 원인을 제거할 수 없고, 항균제가 적절하더라도 이미 불안정한 순환과 산소화를 방치할 수 없다. 또한 초기 진단의 불확실성과 치료의 긴급성은 동시에 존재할 수 있다. 감염의 가능성을 갱신하면서 위험한 기능 저하에는 즉시 대응하는 것이 패혈증 접근의 기본 구조다."
+    }
+  ],
+  "relatedLessons": [
+    "infectious-diseases.sepsis.recognition-differential",
+    "infectious-diseases.sepsis.perfusion-assessment",
+    "infectious-diseases.sepsis.microbiology-source-control",
+    "infectious-diseases.sepsis.organ-support-reassessment",
+    "critical-care.shock.hemodynamics",
+    "infectious-diseases.antibiotics.stewardship",
+    "critical-care.respiratory.ventilation-oxygenation"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "감염내과·중환자의학 독립 전문가 검수 미실시.",
+      "2026 지침은 공식 공개 권고를 확인했으며 모든 근거표·저널 전문 검토는 미실시.",
+      "국내 기관별 내성·약제 용량·실제 진료 프로토콜은 별도 검토가 필요함."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

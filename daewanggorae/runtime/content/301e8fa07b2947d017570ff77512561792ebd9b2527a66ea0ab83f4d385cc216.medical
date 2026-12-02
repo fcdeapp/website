@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.respiration.ketone-bodies",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "respiration",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "케톤체의 합성과 이용",
+  "en": "Ketone Body Metabolism"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.respiration.ketone-bodies.lo.01",
+   "text": "단식 중 연료 공급의 변화를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.ketone-bodies.lo.02",
+   "text": "케톤체를 만드는 장소와 쓰는 장소가 다른 까닭을 효소로 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.respiration.ketone-bodies.b.7b431bf28ba2",
+   "type": "heading",
+   "level": 2,
+   "text": "단식 중 연료의 변화"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.ketone-bodies.b.f593ee9161ca",
+   "type": "paragraph",
+   "markdown": "단식 첫날에는 간 글리코젠 분해로 혈당이 유지되고, 이후에는 아미노산과 글리세롤을 이용한 포도당 신생이 혈당을 유지한다. 인슐린이 줄고 글루카곤이 늘면 지방 조직에서 지방산이 방출되고, 근육과 심장은 지방산을 주 연료로 쓴다. 단식이 길어지면 혈중 케톤체 농도가 크게 올라 뇌도 케톤체를 연료로 쓰게 되고, 그만큼 포도당 신생과 근육 단백질 분해가 줄어든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.ketone-bodies.b.e0c67debc2b5",
+   "type": "heading",
+   "level": 2,
+   "text": "간에서 만들고 다른 조직에서 쓴다"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.ketone-bodies.b.ba22e5e4dcbf",
+   "type": "paragraph",
+   "markdown": "간에서는 지방산의 β 산화로 아세틸 CoA가 많이 생기지만, 옥살아세트산이 포도당 신생에 쓰여 TCA 회로로 들어가지 못한 아세틸 CoA가 아세토아세트산과 β-하이드록시뷰티르산으로 바뀐다. 이 케톤체는 혈액으로 나가 뇌, 심장, 골격근에서 아세틸 CoA로 되돌려져 TCA 회로에서 산화된다. 이 전환에 필요한 숙시닐 CoA:아세토아세트산 CoA 전이 효소가 간에는 없으므로 간은 케톤체를 자신의 연료로 쓰지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.ketone-bodies.b.cafc48fb921f",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 단식 그래프에서는 포도당이 일정 수준으로 유지되는 동안 지방산과 케톤체가 차례로 오르는 순서를 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "케톤체 합성: 간 미토콘드리아",
+  "케톤체 이용: 간 이외 조직(뇌·심장·근육)",
+  "장기 단식 때 뇌의 케톤체 이용 증가"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.ketone-bodies",
+   "ko": "케톤체",
+   "en": "ketone bodies",
+   "definition": "아세토아세트산, β-하이드록시뷰티르산, 아세톤을 함께 이르는 말"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.metabolism.fasting-ketone-bodies.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.endocrine.glucose-homeostasis",
+  "mdeet-biochemistry.respiration.fatty-acid-oxidation",
+  "mdeet-biochemistry.respiration.oxidative-phosphorylation",
+  "mdeet-biochemistry.respiration.fermentation",
+  "mdeet-biochemistry.respiration.glycolysis-tca",
+  "mdeet-biochemistry.respiration.fuel-oxidation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/respiration/sections/mdeet-biochemistry.respiration.ketone-bodies.json",
+ "prerequisites": []
+}

@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.gene-regulation.trp-operon",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "gene-regulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "trp 오페론과 억제성 조절",
+  "en": "The trp Operon and Repressible Control"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.lo.01",
+   "text": "억제성 오페론과 유도성 오페론을 비교한다."
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.lo.02",
+   "text": "trp 오페론에서 보조 억제자의 역할을 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.lo.03",
+   "text": "돌연변이 자료로 조절 요소의 시스·트랜스 작용을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.b.4c3fe578824e",
+   "type": "heading",
+   "level": 2,
+   "text": "만들어 두면 멈춘다"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.b.3dafa19c5dca",
+   "type": "paragraph",
+   "markdown": "대장균의 trp 오페론에는 트립토판을 합성하는 효소 5가지의 유전자가 프로모터와 작동자 하나의 조절을 받으며 이어져 있다. 별도의 조절 유전자에서 만들어지는 억제 단백질은 그 자체로는 작동자에 붙지 못하는 비활성 형태이다. 세포 안에 트립토판이 많아지면 트립토판이 억제 단백질에 결합해 모양을 바꾸고, 이 복합체가 작동자에 붙어 RNA 중합 효소의 전사를 막는다. 이처럼 최종 산물이 자기 합성 경로를 끄는 오페론을 억제성 오페론이라 하고, 이때 트립토판을 보조 억제자라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.b.49ca3abdd4d7",
+   "type": "paragraph",
+   "markdown": "젖당이 있을 때 켜지는 lac 오페론은 유도성 오페론이다. lac 오페론의 억제 단백질은 원래 활성 형태라 작동자에 붙어 있고, 유도자가 결합하면 떨어져 나간다. 두 경우 모두 억제 단백질이 작동자에 붙으면 전사가 멈춘다는 점은 같다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.b.691b3a1f7623",
+   "type": "heading",
+   "level": 2,
+   "text": "돌연변이로 읽기"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.b.7939813db434",
+   "type": "paragraph",
+   "markdown": "억제 단백질 유전자가 고장 나면 트립토판이 있어도 오페론이 계속 전사된다. 억제 단백질은 세포질로 퍼지는 단백질이므로 정상 유전자를 플라스미드로 넣어 주면 조절이 회복된다(트랜스 작용). 반면 작동자나 프로모터는 바로 옆 유전자에만 작용하는 DNA 부위이므로 다른 DNA에 정상 사본을 넣어도 회복되지 않는다(시스 작용).",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.trp-operon.b.892a0607eab9",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 오페론 돌연변이 표에서는 조건에 따라 발현이 바뀌는지부터 본다. 늘 켜져 있으면 억제가 작동하지 않는 것(억제 단백질 또는 작동자 이상), 늘 꺼져 있으면 전사가 시작되지 못하는 것(프로모터 이상)으로 나누고, 상보성 실험으로 시스·트랜스를 가린다."
+  }
+ ],
+ "keyFacts": [
+  "trp 오페론: 억제성, trp = 보조 억제자",
+  "억제 단백질 + trp → 작동자 결합 → 전사 정지",
+  "억제 단백질 유전자: 트랜스 / 작동자·프로모터: 시스"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.corepressor",
+   "ko": "보조 억제자",
+   "en": "corepressor",
+   "definition": "억제 단백질에 결합하여 억제 단백질이 작동자에 붙을 수 있게 하는 작은 분자"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.trp-operon-mutants.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.gene-regulation.lac-operon",
+  "mdeet-genetics.gene-regulation.rna-interference",
+  "mdeet-genetics.gene-regulation.eukaryotic-transcription",
+  "mdeet-genetics.gene-regulation.epigenetics",
+  "mdeet-genetics.gene-regulation.transcription-factor-domains",
+  "mdeet-genetics.gene-regulation.x-inactivation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/gene-regulation/sections/mdeet-genetics.gene-regulation.trp-operon.json",
+ "prerequisites": []
+}

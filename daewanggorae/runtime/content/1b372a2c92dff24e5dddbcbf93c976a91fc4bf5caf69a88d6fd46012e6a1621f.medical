@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.hydrates",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "카보닐 화합물의 수화",
+  "en": "Hydration of Carbonyl Compounds"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydrates.lo.01",
+   "text": "카보닐 화합물과 물의 첨가 평형을 쓴다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydrates.lo.02",
+   "text": "치환기의 전자 효과와 입체 효과로 수화 평형 상수를 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydrates.b.8172cfac3247",
+   "type": "heading",
+   "level": 2,
+   "text": "gem-다이올과의 평형"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydrates.b.6fb1661cff6e",
+   "type": "paragraph",
+   "markdown": "알데하이드와 케톤은 물과 가역적으로 첨가 반응하여 한 탄소에 –OH가 두 개 붙은 수화물(gem-다이올)이 된다. 이 반응은 산과 염기 모두에 의해 빨라지지만, 촉매는 평형의 위치를 바꾸지 않는다. 대부분의 수화물은 분리하려 하면 물을 내놓고 다시 카보닐 화합물로 돌아간다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydrates.b.812cc1793322",
+   "type": "heading",
+   "level": 2,
+   "text": "평형의 위치"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydrates.b.2bc382817552",
+   "type": "paragraph",
+   "markdown": "알킬기는 전자를 밀어 카보닐 탄소의 양전하를 줄이고, sp³ 수화물에서 주위를 붐비게 하므로 평형을 카보닐 쪽으로 옮긴다. 그래서 수화 평형 상수는 폼알데하이드 > 아세트알데하이드 > 아세톤 순이다. Cl₃C–나 CF₃–처럼 전자를 강하게 끄는 기는 카보닐을 불안정하게 하여 수화물 쪽을 유리하게 하며, 클로랄의 수화물은 안정한 고체로 분리된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydrates.b.139f623085c1",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** K의 크기를 비교할 때 전자 효과(끄는 기 ↑, 미는 기 ↓)와 입체 효과(큰 기 ↓)를 따로 따진다."
+  }
+ ],
+ "keyFacts": [
+  "R₂C=O + H₂O ⇌ R₂C(OH)₂",
+  "HCHO > CH₃CHO > (CH₃)₂CO",
+  "전자를 끄는 기 → 수화물 유리"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.geminal-diol",
+   "ko": "gem-다이올",
+   "en": "geminal diol",
+   "definition": "한 탄소에 –OH 두 개가 붙은 화합물로 카보닐 수화물에 해당한다"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.carbonyl-hydration.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+  "mdeet-organic-chemistry.carbonyl.aldol-enolate",
+  "mdeet-organic-chemistry.carbonyl.nucleophilic-addition",
+  "mdeet-organic-chemistry.carbonyl.carboxylic-acids"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.hydrates.json",
+ "prerequisites": []
+}

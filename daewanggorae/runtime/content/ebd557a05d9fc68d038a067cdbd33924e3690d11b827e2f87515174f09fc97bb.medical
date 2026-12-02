@@ -1,0 +1,48 @@
+{
+  "id": "obstetrics.chapter.labor",
+  "subjectId": "obstetrics",
+  "title": "정상 분만과 분만 진행 평가",
+  "status": "partial",
+  "sections": [
+    {
+      "id": "obstetrics.labor.onset-stages",
+      "title": {
+        "ko": "분만 개시와 분만 단계",
+        "en": "Onset and Stages of Labor"
+      },
+      "path": "domains/07-obgyn-pediatrics/subjects/obstetrics/chapters/labor/sections/obstetrics.labor.onset-stages.json"
+    },
+    {
+      "id": "obstetrics.labor.mechanism-presentation",
+      "title": {
+        "ko": "태위·태향과 분만 기전",
+        "en": "Fetal Presentation, Position and Mechanisms of Labor"
+      },
+      "path": "domains/07-obgyn-pediatrics/subjects/obstetrics/chapters/labor/sections/obstetrics.labor.mechanism-presentation.json"
+    },
+    {
+      "id": "obstetrics.labor.maternal-intrapartum-care",
+      "title": {
+        "ko": "분만 중 모체 평가와 돌봄",
+        "en": "Maternal Assessment and Care During Labor"
+      },
+      "path": "domains/07-obgyn-pediatrics/subjects/obstetrics/chapters/labor/sections/obstetrics.labor.maternal-intrapartum-care.json"
+    },
+    {
+      "id": "obstetrics.labor.fetal-monitoring",
+      "title": {
+        "ko": "분만 중 태아 상태 평가",
+        "en": "Assessment of Fetal Status During Labor"
+      },
+      "path": "domains/07-obgyn-pediatrics/subjects/obstetrics/chapters/labor/sections/obstetrics.labor.fetal-monitoring.json"
+    },
+    {
+      "id": "obstetrics.labor.dystocia-augmentation",
+      "title": {
+        "ko": "분만 진행 이상과 촉진의 원리",
+        "en": "Labor Dystocia and Principles of Augmentation"
+      },
+      "path": "domains/07-obgyn-pediatrics/subjects/obstetrics/chapters/labor/sections/obstetrics.labor.dystocia-augmentation.json"
+    }
+  ]
+}

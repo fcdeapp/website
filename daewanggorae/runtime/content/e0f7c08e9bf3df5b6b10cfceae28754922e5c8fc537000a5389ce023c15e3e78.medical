@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.respiration.fermentation",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "respiration",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "발효와 산소 유무에 따른 대사",
+  "en": "Fermentation and Oxygen-Dependent Metabolism"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.respiration.fermentation.lo.01",
+   "text": "알코올 발효와 젖산 발효의 반응을 비교한다."
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fermentation.lo.02",
+   "text": "발효에서 NAD⁺가 재생되는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fermentation.lo.03",
+   "text": "기체 교환량으로 호흡과 발효를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.respiration.fermentation.b.f180b0fdc386",
+   "type": "heading",
+   "level": 2,
+   "text": "NAD⁺를 되살리는 반응"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fermentation.b.4be003ace53c",
+   "type": "paragraph",
+   "markdown": "해당 과정은 포도당 1분자를 피루브산 2분자로 바꾸며 ATP 2분자(순)와 NADH 2분자를 만든다. 산소가 있으면 NADH의 전자는 전자 전달계로 가고, 피루브산은 미토콘드리아에서 완전히 산화된다. 산소가 없으면 전자 전달계가 멈추므로 NADH를 다른 방식으로 NAD⁺로 되돌려야 해당 과정이 계속된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fermentation.b.a6bf91f51945",
+   "type": "paragraph",
+   "markdown": "효모의 알코올 발효에서는 피루브산이 CO₂를 잃고 아세트알데하이드가 된 뒤 NADH에 의해 에탄올로 환원된다. 근육의 젖산 발효에서는 피루브산이 직접 젖산으로 환원되며 CO₂가 나오지 않는다. 두 발효 모두 ATP는 해당 과정의 2분자뿐이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fermentation.b.724f56854a30",
+   "type": "equation",
+   "latex": "\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\,\\text{C}_2\\text{H}_5\\text{OH} + 2\\,\\text{CO}_2",
+   "caption": "알코올 발효의 전체 반응이다."
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fermentation.b.7ed8f3b763ff",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 조건별 O₂ 소비량, CO₂ 생성량, 에탄올 생성량이 표로 나온다. 소비한 O₂와 생성한 CO₂의 비(호흡률), 에탄올과 CO₂의 비로 각 조건의 대사를 판별한다."
+  }
+ ],
+ "keyFacts": [
+  "발효는 NADH를 산화해 NAD⁺를 재생한다.",
+  "알코올 발효: 포도당 → 에탄올 2 + CO₂ 2",
+  "발효의 ATP 수율은 포도당당 2분자"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.alcoholic-fermentation",
+   "ko": "알코올 발효",
+   "en": "alcoholic fermentation",
+   "definition": "피루브산을 에탄올과 CO₂로 바꾸는 무산소 대사"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.metabolism.yeast-fermentation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.respiration.oxidative-phosphorylation",
+  "mdeet-biochemistry.respiration.glycolysis-tca",
+  "mdeet-biochemistry.respiration.fuel-oxidation",
+  "mdeet-biochemistry.respiration.fatty-acid-oxidation",
+  "mdeet-biochemistry.respiration.ketone-bodies",
+  "mdeet-biochemistry.respiration.pentose-phosphate"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/respiration/sections/mdeet-biochemistry.respiration.fermentation.json",
+ "prerequisites": []
+}

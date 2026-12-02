@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "nomenclature-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "에폭사이드",
+  "en": "Epoxides"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.lo.01",
+   "text": "에폭사이드의 합성 방법을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.lo.02",
+   "text": "고리 무리 때문에 에폭사이드가 반응성이 큰 것을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.lo.03",
+   "text": "산과 염기 조건에서 고리 열림의 위치와 입체화학을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.b.af001ff4c0f4",
+   "type": "heading",
+   "level": 2,
+   "text": "팽팽한 삼원 고리"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.b.884e9908192f",
+   "type": "paragraph",
+   "markdown": "에폭사이드는 산소 하나와 탄소 둘로 이루어진 삼원 고리 에테르이다. 알켄을 mCPBA 같은 과산 카복실산과 반응시키면 산소 원자 하나가 이중 결합의 한쪽 면에 한 번에 붙어 에폭사이드가 생기며, 알켄의 cis/trans 배열이 그대로 보존된다. 결합각이 60° 근처로 눌려 고리 무리가 크기 때문에, 보통의 에테르와 달리 친핵체에 의해 쉽게 열린다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.b.8fc8fc67391b",
+   "type": "heading",
+   "level": 2,
+   "text": "어느 탄소가 공격받는가"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.b.a0c486aea07b",
+   "type": "paragraph",
+   "markdown": "염기 조건에서는 CH₃O⁻, OH⁻, 그리냐르 시약처럼 강한 친핵체가 SN2로 고리를 연다. 이때 입체 장애가 작은, 치환기가 적은 탄소가 공격받는다. 산 조건에서는 먼저 산소가 양성자화되어 C–O 결합이 길어지고, 양전하가 치환기가 많은 탄소에 더 많이 실린다. 그래서 물이나 알코올 같은 약한 친핵체가 치환기가 많은 탄소를 공격한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.b.1c192eaaeb53",
+   "type": "paragraph",
+   "markdown": "두 경우 모두 친핵체는 산소의 반대쪽 면에서 들어오므로 anti 배열이 된다. 사이클로헥센 옥사이드를 산성 수용액에서 열면 trans-1,2-다이올이 생긴다. 이는 OsO₄로 얻는 cis-다이올과 대비된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.epoxides.b.9eb7b700e94b",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 에폭사이드 고리 열림 문제는 조건이 산성인지 염기성인지로 공격 탄소를 먼저 정하고, 친핵체가 붙은 탄소와 OH가 남은 탄소를 구별하여 생성물의 이름(몇 차 알코올인지)을 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "과산 + 알켄 → 에폭사이드(입체 배열 보존)",
+  "염기: 덜 치환된 탄소 공격(SN2) / 산: 더 치환된 탄소 공격",
+  "고리 열림은 anti → trans-다이올"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.epoxide",
+   "ko": "에폭사이드",
+   "en": "epoxide",
+   "definition": "산소 원자 하나와 탄소 원자 둘로 이루어진 삼원 고리 에테르"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.epoxide-ring-opening.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature",
+  "mdeet-organic-chemistry.nomenclature-structure.conformations",
+  "mdeet-organic-chemistry.nomenclature-structure.spectroscopy",
+  "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers",
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/nomenclature-structure/sections/mdeet-organic-chemistry.nomenclature-structure.epoxides.json",
+ "prerequisites": []
+}

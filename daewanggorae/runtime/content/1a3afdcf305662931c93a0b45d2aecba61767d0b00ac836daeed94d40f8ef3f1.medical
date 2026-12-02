@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "laboratory-medicine.analytical-interpretation.detection-quantification",
+  "subjectId": "laboratory-medicine",
+  "chapterId": "analytical-interpretation",
+  "title": {
+    "ko": "검출·정량 한계와 측정 범위",
+    "en": "Detection Limits, Quantification Limits and Measuring Intervals"
+  },
+  "learningObjectives": [
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.lo.01",
+      "text": "공시료·검출·정량 한계가 답하는 질문과 확률·성능 조건을 구별한다."
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.lo.02",
+      "text": "분석측정구간·교정 관계·직선성과 희석 후 보고가능구간을 연결한다."
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.lo.03",
+      "text": "불검출·정량한계 미만·상한 초과 결과와 연속 저농도 자료를 해석한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.001",
+      "type": "heading",
+      "text": "공시료의 신호에서 출발하는 검출",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.002",
+      "type": "paragraph",
+      "markdown": "분석물이 없는 검체에서도 검출기에 정확히 0의 신호만 나타나지는 않는다. 시약과 검체 기질의 배경, 검출기의 잡음, 소량의 오염이 신호 분포를 만든다. 공시료한계(limit of blank, LoB)는 명시된 확률 조건에서 공시료로부터 기대되는 결과의 상한을 나타낸다. 공시료와 비슷한 신호를 모두 분석물이 있다고 분류하면 없는 물질을 검출했다고 보고하는 일이 생긴다. 낮은 양의 물질이 있는지를 판단하려면 먼저 이 배경 분포를 알아야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.003",
+      "type": "paragraph",
+      "markdown": "검출한계(limit of detection, LoD)는 정해진 확률로 공시료와 구별하여 검출할 수 있는 낮은 분석물 수준에 관한 성능이다. 동일한 저농도 검체라도 반복 신호가 흔들리므로 검출은 농도 하나에서 갑자기 완벽해지는 현상이 아니다. 공시료를 잘못 양성으로 판단할 확률과 낮은 농도의 실제 신호를 놓칠 확률을 함께 고려한다. 검출한계를 설명할 때에는 어떤 검체와 반복 조건에서 어떤 판정 규칙을 적용했는지 밝혀야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.004",
+      "type": "paragraph",
+      "markdown": "LoB는 공시료의 결과 분포에, LoD는 저농도 분석물이 존재하는 검체를 공시료와 구별하는 능력에 초점을 둔다. 기질이 다른 물이나 단순 용액만으로 얻은 배경이 실제 환자 검체의 배경을 대표하지 못할 수도 있다. 시약 로트와 장비, 실험 기간이 달라질 때 저농도 분포가 안정적인지도 확인한다. 제조사가 제시한 수치를 검사실에서 확인하는 검증과 처음부터 성능을 설정하는 평가는 목적과 필요한 자료의 범위가 다르다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.005",
+      "type": "heading",
+      "text": "검출된 양을 수치로 보고할 조건",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.006",
+      "type": "paragraph",
+      "markdown": "정량한계(limit of quantitation, LoQ)는 미리 정한 정확성 관련 성능 요구를 충족하면서 양을 수치화할 수 있는 낮은 농도다. 요구에는 비정밀도 또는 편향과 총오차 등 정량 목적에 맞는 기준이 반영된다. 모든 분석물에 하나의 CV나 오차 백분율을 동일하게 적용하여 정의하는 것은 적절하지 않다. 정량한계는 검출 능력뿐 아니라 임상적 사용에 필요한 정량 성능을 만족하는지를 묻는다. 따라서 물질의 존재를 알아차리는 수준과 신뢰할 만한 수치를 주는 수준이 달라질 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.007",
+      "type": "paragraph",
+      "markdown": "일반적으로 정량한계가 검출한계보다 낮게 설정되지는 않는다. 검출은 가능하나 정량 요건을 만족하지 못하는 구간에서는 존재를 시사하는 신호와 정확한 농도 추정의 한계를 함께 전달해야 한다. 장비 내부 계산에 숫자가 생겼다는 이유로 모두 정량값으로 보고하면 저농도 산포를 질환 변화로 오인할 수 있다. 결과지에 ‘검출되었으나 정량한계 미만’이라고 쓰는 것은 정보가 없다는 뜻이 아니라 확인된 존재 정보와 미확보 정량 정보를 구분한 표현이다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.008",
+      "type": "paragraph",
+      "markdown": "정량한계를 비정밀도만으로 설정한 경우에는 그 목표와 측정 조건을 명시한다. 편향을 평가할 적절한 기준물질이 부족하여 정량값의 일부 성능만 확인했을 수 있기 때문이다. 낮은 농도에서 잘 반복된다는 사실은 동일 농도에서 참값과 가깝다는 관찰을 대신하지 않는다. 저농도 성능을 진료에 사용할 때에는 목표 농도 부근의 정밀도 자료, 교정과 기준값의 근거, 간섭 및 검체 기질의 영향을 함께 확인한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.009",
+      "type": "heading",
+      "text": "불검출·한계 미만·음성의 다른 정보",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.010",
+      "type": "paragraph",
+      "markdown": "‘불검출’은 사용한 검출 절차와 해당 검체에서 존재를 확인할 만한 신호를 얻지 못했다는 뜻이다. 물질이 절대적으로 없거나 생체 내 양이 정확히 0이라는 결론은 포함하지 않는다. ‘정량한계 미만’은 수치를 충분한 성능으로 결정할 수 없는 범위라는 뜻이며, 검출 여부를 따로 표시했는지에 따라 정보량이 달라진다. 한계 미만이라는 말만 제시되었다면 사용한 한계의 종류와 실제 보고 규칙을 확인해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.011",
+      "type": "paragraph",
+      "markdown": "정성검사에서 ‘음성’은 그 검사의 판정 기준에 따른 범주다. 정량검사의 LoD와 임상 선별 기준, 확진에 사용하는 결정값은 서로 다른 목적으로 설정될 수 있다. 예를 들어 분석적으로 매우 낮은 양을 검출할 수 있어도 질환을 잘 구별하려면 다른 농도에서 판정 기준을 정할 수 있다. 분석적 검출 능력을 질환자가 양성이 되는 비율인 임상적 민감도로 바꾸어 읽으면 검체의 성능과 환자 집단에서의 성능을 혼동한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.012",
+      "type": "paragraph",
+      "markdown": "신호를 교정곡선에 대입하는 과정에서 계산된 농도가 작은 음수가 될 수도 있다. 배경 근처에서 신호가 흔들리면 생기는 수학적 결과이며 실제 생체 물질의 양이 음수라는 의미는 아니다. 적절한 보고는 검증된 하한과 표기 규칙에 따라 이루어진다. 임의로 작은 값을 모두 0으로 바꾸거나 음수 계산값의 비율을 구하는 방식은 배경 부근의 불확실성을 감추고 이후의 평균, 변화율, 추세 분석에 영향을 준다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.013",
+      "type": "heading",
+      "text": "분석측정구간과 직선성",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.014",
+      "type": "paragraph",
+      "markdown": "분석측정구간(analytical measuring interval)은 지정된 측정 절차가 추가적인 검체 희석이나 농축 없이 필요한 성능으로 결과를 제공할 수 있는 구간이다. 구간의 양끝은 신호가 표시되는 범위가 아니라 검증된 성능의 범위로 이해한다. 낮은 쪽에서는 검출과 정량 성능이, 높은 쪽에서는 반응 특성과 검출기 포화 및 직선성 등이 제한 요인이 될 수 있다. 장비 화면에 나타나는 지시 범위가 임상 결과로 보고할 수 있는 구간과 언제나 일치하는 것은 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.015",
+      "type": "paragraph",
+      "markdown": "측정 절차의 직선성은 검체의 실제 농도 변화에 대해 보고 농도가 비례적인 관계를 유지하는 성질이다. 반면 교정곡선은 교정물질의 농도와 검출 신호 사이의 관계를 모델링한다. 면역측정법처럼 신호와 농도의 관계가 비선형이어도 적절한 교정 모델을 거치면 보고 농도와 실제 농도의 관계는 허용 범위에서 직선성을 가질 수 있다. 교정곡선이 굽어 있다는 사실만으로 그 검사 결과가 부적절하다고 판정할 수는 없다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.016",
+      "type": "paragraph",
+      "markdown": "직선성을 평가할 때에는 서로 알려진 비율로 혼합한 여러 농도 수준의 결과를 관찰하여 관계의 일탈을 살핀다. 전체 상관계수가 높아도 구간 일부에서 임상적으로 중요한 비선형성이 남을 수 있다. 또한 농도 관계가 비례적이라는 사실이 절대값의 진실성을 보장하지는 않는다. 모든 농도에서 일정한 비율로 높게 측정되는 방법도 좋은 직선성을 보일 수 있으므로 편향과 직선성의 평가는 각각의 질문에 맞추어 수행한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.017",
+      "type": "heading",
+      "text": "상한을 넘은 검체와 희석의 검증",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.018",
+      "type": "paragraph",
+      "markdown": "검체 농도가 측정구간의 상한을 넘으면 검증된 희석 절차를 거쳐 농도를 구할 수 있다. 희석 후 측정한 값에 희석배수를 적용하는 계산은 단순하지만 그 계산이 성립하려면 희석으로 분석물의 반응성이 적절히 유지되어야 한다. 사용한 희석액의 조성과 희석 방식, 허용 배수 및 희석 후 농도가 검증 범위에 드는지를 확인한다. 아무 액체로나 희석하면 된다는 가정은 기질과 반응 조건의 변화를 무시한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.019",
+      "type": "paragraph",
+      "markdown": "희석회수율은 예상값에 비해 희석 후 환산값이 얼마나 유지되는지 평가하는 데 도움이 된다. 여러 희석배수에서 값이 일관되지 않으면 간섭물질 농도의 변화, 항체 결합 특성, 흡착이나 분석물 안정성 등을 검토한다. 반대로 배수별 결과가 일치해도 모든 종류의 간섭이 배제되지는 않는다. 희석은 측정범위를 확장하는 절차이면서 일부 간섭을 조사하는 도구이므로 어떤 질문에 사용했는지를 명확히 해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.020",
+      "type": "paragraph",
+      "markdown": "검출기가 포화되거나 반응시약의 용량이 한계에 이르면 농도가 증가해도 신호가 충분히 늘지 않을 수 있다. 면역측정법의 고농도 훅 효과처럼 매우 높은 분석물 농도가 오히려 낮은 결과를 만드는 상황도 있다. 이런 결과는 단순히 상한 초과 표지가 붙는 형태로만 나타나지 않는다. 임상 상황과 어긋난 낮은 값에 대해서도 검사 원리와 검증된 희석 재측정을 검토할 수 있으며, 실제 적용은 해당 분석법의 절차에 따른다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.021",
+      "type": "heading",
+      "text": "보고가능구간과 결과 전달",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.022",
+      "type": "paragraph",
+      "markdown": "보고가능구간은 검사실이 검증한 희석 등 추가 절차를 포함하여 실제 환자 결과를 보고할 수 있는 범위다. 일차 측정구간보다 넓어질 수 있지만 무한히 확장되는 것은 아니다. 예를 들어 허용된 최대 희석 뒤에도 상한을 넘으면 정량값 대신 해당 범위를 초과한다고 보고할 수 있다. 어느 단계에서 얻은 값인지, 최종 단위와 희석배수가 올바르게 반영되었는지 확인해야 한다. 희석 전후의 내부값을 혼동하면 정확한 측정 후에도 큰 보고 오류가 생긴다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.023",
+      "type": "paragraph",
+      "markdown": "측정 가능한 하한과 상한, 정량한계 및 임상 결정값은 각각 답하는 질문이 다르므로 결과지의 주석도 그 차이를 보존해야 한다. ‘미만’이나 ‘초과’라는 부등호는 자료의 일부이며 숫자만 전산으로 가져오면서 삭제하면 안 된다. 단위도 함께 유지한다. 결과가 경계에 가까울수록 보고값의 자릿수나 반올림 규칙이 판정에 영향을 줄 수 있으므로 검증된 보고 체계를 사용하고 임의로 자릿수를 늘려 확정적인 인상을 주지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.024",
+      "type": "heading",
+      "text": "저농도 연속값을 비교할 때",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.025",
+      "type": "paragraph",
+      "markdown": "가상의 분석물에서 첫 결과가 ‘정량한계 미만’이고 다음 결과가 정량 가능한 낮은 값으로 바뀌었다면 두 수치의 정확한 배수를 계산할 수 없다. 첫 값을 0, 한계값 또는 한계값의 절반으로 대체하는 선택은 실제 관측이 아니라 통계적 가정이다. 연구에서는 검열자료 처리 방법을 정하고 그 민감도를 분석해야 한다. 개인 진료에서는 검출 여부와 사용한 방법, 채혈 시점 및 임상 맥락을 보존하여 어떤 변화가 확인되었는지 설명한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.026",
+      "type": "paragraph",
+      "markdown": "검출 부근의 신호가 반복 검사에서 양성과 음성을 오갈 때에는 검출 확률과 검체 조건을 함께 고려한다. 낮은 양이 실제로 존재하면서도 일부 반복에서 신호가 경계 아래로 내려갈 수 있다. 오염이나 검체 간 잔류 이월도 저농도 신호를 만들 수 있으므로 반복성만으로 원인을 정하지 않는다. 새로운 검체, 공시료와 관리기록, 필요한 대체 방법을 목적에 맞게 조합하여 분석적으로 확인할 수 있는 범위와 생물학적 변화의 가능성을 나누어 평가한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification.b.027",
+      "type": "table",
+      "data": {
+        "title": "범위와 한계가 보존하는 정보",
+        "columns": [
+          "표현",
+          "확인하는 질문",
+          "해석에 남는 조건"
+        ],
+        "rows": [
+          [
+            "LoB",
+            "공시료에서 어느 신호까지 기대되는가",
+            "공시료·오판정 확률"
+          ],
+          [
+            "LoD",
+            "낮은 양을 배경과 구별하는가",
+            "검출 확률·검체·방법"
+          ],
+          [
+            "LoQ",
+            "정량 성능 목표를 만족하는가",
+            "미리 정한 정확성 관련 요구"
+          ],
+          [
+            "분석측정구간",
+            "지정 절차에서 수치화 가능한가",
+            "정밀도·편향·직선성 등"
+          ],
+          [
+            "희석 후 보고가능구간",
+            "검증된 추가 처리로 보고 가능한가",
+            "희석액·배수·회수·최종 단위"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 진단검사의학 전문가 검수 미실시",
+      "특정 검사·장비별 도입 검증 및 임상 기준 적용의 승인 자료가 아님"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/laboratory-medicine/chapters/analytical-interpretation/sections/laboratory-medicine.analytical-interpretation.detection-quantification.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

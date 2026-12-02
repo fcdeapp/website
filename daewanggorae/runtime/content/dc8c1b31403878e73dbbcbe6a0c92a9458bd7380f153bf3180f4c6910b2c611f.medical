@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.colligative",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "용액의 총괄성",
+  "en": "Colligative Properties"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.lo.01",
+   "text": "총괄성이 용질 입자 수에만 의존함을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.lo.02",
+   "text": "어는점 내림과 끓는점 오름을 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.lo.03",
+   "text": "반트 호프 인자로 전해질의 해리를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.b.18642d80e5e9",
+   "type": "heading",
+   "level": 2,
+   "text": "입자의 수가 결정한다"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.b.70e4b2e75df3",
+   "type": "paragraph",
+   "markdown": "비휘발성 용질을 녹이면 용액의 증기압이 낮아지고, 끓는점은 오르며, 어는점은 내려가고, 반투막을 사이에 두고 삼투압이 생긴다. 이 네 성질은 용질의 종류가 아니라 녹아 있는 입자의 농도에만 의존하므로 총괄성이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.b.ad69d2ee6784",
+   "type": "equation",
+   "latex": "\\Delta T_f = i\\,K_f\\,m, \\qquad \\Delta T_b = i\\,K_b\\,m, \\qquad \\pi = i\\,MRT",
+   "caption": "i는 반트 호프 인자, m은 질량 몰랄 농도, M은 몰 농도이다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.b.1512d8a2f062",
+   "type": "paragraph",
+   "markdown": "전해질은 해리해 입자 수가 늘어난다. 완전히 해리한다고 보면 NaCl은 i = 2, CaCl₂는 i = 3이다. 반대로 어는점 내림 측정값을 Kf·m으로 나누면 i를 얻을 수 있고, 이것으로 화합물이 몇 개의 이온으로 해리하는지 판단한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.b.e4fa49fe48e0",
+   "type": "paragraph",
+   "markdown": "서로 다른 용액을 비교할 때는 '입자 농도 = i × 농도'를 먼저 계산한다. 입자 농도가 큰 용액일수록 증기압은 낮고, 어는점은 낮고, 끓는점과 삼투압은 높다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.colligative.b.c03085c81969",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 용액별 용질, 농도, 측정값이 표로 주어진다. 각 행의 i × m을 옆에 적어 두면 모든 총괄성 비교가 한 번에 끝난다. 묽은 용액에서 몰랄 농도와 몰 농도를 같다고 보는 조건이 있는지 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "총괄성은 용질 입자 수에만 의존한다.",
+  "ΔTf = i·Kf·m",
+  "입자 농도가 클수록 증기압은 낮고 삼투압은 높다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.van-t-hoff-factor",
+   "ko": "반트 호프 인자",
+   "en": "van 't Hoff factor",
+   "definition": "용질 1 mol이 녹아 만드는 입자의 몰수"
+  },
+  {
+   "conceptId": "concept.mdeet.molality",
+   "ko": "질량 몰랄 농도",
+   "en": "molality",
+   "definition": "용매 1 kg에 녹은 용질의 몰수"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.colligative-freezing-point.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.states-solutions.osmotic-pressure",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory",
+  "mdeet-general-chemistry.states-solutions.crystal-structures"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.colligative.json",
+ "prerequisites": []
+}

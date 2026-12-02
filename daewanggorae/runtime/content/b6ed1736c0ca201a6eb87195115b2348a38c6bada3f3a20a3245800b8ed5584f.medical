@@ -1,0 +1,84 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.bonding.potential-energy-curves",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "bonding",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "결합의 퍼텐셜 에너지 곡선",
+  "en": "Potential Energy Curves of Bonds"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.bonding.potential-energy-curves.lo.01",
+   "text": "핵간 거리에 따른 에너지 곡선에서 결합 길이와 결합 에너지를 읽는다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.potential-energy-curves.lo.02",
+   "text": "결합 길이와 결합 에너지가 항상 반비례하지는 않음을 예로 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.bonding.potential-energy-curves.b.e7a5e26d7c4e",
+   "type": "heading",
+   "level": 2,
+   "text": "인력과 반발력의 균형"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.potential-energy-curves.b.60d85e71529e",
+   "type": "paragraph",
+   "markdown": "두 원자가 멀리 있을 때의 에너지를 0으로 잡으면, 원자가 가까워지면서 전자와 상대 핵 사이의 인력으로 에너지가 낮아진다. 너무 가까워지면 두 핵 사이와 안쪽 전자 사이의 반발이 커져 에너지가 급격히 높아진다. 에너지가 가장 낮은 핵간 거리가 결합 길이이고, 그 깊이가 결합 에너지(결합 해리 에너지)이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.potential-energy-curves.b.52e93b152bfa",
+   "type": "paragraph",
+   "markdown": "곡선의 기울기는 힘과 관련된다. 결합 길이보다 짧은 거리에서는 거리가 줄수록 에너지가 높아지므로 원자를 떼어 놓으려는 반발이 우세하고, 결합 길이보다 긴 거리에서는 끌어당기는 인력이 우세하다. 일반적으로 같은 족에서 원자가 클수록 결합 길이는 길고 결합 에너지는 작지만, F₂는 원자가 작아 비공유 전자쌍 사이의 반발이 커서 Cl₂보다 결합 에너지가 작다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.potential-energy-curves.b.5b046395646a",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** 최솟값의 가로 좌표에서 결합 길이를, 세로 좌표의 절댓값에서 결합 에너지를 읽고, 곡선의 기울기 부호로 힘의 방향을 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "곡선의 최소점: 결합 길이와 결합 에너지",
+  "결합 길이보다 짧으면 반발 우세",
+  "F₂ 결합 에너지 < Cl₂"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.bond-dissociation-energy",
+   "ko": "결합 해리 에너지",
+   "en": "bond dissociation energy",
+   "definition": "기체 상태 분자의 결합 1 mol을 끊어 원자로 만드는 데 필요한 에너지"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.potential-energy-diatomics.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.bond-enthalpy",
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-general-chemistry.bonding.mo-theory",
+  "mdeet-general-chemistry.bonding.intermolecular-forces",
+  "mdeet-general-chemistry.bonding.resonance-formal-charge",
+  "mdeet-general-chemistry.bonding.hybridization"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/bonding/sections/mdeet-general-chemistry.bonding.potential-energy-curves.json",
+ "prerequisites": []
+}

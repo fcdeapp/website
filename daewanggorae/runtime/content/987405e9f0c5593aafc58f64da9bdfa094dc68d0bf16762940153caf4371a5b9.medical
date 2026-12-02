@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radiology.chest-reading.airspace-interstitial",
+  "subjectId": "radiology",
+  "chapterId": "chest-reading",
+  "title": {
+    "ko": "폐포성·간질성 음영의 형성과 감별",
+    "en": "Airspace and Interstitial Opacities"
+  },
+  "learningObjectives": [
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.lo.01",
+      "text": "공기공간 충만·간질 증가·용적 감소를 음영 형성과 연결한다."
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.lo.02",
+      "text": "분포·시간·혈관·흉막 소견으로 폐부종·감염·출혈의 영상 감별을 구성한다."
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.lo.03",
+      "text": "CT의 간유리·경화·망상 및 소엽 분포 용어를 관찰 조건과 함께 해석한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "음영 증가를 만드는 두 경로"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.002",
+      "type": "paragraph",
+      "markdown": "폐의 음영은 공기와 혈액, 폐포벽과 간질 조직이 함께 만드는 결과이다. 폐포 안 공기가 액체나 세포 성분으로 대체되면 공기공간의 투과성이 줄고, 간질에 물이나 조직이 늘어도 음영이 증가한다. 여기에 폐 자체의 부피가 감소하면 같은 조직이 더 좁은 공간에 모여 짙어진다. 따라서 하얀 폐를 해석할 때에는 어떤 물질이 늘었는지, 어느 구획에 있는지와 공기량·용적이 어떻게 바뀌었는지를 함께 추론한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.003",
+      "type": "paragraph",
+      "markdown": "폐포성 또는 공기공간 음영은 폐포 안 공기가 감소하면서 이웃한 공기공간의 변화가 합쳐져 생긴다. 병변의 가장자리가 흐리다가 서로 융합하고, 폐혈관 윤곽이 가려지거나 공기기관지음영이 나타날 수 있다. 경화(consolidation)는 이러한 공기 소실이 충분히 진행하여 조밀해진 영역을 기술한다. 이는 원인 물질을 특정하는 이름이 아니므로 감염성 삼출물, 부종액과 혈액 및 세포성 병변은 임상적으로 다른 과정을 거치면서도 유사한 명암을 만들 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.004",
+      "type": "paragraph",
+      "markdown": "간질은 폐포 사이의 벽뿐 아니라 기관지·혈관 주위와 소엽 사이의 지지 조직을 포함한다. 이 부위가 두꺼워지면 가는 선과 망상 음영, 작은 결절 모양의 중첩이 나타날 수 있다. 두꺼워지는 원인은 액체, 염증세포·종양세포와 섬유화 등으로 다양하다. 실제 질환에서는 폐포와 간질의 변화가 함께 존재하므로 두 패턴을 배타적인 병명으로 취급하기보다 우세한 형태와 동반 소견을 나누어 기술하는 편이 적절하다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.005",
+      "type": "paragraph",
+      "markdown": "단순촬영에서는 작은 구조가 여러 층 겹쳐 보이므로 망상 음영이 실제로 어느 해부 구획에서 생겼는지 분리하기 어렵다. 공기공간 안의 작은 병변들이 합쳐져 간질성 패턴처럼 보이거나, 간질과 혈관의 중첩이 폐포성 흐림처럼 보일 수도 있다. 원래 있던 만성 선상 음영 위에 급성 부종이나 감염이 더해진 경우에는 과거 영상이 구조 변화의 바탕을 보여 준다. 패턴 분류의 목적은 현미경 진단을 대신하는 데 있지 않고 추가 평가의 방향을 정하는 데 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "분포를 해부학적 경로에 연결하기"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.007",
+      "type": "paragraph",
+      "markdown": "한 엽을 채우는 경화는 엽 경계와 공기기관지의 관계를 살펴 위치를 정한다. 여러 군데의 반점 음영에서는 기관지 주위인지, 말초인지, 중력 의존 부위인지 구분한다. 기도 안으로 들어온 물질은 기관지 분포와 체위의 영향을 받고, 혈관을 통해 전달되는 과정은 다른 분포를 만들 수 있다. 동일한 감염도 숙주와 병기에 따라 엽성·다초점·간질성 형태로 나타나므로 형태와 임상 원인의 관계는 확률적으로 해석한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.008",
+      "type": "paragraph",
+      "markdown": "중심부와 말초부, 위아래의 우세 분포는 질환 후보의 상대적 가능성을 바꾼다. 양쪽 폐문 주위에 비교적 대칭인 공기공간 음영이 있으면 폐부종을 고려할 수 있고, 흡인이 의심되면 사건 당시의 체위와 의존 부위가 맞는지 확인한다. 그러나 만성 폐기종이나 국소 환기·관류 차이는 부종을 비대칭으로 만들 수 있다. 전형적인 분포를 찾는 과정과 전형적이지 않은 이유를 기존 폐 구조에서 찾는 과정이 함께 필요하다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.009",
+      "type": "paragraph",
+      "markdown": "시간축은 분포만으로 남는 후보를 좁혀 준다. 짧은 시간에 새로 나타나거나 빠르게 범위가 변하는 음영은 액체의 이동, 출혈과 급성 염증 등을 검토하게 한다. 오랜 기간 지속하는 선상·결절성 변화에는 만성 염증과 섬유화, 종양성 과정이 포함된다. 영상이 빨리 좋아졌다는 결과도 당시의 투약·체위·환기 조건을 함께 보아야 해석할 수 있다. 빠른 변화라는 단서를 하나의 질환에 독점적으로 배정하지 않고 그 시간에 가능한 기전을 비교한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "정수압 증가가 만드는 폐부종"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.011",
+      "type": "paragraph",
+      "markdown": "폐정맥과 모세혈관의 정수압이 높아지면 혈관 밖으로 이동하는 물이 증가한다. 간질과 림프 배액이 이를 감당하는 동안에는 혈관의 두드러짐과 간질 변화가 중심이지만, 처리 능력을 넘으면 폐포 안의 액체도 증가할 수 있다. 기관지 주위의 두꺼워짐, 소엽사이중격의 선과 열의 두꺼워짐, 흉수가 함께 나타날 수 있는 이유가 여기에 있다. 이러한 소견은 서로 관련되지만 모든 환자에서 일정한 순서로 나타나는 고정 단계는 아니다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.012",
+      "type": "paragraph",
+      "markdown": "선 자세에서는 정상적으로 폐기저부의 혈관이 위쪽보다 두드러지는 경향이 있다. 폐정맥압 상승에 따른 혈관 분포의 변화는 위쪽 혈관이 상대적으로 커지는 단서가 될 수 있다. 그러나 누운 자세에서는 중력에 의한 위아래 차이가 원래 줄어들어 비슷한 인상을 준다. 따라서 침상 AP에서 위쪽 혈관이 보인다는 사실만으로 혈류 재분포를 확정하지 않는다. 이전 영상의 자세와 혈관 윤곽, 간질 소견을 함께 비교해야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.013",
+      "type": "paragraph",
+      "markdown": "Kerley B선은 폐 주변부에서 흉막에 닿는 짧은 선으로 관찰되며 두꺼워진 소엽사이중격을 반영한다. 폐부종이 의심되는 상황에서는 간질에 액체가 늘었다는 근거가 되지만, 림프 배액을 방해하는 종양성 과정 등도 중격을 두껍게 만들 수 있다. 선의 존재뿐 아니라 매끈한지 불규칙한지, 양측성인지와 다른 폐부종 소견이 함께 있는지 살핀다. 장기간 남는 선상 음영은 이전의 급성 체액 변화와 다른 시간 정보를 제공한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.014",
+      "type": "paragraph",
+      "markdown": "폐포성 부종은 중심부의 융합성 음영으로 보일 수 있고 공기기관지음영이 동반되기도 한다. 심장 확대와 흉수, 혈관·간질의 변화가 같은 방향의 설명을 지지하면 정수압성 원인의 가능성이 높아진다. 다만 급성으로 압력이 변했거나 기존 심장 크기가 작은 환자에서는 심장 확대가 뚜렷하지 않을 수 있다. 반대로 커진 심장 음영과 양측 음영이 함께 있다고 모든 음영이 심장 원인인 것은 아니므로 감염·출혈과의 공존을 평가한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "투과성 손상·감염·출혈의 비교"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.016",
+      "type": "paragraph",
+      "markdown": "혈관과 폐포 장벽의 투과성이 증가하는 폐손상에서도 간질과 폐포로 액체가 이동한다. 이때 보이는 양측 경화와 산소화 악화는 정수압성 부종과 겹칠 수 있으며, 흉부영상 한 장으로 두 기전을 완전히 구별하기 어렵다. 심장·체액 상태와 손상 유발 상황, 산소화 및 시간 경과를 대조해야 한다. 가슴 사진의 범위와 농도는 폐손상의 한 측면이며 그 자체로 임상 증후군의 모든 진단 조건을 충족시키지는 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.017",
+      "type": "paragraph",
+      "markdown": "감염은 폐포 충만, 작은기도 염증과 간질 반응을 서로 다른 비중으로 일으킨다. 발열과 가래, 염증 지표 및 면역 상태는 영상 패턴의 사전 가능성을 바꾸지만 특정 병원체를 영상만으로 안정적으로 지정하기는 어렵다. 엽성 경화를 세균, 간질성 음영을 바이러스라고 일대일 대응시키면 중첩과 예외를 놓친다. 공동과 흉막액, 기도 중심 분포처럼 추가로 보이는 소견을 기술하고 필요한 미생물·임상 자료와 연결한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.018",
+      "type": "paragraph",
+      "markdown": "폐포출혈에서는 혈액이 공기공간을 차지하여 경화와 간유리음영이 생길 수 있다. 객혈과 혈색소 감소, 항응고 노출이나 전신 염증·신장 관련 소견은 감별 방향을 정하는 자료가 된다. 영상이 양측 폐부종과 비슷해도 체액 과다만으로 설명되지 않는 임상 변화가 있으면 출혈의 가능성을 검토한다. 출혈의 존재와 원인은 영상 밖의 자료가 필요한 질문이며, 한 번의 흉부 촬영에서 전형적 모양이 없다는 이유로 임상적 의심을 없애지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.019",
+      "type": "heading",
+      "level": 2,
+      "text": "HRCT에서 쓰는 형태의 언어"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.020",
+      "type": "paragraph",
+      "markdown": "고해상도 CT(high-resolution CT, HRCT)는 작은 구조의 형태와 분포를 평가하는 데 적합한 획득·재구성을 이용한다. 단순촬영에서 겹쳐 보이던 선과 흐림을 소엽 중심부, 중격과 흉막면 등의 위치로 나누어 볼 수 있다. 이는 같은 병변을 더 크게 보는 것에 그치지 않고, 어떤 구조를 따라 변화가 생겼는지 묻는 관찰이다. 감쇠·창 설정의 물리적 원리는 기존 「CT 감쇠·창 설정과 조영 시기의 해석」과 연결하고 이 절에서는 패턴의 의미에 집중한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.021",
+      "type": "paragraph",
+      "markdown": "간유리음영(ground-glass opacity)은 CT에서 음영이 증가했지만 그 안의 혈관과 기관지 구조가 완전히 가려지지는 않는 상태를 가리킨다. 폐포가 부분적으로 차거나 영상의 분해능 아래에서 간질이 두꺼워지는 등 여러 기전이 같은 형태를 만든다. 경화에서는 이러한 구조의 윤곽이 더 뚜렷하게 가려진다. 두 용어는 관찰된 대비를 기술하며 염증의 활동성이나 가역성을 바로 의미하지 않는다. 2024 Fleischner 용어집은 간유리라는 표현의 구체적 적용을 CT에 한정한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.022",
+      "type": "paragraph",
+      "markdown": "CT에서 보이는 간유리음영도 흡기와 체위의 영향을 받는다. 충분히 팽창하지 않은 의존 부위에서는 공기가 줄어 실제 간질 질환과 비슷한 흐림이 나타날 수 있다. 필요한 경우 자세를 달리한 영상이나 다른 호흡 조건과 비교하여 중력 의존 변화가 남는지 확인한다. 얇은 절편과 적절한 표시 조건은 작은 구조를 구별하는 데 필요하지만, 좋은 기술로 얻은 영상에서도 물·세포·미세 섬유화가 같은 명암을 만들 수 있어 임상 해석이 이어져야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.023",
+      "type": "paragraph",
+      "markdown": "망상 음영에 견인성 기관지확장과 구조 왜곡, 벌집모양 변화가 동반되면 섬유성 재형성을 평가한다. 반면 중격이 매끈하게 두꺼워지고 체액 상태에 따라 빠르게 변한다면 다른 기전을 우선 검토한다. CT의 소엽 중심 결절, 림프 경로를 따르는 결절과 무작위 분포는 병변이 도달하거나 퍼지는 경로를 추론하는 언어이다. 작은 결절이 있다는 사실만으로 감염 또는 전이를 확정하지 않고 분포·동반 소견·숙주 조건을 함께 기술한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.024",
+      "type": "heading",
+      "level": 2,
+      "text": "비교 결과를 임상 추론으로 옮기기"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.025",
+      "type": "paragraph",
+      "markdown": "치료 뒤 영상이 남아 있으면 처음보다 어느 구획의 변화가 줄었는지 확인한다. 부종액이 감소하여 중심부 음영은 좋아져도 만성 간질 이상이나 국소 병변이 남을 수 있다. 임상 호전과 영상 소실이 항상 같은 속도로 진행하는 것도 아니다. 반대로 빠르게 넓어지는 새 음영과 호흡 지원 요구의 증가가 함께 있다면 단순한 회복 지연보다 새로운 폐손상이나 합병증을 검토한다. 비교할 때에는 획득 조건과 치료 시점을 일관되게 기록한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial.b.026",
+      "type": "paragraph",
+      "markdown": "음영의 해석은 형태를 기술한 뒤 분포와 시간, 동반 용적·흉막·혈관 소견을 결합하는 과정이다. 모든 원인을 긴 목록으로 나열하기보다 현재 자료가 지지하는 기전과 설명되지 않는 관찰을 명시하면 다음 검사 질문을 정하기 쉽다. 정수압성 부종을 지지하는 자료가 강한지, 기도 감염의 자료가 필요한지, 출혈이나 구조 재형성의 평가가 필요한지 구별한다. 흉부영상은 이 판단의 공간적 근거를 제공하며 치료 선택의 상세는 해당 임상 단원에서 다룬다.",
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "영상의학과 전문의의 독립 문단별 의학 검수 미실시",
+      "전용 외부 표절 탐지와 법률 검토 미실시",
+      "실서비스 호스트의 실제 라우트·클릭·스크롤 복원 미검증"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/radiology/chapters/chest-reading/sections/radiology.chest-reading.airspace-interstitial.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

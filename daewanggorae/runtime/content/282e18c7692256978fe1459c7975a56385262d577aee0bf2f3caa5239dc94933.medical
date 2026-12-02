@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.aromatic.eas",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "aromatic",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "방향족 친전자성 치환 반응",
+  "en": "Electrophilic Aromatic Substitution"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.lo.01",
+   "text": "친전자성 방향족 치환의 메커니즘을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.lo.02",
+   "text": "치환기의 활성화·불활성화 효과를 판단한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.lo.03",
+   "text": "o-, p-지향성과 m-지향성을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.b.0fbfdb664360",
+   "type": "heading",
+   "level": 2,
+   "text": "메커니즘"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.b.93bf8e6dc941",
+   "type": "paragraph",
+   "markdown": "벤젠 고리의 π 전자가 친전자체를 공격하면 양전하가 고리에 퍼진 탄소 양이온 중간체(시그마 착물)가 생긴다. 이어서 수소 이온이 떨어지면서 방향족성이 회복된다. 첫 단계가 느린 단계이므로, 중간체를 안정화하는 치환기는 반응을 빠르게 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.b.c1416c985b4b",
+   "type": "heading",
+   "level": 2,
+   "text": "치환기 효과"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.b.0c1784f4daac",
+   "type": "paragraph",
+   "markdown": "−OH, −OCH₃, −NH₂처럼 비공유 전자쌍을 고리에 공명으로 주는 기와 알킬기는 고리의 전자 밀도를 높여 반응을 빠르게 하는 활성화기이며, o-와 p-위치 공격의 중간체를 특히 안정화하므로 o-, p-지향성이다. −NO₂, −CN, −COR처럼 전자를 끄는 기는 불활성화기이며, o-, p-공격의 중간체에서 양전하가 치환기 바로 옆에 오는 불리한 구조를 피해 m-지향성이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.b.3ea1c17cc422",
+   "type": "paragraph",
+   "markdown": "할로젠은 예외다. 유발 효과로 전자를 끌어 불활성화하지만, 비공유 전자쌍의 공명 기여로 o-, p-지향성을 보인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.eas.b.afb98eda03c9",
+   "type": "dataReading",
+   "styleCodes": [
+    "C11"
+   ],
+   "markdown": "**자료 해석 포인트.** 일치환 벤젠 A~C가 나란히 제시된다. 각 치환기를 '활성/불활성'과 '지향성' 두 칸으로 분류해 두면 속도 비교와 주생성물 보기를 동시에 판단할 수 있다."
+  }
+ ],
+ "keyFacts": [
+  "전자 주개 치환기는 활성화기이며 o-, p-지향성이다.",
+  "−NO₂는 불활성화기이며 m-지향성이다.",
+  "할로젠은 불활성화기지만 o-, p-지향성이다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.sigma-complex",
+   "ko": "시그마 착물",
+   "en": "sigma complex",
+   "definition": "친전자체가 결합해 생긴 고리의 탄소 양이온 중간체"
+  },
+  {
+   "conceptId": "concept.mdeet.directing-effect",
+   "ko": "지향성",
+   "en": "directing effect",
+   "definition": "치환기가 다음 치환 위치를 정하는 성질"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.eas-directing-effects.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.aromatic.huckel-rule",
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-organic-chemistry.carbonyl.carboxylic-acids",
+  "mdeet-organic-chemistry.aromatic.phenol-acidity",
+  "mdeet-organic-chemistry.aromatic.directing-effects",
+  "mdeet-organic-chemistry.aromatic.side-chain-reactions"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/aromatic/sections/mdeet-organic-chemistry.aromatic.eas.json",
+ "prerequisites": []
+}

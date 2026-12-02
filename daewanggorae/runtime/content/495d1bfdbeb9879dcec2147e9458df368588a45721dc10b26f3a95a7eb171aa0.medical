@@ -1,0 +1,98 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.muscle.smooth-muscle",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "muscle",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "평활근의 수축 조절",
+  "en": "Regulation of Smooth Muscle Contraction"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.lo.01",
+   "text": "평활근과 골격근의 수축 조절 방식을 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.lo.02",
+   "text": "Ca²⁺–칼모듈린–MLCK 경로를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.lo.03",
+   "text": "억제제 실험으로 평활근 조절 단계를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.b.6874d644b56a",
+   "type": "heading",
+   "level": 2,
+   "text": "트로포닌 대신 칼모듈린"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.b.3765044f34a2",
+   "type": "paragraph",
+   "markdown": "골격근에서는 Ca²⁺이 가는 필라멘트의 트로포닌 C에 결합하여 트로포미오신을 옮기고, 미오신이 액틴에 결합하게 한다. 평활근에는 트로포닌이 없다. 대신 세포질의 Ca²⁺이 칼모듈린에 결합하고, Ca²⁺–칼모듈린 복합체가 미오신 경쇄 인산화 효소(MLCK)를 활성화한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.b.b5859a4ea21f",
+   "type": "paragraph",
+   "markdown": "MLCK가 미오신의 조절 경쇄를 인산화하면 미오신 머리가 액틴과 교차 다리를 만들고 수축이 일어난다. 미오신 경쇄 인산 가수 분해 효소가 인산을 떼어 내면 이완한다. 즉 평활근은 굵은 필라멘트 쪽에서 조절된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.b.bc733dfbf8da",
+   "type": "heading",
+   "level": 2,
+   "text": "Ca²⁺의 출처와 느린 수축"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.b.d2c63d969dcd",
+   "type": "paragraph",
+   "markdown": "평활근의 Ca²⁺은 세포 밖에서 들어오는 양이 많고, 근소포체에서도 나온다. 교차 다리의 순환이 느려 수축과 이완이 느리지만 ATP를 적게 쓰며 오래 긴장을 유지한다. 혈관과 내장 벽처럼 오래 수축해야 하는 곳에 알맞다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.smooth-muscle.b.07c4b5ad9da7",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 억제제 표에서는 Ca²⁺ 농도, 칼모듈린, MLCK, 경쇄 인산화 중 어느 단계를 건너뛰었을 때 수축이 일어나는지 보고 경로의 순서를 정한다."
+  }
+ ],
+ "keyFacts": [
+  "평활근: 트로포닌 없음",
+  "Ca²⁺–칼모듈린 → MLCK → 미오신 경쇄 인산화 → 수축",
+  "경쇄 탈인산화 → 이완"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.myosin-light-chain-kinase",
+   "ko": "MLCK",
+   "en": "myosin light-chain kinase",
+   "definition": "Ca²⁺–칼모듈린에 의해 활성화되어 미오신 조절 경쇄를 인산화하는 효소"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.smooth-muscle-mlck.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.muscle.sliding-filament",
+  "mdeet-animal-physiology.muscle.excitation-contraction",
+  "mdeet-animal-physiology.muscle.summation-tetanus",
+  "mdeet-animal-physiology.muscle.cardiac-muscle"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/muscle/sections/mdeet-animal-physiology.muscle.smooth-muscle.json",
+ "prerequisites": []
+}

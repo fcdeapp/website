@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrinology.adrenal.catecholamine-tumors",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.002",
+      "sourceSha256": "ae062fc10dad462f35a2412688d7cbabd9c5b0b2a992528fad617d1ed39c4416",
+      "sourceLengthUtf16": 277,
+      "annotations": [
+        {
+          "id": "ann.98fbd48741d06e699797",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 130,
+            "end": 135,
+            "exact": "카테콜아민",
+            "prefix": "은 함께 PPGL로 부르지만 위치와 유전적 배경, ",
+            "suffix": " 생성 능력이 다양하다. 교감신경계 관련 종양은 카"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pharmacology.autonomic.catecholamine-turnover",
+          "targetDocumentId": "pharmacology.autonomic.catecholamine-turnover"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.003",
+      "sourceSha256": "51e8dfb9cc035f9d71b7492bf30b922f9820e5f649b5bd401b3d4c4578f1874a",
+      "sourceLengthUtf16": 283,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.004",
+      "sourceSha256": "9ea60e6b04f37f61720307a54d1a23443071c1870ee426894c2ae2e77949cc48",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.006",
+      "sourceSha256": "99270f45a40dc97773becaf9fa7b1c0c399b1cfc9069f14f294709558c11fbbb",
+      "sourceLengthUtf16": 274,
+      "annotations": [
+        {
+          "id": "ann.6cceacc10723e513a1dc",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 32,
+            "end": 86,
+            "exact": "통상 누운 자세에서 적어도 30분간 안정한 뒤 채혈하고, 같은 자세에서 정한 참고범위를 적용한다.",
+            "prefix": "타네프린 검사에서는 채혈 자세와 휴식이 중요하다. ",
+            "suffix": " 앉은 상태나 통증·불안이 큰 상태에서는 교감신경 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "메타네프린 채취조건과 참고범위 일치",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.007",
+      "sourceSha256": "80105445f097d9dac69663daf7dadf27ffbfa3241a33d9fd11b0e20cf699a4ae",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.008",
+      "sourceSha256": "0db152532a3b7ecc25dd2cfc9f9f8e2ada04daab911129da49112fe402bca1d7",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.009",
+      "sourceSha256": "6b0b639eb7a344cd0277c9248cd9e709c5eabbe99e11861eddea6c3964dfd8b2",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.011",
+      "sourceSha256": "0398a9fc7d419fd63e085cc1fae822756fd6210a4c99f86d9d0eb10e391b2c24",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.012",
+      "sourceSha256": "7e5da8cdaed0a8da2b7e84db2d8eff2fd1b8309bcc64dbc91f35f02a518bd568",
+      "sourceLengthUtf16": 285,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.014",
+      "sourceSha256": "e5281ac10ba7db630cdc8ecb0a2e7903958367edee8307533816f6af9e37d02a",
+      "sourceLengthUtf16": 288,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.015",
+      "sourceSha256": "af1b04853208148ed79e8a8acba4d46a60dc4dc172bb65cc6214af58a3b6f1f8",
+      "sourceLengthUtf16": 255,
+      "annotations": [
+        {
+          "id": "ann.17de147984861386ed02",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 127,
+            "end": 155,
+            "exact": "따라서 알파차단 전 베타차단제 단독 투여는 피한다.",
+            "prefix": "수축 작용이 남아 심한 고혈압을 유발할 수 있다. ",
+            "suffix": " 지속되는 고혈압에 사용하는 다른 약물이나 카테콜아"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "수술 전 차단 순서의 안전성",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.016",
+      "sourceSha256": "833bb44b6822df7ba93ed702159deb6dca33594111a2b6446a7e9fa19faece3a",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.018",
+      "sourceSha256": "9ed2a30e2e8d9640dd2b51185d891c7a55d1d8676d13a7faa1e39a80f2af08d7",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.catecholamine-tumors.b.019",
+      "sourceSha256": "0b1ba28721c5ddc671b60b98988f46bca03c6a223dbb9328116f215113078246",
+      "sourceLengthUtf16": 289,
+      "annotations": []
+    }
+  ]
+}

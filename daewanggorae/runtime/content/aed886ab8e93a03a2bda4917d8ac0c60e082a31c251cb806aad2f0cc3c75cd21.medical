@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dermatology.eczema-psoriasis.psoriasis",
+  "subjectId": "dermatology",
+  "chapterId": "eczema-psoriasis",
+  "title": {
+    "ko": "건선의 면역축·표현형과 치료 표적",
+    "en": "Immune Axes, Phenotypes and Treatment Targets in Psoriasis"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/dermatology/chapters/eczema-psoriasis/sections/dermatology.eczema-psoriasis.psoriasis.json",
+  "learningObjectives": [
+    {
+      "id": "dermatology.eczema-psoriasis.psoriasis.lo.01",
+      "text": "IL-23–IL-17 축과 각질세포의 증식·분화 및 건선 표현형을 연결한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.psoriasis.lo.02",
+      "text": "특수 부위·손발톱·관절 및 동반질환을 포함하여 질병 부담을 평가한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.psoriasis.lo.03",
+      "text": "국소·광선·전신 표적 치료의 작용점과 안전성 감시를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "IL-23–IL-17 축과 표피의 반응",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "건선은 각질세포의 증식·분화 이상과 면역 반응이 서로 증폭되는 만성 염증성 질환이다. 유전적 소인과 환경 자극이 배경이 되며, 단순히 각질이 많이 생기는 현상만으로 설명되지 않는다. 수지상세포 등에서 유래하는 IL-23은 IL-17을 생성하는 T세포 반응의 유지와 증폭에 관여한다. IL-17을 만드는 세포가 한 종류뿐인 것은 아니지만, 이 축은 판상 건선의 병변을 유지하는 중요한 연결 고리이자 치료 표적이다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "IL-17과 TNF 등의 신호를 받은 각질세포는 항균 펩타이드와 케모카인 등을 생성하고 면역세포의 유입을 촉진한다. 호중구를 포함한 염증세포의 반응은 다시 표피의 활성화를 지지한다. 각질세포가 과도하게 증식하고 정상적인 성숙 과정이 달라지면 판의 두께와 인설이 증가한다. 따라서 생물학적 제제로 면역 신호를 차단했을 때 표피 소견이 함께 호전되는 것은 면역계와 표피가 독립된 두 문제가 아니라 연결된 회로임을 보여 준다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "조직학적으로는 규칙적인 표피 증식, 각질층에 핵이 남는 이상각화, 과립층 감소와 호중구 반응 등이 진단에 도움을 줄 수 있다. 습진에서 대표적인 해면화와 대비되지만 만성 병변이나 치료 후에는 특징이 겹칠 수 있다. 조직 소견은 병변의 단계와 임상 분포 속에서 해석한다. 인설을 제거할 때 점상 출혈이 보일 수 있다는 사실도 건선을 확진하기 위해 일부러 피부를 손상시켜야 한다는 뜻은 아니다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.004"
+    },
+    {
+      "type": "heading",
+      "text": "표현형은 두께와 분포를 함께 기술한다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "판상 건선은 경계가 비교적 뚜렷한 인설성 판이 팔꿈치·무릎의 신측이나 두피 등에 나타나는 양상이 전형적이다. 인설의 양과 색, 발적의 표현은 부위와 피부색에 따라 달라질 수 있다. 외상이나 마찰이 있던 자리에 새 병변이 생기는 쾨브너 현상은 기계적 자극과 염증의 연결을 보여 준다. 다만 모든 긁힌 부위에 반드시 병변이 생기는 것은 아니며, 두꺼운 판이라는 묘사만으로 건선과 만성 습진을 구분하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "접힘 부위의 건선은 습윤과 마찰 때문에 인설이 적고 매끈한 발적성 판으로 보일 수 있다. 이 부위에서는 칸디다증이나 접촉 피부염 등과 감별하고, 다른 부위의 판과 손발톱 소견을 함께 확인한다. 두피 병변은 지루피부염과 중첩된 양상을 보일 수 있으며, 국소 탈모나 끊어진 모발이 있으면 백선 등 다른 원인도 평가한다. 작은 면적의 생식기·손발 병변도 통증과 기능 부담이 커서 면적 기준만으로 경증이라 부르기 어렵다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "물방울양 건선은 작은 인설성 병변이 다수 발생하는 형태로, 연쇄구균 인두 감염 뒤 나타날 수 있다. 시간적 선행 감염은 평가의 단서이지만 모든 건선을 지속적인 세균 감염으로 취급하는 근거가 되지는 않는다. 현재 감염의 진단과 치료는 피부 염증의 조절과 구분한다. 병변이 작고 많다는 이유만으로 다른 구진성 발진을 배제하지 않으며, 약물력과 전신 증상 및 필요시 추가 진찰을 통해 형태적 유사성을 검토한다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전신농포건선과 홍피성 건선에서는 넓은 피부 염증에 발열과 전신 상태의 이상이 동반될 수 있다. 농포가 있다고 곧바로 세균 감염으로 결론내리지 않지만 감염이 함께 있는지도 평가해야 한다. 이런 급격한 전신 양상은 안정적인 국소 판상 건선과 다른 긴급성을 가지며 당일 전문 평가가 필요하다. 모든 건선 표현형을 판상 건선이 심해지는 직선적인 단계로 이해하면 형태별 위험과 별도의 염증 경로를 놓칠 수 있다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.009"
+    },
+    {
+      "type": "heading",
+      "text": "손발톱과 관절은 피부 진찰의 범위를 넓힌다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "손발톱에는 점상 함몰과 판의 불규칙한 변화, 손발톱박리나 밑의 과각화 등이 나타날 수 있다. 손발톱바탕질과 바닥 중 어느 구조의 염증이 주된지에 따라 보이는 소견이 달라진다. 건선 병력이 있는 사람의 손발톱 이상도 진균 감염이나 외상과 감별해야 하며 두 과정이 공존할 수 있다. 색과 두께만으로 항진균제 또는 면역조절 치료를 선택하기보다 필요시 진균 검사와 다른 피부 소견을 함께 평가한다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "건선 환자에게는 관절 통증의 유무뿐 아니라 아침 뻣뻣함, 손발가락 전체의 부종, 발뒤꿈치 등 부착부 통증과 염증성 허리 통증을 묻는다. 피부 병변의 면적이 작다고 관절 침범이 없다고 추정할 수는 없다. 관절염의 패턴과 염증성 질환 접근에 따라 관절·부착부·축성 증상을 구별하고, 의심되면 류마티스 평가로 연결한다. 피부 질환의 호전만 확인하다가 지속적인 관절 증상을 별개의 일시적 통증으로 넘기지 않는다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "관절 증상 선별 도구는 체계적인 질문을 돕지만 확진 검사는 아니다. 성인에서 쓰는 PEST는 축성 관절염이나 염증성 허리 통증을 충분히 포착하지 못하므로 점수가 낮아도 해당 증상을 따로 확인해야 한다. 갑자기 한 관절이 심하게 붓고 아픈 상황에서는 건선 병력만으로 건선관절염이라고 단정하지 않고 감염성 관절염 등 다른 긴급 원인을 평가한다. 피부 진료에서의 목표는 관절 질환 전체를 대신 진단하는 것이 아니라 놓치지 않고 적절히 연결하는 것이다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.013"
+    },
+    {
+      "type": "heading",
+      "text": "중증도와 동반질환의 평가",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "침범 체표면적과 PASI 같은 지표는 병변의 범위와 관찰된 염증을 정량화하는 데 도움을 준다. 그러나 손발·얼굴·생식기 또는 손발톱의 질환은 전체 면적이 작아도 기능과 삶의 질에 큰 영향을 줄 수 있다. 피부색에 따른 발적 평가의 차이와 평가 도구의 적용 대상도 고려한다. 객관적 지표와 함께 통증·가려움·수면·직업 수행 및 환자가 가장 어려워하는 부위를 확인해야 치료 단계가 실제 부담에 맞게 결정된다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "건선은 비만과 대사 이상, 심혈관 위험, 염증성 장질환 및 정신건강 문제 등과 연관된다. 연관성이 있다는 사실이 모든 환자에게 같은 합병증이 발생하거나 피부 염증 하나가 모든 위험을 단독으로 일으킨다는 뜻은 아니다. 흡연·음주·혈압·대사 상태와 기존 질환을 평가하여 통상적인 위험 관리로 연결한다. 동반질환은 별도 예방의 대상이면서 약제를 선택할 때 금기와 주의점, 기대 효과를 달리하는 임상 조건이기도 하다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.016"
+    },
+    {
+      "type": "heading",
+      "text": "국소 치료와 광선치료의 작용점",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "국소 스테로이드는 염증과 증식을 억제하고, 비타민 D 유도체는 각질세포의 증식·분화와 면역 반응을 조절하는 데 사용된다. 두꺼운 판과 얇은 접힘 부위는 약물의 도달과 흡수 조건이 달라 제형·강도·기간을 다르게 계획해야 한다. 각질을 줄이는 보조 치료도 자극성과 적용 면적을 고려한다. 국소 치료가 잘 듣지 않을 때에는 약물 자체의 부족뿐 아니라 병변까지 도달하지 않는 제형이나 실제 사용의 어려움을 확인한다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "넓은 병변이나 국소 치료로 조절하기 어려운 경우에는 좁은파장 UVB 등 광선치료를 고려할 수 있다. 광선치료는 조사 파장과 용량을 관리하여 피부의 면역 반응을 조절하는 치료이므로 햇볕에 오래 노출되는 행동과 동일하지 않다. 이전 광선치료와 광과민 요인, 피부암 위험 및 통원 가능성을 평가하고 화상 등 부작용과 누적 노출을 기록한다. 치료 효과가 있어도 접근성과 지속 가능성이 낮으면 실제 장기 계획에서는 다른 선택이 필요할 수 있다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.019"
+    },
+    {
+      "type": "heading",
+      "text": "전통적 전신 약제의 서로 다른 위해",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "메토트렉세이트와 사이클로스포린 같은 전신 약제는 면역 반응을 조절하지만 주요 위해와 감시 항목이 다르다. 메토트렉세이트에서는 혈구 감소와 간독성, 신기능 및 약물 상호작용을, 사이클로스포린에서는 신독성과 혈압 등을 고려한다. 한 약제의 검사 계획을 다른 약제로 그대로 옮기지 않으며 감염과 동반질환, 임신 계획을 함께 평가한다. 투약 전 기준 상태를 알아야 이후의 검사 변화가 질환 때문인지 약제 관련인지 판단할 수 있다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "아시트레틴은 레티노이드로 각질화와 분화에 작용하며 생물학적 제제와 동일한 표적 면역 차단제로 분류하지 않는다. 건조와 지질·간기능 이상 외에 강한 생식독성 위험을 고려해야 하므로 임신 가능성과 피임·중단 후 관리가 약제 선택의 핵심 조건이다. 구체적인 관리 기간과 처방 조건은 해당 지역의 제품 정보와 예방 프로그램을 따라야 한다. 작용점이 다르다는 사실은 모니터링이 필요 없다는 뜻이 아니라 위해의 종류가 달라진다는 뜻이다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.022"
+    },
+    {
+      "type": "heading",
+      "text": "표적 생물학적 치료와 추적",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "생물학적 치료는 TNF, IL-17 또는 IL-23 계열의 신호를 차단하는 등 서로 다른 위치에서 염증 회로를 조절한다. IL-23 차단은 IL-17 생성 반응의 유지와 증폭에, IL-17 차단은 피부 표적세포로 전달되는 효과 신호에 작용한다. 같은 판을 호전시키더라도 표적과 동반질환에 따라 적합성이 달라진다. 피부와 관절, 장의 질환을 함께 가진 환자에서는 각 질환에서의 효과와 위해를 함께 검토하여 단일 피부 점수만으로 약제를 선택하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.024"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "시작 전에는 현재 감염과 잠복결핵·간염 등의 위험을 약제별 기준에 따라 평가하고 예방접종 계획을 확인한다. IL-17 신호는 점막의 항진균 방어에도 관여하므로 칸디다 감염에 유의하며, 염증성 장질환의 동반 여부도 약제 선택에 중요하다. TNF 억제와 다른 표적 약제의 감염 위험을 모두 같은 크기로 가정하지 않는다. 치료 중 새 감염·지속 설사·관절 증상이나 이상 검사 소견이 생기면 피부 반응과 별도로 재평가한다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.025"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "추적에서는 같은 지표로 피부 활동성과 기능 부담을 비교하고, 손발톱·관절·동반질환 및 약제 위해를 따로 확인한다. 인설과 두께가 줄어도 색소 변화가 남을 수 있어 잔여 색만으로 치료 실패를 판단하지 않는다. 반대로 피부가 거의 깨끗해져도 관절 통증이나 치료 관련 문제가 지속되면 전체 조절이 충분하다고 할 수 없다. 건선의 치료 목표는 한 번의 외관 개선을 넘어 재발을 관리하면서 기능과 안전성을 유지하는 데 있다.",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.026"
+    },
+    {
+      "type": "table",
+      "id": "dermatology.eczema-psoriasis.psoriasis.b.027",
+      "data": {
+        "columns": [
+          "치료 범주",
+          "주요 작용점",
+          "안전성/선택의 핵심"
+        ],
+        "rows": [
+          [
+            "국소 스테로이드·비타민 D 유도체",
+            "국소 염증·증식/분화",
+            "부위·제형·자극·흡수"
+          ],
+          [
+            "광선치료",
+            "관리된 파장의 면역 조절",
+            "화상·피부암 위험·누적 노출"
+          ],
+          [
+            "전통적 전신 약제",
+            "면역 조절 또는 각질화 조절",
+            "간·신장·혈구·혈압·생식 위험의 약제별 차이"
+          ],
+          [
+            "표적 생물학적 치료",
+            "TNF 또는 IL-17/IL-23 계열",
+            "감염 평가·장/관절 동반질환·표적별 위해"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 피부과 전문의 의학 검수 미실시",
+      "국내 허가·급여·기관별 진료 적용과 실제 호스트 앱 화면 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

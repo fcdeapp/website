@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "neonatology.respiratory-disorders.meconium-aspiration",
+  "subjectId": "neonatology",
+  "chapterId": "respiratory-disorders",
+  "title": {
+    "ko": "태변흡인과 공기누출의 병태생리",
+    "en": "Meconium Aspiration and Air-Leak Pathophysiology"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/neonatology/chapters/respiratory-disorders/sections/neonatology.respiratory-disorders.meconium-aspiration.json",
+  "learningObjectives": [
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.lo.01",
+      "text": "태변 노출과 흡인 질환을 구별하고 폐쇄·염증·계면 불활성화의 결과를 설명한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.lo.02",
+      "text": "무기폐·공기포획·공기누출의 공존과 긴장성 기흉의 순환 영향을 해석한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.lo.03",
+      "text": "일률적 흡인 비권고와 폐쇄 해소, 질환 확립 후 호흡·순환 관리의 목적을 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "태변 노출에서 폐손상으로 이어지는 과정"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.002",
+      "type": "paragraph",
+      "markdown": "태변 착색 양수는 태아가 태변을 배출했다는 소견이며, 그 자체가 태변흡인증후군(meconium aspiration syndrome, MAS)의 진단은 아니다. 태변 노출 뒤 실제 호흡곤란과 저산소혈증, 이를 설명하는 폐소견이 나타나야 흡인에 따른 질환을 고려한다. 만삭과 과숙의 배경, 성장 문제와 주산기 스트레스는 가능성을 판단하는 자료다. 태변 배출과 흡인은 출생 전에도 일어날 수 있어 분만 뒤 기도에서 태변을 찾지 못했다고 이미 발생한 말단 폐손상을 배제하기 어렵다. 노출의 색과 양을 기록하되 현재의 가스교환과 순환을 따로 평가한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.003",
+      "type": "paragraph",
+      "markdown": "태아가 저산소성 스트레스를 받을 때 생기는 헐떡임은 태변이 섞인 액체가 기도 안으로 들어가는 한 경로다. 그러나 태변을 본 모든 분만에 같은 정도의 질식이 있었다고 역으로 추정할 수는 없다. 분만 당시 심박수의 경과와 출생 후 호흡·근긴장, 산염기 상태 및 다른 장기의 기능을 함께 확인해야 한다. 주산기 저산소성 손상은 흡인의 배경이 될 뿐 아니라 심근 기능·폐혈관 반응과 신경계에도 독립적인 영향을 준다. 폐사진의 침윤 정도만으로 전신 상태와 이후 치료 요구를 모두 예측할 수 없는 이유다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.004",
+      "type": "paragraph",
+      "markdown": "태변은 입자에 의한 물리적 폐쇄와 성분에 의한 염증·계면 기능 저하를 동시에 일으킨다. 큰 기도에 남은 물질이 주된 문제인 경우와 말단에 분포한 뒤 상피 손상·부종이 이어지는 경우는 처치로 바꿀 수 있는 지점이 다르다. 기도를 통해 일부 태변을 제거해도 이미 발생한 염증과 폐혈관 수축이 즉시 해소되는 것은 아니다. 초기 청진과 영상, 환기 반응을 이용해 폐쇄와 실질 손상 중 어떤 부담이 두드러지는지 살핀다. 이 구분은 산소 요구가 남았을 때 반복 흡인만으로 문제를 해결하려는 접근을 피하게 한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "닫힌 영역과 과팽창한 영역의 공존"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.006",
+      "type": "paragraph",
+      "markdown": "완전히 막힌 기도 너머로는 새 공기가 공급되지 않아 말단 공기 공간이 허탈할 수 있다. 부분적으로 막힌 부위에서는 들숨 때 공기가 들어가도 호기 때 빠져나오기 어려워 공기포획이 생길 수 있다. 같은 폐 안에 이러한 영역이 섞이면 일부는 무기폐가 되고 다른 일부는 과팽창한다. 따라서 전체 흉곽이 커 보이는 환아에서도 모든 폐가 잘 환기되는 것은 아니다. 영상의 불균등한 음영과 국소 통기의 차이는 이 서로 다른 구획이 공존한다는 관점에서 설명할 수 있다. 전체 폐용적 한 지표만으로 기능을 대표하지 않는다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.007",
+      "type": "paragraph",
+      "markdown": "태변에 노출된 상피와 면역세포의 반응은 화학성 폐렴과 모세혈관·폐포 장벽의 손상을 일으킨다. 액체와 단백질이 공기 공간으로 유입되면 통기 면적이 줄고 계면활성제도 기능을 잃을 수 있다. 이런 이차적 불활성화는 미숙아 RDS의 주된 양적 결핍과 출발점이 다르지만, 표면장력과 순응도를 악화시킨다는 공통 결과를 가진다. 환아가 만삭이라는 이유로 계면 기능의 문제가 없다고 판단해서는 안 된다. 염증과 계면 기능 저하는 물리적 기도 폐쇄가 일부 해소된 뒤에도 지속되는 호흡장애를 설명한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.008",
+      "type": "paragraph",
+      "markdown": "통기가 나쁜 영역에 계속 혈류가 흐르면 환기·관류 불균형과 폐내 단락이 증가한다. 여기에 저산소혈증·산증과 염증에 의한 폐혈관 수축이 더해지면 폐실질 손상 정도에 비해 산소화가 크게 악화할 수 있다. 지속성 폐고혈압이 동반되면 동맥관이나 타원구멍의 우좌단락이 폐를 우회하는 혈액을 늘린다. 산소 요구가 매우 높거나 포화도가 작은 자극에도 크게 달라지는 경우에는 이 순환 기여를 평가한다. 폐와 심장을 각각 다른 병으로 분리하기보다 같은 저산소혈증을 만드는 두 경로로 살피는 것이 유용하다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "공기누출의 발생과 임상적 의미"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.010",
+      "type": "paragraph",
+      "markdown": "공기포획과 낮은 순응도가 섞인 폐에 양압을 가하면 전달된 공기가 상대적으로 잘 열리는 영역에 집중될 수 있다. 취약한 공기 공간의 벽이 손상되어 밖으로 나온 공기는 간질을 따라 이동하거나 흉막강·종격동으로 퍼질 수 있다. 이 때문에 공기누출은 단순히 기계의 압력 숫자가 높아서만 생기는 합병증으로 이해하기 어렵다. 폐 안의 불균등한 역학과 자발호흡·기도 폐쇄, 전달되는 호흡량이 함께 관여한다. 필요한 가스교환을 확보하면서 과팽창을 줄이려는 전략은 이러한 분포의 차이를 전제로 한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.011",
+      "type": "paragraph",
+      "markdown": "기흉은 공기가 흉막강에 들어가 폐의 팽창을 방해하는 상태다. 축적된 공기가 압력을 높여 종격동과 큰 정맥을 압박하면 긴장성 기흉으로 진행할 수 있으며, 이때에는 산소화 악화에 정맥환류 감소와 저혈압·서맥이 더해진다. 반면 작고 안정적인 공기 축적은 우연히 영상에서 발견되기도 한다. 따라서 영상의 기흉 유무와 즉각 배액이 필요한 긴장성 생리를 구별한다. 흉막강의 공기량뿐 아니라 호흡보조 조건과 환아의 혈역학적 반응이 임상적 긴급성을 결정한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.012",
+      "type": "paragraph",
+      "markdown": "갑작스러운 포화도 저하와 산소 요구 증가, 흉곽 움직임의 비대칭과 호흡음 감소는 공기누출을 의심할 단서다. 그러나 작은 신생아에서 청진만으로 위치와 원인을 확정하기 어렵고, 기도관의 이동이나 막힘도 비슷한 변화를 만들 수 있다. 투과조명과 침상 영상 등 가용 수단은 이런 판단을 도울 수 있으나 환아의 체격과 간질성 공기의 영향으로 오차가 생긴다. 혈압·관류가 급격히 무너지고 긴장성 기흉이 강하게 의심되는 상황에서는 영상 촬영을 기다리며 응급 감압을 지연하지 않는 원칙이 적용된다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.013",
+      "type": "paragraph",
+      "markdown": "흉막강 외의 공기누출도 위치에 따라 결과가 다르다. 종격동에 모인 공기는 주변 구조의 경계를 바꾸어 영상에서 관찰될 수 있고, 폐간질의 공기는 통기와 순응도를 더 불균등하게 만들 수 있다. 모든 공기누출을 같은 종류의 기흉으로 부르면 추적과 처치의 표적이 흐려진다. 영상에서는 공기의 위치와 폐허탈·종격동 이동을 확인하고 현재의 산소화·관류에 미치는 영향을 평가한다. 큰 압력 효과 없이 안정된 경우와 갑자기 순환이 악화하는 경우에 필요한 대응이 다른 것은 이 해부학적 위치와 생리의 차이 때문이다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.014",
+      "type": "heading",
+      "level": 2,
+      "text": "분만실 처치와 확립된 폐질환의 관리를 구분하기"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.015",
+      "type": "paragraph",
+      "markdown": "2025 AHA/AAP 신생아 소생술 지침은 양수가 태변으로 착색되어 있어도 일률적인 구강·비강·기관내 흡인을 권하지 않는다. 호흡이 불충분한 신생아에서는 유효한 환기를 확보하는 것이 우선이며, 관행적인 후두경과 흡인 때문에 환기가 늦어지지 않아야 한다. 반면 기도가 막혀 있다고 판단되거나 환기 교정 후에도 흉곽 상승과 심박수 반응이 없어 폐쇄가 의심되면 흡인이 필요할 수 있다. 일률적 예방 흡인을 하지 않는 원칙과 실제 폐쇄를 해소하는 처치는 적용 조건이 다르다. 태변 노출만으로 두 상황을 같은 처치로 묶지 않는다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.016",
+      "type": "paragraph",
+      "markdown": "이미 MAS가 발생한 뒤에는 호흡 노력과 산소화·환기, 혈압과 관류를 보며 지지 수준을 정한다. 자발호흡과 가스교환이 유지되는 환아에서는 비침습적 지지를 고려할 수 있지만, 무호흡·피로·지속적인 저산소혈증이나 호흡산증은 침습적 환기의 필요를 높인다. 공기포획이 크면 호기가 충분히 이루어지는지 살펴야 하며, 허탈 영역이 많으면 폐를 열어 유지하는 부담도 존재한다. 이 두 상황에 한 가지 고정된 기도압·호흡수를 적용할 수는 없다. 개별 설정은 통기 분포와 혈액가스·호흡량 및 순환 반응을 대조하며 조정한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.017",
+      "type": "paragraph",
+      "markdown": "중증 MAS에서 계면활성제 보충은 이차적 불활성화에 대응하려는 치료로 고려될 수 있다. 기도 속 모든 태변을 세척하여 없애는 행위와는 목적·방법이 다르며, 미숙아 RDS의 투여 기준을 그대로 적용하지 않는다. 기계환기를 받으면서 산소 요구가 높은 환아를 포함한 연구에서는 체외막산소화(extracorporeal membrane oxygenation, ECMO) 필요 감소 등이 보고되었지만, 모든 환아의 사망과 모든 합병증을 낮추는 보편적 효과로 확대해서는 안 된다. 실제 판단은 폐실질의 부담과 폐고혈압, 치료의 전달 가능성을 함께 고려한다. 호전 여부도 이후의 산소·환기 요구로 평가한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.018",
+      "type": "paragraph",
+      "markdown": "태변에 의한 화학성 염증은 감염과 구별되는 기전이지만 두 상황은 임상적으로 겹칠 수 있다. 모체·분만 정보와 환아의 전신 상태, 혈액배양 등의 검사를 근거로 감염의 가능성을 평가한다. 경험적 항생제가 필요하다면 감염을 놓치지 않으려는 목적이며, 태변 자체를 중화하거나 계면활성제 기능을 회복하는 치료로 설명하지 않는다. 이후 배양과 경과에 따라 지속 필요성을 재평가해야 한다. 심한 저산소혈증·주산기 스트레스가 있는 환아에서는 저혈당·저체온·순환 저하 등 전신 문제도 호흡 부담을 키울 수 있다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.019",
+      "type": "heading",
+      "level": 2,
+      "text": "산소화의 지속적인 악화를 해석하기"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.020",
+      "type": "paragraph",
+      "markdown": "폐의 공기화와 기도 상태를 교정해도 산소화가 충분히 회복되지 않으면 심초음파로 폐혈관 저항의 기여와 양심실 기능, 선천심장질환을 평가한다. 선택적 폐혈관 확장 치료는 환기가 확보된 폐 영역의 혈류를 개선하려는 표적을 가지며, 폐포의 막힘을 직접 제거하지 않는다. 반응이 없을 때에는 약물 강도만 높이기보다 통기되지 않는 영역과 심장·폐정맥의 문제를 다시 살핀다. 적절한 집중치료에도 심한 산소화 실패가 지속되는 환아에서는 체외막산소화 등 고도 치료의 적용 가능성을 검토하게 된다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.021",
+      "type": "paragraph",
+      "markdown": "호전의 평가는 영상의 태변성 음영이 사라졌는지에만 의존하지 않는다. 산소·환기 요구가 줄고 공기누출이 안정되며, 관류와 수유·활동이 회복되는지를 시간에 따라 확인한다. 주산기 저산소성 손상과 폐고혈압을 동반한 환아에서는 호흡 회복과 신경계·청각 등 이후 기능의 경과가 같지 않을 수 있어 개별 추적 계획이 필요하다. 초기의 태변 노출량이나 한 장의 사진으로 장기 예후를 확정하지 않는다. 폐쇄·염증·계면 기능·폐혈관이라는 서로 다른 표적이 어느 정도 회복했는지 정리하면 남은 치료 요구를 더 정확히 설명할 수 있다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.meconium-aspiration.b.022",
+      "type": "table",
+      "data": {
+        "columns": [
+          "손상/위치",
+          "주된 생리",
+          "임상적으로 확인할 변화"
+        ],
+        "rows": [
+          [
+            "완전 기도 폐쇄",
+            "말단 환기 감소·허탈",
+            "국소 통기와 산소화"
+          ],
+          [
+            "부분 폐쇄",
+            "호기 공기포획·과팽창",
+            "호기 흐름과 불균등 폐용적"
+          ],
+          [
+            "계면/상피 손상",
+            "순응도 저하·염증성 부종",
+            "산소·환기 요구의 지속"
+          ],
+          [
+            "긴장성 흉막 공기",
+            "폐압박·정맥환류 감소",
+            "급성 저산소혈증과 저혈압/서맥"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 신생아 전문의 검수 미실시.",
+      "국내 제품별 허가·급여, 기관별 산소/환기·약제/시술 프로토콜 전수 검증 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "neonatology.respiratory-disorders.distress-differential",
+    "neonatology.respiratory-disorders.surfactant-rds"
+  ],
+  "relatedLessons": [
+    "neonatology.respiratory-disorders.distress-differential",
+    "neonatology.respiratory-disorders.surfactant-rds",
+    "neonatology.respiratory-disorders.retained-fluid",
+    "neonatology.respiratory-disorders.pulmonary-hypertension"
+  ]
+}

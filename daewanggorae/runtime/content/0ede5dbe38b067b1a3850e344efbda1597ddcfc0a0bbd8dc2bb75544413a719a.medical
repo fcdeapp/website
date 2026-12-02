@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radiology.chest-reading.volume-loss-pleura",
+  "subjectId": "radiology",
+  "chapterId": "chest-reading",
+  "title": {
+    "ko": "폐용적 감소와 흉막 병변의 영상 해석",
+    "en": "Volume Loss and Pleural Abnormalities"
+  },
+  "learningObjectives": [
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.lo.01",
+      "text": "무기폐의 직접·간접 징후를 열·폐문·가로막과 보상성 팽창에 연결한다."
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.lo.02",
+      "text": "자세별 흉수·기흉의 분포와 모방 소견, 혼합 병변의 종격동 이동을 설명한다."
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.lo.03",
+      "text": "긴장 생리와 환기·순환 상태를 영상 크기와 구별하여 긴급성을 판단한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "음영과 부피 변화를 따로 관찰하기"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.002",
+      "type": "paragraph",
+      "markdown": "무기폐(atelectasis)는 폐 일부 또는 전체의 팽창이 감소하여 공기량과 용적이 줄어든 상태이다. 공기가 빠져나간 공간에 조직과 혈관이 모이므로 해당 영역은 더 조밀하게 보일 수 있다. 그러나 하얗게 보이는 모든 폐가 무기폐인 것은 아니다. 액체나 세포로 채워진 폐포에서도 음영은 증가하므로, 무기폐의 영상 판단에는 열과 폐문·기관지 및 가로막의 위치 변화 같은 용적의 근거가 필요하다. 음영의 농도와 부피는 서로 다른 관찰 항목이다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.003",
+      "type": "paragraph",
+      "markdown": "기관지가 막히면 그 말초의 공기가 흡수되면서 폐가 줄어들 수 있다. 점액마개와 종양, 이물 등은 같은 폐쇄 기전을 통해 비슷한 엽성 변화를 만들 수 있지만 임상적 배경과 시간 경과가 다르다. 외부의 흉막액이나 덩이가 폐를 누르는 경우에는 압박에 의해 팽창이 제한된다. 만성 섬유성 변화는 조직을 수축시키고 폐의 형태를 바꿀 수 있다. 무기폐라는 모양을 정한 뒤에 기도 안·흉막 공간·폐실질 중 어느 원인이 작용했는지 다시 나누어 평가한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.004",
+      "type": "heading",
+      "level": 2,
+      "text": "직접 징후와 주변 구조의 반응"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.005",
+      "type": "paragraph",
+      "markdown": "열이 정상 위치에서 줄어든 폐 쪽으로 이동하는 소견은 용적 감소를 직접 보여 주는 단서이다. 폐엽이 얇아지면 정면에서 삼각형이나 띠 모양으로 겹치며, 관찰 방향에 따라 넓은 음영으로 보이기도 한다. CT에서는 기관지와 혈관이 가까워지고 해당 엽의 면적이 감소한 것을 확인할 수 있다. 음영만 비교할 때보다 경계면과 내부 구조가 같은 방향으로 모이는지를 확인하면 무기폐의 근거가 더 분명해진다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.006",
+      "type": "paragraph",
+      "markdown": "폐문은 줄어드는 엽의 방향으로 이동할 수 있고, 같은 쪽 가로막 상승과 종격동 당김 및 갈비사이공간 감소가 동반될 수 있다. 남아 있는 폐는 빈 공간을 채우며 보상적으로 팽창한다. 이런 간접 징후는 서로의 설명을 보강하지만 원래의 회전·흉곽 형태나 수술 후 변화도 영향을 준다. 특히 작은 선상 무기폐에서는 뚜렷한 종격동 이동이 없을 수 있어 큰 이동이 없다는 사실을 모든 용적 감소의 배제로 사용하지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.007",
+      "type": "paragraph",
+      "markdown": "오른상엽이 줄면 수평열의 상승과 위쪽 폐문 이동을 관찰할 수 있다. 중엽이 줄면 오른심장 경계에 겹치면서 정면에서 미묘한 음영을 만들고, 측면에서 앞아래쪽의 얇아진 엽이 더 뚜렷해질 수 있다. 하엽의 감소는 심장 뒤와 척추 쪽으로 숨어 정면에서 과소평가되기도 한다. 이러한 위치 관계는 「흉부 병변의 위치 추론과 경계 징후」의 경계 관찰을 이용하되, 단순한 엽 위치에 폐용적의 변화를 더해 해석한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.008",
+      "type": "paragraph",
+      "markdown": "새 엽성 무기폐가 반복되거나 같은 부위에서 잘 펴지지 않으면 지속하는 기관지 폐쇄를 검토한다. 음영이 줄었다는 사실만으로 원인이 사라졌다고 보기는 어렵고, 기도 안 병변을 평가할 필요성이 남을 수 있다. 수술 후와 침상 환자의 작은 의존성 무기폐에서는 통증·낮은 호흡량·분비물의 영향을 함께 평가한다. 영상에서 같은 이름으로 기술되는 무기폐라도 시간 경과와 폐쇄의 가능성에 따라 후속 CT·기도 평가가 답해야 할 질문은 달라진다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "흉막액이 자세에 따라 만드는 모양"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.010",
+      "type": "paragraph",
+      "markdown": "선 자세에서 자유롭게 움직이는 흉막액은 중력에 따라 아래쪽에 모이며 갈비가로막각을 둔하게 만들고, 양이 늘면 아래 폐야를 가리는 곡선형 경계를 보일 수 있다. 이 경계의 높이를 곧바로 일정한 액체량으로 환산하기는 어렵다. 흉곽 형태와 폐의 팽창 정도 및 촬영 방향이 모양에 영향을 주기 때문이다. 측면에서는 뒤쪽 갈비가로막각을 함께 확인하여 정면에서 덜 분명한 액체의 단서를 찾는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.011",
+      "type": "paragraph",
+      "markdown": "누운 자세에서는 액체가 뒤쪽 흉막면을 따라 넓게 퍼져 정면영상에서 한쪽 폐의 전반적인 흐림으로 보일 수 있다. 전형적인 아래쪽의 곡선 경계가 뚜렷하지 않아도 흉막액은 존재할 수 있다. 폐혈관이 흐린 음영 사이로 남는 양상과 가로막·외측 흉막의 형태를 살피고, 필요하면 침상 초음파로 액체의 위치를 확인한다. 같은 환자의 선 자세와 누운 영상을 비교할 때에는 음영 면적의 변화가 실제 총량 증가인지 재분포인지 구별한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.012",
+      "type": "paragraph",
+      "markdown": "폐 아래쪽과 가로막 사이에 주로 모인 액체는 가로막 자체가 올라간 것처럼 보일 수 있다. 가로막 윤곽의 최고점과 외측 형태, 위 공기와의 관계 및 다른 흉수 소견을 함께 검토한다. 가로막마비나 실제 폐용적 감소도 비슷한 높이 변화를 만들 수 있어 높다는 관찰만으로 배액의 대상을 정하지 않는다. 초음파는 액체와 움직이는 가로막·폐를 구분하는 정보를 주며, 단순촬영에서 불확실한 구획을 확인하는 데 기여한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.013",
+      "type": "paragraph",
+      "markdown": "흉막액이 유착과 격벽 때문에 자유롭게 이동하지 못하면 비전형적 위치의 국소 음영이 생긴다. 열 안에 모인 액체는 렌즈 모양으로 보일 수 있고, 벽 쪽의 국소 액체는 종괴처럼 흉벽과 넓게 접할 수 있다. CT와 초음파는 액체의 분포와 인접 폐의 상태를 서로 다른 관찰 방식으로 보여 준다. 이러한 형태만으로 액체를 감염성·악성·전신성 원인 중 하나로 확정하지 않으며, 원인 분석은 기존 「흉막삼출의 생성·배액과 분석」으로 연결한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.014",
+      "type": "paragraph",
+      "markdown": "많은 흉막액은 폐를 압박하여 무기폐를 함께 만들 수 있다. 흉수가 차지하는 공간은 종격동을 반대쪽으로 밀고, 줄어든 폐는 같은 쪽으로 당기는 효과를 낼 수 있어 최종 이동은 두 변화의 합에 좌우된다. 한쪽 흉곽이 거의 하얗게 보이는데 종격동 이동이 작다면 혼합 과정이나 고정된 종격동을 검토한다. 음영이 얼마나 넓은지만으로 액체량과 폐용적을 각각 알아낼 수 없으므로 남은 폐와 기도·흉막의 상태를 추가로 확인한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "흉막 공기를 찾는 위치"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.016",
+      "type": "paragraph",
+      "markdown": "기흉에서는 공기가 장측흉막과 벽측흉막 사이에 들어가 폐 가장자리가 흉벽에서 떨어진다. 선 자세에서는 위쪽에 모인 공기와 그 안쪽의 얇은 장측흉막선이 단서가 되고, 선 바깥의 흉막 공간에는 정상 폐혈관이 보이지 않는다. 작은 기흉의 선은 갈비뼈나 쇄골과 겹쳐 놓치기 쉬워 폐첨부와 외측 흉막을 따라 관찰한다. 실제 폐 가장자리인지 판단할 때에는 선의 연속성과 양쪽 명암을 함께 살핀다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.017",
+      "type": "paragraph",
+      "markdown": "누운 환자의 공기는 앞쪽과 기저부로 모일 수 있어 폐첨부의 전형적인 선이 보이지 않을 수 있다. 깊고 유난히 투과성이 높은 갈비가로막각을 보이는 깊은고랑징후(deep sulcus sign)는 이 상황의 단서이다. 가로막과 아래쪽 심장 경계가 비정상적으로 선명해지는 변화도 동반될 수 있다. 침상 영상에서 이러한 징후를 찾더라도 촬영 범위·회전과 양측 비교가 필요하며, 의심과 영상이 맞지 않으면 환자 상태에 따라 초음파나 CT로 보완한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.018",
+      "type": "paragraph",
+      "markdown": "피부 주름은 폐 가장자리와 비슷한 선을 만들지만 그 바깥에 폐혈관이 이어지거나 선이 흉곽 밖으로 지나갈 수 있다. 큰 폐기포는 주변 혈관이 적고 밝은 경계가 보여 기흉과 혼동될 수 있다. 둘을 잘못 구분하면 필요 없는 침습 처치로 이어질 수 있어 경계의 위치와 모양, 이전의 폐 구조를 대조한다. 다만 환자가 불안정할 때에는 영상의 모든 불확실성을 해결하려고 필요한 긴급 평가를 늦추지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.019",
+      "type": "paragraph",
+      "markdown": "흉막 공기와 액체가 함께 있으면 자유로운 공기·액체 경계가 수평선으로 보일 수 있다. 이는 단순한 흉수의 곡선형 경계와 다른 관찰이지만 폐실질 공동 안의 공기·액체층도 수평으로 보일 수 있다. 어느 공간의 경계인지 확인하려면 폐 가장자리와 흉벽, 병변을 둘러싼 벽 및 다른 투사의 형태를 함께 본다. 공기·액체층이라는 형태를 먼저 기술하고 그 형성 구획과 기도·흉막의 연결 가능성을 나누어 평가한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "종격동 이동과 긴급성"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.021",
+      "type": "paragraph",
+      "markdown": "한쪽 흉막 압력이 높아져 종격동을 밀고 정맥환류와 환기를 방해하면 긴장기흉의 생리적 문제가 생길 수 있다. 영상에서는 폐의 압박과 반대쪽 이동, 가로막 하강 등의 단서를 볼 수 있지만 이동의 유무만으로 긴장을 확진하거나 배제하지 않는다. 혈압·관류, 호흡 상태와 진행 속도가 함께 중요하다. 영상의 기흉 크기와 환자의 생리적 손상도 일치하지 않을 수 있어 실제 긴급성은 현재의 순환·호흡에 맞추어 판단한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.022",
+      "type": "paragraph",
+      "markdown": "중증 외상에서 긴장기흉을 의심하면서 혈역학적 불안정 또는 심한 호흡 장애가 있으면 확인 영상을 기다리는 것이 처치를 지연시킬 수 있다. NICE의 주요 외상 권고도 이러한 조건에서 영상 전 감압을 다룬다. 반면 안정적인 환자의 모든 기흉에 같은 순서를 적용하지는 않는다. 이 구별은 영상 징후의 암기보다 영상이 의사결정에 필요한 시간을 추가해도 되는지 판단하는 문제이며, 응급 평가의 전체는 기존 「급성 호흡곤란의 초기 평가」와 연결한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.023",
+      "type": "paragraph",
+      "markdown": "양압 기계환기는 폐의 팽창과 흉막 공기의 움직임에 영향을 주며, 공기 누출이 지속되는 상황에서는 기흉이 빠르게 악화할 수 있다. 갑작스러운 호흡·순환 악화가 생긴 환자에서 영상만 기다리기보다 임상 평가를 즉시 병행한다. 한쪽 폐의 급격한 용적 감소가 보이면 기흉 외에 주기관지 쪽 삽관과 기도 폐쇄도 함께 검토할 수 있다. 삽관 전후 영상과 기구의 위치를 대조하면 새 비대칭이 어떤 사건에 이어 나타났는지 좁힐 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.024",
+      "type": "heading",
+      "level": 2,
+      "text": "비교에서 남겨야 할 정보"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.025",
+      "type": "paragraph",
+      "markdown": "무기폐와 흉막 병변의 추적에서는 하얀 면적의 감소 외에 열·폐문·가로막과 종격동이 어디로 돌아갔는지 확인한다. 흉막액이 줄었어도 폐가 덜 펴져 남은 음영이 지속할 수 있고, 공기·액체의 모양은 자세가 바뀌는 것만으로도 달라질 수 있다. 같은 투사와 체위를 확보할 수 없다면 비교 조건의 차이를 명시한다. 임상 호전과 폐 팽창, 흉막 공간의 변화를 구분하여 기록하면 후속 검사와 원인 평가가 무엇을 해결해야 하는지 분명해진다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura.b.026",
+      "type": "table",
+      "data": {
+        "title": "한쪽 흉곽의 짙은 음영과 공간 변화",
+        "columns": [
+          "관찰 조합",
+          "공간 변화의 설명",
+          "추가로 확인할 항목"
+        ],
+        "rows": [
+          [
+            "열·폐문이 병변 쪽으로 모임",
+            "폐용적 감소의 근거",
+            "기도 폐쇄와 줄어든 엽"
+          ],
+          [
+            "흉수와 반대쪽 종격동 이동",
+            "액체의 공간 점유 효과",
+            "압박된 폐와 실제 액체 분포"
+          ],
+          [
+            "넓은 음영에 이동이 작음",
+            "당김·밀림의 혼합 또는 고정 가능",
+            "무기폐·흉막액과 이전 수술"
+          ],
+          [
+            "AP·회전 영상의 비대칭",
+            "확대와 중첩의 가능성",
+            "같은 조건의 이전 영상과 실제 경계"
+          ]
+        ]
+      },
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "영상의학과 전문의의 독립 문단별 의학 검수 미실시",
+      "전용 외부 표절 탐지와 법률 검토 미실시",
+      "실서비스 호스트의 실제 라우트·클릭·스크롤 복원 미검증"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/radiology/chapters/chest-reading/sections/radiology.chest-reading.volume-loss-pleura.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "neonatology.respiratory-disorders.surfactant-rds",
+  "subjectId": "neonatology",
+  "chapterId": "respiratory-disorders",
+  "title": {
+    "ko": "계면활성제 결핍과 신생아 호흡곤란증후군",
+    "en": "Surfactant Deficiency and Neonatal Respiratory Distress Syndrome"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/neonatology/chapters/respiratory-disorders/sections/neonatology.respiratory-disorders.surfactant-rds.json",
+  "learningObjectives": [
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.lo.01",
+      "text": "계면활성제 결핍을 표면장력·순응도·무기폐·단락과 연결한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.lo.02",
+      "text": "성숙·주산기 위험과 치료 후 달라지는 RDS 임상/검사 소견을 해석한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.lo.03",
+      "text": "비침습 지지·계면활성제 보충의 목적과 치료 후 역학 변화·폐손상 예방을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "미성숙한 폐가 호흡을 유지하는 조건"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.002",
+      "type": "paragraph",
+      "markdown": "신생아 호흡곤란증후군(respiratory distress syndrome, RDS)은 주로 미숙한 폐에서 계면활성제의 양과 기능이 충분하지 않아 호기 말 안정성과 가스교환이 손상되는 질환이다. 계면활성제는 제2형 폐포세포에서 생성·분비되는 인지질과 단백질의 혼합물로, 공기와 액체의 경계에 분포하여 표면장력을 낮춘다. 폐포 면적이 호흡 주기에 따라 달라질 때 막의 구성과 분포도 바뀌므로, 단지 폐 속에 일정량의 윤활제가 존재하는 것으로 이해하기 어렵다. 공급·분비·재활용과 실제 계면에서의 작용이 함께 폐의 팽창을 지탱한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.003",
+      "type": "paragraph",
+      "markdown": "표면장력은 작은 공기 공간이 줄어들려는 힘에 기여한다. 반지름과 표면장력이 모두 일정한 구형 경계를 가정하면 라플라스 관계로 팽창을 유지하는 압력차의 방향을 설명할 수 있다. 그러나 실제 폐는 서로 연결된 비구형 공간과 조직의 지지 구조를 가지며, 계면활성제의 표면장력도 면적에 따라 달라진다. 따라서 작은 폐포마다 독립적으로 압력을 계산하여 환아의 인공호흡기 설정으로 옮길 수는 없다. 이 단순 모형은 계면활성제 기능이 부족할수록 공기 공간을 열고 유지하는 데 더 큰 부담이 생기는 이유를 설명하는 데 사용한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.004",
+      "type": "paragraph",
+      "markdown": "폐 순응도는 압력 변화에 대해 폐용적이 얼마나 변하는지를 나타낸다. RDS에서는 같은 들숨 압력으로 들어가는 공기량이 적고, 호기가 끝난 뒤에도 공기가 남아 있어야 할 공간이 쉽게 닫힌다. 다음 들숨에서 닫힌 영역을 다시 열어야 하므로 호흡근이 반복적으로 일을 하게 된다. 유연한 흉벽은 이 압력 요구를 충분히 지탱하지 못해 함몰을 더 뚜렷하게 만들 수 있다. 빈호흡과 신음은 이러한 역학적 조건에서 나타나는 적응 반응이지만, 지속적인 노력만으로 안정된 폐용적을 계속 유지할 여유는 제한되어 있다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "무기폐에서 염증과 단락으로"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.006",
+      "type": "paragraph",
+      "markdown": "닫힌 공기 공간에도 혈류가 계속 흐르면 혈액은 충분히 산소화되지 못하고 폐정맥으로 돌아온다. 이 폐내 단락은 산소 농도만 올렸을 때 효과가 제한되는 이유 중 하나다. 주변의 열린 영역을 통해 이산화탄소를 배출하는 능력이 남아 있으면 초기에는 저산소혈증에 비해 이산화탄소 상승이 덜 뚜렷할 수 있다. 질환이 진행하거나 호흡근이 지치면 폐포환기가 감소하여 고탄산혈증과 호흡산증이 더해진다. 산소화 실패와 환기 실패의 시간적 차이를 보면 초기 상태와 이후 피로를 구별하는 데 도움이 된다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.007",
+      "type": "paragraph",
+      "markdown": "계면활성제 결핍에 따른 반복 허탈과 과도한 팽창은 상피 손상과 염증을 일으킨다. 혈관·상피 장벽이 손상되면 단백질이 풍부한 액체가 공기 공간으로 들어와 남아 있는 계면활성제의 기능을 방해할 수 있다. 이차적인 기능 저하는 폐를 더 열기 어렵게 하여 손상과 가스교환 장애가 서로 악화하는 고리를 만든다. 유리질막병이라는 역사적 명칭은 이러한 손상과 조직 반응의 결과를 반영하지만, 치료를 시작하기 위해 조직학적 막 형성을 확인할 필요는 없다. 질병의 기전과 늦게 드러나는 병리 소견을 구별해야 한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.008",
+      "type": "paragraph",
+      "markdown": "저산소혈증과 산증은 폐혈관 수축에도 영향을 주므로 폐실질의 문제에 폐순환 부담이 겹칠 수 있다. 같은 산소 요구 증가라도 무기폐가 늘어난 것인지, 폐혈관 저항이 상승한 것인지, 두 변화가 함께 진행하는지에 따라 추가 평가가 달라진다. 동맥관을 통한 혈류와 양심실 기능은 이 관계를 해석하는 자료다. 미숙아에게 산소가 필요하다는 이유만으로 모든 저산소혈증을 순수한 계면활성제 부족으로 설명하면 감염·공기누출·순환 문제를 놓칠 수 있다. 처음의 RDS 진단도 이후 경과와 계속 대조한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "위험을 예측하고 발병을 평가하기"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.010",
+      "type": "paragraph",
+      "markdown": "재태연령이 낮을수록 계면활성제의 저장과 구조적 성숙이 부족할 가능성이 커지지만, 특정 주수를 경계로 모든 폐가 동시에 성숙하는 것은 아니다. 모체 당뇨와 분만 전 진통의 부재, 산전 스테로이드 투여 여부 등도 위험 해석에 관여한다. 산전 스테로이드는 예상되는 조산에서 폐 성숙을 돕는 치료이며, 이미 태어난 신생아에게 투여하는 계면활성제 보충과 경로·대상이 다르다. 투여 주수와 분만까지의 시간, 모체·태아 상황에 따른 산과적 판단은 조기진통·조기양막파수의 평가와 연결한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.011",
+      "type": "paragraph",
+      "markdown": "RDS의 임상 양상은 대개 출생 직후 또는 이른 시간부터 나타나는 호흡곤란과 지속적인 호흡보조 요구다. 호흡수와 함몰·신음, 산소 요구의 변화 및 무호흡·피로를 함께 보아 현재의 여유를 평가한다. 초기 비침습적 지지와 계면활성제 투여가 널리 사용되면서 치료받지 않은 질환의 전형적인 악화 과정을 모두 관찰하는 일은 줄었다. 따라서 고전적인 흉부 사진이 완성될 때까지 진단과 치료 판단을 미루는 방식은 적절하지 않다. 치료가 질병의 관찰 가능한 표현형 자체를 바꾼다는 점을 고려한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.012",
+      "type": "paragraph",
+      "markdown": "작은 폐용적과 양측의 미세 망상과립성 음영, 공기기관지음영은 통기되지 않는 폐실질과 열린 기도의 대비로 설명할 수 있다. 그러나 양압으로 용적이 회복되거나 계면활성제 투여 뒤 통기가 달라지면 같은 환아의 영상도 빠르게 변한다. 감염, 특히 출생 초기의 폐렴은 비슷한 임상·영상 소견을 만들 수 있으므로 주산기 위험과 배양 등 원인 평가를 연결한다. 폐초음파의 통기 감소 소견도 계면활성제 분자의 양을 직접 측정한 결과는 아니다. 검사법마다 관찰하는 물리적 수준과 임상 판단에 기여하는 범위를 구분한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "폐를 열어 유지하는 지지와 결핍을 보충하는 치료"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.014",
+      "type": "paragraph",
+      "markdown": "자발호흡이 유지되는 미숙아의 비침습적 호흡보조는 호기 말에 공기 공간이 다시 닫히는 것을 줄이고 안정된 폐용적을 확보하는 데 목적이 있다. 지속적 기도양압(CPAP)은 자발호흡 위에 배경 압력을 제공하며, 모든 들숨을 기계가 대신 만들어 주는 방식과 다르다. 무호흡이나 유효 환기의 부족이 계속되면 압력을 유지하는 것만으로 충분하지 않을 수 있다. 이때에는 기도 상태와 실제 전달, 환기 실패를 다시 평가한다. 보조 방식의 이름보다 호흡 구동과 폐역학의 어느 결손을 메우는지가 치료 선택을 설명한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.015",
+      "type": "paragraph",
+      "markdown": "계면활성제 보충은 결핍된 계면 기능을 회복시켜 닫힌 영역의 안정성과 순응도를 개선하려는 치료다. 치료 시점은 재태연령, 호흡 노력, 실제 비침습 지지와 산소 요구, 폐초음파 등 가용 자료를 함께 반영한다. 흡입산소분율이 증가했다는 사실만으로 공통 투여 규칙을 만들기 어려운 것은 기도압·누출과 폐용적이 산소 요구를 바꾸기 때문이다. 산소 요구를 낮추려고 압력만 계속 올리는 접근도 결핍 치료를 늦출 수 있다. 현재 상태가 실제 RDS의 진행에 맞는지 확인하며 조기 치료의 이득과 시술 부담을 비교한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.016",
+      "type": "paragraph",
+      "markdown": "자발호흡 중 가는 카테터로 투여하는 방법은 비침습 지지를 유지하면서 기관내 계면활성제를 전달하여 기계환기 노출을 줄이려는 전략이다. 반면 안정화를 위해 이미 기관삽관이 필요한 환아에서는 그 기도를 통해 보충할 수 있다. 두 상황을 하나의 필수 시술 순서로 합치지 않는다. 가는 카테터를 사용해도 후두경 조작과 약물 주입 중 저산소혈증·서맥·역류 등의 문제가 생길 수 있고, 자발호흡을 지속할 능력과 숙련된 인력·감시가 필요하다. 투여법의 침습성이 줄었다는 표현이 시술 감시의 필요까지 없애는 것은 아니다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.017",
+      "type": "paragraph",
+      "markdown": "2026년에 발표된 2025 유럽 합의지침은 비침습 지지 중 조기 보충을 강조하며, 극소 미숙아 일부에서 초기 RDS 소견에 근거한 선택적 예방 투여도 고려한다. 이는 모든 재태연령의 신생아에게 출생과 동시에 관행적으로 투여하라는 뜻이 아니다. 과거의 예방 투여 연구와 현재의 조기 CPAP·가는 카테터 환경은 배경 치료가 다르다. 산소 요구나 주수에 대한 권고를 읽을 때에는 적용 집단과 사용된 호흡보조, 시행 역량을 함께 확인해야 한다. 치료의 원리를 유지하면서 해당 기관의 현행 신생아 프로토콜에 맞춰 구체화한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "치료 후 역학의 변화와 손상 예방"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.019",
+      "type": "paragraph",
+      "markdown": "계면활성제 투여 뒤 순응도가 빠르게 좋아지면 같은 압력에서 들어가는 일회호흡량이 증가할 수 있다. 따라서 투여 전의 설정을 그대로 유지하면 과팽창과 이산화탄소의 과도한 감소가 생길 수 있으며, 산소화가 좋아진 뒤에도 높은 산소 농도가 지속되면 불필요한 노출이 남는다. 반응 평가에는 포화도뿐 아니라 호흡량·혈액가스·흉곽 움직임과 실제 장비 자료를 포함한다. 용적을 목표로 하는 환기 전략은 이런 역학의 변화 속에서 과도한 팽창을 줄이려는 목적을 가진다. 설정 변경의 방향은 개선된 기능과 현재의 지지 요구를 대조하여 정한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.020",
+      "type": "paragraph",
+      "markdown": "호흡보조 중 폐손상은 높은 압력 하나로만 결정되지 않는다. 작은 열린 영역에 호흡량이 집중되는 과팽창, 닫힌 영역의 반복 개폐, 높은 산소 노출과 염증이 함께 작용한다. 폐를 유지할 압력이 너무 낮아 매 호흡 허탈하게 두는 것도 손상을 줄이는 전략이 되지 못한다. 호기 말 용적을 지탱하면서 과도한 호흡량을 피하고, 자발호흡과 가스교환이 허용하는 시점에 침습 지지를 줄이는 균형이 필요하다. 체온과 포도당·영양·관류의 지지는 폐를 치료하는 동안 호흡근과 전신 회복을 뒷받침한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.021",
+      "type": "paragraph",
+      "markdown": "호흡 요구가 예상과 달리 지속되거나 다시 악화하면 보충 용량의 반복만 생각하기보다 다른 기전을 확인한다. 기도관의 막힘·위치 이상, 공기누출, 감염, 혈류 변화와 출혈은 가스교환을 다시 떨어뜨릴 수 있다. 재투여의 판단은 여전히 계면활성제 부족이 남아 있는지와 그 밖의 원인을 평가한 뒤 내려진다. 초기 질환의 호전과 이후 기관지폐이형성증 위험은 서로 다른 시간 규모의 문제이므로, 산소 요구가 남았다는 사실을 모두 급성 RDS의 지속으로 부르지 않는다. 단기적인 통기 회복을 장기 폐손상 최소화라는 목표와 연결한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.surfactant-rds.b.022",
+      "type": "table",
+      "data": {
+        "columns": [
+          "변화",
+          "기능적 결과",
+          "재평가할 자료"
+        ],
+        "rows": [
+          [
+            "계면 기능 부족",
+            "폐포 재개방·유지 부담 증가",
+            "함몰·신음·호기 말 용적"
+          ],
+          [
+            "통기 없는 영역의 관류",
+            "폐내 단락과 저산소혈증",
+            "산소 요구·통기 영상"
+          ],
+          [
+            "보충 뒤 순응도 개선",
+            "같은 압력의 호흡량 증가 가능",
+            "호흡량·이산화탄소·산소 농도"
+          ],
+          [
+            "예상 밖 재악화",
+            "잔여 결핍 외의 기전 가능",
+            "기도·공기누출·감염·순환"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 신생아 전문의 검수 미실시.",
+      "국내 제품별 허가·급여, 기관별 산소/환기·약제/시술 프로토콜 전수 검증 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "neonatology.transition.circulation",
+    "neonatology.respiratory-disorders.distress-differential",
+    "obstetrics.preterm.labor-membranes"
+  ],
+  "relatedLessons": [
+    "neonatology.respiratory-disorders.distress-differential",
+    "neonatology.respiratory-disorders.retained-fluid",
+    "neonatology.respiratory-disorders.meconium-aspiration",
+    "neonatology.respiratory-disorders.pulmonary-hypertension"
+  ]
+}

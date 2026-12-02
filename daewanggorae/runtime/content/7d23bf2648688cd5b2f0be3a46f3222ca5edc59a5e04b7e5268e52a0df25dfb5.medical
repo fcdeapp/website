@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "rheumatology.crystals.gout-diagnosis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.002",
+      "sourceSha256": "2e8ddcf59ae02b4387c288b2263221227486149200a5986fbf85ed7419fd437b",
+      "sourceLengthUtf16": 270,
+      "annotations": [
+        {
+          "id": "ann.9e02c4dd086a77c593a8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 67,
+            "end": 85,
+            "exact": "관절염의 패턴과 염증성 질환 접근",
+            "prefix": "건, 결정에 대한 직접 증거를 연결하는 과정이다. ",
+            "suffix": "에서 구분하는 단관절·소수관절·다관절 양상은 출발점"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.rheumatology.joints.inflammatory-patterns",
+          "targetDocumentId": "rheumatology.joints.inflammatory-patterns"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.003",
+      "sourceSha256": "11ad34c7fac9a05b88a39df5308fbec898d17925352c8f99c286c540e47f7c23",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.004",
+      "sourceSha256": "5791e892193ced1760a873bc2e8bf444c816f89748a54f38319e03ea8885beae",
+      "sourceLengthUtf16": 252,
+      "annotations": [
+        {
+          "id": "ann.b45cbfbbcacb31909bf7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 129,
+            "end": 135,
+            "exact": "요산저하치료",
+            "prefix": " 지속 활막염, 결절 또는 구조 손상을 평가한다. ",
+            "suffix": "를 받고 있는지와 실제 복용 양상은 현재 영상과 관"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.rheumatology.crystals.urate-lowering",
+          "targetDocumentId": "rheumatology.crystals.urate-lowering"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.005",
+      "sourceSha256": "4e3de20c44a5caebe16ecdba54fcdf3a79605586c5e04aed14276997ad7dd02c",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.007",
+      "sourceSha256": "d94c3c23ce742aa0de71ac4f12e81495abae2416e2a86c74a36afe35e4d2cdf5",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.f5c074c178a14f112d40",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 85,
+            "end": 127,
+            "exact": "결정 검사뿐 아니라 감염 평가에 필요한 미생물 검사와 세포 분석을 계획한다.",
+            "prefix": "출이 있는지와 피부 상태를 살피고, 검체를 얻으면 ",
+            "suffix": " 적은 검체를 얻은 상황에서는 검사실과 우선순위를 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·검사 목적·치료 안전성의 조건을 구별하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.008",
+      "sourceSha256": "247a9bfb713d5ae50434ab90ba3e583fbbf87587a9b3c595304ac972e9f50807",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.009",
+      "sourceSha256": "484cc857355c8f3c3775c018d65b8dff75b3ce64acb8d9476756b38b471c2fb6",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.010",
+      "sourceSha256": "5c2fd38891621f3257a450229dbcaa0987a69558d943c6f81ec28fbdfcb0c2d2",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.012",
+      "sourceSha256": "2d5e0899594c8e6cb39e49b9eef331f120388d4b8a9b97bb79bfe0ccf13dba1a",
+      "sourceLengthUtf16": 256,
+      "annotations": [
+        {
+          "id": "ann.3891e1ce6a2bfbbd9138",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 55,
+            "exact": "고요산혈증은 통풍의 위험 배경을 알려주지만 통증의 원인이나 결정의 존재를 단독으로 증명하지 않는다.",
+            "prefix": "",
+            "suffix": " 지속적인 고요산혈증이 있어도 아직 임상적 통풍이 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·검사 목적·치료 안전성의 조건을 구별하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.013",
+      "sourceSha256": "65edb89b39b02d37bc8ac4f07253d211b14cfa06e8f19029c4b904e4363e4674",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.014",
+      "sourceSha256": "b97b6eab374753d4701d7621577d9195852ab0f638946d9d040a69799dfe0100",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.016",
+      "sourceSha256": "c5504e62a3d04f927c2a7953950dac1531ff4aab9a8298e58c758c7b734b73ea",
+      "sourceLengthUtf16": 246,
+      "annotations": [
+        {
+          "id": "ann.b8b403fe615269cbf7bb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 31,
+            "end": 37,
+            "exact": "요산염 침착",
+            "prefix": "는 관절의 삼출과 활막 변화뿐 아니라 연골 표면의 ",
+            "suffix": "을 시사하는 이중윤곽징후와 결절을 보여줄 수 있다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.rheumatology.crystals.urate-deposition",
+          "targetDocumentId": "rheumatology.crystals.urate-deposition"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.017",
+      "sourceSha256": "c13edadcab5c913bc1ece461649c60d883b3ca2ece1b23c2cbdd0496fe7e4600",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.018",
+      "sourceSha256": "9c9f0bcaddc4cd3e34370213f4840703c934bb46c033886d19382306df411f78",
+      "sourceLengthUtf16": 288,
+      "annotations": [
+        {
+          "id": "ann.928c6b303981f40c5cdf",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 84,
+            "end": 116,
+            "exact": "이 권고의 질문은 요산염 침착의 진단 확인에 관한 것이다.",
+            "prefix": "나 관절액 검사가 필요한 것은 아니라고 제시한다. ",
+            "suffix": " 현재의 뜨겁고 부은 관절에서 감염을 배제하려는 질"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·검사 목적·치료 안전성의 조건을 구별하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.019",
+      "sourceSha256": "a1d15fdeed43f2f7112d8787e05a708115c50d188c8e6da05c1bb790d1038b60",
+      "sourceLengthUtf16": 246,
+      "annotations": [
+        {
+          "id": "ann.e72dd1906f9631b3d41e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 194,
+            "end": 209,
+            "exact": "칼슘피로인산염 결정 침착질환",
+            "prefix": "줄었다고 미란이 곧 회복되었다고 기록하지 않는다. ",
+            "suffix": "에서는 연골석회화의 위치와 관절 분포가 다른 해석 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.rheumatology.crystals.cppd",
+          "targetDocumentId": "rheumatology.crystals.cppd"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.gout-diagnosis.b.021",
+      "sourceSha256": "b0db581f6e4e9c170a3bc6a7704434099cad7c126de1cc4d4a73e078e6d371c4",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    }
+  ]
+}

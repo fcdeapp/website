@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "diagnostic-pathology.integrated-diagnosis.predictive-markers",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.002",
+      "sourceSha256": "d1f114e71480674f3b9214afd361b9bb9438b066cad8b88db0c8ebd17441ea26",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.003",
+      "sourceSha256": "ea5ae5f89aa1754f5aeca8d3de9b8a66b42a20799e36b99f1f650981fb3ec790",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.c2020b19be50893da2d2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 131,
+            "end": 170,
+            "exact": "진단에 유용한 높은 특이도 역시 치료 반응을 자동으로 입증하지 않는다.",
+            "prefix": "대신하거나 약물이 충분히 도달하지 못할 수 있다. ",
+            "suffix": " 보고서에서는 계통 분류를 지지하는 결과와 약제 선"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "진단 표지자와 예측 근거의 분리",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.004",
+      "sourceSha256": "c5e93e37be1a8edb214703b26a1847534c792316e27b7f0606a85b37cd81f23d",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.006",
+      "sourceSha256": "661b52319cbf5080093679b363d563c27b31299997806671ba9d5d55ad156072",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.007",
+      "sourceSha256": "55cc01ffa92870b67d1d25d7e10cac18c3eed1e4e63d3c2b390948bc9bf8d61a",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.008",
+      "sourceSha256": "6eb170fac081ed8c1181330b5eebf45dcecc21e75e69a598cbe8c319ecb5681f",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.010",
+      "sourceSha256": "e71bc64301cd60ed6db6625bd804e1c683ad9ede292f0f714cd389bbed8b599e",
+      "sourceLengthUtf16": 278,
+      "annotations": [
+        {
+          "id": "ann.bc91ebf397f8542d5678",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 222,
+            "end": 278,
+            "exact": "따라서 CPS의 분모를 표본 안의 모든 면역세포까지 포함한 전체 세포 수로 잡으면 다른 계산이 된다.",
+            "prefix": "에 포함하고 살아 있는 종양세포를 분모로 삼는다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "PD-L1 점수의 세포 분모",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.011",
+      "sourceSha256": "b76aeac3d7c4a6f9b386d94950a8e542f3c7aea17c508e3c0d7827e03392065d",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.012",
+      "sourceSha256": "27f686758ad5501b530f07cc29c36ec4c5a6134dfac28496e6569a24fc4ecff7",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.014",
+      "sourceSha256": "1cf9692d21d965ac7fa964f7bcb2a1f6153380a9ac9b6637a0305b6ebf1635aa",
+      "sourceLengthUtf16": 230,
+      "annotations": [
+        {
+          "id": "ann.51f1205c150d4c3e5807",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 53,
+            "end": 57,
+            "exact": "면역염색",
+            "prefix": "MSI)은 연관되지만 서로 다른 현상을 측정한다. ",
+            "suffix": "은 복구 단백질의 발현을, MSI 검사는 반복서열의"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C04.immunohistochemistry",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.stains-panels"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.015",
+      "sourceSha256": "04754cf3ad5c1719c06e550facb0b0400791e90c4c9e269f3bd60e343e5cefc7",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.68a1fc252e08b072b25b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 67,
+            "exact": "MMR 단백질 소실은 유전성 암 소인을 의심하게 하는 단서가 될 수 있지만 그 자체가 생식세포계열 변이의 확정은 아니다.",
+            "prefix": "",
+            "suffix": " 종양에서만 일어난 변화나 후성유전적 억제도 관련될"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "종양 표지와 유전성 확인의 단계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.546a14a06b2c072dcc36",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 132,
+            "end": 142,
+            "exact": "종양 단독 서열검사",
+            "prefix": "패턴과 임상 정보를 바탕으로 후속 평가를 정한다. ",
+            "suffix": "에서 유전성 가능성이 제기될 때에도 적절한 정상 검"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.diagnostic-pathology.integrated-diagnosis.molecular-methods",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.molecular-methods"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.016",
+      "sourceSha256": "9960e0df293bbc74d57ff9e0ffa443d1b0835d21b8b52f1e4e1c7cf7edd25f1e",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.018",
+      "sourceSha256": "45f063183c3f3bd0acd2b2e191ef4381521667a5d56cc4beb3d0ca15a66df8fe",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.019",
+      "sourceSha256": "4d2515e4b41637b33bc4b95e374baec1d1037f4062fc92ed44649cc6af505528",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.020",
+      "sourceSha256": "882f238813a2e9ec0ceca4219676de2fab66cb98d0582da5de62b8918bc8d169",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.021",
+      "sourceSha256": "72a673f83102b0fc366a4c20299ad9800eb50e7a840ec44d15be4a5353777d9c",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.022",
+      "sourceSha256": "60a92cd1786444d3ca8ab4971b4bd821f92fd530aab94471070ac3654e9dc759",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.predictive-markers.b.023",
+      "sourceSha256": "a83f0dac1c1b7b23d710a5c37a6000371a52fb43b4b0782a3c574f5aa8d2ddbe",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    }
+  ]
+}

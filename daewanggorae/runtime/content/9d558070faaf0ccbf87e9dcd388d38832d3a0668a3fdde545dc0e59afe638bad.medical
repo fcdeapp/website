@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "obstetrics.labor.maternal-intrapartum-care",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.002",
+      "sourceSha256": "899f8a5c53277470d1f01b140e39454f0be180984a2929f4c0b976ea8a2c48e5",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.003",
+      "sourceSha256": "574daf721d6e63befbf0c3edd8e3fc0a9f15adfe7e9dea52b302e6120b01524a",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.004",
+      "sourceSha256": "cc329b5ebc5e0fd91df4687a5feddeb0915a57b777e5a72296763901ea5d46fb",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.006",
+      "sourceSha256": "ed9c2eb61356c5c2d8d00de9cccb0a592ad4cd09902a252ef93d4e3b610303aa",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.007",
+      "sourceSha256": "e39d02431301afeae1ce0d41b82a734d6e9a2f42eb769b9de68998bf2d6a1ea9",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.008",
+      "sourceSha256": "920e0724309256d92ece18299b0c265f75d12e0c16e44de1eab16b64921e7515",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.e16a18faf7f5f975d13b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 164,
+            "end": 172,
+            "exact": "태아 심박 변화",
+            "prefix": "에도 영향을 줄 수 있어 투여 전후의 맥박·혈압과 ",
+            "suffix": "를 연결해 평가한다. 운동과 감각의 차단 정도에 맞"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B09.fetal-monitoring",
+          "targetDocumentId": "obstetrics.labor.fetal-monitoring"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.010",
+      "sourceSha256": "512e6f29283d4db32dfbbf84329eb1a03d8f29ddf3643226e3177555560843a5",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.011",
+      "sourceSha256": "e6066bdd805500d38951319bad719aaa454b95e77f22674c04d5940bc70f9c21",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.fe5bae0bfb740e61db10",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 58,
+            "exact": "분만 중에는 마신 물과 음료, 유지 수액, 약물 운반액 및 옥시토신 주입액을 합쳐 수분 출입을 파악한다.",
+            "prefix": "",
+            "suffix": " 주입 백이 여러 개이면 각 처방의 목적은 달라도 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.012",
+      "sourceSha256": "8d162d7e7f748a58935b17149ac358e43b858a0ed22611291fb948ff049e5eb0",
+      "sourceLengthUtf16": 281,
+      "annotations": [
+        {
+          "id": "ann.1aaa9cf2ec053faad315",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 121,
+            "end": 127,
+            "exact": "혈청 나트륨",
+            "prefix": "혈압성 질환과 약물, 저혈당 등 다른 원인과 함께 ",
+            "suffix": "을 평가한다. NICE NG235는 분만 전후 나트"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.adaptation.renal-fluid-laboratory",
+          "targetDocumentId": "obstetrics.adaptation.renal-fluid-laboratory"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.013",
+      "sourceSha256": "f81a430a88ab0054b9fa238e8f21a7786ea19d4b8d767464bc128addc0acd95e",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.015",
+      "sourceSha256": "5eb9199d057385ca1513df302b42f50a80b3b26567663ed0a72e239e2e167105",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.4e0b63acef29b124d00c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 183,
+            "end": 251,
+            "exact": "도뇨 뒤 배출된 소변을 새로 생성된 시간당 소변으로 단순 환산하지 말고, 이전 저류와 현재의 신장 기능을 구분해 기록한다.",
+            "prefix": "배출 능력을 확인하고 필요할 때 도뇨를 고려한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.016",
+      "sourceSha256": "c9b1c5920fb1c0ef0f8b1c743525101979b584d7c13afdaadb14938ab1fe28fd",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.2a86fb8ad8cd4246d935",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 30,
+            "end": 34,
+            "exact": "정맥환류",
+            "prefix": " 누운 자세에서는 커진 자궁이 큰 혈관을 압박하여 ",
+            "suffix": "와 혈압에 영향을 줄 수 있다. 편안한 옆누움과 가"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.adaptation.cardiovascular-volume",
+          "targetDocumentId": "obstetrics.adaptation.cardiovascular-volume"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.017",
+      "sourceSha256": "b8b577291bd0af615503fce83705616b933dc8741b2eebf5619a4675b2819aa3",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.019",
+      "sourceSha256": "bd0fc847ca2146313832d30de6acdcb0ca93bac100281353b56bd83df2cfec16",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.020",
+      "sourceSha256": "3a7454215fbfad9fe77c256878d463df2b3b65f5da980caa75867644e6070527",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.77fc81c3f9df947405b9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 163,
+            "end": 209,
+            "exact": "예방 약제를 투여하고 있다는 사실이 다른 원인의 발열이나 패혈증을 배제하지 않는다.",
+            "prefix": " 확인하여 적용 지침에 따른 예방 경로를 정한다. ",
+            "suffix": " 진료팀 인계에는 검사 결과뿐 아니라 실제 투여 시"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.maternal-intrapartum-care.b.021",
+      "sourceSha256": "a61b5750ec49c5ce0995fe672216a592c9c90a0d2eee39554816a6e5da92a04a",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    }
+  ]
+}

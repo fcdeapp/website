@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hematology.hemolysis.membrane-disorders",
+  "subjectId": "hematology",
+  "chapterId": "hemolysis",
+  "title": {
+    "ko": "적혈구막 이상에 의한 용혈",
+    "en": "Hemolysis Due to Red Cell Membrane Disorders"
+  },
+  "learningObjectives": [
+    {
+      "id": "hematology.hemolysis.membrane-disorders.lo.01",
+      "text": "막·세포골격의 구조 결함을 구형·타원형 변화와 연결한다."
+    },
+    {
+      "id": "hematology.hemolysis.membrane-disorders.lo.02",
+      "text": "EMA·삼투·변형성·분자검사가 측정하는 대상과 한계를 설명한다."
+    },
+    {
+      "id": "hematology.hemolysis.membrane-disorders.lo.03",
+      "text": "가족력·합병증·수분 조절 장애의 감별을 비장절제 판단과 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "막 면적과 세포골격의 결합",
+      "id": "hematology.hemolysis.membrane-disorders.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "적혈구막은 지질 이중층과 그 안쪽의 세포골격이 함께 움직이는 구조다. 스펙트린을 중심으로 한 그물망이 변형 뒤 형태 회복을 돕고, 앵키린과 band 3 및 단백질 4.2 등이 이 그물망을 막에 연결한다. 이 연결이 약해지면 순환 중 막 일부가 소실되어 같은 세포 내용물에 비해 표면적이 줄어든다. 넓은 표면을 접어 좁은 통로를 지나던 적혈구가 구형에 가까워지면 변형 여유가 감소한다. 유전구형적혈구증의 용혈은 이러한 구조 변화와 비장의 선택적 제거에서 출발한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "유전구형적혈구증(hereditary spherocytosis, HS)은 한 유전자와 동일한 중증도로 정의되는 질환이 아니다. ANK1, SPTB, SPTA1, SLC4A1과 EPB42 등의 결함이 관련되며 상염색체우성 또는 열성 유전과 새로운 변이가 가능하다. 가족 안에서도 잔여 단백질 기능과 동반 요인에 따라 빈혈의 정도가 다를 수 있다. 부모에게 빈혈 진단이 없더라도 황달, 담석이나 비장절제의 과거력을 확인하면 약한 표현형의 단서를 얻는다. 가족력이 없다는 사실은 유전성 원인의 배제 조건이 아니다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "구형적혈구는 중심 창백이 줄거나 없어 보이고 상대적으로 치밀한 작은 세포로 관찰된다. 평균적혈구혈색소농도(MCHC)가 높고 적혈구 크기 분포폭이 증가할 수 있지만, 모든 HS에서 같은 지표 이상이 나타나는 것은 아니다. 높은 망상적혈구 비중과 동반 철 결핍도 크기 지표를 바꾼다. 자동혈구분석기의 수치와 숙련된 도말 관찰을 함께 확인해야 한다. 한랭응집에 의한 가성 MCHC 상승을 막 질환의 특이 소견으로 오인하지 않도록 검체 간섭도 점검한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.004"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "임상 경과에 따른 진단 단서",
+      "id": "hematology.hemolysis.membrane-disorders.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "HS는 신생아 황달부터 성인의 우연한 검사 이상까지 다양한 시기에 발견된다. 신생아에서는 간의 빌리루빈 처리 능력이 미숙하여 용혈과 황달의 관계가 성인과 다르고, 초기 도말 소견도 전형적이지 않을 수 있다. 성장 뒤에는 비장비대, 간헐적 황달과 색소성 담석이 만성 파괴의 흔적이 된다. 빈혈이 경하더라도 이러한 합병증은 존재할 수 있다. 현재 혈색소의 정도와 평생의 용혈 부담을 구별해야 질환의 중증도를 더 충실하게 평가할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "파르보바이러스 B19 감염 등으로 적혈구 생산이 일시적으로 억제되면 평소 보상된 HS에서도 급격한 빈혈이 발생할 수 있다. 이 무형성 위기에서는 기존의 높은 망상적혈구가 감소하는 점이 중요한 단서다. 파괴 증가를 동반하는 용혈 위기와 생산 중단은 임상적으로 비슷한 빈혈 악화를 만들지만 검사 조합은 다르다. 감염 증상과 이전 혈색소, 망상적혈구 추세를 확인하고 산소운반 상태에 따라 지지한다. 만성 용혈의 진단이 있다는 이유로 새 생산 장애를 간과하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "구형적혈구와 용혈이 함께 있으면 면역성 제거로 생긴 후천적 구형 변화도 감별한다. DAT, 최근 수혈·약물 및 급성 발병 여부는 유전성 막 결함과 면역성 용혈을 나누는 데 도움을 준다. 전형적 가족력과 표현형이 일치하는 경우와 가족력 없이 새롭게 발생한 경우는 확진 검사의 필요가 다르다. DAT 음성만으로 HS를 확정할 수 없고 비전형적 면역성 용혈이나 다른 선천성 질환도 남는다. 여러 검사 사이에 모순이 있으면 그 원인을 해결한 뒤 장기 치료를 결정한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.008"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "형광·삼투·변형성 검사의 역할",
+      "id": "hematology.hemolysis.membrane-disorders.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "Eosin-5-maleimide(EMA) 결합검사는 적혈구막 단백질과 연관된 형광 결합을 유세포분석으로 평가한다. HS에서는 형광 강도가 감소할 수 있어 전형적 임상 소견이 불완전한 경우의 선별에 유용하다. 그러나 EMA는 특정 유전자 변이를 직접 측정하는 검사가 아니며, 다른 막 질환 등에서도 낮아질 수 있다. 검사실 대조군과 세포 크기, 검체 상태 및 형광 분포를 함께 확인한다. 감소의 유무를 임상 맥락과 연결해야 막 단백질 이상을 특정 질환명으로 성급하게 치환하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "삼투취약성 검사는 적혈구가 저삼투 환경에서 팽창하여 파괴되는 성질을 측정한다. 표면적에 비해 부피가 큰 세포는 팽창 여유가 작아 상대적으로 쉽게 용혈된다. 이 원리는 구형 변화와 연결되지만 면역성 구형적혈구도 비슷한 결과를 보일 수 있고, 경한 HS에서는 민감도가 충분하지 않을 수 있다. 배양 여부와 검사법도 성능을 바꾸므로 한 번의 정상 결과를 모든 막 질환의 배제로 사용하지 않는다. 국내 진단 지침도 전통적 검사 하나보다 형광 검사와 분자검사 등을 조합하는 접근을 제시한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "삼투기울기 변형성검사(osmotic gradient ektacytometry)는 삼투 조건을 바꾸면서 전단력 아래 적혈구가 얼마나 늘어나는지 측정한다. 막 면적, 수분 상태와 세포질의 특성이 함께 곡선에 반영되어 서로 다른 막 질환의 구별을 돕는다. 삼투취약성은 파괴를, 변형성검사는 조건별 늘어남을 묻기 때문에 같은 질문의 반복이 아니다. 특수 검사 접근성이 제한되면 임상·도말·EMA와 유전검사를 먼저 조합할 수 있다. 검체 운반과 최근 수혈에 관한 정보도 해석에 포함해야 한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "분자검사는 원인 유전자와 유전 양식을 확인하고 가족 평가에 도움을 준다. 국내에서는 검사 접근성에 따라 유전자 패널을 비교적 이른 단계에 활용할 수 있지만, 변이의 발견 자체가 모든 기능 이상을 입증하지는 않는다. 임상적 의미가 불확실한 변이는 가족 내 분리와 단백질·기능 결과를 함께 검토한다. 단백질 양 분석, EMA와 유전검사는 서로 다른 층위의 정보를 제공한다. 음성 패널의 범위와 검출하지 못하는 변이 유형을 확인하면 비전형적 결과를 해석하는 데 도움이 된다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.013"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "타원형과 수분 조절 이상",
+      "id": "hematology.hemolysis.membrane-disorders.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "유전타원적혈구증(hereditary elliptocytosis, HE)은 세포골격 사이의 가로 방향 결합 이상과 관련된다. 스펙트린이나 단백질 4.1 계열 등의 기능이 약해지면 반복 전단 뒤 원래 원반 모양으로 돌아오는 능력이 떨어져 타원형 세포가 남는다. 상당수에서는 빈혈이 없거나 경하지만, 결함의 조합에 따라 심한 파편화와 용혈이 나타날 수 있다. 타원형 적혈구가 몇 개 보인다는 사실만으로 유전 질환을 확정하지 않고, 철 결핍이나 골수 질환 등 후천적 원인과 가족 내 형태를 비교한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "막 면적 소실이 중심인 HS와 세포골격의 기계적 안정성이 중심인 HE는 형태와 검사 양상이 다르다. 심한 유전열다형적혈구증(hereditary pyropoikilocytosis)에서는 타원형 외에도 작은 세포와 다양한 파편이 관찰될 수 있어 단순한 구형·타원형 이분법으로 충분하지 않다. 표현형이 가족의 다른 환자보다 훨씬 심하면 대립유전자의 조합과 동반 질환을 다시 검토한다. 어떤 막 결함이 파편화를 만들었는지를 확인하는 일은 후천적 미세혈관병성 용혈과 구별하는 데도 필요하다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "유전입모양적혈구증 등에서는 막 골격 결합보다 양이온 투과성과 세포 수분 조절의 이상이 중요할 수 있다. 탈수된 세포와 과수화된 세포는 크기·농도와 삼투 반응이 다르게 나타난다. 이러한 질환을 HS로 오진하면 비장절제의 이득과 위험을 잘못 판단할 수 있다. 특히 일부 유전성 수분 조절 장애에서는 비장절제 후 심각한 혈전 위험이 보고되어 수술 전 감별이 필요하다. 비장비대와 용혈이라는 공통 표현형만으로 모든 막 질환을 같은 수술 대상으로 삼지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.017"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "파괴를 줄여도 남는 문제",
+      "id": "hematology.hemolysis.membrane-disorders.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "HS에서 비장절제는 구조 결함을 가진 세포의 주요 제거 장소를 줄여 빈혈을 개선한다. 수술 뒤에도 막 결함과 구형 형태는 남을 수 있으므로 형태의 지속을 치료 실패로 판단하지 않는다. 수술 적응은 진단명이나 비장 크기만으로 결정하지 않고 빈혈·수혈 부담, 성장과 활동 제한, 반복 위기 및 삶의 영향을 검토한다. 경한 무증상 질환에서는 관찰이 가능하다. 부분절제와 전절제의 선택에는 잔여 비장 기능의 기대와 다시 커지거나 용혈이 남을 가능성을 함께 고려한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "비장 기능이 감소하면 피막세균 감염에 대한 방어가 약해지고 수술 관련 위험과 혈전 문제도 고려해야 한다. 예방접종, 적응에 맞는 항균 예방과 발열 시 대응 체계는 수술 전후 관리에 포함된다. 담석은 만성 빌리루빈 부하의 결과이지만 담낭 수술과 비장 수술은 각각의 증상과 적응을 따져 결정한다. 엽산 수요와 철 상태도 추적하되 용혈성 빈혈이라는 이유로 철을 무조건 보충하지 않는다. 수혈 부담이 큰 환자에서는 철 과부하 평가가 오히려 필요할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "가족 평가에서는 혈색소뿐 아니라 도말과 망상적혈구, 황달·담석 병력을 함께 확인한다. 유전 양식과 검사 결과를 바탕으로 가족 내 위험을 설명하되 한 가족 구성원의 경과를 다른 사람의 중증도 예측으로 그대로 사용하지 않는다. 장기 추적의 초점은 안정된 보상 상태에서 벗어나는 변화, 감염 뒤 급성 빈혈과 담도 합병증이다. 기존 진단과 맞지 않는 혈소판 감소, 새로운 분절 또는 급속한 장기 기능 저하는 별도의 후천적 손상이 동반되었는지 다시 조사하게 한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.021"
+    },
+    {
+      "type": "table",
+      "data": {
+        "title": "막 질환 검사별 측정 대상",
+        "columns": [
+          "평가",
+          "질문",
+          "남는 한계"
+        ],
+        "rows": [
+          [
+            "EMA",
+            "막 단백질 연관 형광은 감소했는가",
+            "원인 유전자 직접 측정이 아님"
+          ],
+          [
+            "삼투취약성",
+            "팽창에 견디는 여유는 어떠한가",
+            "면역성 구형 변화에서도 이상 가능"
+          ],
+          [
+            "변형성검사",
+            "삼투·전단 조건에서 늘어남은 어떠한가",
+            "세포 수분·검체 구성 영향"
+          ],
+          [
+            "분자검사",
+            "설명 가능한 병원성 변이가 있는가",
+            "VUS·검출 범위와 기능 대조 필요"
+          ]
+        ]
+      },
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.membrane-disorders.b.022"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 혈액내과 전문의의 문장별 검수 미실시",
+      "국내 약제별 허가·급여·특수대상 용법을 확정하는 처방 지침은 범위 밖"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.membrane-disorders.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "hematology.anemia.reticulocytes",
+    "hematology.hemostasis.platelet-coagulation"
+  ]
+}

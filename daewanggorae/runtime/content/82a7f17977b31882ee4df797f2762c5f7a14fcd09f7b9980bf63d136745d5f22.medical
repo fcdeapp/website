@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "alkene-reactions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "알켄의 안정성과 수소 첨가",
+  "en": "Alkene Stability and Hydrogenation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.lo.01",
+   "text": "수소 첨가 엔탈피로 알켄의 안정성을 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.lo.02",
+   "text": "치환 정도와 cis/trans 배열이 안정성에 주는 영향을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.lo.03",
+   "text": "촉매 수소 첨가의 입체화학을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.b.1688e785aab3",
+   "type": "heading",
+   "level": 2,
+   "text": "수소 첨가 엔탈피로 잰다"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.b.976427da3d0d",
+   "type": "paragraph",
+   "markdown": "알켄에 금속 촉매(Pt, Pd, Ni)와 H₂를 가하면 이중 결합에 수소 두 개가 첨가되어 알케인이 된다. 같은 알케인이 생기는 이성질체 알켄끼리 비교하면, 방출되는 열이 작을수록 처음 알켄이 더 안정하다. 예를 들어 1-뷰텐, cis-2-뷰텐, trans-2-뷰텐은 모두 뷰테인이 되는데, 방출 열은 이 순서로 작아지므로 trans-2-뷰텐이 가장 안정하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.b.d1674a265988",
+   "type": "paragraph",
+   "markdown": "이중 결합 탄소에 알킬기가 많이 붙을수록 알켄은 안정하다. 알킬기의 C–H 결합 전자가 이웃한 π 결합과 겹치는 초공액과, sp² 탄소와 sp³ 탄소 사이의 결합이 더 강하다는 점이 원인으로 설명된다. 치환 정도가 같으면 큰 치환기가 같은 쪽에 놓여 서로 부딪치는 cis보다 trans가 안정하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.b.f94cfefca31c",
+   "type": "heading",
+   "level": 2,
+   "text": "촉매 수소 첨가의 입체화학"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.b.42d31beb9b97",
+   "type": "paragraph",
+   "markdown": "H₂는 금속 표면에 흡착되어 수소 원자로 나뉘고, 알켄도 한쪽 면으로 금속 표면에 흡착된다. 그래서 두 수소 원자는 이중 결합의 같은 쪽 면에서 첨가된다(syn 첨가). 고리 알켄에 수소를 첨가하면 두 수소가 같은 쪽에 붙은 cis 생성물이 주로 얻어진다. 이 안정성 순서는 E1, E2 반응에서 더 치환된 알켄이 주생성물이 되는 까닭과도 이어진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkene-stability.b.a85d4ec0563d",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 알켄 안정성 비교는 같은 생성물로 가는 이성질체끼리만 수소 첨가 열로 비교한다. 치환 정도를 먼저, 같으면 cis/trans를 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "수소 첨가 열이 작을수록 안정한 알켄",
+  "치환 많을수록, trans가 cis보다 안정",
+  "촉매 수소 첨가 = syn 첨가"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.heat-of-hydrogenation",
+   "ko": "수소 첨가 엔탈피",
+   "en": "heat of hydrogenation",
+   "definition": "알켄 1 mol에 수소가 첨가되어 알케인이 될 때의 엔탈피 변화"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.alkene-addition-oxidation.001",
+  "question.mdeet.chem.organic.e2-regioselectivity.001",
+  "question.mdeet.chem.organic.butene-hydrogenation-enthalpy.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-organic-chemistry.alkene-reactions.addition-reactions",
+  "mdeet-organic-chemistry.substitution-elimination.e2-regioselectivity",
+  "mdeet-organic-chemistry.alkene-reactions.alkyne-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.oxidative-cleavage",
+  "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/alkene-reactions/sections/mdeet-organic-chemistry.alkene-reactions.alkene-stability.json",
+ "prerequisites": []
+}

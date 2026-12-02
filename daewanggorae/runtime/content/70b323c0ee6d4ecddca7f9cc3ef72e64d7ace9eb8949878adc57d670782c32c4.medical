@@ -1,0 +1,83 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.lymphocytes-antibodies.superantigens",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "lymphocytes-antibodies",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "초항원",
+  "en": "Superantigens"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.superantigens.lo.01",
+   "text": "초항원이 일반 항원과 다르게 T 세포를 활성화하는 방식을 설명한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.superantigens.lo.02",
+   "text": "초항원에 의한 독성 쇼크의 원인을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.superantigens.b.4e6174ae3451",
+   "type": "heading",
+   "level": 2,
+   "text": "펩타이드를 거치지 않는 활성화"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.superantigens.b.7d50627aac5b",
+   "type": "paragraph",
+   "markdown": "일반 단백질 항원은 항원 제시 세포 안에서 펩타이드로 잘린 뒤 MHC의 홈에 실려 제시되고, 그 펩타이드–MHC 조합에 맞는 TCR을 가진 극소수의 T 세포만 활성화된다. 황색포도알균의 독성 쇼크 증후군 독소 같은 초항원은 분해되지 않은 채로 MHC Ⅱ의 바깥쪽과 TCR β 사슬의 V 부위(Vβ)에 동시에 결합한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.superantigens.b.4a24d1004841",
+   "type": "paragraph",
+   "markdown": "그 결과 펩타이드 특이성과 관계없이 특정 Vβ를 가진 T 세포가 모두 활성화되어 전체 T 세포의 수~수십 %가 한꺼번에 IL-2, TNF-α 같은 사이토카인을 쏟아 낸다. 이 사이토카인 폭풍이 고열, 저혈압, 쇼크를 일으킨다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.superantigens.b.5ea6bb552be1",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 고정한 항원 제시 세포로도 활성화되면 세포 안 처리가 필요 없고, MHC Ⅱ 항체로 막히면 MHC Ⅱ 결합이 필요하다."
+  }
+ ],
+ "keyFacts": [
+  "초항원: 처리 없이 MHC Ⅱ와 Vβ를 연결",
+  "특정 Vβ T 세포 전체 활성화 → 사이토카인 폭풍"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.superantigen",
+   "ko": "초항원",
+   "en": "superantigen",
+   "definition": "MHC Ⅱ와 TCR Vβ를 직접 연결하여 많은 T 세포를 펩타이드와 관계없이 활성화하는 단백질"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.superantigen-vbeta.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.lymphocytes-antibodies.humoral-cellular",
+  "mdeet-immunology.lymphocytes-antibodies.antibody-structure",
+  "mdeet-immunology.lymphocytes-antibodies.mhc-restriction",
+  "mdeet-immunology.lymphocytes-antibodies.clonal-selection",
+  "mdeet-immunology.lymphocytes-antibodies.blood-groups",
+  "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/lymphocytes-antibodies/sections/mdeet-immunology.lymphocytes-antibodies.superantigens.json",
+ "prerequisites": []
+}

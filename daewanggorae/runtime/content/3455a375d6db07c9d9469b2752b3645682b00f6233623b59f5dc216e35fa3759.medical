@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.circulation.hemodynamics",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "circulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "혈류, 혈압, 저항",
+  "en": "Blood Flow, Pressure, and Resistance"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.lo.01",
+   "text": "혈류량, 압력 차, 저항의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.lo.02",
+   "text": "혈관 종류별 총 단면적과 혈류 속도의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.lo.03",
+   "text": "소동맥이 혈류 분배를 조절하는 방식을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.b.33affdb6880d",
+   "type": "heading",
+   "level": 2,
+   "text": "흐름을 정하는 두 가지"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.b.12f0bd433ee4",
+   "type": "paragraph",
+   "markdown": "혈관을 흐르는 혈액량은 양 끝의 압력 차에 비례하고 저항에 반비례한다. 저항은 혈관 반지름의 4제곱에 반비례하므로 반지름이 조금만 줄어도 저항은 크게 늘어난다. 같은 혈액량이 지날 때 혈압이 많이 떨어지는 곳일수록 저항이 큰 곳이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.b.fd500404951a",
+   "type": "paragraph",
+   "markdown": "온몸 순환에서 혈압이 가장 크게 떨어지는 곳은 소동맥이다. 소동맥 벽의 민무늬근이 수축하거나 이완하면 반지름이 바뀌어 그 뒤 모세 혈관으로 가는 혈액량이 조절된다. 운동할 때 골격근의 소동맥은 확장되고 소화관의 소동맥은 수축해 혈액이 근육으로 몰린다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.b.a99889e5bea0",
+   "type": "heading",
+   "level": 2,
+   "text": "단면적과 속도"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.b.f504d5ff8484",
+   "type": "paragraph",
+   "markdown": "직렬로 이어진 혈관에서는 각 단계를 지나는 혈액량이 같으므로 평균 혈류 속도는 그 단계 혈관들의 총 단면적에 반비례한다. 모세 혈관 하나는 가늘지만 수가 매우 많아 총 단면적이 가장 크고, 그래서 혈류가 가장 느려 물질 교환에 충분한 시간을 준다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.hemodynamics.b.d4d1d47537a7",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 혈관 표에서는 총 단면적으로 속도를, 시작과 끝 혈압의 차로 저항을 비교한다. 개별 혈관의 굵기와 총 단면적을 혼동하지 않는다."
+  }
+ ],
+ "keyFacts": [
+  "혈류량 = 압력 차 / 저항, 저항 ∝ 1/r⁴",
+  "혈압 강하 최대 = 소동맥",
+  "혈류 속도 ∝ 1 / 총 단면적 → 모세 혈관이 가장 느림"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.total-cross-sectional-area",
+   "ko": "총 단면적",
+   "en": "total cross-sectional area",
+   "definition": "같은 종류의 혈관 전체의 단면적을 합한 값"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.vessel-hemodynamics.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop",
+  "mdeet-animal-physiology.circulation.capillary-exchange",
+  "mdeet-animal-physiology.circulation.cardiac-conduction",
+  "mdeet-animal-physiology.circulation.baroreflex",
+  "mdeet-animal-physiology.circulation.cardiac-output-fick",
+  "mdeet-animal-physiology.circulation.frank-starling"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/circulation/sections/mdeet-animal-physiology.circulation.hemodynamics.json",
+ "prerequisites": []
+}

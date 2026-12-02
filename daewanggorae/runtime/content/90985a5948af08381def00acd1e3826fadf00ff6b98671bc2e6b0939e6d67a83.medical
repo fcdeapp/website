@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.circulation.cardiac-output-fick",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "circulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "심박출량과 Fick 원리",
+  "en": "Cardiac Output and the Fick Principle"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.lo.01",
+   "text": "Fick 원리로 심박출량을 구한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.lo.02",
+   "text": "심박출량, 심장 박동 수, 1회 박출량의 관계를 이용한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.lo.03",
+   "text": "운동할 때 O₂ 공급이 늘어나는 방법을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.b.e4dbbe41c830",
+   "type": "heading",
+   "level": 2,
+   "text": "Fick 원리"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.b.c6172df6338b",
+   "type": "paragraph",
+   "markdown": "폐를 지나는 동안 혈액이 얻는 O₂의 양은 몸 전체가 소비하는 O₂의 양과 같다. 혈액 1 L가 폐에서 얻는 O₂는 동맥혈과 혼합 정맥혈의 O₂ 함량 차이이므로, O₂ 소비량을 이 차이로 나누면 1분 동안 폐를 지난 혈액의 부피, 곧 심박출량이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.b.65990c37b3e4",
+   "type": "equation",
+   "latex": "\\text{심박출량} = \\dfrac{\\text{O}_2\\ \\text{소비량}}{C_{a\\text{O}_2} - C_{\\bar{v}\\text{O}_2}}",
+   "caption": "Fick 원리"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.b.7d252757531f",
+   "type": "paragraph",
+   "markdown": "심박출량은 심장 박동 수와 1회 박출량의 곱이다. 안정 시 O₂ 소비량 250 mL/분, 동정맥 O₂ 차이 50 mL/L라면 심박출량은 5 L/분이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.b.64736b991a1d",
+   "type": "heading",
+   "level": 2,
+   "text": "운동할 때"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.b.9a5f3491ecd3",
+   "type": "paragraph",
+   "markdown": "운동하면 O₂ 소비량이 몇 배로 늘어난다. 심장 박동 수와 1회 박출량이 함께 늘어 심박출량이 커지고, 조직은 혈액에서 O₂를 더 많이 뽑아 써서 혼합 정맥혈의 O₂ 함량이 낮아진다. 동맥혈 O₂ 함량에 대한 동정맥 차이의 비율을 O₂ 추출률이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-output-fick.b.3c5735dcba82",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 표 문항에서는 동정맥 O₂ 차이를 먼저 구해 심박출량을 얻고, 박동 수로 나누어 1회 박출량을 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "심박출량 = O₂ 소비량 ÷ 동정맥 O₂ 차이",
+  "심박출량 = 박동 수 × 1회 박출량",
+  "운동: 심박출량 증가 + O₂ 추출률 증가"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.oxygen-extraction-ratio",
+   "ko": "O₂ 추출률",
+   "en": "oxygen extraction ratio",
+   "definition": "동맥혈 O₂ 함량 중 조직이 뽑아 쓴 비율"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.fick-cardiac-output.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop",
+  "mdeet-animal-physiology.circulation.capillary-exchange",
+  "mdeet-animal-physiology.circulation.hemodynamics",
+  "mdeet-animal-physiology.circulation.cardiac-conduction",
+  "mdeet-animal-physiology.circulation.baroreflex",
+  "mdeet-animal-physiology.circulation.frank-starling"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/circulation/sections/mdeet-animal-physiology.circulation.cardiac-output-fick.json",
+ "prerequisites": []
+}

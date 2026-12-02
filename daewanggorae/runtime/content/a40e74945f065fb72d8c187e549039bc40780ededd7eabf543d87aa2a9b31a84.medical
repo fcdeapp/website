@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "oncology.emergencies.vena-cava-obstruction",
+  "subjectId": "oncology",
+  "chapterId": "emergencies",
+  "title": {
+    "ko": "상대정맥 폐쇄와 종격동 압박",
+    "en": "Superior Vena Cava Obstruction and Mediastinal Compression"
+  },
+  "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.vena-cava-obstruction.json",
+  "learningObjectives": [
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.lo.01",
+      "text": "폐쇄 위치와 속도·측부순환이 상대정맥 울혈을 결정하는 과정을 설명한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.lo.02",
+      "text": "정맥 울혈과 동반 기도·심장·대혈관 압박의 위험을 구별한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.lo.03",
+      "text": "CT와 조직 획득으로 종양·혈전의 기여를 평가하고 진단 순서를 결정한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.lo.04",
+      "text": "개통 중재·원인 치료·혈전 치료 및 진정·마취 전 안전 평가의 역할을 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.001",
+      "type": "heading",
+      "text": "상체의 정맥혈이 돌아가지 못할 때",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.002",
+      "type": "paragraph",
+      "markdown": "상대정맥증후군(superior vena cava syndrome, SVCS)은 머리와 목, 상지 및 상부 흉곽의 정맥혈이 상대정맥을 통해 우심방으로 돌아가는 데 장애가 생겨 나타나는 임상 증후군이다. 폐쇄는 종격동 종괴의 외부 압박이나 혈관 침범, 혈관 안의 혈전으로 발생할 수 있다. 같은 상대정맥 협착이라도 폐쇄가 생긴 속도와 우회 혈류의 발달 정도에 따라 증상은 크게 달라진다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.003",
+      "type": "paragraph",
+      "markdown": "상대정맥은 저압의 얇은 벽을 가진 혈관으로, 주변 종괴와 커진 림프절의 영향을 받는다. 정맥 출구의 저항이 높아지면 상류의 정맥압이 상승하여 얼굴과 목, 팔의 부종 및 흉벽 정맥 확장이 생긴다. 이러한 분포는 전신적인 체액 과다나 하지 중심의 정맥 울혈과 구별하는 단서가 된다. 얼굴 부종만 관찰하는 것보다 양측 팔과 목, 흉벽을 함께 살피는 편이 혈류 장애를 이해하는 데 유용하다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.004",
+      "type": "paragraph",
+      "markdown": "폐쇄가 서서히 진행하면 기정맥계와 흉벽·척추 주위 정맥 등 우회 경로가 확대되어 정맥 환류를 일부 보완한다. 급격한 혈전 폐쇄에서는 이런 적응이 충분하지 않아 상대적으로 작은 구조 변화에도 증상이 심할 수 있다. 이전 영상에서 협착이 있었던 환자가 갑자기 악화되면 종괴 증가뿐 아니라 혈전의 추가 형성도 확인한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.005",
+      "type": "paragraph",
+      "markdown": "기정맥이 상대정맥으로 들어가는 위치와 폐쇄 부위의 관계는 우회 경로에 영향을 준다. 기정맥 유입부를 이용해 심장으로 돌아갈 수 있는 경우와, 더 긴 경로를 통해 하대정맥 쪽으로 우회해야 하는 경우는 정맥압 부담이 다르다. 따라서 영상에서 좁아진 비율만 제시하기보다 폐쇄의 위치와 범위, 측부순환 및 혈전 여부를 함께 기술해야 한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.006",
+      "type": "heading",
+      "text": "정맥 울혈과 종격동 압박의 중증도를 구분하기",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.007",
+      "type": "paragraph",
+      "markdown": "얼굴의 충혈, 목이 조이는 느낌, 팔 부종, 기침과 호흡곤란은 상대정맥 폐쇄의 단서이다. 눕거나 몸을 앞으로 숙일 때 증상이 심해질 수 있어, 평소 잘 때 취하는 자세와 누울 수 있는 시간을 묻는다. 다만 호흡곤란은 흉수, 폐 병변, 기도 압박이나 심낭삼출에서도 생길 수 있다. 상대정맥 폐쇄가 확인되어도 호흡곤란의 구조적 원인은 따로 평가한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.008",
+      "type": "paragraph",
+      "markdown": "같은 종격동 종괴가 상대정맥과 기관·주기관지, 심장 또는 폐동맥을 동시에 누를 수 있다. 정맥압 상승에 따른 부종과 직접적인 기도 협착은 서로 다른 위험을 만든다. 협착 부위를 열어 정맥 환류를 개선해도 기도 압박이 남을 수 있으므로, 상대정맥 스텐트가 모든 종격동 압박을 해결한다고 기대하지 않는다. 초기 영상에서 인접 구조를 함께 보는 이유이다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.009",
+      "type": "paragraph",
+      "markdown": "협착의 긴급성은 얼굴이 얼마나 붓는지보다 호흡과 신경 기능, 순환이 위협받는지로 판단한다. 천명과 구별되는 협착음, 진행하는 호흡곤란, 기도 유지의 어려움, 의식 변화나 뚜렷한 뇌 울혈 증상, 실신 또는 순환 불안정은 즉각적인 평가가 필요한 소견이다. 증상이 안정된 환자와 이런 환자의 진단·처치 순서를 같게 적용할 수 없다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.010",
+      "type": "paragraph",
+      "markdown": "두통이나 시야 이상은 정맥압 상승과 관련될 수 있지만, 암 환자에서는 뇌 전이나 다른 중추신경계 병변도 고려한다. 국소 신경학적 이상이 있으면 울혈만으로 설명하지 않는다. 산소포화도가 유지되어도 누운 자세에서 갑자기 악화되는 증상이 있으면 종격동 압박 위험을 평가해야 한다. 한 시점의 산소 수치가 검사실 이동이나 진정의 안전성을 보장하지는 않는다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.011",
+      "type": "paragraph",
+      "markdown": "상대정맥증후군이 모두 즉각적인 항암치료를 요구하는 것은 아니다. 측부순환이 발달했고 기도와 뇌 기능, 순환이 안정되어 있으면 원인과 조직 진단을 확인할 시간이 있다. 반대로 기도 폐쇄나 심한 뇌부종 등 생명을 위협하는 상황에서는 진단 완결보다 기능을 확보하는 개입이 우선할 수 있다. 긴급도를 구분하면 불필요한 경험적 치료와 필요한 처치의 지연을 함께 줄일 수 있다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.012",
+      "type": "heading",
+      "text": "종양과 혈전을 함께 찾는 영상 평가",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.013",
+      "type": "paragraph",
+      "markdown": "암 환자의 상대정맥 폐쇄는 폐암이나 림프종 등 종양에 의한 경우가 있지만, 중심정맥관이나 심박조율기 전극과 관련된 혈전도 원인이 된다. 종양성 압박이 혈류를 느리게 만들고 여기에 혈전이 더해질 수 있어 두 기전은 배타적이지 않다. 장치 삽입 시점과 기능 이상, 과거 혈전 병력, 증상 발생 속도는 영상 소견을 해석하는 데 필요하다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.014",
+      "type": "paragraph",
+      "markdown": "혈역학적으로 안정되어 검사를 견딜 수 있으면 조영증강 흉부 CT로 종괴와 혈관의 관계, 폐쇄 범위, 혈전과 측부순환을 평가한다. 기관·기관지의 협착, 흉수와 심낭삼출 등 동반 소견도 확인한다. 신기능이나 조영제 관련 위험이 있으면 영상의학과와 검사 방법을 조정한다. 목표는 단순히 종괴의 존재를 확인하는 데서 그치지 않고 치료 가능한 폐쇄의 기전을 밝히는 것이다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.015",
+      "type": "paragraph",
+      "markdown": "초음파는 목이나 상지의 정맥 혈전을 확인하는 데 도움이 되지만, 흉곽 안의 상대정맥 전체를 직접 평가하는 데는 제한이 있다. 초음파에서 보이는 범위가 정상이라고 중심부 폐쇄가 배제되지는 않는다. 혈관조영술은 중재를 계획할 때 혈류와 폐쇄를 평가하는 데 사용될 수 있다. 각 검사의 관찰 범위와 현재 필요한 정보를 맞추어 선택한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.016",
+      "type": "paragraph",
+      "markdown": "심낭삼출이나 심장·대혈관 압박이 의심되면 심초음파 등 추가 평가가 필요할 수 있다. 저혈압이 있는 환자에게 얼굴 부종만 보고 이뇨제를 투여하면 유효 순환량이 더 줄 수 있다. 영상과 진찰은 상체 정맥 울혈이 있으면서도 심장으로 돌아오는 혈액은 부족할 수 있다는 점을 함께 해석해야 한다. 외형적인 부종과 순환 상태를 동일시하지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.017",
+      "type": "heading",
+      "text": "안정된 환자에서 조직 진단을 먼저 확보하는 이유",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.018",
+      "type": "paragraph",
+      "markdown": "원발 종양과 조직형에 따라 항암치료 및 방사선치료의 선택이 달라진다. 생리적으로 안정된 환자에게 조직 확인 전 방사선이나 스테로이드를 경험적으로 시작하면 이후 진단에 영향을 줄 수 있다. 따라서 기존 병리 결과가 충분한지 먼저 확인하고, 새 진단이 필요하면 가장 안전하면서 진단 가능성이 높은 부위를 선택한다. 만져지는 경부 림프절 등 접근 가능한 병변이 진단 경로가 될 수 있다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.019",
+      "type": "paragraph",
+      "markdown": "생검 방법은 종괴의 위치만으로 정하지 않는다. 환자가 눕거나 진정을 견딜 수 있는지, 기도가 압박되어 있는지, 혈소판과 항응고 상태가 어떤지를 함께 평가한다. 기관지경이나 종격동 생검이 필요한 경우에도 검사 전의 자세 의존 증상과 CT상 기도·혈관 압박을 시술팀에 전달해야 한다. 더 침습적인 접근이 항상 더 빠른 진단을 의미하지는 않는다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.020",
+      "type": "paragraph",
+      "markdown": "림프종처럼 치료 반응이 빠를 수 있는 종양에서는 조직 진단 후 전신치료가 폐쇄 원인 자체를 줄일 수 있다. 반면 이 반응을 기다리는 동안 호흡이나 신경 기능이 견딜 수 없는 환자에게는 더 빠른 기계적 개통이 필요할 수 있다. 조직형의 치료 민감도와 현재 긴급성은 서로 다른 판단 축이며, 한쪽 정보만으로 중재와 종양 치료의 순서를 결정하지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.021",
+      "type": "heading",
+      "text": "기도·순환을 지키면서 폐쇄를 해소하기",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.022",
+      "type": "paragraph",
+      "markdown": "초기에는 증상을 줄이는 자세를 유지하고, 저산소혈증이 있으면 산소를 공급하며 호흡과 의식, 순환을 감시한다. 상체를 올리면 정맥 울혈에 따른 불편이 줄 수 있지만 폐쇄 자체를 제거하지는 않는다. 중증에서는 종양내과, 중재영상의학과, 호흡기·마취 및 필요한 수술팀이 개입 경로를 함께 정한다. 단순히 검사 예약을 앞당기는 것만으로 기도 위험이 해결되지는 않는다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.023",
+      "type": "paragraph",
+      "markdown": "정맥 스텐트는 좁아진 상대정맥의 통로를 기계적으로 넓혀 비교적 빠른 증상 완화를 목표로 한다. 이는 종양을 제거하는 치료가 아니므로 개통 후에도 원인 종양에 대한 치료가 필요하다. 적용 가능성은 폐쇄의 해부학적 범위와 혈전, 증상의 중증도, 환자의 치료 목표를 고려한다. 시술 뒤에는 증상 개선과 함께 재폐쇄 및 관련 합병증을 추적한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.024",
+      "type": "paragraph",
+      "markdown": "혈전이 확인되면 항응고를 포함한 치료를 검토하며, 선택된 경우에는 혈전 제거 또는 용해 중재가 필요할 수 있다. 암 환자의 혈소판 감소, 최근 출혈이나 시술, 다른 부위 병변은 출혈 위험에 영향을 준다. 모든 종양성 압박 환자에게 혈전이 있다고 가정하거나, 스텐트가 있다는 이유만으로 항응고 방법과 기간을 동일하게 정하지 않는다. 기계적 폐쇄와 혈전의 기여를 구분해 계획한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.025",
+      "type": "paragraph",
+      "markdown": "스테로이드는 특정 종양이나 부종 관련 상황에서 사용될 수 있지만, 모든 상대정맥 폐쇄의 표준적인 개통 치료는 아니다. 이뇨제 역시 부종을 일시적으로 줄일 수 있으나 탈수와 정맥 환류 저하를 악화시킬 수 있다. 증상이 심하다는 이유로 수액 제한과 이뇨를 자동으로 묶어 처방하는 대신, 기도와 혈관의 압박 기전 및 혈관 내 용적을 평가한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.026",
+      "type": "heading",
+      "text": "검사와 마취가 기존 압박을 바꿀 수 있는 상황",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.027",
+      "type": "paragraph",
+      "markdown": "큰 종격동 종괴가 있는 환자에서는 누운 자세와 진정, 마취 유도가 기도 및 순환 상태를 바꿀 수 있다. 근긴장과 호흡 양상, 흉강 내 압력이 달라지면 깨어 있을 때 유지되던 기도 개방이나 정맥 환류가 악화될 수 있다. 특히 자세에 따라 호흡곤란이나 실신이 생긴 병력은 시술 전 위험 평가에서 중요하다. 증상이 가장 편한 자세와 악화되는 자세를 구체적으로 기록한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.028",
+      "type": "paragraph",
+      "markdown": "기도 위험이 큰 환자의 시술은 일반적인 진정 처방을 그대로 적용하기보다 마취팀이 영상과 생리적 상태를 검토하여 계획한다. 자발호흡 유지 여부, 기도 확보 방법, 체위와 응급 구조 수단은 압박 위치와 중증도에 따라 달라진다. 양압환기나 특정 약물 하나를 모든 환자에게 절대 금기로 설명하는 방식으로 복잡한 기도·순환 위험을 대신할 수는 없다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.029",
+      "type": "paragraph",
+      "markdown": "상지 정맥 접근으로 투여한 약물과 수액이 중심부 폐쇄의 영향을 받을 수 있으므로, 중증 환자에서는 접근 경로도 치료 계획에 포함한다. 시술에 필요한 자세를 유지하기 어렵다면 검사의 완전성보다 현재 환기와 순환을 지키는 방법을 먼저 정한다. 진단팀과 처치팀 사이에는 단순한 상대정맥 협착이라는 요약 대신 실제 기도·혈관 압박과 자세 의존 증상이 전달되어야 한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.030",
+      "type": "paragraph",
+      "markdown": "개통이나 종양 치료 후에도 남은 호흡곤란을 모두 잔여 정맥 울혈로 해석하지 않는다. 기도 협착, 흉수, 감염 또는 다른 심폐 문제가 지속될 수 있다. 얼굴·팔 부종과 호흡·신경 증상의 변화를 나누어 평가하면 어떤 기전이 호전되었는지 판단하기 쉽다. 새 증상이 생기거나 다시 악화되면 혈전과 재폐쇄를 포함해 원인을 재평가한다."
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction.b.031",
+      "type": "table",
+      "data": {
+        "columns": [
+          "주된 이상",
+          "구분에 도움이 되는 정보",
+          "처치의 목적"
+        ],
+        "rows": [
+          [
+            "상체 정맥 울혈",
+            "얼굴·목·팔 부종, 측부순환",
+            "정맥 환류 개선"
+          ],
+          [
+            "직접 기도 압박",
+            "협착음·체위 의존 증상·CT상 기도 변화",
+            "환기와 기도 유지"
+          ],
+          [
+            "심장·대혈관 압박",
+            "저혈압·실신·심초음파/CT",
+            "순환 붕괴 예방"
+          ],
+          [
+            "동반 혈전",
+            "도관력·급격한 악화·혈관 내 충만 결손",
+            "출혈 위험을 고려한 혈전 치료"
+          ]
+        ]
+      }
+    }
+  ],
+  "relatedLessons": [
+    "hematology.hemostasis.platelet-coagulation",
+    "physiology.respiratory.mechanics-compliance",
+    "oncology.principles.staging-and-response"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "중재영상·마취·종양내과 독립 검수 미실시; 개통 후 항혈전 치료와 기도 계획은 개별 판단이 필요하다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

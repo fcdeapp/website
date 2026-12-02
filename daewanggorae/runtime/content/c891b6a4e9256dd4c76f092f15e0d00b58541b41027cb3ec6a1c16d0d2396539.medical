@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hepatology.liver-diagnostics.bilirubin-transport",
+  "subjectId": "hepatology",
+  "chapterId": "liver-diagnostics",
+  "title": {
+    "ko": "빌리루빈의 생성·포합·배설",
+    "en": "Bilirubin Production, Conjugation and Excretion"
+  },
+  "learningObjectives": [
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.lo.01",
+      "text": "헴에서 담즙 배설까지의 처리 단계와 장애 시 빌리루빈 분획을 연결한다."
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.lo.02",
+      "text": "비포합·비결합 및 직접·포합 분획의 차이를 설명한다."
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.lo.03",
+      "text": "델타 빌리루빈과 소변·대변 소견을 경과 해석에 적용한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.001",
+      "type": "heading",
+      "text": "혈색소에서 담즙 색소로",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.002",
+      "type": "paragraph",
+      "markdown": "빌리루빈(bilirubin)은 헴을 처리하는 과정에서 생기는 색소이다. 수명이 다한 적혈구가 대식세포에 제거되면 혈색소의 글로빈은 아미노산으로 분해되고, 헴에서는 철이 회수된다. 헴 고리는 헴산소화효소에 의해 열려 빌리베르딘이 된 뒤 빌리베르딘환원효소를 거쳐 빌리루빈으로 전환된다. 따라서 적혈구의 제거는 철의 재활용과 색소의 배설이라는 서로 다른 결과를 낳는다. 황달은 이 색소의 생성량과 처리 능력 사이의 균형이 깨졌을 때 나타나는 소견이다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.003",
+      "type": "paragraph",
+      "markdown": "혈중 빌리루빈의 대부분은 순환 적혈구의 혈색소에서 유래하지만, 골수에서 성숙을 마치지 못하고 소실되는 적혈구 전구세포와 다른 헴단백질도 생성에 기여한다. 적혈구 파괴가 증가하면 간이 정상이어도 처리해야 할 기질이 늘어난다. 반대로 적혈구 생성이 비효율적이면 말초 혈액에서 뚜렷한 용혈이 관찰되지 않아도 골수 내 헴 분해가 증가할 수 있다. 이 차이는 빈혈과 황달을 함께 평가할 때 말초 적혈구 수명만으로 생성 경로를 설명하기 어려운 이유다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.004",
+      "type": "paragraph",
+      "markdown": "혈중 농도는 일정 시간 동안 만들어진 빌리루빈을 단순히 더한 값이 아니다. 조직에서 혈액으로 들어오는 속도, 알부민과의 결합, 간세포의 섭취와 포합, 담즙 배설이 동시에 작용한 결과이다. 생성이 증가해도 간의 처리 예비능이 충분하면 농도 상승이 작을 수 있고, 평소 문제가 없던 가벼운 포합능 감소도 용혈이나 급성 질환이 겹치면 드러날 수 있다. 서로 다른 원인이 같은 검사 양상을 만들거나 한 환자에서 두 기전이 함께 작동할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.005",
+      "type": "heading",
+      "text": "알부민 결합과 간세포로의 이동",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.006",
+      "type": "paragraph",
+      "markdown": "포합되기 전의 빌리루빈은 물에 잘 녹지 않아 혈장에서는 주로 알부민에 비공유결합한 상태로 운반된다. 여기서 비포합(unconjugated)은 글루쿠론산이 붙지 않았다는 화학적 상태를 뜻하고, 비결합(unbound)은 알부민에 붙어 있지 않다는 결합 상태를 뜻한다. 비포합 빌리루빈 전체를 자유롭게 조직으로 이동하는 분획과 같은 말로 쓰면 신경독성이나 소변 배설의 원리를 잘못 해석하게 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.007",
+      "type": "paragraph",
+      "markdown": "알부민에 결합한 비포합 빌리루빈은 정상적으로 사구체에서 쉽게 여과되지 않는다. 따라서 혈청 비포합 빌리루빈이 증가해도 소변 빌리루빈 검사는 음성일 수 있다. 용혈 환자의 소변이 짙다는 관찰만으로 빌리루빈뇨를 추정해서도 안 된다. 혈관 내 용혈에 따른 혈색소뇨, 농축된 소변, 약물과 음식의 색소도 소변색을 바꾼다. 소변의 외관과 실제 검출된 물질을 구분해야 혈액의 분획 결과와 연결할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.008",
+      "type": "paragraph",
+      "markdown": "간세포는 동굴혈관 쪽 막에서 혈액과 물질을 교환하고, 반대쪽 담세관 막에서 담즙으로 물질을 내보내는 극성을 갖는다. 알부민은 세포 밖의 운반체이며, 알부민에 붙은 색소 전체가 그대로 간세포 안으로 들어가는 것은 아니다. 섭취된 빌리루빈은 세포 내 결합 단백질과 효소계의 영향을 받으며 포합 과정으로 이어진다. 이 때문에 간혈류, 세포 내 처리와 막 수송 중 어느 단계가 바뀌었는지를 나누어 살펴야 혈중 농도 변화를 설명할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.009",
+      "type": "heading",
+      "text": "포합이 바꾸는 용해성과 배설 경로",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.010",
+      "type": "paragraph",
+      "markdown": "빌리루빈의 포합은 주로 간세포의 소포체에서 UGT1A1이 촉매하는 글루쿠론산화 반응으로 이루어진다. UDP-글루쿠론산에서 글루쿠론산 잔기가 전달되어 빌리루빈의 모노글루쿠론산 및 디글루쿠론산 포합체가 생성된다. 포합체는 원래의 비포합 형태보다 수용성이 높아 담즙과 함께 배설되기 유리하다. 이는 색소의 생성 자체를 줄이는 과정이 아니라, 이미 만들어진 색소를 배출 가능한 형태로 바꾸는 대사 단계이다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.011",
+      "type": "paragraph",
+      "markdown": "포합 반응의 속도가 감소하면 혈중에는 비포합 분획이 주로 축적된다. 효소의 발현이나 기능이 유전적으로 감소한 경우와 약물이 효소 활성을 억제한 경우가 모두 가능하다. 이때 아미노전달효소가 정상이라면 간세포 괴사가 반드시 동반되었다고 볼 이유는 없다. 반대로 광범위한 간세포 질환에서는 섭취·포합·배설이 함께 손상되므로 한 단계의 결함에서 보이는 전형적인 분획만 나타나지는 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.012",
+      "type": "paragraph",
+      "markdown": "신생아에서는 출생 후의 적혈구 처리와 포합능 성숙이 성인의 정상 상태와 다르게 진행된다. 같은 총 빌리루빈 농도라도 생후 시간, 재태연령과 임상 상태에 따라 의미가 달라진다. 성인의 고립성 비포합 고빌리루빈혈증을 평가하는 방식이나 성인 검사실 참고범위를 신생아에게 그대로 적용할 수 없는 이유다. 신경독성 위험 평가와 광선치료 역치는 생후 시간별 평가 단원의 대상이며, 포합 기전의 설명과 치료 기준의 적용을 구분한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.013",
+      "type": "heading",
+      "text": "담세관 배출과 혈액 쪽 우회 경로",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.014",
+      "type": "paragraph",
+      "markdown": "포합 빌리루빈은 담세관 막의 MRP2를 통해 담즙으로 배출된다. MRP2는 ABCC2 유전자가 암호화하는 ATP 의존성 수송체로, 단순한 농도 차에 따른 확산과 구별된다. 포합이 정상적으로 이루어져도 이 배출 단계가 막히면 포합체가 혈액 쪽으로 증가할 수 있다. 따라서 직접 빌리루빈 상승은 포합효소의 기능이 없다는 뜻이 아니라, 만들어진 포합체의 배출이나 재섭취에 장애가 있음을 나타내기도 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.015",
+      "type": "paragraph",
+      "markdown": "담즙과 혈액 사이의 경로는 완전히 일방통행으로만 이루어지지 않는다. 간세포의 동굴혈관 쪽으로 나온 포합체는 다른 간세포에서 재섭취되어 다시 담즙 배설에 참여할 수 있다. 이 재섭취에는 OATP1B1과 OATP1B3가 관여한다. Rotor 증후군에서 두 수송체의 기능이 함께 소실되면 포합 빌리루빈의 간 재섭취가 저하된다. 이를 간세포 내부에 색소를 저장하지 못하는 문제로만 설명하면 포합 분획이 증가하는 수송 기전을 놓치게 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.016",
+      "type": "paragraph",
+      "markdown": "이 수송 경로는 담관의 해부학적 폐쇄와 구별되는 원리를 보여준다. 큰 담관이 열려 있어도 간세포의 담세관 배출이나 혈액 쪽 재섭취에 선택적 이상이 있으면 황달이 생길 수 있다. 반대로 담관이 막히면 정상적으로 포합된 색소도 최종적으로 장에 도달하지 못한다. 어느 경우에나 포합 분획이 증가할 수 있으므로, 혈청 분획만으로 수송체 질환과 담석성 폐쇄를 같은 질환으로 묶어서는 안 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.017",
+      "type": "heading",
+      "text": "장에 도달한 뒤의 색소 변화",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.018",
+      "type": "paragraph",
+      "markdown": "담즙으로 배출된 빌리루빈 포합체는 장내에서 세균의 작용을 받아 여러 색소 대사물로 전환된다. 대변의 정상적인 갈색에는 이 과정에서 만들어지는 색소가 기여한다. 일부 우로빌리노겐은 장에서 흡수되어 문맥으로 돌아오고, 다시 간에서 처리되거나 소량이 신장을 통해 배출된다. 이 순환은 담즙이 장에 도달하는 과정, 장내 변환과 간의 재처리가 연결되어 있음을 뜻한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.019",
+      "type": "paragraph",
+      "markdown": "담즙이 장으로 충분히 들어가지 못하면 대변색이 옅어질 수 있다. 그러나 부분 폐쇄나 간헐적 폐쇄에서는 색이 계속 희게 유지되지 않을 수 있고, 관찰자가 표현하는 색에도 차이가 있다. 대변색은 폐쇄의 가능성과 지속성을 추정하는 단서로 활용하되, 영상검사에서 확인할 담관의 상태를 대신하지 않는다. 장으로의 색소 전달 감소와 혈액으로 역류한 수용성 색소의 신장 배설이 함께 나타나면 옅은 대변과 빌리루빈뇨가 공존할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.020",
+      "type": "paragraph",
+      "markdown": "우로빌리노겐 검사는 장내 생성과 간 재섭취, 소변으로의 배출을 모두 거친 결과를 반영한다. 용혈에서는 기질 공급이 늘어 증가할 수 있으나 간세포 질환에서도 처리 저하로 변할 수 있다. 완전한 담도 폐쇄와 부분 폐쇄의 결과가 같지 않고 검체 보관 상태도 영향을 준다. 따라서 소변 우로빌리노겐의 한 번의 음성 또는 양성 결과를 황달 원인을 확정하는 독립 검사로 사용하기는 어렵다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.021",
+      "type": "heading",
+      "text": "직접·간접 분획과 델타 빌리루빈",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.022",
+      "type": "paragraph",
+      "markdown": "임상 검사에서 직접(direct)과 간접(indirect)이라는 명칭은 측정 반응의 특성에서 유래한다. 직접 분획은 포합 빌리루빈을 주로 반영하지만 분석법에 따라 델타 빌리루빈도 포함한다. 간접 분획은 흔히 총 빌리루빈에서 직접 분획을 뺀 값으로 보고되어 두 측정값의 오차가 함께 반영된다. 그러므로 검사표의 분획을 순수한 한 화학종의 양과 완전히 동일하게 취급하기보다 사용된 분석법과 전체 양상을 함께 읽는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.023",
+      "type": "paragraph",
+      "markdown": "델타 빌리루빈은 포합 빌리루빈이 알부민에 공유결합한 분획이다. 담즙정체가 지속되는 동안 형성되며 알부민의 제거 속도를 따라 오래 남을 수 있다. 담도 폐쇄가 해결된 뒤에도 직접 분획이 즉시 정상화되지 않는 경우를 설명하는 한 기전이다. 알부민에 붙어 있는 이 분획은 수용성 포합체와 달리 소변으로 쉽게 제거되지 않으므로, 직접 분획이 높게 남아 있는데 빌리루빈뇨는 줄어드는 경과가 가능하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.024",
+      "type": "paragraph",
+      "markdown": "검사값의 회복을 평가할 때에는 담도 감압 직후의 임상 호전, 효소 변화, 총 빌리루빈 및 분획 변화가 서로 다른 속도로 진행될 수 있음을 고려한다. 델타 분획의 잔존은 느린 감소의 설명이 될 수 있지만, 발열이나 통증이 다시 생기고 담즙정체 효소가 악화되는 상황에서 재폐쇄를 배제하는 근거는 아니다. 시간에 따른 색소 분획의 변화와 현재의 담즙 흐름에 관한 정보를 함께 대조해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.025",
+      "type": "heading",
+      "text": "혈청 분획을 원인 경로에 연결하기",
+      "level": 2
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.026",
+      "type": "paragraph",
+      "markdown": "빌리루빈 상승을 발견하면 먼저 비포합 우세인지 포합 우세인지 확인하고 아미노전달효소와 알칼리인산분해효소의 양상을 함께 본다. 비포합 우세이면서 다른 간검사가 정상인 경우에는 생성 증가와 선택적인 섭취·포합 장애가 우선 감별 대상이 된다. 포합 우세에 담즙정체 효소 상승이 동반되면 담세관 또는 담관의 배설 장애를 평가한다. 두 분획이 함께 상승하는 간세포 질환에서는 이 구분을 배타적인 진단 분류로 사용하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.027",
+      "type": "paragraph",
+      "markdown": "검체의 용혈은 환자 몸속에서 일어나는 용혈과 다른 문제다. 채혈·운반 중 생긴 용혈은 분석 반응을 방해할 수 있으며, 빌리루빈이 빛에 노출되면 측정 농도가 달라질 수 있다. 결과가 임상상과 맞지 않을 때에는 용혈 지수와 검체 취급 조건을 확인하고 필요한 재측정을 계획한다. 비정상 검사를 모두 검체 오류로 돌리거나, 반대로 하나의 뜻밖의 분획 결과를 곧바로 드문 유전성 질환의 증거로 받아들이는 해석을 피한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport.b.028",
+      "type": "table",
+      "data": {
+        "title": "빌리루빈 처리 단계와 검사에 나타나는 결과",
+        "columns": [
+          "단계",
+          "주된 과정",
+          "장애를 추정하는 단서"
+        ],
+        "rows": [
+          [
+            "생성",
+            "적혈구·전구세포 등 헴 처리",
+            "생성 부담과 용혈·조혈 지표를 대조"
+          ],
+          [
+            "혈중 이동",
+            "비포합 색소의 알부민 비공유결합",
+            "비포합 증가와 소변 빌리루빈 양성이 일치하지 않을 수 있음"
+          ],
+          [
+            "포합",
+            "UGT1A1에 의한 글루쿠론산화",
+            "선택적 저하 시 비포합 우세"
+          ],
+          [
+            "담세관 배출",
+            "MRP2에 의한 포합체 배출",
+            "포합 분획 상승; 큰 담관 폐쇄와 구별"
+          ],
+          [
+            "혈액–간 재섭취",
+            "OATP1B1·OATP1B3의 포합체 재섭취",
+            "복합 결함에서 Rotor 표현형"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 의학 전문가 검수 미실시",
+      "전체 간담췌 질환 교육과정 및 특수군·세부 치료 요법의 완결 본문이 아님"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/hepatology/chapters/liver-diagnostics/sections/hepatology.liver-diagnostics.bilirubin-transport.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

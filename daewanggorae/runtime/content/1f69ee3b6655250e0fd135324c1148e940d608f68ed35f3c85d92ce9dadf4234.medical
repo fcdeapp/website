@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "orthopedics.joint-instability.knee-ligaments",
+  "subjectId": "orthopedics",
+  "chapterId": "joint-instability",
+  "title": {
+    "ko": "무릎 인대손상과 회전 불안정",
+    "en": "Knee Ligament Injuries and Rotational Instability"
+  },
+  "path": "domains/06-surgery/subjects/orthopedics/chapters/joint-instability/sections/orthopedics.joint-instability.knee-ligaments.json",
+  "learningObjectives": [
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.lo.01",
+      "text": "십자인대·측부·후외측 구조의 전후·측방·회전 안정 역할을 연결한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.lo.02",
+      "text": "검사의 시작 위치와 관절 각도·방어 수축에 따른 해석 차이를 설명한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.lo.03",
+      "text": "다인대 손상의 신경혈관 및 반달연골·연골 동반 손상을 평가한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.lo.04",
+      "text": "보존/재건의 선택과 기능 기반 복귀 평가의 원리를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.001",
+      "type": "heading",
+      "text": "전후 이동과 회전은 결합되어 있다",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.002",
+      "type": "paragraph",
+      "markdown": "무릎은 굽힘과 폄을 하면서 대퇴골과 경골의 접촉 위치가 변하고 작은 회전도 허용하는 관절이다. 따라서 안정성은 두 뼈를 움직이지 않게 고정하는 성질이 아니라, 필요한 운동을 허용하면서 과도한 이동을 제한하는 성질이다. 전방십자인대(anterior cruciate ligament, ACL)와 후방십자인대(posterior cruciate ligament, PCL)는 주로 전후 이동을, 측부인대와 후외측 구조는 주로 측방 및 회전 움직임을 제어하지만 각 구조의 역할은 서로 겹친다. 어느 한 인대의 이름만으로 전체 불안정 양상을 설명하기 어렵다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.003",
+      "type": "paragraph",
+      "markdown": "전방십자인대는 경골의 과도한 전방 이동을 제한하고 회전 안정성에도 기여한다. 후방십자인대는 경골이 대퇴골에 비해 뒤로 처지는 것을 제한한다. 같은 손상이라도 무릎 각도와 근육의 수축 상태에 따라 나타나는 이동이 달라진다. 관절 안정성과 인대·힘줄의 하중 반응에서 설명한 정적 제한과 동적 제어를 함께 적용하면, 수동 진찰의 이완 정도와 활동 중 느끼는 불안정이 반드시 일치하지 않는 이유를 이해할 수 있다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.004",
+      "type": "paragraph",
+      "markdown": "접촉 없이 방향을 바꾸다가 다쳤다는 병력은 전방십자인대 손상을 의심하게 하지만 확진 소견은 아니다. 착지 중 압박과 회전, 외반력이 함께 작용할 수 있고, 반달연골이나 관절연골도 동시에 손상될 수 있다. 반대로 직접 충격을 받았더라도 전방십자인대 손상이 배제되지는 않는다. 기전은 진찰과 영상에서 무엇을 확인할지 정하는 가설이며, 특정 인대 하나로 평가를 조기에 좁히는 근거로 사용하지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.005",
+      "type": "heading",
+      "text": "전방십자인대 진찰의 해석",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.006",
+      "type": "paragraph",
+      "markdown": "손상 순간의 소리, 빠른 관절 부종, 활동을 계속하기 어려웠다는 호소는 전방십자인대 손상에서 흔히 검토하는 정보다. 그러나 관절혈증은 관절 내 골절이나 다른 손상에서도 나타날 수 있다. 통증 때문에 힘이 빠지는 느낌과 실제 방향 전환 때 경골이 제어되지 않는 느낌도 구분해야 한다. 증상이 발생하는 동작과 시점을 구체적으로 기록하면 통증에 의한 기능 제한과 구조적 불안정의 상대적 기여를 판단하는 데 도움이 된다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.007",
+      "type": "paragraph",
+      "markdown": "Lachman 검사와 전방서랍 검사는 경골의 전방 이동 및 끝느낌을 평가한다. 같은 이름의 검사라도 관절 각도, 경골의 시작 위치, 근육 긴장과 검사자의 숙련도에 영향을 받는다. 급성기에는 통증과 관절혈증으로 충분한 이완을 얻기 어려우므로, 이동량이 작다는 이유만으로 인대가 온전하다고 판단하지 않는다. 반대편과 비교하되 전신적인 관절이완이나 반대쪽의 과거 손상도 함께 고려해야 한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.008",
+      "type": "paragraph",
+      "markdown": "회전 불안정을 평가하는 pivot-shift 검사는 단순한 전방 이동과 다른 정보를 준다. 이는 회전과 전후 이동이 결합될 때 나타나는 비정상 운동을 평가하는 임상 검사이며, 통증과 방어성 수축의 영향을 크게 받을 수 있다. 검사명이 곧 손상의 유일한 진단 기준이 되는 것은 아니다. 병력과 다른 진찰, 영상의 일치 여부를 확인하며, 급성 외상 환자에게 스스로 비틀어 재현하도록 요구하는 방식으로 이용하지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.009",
+      "type": "heading",
+      "text": "후방십자인대와 시작 위치의 문제",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.010",
+      "type": "paragraph",
+      "markdown": "굽힌 무릎의 앞쪽에서 경골에 가해진 충격이나 굽힌 상태로 넘어지는 기전은 후방십자인대 손상의 단서다. 후방십자인대 손상은 단독으로 발생할 수도 있고 다른 인대 손상의 일부일 수도 있다. 앞무릎 통증이나 계단 및 경사로에서의 불편감처럼 비특이적인 호소가 앞서는 경우도 있어, 뚜렷한 꺾임을 호소하지 않는다고 배제하지 않는다. 신경혈관 이상이나 다방향의 심한 이완이 있으면 단독 손상이라는 가정을 다시 검토한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.011",
+      "type": "paragraph",
+      "markdown": "후방 처짐과 후방서랍은 경골이 대퇴골에 대해 어느 위치에서 시작하며 얼마나 뒤로 이동하는지 평가하는 데 쓰인다. 이미 경골이 뒤로 처진 상태를 중립으로 오인하면 앞으로 당길 때 정상 위치로 돌아오는 이동을 전방십자인대 이상으로 잘못 해석할 수 있다. 따라서 움직인 거리만 보지 않고 관절면의 상대 위치와 끝느낌을 함께 확인한다. 여러 검사 사이에 모순이 있으면 먼저 시작 자세와 방어성 수축을 점검한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.012",
+      "type": "paragraph",
+      "markdown": "MRI는 후방십자인대의 형태와 동반 손상을 평가하는 데 유용하지만 영상상의 연속성과 정상적인 긴장 유지가 같은 뜻은 아니다. 치유 과정에서 연결된 모습이 보여도 늘어난 상태로 기능할 수 있으며, 만성 증상에서는 임상적인 후방 이완을 함께 판단해야 한다. 필요에 따라 전문적인 스트레스 영상으로 이동을 평가하지만 측정 조건을 명시해야 한다. 정적인 영상 한 장의 인대 모양으로 일상이나 운동 중의 안정성을 모두 대신하지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.013",
+      "type": "heading",
+      "text": "측부인대와 후외측 손상",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.014",
+      "type": "paragraph",
+      "markdown": "내측측부인대(medial collateral ligament, MCL)는 주로 외반력에, 외측측부인대(lateral collateral ligament, LCL)는 주로 내반력에 저항한다. 내측의 압통만으로 내측측부인대 손상을 확정할 수 없으며 관절선의 반달연골 병변이나 주변 조직 손상도 고려한다. 외측측부인대는 후외측 안정 구조와 기능적으로 연결되므로 외측 손상을 단순한 내측 손상의 대칭형으로 취급하지 않는다. 외측의 압통이나 벌어짐이 있으면 회전 및 다른 인대의 동반 손상을 함께 평가한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.015",
+      "type": "paragraph",
+      "markdown": "측방 스트레스 진찰은 무릎을 약간 굽힌 조건과 편 조건에서 의미가 다르다. 편 상태에서는 인대 외의 관절낭과 다른 안정 구조도 저항에 참여하므로, 폄에서도 뚜렷한 벌어짐이 나타나면 더 넓은 손상 가능성을 검토한다. 다만 한 검사 각도만으로 손상된 모든 구조를 지정할 수는 없다. 통증, 골절 가능성, 검사 중의 방어성 수축을 먼저 고려하며 실제 평가 조건과 좌우 차이를 기록한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.016",
+      "type": "paragraph",
+      "markdown": "후외측 구조는 내반 및 외회전 안정에 기여하며 십자인대 손상과 함께 다칠 수 있다. 동반 손상을 놓치면 전후 안정성만을 목표로 한 치료 후에도 회전 증상이 남을 수 있다. 근위 비골 주변 손상에서는 총비골신경 기능도 중요하다. 발목이나 발가락을 들어 올리는 힘과 감각 변화는 국소 인대의 상태와 별도로 확인하며, 이상 소견을 단순한 통증 반응으로 넘기지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.017",
+      "type": "heading",
+      "text": "영상과 동반 손상으로 판단을 확장하기",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.018",
+      "type": "paragraph",
+      "markdown": "단순 방사선사진은 골절과 관절 정렬, 인대 부착 부위의 견열을 확인하는 데 이용한다. MRI는 십자인대와 측부 구조뿐 아니라 반달연골, 관절연골 및 골수 손상을 함께 살피는 자료다. 골수의 충돌 흔적은 기전 해석을 보조할 수 있지만 그 자체만으로 현재 불안정의 정도를 정하지는 않는다. 영상 판독 결과를 병력과 진찰에서 세운 가설에 대조하고 서로 맞지 않는 부분을 남겨 두어 재평가한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.019",
+      "type": "paragraph",
+      "markdown": "반달연골과 관절연골 손상의 기능적 영향은 인대 손상 환자의 통증과 걸림, 장기적인 하중 분배를 해석하는 데 필요하다. 인대 손상과 동시에 생긴 반달연골 파열은 같은 형태의 단독 손상과 치료 환경이 다를 수 있다. 관절운동을 제한하는 전위된 조직이나 골연골 조각이 있는지도 확인한다. 불안정의 원인과 운동 제한의 원인을 구분해야 재활을 진행할 수 있는 범위와 추가 처치의 필요성을 판단할 수 있다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.020",
+      "type": "paragraph",
+      "markdown": "여러 인대가 손상되고 관절이 심하게 불안정하면 자연 정복된 무릎 탈구를 고려한다. 평가 시 정렬이 정상이고 발의 맥박이 만져져도 슬와동맥 손상을 배제할 수 없다. 급성 관절손상의 진찰과 영상 선택에서 다룬 신경혈관 평가를 우선하며 필요에 따라 혈관 영상과 반복 평가를 진행한다. 인대 MRI를 예약하는 과정이 사지 관류의 평가를 지연시키지 않도록 진단 질문의 우선순위를 구분한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.021",
+      "type": "table",
+      "data": {
+        "columns": [
+          "안정성의 축",
+          "주로 검토할 구조",
+          "평가를 확장할 단서"
+        ],
+        "rows": [
+          [
+            "전방 이동·회전",
+            "전방십자인대",
+            "반달연골·연골과 다른 인대"
+          ],
+          [
+            "후방 이동",
+            "후방십자인대",
+            "경골 후방 시작 위치·다인대 손상"
+          ],
+          [
+            "외반/내반",
+            "내측/외측측부인대",
+            "굽힘과 폄에서의 벌어짐 차이"
+          ],
+          [
+            "후외측 회전",
+            "외측측부·후외측 구조",
+            "십자인대 동반 손상·신경 기능"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.022",
+      "type": "heading",
+      "text": "보존 치료와 재건의 선택 원리",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.023",
+      "type": "paragraph",
+      "markdown": "보존 치료는 인대가 저절로 정상 형태를 회복한다는 기대만으로 선택하는 것이 아니다. 통증과 관절혈증을 줄이고 운동범위와 근력을 회복하면서 동적 안정성이 실제 활동 요구를 감당할 수 있는지를 평가하는 과정이다. 손상된 인대의 종류, 동반 손상, 반복적인 불안정, 활동 수준과 환자의 목표가 선택에 관여한다. 단독 내측측부인대나 일부 단독 후방십자인대 손상에서는 이러한 접근이 가능하지만 모든 다인대 손상에 일반화하지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.024",
+      "type": "paragraph",
+      "markdown": "재건은 수동적인 안정성을 회복하여 기능적 불안정을 줄이려는 치료다. 영상에 파열이 있다는 이유만으로 모든 환자에게 같은 시점의 수술을 적용하지 않는다. AAOS의 급성 단독 전방십자인대 권고에서 조기 재건의 이점은 수술이 필요한 경우를 전제로 하며, 지연에 따른 추가 반달연골·연골 손상 위험을 고려한다. 여기서 말하는 조기는 응급 혈관 수술과 같은 의미가 아니며 관절 상태와 동반 병변, 재활 준비를 함께 평가한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.025",
+      "type": "paragraph",
+      "markdown": "인대 재건을 받았다고 이후 관절염이 반드시 예방되는 것은 아니다. 최초 외상에서 연골과 반달연골이 입은 손상, 잔여 불안정, 활동 노출 등 여러 요인이 경과에 관여한다. 수술 전후에는 관절운동 제한과 근력 저하, 통증의 원인을 계속 평가해야 한다. 특히 다른 인대 손상이나 회전 불안정을 놓치면 재건한 구조가 기능하더라도 기대한 활동 수준을 얻지 못할 수 있으므로 치료 목표를 관절 전체의 기능으로 설정한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.026",
+      "type": "heading",
+      "text": "기능 회복과 활동 복귀의 평가",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.027",
+      "type": "paragraph",
+      "markdown": "운동 복귀는 수술 후 경과 일수나 통증의 소실만으로 정하지 않는다. 부종과 운동범위, 근력, 동작의 질, 반복 과제에서의 안정성, 환자가 느끼는 자신감과 활동 요구를 함께 평가한다. 한 번의 도약 거리나 좌우 비율은 유용한 정보일 수 있지만 단독 통과 기준은 아니다. 양쪽 다리 모두 활동 감소로 약해져 있으면 좋은 좌우 대칭이 충분한 절대 기능을 뜻하지 않을 수 있어 이전 기능과 과제 수행도 함께 본다."
+    },
+    {
+      "id": "orthopedics.joint-instability.knee-ligaments.b.028",
+      "type": "paragraph",
+      "markdown": "직선 보행이나 달리기를 견딘다는 사실이 급정지와 방향 전환을 포함한 활동의 준비를 보장하지 않는다. 하중과 속도, 회전 요구를 단계적으로 높이고 그날의 수행뿐 아니라 이후 통증과 부종의 반응도 평가한다. 반복되는 꺾임이나 새 관절혈증, 운동범위 감소가 나타나면 단순히 훈련량만 줄일 문제가 아니라 동반 손상과 잔여 불안정을 재검토할 단서가 된다. 복귀의 목표는 검사 점수 자체보다 필요한 활동을 지속해서 제어할 수 있는 기능이다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "정형외과·스포츠의학 전문가의 독립 의학 검수 미실시.",
+      "세부 수술 적응·재활 처방은 병변별 별도 검토 대상이며 실제 호스트 앱 UI 검수는 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

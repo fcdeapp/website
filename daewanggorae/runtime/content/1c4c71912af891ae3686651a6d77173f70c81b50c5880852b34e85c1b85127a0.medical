@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.endocrine.appetite-regulation",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "endocrine",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "섭식 조절 호르몬",
+  "en": "Hormonal Regulation of Appetite"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.lo.01",
+   "text": "지방 조직에서 분비되는 섭식 억제 호르몬의 작용을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.lo.02",
+   "text": "병체 결합 실험으로 호르몬 결손과 수용체 결손을 구별한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.lo.03",
+   "text": "섭식을 조절하는 여러 호르몬을 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.b.5934a7d7b3c6",
+   "type": "heading",
+   "level": 2,
+   "text": "지방 조직의 신호"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.b.9b2c7bf4902a",
+   "type": "paragraph",
+   "markdown": "지방 세포는 저장한 지방의 양에 비례하여 렙틴을 분비한다. 렙틴은 시상 하부의 수용체에 결합하여 섭식을 억제하고 에너지 소비를 늘린다. 렙틴 유전자가 결손된 생쥐는 렙틴을 만들지 못해 많이 먹고 비만해지며, 렙틴을 주사하면 섭식량과 체중이 줄어든다. 렙틴 수용체가 결손된 생쥐도 비만하지만 렙틴 주사에 반응하지 않고, 혈중 렙틴은 오히려 높다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.b.a7135922f366",
+   "type": "heading",
+   "level": 2,
+   "text": "병체 결합 실험"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.b.b53d489015fb",
+   "type": "paragraph",
+   "markdown": "두 생쥐의 혈관을 연결하여 혈액을 섞으면, 한쪽에만 있는 혈중 인자가 다른 쪽에 작용하는지 확인한다. 호르몬 결손 생쥐는 상대의 혈액에서 호르몬을 받아 섭식량이 줄고, 수용체 결손 생쥐와 연결된 정상 생쥐는 높은 농도의 호르몬을 받아 섭식량이 크게 준다. 이 실험은 렙틴이 발견되기 전에 혈중 섭식 억제 인자가 있음을 보여 주었다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.b.49b2b94bc553",
+   "type": "paragraph",
+   "markdown": "위에서 분비되는 그렐린은 공복 때 늘어 섭식을 촉진하고, 식사 후 장에서 분비되는 호르몬들과 인슐린은 섭식을 억제한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.appetite-regulation.b.b41d1875f05e",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 연결 실험 표에서는 섭식량이 변한 쪽을 '받은 쪽', 변하지 않은 쪽을 '준 쪽'으로 표시하고 누가 호르몬을 만들고 누가 수용체를 가지는지 정리한다."
+  }
+ ],
+ "keyFacts": [
+  "렙틴: 지방 조직 → 시상 하부, 섭식 억제",
+  "호르몬 결손: 주사에 반응",
+  "수용체 결손: 반응 없음, 혈중 호르몬 높음",
+  "그렐린: 섭식 촉진"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.parabiosis",
+   "ko": "병체 결합",
+   "en": "parabiosis",
+   "definition": "두 개체의 혈관을 연결하여 혈액 순환을 공유하게 하는 실험 방법"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.parabiosis-satiety-hormone.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.endocrine.feedback-axes",
+  "mdeet-animal-physiology.endocrine.glucose-homeostasis",
+  "mdeet-animal-physiology.endocrine.calcium-homeostasis",
+  "mdeet-animal-physiology.endocrine.thyroid-axis",
+  "mdeet-animal-physiology.endocrine.growth-hormone"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/endocrine/sections/mdeet-animal-physiology.endocrine.appetite-regulation.json",
+ "prerequisites": []
+}

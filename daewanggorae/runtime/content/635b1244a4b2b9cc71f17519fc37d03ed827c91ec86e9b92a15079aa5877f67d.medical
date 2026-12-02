@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dermatology.eczema-psoriasis.contact-dermatitis",
+  "subjectId": "dermatology",
+  "chapterId": "eczema-psoriasis",
+  "title": {
+    "ko": "자극접촉피부염과 알레르기접촉피부염",
+    "en": "Irritant and Allergic Contact Dermatitis"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/dermatology/chapters/eczema-psoriasis/sections/dermatology.eczema-psoriasis.contact-dermatitis.json",
+  "learningObjectives": [
+    {
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.lo.01",
+      "text": "자극 손상과 T세포매개 지연 반응을 노출량·시간·분포에서 구분한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.lo.02",
+      "text": "첩포검사의 대상 질문과 위양성·위음성 및 현재 관련성을 해석한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.lo.03",
+      "text": "원인 회피·작업 보호·장벽 회복과 재평가 계획을 구성한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "같은 습진성 형태를 만드는 두 경로",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "자극접촉피부염은 물리·화학적 노출이 피부의 손상과 회복 사이의 균형을 깨면서 생기는 염증이다. 항원 특이적인 감작이 선행할 필요가 없으며, 손상된 각질세포와 선천면역 신호가 염증에 관여한다. 같은 자극도 농도와 접촉 시간, 반복 빈도, 마찰과 습윤 상태에 따라 결과가 달라진다. 충분히 강한 자극은 누구에게나 손상을 줄 수 있지만 실제 발병 문턱은 기존 장벽 상태와 작업 조건에 따라 다르다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "알레르기접촉피부염은 특정 물질에 대한 T세포매개 지연형 과민반응이다. 작은 화학물질이 피부 단백질과 결합하는 등 면역계가 인식할 수 있는 형태가 되면 항원제시와 감작이 일어나고, 이후 재노출 때 기억 반응이 습진을 유발할 수 있다. 감작 전에는 같은 제품을 오래 사용하고도 문제가 없을 수 있다. 따라서 새 제품이 아니라는 사실은 알레르기의 배제 근거가 아니며, 제품 이름이 같아도 성분 변경이나 사용 조건의 변화를 확인해야 한다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "재노출 후 나타나는 지연 반응은 흔히 수일에 걸쳐 드러나므로 바른 직후 따가웠다는 설명만으로 두 기전을 나눌 수는 없다. 자극접촉피부염에서도 가려움과 만성 습진이 생기고, 알레르기접촉피부염에서도 화끈거림과 통증이 동반될 수 있다. 자극으로 장벽이 약해진 피부에 알레르겐이 침투하거나 기존 아토피피부염에 두 반응이 겹치는 경우도 있다. 증상의 이름보다 노출량·시간 경과·분포 및 검사 결과의 맥락을 종합한다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.004"
+    },
+    {
+      "type": "heading",
+      "text": "접촉 부위와 실제 노출 경로 찾기",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "노출력은 직업과 취미, 가사 작업, 화장품·세정제·국소 약물, 장갑과 접착제 사용을 구체적으로 묻는다. 처음 생긴 위치와 작업일·휴일의 변화, 사용 직후와 다음 날의 증상을 시간축에 놓으면 가설을 좁힐 수 있다. 증상 시작 전에 사용한 물질만 찾으면 이미 감작된 성분의 간헐적인 재노출을 놓칠 수 있다. 원료명과 성분표, 실제 작업 공정은 상품명보다 원인 성분을 확인하는 데 유용하다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "병변이 제품을 직접 바른 곳에만 있어야 접촉 피부염인 것은 아니다. 손에 묻은 물질이 눈꺼풀이나 얼굴로 옮겨갈 수 있고, 공기 중에 퍼진 물질이 노출 부위에 닿을 수도 있다. 두꺼운 손 피부보다 얇은 눈꺼풀에 염증이 먼저 뚜렷해질 수 있으므로 눈 주변 병변에서 눈 화장품만 조사하면 노출 경로를 놓친다. 반대로 경계가 뚜렷한 병변도 접촉 이외의 질환에서 나타날 수 있어 분포 자체를 확진 검사처럼 사용하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "손 피부염에서는 물에 젖는 시간과 건조 과정, 비누·소독제의 종류, 장갑 안의 습윤, 손가락 사이에 남는 물질을 확인한다. 손등·손바닥·손가락 끝의 어느 부분이 먼저 손상되었는지도 기록한다. 발 피부염에서는 신발·양말·접착제와 발한의 영향을 함께 보고 발가락 사이와 발톱의 진균 소견도 조사한다. 위치는 노출 가능성을 제시하는 지도이지만, 같은 위치에서 발생하는 백선이나 건선을 배제해 주지는 않는다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "직업 관련성은 근무 중 악화와 휴일의 호전, 업무 변경 후의 경과 등으로 지지할 수 있다. 그러나 휴가 중 세정과 장갑 착용이 동시에 줄었다면 한 성분에 대한 알레르기로만 해석하기 어렵다. 손상이 누적된 피부는 노출 중단 뒤에도 회복이 느릴 수 있어 짧은 휴일에 호전하지 않았다는 사실만으로 직업 요인을 배제하지 않는다. 실제 작업 동작과 보호구 관리까지 확인해야 원인 회피가 실행 가능한 형태가 된다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.009"
+    },
+    {
+      "type": "heading",
+      "text": "첩포검사가 묻는 질문",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "첩포검사는 표준화된 농도와 기제의 알레르겐을 일정 시간 피부에 접촉시킨 뒤 지연 반응을 판독하는 검사이다. 목적은 지연형 접촉 감작의 존재를 평가하는 것이며, 모든 종류의 피부 자극에 대한 민감도를 재는 검사가 아니다. 즉시형 IgE 반응을 평가하는 피부단자검사나 혈청 특이 IgE 검사와 질문이 다르다. 자극접촉피부염을 확진하는 단일 첩포검사 항목은 없으며, 검사 음성만으로 자극 노출의 원인성이 입증되는 것도 아니다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기본 항원군은 흔한 접촉 알레르겐을 포괄하도록 구성되지만 모든 직업·지역·제품의 성분을 포함하지 않는다. 병변 부위와 노출에 따라 고무 첨가제, 향료·보존제, 금속, 아크릴레이트나 국소 약물 등 추가 항원군을 선택한다. 본인이 사용하는 제품은 유용한 단서가 될 수 있으나 검사에 적합한 농도와 방식으로 다뤄야 한다. 세제나 산업 원료를 원액 그대로 밀폐하면 알레르기 평가 대신 자극성 손상을 만들 수 있다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "판독은 부착물을 제거한 직후의 색 변화만 보고 끝내지 않고 지연 반응의 시간적 변화를 확인한다. 흔히 약 48시간 뒤 제거하고 이후 판독을 이어가며, 항원과 검사 체계에 따라 더 늦은 판독이 필요할 수 있다. 단순 발적, 자극 반응, 침윤과 구진·수포를 동반한 알레르기 반응은 구별하여 기록한다. 접착 테이프 자극이나 제품의 착색, 심한 전신 습진 상태에서 여러 부위가 반응하는 현상도 해석에 영향을 준다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "검사 부위의 강한 국소 항염증 치료와 전신 면역억제, 광노출 등은 반응을 약하게 만들 수 있다. 검사하지 않은 항원이나 부적절한 농도·기제 역시 위음성의 원인이 된다. 따라서 음성 보고서를 읽을 때에는 어떤 항원군을 어떤 조건에서 검사했는지 확인해야 한다. 항히스타민제가 즉시형 피부검사에 미치는 영향을 그대로 지연형 첩포검사에 대입하지 않으며, 검사를 위해 치료를 임의로 중단하기보다 검사 담당자가 현재 약물과 피부 상태를 평가한다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.014"
+    },
+    {
+      "type": "heading",
+      "text": "양성 반응과 현재 원인의 구별",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "양성 첩포 반응은 해당 항원에 대한 감작을 지지하지만 현재 피부염의 원인이라는 결론에는 추가 연결이 필요하다. 실제 제품에 그 성분이 있는지, 그 제품이 병변 부위에 직접 또는 간접적으로 닿는지, 노출과 악화의 시점이 맞는지 확인한다. 과거 장신구 사용 때만 문제가 되었던 금속 감작이 지금의 손 피부염을 설명하지 않을 수 있다. 현재 관련성·과거 관련성·불확실한 관련성을 구분해 기록하면 불필요한 회피를 줄일 수 있다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "관련성이 의심되는 성분을 회피한 뒤의 변화는 원인 가설을 점검하는 근거가 된다. 다만 여러 제품을 동시에 바꾸고 항염증 치료도 시작했다면 호전의 원인을 한 가지로 분리하기 어렵다. 반대로 회피 뒤 호전이 더디면 숨은 노출, 교차 반응, 자극 손상의 지속 또는 다른 진단의 공존을 검토한다. 회피를 확인한다는 이유로 위험한 물질에 의도적으로 재노출시키지 않으며, 제품 사용 시험이 필요하면 물질과 예상 반응에 맞는 전문적인 방식을 선택한다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.017"
+    },
+    {
+      "type": "heading",
+      "text": "원인 회피와 피부 회복을 결합한다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "자극 피부염에서는 접촉량을 줄이고 회복 시간을 확보하는 것이 핵심이며, 알레르기 피부염에서는 원인 알레르겐에 대한 노출 차단이 중요하다. 교체할 제품은 이름이나 저자극이라는 광고보다 성분과 사용 조건을 확인한다. 같은 원인 성분이 여러 상품명으로 반복될 수 있고, 천연 추출물도 감작원이 될 수 있다. 알레르겐 이름과 주요 노출원을 이해하도록 정리하면 화장품뿐 아니라 세정제·약물·직업 재료에 숨어 있는 노출을 찾는 데 도움이 된다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "보호구는 해당 물질의 투과 특성, 작업 시간, 착용 중 오염과 습윤을 고려하여 선택한다. 고무 장갑의 지연형 알레르기는 고무 첨가제와 관련될 수 있으며, 라텍스 단백질에 대한 즉시형 반응과는 평가 경로가 다르다. 라텍스가 없는 합성 장갑도 특정 첨가제를 포함할 수 있어 원인 성분에 따라 대체품을 확인해야 한다. 보습제나 장벽 크림을 바르는 조치도 유해 물질의 접촉을 제거하는 보호구·작업 공정 개선을 대신할 수는 없다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "활동성 습진에는 부위와 정도에 맞는 항염증 치료를 하고 보습과 세정 조절을 병행한다. 염증이 줄어도 장벽 회복이 충분하지 않은 상태에서 같은 작업에 즉시 복귀하면 재발할 수 있다. 원인 제거가 가능했는지와 피부 기능이 회복했는지를 따로 추적하고, 만성 손 피부염에서는 통증·균열과 실제 작업 수행 능력도 평가한다. 증상 감소만을 목표로 약제를 반복하고 원래 노출을 유지하면 재발의 구조가 남는다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.021"
+    },
+    {
+      "type": "heading",
+      "text": "불일치하는 경과는 진단을 다시 묻는다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "한쪽 손만 오래 지속되는 인설성 병변이나 손발톱 변화가 동반되면 진균 검사 등 다른 질문이 필요하다. 수포가 깊게 반복되는 손발 병변은 한포진 양상일 수 있으나 접촉 알레르기와 진균이 함께 관여하는지도 평가한다. 생검에서 해면화가 보이더라도 자극과 알레르기의 기여도를 직접 나눠 주지는 않는다. 형태·검사·노출력이 서로 맞지 않을 때에는 어느 한 결과에 맞춰 나머지 정보를 지우지 말고 가설을 재검토한다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "진단 기록은 손 습진이라는 형태적 분류, 자극과 알레르기의 가능한 기여, 확인된 항원과 현재 관련성, 남아 있는 불확실성을 구별하면 명확해진다. 예를 들어 반복 세척이 지속되는 환자에게 금속 첩포 양성이 나왔다면 노출 확인 없이 알레르기만을 최종 원인으로 쓰지 않는다. 이런 구분은 치료 강도를 조절할 때에도 유용하다. 염증 자체의 불충분한 억제와 원인 노출의 지속은 겉으로 비슷한 치료 실패를 만들지만 다음 조치는 달라진다.",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.024"
+    },
+    {
+      "type": "table",
+      "id": "dermatology.eczema-psoriasis.contact-dermatitis.b.025",
+      "data": {
+        "columns": [
+          "질문",
+          "주요 자료",
+          "결과의 한계"
+        ],
+        "rows": [
+          [
+            "누적 자극이 있는가",
+            "농도·빈도·습윤·마찰·회복 시간",
+            "첩포 음성이 자극 원인의 증명은 아님"
+          ],
+          [
+            "지연형 감작이 있는가",
+            "표준/추가 항원군의 첩포 반응",
+            "감작 양성과 현재 원인을 구분"
+          ],
+          [
+            "현재 노출이 원인인가",
+            "제품 성분·경로·시점·회피 후 경과",
+            "복합 치료의 호전을 한 성분으로 단정하지 않음"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 피부과 전문의 의학 검수 미실시",
+      "국내 허가·급여·기관별 진료 적용과 실제 호스트 앱 화면 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

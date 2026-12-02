@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "oncology.emergencies.tumor-lysis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.002",
+      "sourceSha256": "99bd178ee067202d34ee14c2c5c7ac11a83ae5a405b47ccb47f3c776b8e85b68",
+      "sourceLengthUtf16": 196,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.003",
+      "sourceSha256": "7d6f0e202413f579624ef4f2f36060d0f80e436acaf373f0c74c386bd781400b",
+      "sourceLengthUtf16": 201,
+      "annotations": [
+        {
+          "id": "ann.060c0e3dea6dc1af7eac",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 113,
+            "end": 158,
+            "exact": "요산과 인산칼슘의 신장 내 침착에 혈역학적 요인이 겹치면 급성 신손상이 발생한다.",
+            "prefix": " 결합 및 조직 침착을 통해 혈중 칼슘을 낮춘다. ",
+            "suffix": " 이 변화들은 따로 생긴 검사 이상보다 하나의 연결"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.731fed3fd7cbc5c12a38",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 145,
+            "end": 151,
+            "exact": "급성 신손상",
+            "prefix": "인산칼슘의 신장 내 침착에 혈역학적 요인이 겹치면 ",
+            "suffix": "이 발생한다. 이 변화들은 따로 생긴 검사 이상보다"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.nephrology.acute.aki",
+          "targetDocumentId": "nephrology.acute.aki"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.004",
+      "sourceSha256": "588c7d116de025e25b6c8fdbb7421089cdcc12dfe098fcb408417c8908f88dd0",
+      "sourceLengthUtf16": 185,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.005",
+      "sourceSha256": "f506cfe990e14c127eca7413795dcdde389524846cccfc2320108cc92a220f23",
+      "sourceLengthUtf16": 188,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.007",
+      "sourceSha256": "65cd5ddc0701284bb9bdb88a1118129173db51e2af66502caa1ffe2a0e5fa603",
+      "sourceLengthUtf16": 165,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.008",
+      "sourceSha256": "55ae3c94940c475ee0f8637d52098d42bd15f54d50aefc22edac6385eb1a77e9",
+      "sourceLengthUtf16": 194,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.009",
+      "sourceSha256": "f938322508e116a3b1f177d9ce1b94f7042c2231e7fad1b6fdc5f59924c503a9",
+      "sourceLengthUtf16": 194,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.010",
+      "sourceSha256": "ddd4c59f3e6486eac57b31962653a59583b47add3b517c91e30f45aa4f121e55",
+      "sourceLengthUtf16": 183,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.012",
+      "sourceSha256": "c491837ce843f76130a13e348332e78db1017bc5eae0622d58e9d5c69f9032e6",
+      "sourceLengthUtf16": 199,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.013",
+      "sourceSha256": "9fc595f991a52e917aac3ff58ab8e02771e83dcc0c9295191ff3da1e751d4e4e",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.014",
+      "sourceSha256": "0efd4b95e3e816f4e5b53f8204f2e398cb2366973ff12dd7ce321af5607c5f1a",
+      "sourceLengthUtf16": 193,
+      "annotations": [
+        {
+          "id": "ann.9f661eeeef78a7036e78",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 56,
+            "exact": "이 시간창과 기준값은 증례 분류에 유용하지만, 응급 처치를 시작할 때까지 기다려야 할 문턱은 아니다.",
+            "prefix": "",
+            "suffix": " 급격한 칼륨 상승이나 진행하는 신손상은 다른 항목"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.015",
+      "sourceSha256": "afd3cb3a0b709e3cfd9c6e54476cbb113e93a11ef1c417d4395d589fb2b90dc0",
+      "sourceLengthUtf16": 189,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.016",
+      "sourceSha256": "e93db7f753e1b89d6e5f05da8245c53cdd5450918cd91f82d84254897daabc7a",
+      "sourceLengthUtf16": 193,
+      "annotations": [
+        {
+          "id": "ann.ed17aeb02f920794bf43",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 5,
+            "exact": "저칼슘혈증",
+            "prefix": "",
+            "suffix": "은 입 주위 저림, 근경련, 경련이나 심전도 변화로"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physiology.endocrine.calcium-phosphate",
+          "targetDocumentId": "physiology.endocrine.calcium-phosphate"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.018",
+      "sourceSha256": "3516d0c6346d7504033a4cacfc2868dd66a3102b5cd35882063a1fdbe76d17bb",
+      "sourceLengthUtf16": 181,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.019",
+      "sourceSha256": "7ea9356f60ddc1b5dd41e4b6d335fddc394a591bd9a5dda5f99982c32c5f09a8",
+      "sourceLengthUtf16": 178,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.020",
+      "sourceSha256": "7c6a190dd9019eea6f6de51f1d1e9b481d1e3fbd685c32fd961e04a887c45984",
+      "sourceLengthUtf16": 187,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.021",
+      "sourceSha256": "79b9be4b55cd807fa40c8af15bc3927465c969a91211ce15f7e61fc0804c4a66",
+      "sourceLengthUtf16": 187,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.022",
+      "sourceSha256": "4ca0cab17ecabcd177bd3faeca41ba60eb3615035dabe8fc29752a549f16e561",
+      "sourceLengthUtf16": 185,
+      "annotations": [
+        {
+          "id": "ann.e1c809ff28720797d297",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 83,
+            "end": 126,
+            "exact": "G6PD 결핍은 투여 금기이며, 결핍 위험이 높은 환자는 투여 전에 검사한다.",
+            "prefix": "에게 용혈과 메트헤모글로빈혈증을 일으킬 수 있다. ",
+            "suffix": " 투여 후 갑작스러운 빈혈이나 설명되지 않는 산소포"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.023",
+      "sourceSha256": "f3aa576ea9a64f7f53f179373f3b57c18b59490d89d8a0ab6ddeb0c26cad268d",
+      "sourceLengthUtf16": 202,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.025",
+      "sourceSha256": "c886a89e8cc2fc52f190be315e683a5ed361ffd7329c31f17ece0036a15aaba8",
+      "sourceLengthUtf16": 168,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.026",
+      "sourceSha256": "6515841d9827938ed1753a72a55e8c6a1cc49040044c52ee06f2340c116ca31d",
+      "sourceLengthUtf16": 183,
+      "annotations": [
+        {
+          "id": "ann.bf98c01d0af3940d5b26",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 42,
+            "end": 53,
+            "exact": "칼륨의 세포 내 이동",
+            "prefix": "면 심전도 변화와 임상 상태에 따라 심근 안정화, ",
+            "suffix": ", 체외 제거를 구분하여 처치한다. 세포 내 이동은"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.electrolytes.potassium.distribution-excretion",
+          "targetDocumentId": "electrolytes.potassium.distribution-excretion"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.027",
+      "sourceSha256": "69cc9600b5951635b4ee26f01532aa5187bd1888239c4c447b20bd2cd20b39ef",
+      "sourceLengthUtf16": 193,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.028",
+      "sourceSha256": "c1cea49f1d072bcef745cc276deecb2452706cfbe1af5d601b59cba0297f339b",
+      "sourceLengthUtf16": 183,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.tumor-lysis.b.029",
+      "sourceSha256": "07c7e803b38d2076c1d68c44dd3df56ccf984b4ffb67a4c6ab777276d3f77968",
+      "sourceLengthUtf16": 173,
+      "annotations": []
+    }
+  ]
+}

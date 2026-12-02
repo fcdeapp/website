@@ -1,0 +1,51 @@
+{
+  "id": "gastroenterology.chapter.esophagus",
+  "subjectId": "gastroenterology",
+  "title": {
+    "ko": "삼킴곤란과 식도질환",
+    "en": "Esophageal Disorders"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia",
+      "title": {
+        "ko": "삼킴 생리와 삼킴곤란의 임상 분류",
+        "en": "Swallowing Physiology and Clinical Classification of Dysphagia"
+      },
+      "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.swallowing-dysphagia.json"
+    },
+    {
+      "id": "gastroenterology.esophagus.structural-obstruction",
+      "title": {
+        "ko": "식도 협착과 구조적 폐색",
+        "en": "Structural Esophageal Obstruction"
+      },
+      "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.structural-obstruction.json"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease",
+      "title": {
+        "ko": "위식도역류질환의 기전과 평가",
+        "en": "Mechanisms and Assessment of Gastroesophageal Reflux Disease"
+      },
+      "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.reflux-disease.json"
+    },
+    {
+      "id": "gastroenterology.esophagus.motility-disorders",
+      "title": {
+        "ko": "식도운동질환과 이완불능증",
+        "en": "Esophageal Motility Disorders and Achalasia"
+      },
+      "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.motility-disorders.json"
+    },
+    {
+      "id": "gastroenterology.esophagus.mucosal-esophagitis",
+      "title": {
+        "ko": "식도 점막 염증과 손상",
+        "en": "Esophageal Mucosal Inflammation and Injury"
+      },
+      "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.mucosal-esophagitis.json"
+    }
+  ]
+}

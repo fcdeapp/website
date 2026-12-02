@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma",
+  "subjectId": "gynecology",
+  "chapterId": "benign-pelvic-masses",
+  "path": "domains/07-obgyn-pediatrics/subjects/gynecology/chapters/benign-pelvic-masses/sections/gynecology.benign-pelvic-masses.uterine-leiomyoma.json",
+  "title": {
+    "ko": "자궁근종의 위치·증상과 평가",
+    "en": "Location, Symptoms and Assessment of Uterine Leiomyomas"
+  },
+  "learningObjectives": [
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.lo.01",
+      "text": "근종의 평활근 기원과 호르몬 반응 및 변성의 의미를 설명한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.lo.02",
+      "text": "자궁강·근층·장막과의 위치 관계를 출혈·압박·생식 영향에 연결한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.lo.03",
+      "text": "영상과 조직 평가의 질문 및 악성 감별의 한계를 구분한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.lo.04",
+      "text": "증상 조절과 자궁·생식 보존의 목표에 맞춰 관리 선택을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "근층에서 자라는 결절과 호르몬 환경"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.002",
+      "type": "paragraph",
+      "markdown": "자궁근종(uterine leiomyoma)은 자궁근층의 평활근 계통에서 발생하는 양성 종양이다. 종괴의 부피에는 세포뿐 아니라 세포외기질도 기여하며, 주변 근층과 구별되는 결절을 형성하는 경우가 많다. 자궁은 하나의 빈 주머니가 아니라 안쪽의 내막, 두꺼운 근층, 바깥쪽 표면이 서로 다른 일을 하는 기관이다. 따라서 근종을 평가할 때에는 최대 지름과 함께 어느 층을 향해 자라는지, 자궁강의 윤곽을 바꾸는지, 주변 장기를 어느 방향으로 밀어내는지를 기록한다. 같은 부피의 병변도 위치에 따라 전혀 다른 문제를 만들 수 있다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.003",
+      "type": "paragraph",
+      "markdown": "근종의 성장은 난소 스테로이드 환경과 관련된다. 에스트로겐과 프로게스테론의 작용은 수용체와 세포 반응을 통해 연결되므로 한 호르몬의 혈중 농도만으로 종양의 행동을 예측하기 어렵다. 인간 근종 조직을 이식한 실험에서는 프로게스테론이 성장 유지에 기여하고 에스트로겐이 그 반응에 필요한 조건을 제공하는 모습이 관찰되었다. 이러한 결과는 호르몬 억제 치료의 생물학적 근거를 이해하게 하지만, 특정 실험 조건을 모든 환자의 약물 반응과 동일시할 수는 없다. 임상 효과는 출혈, 통증, 부피와 부작용을 각각 확인해야 한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.004",
+      "type": "paragraph",
+      "markdown": "생식연령에 발견되거나 임신 중 크기가 변하고 폐경 뒤 작아지는 경향은 이러한 호르몬 반응과 연결된다. 그러나 모든 근종이 같은 속도로 변하지 않으며 같은 자궁 안의 결절도 서로 다르게 자랄 수 있다. 추적 영상에서는 새 병변인지 이전 결절인지, 같은 면과 방식으로 측정했는지를 먼저 확인한다. 작은 계측 차이를 실제 급성 성장으로 오인하면 불필요한 불안을 만들 수 있다. 반면 폐경 후 새 종괴나 설명하기 어려운 지속 성장은 연령과 증상, 영상 특성을 다시 검토할 이유가 된다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.005",
+      "type": "paragraph",
+      "markdown": "혈액 공급과 종괴 내부의 변화는 근종의 영상 표현과 통증에도 영향을 준다. 변성으로 세포와 기질의 상태가 달라지면 전형적인 균일한 고형 결절 대신 낭성 부위나 불균일한 신호가 보일 수 있고, 석회화는 강한 반사와 음영을 만든다. 이런 변화가 곧 악성을 뜻하는 것은 아니지만 양성이라는 이름만으로 모든 비전형 소견을 설명해서도 안 된다. 급성 통증이 동반되면 변성 외에 부속기 질환과 임신 관련 원인을 별도로 검토한다. 이전의 근종 진단과 새 증상의 원인 판단은 함께 갱신되어야 한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "자궁강과 바깥 표면 사이의 위치 차이"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.007",
+      "type": "paragraph",
+      "markdown": "점막하 근종은 자궁강 쪽으로 돌출하여 내막의 형태와 탈락·재생 환경에 영향을 준다. 자궁강과 접촉하는 면적, 돌출 정도, 남아 있는 근층의 두께가 평가의 중요한 요소다. 작은 점막하 병변에서도 출혈이 두드러질 수 있어 종괴의 지름과 증상의 크기가 단순 비례하지 않는다. 지속적인 월경과다와 빈혈이 있다면 자궁강 병변의 기여를 살피되 다른 내막 질환과 배란·지혈 문제도 고려한다. 출혈의 전체 분류는 비정상 자궁출혈의 병태생리와 평가에서 연결해 볼 수 있다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.008",
+      "type": "paragraph",
+      "markdown": "근층내 근종은 근층 속에 자리하며 자궁강을 누르거나 변형할 수도 있고 강의 윤곽을 유지할 수도 있다. 이 차이는 출혈과 생식 기능을 논의할 때 중요하다. 영상 보고서의 근층내라는 한 단어만으로 자궁강과 무관하다고 결론내리지 않고 내막과의 접촉 및 강의 변형을 확인한다. 장막하 근종은 자궁 바깥쪽으로 자라 주변 공간을 차지하는 영향이 상대적으로 크다. 자궁강을 거의 건드리지 않는 장막하 병변을 발견했을 때에는 월경과다의 다른 설명이 충분히 평가되었는지 확인하는 편이 합리적이다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.009",
+      "type": "paragraph",
+      "markdown": "앞쪽으로 커진 자궁이나 결절은 방광의 저장 공간에, 뒤쪽 병변은 직장과 골반 내 공간에 영향을 줄 수 있다. 빈뇨나 골반 압박감, 배변 불편이 있다면 병변의 방향과 증상 사이의 해부학적 관계를 따진다. 그러나 골반저 기능과 방광·장 자체의 질환도 같은 증상을 만들 수 있다. 종괴 제거 뒤 개선을 기대하는 증상을 구체적으로 정해 두면 수술의 목표가 명확해진다. 단지 자궁의 크기가 커졌다는 사실보다 어떤 기능을 어느 정도 방해하는지가 치료 선택에 더 직접적인 정보를 준다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.010",
+      "type": "paragraph",
+      "markdown": "유경성 병변에서는 종괴가 붙어 있는 줄기와 기원 장기를 확인해야 한다. 자궁 바깥으로 돌출한 근종이 난소 종괴처럼 보일 수 있고, 자궁강 안의 유경성 근종은 폴립과 구별해야 한다. 초음파에서 자궁근층과 이어지는 부분과 혈관의 연결을 찾고 양쪽 난소가 별도로 확인되는지 살핀다. 기원이 불명확하면 더 넓은 시야의 검사나 자기공명영상이 문제를 정리할 수 있다. 자궁에서 발생한 병변을 부속기 위험 분류에 그대로 넣으면 분류가 전제하는 장기와 병변의 성격이 어긋난다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "영상은 치료에 필요한 해부학을 보여 준다"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.012",
+      "type": "paragraph",
+      "markdown": "질식초음파는 자궁근층과 내막의 가까운 관계를 보는 데 유용하고, 경복부초음파는 골반 밖까지 커진 자궁의 전체 범위를 파악하는 데 보완적이다. 병변의 수와 대표 크기, 위치, 자궁강 및 장막과의 관계를 같은 방식으로 남겨야 이후 비교가 가능하다. 큰 결절 때문에 뒤쪽 내막이나 난소가 가려졌다면 보이지 않는 구조를 정상으로 기록하지 않는다. 영상의 질문은 근종이 있는지에서 끝나지 않는다. 현재 증상을 설명하는 구조와 수술 또는 다른 처치의 접근을 결정할 정보가 충분한지를 평가한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.013",
+      "type": "paragraph",
+      "markdown": "자궁강의 돌출과 기저부를 더 분명히 봐야 할 때에는 자궁강을 펼쳐 관찰하는 초음파 검사나 자궁경검사를 고려할 수 있다. 자궁경은 강 내부를 직접 관찰하지만 근층 속으로 들어간 병변 전체를 보여 주는 검사는 아니다. 반대로 자기공명영상은 복수의 결절과 근층의 관계, 동반 자궁샘근육증 및 비전형 병변을 정리하는 데 도움이 된다. 모든 근종에 같은 추가 검사를 시행하기보다 기존 영상으로 답하지 못한 질문을 정한다. 자궁강 내부의 국소 병변에 관한 접근은 자궁내막폴립과 자궁강 병변에서 더 다룬다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.014",
+      "type": "paragraph",
+      "markdown": "평활근육종은 드물지만 수술 전 평가에서 완전히 배제하기 어려운 감별이다. 영상과 위험요인 평가는 의심 수준을 조절할 수 있으나 양성으로 보였다는 사실이 조직학적 확정을 대신하지 않는다. 특히 내막 표본은 자궁강 쪽 조직을 주로 얻으므로 근층 종양 전체를 대표하지 못할 수 있다. 수술에서 종괴를 잘게 나누어 꺼내는 조직 분쇄를 계획한다면 잠재된 악성 병변의 전파 위험과 다른 적출 방식의 부담을 함께 설명한다. 위험을 낮추는 평가와 위험이 전혀 없다는 보장은 구분되어야 한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "증상 조절·자궁 보존·임신 목표를 나누어 선택하기"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.016",
+      "type": "paragraph",
+      "markdown": "증상이 없거나 부담이 작고 위험한 소견이 없는 근종에서는 관찰이 합리적인 선택이 될 수 있다. 출혈과 빈혈이 주요 문제라면 지혈과 내막 반응을 조절하는 약물로 기능을 개선할 수 있고, 호르몬 억제는 일부 환자에서 출혈이나 부피를 줄이는 데 활용된다. 출혈이 줄었다고 압박이 같은 정도로 개선되는 것은 아니므로 치료 전 목표를 나누어 둔다. 생식샘자극호르몬방출호르몬(GnRH) 계통 약제를 사용할 때에는 저에스트로겐 상태의 부담과 치료 기간, 병용 요법의 목적을 확인한다. 실제 약제의 적응증과 허가 조건은 지역에 따라 다르다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.017",
+      "type": "paragraph",
+      "markdown": "자궁강이 변형되지 않은 작은 근종에 동반된 월경과다에서는 레보노르게스트렐 방출 자궁내장치(LNG-IUS) 같은 내막 중심 치료를 고려할 수 있다. 다만 강의 변형이 크거나 출혈 외의 압박 증상이 주된 경우에는 같은 접근의 적합성이 달라진다. NICE NG88은 월경과다에서 지름 3 cm 미만이며 자궁강 변형이 없는 근종을 별도로 다룬다. 이 기준은 해당 지침에서 치료 경로를 정리하는 조건이지 3 cm 이상이면 모두 수술해야 한다는 경계가 아니다. 약물의 이득과 병변의 구조를 같은 결정에 연결한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.018",
+      "type": "paragraph",
+      "markdown": "근종절제술은 자궁을 남기면서 표적 결절을 제거하고, 자궁동맥색전술은 혈액 공급을 바꾸어 병변의 축소를 유도한다. 자궁절제술은 자궁 내 병변에 대한 확정적인 처치가 되지만 임신을 유지할 기관을 제거한다. 자궁을 보존한다는 결과와 향후 생식 결과가 동일한 의미는 아니다. 근종절제 뒤의 유착과 자궁벽 흉터, 잔존 또는 새 결절, 색전술 이후의 생식 결과를 선택 전에 각각 검토한다. 특정 방법을 기술적으로 시행할 수 있다는 사실보다 원하는 기능을 보존하면서 기대한 이득을 얻을 가능성이 중요하다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.uterine-leiomyoma.b.019",
+      "type": "paragraph",
+      "markdown": "임신을 목표로 한다면 자궁강을 변형하는 병변의 제거를 고려할 수 있지만, 강을 변형하지 않는 모든 근종을 제거해야 생식 결과가 좋아진다는 근거는 충분하지 않다. 근종절제 후 임신율과 생아출산율, 유산율은 서로 다른 결과이며 같은 방향으로 확정되어 있지 않다. 연령과 난소 기능, 난관 및 정자 요인, 수술로 지연되는 시간도 함께 고려한다. 치료 후에는 종괴의 크기뿐 아니라 출혈과 빈혈, 통증·압박, 임신 계획이 실제로 달라졌는지 확인한다. 지속되는 증상은 남은 결절뿐 아니라 동반 자궁샘근육증과 자궁강 병변을 다시 살필 계기가 된다."
+    }
+  ],
+  "relatedLessons": [
+    "gynecology.benign-pelvic-masses.adenomyosis",
+    "gynecology.benign-pelvic-masses.cavity-polyps",
+    "gynecology.benign-pelvic-masses.functional-cysts",
+    "gynecology.benign-pelvic-masses.adnexal-risk",
+    "gynecology.bleeding.abnormal-uterine-bleeding",
+    "gynecology.endometrium.hyperplasia",
+    "anatomy.pelvis.floor-organs",
+    "obstetrics.early-pregnancy.location-viability",
+    "gynecology.pelvic-pain.acute-differential",
+    "gynecology.endometriosis.pain-fertility",
+    "gynecology.amenorrhea.axis-differential"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "부인과학·영상의학 독립 전문가 검수 미실시.",
+      "국내 허가·급여 및 기관별 관리 경로의 전수 대조는 미실시.",
+      "초록만 열람한 자료의 전문·보충자료 확인 및 임상 추론의 추가 검토가 남음."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

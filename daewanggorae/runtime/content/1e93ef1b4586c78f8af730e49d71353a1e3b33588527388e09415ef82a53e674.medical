@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiology.chest-reading.volume-loss-pleura",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.002",
+      "sourceSha256": "01c8e1436c55a0bc0b490e1d428aeffc213b0e6f727591134fd79c0f7ab609fc",
+      "sourceLengthUtf16": 246,
+      "annotations": [
+        {
+          "id": "ann.a31fed0f05748eae5af9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 180,
+            "end": 219,
+            "exact": "열과 폐문·기관지 및 가로막의 위치 변화 같은 용적의 근거가 필요하다.",
+            "prefix": "에서도 음영은 증가하므로, 무기폐의 영상 판단에는 ",
+            "suffix": " 음영의 농도와 부피는 서로 다른 관찰 항목이다."
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.003",
+      "sourceSha256": "d4d56ccb4178f818761bd851dc563795fa4d56e952378e46ab227e50aa288e94",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.005",
+      "sourceSha256": "f4ae6412f79b2a171bfcdaafba08c5f7aef4e916e3d1fd997adbdd99ca7d7896",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.006",
+      "sourceSha256": "7955e1c50aecde05d2b693dd67ddcc0a83c0e6470c4eb1a0af1a9951f09d4c62",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.007",
+      "sourceSha256": "3b87e1e834ac1eb070c6170c3ac93584109ba1a8d5de6f41ed46df1f04b018d4",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.0b5ae545efd316540429",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 161,
+            "end": 180,
+            "exact": "흉부 병변의 위치 추론과 경계 징후",
+            "prefix": "면에서 과소평가되기도 한다. 이러한 위치 관계는 「",
+            "suffix": "」의 경계 관찰을 이용하되, 단순한 엽 위치에 폐용"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiology.chest-reading.localization-signs",
+          "targetDocumentId": "radiology.chest-reading.localization-signs"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.008",
+      "sourceSha256": "c3cfff0c23f07e25c2c9db04d404daad99432a581a2a31d1da765dd4ad375336",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.010",
+      "sourceSha256": "45e5b7332030fc17ad2aa9a927b1b4e83aea4197f1023b49be0c86d52c965d76",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.011",
+      "sourceSha256": "79fabfa1c2ccf03a64cafe67bb183011a92a4fa8b277ba95cb3e7f42cc95d705",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.012",
+      "sourceSha256": "aaa8c63a4cfe1c2d9e7b0c3542381a9aaa4630f8ae1edced8c260f8ab6fe5ed7",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.013",
+      "sourceSha256": "5ed827f834c7b0606e9f7fa8c885da4e893455047c208af85626783cb9470187",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.d37df1cc0acdea9f282c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 216,
+            "end": 231,
+            "exact": "흉막삼출의 생성·배액과 분석",
+            "prefix": " 중 하나로 확정하지 않으며, 원인 분석은 기존 「",
+            "suffix": "」으로 연결한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pulmonology.pleural.effusion-fluid-mechanisms",
+          "targetDocumentId": "pulmonology.pleural.effusion-fluid-mechanisms"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.014",
+      "sourceSha256": "614e75b8c7fc67026bf56cc6de6dafbf3afcb289f9053de4748d9801b1b77dd5",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.d4bdfed594e6b1b0531e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 90,
+            "end": 111,
+            "exact": "최종 이동은 두 변화의 합에 좌우된다.",
+            "prefix": "어든 폐는 같은 쪽으로 당기는 효과를 낼 수 있어 ",
+            "suffix": " 한쪽 흉곽이 거의 하얗게 보이는데 종격동 이동이 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.016",
+      "sourceSha256": "89eab86d454e49e170e990719f9310f1914ad6a10a58ed519561831450a00246",
+      "sourceLengthUtf16": 214,
+      "annotations": [
+        {
+          "id": "ann.4234fec1450634e0548c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 2,
+            "exact": "기흉",
+            "prefix": "",
+            "suffix": "에서는 공기가 장측흉막과 벽측흉막 사이에 들어가 폐"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.15d1dae316ad8011",
+          "targetDocumentId": "thoracic-surgery.pleura.pneumothorax"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.017",
+      "sourceSha256": "0c12b12d49cfaab578b4b5de56f1b50d8671c664f4b480f82865785767f26ba0",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.018",
+      "sourceSha256": "c9d0772c1e596078a85b39d0789d890e625043b142b3055ee53834bad0364c51",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.019",
+      "sourceSha256": "0fce5d6c6867534bcc14b1ed9767ad5648c396f244636b2ef5c373282b6a2387",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.021",
+      "sourceSha256": "d870a60c36b1d78ee6662ead92aa09cd48c2800833510a5970ec543fef6a2b35",
+      "sourceLengthUtf16": 227,
+      "annotations": [
+        {
+          "id": "ann.f20f4f4dc3c9d214905e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 103,
+            "end": 132,
+            "exact": "이동의 유무만으로 긴장을 확진하거나 배제하지 않는다.",
+            "prefix": "쪽 이동, 가로막 하강 등의 단서를 볼 수 있지만 ",
+            "suffix": " 혈압·관류, 호흡 상태와 진행 속도가 함께 중요하"
+          },
+          "kind": "highlight",
+          "level": "critical",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.022",
+      "sourceSha256": "270bc0d0a223ecd02103498a09da971c60a09535ab3c986511f08857ec215b54",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.746ab1ffd1fcaf98b2d7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 223,
+            "end": 237,
+            "exact": "급성 호흡곤란의 초기 평가",
+            "prefix": "지 판단하는 문제이며, 응급 평가의 전체는 기존 「",
+            "suffix": "」와 연결한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.emergency-medicine.dyspnea.initial-assessment",
+          "targetDocumentId": "emergency-medicine.dyspnea.initial-assessment"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.023",
+      "sourceSha256": "ae0a8e66dc0ebe6e8af246fef3a4417cc1c69a27a74b961a900cba902d5bd3ae",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.volume-loss-pleura.b.025",
+      "sourceSha256": "a918f038d43d04a96a2068646904cdf4b713b48608701a463ce76389683ac3c7",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    }
+  ]
+}

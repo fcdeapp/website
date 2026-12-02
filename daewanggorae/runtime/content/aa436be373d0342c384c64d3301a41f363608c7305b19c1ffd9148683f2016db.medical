@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.kinetics.energy-profiles",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "kinetics",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "반응 에너지 도표와 다단계 반응",
+  "en": "Reaction Energy Profiles and Multistep Mechanisms"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.lo.01",
+   "text": "에너지 도표에서 ΔH와 활성화 에너지를 읽는다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.lo.02",
+   "text": "중간체와 전이 상태를 구별한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.lo.03",
+   "text": "속도 결정 단계를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.b.4323dd0f6890",
+   "type": "heading",
+   "level": 2,
+   "text": "도표의 구성"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.b.20687d44c3d0",
+   "type": "paragraph",
+   "markdown": "반응 에너지 도표의 가로축은 반응 진행, 세로축은 에너지이다. 봉우리는 전이 상태로 수명이 없는 배치이고, 봉우리 사이의 골짜기는 중간체로 짧게나마 존재하는 물질이다. 반응물과 생성물의 높이 차가 ΔH이며, 반응물에서 봉우리까지의 높이가 활성화 에너지이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.b.84318185b449",
+   "type": "heading",
+   "level": 2,
+   "text": "속도 결정 단계"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.b.762733fcc41f",
+   "type": "paragraph",
+   "markdown": "여러 단계 반응의 전체 속도는 가장 느린 단계가 정한다. 각 단계의 활성화 에너지는 그 단계의 출발점(반응물 또는 중간체)에서 다음 봉우리까지로 잰다. 일반적으로 가장 높은 전이 상태를 넘는 단계가 속도 결정 단계이다. 역반응의 활성화 에너지는 생성물에서 가장 높은 봉우리까지의 높이이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.b.52933d36b3b0",
+   "type": "paragraph",
+   "markdown": "촉매는 에너지가 더 낮은 다른 경로를 제공해 활성화 에너지를 낮추지만, 반응물과 생성물의 에너지는 그대로이므로 ΔH와 평형 상수는 바꾸지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.energy-profiles.b.3a4f41f62b40",
+   "type": "dataReading",
+   "styleCodes": [
+    "C8"
+   ],
+   "markdown": "**자료 해석 포인트.** 에너지 값이 점선으로 표시된 도표가 나온다. 각 봉우리와 골짜기의 값을 적은 뒤 단계별 활성화 에너지와 ΔH를 뺄셈으로 구한다."
+  }
+ ],
+ "keyFacts": [
+  "봉우리 = 전이 상태, 골짜기 = 중간체",
+  "가장 높은 장벽의 단계가 속도 결정 단계",
+  "촉매는 ΔH를 바꾸지 않는다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.transition-state",
+   "ko": "전이 상태",
+   "en": "transition state",
+   "definition": "반응 경로에서 에너지가 가장 높은 순간의 원자 배치"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.reaction-energy-profile.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-general-chemistry.kinetics.rate-law",
+  "mdeet-general-chemistry.kinetics.integrated-rate-laws",
+  "mdeet-general-chemistry.kinetics.reaction-mechanisms",
+  "mdeet-general-chemistry.kinetics.pseudo-first-order"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/kinetics/sections/mdeet-general-chemistry.kinetics.energy-profiles.json",
+ "prerequisites": []
+}

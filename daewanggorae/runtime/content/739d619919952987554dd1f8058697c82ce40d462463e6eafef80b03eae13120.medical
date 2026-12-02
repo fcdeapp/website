@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pediatrics.nutrition.requirements-assessment",
+  "subjectId": "pediatrics",
+  "chapterId": "nutrition",
+  "title": {
+    "ko": "성장 단계별 영양 요구와 평가",
+    "en": "Nutritional Requirements and Assessment Across Childhood"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/pediatrics/chapters/nutrition/sections/pediatrics.nutrition.requirements-assessment.json",
+  "learningObjectives": [
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.lo.01",
+      "text": "성장 단계와 활동에 따른 에너지 요구를 소비와 조직 축적의 관점에서 설명한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.lo.02",
+      "text": "단백질·에너지·미량영양소의 공급을 성장과 기능에 연결한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.lo.03",
+      "text": "섭취기준의 목적과 개인 섭취·검사 해석의 한계를 구별한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.lo.04",
+      "text": "식사력·신체 구성·성장 및 기능을 이용하여 영양 평가를 구성한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.001",
+      "type": "heading",
+      "text": "성장에 배분되는 에너지",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.002",
+      "type": "paragraph",
+      "markdown": "소아의 영양 요구는 현재의 조직을 유지하는 데 필요한 양과 새 조직을 만드는 데 필요한 양을 함께 포함한다. 영아기에는 체중에 비해 성장에 배분되는 몫이 크고, 이후 성장속도가 완만해지면 단위 체중당 요구량의 양상이 바뀐다. 사춘기에는 제지방량과 골격의 증가가 다시 빨라진다. 따라서 같은 체중의 두 아동이라도 연령, 성숙 단계와 신체활동에 따라 필요한 공급이 다르며, 성인의 체중당 섭취량을 그대로 줄여 적용하기 어렵다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.003",
+      "type": "paragraph",
+      "markdown": "에너지 필요량을 총에너지소비량과 조직에 저장되는 에너지의 합으로 설명할 때는 합성에 쓰이는 에너지와 저장되는 에너지를 구별한다. 전자는 소비량 측정에 이미 포함될 수 있으므로 성장 몫이라는 이름으로 다시 더하면 중복 계산이 된다. 이 관계는 섭취량이 같아도 활동이나 질병에 따른 소비가 달라지면 성장에 남는 에너지가 달라지는 이유를 설명한다. 몸무게의 증감은 에너지 균형의 결과 가운데 하나지만 수분과 체성분의 변화도 반영한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.004",
+      "type": "equation",
+      "latex": "E_{\\mathrm{req}}=TEE+E_{\\mathrm{deposit}}",
+      "variables": {
+        "E_{\\mathrm{req}}": "같은 기간의 에너지 필요량",
+        "TEE": "총에너지소비량",
+        "E_{\\mathrm{deposit}}": "성장 조직에 저장되는 에너지"
+      },
+      "assumptions": [
+        "세 항의 기간과 에너지 단위를 같게 둔다.",
+        "조직 합성에 쓰이는 에너지는 TEE에 포함되는 측정 체계를 전제로 한다.",
+        "건강 집단의 개념적 분해이며 특정 환자의 열량 처방식이 아니다."
+      ]
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.005",
+      "type": "paragraph",
+      "markdown": "건강한 집단에서 산출한 에너지 추정식은 영양 계획의 출발점이다. 식욕, 활동과 실제 성장 반응을 대조하여 개별 공급을 조정하며, 만성질환이나 영양결핍의 회복기에는 정상 성장 집단의 평균을 곧바로 치료 목표로 삼지 않는다. 가능하다면 추정에 사용한 체중, 활동 수준과 질병 상태를 기록한다. 계산값과 관찰값이 어긋날 때는 아이가 기준에 맞지 않는다고 판단하기보다 실제 섭취, 손실과 계측 조건을 먼저 재검토한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.006",
+      "type": "heading",
+      "text": "에너지 공급과 조직 구성",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.007",
+      "type": "paragraph",
+      "markdown": "단백질은 성장 조직의 구조 단백질뿐 아니라 효소, 수송체와 면역계 구성에 사용된다. 섭취한 단백질이 충분해도 전체 에너지가 부족하면 아미노산의 일부가 연료로 소모되어 조직 합성에 쓰이는 몫이 줄어든다. 반대로 에너지만 늘리고 필수아미노산 공급이 부족하면 체중 증가가 적절한 제지방 축적을 뜻하지 않을 수 있다. 식사의 양을 평가할 때에는 단백질 식품의 종류와 실제 먹은 양을 함께 확인해야 한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.008",
+      "type": "paragraph",
+      "markdown": "지방은 적은 부피로 에너지를 공급하고 필수지방산과 지용성 비타민의 이용에 관여한다. 위 용량이 작고 성장 요구가 큰 영유아에게 성인 체중감량 식단의 지방 제한을 그대로 적용하면 충분한 에너지를 확보하기 어려워진다. 탄수화물은 에너지원이지만 같은 탄수화물이라도 식품 구조와 가공, 식이섬유 및 다른 영양소의 동반 여부가 다르다. 당이 많은 음료로 섭취 열량을 채우는 방법과 곡류·채소·단백질 식품을 조합한 식사는 영양적 효과가 같지 않다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.009",
+      "type": "paragraph",
+      "markdown": "뼈의 길이와 무기질 축적은 연결되어 있으나 동일한 지표는 아니다. 단백질과 에너지가 골격 성장의 기질을 제공하는 동안 칼슘, 인과 비타민 D는 무기질화에 관여한다. 혈중 칼슘은 항상성 조절을 받으므로 정상 혈청 농도가 장기간의 칼슘 섭취 충족을 보증하지 않는다. 사춘기의 빠른 골량 증가를 평가할 때는 식품 공급과 신체활동, 성숙 상태를 함께 보며, 단일 혈액검사로 식사의 적정성을 대신하지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.010",
+      "type": "heading",
+      "text": "섭취기준을 임상 자료로 읽는 방법",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.011",
+      "type": "paragraph",
+      "markdown": "영양소 섭취기준은 건강한 집단의 요구량 분포를 토대로 식사를 계획하고 평가하는 기준이다. 평균필요량은 집단의 절반이 충족되는 수준을, 권장섭취량은 대부분의 건강한 개인이 충족되도록 설정한 수준을 뜻한다. 근거가 부족하여 충분섭취량을 제시하는 영양소도 있다. 특정 하루의 섭취량이 권장량보다 적다는 사실만으로 결핍을 진단할 수 없으며, 여러 날의 평소 섭취와 성장 및 기능의 자료를 함께 해석한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.012",
+      "type": "paragraph",
+      "markdown": "상한섭취량은 목표 섭취량이 아니라 유해 영향의 가능성을 고려하는 경계다. 식품, 강화식품과 보충제를 따로 계산하면 같은 성분의 중복을 놓칠 수 있다. 액상 제품은 한 방울과 일정 부피에 포함된 함량이 제품마다 달라 투여 횟수만으로 공급량을 비교할 수 없다. 결핍을 치료하는 의료적 용량과 건강한 소아의 평소 섭취기준은 적용 목적이 다르며, 영양 요구가 높다는 이유로 보충제의 용량을 일괄 늘리지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.013",
+      "type": "paragraph",
+      "markdown": "미량영양소 결핍은 체중 감소 없이도 기능에 영향을 줄 수 있다. 비타민 B12는 조혈과 신경계 기능에 관여하며 동물성 식품을 제외한 식사에서는 강화식품과 보충을 통한 공급을 확인해야 한다. 요오드는 갑상샘호르몬 합성에 필요하지만 과잉 섭취도 갑상샘 기능에 영향을 준다. 제한식의 명칭만으로 충분함을 판단하기보다 실제 대체 식품과 강화 성분, 모체의 영양 상태 및 영아에게 전달되는 공급 경로를 확인한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.014",
+      "type": "heading",
+      "text": "음식 기록에서 실제 공급량까지",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.015",
+      "type": "paragraph",
+      "markdown": "식사력은 제공한 양, 입에 들어간 양과 실제 삼킨 양을 구별하여 재구성한다. 조제유는 조제 농도와 남은 양을 확인할 수 있지만 직접 모유수유는 횟수와 시간만으로 섭취 부피를 환산하기 어렵다. 보충식에서도 한 그릇의 크기, 물을 섞은 비율과 남긴 부분에 따라 영양소 공급이 달라진다. 평일과 주말, 가정과 보육기관의 기록이 다를 수 있으므로 관찰 범위가 하루 전체를 포함하는지 확인한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.016",
+      "type": "paragraph",
+      "markdown": "식품 빈도는 식사의 편중을 찾는 데 유용하고, 일정 기간의 구체적 섭취 기록은 에너지와 영양소의 양을 추정하는 데 도움이 된다. 그러나 기록하는 동안 식사를 바꾸거나 간식·음료를 빠뜨릴 수 있다. 기억에 의존한 회상과 계량 기록의 한계를 구별하고, 보호자와 아동의 진술이 다르면 실제로 관찰한 식사 장소와 시간을 비교한다. 기록의 불일치는 의도적인 허위 보고를 뜻하지 않으며 돌봄이 여러 사람에게 나뉘어 있다는 단서일 수 있다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.017",
+      "type": "paragraph",
+      "markdown": "먹는 과정은 영양소 계산으로 설명되지 않는 제한을 드러낸다. 음식의 질감, 씹기와 삼키기, 호흡과의 협응, 통증 및 식사 중 상호작용을 직접 관찰하면 충분히 제공했는데도 섭취가 부족한 이유를 좁힐 수 있다. 식사가 지나치게 길어지거나 자주 중단되는 경우에는 구강운동과 피로, 음식 회피의 배경을 나누어 본다. 식품을 구입할 자원과 조리·보관할 시설, 식사를 도울 시간이 확보되어 있는지도 실제 공급량을 결정한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.018",
+      "type": "heading",
+      "text": "체격·신체 구성과 기능의 대조",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.019",
+      "type": "paragraph",
+      "markdown": "성장곡선은 시간에 따른 영양 상태의 결과를 보여 주지만 섭취량 자체를 측정하지 않는다. 체중, 길이 또는 키와 연령을 함께 해석하고, 계측과 표준 선택은 성장속도와 계측 오차·표준의 선택에서 다룬 원칙에 따른다. 같은 체중이라도 근육과 지방, 체액의 비율이 다를 수 있다. 부종이나 탈수가 있으면 현재 체중을 조직량 변화로 오인하기 쉬우므로 최근 질병과 체액 상태를 먼저 연결한다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.020",
+      "type": "paragraph",
+      "markdown": "영양 신체진찰에서는 피하지방과 근육의 소실, 구강과 피부의 변화 및 부종 등을 확인한다. 이러한 소견은 특정 영양소 결핍에만 나타나지 않으며 연령, 기저 질환과 활동 제한의 영향을 받는다. 필요한 경우 상완둘레 등 보완 지표를 사용하되 연령과 도구에 맞는 해석을 적용한다. 위험 선별도구의 양성은 상세 평가가 필요하다는 뜻이며, 그것만으로 결핍 원인과 치료 경로를 모두 확정하지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.021",
+      "type": "paragraph",
+      "markdown": "기능 평가는 먹기 기술뿐 아니라 평소 놀이와 활동, 피로 및 일상 참여의 변화를 포함한다. 근육량이 적고 활동이 줄어든 아동은 겉보기 체격만으로 문제가 드러나지 않을 수 있다. 다만 피로와 집중 저하는 수면, 빈혈, 만성질환과 심리적 요인에서도 나타나므로 영양만의 결과로 귀속하지 않는다. 공급을 바꾼 뒤에는 체중과 함께 관찰했던 기능이 어떻게 변하는지 추적해야 개입의 실제 효과를 평가할 수 있다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.022",
+      "type": "table",
+      "data": {
+        "columns": [
+          "평가 축",
+          "직접 얻는 정보",
+          "다른 자료로 보완할 부분"
+        ],
+        "rows": [
+          [
+            "섭취",
+            "기록한 음식·음료와 제공/섭취 과정",
+            "기록 누락·유즙 전달·흡수/손실"
+          ],
+          [
+            "성장과 체격",
+            "시간에 따른 크기와 상대 위치",
+            "수분 변화·체성분·사용 도표"
+          ],
+          [
+            "기능",
+            "먹기·활동·일상 참여의 변화",
+            "질환·수면 등 영양 외 요인"
+          ],
+          [
+            "혈액검사",
+            "검사별 농도와 대사 상태",
+            "저장·조직량과 항상성의 차이"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.023",
+      "type": "heading",
+      "text": "검사와 재평가가 답하는 질문",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.024",
+      "type": "paragraph",
+      "markdown": "검사는 식사와 진찰에서 세운 가설을 확인하거나 치료의 안전성을 평가하기 위해 선택한다. 알부민과 프리알부민은 염증에 따른 합성·분포 변화와 체액 상태의 영향을 받으므로 체내 단백질이나 근육량의 대용지표로 사용하기 어렵다. 낮은 수치가 있으면 섭취 부족 외에 염증, 간 기능과 손실을 함께 검토한다. 식사를 개선한 뒤 해당 수치가 변했다고 영양 공급의 효과만을 분리하여 증명한 것은 아니다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.025",
+      "type": "paragraph",
+      "markdown": "섭취 부족이 의심되면 우선 어떤 공급 경로와 영양소가 제한되어 있는지를 정하고, 임상 단서에 따라 혈액검사와 추가 평가를 연결한다. 모든 영양소의 혈중 농도를 한꺼번에 측정하는 접근은 저장량과 기능을 정확히 반영하지 않는 검사까지 늘릴 수 있다. 반대로 신경학적 변화나 심한 제한식, 장기간의 흡수장애가 있으면 체중이 유지된다는 이유로 특정 결핍 평가를 미루어서는 안 된다. 검사 선택은 체격과 별개의 위험을 드러내는 과정이기도 하다."
+    },
+    {
+      "id": "pediatrics.nutrition.requirements-assessment.b.026",
+      "type": "paragraph",
+      "markdown": "초기 계획에는 바꿀 식사의 구성과 공급 방식, 추적할 섭취·성장·기능 지표를 함께 정한다. 예상보다 체중이 빠르게 늘면 체액 회복인지 조직 축적인지 확인하고, 섭취 기록은 개선되었는데 성장 반응이 부족하면 실제 전달량과 지속 손실을 다시 검토한다. 건강한 성장에서 필요한 것은 특정 백분위수에 도달하는 속도의 최대화가 아니라 충분한 공급 아래 연령과 질병 상태에 맞는 성장과 기능이 이어지는지 확인하는 일이다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 소아청소년과/영양 전문가의 의학적 검수 미실시.",
+      "국가·기관별 세부 처방과 제품별 강화 함량은 적용 시 확인이 필요하며 이번 절은 개별 처방표를 제공하지 않는다."
+    ]
+  },
+  "relatedLessons": [
+    "pediatrics.growth.velocity-measurement",
+    "pediatrics.growth.assessment"
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

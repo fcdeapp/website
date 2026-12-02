@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.thermochemistry.state-functions-paths",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "thermochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "상태 함수와 경로 함수",
+  "en": "State Functions and Path Functions"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.state-functions-paths.lo.01",
+   "text": "압력–부피 그림에서 경로에 따른 일과 열을 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.state-functions-paths.lo.02",
+   "text": "내부 에너지와 엔탈피가 경로와 관계없음을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.state-functions-paths.b.b2f62319e9af",
+   "type": "heading",
+   "level": 2,
+   "text": "경로에 따라 달라지는 일과 열"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.state-functions-paths.b.f92a8df230ec",
+   "type": "paragraph",
+   "markdown": "기체가 외부 압력 P에 맞서 부피가 ΔV만큼 늘어날 때 계가 한 일은 PΔV이고, 압력–부피 그림에서 경로 아래의 넓이와 같다. 부피가 일정한 과정에서는 일을 하지 않는다. 같은 처음과 나중 상태라도 경로가 다르면 넓이가 달라지므로 일은 경로 함수이고, ΔU = q + w에서 열도 경로에 따라 달라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.state-functions-paths.b.b03b5ebfa71d",
+   "type": "equation",
+   "latex": "\\Delta U = q + w, \\quad w = -P_{\\text{외부}}\\Delta V",
+   "caption": "계가 받은 일을 w로 정한다"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.state-functions-paths.b.80e95300898d",
+   "type": "paragraph",
+   "markdown": "내부 에너지, 엔탈피, 엔트로피, 자유 에너지는 상태만으로 정해지는 상태 함수이다. 이상 기체의 내부 에너지는 온도로만 정해지므로, 처음과 나중의 PV 값이 같으면(같은 온도) 어떤 경로를 거쳐도 ΔU = 0이고, 이때 흡수한 열은 계가 한 일과 같다. 1 L·atm은 101.3 J이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.state-functions-paths.b.a8a5d240bfb8",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** 압력이 일정한 구간의 넓이만 더해 일을 구하고, 처음과 나중의 PV를 비교하여 온도 변화와 ΔU를 정한다."
+  }
+ ],
+ "keyFacts": [
+  "일 = 경로 아래 넓이 (경로 함수)",
+  "이상 기체: ΔU는 온도로만 결정",
+  "1 L·atm = 101.3 J"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.state-function",
+   "ko": "상태 함수",
+   "en": "state function",
+   "definition": "계의 현재 상태로만 값이 정해지고 그 상태에 이른 경로와 관계없는 물리량"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.pv-path-functions.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy",
+  "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+  "mdeet-general-chemistry.thermochemistry.entropy",
+  "mdeet-general-chemistry.thermochemistry.hess-law",
+  "mdeet-general-chemistry.thermochemistry.phase-change-heat",
+  "mdeet-general-chemistry.thermochemistry.calorimetry"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/thermochemistry/sections/mdeet-general-chemistry.thermochemistry.state-functions-paths.json",
+ "prerequisites": []
+}

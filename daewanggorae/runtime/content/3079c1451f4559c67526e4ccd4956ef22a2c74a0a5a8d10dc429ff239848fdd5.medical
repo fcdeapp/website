@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.alkene-reactions.alkyne-reduction",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "alkene-reactions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "알카인의 환원",
+  "en": "Reduction of Alkynes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkyne-reduction.lo.01",
+   "text": "린들라 촉매 환원과 용해 금속 환원으로 생기는 알켄의 입체 배치를 구별한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkyne-reduction.lo.02",
+   "text": "아세틸라이드 알킬화와 환원을 이어 알켄을 합성하는 경로를 세운다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkyne-reduction.b.0077dd1ee655",
+   "type": "heading",
+   "level": 2,
+   "text": "두 가지 환원"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkyne-reduction.b.253d0cea4b22",
+   "type": "paragraph",
+   "markdown": "Pd 촉매에 H₂를 쓰면 알카인은 알케인까지 환원되지만, 활성을 낮춘 린들라 촉매를 쓰면 알켄에서 멈춘다. 이때 H 두 개가 촉매 표면에서 같은 쪽으로 붙으므로 시스 알켄(Z)이 생긴다. 액체 암모니아에 녹인 Na나 Li를 쓰면 전자가 하나씩 들어가 라디칼 음이온을 거치며, 더 안정한 트랜스 배치에서 양성자화되어 트랜스 알켄(E)이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkyne-reduction.b.053940a928b4",
+   "type": "heading",
+   "level": 2,
+   "text": "합성 경로"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkyne-reduction.b.57748074ca47",
+   "type": "paragraph",
+   "markdown": "말단 알카인을 NaNH₂로 탈양성자화한 뒤 1차 할로젠화 알킬로 알킬화하면 내부 알카인이 된다. 이를 린들라 환원 또는 Na/NH₃ 환원하면 원하는 입체 배치의 알켄을 얻는다. 생긴 알켄에 Br₂를 첨가하면 anti 첨가가 일어나므로, 시스와 트랜스 알켄은 서로 다른 입체 이성질체를 만든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.alkyne-reduction.b.cef462d3075a",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12"
+   ],
+   "markdown": "**자료 해석 포인트.** 각 화살표에서 늘어나는 탄소 수와 생기는 결합의 입체 배치를 따로 적어 생성물을 확정한다."
+  }
+ ],
+ "keyFacts": [
+  "H₂/린들라 → 시스(Z) 알켄",
+  "Na/NH₃(l) → 트랜스(E) 알켄",
+  "아세틸라이드 + 1차 RX → 사슬 연장"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.lindlar-catalyst",
+   "ko": "린들라 촉매",
+   "en": "Lindlar catalyst",
+   "definition": "아세트산 납과 퀴놀린으로 활성을 낮춘 Pd 촉매로 알카인을 시스 알켄까지만 환원한다"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.alkyne-reduction-route.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-organic-chemistry.alkene-reactions.addition-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.alkyne-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.oxidative-cleavage",
+  "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration",
+  "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/alkene-reactions/sections/mdeet-organic-chemistry.alkene-reactions.alkyne-reduction.json",
+ "prerequisites": []
+}

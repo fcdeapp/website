@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "pediatrics.nutrition.undernutrition-growth-faltering",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.002",
+      "sourceSha256": "b45d4f5f161445dc08d5f4ed7a64faac671274d7749b9530e11e96302b7721a9",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.b2aa99825608503904e6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 70,
+            "end": 126,
+            "exact": "현재 체중이 낮은 상태와 이전에 비해 체중 증가가 둔화된 상태는 겹칠 수 있으나 같은 정보는 아니다.",
+            "prefix": "현상을 기술하며 하나의 원인 질환 이름이 아니다. ",
+            "suffix": " 저체중, 키에 비해 낮은 체중과 연령에 비해 작은"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "성장 평가·목표 검사·재급식 위험",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.003",
+      "sourceSha256": "03436124dafc8d177826b892d7e830b0e68bc6ac871546db9690240654fd1617",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.004",
+      "sourceSha256": "d94a7b931c6cacdc92f4b780894658719df157bb16006e6f35c4dc68e5ca3f97",
+      "sourceLengthUtf16": 220,
+      "annotations": [
+        {
+          "id": "ann.5cd45ade3fecce57fd66",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 154,
+            "end": 166,
+            "exact": "성장·발달 평가의 원리",
+            "prefix": " 기능의 변화가 동반되는지가 원인 가설을 좁힌다. ",
+            "suffix": "에서 다룬 궤적 해석을 바탕으로 영양 상태의 정도와"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pediatrics.growth.assessment",
+          "targetDocumentId": "pediatrics.growth.assessment"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.006",
+      "sourceSha256": "26e57940ad2788492dafe6c822dd365b028e7911d64298133aea2da336774d29",
+      "sourceLengthUtf16": 222,
+      "annotations": [
+        {
+          "id": "ann.ffac4515bb1060d014bf",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 53,
+            "end": 58,
+            "exact": "조제 농도",
+            "prefix": "와 제공되어도 먹지 못하는 경우를 나누어 살핀다. ",
+            "suffix": " 오류, 수유 전달의 문제와 지나치게 제한된 식단은"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B08.formula-concentration",
+          "targetDocumentId": "pediatrics.nutrition.milk-feeding"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.007",
+      "sourceSha256": "94aa6c82e2a1459477babbb427fb376ac76001c0106e697999fc76ed00020d3b",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.008",
+      "sourceSha256": "6deba1a0db21240f5f9ad90da250feb795bc90b3daac1698e14a9893c753529f",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.011",
+      "sourceSha256": "a380b424d1d8470a258c88871303fec7482bf543f41b500ef0af1b7966ccfd32",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.012",
+      "sourceSha256": "12cee77274b058e552adc674bd941b2387568283a40d4f5e8196c54d24d33f67",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.013",
+      "sourceSha256": "3c04d546901eef67a67723bca0723fc8054fae308959b9f12622042bac31eafa",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.015",
+      "sourceSha256": "536ddd95cb512e229241db4f81241e0d9b2259a824df69acbb8f9e87df527df5",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.016",
+      "sourceSha256": "a825b2f7cfa1e7e79e65aca513a2729ac36139d0945521aa66ff6bc6b8b0f417",
+      "sourceLengthUtf16": 242,
+      "annotations": [
+        {
+          "id": "ann.d7d7f14fac918b11e283",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 122,
+            "end": 181,
+            "exact": "반면 결핍이 심하거나 지속되고 새로운 증상, 가족력 또는 특정 질환의 단서가 있으면 목표 검사가 필요하다.",
+            "prefix": "상황에서 초기의 일상적 진단검사를 권하지 않는다. ",
+            "suffix": " 검사 결과가 어떤 가설과 치료 결정을 바꿀지를 먼"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "성장 평가·목표 검사·재급식 위험",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.017",
+      "sourceSha256": "89eae5685674e8123dd39bd9248f8d664c225bb2ce3a42beb5868144a139fff1",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.019",
+      "sourceSha256": "b44d36aadce5ef4f4c1474a70251edc70d400619f394a2dfc99537af809f40de",
+      "sourceLengthUtf16": 221,
+      "annotations": [
+        {
+          "id": "ann.4fe1a086333975a1d4dd",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 104,
+            "end": 109,
+            "exact": "영양 밀도",
+            "prefix": " 조정, 식사 구조를 먼저 구체화하고 필요한 경우 ",
+            "suffix": "를 높인다. 기름이나 당류만 더하여 열량을 늘리면 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B08.nutrient-density",
+          "targetDocumentId": "pediatrics.nutrition.complementary-feeding"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.020",
+      "sourceSha256": "aa4105af9e72e5f9a2a0feba1724f93eb7a08dc94745ed0050b9858c3782a241",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.021",
+      "sourceSha256": "0168653d789766f6122e80a4ab082400fe847b7ef9cf54b9c6efecbabee9094b",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.023",
+      "sourceSha256": "c96678cd6d45a1a848891fdb9b275b85016bdbc429a4fdee0bfdcce61df6c15c",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.e193b145575805c542d9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 194,
+            "end": 240,
+            "exact": "공급 전 혈청 농도가 정상이라는 사실만으로 총 저장량이 충분하다고 보장되지 않는다.",
+            "prefix": "구 증가와 체액 변화가 장기 기능에 영향을 준다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "성장 평가·목표 검사·재급식 위험",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.024",
+      "sourceSha256": "f59f7cd46dc73d10e709af239c261a5c76fe4b711b7b5f2cf744f4d6bbf0a8b4",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.025",
+      "sourceSha256": "02f22c085e30fa6119ab255024b14784c33a65d003c08170c2c384f5fc3e01ca",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.027",
+      "sourceSha256": "bc2c597bbe2a3510d17278cdd82760b01a92448662811dc5b483381e677683bf",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.028",
+      "sourceSha256": "0ed2de6a2ed089dca72080dfc3b914ee5f3de9eef46f3dc20a98c35d4d1f6fde",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.undernutrition-growth-faltering.b.029",
+      "sourceSha256": "01ce452e0bd816ed2ed0f5323445ed29b72ddf40e13f39f007e01832d918bfc0",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    }
+  ]
+}

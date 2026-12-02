@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "substitution-elimination",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "알코올을 할로젠화 알킬로 바꾸기",
+  "en": "Converting Alcohols to Alkyl Halides"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.lo.01",
+   "text": "OH가 나쁜 이탈기인 까닭과 이를 좋은 이탈기로 바꾸는 방법을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.lo.02",
+   "text": "토실화, PBr₃, HX 반응의 입체화학을 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.lo.03",
+   "text": "여러 단계에서 입체 배열 변화를 추적한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.b.8ba2c53b2adc",
+   "type": "heading",
+   "level": 2,
+   "text": "OH를 내보내려면"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.b.7274a6ad8894",
+   "type": "paragraph",
+   "markdown": "OH⁻는 강한 염기라 잘 떨어져 나가지 않으므로 알코올은 그대로는 치환 반응을 하기 어렵다. 그래서 OH를 약한 염기로 떨어져 나갈 수 있는 형태로 바꾸어 준다. 강산 속에서 양성자를 붙이면 물로 떨어져 나갈 수 있고, TsCl이나 PBr₃, SOCl₂와 반응시키면 OH가 좋은 이탈기로 바뀐다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.b.cf2bd9667f04",
+   "type": "heading",
+   "level": 2,
+   "text": "결합이 끊어지는 곳과 입체 배열"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.b.6331e41184c2",
+   "type": "paragraph",
+   "markdown": "TsCl은 알코올의 산소에 결합하고 O–H 결합만 끊으므로 탄소의 배열은 그대로이다. 이렇게 얻은 토실레이트는 할로젠화물과 비슷한 좋은 이탈기를 가지므로 극성 비양성자성 용매에서 친핵체가 SN2로 공격하며 배열이 뒤집힌다. 결국 두 단계를 거치면 반전이 한 번 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.b.00bbbfbb6da0",
+   "type": "paragraph",
+   "markdown": "PBr₃는 산소에 인을 결합시켜 이탈기를 만든 뒤 Br⁻가 뒤쪽에서 공격하는 SN2 경로로 1차와 2차 알코올을 브로민화 알킬로 바꾸므로 배열이 뒤집힌다. 반면 3차 알코올에 HBr을 쓰면 물이 떨어져 탄소 양이온을 거치는 SN1으로 진행되어 입체 배열이 섞이고, 자리 옮김이 일어날 수도 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.b.5d3754dfe571",
+   "type": "dataReading",
+   "styleCodes": [
+    "C13"
+   ],
+   "markdown": "**자료 해석 포인트.** 다단계 입체화학 문제에서는 단계마다 비대칭 탄소에 붙은 결합이 끊어지는지 먼저 확인한다. 끊어지지 않으면 배열 유지, SN2이면 반전, 탄소 양이온을 거치면 라세미화로 적어 가며 마지막에 R/S를 다시 매긴다."
+  }
+ ],
+ "keyFacts": [
+  "OH는 나쁜 이탈기 → OTs, OPBr₂, OH₂⁺로 바꿈",
+  "토실화: 배열 유지 / SN2: 반전",
+  "PBr₃(1·2차): 반전, HBr(3차): SN1"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.tosylate",
+   "ko": "토실레이트",
+   "en": "tosylate",
+   "definition": "알코올과 p-톨루엔설폰일 클로라이드가 반응하여 생기는, 좋은 이탈기를 가진 설폰산 에스터"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.alcohol-tosylate-inversion.001",
+  "question.mdeet.chem.organic.sn1-sn2-comparison.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.sn1-sn2",
+  "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers",
+  "mdeet-organic-chemistry.substitution-elimination.e2-regioselectivity",
+  "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent",
+  "mdeet-organic-chemistry.substitution-elimination.e1-rearrangement",
+  "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/substitution-elimination/sections/mdeet-organic-chemistry.substitution-elimination.alcohol-conversions.json",
+ "prerequisites": []
+}

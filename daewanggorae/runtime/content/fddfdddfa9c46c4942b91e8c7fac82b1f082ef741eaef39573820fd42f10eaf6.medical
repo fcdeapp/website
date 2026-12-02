@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hematology.hemolysis.fragmentation-hemolysis",
+  "subjectId": "hematology",
+  "chapterId": "hemolysis",
+  "title": {
+    "ko": "분절적혈구와 비면역 용혈",
+    "en": "Fragmentation and Nonimmune Hemolysis"
+  },
+  "learningObjectives": [
+    {
+      "id": "hematology.hemolysis.fragmentation-hemolysis.lo.01",
+      "text": "분절적혈구·MAHA·TMA를 구분하고 동반 혈소판·장기 이상을 평가한다."
+    },
+    {
+      "id": "hematology.hemolysis.fragmentation-hemolysis.lo.02",
+      "text": "TTP·DIC·HUS 및 이차성 TMA의 긴급 감별 검사와 채혈 시점을 정한다."
+    },
+    {
+      "id": "hematology.hemolysis.fragmentation-hemolysis.lo.03",
+      "text": "혈장교환·효소 보충·보체 차단·장치 교정의 서로 다른 표적을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "파편화라는 소견과 원인 질환",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "분절적혈구(schistocyte)는 순환 중 기계적 힘에 의해 적혈구가 잘리며 생긴 파편이다. 삼각형이나 투구 모양 등 불규칙한 세포가 단서를 제공하고, 적혈구 전체의 형태와 함께 관찰해야 한다. 혈관 안의 혈소판·섬유소 구조, 좁아진 통로와 기계 장치가 전단력을 높일 수 있다. 이러한 파편화는 면역글로불린 결합을 필요로 하지 않으므로 DAT가 대개 음성이지만, 음성이라는 사실만으로 기계적 원인을 확정하지는 않는다. 형태는 손상의 결과이며 원인 진단은 그 다음 단계다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "분절을 계수할 때는 도말의 적절한 부위와 형태 정의를 일관되게 적용한다. ICSH는 건강한 성인과 만삭 신생아에서 분절적혈구가 1% 이하인 참고범위를 제시하고, 1%를 넘는 형태학적 분절은 혈전미세혈관병증을 의심하게 하는 소견으로 본다. 이 비율은 해당 질환의 단독 확진선이나 치료 개시를 기다리는 문턱은 아니다. 초기 병변에서는 파편이 적을 수 있고 다른 적혈구 형태 이상이 많으면 해석이 달라진다. 조산아의 기준을 성인에게 적용하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "미세혈관병성 용혈빈혈(microangiopathic hemolytic anemia, MAHA)은 작은 혈관을 지나며 발생하는 적혈구 손상을 가리킨다. 혈전미세혈관병증(thrombotic microangiopathy, TMA)은 혈관 내피 손상과 미세혈전, 장기 기능 이상을 묶는 질환군이다. MAHA는 TMA의 단서지만 기계판막이나 다른 순환 장치에서도 파편화 용혈이 생긴다. 반대로 장기에 국한되거나 초기인 TMA에서는 말초 소견이 충분히 뚜렷하지 않을 수 있다. 두 용어를 동일한 진단명처럼 쓰면 진단의 범위가 흐려진다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.004"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "혈소판과 장기 손상이 정하는 긴급도",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "용혈에 혈소판 감소가 동반되면 미세혈전 형성과 소비 가능성을 평가한다. 크레아티닌과 소변, 신경학적 상태, 흉통·심근 손상과 혈압을 확인하여 장기 위험을 파악한다. 발열, 신경 이상과 신장 손상이 모두 갖춰질 때까지 기다릴 필요는 없다. 혈소판 감소와 설명되지 않는 MAHA만으로도 TTP를 포함한 긴급 평가가 필요할 수 있다. 진단 검체의 확보, 전문 치료 연결과 순환 지지는 순서대로 기다리는 과정이 아니라 임상 위험에 따라 병행하는 과정이다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "혈전혈소판감소자색반병(thrombotic thrombocytopenic purpura, TTP)은 ADAMTS13의 심한 활성 저하와 연결된다. 이 효소가 큰 폰빌레브란트인자 다중체를 충분히 절단하지 못하면 혈소판 부착과 미세혈전이 촉진된다. 원인은 효소에 대한 자가항체 또는 유전적 결함일 수 있다. 적절한 임상 상황에서 활성 10 IU/dL 미만, 즉 정상의 10% 미만은 진단을 강하게 지지한다. 신장 손상이 크면 HUS가 더 흔한 경향이 있지만 장기 분포만으로 TTP를 안전하게 배제할 수는 없다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "ADAMTS13 검체는 가능하면 혈장교환과 혈장 투여 전에 확보한다. 공여 혈장이 효소 활성을 높여 원래의 결핍을 가릴 수 있기 때문이다. 그러나 검체 채취와 결과 대기를 이유로 의심도가 높은 TTP의 치료를 지연하지 않는다. PLASMIC 점수 등은 심한 효소 결핍의 사전 가능성을 추정하는 도구이며 확진 검사를 대체하지 않는다. 주로 성인에서 개발된 점수를 소아, 임신과 복잡한 동반질환에 기계적으로 적용하지 않고 임상 정보와 검사법의 범위를 함께 검토한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "면역성 TTP에서 혈장교환은 억제성 항체 등을 제거하면서 부족한 효소를 공급한다. 글루코코르티코이드와 리툭시맙은 면역성 원인을 조절하고, 카플라시주맙은 폰빌레브란트인자와 혈소판의 상호작용을 차단하는 다른 역할을 한다. 출혈 위험과 질환 활성, 검사 결과를 고려하여 치료를 구성한다. 혈소판 수가 회복되어도 ADAMTS13 결핍이 남을 수 있으므로 혈소판 반응을 면역학적 회복과 동일시하지 않는다. 선천성 TTP에는 효소 보충이라는 별도 원리가 적용된다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "2025년 ISTH 집중 개정은 관해 상태 선천성 TTP에서 예방적 재조합 ADAMTS13을 사용할 수 있을 때 혈장보다 우선하는 권고를 제시했다. 이는 급성 면역성 TTP의 항체 제거와 면역억제를 같은 방식으로 대체하라는 의미가 아니다. 효소 결핍의 원인, 급성기인지 관해기인지와 치료 접근성에 따라 적용 범위가 달라진다. 혈소판 수혈은 TTP의 일상적인 혈소판 수 교정 수단으로 사용하지 않으며, 생명을 위협하는 출혈 등 구체 상황에서 위험과 필요를 따져 판단한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.010"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "응고 소비와 보체 매개 손상의 구별",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "파종혈관내응고(disseminated intravascular coagulation, DIC)는 기저 질환에 의해 전신적으로 응고가 활성화되고 혈소판과 응고인자 소비가 나타나는 증후군이다. 분절과 혈소판 감소에 PT 연장, 섬유소원 감소와 D-dimer 증가가 동반되면 이를 지지한다. 다만 섬유소원은 급성기 반응으로 유지될 수 있고 초기에는 모든 검사가 전형적이지 않을 수 있다. TMA에서는 통상 응고시간이 비교적 유지되는 경향이 있으나 중증 질환에서 겹침이 가능하다. 응고검사 한 항목으로 두 질환군을 절대 구분하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "DIC의 검사치는 원인을 제거한 뒤에도 시간에 따라 변하므로 혈소판과 응고시간, 섬유소원의 연속 변화가 중요하다. 패혈증, 산과적 응급과 악성질환 등의 맥락에서 용혈과 출혈·혈전이 함께 생길 수 있다. 치료의 중심은 기저 원인의 조절과 실제 출혈·혈전 및 장기 상태에 맞춘 지지다. 적혈구 파괴를 확인했다고 TTP의 혈장교환을 모든 DIC에 적용하는 것은 원인 기전을 혼동한 접근이다. 반대로 감염이 있다는 이유만으로 TTP 가능성을 자동으로 지우지도 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "용혈요독증후군(hemolytic uremic syndrome, HUS)은 신장 손상이 두드러지는 TMA의 중요한 원인군이다. Shiga 독소 관련 감염은 장 증상과 시간 관계, 대변의 원인균·독소 검사로 평가한다. 설사가 없다는 사실만으로 감염 관련 HUS를 완전히 배제할 수 없고, 설사가 있었다고 모든 TMA를 같은 원인으로 묶을 수도 없다. 보체 매개 TMA에서는 보체 조절 이상이 병리에 기여한다. 보체 농도와 유전검사만으로 급성 진단을 완결하지 않고 TTP 및 다른 원인을 신속히 검토한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "보체 매개 TMA가 의심될 때 유전변이가 확인되지 않거나 C3가 정상이라는 결과만으로 가능성을 배제하지 않는다. 검사 시점과 혈장 내 농도가 혈관 표면의 조절 능력을 모두 대표하지 않기 때문이다. 반면 비특이적인 보체 활성 증거만으로 원인 질환을 확정해서도 안 된다. 신장 손상, 이전 발작, 가족력과 유발 상황, ADAMTS13 및 감염 평가를 연결한다. 원인에 맞는 보체 차단의 적응과 감염 예방은 판단해야 할 별도 요소이며 모든 비면역성 용혈에 적용하는 치료가 아니다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.015"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "장치·혈압·임신이라는 맥락",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기계판막, 판막 주위 누출과 순환 보조장치는 높은 전단력이나 난류로 적혈구를 손상시킬 수 있다. 장치 이력과 함께 새 심잡음, 기능 변화와 혈장 유리 헤모글로빈의 추세를 확인한다. 혈소판 감소가 동반되어도 곧바로 TTP라고 할 수 없고, 장치 관련 소비와 감염·응고 이상 등을 함께 검토한다. 혈색소를 보충하는 치료만으로 기계적 손상이 해결되지는 않는다. 장치와 혈류의 문제를 평가하는 과정이 지속 용혈의 원인을 조절하는 데 필요하다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "심한 고혈압, 임신 관련 HELLP 증후군, 이식과 일부 약물도 TMA 양상을 만들 수 있다. 임신에서는 혈압, 간효소, 임신 시기와 분만 후 경과가 감별을 돕지만 임신 자체가 TTP의 배제 조건은 아니다. 약물력은 최근 시작한 약뿐 아니라 누적 노출과 이식 후 면역억제제를 포함한다. 혈압을 낮추거나 유발 요인을 제거한 뒤에도 손상이 지속되면 초기 가설을 다시 검토한다. 상황을 설명하는 한 가지 위험인자를 발견했다고 추가 원인 평가를 중단하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.018"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "다른 비면역성 용혈과 재평가",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "비면역성 용혈에는 파편화 외에도 산화 손상, 열 손상과 감염에 의한 직접 손상이 포함된다. 따라서 DAT 음성과 높은 LDH만으로 MAHA를 진단할 수 없다. 신경 증상과 대구성, 부족한 망상적혈구 반응이 있으면 비타민 B12 결핍 등 비효율적 조혈이 심한 LDH 상승과 혈소판 감소를 만들 가능성도 살핀다. 원인별 검사의 우선순위는 형태와 생산 반응, 노출 및 장기 손상에서 결정한다. 긴급 TTP 평가와 다른 원인의 검토는 서로 배타적인 과정이 아니다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료 반응은 파편 비율 하나보다 혈소판 수, LDH·빌리루빈, 혈색소와 장기 기능을 함께 추적하여 판단한다. 빈혈과 도말의 회복이 신경·신장 회복보다 늦거나 빠를 수 있고, 수혈은 혈색소 해석에 별도 영향을 준다. 초기 도말이 애매한데 임상 의심이 남으면 재검과 숙련된 판독을 요청한다. 기계적 손상이 계속되는지, 새로운 생산 장애나 출혈이 생겼는지도 검토한다. 원인 조절 후의 궤적을 기록해야 지속 손상과 남아 있는 검사 이상을 구별할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.021"
+    },
+    {
+      "type": "table",
+      "data": {
+        "title": "분절성 용혈의 초기 감별 축",
+        "columns": [
+          "맥락",
+          "먼저 대조할 정보",
+          "진단상 주의"
+        ],
+        "rows": [
+          [
+            "TTP 의심",
+            "ADAMTS13 사전 채혈·혈소판·장기",
+            "높은 의심에서 결과 대기로 치료 지연 금지"
+          ],
+          [
+            "DIC 의심",
+            "기저 질환·PT·섬유소원·D-dimer",
+            "초기·염증성 교란과 추세"
+          ],
+          [
+            "HUS/TMA 의심",
+            "감염·신장·보체 및 다른 원인",
+            "설사·장기 분포만으로 원인 확정 금지"
+          ],
+          [
+            "기계 장치",
+            "누출·기능·전단과 유리 헤모글로빈",
+            "기계적 파편화를 모두 TTP로 분류하지 않음"
+          ]
+        ]
+      },
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.fragmentation-hemolysis.b.022"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 혈액내과 전문의의 문장별 검수 미실시",
+      "국내 약제별 허가·급여·특수대상 용법을 확정하는 처방 지침은 범위 밖"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.fragmentation-hemolysis.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "hematology.anemia.reticulocytes",
+    "hematology.hemostasis.platelet-coagulation"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "neonatology.respiratory-disorders.retained-fluid",
+  "subjectId": "neonatology",
+  "chapterId": "respiratory-disorders",
+  "title": {
+    "ko": "태아 폐액 제거와 신생아 일과성 빈호흡",
+    "en": "Fetal Lung Fluid Clearance and Transient Tachypnea"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/neonatology/chapters/respiratory-disorders/sections/neonatology.respiratory-disorders.retained-fluid.json",
+  "learningObjectives": [
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.lo.01",
+      "text": "폐액의 상피 이동·이온수송·호흡 압력과 최종 제거를 구분한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.lo.02",
+      "text": "TTN의 위험·시간 경과·영상을 RDS/감염 등 경쟁 진단과 비교한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.lo.03",
+      "text": "호흡·공급 지지와 진단 재평가 조건을 병태생리에 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "폐액은 어디에서 어디로 이동하는가"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.002",
+      "type": "paragraph",
+      "markdown": "태아 폐액은 출생 전에 없어야 하는 오염물이 아니라, 폐상피가 분비하여 성장 중인 공기 공간의 형태와 팽창을 유지하는 액체다. 출생 후에는 이 공간의 상당 부분을 공기가 차지해야 가스교환을 시작할 수 있다. 따라서 공기 호흡으로의 전환은 액체를 기도 밖으로 모두 뱉어 내는 과정과 같지 않다. 기도·말단 공기 공간의 액체가 상피를 지나 간질 쪽으로 이동하고, 이후 혈관과 림프 경로를 통해 제거되는 단계가 이어진다. 공기 공간에서 액체가 줄어드는 시점과 폐 전체의 액체 부담이 해소되는 시점을 구분해야 한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.003",
+      "type": "paragraph",
+      "markdown": "출생 전후에는 상피 이온수송의 방향과 조절이 바뀐다. 관강 쪽 상피 나트륨통로(ENaC)를 통한 나트륨 유입과 기저외측의 수송은 액체 흡수에 유리한 삼투적 조건을 형성한다. 분만에 동반되는 호르몬 변화와 상피의 성숙이 이 능력에 관여하므로, 진통 없이 태어나거나 미숙한 경우에는 적응 조건이 달라질 수 있다. ENaC가 결핍된 동물에서 폐액 제거 장애가 나타난 관찰은 이 경로의 중요성을 뒷받침한다. 다만 특정 유전자를 제거한 동물의 결과를 흔한 TTN 환아 모두의 단일 분자 결함으로 해석하지는 않는다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.004",
+      "type": "paragraph",
+      "markdown": "첫 호흡의 압력 변화도 액체 이동에 관여한다. 공기가 기도 안으로 들어올 때 생기는 압력차는 액체를 말단 공간과 주변 조직 쪽으로 이동시키며, 이어지는 호기에 그 공간이 다시 액체로 채워지지 않도록 유지하는 과정이 필요하다. 동물 영상 연구는 폐팽창에 의한 빠른 공기 유입과 액체 이동을 직접 관찰하여 이온수송만으로 초기 전환의 전부를 설명하기 어렵다는 점을 보여 주었다. 실험에서 사용한 환기 조건은 사람의 자발호흡과 완전히 같지 않지만, 수송과 역학이 서로 보완한다는 생리적 해석에 기여한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.005",
+      "type": "paragraph",
+      "markdown": "질식분만 때의 흉곽 압박을 폐액 제거의 유일한 기전으로 생각하면 제왕절개 뒤 호흡장애를 지나치게 단순화하게 된다. 진통의 유무와 호르몬·상피 성숙, 첫 호흡의 효과와 출생 시 액체량이 함께 작용한다. 같은 제왕절개라도 재태연령과 모체 질환, 출생 직후 호흡 억제 여부에 따라 부담은 다르다. 진통을 거쳤다는 이유로 폐액 문제가 배제되는 것도 아니다. 분만 방식을 설명 변수로 사용할 때에는 그 방식이 동반한 생리적 조건과, 개별 환아에게서 실제로 관찰한 기능 변화를 연결한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "액체가 남은 폐의 호흡역학"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.007",
+      "type": "paragraph",
+      "markdown": "신생아 일과성 빈호흡(transient tachypnea of the newborn, TTN)은 출생 후 폐액의 처리와 폐의 공기화가 원활하지 않아 나타나는 이른 호흡장애다. 후기 미숙아와 만삭아에서 흔히 고려하며, 전형적인 경우 산소화와 호흡 노력의 문제가 시간에 따라 줄어든다. 간질의 액체 부담은 폐를 팽창시키는 데 필요한 일을 늘리고, 일부 기도의 좁아짐과 불균등한 통기를 동반할 수 있다. 빠른 호흡은 작은 유효 호흡량을 보완하는 반응이지만 산소 소비와 피로를 증가시킨다. 일시적인 과정이라는 이름만으로 현재의 호흡 부담이 작다고 평가할 수는 없다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.008",
+      "type": "paragraph",
+      "markdown": "액체가 공기 공간에서 간질로 옮겨졌다고 즉시 정상 폐가 되는 것은 아니다. 늘어난 조직 액체가 제거되는 동안 흉곽과 횡격막의 운동 조건, 호기 말에 남는 공기의 양이 달라질 수 있다. 액체량을 늘린 신생 동물 연구에서는 폐 공기화의 지연과 기능적 잔기용량 유지의 어려움이 관찰되었다. 이는 폐액이 산소 확산을 가로막는 얇은 장벽 문제를 넘어 폐의 전체 역학에도 영향을 준다는 근거다. 연구의 압력이나 액체량을 임상 설정으로 옮기지 않고, 통기 회복과 액체 제거의 시간 차이를 이해하는 데 사용한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.009",
+      "type": "paragraph",
+      "markdown": "폐액 잔류와 계면활성제 결핍은 서로 다른 주된 기전이지만 한 환아에서 공존할 수 있다. 특히 후기 미숙아에서는 구조·계면 성숙이 덜 된 상태에 액체 부담이 더해져 초기 경계가 불분명해질 수 있다. 제왕절개 뒤 생겼다는 사실만으로 TTN으로 고정하거나, 산소가 필요하다는 이유만으로 모두 RDS라고 부르는 것은 이런 중첩을 놓친다. 산소 요구와 호흡 노력의 경과, 영상에서의 통기 양상, 실제 지지에 대한 반응을 이용해 주된 부담을 추적한다. 진단 이름보다 지속되는 병태생리가 치료의 방향을 설명한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "시간 경과와 검사 소견"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.011",
+      "type": "paragraph",
+      "markdown": "TTN은 대개 출생 후 이른 시간에 빈호흡과 함몰·신음, 필요에 따라 저산소혈증으로 나타난다. 전형적인 경과에서는 생후 24~72시간에 걸쳐 증상과 지지 요구가 줄지만, 이 범위를 관찰을 중단하는 시한이나 확진 기준 하나로 쓰지 않는다. 초기의 짧은 전환 지연과 이후까지 지속되는 호흡장애는 지속시간과 지지 필요성에서 차이가 있다. 처음부터 심하게 아프거나 산소 요구가 빠르게 오르는 환아에서는 회복을 기다리기보다 다른 진단을 함께 평가해야 한다. 결과를 본 뒤에야 일과성이라는 설명이 더 확실해지는 측면이 있다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.012",
+      "type": "paragraph",
+      "markdown": "흉부 사진에서 폐문 주위의 선상 음영과 엽간열에 보이는 액체, 때로는 소량의 흉막액은 폐액의 분포를 지지한다. 폐용적은 심한 RDS의 저팽창과 달리 비교적 유지되거나 증가해 보일 수 있다. 이런 양상은 모든 폐포가 과도하게 팽창했다는 뜻은 아니며, 촬영 시 호흡상과 이미 적용한 양압의 영향을 받는다. 병변의 모양이 한 장의 사진에서 겹치므로 영상만으로 감염과 다른 폐질환을 완전히 구별하기 어렵다. 전후 사진을 비교한다면 방사선상 변화와 실제 호흡보조 요구가 같은 방향인지 확인한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.013",
+      "type": "paragraph",
+      "markdown": "폐초음파는 흉막과 그 아래의 공기·액체 비율이 만드는 신호를 반복해서 살필 수 있다. 부분적으로 보존된 통기와 간질성 양상이 섞인 소견은 액체 잔류를 생각하게 하지만, 하나의 선이나 징후가 질병에만 고유한 표식은 아니다. RDS·감염과의 구별에는 신호의 분포와 통기 감소 범위, 흉막 변화 및 임상 자료가 필요하다. 실제 검사의 가치는 숙련도와 재현성, 결과가 치료 결정에 기여하는 정도에 달려 있다. 초음파 점수가 있다는 이유로 혈액가스·관류·현재 호흡 노력의 평가를 생략하지 않는다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.014",
+      "type": "paragraph",
+      "markdown": "감염은 처음의 TTN 가설과 가장 주의 깊게 대조해야 할 경쟁 진단 중 하나다. 모체 발열이나 파수·감염의 경과, 환아의 체온 불안정·활동 저하·관류 이상은 검사와 경험적 치료 필요성을 바꾼다. 혈액배양 등은 감염 평가의 자료이며 한 번의 정상 염증 지표로 이를 대신하지 않는다. 안정된 저위험 환아의 가벼운 호흡 증상과 전신 상태가 나쁜 환아를 동일한 항생제 규칙으로 묶기 어렵다. 항생제 사용 여부와 중단 판단은 위험·검사·경과에 따라 조정하고 폐액을 제거하기 위한 약물로 설명하지 않는다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "호흡을 지지하는 동안 공급을 유지하기"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.016",
+      "type": "paragraph",
+      "markdown": "치료의 중심은 충분한 산소화와 폐용적을 유지하면서 액체 처리와 전환이 진행될 시간을 확보하는 것이다. 산소가 필요하면 측정 신호와 임상 상태를 보며 해당 재태연령·상황의 목표에 맞춘다. 호흡 노력이 지속되거나 폐용적 유지에 부담이 크면 비침습적 양압이 도움이 될 수 있다. 양압은 상피의 수송체를 직접 고치는 약물과 다르게 작용한다. 같은 방식의 보조라도 누출과 코 막힘, 위 팽창에 따라 효과가 달라지므로 환아에게 전달되는 압력과 가스교환·편안함의 변화를 함께 관찰한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.017",
+      "type": "paragraph",
+      "markdown": "빠르고 힘든 호흡은 빨기·삼킴·호흡의 협응을 방해하여 안전한 경구 섭취를 어렵게 한다. 따라서 수유 경로는 호흡수 하나보다 기도 보호, 실제 호흡 노력과 안정성에 따라 결정한다. 경구 수유를 잠시 제한해야 하는 환아에서도 포도당과 수분 공급을 끊어서는 안 되며, 경관 또는 정맥 경로의 역할을 현재 상태에 맞춰 검토한다. 수유·체중 궤적과 수분 상태의 원칙을 적용하여 실제 공급과 배설, 체중·혈당·전해질을 추적한다. 수유가 다시 가능해지는 시점은 호흡의 회복과 영양 공급을 연결하는 재평가 지점이다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.018",
+      "type": "paragraph",
+      "markdown": "폐액이 남아 있다는 이유로 모든 환아를 전신 수분 과다로 간주하면 출생 후 공급 계획을 잘못 세울 수 있다. 폐의 특정 구획에 액체가 많은 상태와 유효 순환혈액량, 전해질·신장 상태는 서로 관련되지만 일치하지 않는다. 지지하는 동안 과도한 공급을 피하는 것과 일률적으로 수분을 크게 제한하는 것도 다른 판단이다. 체중 변화와 소변, 혈압·관류·나트륨을 근거로 현재의 수지를 평가해야 한다. 액체 잔류라는 이름만으로 이뇨제를 사용하거나 영양을 줄이는 고정 처방을 만드는 대신 실제 공급·제거 상태를 확인한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.019",
+      "type": "heading",
+      "level": 2,
+      "text": "일과성이라는 가설이 맞지 않을 때"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.020",
+      "type": "paragraph",
+      "markdown": "상피 나트륨수송을 촉진할 수 있다는 기전적 설명은 특정 약물이 임상적으로 유효하다는 결론과 구별해야 한다. 기관지확장제 등 약물 연구가 존재해도 환기 필요나 주요 임상 결과의 이득을 일관되게 확정한 표준 치료로 단순화하기 어렵다. TTN은 자연 호전이 흔하므로 투여 뒤 빨리 좋아졌다는 관찰만으로 효과를 판단하면 치료와 시간 경과를 혼동할 수 있다. 일상 치료의 중심은 여전히 호흡과 공급을 지지하며 악화를 감시하는 데 있다. 약물을 논의할 때에는 연구 대상과 결과의 확실성, 부작용을 함께 평가한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.021",
+      "type": "paragraph",
+      "markdown": "예상보다 많은 산소·환기가 필요하거나, 호흡장애가 지속·재악화하고 전신 상태가 나빠지면 TTN의 설명력을 다시 살핀다. 감염·RDS·기흉과 선천심장질환, 지속성 폐고혈압은 각각 다른 검사와 치료 표적을 만든다. 드물게 폐액 문제를 가진 환아에서도 폐혈관 전환이나 공기누출 문제가 더해질 수 있으므로 초기 진단이 이후의 모든 변화를 설명한다고 가정하지 않는다. 지지 요구가 줄고 자발호흡·수유가 안정된다는 확인은 일과성 경과를 지지한다. 시간 경과를 진단에 이용한다는 것은 악화 소견을 기다려도 된다는 의미가 아니다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.retained-fluid.b.022",
+      "type": "table",
+      "data": {
+        "columns": [
+          "과정",
+          "주된 기능",
+          "해석할 구별"
+        ],
+        "rows": [
+          [
+            "상피 Na 수송",
+            "액체 흡수에 유리한 조건",
+            "분자 경로의 중요성과 TTN의 단일 원인 구별"
+          ],
+          [
+            "첫 호흡의 압력 변화",
+            "공기화·초기 액체 이동",
+            "기도에서 이동과 폐 전체 제거의 시간 차이"
+          ],
+          [
+            "혈관·림프 제거",
+            "조직 액체 부담 감소",
+            "폐액 잔류와 전신 수지의 구별"
+          ],
+          [
+            "시간에 따른 회복",
+            "지지 요구 감소",
+            "예상과 다른 경과에서는 경쟁 진단 평가"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 신생아 전문의 검수 미실시.",
+      "국내 제품별 허가·급여, 기관별 산소/환기·약제/시술 프로토콜 전수 검증 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "neonatology.transition.circulation",
+    "neonatology.respiratory-disorders.distress-differential"
+  ],
+  "relatedLessons": [
+    "neonatology.respiratory-disorders.distress-differential",
+    "neonatology.respiratory-disorders.surfactant-rds",
+    "neonatology.respiratory-disorders.meconium-aspiration",
+    "neonatology.respiratory-disorders.pulmonary-hypertension"
+  ]
+}

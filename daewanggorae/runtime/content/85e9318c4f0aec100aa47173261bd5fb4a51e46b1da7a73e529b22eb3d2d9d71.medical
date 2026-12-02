@@ -1,0 +1,89 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.gene-regulation.protein-degradation",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "gene-regulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "단백질 분해에 의한 조절",
+  "en": "Regulated Protein Degradation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.gene-regulation.protein-degradation.lo.01",
+   "text": "유비퀴틴–프로테아솜 경로의 단계를 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.protein-degradation.lo.02",
+   "text": "번역 억제 후 단백질 양의 변화로 반감기를 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.gene-regulation.protein-degradation.b.39c6c17c40bd",
+   "type": "heading",
+   "level": 2,
+   "text": "유비퀴틴 표지와 프로테아솜"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.protein-degradation.b.a186e1e18976",
+   "type": "paragraph",
+   "markdown": "세포는 필요 없거나 잘못 접힌 단백질, 그리고 사이클린처럼 정해진 때에만 있어야 하는 단백질을 분해하여 양을 조절한다. E1, E2, E3 효소가 차례로 작용하여 표적 단백질의 라이신에 유비퀴틴 사슬을 붙이면, 프로테아솜이 이를 인식하여 ATP를 써서 펼친 뒤 짧은 펩타이드로 자른다. 어떤 단백질을 분해할지는 주로 E3가 정한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.protein-degradation.b.1869c768f3cb",
+   "type": "heading",
+   "level": 2,
+   "text": "반감기 측정"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.protein-degradation.b.2d68b672a6e1",
+   "type": "paragraph",
+   "markdown": "시클로헥시미드로 번역을 막으면 새 단백질이 만들어지지 않으므로 남은 단백질의 감소는 분해 속도만 반영한다. 분해가 1차 반응을 따르면 일정한 시간마다 절반씩 줄어들며, 이 시간이 반감기이다. 프로테아솜 억제제를 함께 넣거나 유비퀴틴이 붙는 라이신을 아르지닌으로 바꾸었을 때 분해가 멈추면 그 단백질은 유비퀴틴–프로테아솜 경로로 분해된다고 본다. 막단백질과 세포 밖에서 들어온 물질은 주로 리소좀에서 분해된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.protein-degradation.b.426f145c4aaa",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 농도가 0.5, 0.25가 되는 시간을 읽어 간격이 일정한지 확인하면 반감기와 분해의 차수를 알아낸다."
+  }
+ ],
+ "keyFacts": [
+  "유비퀴틴 표지 → 프로테아솜 분해",
+  "시클로헥시미드 추적: 합성을 멈추고 분해만 측정"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.proteasome",
+   "ko": "프로테아솜",
+   "en": "proteasome",
+   "definition": "유비퀴틴이 붙은 단백질을 ATP를 써서 펼치고 잘게 자르는 큰 단백질 분해 복합체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.cycloheximide-chase.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.e2-regioselectivity",
+  "mdeet-genetics.gene-regulation.lac-operon",
+  "mdeet-genetics.gene-regulation.rna-interference",
+  "mdeet-genetics.gene-regulation.eukaryotic-transcription",
+  "mdeet-genetics.gene-regulation.trp-operon",
+  "mdeet-genetics.gene-regulation.epigenetics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/gene-regulation/sections/mdeet-genetics.gene-regulation.protein-degradation.json",
+ "prerequisites": []
+}

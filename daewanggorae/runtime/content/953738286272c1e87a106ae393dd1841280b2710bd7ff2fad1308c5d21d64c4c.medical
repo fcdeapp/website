@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gynecology.benign-pelvic-masses.adnexal-risk",
+  "subjectId": "gynecology",
+  "chapterId": "benign-pelvic-masses",
+  "path": "domains/07-obgyn-pediatrics/subjects/gynecology/chapters/benign-pelvic-masses/sections/gynecology.benign-pelvic-masses.adnexal-risk.json",
+  "title": {
+    "ko": "부속기 종괴의 위험 평가와 관리 선택",
+    "en": "Risk Assessment and Management of Adnexal Masses"
+  },
+  "learningObjectives": [
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.lo.01",
+      "text": "악성 가능성과 응급 합병증 및 기능 영향을 서로 구분한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.lo.02",
+      "text": "형태·도플러·임상 정보와 CA125의 역할 및 한계를 통합한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.lo.03",
+      "text": "O-RADS US와 RMI I의 목적·대상·판정 방식을 구분한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.lo.04",
+      "text": "관찰·수술·전문 의뢰에서 생식 보존과 안전의 균형을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "관리 결정 전에 서로 다른 위험을 분리한다"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.002",
+      "type": "paragraph",
+      "markdown": "부속기 종괴의 평가에서는 악성 가능성, 현재의 응급 합병증, 증상과 생식 기능에 대한 영향을 따로 정리한다. 악성 가능성이 낮은 병변도 염전이나 출혈로 긴급 처치가 필요할 수 있고, 통증이 없는 병변도 형태에 따라 전문 평가가 필요하다. 이 세 질문을 하나의 양성·악성 이분법으로 줄이면 관찰과 수술의 이유가 흐려진다. 검사 전에는 연령과 폐경 상태, 임신 가능성, 증상 시작 및 변화, 이전 영상과 가족력·유전적 위험을 확인한다. 같은 영상 범주라도 출발 위험과 현재의 안전성이 다르면 관리 계획이 달라진다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.003",
+      "type": "paragraph",
+      "markdown": "초음파에서는 우선 종괴의 기원이 난소인지, 난관이나 자궁 또는 다른 골반 구조인지 판단한다. 이어서 단방성인지 다방성인지, 벽과 격벽이 매끄러운지, 유두상 돌출이나 고형 조직이 있는지, 혈류와 복수·복막 소견이 어떤지를 기술한다. 단순한 크기 목록보다 이런 구조적 설명이 위험 분류와 추적 비교에 더 직접적으로 연결된다. 기술적으로 전체 병변을 평가하지 못했다면 그 불확실성을 따로 남겨야 한다. 불완전한 검사를 낮은 위험으로 표현하면 이후의 판단이 잘못된 확신 위에 세워질 수 있다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.004",
+      "type": "paragraph",
+      "markdown": "고형으로 보이는 내용물이 실제 조직인지 혈괴나 지방성 내용물인지를 가리는 과정이 중요하다. 혈류를 동반한 벽의 돌출은 액체 속의 혈괴와 다른 정보를 주며, 얇고 매끄러운 격벽과 불규칙하게 두꺼워진 격벽도 같은 소견이 아니다. 도플러는 혈류가 어디에 얼마나 보이는지를 형태와 연결하는 도구다. 악성 종양에는 혈류가 많고 양성에는 없다는 단순 규칙으로 사용할 수는 없다. 양성 병변에도 혈관이 있고 저유량 또는 부적절한 설정에서는 실제 혈류가 놓칠 수 있다. 회색조 영상과 측정 조건을 함께 검토한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "영상 위험 범주와 관리 권고의 적용 대상"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.006",
+      "type": "paragraph",
+      "markdown": "난소·부속기 영상보고 및 자료체계(Ovarian-Adnexal Reporting and Data System, O-RADS)는 영상 표현을 표준화하고 악성 우려 수준을 전달하는 틀이다. O-RADS US v2022에서 0은 평가 불완전, 1은 정상 난소 또는 생리적 구조를 다룬다. 2는 거의 확실한 양성, 3은 저위험, 4는 중간 위험, 5는 고위험 범주다. 2부터 5까지 제시되는 위험 구간은 각각 1% 미만, 1% 이상 10% 미만, 10% 이상 50% 미만, 50% 이상이다. 범주에 들어갔다는 사실이 개별 환자의 병리 진단을 확정하거나 정확한 개인 확률을 계산했다는 뜻은 아니다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.007",
+      "type": "paragraph",
+      "markdown": "O-RADS의 영상 기술과 위험 분류를 적용할 수 있는 대상, 표에 제시된 관리 경로가 전제하는 대상은 구분해야 한다. ACR은 일상 관리 권고가 평균 위험이며 급성 증상이 없는 환자를 위해 개발되었다고 설명한다. 유전적 고위험이나 급성 통증이 있으면 형태를 기술할 수 있어도 관찰 기간과 처치가 달라질 수 있다. 골반 감염이나 자궁외임신, 병변 없는 정상 난소의 염전처럼 악성 위험 분류가 질문에 맞지 않는 상태는 그 임상 맥락으로 다룬다. 자궁 기원이 확인된 근종도 부속기 분류의 표적이 아니다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.008",
+      "type": "paragraph",
+      "markdown": "형태가 불명확한 병변에서는 전문 초음파나 자기공명영상이 분류를 보완할 수 있다. 자기공명영상은 특히 고형으로 보이는 성분의 성격과 조영 특성을 더 구분하는 데 도움이 된다. 초음파와 자기공명영상의 O-RADS는 서로 다른 평가 체계이므로 같은 숫자처럼 보인다고 규칙을 섞어 계산하지 않는다. 한편 복부·골반 컴퓨터단층촬영은 악성이 의심되는 경우 질환의 범위를 살피는 역할이 있으며, 모든 작은 낭종의 내부 형태를 처음 평가하기 위한 일괄 검사는 아니다. 추가 영상은 해결하려는 질문에 맞춰 선택한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "표지자는 임상·형태 정보와 결합해 해석한다"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.010",
+      "type": "paragraph",
+      "markdown": "CA125는 일부 상피성 난소암의 평가에 도움이 되지만 양성과 악성을 가르는 단독 검사가 아니다. 폐경 전에는 자궁내막증과 자궁샘근육증, 근종 및 염증성 상태 등에서도 상승할 수 있어 특이도가 제한된다. 반대로 정상 수치가 모든 난소암을 배제하지 않는다. 명확한 단순 낭종을 보이는 폐경 전 환자에게 CA125를 일괄 측정하는 접근도 권고되지 않는다. 검사를 시행하기 전에 결과가 현재의 위험 판단과 관리에 어떻게 기여할지 정하면, 의미가 불분명한 수치 상승으로 불필요한 검사와 처치가 이어지는 일을 줄일 수 있다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.011",
+      "type": "paragraph",
+      "markdown": "위험모형은 여러 관찰을 일정한 규칙으로 결합하지만 입력값의 질과 적용 집단에 의존한다. 악성위험지수 I(Risk of Malignancy Index I, RMI I)는 초음파 점수, 폐경 상태와 CA125를 곱하는 방식이다. 이것은 확률 자체가 아니며 O-RADS 범주와 서로 대체할 수 없다. RCOG의 폐경 후 낭종 경로는 RMI I 200 이상을 추가 영상 및 부인종양 전문 평가의 한 기준으로 사용한다. 다른 지침이 다른 경계를 쓰는 경우에는 선택한 체계와 버전을 명시한다. 여러 체계의 유리한 항목만 골라 섞으면 원래의 검증 조건이 사라진다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.012",
+      "type": "paragraph",
+      "markdown": "RMI I의 초음파 항목은 다방성, 고형 부위, 전이 소견, 복수와 양측성을 포함한다. 각 소견의 존재를 세어 초음파 가중치를 정하며, 폐경 전과 후의 가중치도 다르다. 가상 계산에서 초음파 가중치가 3이고 폐경 후 가중치가 3, CA125가 50 IU/mL라면 지수는 450이다. 이 값은 450%의 암 위험이라는 뜻이 아니다. 같은 CA125라도 구조와 폐경 상태에 따라 선별 결과가 달라지는 예다. 실제 환자에서는 사용한 소견과 계산을 남기고, 낮은 점수라도 지속적인 의심 소견이 있으면 평가를 계속한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.013",
+      "type": "paragraph",
+      "markdown": "젊은 환자의 복잡한 종괴에서는 상피성 종양 외의 병변을 고려하여 임상 가설에 맞는 다른 표지자를 선택할 수 있다. 모든 연령과 모든 종괴에 같은 패널을 사용하는 것보다 병변 종류와 임신 가능성 및 검사 목적을 구분하는 편이 유용하다. 표지자 상승이 특정 병리형을 단독 확진하지도 않는다. 여러 표지자를 결합한 검사 역시 대상 집단과 사용 목적이 정해져 있으므로 이미 영상에서 확인된 문제를 어떤 방식으로 보완하는지 검토한다. 검사를 더 많이 했다는 사실보다 결정에 필요한 불확실성이 줄었는지가 중요하다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.014",
+      "type": "heading",
+      "level": 2,
+      "text": "관찰의 조건과 수술·전문 의뢰의 목적"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.015",
+      "type": "paragraph",
+      "markdown": "관찰은 병변이 충분히 규정되고 위험이 낮으며 임상 상태가 안정적인 경우에 적합하다. 추적 계획에는 다음 시점, 비교할 형태와 크기, 새 증상에 대한 재평가 조건을 포함한다. 기능성 낭종은 소실 여부를 확인하려는 경우가 많지만 지속하는 양성 종양은 성장과 구조 변화를 감시하는 질문이 된다. 따라서 영상의 이름이 비슷해도 관찰의 목적과 기간이 같지 않다. 기능성 난소낭종과 양성 부속기 종괴에서 다룬 전형적 형태와 자연경과는 이 계획의 전제가 된다. 추적 중 새 고형 조직이나 비전형 소견이 생기면 범주를 다시 평가한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.016",
+      "type": "paragraph",
+      "markdown": "폐경 후에도 무증상이며 단순·단방성·편측인 작은 낭종은 불필요한 수술을 피할 수 있는 집단이다. RCOG 지침 34의 2025년 12월 개정은 이 조건을 갖춘 지름 3 cm 이하 낭종에 정기 추적이 필요하지 않다고 명시한다. 3 cm를 초과하고 5 cm 이하이며 CA125가 정상인 집단은 별도의 보존적 추적 조건으로 다룬다. 이 기준을 복잡한 병변이나 증상이 있는 환자에게 확대하지 않는다. 크기만 같아도 형태와 증상의 조건이 다르면 같은 관리 경로가 성립하지 않는다는 점을 함께 기록해야 한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.017",
+      "type": "paragraph",
+      "markdown": "수술은 증상 완화, 합병증 대응, 진단 불확실성의 해소 등 서로 다른 목적을 가질 수 있다. 악성이 의심되면 처음부터 적절한 부인종양 전문팀과 연결하여 수술 환경과 계획을 정하는 것이 중요하다. 단순히 병변을 제거한 뒤 의뢰할지 생각하는 순서는 표본의 손상이나 내용물 유출로 이후 평가에 부담을 줄 수 있다. 반면 양성 가능성이 높은 안정적인 병변에서는 수술의 이득을 마취·유착·난소 조직 손실 및 회복 부담에 견주어야 한다. 악성 우려 수준과 임상적 처치 필요성을 함께 설명하면 선택의 이유가 명확해진다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "응급 위험과 생식 보존을 같은 결정에서 다루기"
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.019",
+      "type": "paragraph",
+      "markdown": "갑작스러운 한쪽 골반통과 구역·구토는 부속기 염전을 고려할 상황이다. 혈관 축을 따라 꼬임이 생기면 정맥 배출과 혈류에 장애가 생겨 조직이 손상될 수 있다. 도플러 혈류가 보이더라도 간헐적인 꼬임이나 이중 혈액 공급 때문에 염전을 배제할 수 없다. 임상적 의심이 크면 일상적인 낭종 추적 간격을 기다리는 대신 신속한 전문 평가가 필요하다. 파열과 출혈이 의심되는 경우에는 현재 순환과 출혈의 지속을 먼저 판단한다. 급성 골반통의 해부학적 감별에 해당하는 경로를 양성 영상 범주의 추적 계획보다 우선한다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.020",
+      "type": "paragraph",
+      "markdown": "생식연령에서 수술을 결정하면 병변을 제거하면서 정상 난소 조직과 혈액 공급을 얼마나 보존할 수 있는지 검토한다. 이미 양측 병변이 있거나 반복 수술을 받은 환자는 같은 처치도 부담이 다를 수 있다. 자궁내막종은 병변 자체와 수술 모두가 난소 기능의 평가에 관련되므로 단순히 더 많이 제거할수록 유리하다는 가정은 맞지 않는다. 임신 가능성, 나이와 남은 생식 시간, 실제 종양 위험을 함께 고려한다. 생식 보존은 종양학적 안전을 생략하는 말도, 무조건 수술하지 않는다는 말도 아니다. 위험에 맞는 범위와 필요한 전문성을 선택하는 목표다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.021",
+      "type": "paragraph",
+      "markdown": "최종 계획에는 현재의 병변 추정과 위험 범주, 아직 불명확한 부분, 선택한 관찰 또는 처치의 이유를 남긴다. 수술 뒤에는 병리 결과와 수술에서 확인한 범위를 대조하고, 관찰 중에는 정해 둔 형태와 증상의 변화가 있는지 확인한다. 새 증상이 생기면 이전의 낮은 위험 평가를 그대로 복사하지 않고 그 시점의 질문을 다시 세운다. 병변의 악성 위험과 장기 기능, 환자의 생식 목표가 각각 어떻게 달라졌는지 설명할 수 있어야 진료가 이어진다. 분류 점수의 산출은 이 과정을 돕는 한 단계이며 관리 계획 전체를 대신하지 않는다."
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.022",
+      "type": "equation",
+      "latex": "\\mathrm{RMI\\ I}=U\\times M\\times C_{125}",
+      "variables": {
+        "U": "초음파 가중치. 아래 표의 RMI I 규칙에 따라 0, 1 또는 3.",
+        "M": "폐경 전 1, 폐경 후 3. 폐경 상태를 실제 임상 맥락에서 확인.",
+        "C_{125}": "혈청 CA125 농도(IU/mL). 검사실의 단위·검사 조건을 확인."
+      },
+      "assumptions": [
+        "RMI I의 입력과 적용 집단에 맞게 사용하며 다른 위험모형의 규칙을 섞지 않는다.",
+        "산출값은 선별 지수이며 개인의 악성 확률(%) 자체가 아니다.",
+        "본문의 3×3×50=450은 규칙을 설명하기 위한 가상 계산이다."
+      ]
+    },
+    {
+      "id": "gynecology.benign-pelvic-masses.adnexal-risk.b.023",
+      "type": "table",
+      "data": {
+        "title": "RMI I 계산에서 입력을 가중치로 바꾸는 방식",
+        "columns": [
+          "입력",
+          "확인 규칙",
+          "계산에 넣는 값"
+        ],
+        "rows": [
+          [
+            "초음파 소견의 개수",
+            "다방성·고형 부위·전이 소견·복수·양측성을 각 1개로 센다",
+            "0개: U=0; 1개: U=1; 2–5개: U=3"
+          ],
+          [
+            "폐경 상태",
+            "폐경 전 또는 폐경 후를 구분한다",
+            "폐경 전: M=1; 폐경 후: M=3"
+          ],
+          [
+            "CA125",
+            "혈청 검사 농도와 단위를 확인한다",
+            "IU/mL로 표시된 측정값을 C125에 대입"
+          ]
+        ]
+      }
+    }
+  ],
+  "relatedLessons": [
+    "gynecology.benign-pelvic-masses.uterine-leiomyoma",
+    "gynecology.benign-pelvic-masses.adenomyosis",
+    "gynecology.benign-pelvic-masses.cavity-polyps",
+    "gynecology.benign-pelvic-masses.functional-cysts",
+    "gynecology.bleeding.abnormal-uterine-bleeding",
+    "gynecology.endometrium.hyperplasia",
+    "anatomy.pelvis.floor-organs",
+    "obstetrics.early-pregnancy.location-viability",
+    "gynecology.pelvic-pain.acute-differential",
+    "gynecology.endometriosis.pain-fertility",
+    "gynecology.amenorrhea.axis-differential"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "부인과학·영상의학 독립 전문가 검수 미실시.",
+      "국내 허가·급여 및 기관별 관리 경로의 전수 대조는 미실시.",
+      "초록만 열람한 자료의 전문·보충자료 확인 및 임상 추론의 추가 검토가 남음."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

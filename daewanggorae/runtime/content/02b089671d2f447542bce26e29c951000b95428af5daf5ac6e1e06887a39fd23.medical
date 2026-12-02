@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.cell-structure.secretory-pathway",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "cell-structure",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "내막계와 분비 경로",
+  "en": "The Endomembrane System and Secretory Pathway"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.lo.01",
+   "text": "분비 단백질이 합성되어 세포 밖으로 나가는 경로를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.lo.02",
+   "text": "펄스-추적 실험의 원리와 결과를 해석한다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.lo.03",
+   "text": "소포체와 골지체에서 일어나는 단백질 변형을 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.b.5740b1637672",
+   "type": "heading",
+   "level": 2,
+   "text": "소포체에서 시작한다"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.b.13251154ecc2",
+   "type": "paragraph",
+   "markdown": "분비 단백질, 막 단백질, 리소좀 효소는 N 말단의 신호 서열 덕분에 번역 도중 리보솜째 거친면 소포체에 붙는다. 자라나는 폴리펩타이드는 소포체 안으로 밀려 들어가고, 그곳에서 접히고 이황화 결합이 생기며 N-연결 당 사슬이 붙는다. 제대로 접히지 못한 단백질은 소포체에 붙잡혀 있다가 분해된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.b.d5c0ba50e2e5",
+   "type": "paragraph",
+   "markdown": "소포체에서 떨어져 나온 수송 소낭은 골지체의 시스 쪽과 융합한다. 단백질은 골지체를 지나며 당 사슬이 다듬어지고, 트랜스 쪽에서 목적지별로 분류된다. 리소좀 효소는 만노스-6-인산 표지를 받아 리소좀으로, 분비 단백질은 분비 소낭에 담겨 세포막으로 간다. 이자 샘세포처럼 분비가 많은 세포에서는 분비 소낭이 쌓여 있다가 신호를 받으면 세포 밖으로 내보낸다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.b.66c7ed904322",
+   "type": "heading",
+   "level": 2,
+   "text": "펄스-추적 실험"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.b.6f9be1db82cb",
+   "type": "paragraph",
+   "markdown": "방사성 아미노산을 짧은 시간만 공급(펄스)하고 곧 방사성이 없는 아미노산으로 바꾸면(추적), 그 짧은 시간에 만들어진 단백질만 표지된다. 시간에 따라 표지가 어디에 있는지 보면 단백질이 지나가는 순서를 알 수 있다. 표지가 가장 먼저 많아지는 구조가 경로의 처음이고, 가장 늦게 많아지는 구조가 끝이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.secretory-pathway.b.5d70d38de163",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 구조별 표지 비율 곡선에서는 최댓값에 이르는 시간 순서대로 구조를 배열한다. 한 구조의 값이 줄어드는 동안 다음 구조의 값이 늘어나는지도 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "신호 서열 → 번역 중 소포체 진입",
+  "거친면 소포체 → 골지체 → 분비 소낭 → 세포 밖",
+  "펄스-추적: 표지 최대 시점 순서 = 이동 순서"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.pulse-chase-experiment",
+   "ko": "펄스-추적 실험",
+   "en": "pulse-chase experiment",
+   "definition": "짧은 시간 표지한 분자를 시간에 따라 추적하여 이동 경로를 알아내는 실험"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.pulse-chase-secretion.001",
+  "question.mdeet.bio.cell.tunicamycin-endo-h.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.biomolecules.protein-structure",
+  "mdeet-cell-biology.cell-structure.lysosomes",
+  "mdeet-cell-biology.cell-structure.protein-targeting",
+  "mdeet-cell-biology.cell-structure.cytoskeleton",
+  "mdeet-cell-biology.cell-structure.cell-cycle",
+  "mdeet-cell-biology.cell-structure.cell-junctions"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/cell-structure/sections/mdeet-cell-biology.cell-structure.secretory-pathway.json",
+ "prerequisites": []
+}

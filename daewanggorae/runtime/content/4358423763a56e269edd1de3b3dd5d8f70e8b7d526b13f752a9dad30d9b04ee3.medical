@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "neonatology.respiratory-disorders.meconium-aspiration",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.002",
+      "sourceSha256": "c1ed122142bdc6589234d43f8f0ae7fdee51dc9ec6c90187b67d02be04f5092d",
+      "sourceLengthUtf16": 303,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.003",
+      "sourceSha256": "80ce2b881ef10b65c5aa6ff8eb498790531901d289c4f1427877968d236fa3bb",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.004",
+      "sourceSha256": "bdf983016198f858169102fdd6c70f345867c68c302fb240a109d4ae0ef713a7",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.006",
+      "sourceSha256": "0a4303e138ccb6171655c831dec65ae4d576e73b18529088cb9d6e654046a410",
+      "sourceLengthUtf16": 283,
+      "annotations": [
+        {
+          "id": "ann.c3899b488109acae6e7c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 128,
+            "end": 153,
+            "exact": "일부는 무기폐가 되고 다른 일부는 과팽창한다.",
+            "prefix": "길 수 있다. 같은 폐 안에 이러한 영역이 섞이면 ",
+            "suffix": " 따라서 전체 흉곽이 커 보이는 환아에서도 모든 폐"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.007",
+      "sourceSha256": "21bccdd583b62bf4d09364c1cc38590623df0987df5cc5f08f080c16186e6759",
+      "sourceLengthUtf16": 270,
+      "annotations": [
+        {
+          "id": "ann.586642e542ce8b54bef9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 84,
+            "end": 89,
+            "exact": "계면활성제",
+            "prefix": "단백질이 공기 공간으로 유입되면 통기 면적이 줄고 ",
+            "suffix": "도 기능을 잃을 수 있다. 이런 이차적 불활성화는 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C07.surfactant",
+          "targetDocumentId": "neonatology.respiratory-disorders.surfactant-rds"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.008",
+      "sourceSha256": "83baa6eb0430921abbc0d3aaa1e8631f9e88d7e7750abf2f86498397427f44ce",
+      "sourceLengthUtf16": 273,
+      "annotations": [
+        {
+          "id": "ann.5a2df746f3aac9580db4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 112,
+            "end": 120,
+            "exact": "지속성 폐고혈압",
+            "prefix": "손상 정도에 비해 산소화가 크게 악화할 수 있다. ",
+            "suffix": "이 동반되면 동맥관이나 타원구멍의 우좌단락이 폐를 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.neonatology.respiratory-disorders.pulmonary-hypertension",
+          "targetDocumentId": "neonatology.respiratory-disorders.pulmonary-hypertension"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.010",
+      "sourceSha256": "e83df75a2301a83286325e1e65274d2039ea897224591f9a8f5c32a21717deb9",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.011",
+      "sourceSha256": "289eeeaec1e73f6ce04b2b7b99b0147dae4531e19fd14d0cc712c3ad3e67e2c6",
+      "sourceLengthUtf16": 248,
+      "annotations": [
+        {
+          "id": "ann.f3f64f2cd6b7f5afad8b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 162,
+            "end": 197,
+            "exact": "영상의 기흉 유무와 즉각 배액이 필요한 긴장성 생리를 구별한다.",
+            "prefix": " 축적은 우연히 영상에서 발견되기도 한다. 따라서 ",
+            "suffix": " 흉막강의 공기량뿐 아니라 호흡보조 조건과 환아의 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.012",
+      "sourceSha256": "b13e7fa218d52b91635dee924b22b12aad045997ba7e4682deff109a47a01109",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.013",
+      "sourceSha256": "4af75ed3af783a824de50a5736ac701df9f3c9606bd4f0a635d9cac13c46eafa",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.015",
+      "sourceSha256": "f7a633934ce76f631ba8fdb4eb8338a37307326254037b7a1e85093e1f5fe5d5",
+      "sourceLengthUtf16": 292,
+      "annotations": [
+        {
+          "id": "ann.0471e5333a673d6864a8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 214,
+            "end": 262,
+            "exact": "일률적 예방 흡인을 하지 않는 원칙과 실제 폐쇄를 해소하는 처치는 적용 조건이 다르다.",
+            "prefix": "이 없어 폐쇄가 의심되면 흡인이 필요할 수 있다. ",
+            "suffix": " 태변 노출만으로 두 상황을 같은 처치로 묶지 않는"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.016",
+      "sourceSha256": "69e3f74353a68e17214a0d7d55c5fc5effd62f770437518783ff41438e5a986c",
+      "sourceLengthUtf16": 283,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.017",
+      "sourceSha256": "94656d213c03b2c911aeb548b090232f74b33ae1e43ae6b6ee294bed8f0c0112",
+      "sourceLengthUtf16": 331,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.018",
+      "sourceSha256": "8b80976ee44c88c68b6de52e16d0b1a51205ff15c54ac244b7af0e1c807edaf4",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.020",
+      "sourceSha256": "eb94c3521bfcd46a4313ae08a902bb975cd6eaf34ecabe04ccdc63c571437efa",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.meconium-aspiration.b.021",
+      "sourceSha256": "6e3c4217b2b28ffa6115b2fd9f60f67c8f47b1c4690af2b03c89abe8e2cc790d",
+      "sourceLengthUtf16": 288,
+      "annotations": []
+    }
+  ]
+}

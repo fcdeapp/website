@@ -1,0 +1,95 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.circulation.frank-starling",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "circulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "프랭크–스탈링 법칙",
+  "en": "The Frank–Starling Law"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.circulation.frank-starling.lo.01",
+   "text": "확장기 말 부피와 1회 박출량의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.frank-starling.lo.02",
+   "text": "수축력의 변화가 심장 기능 곡선을 옮기는 방향을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.circulation.frank-starling.b.d86e7be52e28",
+   "type": "heading",
+   "level": 2,
+   "text": "많이 채울수록 많이 내보낸다"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.frank-starling.b.a06706fb985b",
+   "type": "paragraph",
+   "markdown": "심실에 혈액이 많이 들어와 확장기 말 부피가 커지면 심근 섬유가 늘어나 액틴과 마이오신의 겹침이 알맞아지고 트로포닌의 Ca²⁺ 민감도가 커져 수축력이 커진다. 그 결과 1회 박출량이 늘어나 정맥 환류량과 심박출량이 맞추어진다. 이를 프랭크–스탈링 법칙이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.frank-starling.b.35e956be9318",
+   "type": "equation",
+   "latex": "\\text{박출률} = \\dfrac{\\text{1회 박출량}}{\\text{확장기 말 부피}}",
+   "caption": "정상 박출률은 55~70%"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.frank-starling.b.d2e2f15fe9f2",
+   "type": "heading",
+   "level": 2,
+   "text": "곡선의 이동"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.frank-starling.b.f480db5c4338",
+   "type": "paragraph",
+   "markdown": "교감 신경이나 노르에피네프린은 같은 확장기 말 부피에서 수축력을 키워 곡선을 위로 옮긴다. 심부전에서는 수축력이 줄어 곡선이 아래로 내려가며, 같은 박출량을 내려면 더 큰 확장기 말 부피가 필요하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.frank-starling.b.99d9558f834f",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 같은 가로축 값에서 세로로 비교하면 수축력의 차이를, 한 곡선을 따라 비교하면 프랭크–스탈링 효과를 읽는다."
+  }
+ ],
+ "keyFacts": [
+  "확장기 말 부피 ↑ → 1회 박출량 ↑",
+  "수축력 증가 → 곡선 위로, 심부전 → 아래로"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.end-diastolic-volume",
+   "ko": "확장기 말 부피",
+   "en": "end-diastolic volume",
+   "definition": "심실이 수축하기 직전 심실에 들어 있는 혈액의 부피"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.frank-starling.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.muscle.sliding-filament",
+  "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop",
+  "mdeet-animal-physiology.circulation.capillary-exchange",
+  "mdeet-animal-physiology.circulation.hemodynamics",
+  "mdeet-animal-physiology.circulation.cardiac-conduction",
+  "mdeet-animal-physiology.circulation.baroreflex"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/circulation/sections/mdeet-animal-physiology.circulation.frank-starling.json",
+ "prerequisites": []
+}

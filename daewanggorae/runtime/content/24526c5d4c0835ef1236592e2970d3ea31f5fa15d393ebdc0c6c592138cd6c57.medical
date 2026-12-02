@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "hematology.hemolysis.immune-hemolysis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.002",
+      "sourceSha256": "26b277cb8595559a0889db989353794229665318ce264b6eca5a4a6bea52a8c9",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.815343218113f0c71e35",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 166,
+            "end": 168,
+            "exact": "보체",
+            "prefix": "을 바탕으로 한다. 이 특성은 면역글로불린 종류, ",
+            "suffix": " 활성화와 제거 장기의 차이로 이어지지만 특정 온도"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.841b1d4d1d705967",
+          "targetDocumentId": "immunology.innate.complement"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.003",
+      "sourceSha256": "f5211bc21525b3dc68c71ff25e4ffc1ff854291fe6ea025c7eb4d341903fe472",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.16fe248c2b3b826e8f87",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 204,
+            "end": 210,
+            "exact": "혈관외 파괴",
+            "prefix": "거도 기여한다. 이러한 과정은 도말의 구형적혈구, ",
+            "suffix": "와 비장비대를 연결하며, IgG 양만으로 파괴 속도"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hematology.hemolysis.mechanisms-markers",
+          "targetDocumentId": "hematology.hemolysis.mechanisms-markers"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.004",
+      "sourceSha256": "5f5f1bd33a61916afe2e04fd186b29ebac31f04717a4d2db7521d8ff75100482",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.005",
+      "sourceSha256": "f98a3d7222e3443a21236ab45c72559c79e3731a29e82787b9c1407cc04056f5",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.007",
+      "sourceSha256": "d0f7546bf318b9bdb4b0880910cc4fbb94588c537cd251d35e615dd18d8b496f",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.7753b244637479fd4c3b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 9,
+            "exact": "직접항글로불린검사",
+            "prefix": "",
+            "suffix": "(direct antiglobulin test, D"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.hypersensitivity.antibody-hemolysis-dat",
+          "targetDocumentId": "immunology.hypersensitivity.antibody-hemolysis-dat"
+        },
+        {
+          "id": "ann.f614c8b044ffbcc2c88e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 190,
+            "end": 265,
+            "exact": "표면 IgM이 잘 검출되지 않아도 이미 시작된 보체 반응은 남을 수 있으므로 IgM 음성을 한랭 항체 관여의 배제 근거로 삼지 않는다.",
+            "prefix": " 있고, CAD에서는 C3d가 주된 단서가 된다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.008",
+      "sourceSha256": "2a8a441527cfa65a7c6c4c34118b126311a9b51eaa49896993101c4ffa75fb84",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.b37d89f49e14e299476f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 38,
+            "exact": "IgG와 C3d가 함께 양성인 결과만으로 혼합형을 진단할 수는 없다.",
+            "prefix": "",
+            "suffix": " 보체를 활성화하는 온난 IgG도 같은 결과를 만들"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.009",
+      "sourceSha256": "4553688279d923a3b957156c30e5ea53d954230159388eb801c3bbd8d8caff78",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.010",
+      "sourceSha256": "b65fdae2fd561ec8a1468f4e1b455afd476632582a921e0f55c073cc6b15ebbb",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.012",
+      "sourceSha256": "24ef101817ff5ec54db68da0c4a77928f13506de33b5c2de98e6680875d911cf",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.013",
+      "sourceSha256": "b879588c8286922b803652ea0b5f0bcc5705b5814967053d721afdf5ab002cff",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.014",
+      "sourceSha256": "7ac4f9977f193b3f5136a9d92ad40ceda7f0356204c56d660e7ee6c065c7c93a",
+      "sourceLengthUtf16": 294,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.016",
+      "sourceSha256": "536909379c8949d2fb33dca2d9f7480b33dd6d991454abdc18d9ef1338cba74f",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.017",
+      "sourceSha256": "bc953a390147b739c219bd60ab989ee450e33fef6b20f1341feb91bd32dab7a1",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.018",
+      "sourceSha256": "22cd29abfe14024d9195c118ff5918fbd6cd0203c204d0c9a5103a5764f95c8d",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.019",
+      "sourceSha256": "37352135b3f8ea3c338470973fc937abd90fd46df377af4cba2e69fddc64edf9",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.6c33bb0ddb5003ba9296",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 80,
+            "end": 132,
+            "exact": "생명을 위협하는 빈혈을 단지 모든 검사 적합성이 확보되지 않았다는 이유로 방치해서는 안 된다.",
+            "prefix": " 자가항체 때문에 교차시험이 복잡해질 수 있으나, ",
+            "suffix": " 혈액은행과 긴급도를 공유하고 동종항체 위험, 기존"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.immune-hemolysis.b.020",
+      "sourceSha256": "0251acd95c4044d6ee49aade575ea25a239e58806b14aeb806b8666b5d1a38df",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "chemical-equilibrium",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "착이온 생성과 용해도",
+  "en": "Complex-Ion Formation and Solubility"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.lo.01",
+   "text": "착이온 생성 상수의 의미를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.lo.02",
+   "text": "용해 평형과 착이온 생성 평형을 더해 전체 평형 상수를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.lo.03",
+   "text": "착이온을 만드는 리간드가 있을 때 앙금의 용해도를 계산한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.b.fd446397948b",
+   "type": "heading",
+   "level": 2,
+   "text": "금속 이온은 리간드를 붙잡는다"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.b.b9044ee96ca7",
+   "type": "paragraph",
+   "markdown": "수용액에서 Ag⁺, Cu²⁺, Zn²⁺ 같은 금속 이온은 NH₃, CN⁻, OH⁻ 같은 리간드와 결합하여 착이온을 만든다. 이 반응의 평형 상수를 생성 상수(K_f)라 하며, 값이 클수록 착이온이 안정하다. Ag⁺ + 2NH₃ ⇌ Ag(NH₃)₂⁺의 K_f는 10⁷ 정도로 크다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.b.b5c51d662b2a",
+   "type": "heading",
+   "level": 2,
+   "text": "두 평형을 더하기"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.b.550c4c67726a",
+   "type": "paragraph",
+   "markdown": "앙금이 녹는 반응과 녹아 나온 금속 이온이 착이온이 되는 반응을 더하면, 앙금이 리간드에 녹는 전체 반응이 된다. 두 반응을 더한 반응의 평형 상수는 각 평형 상수의 곱이다. 착이온이 생기면 용액 속 자유 금속 이온의 농도가 매우 낮아지므로 용해 평형이 정반응 쪽으로 이동하여 앙금이 더 녹는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.b.238d46342002",
+   "type": "equation",
+   "latex": "K = K_{\\mathrm{sp}} \\times K_{\\mathrm{f}}",
+   "caption": "앙금이 리간드에 녹는 전체 반응의 평형 상수"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.b.c523ec3cb739",
+   "type": "paragraph",
+   "markdown": "예를 들어 AgCl은 물에는 거의 녹지 않지만 진한 암모니아수에는 녹는다. 이때 녹은 은은 대부분 Ag(NH₃)₂⁺으로 존재하고, [Ag⁺]는 K_sp/[Cl⁻]로 정해지는 아주 작은 값이다. 반대로 Cl⁻ 같은 공통 이온을 넣으면 용해도는 줄어든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.complex-ion.b.5d07b28b8e66",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 평형 상수 표가 주어지면 구하려는 반응을 표의 반응들의 합이나 역반응으로 나타낸다. 반응을 더하면 상수를 곱하고, 뒤집으면 역수를 취한다."
+  }
+ ],
+ "keyFacts": [
+  "착이온 생성 상수 K_f가 클수록 착이온이 안정",
+  "반응을 더하면 평형 상수는 곱",
+  "착이온 생성 → 앙금의 용해도 증가, 공통 이온 → 감소"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.formation-constant",
+   "ko": "생성 상수",
+   "en": "formation constant",
+   "definition": "금속 이온과 리간드가 착이온을 만드는 반응의 평형 상수"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.agcl-ammonia-complex.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.chemical-equilibrium.gas-phase",
+  "mdeet-general-chemistry.chemical-equilibrium.solubility",
+  "mdeet-general-chemistry.chemical-equilibrium.reaction-quotient",
+  "mdeet-general-chemistry.chemical-equilibrium.temperature-dependence",
+  "mdeet-general-chemistry.chemical-equilibrium.le-chatelier",
+  "mdeet-general-chemistry.chemical-equilibrium.heterogeneous"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/chemical-equilibrium/sections/mdeet-general-chemistry.chemical-equilibrium.complex-ion.json",
+ "prerequisites": []
+}
