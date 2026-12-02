@@ -1,58 +1,59 @@
 "use client";
 
 import Head from "next/head";
-import React, { useState, useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React, { useState } from "react";
 import styles from "../../styles/pages/Contact.module.css";
 import WebFooter from "../../components/WebFooter";
+
+type Status = { kind: "sent" | "error"; text: string } | null;
+
+const icons = {
+  mail: <><rect x="3.5" y="5.5" width="17" height="13" rx="3" /><path d="m4.5 7.5 7.5 5.5 7.5-5.5" /></>,
+  phone: <path d="M7.5 3.5h-2a2 2 0 0 0-2 2.2c.9 7.8 7 13.9 14.8 14.8a2 2 0 0 0 2.2-2v-2a1.5 1.5 0 0 0-1.1-1.4l-3-.9a1.5 1.5 0 0 0-1.5.4l-1.2 1.2a12 12 0 0 1-5-5l1.2-1.2a1.5 1.5 0 0 0 .4-1.5l-.9-3A1.5 1.5 0 0 0 7.5 3.5Z" />,
+  place: <><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+};
+
+function Icon({ name }: { name: keyof typeof icons }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {icons[name]}
+    </svg>
+  );
+}
 
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
-
-  useEffect(() => {
-    AOS.init({ duration: 800, once: true });
-  }, []);
-
-  const validateEmail = (e: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
-  };
+  const [status, setStatus] = useState<Status>(null);
 
   const handleSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
-      alert("Please fill in all fields.");
+      setStatus({ kind: "error", text: "Please fill in your name, email and message." });
       return;
     }
-    if (!validateEmail(email.trim())) {
-      alert("Please enter a valid email address.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setStatus({ kind: "error", text: "Please check your email address." });
       return;
     }
-
     setSending(true);
+    setStatus(null);
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL || ""}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
       });
-
-      if (res.ok) {
-        alert("Thanks — your message has been sent.");
-        setName("");
-        setEmail("");
-        setMessage("");
-      } else {
-        const text = await res.text();
-        console.error("Submit failed:", res.status, text);
-        alert("Failed to send message. Please try again later.");
-      }
-    } catch (err) {
-      console.error("Submission error:", err);
-      alert("An error occurred. Please try again later.");
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus({ kind: "sent", text: "Thank you. Your message has been sent." });
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch {
+      setStatus({ kind: "error", text: "Your message couldn’t be sent. Please try again, or write to support@fcde.app." });
     } finally {
       setSending(false);
     }
@@ -61,115 +62,70 @@ export default function Contact() {
   return (
     <>
       <Head>
-        <title>Contact Us | Abrody</title>
+        <title>Contact | Abrody</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
       <div className={styles.page}>
-        {/* HERO */}
-        <header className={styles.hero} data-aos="fade-down">
-          <div className={styles.heroInner}>
-            <span className={styles.kicker}>Contact</span>
-            <h1 className={styles.title}>Contact Us</h1>
-            <p className={styles.lead}>
-              Have a question, collaboration idea, or feedback? Send us a message and we’ll get back to you.
-            </p>
-            <a href="#contact-form" className={styles.ctaLink}>↓ Send a message</a>
-          </div>
-        </header>
+        <main className={styles.shell}>
+          <header className={styles.hero}>
+            <h1 className={styles.title}>Contact us</h1>
+            <p className={styles.lead}>Questions, ideas or feedback are always welcome.</p>
+          </header>
 
-        {/* MAIN */}
-        <main className={styles.container}>
-          {/* Contact info */}
-          <section className={styles.infoSection} data-aos="fade-up">
-            <div className={styles.infoGrid}>
-              <article className={`${styles.infoCard} ${styles.gradientBorder}`} data-aos="fade-up" data-aos-delay="60">
-                <h3 className={styles.infoTitle}>Email</h3>
-                <p className={styles.infoBody}>support@fcde.app</p>
-              </article>
-
-              <article className={`${styles.infoCard} ${styles.gradientBorder}`} data-aos="fade-up" data-aos-delay="120">
-                <h3 className={styles.infoTitle}>Phone</h3>
-                <p className={styles.infoBody}>+82 (010) 6854-9906</p>
-              </article>
-
-              <article className={`${styles.infoCard} ${styles.gradientBorder}`} data-aos="fade-up" data-aos-delay="180">
-                <h3 className={styles.infoTitle}>Address</h3>
-                <p className={styles.infoBody}>
-                  4F A108, Sinchon Building<br />
-                  34, Suji-ro 342beon-gil, Suji-gu, Yongin-si, Gyeonggi-do
-                </p>
-              </article>
+          {/* Ways to reach us: one soft card of quiet rows with round icon islands. */}
+          <section className={styles.infoCard} aria-label="Contact details">
+            <a className={styles.infoRow} href="mailto:support@fcde.app">
+              <span className={styles.iconIsland}><Icon name="mail" /></span>
+              <span className={styles.infoText}><span className={styles.infoLabel}>Email</span>support@fcde.app</span>
+            </a>
+            <a className={styles.infoRow} href="tel:+821068549906">
+              <span className={styles.iconIsland}><Icon name="phone" /></span>
+              <span className={styles.infoText}><span className={styles.infoLabel}>Phone</span>+82 10-6854-9906</span>
+            </a>
+            <div className={styles.infoRow}>
+              <span className={styles.iconIsland}><Icon name="place" /></span>
+              <span className={styles.infoText}>
+                <span className={styles.infoLabel}>Office</span>
+                4F A108, Sinchon Building, 34 Suji-ro 342beon-gil, Suji-gu, Yongin-si, Gyeonggi-do
+              </span>
             </div>
           </section>
 
-          {/* Form */}
-          <section id="contact-form" className={styles.formSection} data-aos="fade-up" data-aos-delay="240">
-            <div className={styles.formCard}>
-              <h2 className={styles.formTitle}>Send a message</h2>
-              <p className={styles.formSubtitle}>We typically reply within 1–2 business days.</p>
-
-              <form className={styles.form} onSubmit={handleSubmit} noValidate>
-                <div className={styles.row}>
-                  <label className={styles.label}>
-                    Name
-                    <input
-                      className={styles.input}
-                      type="text"
-                      name="name"
-                      placeholder="Your full name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                    />
-                  </label>
-
-                  <label className={styles.label}>
-                    Email
-                    <input
-                      className={styles.input}
-                      type="email"
-                      name="email"
-                      placeholder="you@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                    />
-                  </label>
-                </div>
-
-                <label className={styles.label}>
-                  Message
-                  <textarea
-                    className={styles.textarea}
-                    name="message"
-                    placeholder="Tell us what's on your mind..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    rows={6}
-                    required
-                  />
+          <section id="contact-form" className={styles.formCard}>
+            <h2 className={styles.formTitle}>Send a message</h2>
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
+              <div className={styles.row}>
+                <label className={styles.field}>
+                  <span>Name</span>
+                  <input type="text" name="name" autoComplete="name" placeholder="Your name"
+                    value={name} onChange={(e) => setName(e.target.value)} required />
                 </label>
+                <label className={styles.field}>
+                  <span>Email</span>
+                  <input type="email" name="email" autoComplete="email" placeholder="you@example.com"
+                    value={email} onChange={(e) => setEmail(e.target.value)} required />
+                </label>
+              </div>
+              <label className={styles.field}>
+                <span>Message</span>
+                <textarea name="message" rows={6} placeholder="How can we help?"
+                  value={message} onChange={(e) => setMessage(e.target.value)} required />
+              </label>
 
-                <div className={styles.actions}>
-                  <button
-                    type="submit"
-                    className={`${styles.btn} ${styles.primary}`}
-                    disabled={sending}
-                  >
-                    {sending ? "Sending..." : "Send message"}
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.ghost}`}
-                    onClick={() => { setName(""); setEmail(""); setMessage(""); }}
-                  >
-                    Reset
-                  </button>
+              {/* The outcome unfolds softly under the form instead of a browser alert. */}
+              <div className={`${styles.reveal} ${status ? styles.revealOpen : ""}`} aria-live="polite">
+                <div className={styles.revealInner}>
+                  {status && (
+                    <p className={`${styles.status} ${status.kind === "error" ? styles.statusError : ""}`}>{status.text}</p>
+                  )}
                 </div>
-              </form>
-            </div>
+              </div>
+
+              <button type="submit" className={styles.submit} disabled={sending}>
+                {sending ? "Sending…" : "Send message"}
+              </button>
+            </form>
           </section>
         </main>
 
