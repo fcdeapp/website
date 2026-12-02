@@ -712,3 +712,55 @@
     animation: none;
   }
 }
+
+/* Hero: three word cards fanned out on open white space (no panel), drifting gently. */
+.cardStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(380px, 44vw, 560px);
+  padding: clamp(40px, 6vw, 88px) clamp(8px, 3vw, 40px);
+}
+
+.cardFan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.fanCard {
+  flex: none;
+  width: clamp(104px, 14vw, 190px);
+  transform-origin: 50% 90%;
+}
+
+.fanCard0 { margin-right: -7%; z-index: 1; }
+.fanCard1 { margin-top: -6%; z-index: 2; }
+.fanCard2 { margin-left: -7%; z-index: 1; }
+
+.fanFloat {
+  animation: cardDrift 7s ease-in-out infinite;
+}
+
+.fanFloat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 26px rgba(39, 37, 41, 0.08));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@keyframes cardDrift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 760px) {
+  .fanCard { width: clamp(100px, 28vw, 200px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fanFloat { animation: none; }
+}

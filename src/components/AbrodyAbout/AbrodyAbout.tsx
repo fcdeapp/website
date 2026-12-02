@@ -28,14 +28,6 @@ const COPY = {
       "책상 위 컵, 길에서 본 간판. 사진을 찍으면 Abrody가 사물을 오려 내고 배우는 언어로 이름을 붙여 줘요.",
     shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
     shotAlt: ["자몽 타르트 사진으로 만든 단어 카드", "팬케이크 사진으로 만든 단어 카드", "롤케이크 사진으로 만든 단어 카드"],
-    listTitle: "Abrody에서 하는 일",
-    list: [
-      { title: "사진 단어장", body: "사진 속 사물을 골라 단어로 저장해요. 오려 낸 모양 그대로 남아서, 다시 보면 그 장면이 함께 떠올라요." },
-      { title: "브로디와 대화", body: "AI 친구 브로디와 배운 단어로 이야기해 보세요. 어색한 문장은 자연스럽게 고쳐 줘요." },
-      { title: "퀴즈", body: "단어, 문법, 표현을 몇 문제씩 풀면서 제대로 기억하고 있는지 확인해요." },
-      { title: "캘린더", body: "오늘 배운 단어와 푼 퀴즈가 날짜별로 남아요. 꾸준히 했는지 한눈에 보여요." },
-    ],
-    note: "교재 속 예문 대신, 오늘 내가 본 것으로 시작해요.",
     endTitle: "오늘 본 것 하나로 시작해 보세요",
     appStore: "App Store에서 받기",
     googlePlay: "Google Play에서 받기",
@@ -48,14 +40,6 @@ const COPY = {
       "A mug on your desk, a sign down the street. Take a photo and Abrody cuts out the object and names it in the language you're learning.",
     shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
     shotAlt: ["A word card made from a photo of a grapefruit tart", "A word card made from a photo of pancakes", "A word card made from a photo of a roll cake"],
-    listTitle: "What you do in Abrody",
-    list: [
-      { title: "Photo vocabulary", body: "Pick an object in a photo and save it as a word. It keeps its cut-out shape, so the scene comes back with it." },
-      { title: "Chat with Brody", body: "Practice your new words with Brody, your AI friend. Awkward sentences get a gentle fix." },
-      { title: "Quizzes", body: "A few questions at a time on words, grammar and expressions, to check what really stuck." },
-      { title: "Calendar", body: "The words you learned and the quizzes you took stay on their day, so you can see how steady you've been." },
-    ],
-    note: "Start from what you saw today, not from a textbook sentence.",
     endTitle: "Start with one thing you saw today",
     appStore: "Download on the App Store",
     googlePlay: "Get it on Google Play",
@@ -142,27 +126,6 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
           </motion.div>
           <ScreenStack shots={c.shots} alts={c.shotAlt} />
         </section>
-
-        <section className={styles.listSection}>
-          <motion.h2 className={styles.listTitle} initial="hidden" whileInView="visible"
-            viewport={{ once: true, amount: 0.8 }} variants={rise}>
-            {c.listTitle}
-          </motion.h2>
-          <motion.ul className={styles.list} initial="hidden" whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }} variants={group}>
-            {c.list.map((item) => (
-              <motion.li key={item.title} className={styles.row} variants={rise}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </motion.li>
-            ))}
-          </motion.ul>
-        </section>
-
-        <motion.p className={styles.note} initial="hidden" whileInView="visible"
-          viewport={{ once: true, amount: 0.8 }} variants={rise}>
-          {c.note}
-        </motion.p>
 
         <section className={styles.end}>
           <motion.div className={styles.endInner} initial="hidden" whileInView="visible"
