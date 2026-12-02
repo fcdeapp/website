@@ -50,6 +50,7 @@ export function searchIndex(
   index: import("./types").SearchIndex,
   query: string,
   limit = 80,
+  include: (document: import("./types").SearchDocument) => boolean = () => true,
 ) {
   const q = query.toLocaleLowerCase().trim();
   if (!q) return [];
@@ -66,7 +67,7 @@ export function searchIndex(
   return [...(candidates || index.documents.map((_, i) => i))]
     .map((i) => index.documents[i])
     .filter((d) =>
-      terms.every((t) =>
+      include(d) && terms.every((t) =>
         (d.title + " " + d.text).toLocaleLowerCase().includes(t),
       ),
     )

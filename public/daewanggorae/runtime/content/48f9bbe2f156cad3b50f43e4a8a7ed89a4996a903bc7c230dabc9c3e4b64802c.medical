@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.innate-adaptive.inflammasome",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "innate-adaptive",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "인플라마솜과 IL-1β",
+  "en": "Inflammasomes and IL-1β"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.innate-adaptive.inflammasome.lo.01",
+   "text": "IL-1β 분비에 두 단계 신호가 필요한 까닭을 설명한다."
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.inflammasome.lo.02",
+   "text": "NLRP3와 카스페이스-1이 하는 일을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.innate-adaptive.inflammasome.b.d1b2f8740160",
+   "type": "heading",
+   "level": 2,
+   "text": "1차 신호: 재료 만들기"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.inflammasome.b.9ea9627200d0",
+   "type": "paragraph",
+   "markdown": "대식세포의 TLR4가 세균의 LPS를 인식하면 NF-κB가 활성화되어 pro-IL-1β와 NLRP3의 유전자가 전사된다. pro-IL-1β는 활성이 없는 전구체로 세포질에 쌓이며, 이 상태만으로는 IL-1β가 분비되지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.inflammasome.b.24949441c0c9",
+   "type": "heading",
+   "level": 2,
+   "text": "2차 신호: 인플라마솜 조립"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.inflammasome.b.49137910b5a1",
+   "type": "paragraph",
+   "markdown": "세포 밖 ATP, 결정성 물질, 세균 독소처럼 세포 손상을 알리는 신호가 들어오면 K⁺이 세포 밖으로 빠져나가고, NLRP3가 어댑터 단백질 ASC와 함께 큰 복합체인 인플라마솜을 이룬다. 여기서 활성화된 카스페이스-1이 pro-IL-1β와 pro-IL-18을 잘라 활성형으로 만들고, 가스더민 D를 잘라 막에 구멍을 내어 이들이 분비되게 한다. 이때 세포는 염증성 세포 죽음인 파이롭토시스를 겪기도 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.inflammasome.b.c5f6b0604e2e",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 세포 안 전구체와 세포 밖 활성형을 함께 측정한 표에서는, 전구체는 있는데 분비가 없는 조건을 찾아 2차 신호 단계의 결함으로 해석한다."
+  }
+ ],
+ "keyFacts": [
+  "1차 신호(LPS) → pro-IL-1β 합성",
+  "2차 신호(ATP 등) → NLRP3 인플라마솜 → 카스페이스-1",
+  "카스페이스-1: pro-IL-1β 절단"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.inflammasome",
+   "ko": "인플라마솜",
+   "en": "inflammasome",
+   "definition": "센서 단백질, ASC, 카스페이스-1로 이루어져 염증성 사이토카인을 성숙시키는 세포질 복합체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.inflammasome-il1b.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.innate-adaptive.primary-secondary-response",
+  "mdeet-immunology.innate-adaptive.complement-inflammation",
+  "mdeet-immunology.innate-adaptive.active-passive-immunity",
+  "mdeet-immunology.innate-adaptive.nk-cells",
+  "mdeet-immunology.innate-adaptive.toll-like-receptors",
+  "mdeet-immunology.innate-adaptive.hypersensitivity"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/innate-adaptive/sections/mdeet-immunology.innate-adaptive.inflammasome.json",
+ "prerequisites": []
+}

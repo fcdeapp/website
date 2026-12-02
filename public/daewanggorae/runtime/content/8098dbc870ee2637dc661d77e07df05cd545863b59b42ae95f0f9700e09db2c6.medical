@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.aromatic.friedel-crafts",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "aromatic",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "프리델–크래프츠 반응",
+  "en": "Friedel–Crafts Reactions"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.lo.01",
+   "text": "프리델–크래프츠 알킬화와 아실화의 메커니즘을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.lo.02",
+   "text": "알킬화의 한계(자리 옮김, 다중 치환, 비활성 고리)를 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.lo.03",
+   "text": "아실화 후 환원으로 곧은 사슬 알킬벤젠을 만드는 전략을 세운다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.b.9c784b669497",
+   "type": "heading",
+   "level": 2,
+   "text": "탄소–탄소 결합을 고리에 붙인다"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.b.377e485c84f3",
+   "type": "paragraph",
+   "markdown": "할로젠화 알킬에 루이스 산인 AlCl₃를 가하면 할로젠이 AlCl₄⁻로 떨어져 나가며 탄소 양이온이 생기고, 이것이 친전자체로서 벤젠 고리를 공격한다. 시그마 착물에서 H⁺가 빠지면 알킬벤젠이 된다. 산 염화물을 쓰면 같은 방식으로 아실 양이온(RC≡O⁺)이 생겨 방향족 케톤이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.b.d95bf34c92bb",
+   "type": "heading",
+   "level": 2,
+   "text": "알킬화의 함정"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.b.51233b958ca8",
+   "type": "paragraph",
+   "markdown": "알킬화에서는 탄소 양이온이 더 안정한 양이온으로 자리를 옮길 수 있다. 1-클로로프로페인을 쓰면 1차 양이온이 수소 이동으로 2차 양이온이 되어 아이소프로필벤젠이 주로 생긴다. 또 생성된 알킬벤젠은 알킬기 때문에 벤젠보다 활성이 커져 한 번 더 알킬화되기 쉽다. 나이트로기 같은 강한 전자 끌기 기가 있는 고리나 아미노기가 AlCl₃와 결합하는 아닐린은 반응하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.b.63c5b33a5536",
+   "type": "heading",
+   "level": 2,
+   "text": "아실화는 깔끔하다"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.b.430cf30594f4",
+   "type": "paragraph",
+   "markdown": "아실 양이온은 공명으로 안정하여 자리를 옮기지 않고, 생성된 케톤의 카보닐기는 고리를 비활성화하므로 한 번만 치환된다. 그래서 곧은 사슬 알킬기가 필요하면 먼저 아실화한 뒤 클레멘젠 환원(Zn(Hg), HCl)이나 볼프–키시너 환원으로 C=O를 CH₂로 바꾼다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.friedel-crafts.b.857f5560b4ee",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 프리델–크래프츠 문제에서는 생기는 양이온이 자리를 옮길 수 있는지, 생성물 고리가 활성화되는지, 출발 고리에 반응을 막는 치환기가 있는지를 차례로 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "AlCl₃ → 탄소 양이온·아실 양이온 생성 → 방향족 친전자성 치환",
+  "알킬화: 자리 옮김, 다중 치환, 비활성 고리 불가",
+  "아실화 + 환원 → 곧은 사슬 알킬벤젠"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.acylium-ion",
+   "ko": "아실 양이온",
+   "en": "acylium ion",
+   "definition": "RC≡O⁺ 구조의 양이온으로, 공명으로 안정하여 자리 옮김이 일어나지 않는 친전자체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.friedel-crafts-propyl.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.acid-base.lewis-acids",
+  "mdeet-organic-chemistry.aromatic.huckel-rule",
+  "mdeet-organic-chemistry.aromatic.eas",
+  "mdeet-organic-chemistry.aromatic.phenol-acidity",
+  "mdeet-organic-chemistry.aromatic.directing-effects",
+  "mdeet-organic-chemistry.aromatic.side-chain-reactions"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/aromatic/sections/mdeet-organic-chemistry.aromatic.friedel-crafts.json",
+ "prerequisites": []
+}

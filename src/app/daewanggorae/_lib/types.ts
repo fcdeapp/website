@@ -1,3 +1,4 @@
+export type Track = "medicine" | "mdeet";
 export type {
   Lesson,
   ContentBlock,
@@ -16,6 +17,7 @@ export type Entry = {
   chapterId?: string;
   domainId?: string;
   titleEn?: string;
+  track?: Track;
 };
 export type LessonEntry = Entry & {
   subjectId: string;
@@ -25,7 +27,8 @@ export type LessonEntry = Entry & {
 };
 export type Catalog = {
   version: string;
-  domains: { id: string; title: { ko: string }; path: string }[];
+  packages?: Record<string, string>;
+  domains: { id: string; title: { ko: string }; path: string; track?: Track }[];
   subjects: Entry[];
   chapters: Entry[];
   lessons: LessonEntry[];
@@ -51,6 +54,7 @@ export type SearchDocument = {
   id: string;
   title: string;
   text: string;
+  track?: Track;
   lessonId?: string;
   subjectId?: string;
 };

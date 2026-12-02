@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "diagnostic-pathology.integrated-diagnosis.report-discordance",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.002",
+      "sourceSha256": "d39f4ef210a27ca6dcfbcfee3e652d2befeb26a5bee3f689e31e5cb820c00055",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.003",
+      "sourceSha256": "5fdf8046a01fbac01d59a8d14252bf233dbba0bab036a6e20372d21467e0c5fe",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.7fa7e553a2bc76de8a6c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 114,
+            "end": 120,
+            "exact": "치료 표지자",
+            "prefix": "위치에 연결한다. 형태학적 진단이 가능한 상태에서 ",
+            "suffix": " 검사가 진행 중이라면 어떤 부분이 확정되었고 무엇"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C04.predictive-marker",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.predictive-markers"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.004",
+      "sourceSha256": "42ffa5185e0d4cc6f35233a3e9b9be7a0ff38b74bba147c012787ad52aaeab2b",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.006",
+      "sourceSha256": "f586efad8e6a0c4caaf56aa05110fc5084cc536f6b36d0027c49c5e606c54e6b",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.30a99c211032cc69357d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 166,
+            "end": 228,
+            "exact": "확인하려는 문제가 형태의 오인인지, 분석 오류인지, 표본의 대표성인지에 따라 독립적으로 보완할 자료가 달라진다.",
+            "prefix": "염이나 병변 선택 오류를 함께 물려받을 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "불일치의 층위와 확인 자료의 대응",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.007",
+      "sourceSha256": "bf1d6b91a6c3a55fbf91eaaad8ef70b9c84e409d3888f92ce0701e5892c9d504",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.008",
+      "sourceSha256": "3967c4f73eecc197c0a9782e71ddf494fb3214226f995a40a646cf1e98d1f13d",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.010",
+      "sourceSha256": "aa6b6de198d73e78cb1d2214b7826d39f33a61e5aca2822bc584098ff669f2bf",
+      "sourceLengthUtf16": 256,
+      "annotations": [
+        {
+          "id": "ann.23ee551ef5be0a95e627",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 29,
+            "end": 34,
+            "exact": "형태 판독",
+            "prefix": "일치는 임상·영상이 가리키는 병변, 제출된 조직, ",
+            "suffix": ", 보조검사의 대상과 신호 사이 어느 단계에서도 생"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.diagnostic-pathology.integrated-diagnosis.morphology-patterns",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.morphology-patterns"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.011",
+      "sourceSha256": "390cfeff42270457539e91b872ad63e0459718ba417893141b32883279b98101",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.012",
+      "sourceSha256": "33884b4e4199b8c1c555bc32b860821db9abd921d8eacdf7431a2abca3f9d950",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.064fe76b838d38667c0d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 4,
+            "exact": "면역염색",
+            "prefix": "",
+            "suffix": "과 형태가 맞지 않으면 병변 세포를 제대로 선택했는"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C04.immunohistochemistry",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.stains-panels"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.013",
+      "sourceSha256": "d11c6d782f778e3259868ef95d6a6b6192a25919f7a1aef72875a78f2f1ab05f",
+      "sourceLengthUtf16": 238,
+      "annotations": [
+        {
+          "id": "ann.0d922ce5b694a3184c8a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 102,
+            "end": 106,
+            "exact": "종양함량",
+            "prefix": "의 변화, 패널이 포괄하지 않는 절단 위치, 낮은 ",
+            "suffix": "과 품질 저하가 서로 다른 방식으로 미검출을 만들 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C04.tumor-content",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.molecular-methods"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.015",
+      "sourceSha256": "2a564dd5de7d8fb24b001a25e88ed3ff04afc05caf7ddd01ad8ce9b331a87849",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.ea1c63a57886ba76e8dc",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 106,
+            "end": 152,
+            "exact": "같은 환자의 서로 다른 부위가 바뀐 경우에는 환자 식별자만 일치해도 문제가 남는다.",
+            "prefix": "이어지는지 확인하고 채취 위치와 좌우를 비교한다. ",
+            "suffix": " 바코드는 추적을 돕지만 처음 잘못 부착한 정보를 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "환자와 검체 부위 정체성의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.016",
+      "sourceSha256": "58392aada6487a841308d18829030760311180ce2380815f4d14358bcf02f440",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.017",
+      "sourceSha256": "0e397e12a1ee43d326f724c9c58d6bd14a9a04a13d91f0aff5f0aa3ca67c2ca2",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.019",
+      "sourceSha256": "459e1083ae25df26576f8f1f9d0c4c8591685cdd19ae06a1084a4a14e2e4668e",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.020",
+      "sourceSha256": "52ecc6ea4ab53c6be31b8fd6ac45c523ff320476cc40ec666e621cd73b506ac5",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.021",
+      "sourceSha256": "f086d32aa757a13273db9d73942787a08cbb09e628cb4d9faab1673a00e74391",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.022",
+      "sourceSha256": "1370723d56b7ba4db2969deb8f1a952cd5396261f418082d8fe91d58f77b4633",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.023",
+      "sourceSha256": "d5597a5b4c5e4a26c42ace833267267f90ba9eb1a6f7a381d978554b2f537fea",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.7e31f0cce334e9c7784f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 179,
+            "end": 231,
+            "exact": "검토는 치료가 이미 끝난 뒤의 통계에 그치지 않고 환자 관리에 반영될 시점에 이루어져야 한다.",
+            "prefix": "면 비슷한 오류가 반복되는 영역을 찾을 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "독립 검토의 적시성",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.report-discordance.b.024",
+      "sourceSha256": "296e19b96115ccd513e967fbc4658a9dd2e54b7ee93e9ca2617b71f458a9e144",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    }
+  ]
+}

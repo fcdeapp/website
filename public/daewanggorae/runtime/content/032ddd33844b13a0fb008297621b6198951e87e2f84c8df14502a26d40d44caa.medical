@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "infectious-diseases.sepsis.recognition-differential",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.002",
+      "sourceSha256": "f587d8a1391fddd1d4794afe9cf7dbb896d903b2fb8de99a09c9b8c636c9c24b",
+      "sourceLengthUtf16": 291,
+      "annotations": [
+        {
+          "id": "ann.06eeb9385de4d5cdcee1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 3,
+            "exact": "패혈증",
+            "prefix": "",
+            "suffix": "의 임상 판단은 감염이 있을 가능성과 새로 발생한 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B06.sepsis",
+          "targetDocumentId": "infectious-diseases.sepsis.dysregulated-response"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.003",
+      "sourceSha256": "daa0c98be4c98d179dd2ef018ee376c872965d8250aeac21f6c17e311a3c73d5",
+      "sourceLengthUtf16": 338,
+      "annotations": [
+        {
+          "id": "ann.20bb3eac17e75fb5bc5d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 307,
+            "end": 338,
+            "exact": "점수 산출과 원인 평가, 필요한 치료는 병행할 수 있다.",
+            "prefix": "과가 나온 뒤에야 치료할 수 있다는 뜻은 아니다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.004",
+      "sourceSha256": "6e9cc3c1cdb6063dbdf1064d12ae12021112603598cc2b564c9ab08a2db86920",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.005",
+      "sourceSha256": "d6e5f80db251e4fa4253ddede8131ac66ded690cfe71ada15aefdab6b92518e4",
+      "sourceLengthUtf16": 277,
+      "annotations": [
+        {
+          "id": "ann.a06fcc1f79480730b4d6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 227,
+            "end": 277,
+            "exact": "정의는 환자군을 구분하는 기준이고, 응급 처치의 시작을 허용하는 문턱과 항상 같지는 않다.",
+            "prefix": "원인 평가와 대응이 필요한 위험 신호일 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.007",
+      "sourceSha256": "41cad6a67036c9e3a330f58ae2b170775c4763816f0313c08579bd0da9d6375b",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.008",
+      "sourceSha256": "93da8eb24058ca7b30f178e99b378e7092dbcdcbe966f42f04c5c5f62c914b0d",
+      "sourceLengthUtf16": 308,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.009",
+      "sourceSha256": "cb1e2b565d363b825a0b6ba8ee24cd79c4605f79d55a18b5ad13209ad3d3e924",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.010",
+      "sourceSha256": "e6736d08d266fc3243d547a30debdaa05a01f43adf5f42d2618fe9608ae91254",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.012",
+      "sourceSha256": "e73716565d833dcf3582f2f9bcadba1cb480880a53fe1f53337a206e3e53cf1f",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.013",
+      "sourceSha256": "47de964a2d1b05c459aa18d425d3689ee789baab58f8e06f312507621f43cacc",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.014",
+      "sourceSha256": "d6629138cf30438257d917088aed76c67564996f62cbe5313381a688713b8014",
+      "sourceLengthUtf16": 264,
+      "annotations": [
+        {
+          "id": "ann.348ac241279a79365cea",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 198,
+            "end": 225,
+            "exact": "감염과 비감염성 원인은 동시에 존재할 수도 있다.",
+            "prefix": ", 심장과 폐의 소견이 각 가설에 맞는지 살핀다. ",
+            "suffix": " 하나의 진단이 확인되었다고 나머지 설명이 모두 사"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.015",
+      "sourceSha256": "c21f056e16cf4b32bf5c490fd44a00f3ef8b93909e55f6c7748ebc06533fcc29",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.017",
+      "sourceSha256": "3f46a717151a297e763582728d5401be4a332ad5a65e06e8d83255b21dc54b11",
+      "sourceLengthUtf16": 262,
+      "annotations": [
+        {
+          "id": "ann.aac2c748ce5dc3aceaf1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 237,
+            "end": 255,
+            "exact": "미생물검사·항균치료와 감염원 조절",
+            "prefix": "근한다. 구체적인 채취·투약 시점과 감염원 처치는 ",
+            "suffix": "에서 다룬다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.infectious-diseases.sepsis.microbiology-source-control",
+          "targetDocumentId": "infectious-diseases.sepsis.microbiology-source-control"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.018",
+      "sourceSha256": "7bff185ba57f0efcdcb66b646124be49ee5e9fe9a77c0a968877d649884c2d74",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.recognition-differential.b.019",
+      "sourceSha256": "1a6b93f09162f5142e4cb36bcc64d0b87f4041e468a81e4737ea43cbafb7099e",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    }
+  ]
+}

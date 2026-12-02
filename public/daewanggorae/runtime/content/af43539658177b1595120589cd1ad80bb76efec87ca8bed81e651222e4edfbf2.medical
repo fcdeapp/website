@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "nephrology.glomerular.membranous-nephropathy",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.002",
+      "sourceSha256": "455e0b581924248bcbba47b89368fe4211cab7f3aa1778c46a61a5f7c84b8a59",
+      "sourceLengthUtf16": 266,
+      "annotations": [
+        {
+          "id": "ann.e8c7c98da2bc48816d55",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 93,
+            "end": 95,
+            "exact": "보체",
+            "prefix": "특징인 질환이다. 족세포 쪽에 형성된 면역복합체와 ",
+            "suffix": " 관련 손상이 여과장벽의 선택성을 바꾸므로 심한 알"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.841b1d4d1d705967",
+          "targetDocumentId": "immunology.innate.complement"
+        }
+      ]
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.003",
+      "sourceSha256": "beb4d62fa193bd17b85dd703b8b9f2e53f0d957d58a994302b60fe72afaf8109",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.004",
+      "sourceSha256": "48b24693a48a5fc9d268cfb803d8a6e99128e22410cee719a4ed49b6bb7af836",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.005",
+      "sourceSha256": "e3f67e7c5bb18bc3a3a02df47aaee4ed2cff3482f42f7fc64dc8ca71a9a5a594",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.007",
+      "sourceSha256": "4f397088dc92b150b022d183741e10dd850d33fc018f5394397c179d508c710a",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.008",
+      "sourceSha256": "54ae3eeca2951cb6f5ce8e0d7a7a0f666330d9e265e99157970d571093e7fc52",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.eeb6ef638676521f3f5c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 111,
+            "end": 115,
+            "exact": "신증후군",
+            "prefix": "혈이나 국소 증상이 있으면 표적 평가를 추가한다. ",
+            "suffix": "이 확인되었다는 이유만으로 모든 환자에게 동일한 광"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B03.nephrotic-syndrome",
+          "targetDocumentId": "nephrology.glomerular.nephrotic-consequences"
+        }
+      ]
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.009",
+      "sourceSha256": "3db2b0ca0cc49b54d674b071bb7cfe063d3ed3fc998866d8e66a13ea51ab63ad",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.010",
+      "sourceSha256": "92dff3080e7bcea24d273810d01ceeb4bec042919f909994837f30b126a82a42",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.629e06254fcaa4a29c31",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 30,
+            "exact": "적합한 신증후군 표현과 항PLA2R 항체 양성이 있으면",
+            "prefix": "",
+            "suffix": " 진단 확인만을 위한 생검을 생략할 수 있는 상황이"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 해석을 연결하는 판단 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.012",
+      "sourceSha256": "50e2610f66183dc8f91045cc3ea179f6ca3c85ec249a426b353df73781cb7242",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.013",
+      "sourceSha256": "35510c48a0fa59e0f1678d3cd8b4192868fe1682e0e9b28e4ebd5ac3ba9ba6a3",
+      "sourceLengthUtf16": 230,
+      "annotations": [
+        {
+          "id": "ann.c075864f801f89e46e05",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 14,
+            "end": 43,
+            "exact": "면역학적 반응이 단백뇨 개선보다 먼저 나타날 수 있음",
+            "prefix": "항PLA2R 항체 감소는 ",
+            "suffix": "을 보여준다. 새 면역 손상이 줄어도 이미 형성된 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 해석을 연결하는 판단 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.014",
+      "sourceSha256": "4c6da4ba54213a70ba76a9a835f08b31e8ef3f93a70de8331e4e3695580f4bbc",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.015",
+      "sourceSha256": "fe27c613524a44180081dee5a84aa8d84899f93b21815dacde8f4a2f2f251a86",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.017",
+      "sourceSha256": "9b3d0bebd1369a308a43c54c900bf284273e431994dcfbe386c98f35748dddce",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.018",
+      "sourceSha256": "d9971883cd4c7e7a52fe09a27e3a58ff4bce6f0a1abd4fae7cf2095c22460378",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.019",
+      "sourceSha256": "936f50f000745a93c0dc5c49c8878e48f2063acb2a6b880ebd1d6a1896124ab5",
+      "sourceLengthUtf16": 252,
+      "annotations": [
+        {
+          "id": "ann.3abb9e61881a5fe0999a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 219,
+            "end": 252,
+            "exact": "직접 비교가 이루어진 범위와 장기 위해 근거를 함께 살핀다.",
+            "prefix": "로 다른 시험의 관해율을 단순 순위표로 만들기보다 ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 해석을 연결하는 판단 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "nephrology.glomerular.membranous-nephropathy.b.020",
+      "sourceSha256": "cc6cc1e2ce3dbb58dae7f05d4af4e7de58b02a306d24aa91aa85900ff101b6c1",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    }
+  ]
+}

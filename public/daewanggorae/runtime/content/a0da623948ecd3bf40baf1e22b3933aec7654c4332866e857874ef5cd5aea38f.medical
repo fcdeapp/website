@@ -1,0 +1,51 @@
+{
+  "id": "oncology.chapter.emergencies",
+  "subjectId": "oncology",
+  "title": {
+    "ko": "종양응급의 기전과 초기 평가",
+    "en": "Oncologic Emergencies"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "oncology.emergencies.tumor-lysis",
+      "title": {
+        "ko": "종양용해증후군",
+        "en": "Tumor Lysis Syndrome"
+      },
+      "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.tumor-lysis.json"
+    },
+    {
+      "id": "oncology.emergencies.malignant-hypercalcemia",
+      "title": {
+        "ko": "악성종양 관련 고칼슘혈증",
+        "en": "Malignancy-Associated Hypercalcemia"
+      },
+      "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.malignant-hypercalcemia.json"
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression",
+      "title": {
+        "ko": "악성종양 관련 척수 압박",
+        "en": "Malignant Spinal Cord Compression"
+      },
+      "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.spinal-cord-compression.json"
+    },
+    {
+      "id": "oncology.emergencies.vena-cava-obstruction",
+      "title": {
+        "ko": "상대정맥 폐쇄와 종격동 압박",
+        "en": "Superior Vena Cava Obstruction and Mediastinal Compression"
+      },
+      "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.vena-cava-obstruction.json"
+    },
+    {
+      "id": "oncology.emergencies.febrile-neutropenia",
+      "title": {
+        "ko": "발열성 호중구감소증",
+        "en": "Febrile Neutropenia"
+      },
+      "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.febrile-neutropenia.json"
+    }
+  ]
+}

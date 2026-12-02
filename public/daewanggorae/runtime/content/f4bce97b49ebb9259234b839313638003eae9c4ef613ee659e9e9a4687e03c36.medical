@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dermatology.eczema-psoriasis.eczema-barrier",
+  "subjectId": "dermatology",
+  "chapterId": "eczema-psoriasis",
+  "title": {
+    "ko": "습진 반응과 피부장벽의 기능",
+    "en": "Eczematous Reactions and Skin Barrier Function"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/dermatology/chapters/eczema-psoriasis/sections/dermatology.eczema-psoriasis.eczema-barrier.json",
+  "learningObjectives": [
+    {
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.lo.01",
+      "text": "각질층의 구조·지질·수분과 피부장벽 투과성을 연결한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.lo.02",
+      "text": "해면화와 급성·만성 습진 소견의 관계 및 조직 진단의 한계를 설명한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.lo.03",
+      "text": "노출·분포·가려움/긁음의 되먹임을 장벽 관리와 항염증 치료에 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "각질층은 수분 저장고이자 선택적 경계이다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "피부장벽은 외부 물질의 침투를 제한하면서 체내 수분의 과도한 증발을 막는 기능적 경계이다. 각질층의 각질세포는 케라틴과 각질외피 단백질로 기계적 저항을 제공하고, 세포 사이의 지질층은 물과 용질이 통과하는 경로를 제한한다. 이 구조는 단순히 표면에 기름이 많다는 뜻과 다르다. 피지 분비가 많은 얼굴에도 장벽 이상과 염증이 생길 수 있고, 겉으로 기름져 보이는 피부가 충분히 수화되어 있다는 보장도 없다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "세라마이드·콜레스테롤·유리지방산은 각질세포 사이에 배열되어 장벽을 구성한다. 지질의 총량뿐 아니라 종류와 배열도 투과성에 영향을 준다. 필라그린은 각질화 과정의 구조 형성에 관여하며 그 분해 산물은 천연보습인자의 일부가 된다. 천연보습인자는 각질층이 물을 보유하도록 돕는다. 따라서 세포간 지질의 손상과 세포 안 수분 결합 능력의 저하는 서로 다른 경로로 피부를 건조하고 자극에 취약하게 만들 수 있다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "경피수분손실은 피부를 통과하여 외부로 빠져나가는 수분의 흐름을 나타내며, 각질층에 현재 들어 있는 물의 양과 동일한 측정값이 아니다. 장벽 투과성이 높아지면 수분 손실이 증가할 수 있지만 온도·습도·발한과 측정 조건도 결과에 영향을 준다. 국소적인 장벽 이상을 곧바로 전신 탈수로 해석해서는 안 된다. 반대로 물을 많이 마셨다는 사실만으로 손상된 세포간 지질이나 염증성 피부장벽이 회복되었다고 판단할 수도 없다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "각질층 바깥으로 증발하는 수분과 살아 있는 표피세포 사이에 축적되는 부종액은 서로 다른 현상이다. 진물이 나는 습진에서도 주변 피부의 장벽은 손상되고 각질층은 건조할 수 있다. 표면이 젖어 있다는 이유로 보습과 장벽 관리의 필요성을 부정하면 염증이 가라앉은 뒤 남는 갈라짐과 자극 민감성을 설명하기 어렵다. 진물·건조·부종이 어느 층에서 발생했는지 구분하는 것이 형태를 기전으로 연결하는 출발점이다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.005"
+    },
+    {
+      "type": "heading",
+      "text": "자극의 축적과 장벽의 회복 능력",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "세제와 용제는 표면의 지질과 단백질 환경을 변화시키고, 마찰은 각질층을 반복적으로 손상시킨다. 물에 오래 노출되면 각질층이 불고 이후 건조되는 과정이 거듭되어 장벽 기능이 약해질 수 있다. 같은 물질도 접촉 농도·시간·빈도에 따라 효과가 달라진다. 강한 자극 한 번으로 생긴 급성 손상과 약한 자극이 회복 속도를 앞질러 축적된 손 피부염은 노출의 시간 구조부터 구별해야 한다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "장갑을 끼는 작업에서는 외부 화학물질에 대한 차단 효과와 장갑 안의 습윤·발한·마찰을 함께 고려한다. 보호구가 있다는 사실만으로 실제 접촉량이 줄었다고 단정할 수 없으며, 안쪽 오염이나 작업 중 반복적인 탈착도 확인해야 한다. 손을 씻는 횟수가 같아도 세정제의 성분, 물을 닦는 방식, 세척 뒤 회복 시간이 다르면 피부에 가해지는 부담이 달라진다. 노출 조사는 직업명보다 구체적인 작업 동작에서 시작한다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "장벽이 손상된 피부에서는 평소 견디던 접촉도 따가움과 염증을 유발할 수 있다. 이때 새 제품 사용 뒤 증상이 생겼다는 시간 관계만으로 알레르기를 확정하지 않는다. 제품의 자극성, 기존 장벽 상태, 접촉 면적과 반복 사용을 먼저 평가하고 필요하면 알레르기접촉피부염을 따로 조사한다. 자극 반응과 항원 특이적인 지연 반응은 공존할 수 있지만, 모든 민감 피부를 같은 면역 기전으로 묶을 수는 없다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.009"
+    },
+    {
+      "type": "heading",
+      "text": "해면화에서 급성·만성 병변으로",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "습진은 단일 원인을 가리키기보다 임상적·조직학적 반응 양식을 나타내는 용어이다. 대표적인 조직 반응인 해면화는 표피의 세포 사이에 부종이 생겨 간격이 벌어지는 현상이다. 부종이 심해지면 작은 표피내 수포가 형성될 수 있다. 진피의 혈관 변화와 염증세포 반응은 발적과 부종에 기여한다. 이 소견은 습진성 반응을 지지하지만 아토피·자극·접촉 알레르기 중 어느 원인인지를 단독으로 지정하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "급성 습진에서는 부종과 작은 수포, 수포가 터진 뒤의 미란과 삼출이 두드러질 수 있다. 삼출물이 마르면 가피가 형성되고, 염증이 지속되면 인설과 갈라짐이 함께 나타난다. 이런 소견은 시간에 따라 이어질 수 있으나 모든 병변이 같은 순서로 진행하는 것은 아니다. 오래된 판 위에 새로운 급성 염증이 겹치면 한 부위 안에서도 진물과 두꺼운 인설이 공존한다. 가장 눈에 띄는 표면 소견 하나로 전체 경과를 대신하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "만성 습진에서는 표피의 비후와 과각화가 두드러지고 해면화가 급성기보다 덜 뚜렷할 수 있다. 반복적인 긁음과 문지름이 지속되면 피부선이 굵어지는 태선화가 나타난다. 병변이 두껍다는 사실은 오랫동안 자극과 염증이 작용했다는 단서이지, 특정 알레르겐이나 감염을 확인한 결과가 아니다. 만성 습진이 건선양 표피 증식을 보일 수도 있으므로 조직의 일부 특징과 임상 진단명을 일대일로 대응시키지 않는다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "생검 결과를 해석할 때에는 채취 부위와 병변의 나이, 직전 치료가 중요하다. 이미 치료한 오래된 판은 새로 생긴 수포성 병변과 다른 조직 소견을 보일 수 있다. 병리 보고서의 해면상 피부염이라는 표현은 노출력·분포·경과와 함께 해석해야 한다. 진단이 불분명하거나 예상한 치료에 반응하지 않을 때 생검이 유용할 수 있으나, 조직검사만으로 접촉 알레르기의 원인 성분을 찾아내는 것은 아니다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.014"
+    },
+    {
+      "type": "heading",
+      "text": "가려움과 긁음의 되먹임",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "가려움은 표피와 면역세포, 감각신경이 주고받는 신호의 결과이다. 특히 아토피피부염에서는 제2형 염증 신호와 가려움 관련 신경 자극이 연결되며 히스타민 하나만으로 증상이 설명되지 않는다. 긁으면 잠시 감각이 달라질 수 있지만 각질층 손상과 미란을 늘려 자극물의 침투와 염증을 다시 촉진한다. 가려움이 심해지는 과정은 의지 부족으로 환원할 수 없으며, 염증을 낮추고 장벽과 수면을 함께 회복시키는 접근이 필요하다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "긁힌 자국이 많다고 모든 병변을 일차적인 습진으로 분류하지 않는다. 가려움 때문에 생긴 이차 병변만 남았을 수 있으므로 먼저 생긴 병변의 형태, 야간 악화, 함께 사는 사람의 증상, 약물과 전신 증상을 확인한다. 통증이 가려움보다 뚜렷하거나 갑자기 병변이 균일한 미란으로 바뀌면 단순한 긁음으로 설명하지 말고 감염 등 다른 과정을 평가한다. 증상과 형태가 어긋나는 지점은 감별을 넓히는 단서이다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "염증이 호전된 뒤에도 색소 변화와 일부 태선화가 남을 수 있다. 따라서 피부색이 아직 주변과 다르다는 이유만으로 강한 항염증제를 계속 증량하지 않는다. 새 수포·삼출·부종·가려움의 변화와 남아 있는 흔적을 구별하고, 피부색이 진한 사람에서는 발적의 강도만으로 활동성을 낮게 평가하지 않는다. 수면 중 각성이나 일상 동작의 제한도 함께 기록하면 겉으로 보이는 병변과 실제 질병 부담의 차이를 파악할 수 있다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.018"
+    },
+    {
+      "type": "heading",
+      "text": "분포를 원인과 치료 표적으로 연결하기",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "분포는 피부병변의 형태와 분포에 대한 기본 기술 위에서 노출과 연결하여 해석한다. 손가락 사이와 손등의 반복 세척 부위, 금속이 닿는 국소 부위, 옷에 가려지는 경계, 양쪽 굴측의 만성 병변은 서로 다른 가설을 제시한다. 그러나 손 습진이라는 위치명만으로 원인이 정해지지는 않는다. 아토피 소인 위에 젖은 작업의 자극과 장갑 성분에 대한 알레르기가 함께 작용하는 경우처럼 여러 기전을 동시에 검토해야 한다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "보습제는 수분 증발을 줄이는 밀폐 성분, 물을 끌어들이는 흡습 성분, 표면을 부드럽게 하는 성분 등을 통해 장벽 관리에 기여한다. 제형에 따라 도포감과 밀폐성이 다르고, 향료·보존제나 일부 성분이 자극 또는 알레르기 문제가 될 수 있다. 많이 발랐는데 더 따갑다는 상황에서는 피부 손상 정도와 제형, 접촉 성분을 점검한다. 특정 지질 성분이 포함되었다는 표시만으로 모든 제품의 임상 효과가 같거나 원인 치료가 끝났다고 볼 수 없다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "국소 항염증 치료는 활동성 염증을 줄이고 보습과 자극 조절은 회복을 지지하므로 목적이 서로 보완적이다. 국소 스테로이드의 효과와 위해는 약물의 강도뿐 아니라 부위·제형·기간·밀폐 여부에 영향을 받는다. 눈꺼풀과 접힘 부위에 두꺼운 손바닥 병변과 같은 강도의 치료를 기계적으로 적용하면 흡수와 위축 위험을 놓칠 수 있다. 반대로 필요한 항염증 치료를 충분히 하지 않으면 긁음과 장벽 손상이 지속되어 회복이 늦어진다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "경과를 추적할 때에는 같은 부위의 염증 소견과 증상, 실제 노출량을 나란히 비교한다. 작업을 쉬면서 호전되었다면 직업 노출의 가능성을 높이지만 자극인지 알레르기인지까지 확정하는 것은 아니다. 염증이 줄어도 반복 노출이 계속되면 재발할 수 있고, 회피를 시작한 직후에도 피부가 완전히 회복되기까지 시간이 필요하다. 치료 반응은 원인 가설을 점검하는 자료이며 단일 약제가 들었다는 사실을 특정 진단의 증명으로 사용하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.023"
+    },
+    {
+      "type": "table",
+      "id": "dermatology.eczema-psoriasis.eczema-barrier.b.024",
+      "data": {
+        "columns": [
+          "관찰",
+          "관여 층/과정",
+          "해석의 범위"
+        ],
+        "rows": [
+          [
+            "건조·인설",
+            "각질층 수화와 탈락",
+            "국소 장벽 상태; 전신 탈수의 확진 소견 아님"
+          ],
+          [
+            "급성 수포·삼출",
+            "표피 해면화와 표면 손상",
+            "습진 반응; 원인 항원 특정 불가"
+          ],
+          [
+            "태선화",
+            "반복 염증과 긁음/문지름",
+            "만성 경과와 유지 요인 평가"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 피부과 전문의 의학 검수 미실시",
+      "국내 허가·급여·기관별 진료 적용과 실제 호스트 앱 화면 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

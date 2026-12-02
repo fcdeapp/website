@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "infectious-diseases.sepsis.dysregulated-response",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.002",
+      "sourceSha256": "cfa359f7cb82b6e738357f667edd96ac66f969e2259e0b489623e92a66737f41",
+      "sourceLengthUtf16": 293,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.003",
+      "sourceSha256": "08a1140ad2b4e20cf40f240f04cca30fd41a2418ce5263de727f85eeed13d9d2",
+      "sourceLengthUtf16": 280,
+      "annotations": [
+        {
+          "id": "ann.d20eec61e2223df3460e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 143,
+            "end": 167,
+            "exact": "혈액배양 양성이 정의의 필수 조건은 아니다.",
+            "prefix": "의 숙주 반응을 통해 패혈증이 발생할 수 있으므로 ",
+            "suffix": " 검체 채취 전에 투여된 항균제나 배양으로 검출하기"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.004",
+      "sourceSha256": "35b5737b57ed639d79c39d13ac62ed7fc9ca4af42984310c60afa0b482824673",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.005",
+      "sourceSha256": "8ebbd997f8efb1a4ae05e74639c1a3eefd100a354aeff3ac39adab8c8b2b8684",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.007",
+      "sourceSha256": "7d23a5a6349ddafa1b22286e787848ed25af1b0b01b2a4bbb546aa0086399a2f",
+      "sourceLengthUtf16": 300,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.008",
+      "sourceSha256": "af66e09702c51b021bad8669e6b969f8677218eafe1510e1f74e2bace3101fb4",
+      "sourceLengthUtf16": 285,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.010",
+      "sourceSha256": "4cf8ed0dd7ad4af12e9072f0bbd32c4f074e3b9d45428ec7450903aa69fa256d",
+      "sourceLengthUtf16": 285,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.011",
+      "sourceSha256": "0bcd3e7c8064afcbc07a0875c377d7d87441548531e4d8c98bb14caaf3b2e767",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.012",
+      "sourceSha256": "06b1a5883786502abb9ed7c549eb54041417a994633ca6b659cf828c0179e2e1",
+      "sourceLengthUtf16": 264,
+      "annotations": [
+        {
+          "id": "ann.5d6fe1e4fc88c8222933",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 205,
+            "end": 264,
+            "exact": "혈압이 회복되었다는 사실과 조직 수준의 교환이 회복되었다는 판단 사이에 추가적인 관찰이 필요하다는 뜻이다.",
+            "prefix": ". 이것은 정상 혈압을 무시하라는 의미가 아니다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.013",
+      "sourceSha256": "4b3bfa61ee543c3d5d5e66c893f11d6690c920c955bf693d0fc6a69d05617b1c",
+      "sourceLengthUtf16": 290,
+      "annotations": [
+        {
+          "id": "ann.edf1d42b1e13a841e5c2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 249,
+            "end": 262,
+            "exact": "조직 관류와 젖산의 해석",
+            "prefix": " 늘어나는 경우에는 반복 투여의 근거가 약해진다. ",
+            "suffix": "은 이러한 전신 지표와 조직 반응의 차이를 다룬다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.infectious-diseases.sepsis.perfusion-assessment",
+          "targetDocumentId": "infectious-diseases.sepsis.perfusion-assessment"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.015",
+      "sourceSha256": "35a4a45e84a07e8fca2ad6bd9671f09a1fb02e5179afdf3f0beff64597854dd2",
+      "sourceLengthUtf16": 279,
+      "annotations": [
+        {
+          "id": "ann.42056feab7d6796ccc0a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 148,
+            "end": 199,
+            "exact": "혈중 염증 지표가 높다는 사실은 모든 면역세포의 병원체 제거 능력이 충분하다는 뜻이 아니다.",
+            "prefix": " 장기와 세포 종류에 따라 반응이 다를 수 있다. ",
+            "suffix": " 반대로 염증 지표가 낮아졌다고 면역 기능이 정상화"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.016",
+      "sourceSha256": "e6cb3e39e1addbb95552d34813561496359e56434827b82e2483895a352f82d8",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.017",
+      "sourceSha256": "14e6d4c78b41ef54e8e57bd35160adae3653e887dfd0d7909e2091eec7334d6b",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.019",
+      "sourceSha256": "8293bee6fad4bd6e7b0c84dd09fbd857178fee3b677dccbb907a48f1d9ea43ed",
+      "sourceLengthUtf16": 291,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.020",
+      "sourceSha256": "4ed8bfc9334d0099f69cab35dde2e8691f5a17ce997844c13e41b9f1ec0d2714",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.021",
+      "sourceSha256": "656a82ae4dd3484b8479e0cdaac4daa0a781681153d01dc30c3283dc6c1ce776",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.dysregulated-response.b.022",
+      "sourceSha256": "8afd8407107446807dc3213810c2b0907599ea654c6a0374448f778d1a284d68",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    }
+  ]
+}

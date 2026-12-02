@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "hepatology.liver-diagnostics.unconjugated-jaundice",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.002",
+      "sourceSha256": "fd0fd437ad4056bd1262602197b96a6a8d047dfd87bdee26152235c561d782bb",
+      "sourceLengthUtf16": 202,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.003",
+      "sourceSha256": "4871338b328ce06c76fb391f44a878e497191086e845e785353ce5c0ca7d4b6f",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.004",
+      "sourceSha256": "deb8b1f39b2d1e312cd28a7d6b7dfb2b5fe584aeab1aec48c60f50031934caa5",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.006",
+      "sourceSha256": "9a157c4516888ab7f0f3f8faa8e6e72245018bdd6e77634766a26c27a4564e14",
+      "sourceLengthUtf16": 222,
+      "annotations": [
+        {
+          "id": "ann.efeafb1f32d98e823158",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 17,
+            "end": 22,
+            "exact": "망상적혈구",
+            "prefix": "용혈이 의심될 때에는 혈색소, ",
+            "suffix": "와 LDH, 합토글로빈을 묶어 해석한다. 적혈구 파"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.fec5506483a11f5d",
+          "targetDocumentId": "hematology.anemia.reticulocytes"
+        },
+        {
+          "id": "ann.9620037fbc2f2e2f6e2d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 152,
+            "end": 222,
+            "exact": "각 검사는 서로 다른 과정을 반영하므로 여러 지표가 같은 기전을 지지하는지 살피는 것이 한 검사만을 선택하는 것보다 타당하다.",
+            "prefix": " 결합하는 합토글로빈은 소모되어 감소할 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "용혈 검사 조합의 해석",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.007",
+      "sourceSha256": "e76b04558318b3f32b4ec1bfaaae0b1f667a0931644783cc78dffd753def7da5",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.008",
+      "sourceSha256": "b2254c4a324d01cd545a9a94e25fb7f662901e7da578589b288fc7cb029d1379",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.009",
+      "sourceSha256": "1e4f6a49a706eff6e00813d5d66ada8c0663f76916c7b36a23a7676c41648329",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.011",
+      "sourceSha256": "6faad4892db21e4a8157de138753d02a654851af2eaaf9f876c9defc8b464428",
+      "sourceLengthUtf16": 210,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.012",
+      "sourceSha256": "425ad29170a03b1dca95a6d682734500c6b65304d87548c072ce1793915ac792",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.014",
+      "sourceSha256": "d61e497677c871e25862293c6c67f186f9ac6fbb754ff18ec0b01aa865c83dc8",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.1aab41d99f3e49d148d6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 90,
+            "end": 98,
+            "exact": "빌리루빈의 포합",
+            "prefix": "예를 들어 atazanavir는 UGT를 억제하여 ",
+            "suffix": "을 감소시키고 비포합 분획을 증가시킬 수 있다. 이"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B02.bilirubin-conjugation",
+          "targetDocumentId": "hepatology.liver-diagnostics.bilirubin-transport"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.015",
+      "sourceSha256": "69cbbed2aca7ded4739490e53353b860fd2a02c37ef53f757b1e6992ba295a0a",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.a0f12903fc8d8a047e4c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 183,
+            "end": 191,
+            "exact": "약물유발 간손상",
+            "prefix": " 영향을 받을 수 있다. 선택적 포합 억제와 실제 ",
+            "suffix": "을 구별하면 필요한 치료를 불필요하게 중단하는 판단"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B02.dili",
+          "targetDocumentId": "hepatology.liver-diagnostics.liver-injury-workup"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.017",
+      "sourceSha256": "5483f2e0b4eb33e9f13a0813ded63d1b80bcd5c2721a97b92835c0baa292c159",
+      "sourceLengthUtf16": 215,
+      "annotations": [
+        {
+          "id": "ann.65040447cac9187fce3f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 59,
+            "end": 109,
+            "exact": "대개 다른 간검사와 합성기능은 보존되어 있으며 지속적인 간세포 파괴를 전제로 하지 않는다.",
+            "prefix": "경미한 비포합 고빌리루빈혈증이 반복되는 상태이다. ",
+            "suffix": " 황달은 항상 뚜렷하게 보이지 않을 수 있고, 건강"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "Gilbert 증후군의 선택적 포합능 감소",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.018",
+      "sourceSha256": "69b39f5e056040a3dbbbfe8c9cc3771ecc3fefd5062ce73b9be55feb6b477b8d",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.019",
+      "sourceSha256": "6411248679a8fe1c6df3a8bf8643a6f740e175c937e4c2d7851ce4d76aab4e62",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.020",
+      "sourceSha256": "42aac8b03c790dd16dc9dae40439c75f3f33a19bdb6c2501b91be74c9401ab8f",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.022",
+      "sourceSha256": "b78e30cb6477ce4a5fee92ee392087e62bcfda225bb55da2fb38fac9fdc18221",
+      "sourceLengthUtf16": 227,
+      "annotations": [
+        {
+          "id": "ann.91819bf7fc2ef8dd0e5f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 71,
+            "end": 109,
+            "exact": "제1형은 효소 기능이 사실상 없고 제2형에는 일부 기능이 남아 있다.",
+            "prefix": "되어 나타나는 더 심한 비포합 고빌리루빈혈증이다. ",
+            "suffix": " 두 형태는 발현 시기와 농도, 신경독성 위험에서 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "Crigler–Najjar 유형의 기능 차이",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.023",
+      "sourceSha256": "675a754027712cbf022631af3c1ef0d4b28d7440d42968d57191539101c83c6e",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.024",
+      "sourceSha256": "ea98faf7a3094d8b6e0ea7d70150dd2456a3ebd5888b732383b91a7ec79a35b2",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.026",
+      "sourceSha256": "89e74358364ca071fcddbf16aea31fbd488155cd09a13be9ce6e9d12a6f9eae1",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "hepatology.liver-diagnostics.unconjugated-jaundice.b.027",
+      "sourceSha256": "0b854ad7191bce7f6bb099e5273f8f04fe00e12df8fb9a30c0bef7f40d141b9d",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    }
+  ]
+}

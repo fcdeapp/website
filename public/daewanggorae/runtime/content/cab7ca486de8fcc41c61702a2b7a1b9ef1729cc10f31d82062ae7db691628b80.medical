@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pediatrics.nutrition.undernutrition-growth-faltering",
+  "subjectId": "pediatrics",
+  "chapterId": "nutrition",
+  "title": {
+    "ko": "성장부진과 영양결핍의 평가",
+    "en": "Assessment of Growth Faltering and Undernutrition"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/pediatrics/chapters/nutrition/sections/pediatrics.nutrition.undernutrition-growth-faltering.json",
+  "learningObjectives": [
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.lo.01",
+      "text": "체중부진·영양결핍 지표의 의미와 원인 진단을 구별한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.lo.02",
+      "text": "섭취·흡수/손실·수요 증가의 가설로 평가를 구성한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.lo.03",
+      "text": "영양 강화·보충과 공급 경로를 원인 및 기능에 맞추어 설명한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.lo.04",
+      "text": "재급식 위험의 대사 기전과 안전한 회복·재평가 원리를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.001",
+      "type": "heading",
+      "text": "성장 저하를 기술하는 서로 다른 지표",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.002",
+      "type": "paragraph",
+      "markdown": "성장부진(growth faltering)은 기대되는 성장 경로에서 벗어나는 현상을 기술하며 하나의 원인 질환 이름이 아니다. 현재 체중이 낮은 상태와 이전에 비해 체중 증가가 둔화된 상태는 겹칠 수 있으나 같은 정보는 아니다. 저체중, 키에 비해 낮은 체중과 연령에 비해 작은 키도 각각 다른 비교를 한다. 현재의 영양 상태를 평가하려면 어떤 지표가 언제부터 변했는지를 기술하고 출생 후 초기 체액 변화와 지속적인 성장 저하를 구별한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.003",
+      "type": "paragraph",
+      "markdown": "AAP와 NASPGHAN의 2026년 지침은 체중부진(faltering weight)에 체중-길이 또는 연령별 BMI가 −1.65 z점수 미만인 경우, 2세 미만에서 연령별 체중 증가속도가 −2 z점수 미만인 경우, 또는 체중·체중-길이·BMI 지표가 1 z점수 이상 하락한 경우를 포함한다. 이는 해당 지침의 진료상 정의이며 모든 영양결핍 중증도 분류와 동일하지 않다. 계측과 도표의 적합성을 확인한 뒤 기준을 적용하며 원인 진단은 별도로 진행한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.004",
+      "type": "paragraph",
+      "markdown": "장기간의 공급 부족은 선형성장에도 영향을 줄 수 있지만, 작은 키를 모두 현재의 섭취 부족으로 설명할 수는 없다. 가족적 체격, 사춘기 시기와 내분비·골격 질환을 함께 고려한다. 체중과 키가 어느 방향으로 변했는지, 머리둘레나 기능의 변화가 동반되는지가 원인 가설을 좁힌다. 성장·발달 평가의 원리에서 다룬 궤적 해석을 바탕으로 영양 상태의 정도와 지속 기간, 질병 관련성을 추가하여 기술한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.005",
+      "type": "heading",
+      "text": "공급 부족·흡수와 손실·수요 증가",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.006",
+      "type": "paragraph",
+      "markdown": "섭취 부족은 음식이 충분히 제공되지 않는 경우와 제공되어도 먹지 못하는 경우를 나누어 살핀다. 조제 농도 오류, 수유 전달의 문제와 지나치게 제한된 식단은 공급을 줄인다. 구강 통증, 삼킴 기능의 문제나 먹을 때의 호흡 부담은 실제 섭취를 제한한다. 식사를 거부하는 행동이 있더라도 그 전에 통증이나 구토를 반복한 경험이 있는지 확인해야 하며, 행동과 신체 질환이 서로 배타적이라는 가정은 피한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.007",
+      "type": "paragraph",
+      "markdown": "흡수장애와 지속 손실이 있으면 섭취량이 정상으로 보이더라도 이용 가능한 영양소가 줄어든다. 지속 설사, 지방변, 반복 구토나 특정 장 수술력은 장관을 통한 전달·흡수의 질문을 만든다. 소변 단백 소실과 장 단백 소실도 혈중 단백질과 체액 상태에 영향을 줄 수 있다. 대변 횟수 하나만으로 흡수되는 에너지의 양을 계산하지 않고, 양상과 성장 경과 및 질환별 단서를 함께 평가한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.008",
+      "type": "paragraph",
+      "markdown": "만성 심폐질환이나 염증성 질환은 에너지 소비와 조직 대사를 바꾸면서 섭취도 줄일 수 있다. 예를 들어 먹는 동안 쉽게 지치는 아동은 소비 증가와 공급 감소가 겹친다. 이 경우 필요량을 높게 계산하는 것만으로 실제 공급이 이루어지지는 않는다. 병력에서 기전들을 분류하는 목적은 한 원인을 선택하여 나머지를 배제하는 데 있지 않으며, 현재 아동에서 공급·이용·소비 중 무엇이 얼마나 제한되는지 파악하는 데 있다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.009",
+      "type": "table",
+      "data": {
+        "columns": [
+          "원인 축",
+          "병력·관찰의 단서",
+          "평가할 과정"
+        ],
+        "rows": [
+          [
+            "섭취/전달 제한",
+            "조제 오류·삼킴 어려움·식사 중 피로",
+            "제공량에서 실제 섭취까지의 손실"
+          ],
+          [
+            "흡수/손실",
+            "지속 설사·지방변·구토·단백 소실 단서",
+            "섭취한 영양소의 이용과 지속 배출"
+          ],
+          [
+            "수요 증가/질병",
+            "심폐 부담·만성 염증과 활동 변화",
+            "소비 증가와 섭취 저하의 동반"
+          ],
+          [
+            "회복 시 위험",
+            "장기간 섭취 저하·심한 결핍",
+            "재급식 전후 전해질·체액·기능 변화"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.010",
+      "type": "heading",
+      "text": "먹는 장면과 사회적 조건을 관찰하기",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.011",
+      "type": "paragraph",
+      "markdown": "식사 관찰에서는 음식을 제시했을 때의 반응, 입 안에서 처리하는 과정, 삼킴과 식사 종료까지 살핀다. 실제 한 끼를 관찰하면 보호자가 말한 편식이 특정 질감의 어려움인지, 식사 전 음료로 배가 찬 상태인지 구별할 수 있다. 음식에 대한 압박과 회피가 반복되면 식사 갈등 자체가 섭취를 더 줄일 수 있다. 관찰은 누가 잘못 먹였는지를 판정하는 절차가 아니라 제한 지점을 찾아 개입을 구체화하는 과정이다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.012",
+      "type": "paragraph",
+      "markdown": "장시간의 식사와 수시 간식은 원인과 결과를 나누어 해석한다. 한 번에 먹는 양이 적어 계속 음식을 주었을 수 있지만, 계속 먹는 습관 때문에 정해진 식사 때 배고픔이 약해졌을 수도 있다. 어떤 변화가 먼저 있었는지와 하루 전체의 유즙·음료·간식을 재구성한다. 정해진 식사 구조를 만들 때에도 먹기 기술과 피로의 제한이 있는 아동에게 동일한 시간과 양을 강요하지 않고 발달과 질환에 맞추어 조정한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.013",
+      "type": "paragraph",
+      "markdown": "식품 접근성과 돌봄 자원은 치료 실행에 직접 영향을 준다. 식품을 구입할 비용, 주거와 조리 환경, 여러 돌봄자 사이의 정보 전달 및 보호자의 정신건강을 확인한다. 그러나 가정의 사회경제적 수준을 체중부진의 원인이나 진단 기준으로 자동 대입하지 않는다. 자원이 충분한 가정에서도 삼킴장애와 질병이 존재하며, 자원이 부족하다는 사실만으로 의학적 평가를 생략할 수 없다. 필요한 지원은 실제 확인된 장벽에 연결한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.014",
+      "type": "heading",
+      "text": "계측과 검사의 선택",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.015",
+      "type": "paragraph",
+      "markdown": "현재 체중을 신뢰할 만한 이전 값과 비교하고 같은 도표에서 체중-길이 또는 BMI, 선형성장의 방향을 확인한다. 체액 손실 뒤의 낮은 체중과 재수화 뒤의 빠른 증가를 조직 소실과 회복으로 모두 계산하면 영양 변화가 과장된다. 부종은 조직 소실을 가릴 수 있으므로 체중이 적지 않다는 이유로 영양결핍을 배제하지 않는다. 피하지방과 근육, 부종과 기능을 함께 기록하여 추적 때 비교할 기준을 남긴다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.016",
+      "type": "paragraph",
+      "markdown": "병력과 진찰에서 특정 원인을 시사하는 소견이 없는 안정된 아동에게 광범위한 검사를 일률적으로 시행하는 이득은 제한적이다. AAP·NASPGHAN 2026년 지침은 이런 상황에서 초기의 일상적 진단검사를 권하지 않는다. 반면 결핍이 심하거나 지속되고 새로운 증상, 가족력 또는 특정 질환의 단서가 있으면 목표 검사가 필요하다. 검사 결과가 어떤 가설과 치료 결정을 바꿀지를 먼저 정하면 불필요한 우연 발견과 반복 검사를 줄일 수 있다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.017",
+      "type": "paragraph",
+      "markdown": "전해질과 혈당은 대사적 안전성, 혈구검사와 철 관련 지표는 빈혈의 기전, 염증 및 질환별 검사는 이용과 손실의 원인을 평가하는 데 쓰인다. 글루텐을 섭취하는 아동에서 셀리악병이 의심되거나 요로감염의 단서가 있는 경우처럼 검사에는 적용 조건이 있다. 알부민이 낮다는 이유로 단백질 섭취 부족을 확정하지 않으며, 정상 알부민도 근육과 지방 저장이 충분하다는 증거가 아니다. 내시경 역시 모든 성장부진의 첫 검사는 아니다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.018",
+      "type": "heading",
+      "text": "영양 회복 계획과 경로",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.019",
+      "type": "paragraph",
+      "markdown": "안정된 아동의 계획은 실제 부족한 에너지와 영양소를 확보하면서 먹기 기능과 원인 질환을 함께 개선하는 데 둔다. 적절한 식품 선택과 질감 조정, 식사 구조를 먼저 구체화하고 필요한 경우 영양 밀도를 높인다. 기름이나 당류만 더하여 열량을 늘리면 단백질과 미량영양소의 공급이 따라오지 않을 수 있다. 강화한 식사가 실제 먹는 양을 줄이지 않는지, 배변과 구토 등 새로운 문제가 생기는지도 평가한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.020",
+      "type": "paragraph",
+      "markdown": "경구 영양보충식이나 고열량 조제유는 일반 식사만으로 충분한 공급이 어려울 때 사용할 수 있다. 보충식은 식사와 함께 들어오는 총량으로 계산해야 하며, 음료가 포만감을 높여 다른 식품을 밀어내는 상황을 확인한다. 제품을 시작할 때에는 목적과 사용 기간, 계속할지 판단할 지표를 정한다. 체중이 늘었다는 이유만으로 먹기 기술과 식품 다양성의 회복 여부를 평가하지 않은 채 장기간 의존시키지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.021",
+      "type": "paragraph",
+      "markdown": "장 기능은 유지되지만 경구 경로로 필요한 양을 안전하게 얻기 어려우면 경관영양의 역할을 검토한다. 경관영양도 흡인 위험과 공급 속도·내약성 평가를 필요로 하며, 가능한 경구 경험과 기능 회복 계획을 함께 세운다. 경로 선택은 보호자의 노력이 부족해서가 아니라 현재의 생리와 기능에 따른 결정이다. 장기적인 경관영양의 세부 처방은 일반적인 영양 상담과 구별되는 전문 평가를 요구한다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.022",
+      "type": "heading",
+      "text": "재급식의 대사적 위험",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.023",
+      "type": "paragraph",
+      "markdown": "심한 영양결핍이나 장기간의 현저한 섭취 저하 뒤에는 공급을 다시 늘리는 과정 자체가 대사적 위험을 만들 수 있다. 탄수화물 공급에 따른 인슐린 증가와 합성 대사의 재개는 인·칼륨·마그네슘의 세포 내 이동과 이용을 늘린다. 체내 저장이 고갈되어 있으면 혈중 농도가 빠르게 낮아질 수 있고, 티아민 요구 증가와 체액 변화가 장기 기능에 영향을 준다. 공급 전 혈청 농도가 정상이라는 사실만으로 총 저장량이 충분하다고 보장되지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.024",
+      "type": "paragraph",
+      "markdown": "재급식 위험은 현재 체중뿐 아니라 섭취 저하의 기간과 정도, 체중 감소, 기저 질환과 기존 전해질 이상을 함께 평가한다. 경구·경관뿐 아니라 포도당을 포함한 정맥액도 에너지 공급에 포함된다. 처음 공급할 양과 증량은 위험과 감시 가능성에 맞추며, 필요한 전해질 교정과 티아민 공급을 함께 계획한다. 성인의 열량 시작식이나 주입 속도를 소아에게 그대로 대입하는 방식은 적절하지 않다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.025",
+      "type": "paragraph",
+      "markdown": "공급을 시작한 뒤에는 인·칼륨·마그네슘과 혈당, 체액 수지 및 임상 반응의 변화가 안전성 평가를 이끈다. 근력과 호흡의 악화, 부종이나 심장 리듬 변화가 나타나면 영양 공급과 교정 계획을 즉시 재평가한다. 빠른 체중 증가는 수분 저류일 수 있어 회복의 증거로만 받아들이지 않는다. 반대로 재급식 위험이 있다는 이유로 영양 공급을 무기한 미루는 것도 해결이 아니며, 감시와 교정이 가능한 환경에서 단계적으로 회복시킨다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.026",
+      "type": "heading",
+      "text": "반응이 부족할 때의 재구성",
+      "level": 2
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.027",
+      "type": "paragraph",
+      "markdown": "치료 반응은 실제 공급, 체중과 선형성장, 기능 및 원인 질환의 경과를 나누어 본다. 처방량이 늘었지만 실제 섭취가 그대로라면 같은 계산을 반복하기보다 맛과 부피, 통증·피로와 돌봄 장벽을 검토한다. 공급이 확인되었는데도 성장 반응이 부족하면 지속 손실, 흡수장애와 소비 증가의 가설을 다시 평가한다. 초기 설명에 맞지 않는 새 소견이 생기면 원래의 행동적 또는 영양적 원인 가정에 고정되지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.028",
+      "type": "paragraph",
+      "markdown": "체중은 키보다 빨리 변할 수 있으므로 두 지표를 같은 짧은 간격으로 재어 성장속도를 비교하면 오차가 커질 수 있다. 추적 간격은 연령, 결핍 정도와 안정성에 따라 정하고 과도하게 잦은 계측이 만드는 작은 변동을 구별한다. 회복 목표는 모든 아동을 같은 백분위수로 옮기는 것이 아니라 개인의 성장 가능성과 질병 상태에 맞는 궤적을 되찾는 데 둔다. 체중을 빨리 올리는 것만을 성공 지표로 삼지 않는다."
+    },
+    {
+      "id": "pediatrics.nutrition.undernutrition-growth-faltering.b.029",
+      "type": "paragraph",
+      "markdown": "급성 전신 이상, 빠른 체중 감소와 심한 영양결핍, 안전한 공급이 어려운 상태는 관찰 환경과 치료 강도를 바꾼다. 안정된 아동에서는 외래에서 구체적인 식사 목표와 지원을 적용할 수 있지만 반응이 부족하면 원인과 공급 경로를 재평가한다. 계획을 마칠 때에는 보충을 계속할 조건과 줄일 조건을 기록한다. 회복 후에도 원래의 제한식이나 먹기 어려움이 남아 있으면 재발의 원인이 유지되므로 기능과 일상 식사의 변화까지 확인한다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 소아청소년과/영양 전문가의 의학적 검수 미실시.",
+      "국가·기관별 세부 처방과 제품별 강화 함량은 적용 시 확인이 필요하며 이번 절은 개별 처방표를 제공하지 않는다."
+    ]
+  },
+  "relatedLessons": [
+    "pediatrics.growth.assessment",
+    "pediatrics.gastroenteritis.dehydration-assessment",
+    "pediatrics.nutrition.requirements-assessment"
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

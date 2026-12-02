@@ -1,0 +1,83 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.signal-transduction.no-cgmp",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "signal-transduction",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "NO와 cGMP 신호",
+  "en": "Nitric Oxide and cGMP Signaling"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.no-cgmp.lo.01",
+   "text": "내피세포의 NO가 평활근을 이완시키는 경로를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.no-cgmp.lo.02",
+   "text": "억제제 실험으로 신호 경로의 순서를 추론한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.no-cgmp.b.3ee8217c7b97",
+   "type": "heading",
+   "level": 2,
+   "text": "내피세포에서 평활근으로"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.no-cgmp.b.64c36a06d009",
+   "type": "paragraph",
+   "markdown": "아세틸콜린이나 브래디키닌이 혈관 내피세포의 수용체에 결합하면 세포 안 Ca²⁺ 농도가 올라 NO 합성 효소가 아르지닌으로부터 NO를 만든다. NO는 기체로 막을 자유롭게 지나 이웃한 평활근 세포로 확산하고, 세포질의 구아닐산 고리화 효소에 결합하여 GTP로부터 cGMP를 만들게 한다. cGMP는 단백질 인산화 효소 G를 활성화하여 세포 안 Ca²⁺을 낮추고 평활근을 이완시킨다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.no-cgmp.b.34804c4b7c79",
+   "type": "paragraph",
+   "markdown": "cGMP는 포스포다이에스터레이스(PDE5 등)에 의해 GMP로 분해되어 신호가 끝난다. PDE5 억제제는 cGMP를 오래 남게 하여 NO의 효과를 키운다. 니트로글리세린은 체내에서 NO를 내놓아 내피세포가 없어도 평활근을 이완시킨다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.no-cgmp.b.988ded462e73",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 내피세포 제거, 합성 효소 억제, 하위 효소 억제, 하위 물질 공급을 차례로 비교하면 신호가 시작되는 곳과 전달되는 순서가 드러난다."
+  }
+ ],
+ "keyFacts": [
+  "ACh → 내피세포 NO 합성 → 평활근 구아닐산 고리화 효소 → cGMP ↑ → 이완",
+  "PDE5가 cGMP 분해"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.guanylyl-cyclase",
+   "ko": "구아닐산 고리화 효소",
+   "en": "guanylyl cyclase",
+   "definition": "GTP를 cGMP로 바꾸는 효소. NO가 결합하면 활성화되는 세포질형이 있다."
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.signaling.no-cgmp-vasodilation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.signal-transduction.gpcr-camp",
+  "mdeet-biochemistry.signal-transduction.intracellular-receptors",
+  "mdeet-biochemistry.signal-transduction.rtk-ras",
+  "mdeet-biochemistry.signal-transduction.ip3-calcium",
+  "mdeet-biochemistry.signal-transduction.insulin-signaling",
+  "mdeet-biochemistry.signal-transduction.wnt-pathway"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/signal-transduction/sections/mdeet-biochemistry.signal-transduction.no-cgmp.json",
+ "prerequisites": []
+}

@@ -1,0 +1,51 @@
+{
+  "id": "laboratory-medicine.chapter.analytical-interpretation",
+  "subjectId": "laboratory-medicine",
+  "title": {
+    "ko": "검사의 분석 성능과 결과 해석",
+    "en": "Analytical Performance and Interpretation of Laboratory Results"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias",
+      "title": {
+        "ko": "검사의 정밀도·편향과 분석 성능",
+        "en": "Precision, Bias and Analytical Performance"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/laboratory-medicine/chapters/analytical-interpretation/sections/laboratory-medicine.analytical-interpretation.precision-bias.json"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.detection-quantification",
+      "title": {
+        "ko": "검출·정량 한계와 측정 범위",
+        "en": "Detection Limits, Quantification Limits and Measuring Intervals"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/laboratory-medicine/chapters/analytical-interpretation/sections/laboratory-medicine.analytical-interpretation.detection-quantification.json"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.reference-decision",
+      "title": {
+        "ko": "참고구간과 임상 의사결정 한계",
+        "en": "Reference Intervals and Clinical Decision Limits"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/laboratory-medicine/chapters/analytical-interpretation/sections/laboratory-medicine.analytical-interpretation.reference-decision.json"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.interference-platform",
+      "title": {
+        "ko": "검사 간섭과 측정법 간 불일치",
+        "en": "Analytical Interference and Method Discordance"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/laboratory-medicine/chapters/analytical-interpretation/sections/laboratory-medicine.analytical-interpretation.interference-platform.json"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation",
+      "title": {
+        "ko": "생물학적 변이와 연속 검사 해석",
+        "en": "Biological Variation and Serial Test Interpretation"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/laboratory-medicine/chapters/analytical-interpretation/sections/laboratory-medicine.analytical-interpretation.serial-variation.json"
+    }
+  ]
+}

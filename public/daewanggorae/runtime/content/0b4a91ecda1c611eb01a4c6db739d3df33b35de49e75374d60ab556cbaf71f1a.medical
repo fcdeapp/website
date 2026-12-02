@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nephrology.glomerular.iga-infection-related",
+  "subjectId": "nephrology",
+  "chapterId": "glomerular",
+  "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.iga-infection-related.json",
+  "title": {
+    "ko": "IgA 신병증과 감염관련 사구체신염",
+    "en": "IgA Nephropathy and Infection-Related Glomerulonephritis"
+  },
+  "learningObjectives": [
+    {
+      "id": "nephrology.glomerular.iga-infection-related.lo.01",
+      "text": "감염과 혈뇨의 시간 관계·보체·IgA 침착으로 주요 감별을 설명한다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.lo.02",
+      "text": "IgA 신병증의 면역 기전·병리와 진행 위험을 연결한다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.lo.03",
+      "text": "IgA 신병증의 신장 보호·질환 특이 치료와 감염관련 신염의 감염원 조절을 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.001",
+      "type": "heading",
+      "text": "감염과 혈뇨의 시간 관계",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.002",
+      "type": "paragraph",
+      "markdown": "상기도 감염과 혈뇨가 가깝게 발생했다는 병력만으로 IgA 신병증을 확정할 수는 없다. IgA 신병증에서는 점막 감염의 증상과 거의 동시에 또는 며칠 안에 육안혈뇨가 나타나는 양상이 특징적이다. 연쇄구균 감염 후 사구체신염은 인두염 뒤 약 10일, 피부 감염 뒤에는 수 주의 잠복기를 두는 경향이 있다. 이 시간 차이는 원인 가능성을 조정하는 단서이며, 배양과 항체검사, 보체 및 생검 결과를 대신하는 진단 기준은 아니다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.003",
+      "type": "paragraph",
+      "markdown": "성인의 감염관련 사구체신염은 감염이 끝난 뒤에만 생기지 않는다. 피부·연조직 감염, 골수염이나 심내막염이 지속되는 중에도 면역반응에 의한 사구체 손상이 나타날 수 있다. 고령이나 당뇨병이 있는 환자에서 급성 신기능 저하와 혈뇨가 발생했다면 숨은 감염원을 적극적으로 찾는다. 감염이 먼저였는지 확인하는 것과 현재 제거해야 할 감염원이 남아 있는지를 확인하는 것은 서로 다른 질문이며, 후자가 치료 방향을 좌우하기도 한다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.004",
+      "type": "heading",
+      "text": "IgA 침착이 신장 손상으로 이어지는 과정",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.005",
+      "type": "paragraph",
+      "markdown": "IgA 신병증의 병태생리는 갈락토스가 부족한 IgA1의 생성, 이를 인식하는 항체, 면역복합체 형성과 메산지움 손상의 연결로 설명한다. 비정상 형태의 IgA1이 있다는 사실만으로 신염이 반드시 발생하는 것은 아니며, 복합체의 성상과 제거, 국소 염증 반응이 발병에 함께 관여한다. 메산지움에 축적된 면역복합체는 세포와 기질의 반응 및 보체 활성을 유도하고, 이 반응이 모세혈관과 족세포 손상으로 확장되면 혈뇨에 단백뇨와 기능 저하가 겹칠 수 있다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.006",
+      "type": "paragraph",
+      "markdown": "혈청 총 IgA가 높다는 소견은 특이도가 부족하여 진단을 확정하지 못하고 정상 값도 질환을 배제하지 못한다. 확진에는 신장생검에서 우세하거나 공동 우세한 사구체 IgA 침착을 확인하고 임상 맥락을 대조하는 과정이 필요하다. 동시에 자반, 관절통과 복통을 동반하는 IgA 혈관염, 간질환·염증성 장질환과 관련된 이차성 IgA 침착, IgA 우세 감염관련 신염을 구별한다. 조직에 IgA가 보인다는 공통점만으로 모두 원발성 IgA 신병증으로 묶지 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.007",
+      "type": "paragraph",
+      "markdown": "병리의 Oxford MEST-C 분류는 메산지움과 모세혈관 내 세포 증가, 분절경화, 세뇨관 위축·간질섬유화, 초승달을 나누어 기술한다. 이는 활동성 반응과 축적된 손상을 함께 기록하는 언어다. 특정 점수 하나가 특정 약물에 대한 반응을 확정하는 검사는 아니므로 점수만으로 면역억제를 결정하지 않는다. 예후는 생검 당시의 추정 사구체여과율(estimated glomerular filtration rate, eGFR), 단백뇨와 혈압 및 이후 경과를 결합해 평가하며, 임상 예측도구가 제시하는 위험 역시 적용 시점과 예측 기간 안에서 해석한다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.008",
+      "type": "paragraph",
+      "markdown": "성인에서 IgA 신병증이 의심되고 단백뇨가 하루 0.5 g 이상이면 생검을 고려하는 문턱이 낮아진다. 지속적인 이 정도의 손실은 장기 진행 위험이 없다고 볼 수준이 아니기 때문이다. 반면 임상시험의 등록 기준은 짧은 기간에 효과 차이를 관찰하려고 더 높은 단백뇨를 요구하는 경우가 많다. 시험 등록선, 진단을 위한 평가선과 개별 치료의 필요성을 같은 숫자로 취급하지 않아야 저위험으로 보이는 젊은 환자의 긴 질병 경과를 놓치지 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.009",
+      "type": "heading",
+      "text": "진행 위험을 줄이는 치료의 두 축",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.010",
+      "type": "paragraph",
+      "markdown": "IgA 신병증의 치료는 면역복합체에 의한 손상과 네프론 손실 뒤의 과여과를 동시에 다루는 방향으로 구성한다. 혈압 조절, 나트륨 섭취 관리와 신장 보호 치료는 질환 특이 치료가 시작되어도 계속 필요하다. 레닌·안지오텐신계(RAS) 차단제, 적절한 환자의 나트륨·포도당 공동수송체 2(SGLT2) 억제제, 엔도텔린 경로를 표적으로 하는 치료는 같은 기전의 약물을 무작정 더하는 방식으로 사용하지 않는다. 예를 들어 안지오텐신 수용체 작용을 함께 차단하는 약제는 기존 RAS 차단제의 대체 관계와 병용 제한을 확인해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.011",
+      "type": "paragraph",
+      "markdown": "질환 특이 치료의 선택은 진행 위험, 잔여 신기능, 감염과 대사 부작용, 접근 가능성을 함께 비교한다. 장의 점막 면역을 표적으로 설계한 방출형 부데소니드는 선택된 성인 환자의 시험에서 단백뇨와 신기능 경과의 개선을 보였다. 국소 작용을 지향하는 제형이라도 전신 스테로이드 관련 부작용이 전혀 없는 것은 아니다. 전신 글루코코르티코이드를 고려할 때도 예상되는 이익을 감염·혈당·골격계 위해와 비교하며, 단백뇨 수치 하나로 안전성이 확보되지는 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.012",
+      "type": "paragraph",
+      "markdown": "보체 억제와 APRIL(a proliferation-inducing ligand) 등 B세포 생존 신호 조절은 IgA 신병증의 서로 다른 병인 단계를 겨냥한다. 보체를 차단하는 치료에서는 피막세균 감염에 대한 예방접종과 필요시 항생제 예방 계획이 중요하다. 면역글로불린 생성을 바꾸는 치료는 감염과 면역글로불린 변화를 함께 관찰한다. 서로 다른 시험의 단백뇨 감소율을 나란히 놓아 약물 순위를 정할 수는 없다. 대조군, 등록 환자, 병용 치료와 추적 기간이 달라 장기 신기능 보호 근거의 성숙도까지 함께 비교해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.013",
+      "type": "paragraph",
+      "markdown": "치료 반응의 목표는 단백뇨를 하루 0.5 g 미만으로, 가능하다면 0.3 g 미만으로 유지하면서 신기능 저하를 최소화하는 것이다. 이미 광범위한 경화가 있으면 이 목표가 달성되지 않을 수 있고 잔여 단백뇨가 모두 진행 중인 면역 염증을 뜻하지도 않는다. 육안혈뇨가 사라졌다는 사실만으로 장기 위험이 없어지지 않으며, 반복되는 심한 혈뇨 뒤의 급성 기능 저하는 적혈구에 의한 세뇨관 손상과 다른 원인을 함께 평가해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.014",
+      "type": "heading",
+      "text": "감염관련 신염의 임상·병리 대조",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.015",
+      "type": "paragraph",
+      "markdown": "감염관련 신염에서는 혈뇨와 단백뇨, 부종·고혈압 및 급성 기능 저하가 흔히 결합한다. C3 감소는 중요한 단서지만 모든 성인 환자에서 나타나는 것은 아니다. 연쇄구균 감염의 증거는 현재 인후나 피부의 배양, 이전 감염에 대한 항체 반응 등으로 찾으며, 감염이 이미 지나갔다면 배양 음성의 의미가 제한된다. 보체의 경과와 신기능 회복이 예상과 다르면 최초의 감염 관련 진단을 다시 검토하고 지속 감염이나 다른 보체 관련 질환을 고려한다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.016",
+      "type": "paragraph",
+      "markdown": "생검에서는 모세혈관 내 세포 증가와 호중구를 동반한 증식성 양상, C3 우세 또는 면역글로불린을 함께 포함하는 과립상 침착이 단서가 된다. 상피하의 융기된 전자고밀도 침착물은 전형적인 예에서 보일 수 있지만, 존재 여부 하나로 모든 감염관련 신염을 확정하거나 배제하지 않는다. 질환 시점과 원인 미생물에 따라 형태가 다르고, 기저 당뇨병성 병변이나 만성 손상이 겹쳐 임상 회복을 제한할 수 있으므로 병리와 감염 정보를 함께 읽는다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.017",
+      "type": "paragraph",
+      "markdown": "포도알균 감염과 관련된 IgA 우세 신염은 원발성 IgA 신병증과 특히 혼동하기 쉽다. 활동성 피부 감염이나 심부 감염이 있는 고령 환자에서 갑자기 심한 신기능 저하와 단백뇨가 생기고 생검에 호중구성 염증이 두드러진다면 감염관련 가능성을 높게 본다. IgA 침착 위치나 강도만으로 양자를 나누기 어려운 경우에는 배양과 영상, 보체, 발병 시간 및 조직의 전체 양상을 종합한다. 이 구별은 면역억제가 감염을 악화시킬 수 있다는 점에서 실질적이다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.018",
+      "type": "paragraph",
+      "markdown": "감염관련 신염의 치료에서는 원인 미생물에 대한 항균 치료와 농양 배액, 감염 기구 제거 등 필요한 감염원 조절이 우선한다. 부종과 혈압, 전해질 및 요독성 합병증은 별도로 관리한다. 연쇄구균 감염 후 신염에서 남아 있는 균을 제거하는 항생제는 전파 억제에 의미가 있으나 이미 시작된 면역성 신염을 즉시 되돌리는 약으로 설명해서는 안 된다. 활동성 세균 감염이 있는 환자에게 조직의 염증만을 근거로 면역억제를 일률적으로 적용하지 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.019",
+      "type": "paragraph",
+      "markdown": "소아의 전형적인 감염 후 경과를 성인에게 그대로 적용하면 예후를 낙관하기 쉽다. 고령, 당뇨병과 기저 만성 손상이 있는 성인에서는 감염이 조절되어도 신기능이 완전히 회복되지 않을 수 있다. 추적에서는 감염의 재발뿐 아니라 혈압, 단백뇨, eGFR과 보체 회복을 확인한다. 회복을 기다린다는 판단은 실제 수치가 안정되거나 호전되는 조건을 전제로 하며, 급속한 악화나 지속적인 비전형 소견이 있으면 생검을 포함한 재평가가 필요하다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.020",
+      "type": "paragraph",
+      "markdown": "IgA 신병증과 감염관련 신염 모두 초승달 병변을 만들 수 있지만 초승달이 보인다는 사실만으로 동일한 치료를 선택하지 않는다. IgA 신병증에서 빠른 eGFR 감소가 실제로 진행하는지, 탈수·약물·폐쇄 같은 다른 설명이 있는지 먼저 확인한다. 감염관련 신염에서는 감염이 남아 있는지를 반드시 평가한다. 임상적으로 급속진행하는 기능 소실과 활동성 병리가 함께 확인되는 경우에 긴급 치료의 근거가 강해지며, 안정된 기능에서 발견한 소수의 초승달과는 판단이 달라진다."
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related.b.021",
+      "type": "table",
+      "data": {
+        "title": "IgA 침착 질환과 감염의 맥락",
+        "columns": [
+          "양상",
+          "감별을 돕는 연결",
+          "치료 판단의 초점"
+        ],
+        "rows": [
+          [
+            "원발성 IgA 신병증",
+            "점막 증상에 가까운 혈뇨·메산지움 IgA",
+            "장기 진행 위험과 두 치료 축"
+          ],
+          [
+            "연쇄구균 감염 후 신염",
+            "잠복기·선행 감염 증거·C3 감소",
+            "부종/혈압·잔존 균 제거·회복"
+          ],
+          [
+            "IgA 우세 감염관련 신염",
+            "활동성 감염·급성 기능 저하·염증성 병리",
+            "감염원 확인·항균 및 원인 조절"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "신장내과 전문의의 독립 검수 및 학습자 대상 검토 미실시.",
+      "약제별 국내 허가·급여·처방 용량은 이 초안의 확인 범위에 포함하지 않음."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "physiology.renal.filtration",
+    "immunology.autoimmunity.renal-immunofluorescence",
+    "nephrology.acute.aki",
+    "nephrology.ckd.evaluation"
+  ]
+}

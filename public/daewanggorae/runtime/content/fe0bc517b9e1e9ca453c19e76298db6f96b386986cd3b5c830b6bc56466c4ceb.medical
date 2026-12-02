@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.kinetics.pseudo-first-order",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "kinetics",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "유사 1차 반응",
+  "en": "Pseudo-First-Order Kinetics"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.lo.01",
+   "text": "한 반응물을 과량 사용하여 속도 식을 단순하게 만드는 방법을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.lo.02",
+   "text": "ln[A]–시간 그래프의 기울기로 각 반응물에 대한 차수를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.lo.03",
+   "text": "유사 1차 반응의 반감기를 계산한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.b.1e8a2f270473",
+   "type": "heading",
+   "level": 2,
+   "text": "과량의 반응물은 상수처럼"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.b.d515e072cdc9",
+   "type": "paragraph",
+   "markdown": "v = k[A][B]ⁿ인 반응에서 B를 A보다 훨씬 많이 넣으면 반응이 끝날 때까지 [B]가 거의 변하지 않는다. 그러면 k[B]ⁿ을 하나의 상수 k′로 묶어 v = k′[A]로 쓰고, 반응은 A에 대해 1차 반응처럼 진행한다. 이를 유사 1차 반응이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.b.c8b4c6b6dfb2",
+   "type": "equation",
+   "latex": "\\ln[\\mathrm{A}] = \\ln[\\mathrm{A}]_0 - k't, \\quad k' = k[\\mathrm{B}]_0^{\\,n}",
+   "caption": "유사 1차 반응의 적분 속도 식"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.b.dac6dc90ee84",
+   "type": "heading",
+   "level": 2,
+   "text": "차수 구하기"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.b.300f7e2ace40",
+   "type": "paragraph",
+   "markdown": "ln[A]를 시간에 대해 그렸을 때 직선이면 A에 대해 1차이고, 기울기는 −k′이다. [B]₀만 바꾸어 두 실험을 하면 k′의 비로 n을 구한다. [B]₀을 2배로 했을 때 k′가 4배가 되면 n = 2이다. 반감기는 ln 2/k′이므로 k′가 커지는 만큼 짧아진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.pseudo-first-order.b.ff82d60c2cc4",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** 그래프 문항에서는 두 직선의 기울기를 각각 읽어 비를 구하고, 과량인 반응물의 농도 비와 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "과량 반응물 → 농도 일정 → k′ = k[B]ⁿ",
+  "ln[A]–t 직선의 기울기 = −k′",
+  "t₁/₂ = ln 2 / k′"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.pseudo-first-order-reaction",
+   "ko": "유사 1차 반응",
+   "en": "pseudo-first-order reaction",
+   "definition": "한 반응물이 과량이어서 다른 반응물에 대해 1차 반응처럼 진행하는 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.pseudo-first-order.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.rate-law",
+  "mdeet-general-chemistry.kinetics.integrated-rate-laws",
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.kinetics.reaction-mechanisms",
+  "mdeet-general-chemistry.kinetics.catalysis"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/kinetics/sections/mdeet-general-chemistry.kinetics.pseudo-first-order.json",
+ "prerequisites": []
+}

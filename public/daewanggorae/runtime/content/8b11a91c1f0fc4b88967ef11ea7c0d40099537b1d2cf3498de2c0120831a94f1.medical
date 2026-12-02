@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "anesthesiology.general-anesthesia.neuromuscular-recovery",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.002",
+      "sourceSha256": "891d4be262299c76eecc6efa23b08094e1dfd09ab5bdc56b242784a455938ccc",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.e7132c41e60d26454209",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 57,
+            "end": 63,
+            "exact": "신경근접합부",
+            "prefix": "는 수단이며, 의식을 소실시키는 작용과는 다르다. ",
+            "suffix": "에서는 운동신경에서 방출된 아세틸콜린이 근육 쪽 니"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.8ac0bcc79435bc5e",
+          "targetDocumentId": "neuroscience.nmj.release-safety-factor"
+        },
+        {
+          "id": "ann.2dc7134c19ed9aba3ec6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 230,
+            "end": 234,
+            "exact": "전신마취",
+            "prefix": "식과 불쾌감이 남을 수 있으므로, 근이완의 깊이와 ",
+            "suffix": "의 충분함은 별도로 감시해야 한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.components-depth",
+          "targetDocumentId": "anesthesiology.general-anesthesia.components-depth"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.003",
+      "sourceSha256": "8253d3cb511fcdaa9b182f9a7697436174cddc4b72c9ad4d9a20ff387249ac5c",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.004",
+      "sourceSha256": "38c3b272d873e6055f69d1f84e2031f1a9d26b60dee88459215688375be8145b",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.006",
+      "sourceSha256": "ad2bd48e5882c2154c3f0df1c41d7a804a892984e6aba492f252f1dde396ea7a",
+      "sourceLengthUtf16": 270,
+      "annotations": [
+        {
+          "id": "ann.df432b5f404c73610ad4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 191,
+            "end": 242,
+            "exact": "따라서 TOF가 네 번 보인다는 관찰을 TOF 비율이 정상화되었다는 판정으로 바꿀 수 없다.",
+            "prefix": " 돌아온 뒤에도 그 크기가 같지는 않을 수 있다. ",
+            "suffix": " 개수와 비율은 회복의 서로 다른 구간을 설명한다."
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.007",
+      "sourceSha256": "56d67bc7e04994ba2b057109cfd6c7adbeea26899cfee0fddef0fca39262df44",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.008",
+      "sourceSha256": "8762ec9f5aa5fe7d9c4fde4e4a8a0adc7a3d85efdcb1f7fcaaf157b8d6065b59",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.010",
+      "sourceSha256": "ca19b04dd6d52ab3c7e202730b2f923036f1f1b16263313459996a0ddd9821e9",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.011",
+      "sourceSha256": "2f5e7797f8036eec323fade62e8c8af77813ddf20cc6fdcf2d7e6b4302163b64",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.012",
+      "sourceSha256": "336e9106afc2d16967a15c6400bd993b49a3ace8cd5ff74bea8607ecdea3a810",
+      "sourceLengthUtf16": 271,
+      "annotations": [
+        {
+          "id": "ann.29db53d59afc9c98705a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 139,
+            "end": 180,
+            "exact": "발관 전에 엄지모음근의 TOF 비율이 0.9 이상인지 확인하도록 권고한다.",
+            "prefix": " ASA의 2023년 지침은 정량 감시를 사용하고 ",
+            "suffix": " 이 수치는 유효한 근전도 측정이나 적절히 정규화한"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.013",
+      "sourceSha256": "95d6812cffbc56c119acf0b7d49729e5360f89a8e8d4b355ee4e5b86e43bdaea",
+      "sourceLengthUtf16": 267,
+      "annotations": [
+        {
+          "id": "ann.48b01fe9794aa3eb4b4b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 43,
+            "exact": "TOF 비율이 회복 기준을 충족하는 것은 신경근 전달의 회복에 관한 판단이다.",
+            "prefix": "",
+            "suffix": " 이 조건을 만족해도 아편유사제에 의한 호흡억제, "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.015",
+      "sourceSha256": "2ec151544eb13bd52c6b40bac8aee8563d8681f3a3c3745576ae969b569ab0bc",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.016",
+      "sourceSha256": "1b11c85ac06a0b3b7b1ac077be7c4110a951940f4c72c44dc237b084ffa8a1cb",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.017",
+      "sourceSha256": "30ef47be6ba1f2e9563fadc1a2c3f2c83f7606de8f3e04ef63b67f52e57e1cf6",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.018",
+      "sourceSha256": "da2dc6cfece8ac65dd6fa9230eaea3b4288ffca13a236d34ba9110adc72c6a16",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.020",
+      "sourceSha256": "25594e7a5f16737cfe7923ee53cf1cd6172f07299400da82c8dc8d92ef39acab",
+      "sourceLengthUtf16": 260,
+      "annotations": [
+        {
+          "id": "ann.7dc19ac6fa7634f07f2a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 56,
+            "end": 63,
+            "exact": "휘발성 마취제",
+            "prefix": " 상태, 병용 약제와 장기 기능에 영향을 받는다. ",
+            "suffix": "는 비탈분극성 차단 효과를 강화할 수 있다. 시스아"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.inhaled-uptake",
+          "targetDocumentId": "anesthesiology.general-anesthesia.inhaled-uptake"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.021",
+      "sourceSha256": "f8b15b64199c47865f8eacd5f21db23fbceae93747d4407191719482ef39e6ba",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.022",
+      "sourceSha256": "98d0b3771be83c382dc0cab9ba8be914620e3cec47840412026818b9ebf178a3",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.neuromuscular-recovery.b.023",
+      "sourceSha256": "ba65c81d244097535f756c51f2728fb94e3211d41507b4336a14b5913d0b8f60",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    }
+  ]
+}

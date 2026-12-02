@@ -1,0 +1,95 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.combustion-analysis",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "원소 분석과 분자식",
+  "en": "Combustion Analysis and Molecular Formulas"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.combustion-analysis.lo.01",
+   "text": "연소 생성물의 질량으로 실험식을 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.combustion-analysis.lo.02",
+   "text": "기체의 부피 비교로 분자량을 구해 분자식을 정한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.combustion-analysis.b.2f2af2da4232",
+   "type": "heading",
+   "level": 2,
+   "text": "흡수관으로 H₂O와 CO₂를 잰다"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.combustion-analysis.b.df549d82f49c",
+   "type": "paragraph",
+   "markdown": "C, H, O로 이루어진 화합물을 완전 연소시키고 생성물을 염화 칼슘 관과 수산화 나트륨 관에 차례로 통과시키면 염화 칼슘은 H₂O를, 수산화 나트륨은 CO₂를 흡수한다. 순서를 바꾸면 수산화 나트륨이 H₂O도 함께 흡수하므로 염화 칼슘 관을 앞에 놓는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.combustion-analysis.b.3ae6bdafe6d3",
+   "type": "equation",
+   "latex": "m_C = m_{CO_2}\\times\\dfrac{12}{44}, \\quad m_H = m_{H_2O}\\times\\dfrac{2}{18}, \\quad m_O = m_{\\text{시료}} - m_C - m_H",
+   "caption": ""
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.combustion-analysis.b.ab6994e1129d",
+   "type": "heading",
+   "level": 2,
+   "text": "실험식에서 분자식으로"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.combustion-analysis.b.613ccc0bb9bd",
+   "type": "paragraph",
+   "markdown": "각 원소의 질량을 원자량으로 나누어 가장 간단한 정수비를 구하면 실험식이 된다. 분자량은 아보가드로 법칙(같은 온도·압력·부피의 기체는 몰수가 같다), 기체의 밀도, 어는점 내림 등으로 구하며, 분자량을 실험식량으로 나눈 정수배만큼 실험식을 늘리면 분자식이 된다. 분자량이 같아도 원소의 비가 다른 화합물이 있으므로 실험식과 분자량을 모두 맞추어야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.combustion-analysis.b.c2a1c5da3f4b",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** O의 질량은 직접 재지 않고 시료 질량에서 C와 H의 질량을 빼서 구한다."
+  }
+ ],
+ "keyFacts": [
+  "CaCl₂ 관 → H₂O, NaOH 관 → CO₂",
+  "분자식 = 실험식 × (분자량 ÷ 실험식량)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.empirical-formula",
+   "ko": "실험식",
+   "en": "empirical formula",
+   "definition": "화합물을 이루는 원자 수의 가장 간단한 정수비로 나타낸 화학식"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.combustion-analysis-formula.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory",
+  "mdeet-general-chemistry.states-solutions.crystal-structures"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.combustion-analysis.json",
+ "prerequisites": []
+}

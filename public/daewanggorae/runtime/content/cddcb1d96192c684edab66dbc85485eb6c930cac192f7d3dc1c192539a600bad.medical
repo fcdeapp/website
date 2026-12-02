@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "urology.urinary-stones.management-selection",
+  "subjectId": "urology",
+  "chapterId": "urinary-stones",
+  "title": {
+    "ko": "결석 치료의 선택과 요로 감압",
+    "en": "Treatment Selection and Urinary Decompression"
+  },
+  "path": "domains/06-surgery/subjects/urology/chapters/urinary-stones/sections/urology.urinary-stones.management-selection.json",
+  "learningObjectives": [
+    {
+      "id": "urology.urinary-stones.management-selection.lo.01",
+      "text": "관찰 가능성을 크기·위치·증상·감염·신기능 및 추적 여건으로 판단한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.lo.02",
+      "text": "진통·약물 배출요법·용해의 역할과 적용 조건을 구분한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.lo.03",
+      "text": "스텐트와 신루 감압의 목적 및 감염 안정화와 최종 제거의 순서를 설명한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.lo.04",
+      "text": "SWL·URS·PCNL의 원리·선택 요인·제한과 후속 평가를 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "urology.urinary-stones.management-selection.b.001",
+      "type": "heading",
+      "text": "배출을 기다릴 수 있는 상태인지 결정하기",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.002",
+      "type": "paragraph",
+      "markdown": "결석 치료는 현재 위험을 낮추는 조치와 결석 자체를 없애는 조치를 구분하여 계획한다. 감염된 폐쇄 요로를 배액하는 처치는 결석을 완전히 제거하는 수술과 목적이 다르다. 작은 결석이라고 언제나 기다릴 수 있는 것도 아니고, 영상에서 결석이 발견되었다고 모두 즉시 제거할 필요가 있는 것도 아니다. 감염, 증상과 신기능을 먼저 평가한 뒤 크기와 위치를 판단한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.003",
+      "type": "paragraph",
+      "markdown": "자연 배출 가능성은 대체로 작은 결석과 아래쪽 요관에서 높아지지만, 같은 지름에서도 경과는 다양하다. 결석이 박혀 있는 상태와 요관의 부종, 해부학적 좁아짐 등이 배출을 방해할 수 있다. 수치 하나로 모든 환자에게 배출 확률을 보장하지 않으며, 이미 기다린 기간과 반복 통증, 폐쇄의 지속 여부를 함께 본다. 영상의 측정 조건도 크기 해석에 영향을 준다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.004",
+      "type": "paragraph",
+      "markdown": "관찰은 감염이 없고 통증이 조절되며 신기능이 위협받지 않는 등 안전한 조건에서 선택한다. 계획에는 진통, 필요한 추적 검사와 배출 확인, 악화 시 재평가 기준이 포함된다. 단일신이나 양측 폐쇄, 지속적인 신기능 악화가 있는 환자는 같은 작은 결석이라도 다른 판단이 필요하다. 관찰은 치료를 하지 않는 상태가 아니라 경과에 따라 개입할 준비를 갖춘 관리이다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.005",
+      "type": "paragraph",
+      "markdown": "신장 안의 무증상 결석은 요관산통을 일으키는 폐쇄성 결석과 구분한다. 일부는 크기와 위치, 위험 인자 및 환자의 상황에 따라 영상으로 관찰할 수 있다. 성장, 반복 감염이나 통증, 폐쇄 위험이 나타나면 제거를 검토한다. 직업과 이동 여건 때문에 갑작스러운 산통이 특별한 위험을 만드는 경우도 치료 시점 논의에 반영한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.006",
+      "type": "heading",
+      "text": "통증 조절과 약물 배출요법의 역할",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.007",
+      "type": "paragraph",
+      "markdown": "요관산통에서는 NSAID가 우선적인 진통 선택지이지만 급성 신손상, 탈수와 위장관 출혈 위험, 심혈관 상태 등을 검토해야 한다. 금기이거나 효과가 충분하지 않으면 적절한 대체 진통제를 사용한다. 약물이 통증을 낮췄다고 폐쇄가 해소되었다고 해석하지 않는다. 진통에도 통증이 지속되면 감압 또는 결석 제거의 필요성을 다시 판단한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.008",
+      "type": "paragraph",
+      "markdown": "급성 폐쇄에서 소변을 많이 만들면 결석이 빨리 밀려나갈 것이라는 이유로 강제적인 수액 투여를 하지 않는다. 수액은 탈수와 순환 상태를 교정하기 위해 조절한다. 폐쇄가 유지된 상태에서 무분별한 투여는 통증이나 체액 과부하를 악화시킬 수 있다. 재발 예방을 위한 충분한 일상 수분 섭취와 급성 산통 중의 수액 처방은 목적과 조건이 다르다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.009",
+      "type": "paragraph",
+      "markdown": "알파차단제는 요관 평활근의 긴장을 낮춰 선택된 환자의 결석 배출을 도울 수 있다. EAU 2026은 보존적으로 관리할 수 있는 성인 원위 요관의 5–10 mm 결석에서 한 선택지로 제시한다. NICE는 원위 요관의 10 mm 미만 결석에서 고려하도록 하므로 대상 경계를 같은 기준으로 섞지 않는다. 이 용도는 허가 외 사용일 수 있으며 국내 허가와 기관 적용 조건을 확인한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.010",
+      "type": "paragraph",
+      "markdown": "약물 배출요법은 결석을 화학적으로 녹이거나 감염된 폐쇄를 안전하게 만드는 치료가 아니다. 어지럼과 기립성 저혈압 등 이상반응, 병용약 및 환자의 활동 여건도 고려한다. 치료 중 감염, 조절되지 않는 통증이나 신기능 악화가 생기면 계속 기다리는 전략을 중단하고 개입을 검토한다. 알파차단제를 처방했다는 이유로 배출 확인과 추적을 생략하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.011",
+      "type": "heading",
+      "text": "감염된 폐쇄에서는 감압이 우선한다",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.012",
+      "type": "paragraph",
+      "markdown": "패혈증을 동반한 폐쇄성 결석은 긴급한 배액과 항균치료가 필요한 비뇨의학적 응급이다. 배양을 확보하고 적절한 경험적 항균제를 시작하면서 소변이 빠져나갈 경로를 마련한다. 항균제만으로 막힌 공간의 감염원이 충분히 조절된다고 기대할 수 없다. 감염과 장기 기능이 안정된 뒤 결석의 최종 제거를 계획하는 것이 일반적인 순서이다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.013",
+      "type": "paragraph",
+      "markdown": "요관 스텐트는 방광 쪽에서 요관을 따라 신우와 방광 사이에 내부 배출 통로를 만드는 방법이다. 경피적 신루는 피부를 통해 신장 집합계에 접근하여 외부로 소변을 배액한다. 두 방법 모두 폐쇄 상류를 감압하는 데 사용되며 어느 하나가 모든 환자에게 우월하다고 단정할 근거는 충분하지 않다. 해부학적 접근성, 출혈 위험, 환자 상태와 시술 가능성을 반영한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.014",
+      "type": "paragraph",
+      "markdown": "스텐트로 폐쇄 부위를 통과하기 어렵거나, 해부학적 이유와 환자 상태 때문에 역행성 접근이 적합하지 않으면 신루가 필요할 수 있다. 반대로 경피적 접근의 위험이 큰 상황에서는 다른 경로를 검토한다. 급성 감압의 선택은 즉시 안전하게 배액할 수 있는지를 중심으로 한다. 이후 어떤 방식으로 결석을 제거할지는 감염 안정화 후 별도로 평가한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.015",
+      "type": "paragraph",
+      "markdown": "배액 때 얻은 신우 소변은 원인균 평가에 도움이 될 수 있으며, 배양 결과에 따라 항균치료를 조정한다. 감압 뒤에도 발열이나 순환 악화가 지속되면 배액이 적절한지와 다른 감염원을 확인한다. 관이 삽입되었다는 사실과 실제로 감염된 집합계가 충분히 배액된 상태는 다를 수 있다. 소변량과 임상 반응을 함께 추적한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.016",
+      "type": "heading",
+      "text": "체외충격파가 적합한 조건",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.017",
+      "type": "paragraph",
+      "markdown": "체외충격파쇄석술(shock wave lithotripsy, SWL)은 몸 밖에서 전달한 충격파로 결석을 부수고 조각이 요로를 통해 배출되도록 하는 치료이다. 절개나 요관 내 기구 진입의 부담을 줄일 수 있지만, 잘 부서지는지와 부서진 조각이 빠져나갈 수 있는지가 모두 중요하다. 결석의 크기·밀도·성분, 위치와 주변 해부, 체형이 결과에 영향을 준다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.018",
+      "type": "paragraph",
+      "markdown": "하부 신배에서는 부서진 조각이 중력과 신배의 모양 때문에 남을 수 있다. 단단한 성분이나 큰 결석 부담, 긴 피부-결석 거리 등도 SWL의 효과를 낮출 수 있다. 조각이 여러 개 요관에 걸리면 새로운 폐쇄가 생길 수 있어 추적이 필요하다. 덜 침습적이라는 장점과 재치료·잔여 조각의 가능성을 함께 비교한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.019",
+      "type": "paragraph",
+      "markdown": "임신, 치료하지 않은 요로감염과 교정되지 않은 출혈 위험 등은 SWL 적용을 제한하는 중요한 조건이다. 혈액응고에 영향을 주는 약물을 복용하는 경우에는 원래 적응증과 시술 출혈 위험을 함께 평가한다. 모든 약을 일률적으로 중단하는 방식은 적절하지 않다. 시술 전 검토는 결석의 분쇄 가능성과 환자의 안전성을 동시에 판단한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.020",
+      "type": "heading",
+      "text": "내시경으로 직접 확인하고 제거하기",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.021",
+      "type": "paragraph",
+      "markdown": "요관경하 결석 치료(ureteroscopy, URS)는 요도를 통해 방광과 요관으로 접근하여 결석을 직접 확인하고 분쇄하거나 회수하는 방법이다. 연성 내시경은 신장 안의 집합계까지 접근하는 데 사용될 수 있다. 체외충격파와 비교할 때 한 번의 치료로 더 빨리 결석 제거를 달성할 수 있는 상황이 있지만, 마취와 기구 삽입, 요관 손상 및 감염의 부담도 고려한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.022",
+      "type": "paragraph",
+      "markdown": "결석이 크거나 위치와 접근 조건이 불리하면 내시경으로도 한 번에 모든 치료가 끝나지 않을 수 있다. 심한 부종과 좁은 요관 때문에 안전한 접근이 어렵다면 단계적 치료를 계획하기도 한다. 레이저로 잘게 부순다는 설명만으로 완전 제거가 보장되지는 않는다. 남은 조각과 시술 후 배출 경로, 추가 치료의 필요성을 평가한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.023",
+      "type": "paragraph",
+      "markdown": "요관 스텐트는 내시경 치료 전후의 부종이나 배출 장애가 우려되는 상황에서 사용될 수 있다. 그러나 모든 단순 시술 뒤 반드시 필요한 것은 아니며, 빈뇨·절박감·혈뇨와 통증을 유발할 수 있다. 사용한 경우에는 제거 또는 교환 계획을 명확히 남긴다. 감압을 위해 삽입한 스텐트가 있다는 사실을 결석의 최종 치료가 끝났다는 뜻으로 받아들이지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.024",
+      "type": "heading",
+      "text": "결석 부담이 클 때의 경피적 접근",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.025",
+      "type": "paragraph",
+      "markdown": "경피적 신쇄석술(percutaneous nephrolithotomy, PCNL)은 피부에서 신장 집합계로 접근하여 결석을 분쇄·제거하는 방법이다. 큰 신장결석이나 복잡한 사슴뿔 결석에서 중요한 선택지이다. EAU는 일반적으로 2 cm를 초과하는 신장결석에서 우선 치료로 권고하지만, 요관결석과 같은 크기 기준을 공유하는 것은 아니다. 실제 선택은 형태와 해부, 다른 방법의 가능성 및 환자 위험을 반영한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.026",
+      "type": "paragraph",
+      "markdown": "PCNL은 큰 결석 부담을 처리할 수 있는 장점과 함께 출혈, 감염 및 주변 구조 손상 위험을 갖는다. 시술 전 영상으로 집합계와 접근 경로, 인접 장기를 평가하고 배양과 감염 상태를 확인한다. 기구를 작게 만드는 방법도 치료 시간과 제거 효율 등에 영향을 주므로 작다는 이유만으로 모든 위험이 줄어든다고 설명하지 않는다. 이 결정은 수술 계획의 일부이며 술기 자체와 구별한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.027",
+      "type": "paragraph",
+      "markdown": "감염 위험은 수술 전 중간뇨 배양만으로 모두 예측되지 않는다. PCNL 중 얻은 신우 소변과 결석 배양은 이후 감염을 해석하는 데 도움이 된다. 시술 전 항균치료와 예방요법은 이미 존재하는 감염인지, 어떤 위험군인지와 지역 내성 양상을 반영한다. 모든 환자에게 같은 장기간 항균제 투여를 적용하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.028",
+      "type": "heading",
+      "text": "용해 가능한 성분과 치료 결과의 확인",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.029",
+      "type": "paragraph",
+      "markdown": "순수 요산석은 소변 알칼리화를 통한 경구 용해를 고려할 수 있다. 이는 옥살산칼슘석이나 모든 요산염 결석에 공통으로 적용되는 방법이 아니다. 성분 추정의 신뢰도와 폐쇄·감염 여부를 먼저 확인하고, pH와 전해질 및 영상 반응을 추적한다. 감염된 폐쇄를 용해 반응이 나타날 때까지 기다리는 전략으로 대체하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.030",
+      "type": "paragraph",
+      "markdown": "각 방법의 결과는 결석이 얼마나 제거되었는지와 환자가 감당한 부담을 함께 평가한다. 단순촬영에서 보이지 않는 성분을 같은 촬영만으로 추적하면 잔여 결석을 놓칠 수 있고, 너무 이른 영상은 일시적인 분쇄 잔여물을 과대평가할 수 있다. 영상 방법과 시점은 증상과 수술 경과, 성분에 맞게 정한다. 잔여 조각은 크기뿐 아니라 감염성 여부와 성장 가능성을 고려한다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.031",
+      "type": "paragraph",
+      "markdown": "치료가 끝나면 실제 제거 상태와 남은 배액 장치, 신기능 및 감염 경과를 기록하고 재발 평가로 연결한다. 개입 방법이 달라도 결석을 만들었던 대사 환경은 남아 있을 수 있다. 다음 산통을 막기 위한 수분·식이와 원인별 예방은 제거 치료의 대안이 아니라 후속 관리의 다른 축이다. 반복 시술 횟수만으로 장기 치료 성과를 평가하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.management-selection.b.032",
+      "type": "table",
+      "data": {
+        "columns": [
+          "접근",
+          "직접 바꾸는 것",
+          "선택·추적의 쟁점"
+        ],
+        "rows": [
+          [
+            "관찰·약물 배출",
+            "자연 배출 기회와 증상",
+            "감염·기능 악화 시 전략 변경"
+          ],
+          [
+            "스텐트·신루",
+            "폐쇄 상류의 배출 통로",
+            "감염 치료와 최종 제거 계획 분리"
+          ],
+          [
+            "SWL",
+            "충격파에 의한 분쇄",
+            "분쇄성·위치·조각 배출·재치료"
+          ],
+          [
+            "URS",
+            "내시경적 분쇄·회수",
+            "접근·요관 손상·감염·장치 제거"
+          ],
+          [
+            "PCNL",
+            "경피 경로의 분쇄·제거",
+            "큰 결석 부담·출혈·접근 해부"
+          ],
+          [
+            "경구 용해",
+            "적합한 요산석의 용해 환경",
+            "성분 신뢰도·pH·폐쇄/감염"
+          ]
+        ]
+      }
+    }
+  ],
+  "relatedLessons": [
+    "urology.urinary-stones.colic-obstruction",
+    "urology.urinary-stones.composition-causes",
+    "infectious-diseases.antibiotics.stewardship"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 비뇨의학 검수 미실시; 약제 허가·구체 용량·항응고 조정·수술 술기 매뉴얼은 포함하지 않았다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

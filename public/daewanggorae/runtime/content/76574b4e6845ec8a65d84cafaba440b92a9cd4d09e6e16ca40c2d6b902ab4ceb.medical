@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.membrane-transport.endocytosis",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "membrane-transport",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "세포내 섭취와 세포외 배출",
+  "en": "Endocytosis and Exocytosis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.endocytosis.lo.01",
+   "text": "식세포 작용, 음세포 작용, 수용체 매개 세포내 섭취를 비교한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.endocytosis.lo.02",
+   "text": "LDL이 세포 안으로 들어와 처리되는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.endocytosis.lo.03",
+   "text": "결손 단계별 표현형을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.endocytosis.b.fc192e6d54f1",
+   "type": "heading",
+   "level": 2,
+   "text": "막으로 감싸 들이기"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.endocytosis.b.3091546ac846",
+   "type": "paragraph",
+   "markdown": "단백질이나 큰 입자처럼 운반체로 통과할 수 없는 물질은 세포막이 감싸 만든 소낭으로 들어온다. 대식세포가 세균을 통째로 삼키는 것을 식세포 작용, 세포 밖 액체를 작은 소낭으로 조금씩 마시는 것을 음세포 작용이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.endocytosis.b.34ad72114e59",
+   "type": "paragraph",
+   "markdown": "수용체 매개 세포내 섭취에서는 특정 물질이 세포 표면 수용체와 결합한 뒤, 수용체가 클라트린으로 덮인 함입부에 모여 피복 소낭이 된다. 혈액의 콜레스테롤을 나르는 LDL이 대표적이다. 소낭은 엔도솜과 융합하고, 산성 환경에서 LDL이 수용체에서 떨어지면 수용체는 다시 세포막으로 돌아가며 LDL은 리소좀에서 분해되어 콜레스테롤을 내놓는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.endocytosis.b.aa8b0882fa91",
+   "type": "paragraph",
+   "markdown": "세포 안 콜레스테롤이 늘면 세포는 콜레스테롤 합성 효소와 LDL 수용체의 양을 줄인다. LDL 수용체가 없거나, 결합은 하지만 함입부에 모이지 못하는 돌연변이가 있으면 LDL이 세포로 들어오지 못해 혈중 콜레스테롤이 높아지고, 세포는 들어오지 않는 콜레스테롤 대신 계속 합성한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.endocytosis.b.3047e2f96f1e",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 결합, 흡수, 이후 반응(콜레스테롤 합성 억제)을 차례로 놓고 처음 끊긴 단계를 찾는다. 결합은 되는데 흡수가 안 되면 수용체가 함입부로 모이는 단계가 문제이다."
+  }
+ ],
+ "keyFacts": [
+  "수용체 매개: 클라트린 피복 함입부",
+  "LDL → 엔도솜 → 리소좀에서 콜레스테롤 방출, 수용체 재순환",
+  "세포 내 콜레스테롤↑ → 합성↓"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.receptor-mediated-endocytosis",
+   "ko": "수용체 매개 세포내 섭취",
+   "en": "receptor-mediated endocytosis",
+   "definition": "수용체에 결합한 특정 물질을 피복 소낭으로 선택적으로 들여오는 과정"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.ldl-endocytosis.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.secondary-active",
+  "mdeet-cell-biology.membrane-transport.osmosis-tonicity",
+  "mdeet-cell-biology.membrane-transport.transport-kinetics",
+  "mdeet-cell-biology.membrane-transport.na-k-pump",
+  "mdeet-cell-biology.membrane-transport.water-channels",
+  "mdeet-cell-biology.membrane-transport.lipid-permeability"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/membrane-transport/sections/mdeet-cell-biology.membrane-transport.endocytosis.json",
+ "prerequisites": []
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nephrology.glomerular.podocyte-disease",
+  "subjectId": "nephrology",
+  "chapterId": "glomerular",
+  "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.podocyte-disease.json",
+  "title": {
+    "ko": "미세변화질환과 국소분절사구체경화증",
+    "en": "Minimal Change Disease and Focal Segmental Glomerulosclerosis"
+  },
+  "learningObjectives": [
+    {
+      "id": "nephrology.glomerular.podocyte-disease.lo.01",
+      "text": "족세포 기능 이상·발돌기 소실과 신증후군의 관계를 설명한다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.lo.02",
+      "text": "MCD와 원발성·적응성·유전성 FSGS를 임상·생검·원인 평가로 구분한다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.lo.03",
+      "text": "원인별 치료 표적과 관해·재발·비반응 및 약물 독성을 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.001",
+      "type": "heading",
+      "text": "족세포 손상과 단백질 누출",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.002",
+      "type": "paragraph",
+      "markdown": "족세포는 사구체기저막의 바깥쪽을 덮으며 발돌기 사이의 세극막과 세포골격을 통해 여과장벽을 유지한다. 이 구조의 기능 이상은 광학현미경에서 뚜렷한 증식이 없어도 심한 단백뇨를 만들 수 있다. 전자현미경의 발돌기 소실은 발돌기가 넓고 납작해져 서로 구별되지 않는 형태를 뜻하며, 족세포가 모두 죽어 사라졌다는 의미는 아니다. 가역적 구조 변화와 실제 족세포 탈락·감소는 구별해야 하고, 후자가 누적되면 경화로 이어질 가능성이 커진다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.003",
+      "type": "paragraph",
+      "markdown": "미세변화질환(minimal change disease, MCD)은 이름과 달리 임상적으로 경미한 질환을 뜻하지 않는다. 성인에서도 갑작스러운 심한 단백뇨와 저알부민혈증, 전신 부종을 일으킬 수 있다. 광학현미경의 변화가 작고 면역형광에서 뚜렷한 면역복합체 침착이 없으면서 전자현미경에서 넓은 발돌기 소실이 보이는 조합이 진단을 지지한다. 발돌기 소실만으로는 특이도가 부족하므로 광학·면역형광 소견과 임상 표현을 함께 확인하며, 작은 표본에서 초기 국소 경화를 놓쳤을 가능성도 고려한다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.004",
+      "type": "paragraph",
+      "markdown": "미세변화질환을 단일한 T세포 이상으로만 설명하는 모형은 충분하지 않다. 일부 환자에서 세극막 단백질인 네프린을 표적으로 하는 자가항체가 관찰되었고, 실험에서는 항체와 족세포 기능 장애의 연결이 제시되었다. 이 결과는 면역기전의 이질성을 이해하는 근거지만 모든 환자에게 같은 기전이 확인된다는 뜻은 아니다. 연구용 항체검사와 일상 진료에서 표준화된 진단검사를 구분해야 하며, 검출 여부만으로 생검과 전체 임상 평가를 대신하지 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.005",
+      "type": "paragraph",
+      "markdown": "성인의 새 신증후군은 원인이 다양하므로 임상 양상만으로 미세변화질환이라 가정하여 소아의 경험적 치료 경로를 그대로 적용하기 어렵다. 약물 노출과 동반 질환도 확인한다. 비스테로이드성 소염제 사용이나 호지킨림프종 같은 연관 상황은 원인 평가를 바꿀 수 있으며, 약물 관련 예에서는 간질신염이 겹칠 수도 있다. 시간적 선후관계, 약물 중단 뒤 경과와 조직 소견을 대조하여 단순한 우연한 동반과 실제 연관성을 구별한다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.006",
+      "type": "paragraph",
+      "markdown": "미세변화질환에서도 급성 신기능 저하가 발생할 수 있다. 심한 저알부민혈증과 혈역학 변화, 세뇨관 손상 및 부종 등이 관여할 수 있어, 기능이 나빠졌다는 사실만으로 처음 진단을 부정하지 않는다. 동시에 감염, 신독성 약물이나 혈전 등 다른 원인을 평가해야 한다. 부종을 줄이려는 이뇨가 과도하면 관류 저하가 겹칠 수 있으므로 체중 감소와 소변량만이 아니라 혈압·증상과 크레아티닌의 변화를 함께 살핀다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.007",
+      "type": "heading",
+      "text": "FSGS는 형태명에서 시작한다",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.008",
+      "type": "paragraph",
+      "markdown": "국소분절사구체경화증(focal segmental glomerulosclerosis, FSGS)은 일부 사구체의 일부 구역에 경화가 나타나는 형태를 가리킨다. 동일한 이름 아래 순환성 인자가 관여하는 것으로 추정되는 원발성 질환, 유전적 질환, 적응성 과여과와 바이러스·약물 관련 손상이 포함될 수 있다. 따라서 병리 보고서에 FSGS가 적혔다고 곧바로 면역억제 적응증이 되지는 않는다. 경화라는 공통 결과에 도달한 경로를 임상과 초미세구조를 통해 구별해야 치료의 표적이 정해진다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.009",
+      "type": "paragraph",
+      "markdown": "원발성 FSGS는 보통 신증후군의 임상 표현, 광범위한 발돌기 소실과 FSGS 병변을 함께 보이며 명확한 이차 원인이 없는 상황에서 판단한다. 심한 단백뇨와 현저한 알부민 감소가 비교적 갑자기 발생했다면 이러한 가능성을 뒷받침한다. 그러나 광범위한 발돌기 소실도 원발성에만 특이적인 검사는 아니고 유전성 질환과 겹칠 수 있다. 특정 광학 형태나 전자현미경의 한 비율만으로 원인을 확정할 수 없다는 한계를 유지해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.010",
+      "type": "paragraph",
+      "markdown": "적응성 FSGS에서는 네프론 수가 줄거나 신체의 대사 요구가 커지면서 남은 사구체에 부하가 집중된다. 신장 형성 이상, 역류성 손상이나 비만 관련 과여과가 그 배경이 될 수 있다. 단백뇨가 많아도 알부민이 비교적 보존되고 심한 부종이 없는 경과는 원발성 신증후군과의 차이를 생각하게 한다. 큰 사구체나 문주변 경화 같은 형태가 단서가 되지만, 병력과 맞는지 확인해야 하며 형태 하나를 원인의 증명으로 사용하지 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.011",
+      "type": "paragraph",
+      "markdown": "유전성 족세포 질환은 소아에만 국한되지 않는다. 가족력, 이른 발병, 신장 이외의 증상, 전형적이지 않은 표현이나 면역억제에 대한 저항성은 유전자 평가를 고려하게 한다. 가족력이 없어도 산발성 변이와 열성 유전 가능성이 남는다. 확인된 변이는 병원성 분류와 임상 표현을 함께 해석해야 하며 의미 불명 변이를 확정 원인으로 취급하지 않는다. 유전적 원인을 밝히면 불필요한 면역억제 노출을 줄이고 가족 상담의 근거를 마련할 수 있다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.012",
+      "type": "paragraph",
+      "markdown": "바이러스 감염이나 약물과 관련된 FSGS도 별도로 탐색한다. HIV 감염, 인터페론이나 일부 약물 노출 등은 임상 배경에 따라 중요한 단서가 된다. 생검의 허탈성 형태는 심한 족세포 손상을 시사할 수 있으나 특정 감염 하나의 동의어가 아니다. 약물 사용 시점, 감염 검사, 신장 크기와 기능 변화, 다른 조직 소견을 대조하여 원인 가설을 좁힌다. 원인 제거가 가능한 상황을 놓친 채 원발성 질환으로 분류하면 치료의 핵심을 비켜가게 된다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.013",
+      "type": "paragraph",
+      "markdown": "생검 표본의 한계는 미세변화질환과 FSGS를 구별할 때 특히 중요하다. 병변이 국소적이므로 채취된 사구체에 경화 부위가 없을 수 있고 초기에는 발돌기 변화만 두드러질 수 있다. 전형적인 미세변화질환으로 진단했더라도 적절한 치료에 반응하지 않거나 경과가 달라지면 최초 표본의 충분성과 진단을 다시 검토한다. 재생검은 모든 비반응 환자에게 자동으로 시행하는 검사가 아니라, 결과가 치료 선택을 바꿀 가능성이 있을 때 고려하는 방법이다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.014",
+      "type": "heading",
+      "text": "치료 반응으로 기전을 다시 점검하기",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.015",
+      "type": "paragraph",
+      "markdown": "성인 미세변화질환의 초기 관해 유도에는 일반적으로 글루코코르티코이드를 사용한다. 성인은 소아보다 반응이 늦을 수 있으므로 며칠의 단백뇨 변화만으로 저항성을 선언하지 않는다. 반응은 정량 단백뇨와 알부민 회복, 안정된 신기능으로 확인하고, 동시에 감염·혈당·혈압·정신 증상과 골격계 독성을 관찰한다. 임상 이익과 약물 위해가 함께 움직이므로 예정된 기간과 감량 계획 없이 고용량을 장기 유지하는 접근은 적절하지 않다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.016",
+      "type": "paragraph",
+      "markdown": "관해 후 재발이 드물면 재발 치료로 충분할 수 있지만 빈번한 재발이나 스테로이드 의존성이 생기면 누적 독성이 치료 선택의 중심 문제가 된다. 리툭시맙, 칼시뉴린 억제제나 다른 스테로이드 절감 치료는 환자의 재발 양상, 이전 반응, 동반 질환과 임신 계획 등을 고려하여 선택한다. 재발 때마다 단백뇨의 실제 증가를 확인하고 감염 같은 유발 요인을 평가한다. 한 번의 일회뇨 상승을 지속적인 질환 활성으로 단정하면 불필요한 치료가 늘어날 수 있다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.017",
+      "type": "paragraph",
+      "markdown": "원발성 FSGS에서 면역억제는 관해를 유도하여 지속적인 족세포 손상과 경화 진행을 줄이려는 목적이다. 초기에는 글루코코르티코이드를 고려하고 저항성이 확인되면 칼시뉴린 억제제 등이 선택지가 된다. 이 약물은 면역 효과와 더불어 족세포 및 혈역학에 영향을 줄 수 있어 단백뇨 감소가 원인 기전의 완전한 제거를 증명하지는 않는다. 혈압, 칼륨과 크레아티닌을 관찰하고 약물 독성으로 인한 기능 저하와 질환 악화를 구별해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.018",
+      "type": "paragraph",
+      "markdown": "이차성 또는 유전성 FSGS에서는 원인 조절과 신장 보호가 중심이며 면역억제를 일률적으로 시행하지 않는다. 신증후군이 없고 원인도 명확하지 않은 FSGS 병변은 불확정 원인 범주로 두고 단백뇨와 알부민을 추적할 수 있다. 시간이 지나 단백뇨가 증가하고 저알부민혈증이 뚜렷해지면 분류를 재평가한다. 원인을 모른다는 사실은 원발성 질환이 입증되었다는 뜻이 아니므로, 진단의 불확실성과 치료의 근거를 분리하여 기록하는 것이 필요하다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.019",
+      "type": "paragraph",
+      "markdown": "추적에서 단백뇨의 충분하고 지속적인 감소는 좋은 예후와 연결되지만 부분 관해와 완전 관해를 구분해 기록한다. 부종이 사라져도 유의한 단백뇨가 남을 수 있고, eGFR이 감소하면서 단백뇨가 낮아진 경우에는 기능 소실의 영향을 검토한다. 미세변화질환에서는 재발과 치료 독성이, FSGS에서는 잔여 단백뇨와 경화 진행이 장기 관리의 중요한 축이 된다. 같은 신증후군성 시작점에서 출발했더라도 원인과 반응에 따라 추적의 초점이 달라진다."
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease.b.020",
+      "type": "table",
+      "data": {
+        "title": "족세포 질환의 원인 분류와 치료 방향",
+        "columns": [
+          "분류",
+          "해석 자료",
+          "주된 치료 방향"
+        ],
+        "rows": [
+          [
+            "미세변화질환",
+            "작은 광학 변화·광범위 발돌기 변화·임상 조합",
+            "성인 관해 유도와 재발/독성 관리"
+          ],
+          [
+            "원발성 FSGS",
+            "신증후군·광범위 발돌기 소실·이차 원인 부재",
+            "면역 치료와 신장 보호"
+          ],
+          [
+            "적응성 FSGS",
+            "네프론 부하·대사 요구·알부민 경과",
+            "부하와 원인 조절·신장 보호"
+          ],
+          [
+            "유전성 FSGS",
+            "가족력/표현·병원성 변이의 임상 일치",
+            "원인에 맞는 관리·가족 상담"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "신장내과 전문의의 독립 검수 및 학습자 대상 검토 미실시.",
+      "약제별 국내 허가·급여·처방 용량은 이 초안의 확인 범위에 포함하지 않음."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "physiology.renal.filtration",
+    "immunology.autoimmunity.renal-immunofluorescence",
+    "nephrology.acute.aki",
+    "nephrology.ckd.evaluation"
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "oncology.emergencies.vena-cava-obstruction",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.002",
+      "sourceSha256": "c31f3aa81f5e390d0ede41539b7dfb7ee2fed278f11ce399527c11aa3f545751",
+      "sourceLengthUtf16": 214,
+      "annotations": [
+        {
+          "id": "ann.964610a35410d8823c5e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 145,
+            "end": 147,
+            "exact": "혈전",
+            "prefix": "격동 종괴의 외부 압박이나 혈관 침범, 혈관 안의 ",
+            "suffix": "으로 발생할 수 있다. 같은 상대정맥 협착이라도 폐"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hematology.hemostasis.platelet-coagulation",
+          "targetDocumentId": "hematology.hemostasis.platelet-coagulation"
+        },
+        {
+          "id": "ann.19b982bc0aae5ca4d23d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 160,
+            "end": 214,
+            "exact": "같은 상대정맥 협착이라도 폐쇄가 생긴 속도와 우회 혈류의 발달 정도에 따라 증상은 크게 달라진다.",
+            "prefix": "혈관 침범, 혈관 안의 혈전으로 발생할 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.003",
+      "sourceSha256": "dba78d90578da50219941c0658ba99f5b7e03bbcc5e44dd208a140c6be1cecc5",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.004",
+      "sourceSha256": "cec3ed9f6be9096e3e3693cbc35ba0c4fd336d37f865ad4e715cae2ea28aa9a5",
+      "sourceLengthUtf16": 175,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.005",
+      "sourceSha256": "154fc7663fcb17ffe35e50f29c1617b7fba81fc3d572b98eb895ff23cf914f85",
+      "sourceLengthUtf16": 185,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.007",
+      "sourceSha256": "10273d8d1f9db9a0b789ad5e0c92bb8dac7b8e830b13c41eb8cf158a1b0bc7e2",
+      "sourceLengthUtf16": 193,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.008",
+      "sourceSha256": "41b99816777fea9bd49c03f881ebc5fd18ae4981c345a0b81380315a8fc2b1cc",
+      "sourceLengthUtf16": 195,
+      "annotations": [
+        {
+          "id": "ann.e683af20d37357f814c9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 49,
+            "exact": "같은 종격동 종괴가 상대정맥과 기관·주기관지, 심장 또는 폐동맥을 동시에 누를 수 있다.",
+            "prefix": "",
+            "suffix": " 정맥압 상승에 따른 부종과 직접적인 기도 협착은 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.3ea5f3077eee084cc180",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 65,
+            "end": 75,
+            "exact": "직접적인 기도 협착",
+            "prefix": "동시에 누를 수 있다. 정맥압 상승에 따른 부종과 ",
+            "suffix": "은 서로 다른 위험을 만든다. 협착 부위를 열어 정"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physiology.respiratory.mechanics-compliance",
+          "targetDocumentId": "physiology.respiratory.mechanics-compliance"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.009",
+      "sourceSha256": "1c39ffe4b848e224a3a2a784fdd04861a4d3b317f07b8b535c992774d699911f",
+      "sourceLengthUtf16": 182,
+      "annotations": [
+        {
+          "id": "ann.770c75688043f0066d13",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 50,
+            "exact": "협착의 긴급성은 얼굴이 얼마나 붓는지보다 호흡과 신경 기능, 순환이 위협받는지로 판단한다.",
+            "prefix": "",
+            "suffix": " 천명과 구별되는 협착음, 진행하는 호흡곤란, 기도"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.010",
+      "sourceSha256": "2335e0f1bbe2a86edd2fe2c86c0863d0663ca8718a89f3e20cd5289281fefcc4",
+      "sourceLengthUtf16": 195,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.011",
+      "sourceSha256": "2daf150a3a6b7e30b67568826eab6fa8c745b7234f8149de361efed4b89c1bf3",
+      "sourceLengthUtf16": 205,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.013",
+      "sourceSha256": "5eb8a3148ce7a508d0524f9251a71a4478a7a9c0a81085145d561a9b0344956f",
+      "sourceLengthUtf16": 185,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.014",
+      "sourceSha256": "dfb200713d053e1cd67bc0b7edeb580c064b303905881abcd143fa6d167a6dff",
+      "sourceLengthUtf16": 203,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.015",
+      "sourceSha256": "ea9871f297dcb6c193c983c91641154e75a3cd3e32d232d5ebc0abb4b44acbcb",
+      "sourceLengthUtf16": 184,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.016",
+      "sourceSha256": "c6a9dec95945fe0f384d3691b3adf60184d4bdac685fbe013eebcae43e674525",
+      "sourceLengthUtf16": 187,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.018",
+      "sourceSha256": "7def1c51113a01c386751ff0a85f0931dcc49a464af12c334c5676009f9b0b3c",
+      "sourceLengthUtf16": 213,
+      "annotations": [
+        {
+          "id": "ann.2409f47f243135bb2a96",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 7,
+            "end": 10,
+            "exact": "조직형",
+            "prefix": "원발 종양과 ",
+            "suffix": "에 따라 항암치료 및 방사선치료의 선택이 달라진다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.oncology.principles.staging-and-response",
+          "targetDocumentId": "oncology.principles.staging-and-response"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.019",
+      "sourceSha256": "866d81c42597d51bf4160f10fcaac2a0936a055f036cd74763b4b28d29706815",
+      "sourceLengthUtf16": 190,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.020",
+      "sourceSha256": "967d8cf6f537b7b25a055691c41ef916c5f398c96cfb4b3ef7c781ddb1e21a6f",
+      "sourceLengthUtf16": 194,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.022",
+      "sourceSha256": "8b679af5f93ceff6484978be9250655306694cda5f0053a1a0f003a91bb89629",
+      "sourceLengthUtf16": 201,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.023",
+      "sourceSha256": "90c316ab56e260058e83c7b088bc36d2b155475feeac4dcc077cf1a4458be59b",
+      "sourceLengthUtf16": 188,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.024",
+      "sourceSha256": "6542cfa7092c98649c674378ee603712a299cf694a4686435dc122a1138a39b5",
+      "sourceLengthUtf16": 210,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.025",
+      "sourceSha256": "b33605ffcf5820e89f05467fd6d6cc687eb2c1a4bfd24549ce1d89ff33c608d4",
+      "sourceLengthUtf16": 188,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.027",
+      "sourceSha256": "a884ded49ac6ced1dab03295ca69dca5c6a69d7379d166b83fa511501615f486",
+      "sourceLengthUtf16": 203,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.028",
+      "sourceSha256": "52271f8b28a0c487b1f6bc1bc64aec1c03f6eaab910411e6afeefdf4a2d4b996",
+      "sourceLengthUtf16": 190,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.029",
+      "sourceSha256": "e65a81e70cf81ca177baab05161e5c07b50a7b326c4e7aaaec20a552edcb7bf2",
+      "sourceLengthUtf16": 201,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.vena-cava-obstruction.b.030",
+      "sourceSha256": "facadb75c20daa7091dfb94ea2d158e4e0efecfdff18951ce04b34b6d9d32670",
+      "sourceLengthUtf16": 181,
+      "annotations": []
+    }
+  ]
+}

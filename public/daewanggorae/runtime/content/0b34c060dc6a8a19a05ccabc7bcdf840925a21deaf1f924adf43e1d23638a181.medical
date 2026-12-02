@@ -1,0 +1,96 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "nomenclature-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "불포화도와 구조 추론",
+  "en": "Degree of Unsaturation and Structure Deduction"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.lo.01",
+   "text": "분자식에서 불포화도를 구한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.lo.02",
+   "text": "화학 반응과 대칭성 자료로 방향족 화합물의 구조를 좁힌다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.b.89f32918fc0a",
+   "type": "heading",
+   "level": 2,
+   "text": "불포화도"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.b.406b345a6a52",
+   "type": "paragraph",
+   "markdown": "불포화도는 분자 안의 고리와 π 결합 수의 합으로, 분자식 CₐHᵦNᵧOᵨXᵩ에서 (2a + 2 + c − b − e)/2로 구한다. 산소는 계산에 영향을 주지 않는다. 불포화도가 4 이상이면 벤젠 고리(고리 1 + π 결합 3)를 먼저 의심한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.b.c9c5682ce860",
+   "type": "equation",
+   "latex": "\\text{불포화도} = \\dfrac{2C + 2 + N - H - X}{2}",
+   "caption": "O, S는 고려하지 않는다"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.b.d7c7ae237d60",
+   "type": "heading",
+   "level": 2,
+   "text": "반응과 대칭으로 좁히기"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.b.0dc5047f9403",
+   "type": "paragraph",
+   "markdown": "NaHCO₃와 반응하여 CO₂를 내면 카복실산이고, KMnO₄로 산화하면 벤젠 고리에 붙은 알킬기(벤질 위치에 H가 있는 것)가 모두 –COOH가 된다. 이웃한 두 –COOH는 가열하면 고리 모양 산 무수물을 만든다. 고리의 H 하나를 다른 원자로 바꾼 이성질체의 수는 고리에 있는 서로 다른 H의 종류 수와 같아, 파라 이치환 벤젠은 대칭성이 커서 그 수가 작다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.b.bae2cbc35d12",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 후보 구조를 모두 적고 자료를 하나씩 대입하여 맞지 않는 후보를 지워 나간다."
+  }
+ ],
+ "keyFacts": [
+  "불포화도 = 고리 + π 결합",
+  "벤젠 고리 = 불포화도 4",
+  "파라 이치환: 고리 H 2종류"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.degree-of-unsaturation",
+   "ko": "불포화도",
+   "en": "degree of unsaturation",
+   "definition": "분자 안의 고리 수와 π 결합 수의 합"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.c8h8o2-acid-deduction.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.aromatic.side-chain-reactions",
+  "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature",
+  "mdeet-organic-chemistry.nomenclature-structure.conformations",
+  "mdeet-organic-chemistry.nomenclature-structure.spectroscopy",
+  "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers",
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/nomenclature-structure/sections/mdeet-organic-chemistry.nomenclature-structure.unsaturation-deduction.json",
+ "prerequisites": []
+}

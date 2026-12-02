@@ -1,0 +1,51 @@
+{
+  "id": "radiology.chapter.chest-reading",
+  "subjectId": "radiology",
+  "title": {
+    "ko": "흉부영상의 구조와 음영 해석",
+    "en": "Chest Imaging: Structures and Opacities"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "radiology.chest-reading.projection-quality",
+      "title": {
+        "ko": "흉부 단순촬영의 투사와 영상 품질",
+        "en": "Chest Radiographic Projection and Image Quality"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiology/chapters/chest-reading/sections/radiology.chest-reading.projection-quality.json"
+    },
+    {
+      "id": "radiology.chest-reading.localization-signs",
+      "title": {
+        "ko": "흉부 병변의 위치 추론과 경계 징후",
+        "en": "Localization of Thoracic Abnormalities"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiology/chapters/chest-reading/sections/radiology.chest-reading.localization-signs.json"
+    },
+    {
+      "id": "radiology.chest-reading.airspace-interstitial",
+      "title": {
+        "ko": "폐포성·간질성 음영의 형성과 감별",
+        "en": "Airspace and Interstitial Opacities"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiology/chapters/chest-reading/sections/radiology.chest-reading.airspace-interstitial.json"
+    },
+    {
+      "id": "radiology.chest-reading.volume-loss-pleura",
+      "title": {
+        "ko": "폐용적 감소와 흉막 병변의 영상 해석",
+        "en": "Volume Loss and Pleural Abnormalities"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiology/chapters/chest-reading/sections/radiology.chest-reading.volume-loss-pleura.json"
+    },
+    {
+      "id": "radiology.chest-reading.nodules-comparison",
+      "title": {
+        "ko": "폐결절과 종격동 음영의 비교 평가",
+        "en": "Pulmonary Nodules and Mediastinal Opacities"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiology/chapters/chest-reading/sections/radiology.chest-reading.nodules-comparison.json"
+    }
+  ]
+}

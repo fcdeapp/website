@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrinology.adrenal.adrenal-insufficiency",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.002",
+      "sourceSha256": "70e3a35f48710bef3cc3a42558c7e20d9938dc9aae66fa16ba522786d6a7a048",
+      "sourceLengthUtf16": 260,
+      "annotations": [
+        {
+          "id": "ann.c936ac38e576852568d1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 205,
+            "end": 209,
+            "exact": "부신위기",
+            "prefix": "염이나 수술 때 필요한 분비 증가를 만들지 못하면 ",
+            "suffix": "로 급격히 악화할 수 있다. 기저 농도와 스트레스 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.endocrinology.adrenal.adrenal-crisis",
+          "targetDocumentId": "endocrinology.adrenal.adrenal-crisis"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.003",
+      "sourceSha256": "8f3545a8fdcb00d2c98a66dc313ed9d9b19150a727f77e514926cf3a70353829",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.b2b8e924cd0d06558fa0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 115,
+            "end": 120,
+            "exact": "알도스테론",
+            "prefix": "수용체 자극은 피부 및 점막 색소침착과 연결된다. ",
+            "suffix": " 결핍이 동반되면 신장의 나트륨 소실, 유효순환혈량"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.2dbad37f3f8aa1cf",
+          "targetDocumentId": "physiology.renal.raas"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.004",
+      "sourceSha256": "1bca4100f4a42bb8fa23bd6f7bbc7d5f13debb457e3b7a6bbfb9ca5ade70a2a5",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.005",
+      "sourceSha256": "3a6434de892a236e398d2ceb1d8abc1e3b532d66586ba81b46ff843d2812a8a5",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.007",
+      "sourceSha256": "d3852024733c0f55be99b6bfa68a422f9b3202173f8ec7392514ab31fdf916d0",
+      "sourceLengthUtf16": 256,
+      "annotations": [
+        {
+          "id": "ann.dc74f44bbc3f9768ba41",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 182,
+            "end": 256,
+            "exact": "ACTH가 참고범위 안이라는 표현만 보고 축이 정상이라고 판단하지 않고, 그 농도가 낮은 코르티솔에 대한 적절한 보상인지를 평가한다.",
+            "prefix": "간 범위의 값은 예비능을 충분히 설명하지 못한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "말초 결핍에 대한 조절호르몬 반응의 적절성",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.008",
+      "sourceSha256": "a5d7128986e2dad6c4c65dd06a0288c7f43b112becd83872ae0915582791e4cc",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.009",
+      "sourceSha256": "f8ae6f6b076f7576d0f17674e3225603915b906638d0a46a9f54f5cf51192e8a",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.010",
+      "sourceSha256": "9aa38b662db56db0aed068484d6fd7c428e3f0ee3e7269d70caffbaf58301b32",
+      "sourceLengthUtf16": 252,
+      "annotations": [
+        {
+          "id": "ann.45dd4db659ba65c5f98c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 55,
+            "exact": "최근 발생한 뇌하수체 손상에서는 부신이 아직 위축되지 않아 코신트로핀에 정상적으로 반응할 수 있다.",
+            "prefix": "",
+            "suffix": " 따라서 뇌하수체 수술이나 출혈 직후의 정상 자극검"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "최근 중추 병변의 자극검사 위음성 기전",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.011",
+      "sourceSha256": "34df9fe0fae5d18818b29a4d7d9210b857865d1cd8a0e621978bc33750ea9c88",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.166696acdc4a13de5ed6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 85,
+            "end": 88,
+            "exact": "CBG",
+            "prefix": "이 높아 결핍이 가려질 수 있고, 저알부민혈증이나 ",
+            "suffix": " 저하에서는 자유형의 부족보다 총농도의 저하가 두드"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B04.cortisol-binding",
+          "targetDocumentId": "endocrinology.adrenal.steroid-axes"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.013",
+      "sourceSha256": "00077f02b819ddcb3c191fdb8f5d7a22267668b3c650f5ab93de2bc087b6e667",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.014",
+      "sourceSha256": "a487c6776fa45a6c4f57962cf3bd3df00e6ef2e7eab2444400d46b2731ed772e",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.016",
+      "sourceSha256": "27aee8b13cc5e92c14ffffbf1e9bcdfa0dd9d4694157957e7634aa8fe8ac11c0",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.017",
+      "sourceSha256": "e9368d1586913667d2bd4aba650eb3ae3d7240d6a0789885d0b77b8655a54539",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-insufficiency.b.018",
+      "sourceSha256": "599a2913efa97e222fa2a28c984cc630334978cf0595034d2a0c0cf65c857e97",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    }
+  ]
+}

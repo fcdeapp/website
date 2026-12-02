@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "pediatrics.nutrition.requirements-assessment",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.002",
+      "sourceSha256": "c6fb649a8138641f6f901f1a05a78b05aaded6469c08e861f8f16bb0f87763b3",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.003",
+      "sourceSha256": "326d0d8985b68b1bd1c284da488eed63dabfc41e302dc1c9a029b02a712d1e11",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.f53d1b755a50100e73d3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 72,
+            "end": 128,
+            "exact": "전자는 소비량 측정에 이미 포함될 수 있으므로 성장 몫이라는 이름으로 다시 더하면 중복 계산이 된다.",
+            "prefix": "성에 쓰이는 에너지와 저장되는 에너지를 구별한다. ",
+            "suffix": " 이 관계는 섭취량이 같아도 활동이나 질병에 따른 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "에너지 회계/섭취기준/체격 해석의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.005",
+      "sourceSha256": "60eeca0f92edfc976042e83b86767f91cecdf6ef954640998172fe11492af524",
+      "sourceLengthUtf16": 229,
+      "annotations": [
+        {
+          "id": "ann.ae23aecfece784bd632d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 79,
+            "end": 83,
+            "exact": "영양결핍",
+            "prefix": "응을 대조하여 개별 공급을 조정하며, 만성질환이나 ",
+            "suffix": "의 회복기에는 정상 성장 집단의 평균을 곧바로 치료"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B08.undernutrition",
+          "targetDocumentId": "pediatrics.nutrition.undernutrition-growth-faltering"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.007",
+      "sourceSha256": "b40dceecb693f4f6d3b37889f2484edc8c25d55091b133ba794a3ba2edba37e0",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.008",
+      "sourceSha256": "54c9f79f952172e93c5697c189779522230b5495b5ba9c8dbb199b947ca5edc5",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.009",
+      "sourceSha256": "8b89066a530cce6d0c2cb1587e0be92d42abd55ac4c282aafb4bce56b2899968",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.011",
+      "sourceSha256": "dc38ee1b72b0e7d8abd2a480043866c2a3e19bfc1ac5a06d8d4fcdcbbf37e6b2",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.012",
+      "sourceSha256": "2695376ceed46da16de8325fe30ea958ef9cfb1ecccbd8409377a619add64dbf",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.bc549e210af60b580b91",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 40,
+            "exact": "상한섭취량은 목표 섭취량이 아니라 유해 영향의 가능성을 고려하는 경계다.",
+            "prefix": "",
+            "suffix": " 식품, 강화식품과 보충제를 따로 계산하면 같은 성"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "에너지 회계/섭취기준/체격 해석의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.013",
+      "sourceSha256": "c6894fa7fc4a5331012df604f86403952bd4370bccc0cf9180d03c56cdacb9ab",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.015",
+      "sourceSha256": "d9be3ca5f0d895de544b461c1e60b142d561ca1621f424cfffe3205191ca198c",
+      "sourceLengthUtf16": 215,
+      "annotations": [
+        {
+          "id": "ann.2a96c09fe755ff0b421e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 71,
+            "end": 78,
+            "exact": "직접 모유수유",
+            "prefix": "조제유는 조제 농도와 남은 양을 확인할 수 있지만 ",
+            "suffix": "는 횟수와 시간만으로 섭취 부피를 환산하기 어렵다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B08.milk-feeding",
+          "targetDocumentId": "pediatrics.nutrition.milk-feeding"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.016",
+      "sourceSha256": "85c3d6a0cf33efa252104d5871c62a9368e06d8f2bb221d934091ed2ca2ecad4",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.017",
+      "sourceSha256": "cf9a96d4c77f068337e60aefb6275303f0d8d75f9801b9a52c195baf36fc6be4",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.019",
+      "sourceSha256": "4feaf582051a493de20dc8385f4c8eaa063e1b28341dc0d8bd3d8da3c7284f53",
+      "sourceLengthUtf16": 213,
+      "annotations": [
+        {
+          "id": "ann.2e4ca3ffc33cf677e866",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 86,
+            "end": 104,
+            "exact": "성장속도와 계측 오차·표준의 선택",
+            "prefix": " 키와 연령을 함께 해석하고, 계측과 표준 선택은 ",
+            "suffix": "에서 다룬 원칙에 따른다. 같은 체중이라도 근육과 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pediatrics.growth.velocity-measurement",
+          "targetDocumentId": "pediatrics.growth.velocity-measurement"
+        },
+        {
+          "id": "ann.c9be3999364c5bf68b4e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 119,
+            "end": 152,
+            "exact": "같은 체중이라도 근육과 지방, 체액의 비율이 다를 수 있다.",
+            "prefix": " 계측 오차·표준의 선택에서 다룬 원칙에 따른다. ",
+            "suffix": " 부종이나 탈수가 있으면 현재 체중을 조직량 변화로"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "에너지 회계/섭취기준/체격 해석의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.020",
+      "sourceSha256": "2213502a226dbb4d448b341ffd9a3f04d9147f8e2cc54ad4b6901fe85ee958de",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.021",
+      "sourceSha256": "99a119ff05de820b21032c1e8709b4d4788539c6758cc9b19cd7e5ea1f06453b",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.024",
+      "sourceSha256": "bb183f86fbb0b0b1c875f9c766bf2e94c50a9b919f822ce4c9047f48be019e56",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.025",
+      "sourceSha256": "74a0d1bd892b1611e3d56ea6ae91d31724b62f689a98d62e587f9e1956f28ec3",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.requirements-assessment.b.026",
+      "sourceSha256": "9828622e5aadd6e8238e6d714aa1e9eed5379e80a82778ccfdf2d90037d0578a",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anesthesiology",
+  "title": {
+    "ko": "마취통증의학"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "anesthesiology.chapter.regional",
+      "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/regional/chapter.json"
+    },
+    {
+      "id": "anesthesiology.chapter.general-anesthesia",
+      "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/general-anesthesia/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "anesthesiology.plan.001",
+    "anesthesiology.plan.002",
+    "anesthesiology.plan.003",
+    "anesthesiology.plan.004",
+    "anesthesiology.plan.005",
+    "anesthesiology.plan.006",
+    "anesthesiology.regional.local-anesthetic",
+    "anesthesiology.general-anesthesia.components-depth",
+    "anesthesiology.general-anesthesia.intravenous-kinetics",
+    "anesthesiology.general-anesthesia.inhaled-uptake",
+    "anesthesiology.general-anesthesia.neuromuscular-recovery",
+    "anesthesiology.general-anesthesia.physiology-emergence"
+  ]
+}

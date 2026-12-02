@@ -1,0 +1,51 @@
+{
+  "id": "hepatology.chapter.liver-diagnostics",
+  "subjectId": "hepatology",
+  "title": {
+    "ko": "간검사와 황달의 기전별 접근",
+    "en": "Liver Tests and Jaundice"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "hepatology.liver-diagnostics.bilirubin-transport",
+      "title": {
+        "ko": "빌리루빈의 생성·포합·배설",
+        "en": "Bilirubin Production, Conjugation and Excretion"
+      },
+      "path": "domains/05-internal-medicine/subjects/hepatology/chapters/liver-diagnostics/sections/hepatology.liver-diagnostics.bilirubin-transport.json"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.test-patterns",
+      "title": {
+        "ko": "간검사의 손상 양상과 기능 평가",
+        "en": "Patterns of Liver Injury and Functional Assessment"
+      },
+      "path": "domains/05-internal-medicine/subjects/hepatology/chapters/liver-diagnostics/sections/hepatology.liver-diagnostics.test-patterns.json"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.unconjugated-jaundice",
+      "title": {
+        "ko": "비포합 고빌리루빈혈증",
+        "en": "Unconjugated Hyperbilirubinemia"
+      },
+      "path": "domains/05-internal-medicine/subjects/hepatology/chapters/liver-diagnostics/sections/hepatology.liver-diagnostics.unconjugated-jaundice.json"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.cholestatic-jaundice",
+      "title": {
+        "ko": "포합 고빌리루빈혈증과 담즙정체",
+        "en": "Conjugated Hyperbilirubinemia and Cholestasis"
+      },
+      "path": "domains/05-internal-medicine/subjects/hepatology/chapters/liver-diagnostics/sections/hepatology.liver-diagnostics.cholestatic-jaundice.json"
+    },
+    {
+      "id": "hepatology.liver-diagnostics.liver-injury-workup",
+      "title": {
+        "ko": "간손상 원인의 감별과 경과 해석",
+        "en": "Differential Diagnosis and Time Course of Liver Injury"
+      },
+      "path": "domains/05-internal-medicine/subjects/hepatology/chapters/liver-diagnostics/sections/hepatology.liver-diagnostics.liver-injury-workup.json"
+    }
+  ]
+}

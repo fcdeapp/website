@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "urology.urinary-stones.metabolic-prevention",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.002",
+      "sourceSha256": "24dd16ed144b5987eac80286b3f981dff33c2236458bf50c706350096e5948cf",
+      "sourceLengthUtf16": 199,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.003",
+      "sourceSha256": "f337c8b5be3c62c15890468be97b3d67e1ef06d5129cb98ebdcafa888ce996f3",
+      "sourceLengthUtf16": 194,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.004",
+      "sourceSha256": "4428a3221cf563e498d6057ea5d85fe3ff5ce08641b82ca26de745c19707f5fc",
+      "sourceLengthUtf16": 204,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.006",
+      "sourceSha256": "977d4802260a95e62ec67d15f90ce96c6979ebd7e2429ab39b714d6c6e5a467f",
+      "sourceLengthUtf16": 207,
+      "annotations": [
+        {
+          "id": "ann.619a408d3aa092cced1d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 167,
+            "end": 207,
+            "exact": "검사 준비 때문에 갑자기 식단을 바꾸면 평소 위험을 과소평가할 수 있다.",
+            "prefix": "와 수분 상태를 반영할 때 장기 예방에 유용하다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 조건과 한계를 담은 핵심 구간",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.007",
+      "sourceSha256": "e7a863fa2b88c8a281093d48fdeca647317a972fd5aa469b5f8bde83af30db6c",
+      "sourceLengthUtf16": 195,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.008",
+      "sourceSha256": "f459228c2cfa5e95232852487837f886dfdaa4cedf2600c8c82e58703486cd07",
+      "sourceLengthUtf16": 203,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.009",
+      "sourceSha256": "bb75ba5a7d31bc018b6ae3cae4b30b428ae1e5f0ef18c39e07426ecf63b3112d",
+      "sourceLengthUtf16": 192,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.010",
+      "sourceSha256": "66af3bbbb8c727cac8ee3f3b33b1bfb11ac81fdb04213593ca7a732326e914ab",
+      "sourceLengthUtf16": 196,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.012",
+      "sourceSha256": "95c46c998acd561823e2de5f8cf15fc9c27184522ccf544383b1f28c468b3daa",
+      "sourceLengthUtf16": 202,
+      "annotations": [
+        {
+          "id": "ann.8a75a84b04e44b846482",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 92,
+            "end": 97,
+            "exact": "식이 칼슘",
+            "prefix": "설사나 산 부하가 있는지, 나트륨 섭취가 많은지, ",
+            "suffix": "을 지나치게 제한했는지 확인한다. 참고범위 안의 결"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physiology.endocrine.calcium-phosphate",
+          "targetDocumentId": "physiology.endocrine.calcium-phosphate"
+        },
+        {
+          "id": "ann.b8c699fb63a616493ad7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 159,
+            "end": 163,
+            "exact": "과포화도",
+            "prefix": "성분과 다른 항목의 조합에 따라 의미가 달라진다. ",
+            "suffix": "는 이러한 조합을 정리하는 데 도움이 되지만 채집의"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C10.supersaturation",
+          "targetDocumentId": "urology.urinary-stones.supersaturation"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.013",
+      "sourceSha256": "0d646bd477c6c4ab97ce6fa845fbfd0f8acdbc0dd8b0c665be3d9e5d11ab8058",
+      "sourceLengthUtf16": 202,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.015",
+      "sourceSha256": "8eb6d9ab5c10ba8230ef4e0649a5f91452c0e6e78e95c1c0d032ddf861535245",
+      "sourceLengthUtf16": 205,
+      "annotations": [
+        {
+          "id": "ann.1cb02853a2cb65a4e9d2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 85,
+            "end": 154,
+            "exact": "이는 모든 환자가 같은 양의 물을 마시라는 뜻이 아니며, 발한과 기후, 활동 및 장관 손실에 따라 필요한 섭취량이 달라진다.",
+            "prefix": "량 2.5 L 이상을 달성하도록 섭취를 조절한다. ",
+            "suffix": " 심부전이나 진행된 신질환 등 체액 과부하 위험이 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 조건과 한계를 담은 핵심 구간",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.016",
+      "sourceSha256": "fb34beac9431a4ac9268d859fa3ba1f0d6b1154f8ba95c1da764445767f44733",
+      "sourceLengthUtf16": 204,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.017",
+      "sourceSha256": "a5ce9fc9ba9ad6352a298bf29c664ad1167f304cd10c7721351def89820e3216",
+      "sourceLengthUtf16": 177,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.018",
+      "sourceSha256": "4afbf678d860971b355c90a0246fe2389ee9c2622f887b186327b6287042dd27",
+      "sourceLengthUtf16": 188,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.019",
+      "sourceSha256": "678e7a5fc8fa01020f592778def89a24de46f2535f868f07df317467caa9e770",
+      "sourceLengthUtf16": 207,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.020",
+      "sourceSha256": "bd803a6bd05261c45de78303198a89352f2a6c3159d8a144b53b1d5212b5a115",
+      "sourceLengthUtf16": 201,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.022",
+      "sourceSha256": "5431580670d4264d16b8806740efaa233dc299a9060498b7a8cbf825e139b833",
+      "sourceLengthUtf16": 189,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.023",
+      "sourceSha256": "c020f7e155e00f68ae889f8b1f193d29c2fa49556b27452177e74c4f1f334c00",
+      "sourceLengthUtf16": 193,
+      "annotations": [
+        {
+          "id": "ann.a3c909164d920f12268f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 68,
+            "end": 72,
+            "exact": "고칼슘뇨",
+            "prefix": "을 줄이는 데 사용된다. 재발성 칼슘석과 지속적인 ",
+            "suffix": "에서 영양 조정 뒤 선택할 수 있지만, 요중 칼슘 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C10.hypercalciuria",
+          "targetDocumentId": "urology.urinary-stones.composition-causes"
+        },
+        {
+          "id": "ann.4516ab011ad65d6bff3c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 94,
+            "end": 128,
+            "exact": "요중 칼슘 감소가 실제 재발 감소를 언제나 보장하지는 않는다.",
+            "prefix": "인 고칼슘뇨에서 영양 조정 뒤 선택할 수 있지만, ",
+            "suffix": " 최근 무작위시험 결과와 지침의 권고 강도 차이를 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 조건과 한계를 담은 핵심 구간",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.024",
+      "sourceSha256": "8d0a940aa71e7b4819aad7b68e953c4a03ac9f72bd4d72192e536e3dd5bcb7d4",
+      "sourceLengthUtf16": 177,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.025",
+      "sourceSha256": "51c19b1b262d25bf8e3f99abec4dc1bd329d492fc8891363b382a651bbc7a68c",
+      "sourceLengthUtf16": 191,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.027",
+      "sourceSha256": "87d24d04d2c7cfef35caf3043c445d610d54711de6f1dd912cf02a21c55af062",
+      "sourceLengthUtf16": 202,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.028",
+      "sourceSha256": "84231cb928b2a2a098937226412733cc3836e6a6ecaf1e534fd57145b9a9af57",
+      "sourceLengthUtf16": 178,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.029",
+      "sourceSha256": "c54b453ce9593bf03230dd7698858f050de99e8908d7001623938521e1162dd1",
+      "sourceLengthUtf16": 196,
+      "annotations": []
+    },
+    {
+      "blockId": "urology.urinary-stones.metabolic-prevention.b.030",
+      "sourceSha256": "31f56934f2d9f71490bf708be111952d601ba7532df31c71028c0871398e16e8",
+      "sourceLengthUtf16": 209,
+      "annotations": []
+    }
+  ]
+}

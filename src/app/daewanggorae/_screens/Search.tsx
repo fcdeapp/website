@@ -6,6 +6,7 @@ import { searchIndex } from "../_lib/repository";
 import { useLoad } from "../_lib/hooks";
 import type { SearchDocument } from "../_lib/types";
 import { Heading, Row, State, url } from "../_components/UI";
+import { courseOf } from "../_components/CourseSwitch";
 import s from "../daewanggorae.module.css";
 const labels: Record<SearchDocument["kind"], string> = {
   domain: "분야",
@@ -20,7 +21,7 @@ const labels: Record<SearchDocument["kind"], string> = {
 function destination(d: SearchDocument) {
   switch (d.kind) {
     case "domain":
-      return url("textbook") + "?domain=" + encodeURIComponent(d.id);
+      return url("textbook") + "?track=" + courseOf(d) + "&domain=" + encodeURIComponent(d.id);
     case "subject":
     case "chapter":
     case "lesson":
@@ -39,9 +40,10 @@ export default function Search() {
   const params = useSearchParams(),
     [query, setQuery] = useState(params.get("q") || "");
   const [kind, setKind] = useState("");
+  const [track, setTrack] = useState("");
   const q = useDeferredValue(query);
   const r = useLoad(getSearchIndex, "search");
-  const results = r.data ? searchIndex(r.data, q, 300) : [];
+  const results = r.data ? searchIndex(r.data, q, 300, d => (!kind || d.kind === kind) && (!track || courseOf(d) === track)) : [];
   const filtered = results.filter((d) => !kind || d.kind === kind);
   return (
     <>
@@ -57,6 +59,7 @@ export default function Search() {
         />
       </label>
       <div className={s.filters}>
+        <label className={s.field}>학습 과정<select value={track} onChange={e=>setTrack(e.target.value)}><option value="">전체</option><option value="medicine">의학</option><option value="mdeet">MDEET</option></select></label>
         <label className={s.field}>
           자료 종류
           <select value={kind} onChange={(e) => setKind(e.target.value)}>

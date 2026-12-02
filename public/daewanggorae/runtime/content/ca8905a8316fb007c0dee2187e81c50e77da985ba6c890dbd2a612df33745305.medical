@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gastroenterology.esophagus.swallowing-dysphagia",
+  "subjectId": "gastroenterology",
+  "chapterId": "esophagus",
+  "title": {
+    "ko": "삼킴 생리와 삼킴곤란의 임상 분류",
+    "en": "Swallowing Physiology and Clinical Classification of Dysphagia"
+  },
+  "learningObjectives": [
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.lo.01",
+      "text": "삼킴 단계별 추진·기도 보호·괄약근 이완을 연결하여 장애 위치를 설명한다."
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.lo.02",
+      "text": "음식 성상과 발생 시점·진행 양상으로 구인두·식도 원인 및 긴급성을 구분한다."
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.lo.03",
+      "text": "VFSS·FEES·내시경·조영·내압검사가 답하는 질문과 한계를 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "음식덩이의 이동과 압력 장벽"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.002",
+      "type": "paragraph",
+      "markdown": "삼킴은 음식덩이를 입에서 위로 옮기면서 기도로의 유입과 역류를 억제하는 감각·운동 과정이다. 구강 준비 단계에서는 저작과 침이 음식의 크기와 점도를 바꾸고 혀와 볼이 내용물을 모은다. 이어 혀가 입천장에 압력을 가하면서 음식덩이를 뒤로 보낸다. 치아의 결손, 구강 건조, 혀의 약화는 같은 고형식을 먹더라도 필요한 준비 시간과 추진력을 달라지게 한다. 입안에 음식이 남는 증상은 식도 내강의 폐색과 다른 위치의 문제를 시사한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.003",
+      "type": "paragraph",
+      "markdown": "인두 단계에서는 음식의 전방 추진과 기도 보호가 짧은 시간 안에 조화를 이루어야 한다. 물렁입천장의 상승은 코인두로의 역류를 줄이고, 후두 폐쇄와 후두·목뿔뼈의 위앞쪽 이동은 음식과 공기의 경로를 분리한다. 상부식도괄약근은 신경성 이완만으로 열리는 것이 아니라 후두·목뿔뼈의 움직임에 의한 견인과 음식덩이의 압력에도 영향을 받는다. 따라서 인두의 추진력이 약하거나 괄약근이 열리는 시점이 늦으면 통로에 고정 협착이 없어도 잔류와 삼킴 후 흡인이 생길 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.004",
+      "type": "paragraph",
+      "markdown": "식도 단계에서는 상부식도괄약근 아래로 들어온 음식덩이를 식도 몸통의 순차 수축이 운반하고, 하부식도괄약근이 통과에 맞추어 이완한다. 삼킴에 뒤따르는 일차 연동과 잔류 내용물의 팽창 자극에 따른 이차 연동은 식도 청소에 기여한다. 중력은 세운 자세의 이동을 돕지만 정상 식도의 추진을 대신하지 않는다. 식도운동질환에서는 내강이 열려 있어도 추진과 출구 이완의 조합이 어긋나므로 내시경에서 통로가 보인다는 사실만으로 운반 기능이 정상이라고 판단하기 어렵다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "증상이 발생하는 시점"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.006",
+      "type": "paragraph",
+      "markdown": "삼킴곤란(dysphagia)은 음식이나 액체를 삼키거나 이동시키는 데 어려움을 느끼는 증상이다. 삼킬 때 통증이 생기는 삼킴통증(odynophagia), 삼키지 않을 때에도 목에 덩이가 있는 듯한 인두이물감(globus)과 구별하여 문진한다. 이 증상들은 함께 나타날 수 있다. 인두이물감이 있다는 표현을 들었을 때 실제 음식 통과 장애가 있는지, 식사와 무관한 감각인지 확인하면 필요한 검사의 우선순위를 정하기 쉽다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.007",
+      "type": "paragraph",
+      "markdown": "삼키기 시작하기 어렵고 음식이 입이나 코로 되돌아오거나 식사 직후 기침·젖은 목소리가 나타나면 구인두 기능 장애를 의심한다. 뇌졸중, 신경퇴행질환, 신경근질환과 두경부 수술·방사선치료 병력은 이러한 가능성을 높인다. 반면 삼킨 뒤 가슴 안에서 걸리는 느낌은 식도 원인을 시사한다. 다만 환자가 목을 가리키는 위치와 병변 위치는 일치하지 않을 수 있다. 아래쪽 식도의 병변도 목 부위의 막힘으로 느껴질 수 있어 지목한 부위만으로 검사 범위를 좁히지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.008",
+      "type": "paragraph",
+      "markdown": "구인두 삼킴장애에서는 음식이 성대 아래로 들어가는 흡인이 기침 없이 일어날 수 있다. 감각 저하와 기침 반응 저하가 있으면 겉으로 조용히 식사해도 기도 보호가 실패할 수 있기 때문이다. 반복되는 폐렴, 식사 중 호흡 변화, 분비물 처리의 어려움과 체중 감소를 함께 살핀다. 반대로 기침이 있다는 이유만으로 모든 식도 검사를 생략할 수도 없다. 식도 내 저류물이 역류하여 기도로 들어가는 경로와 구인두 단계의 직접 흡인은 발생 기전이 다르다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "음식 성상과 시간 경과가 주는 단서"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.010",
+      "type": "paragraph",
+      "markdown": "고형식에서 먼저 문제가 생기는 양상은 내강 직경이나 팽창 능력의 제한을 시사한다. 덩이가 큰 고기나 빵이 걸리다가 더 부드러운 음식까지 어려워진다면 폐색의 진행을 의심한다. 처음부터 고형식과 액체 모두에서 증상이 나타나면 운동 이상을 고려한다. 이 구분은 병력을 정리하는 출발점이다. 심한 구조적 폐색은 액체도 막고, 염증으로 인한 통증이나 식사 습관의 변화는 전형적인 고형식·액체의 구분을 흐리게 할 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.011",
+      "type": "paragraph",
+      "markdown": "간헐적인 고형식 걸림은 고리나 호산구성 식도염에서 나타날 수 있고, 지속적으로 악화하는 삼킴곤란은 종양과 진행성 협착의 평가를 요구한다. 이완불능증에서도 증상이 서서히 심해지고 체중이 줄 수 있으므로 체중 감소 자체가 악성종양에만 특이적이지는 않다. 증상 기간, 악화 속도, 삼킴통증, 출혈의 단서와 기존 질환을 함께 놓아 사전 가능성을 비교한다. 환자가 어떤 음식을 먹지 않게 되었는지도 발병 시점을 판단하는 데 도움이 된다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.012",
+      "type": "paragraph",
+      "markdown": "물을 곁들여야 음식이 내려가거나 식사를 매우 오래 하고, 작은 조각만 먹거나 특정 음식을 피하는 행동은 통과 장애를 보상하는 방식일 수 있다. 환자는 이러한 습관에 적응하여 삼킴곤란이 없다고 대답하기도 한다. 평소 식사와의 차이, 음식 걸림의 실제 경험, 식사 중단과 역류의 빈도를 구체적으로 확인한다. 이러한 행동을 기록하면 검사 전 증상 부담과 치료 후 기능 회복을 비교할 수 있으며, 단순한 증상의 유무보다 질환의 영향을 잘 드러낼 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "긴급성을 결정하는 소견"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.014",
+      "type": "paragraph",
+      "markdown": "음식이 갑자기 걸린 뒤 침도 삼키지 못하고 흘리는 경우에는 완전 식도 폐색을 의심한다. 흉통과 호흡 곤란, 발열, 피하기종 또는 순환 불안정이 동반되면 흡인이나 천공의 가능성을 함께 평가한다. 이 상황은 만성 삼킴곤란의 외래 검사 순서와 구분한다. 기도와 분비물 처리 능력을 먼저 확인하고 응급 내시경 또는 관련 처치를 준비한다. 음식물을 밀어 넣기 위해 반복해서 물이나 다른 음식을 먹게 하는 방법은 흡인과 손상을 늘릴 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.015",
+      "type": "paragraph",
+      "markdown": "진행성 증상, 설명되지 않는 체중 감소, 위장관 출혈이나 빈혈은 구조적 병변을 신속히 확인할 근거가 된다. 삼킴곤란이 새로 생긴 환자에게 역류 증상이나 기존 속쓰림이 함께 있다는 이유만으로 산 억제제 반응을 오래 기다리지 않는다. 통과 장애의 원인과 긴급성을 정하는 과정에서는 영양·수분 섭취가 얼마나 유지되는지도 평가한다. 동일한 내강 병변이라도 실제로 먹고 마실 수 없는 환자는 검사와 영양 지원의 필요성이 더 크다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "관찰하려는 기능에 따른 검사 선택"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.017",
+      "type": "paragraph",
+      "markdown": "구인두 장애가 의심되면 신경학적 진찰과 구강·후두 기능, 의식과 자세 및 실제 식사 상태를 평가하고 필요에 따라 기기 검사를 시행한다. 비디오투시삼킴검사(VFSS)는 조영 음식덩이의 이동을 통해 구강·인두와 상부 식도 통과를 동적으로 관찰한다. 음식의 양과 성상을 바꾸거나 보상 자세를 적용하여 흡인이 생기는 시점과 잔류를 비교할 수 있다. 짧은 검사 시간에 관찰된 수행이 하루 전체의 피로와 식사 환경까지 그대로 대표하는 것은 아니므로 검사 조건을 함께 기록한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.018",
+      "type": "paragraph",
+      "markdown": "내시경삼킴검사(FEES)는 코를 통해 접근하여 인두·후두와 분비물을 관찰하고 침상에서도 반복 평가할 수 있다. 방사선 노출이 없고 실제 음식과 피로의 영향을 살피기 좋지만, 삼키는 순간에는 조직의 접근으로 영상이 가려지는 구간이 있다. 구강 단계와 식도 전체를 연속해서 보여 주는 검사도 아니다. 두 검사는 서로 다른 관찰 범위를 가지므로 환자의 상태와 확인하려는 기능에 맞추어 선택한다. 재활에서의 보상 전략과 식이 조정은 기존 「삼킴장애와 흡인 위험의 평가」 단원에 연결하여 다룬다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.019",
+      "type": "paragraph",
+      "markdown": "식도 삼킴곤란에서는 상부위장관내시경으로 점막과 내강을 관찰하고 필요한 조직을 얻는 것이 일반적인 평가의 중심이다. 내시경은 종양, 협착, 염증을 확인하고 일부 병변을 치료할 수 있다. 점막이 정상처럼 보이더라도 호산구성 식도염을 의심하면 조직검사가 필요할 수 있다. 협착이 매우 좁거나 복잡한 경우에는 조영검사가 길이와 형태를 먼저 파악하는 데 유용하다. 이때 시행 순서는 완전 폐색 여부와 천공 위험 및 검사로 얻으려는 정보에 따라 조정한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.020",
+      "type": "paragraph",
+      "markdown": "바륨 식도조영검사는 음식이 지나는 공간의 윤곽과 조영제의 통과를 보여 주며 고리, 게실, 외부 압박과 출구 통과의 평가를 보완한다. 일정한 시간에 남은 조영제를 보는 시간측정 바륨검사는 저류와 배출을 비교하는 데 쓰인다. 비디오투시삼킴검사와 이름이 비슷해도 식도 전체의 형태·배출을 묻는 검사 목적은 다르다. 점막의 세포 수준 이상은 조직검사가 필요하고, 압력과 이완의 시간적 관계는 식도내압검사가 필요하므로 조영검사 하나가 모든 평가를 대체하지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.swallowing-dysphagia.b.021",
+      "type": "paragraph",
+      "markdown": "내시경과 필요한 생검에서 통과 장애의 원인이 밝혀지지 않으면 고해상도 식도내압검사로 몸통 연동과 식도위접합부 이완을 평가한다. 검사 결과는 증상과 구조 평가에 이어 해석하며, 경계 소견은 조영검사나 관강 확장성 검사로 보완할 수 있다. 구조·점막·운동의 평가가 적절히 이루어진 뒤에는 기능성 삼킴곤란도 고려한다. 정상 내시경만으로 기능성 질환을 바로 진단하면 운동질환이나 조직 수준의 염증을 놓칠 수 있다. 이 진단은 해당 원인을 확인하는 데 필요한 검사가 충분했는지에 의존한다.",
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "소화기내과 전문의의 독립적인 문단별 의학 검수 미실시",
+      "실서비스 호스트의 실제 라우트·클릭·스크롤 복원 미검증",
+      "독립 집필 및 내부 중복 대조는 수행했으나 전용 표절 검사·법률 검토 미실시"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.swallowing-dysphagia.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

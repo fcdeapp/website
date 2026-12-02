@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "diagnostic-pathology.integrated-diagnosis.molecular-methods",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.002",
+      "sourceSha256": "d48550fa53dad904e9981257524387ef3fcb0e67594a4913d4154b99ffdcd952",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.d1ab9dee2148033a458b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 175,
+            "end": 181,
+            "exact": "단백질 염색",
+            "prefix": " 전사와 번역 및 분해의 조절이 개입한다. 따라서 ",
+            "suffix": "과 DNA 분석이 다르게 나왔을 때 어느 쪽을 무조"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C04.immunohistochemistry",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.stains-panels"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.003",
+      "sourceSha256": "f1e5af37536f13daaceadcbaaa9a0247c549d7282587c5ee7a4cf047c582564d",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.004",
+      "sourceSha256": "5a0626ea1709014d8386e3c93cb7d6d5af4d9e69f46fa62f2098707974de3b0f",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.005",
+      "sourceSha256": "d29abb0fa82d16254fbaedf8459d71cdd3c8200bbd2a602a25dd5d494a9780bb",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.007",
+      "sourceSha256": "9c01ff0be8bd117edbeb69660c0465b9abc715b61c51c18808286625f51aa125",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.008",
+      "sourceSha256": "307bd2dbb7cead4227028d4ce4fc53ad84d7aed55b766e7597e830657889c49c",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.009",
+      "sourceSha256": "505c2940f92d5d00e3efd442f37892dbf65496e395dbd54080bb4444ea1df088",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.011",
+      "sourceSha256": "a1ec6187c30f3084f2b7af3cc4e2244cbe0e62b89fd4fec14a348f8b26703fcb",
+      "sourceLengthUtf16": 264,
+      "annotations": [
+        {
+          "id": "ann.b6665f4c2f54e8b6f4f3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 80,
+            "end": 85,
+            "exact": "표적 패널",
+            "prefix": "편을 병렬로 읽고 기준 서열과 비교하는 과정이다. ",
+            "suffix": "은 선택한 유전자 또는 영역을 농축하므로 어떤 부위"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pathology.genetic.molecular-diagnostics",
+          "targetDocumentId": "pathology.genetic.molecular-diagnostics"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.012",
+      "sourceSha256": "c46b667121b6cf8d1891c884d1973e43b2e35f5dc8897f94550303c60799692c",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.013",
+      "sourceSha256": "1b5d1af6e9011dc1a5b229b7d3c075555fcc948e71535878e1ecb7ba43cf3fd7",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.015",
+      "sourceSha256": "cd035cf194ce8f03a1a81d44f470d0d770dd26cc68ef6f7e2297e62f662966dd",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.016",
+      "sourceSha256": "107ead443b1257e3c3202604f36614a6c848cbd66ec48ebfe9cf907ad79cbad3",
+      "sourceLengthUtf16": 276,
+      "annotations": [
+        {
+          "id": "ann.c97e3bb4ff7590e89053",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 78,
+            "end": 102,
+            "exact": "이는 종양세포 비율과 다른 분모를 사용한다.",
+            "prefix": "위치의 서열 중 변이를 지지하는 부분의 비율이다. ",
+            "suffix": " 계산 원리를 위한 가상 모형에서 모든 세포가 이배"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "종양함량과 VAF의 분모 차이",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.017",
+      "sourceSha256": "8bb00b4f202106d6c86b1672c3930f979128a0cc51e3ec12964e128485d353be",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.54e3c00bc3caa862c0eb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 43,
+            "exact": "검출한계는 정해진 검체 조건과 변이형에서 검사실이 검출 성능을 확인한 범위다.",
+            "prefix": "",
+            "suffix": " 예를 들어 낮은 종양함량 때문에 기대되는 변이 분"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검출한계의 적용 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.019",
+      "sourceSha256": "4c1d0505ecea95a743c8e5921341663880bd7b736dcd0ff06e137f96adec9f0a",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.020",
+      "sourceSha256": "1866919e1e7e3e06ca2c1d6dbcd0e179fe538750814bf3d45f33b8dbf4f755f4",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.021",
+      "sourceSha256": "1cba64328d7cedf807e478d42f9f9b8d660161343854466a4bbb50b9487389ac",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.022",
+      "sourceSha256": "bb95bf09c00acf93852503ea59e87d89210800434ae403c3318c66bd37644400",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.023",
+      "sourceSha256": "b39bbea99255278f6469ad625f40aa8d96c7d125a998034dbfb48383b3f925f8",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.024",
+      "sourceSha256": "ae5cee97c16b9f84a5f46ee8b4b4a6b201dc9984b18215758b53ac5e8dfaea69",
+      "sourceLengthUtf16": 243,
+      "annotations": [
+        {
+          "id": "ann.37ec459cd264d9567455",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 48,
+            "end": 119,
+            "exact": "충분한 분석이 이루어진 영역의 미검출, 품질 부족으로 평가하지 못한 영역, 설계에 포함되지 않은 영역을 구분하여 전달해야 한다.",
+            "prefix": ", 유효한 검출한계와 품질 조건 안에서 해석한다. ",
+            "suffix": " 추가 검사는 첫 검사와 다른 빈틈을 메울 수 있어"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "음성·실패·범위 밖의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    }
+  ]
+}

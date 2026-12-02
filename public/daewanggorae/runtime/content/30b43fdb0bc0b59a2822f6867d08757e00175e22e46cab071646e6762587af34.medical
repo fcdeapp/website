@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "obstetrics.labor.fetal-monitoring",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.002",
+      "sourceSha256": "dafa6454c9dc69f604db10b70ad5b15ed3b41b5c384feb89d5c428d8156ebdf5",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.29cf237fbc7abb3d2567",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 178,
+            "end": 233,
+            "exact": "심박 기록은 이런 생리에 대한 간접 정보이며 태아의 혈액가스나 뇌 손상을 직접 측정한 값은 아니다.",
+            "prefix": "은 채 반복되면 대사성 산증으로 이어질 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.003",
+      "sourceSha256": "f2d583701b23c69d96bd65410e2dbe709752ff5efe516d0a672bc6b1301deab8",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.b492965f648a2d680efc",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 12,
+            "end": 20,
+            "exact": "태반 기능 저하",
+            "prefix": "같은 수축 양상에서도 ",
+            "suffix": "나 모체의 빈혈·저산소증·저혈압이 있으면 태아가 이"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.placenta.exchange-endocrine",
+          "targetDocumentId": "obstetrics.placenta.exchange-endocrine"
+        },
+        {
+          "id": "ann.72e1429834d887785e2a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 61,
+            "end": 65,
+            "exact": "성장제한",
+            "prefix": "·저혈압이 있으면 태아가 이용할 여유가 달라진다. ",
+            "suffix": "과 기존 태반 기능 평가, 모체의 현재 활력징후를 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.fetal-assessment.growth-doppler",
+          "targetDocumentId": "obstetrics.fetal-assessment.growth-doppler"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.004",
+      "sourceSha256": "89ef3e7e0cfb4811bcc34a9e8a549e8c787c3ed47b57f06e5e0b273921fd661f",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.006",
+      "sourceSha256": "2422944418580f7f7378f6ad5221d8eee2b707e058e3ab20e1f8477053e67827",
+      "sourceLengthUtf16": 291,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.007",
+      "sourceSha256": "18b1904ebb24715652269e1d8b526fae4c4732c3b130e5bf2ee04fe76b9c9852",
+      "sourceLengthUtf16": 272,
+      "annotations": [
+        {
+          "id": "ann.7b7f22cbfbcb8ab06a77",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 199,
+            "end": 204,
+            "exact": "분만 진행",
+            "prefix": "기준 심박이 상승하면 더 자주 확인하고 모체·수축·",
+            "suffix": "을 재평가하며 지속 CTG로 전환할 필요를 판단한다"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.labor.onset-stages",
+          "targetDocumentId": "obstetrics.labor.onset-stages"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.008",
+      "sourceSha256": "00a63c50476166f1783f5a2fc733ede27c6b8742de3d3a3c4904615666348989",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.010",
+      "sourceSha256": "6b73461ab7049ce94a4b4fa28da4a4e3bee868c813f2130c9d8a0d395bb603a3",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.011",
+      "sourceSha256": "2424a18462830aacc594d412c4cc56f88040ced050d0cf95b48c1f4f6ca0a857",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.012",
+      "sourceSha256": "495656332f8dcb884f9f7b1523e497245aaa34b2d4da27fa10fa156441338aae",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.014",
+      "sourceSha256": "abae0d2149eb94a9df92a194a6c13cd5b2ee3fa5af82abe3cab43a694183f5f1",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.015",
+      "sourceSha256": "4f926a604b1faabbad97d56fcb5172e14d718d44b26461651325c583b58fcf79",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.016",
+      "sourceSha256": "8a1ca66e3f1597369634d5aae43c72acbdd47327b62d89f3729fc6dfd9cee82b",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.018",
+      "sourceSha256": "d54867595a75b38c96eb20ded98de3b2d49892154f6c1a28f0e62b64aad4d650",
+      "sourceLengthUtf16": 247,
+      "annotations": [
+        {
+          "id": "ann.4dfdab77ea0ecf1a5c3c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 157,
+            "end": 247,
+            "exact": "단지 변이도가 적다는 이유로 범주 III이라고 부르거나, 범주 II라는 이름만으로 모두 같은 위험과 처치를 부여하면 범주 정의와 실제 임상 상태를 모두 왜곡한다.",
+            "prefix": "사이의 범주 II는 다양한 중간 양상을 포함한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.019",
+      "sourceSha256": "f3cf2bba39676fd03720e439b734eb2f7a094583cb0e1fb03ffbaa11ed4cf147",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.021",
+      "sourceSha256": "c61ccd4bcd58a45185d6e09d091ebd0e94368a28bb4e7eef2324496ccb1b80c1",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.b0b095b4b8715a06a0e7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 37,
+            "end": 44,
+            "exact": "옥시토신 사용",
+            "prefix": " 생기면 산모의 자세와 혈압·산소화, 수축 빈도와 ",
+            "suffix": "을 확인하고 가능성이 높은 원인을 교정한다. 수축이"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.labor.dystocia-augmentation",
+          "targetDocumentId": "obstetrics.labor.dystocia-augmentation"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.022",
+      "sourceSha256": "ff15bd03727336168b3499ddccfb56f53cc25734ce235fe66f6e72865939506c",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.023",
+      "sourceSha256": "086bbcdf0714ff09a63d6ce8c34ff79f3982e28c1af8c6a652004e0227d1a928",
+      "sourceLengthUtf16": 294,
+      "annotations": [
+        {
+          "id": "ann.b25ac2c314f07c461ebb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 147,
+            "end": 202,
+            "exact": "지침에 제시된 9분이라는 지속시간을 그때까지 처치를 하지 않아도 되는 대기 허용량으로 읽지 않는다.",
+            "prefix": "유의한 위험 인자가 있으면 그보다 일찍 결정한다. ",
+            "suffix": " 교정 뒤에도 불량 기록이 지속되면 분만을 신속히 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "정의·측정 대상 또는 판단 전제를 담은 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "obstetrics.labor.fetal-monitoring.b.024",
+      "sourceSha256": "2e2912149abbcce4b495e773429ccc4b82f24d36e6de10215b18b31e1ca53cd7",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    }
+  ]
+}

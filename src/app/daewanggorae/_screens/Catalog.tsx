@@ -7,10 +7,13 @@ import { useLoad } from "../_lib/hooks";
 import { recordsOf, useRecords } from "../_lib/store";
 import { Heading, Row, Select, State, url } from "../_components/UI";
 import s from "../daewanggorae.module.css";
+import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
+import type { Track } from "../_lib/types";
 import SceneViewer from "../_components/SceneViewer";
 export function Home() {
   const r = useLoad(getCatalog, "catalog");
   const records = useRecords();
+  const [track, setTrack] = useState<Track>("medicine");
   const last = recordsOf(records, "progress").sort(
     (a, b) => b.updatedAt - a.updatedAt,
   )[0];
@@ -69,15 +72,16 @@ export function Home() {
           </section>
           {resumeScene && <section className={s.section}><h2>{resumeScene.title}</h2><SceneViewer sceneId={resumeScene.id} /></section>}
           <section className={s.section}>
-            <h2>의학 전 분야</h2>
+            <h2>과정별 교과서</h2>
+            <CourseSwitch value={track} onChange={setTrack} />
             {r.data ? (
-              r.data.domains.map((d, i) => (
+              r.data.domains.filter(d => courseOf(d) === track).map((d, i) => (
                 <Row
                   key={d.id}
                   number={String(i + 1).padStart(2, "0")}
                   title={d.title.ko}
                   detail={`${r.data!.subjects.filter((x) => x.domainId === d.id).length}개 과목`}
-                  href={url("textbook") + "?domain=" + d.id}
+                  href={url("textbook") + "?track=" + track + "&domain=" + d.id}
                 />
               ))
             ) : (
@@ -127,44 +131,34 @@ export function Textbook() {
   const r = useLoad(getCatalog, "catalog");
   const params = useSearchParams();
   const [domain, setDomain] = useState(params.get("domain") || "");
-  return (
-    <>
-      <Heading
-        title="의학 교과서"
-        detail="기초의학부터 임상의학까지, 과목별로 읽는 교과서"
-      />
-      {r.data ? (
-        <>
-          <div className={s.filters}>
-            <Select
-              label="분야"
-              value={domain}
-              onChange={setDomain}
-              options={[
-                { id: "", title: "전체 분야" },
-                ...r.data.domains.map((d) => ({ id: d.id, title: d.title.ko })),
-              ]}
-            />
-          </div>
-          <div className={s.catalog}>
-            {r.data.subjects
-              .filter((x) => !domain || x.domainId === domain)
-              .map((x, i) => (
-                <Row
-                  key={x.id}
-                  number={String(i + 1).padStart(2, "0")}
-                  title={x.title}
-                  detail={`${r.data!.lessons.filter((l) => l.subjectId === x.id).length}개 단원`}
-                  href={url("subject", x.id)}
-                />
-              ))}
-          </div>
-        </>
-      ) : (
-        <State error={r.error} retry={r.retry} />
-      )}
-    </>
-  );
+  const [chosenTrack, setTrack] = useState<Track | undefined>(params.get("track") === "mdeet" ? "mdeet" : undefined);
+  const track = chosenTrack || courseOf(r.data?.domains.find(d => d.id === domain));
+  const domains = r.data?.domains.filter(d => courseOf(d) === track) || [];
+  return <>
+    <Heading title="교과서" detail="목차를 펼쳐 공부할 과목을 선택하세요." />
+    <CourseSwitch value={track} onChange={value => { setTrack(value); setDomain(""); }} />
+    {r.data ? <>
+      <div className={s.filters}><Select label="분야" value={domain} onChange={setDomain}
+        options={[{id: "", title: "전체 분야"}, ...domains.map(d => ({id:d.id, title:d.title.ko}))]} /></div>
+      <div className={s.bookShelf}>
+        {domains.filter(d => !domain || d.id === domain).map(d => {
+          const subjects = r.data!.subjects.filter(x => x.domainId === d.id);
+          const lessons = r.data!.lessons.filter(x => x.domainId === d.id);
+          const number = String(domains.indexOf(d) + 1).padStart(2, "0");
+          return <details className={s.bookVolume} key={d.id} open={domain === d.id || undefined}>
+            <summary className={s.bookCover}>
+              <span className={s.bookTop}>{track === "medicine" ? "의학 교과서" : "MDEET 교과서"}<span>대왕고래.</span></span>
+              <span className={s.bookNumber}>{number}</span>
+              <h2>{d.title.ko}</h2>
+              <span className={s.bookBottom}>{subjects.length}개 과목 · {lessons.length}개 학습 절<span>목차 펼치기 +</span></span>
+            </summary>
+            <div className={s.bookContents}>{subjects.map((x, i) => <Row key={x.id} number={String(i+1).padStart(2,"0")}
+              title={x.title} detail={`${r.data!.lessons.filter(l=>l.subjectId===x.id).length}개 학습 절`} href={url("subject", x.id)} />)}</div>
+          </details>;
+        })}
+      </div>
+    </> : <State error={r.error} retry={r.retry} />}
+  </>;
 }
 export function Subject() {
   const id = useSearchParams().get("id") || "";
@@ -177,7 +171,7 @@ export function Subject() {
   return (
     <>
       <div className={s.breadcrumb}>
-        <Link href={url("textbook")}>교과서</Link>
+        <Link href={url("textbook") + "?track=" + courseOf(subject)}>교과서</Link>
         <span>
           {" "}
           / {c.domains.find((d) => d.id === subject.domainId)?.title.ko}
@@ -213,7 +207,7 @@ export function Chapter() {
   return (
     <>
       <div className={s.breadcrumb}>
-        <Link href={url("textbook")}>교과서</Link>
+        <Link href={url("textbook") + "?track=" + courseOf(sub)}>교과서</Link>
         <span>/</span>
         <Link href={url("subject", sub?.id)}>{sub?.title}</Link>
       </div>

@@ -1,0 +1,97 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "biotech-methods",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "단일 클론 항체와 잡종 세포",
+  "en": "Monoclonal Antibodies and Hybridomas"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies.lo.01",
+   "text": "HAT 배지에서 잡종 세포만 살아남는 원리를 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies.lo.02",
+   "text": "단일 클론 항체를 얻는 과정을 순서대로 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies.b.1d61c266f62a",
+   "type": "heading",
+   "level": 2,
+   "text": "한 클론, 한 항체"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies.b.9e7958306c66",
+   "type": "paragraph",
+   "markdown": "항원을 주사하여 얻은 혈청에는 여러 B 세포 클론이 만든 다클론 항체가 섞여 있다. 한 B 세포 클론이 만든 항체만 얻으려면 B 세포를 계속 키워야 하지만, B 세포는 배양에서 오래 분열하지 못한다. 그래서 계속 분열하는 골수종 세포와 B 세포를 융합하여 잡종 세포를 만든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies.b.eee0359297ef",
+   "type": "heading",
+   "level": 2,
+   "text": "HAT 배지로 고르기"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies.b.45dc477e949b",
+   "type": "paragraph",
+   "markdown": "세포는 뉴클레오타이드를 새로운 합성 경로와 구제 경로로 만든다. HAT 배지의 아미노프테린은 새로운 합성 경로를 막고, 하이포잔틴과 티미딘은 구제 경로의 재료가 된다. 구제 경로에 필요한 HGPRT가 없는 골수종 세포는 죽고, 융합하지 않은 B 세포는 HGPRT가 있지만 곧 분열을 멈춘다. B 세포의 HGPRT와 골수종 세포의 분열 능력을 함께 가진 잡종 세포만 계속 증식한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies.b.bbbc39453b6d",
+   "type": "paragraph",
+   "markdown": "살아남은 잡종 세포를 한 개씩 나누어 키운 뒤, 원하는 항원에 결합하는 항체를 내는 클론을 고르면 단일 클론 항체를 얻는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.monoclonal-antibodies.b.87c6addab418",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 세포 종류별로 새로운 합성 경로, 구제 경로, 분열 능력을 표로 정리하면 배지에서의 생존을 바로 판단할 수 있다."
+  }
+ ],
+ "keyFacts": [
+  "골수종 세포(HGPRT⁻) × B 세포 → 잡종 세포",
+  "HAT: 아미노프테린이 새로운 합성 경로 차단",
+  "살아남은 세포 중 원하는 항체를 내는 클론을 다시 선별"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.monoclonal-antibody",
+   "ko": "단일 클론 항체",
+   "en": "monoclonal antibody",
+   "definition": "한 B 세포 클론에서 만들어져 한 항원 결정기에만 결합하는 항체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.hybridoma-hat.001",
+  "question.mdeet.bio.immunity.elisa-standard-curve.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.pcr-restriction",
+  "mdeet-genetics.biotech-methods.dna-sequencing",
+  "mdeet-genetics.biotech-methods.blotting",
+  "mdeet-genetics.biotech-methods.cloning-vectors",
+  "mdeet-genetics.biotech-methods.genome-editing",
+  "mdeet-genetics.biotech-methods.quantitative-pcr"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/biotech-methods/sections/mdeet-genetics.biotech-methods.monoclonal-antibodies.json",
+ "prerequisites": []
+}

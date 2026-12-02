@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "hematology.hemolysis.immune-hemolysis",
+  "subjectId": "hematology",
+  "chapterId": "hemolysis",
+  "title": {
+    "ko": "면역 용혈성 빈혈",
+    "en": "Immune Hemolytic Anemia"
+  },
+  "learningObjectives": [
+    {
+      "id": "hematology.hemolysis.immune-hemolysis.lo.01",
+      "text": "온난 IgG·한랭 IgM·이중상 용혈소가 제거 경로에 미치는 영향을 설명한다."
+    },
+    {
+      "id": "hematology.hemolysis.immune-hemolysis.lo.02",
+      "text": "DAT 패턴과 위음성·비용혈성 양성, 수혈·약물 맥락을 구분한다."
+    },
+    {
+      "id": "hematology.hemolysis.immune-hemolysis.lo.03",
+      "text": "온난형과 CAD에서 치료 표적 및 수혈 지지의 역할을 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "항체의 성질과 적혈구 제거",
+      "id": "hematology.hemolysis.immune-hemolysis.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "면역 용혈성 빈혈은 적혈구에 대한 항체 반응이 실제 세포 수명을 줄인 상태다. 자가항체에 의한 용혈과 수혈·임신 뒤 생긴 동종항체에 의한 용혈을 구별하며, 약물 관련 항체 반응도 별도로 검토한다. 온난형과 한랭형의 구분은 항체가 반응하는 온도 특성을 바탕으로 한다. 이 특성은 면역글로불린 종류, 보체 활성화와 제거 장기의 차이로 이어지지만 특정 온도에 노출되었는지만으로 진단하지 않는다. 항체 검사와 용혈의 증거가 함께 필요하다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "온난 자가면역용혈성빈혈에서는 체온 부근에서 반응하는 IgG가 흔히 적혈구에 결합한다. 비장 대식세포의 Fc 수용체가 표면 IgG를 인식하면 세포 전체 또는 막 일부를 제거한다. 일부 막을 잃고 살아남은 적혈구는 표면적에 비해 부피가 큰 구형이 되어 비장 통과가 더 어려워진다. 보체가 함께 침착하면 간의 대식세포 제거도 기여한다. 이러한 과정은 도말의 구형적혈구, 혈관외 파괴와 비장비대를 연결하며, IgG 양만으로 파괴 속도가 결정되지는 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "한랭응집소질환(cold agglutinin disease, CAD)에서는 흔히 IgM이 낮은 온도의 말초 혈액에서 적혈구에 결합해 응집과 고전 보체경로 활성화를 일으킨다. 혈액이 다시 따뜻해지면서 IgM이 떨어져도 표면 보체 조각은 남을 수 있다. 보체로 표지된 세포는 주로 간에서 제거되고, 활성화가 말단경로까지 진행하면 혈관내 용혈도 늘어난다. 손끝의 청색증이나 한랭 관련 순환 증상과 빈혈은 서로 연관되지만 응집과 용혈이라는 서로 다른 결과를 반영한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "한랭 항체의 임상 효과는 낮은 온도에서의 역가뿐 아니라 어느 온도까지 반응하는지에 좌우된다. 체온에 가까운 범위에서도 반응하면 일상적인 말초 냉각만으로 결합이 가능해져 임상적 의미가 커질 수 있다. 건강인에게 낮은 역가의 한랭 반응이 검출되는 경우와 만성 용혈을 보이는 CAD를 구별하는 이유다. 골수의 클론성 B세포 질환과 관련된 CAD와 감염이나 명백한 다른 질환에 동반된 한랭응집소증후군도 원인 평가와 치료 계획에서 나누어야 한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.005"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "직접항글로불린검사의 해석",
+      "id": "hematology.hemolysis.immune-hemolysis.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "직접항글로불린검사(direct antiglobulin test, DAT)는 환자 적혈구 표면에 붙은 면역글로불린이나 보체를 검출한다. 양성 다특이 반응 뒤 단특이 시약으로 IgG와 C3d 등을 나누면 면역 반응의 단서를 얻는다. 온난형에서는 IgG 단독 또는 IgG와 보체가 함께 검출될 수 있고, CAD에서는 C3d가 주된 단서가 된다. 표면 IgM이 잘 검출되지 않아도 이미 시작된 보체 반응은 남을 수 있으므로 IgM 음성을 한랭 항체 관여의 배제 근거로 삼지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "IgG와 C3d가 함께 양성인 결과만으로 혼합형을 진단할 수는 없다. 보체를 활성화하는 온난 IgG도 같은 결과를 만들 수 있기 때문이다. 혼합형은 온난 자가항체와 임상적으로 유의한 한랭 항체의 증거를 각각 평가해야 한다. 반대로 C3d 단독 양성도 CAD 외의 원인에서 나타날 수 있다. 단특이 DAT의 패턴은 항체의 온도 범위, 용출 검사와 혈청 항체 평가, 증상 및 기저 질환을 선택적으로 추가하게 하는 출발점으로 사용한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "DAT 양성이 있어도 빈혈이 출혈이나 생산 감소 때문일 수 있고, 실제 용혈 없이 적혈구 표면 결합만 존재할 수도 있다. 최근 면역글로불린 투여와 수혈, 약물 및 단백질 이상은 검사 해석을 바꾼다. 반대로 항체 밀도가 낮거나 세척 중 결합이 소실되거나 통상 시약이 검출하지 못하는 동형이 관여하면 면역성 용혈인데도 음성일 수 있다. 임상적으로 설명되지 않는 용혈에서는 검사실과 검출 범위를 확인하고 확장 검사를 선택하되, 음성 면역성 용혈이라는 이름으로 다른 원인을 건너뛰지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "한랭응집이 강한 검체에서는 자동혈구분석기가 세포 덩어리를 한 세포처럼 처리하여 적혈구 수가 낮고 MCV와 MCHC가 비정상적으로 높아 보일 수 있다. 적절한 보온 뒤 재분석한 결과와 도말을 대조하면 이러한 영향을 확인할 수 있다. 혈색소, 적혈구 수와 헤마토크릿이 서로 맞지 않는 패턴은 검체 단계의 간섭을 의심하게 한다. 검사 전 보온이 필요한 항체 평가에서는 채혈부터 혈청 분리까지의 온도 관리도 결과에 영향을 주므로 검사실 지침에 맞춰 준비한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.010"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "기저 질환과 다른 면역성 원인",
+      "id": "hematology.hemolysis.immune-hemolysis.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "온난 자가면역용혈성빈혈의 원인 평가에는 자가면역 질환, 림프증식성 질환, 감염과 약물력이 포함된다. 빈혈이 처음 발견된 시점만으로 항체 반응이 일차성인지 이차성인지 결정하지 않는다. 림프절비대, 다른 혈구계열의 감소, 전신 증상과 기존 치료를 확인하면 필요한 추가 검사의 범위를 정할 수 있다. 원인 질환 치료가 용혈 개선에 기여할 수 있지만 급속한 빈혈의 지지 치료를 미룰 이유는 되지 않는다. 두 치료의 목표와 반응 시간은 서로 다를 수 있다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "최근 수혈 뒤 헤모글로빈이 기대만큼 증가하지 않거나 다시 감소하면 새 동종항체와 지연성 용혈수혈반응을 고려한다. 기존 자가항체가 넓게 반응하더라도 임상적으로 중요한 동종항체가 가려질 수 있다. 과거 항체 기록과 수혈 전 검체, DAT의 변화 및 용출·흡착 검사가 감별에 도움을 준다. 약물 관련 용혈도 투여와 증상 사이의 시간 관계를 확인한다. 의심 약물의 중단과 수혈의학적 평가는 면역 억제제의 증량만으로 대체할 수 없다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "발작성한랭혈색소뇨증(paroxysmal cold hemoglobinuria, PCH)은 CAD와 구별되는 면역성 용혈이다. 주로 소아의 감염 뒤 급성 혈관내 용혈로 나타날 수 있으며, 이중상 용혈소가 낮은 온도에서 결합하고 가온 단계에서 보체 매개 파괴를 일으킨다. 관련 항체는 흔히 IgG이므로 한랭 반응을 모두 IgM으로 외우면 이 질환을 놓친다. 임상 맥락에 맞춰 Donath–Landsteiner 검사를 의뢰하고 검체 조건을 확인한다. 병명에 한랭이 들어간다는 공통점만으로 CAD의 장기 치료를 그대로 적용하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.014"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "제거 경로를 바꾸는 치료",
+      "id": "hematology.hemolysis.immune-hemolysis.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "온난형에서 글루코코르티코이드는 면역 반응과 대식세포 매개 제거를 억제하는 초기 치료의 중심이다. 혈색소 회복뿐 아니라 LDH·빌리루빈과 망상적혈구, 수혈 필요의 변화를 추적하여 반응을 판단한다. 초기 반응 뒤 감량 과정에서 재발하거나 장기 의존이 생길 수 있으므로 혈색소가 한 번 회복된 것을 지속 관해와 동일시하지 않는다. 리툭시맙은 CD20 양성 B세포를 표적으로 항체 생성 경로를 줄이는 치료로 사용되며, 효과 발현과 감염 위험을 함께 고려한다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "비장절제는 온난형에서 항체로 표지된 적혈구의 주요 제거 장소를 줄이는 선택지다. 그러나 간에서의 제거와 항체 생성이 모두 사라지는 것은 아니고 수술·감염·혈전 위험이 남는다. 다른 면역억제 치료도 질환 경과와 동반 상태에 따라 선택하며, 반응이 없으면 진단과 기저 질환을 다시 평가한다. 항체 생성, IgG의 지속과 식세포 제거를 각각 겨냥하는 치료는 작동 단계가 다르다. 표적에 대한 생물학적 설명만으로 개별 환자의 반응이나 약제 간 우열을 확정하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "CAD에서는 보온과 한랭 노출 회피가 응집과 용혈 유발을 줄이는 기본 조치다. 지속적인 증상이 있으면 항체를 만드는 B세포 클론을 겨냥하거나 보체 반응을 차단하는 치료를 선택한다. 리툭시맙 기반 치료와 C1s 억제제 수팀리맙은 서로 다른 단계에 작용한다. 수팀리맙의 용혈 개선은 임상시험에서 확인되었지만, 항체 자체나 응집 능력이 제거되는 것은 아니다. 따라서 혈색소·빌리루빈의 호전과 말초 순환 증상의 반응을 별도로 평가하고 온난형의 스테로이드 전략을 일률적으로 적용하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "심한 빈혈에서 수혈은 산소운반을 지지하며 항체 반응을 치료하는 역할과 구별된다. 넓게 반응하는 자가항체 때문에 교차시험이 복잡해질 수 있으나, 생명을 위협하는 빈혈을 단지 모든 검사 적합성이 확보되지 않았다는 이유로 방치해서는 안 된다. 혈액은행과 긴급도를 공유하고 동종항체 위험, 기존 표현형·유전형과 이용 가능한 혈액을 검토한다. 치료 반응 추적에서도 수혈한 적혈구의 기여와 환자 자신의 생산 회복을 분리한다. 수혈 이후 수치만으로 면역 용혈 억제를 판정하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "용혈이 억제되었는데 빈혈이 남으면 철·엽산·비타민 B12 부족, 신장 기능 저하와 골수 억제를 다시 살핀다. DAT가 계속 양성이라는 이유만으로 임상적 실패로 분류하지 않으며, 반대로 표면 반응이 약해졌다는 사실만으로 장기 손상이 해결되었다고 보지 않는다. 활성 용혈기에는 혈전 위험도 함께 평가하고, 면역억제 중 발열은 기저 용혈의 악화와 감염을 동시에 검토한다. 치료의 종말점은 검사 반응 하나가 아니라 안정된 산소운반, 파괴 억제와 치료 부담의 균형이다.",
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.020"
+    },
+    {
+      "type": "table",
+      "data": {
+        "title": "면역성 용혈에서 표면 반응과 제거",
+        "columns": [
+          "유형",
+          "주요 반응의 예",
+          "검사 해석의 주의"
+        ],
+        "rows": [
+          [
+            "온난형",
+            "IgG와 Fc 매개 제거, 일부 보체",
+            "C3d 동반만으로 혼합형이 아님"
+          ],
+          [
+            "CAD",
+            "IgM이 시작한 고전경로와 C3 표지",
+            "현재 표면 IgM 음성이 기전을 배제하지 않음"
+          ],
+          [
+            "PCH",
+            "낮은 온도 결합 후 가온 시 용혈",
+            "이중상 IgG, Donath–Landsteiner 검사"
+          ]
+        ]
+      },
+      "verificationStatus": "draft",
+      "id": "hematology.hemolysis.immune-hemolysis.b.021"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 혈액내과 전문의의 문장별 검수 미실시",
+      "국내 약제별 허가·급여·특수대상 용법을 확정하는 처방 지침은 범위 밖"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.immune-hemolysis.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "hematology.anemia.reticulocytes",
+    "hematology.hemostasis.platelet-coagulation"
+  ]
+}

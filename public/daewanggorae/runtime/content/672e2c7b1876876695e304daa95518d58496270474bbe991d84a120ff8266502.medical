@@ -1,0 +1,117 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.prokaryotes.bacterial-growth",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "prokaryotes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "원핵세포의 특징과 세균의 생장",
+  "en": "Prokaryotic Cells and Bacterial Growth"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.lo.01",
+   "text": "원핵세포와 진핵세포의 구조를 비교한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.lo.02",
+   "text": "생장 곡선의 단계와 세대 시간을 계산한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.lo.03",
+   "text": "정균 작용과 살균 작용을 그래프로 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.b.138054d83beb",
+   "type": "heading",
+   "level": 2,
+   "text": "원핵세포의 구조"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.b.f0f015d3e98c",
+   "type": "paragraph",
+   "markdown": "원핵세포에는 핵막과 막으로 둘러싸인 세포 소기관이 없고, 원형 염색체가 세포질의 핵양체에 있다. 리보솜은 70S로 진핵세포의 80S와 다르며, 많은 세균은 펩티도글리칸 세포벽을 가진다. 이 차이들이 항생제의 표적이 된다. 페니실린은 세포벽 합성을, 테트라사이클린 등은 70S 리보솜의 번역을 막는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.b.eea1311269dd",
+   "type": "heading",
+   "level": 2,
+   "text": "지수 생장과 세대 시간"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.b.81aee7c742d2",
+   "type": "paragraph",
+   "markdown": "새 배지에 옮긴 세균은 적응하는 유도기를 거쳐 일정한 시간마다 수가 두 배가 되는 지수기에 들어간다. 영양분이 줄고 노폐물이 쌓이면 증식과 사멸이 맞먹는 정지기, 이어서 사멸기가 온다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.b.409d374bce8d",
+   "type": "equation",
+   "latex": "N_t = N_0 \\cdot 2^{n},\\quad n = \\frac{\\log N_t - \\log N_0}{\\log 2},\\quad g = \\frac{t}{n}",
+   "caption": "n은 세대 수, g는 세대 시간이다. 세로축을 로그 눈금으로 그리면 지수기는 직선이 된다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.b.85a3ba36545a",
+   "type": "heading",
+   "level": 2,
+   "text": "약물의 효과 읽기"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.b.27f687e93339",
+   "type": "paragraph",
+   "markdown": "정균 작용 약물은 증식을 멈추게 하므로 생균 수가 수평으로 유지되고, 약물을 없애면 다시 증식한다. 살균 작용 약물은 세균을 죽이므로 생균 수가 줄어든다. 세포 수를 탁도로 재면 죽은 세포도 계속 측정될 수 있으므로, 생균 수를 센 자료인지 확인해야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.bacterial-growth.b.913f210ccf4f",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 로그 눈금 세로축의 생장 곡선이 나온다. 눈금 하나가 10배임을 확인하고, 두 점 사이의 배수를 세대 수로 바꾼다. 약물 처리 시점 이후 곡선이 수평인지 하강인지로 작용을 구별한다."
+  }
+ ],
+ "keyFacts": [
+  "원핵세포는 핵막이 없고 70S 리보솜을 가진다.",
+  "지수기는 로그 눈금에서 직선이다.",
+  "정균은 수평, 살균은 감소"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.generation-time",
+   "ko": "세대 시간",
+   "en": "generation time",
+   "definition": "세균 수가 두 배가 되는 데 걸리는 시간"
+  },
+  {
+   "conceptId": "concept.mdeet.bacteriostatic-action",
+   "ko": "정균 작용",
+   "en": "bacteriostatic action",
+   "definition": "세균을 죽이지 않고 증식만 멈추게 하는 작용"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.growth-antibiotics.001"
+ ],
+ "relatedLessons": [
+  "mdeet-microbiology.prokaryotes.gene-transfer",
+  "mdeet-microbiology.prokaryotes.antibiotics",
+  "mdeet-microbiology.prokaryotes.cell-envelope",
+  "mdeet-microbiology.prokaryotes.catabolite-repression",
+  "mdeet-microbiology.prokaryotes.quorum-sensing"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/prokaryotes/sections/mdeet-microbiology.prokaryotes.bacterial-growth.json",
+ "prerequisites": []
+}

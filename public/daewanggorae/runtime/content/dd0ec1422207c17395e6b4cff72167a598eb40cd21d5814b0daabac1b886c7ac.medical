@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.alkene-reactions.halohydrin-formation",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "alkene-reactions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "할로하이드린 생성",
+  "en": "Halohydrin Formation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.halohydrin-formation.lo.01",
+   "text": "물이 있을 때 알켄에 X₂를 첨가하면 생기는 생성물의 위치와 입체 배치를 예측한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.halohydrin-formation.lo.02",
+   "text": "할로하이드린에서 에폭사이드가 생기는 과정을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.halohydrin-formation.b.f0da0dc23369",
+   "type": "heading",
+   "level": 2,
+   "text": "브로모늄 이온을 여는 물"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.halohydrin-formation.b.fa98f4408ebb",
+   "type": "paragraph",
+   "markdown": "Br₂가 알켄에 접근하면 고리 모양의 브로모늄 이온이 생긴다. 물이 용매로 많이 있으면 Br⁻ 대신 물이 브로모늄 이온의 탄소를 반대쪽에서 공격하여 OH와 Br가 anti로 붙은 할로하이드린이 생긴다. 브로모늄 이온의 C–Br 결합 중 더 치환된 탄소 쪽 결합이 더 길고 양전하를 더 많이 띠므로, 물은 더 치환된 탄소를 공격한다(마르코프니코프 방향).",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.halohydrin-formation.b.e95996b12c70",
+   "type": "heading",
+   "level": 2,
+   "text": "에폭사이드로의 고리 닫기"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.halohydrin-formation.b.f599023dc778",
+   "type": "paragraph",
+   "markdown": "할로하이드린을 염기로 처리하면 –OH가 알콕사이드가 되고, 이웃 탄소의 C–Br를 분자 안에서 SN2로 공격하여 에폭사이드가 생긴다. 이 반응은 O⁻와 Br가 anti 배치일 때 잘 일어나므로, anti 첨가로 만든 할로하이드린은 쉽게 에폭사이드가 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.halohydrin-formation.b.de02f2f5db3a",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12"
+   ],
+   "markdown": "**자료 해석 포인트.** 할로젠은 덜 치환된 탄소, OH는 더 치환된 탄소에 두고 두 기를 고리 반대쪽에 그린다."
+  }
+ ],
+ "keyFacts": [
+  "X₂/H₂O: OH는 더 치환된 탄소",
+  "anti 첨가",
+  "할로하이드린 + 염기 → 에폭사이드"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.halohydrin",
+   "ko": "할로하이드린",
+   "en": "halohydrin",
+   "definition": "이웃한 두 탄소에 할로젠과 –OH가 각각 붙은 화합물"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.halohydrin-epoxide.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.nomenclature-structure.epoxides",
+  "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis",
+  "mdeet-organic-chemistry.alkene-reactions.addition-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.alkyne-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.oxidative-cleavage",
+  "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/alkene-reactions/sections/mdeet-organic-chemistry.alkene-reactions.halohydrin-formation.json",
+ "prerequisites": []
+}

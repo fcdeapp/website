@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "gastroenterology.esophagus.mucosal-esophagitis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.002",
+      "sourceSha256": "c90aa64f5553fe833ab65e51b8dd33ecc6b0594808336a85d79e67fa73054249",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.6e5d1bc0420d2da9b144",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 114,
+            "end": 118,
+            "exact": "삼킴곤란",
+            "prefix": " 과정의 섬유화가 내강과 팽창성을 변화시켜 고형식 ",
+            "suffix": "을 만들 수 있다. 따라서 통증과 막힘이 함께 있는"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B01.dysphagia",
+          "targetDocumentId": "gastroenterology.esophagus.swallowing-dysphagia"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.003",
+      "sourceSha256": "290bb1ff27140a91aaa5e53f9eec25786c97f6ed64fab0604de3557ba93e0bfe",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.d1b215d4bc37f5cb6102",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 139,
+            "end": 154,
+            "exact": "위식도역류질환의 기전과 평가",
+            "prefix": "본 채취의 방향을 정할 수 있다. 역류성 식도염은 ",
+            "suffix": " 단원에서 다루며, 여기서는 호산구성·약물성·감염성"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.gastroenterology.esophagus.reflux-disease",
+          "targetDocumentId": "gastroenterology.esophagus.reflux-disease"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.005",
+      "sourceSha256": "68fd8c9204dcf0bdbee031c2dac5c7ee68f1907034dba58260553cf39a9d7190",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.006",
+      "sourceSha256": "b794c660a37183ce5f0456a1f22eba69a42af831343aa26cb24d349be2b24c6b",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.007",
+      "sourceSha256": "daf27e7bb7b97c48cfff883f996224407c4ca17a908fe85e4012eed505888482",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.1473eb82df7a699de56f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 102,
+            "end": 150,
+            "exact": "적어도 두 식도 높이에서 표적 생검을 포함하여 최소 여섯 개의 표본을 얻도록 권고한다.",
+            "prefix": "야당 15개 이상의 호산구를 진단 요소로 사용하며 ",
+            "suffix": " 염증이 군데군데 분포할 수 있기 때문에 한 지점의"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.008",
+      "sourceSha256": "46f33cce88a4ca1c56735de4fd2ba4efc196de6d2a44ebe725443992ff9bdc2f",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.009",
+      "sourceSha256": "76bcf02585858add6fb62e721eb62e268c4c0436ba71aa7a4fa5525d09f2199a",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.011",
+      "sourceSha256": "77c9e1d3d8985dc91512571d3d57a2f38567e89a3261eeae13d5c621f466bf49",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.012",
+      "sourceSha256": "15744766e2fa26ebe0ad3fd563d86401633b0bfecdccee9cd96952784cd4459f",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.013",
+      "sourceSha256": "2dcee17c0cab66ddfb353cf2b369afd292b4857dde1f2296298120b2bd7fd94c",
+      "sourceLengthUtf16": 261,
+      "annotations": [
+        {
+          "id": "ann.dae6655609909374311d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 231,
+            "end": 261,
+            "exact": "증상만의 호전이 조직 관해와 항상 같은 결과는 아니다.",
+            "prefix": " 이행, 염증과 고정 협착의 기여를 다시 나눈다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.015",
+      "sourceSha256": "a19083dad520fcf06a6b0634269f24eb0272546819a1690ca6b307295dca2ae0",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.016",
+      "sourceSha256": "6657a904f40b441729e110560f91b7c3f0fc2f622cb3afc3b2835136f1c1daf6",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.017",
+      "sourceSha256": "b121bb547c6b0e4adbe96fab4d55d094781bbfc27156ba5933235bd49c64c3b7",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.018",
+      "sourceSha256": "56441d847759124d6acd0e7b2a5fe97db35fa27cc43fa73d1831bc4370ef5818",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.020",
+      "sourceSha256": "65e800ab3011aa594b026961f672b75677f8590c684a1a1eca8161c97c9ef5dc",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.021",
+      "sourceSha256": "9fadad49e5a001aa34193794160580a2a7e2aa621e2982e3cae470e50c1fbe0a",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.022",
+      "sourceSha256": "1d20920077bb86a288ab93c4990b9713c8517314f7d161183e20bbb1bf6a7f4b",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.023",
+      "sourceSha256": "70579a2f058591f68ae058550ad456ef74fb2b58ef7ecc818a6622b3d9df7e41",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.0a509563e1c4a78a6bd2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 201,
+            "end": 228,
+            "exact": "PCR 양성만으로 궤양의 원인을 확정하기 어렵다.",
+            "prefix": "병적인 조직 변화 없이 바이러스를 배출할 수 있어 ",
+            "suffix": " 검체의 위치와 표본의 충분성이 진단 해석에 중요하"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.024",
+      "sourceSha256": "f1b9cc42c59b72f665190f04c28841b7e1bbef71d9aa6578b5b47c398874cb2d",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.mucosal-esophagitis.b.026",
+      "sourceSha256": "e9dfe3dc9022f3e5385dd3bc64bdb2b7db1add541246e4b027394bc378f8e84f",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    }
+  ]
+}

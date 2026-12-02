@@ -1,0 +1,99 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.endocrine.thyroid-axis",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "endocrine",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "갑상샘 호르몬과 조절",
+  "en": "Thyroid Hormones and Their Regulation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.lo.01",
+   "text": "티록신의 합성과 작용을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.lo.02",
+   "text": "시상 하부–뇌하수체–갑상샘 축의 음성 피드백을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.lo.03",
+   "text": "호르몬 농도와 자극 검사로 이상 부위를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.b.940c18b2c2c0",
+   "type": "heading",
+   "level": 2,
+   "text": "아이오딘이 든 호르몬"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.b.0f335f185afd",
+   "type": "paragraph",
+   "markdown": "갑상샘은 아이오딘을 받아들여 티록신(T₄)과 삼아이오딘 티로닌(T₃)을 만든다. 이 호르몬들은 지용성이라 세포 안으로 들어가 핵 안의 수용체와 결합하고, 여러 유전자의 발현을 바꾸어 세포 호흡과 열 발생을 늘린다. 그래서 기능이 떨어지면 추위를 잘 타고 기운이 없으며, 넘치면 체온과 심장 박동이 오르고 체중이 준다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.b.c7f33fecde29",
+   "type": "heading",
+   "level": 2,
+   "text": "세 단계의 피드백"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.b.50b726b8c809",
+   "type": "paragraph",
+   "markdown": "시상 하부의 TRH는 뇌하수체 전엽에서 TSH 분비를 촉진하고, TSH는 갑상샘에서 티록신 분비와 갑상샘 세포의 증식을 촉진한다. 혈중 티록신은 시상 하부와 뇌하수체에 음성 피드백을 건다. 아이오딘이 모자라 티록신을 만들지 못하면 피드백이 풀려 TSH가 계속 높게 분비되고, 갑상샘이 커지는 갑상샘종이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.b.ab2e6e6c2bae",
+   "type": "paragraph",
+   "markdown": "티록신이 낮을 때 이상 부위는 TSH와 TRH 자극 검사로 찾는다. 갑상샘 자체의 이상이면 TSH가 높다. TSH가 낮으면 위쪽의 이상이며, TRH를 주사해도 TSH가 나오지 않으면 뇌하수체, TRH에 TSH가 반응하면 시상 하부의 이상이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.thyroid-axis.b.ae6d05534ac0",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 내분비 축 문제는 맨 아래 호르몬이 낮을 때 바로 위 호르몬이 높으면 아래 기관 이상, 낮으면 위쪽 이상으로 판단하고, 자극 호르몬을 주사한 반응으로 어느 층에서 끊겼는지 확정한다."
+  }
+ ],
+ "keyFacts": [
+  "TRH → TSH → 티록신(T₄, T₃) ⊣ 시상 하부·뇌하수체",
+  "갑상샘 이상: 티록신↓·TSH↑",
+  "TSH↓일 때 TRH 반응 있으면 시상 하부, 없으면 뇌하수체"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.goiter",
+   "ko": "갑상샘종",
+   "en": "goiter",
+   "definition": "TSH 자극이 계속되어 갑상샘이 비정상적으로 커진 상태"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.thyroid-axis-lesions.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.endocrine.feedback-axes",
+  "mdeet-animal-physiology.endocrine.glucose-homeostasis",
+  "mdeet-animal-physiology.endocrine.calcium-homeostasis",
+  "mdeet-animal-physiology.endocrine.appetite-regulation",
+  "mdeet-animal-physiology.endocrine.growth-hormone"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/endocrine/sections/mdeet-animal-physiology.endocrine.thyroid-axis.json",
+ "prerequisites": []
+}

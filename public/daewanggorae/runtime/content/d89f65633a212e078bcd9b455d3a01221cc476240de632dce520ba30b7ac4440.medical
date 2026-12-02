@@ -1,0 +1,131 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.membrane-transport.secondary-active",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "membrane-transport",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "이차 능동수송과 상피세포의 극성",
+  "en": "Secondary Active Transport and Epithelial Polarity"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.lo.01",
+   "text": "일차 능동수송과 이차 능동수송을 에너지 공급원으로 구분한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.lo.02",
+   "text": "상피세포의 정단막과 기저측막에 운반체가 나뉘어 있을 때 물질이 한 방향으로 이동하는 원리를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.lo.03",
+   "text": "억제제 실험 결과에서 각 운반체의 정체를 추론한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.cb2af77ff22d",
+   "type": "heading",
+   "level": 2,
+   "text": "에너지를 어디서 얻는가"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.5d6d5cc8d5f2",
+   "type": "paragraph",
+   "markdown": "운반체 단백질이 물질을 농도 기울기에 거슬러 옮기려면 에너지가 필요하다. 일차 능동수송(primary active transport)은 ATP 가수분해 에너지를 운반체가 직접 사용한다. Na⁺-K⁺ 펌프는 ATP 1분자를 가수분해할 때마다 Na⁺ 3개를 세포 밖으로, K⁺ 2개를 세포 안으로 옮긴다. 그 결과 세포 안의 Na⁺ 농도는 세포 밖보다 훨씬 낮게 유지되고, 세포 안이 음성인 막전위도 함께 유지된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.8fb5e060566a",
+   "type": "paragraph",
+   "markdown": "이차 능동수송(secondary active transport)은 ATP를 직접 쓰지 않는다. 대신 일차 능동수송이 만들어 둔 이온의 전기화학적 기울기를 이용한다. Na⁺이 기울기를 따라 세포 안으로 들어오는 자유에너지 감소가 다른 물질의 이동과 짝지어진다. 두 물질이 같은 방향으로 움직이면 공동수송(symport), 반대 방향으로 움직이면 역수송(antiport)이라고 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.dfd0df906858",
+   "type": "equation",
+   "latex": "\\Delta G = RT\\ln\\frac{[\\mathrm{S}]_{in}}{[\\mathrm{S}]_{out}} + zF\\Delta V",
+   "caption": "물질 S를 세포 밖에서 안으로 옮길 때의 자유에너지 변화. 전하가 없는 포도당은 둘째 항이 0이다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.3d7f7e3bbbe9",
+   "type": "paragraph",
+   "markdown": "이차 능동수송은 일차 능동수송에 의존한다. Na⁺-K⁺ 펌프를 억제하면 즉시 공동수송이 멈추지는 않지만, 세포 안 Na⁺ 농도가 점점 올라가면서 Na⁺ 기울기가 줄고, 공동수송으로 들여올 수 있는 물질의 최대 농도비도 함께 줄어든다. 실험 자료에서 '세포 안 Na⁺ 증가'와 '공동수송 물질의 축적 감소'가 함께 나타나면 펌프 억제를 의심할 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.5685c6dfdf10",
+   "type": "heading",
+   "level": 2,
+   "text": "상피세포는 왜 한 방향으로 옮기는가"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.934f9b4aa356",
+   "type": "paragraph",
+   "markdown": "소장이나 신장 세뇨관의 상피세포는 극성(polarity)을 가진다. 내강을 향한 정단막(apical membrane)과 혈액 쪽을 향한 기저측막(basolateral membrane)에 서로 다른 운반체가 배치되고, 밀착 연접(tight junction)이 두 막 사이로 단백질이 섞이는 것을 막는다. 포도당은 정단막의 Na⁺-포도당 공동수송체로 들어와 세포 안에 쌓이고, 기저측막의 촉진확산 운반체를 통해 농도 기울기를 따라 혈액 쪽으로 나간다. Na⁺은 기저측막의 Na⁺-K⁺ 펌프가 다시 퍼낸다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.d10a5fa4a8ab",
+   "type": "paragraph",
+   "markdown": "들어오는 길과 나가는 길이 다른 운반체이기 때문에 수송은 한 방향이 된다. 만약 기저측막의 촉진확산 운반체만 막으면 포도당은 계속 들어오지만 나가지 못해 세포 안에 더 많이 쌓인다. 정단막의 공동수송체를 막으면 세포 안 포도당도, 혈액 쪽으로 넘어가는 포도당도 함께 사라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.secondary-active.b.1196f46d7cad",
+   "type": "dataReading",
+   "styleCodes": [
+    "B8",
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 이 단원은 보통 막단백질의 위치만 그린 모식도(B8)와 억제제 처리 결과표(B1)를 엮어 출제된다. 표를 볼 때는 ① 세포 안 축적량이 늘었는지 줄었는지, ② 반대편으로 넘어간 양이 있는지, ③ 세포 안 Na⁺이 변했는지를 차례로 확인한다. 축적 증가와 통과 소실이 함께 나오면 배출 단계 차단, 둘 다 소실이면 유입 단계 차단, Na⁺ 증가가 따라오면 펌프 차단이다."
+  }
+ ],
+ "keyFacts": [
+  "Na⁺-K⁺ 펌프는 ATP 1분자당 Na⁺ 3개를 내보내고 K⁺ 2개를 들여온다.",
+  "이차 능동수송은 ATP를 직접 쓰지 않고 이온의 전기화학적 기울기를 쓴다.",
+  "상피세포의 일방향 수송은 정단막과 기저측막의 운반체 배치 차이에서 생긴다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.symport",
+   "ko": "공동수송",
+   "en": "symport",
+   "definition": "두 물질이 같은 방향으로 함께 이동하는 운반 방식"
+  },
+  {
+   "conceptId": "concept.mdeet.antiport",
+   "ko": "역수송",
+   "en": "antiport",
+   "definition": "두 물질이 서로 반대 방향으로 이동하는 운반 방식"
+  },
+  {
+   "conceptId": "concept.mdeet.tight-junction",
+   "ko": "밀착 연접",
+   "en": "tight junction",
+   "definition": "이웃 상피세포 사이를 봉합해 세포 사이 통로와 막단백질의 이동을 제한하는 연접"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.membrane-transport.sglt-epithelium.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.osmosis-tonicity",
+  "mdeet-cell-biology.membrane-transport.transport-kinetics",
+  "mdeet-cell-biology.membrane-transport.endocytosis",
+  "mdeet-cell-biology.membrane-transport.na-k-pump",
+  "mdeet-cell-biology.membrane-transport.water-channels",
+  "mdeet-cell-biology.membrane-transport.lipid-permeability"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/membrane-transport/sections/mdeet-cell-biology.membrane-transport.secondary-active.json",
+ "prerequisites": []
+}

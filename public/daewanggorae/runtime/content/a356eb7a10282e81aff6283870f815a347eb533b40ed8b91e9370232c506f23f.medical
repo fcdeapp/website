@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "pediatrics.nutrition.milk-feeding",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.002",
+      "sourceSha256": "46722287df1cf7a282e6981903d2cd6257b4944a007d937e8757dd1aee38f1f2",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.003",
+      "sourceSha256": "db0429866f2cc687a457378d32c24bf05e78d2d30d4bf5275f6b35352761a421",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.004",
+      "sourceSha256": "df4df7634f04d07e2d708720727df1608483d8cebca3fac2e336e3b953490e73",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.0c273a3648b438b392a9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 54,
+            "end": 104,
+            "exact": "보충 수유가 늘면서 직접 수유나 유축이 줄면 젖 제거 감소가 생산 감소로 이어질 수 있다.",
+            "prefix": "적으로 제거되는지가 지속 생산에 큰 영향을 준다. ",
+            "suffix": " 이때 원래부터 모유가 나오지 않았다는 설명만으로 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "유즙 생산·전달과 성분의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.006",
+      "sourceSha256": "bbd3c44f353e73d54d7372bd2fe56a804eea5ec6595a512357f7c0bdc8876173",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.007",
+      "sourceSha256": "d53abc85e83576a43c9b4816da3e25e79b461ec2ccaf3ca08db39e690b228302",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.008",
+      "sourceSha256": "fe9eb7c2d435d34c6977b371ba36f0a60a849da59a2f37d9777ec75f9de7b1e3",
+      "sourceLengthUtf16": 216,
+      "annotations": [
+        {
+          "id": "ann.4f53e11c854ad01067c4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 59,
+            "end": 67,
+            "exact": "철의 공급 계획",
+            "prefix": "자동으로 충족된다는 주장과 구별한다. 비타민 D와 ",
+            "suffix": "은 출생 상태와 연령, 수유 구성에 따라 따로 평가"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pediatrics.hematology.iron-deficiency",
+          "targetDocumentId": "pediatrics.hematology.iron-deficiency"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.010",
+      "sourceSha256": "102e8af2ef37970c1f211d3668fbda1da6a71c107bc1bc0cc2b40f128cf97754",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.011",
+      "sourceSha256": "c479bff2bedb8044ca62c6a4ec2a3716ad5b17ebc3e0e56e2edc17b9b0586b8b",
+      "sourceLengthUtf16": 216,
+      "annotations": [
+        {
+          "id": "ann.967329ccf50863227d1a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 174,
+            "end": 216,
+            "exact": "한 번 적게 나왔다는 사실을 곧바로 하루 생산량의 결핍으로 환산하지 않는다.",
+            "prefix": " 기구, 유축 시점과 사출 반응에 따라 달라지므로 ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "유즙 생산·전달과 성분의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.012",
+      "sourceSha256": "bcf22561d346b89993361fd3f22efee1f987ed937b32bce5f662c91456f6b300",
+      "sourceLengthUtf16": 221,
+      "annotations": [
+        {
+          "id": "ann.21ea60003d3e259347c0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 154,
+            "end": 168,
+            "exact": "성장부진과 영양결핍의 평가",
+            "prefix": "후 성장곡선의 해석은 같은 기준으로 섞지 않는다. ",
+            "suffix": "에서는 지속적인 공급 부족과 질병을 다루며, 현재 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pediatrics.nutrition.undernutrition-growth-faltering",
+          "targetDocumentId": "pediatrics.nutrition.undernutrition-growth-faltering"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.014",
+      "sourceSha256": "d9b80cb44661885252bacfa8e5c7e8f29978d8d425f85cf4c43c5dfd0c7b8370",
+      "sourceLengthUtf16": 206,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.015",
+      "sourceSha256": "2b7a5acbe0382f9cd1492e74120645a77a43063dcc54881da2830223ce76a0a6",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.016",
+      "sourceSha256": "7eb3f66d2b01d8a5739ce03b9b58e0333d834ae976977d9817f03bbc897758c1",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.019",
+      "sourceSha256": "f9c7bcadf33531e70ab57c2f7ee119e9cb001d56e5c18dfd8ef82e049ec65456",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.020",
+      "sourceSha256": "535a18739d601dd51b2837ea167ec937075c00150e9be73077a230ab5cca99a3",
+      "sourceLengthUtf16": 216,
+      "annotations": [
+        {
+          "id": "ann.e55cfa7e866086b40fbb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 42,
+            "end": 77,
+            "exact": "유당을 제거했다는 표시가 우유 단백질을 제거했다는 뜻은 아니므로",
+            "prefix": "분해 정도와 탄수화물 구성은 서로 다른 특성이다. ",
+            "suffix": " 유당 소화의 문제와 우유 단백질에 대한 면역 반응"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "유즙 생산·전달과 성분의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.021",
+      "sourceSha256": "daaa4be1eb506b3f99176dc730eec9aec6d8f22c41510dde8c05d851f09c68bd",
+      "sourceLengthUtf16": 221,
+      "annotations": [
+        {
+          "id": "ann.123f46e05b72956940e1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 16,
+            "end": 19,
+            "exact": "보충식",
+            "prefix": "조제유를 충분히 먹는 영아도 ",
+            "suffix": "으로 넘어가면서 영양 평가의 초점이 달라진다. 초기"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B08.complementary",
+          "targetDocumentId": "pediatrics.nutrition.complementary-feeding"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.023",
+      "sourceSha256": "a0da0e156b538f957e647f62be872cab67418430ccb3803225e2128bc54e15b4",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.024",
+      "sourceSha256": "69f54401b38aacff411e976d5c1742ba700e4feb4b8fa29fbf87d938ddaf72fd",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.025",
+      "sourceSha256": "3b1d3ee02315e9e21d13a83b4afab320267cd2ffa4fe20434a5b85ab33576c91",
+      "sourceLengthUtf16": 208,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.027",
+      "sourceSha256": "e7bd0903a96b48437359ac691bc8599be78cfe54474933f440f855fb8c5b7908",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.028",
+      "sourceSha256": "5a7ed6ec334ac1a0035ed58fd1e3f64e976c49d55b44f43e58d2328a00e92a85",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.milk-feeding.b.029",
+      "sourceSha256": "6bb0431e75fa068d85a85fc7c3ef871e99493e4c193218b5eb1613da5cec9b16",
+      "sourceLengthUtf16": 205,
+      "annotations": []
+    }
+  ]
+}

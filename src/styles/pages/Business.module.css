@@ -1536,3 +1536,57 @@
     gap: 0.2rem;
   }
 }
+
+/* ───────── Company hero: three word cards ───────── */
+
+.cardsHero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(92svh, 860px);
+  padding: clamp(7rem, 16vw, 12rem) 1.25rem clamp(6rem, 14vw, 11rem);
+  background: var(--site-paper);
+  overflow: hidden;
+}
+
+.cardFan {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(100%, 760px);
+}
+
+.fanCard {
+  flex: none;
+  width: clamp(100px, 28vw, 250px);
+  transform-origin: 50% 90%;
+}
+
+.fanCard0 { margin-right: -6%; z-index: 1; }
+.fanCard1 { z-index: 2; margin-top: -4%; }
+.fanCard2 { margin-left: -6%; z-index: 1; }
+
+/* A slow, slight drift so the cards feel held rather than pinned. */
+.fanFloat {
+  animation: cardDrift 7s ease-in-out infinite;
+}
+
+.fanFloat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9%;
+  filter: drop-shadow(0 14px 26px rgba(39, 37, 41, 0.08));
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@keyframes cardDrift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fanFloat { animation: none; }
+}

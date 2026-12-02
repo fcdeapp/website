@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.innate-adaptive.nk-cells",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "innate-adaptive",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "NK 세포와 MHC 결손 인식",
+  "en": "NK Cells and Missing-Self Recognition"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.innate-adaptive.nk-cells.lo.01",
+   "text": "NK 세포가 표적 세포를 인식하는 방식을 세포독성 T 세포와 비교한다."
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.nk-cells.lo.02",
+   "text": "MHC Ⅰ 발현 감소가 두 세포의 반응에 주는 영향을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.innate-adaptive.nk-cells.b.b39a6d5c811e",
+   "type": "heading",
+   "level": 2,
+   "text": "항원 없이 죽이는 세포"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.nk-cells.b.ed4bf18ba361",
+   "type": "paragraph",
+   "markdown": "NK 세포는 항원 수용체를 재배열하지 않는 선천성 림프구이다. 활성 수용체는 스트레스를 받은 세포 표면의 분자를 알아보고, 억제 수용체는 정상 세포의 MHC Ⅰ을 알아본다. 두 신호의 합으로 공격 여부가 정해지므로, MHC Ⅰ이 정상인 세포는 공격을 받지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.nk-cells.b.85306c374dcf",
+   "type": "paragraph",
+   "markdown": "바이러스 감염 세포나 암세포 가운데 일부는 MHC Ⅰ 발현을 줄여 세포독성 T 세포의 인식을 피한다. 이런 세포는 억제 신호도 잃으므로 NK 세포에게 죽는다. 이를 MHC 결손 인식이라 한다. 반대로 세포독성 T 세포는 MHC Ⅰ에 실린 항원 펩타이드를 TCR로 인식해야 하므로 MHC Ⅰ이 없는 세포를 죽이지 못한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.nk-cells.b.9bb052c86e82",
+   "type": "paragraph",
+   "markdown": "NK 세포와 세포독성 T 세포는 모두 퍼포린과 그랜자임을 내보내 표적 세포의 세포 자멸사를 일으킨다. NK 세포는 항체가 붙은 세포를 Fc 수용체로 알아보고 죽이기도 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.nk-cells.b.a536651009c7",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 세포 제거 실험 표에서는 어떤 세포를 없앴을 때 종양이 자라는지를 MHC Ⅰ 발현 여부와 함께 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "NK: MHC Ⅰ 없는 세포 공격 (MHC 결손 인식)",
+  "세포독성 T: MHC Ⅰ + 항원 펩타이드 필요",
+  "공통: 퍼포린·그랜자임 → 세포 자멸사"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.natural-killer-cell",
+   "ko": "NK 세포",
+   "en": "natural killer cell",
+   "definition": "항원 수용체 재배열 없이 MHC Ⅰ이 줄어든 세포나 스트레스를 받은 세포를 죽이는 선천성 림프구"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.nk-missing-self.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.innate-adaptive.primary-secondary-response",
+  "mdeet-immunology.innate-adaptive.complement-inflammation",
+  "mdeet-immunology.innate-adaptive.active-passive-immunity",
+  "mdeet-immunology.innate-adaptive.toll-like-receptors",
+  "mdeet-immunology.innate-adaptive.hypersensitivity",
+  "mdeet-immunology.innate-adaptive.inflammasome"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/innate-adaptive/sections/mdeet-immunology.innate-adaptive.nk-cells.json",
+ "prerequisites": []
+}

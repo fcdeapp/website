@@ -26,8 +26,8 @@ const COPY = {
     heroTitle: ["찍은 사진이", "오늘의 단어가 돼요"],
     heroLead:
       "책상 위 컵, 길에서 본 간판. 사진을 찍으면 Abrody가 사물을 오려 내고 배우는 언어로 이름을 붙여 줘요.",
-    shots: ["/journey/iPhoneEN261202S2.png", "/journey/iPhoneEN261202S.png", "/journey/iPhoneEN261202S3.png"],
-    shotAlt: ["사진에서 오려 낸 단어 카드", "Abrody 홈 화면", "3D로 살펴보는 단어"],
+    shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
+    shotAlt: ["자몽 타르트 사진으로 만든 단어 카드", "팬케이크 사진으로 만든 단어 카드", "롤케이크 사진으로 만든 단어 카드"],
     listTitle: "Abrody에서 하는 일",
     list: [
       { title: "사진 단어장", body: "사진 속 사물을 골라 단어로 저장해요. 오려 낸 모양 그대로 남아서, 다시 보면 그 장면이 함께 떠올라요." },
@@ -46,8 +46,8 @@ const COPY = {
     heroTitle: ["Your photos become", "today's words"],
     heroLead:
       "A mug on your desk, a sign down the street. Take a photo and Abrody cuts out the object and names it in the language you're learning.",
-    shots: ["/journey/iPhoneEN261202S2.png", "/journey/iPhoneEN261202S.png", "/journey/iPhoneEN261202S3.png"],
-    shotAlt: ["A word card cut out of a photo", "Abrody home screen", "Looking at a word in 3D"],
+    shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
+    shotAlt: ["A word card made from a photo of a grapefruit tart", "A word card made from a photo of pancakes", "A word card made from a photo of a roll cake"],
     listTitle: "What you do in Abrody",
     list: [
       { title: "Photo vocabulary", body: "Pick an object in a photo and save it as a word. It keeps its cut-out shape, so the scene comes back with it." },
@@ -114,7 +114,7 @@ function ScreenStack({ shots, alts }: { shots: readonly string[]; alts: readonly
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease: EASE, delay: 0.25 + [0.15, 0, 0.3][i] }}
         >
-          <img src={src} alt={alts[i]} width={1206} height={2622} loading="eager" decoding="async" />
+          <img src={src} alt={alts[i]} width={1026} height={1283} loading="eager" decoding="async" />
         </motion.div>
       ))}
     </div>

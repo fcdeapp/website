@@ -1,0 +1,89 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.excretion.diuretics",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "excretion",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "이뇨제의 작용 부위",
+  "en": "Sites of Diuretic Action"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.excretion.diuretics.lo.01",
+   "text": "세뇨관 부위별 수송체와 이를 억제하는 이뇨제를 연결한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.diuretics.lo.02",
+   "text": "이뇨제에 따른 K⁺ 배설과 소변 pH의 변화를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.excretion.diuretics.b.f6da7689edf8",
+   "type": "heading",
+   "level": 2,
+   "text": "부위마다 다른 표적"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.diuretics.b.f9d6b10db2ae",
+   "type": "paragraph",
+   "markdown": "탄산 탈수 효소 억제제는 근위 세뇨관에서 H⁺ 분비와 HCO₃⁻ 재흡수를 줄여 NaHCO₃가 소변으로 빠져나가게 하므로 소변이 알칼리성이 된다. 고리 이뇨제는 헨레 고리 굵은 상행지의 Na⁺–K⁺–2Cl⁻ 공동 수송체를 막아 수질 간질의 삼투 기울기를 무너뜨리므로 이뇨 효과가 가장 크고 소변을 농축하지 못한다. 티아자이드는 원위 세뇨관의 Na⁺–Cl⁻ 공동 수송체를 막는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.diuretics.b.52132b2a7ecd",
+   "type": "heading",
+   "level": 2,
+   "text": "K⁺ 배설"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.diuretics.b.678cf970a7f3",
+   "type": "paragraph",
+   "markdown": "집합관 앞에서 Na⁺ 재흡수를 막는 이뇨제는 집합관에 도착하는 Na⁺와 물을 늘려 주세포의 Na⁺ 재흡수와 K⁺ 분비를 키우므로 K⁺ 배설이 늘어난다. 스피로놀락톤 같은 알도스테론 수용체 길항제나 아밀로라이드 같은 ENaC 차단제는 주세포의 Na⁺ 재흡수와 함께 K⁺ 분비를 줄여 K⁺ 보존성 이뇨제라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.diuretics.b.49fc90da8dbe",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 소변 pH, K⁺ 배설, 농축 능력 세 가지를 차례로 보면 작용 부위를 하나로 좁힌다."
+  }
+ ],
+ "keyFacts": [
+  "근위: 탄산 탈수 효소 억제 → 알칼리성 소변",
+  "굵은 상행지: 고리 이뇨제 → 농축 불가",
+  "집합관: 알도스테론 길항 → K⁺ 보존"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.potassium-sparing-diuretic",
+   "ko": "K⁺ 보존성 이뇨제",
+   "en": "potassium-sparing diuretic",
+   "definition": "집합관 주세포에 작용하여 Na⁺ 배설을 늘리면서 K⁺ 배설은 줄이는 이뇨제"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.diuretic-sites.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.excretion.renal-clearance",
+  "mdeet-animal-physiology.excretion.nephron-transport",
+  "mdeet-animal-physiology.excretion.adh-aldosterone",
+  "mdeet-animal-physiology.excretion.glomerular-filtration",
+  "mdeet-animal-physiology.excretion.glucose-transport-maximum"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/excretion/sections/mdeet-animal-physiology.excretion.diuretics.json",
+ "prerequisites": []
+}

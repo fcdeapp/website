@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrinology.adrenal.adrenal-crisis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.002",
+      "sourceSha256": "4301d2d172d9c0a571c6269fcc4f581f230719d92503565813a42f8127e7176a",
+      "sourceLengthUtf16": 283,
+      "annotations": [
+        {
+          "id": "ann.02b8c8ee59a1b7e4d7e3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 68,
+            "end": 75,
+            "exact": "부신기능저하증",
+            "prefix": "장애와 전신 악화로 이어지는 응급상태이다. 알려진 ",
+            "suffix": " 환자에게만 생기는 것은 아니며, 처음 위기로 내원"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.endocrinology.adrenal.adrenal-insufficiency",
+          "targetDocumentId": "endocrinology.adrenal.adrenal-insufficiency"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.003",
+      "sourceSha256": "ae7b1698fa320d95f288b92392c3338a6158f9e5efe67af035bdf0145a5d6bdc",
+      "sourceLengthUtf16": 256,
+      "annotations": [
+        {
+          "id": "ann.232e9033e28663b76ce6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 110,
+            "end": 115,
+            "exact": "알도스테론",
+            "prefix": "해지고 저혈압이 지속될 수 있다. 일차성 결핍에서 ",
+            "suffix": " 부족까지 겹치면 신장의 나트륨 소실이 순환혈량 감"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.2dbad37f3f8aa1cf",
+          "targetDocumentId": "physiology.renal.raas"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.004",
+      "sourceSha256": "f98c239096507dbdd8c61e48e47290e4f1186d3dd24fe2c0f9db3fc80b49e28f",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.005",
+      "sourceSha256": "ca59f22de6364cf8db96b77115802ddd27f8302d22b26e5a419b6eea3ca4c36b",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.007",
+      "sourceSha256": "f0a0b69c06ef8393735c5851b3d242115a2e475dd8e78b9dae4e404a36c85e8f",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.008",
+      "sourceSha256": "5f35f8b1d6a70c4e50ed4bf1651b21a23f0ade47f93624f08c20241e37389f1c",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.010",
+      "sourceSha256": "423faa08206e2721ff1feb51c1a63ab9d9f3b6ba2099e5d0fad3c1b76fd28b8a",
+      "sourceLengthUtf16": 277,
+      "annotations": [
+        {
+          "id": "ann.144653acfab2fe69d5e9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 188,
+            "end": 240,
+            "exact": "그러나 정맥로 확보나 검체 운반, 검사 처방이 늦어진다는 이유로 호르몬 투여를 미루지 않는다.",
+            "prefix": " 대한 검체는 순환 장애와 유발 질환을 평가한다. ",
+            "suffix": " 불안정한 환자에게 자극검사 완료를 기다리는 순서는"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "응급 치료와 진단 검체 확보의 우선순위",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.011",
+      "sourceSha256": "2164124f405e3e29b11846dee856a0a269a96a8838c2ec1a50786d535ebd20bf",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.012",
+      "sourceSha256": "d5b83ddb9f06b5ad6b6b00d64d9427988cfb744ca29911adb2d8c41cfeb2cfe3",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.014",
+      "sourceSha256": "82d0eeaa4f62c3fd6988c99b64d3a18b9a60910390e99bc615fc8faf3a24e52f",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.763b1905f3ee3817a86a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 82,
+            "end": 175,
+            "exact": "호르몬 보충과 수액으로 물 배설이 회복되면 혈청 나트륨이 빠르게 증가할 수 있으므로, 특히 오래 지속된 심한 저나트륨혈증에서는 반복 측정과 교정 속도 관리가 필요하다.",
+            "prefix": " 말초 온도는 서로 다른 측면의 정보를 제공한다. ",
+            "suffix": " 혈압의 호전만으로 모든 전해질 위험이 끝난 것으로"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "회복기 물 배설과 나트륨 교정 위험",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.015",
+      "sourceSha256": "0e2dcfe37f8c49c9dafec6fd335529513bb3f4627b7cca38466c5e870e224efb",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.016",
+      "sourceSha256": "d1f7df0cb9ce94941727365b78607b62e75fd4105457ba4db53f161727a6fb34",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.018",
+      "sourceSha256": "5b9cf77f4ee91453f30c36348e894596bfc62e16acdaf5621771823b431ac32f",
+      "sourceLengthUtf16": 306,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.adrenal-crisis.b.019",
+      "sourceSha256": "c8c70998d72a9967c0679c73e033ec2f38aa07de0f3b926dbaa136754f02c0a8",
+      "sourceLengthUtf16": 295,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "hematology.chapter.hemolysis",
+  "subjectId": "hematology",
+  "title": {
+    "ko": "용혈성 빈혈의 기전별 진단",
+    "en": "Hemolytic Anemia"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "hematology.hemolysis.mechanisms-markers",
+      "title": {
+        "ko": "용혈의 위치와 검사 표지자",
+        "en": "Sites of Hemolysis and Laboratory Markers"
+      },
+      "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.mechanisms-markers.json"
+    },
+    {
+      "id": "hematology.hemolysis.immune-hemolysis",
+      "title": {
+        "ko": "면역 용혈성 빈혈",
+        "en": "Immune Hemolytic Anemia"
+      },
+      "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.immune-hemolysis.json"
+    },
+    {
+      "id": "hematology.hemolysis.membrane-disorders",
+      "title": {
+        "ko": "적혈구막 이상에 의한 용혈",
+        "en": "Hemolysis Due to Red Cell Membrane Disorders"
+      },
+      "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.membrane-disorders.json"
+    },
+    {
+      "id": "hematology.hemolysis.enzyme-disorders",
+      "title": {
+        "ko": "적혈구 효소 이상과 산화 손상",
+        "en": "Red Cell Enzyme Defects and Oxidative Injury"
+      },
+      "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.enzyme-disorders.json"
+    },
+    {
+      "id": "hematology.hemolysis.fragmentation-hemolysis",
+      "title": {
+        "ko": "분절적혈구와 비면역 용혈",
+        "en": "Fragmentation and Nonimmune Hemolysis"
+      },
+      "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.fragmentation-hemolysis.json"
+    },
+    {
+      "id": "hematology.hemolysis.pnh",
+      "title": {
+        "ko": "발작성야간혈색소뇨증",
+        "en": "Paroxysmal Nocturnal Hemoglobinuria"
+      },
+      "path": "domains/05-internal-medicine/subjects/hematology/chapters/hemolysis/sections/hematology.hemolysis.pnh.json"
+    }
+  ]
+}

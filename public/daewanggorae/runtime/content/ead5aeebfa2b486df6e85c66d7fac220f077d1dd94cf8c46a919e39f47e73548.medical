@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "alkene-reactions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "탄소 양이온의 자리 옮김",
+  "en": "Carbocation Rearrangements in Additions"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.lo.01",
+   "text": "탄소 양이온 중간체에서 수소화 이온이나 알킬기의 자리 옮김을 예측한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.lo.02",
+   "text": "같은 알켄에 대한 여러 첨가 반응의 생성물을 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.lo.03",
+   "text": "자리 옮김이 일어나지 않는 첨가 방법을 고른다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.b.5a87f4e6bc0a",
+   "type": "heading",
+   "level": 2,
+   "text": "더 안정한 양이온으로"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.b.a2ee4a7e99ed",
+   "type": "paragraph",
+   "markdown": "HX 첨가나 산 촉매 수화는 탄소 양이온을 거친다. 처음 생긴 양이온 옆 탄소에 수소나 알킬기가 있고, 그것이 옮겨 가면 더 안정한 양이온이 된다면 1,2-자리 옮김이 빠르게 일어난다. 3,3-dimethylbut-1-ene에 HBr을 첨가하면 2차 양이온이 생긴 뒤 이웃한 4차 탄소의 메틸기가 옮겨 가 3차 양이온이 되고, 주생성물은 2-bromo-2,3-dimethylbutane이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.b.cb4cf9718b67",
+   "type": "heading",
+   "level": 2,
+   "text": "자리 옮김을 피하는 방법"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.b.e6badcbfa30a",
+   "type": "paragraph",
+   "markdown": "옥시수은화–환원은 고리 모양의 수은 이온 중간체를 거쳐 자유로운 탄소 양이온이 생기지 않으므로, 자리 옮김 없이 Markovnikov 방향으로 OH가 첨가된다. 수소화 붕소 첨가–산화는 협동적으로 일어나 anti-Markovnikov 방향의 알코올을 준다. 과산화물 존재하의 HBr 첨가는 라디칼 연쇄 반응으로, Br가 덜 치환된 탄소에 붙는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.b.eb2739aeacbd",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12"
+   ],
+   "markdown": "**자료 해석 포인트.** 반응 경로 도식에서는 시약마다 중간체의 종류(탄소 양이온, 고리 이온, 라디칼, 협동)를 적고, 탄소 양이온이 있는 경로에서만 자리 옮김을 검토한다."
+  }
+ ],
+ "keyFacts": [
+  "탄소 양이온 → 1,2-H 또는 1,2-알킬 이동 → 더 안정한 양이온",
+  "옥시수은화: 자리 옮김 없음, Markovnikov",
+  "HBr/ROOR: 라디칼, anti-Markovnikov"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.1-2-shift",
+   "ko": "1,2-자리 옮김",
+   "en": "1,2-shift",
+   "definition": "탄소 양이온 옆 탄소의 수소나 알킬기가 결합 전자쌍과 함께 양이온 탄소로 옮겨 가는 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.alkene-rearrangement-additions.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration",
+  "mdeet-organic-chemistry.alkene-reactions.addition-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.alkyne-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.oxidative-cleavage",
+  "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/alkene-reactions/sections/mdeet-organic-chemistry.alkene-reactions.carbocation-rearrangement.json",
+ "prerequisites": []
+}

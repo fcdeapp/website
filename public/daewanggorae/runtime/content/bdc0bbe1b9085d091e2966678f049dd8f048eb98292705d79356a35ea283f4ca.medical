@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "gastroenterology.esophagus.swallowing-dysphagia",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.002",
+      "sourceSha256": "66dc2dce86a6691571d94d3d246ed2ea9ee278b642e8c829847d58bbef1a3e00",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.003",
+      "sourceSha256": "5ee17677ca7d495c8fa6fc6633e81ac7870c568326a60100a8b83a2cd1b44d2c",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.004",
+      "sourceSha256": "bd053fd43eb6ed9f10e02c93429b9a52fe7d7758accceec44260d23c4148fa5f",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.006",
+      "sourceSha256": "51e6c21c7c9af1f9ce6fee043b418982eb8bd343e0d72787f8abd5e049e40b22",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.007",
+      "sourceSha256": "5f385013d6fbf071091853589ebbb04a411eb4dd22cdca3ebd5dedee1aa5e570",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.008",
+      "sourceSha256": "092e8f65fdd5dfb4632fa247408fcf8182b1ee87b9380368f22695c87674efb4",
+      "sourceLengthUtf16": 246,
+      "annotations": [
+        {
+          "id": "ann.8fdf76fdf629fc10a407",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 12,
+            "end": 47,
+            "exact": "음식이 성대 아래로 들어가는 흡인이 기침 없이 일어날 수 있다.",
+            "prefix": "구인두 삼킴장애에서는 ",
+            "suffix": " 감각 저하와 기침 반응 저하가 있으면 겉으로 조용"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.010",
+      "sourceSha256": "0107a0695c18b73a874259db451bc24482dd07caa14dca57e6cb1b8271a4b726",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.011",
+      "sourceSha256": "dab96c467ddc14e35c7f04fff381df7dc96c77dc1e1ed557de9a8cb168b9235e",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.21ca664e8962d6c38341",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 17,
+            "end": 25,
+            "exact": "호산구성 식도염",
+            "prefix": "간헐적인 고형식 걸림은 고리나 ",
+            "suffix": "에서 나타날 수 있고, 지속적으로 악화하는 삼킴곤란"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B01.eoe",
+          "targetDocumentId": "gastroenterology.esophagus.mucosal-esophagitis"
+        },
+        {
+          "id": "ann.c6d99e86de4041390c8a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 77,
+            "end": 82,
+            "exact": "이완불능증",
+            "prefix": "삼킴곤란은 종양과 진행성 협착의 평가를 요구한다. ",
+            "suffix": "에서도 증상이 서서히 심해지고 체중이 줄 수 있으므"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B01.achalasia",
+          "targetDocumentId": "gastroenterology.esophagus.motility-disorders"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.012",
+      "sourceSha256": "9d8b39ec4fe86f5e253972e43301e219a58f4d61e1ea4e612de875336e781474",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.014",
+      "sourceSha256": "df6bbc3a662b6d4463da38a8d5370d1a90319e6ba3c90378ff4cc926278d4d2e",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.d0d8c2d09fd2f0ed818a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 48,
+            "exact": "음식이 갑자기 걸린 뒤 침도 삼키지 못하고 흘리는 경우에는 완전 식도 폐색을 의심한다.",
+            "prefix": "",
+            "suffix": " 흉통과 호흡 곤란, 발열, 피하기종 또는 순환 불"
+          },
+          "kind": "highlight",
+          "level": "critical",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.015",
+      "sourceSha256": "d37e34b5ce8cb170bf981b5e2d36270a42d91ee8c9b32e23b9cc0bae47522fae",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.017",
+      "sourceSha256": "72ac4770c719dbf838da608749a32619798b49813858cbaa0ad8cddbc5061c87",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.018",
+      "sourceSha256": "1431cdc3737c7962ab0ff04990bba0a861437150b5cf05a50e5ad631cc9596dd",
+      "sourceLengthUtf16": 272,
+      "annotations": [
+        {
+          "id": "ann.9b02f499637163dc053a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 242,
+            "end": 257,
+            "exact": "삼킴장애와 흡인 위험의 평가",
+            "prefix": "한다. 재활에서의 보상 전략과 식이 조정은 기존 「",
+            "suffix": "」 단원에 연결하여 다룬다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.rehabilitation.swallowing.aspiration-risk",
+          "targetDocumentId": "rehabilitation.swallowing.aspiration-risk"
+        }
+      ]
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.019",
+      "sourceSha256": "7b6a05ae4b6bbf156a5de8a583c40f367c30e83687e5c21868e5f67f48846811",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.020",
+      "sourceSha256": "f20fe5f36db1eb77cd629c80fa7e7ad700295137bfcc5fc96dac74de3e7aa0fc",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "gastroenterology.esophagus.swallowing-dysphagia.b.021",
+      "sourceSha256": "8d22277838fc6b72b4d0b0248ecd44d929d6239894eb73d2e3db2aac6826394a",
+      "sourceLengthUtf16": 268,
+      "annotations": [
+        {
+          "id": "ann.4c715f5c3196353b6b8c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 175,
+            "end": 227,
+            "exact": "정상 내시경만으로 기능성 질환을 바로 진단하면 운동질환이나 조직 수준의 염증을 놓칠 수 있다.",
+            "prefix": "절히 이루어진 뒤에는 기능성 삼킴곤란도 고려한다. ",
+            "suffix": " 이 진단은 해당 원인을 확인하는 데 필요한 검사가"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전과 임상 판단 또는 검사 해석을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    }
+  ]
+}

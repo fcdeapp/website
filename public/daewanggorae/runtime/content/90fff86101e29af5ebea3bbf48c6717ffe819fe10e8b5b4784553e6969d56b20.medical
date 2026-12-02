@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "orthopedics.joint-instability.acute-assessment",
+  "subjectId": "orthopedics",
+  "chapterId": "joint-instability",
+  "title": {
+    "ko": "급성 관절손상의 진찰과 영상 선택",
+    "en": "Examination and Imaging of Acute Joint Injuries"
+  },
+  "path": "domains/06-surgery/subjects/orthopedics/chapters/joint-instability/sections/orthopedics.joint-instability.acute-assessment.json",
+  "learningObjectives": [
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.lo.01",
+      "text": "손상기전과 부종의 시간·분포로 구조 손상 가설을 세운다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.lo.02",
+      "text": "골절·탈구와 신경혈관 위험의 평가 우선순위를 설명한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.lo.03",
+      "text": "급성 통증·방어 수축과 진찰 시점의 영향을 해석한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.lo.04",
+      "text": "방사선·MRI·CT·혈관 영상의 목적을 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.001",
+      "type": "heading",
+      "text": "손상 순간의 하중을 재구성하기",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.002",
+      "type": "paragraph",
+      "markdown": "급성 관절손상의 병력은 아픈 부위와 손상 당시 뼈에 가해진 힘을 연결하는 과정이다. 발이 지면에 고정된 상태의 회전, 직접 충돌과 비접촉 방향 전환, 과도한 굽힘이나 폄은 서로 다른 구조를 긴장시킨다. 소리가 났다는 사실은 중요한 단서지만 특정 인대 파열의 확진은 아니다. 접촉 여부, 체중이 실린 상태와 무릎·발목의 위치, 즉시 활동을 중단했는지를 구체적으로 확인하면 진찰의 우선순위를 정할 수 있다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.003",
+      "type": "paragraph",
+      "markdown": "현재 모양만으로 손상 순간의 변위를 복원할 수 없는 경우도 있다. 관절이 한때 크게 어긋났다가 자발적으로 제자리로 돌아오면 첫 영상에서 정렬이 유지될 수 있다. 특히 무릎에서 여러 방향의 불안정이나 큰 변형의 병력이 있으면 이미 정복된 탈구 가능성을 평가한다. 겉으로 심한 변형이 없다는 이유로 혈관과 신경의 위험까지 낮다고 판단해서는 안 되며, 하중과 손상의 규모를 병력과 현재 소견에서 함께 추정한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.004",
+      "type": "paragraph",
+      "markdown": "이전 염좌나 수술, 평소의 관절이완, 운동과 직업에서 필요한 동작은 이번 사건의 의미를 바꾼다. 원래 있던 빠짐 증상과 새로 생긴 통증을 나누고, 직전까지 활동이 가능했는지 기록한다. 항응고제와 출혈 위험은 부종의 해석에 영향을 줄 수 있다. 같은 영상상 손상이라도 반복 손상 위에 생겼는지와 평소의 기능 수준에 따라 이후 평가와 회복 목표가 달라진다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.005",
+      "type": "heading",
+      "text": "진찰보다 앞서 확보할 안전성",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.006",
+      "type": "paragraph",
+      "markdown": "처음에는 관절의 모양과 피부 상태, 심한 통증과 전신 상태를 확인하면서 응급성을 판단한다. 피부가 위협받는 변형, 열린 손상과 관류 이상은 인대의 등급을 정하기 전에 해결할 문제다. 의심되는 골절이나 탈구에 강한 스트레스 검사를 반복하면 추가 손상을 줄 수 있다. 필요한 진통과 지지, 적절한 정복 및 신경혈관 평가의 순서를 정하고, 인대별 자세한 진찰은 안전이 확보되는 범위에서 진행한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.007",
+      "type": "paragraph",
+      "markdown": "말초 혈관 평가는 맥박 유무 외에 피부 온도와 색, 모세혈관 재충만 및 이전과의 변화를 포함한다. 탈구가 의심된 무릎에서는 맥박이 만져져도 혈관 내막 손상이 남을 수 있다. 혈관 진찰과 발목–위팔 지수 같은 객관적 평가를 연결하고, 이상이나 의심이 있으면 혈관 영상과 신속한 전문 평가가 필요하다. 단 한 번의 정상 소견보다 정복과 고정 전후에 반복하여 기록한 경과가 중요하다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.008",
+      "type": "paragraph",
+      "markdown": "신경 진찰은 감각과 운동을 분리하여 위치를 기술한다. 통증 때문에 힘을 내지 못하는 상황과 실제 신경 기능 저하를 구별하려면 부위별 소견과 반복 평가가 필요하다. 무릎 바깥쪽 손상에서는 종아리신경 관련 기능을 함께 살피고, 발목·발 손상에서는 해당 말초신경 분포를 확인한다. 고정 뒤 새로운 저림이나 운동 저하가 생기면 기존 손상뿐 아니라 압박과 관류 변화도 재평가해야 한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.009",
+      "type": "heading",
+      "text": "부종과 관절혈증이 주는 시간 정보",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.010",
+      "type": "paragraph",
+      "markdown": "부종이 언제, 어디에서 생겼는지는 손상 위치와 기전을 좁히는 자료다. 손상 직후 비교적 빠르게 커진 관절 삼출은 관절혈증을 의심하게 하며 십자인대 손상, 관절 내 골절과 일시적 슬개골 탈구 등 여러 원인에서 나타날 수 있다. 피부밑 출혈과 관절 안의 삼출은 같은 소견이 아니다. 붓기의 크기를 곧바로 인대 파열 정도로 환산하기보다 발생 시간과 분포, 골성 압통을 함께 읽는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.011",
+      "type": "paragraph",
+      "markdown": "관절혈증이 있으면 통증과 팽창 때문에 운동범위가 줄고 근활성이 저하될 수 있다. 이때 능동 운동이 제한되는 원인에는 조직의 기계적 차단뿐 아니라 통증에 따른 억제도 포함된다. 수동 운동의 끝에서 일정하게 막히는지, 불편 때문에 검사 자체가 중단되는지를 구별하여 기록한다. 압박된 관절액을 뽑는 처치는 진단과 증상 완화라는 서로 다른 목적을 가질 수 있으며, 모든 삼출에서 관행적으로 시행하는 검사는 아니다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.012",
+      "type": "paragraph",
+      "markdown": "손상 기전만으로 설명되지 않는 열감과 발열, 전신 이상 또는 명확한 외상 없이 발생한 큰 삼출은 감염과 결정관절염 등을 평가할 이유가 된다. 통풍의 임상 양상과 진단에서 설명하듯 결정의 증거와 감염 가능성은 별개의 질문이다. 이번 절에서는 그 질환의 진단 체계를 반복하지 않고, 외상이라는 초기 분류에 맞지 않는 소견이 있을 때 평가 범위를 바꾸어야 한다는 점을 적용한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.013",
+      "type": "heading",
+      "text": "진찰 조건과 관절별 가설",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.014",
+      "type": "paragraph",
+      "markdown": "촉진에서는 관절선과 인대의 주행, 뼈 부착부와 인접 뼈의 압통을 구분한다. 통증이 가장 심한 위치가 언제나 일차 손상 구조는 아니므로 하중 방향과 출혈·삼출을 함께 대조한다. 예를 들어 인대가 당겨진 쪽의 압통과 반대쪽 충돌에 의한 압통이 한 손상에서 공존할 수 있다. 근위부와 원위부를 포함한 관찰은 관절에 집중한 진찰에서 놓치는 견열이나 연관 손상을 찾는 데 필요하다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.015",
+      "type": "paragraph",
+      "markdown": "운동범위는 능동과 수동을 나누고, 제한되는 방향과 통증의 위치를 기록한다. 능동 폄의 현저한 결손은 인대 안정성 외에 폄 기전의 손상도 검토하게 한다. 정상 운동범위가 유지되어도 회전이나 부하에서만 증상이 생길 수 있다. 반대로 급성기 통증 때문에 범위를 충분히 확인하지 못했다면 정상이라고 기록하지 않고 평가가 제한된 이유와 재평가 계획을 남긴다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.016",
+      "type": "paragraph",
+      "markdown": "인대 진찰에서는 이동량, 끝느낌과 증상 재현을 함께 해석한다. 자세와 하중 방향이 다르면 주로 평가되는 구조도 달라지며, 한 번의 음성 결과가 모든 방향의 손상을 배제하지는 않는다. 반대쪽은 유용한 비교 대상이지만 양측 이완이나 이전 손상이 있으면 정상 대조로서의 한계가 있다. 한 구조의 의심이 높아져도 동반 손상 여부를 확인해야 이후 검사와 치료 목표가 지나치게 좁아지지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.017",
+      "type": "heading",
+      "text": "급성기와 추적 진찰의 역할",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.018",
+      "type": "paragraph",
+      "markdown": "초기에는 통증, 관절 삼출과 방어성 근수축 때문에 수동 이동이 실제보다 작게 느껴질 수 있다. 회전 불안정을 유발하는 검사는 각성 상태의 급성 환자에서 충분히 시행하기 어려운 경우가 있다. 검사 이름과 양성·음성만 남기면 이러한 한계가 사라진다. 어느 정도까지 안전하게 평가했는지와 통증·긴장으로 판단하지 못한 항목을 구분하여 기록하는 편이 후속 판단에 유용하다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.019",
+      "type": "paragraph",
+      "markdown": "진통과 보호 뒤 붓기와 긴장이 줄면 처음보다 안정성 검사의 해석이 명확해질 수 있다. 재평가는 진단을 무조건 늦추는 전략이 아니라 응급 손상을 먼저 처리하고 남은 구조적 질문을 더 나은 조건에서 확인하는 과정이다. 이 시점에도 관절이 잠겨 펴지지 않거나 관류·신경 기능이 변하면 정기 추적만 기다리지 않는다. 변화하는 소견이 최초 가설과 일치하는지 확인하면서 검사 범위를 조정한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.020",
+      "type": "paragraph",
+      "markdown": "부상 뒤 걷거나 운동을 계속했다는 병력도 손상 배제 기준은 아니다. 일부 인대나 반달연골 손상에서는 직선 보행이 가능하고 회전 동작에서 문제가 드러날 수 있다. 반대로 체중부하가 어렵다는 사실은 통증과 부종, 골성 손상 등 여러 요인을 반영한다. 현재 할 수 있는 활동을 구체적으로 기록하되 그것을 단일한 해부학적 진단이나 복귀 허가로 사용하지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.021",
+      "type": "heading",
+      "text": "영상은 임상 질문에 맞추어 선택한다",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.022",
+      "type": "paragraph",
+      "markdown": "단순 방사선사진은 골절과 탈구, 관절 정렬과 견열 조각을 평가하는 출발점이다. 연부조직 손상이 의심되어도 골성 손상을 먼저 확인할 필요가 있고, 반대로 정상 사진이 인대·반달연골 손상까지 배제하지는 않는다. 임상 의사결정 규칙은 검증된 대상에서 불필요한 촬영을 줄이는 데 사용한다. 발목 염좌와 만성 불안정에서 다룰 Ottawa 규칙도 골절 촬영의 필요를 판단하며, 인대 손상의 확진 규칙은 아니다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.023",
+      "type": "paragraph",
+      "markdown": "MRI는 골수와 인대·힘줄, 반달연골과 관절연골 등 연부조직의 질문에 유용하다. 골절이 뚜렷하지 않아도 잠복 골성 손상이나 관절 내 구조 손상이 의심될 때 정보를 더할 수 있다. CT는 복잡한 골절의 관절면과 골편 관계를 자세히 평가하는 데 장점이 있다. 검사 선택은 고가 영상이 더 우수하다는 순위가 아니라, 지금 확인해야 할 구조와 결과가 바꿀 치료 결정에 따라 정한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.024",
+      "type": "paragraph",
+      "markdown": "혈관 손상이 우려되면 혈관 영상의 긴급성이 일반적인 연부조직 MRI보다 앞설 수 있다. 초음파는 표재 조직과 액체, 일부 동적 변화를 평가할 수 있지만 검사자와 접근 가능한 구조에 영향을 받는다. 스트레스 영상도 어떤 자세와 하중에서 정렬을 보는지 명시해야 하며 골절·탈구 위험을 검토한 뒤 적용한다. 영상에서 구조를 확인했다는 사실과 그 구조가 활동 중 불안정의 원인이라는 판단은 임상 소견을 함께 대조해야 연결된다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "진단 질문",
+          "주요 자료",
+          "추가로 대조할 정보"
+        ],
+        "rows": [
+          [
+            "골절·탈구·정렬",
+            "단순 방사선사진",
+            "기전·압통·관절 위치"
+          ],
+          [
+            "골편·관절면의 자세한 관계",
+            "필요한 경우 CT",
+            "골절 양상과 치료 계획"
+          ],
+          [
+            "인대·반달연골·골수 병변",
+            "필요한 경우 MRI",
+            "진찰·증상과의 일치"
+          ],
+          [
+            "사지 관류 위험",
+            "신경혈관 진찰·객관적 혈관 평가/영상",
+            "탈구 가능성·정복 전후 경과"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.026",
+      "type": "heading",
+      "text": "초기 분류에서 기능 회복 계획으로",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.027",
+      "type": "paragraph",
+      "markdown": "초기 진단에는 손상 구조뿐 아니라 확인한 사실과 아직 남은 질문을 구분하여 적는다. 예를 들어 회전 손상 뒤 삼출과 앞쪽 이완이 있으나 통증 때문에 회전 검사가 제한되었다면, 십자인대 손상과 동반 반달연골·연골 손상의 확인이 다음 과제가 된다. 골절과 응급 신경혈관 손상을 평가한 결과, 현재 허용할 활동과 보호 수준, 재진찰 시점을 함께 정하면 초기 기록이 이후 치료의 기준이 된다."
+    },
+    {
+      "id": "orthopedics.joint-instability.acute-assessment.b.028",
+      "type": "paragraph",
+      "markdown": "기능 회복은 통증과 삼출 조절, 운동범위와 근활성 회복, 점진적인 부하 적응을 서로 연결하여 계획한다. 모든 관절손상을 같은 기간 고정하거나 같은 운동표로 관리할 수는 없다. 불안정의 방향과 손상 조직, 동반 골성·연골 손상 및 필요한 활동이 보호와 재활의 범위를 바꾼다. 추적에서는 영상 변화뿐 아니라 부하 뒤 반응과 반복적인 빠짐, 실제 일상 기능이 계획한 방향으로 회복되는지 확인한다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "정형외과·스포츠의학 전문가의 독립 의학 검수 미실시.",
+      "세부 수술 적응·재활 처방은 병변별 별도 검토 대상이며 실제 호스트 앱 UI 검수는 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "기체 반응의 양적 관계",
+  "en": "Stoichiometry of Gas Reactions"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.lo.01",
+   "text": "부피·온도가 일정할 때 분압이 몰수에 비례함을 이용한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.lo.02",
+   "text": "반응 전후 압력으로 한계 반응물과 계수를 정한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.lo.03",
+   "text": "몰 분율과 부분 압력을 계산한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.b.dfd1d31a5d29",
+   "type": "heading",
+   "level": 2,
+   "text": "압력으로 몰수를 센다"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.b.cb085e33f524",
+   "type": "paragraph",
+   "markdown": "이상 기체에서 PV = nRT이므로 부피와 온도가 일정한 용기 안에서는 각 기체의 분압이 그 기체의 몰수에 비례한다. 그래서 강철 용기 반응 문제에서는 몰 대신 분압(atm)을 그대로 반응식 계수에 맞춰 더하고 빼면 된다. 돌턴의 법칙에 따라 전체 압력은 분압의 합이고, 각 기체의 몰 분율은 분압 / 전체 압력이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.b.cda7bb972671",
+   "type": "equation",
+   "latex": "P_i = x_i P_{\\text{total}},\\quad x_i = \\frac{n_i}{n_{\\text{total}}}",
+   "caption": "부피와 온도가 일정하면 n과 P는 같은 비율로 변한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.b.0f4fb1248cbc",
+   "type": "heading",
+   "level": 2,
+   "text": "한계 반응물 가정하고 확인하기"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.b.017b4ec1b0c8",
+   "type": "paragraph",
+   "markdown": "계수를 모르는 문제에서는 한 반응물이 한계 반응물이라고 가정해 반응 후 전체 압력을 식으로 쓰고, 측정값과 비교한다. 계산한 계수가 가정과 모순되면(예: 한계 반응물이라던 물질보다 다른 반응물이 먼저 바닥나는 경우) 다른 반응물을 한계 반응물로 다시 놓는다. 반응 전후 기체 계수의 합이 다르면 전체 압력이 변하고, 그 변화량이 계수 정보를 담는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.gas-stoichiometry.b.2d5025605fcd",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 실험별 처음 분압과 반응 후 전체 압력이 표로 나온다. 반응 전·변화량·반응 후 세 줄의 양적 관계 표를 직접 그려 채우고, 미지수는 계수 하나로 줄인다."
+  }
+ ],
+ "keyFacts": [
+  "V, T 일정이면 분압 ∝ 몰수",
+  "전체 압력 = 분압의 합",
+  "한계 반응물은 가정 후 모순으로 확인한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.partial-pressure",
+   "ko": "분압",
+   "en": "partial pressure",
+   "definition": "혼합 기체에서 한 성분이 단독으로 같은 부피를 차지할 때 나타낼 압력"
+  },
+  {
+   "conceptId": "concept.mdeet.limiting-reactant",
+   "ko": "한계 반응물",
+   "en": "limiting reactant",
+   "definition": "먼저 모두 소모되어 생성물의 양을 결정하는 반응물"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.gas-reaction-coefficient.001",
+  "question.mdeet.chem.general.dumas-molar-mass.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory",
+  "mdeet-general-chemistry.states-solutions.crystal-structures",
+  "mdeet-general-chemistry.states-solutions.reaction-stoichiometry"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.gas-stoichiometry.json",
+ "prerequisites": []
+}

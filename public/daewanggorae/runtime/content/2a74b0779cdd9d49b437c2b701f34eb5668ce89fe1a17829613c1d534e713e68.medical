@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "laboratory-medicine.analytical-interpretation.detection-quantification",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.002",
+      "sourceSha256": "1711dd59e3aa51387c221b235a41004ec3cb8c8d1b4d0f44bb0b87a8546949df",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.003",
+      "sourceSha256": "5c1544c7580b92bed76224898cfd1f92e1442dd01d96dbb4299837259a692504",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.004",
+      "sourceSha256": "d63f363bc879e6df73b6dbf9c1d74a7696bc4c28e2db223c588f271b371a3df1",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.006",
+      "sourceSha256": "373d4e2d6bd42e58bc17f9c9cb6e2f55e1f291d67ea2f121f238cd2754543faf",
+      "sourceLengthUtf16": 272,
+      "annotations": [
+        {
+          "id": "ann.79849b2609b66ba8d3c6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 87,
+            "end": 90,
+            "exact": "정밀도",
+            "prefix": " 양을 수치화할 수 있는 낮은 농도다. 요구에는 비",
+            "suffix": " 또는 편향과 총오차 등 정량 목적에 맞는 기준이 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C02.precision",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.precision-bias"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.007",
+      "sourceSha256": "3faf951b3a0758a28d1c086f183c0521eb293ec720f1e999fde31dc9535132ca",
+      "sourceLengthUtf16": 243,
+      "annotations": [
+        {
+          "id": "ann.463d85e076d35b3ae51a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 33,
+            "end": 60,
+            "exact": "검출은 가능하나 정량 요건을 만족하지 못하는 구간",
+            "prefix": " 정량한계가 검출한계보다 낮게 설정되지는 않는다. ",
+            "suffix": "에서는 존재를 시사하는 신호와 정확한 농도 추정의 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "존재 정보와 정량 정보의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.008",
+      "sourceSha256": "de7b02062402130e2617391e4645f9cc4dfb186939603057a358b9cda77bf6f9",
+      "sourceLengthUtf16": 219,
+      "annotations": [
+        {
+          "id": "ann.357e0c5bc049803015ce",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 195,
+            "end": 197,
+            "exact": "간섭",
+            "prefix": "농도 부근의 정밀도 자료, 교정과 기준값의 근거, ",
+            "suffix": " 및 검체 기질의 영향을 함께 확인한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C02.analytical-interference",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.interference-platform"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.010",
+      "sourceSha256": "5c082e545f40eac8374ae15f84db858ee0d3176b19d9d23831aefdfa12dd3b43",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.011",
+      "sourceSha256": "6eb7426fd450e1442ac61f868e5d27b7a2a1f6f7acf2453dd13ff84f2f9e00f6",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.012",
+      "sourceSha256": "9f1bd82d73bdb54df2388c61f2cf91110e568e66c79079cc78c099dcebd6a066",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.014",
+      "sourceSha256": "d8404e96967647cf6075a7fcaeff5ffb23e07d9740b07871dd6a4f03e76f1bff",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.015",
+      "sourceSha256": "72586e9d4fd614b34229ead64f7f87903ee4dd27f7e44cddbe78ad93c78aca8e",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.2c67eabae9fb8bdacfd7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 138,
+            "end": 177,
+            "exact": "보고 농도와 실제 농도의 관계는 허용 범위에서 직선성을 가질 수 있다.",
+            "prefix": "의 관계가 비선형이어도 적절한 교정 모델을 거치면 ",
+            "suffix": " 교정곡선이 굽어 있다는 사실만으로 그 검사 결과가"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "신호 교정과 보고 농도의 직선성 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.016",
+      "sourceSha256": "d23d69b9bd28c5a137beb6d499673cf6a891b6a66a5c505038398cb8084ee4e6",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.018",
+      "sourceSha256": "e232d8406a832ed1930f7525c7472ba4955096a1d323efaa1d9c7dc84cf43595",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.019",
+      "sourceSha256": "1bd4ec1b1012a2c388cbaee1d2925d3585dea0fd498bba6c399a77120be64189",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.020",
+      "sourceSha256": "6403bbfbbaca2d0242968bc9a08f40487b0579af2a54dda5632371ea04afba78",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.022",
+      "sourceSha256": "c59cbcae4f9605d6780221f8dacb683f14881d825f1f56ebd516e55f74f1b4e3",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.023",
+      "sourceSha256": "ec5c177d500c974cc13716ebda0a957c71281ad55fa9e39bf3f94e7c47ad9646",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.025",
+      "sourceSha256": "9c1ea4fe8437fcfc52242c024ed491b1ca16e558d237e7fcbe9e8d39c60c4cf6",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.ac1b828fdcddb99d983a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 79,
+            "end": 133,
+            "exact": "첫 값을 0, 한계값 또는 한계값의 절반으로 대체하는 선택은 실제 관측이 아니라 통계적 가정이다.",
+            "prefix": "었다면 두 수치의 정확한 배수를 계산할 수 없다. ",
+            "suffix": " 연구에서는 검열자료 처리 방법을 정하고 그 민감도"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검열자료 대체값의 성격",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.detection-quantification.b.026",
+      "sourceSha256": "0f5aa18f4c402bfb39b78247ac8f2b93b3d27e3d489ded41e00cbd9a7587c2e8",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    }
+  ]
+}

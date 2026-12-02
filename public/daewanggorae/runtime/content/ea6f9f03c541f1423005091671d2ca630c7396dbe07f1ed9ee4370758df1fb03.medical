@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "neonatology.respiratory-disorders.distress-differential",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.002",
+      "sourceSha256": "551bf1ac470c1c41c89010e3edd4b77c51a913a5bf2a1437c45d1e1aeaf1208f",
+      "sourceLengthUtf16": 315,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.003",
+      "sourceSha256": "8ab438f5d6d7e88b2da386c29df2d537ce4a693c544f6cb85accedb66de0fcaf",
+      "sourceLengthUtf16": 272,
+      "annotations": [
+        {
+          "id": "ann.13caeaea0bb4f449bb4c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 167,
+            "end": 215,
+            "exact": "산소포화도와 이산화탄소 분압의 이상이 항상 같은 방향이나 같은 속도로 진행하지 않는다.",
+            "prefix": "맥성 상태로 돌아온다. 이 환기·관류 관계 때문에 ",
+            "suffix": " 산소 투여 뒤 포화도가 회복되더라도 얕은 호흡과 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.004",
+      "sourceSha256": "3a0ee0eb5f40cae40c7f989517734ec55d8207f511ef4f969233df9b1bd32d73",
+      "sourceLengthUtf16": 285,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.006",
+      "sourceSha256": "1b92faa089583a5b6bb82a838706cf11514315947911b152575e75d3f2b679c7",
+      "sourceLengthUtf16": 320,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.007",
+      "sourceSha256": "0800750aac6f3643d257ec638c517ccae5ee3dc5dd5fd24e84663fa828862835",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.008",
+      "sourceSha256": "c2f2c18baf461985a7306de8474575e2633b2c578c11ded74600b57ef14c5bcc",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.010",
+      "sourceSha256": "0aaf6bace06eefea6d6cef1c672a0ddf90709bb8241cb73dfbe3f3288fc75852",
+      "sourceLengthUtf16": 269,
+      "annotations": [
+        {
+          "id": "ann.7b4778d2cf5d9d3799c1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 42,
+            "end": 59,
+            "exact": "선천성 단락의 혈류와 산소 수지",
+            "prefix": "는 심장성 원인을 폐실질 질환과 나란히 검토한다. ",
+            "suffix": "에서 설명하듯이 체동맥 산소화는 폐포의 산소뿐 아니"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.cardiology.congenital.shunt-physiology",
+          "targetDocumentId": "cardiology.congenital.shunt-physiology"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.011",
+      "sourceSha256": "ff92baf8a904b8506f9b7c11bb1d18639a0c61c866e71423d236c5ff1c31a541",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.012",
+      "sourceSha256": "0b9ba151678d4eed63c2ad32915231d62d4c01b0953c6be712432ccece910095",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.013",
+      "sourceSha256": "fa7e8cdef8634981fb5bf2ba86fe5487b22167fd286e57fbb823a7f873e63742",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.015",
+      "sourceSha256": "2e5d4ff29acba3ebeb33d10e9bae9d7cc27ecbe4667b2082c1782d2a85d41943",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.1471860a363fe8ef1da8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 100,
+            "end": 116,
+            "exact": "출생 전후 순환과 호흡의 전환",
+            "prefix": "수와 맞지 않으면 파형과 신호의 질부터 확인한다. ",
+            "suffix": " 동안 포화도는 시간에 따라 올라가므로 분만 직후의"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.neonatology.transition.circulation",
+          "targetDocumentId": "neonatology.transition.circulation"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.016",
+      "sourceSha256": "cce7f3b6bfae6969d305d637acf5de260f1b56e540adee5410e4b250cc32eb26",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.017",
+      "sourceSha256": "75cac48ab1b5bcb8514cc7d6be8e9560888d2118ba978442ac777df1fba9e3df",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.019",
+      "sourceSha256": "413c1edab845f905e02218244d39dad280bdbd0b47c2fe32c93d650ae02b8bf3",
+      "sourceLengthUtf16": 266,
+      "annotations": [
+        {
+          "id": "ann.13b5d423eb8237ee3216",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 139,
+            "end": 145,
+            "exact": "긴장성 기흉",
+            "prefix": "이 함께 떨어지면 기도관 위치·막힘, 장비 이상과 ",
+            "suffix": "을 빠르게 살핀다. 긴장성 기흉은 흉막강 압력이 정"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C07.tension-pneumothorax",
+          "targetDocumentId": "neonatology.respiratory-disorders.meconium-aspiration"
+        },
+        {
+          "id": "ann.730d520bdbbe20509619",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 156,
+            "end": 186,
+            "exact": "긴장성 기흉은 흉막강 압력이 정맥환류까지 방해하는 상황",
+            "prefix": "막힘, 장비 이상과 긴장성 기흉을 빠르게 살핀다. ",
+            "suffix": "이므로 영상의 확정을 기다리는 지연 자체가 위험해질"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.020",
+      "sourceSha256": "769e097c4d73b5995c90180e52a3ac07697b9aeb0d3d0176ef936d75c90fb2e2",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.distress-differential.b.021",
+      "sourceSha256": "e6330b7a9ac24ccbec016195cc708a8d1b2b4144a5cd7a95e2e565acc9dd7706",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.b17f8d07b4d4caca1ce9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 58,
+            "end": 107,
+            "exact": "산소포화도만 좋아지고 관류와 젖산이 악화하면 조직 산소 공급은 여전히 불충분할 수 있다.",
+            "prefix": "온, 혈당, 소변 및 말초 관류의 방향을 묶는다. ",
+            "suffix": " 초기 폐액 잔류로 생각했던 환아가 예상과 달리 지"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    }
+  ]
+}

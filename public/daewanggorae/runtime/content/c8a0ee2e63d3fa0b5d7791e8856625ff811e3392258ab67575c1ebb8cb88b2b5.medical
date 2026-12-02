@@ -1,0 +1,98 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.enzymes.cofactors",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "enzymes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "보조 인자와 조효소",
+  "en": "Cofactors and Coenzymes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.lo.01",
+   "text": "주효소와 보조 인자의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.lo.02",
+   "text": "금속 이온과 조효소를 구별하고 비타민과의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.lo.03",
+   "text": "투석·가열 실험으로 보조 인자의 성질을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.b.602453ec26a9",
+   "type": "heading",
+   "level": 2,
+   "text": "단백질만으로는 부족하다"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.b.174b7a2b104a",
+   "type": "paragraph",
+   "markdown": "많은 효소는 단백질 부분만으로는 작용하지 못하고 단백질이 아닌 보조 인자가 함께 있어야 활성을 나타낸다. 보조 인자가 빠진 단백질 부분을 주효소(아포효소), 보조 인자가 결합해 활성이 있는 상태를 완전 효소라 한다. 보조 인자에는 Mg²⁺, Zn²⁺, Fe²⁺ 같은 금속 이온과, 유기 분자인 조효소가 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.b.962a1b2019b0",
+   "type": "paragraph",
+   "markdown": "조효소는 대개 반응에서 전자나 작용기를 받아 다른 효소에 넘겨 주는 운반체 역할을 한다. NAD⁺와 FAD는 수소와 전자를, 조효소 A는 아세틸기를 운반한다. 이런 조효소의 상당수는 비타민 B군에서 만들어지므로 비타민이 모자라면 해당 효소들이 제대로 작동하지 못한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.b.cffe68ae0a31",
+   "type": "heading",
+   "level": 2,
+   "text": "실험으로 가르기"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.b.a679e90b0a55",
+   "type": "paragraph",
+   "markdown": "효소 추출액을 반투과성 막으로 투석하면 큰 단백질은 안에 남고 작은 보조 인자는 밖으로 빠져나가 양쪽 모두 활성을 잃는다. 둘을 다시 합치면 활성이 돌아온다. 끓이면 단백질인 주효소는 변성되어 기능을 잃지만, 작은 보조 인자는 대부분 열에 안정하여 기능이 남는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.cofactors.b.d7debcdb72ed",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 투석 실험에서는 어느 쪽을 끓였을 때 활성이 사라지는지를 보고 열에 약한 쪽을 단백질, 열에 견디고 막을 통과하는 쪽을 보조 인자로 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "주효소(단백질) + 보조 인자 = 완전 효소",
+  "보조 인자: 금속 이온, 조효소(NAD⁺, FAD, CoA)",
+  "투석: 크기로 분리 / 가열: 단백질만 변성"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.coenzyme",
+   "ko": "조효소",
+   "en": "coenzyme",
+   "definition": "효소 반응에서 전자나 작용기를 운반하는, 단백질이 아닌 유기 보조 인자"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.metabolism.cofactor-dialysis.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.enzymes.kinetics-inhibition",
+  "mdeet-biochemistry.enzymes.allosteric-regulation",
+  "mdeet-biochemistry.enzymes.temperature-ph",
+  "mdeet-biochemistry.enzymes.catalytic-efficiency"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/enzymes/sections/mdeet-biochemistry.enzymes.cofactors.json",
+ "prerequisites": []
+}

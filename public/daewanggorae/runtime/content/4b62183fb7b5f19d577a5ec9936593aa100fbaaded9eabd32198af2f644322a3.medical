@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "thermochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "내부 에너지와 엔탈피",
+  "en": "Internal Energy and Enthalpy"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy.lo.01",
+   "text": "일정 부피와 일정 압력에서 출입하는 열을 ΔU와 ΔH로 구별한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy.lo.02",
+   "text": "기체 몰수 변화로 ΔU와 ΔH의 차이를 계산한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy.b.c1edc2223fba",
+   "type": "heading",
+   "level": 2,
+   "text": "열과 일"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy.b.1f744ed84740",
+   "type": "paragraph",
+   "markdown": "열역학 제1 법칙에 따라 계의 내부 에너지 변화는 계가 받은 열과 받은 일의 합이다(ΔU = q + w). 일정 부피에서는 팽창 일이 없으므로 출입한 열이 ΔU와 같고, 일정 압력에서는 출입한 열이 ΔH와 같다. 봄베 열량계는 ΔU를, 커피컵 열량계는 ΔH를 측정한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy.b.9e3152e820b9",
+   "type": "equation",
+   "latex": "\\Delta H = \\Delta U + \\Delta n_{\\text{기체}} RT",
+   "caption": "이상 기체 근사, 액체·고체의 부피 변화는 무시"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy.b.853a1a13ddbb",
+   "type": "paragraph",
+   "markdown": "일정 압력에서 기체의 양이 늘어나는 반응은 계가 주위에 일을 하고, 줄어드는 반응은 주위가 계에 일을 한다. 연소 반응처럼 기체 몰수가 줄면 ΔH가 ΔU보다 더 음의 값이므로 일정 압력에서 나오는 열이 일정 부피에서보다 많다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy.b.c61ec21a63e9",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 반응식에서 기체 계수만 더해 Δn을 구하고, 부호와 단위(kJ과 J)를 먼저 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "q_v = ΔU, q_p = ΔH",
+  "ΔH = ΔU + ΔnRT",
+  "Δn < 0이면 주위가 계에 일을 한다"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.internal-energy",
+   "ko": "내부 에너지",
+   "en": "internal energy",
+   "definition": "계를 이루는 입자들의 운동 에너지와 퍼텐셜 에너지의 총합"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.combustion-internal-energy.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.hess-law",
+  "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+  "mdeet-general-chemistry.thermochemistry.phase-change-heat",
+  "mdeet-general-chemistry.thermochemistry.calorimetry",
+  "mdeet-general-chemistry.thermochemistry.bond-enthalpy",
+  "mdeet-general-chemistry.thermochemistry.entropy"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/thermochemistry/sections/mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy.json",
+ "prerequisites": []
+}

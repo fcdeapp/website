@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "laboratory-medicine.analytical-interpretation.serial-variation",
+  "subjectId": "laboratory-medicine",
+  "chapterId": "analytical-interpretation",
+  "title": {
+    "ko": "생물학적 변이와 연속 검사 해석",
+    "en": "Biological Variation and Serial Test Interpretation"
+  },
+  "learningObjectives": [
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.lo.01",
+      "text": "개인내·개인간 생물학적 변이와 분석변이를 구별한다."
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.lo.02",
+      "text": "대칭적 RCV의 가정과 산술을 설명하고 로그 비대칭 모형의 필요성을 평가한다."
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.lo.03",
+      "text": "델타 체크·추세·채혈시점과 임상적 변화의 다른 질문을 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.001",
+      "type": "heading",
+      "text": "개인의 평형점과 두 종류의 생물학적 변이",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.002",
+      "type": "paragraph",
+      "markdown": "생체 내 분석물의 농도와 활성은 항상 고정되어 있지 않다. 안정된 상태에서도 생성과 분포, 제거를 조절하는 과정 때문에 개인의 평형점 주변에서 변동한다. 개인내 생물학적 변이(within-subject biological variation)는 이러한 개인 안의 산포를, 개인간 생물학적 변이(between-subject biological variation)는 서로 다른 개인들의 평형점 사이 산포를 나타낸다. 각각의 상대적 크기를 CVI와 CVG로 표현할 수 있으며 분석 과정의 변이는 별도로 구별한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.003",
+      "type": "paragraph",
+      "markdown": "개인내 변이가 개인간 변이에 비해 작으면 한 사람의 평소 결과는 집단 참고구간의 일부에만 좁게 모일 수 있다. 이때 이전보다 크게 이동한 값도 넓은 집단 구간 안에 남아 있을 수 있다. 반대로 자신의 평형점이 집단 구간의 경계 부근에 있는 사람은 비슷한 결과가 반복해서 밖으로 표시될 수 있다. 개인의 추적 관찰에서는 집단 구간에서의 위치와 자기 평형점에서의 이동이 서로 다른 정보를 제공한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.004",
+      "type": "paragraph",
+      "markdown": "개인내 변이를 질병이 진행하는 동안의 모든 변화와 동일시하지 않는다. 안정된 평형점 주변의 우연한 변동과 시간에 따라 평형점 자체가 이동하는 변화는 다른 과정이다. 치료 시작과 체액 변화, 급성 손상 등으로 새로운 상태로 이행하는 동안에는 안정 상태에서 얻은 변이 자료의 가정이 맞지 않을 수 있다. 따라서 반복 검사에서 통계적으로 예상되는 산포를 논하기 전에 환자가 어떤 생리적 시간 과정에 있는지 확인해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.005",
+      "type": "heading",
+      "text": "관측된 차이에 기여하는 분석변이",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.006",
+      "type": "paragraph",
+      "markdown": "같은 환자에서 다른 날 얻은 두 결과의 차이에는 생물학적 변화와 분석변이가 함께 들어간다. 분석변이는 해당 농도와 운영 조건에서의 비정밀도를 반영하는 CVA로 표현할 수 있다. 장기간의 추적에는 한 회차의 반복성만 사용하기보다 실제로 날짜와 교정 등이 달라진 조건을 반영하는 정밀도 추정치가 적합하다. 관리물질의 기질이나 농도가 환자 검체와 다를 때 그 추정치를 어떻게 적용할지도 검토한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.007",
+      "type": "paragraph",
+      "markdown": "계통적인 편향이 두 측정에서 같은 정도로 유지되면 차이를 계산할 때 일부 영향이 상쇄될 수 있다. 그러나 교정체계나 시약 로트가 바뀌어 편향이 이동했다면 그 이동이 환자의 변화에 섞인다. 서로 다른 방법이나 검사실의 결과를 단위만 맞추어 이어 붙이면 실제 생물학적 변화가 없는 상황에서도 추세가 생길 수 있다. 변화량 평가에 앞서 측정법의 연속성과 교정 및 품질관리 정보를 확인해야 하는 이유다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.008",
+      "type": "heading",
+      "text": "참고변화값을 만드는 가정",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.009",
+      "type": "paragraph",
+      "markdown": "참고변화값(reference change value, RCV)은 두 연속 결과의 차이가 분석변이와 개인내 변이만으로 설명되는 정도를 평가하기 위한 통계적 기준이다. 안정된 평형점 주위에서 변동하고 두 측정의 오차가 독립이며 해당 농도대에서 변이 추정치가 적절하다는 가정이 필요하다. 단순한 정규근사 모형에서는 두 결과 각각의 분산을 합하므로 차이의 표준편차에 제곱근 2가 나타난다. 선택한 확률 수준을 반영하는 계수를 적용하여 예상 차이의 한계를 정한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.010",
+      "type": "paragraph",
+      "markdown": "흔히 소개되는 대칭적 RCV의 백분율은 z에 제곱근 2와 CVA 및 CVI의 제곱합의 제곱근을 곱하여 계산한다. 두 CV를 모두 백분율로 넣으면 결과도 백분율이다. z는 단측인지 양측인지와 원하는 확률 수준에 따라 달라진다. 같은 수치 변화를 놓고 상승만을 사전에 평가하는 질문과 어느 방향의 변화든 평가하는 질문은 동일한 판정이 아니다. 사용한 확률 모형과 기준을 적지 않은 RCV 숫자만으로는 적용 조건을 알기 어렵다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.011",
+      "type": "paragraph",
+      "markdown": "가상의 안정된 분석물에서 CVA를 3%, CVI를 5%로 놓고 양측 정규근사의 z를 1.96으로 선택하면 대칭적 RCV는 약 16.2%다. 첫 결과가 100 μmol/L일 때 20%의 상승은 이 단순 모형의 경계를 넘는다. 이 숫자들은 원리 설명을 위한 가정이며 특정 검사의 실제 생물학적 변이나 임상 치료 기준이 아니다. 기준을 넘었다는 것은 해당 모형에서 보기 드문 차이라는 뜻이고 변화의 원인과 환자에게 미치는 결과는 별도로 평가한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.012",
+      "type": "paragraph",
+      "markdown": "두 측정 사이의 오차에 상관이 있거나 시간 간격에 따라 생물학적 변동 구조가 달라지면 단순 분산합이 적합하지 않을 수 있다. 농도가 매우 낮아 CV가 불안정한 구간, 정량한계 미만 결과가 섞인 경우에도 백분율 계산은 제약을 받는다. 첫 값을 임의로 0이나 작은 상수로 바꾸면 변화율이 과장되거나 계산할 수 없게 된다. 측정 범위와 결과의 부등호 표기를 유지한 뒤 적용 가능한 분석 방법을 선택한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.013",
+      "type": "heading",
+      "text": "비대칭 분포와 변이 자료의 선택",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.014",
+      "type": "paragraph",
+      "markdown": "생물학적 변동이 로그정규 형태에 가까우면 원래 농도 척도에서 상승과 하강의 예상 비율이 대칭일 필요가 없다. 로그 척도에서 변이를 모델링한 뒤 다시 변환하면 상승과 하강에 서로 다른 백분율 한계가 생긴다. 대칭적 RCV는 기초 가정을 설명하는 데 유용하지만 실제 모든 분석물에 보편적으로 맞는 공식은 아니다. 분포와 모형의 적절성을 확인하고 사용할 기준이 산술 차이인지 비율인지도 일관되게 유지해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.015",
+      "type": "paragraph",
+      "markdown": "CVI는 분석물마다 다르고 연구 대상과 채혈 간격, 안정 상태의 정의 및 검체 처리에 따라 추정이 달라질 수 있다. 건강한 성인의 일정한 간격 채혈에서 얻은 값을 급성질환 환자의 짧은 간격 검사에 그대로 적용하는 것은 추가 가정을 요구한다. 연구 설계가 분석변이와 개인내 변이를 충분히 분리했는지, 이상치 처리와 안정성 평가가 적절했는지 살핀다. 추정값의 신뢰구간과 연구 품질도 숫자 하나의 정밀한 자릿수보다 중요할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.016",
+      "type": "paragraph",
+      "markdown": "생물학적 변이 자료를 모은 데이터베이스는 원연구와 비판적 평가 결과를 찾는 출발점이 된다. 수록값을 사용할 때에는 대상군과 측정법, 자료 갱신 및 적용 범위를 확인한다. 여러 연구를 합친 대표값이 모든 환자의 실제 개인내 변이를 직접 측정한 값은 아니다. 연구에서 정한 분석 성능 목표와 검사실이 실제 달성한 CVA도 구별한다. 연속 결과를 평가할 때에는 관련 변이 자료와 실제 분석 조건이 함께 맞아야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.017",
+      "type": "heading",
+      "text": "채혈 시점이 만드는 계획된 변화",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.018",
+      "type": "paragraph",
+      "markdown": "일중 리듬, 맥동성 분비, 식사와 운동은 분석물에 따라 체계적인 시간 변화를 만들 수 있다. 이러한 변화가 있는 항목에서 아침과 저녁, 식전과 식후의 값을 무조건 같은 조건의 반복값으로 비교하면 생리적인 차이를 새 질환 변화로 오인할 수 있다. 표준화할 수 있는 조건은 일정하게 유지하고 유지하기 어려운 경우에는 시각과 관련 상황을 기록한다. 개인내 변이가 우연한 산포라는 가정과 예측 가능한 주기 변화를 구분할 필요가 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.019",
+      "type": "paragraph",
+      "markdown": "약물 농도는 투여 후 경과 시간과 흡수·분포·제거의 영향을 받는다. 투여 직후와 다음 투여 전의 값을 비교하면 투여량이 같아도 큰 차이가 날 수 있다. 치료약물농도감시에서는 무엇을 평가할 목적으로 어느 시점의 검체를 얻었는지가 결과 해석의 일부다. 검체 시점이 달라진 결과를 단지 약물 축적이나 치료 실패로 해석하지 않으며 투여 기록과 상태 변화를 함께 확인한다. 약제별 채혈 시각과 목표 농도는 해당 검사의 검증된 기준을 따른다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.020",
+      "type": "paragraph",
+      "markdown": "급성 손상에서 표지자의 생성과 혈중 유입, 제거 속도는 서로 달라 임상 사건과 농도 최고점 사이에 시간차가 생길 수 있다. 이미 치료를 시작한 뒤의 재검은 무처치 자연 경과의 반복과도 다르다. 이런 상황에서는 정해진 임상 알고리즘과 채혈 간격, 절대 변화량 등이 필요한 질문을 결정한다. 안정 상태를 전제로 만든 RCV만으로 급성질환의 배제 기준이나 치료 반응 기준을 새로 정하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.021",
+      "type": "heading",
+      "text": "델타 체크와 임상적 추세",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.022",
+      "type": "paragraph",
+      "markdown": "델타 체크(delta check)는 같은 환자의 현재 결과와 이전 결과의 차이가 검사실에서 정한 조건을 넘는지 확인하는 절차다. 환자·검체 혼동이나 오염, 분석 및 전송 오류를 찾는 데 도움이 되며 실제 급격한 생리 변화도 경고를 일으킬 수 있다. 항목의 특성과 시간 간격, 진료 환경에 맞추어 절대 차이와 상대 차이 등을 사용할 수 있다. 델타 경고는 결과 검토의 출발점이고 변화 원인을 확정한 진단명은 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.023",
+      "type": "paragraph",
+      "markdown": "큰 변화가 발견되면 환자 확인과 채취 상황, 검체 지표 및 분석 관리정보를 확인하면서 치료·수혈·체액 변화 등의 임상 경과를 대조한다. 이전 결과가 이미 잘못되었을 가능성도 있으므로 현재 값만 반복하여 일치하는지 확인하는 것으로는 충분하지 않을 수 있다. 여러 항목이 함께 변한 방향과 시간 관계는 원인을 좁히는 데 도움이 된다. 경고를 해제한 이유와 조치 결과를 남기면 이후의 반복 평가에서도 같은 판단 근거를 활용할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.024",
+      "type": "paragraph",
+      "markdown": "연속 결과가 여러 개이면 두 점 사이의 변화뿐 아니라 방향과 지속성, 속도 및 임상 사건과의 관계를 관찰할 수 있다. 다만 같은 자료에서 모든 쌍을 반복 비교하거나 눈에 띈 최고·최저값만 선택하면 우연한 변동을 특별한 변화처럼 보이게 할 수 있다. 처음 극단적이었던 값이 다음에 평균 쪽으로 돌아오는 현상도 치료 효과와 혼동될 수 있다. 사전에 정한 시점과 측정 조건에 따른 전체 경과를 보존하는 것이 선택적인 해석을 줄인다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.025",
+      "type": "paragraph",
+      "markdown": "검사값의 통계적 변화, 임상적으로 의미 있는 변화, 즉시 조치가 필요한 변화는 질문이 다르다. 작은 차이도 위급한 임상 상태에서는 다른 증거와 결합하여 중요할 수 있고 큰 차이가 검체 오류에서 비롯될 수도 있다. 위험한 현재 결과가 의심되면 환자 상태의 신속한 평가와 검사 확인을 병행한다. 장기간의 추세를 논하는 동안에도 현재의 증상과 생리적 위험을 따로 평가해야 하며 통계적 기준을 만족할 때까지 필요한 대응을 미루지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.026",
+      "type": "table",
+      "data": {
+        "title": "연속 검사 해석에 필요한 시간 정보",
+        "columns": [
+          "질문",
+          "필요한 조건",
+          "의미"
+        ],
+        "rows": [
+          [
+            "평형점 주변의 변동인가",
+            "안정 상태·대상에 맞는 CVI",
+            "RCV 모형의 적용성"
+          ],
+          [
+            "분석 조건이 유지되는가",
+            "방법·농도·교정·장기 CVA",
+            "분석변이와 편향 이동의 구별"
+          ],
+          [
+            "채혈 시점이 비교 가능한가",
+            "시각·식사·운동·투여 기록",
+            "계획된 생리/약동학적 변화"
+          ],
+          [
+            "급격한 차이에 오류가 있는가",
+            "환자·검체·관리·임상 경과",
+            "델타 경고의 원인 검토"
+          ],
+          [
+            "현재 조치가 필요한가",
+            "증상·생리 위험·현재 결과",
+            "통계적 변화와 임상 긴급성의 구별"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.serial-variation.b.027",
+      "type": "equation",
+      "latex": "\\mathrm{RCV}_{\\mathrm{sym}}(\\%)=z\\sqrt{2}\\sqrt{\\mathrm{CV}_A^2+\\mathrm{CV}_I^2}",
+      "variables": {
+        "RCV_sym": "대칭적 정규근사 참고변화값(%)",
+        "z": "명시한 단측/양측 확률 기준의 정규분포 계수",
+        "CV_A": "해당 농도와 운영조건의 분석변이계수(%)",
+        "CV_I": "관련 안정 집단의 개인내 생물학적 변이계수(%)"
+      },
+      "assumptions": [
+        "안정된 평형점과 적절한 정규근사·일정한 상대 산포를 가정한다.",
+        "두 측정의 분석·개인내 변동을 독립으로 취급할 수 있어야 한다.",
+        "방법·단위가 비교 가능하고 교정 편향의 새로운 이동이 없어야 한다.",
+        "로그정규 분포에서는 비대칭 모형을 검토한다.",
+        "정량한계 미만 결과의 백분율 변화에 기계적으로 적용하지 않는다.",
+        "실제 진단·치료·응급 조치 기준을 의미하지 않는다."
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 진단검사의학 전문가 검수 미실시",
+      "특정 검사·장비별 도입 검증 및 임상 기준 적용의 승인 자료가 아님"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/laboratory-medicine/chapters/analytical-interpretation/sections/laboratory-medicine.analytical-interpretation.serial-variation.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

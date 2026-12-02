@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrinology.adrenal.cortisol-excess",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.002",
+      "sourceSha256": "99c688cf8e613f6860bb920827530738d692e0960d84c5fae5959a4401c62b10",
+      "sourceLengthUtf16": 294,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.003",
+      "sourceSha256": "c8594ad23e2d71f141c354a6e0bfa9e28f0ebe2ddfde77bf75612d8d036172ca",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.004",
+      "sourceSha256": "53d868d4200670c00c4f17fab5186675b16f324badd817e4608dc9e1e45c251e",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.006",
+      "sourceSha256": "fc75a2e34e27f0088ea6863b12126018909286909bbaa49f9eb175261ac66e55",
+      "sourceLengthUtf16": 276,
+      "annotations": [
+        {
+          "id": "ann.74c5ab163784ac2561d1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 242,
+            "end": 276,
+            "exact": "ACTH는 과잉이 확인된 뒤 원인을 분류할 때 역할이 커진다.",
+            "prefix": "으로 내인성 과잉을 선별하는 것은 적절하지 않다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "선별과 원인 위치화의 단계 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.007",
+      "sourceSha256": "89a12516b749fe1960719ee8da55ccf99009f7f907e769c9c27abaa71d496b48",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.008",
+      "sourceSha256": "51cbc8b761584dfeda3fe7c4a9e8a69b7035f1caf992ef679eccdadab4ba747d",
+      "sourceLengthUtf16": 277,
+      "annotations": [
+        {
+          "id": "ann.6b5ee18e73b7c3e99009",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 183,
+            "end": 186,
+            "exact": "CBG",
+            "prefix": "강한 억제를 유발할 수 있다. 경구 에스트로겐으로 ",
+            "suffix": "가 증가하면 총코르티솔을 이용한 판정이 영향을 받는"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B04.cortisol-binding",
+          "targetDocumentId": "endocrinology.adrenal.steroid-axes"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.009",
+      "sourceSha256": "0dc3197c317d9e64036ecd9c65f79892f22ea51955ce7f6536734a2e8b1d8e1c",
+      "sourceLengthUtf16": 281,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.011",
+      "sourceSha256": "cd1187c68df60e15e126f4a32ed38915cc7a1f6855de6bec925f34862ed513b7",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.012",
+      "sourceSha256": "cc9bad1d56654d617c8c8a4f79cef676768ec6dd221de944684f34bfac0f6c54",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.014",
+      "sourceSha256": "4dedf795014d98f647eee58b94a817a8ed8537ce838a8183ff22b9d057f0d971",
+      "sourceLengthUtf16": 283,
+      "annotations": [
+        {
+          "id": "ann.0cea1ee18226f1c83fdd",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 249,
+            "end": 283,
+            "exact": "수치의 연속성과 동반질환의 부담이 치료 판단에 함께 들어간다.",
+            "prefix": "에 해당하거나 반드시 수술해야 하는 것은 아니다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "MACS 기준값과 개별 치료 판단의 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.015",
+      "sourceSha256": "90adbca039916d142a6abc8802de53c6782fcf66ee5cef4fd14b59c5e75823f0",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.017",
+      "sourceSha256": "9dc2f4d6b21b171773097b48ca21a2a10d9aec5332962eb587633469f88cd8bd",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.018",
+      "sourceSha256": "03a51364807cb62eece7b6e982d9031ca681e131350e3da8fa430547c50830e6",
+      "sourceLengthUtf16": 268,
+      "annotations": [
+        {
+          "id": "ann.cb4da7bc8c1f79d3d508",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 24,
+            "end": 31,
+            "exact": "부신기능저하증",
+            "prefix": "코르티솔 생성 억제는 과잉을 줄이는 동시에 ",
+            "suffix": "을 만들 수 있다. 혈압, 칼륨과 혈당의 개선을 확"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.endocrinology.adrenal.adrenal-insufficiency",
+          "targetDocumentId": "endocrinology.adrenal.adrenal-insufficiency"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrinology.adrenal.cortisol-excess.b.019",
+      "sourceSha256": "fdd24b5e5c8fdcf4aaf160c3b6b8da3540f4a18c4f7c74458568a9960a848704",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    }
+  ]
+}

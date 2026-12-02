@@ -1,0 +1,84 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.aromatic.nucleophilic-aromatic-substitution",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "aromatic",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "친핵성 방향족 치환",
+  "en": "Nucleophilic Aromatic Substitution"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.nucleophilic-aromatic-substitution.lo.01",
+   "text": "첨가–제거 메커니즘과 마이젠하이머 착물을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.nucleophilic-aromatic-substitution.lo.02",
+   "text": "전자 끄는 기의 위치와 이탈기에 따른 반응 속도를 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.nucleophilic-aromatic-substitution.b.a2439a6ddf37",
+   "type": "heading",
+   "level": 2,
+   "text": "첨가 후 제거"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.nucleophilic-aromatic-substitution.b.77211ca4007d",
+   "type": "paragraph",
+   "markdown": "할로젠화 아릴은 보통 친핵체와 반응하지 않지만, 이탈기의 오쏘나 파라 자리에 나이트로기 같은 강한 전자 끄는 기가 있으면 친핵체가 이탈기가 붙은 탄소에 첨가된다. 이때 고리 전체에 음전하가 퍼진 중간체(마이젠하이머 착물)가 생기고, 이어 할로젠화 이온이 떨어지며 방향족성이 회복된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.nucleophilic-aromatic-substitution.b.a6d9af70ad1b",
+   "type": "paragraph",
+   "markdown": "오쏘·파라 자리의 나이트로기는 음전하를 공명으로 자신의 산소까지 받아들여 중간체를 안정화하지만, 메타 자리에서는 공명으로 받지 못한다. 첫 단계(첨가)가 속도 결정 단계이므로 C–X 결합의 세기보다 탄소의 부분 양전하가 중요하며, 이탈기의 반응성은 F > Cl ≈ Br > I로 SN2와 반대이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.nucleophilic-aromatic-substitution.b.02470970a84d",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 치환 위치를 비교할 때는 음전하가 놓이는 공명 구조를 그려 전자 끄는 기가 있는 탄소에 음전하가 오는지 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "오쏘·파라 나이트로기가 반응을 활성화",
+  "마이젠하이머 착물(음이온 중간체)",
+  "이탈기 반응성 F > Cl"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.meisenheimer-complex",
+   "ko": "마이젠하이머 착물",
+   "en": "Meisenheimer complex",
+   "definition": "친핵성 방향족 치환에서 친핵체가 첨가되어 생긴 음전하를 띤 고리 중간체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.snar-nitro-activation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.sn1-sn2",
+  "mdeet-organic-chemistry.aromatic.huckel-rule",
+  "mdeet-organic-chemistry.aromatic.eas",
+  "mdeet-organic-chemistry.aromatic.phenol-acidity",
+  "mdeet-organic-chemistry.aromatic.directing-effects",
+  "mdeet-organic-chemistry.aromatic.side-chain-reactions"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/aromatic/sections/mdeet-organic-chemistry.aromatic.nucleophilic-aromatic-substitution.json",
+ "prerequisites": []
+}

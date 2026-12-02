@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "laboratory-medicine.analytical-interpretation.serial-variation",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.002",
+      "sourceSha256": "b5093983230352d4c70033e5bf1d81b8d7d338beb3b834796d3e7736bad98dc5",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.003",
+      "sourceSha256": "86af8eca378185bda2974e0d80fdaaa8641e4ab95d853d43cfdf0ab09a8bde17",
+      "sourceLengthUtf16": 220,
+      "annotations": [
+        {
+          "id": "ann.66f3fe036aaec8bdc49c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 36,
+            "end": 43,
+            "exact": "집단 참고구간",
+            "prefix": "개인간 변이에 비해 작으면 한 사람의 평소 결과는 ",
+            "suffix": "의 일부에만 좁게 모일 수 있다. 이때 이전보다 크"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C02.reference-interval",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.reference-decision"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.004",
+      "sourceSha256": "d1c8ff93caaab1a1d52fdb09525b7f0bf158cada430f06c26a571163f7015abf",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.006",
+      "sourceSha256": "8a793023236bdc230c6ebf847d0a097de0e3e4140c7303add243b23acb781cfd",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.34fedc68c71c02083bcc",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 74,
+            "end": 77,
+            "exact": "정밀도",
+            "prefix": "어간다. 분석변이는 해당 농도와 운영 조건에서의 비",
+            "suffix": "를 반영하는 CVA로 표현할 수 있다. 장기간의 추"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C02.precision",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.precision-bias"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.007",
+      "sourceSha256": "4d1d730ff921f661091393ec4580eb36bfed86175f1dac8d1ef43be32d3666ef",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.009",
+      "sourceSha256": "3c6dc5177a3d185302a9261e059aa0373f9d5f384f60a018d36a5af7b1046656",
+      "sourceLengthUtf16": 254,
+      "annotations": [
+        {
+          "id": "ann.c6d638518c4804df1411",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 92,
+            "end": 150,
+            "exact": "안정된 평형점 주위에서 변동하고 두 측정의 오차가 독립이며 해당 농도대에서 변이 추정치가 적절하다는 가정",
+            "prefix": " 설명되는 정도를 평가하기 위한 통계적 기준이다. ",
+            "suffix": "이 필요하다. 단순한 정규근사 모형에서는 두 결과 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "RCV 모형의 주요 전제",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.010",
+      "sourceSha256": "d03ced0b4c5a58cf94374a14d03d741289196465a1de1d6d53bea713791426b6",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.011",
+      "sourceSha256": "a514cf9776136975bd4f9ee777135a1ab14d24d2c31c1ee20327b51bfe5318d2",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.012",
+      "sourceSha256": "c6db7532714465e439dc6af43489a219fa4cecce84e97426bcd48560f3a9f19c",
+      "sourceLengthUtf16": 222,
+      "annotations": [
+        {
+          "id": "ann.2c59766ef9cea4997acc",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 93,
+            "end": 97,
+            "exact": "정량한계",
+            "prefix": " 있다. 농도가 매우 낮아 CV가 불안정한 구간, ",
+            "suffix": " 미만 결과가 섞인 경우에도 백분율 계산은 제약을 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C02.detection-limit",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.detection-quantification"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.014",
+      "sourceSha256": "f9aa35cacdbfdf98075c78f864319f49ab87a1ef87b77eaa63c5220a4a2702bf",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.70ab80d0059d8c524b1f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 88,
+            "end": 114,
+            "exact": "상승과 하강에 서로 다른 백분율 한계가 생긴다.",
+            "prefix": " 로그 척도에서 변이를 모델링한 뒤 다시 변환하면 ",
+            "suffix": " 대칭적 RCV는 기초 가정을 설명하는 데 유용하지"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "로그 모형과 비대칭 변화",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.015",
+      "sourceSha256": "640085101ba08d41644e35f41516ff25f49515c81ee93a9e96d8a40fe71c64d5",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.016",
+      "sourceSha256": "b573f7d2acea246d00584ba0840b06abb1b9e08305cfddd3e424526fee8fda89",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.018",
+      "sourceSha256": "6a4b3436131220c0012e384a5fc8e502468910d37eb15c27ec93432be42e88ac",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.019",
+      "sourceSha256": "90ca7a069cfcb40f83b6ca26dd92c59e2bd79e9b2658868e58b30ba5fd4797a9",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.020",
+      "sourceSha256": "f5ef3a74ff7d45def3c766e770aede4a1319e309b82b87676c2c71810833825f",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.022",
+      "sourceSha256": "677b885c208d0254991e9992bb68f51460d15a270f54c39954c9a1e809d82ad0",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.db2ebeed70c6eaf624ac",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 191,
+            "end": 231,
+            "exact": "델타 경고는 결과 검토의 출발점이고 변화 원인을 확정한 진단명은 아니다.",
+            "prefix": "어 절대 차이와 상대 차이 등을 사용할 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "경고와 원인 진단의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.023",
+      "sourceSha256": "213011bdafbf468fa6482cb9aee07db940ea0c43ced9300a12e9843b3926783c",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.024",
+      "sourceSha256": "f3e98f8947fa24fa954709842bfbc3144780d3701a0dbe3c74edc1825e1754c9",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.serial-variation.b.025",
+      "sourceSha256": "b03ebb9860481daa11322e5fa0908205e578148943f44395bcfa1893c8fb2a2e",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    }
+  ]
+}

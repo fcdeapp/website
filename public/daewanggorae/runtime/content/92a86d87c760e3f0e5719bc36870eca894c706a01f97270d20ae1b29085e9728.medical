@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "pediatrics.nutrition.excess-nutrition",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.002",
+      "sourceSha256": "6c7f32023cd9a92973682f2f0532cff7745c2325fbf7ef29429606ab3ef7dc35",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.003",
+      "sourceSha256": "3d37aad574af0d56415598f02dd0dcbe9b644a69ddd9a528b5def718e3910742",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.004",
+      "sourceSha256": "86702a227123a26fbbd3682951000e3a9781afdfdc260dba86a237b0915587a2",
+      "sourceLengthUtf16": 207,
+      "annotations": [
+        {
+          "id": "ann.7e70ff705794b2ffe7ce",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 107,
+            "end": 117,
+            "exact": "성장에 필요한 영양",
+            "prefix": "비타민 등의 공급이 부족할 수 있다. 체중 관리는 ",
+            "suffix": "을 확보하는 과정과 동시에 진행한다. 체격이 크다는"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B08.growth-nutrition",
+          "targetDocumentId": "pediatrics.nutrition.requirements-assessment"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.006",
+      "sourceSha256": "60c4d83f40f7d109745115d363a6cca1c3e1a37872f3c71c813e69386f904ab0",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.007",
+      "sourceSha256": "051a9c5fa3682e581458703f06a335b10bcf8509fdfcc82b121346ad5adfd549",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.008",
+      "sourceSha256": "df070fce6e2fce48f7e1b5b891b45ac07c9c2761d33e125793a4dc299a7ed101",
+      "sourceLengthUtf16": 247,
+      "annotations": [
+        {
+          "id": "ann.f8a18cb71ea8cf7df042",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 118,
+            "end": 181,
+            "exact": "같은 체중에서도 선형성장이 상대적인 체격을 바꿀 수 있음을 보이는 예이며 특정 연령의 정상 여부를 뜻하지 않는다.",
+            "prefix": "20.8에서 19.2 kg/m²로 낮아진다. 이는 ",
+            "suffix": " 실제 백분위수는 당시 연령과 성별에 맞는 도표로 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "성장과 기능을 보존하는 비만 관리의 판단 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.011",
+      "sourceSha256": "ecc115f91e449020c0c423de0dcaa8f4cd5ade008bf5a2417b95e5129b3082d9",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.012",
+      "sourceSha256": "7b0919f37c759f8258690bcec3064e46c7c54b2175acf082ff936a97a0a67022",
+      "sourceLengthUtf16": 202,
+      "annotations": [
+        {
+          "id": "ann.d2fe9578004b6a3ca9b8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 152,
+            "end": 170,
+            "exact": "성장속도와 계측 오차·표준의 선택",
+            "prefix": "가능성이나 대사적 안전성이 보장되는 것은 아니다. ",
+            "suffix": "에 연결하여 실제 연속 측정이 신뢰할 만한지부터 확"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pediatrics.growth.velocity-measurement",
+          "targetDocumentId": "pediatrics.growth.velocity-measurement"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.013",
+      "sourceSha256": "b1bbeddda661b851174bd466d494b3fda302ef48455f6a0f1cbd8ca99a481d81",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.015",
+      "sourceSha256": "485ea93b53862e3807c5892d88549619206c5065325cecfe90b9695cb84cab39",
+      "sourceLengthUtf16": 206,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.016",
+      "sourceSha256": "215556d18fd58239e94ac1d4bc54eae9d2c5be9c47921bca73a711a43a56a5a1",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.017",
+      "sourceSha256": "abd9686f56e43b45fcc33fa44811c7923fc671d3c6c63d41462c8f5e24012d4a",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.99d1dc019a72254b75f7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 97,
+            "end": 167,
+            "exact": "체중이 높은 아동에서도 섭식장애와 영양결핍이 발생할 수 있으며 체중 감소를 모두 바람직한 변화로 평가하면 이를 놓칠 수 있다.",
+            "prefix": "단적인 제한, 구토나 보상 행동을 각각 확인한다. ",
+            "suffix": " 사춘기 아동과는 사생활을 존중하여 신체상과 일상 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "성장과 기능을 보존하는 비만 관리의 판단 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.72dd34cd6a44e6441d27",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 116,
+            "end": 120,
+            "exact": "영양결핍",
+            "prefix": "각각 확인한다. 체중이 높은 아동에서도 섭식장애와 ",
+            "suffix": "이 발생할 수 있으며 체중 감소를 모두 바람직한 변"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B08.undernutrition",
+          "targetDocumentId": "pediatrics.nutrition.undernutrition-growth-faltering"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.020",
+      "sourceSha256": "da588ebac981f9b8166abeac55c2bb8ec0724694fc13e892079048a71c96ec2b",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.021",
+      "sourceSha256": "d2ad20ea2821438c3c0d8531ecdd7c2e3c63cda1d9b015bf33dedb617e02deaf",
+      "sourceLengthUtf16": 205,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.022",
+      "sourceSha256": "6ba8127fe8aa6a61832ccbcad9d1970313e1a989ff6e97dd05c0e289afb040cd",
+      "sourceLengthUtf16": 209,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.024",
+      "sourceSha256": "fd1c95716b20745349280f490b11af2aded78eece9f3c95b8c6587f87e5bfc6d",
+      "sourceLengthUtf16": 204,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.025",
+      "sourceSha256": "a6983116e61c4d8c0c1ca41463f20ceded8b324c2c35a833fae3163670dbabe6",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.026",
+      "sourceSha256": "5110757dc02a4d601623f0302095ed13f49942b421c1e1500fdc5426e102c44b",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.028",
+      "sourceSha256": "deafa499c8f89a4c519566e82b5335a14816e1d7da53c9c519dd7d45cf71b11e",
+      "sourceLengthUtf16": 208,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.029",
+      "sourceSha256": "790c6d449c0aba690a00e9f33e5b75c43078a7d3cc420d96cae0a625f8138aab",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.4c4e04a9a04c352ef717",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 223,
+            "end": 265,
+            "exact": "이 권고를 개별 약제의 허가 연령이나 국내 처방 적응증으로 대신하지 않는다.",
+            "prefix": "에서 약물치료를 고려하는 조건부 권고를 제시한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "성장과 기능을 보존하는 비만 관리의 판단 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatrics.nutrition.excess-nutrition.b.030",
+      "sourceSha256": "da04e339b6d03d6e5d4ba088d326a70abd97fc223ceb019915eb93da0ce837a2",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    }
+  ]
+}

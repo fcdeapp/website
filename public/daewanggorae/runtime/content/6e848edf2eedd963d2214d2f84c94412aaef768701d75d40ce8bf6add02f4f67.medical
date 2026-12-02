@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "neonatology.respiratory-disorders.pulmonary-hypertension",
+  "subjectId": "neonatology",
+  "chapterId": "respiratory-disorders",
+  "title": {
+    "ko": "신생아 지속성 폐고혈압과 산소화",
+    "en": "Persistent Pulmonary Hypertension of the Newborn and Oxygenation"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/neonatology/chapters/respiratory-disorders/sections/neonatology.respiratory-disorders.pulmonary-hypertension.json",
+  "learningObjectives": [
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.lo.01",
+      "text": "폐혈관 저항·혈류·심실 상호작용과 태아통로 단락을 저산소혈증에 연결한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.lo.02",
+      "text": "전후관 산소화·심초음파·OI의 의미와 구조성 심질환 감별의 필요를 설명한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.lo.03",
+      "text": "폐용적·산소·폐혈관 치료와 감시·감량·고도 지원의 표적을 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "폐혈관 전환이 충분히 이루어지지 않을 때"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.002",
+      "type": "paragraph",
+      "markdown": "신생아 지속성 폐고혈압(persistent pulmonary hypertension of the newborn, PPHN)은 출생 후 감소해야 할 폐혈관 저항이 높게 남거나 다시 상승하여 폐혈류와 산소화가 손상되는 증후군이다. 출생 전후 순환과 호흡의 전환에서 설명한 정상 적응을 전제로, 폐가 공기로 차는 과정과 혈관 확장이 서로 맞물리지 못한 상태로 이해할 수 있다. 흔히 만삭 또는 후기 미숙아의 급성 저산소성 호흡부전에서 고려하지만, 병태생리는 재태연령과 동반 폐·심장 질환에 따라 다르다. 높은 폐동맥압이라는 관찰과 그 원인이 되는 저항·유량·심장 기능을 구별한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.003",
+      "type": "paragraph",
+      "markdown": "폐동맥압은 폐혈관 저항뿐 아니라 실제 폐혈류와 폐정맥·좌심방 쪽 압력의 영향을 받는다. 폐혈류가 많거나 좌심방 압력이 높아도 폐동맥압이 오를 수 있어 압력 하나로 모든 환아를 같은 폐혈관 수축 상태로 분류하면 부적절하다. PPHN의 평가에서는 폐를 통과하는 저항이 높은지, 좌심장 기능이나 폐정맥 흐름에 문제가 있는지 함께 살핀다. 이 구분은 폐혈관을 넓히는 치료 뒤 폐혈류가 늘었을 때 그 혈액을 왼심장이 받아들일 수 있는지라는 질문과 이어진다. 압력과 저항은 연결되지만 같은 측정량이 아니다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.004",
+      "type": "paragraph",
+      "markdown": "높은 저항의 배경에는 폐혈관의 반응성 수축, 비정상적인 혈관 발달과 재형성, 폐 자체의 발육 저하가 각각 관여할 수 있다. 태변흡인·폐렴·RDS는 저산소혈증과 염증을 통해 폐혈관 부담을 키우고, 횡격막탈장이나 심한 양수 부족에 따른 폐저형성은 이용 가능한 혈관 침대의 규모에도 영향을 준다. 구조적으로 작은 혈관 침대와 일시적인 수축은 약물에 반응할 여지가 다를 수 있다. 원인 진단을 유지하는 것은 폐고혈압이라는 공통 표현형 아래에서 치료 반응과 남은 위험을 해석하는 데 필요하다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "단락이 산소화와 심실 부하를 바꾸는 방식"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.006",
+      "type": "paragraph",
+      "markdown": "폐혈관 저항이 높은 동안에는 오른심실이 혈액을 폐로 내보내는 부담이 커진다. 동맥관을 통한 우좌단락이 생기면 산소화가 덜 된 폐동맥 혈액이 하행대동맥으로 들어가며, 타원구멍을 통한 우좌단락은 좌심방으로 들어오는 혈액의 산소 함량을 낮춘다. 두 통로의 방향은 폐·체순환 압력과 심방 압력, 심실 기능에 따라 달라지므로 항상 같은 방향의 고정된 우회로는 아니다. 폐를 우회하는 혈류가 많을수록 폐포 산소 농도를 높이는 것만으로 체동맥 산소화를 회복하기 어려워진다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.007",
+      "type": "paragraph",
+      "markdown": "오른심실의 압력 부담이 커지면 확장과 기능 저하, 심실중격 위치의 변화가 나타날 수 있다. 폐혈류가 줄면 폐정맥환류와 왼심실 충만도 감소하며, 중격의 이동은 왼심실의 형태와 충만 조건을 추가로 바꾼다. 주산기 저산소성 손상이나 감염에 의한 심근 기능 저하가 겹치면 산소화 문제에 낮은 심박출량이 더해진다. 이때 포화도를 어느 정도 유지해도 조직으로 전달되는 산소량은 부족할 수 있다. 치료 반응을 평가할 때 맥박산소측정과 함께 혈압·말초 관류·젖산과 소변의 방향을 보는 이유다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.008",
+      "type": "paragraph",
+      "markdown": "저산소혈증과 산증은 폐혈관 수축을 강화하여 폐혈류 감소와 우좌단락을 더 악화시킬 수 있다. 통증과 자극, 체온·혈당의 불안정도 전체 산소 수요와 심폐 상태에 영향을 준다. 폐혈관 반응성이 큰 환아에서는 처치나 불편 뒤 산소포화도가 급격히 변하기도 한다. 그러나 불안정한 포화도를 모두 혈관 수축으로 설명하지 말고 기도 막힘·공기누출과 장비의 실제 전달을 함께 확인한다. 안정된 환경과 대사·관류의 지지는 이런 악순환을 줄이는 한 축이며, 필요한 검사를 무조건 피하거나 모든 환아를 깊게 진정시키는 규칙과는 다르다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "전관·후관 산소화의 해석"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.010",
+      "type": "paragraph",
+      "markdown": "오른손에서 측정한 전관 산소포화도와 발에서 측정한 후관 산소포화도를 비교하면 동맥관 혈류의 영향을 추정하는 데 도움이 된다. 폐동맥 혈액이 동맥관을 통해 하행대동맥으로 들어오면 발의 산소화가 오른손보다 낮아질 수 있다. 이 차이는 가능하면 같은 시점과 비슷한 신호 품질에서 비교한다. 환아의 산소화가 빠르게 변하는데 두 부위를 다른 시각에 측정하면 시간 변화가 부위 차이처럼 보일 수 있다. 전관이라는 위치는 정상 산소화를 보장하는 말이 아니라 동맥관 유입에 대한 해부학적 관계를 나타낸다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.011",
+      "type": "paragraph",
+      "markdown": "전·후관 차이가 작아도 폐고혈압은 남아 있을 수 있다. 심방 수준의 우좌단락이 크면 상·하체 모두 산소화가 낮아지고, 동맥관의 크기와 단락 방향이 시시각각 달라져 차이가 뚜렷하지 않을 수 있다. 반대로 상·하체의 차이는 일부 선천심장질환에서도 나타날 수 있으므로 폐고혈압만의 확진 징후로 사용할 수 없다. 비교의 목적은 단락 가능성을 알아내고 심초음파 평가를 구체화하는 데 있다. 오른손과 발의 수치가 같다는 이유로 심한 저산소혈증의 순환 원인을 조사할 필요가 사라지는 것은 아니다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.012",
+      "type": "heading",
+      "level": 2,
+      "text": "심초음파로 압력과 구조를 함께 보기"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.013",
+      "type": "paragraph",
+      "markdown": "심초음파는 높은 폐동맥압의 가능성과 단락 방향, 양심실 기능을 평가하면서 중증 선천심장질환을 구별하는 중심 검사다. 단순히 동맥관이 열렸는지 확인하는 데 그치지 않고, 대혈관 연결과 유출로·대동맥궁, 폐정맥환류와 심방·심실의 형태를 살핀다. 제한된 침상 심장초음파와 충분한 구조·혈역학 평가는 범위가 다르므로 필요한 전문 판독과 완전한 검사를 연결해야 한다. 저산소혈증을 설명할 구조적 병변을 확인하지 않은 채 폐혈관 확장 반응만으로 병명을 확정하는 방식은 중요한 혈류 의존성을 놓칠 수 있다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.014",
+      "type": "paragraph",
+      "markdown": "삼첨판 역류가 충분한 질의 도플러 신호로 잡히면 그 속도로 오른심실과 오른심방 사이의 압력차를 추정할 수 있다. 다만 정렬과 신호 포락선의 완전성, 오른심실 기능이 결과에 영향을 준다. 역류 신호가 없거나 작다는 사실은 폐동맥압이 정상이라는 직접 증거가 아니며, 심실 기능이 나쁘면 속도만으로 압력 부담을 과소평가할 수 있다. 중격 모양과 동맥관 혈류, 폐동맥 흐름 및 양심실 수축·이완 소견을 함께 읽는다. 추정 압력은 같은 시각의 체혈압과 임상 상태에 연결하여 해석한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.015",
+      "type": "paragraph",
+      "markdown": "폐정맥의 폐쇄나 왼심실 기능 저하에서는 폐 쪽으로 혈류를 더 보내는 치료가 폐울혈을 악화시킬 수 있다. 동맥관의 우좌단락이 전신혈류 유지에 필요한 선천심장질환에서도 그 흐름을 바꾸는 조작의 의미가 달라진다. 따라서 폐혈관 확장제 사용 전후에 구조와 양심실 기능을 확인하는 과정은 단순한 진단 절차를 넘어 치료의 적합성을 결정한다. 산소화가 좋아질 것이라는 기대만으로 모든 낮은 포화도에 같은 약물을 적용할 수 없다. 심초음파의 해부학과 혈류를 약물의 작용 표적 위에 함께 놓아야 한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "통기와 폐혈관 치료를 연결하기"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.017",
+      "type": "paragraph",
+      "markdown": "폐가 충분히 공기화되지 않으면 산소 전달과 흡입 약물의 분포가 제한되지만, 과팽창도 폐혈관을 압박하고 정맥환류를 방해할 수 있다. 따라서 폐용적을 회복하는 호흡보조는 허탈과 과팽창 사이에서 환아의 가스교환·혈역학 반응을 보며 조정한다. 태변흡인과 RDS처럼 실질 손상이 동반되면 해당 원인의 치료가 폐혈관 부담을 줄이는 데도 기여한다. 산소는 저산소성 혈관 수축을 줄이는 치료이지만 과도한 노출은 산화 손상을 더할 수 있다. 산소 목표와 기도압은 질환·재태연령·지침의 적용 조건에 맞춰 정한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.018",
+      "type": "paragraph",
+      "markdown": "흡입 일산화질소(inhaled nitric oxide, iNO)는 혈관 평활근의 구아닐산고리화효소와 cGMP 경로를 통해 폐혈관을 이완시킨다. 흡입되어 도달한 통기 영역에서 작용하고 혈중 헤모글로빈에 의해 빠르게 제거되므로, 전신 혈관에 대한 효과를 상대적으로 줄이면서 환기·관류 관계를 개선할 수 있다. 따라서 폐가 거의 열리지 않은 상태에서 투여량만 올려서는 효과를 충분히 얻기 어렵다. 약물이 선택적으로 작용한다는 설명은 폐 안의 모든 영역에 균일하게 전달된다는 뜻이 아니며, 실제 공기화와 산소화 반응을 함께 확인해야 한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.019",
+      "type": "paragraph",
+      "markdown": "iNO의 임상 적용은 호흡보조를 최적화해도 저산소성 호흡부전이 지속되는 만삭·후기 미숙아 등에서 근거가 확립되어 있다. 미숙아라는 큰 범주 전체에 일률적으로 사용하거나 기관지폐이형성증 예방을 위해 관행적으로 투여하는 전략과 구별한다. 특정 미숙아의 구조·혈역학적 상황에서는 별도의 구제 치료 판단이 가능하지만 그 근거와 대상은 일반적 권고와 다르다. 약물 선택에는 심초음파 소견과 현재 저산소혈증, 원인 질환을 연결한다. 여기서 확인하는 작용 원리는 각 제품과 기관에서 정하는 투여·감량 프로토콜을 대체하지 않는다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "산소화 실패의 감시와 치료 전환"
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.021",
+      "type": "paragraph",
+      "markdown": "산소화지수(oxygenation index, OI)는 동맥 산소분압을 얻기 위해 얼마나 많은 흡입산소와 평균기도압이 필요한지를 함께 나타낸다. 계산에는 흡입산소분율을 0~1의 값으로, 평균기도압을 cmH2O로, 동맥 산소분압을 mmHg로 사용한다. 같은 동맥 산소분압을 유지하더라도 산소 농도나 평균기도압을 더 높여야 한다면 지수는 커진다. 다만 OI는 폐혈관 저항의 직접 측정값이 아니며 채혈 부위와 측정 시점, 당시의 호흡기 설정에 영향을 받는다. 한 번의 값보다 동일한 조건에서의 추세와 임상 반응을 연결하여 치료 전환을 논의한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.022",
+      "type": "paragraph",
+      "markdown": "iNO 치료 중에는 산소화와 순환 반응뿐 아니라 메트헤모글로빈 및 흡입 가스의 이산화질소를 감시한다. 메트헤모글로빈은 산소 운반 능력을 줄이고 이산화질소는 폐조직에 위해를 줄 수 있어, 표시 포화도만으로 약물의 안전성을 모두 평가할 수 없다. 투여 장치의 정밀도와 지속적인 공급도 중요하다. 급격한 중단은 반동성 폐고혈압과 저산소혈증을 일으킬 수 있으므로 호전 후에도 단계적 감량과 재평가가 필요하다. 치료가 듣지 않을 때에는 약물 전달·폐용적·구조적 질환과 심실 기능을 다시 확인한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.023",
+      "type": "paragraph",
+      "markdown": "저혈압이 동반되면 전신 관류와 양심실 기능, 전부하·후부하를 평가하여 지지의 표적을 정한다. 혈압 숫자를 올리는 것만으로 유효 심박출량이 회복되는 것은 아니며, 무조건적인 수액 증량은 심실 부담과 폐울혈을 키울 수 있다. 적절한 호흡·혈역학 치료에도 산소화 실패가 지속되면 체외막산소화 등 고도 지원을 조기에 논의한다. 적용에는 가역적 원인과 재태연령·출혈 위험·장기 상태, 치료 자원이 함께 고려된다. 안정화 뒤에도 원인 질환과 신경발달·청각 및 심폐 회복을 추적하여 급성 산소화 호전 이후의 문제를 평가한다."
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.024",
+      "type": "table",
+      "data": {
+        "columns": [
+          "자료",
+          "답할 수 있는 질문",
+          "함께 확인할 한계"
+        ],
+        "rows": [
+          [
+            "전·후관 포화도",
+            "동맥관 우좌단락의 단서",
+            "차이 부재로 폐고혈압 배제 불가"
+          ],
+          [
+            "심초음파",
+            "구조·단락·압력 추정·양심실 기능",
+            "제한된 검사를 완전한 구조 평가로 대체 불가"
+          ],
+          [
+            "OI 추세",
+            "산소화 유지에 필요한 지지 부담",
+            "검체·시각·설정; 저항 직접 측정 아님"
+          ],
+          [
+            "iNO 반응/감시",
+            "표적 적합성과 치료 안전성",
+            "폐용적·좌심장·메트헤모글로빈·NO2·반동"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "neonatology.respiratory-disorders.pulmonary-hypertension.b.025",
+      "type": "equation",
+      "latex": "\\mathrm{OI}=\\frac{\\overline{P}_{\\mathrm{aw}}\\,F_{\\mathrm{IO_2}}\\,100}{P_{\\mathrm{aO_2}}}",
+      "variables": {
+        "OI": "산소화지수; 지정된 임상 단위로 계산하는 관용 지표",
+        "P_aw": "평균기도압, cmH2O",
+        "F_IO2": "흡입산소분율, 0~1 값; 백분율 수치를 그대로 넣지 않음",
+        "P_aO2": "동맥 산소분압, mmHg; 채혈 위치·시각 확인"
+      },
+      "assumptions": [
+        "같은 시각의 호흡기 설정과 동맥 검체를 연결한다.",
+        "동일 지표의 전후 추세를 비교하며 정맥·모세혈관 산소분압으로 대체하지 않는다.",
+        "폐혈관 저항의 직접 측정이나 단독 치료 시작/ECMO 기준이 아니다."
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 신생아 전문의 검수 미실시.",
+      "국내 제품별 허가·급여, 기관별 산소/환기·약제/시술 프로토콜 전수 검증 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "neonatology.transition.circulation",
+    "cardiology.congenital.shunt-physiology",
+    "neonatology.respiratory-disorders.distress-differential"
+  ],
+  "relatedLessons": [
+    "neonatology.respiratory-disorders.distress-differential",
+    "neonatology.respiratory-disorders.surfactant-rds",
+    "neonatology.respiratory-disorders.retained-fluid",
+    "neonatology.respiratory-disorders.meconium-aspiration"
+  ]
+}

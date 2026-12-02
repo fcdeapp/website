@@ -6,7 +6,8 @@ p=argparse.ArgumentParser();p.add_argument('--app',default=str(WEB.parent/'daewa
 APP=pathlib.Path(a.app).resolve();PUBLIC=WEB/'public/daewanggorae';OUT=PUBLIC/'runtime';manifest=json.loads((APP/'generated/manifest.json').read_text())
 # Validate the complete package before altering the public directory.
 for key, entry in manifest['files'].items():
- if any(s in key for s in ['answers.private','preview.html','exam.html','question-system-v2/']):raise ValueError('Private authoring file in manifest')
+ if any(s in key for s in ['answers.private','preview.html','exam.html']):raise ValueError('Private authoring file in manifest')
+ if 'question-system-v2/' in key and not (key.startswith('question-system-v2/assets/') and key.endswith('.svg')):raise ValueError('Non-display authoring file in manifest: '+key)
  raw=(APP/'generated/content'/entry['file']).read_bytes()
  if hashlib.sha256(raw).hexdigest()!=entry['sha256']:raise ValueError('Hash mismatch: '+key)
  if key.startswith('questions/') or key.startswith('compiled/candidates/'):

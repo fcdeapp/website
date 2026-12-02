@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anesthesiology.general-anesthesia.components-depth",
+  "subjectId": "anesthesiology",
+  "chapterId": "general-anesthesia",
+  "title": {
+    "ko": "전신마취의 구성 요소와 깊이 평가",
+    "en": "Components of General Anesthesia and Assessment of Depth"
+  },
+  "learningObjectives": [
+    {
+      "id": "anesthesiology.general-anesthesia.components-depth.lo.01",
+      "text": "최면·기억 억제·진통·부동과 자율신경 반응의 표적을 구분한다."
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.components-depth.lo.02",
+      "text": "임상 반응과 원시·처리 뇌파의 관찰 대상 및 교란 요인을 설명한다."
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.components-depth.lo.03",
+      "text": "약물 전달과 중추 효과를 병행 감시하는 이유를 균형마취와 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "전신마취를 이루는 서로 다른 효과",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전신마취는 약물로 유도한 가역적 상태로서 의식과 반응성, 기억 형성, 유해자극의 처리 및 운동 반응이 함께 변한다. 그러나 이 기능들이 한 신경회로나 동일한 농도에서 동시에 꺼지는 것은 아니다. 최면은 각성과 의식 수준을 낮추는 효과이고 기억상실은 사건을 이후에 회상할 수 있도록 저장하는 기능의 억제다. 반응이 없었다는 관찰과 사건을 기억하지 못한다는 결과는 다른 정보를 준다. 마취의 적절성은 수술 자극과 환자 상태에 맞춰 여러 효과를 각각 확보했는지 평가하는 문제다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "진정부터 전신마취까지의 임상 분류는 말이나 자극에 대한 목적 있는 반응, 자발 환기와 기도 유지, 순환 기능을 함께 평가한다. 단순한 통증 회피성 반사는 목적 있는 반응과 구별한다. 같은 투여량에서도 환자의 민감도와 병용 약물에 따라 상태가 달라져 약 이름만으로 깊이를 고정할 수 없다. 전신마취에서는 기도와 환기를 도와야 할 수 있고 순환도 억제될 수 있다. 반응이 사라진 상태를 확인하는 일과 그 상태에서 생명 기능을 지지하는 일은 함께 이루어져야 한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "통증은 의식적 경험이고 침해수용(nociception)은 유해자극을 신경계가 부호화하고 전달하는 과정이다. 의식이 억제되어도 척수와 자율신경의 반응이 남을 수 있다. 수술 자극 뒤 빈맥이나 혈압 상승이 나타나는 것은 이러한 반응의 단서지만 경험된 통증을 직접 측정한 결과는 아니다. 진통제는 유해자극의 처리와 반응을 줄이고 최면제는 의식과 기억 회로에 주로 작용한다. 케타민처럼 두 측면에 영향을 주는 약물도 있어 작용을 단일 분류에 가두기보다 실제 표적을 나누어 이해한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "부동은 수술 중 움직임이 억제된 상태다. 흡입마취제의 척수 작용이나 신경근차단제에 의한 말초 운동 전달 차단으로 얻을 수 있지만, 두 경로가 의식을 보장하는 정도는 같지 않다. 신경근차단제는 신경근접합부에서 작용하여 근육의 움직임을 막으며 최면이나 기억상실을 대신하지 못한다. 움직임이 없다는 사실을 충분한 마취의 증거로 삼으면 깨어 있는 환자의 표현 수단을 없앤 상태를 놓칠 수 있다. 약물 투여의 목적과 관찰 가능한 반응이 일치하는지 확인해야 한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.005"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "균형마취와 상호작용",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "균형마취는 서로 다른 작용을 하는 약물과 기법을 조합하여 필요한 효과를 얻는 방식이다. 최면제와 아편유사제(opioid), 필요시 신경근차단제를 함께 쓰면 한 성분을 과도하게 높이는 부담을 줄일 수 있다. 반면 약물 간 상승작용은 호흡과 순환 억제에도 나타난다. 각 약제의 용량이 단독 사용 때보다 작다는 사실만으로 전체 위험이 작아지지는 않는다. 수술 자극의 변화, 병용 시점과 환자의 반응을 보면서 각 성분이 담당하는 기능과 잔여 효과를 따로 추적한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "아편유사제를 추가하면 자극에 대한 반응을 억제하는 데 필요한 최면제 농도가 낮아질 수 있다. 그렇다고 아편유사제만으로 예측 가능한 의식 소실과 기억 억제가 확보되는 것은 아니다. 혈압 반응은 잦아들었지만 최면제 전달이 끊긴 상황과 모든 성분이 적절히 유지되는 상황을 구별해야 한다. 또한 수술이 끝나 아편유사제의 효과가 빨리 사라지면 최면에서 회복된 환자에게 통증이 급격히 드러날 수 있다. 유지기의 상호작용을 이용하면서 각성기에 필요한 진통을 별도로 계획한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "혈압과 심박수는 마취 상태 외에도 출혈, 체액 분포, 체위, 약물과 심장 기능의 영향을 받는다. 빈맥은 자극 반응, 저혈량이나 약제 자체의 교감신경 효과로 생길 수 있고, 베타차단제는 그 반응을 약하게 만들 수 있다. 데스플루란 농도를 빠르게 올릴 때도 심박수와 혈압이 상승할 수 있다. 따라서 빈맥을 발견할 때마다 최면제만 증량하면 원인과 맞지 않는 치료가 된다. 약물 전달, 자극 시점과 순환의 변화가 어떤 순서로 일어났는지 비교한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.009"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "임상 반응이 보이지 않을 때",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "유도기에는 언어 자극에 대한 반응과 눈뜨기, 운동 반응의 소실을 통해 약효를 관찰할 수 있다. 하지만 근이완 상태에서는 같은 행동 평가를 계속 사용할 수 없다. 말이나 움직임이 없는 이유가 중추 억제인지 말초 차단인지 분리하고, 실제 투여 이력과 흡입 농도 또는 주입 경로를 확인한다. 기계환기가 유지되는 동안 호흡 움직임이 없다는 사실도 의식의 지표가 되지 않는다. 감시는 한 번 확보한 마취 상태가 이후에도 지속되는지를 시간에 따라 확인하는 과정이다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "수술 중 각성과 명시적 회상은 서로 연결되지만 같은 종말점은 아니다. 수술 뒤 기억 보고는 당시 경험에 관한 중요한 자료인 반면, 즉시 검사할 수 없는 사후 정보이기도 하다. 심박수와 움직임만으로 회상 위험을 감시하기에는 한계가 있어 약물 전달과 뇌 기능의 간접 지표를 함께 사용한다. 특히 저혈압 때문에 약제를 줄여야 하거나 정맥마취에 신경근차단을 병용하는 상황에서는 의식 수준을 추정할 다른 수단이 필요하다. 감시 장치의 정상 수치 하나가 경험 부재를 확정하지는 않는다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.012"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "뇌파가 제공하는 정보",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "뇌파(electroencephalography, EEG)는 두피 전극으로 기록한 신경세포 집단의 전기 활동이다. 전두부의 소수 전극을 사용하는 마취 감시는 주로 약물의 피질 효과를 추적하며, 뇌 전체의 의식과 기억 회로를 모두 직접 측정하지는 않는다. 원시 파형은 시간에 따른 전압 변화를 보여주고 파워스펙트럼은 주파수별 에너지 분포를 정리한다. 처리뇌파 지수는 이 정보를 특정 알고리즘으로 압축한 값이다. 서로 다른 제조사의 숫자는 같은 단위의 뇌 농도처럼 교환하여 사용할 수 없다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "프로포폴과 흔한 휘발성 마취제에서는 농도 변화에 따라 느린 활동과 전두부 알파 활동, 더 강한 억제 양상 등이 나타날 수 있다. 농도가 매우 높거나 뇌의 생리 상태가 나쁘면 파형이 억제되었다가 짧게 활동하는 돌발억제(burst suppression)가 관찰될 수 있다. 이 소견은 숫자를 낮추기 위해 추구하는 일반적인 수술 마취 목표가 아니다. 투여 약물과 저체온, 관류 저하 등 가능한 원인을 확인해야 한다. 같은 억제 양상이 보여도 그 원인과 임상적 의미는 상황에 따라 달라진다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "케타민처럼 작용 기전이 다른 약물에서는 뇌파의 주파수 양상과 처리 지수가 전형적인 GABA성 최면제와 다르게 움직일 수 있다. 근전도와 전기수술기 잡음, 전극 접촉 불량도 처리 결과에 영향을 준다. 신경근차단 후 근전도 성분이 줄면서 지수가 낮아져도 그 자체가 뇌의 최면 효과 증가를 입증하지는 않는다. 갑작스러운 수치 변화에는 원시 파형과 신호 품질, 투여와 수술 사건의 시점을 함께 확인한다. 알고리즘이 예상한 약물·환자 범위 밖에서는 해석의 여유가 더 필요하다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "처리 지수에는 신호 수집과 계산·평활화에 따른 지연이 있다. 화면의 한 숫자가 방금 발생한 약물 전달 중단이나 급격한 생리 변화를 즉시 모두 반영한다고 기대할 수 없다. 전두부의 제한된 전극에서 얻은 정상 양상을 국소 뇌손상의 배제로 쓰는 것도 적절하지 않다. 뇌파는 신호가 어떻게 얻어졌는지와 어떤 질문에 쓰는지를 확인할 때 가치가 있다. 최면의 추세를 판단하는 감시와 뇌허혈·발작을 진단하기 위한 전문 신경생리 감시는 목적과 요구되는 채널이 다르다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.017"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "투여와 효과를 나란히 감시하기",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "흡입마취에서는 흡기와 호기말 약제 농도가 전달과 폐포 수준의 노출을 알려준다. 정맥마취에서는 펌프의 설정량이 정맥을 통해 실제 환자에게 도달했는지를 별도로 확인해야 한다. 주사기 교환, 막힌 주입선과 연결 이탈, 정맥 밖 누출은 화면의 예상 농도와 실제 노출을 벌어지게 한다. 근이완 중에는 움직임이라는 경고가 사라져 이러한 차이가 더 늦게 드러날 수 있다. 약효 감시와 전달 경로의 점검은 같은 일을 중복하는 검사가 아니라 서로 다른 실패 지점을 감시한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "영국·아일랜드의 Association of Anaesthetists 2021 권고는 정맥전신마취에 신경근차단을 병용할 때 처리뇌파를 사용하도록 제시한다. 이 권고의 취지는 운동 반응이 사라진 상황에서 중추 약효에 관한 자료를 추가하는 데 있다. 감시의 시작과 종료도 차단제 투여 및 회복에 맞춰 연결해야 한다. 한편 정량 신경근 감시는 말초 회복을 평가하므로 뇌파로 대체할 수 없다. 반대로 TOF 회복을 확인했다는 이유로 의식과 기억 억제의 충분성이 검증되는 것도 아니다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "각성 과정에서는 눈뜨기, 명령 수행과 자발 호흡이 같은 순간에 모두 회복되지 않을 수 있다. 호흡이 돌아왔지만 의식이 충분히 회복되지 않은 경우와 의식은 있으나 잔여차단으로 표현하지 못하는 경우를 구분한다. 뇌파 지수의 상승은 임상 평가를 보완하지만 기도 보호와 근력 회복을 대신 판정하지 않는다. 수술 종료는 외부 자극이 줄어드는 시점이지 모든 약효가 사라지는 시점은 아니다. 이후의 평가에서는 약물별 회복 속도와 생리 상태를 함께 따라가야 한다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.021"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "수치의 목표와 환자의 상태",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "마취 중에는 최면, 침해수용 반응과 순환 안정 사이의 균형을 환자별로 조정한다. 순환 예비력이 낮아 저혈압이 생기면 약제 감량과 함께 원인에 맞는 혈역학적 지지가 필요할 수 있다. 혈압을 유지하기 위해 최면만 일률적으로 낮추거나, 높은 처리 지수를 낮추려고 원인 확인 없이 약물을 추가하는 방식은 각각 다른 위험을 만든다. 한 지표가 목표에서 벗어났을 때 다른 지표가 같은 설명을 지지하는지 확인하면 약물 효과와 생리 문제를 구분하는 데 도움이 된다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "마취 기록에는 약물 변경, 유도와 자극의 시점, 전달 이상과 주요 생리 변화를 같은 시간 축에 남긴다. 그래야 움직임이나 혈압 변화, 뇌파 변화가 무엇에 선행했는지 판단할 수 있다. 수술 뒤 예상 밖의 기억 보고가 있으면 당시 기록과 환자의 설명을 존중하여 평가하고, 단지 감시 숫자가 정상 범위였다는 이유로 경험을 부정하지 않는다. 회복실 인계에서도 지속 진통과 잔여 진정·차단, 특별한 각성 우려를 전달한다. 전신마취의 여러 구성 요소는 회복까지 각각 추적할 대상이다.",
+      "verificationStatus": "draft",
+      "id": "anesthesiology.general-anesthesia.components-depth.b.024"
+    },
+    {
+      "id": "anesthesiology.general-anesthesia.components-depth.b.025",
+      "type": "table",
+      "data": {
+        "title": "관찰값마다 다른 질문",
+        "columns": [
+          "정보",
+          "알 수 있는 범위",
+          "추가로 필요한 평가"
+        ],
+        "rows": [
+          [
+            "목적 있는 반응",
+            "자극에 대한 행동 반응",
+            "근이완·진정·환기 상태"
+          ],
+          [
+            "처리 뇌파",
+            "제한된 전극의 피질 전기활동 요약",
+            "원시 파형·약제·신호 품질"
+          ],
+          [
+            "호기말 약제 농도",
+            "폐포 수준 노출의 대리 지표",
+            "평형 지연·병용 약제·환자 반응"
+          ],
+          [
+            "TOF 비율",
+            "신경근 전달 회복",
+            "최면·환기·기도 보호"
+          ]
+        ]
+      },
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 마취통증의학 전문의의 문장별 검수 미실시",
+      "국내 제품별 허가·특수대상 용법 및 개별 환자의 처방 계획 검토는 범위 밖"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/anesthesiology/chapters/general-anesthesia/sections/anesthesiology.general-anesthesia.components-depth.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "anesthesiology.regional.local-anesthetic",
+    "general-surgery.assessment.cardiopulmonary-reserve",
+    "critical-care.respiratory.ventilation-oxygenation"
+  ]
+}

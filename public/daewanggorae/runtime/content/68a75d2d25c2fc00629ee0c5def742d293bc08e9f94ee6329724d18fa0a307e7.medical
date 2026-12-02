@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.concentration-units",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "용액의 농도 단위",
+  "en": "Units of Solution Concentration"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.concentration-units.lo.01",
+   "text": "질량 백분율, 몰 농도, 몰랄 농도, 몰 분율을 서로 바꾼다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.concentration-units.lo.02",
+   "text": "온도에 따라 값이 변하는 농도 단위를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.concentration-units.b.40b88d2b42c2",
+   "type": "heading",
+   "level": 2,
+   "text": "기준이 다른 네 가지 농도"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.concentration-units.b.dff4abd39685",
+   "type": "paragraph",
+   "markdown": "질량 백분율은 용액의 질량에 대한 용질의 질량 비, 몰 농도(M)는 용액 1 L에 녹아 있는 용질의 몰수, 몰랄 농도(m)는 용매 1 kg에 녹아 있는 용질의 몰수, 몰 분율은 전체 몰수에 대한 한 성분의 몰수 비이다. 서로 바꿀 때는 용액 100 g이나 1 L처럼 기준량을 정하고, 밀도로 질량과 부피를 잇는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.concentration-units.b.e56e9138034d",
+   "type": "equation",
+   "latex": "c_m = \\dfrac{n_{\\text{용질}}}{m_{\\text{용매}}\\,(\\text{kg})}, \\quad c = \\dfrac{n_{\\text{용질}}}{V_{\\text{용액}}\\,(\\text{L})}",
+   "caption": "몰랄 농도와 몰 농도"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.concentration-units.b.f225991c568c",
+   "type": "paragraph",
+   "markdown": "부피는 온도에 따라 변하므로 몰 농도는 온도가 오르면 조금 작아지지만, 질량을 기준으로 하는 질량 백분율, 몰랄 농도, 몰 분율은 변하지 않는다. 그래서 끓는점 오름과 어는점 내림처럼 온도가 바뀌는 성질에는 몰랄 농도를 쓴다. 묽은 수용액에서는 용액 1 L에 물이 1 kg 가까이 들어 있으므로 몰 농도와 몰랄 농도가 거의 같지만, 진한 용액에서는 차이가 크다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.concentration-units.b.26772d5e54e3",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 용액 100 g을 기준으로 용질과 용매의 질량, 몰수, 용액 부피를 한 줄씩 표로 정리하면 실수가 줄어든다."
+  }
+ ],
+ "keyFacts": [
+  "몰랄 농도: 용매 1 kg 기준, 온도 무관",
+  "몰 농도: 용액 1 L 기준, 온도에 따라 변함",
+  "변환의 다리: 밀도"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.molality",
+   "ko": "몰랄 농도",
+   "en": "molality",
+   "definition": "용매 1 kg에 녹아 있는 용질의 몰수"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.ethanol-concentration-units.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory",
+  "mdeet-general-chemistry.states-solutions.crystal-structures"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.concentration-units.json",
+ "prerequisites": []
+}

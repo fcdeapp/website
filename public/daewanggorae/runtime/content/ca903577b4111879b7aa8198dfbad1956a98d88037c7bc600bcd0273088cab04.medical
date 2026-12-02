@@ -1,0 +1,23 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry",
+ "title": {
+  "ko": "세포의 물질대사·에너지·신호전달"
+ },
+ "status": "partial",
+ "chapters": [
+  {
+   "id": "mdeet-biochemistry.chapter.enzymes",
+   "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/enzymes/chapter.json"
+  },
+  {
+   "id": "mdeet-biochemistry.chapter.respiration",
+   "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/respiration/chapter.json"
+  },
+  {
+   "id": "mdeet-biochemistry.chapter.signal-transduction",
+   "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/signal-transduction/chapter.json"
+  }
+ ],
+ "plannedUnits": []
+}

@@ -1,5 +1,9 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
+import { readText } from "../_lib/content";
+import { useLoad } from "../_lib/hooks";
+import { State } from "./UI";
 import Link from "next/link";
 import type {
   QuestionMediaCollection,
@@ -11,6 +15,19 @@ import Diagram from "./Diagram";
 import SceneViewer from "./SceneViewer";
 import { url } from "./UI";
 import s from "../daewanggorae.module.css";
+function AssetDiagram({ src, title }: { src: string; title?: string }) {
+  // Content-addressed assets use .medical; declare the image MIME explicitly
+  // after checking the manifest hash instead of relying on the static host.
+  const result = useLoad(async () => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(await readText(src)), "question-diagram:" + src);
+  const [zoom, setZoom] = useState(false);
+  return result.data ? <>
+    <div className={s.diagramScroll}>
+      <Image unoptimized src={result.data} alt={title || "문항 자료"}
+        width={900} height={600} style={{ width: zoom ? "160%" : "100%", maxWidth: "none", height: "auto" }} />
+    </div>
+    <button onClick={() => setZoom(!zoom)}>{zoom ? "크기 맞춤" : "확대"}</button>
+  </> : <State error={result.error} retry={result.retry} />;
+}
 export default function QuestionMedia({
   media,
   stage,
@@ -34,7 +51,7 @@ export default function QuestionMedia({
               }}
             />
           )}
-          {item.type === "diagram" && <Diagram id={item.diagramRef} />}
+          {item.type === "diagram" && (item.src ? <AssetDiagram src={item.src} title={item.title} /> : <Diagram id={item.diagramRef} />)}
           {item.type === "anatomy3d" && (
             <>
               <h3>{item.title}</h3>

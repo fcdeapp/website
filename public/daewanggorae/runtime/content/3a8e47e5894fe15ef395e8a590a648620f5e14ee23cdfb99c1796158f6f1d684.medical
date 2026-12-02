@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.innate-adaptive.hypersensitivity",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "innate-adaptive",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "과민 반응과 IgE",
+  "en": "Hypersensitivity and IgE"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.innate-adaptive.hypersensitivity.lo.01",
+   "text": "즉시형 과민 반응이 일어나는 과정을 감작과 재노출로 나누어 설명한다."
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.hypersensitivity.lo.02",
+   "text": "비만 세포의 탈과립과 항히스타민제의 작용 지점을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.innate-adaptive.hypersensitivity.b.9c0d83ad33a5",
+   "type": "heading",
+   "level": 2,
+   "text": "감작과 재노출"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.hypersensitivity.b.c6e149749555",
+   "type": "paragraph",
+   "markdown": "알레르기 항원에 처음 노출되면 보조 T 세포의 도움을 받은 B 세포가 IgE를 만든다. IgE는 Fc 부위로 비만 세포와 호염기구의 Fc 수용체에 결합한 채 오래 머문다. 이를 감작이라 한다. 같은 항원이 다시 들어와 비만 세포 표면의 IgE 두 개 이상을 교차 결합시키면 비만 세포가 히스타민 등이 든 과립을 내보낸다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.hypersensitivity.b.05fdfec6ffae",
+   "type": "paragraph",
+   "markdown": "히스타민은 혈관을 넓히고 투과성을 높이며 기관지 평활근을 수축시킨다. 항히스타민제는 히스타민 수용체를 막아 증상을 줄이지만 비만 세포의 탈과립 자체를 막지는 않는다. 전신에서 탈과립이 일어나 혈압이 급격히 떨어지는 것을 아나필락시스라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.hypersensitivity.b.da219f0cd3dc",
+   "type": "paragraph",
+   "markdown": "IgE는 56 °C에서 가열하면 Fc 부위가 변성되어 Fc 수용체에 결합하지 못하는데, 이 성질은 혈청 속 반응 인자가 IgE인지 확인하는 실험에 쓰인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.hypersensitivity.b.e2b9f93917a7",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 히스타민 방출 그래프에서는 비만 세포에 결합한 항체의 종류와 특이성을 조건별로 정리하고, 반응이 사라진 조건에서 무엇이 없어졌는지 찾는다."
+  }
+ ],
+ "keyFacts": [
+  "감작: IgE가 비만 세포 Fc 수용체에 결합",
+  "재노출: 항원이 IgE 교차 결합 → 탈과립",
+  "항히스타민제는 수용체 차단(방출은 그대로)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.degranulation",
+   "ko": "탈과립",
+   "en": "degranulation",
+   "definition": "비만 세포 등이 과립 속 히스타민 같은 물질을 세포 밖으로 내보내는 것"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.ige-mast-cell.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets",
+  "mdeet-immunology.innate-adaptive.primary-secondary-response",
+  "mdeet-immunology.innate-adaptive.complement-inflammation",
+  "mdeet-immunology.innate-adaptive.active-passive-immunity",
+  "mdeet-immunology.innate-adaptive.nk-cells",
+  "mdeet-immunology.innate-adaptive.toll-like-receptors"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/innate-adaptive/sections/mdeet-immunology.innate-adaptive.hypersensitivity.json",
+ "prerequisites": []
+}

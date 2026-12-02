@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "laboratory-medicine.analytical-interpretation.interference-platform",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.002",
+      "sourceSha256": "942fe6eee894f5d17dc873b4b6df6094c57ff1b31b69ff278b26986a1b71e82b",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.003",
+      "sourceSha256": "a24172acbd8fa6252dd1673e2c74f4f9a0abe16ac6d29cbc019d42a75e122491",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.005",
+      "sourceSha256": "e2a0e713e10f55d7339d81849f5726f0ca538fd3f2e7224015ea8f72801be760",
+      "sourceLengthUtf16": 242,
+      "annotations": [
+        {
+          "id": "ann.b8dd9dca1ef730f488a6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 10,
+            "exact": "샌드위치 면역측정법",
+            "prefix": "",
+            "suffix": "은 분석물을 서로 다른 부위에서 인식하는 포획항체와"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.methods.immunoassay-interference",
+          "targetDocumentId": "immunology.methods.immunoassay-interference"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.006",
+      "sourceSha256": "7c851217e83fce8b818615a34759109854a31ca2bd92ef4f59186d446bfb9ba1",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.008",
+      "sourceSha256": "0623e2a69e67b1d79394276b36501b9c076c7abc8dd0b1d17716d891b6c53a4d",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.009",
+      "sourceSha256": "d1342f148983d091618cef6829abaf4b26a4fb771dfe8596c5bbd769bc54ae35",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.010",
+      "sourceSha256": "e6ff15c3e8aa40c989227ceb02302c08da83868a86429dccd3e3b115d38edecf",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.012",
+      "sourceSha256": "f210806b07a0eba9fc7cf72634293213a32ec48bad550ad455a389480f3b4018",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.b30081c782ad47a20e6c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 196,
+            "end": 239,
+            "exact": "해당 결합 구조에 대한 설명이며 모든 면역검사에 일괄 적용되는 규칙은 아니다.",
+            "prefix": "짓으로 높은 농도로 해석될 수 있다. 이 방향성은 ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "비오틴 간섭 방향의 적용 범위",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.013",
+      "sourceSha256": "8c89fa32c9c40dbffac9684f68c2fba318000d7d45cfbb99c2cb91ea5f986f6c",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.014",
+      "sourceSha256": "10f29bec20796f1723c953a0d54866ffee8affd9429eb577ebb0ad88df38907c",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.016",
+      "sourceSha256": "4b4641312924ed10d6e1672daa520f9da95b1cfe029a66bb273760234cf01964",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.017",
+      "sourceSha256": "59c12fae674638690d91e09b44cb3012efa51da9d60e195c70493a8eb7a21e39",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.019",
+      "sourceSha256": "1f6b79549c9be5a6e444cf2095659857e5b2c93f9ab7fe736127ae62445f54d1",
+      "sourceLengthUtf16": 206,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.020",
+      "sourceSha256": "01731c0dda71c0792dd34218daac177dc6fdc0972738eeadbb4895ae52036092",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.33dfac685313473a5eeb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 160,
+            "end": 169,
+            "exact": "칼륨의 검체 오류",
+            "prefix": " 있어 결과를 자동으로 참값으로 간주하지 않는다. ",
+            "suffix": "나 혈액가스의 채취 문제는 각각의 전처리 조건에 따"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.laboratory-medicine.preanalytics.potassium-errors",
+          "targetDocumentId": "laboratory-medicine.preanalytics.potassium-errors"
+        },
+        {
+          "id": "ann.96a786d0f9b24c2501b2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 171,
+            "end": 182,
+            "exact": "혈액가스의 채취 문제",
+            "prefix": "로 참값으로 간주하지 않는다. 칼륨의 검체 오류나 ",
+            "suffix": "는 각각의 전처리 조건에 따라 검토하며 분석 간섭과"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.laboratory-medicine.acid-base.blood-gas-interpretation",
+          "targetDocumentId": "laboratory-medicine.acid-base.blood-gas-interpretation"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.021",
+      "sourceSha256": "8cba860f6c34fe2e463a421b37549f02dfbfc4cbbd17eba31da8c9ecd9c02f3b",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.023",
+      "sourceSha256": "9782d65106d99980de27ab4d414df94389f495a539fc21818313f91d60018ca3",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.8acbc61e7eda339b2d32",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 102,
+            "end": 129,
+            "exact": "비례성이 유지되어도 간섭항체가 배제되지는 않는다.",
+            "prefix": "이 깨지면 간섭이나 반응 특성의 문제를 시사하지만 ",
+            "suffix": " 차단제에 반응하지 않는 간섭도 있으며 처리 과정이"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "희석 시험 음성의 한계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.024",
+      "sourceSha256": "6b5a75baf80d544002fc8f6ae3b94e543285cac6b6d67a3f304705bc02929db5",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.e55d4d40fbd9b15b9102",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 79,
+            "end": 127,
+            "exact": "상관계수는 두 값이 함께 움직이는 정도이므로 두 방법의 일치성을 직접 나타내지 않는다.",
+            "prefix": "에 비례하는 차이, 개별 검체의 이탈을 평가한다. ",
+            "suffix": " 넓은 농도 범위에서는 체계적 차이가 있어도 높은 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "상관과 일치의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.interference-platform.b.025",
+      "sourceSha256": "3948d37f0d7734e353b8632cb28e487240386cef5e2ccbd7a4908001e0b6ea13",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    }
+  ]
+}

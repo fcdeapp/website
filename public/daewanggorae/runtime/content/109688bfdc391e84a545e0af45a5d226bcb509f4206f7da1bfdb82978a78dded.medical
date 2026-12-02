@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "dermatology.eczema-psoriasis.psoriasis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.002",
+      "sourceSha256": "9ba150792f940af6bb38ce071f69a5bcbe6c20549a147532be363bc51b4edbf9",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.003",
+      "sourceSha256": "8b9bd19b253e3ae8ee037e146adbaf51fb8a131f47f2e8ba73643b5803343353",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.004",
+      "sourceSha256": "99d98cf3f84dd0487dc7073a9d530a5dc529b5cb17811761f57b2a32c4bf569b",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.b13a661e7d5f1c7a390a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 81,
+            "end": 84,
+            "exact": "해면화",
+            "prefix": "이 진단에 도움을 줄 수 있다. 습진에서 대표적인 ",
+            "suffix": "와 대비되지만 만성 병변이나 치료 후에는 특징이 겹"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C09.spongiosis",
+          "targetDocumentId": "dermatology.eczema-psoriasis.eczema-barrier"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.006",
+      "sourceSha256": "f0b04ba776eaa611a7cb2d12faf8e03d93fe21560e3d71482296495e51d8604a",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.007",
+      "sourceSha256": "a01b110da5b78aef9134b480102287de8ed7596c30c8f3abb058b4d320acf72a",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.72edcbfe82dda32d575f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 115,
+            "end": 120,
+            "exact": "지루피부염",
+            "prefix": " 판과 손발톱 소견을 함께 확인한다. 두피 병변은 ",
+            "suffix": "과 중첩된 양상을 보일 수 있으며, 국소 탈모나 끊"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C09.seborrhoeic-dermatitis",
+          "targetDocumentId": "dermatology.eczema-psoriasis.seborrheic-patterns"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.008",
+      "sourceSha256": "3180cb32a6053b726f0216ef8710b646dd038287ab657a726d87cc4e08bb871f",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.009",
+      "sourceSha256": "cd65c292259421e021565e4fe3eb821c0dfe94f0bb2bea37a50c5b6d31835ad2",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.011",
+      "sourceSha256": "90aa0c7fd9d325aeb23ed7d001a84399e1bd12d65234c6dbdb20e2ed991064fc",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.012",
+      "sourceSha256": "11fc62631f376dd43ea359497d0d975bab51d3a113de6aa05bb5193151861eaa",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.e042cae391f841eeb4be",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 76,
+            "end": 112,
+            "exact": "피부 병변의 면적이 작다고 관절 침범이 없다고 추정할 수는 없다.",
+            "prefix": "치 등 부착부 통증과 염증성 허리 통증을 묻는다. ",
+            "suffix": " 관절염의 패턴과 염증성 질환 접근에 따라 관절·부"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.c5b3fa380c0a43862229",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 113,
+            "end": 131,
+            "exact": "관절염의 패턴과 염증성 질환 접근",
+            "prefix": "이 작다고 관절 침범이 없다고 추정할 수는 없다. ",
+            "suffix": "에 따라 관절·부착부·축성 증상을 구별하고, 의심되"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.rheumatology.joints.inflammatory-patterns",
+          "targetDocumentId": "rheumatology.joints.inflammatory-patterns"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.013",
+      "sourceSha256": "437af6685f270f9f4f6798dffca352a52dd86d8454ed417dfffd1061ec09e619",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.ca3202bdcbf85fc543b3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 86,
+            "end": 112,
+            "exact": "점수가 낮아도 해당 증상을 따로 확인해야 한다.",
+            "prefix": "이나 염증성 허리 통증을 충분히 포착하지 못하므로 ",
+            "suffix": " 갑자기 한 관절이 심하게 붓고 아픈 상황에서는 건"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.015",
+      "sourceSha256": "0767862c6b8a8eb69d7affe23f4605029ece070897e1aeda24b805b668fa89d9",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.016",
+      "sourceSha256": "79d9e9e46c01d7aa0f609a157f6a416f76676006c444847870cd67cc5120fc8a",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.018",
+      "sourceSha256": "c1f8744549a4c2bd735cb5b27480545e9aad9f29bf2a66db3d85539b38181776",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.019",
+      "sourceSha256": "316e752295ed28b49bb04930a6c5c8cab5897616a3c9db55e09041a538cd70ea",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.021",
+      "sourceSha256": "318a4797a5b508152aa7c89e39d4a63b84f25d874597804d8324ed60827cd8d6",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.022",
+      "sourceSha256": "755215e29a4b8a71a10cbc5933b259d0ac81e8b4e4895a2af3370b4b3ca1cc15",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.024",
+      "sourceSha256": "3208f6d5dc63eb39ca22e8346edeabf100ac60e122c13349cdaac185629692c4",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.0fafe25669752b972352",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 137,
+            "end": 174,
+            "exact": "같은 판을 호전시키더라도 표적과 동반질환에 따라 적합성이 달라진다.",
+            "prefix": " 피부 표적세포로 전달되는 효과 신호에 작용한다. ",
+            "suffix": " 피부와 관절, 장의 질환을 함께 가진 환자에서는 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.025",
+      "sourceSha256": "91100e1422196a43f8f92ae5900a20abd57281c9615faf9f517261e0da8890e3",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.psoriasis.b.026",
+      "sourceSha256": "952242c5258ac834afcfc95262ac1cbef5515bacb6ba5dc92a5497921ca893c9",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    }
+  ]
+}

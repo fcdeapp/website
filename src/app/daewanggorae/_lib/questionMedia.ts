@@ -3,6 +3,8 @@ import type {
   QuestionMediaCollection,
 } from "./schemas/question-media";
 
+import { safePath } from "./repository";
+
 const fail = (): never => {
   throw new Error("문항 자료 형식을 읽을 수 없습니다. 콘텐츠를 확인해 주세요.");
 };
@@ -37,6 +39,10 @@ export function parseQuestionMedia(
       fail();
     if (m.type === "diagram") {
       if (!id(m.diagramRef)) fail();
+      if (m.src !== undefined) {
+        if (!text(m.src) || !m.src.endsWith(".svg")) fail();
+        safePath(m.src as string);
+      }
     } else if (m.type === "anatomy3d") {
       if (!id(m.sceneRef) || !text(m.title)) fail();
     } else if (m.type === "table") {
@@ -46,10 +52,11 @@ export function parseQuestionMedia(
       if (!columns.length || !rows.length) fail();
       unique(columns, "id");
       unique(rows, "id");
-      for (const c of columns) {
+      for (const [columnIndex, c] of columns.entries()) {
         const column = object(c);
+        const blankCorner = columnIndex === 0 && column.label === "";
         if (
-          !text(column.label) ||
+          (!blankCorner && !text(column.label)) ||
           (column.unit !== undefined && !text(column.unit))
         )
           fail();

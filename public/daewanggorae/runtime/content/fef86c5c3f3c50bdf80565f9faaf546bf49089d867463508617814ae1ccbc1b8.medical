@@ -1,0 +1,97 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.innate-adaptive.toll-like-receptors",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "innate-adaptive",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "톨유사 수용체와 선천 면역 신호",
+  "en": "Toll-Like Receptors and Innate Immune Signaling"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.innate-adaptive.toll-like-receptors.lo.01",
+   "text": "톨유사 수용체가 인식하는 병원체 분자를 예로 든다."
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.toll-like-receptors.lo.02",
+   "text": "결손 실험으로 수용체와 어댑터의 신호 경로를 연결한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.innate-adaptive.toll-like-receptors.b.ff29c0af23d5",
+   "type": "heading",
+   "level": 2,
+   "text": "병원체의 공통 무늬를 알아보는 수용체"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.toll-like-receptors.b.5cc0321b0c24",
+   "type": "paragraph",
+   "markdown": "대식세포와 수지상 세포는 병원체에 공통으로 있고 숙주에는 없는 분자 무늬를 패턴 인식 수용체로 알아본다. 톨유사 수용체(TLR)가 대표적이다. TLR4는 그람 음성균 세포벽의 LPS를, TLR5는 세균 편모의 플라젤린을, 엔도솜에 있는 TLR9은 메틸화되지 않은 CpG DNA를 인식한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.toll-like-receptors.b.9aa01d6fc620",
+   "type": "heading",
+   "level": 2,
+   "text": "어댑터가 신호를 나눈다"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.toll-like-receptors.b.b2ff6d415ab4",
+   "type": "paragraph",
+   "markdown": "TLR이 리간드와 결합하면 세포질 쪽에 어댑터 단백질이 붙어 신호를 전달한다. 대부분의 TLR은 MyD88을 통해 NF-κB를 활성화하여 TNF-α 같은 염증성 사이토카인을 만들게 한다. TLR4는 MyD88과 함께 TRIF도 사용하며, TRIF 경로는 IFN-β 같은 제1형 인터페론의 생성을 이끈다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.toll-like-receptors.b.590ba8e9874d",
+   "type": "paragraph",
+   "markdown": "TLR 신호로 활성화된 수지상 세포는 공동 자극 분자를 늘리고 림프절로 이동하여 T 세포를 활성화한다. 선천 면역의 인식이 적응 면역의 시작을 돕는 셈이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.innate-adaptive.toll-like-receptors.b.a0d734a4fda6",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 결손 실험 표는 자극(열)과 결손 유전자(행)로 읽는다. 어떤 결손에서 특정 반응만 사라지면 그 유전자는 그 반응의 경로에만 필요하다."
+  }
+ ],
+ "keyFacts": [
+  "TLR4–LPS, TLR5–플라젤린, TLR9–CpG DNA",
+  "MyD88 → NF-κB → 염증성 사이토카인",
+  "TLR4는 TRIF 경로로 IFN-β도 유도"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.toll-like-receptor",
+   "ko": "톨유사 수용체",
+   "en": "Toll-like receptor",
+   "definition": "병원체에 공통으로 있는 분자 무늬를 인식하는 선천 면역 수용체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.tlr-adaptors.001",
+  "question.mdeet.bio.immunity.interferon-antiviral.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.innate-adaptive.primary-secondary-response",
+  "mdeet-immunology.innate-adaptive.complement-inflammation",
+  "mdeet-immunology.innate-adaptive.active-passive-immunity",
+  "mdeet-immunology.innate-adaptive.nk-cells",
+  "mdeet-immunology.innate-adaptive.hypersensitivity",
+  "mdeet-immunology.innate-adaptive.inflammasome"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/innate-adaptive/sections/mdeet-immunology.innate-adaptive.toll-like-receptors.json",
+ "prerequisites": []
+}

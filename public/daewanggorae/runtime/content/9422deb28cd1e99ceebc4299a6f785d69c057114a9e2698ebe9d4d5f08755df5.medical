@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.circulation.capillary-exchange",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "circulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "모세 혈관에서의 물질 교환",
+  "en": "Capillary Exchange and Starling Forces"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.circulation.capillary-exchange.lo.01",
+   "text": "모세 혈관 벽을 사이에 둔 네 가지 힘을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.capillary-exchange.lo.02",
+   "text": "순 여과 압력을 계산한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.capillary-exchange.lo.03",
+   "text": "부종의 원인을 압력 변화로 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.circulation.capillary-exchange.b.8dc65c44de6f",
+   "type": "heading",
+   "level": 2,
+   "text": "밀어내는 힘과 끌어들이는 힘"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.capillary-exchange.b.6867550002fa",
+   "type": "paragraph",
+   "markdown": "모세 혈관 혈압은 혈장을 밖으로 밀어내고, 혈장 단백질(주로 알부민)에 의한 삼투압은 액체를 안으로 끌어들인다. 조직액의 정수압과 조직액 단백질에 의한 삼투압은 각각 반대 방향으로 작용한다. 이 네 힘의 합이 순 여과 압력이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.capillary-exchange.b.90d0c8f30b40",
+   "type": "equation",
+   "latex": "\\text{NFP} = (P_c - P_i) - (\\pi_c - \\pi_i)",
+   "caption": "P는 정수압, π는 단백질 삼투압, c는 모세 혈관, i는 조직액이다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.capillary-exchange.b.6959df1478e8",
+   "type": "paragraph",
+   "markdown": "동맥 쪽 끝은 혈압이 높아 여과가, 정맥 쪽 끝은 혈압이 낮아 재흡수가 일어난다. 재흡수되지 못한 액체는 림프관으로 돌아간다. 혈압이 오르거나(심부전), 혈장 단백질이 줄거나(간 질환, 단백뇨), 림프관이 막히면 조직액이 쌓여 부종이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.capillary-exchange.b.4d68afe4242b",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 모세 혈관 양 끝의 네 압력이 표로 나온다. 바깥 방향과 안쪽 방향을 부호로 정해 위 식에 넣고, 조건을 바꾸는 보기는 어느 항이 변하는지 표시한다."
+  }
+ ],
+ "keyFacts": [
+  "NFP = (Pc − Pi) − (πc − πi)",
+  "동맥 쪽 여과, 정맥 쪽 재흡수",
+  "알부민 감소는 부종을 일으킨다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.net-filtration-pressure",
+   "ko": "순 여과 압력",
+   "en": "net filtration pressure",
+   "definition": "모세 혈관 벽을 사이에 둔 힘들의 합"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.capillary-starling.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop",
+  "mdeet-animal-physiology.circulation.hemodynamics",
+  "mdeet-animal-physiology.circulation.cardiac-conduction",
+  "mdeet-animal-physiology.circulation.baroreflex",
+  "mdeet-animal-physiology.circulation.cardiac-output-fick",
+  "mdeet-animal-physiology.circulation.frank-starling"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/circulation/sections/mdeet-animal-physiology.circulation.capillary-exchange.json",
+ "prerequisites": []
+}

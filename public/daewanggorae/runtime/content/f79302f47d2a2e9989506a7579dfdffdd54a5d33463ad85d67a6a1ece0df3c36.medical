@@ -1,0 +1,83 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.conductometric-titration",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "전기 전도도 적정",
+  "en": "Conductometric Titration"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.conductometric-titration.lo.01",
+   "text": "중화 적정 중 이온의 종류와 수의 변화로 전기 전도도 변화를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.conductometric-titration.lo.02",
+   "text": "강산과 약산의 전도도 적정 곡선을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.conductometric-titration.b.e9e8ea3c8f38",
+   "type": "heading",
+   "level": 2,
+   "text": "이온의 수와 이동도"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.conductometric-titration.b.ec5e23027003",
+   "type": "paragraph",
+   "markdown": "수용액의 전기 전도도는 이온의 농도와 이동도에 따라 정해진다. H⁺와 OH⁻는 물 분자 사이의 양성자 전달로 움직여 이동도가 다른 이온보다 훨씬 크다. 강산을 NaOH(aq)로 적정하면 H⁺가 Na⁺로 바뀌므로 중화점까지 전도도가 줄고, 중화점 뒤에는 OH⁻가 쌓여 다시 커진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.conductometric-titration.b.4a182d21e987",
+   "type": "paragraph",
+   "markdown": "약산은 처음에 거의 이온화하지 않아 전도도가 작고, NaOH(aq)을 넣으면 Na⁺와 짝염기 이온이 생겨 전도도가 서서히 커진다. 중화점 뒤에는 OH⁻가 남아 기울기가 더 가팔라진다. 두 직선이 꺾이는 점이 중화점이므로 지시약 없이도, 색이 있는 용액에서도 중화점을 찾는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.conductometric-titration.b.79130730594d",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** 처음 전도도의 크기로 강산과 약산을, 기울기가 바뀌는 지점으로 중화점을 읽는다."
+  }
+ ],
+ "keyFacts": [
+  "강산: 중화점까지 감소 → 이후 증가",
+  "약산: 처음 작고 서서히 증가 → 이후 더 가파르게 증가"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.ionic-mobility",
+   "ko": "이동도",
+   "en": "ionic mobility",
+   "definition": "전기장 안에서 이온이 움직이는 빠르기를 나타내는 값"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.conductometric-titration.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.acid-base.weak-acid-titration",
+  "mdeet-general-chemistry.acid-base.buffers",
+  "mdeet-general-chemistry.acid-base.polyprotic",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.acid-base.indicators",
+  "mdeet-general-chemistry.acid-base.acid-strength-structure"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.conductometric-titration.json",
+ "prerequisites": []
+}

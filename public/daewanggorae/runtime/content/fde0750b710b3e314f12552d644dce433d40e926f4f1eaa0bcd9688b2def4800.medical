@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "oncology.emergencies.tumor-lysis",
+  "subjectId": "oncology",
+  "chapterId": "emergencies",
+  "title": {
+    "ko": "종양용해증후군",
+    "en": "Tumor Lysis Syndrome"
+  },
+  "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.tumor-lysis.json",
+  "learningObjectives": [
+    {
+      "id": "oncology.emergencies.tumor-lysis.lo.01",
+      "text": "세포 내용물의 방출과 신장 배설 저하가 전해질·요산 이상을 증폭시키는 과정을 설명한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.lo.02",
+      "text": "종양 부담·치료 반응성·신기능을 통합해 예방과 감시 강도를 판단한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.lo.03",
+      "text": "검사실적 분류 기준과 긴급 처치가 필요한 장기 손상을 구별한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.lo.04",
+      "text": "수액·요산 저하제·전해질 조절·신대체요법의 역할과 금기를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.001",
+      "type": "heading",
+      "text": "세포가 무너지는 속도와 신장의 배설 능력",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.002",
+      "type": "paragraph",
+      "markdown": "종양용해증후군(tumor lysis syndrome, TLS)은 짧은 시간에 파괴된 종양세포의 내용물을 신장이 충분히 배설하지 못하면서 생기는 대사 응급이다. 항암치료 직후의 합병증으로 알려져 있지만, 증식과 괴사가 빠른 종양에서는 치료 전에도 발생한다. 따라서 치료를 아직 받지 않았다는 이유로 위험 평가를 생략하면 자발성 종양용해를 놓칠 수 있다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.003",
+      "type": "paragraph",
+      "markdown": "세포 안에 많던 칼륨과 인산이 혈액으로 유입되고, 핵산의 퓨린은 분해되어 요산이 된다. 칼륨 상승은 심근의 전기적 안정성을 해치고, 인산 상승은 칼슘과의 결합 및 조직 침착을 통해 혈중 칼슘을 낮춘다. 요산과 인산칼슘의 신장 내 침착에 혈역학적 요인이 겹치면 급성 신손상이 발생한다. 이 변화들은 따로 생긴 검사 이상보다 하나의 연결된 과정으로 해석해야 한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.004",
+      "type": "paragraph",
+      "markdown": "신기능이 떨어지면 칼륨·인산·요산의 배설이 더 감소한다. 처음에는 세포 파괴가 배설 능력을 앞섰지만, 이후에는 손상된 신장이 같은 양의 대사산물도 처리하지 못해 악화가 가속된다. 소변량 감소와 크레아티닌 상승은 이미 형성된 대사 이상을 더 오래 지속시키므로, 치료 전 수치와의 비교 및 시간에 따른 변화가 단일 검사값보다 유용하다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.005",
+      "type": "paragraph",
+      "markdown": "탈수는 신장 관류와 소변 흐름을 줄여 이 악순환을 강화한다. 구토나 섭취 저하가 있는 환자에서는 치료 시작 전부터 배설 여유가 작아져 있을 수 있다. 반대로 심부전이나 기존 신질환이 있으면 수액을 충분히 투여하기 어렵다. 예방 계획은 종양의 특성만이 아니라 대사산물을 배출할 장기의 상태와 순환계가 견딜 수 있는 수액량을 함께 반영한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.006",
+      "type": "heading",
+      "text": "치료 시작 전에 결정하는 위험도",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.007",
+      "type": "paragraph",
+      "markdown": "종양량이 많고 증식 속도가 빠르며 치료에 잘 반응할수록 한꺼번에 파괴될 세포가 많다. 일부 급성백혈병과 공격성 림프종이 대표적이지만, 질환 이름만으로 위험을 고정할 수는 없다. 같은 암종이라도 큰 종괴, 높은 백혈구 수, 신장 침범, 치료 전 요산 상승이 동반되면 예방과 관찰의 강도가 달라진다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.008",
+      "type": "paragraph",
+      "markdown": "젖산탈수소효소(lactate dehydrogenase, LDH)는 종양의 증식과 세포 회전율을 추정하는 단서가 된다. 그러나 LDH는 다른 조직 손상에서도 상승하므로 그 자체가 종양용해의 진단검사는 아니다. 영상으로 확인한 종양 부담, 혈구 수, 신기능과 함께 사용해야 하며, LDH 하나가 낮다는 이유로 약제별 고위험 조건을 무시해서는 안 된다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.009",
+      "type": "paragraph",
+      "markdown": "세포독성 항암제 외에도 표적치료제와 면역기반 치료가 빠른 종양 감소를 일으킬 수 있다. 특히 약제에 따라 용량 증량 과정과 검사 시점이 별도로 정해져 있으므로, 일반적인 위험 분류만 적용해서는 예방 계획이 완성되지 않는다. 치료 전에는 예정 약제의 종양용해 예방 규정과 병용약 상호작용을 확인하고, 관찰 장소와 검사 결과에 대응할 인력을 확보한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.010",
+      "type": "paragraph",
+      "markdown": "위험도는 치료 전 한 번 결정하고 끝나는 값이 아니다. 신기능이 악화되거나 소변량이 줄고, 첫 투여 후 전해질이 빠르게 변하면 관찰 계획을 다시 세워야 한다. 다음 투여를 예정대로 진행할 수 있는지는 현재 대사 상태와 치료의 긴급성을 함께 판단한다. 실제 이상이 발생한 환자를 계속 예방 단계로 취급하면 필요한 처치가 지연된다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.011",
+      "type": "heading",
+      "text": "검사 이상과 장기 손상을 함께 읽기",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.012",
+      "type": "paragraph",
+      "markdown": "치료 전 검사에는 칼륨, 인산, 칼슘, 요산, 크레아티닌을 포함하고 소변량과 체액 상태를 기록한다. 치료 후에는 위험도와 변화 속도에 따라 반복 검사하며, 부정맥 위험이 크면 심전도 감시를 병행한다. 혈액 채취와 결과 확인이 가능하다는 사실만으로 안전한 관찰이 보장되지는 않는다. 이상값을 확인한 뒤 즉시 수액·약제·신대체요법 계획을 바꿀 수 있어야 한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.013",
+      "type": "paragraph",
+      "markdown": "고전적인 Cairo–Bishop 분류는 치료 전 3일부터 치료 후 7일까지의 검사 이상 가운데 두 가지 이상을 검사실적 종양용해로 묶는다. 성인 절대값에는 요산 8 mg/dL 이상, 칼륨 6 mmol/L 이상, 인산 4.5 mg/dL 이상, 교정 칼슘 7 mg/dL 이하가 포함된다. 원래 분류에는 기저값 대비 25% 변화도 있으나, 정상 범위 안의 변화가 실제 임상 위험을 충분히 나타내는지는 별도로 판단해야 한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.014",
+      "type": "paragraph",
+      "markdown": "이 시간창과 기준값은 증례 분류에 유용하지만, 응급 처치를 시작할 때까지 기다려야 할 문턱은 아니다. 급격한 칼륨 상승이나 진행하는 신손상은 다른 항목이 기준을 채우지 않았어도 즉시 다룬다. 특히 자발성 종양용해나 새로운 치료의 투여 양상에서는 전형적인 시간창만으로 배제하기 어렵다. 치료 시점과 연속 검사, 다른 원인의 가능성을 함께 검토한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.015",
+      "type": "paragraph",
+      "markdown": "임상적 종양용해는 검사 이상에 신장 기능 악화, 부정맥 또는 경련과 같은 장기 손상이 동반된 상황을 구분한다. 다만 암 환자의 크레아티닌 상승에는 패혈증, 요로 폐쇄, 신독성 약제도 관여할 수 있다. 종양용해를 의심하면서 동시에 이러한 원인을 확인해야 하며, 하나의 진단명으로 모든 신손상을 설명하려 하면 교정 가능한 동반 요인을 놓친다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.016",
+      "type": "paragraph",
+      "markdown": "저칼슘혈증은 입 주위 저림, 근경련, 경련이나 심전도 변화로 나타날 수 있다. 그러나 인산이 높은 환자에서 증상이 없는 낮은 칼슘값을 일률적으로 정상화하면 인산칼슘 침착을 악화시킬 수 있다. 신경근 증상과 심장 불안정성을 평가하고, 필요한 칼슘 투여는 인산 조절 및 감시와 함께 시행한다. 검사값의 방향과 실제 위험이 항상 일치하지 않는 예이다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.017",
+      "type": "heading",
+      "text": "예방에서 수액과 요산 조절이 맡는 역할",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.018",
+      "type": "paragraph",
+      "markdown": "수액은 순환량을 회복하고 소변을 통한 대사산물 배설을 돕는다. 투여 중에는 혈압과 소변량뿐 아니라 체중, 부종, 호흡 상태, 섭취·배설량을 함께 추적한다. 핍뇨가 지속되는 환자에게 수액만 반복해서 늘리면 폐부종이 생길 수 있다. 적절한 관류 회복 뒤에도 배설이 늘지 않는다면 체액 과부하와 신대체요법 필요성을 다시 평가한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.019",
+      "type": "paragraph",
+      "markdown": "요산이 낮아졌다고 칼륨과 인산의 위험까지 사라지는 것은 아니다. 예방 약제와 수액을 시작한 뒤에도 전해질 검사와 신기능 추적을 계속한다. 이뇨제는 모든 환자의 소변량을 목표치까지 끌어올리는 수단으로 사용하지 않으며, 혈관 내 용적과 폐쇄 여부를 평가한 뒤 선택한다. 소변량 하나를 치료 성공의 대리 지표로 삼지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.020",
+      "type": "paragraph",
+      "markdown": "알로푸리놀(allopurinol)은 잔틴산화효소를 억제하여 새로운 요산 생성을 줄인다. 이미 혈중에 축적된 요산을 직접 분해하는 약은 아니므로, 높은 요산값을 빠르게 낮춰야 하는 상황에서는 작용의 한계를 고려한다. 신기능과 병용약을 확인해야 하며, 특히 메르캅토푸린이나 아자티오프린과의 상호작용은 약제 선택과 용량 검토에 영향을 준다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.021",
+      "type": "paragraph",
+      "markdown": "라스부리카제(rasburicase)는 요산을 수용성이 높은 알란토인으로 전환한다. 따라서 기존 고요산혈증을 신속히 낮추는 데 유리하지만, 선택은 종양용해 위험도와 이미 발생한 대사 이상, 금기 및 접근성을 반영한다. 알로푸리놀과 라스부리카제를 모든 환자에게 자동으로 병용하는 방식은 각 약제의 목적과 필요한 치료 기간을 흐릴 수 있다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.022",
+      "type": "paragraph",
+      "markdown": "라스부리카제의 반응 과정에서는 과산화수소가 생성되므로 포도당-6-인산탈수소효소(G6PD) 결핍 환자에게 용혈과 메트헤모글로빈혈증을 일으킬 수 있다. G6PD 결핍은 투여 금기이며, 결핍 위험이 높은 환자는 투여 전에 검사한다. 투여 후 갑작스러운 빈혈이나 설명되지 않는 산소포화도 저하가 생기면 약물 관련 합병증을 포함해 평가한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.023",
+      "type": "paragraph",
+      "markdown": "라스부리카제는 채혈 후에도 검체 안에서 요산을 분해할 수 있어, 실온에 방치한 검체에서는 요산이 거짓으로 낮게 측정된다. 미국 허가문서는 미리 냉각한 헤파린 채혈관을 사용하고 즉시 얼음물에 보관하여 4시간 이내 분석하도록 규정한다. 검사실에 투약 사실을 알리는 것은 검체 취급을 바꾸는 임상 정보이며, 낮은 결과를 근거로 관찰 강도를 줄이기 전에 확인해야 한다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.024",
+      "type": "heading",
+      "text": "진행하는 종양용해의 처치와 재평가",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.025",
+      "type": "paragraph",
+      "markdown": "소변 알칼리화는 종양용해 예방에 일률적으로 권장되지 않는다. 요산 용해도를 높이려는 목적이 있더라도 인산칼슘 침착의 위험을 높일 수 있기 때문이다. 산증 등 다른 적응증으로 중탄산염을 고려하는 상황은 별도로 판단한다. 예방 관행을 현재의 인산 농도와 요산 저하 치료에서 떼어 놓고 적용해서는 안 된다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.026",
+      "type": "paragraph",
+      "markdown": "이미 고칼륨혈증이 발생했다면 심전도 변화와 임상 상태에 따라 심근 안정화, 칼륨의 세포 내 이동, 체외 제거를 구분하여 처치한다. 세포 내 이동은 혈중 농도를 일시적으로 낮출 뿐 총 칼륨 부담을 없애지 않는다. 종양세포에서 유입이 계속되는 동안에는 재상승할 수 있으므로, 초기 반응을 확인한 뒤에도 반복 검사와 감시가 필요하다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.027",
+      "type": "paragraph",
+      "markdown": "인산 조절에는 추가 인산 공급을 줄이고 신장 배설 가능성을 평가하는 과정이 포함된다. 빠른 세포 용해로 인산 유입이 지속되면 경구 결합제만으로 충분히 조절되지 않을 수 있다. 불응성 전해질 이상, 심한 체액 과부하 또는 진행하는 요독성 문제에서는 신대체요법을 검토한다. 지속적인 대사산물 유입 여부는 방법과 치료 지속 시간을 결정할 때 중요하다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.028",
+      "type": "paragraph",
+      "markdown": "신장내과와의 협의는 투석이 확정된 뒤로 미룰 이유가 없다. 소변량이 감소하면서 인산과 칼륨이 함께 오르는 경우에는 다음 검사까지 악화될 가능성을 예상해 접근 경로와 치료 여건을 검토한다. 다만 크레아티닌의 특정 숫자 하나만으로 투석을 결정하지 않는다. 대사 이상이 약물로 조절되는지, 순환과 호흡이 유지되는지가 판단의 중심이다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.029",
+      "type": "paragraph",
+      "markdown": "치료 후 재평가는 요산 감소, 전해질 안정, 소변량 및 신기능 변화, 체액 균형을 함께 확인한다. 하나의 값이 호전되어도 다른 이상이 진행하면 치료 강도를 낮출 수 없다. 다음 항종양 치료의 시점과 예방 계획은 앞선 용해 반응을 반영해 조정하며, 신기능 회복 전까지는 기존 예방 처방을 그대로 반복하지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.tumor-lysis.b.030",
+      "type": "table",
+      "data": {
+        "columns": [
+          "확인된 문제",
+          "위험이 커지는 이유",
+          "초기 판단"
+        ],
+        "rows": [
+          [
+            "칼륨 상승",
+            "세포 방출과 배설 저하가 겹침",
+            "심전도·변화 속도와 함께 즉시 평가"
+          ],
+          [
+            "인산 상승과 칼슘 저하",
+            "침착과 신장 손상의 위험",
+            "무증상 저칼슘값만 일률적으로 보충하지 않음"
+          ],
+          [
+            "요산 상승",
+            "핵산 분해 및 배설 저하",
+            "생성 억제와 기존 요산 분해의 역할 구분"
+          ],
+          [
+            "소변량 감소",
+            "대사산물 제거 감소와 체액 과부하",
+            "관류·폐쇄·신대체요법 가능성 재평가"
+          ]
+        ]
+      }
+    }
+  ],
+  "relatedLessons": [
+    "nephrology.acute.aki",
+    "physiology.endocrine.calcium-phosphate",
+    "electrolytes.potassium.distribution-excretion"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "혈액종양·신장내과 독립 검수 미실시; 약제별 예방 일정과 국내 허가·기관 용량은 별도 검토 대상이다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

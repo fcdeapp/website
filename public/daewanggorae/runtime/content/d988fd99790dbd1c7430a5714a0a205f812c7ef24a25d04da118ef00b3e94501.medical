@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "infectious-diseases.sepsis.organ-support-reassessment",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.002",
+      "sourceSha256": "f799b9333ae88353ba69edae11ef17383cc319f0d3c3bdc8f45ba876ca5dabf3",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.003",
+      "sourceSha256": "1132dd85a779a2892a217af0eeba48520f4d8d662dfd562e0aa04f0c92d9c349",
+      "sourceLengthUtf16": 276,
+      "annotations": [
+        {
+          "id": "ann.043cc015799e729f82c5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 12,
+            "end": 18,
+            "exact": "패혈성 쇼크",
+            "prefix": "패혈증 유발 저관류나 ",
+            "suffix": "에서 2026년 지침은 첫 3시간 안에 최소 30 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase1.B06.septic-shock",
+          "targetDocumentId": "infectious-diseases.sepsis.recognition-differential"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.004",
+      "sourceSha256": "66da6d07a37c6fc6fe1460a1c83049a1ba9861330b763cb01b8ec3dc73934fb1",
+      "sourceLengthUtf16": 284,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.005",
+      "sourceSha256": "1667e6af1003713cd3e27bb5f2c0669392bad4934397c949006cd2403e2c7cd1",
+      "sourceLengthUtf16": 274,
+      "annotations": [
+        {
+          "id": "ann.70c2a4a68e0fefe8533f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 200,
+            "end": 228,
+            "exact": "반응이 없거나 위해가 커지면 가설을 바꾸어야 한다.",
+            "prefix": "혈압 상승을 충분한 효과로 과대평가하지도 않는다. ",
+            "suffix": " 동적 평가와 젖산 추적의 한계는 조직 관류와 젖산"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.f014dd2f7c71e3cf2dc3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 247,
+            "end": 260,
+            "exact": "조직 관류와 젖산의 해석",
+            "prefix": " 바꾸어야 한다. 동적 평가와 젖산 추적의 한계는 ",
+            "suffix": "에서 이어서 볼 수 있다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.infectious-diseases.sepsis.perfusion-assessment",
+          "targetDocumentId": "infectious-diseases.sepsis.perfusion-assessment"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.007",
+      "sourceSha256": "ae1fa5b3797a2a64ab00daba00b9f5c7efa23a4c71bbfa150b951a6f4d70f65e",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.008",
+      "sourceSha256": "4a454fcac4144301751eab9fa685a86a94edfdb0c76af3796d816d5506745750",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.009",
+      "sourceSha256": "6152457fc26f69c522741fbed2347033248e585a38c7bdb324632e5a488cc7f0",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.010",
+      "sourceSha256": "789ccce9256e0f775aca9417c3bb0aadc69cdaa402b28d153fbba6867709481c",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.012",
+      "sourceSha256": "e8bc6d67a2e53b465ea52299b9e9fb7f7413d6c22c61f1690bb945898bdd5008",
+      "sourceLengthUtf16": 283,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.013",
+      "sourceSha256": "f15842e3c67f68a579dc51e42526a4e84e435e1252d00ddc54b4952f0485d223",
+      "sourceLengthUtf16": 261,
+      "annotations": [
+        {
+          "id": "ann.0cedbc90f86103c08dce",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 187,
+            "end": 206,
+            "exact": "산소화·환기와 인공호흡의 기본 변수",
+            "prefix": " 변화가 특히 중요하다. 환기 변수의 기본 관계는 ",
+            "suffix": "에서 다룬다. 패혈증에서는 호흡을 지지하는 처치가 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.critical-care.respiratory.ventilation-oxygenation",
+          "targetDocumentId": "critical-care.respiratory.ventilation-oxygenation"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.014",
+      "sourceSha256": "97c2aabd4dab8b331207bce834cd7e09bd6f44bad822e325243f432730853211",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.016",
+      "sourceSha256": "46e2f04c3f3496f09ad8b4161c4dadd828527ccc1279fd32e4f3a141d2645f77",
+      "sourceLengthUtf16": 278,
+      "annotations": [
+        {
+          "id": "ann.ede8cc9017fccc2638a8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 75,
+            "end": 116,
+            "exact": "신장 기능이 나빠졌다는 사실이 곧바로 신대체요법의 시작을 뜻하지는 않는다.",
+            "prefix": "적, 약물 노출 및 폐쇄 가능성을 함께 평가한다. ",
+            "suffix": " 반대로 생명을 위협하는 전해질 이상이나 조절되지 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.017",
+      "sourceSha256": "e2a3640fe87fd669ee3f63ea4a39a15cd276443e84af8c8e7aec8ac8a1227fc6",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.018",
+      "sourceSha256": "b2f59dae6397697d01dcfb81c0ff9f5c7dddadd18c3c351e3057ccd95741d5fd",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.020",
+      "sourceSha256": "72b9384af99e103f592e5c871ac6054488634fe447a37a458b3160e03f5d0336",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.021",
+      "sourceSha256": "e43c1bca5d4a763862550597ea76a9443d082c2f19b74b281da1bbb8512b2be4",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.ab007635cba2bd6319c7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 192,
+            "end": 263,
+            "exact": "급성기의 안정화와 이후 기능 회복은 서로 다른 평가가 필요하며, 회복 단계의 문제를 단순한 검사 정상화 뒤에 가려 두지 않는다.",
+            "prefix": "혼돈이나 근력 저하, 섭취 곤란이 남을 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "개념 구분 또는 잘못된 단일 지표 해석을 예방하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "infectious-diseases.sepsis.organ-support-reassessment.b.022",
+      "sourceSha256": "6b5aa805f88e70362f50f85af577e0a764c064ea16393fe11d7cd495506b1036",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    }
+  ]
+}

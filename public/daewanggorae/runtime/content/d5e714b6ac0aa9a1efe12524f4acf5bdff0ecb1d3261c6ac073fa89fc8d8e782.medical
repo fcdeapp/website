@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "neonatology.respiratory-disorders.surfactant-rds",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.002",
+      "sourceSha256": "aa93d0cd754ae75cc7b1f0a382e7bc54748fb206e7c7d536d0415b62d20cc7a1",
+      "sourceLengthUtf16": 295,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.003",
+      "sourceSha256": "b3bd37f6e30176ec4a157164369f23d56456836468176108d6248caacdff4b48",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.004",
+      "sourceSha256": "429be6f4e29d11c7552bf9dee522ac27fe2cf65197660bec42e9e418ba94f643",
+      "sourceLengthUtf16": 278,
+      "annotations": [
+        {
+          "id": "ann.2705e54eebab34b244d4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 106,
+            "end": 152,
+            "exact": "다음 들숨에서 닫힌 영역을 다시 열어야 하므로 호흡근이 반복적으로 일을 하게 된다.",
+            "prefix": "에도 공기가 남아 있어야 할 공간이 쉽게 닫힌다. ",
+            "suffix": " 유연한 흉벽은 이 압력 요구를 충분히 지탱하지 못"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.006",
+      "sourceSha256": "fcb5afe615943ed78314d86e769593a6b09e0d5c85cac2b39815f177028e9290",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.007",
+      "sourceSha256": "9ed2a0e4a583dd0d32179a2716de261a79aa01b42b886f8063bcd833f8567d0d",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.008",
+      "sourceSha256": "a417d2d6c15a194903d032f2653fd2dd8fee679263899e32dc08825bf61a1671",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.010",
+      "sourceSha256": "af8b111a7411d8f7193651f0a286e41b0094358297eede524b877bd384c7f31a",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.363e78bc37b4a35ce0ed",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 243,
+            "end": 258,
+            "exact": "조기진통·조기양막파수의 평가",
+            "prefix": "지의 시간, 모체·태아 상황에 따른 산과적 판단은 ",
+            "suffix": "와 연결한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.obstetrics.preterm.labor-membranes",
+          "targetDocumentId": "obstetrics.preterm.labor-membranes"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.011",
+      "sourceSha256": "a3d510d4ba91bc66425e2fe2275f21ad1c15d6d4797340cf6fd8703dccc6b344",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.012",
+      "sourceSha256": "0544e0fc246cf1f3181f48163022f8be34984a2f7436fc152042ffd89f55c03b",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.014",
+      "sourceSha256": "aa8cb9a34889092a2bd51eb19af253144ba7cbd9771720abc5baeec331dce39a",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.015",
+      "sourceSha256": "566cdfa9ddfe35bab9b557dc9441964d2c6c2e6e409bcd8a736083809d6ce3ae",
+      "sourceLengthUtf16": 280,
+      "annotations": [
+        {
+          "id": "ann.d699ff2a934f0349babe",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 54,
+            "end": 114,
+            "exact": "치료 시점은 재태연령, 호흡 노력, 실제 비침습 지지와 산소 요구, 폐초음파 등 가용 자료를 함께 반영한다.",
+            "prefix": "닫힌 영역의 안정성과 순응도를 개선하려는 치료다. ",
+            "suffix": " 흡입산소분율이 증가했다는 사실만으로 공통 투여 규"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.016",
+      "sourceSha256": "9f3e7652297529c0383207faf4b29bfbab93f95256b6a1bc770497c441611f1b",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.017",
+      "sourceSha256": "eb5ce3365980780898e98f1d6d4a967e09825c27df8766ca44196d2ece973f6c",
+      "sourceLengthUtf16": 290,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.019",
+      "sourceSha256": "d9b8b822e52ca6a448a589174e42a329dd6d4464567582d86c13040cd194c353",
+      "sourceLengthUtf16": 293,
+      "annotations": [
+        {
+          "id": "ann.2242f2cc1b4b3fbaa239",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 25,
+            "end": 54,
+            "exact": "같은 압력에서 들어가는 일회호흡량이 증가할 수 있다.",
+            "prefix": "계면활성제 투여 뒤 순응도가 빠르게 좋아지면 ",
+            "suffix": " 따라서 투여 전의 설정을 그대로 유지하면 과팽창과"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.020",
+      "sourceSha256": "d81ecef1f37f48af335b3cdd1a06b5739ee8ea5cdf342df963095795e37ffbbf",
+      "sourceLengthUtf16": 267,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.surfactant-rds.b.021",
+      "sourceSha256": "2e8c5ea4fb4dcfd47cf7541ebc559154f386abbacd62cf727e374afe2e20f446",
+      "sourceLengthUtf16": 289,
+      "annotations": []
+    }
+  ]
+}

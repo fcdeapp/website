@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "dermatology.eczema-psoriasis.contact-dermatitis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.002",
+      "sourceSha256": "464b3da4a611915c23790699e73e94ce0ac3f12521c8381a41e5bc442b18e9cd",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.003",
+      "sourceSha256": "d2259ba5aa4a0f4f4bd22946756771b81e342661653231272e71c5aa2954a1ce",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.866d136bd218eb92b72a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 21,
+            "end": 35,
+            "exact": "T세포매개 지연형 과민반응",
+            "prefix": "알레르기접촉피부염은 특정 물질에 대한 ",
+            "suffix": "이다. 작은 화학물질이 피부 단백질과 결합하는 등 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.hypersensitivity.contact-t-cell-response",
+          "targetDocumentId": "immunology.hypersensitivity.contact-t-cell-response"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.004",
+      "sourceSha256": "6320e83e96c861bf8b215416ca885f9dacefe8eec0d2b290dfdad218c414cac6",
+      "sourceLengthUtf16": 227,
+      "annotations": [
+        {
+          "id": "ann.28c03d445e84d06b7f64",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 161,
+            "end": 167,
+            "exact": "아토피피부염",
+            "prefix": " 장벽이 약해진 피부에 알레르겐이 침투하거나 기존 ",
+            "suffix": "에 두 반응이 겹치는 경우도 있다. 증상의 이름보다"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C09.atopic-dermatitis",
+          "targetDocumentId": "dermatology.eczema-psoriasis.atopic-dermatitis"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.006",
+      "sourceSha256": "2911b777674855c1e09f917e4e749be0367a150ce0d2dcbfc4adf49f8666dddd",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.007",
+      "sourceSha256": "2b96949213732c593dc406e2f704b8b828a634b0b7d69bb81f7400c9b5e3b64a",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.008",
+      "sourceSha256": "596bdcd42543100bd38c78c666d8362266a00aa080920475cb890f5127acd10a",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.16933047f33eed82e48e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 208,
+            "end": 210,
+            "exact": "건선",
+            "prefix": "하는 지도이지만, 같은 위치에서 발생하는 백선이나 ",
+            "suffix": "을 배제해 주지는 않는다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C09.psoriasis",
+          "targetDocumentId": "dermatology.eczema-psoriasis.psoriasis"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.009",
+      "sourceSha256": "98950c738f46e0aaef5cdd9d9a00b3aca73bed0c4f1a0ec6d4ad88c3f7cfa273",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.011",
+      "sourceSha256": "9b32155359c5dee628ae3d2336e64ba3eb36b5449cc771f0ac15342ccb8b10c5",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.2938c150dccb988477f3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 140,
+            "end": 146,
+            "exact": "피부단자검사",
+            "prefix": "는 검사가 아니다. 즉시형 IgE 반응을 평가하는 ",
+            "suffix": "나 혈청 특이 IgE 검사와 질문이 다르다. 자극접"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.hypersensitivity.allergy-test-context",
+          "targetDocumentId": "immunology.hypersensitivity.allergy-test-context"
+        },
+        {
+          "id": "ann.c0a8054d37b1295b3eea",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 171,
+            "end": 235,
+            "exact": "자극접촉피부염을 확진하는 단일 첩포검사 항목은 없으며, 검사 음성만으로 자극 노출의 원인성이 입증되는 것도 아니다.",
+            "prefix": "자검사나 혈청 특이 IgE 검사와 질문이 다르다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.012",
+      "sourceSha256": "a72c47319686ba34abb90c18c30f8bb86f72d52ec65236508cc5915b1d727416",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.013",
+      "sourceSha256": "bb5ec68e5c0ffdaaa00a2939bb1ea12ea0949419dfc8c23e96cd5bf3127dfc31",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.014",
+      "sourceSha256": "cb0602c3976c36db7e50a600b360f54a67377a9d6ae71c0b6903771c5bfb9343",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.016",
+      "sourceSha256": "80611e110daefd9e218a8fbd38505ae76c5dd44d9bcf9ab23aceb434ba925dfc",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.77e5594d184ef398ce81",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 61,
+            "exact": "양성 첩포 반응은 해당 항원에 대한 감작을 지지하지만 현재 피부염의 원인이라는 결론에는 추가 연결이 필요하다.",
+            "prefix": "",
+            "suffix": " 실제 제품에 그 성분이 있는지, 그 제품이 병변 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.017",
+      "sourceSha256": "700e35bd1337b5011591d1ecb3b4171e0fc671204fe67dc1bf09b31f13002709",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.019",
+      "sourceSha256": "68f8416494b6e88d6a41c42df664e0cffcefe09524c6ef86dab4ae03e2a5c305",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.020",
+      "sourceSha256": "263aeb90d02f4c22f6661b4dfa5417b9e091986dfd5e3c2789c8d8030b8754f6",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.021",
+      "sourceSha256": "1f0eb1a9ab6f5728920d8985854a8c6ca1483db7a09f2d7f517d8814f6566fcd",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.023",
+      "sourceSha256": "6c2faeb6607f5973e51d05123d19f71c87f195f810bc79914c8d732d65b53227",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.contact-dermatitis.b.024",
+      "sourceSha256": "fe4c9a17abd3785c0a594a06c591529dd14b686a9721345d1c3bc6be12c432b3",
+      "sourceLengthUtf16": 238,
+      "annotations": [
+        {
+          "id": "ann.e821d125806631cc8f05",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 179,
+            "end": 238,
+            "exact": "염증 자체의 불충분한 억제와 원인 노출의 지속은 겉으로 비슷한 치료 실패를 만들지만 다음 조치는 달라진다.",
+            "prefix": "이런 구분은 치료 강도를 조절할 때에도 유용하다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    }
+  ]
+}

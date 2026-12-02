@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiology.chest-reading.airspace-interstitial",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.002",
+      "sourceSha256": "9c82a3d3b4667e79c5443dfdd15227f5d3fb64fb31fc7ecb12b17f727054cb28",
+      "sourceLengthUtf16": 221,
+      "annotations": [
+        {
+          "id": "ann.925ce6b93ec7098b32cb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 169,
+            "end": 221,
+            "exact": "어떤 물질이 늘었는지, 어느 구획에 있는지와 공기량·용적이 어떻게 바뀌었는지를 함께 추론한다.",
+            "prefix": " 모여 짙어진다. 따라서 하얀 폐를 해석할 때에는 ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.003",
+      "sourceSha256": "47d22eb8329291b52f357bb0918cfffb2a87d8987dfd396cbb7ff09911ef12de",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.d243715a0c92faeac67b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 92,
+            "end": 99,
+            "exact": "공기기관지음영",
+            "prefix": "흐리다가 서로 융합하고, 폐혈관 윤곽이 가려지거나 ",
+            "suffix": "이 나타날 수 있다. 경화(consolidation"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C01.air-bronchogram",
+          "targetDocumentId": "radiology.chest-reading.localization-signs"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.004",
+      "sourceSha256": "ed22147ea8c9b1f2239591cc9298c5ac70051baacae5609aff0cf70e61034419",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.005",
+      "sourceSha256": "a9388a98961addfde631596f733fbbfbc688a983d537ba9bcb1de3435e109cd2",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.007",
+      "sourceSha256": "1780b1d32c561e0e3e80dceeed3fe1d13c20341d42eca8a8691ca0e9285450b6",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.008",
+      "sourceSha256": "b42fe0ad0dbeea9ff27c08b26fbe9e8150e508023dca1a67bebc82e8687e4d3d",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.009",
+      "sourceSha256": "603dd83b57b9b45332c66aff74642677cc3a41698439903a50efc42b52af5cf1",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.011",
+      "sourceSha256": "e598dc4a82a08c4b72c7223f2f3023690f8130bb7103d347fb0ca92cc04e5873",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.012",
+      "sourceSha256": "6fc4c15697ed01d36f183a20ded183657212d175621eb63edef81604b4660887",
+      "sourceLengthUtf16": 227,
+      "annotations": [
+        {
+          "id": "ann.5b34489b46282b98c089",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 99,
+            "end": 142,
+            "exact": "누운 자세에서는 중력에 의한 위아래 차이가 원래 줄어들어 비슷한 인상을 준다.",
+            "prefix": "이 상대적으로 커지는 단서가 될 수 있다. 그러나 ",
+            "suffix": " 따라서 침상 AP에서 위쪽 혈관이 보인다는 사실만"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.013",
+      "sourceSha256": "725719a03886f73abb472b0c4a8e1f024ab4decbdab289fdd7286f4eb618aa90",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.014",
+      "sourceSha256": "8ca9fe7e2be780ebf3e6cb85f345b859ac02f77ff90d2cc3b7631681139bbe8c",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.016",
+      "sourceSha256": "d1bafda3d5c7759e14cf36a94700185fc3efb8837129c5a3507ae0cfa14ec91f",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.017",
+      "sourceSha256": "1d90d0c7aeae01dba33c32e59c1302b9b7cd451d23aeb810f0a293d7b3de4109",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.018",
+      "sourceSha256": "b58a38ce7d6095e7378e14273ac5107804903d1cd55f3e69ace06bdc982a29c4",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.020",
+      "sourceSha256": "bb327734028646798f7980b90469877f107d5e3dc724ad821d1054e31a210c4f",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.55b534a6d9d1eb7ca7f6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 209,
+            "end": 230,
+            "exact": "CT 감쇠·창 설정과 조영 시기의 해석",
+            "prefix": " 관찰이다. 감쇠·창 설정의 물리적 원리는 기존 「",
+            "suffix": "」과 연결하고 이 절에서는 패턴의 의미에 집중한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiology.ct.attenuation-contrast",
+          "targetDocumentId": "radiology.ct.attenuation-contrast"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.021",
+      "sourceSha256": "274eb1d7083ca2dc12f027bf136734d18df4a3334f4a5e4d5f0b381708abcbd7",
+      "sourceLengthUtf16": 268,
+      "annotations": [
+        {
+          "id": "ann.ce7bba85eaa5e91418de",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 173,
+            "end": 219,
+            "exact": "두 용어는 관찰된 대비를 기술하며 염증의 활동성이나 가역성을 바로 의미하지 않는다.",
+            "prefix": "서는 이러한 구조의 윤곽이 더 뚜렷하게 가려진다. ",
+            "suffix": " 2024 Fleischner 용어집은 간유리라는 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.022",
+      "sourceSha256": "83520d6bb3e5a83121f6f509ed2c5e4b36eb9c57829a50c4a108c7bb03c37ce3",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.023",
+      "sourceSha256": "6e16d6feef2bd7b57fdff694311fae8e330ff300dd7b7fd7536231a5e297d6c5",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.025",
+      "sourceSha256": "b66a4bb4e4ba56665a52f7cc2224ce1f27adc16181416c8604ab2309e3fc0b6a",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.airspace-interstitial.b.026",
+      "sourceSha256": "05d987afc8529cfe44110a2826e0881a228a40871f3784ad5303c0a296c7c23c",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    }
+  ]
+}

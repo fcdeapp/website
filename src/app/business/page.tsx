@@ -36,10 +36,6 @@ const facts = [
   { label: "Company", value: "FacadeConnect Co., Ltd." },
   { label: "Founded", value: "April 2025" },
   { label: "Founder & CEO", value: "JungMin Doh", href: "/ceo-profile" },
-  {
-    label: "Office",
-    value: "4F A108, Sinchon Building, 34 Suji-ro 342beon-gil, Suji-gu, Yongin-si, Gyeonggi-do, Republic of Korea",
-  },
   { label: "General enquiries", value: "support@fcde.app", href: "mailto:support@fcde.app" },
   { label: "Privacy", value: "dpo@fcde.app", href: "mailto:dpo@fcde.app" },
 ];
@@ -54,19 +50,20 @@ export default function Company() {
   return (
     <MotionConfig reducedMotion="user">
       <main className={styles.wrapper}>
-        <section className={styles.companyHero}>
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} className={styles.companyHeroInner}>
-            <p className={styles.heroEyebrow}>FacadeConnect</p>
-            <h1 className={styles.companyTitle}>We build learning tools for everyday life and serious study.</h1>
-            <p className={styles.heroLead}>
-              FacadeConnect is a software company based in Yongin, Korea. We make Abrody, a language-learning app,
-              and Daewanggorae, a study service for medicine.
-            </p>
-            <div className={styles.heroCtas}>
-              <a href="#products" className={styles.primaryCta}>Our products</a>
-              <Link href="/contact" className={styles.secondaryCta}>Contact us</Link>
-            </div>
-          </motion.div>
+        {/* Only the three word cards, fanned out with room to breathe; they settle in and drift gently. */}
+        <section className={styles.cardsHero} aria-label="Abrody word cards">
+          <div className={styles.cardFan}>
+            {["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"].map((src, i) => (
+              <motion.div key={src} className={`${styles.fanCard} ${styles[`fanCard${i}`]}`}
+                initial={{ opacity: 0, y: 40, rotate: 0, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, rotate: [-7, 0, 7][i], scale: 1 }}
+                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.15 + i * 0.14 }}>
+                <div className={styles.fanFloat} style={{ animationDelay: `${i * -2.2}s` }}>
+                  <img src={src} alt="" loading="eager" decoding="async" />
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </section>
 
         <section id="products" className={styles.section}>

@@ -37,7 +37,7 @@ export async function questionPresentation(raw: unknown): Promise<QuestionPresen
     return;
   }
   const record = await content.read<QuestionPresentation>('compiled/question-presentation/' + entry.index + '.json');
-  if (!record.notes?.length || record.evidenceMarkup.length !== q.evidence.length) return;
+  if (!Array.isArray(record.notes) || !Array.isArray(record.evidenceMarkup) || record.evidenceMarkup.length !== q.evidence.length) return;
   const { resolveImages } = await import('./compiledEvidence');
   return {...record, notes:record.notes.map(note => ({...note,links:note.links?.filter(l => safeNoteLink(l.href))})), evidenceMarkup:await Promise.all(record.evidenceMarkup.map(resolveImages))};
 }

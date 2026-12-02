@@ -72,6 +72,7 @@ test("every authored lesson, question, scene and diagram resolves", () => {
   const supported = new Set([
     "heading",
     "paragraph",
+    "dataReading",
     "definition",
     "clinicalPearl",
     "warning",
@@ -113,7 +114,10 @@ test("every authored lesson, question, scene and diagram resolves", () => {
     assert.equal(new Set(q.options.map((x) => x.id)).size, q.options.length);
     assert.equal(q.answer, undefined, "public display data must not contain answers");
     for (const m of q.media?.items || []) {
-      if (m.type === "diagram") assert.ok(diagrams.has(m.diagramRef));
+      if (m.type === "diagram") {
+        if (m.src) assert.ok(manifest.files[m.src], m.src);
+        else assert.ok(diagrams.has(m.diagramRef), m.diagramRef);
+      }
       if (m.type === "anatomy3d") assert.ok(scenes.has(m.sceneRef));
     }
     assert.ok(
@@ -275,4 +279,13 @@ test("Korea auth uses memory-only tokens, separate records and a single refresh 
     global.fetch = oldFetch;
     global.localStorage = oldStorage;
   }
+});
+
+test("course search filters before truncation and table corners retain zero values", () => {
+  const index = { documents: Array.from({ length: 400 }, (_, i) => ({ id: String(i), title: "세포", text: "", track: i < 350 ? "medicine" : "mdeet" })), postings: {} };
+  assert.equal(searchIndex(index, "세포", 80, d => d.track === "mdeet").length, 50);
+  const table = { schemaVersion: "1.0.0", items: [{ id: "table.one", type: "table", stage: "question", title: "교차표", columns: [{ id: "row", label: "" }, { id: "value", label: "수치" }], rows: [{ id: "one", cells: ["A", 0] }] }] };
+  assert.equal(parseQuestionMedia(table).items[0].rows[0].cells[1], 0);
+  table.items[0].columns[1].label = "";
+  assert.throws(() => parseQuestionMedia(table));
 });

@@ -13,7 +13,7 @@ export type QuestionMedia = MediaBase &
         columns: { id: string; label: string; unit?: string }[];
         rows: { id: string; cells: (string | number)[] }[];
       }
-    | { type: "diagram"; diagramRef: string }
+    | { type: "diagram"; diagramRef: string; src?: string; title?: string }
     | { type: "anatomy3d"; title: string; sceneRef: string }
   );
 export type QuestionMediaCollection = {

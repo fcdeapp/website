@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods",
+  "subjectId": "diagnostic-pathology",
+  "chapterId": "integrated-diagnosis",
+  "title": {
+    "ko": "분자병리 검사의 원리와 검체 조건",
+    "en": "Molecular Pathology Methods and Specimen Requirements"
+  },
+  "learningObjectives": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.lo.01",
+      "text": "ISH/FISH·PCR·NGS의 측정 대상과 변이형별 검출 범위를 설명한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.lo.02",
+      "text": "종양함량·변이 분율·검출한계의 관계를 조건부 모형으로 해석한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.lo.03",
+      "text": "핵산 품질과 분석 범위에 따라 미검출·평가 불가를 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.001",
+      "type": "heading",
+      "text": "무엇을 어디서 측정하는 검사인가",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.002",
+      "type": "paragraph",
+      "markdown": "분자병리 검사법은 측정하는 분자, 공간정보의 보존 여부, 검출 가능한 변화의 범위로 구별한다. 단백질 발현, DNA의 위치와 수, 염기서열, RNA 전사체는 서로 연결되어 있지만 같은 측정값은 아니다. 유전자의 증폭이 단백질 과발현과 연관될 수 있어도 각 단계에는 전사와 번역 및 분해의 조절이 개입한다. 따라서 단백질 염색과 DNA 분석이 다르게 나왔을 때 어느 쪽을 무조건 정답으로 정하기보다 두 검사가 실제로 같은 질문을 했는지부터 확인한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.003",
+      "type": "paragraph",
+      "markdown": "제자리부합법(in situ hybridization, ISH)은 절편에 남아 있는 표적 핵산과 상보적인 탐침이 결합하는 원리를 이용한다. 형광제자리부합법(FISH)은 형광 신호의 수와 위치를 현미경으로 관찰하므로 형태를 기준으로 선택한 세포에서 이상을 평가할 수 있다. 핵산을 추출하여 섞는 검사와 달리 종양세포와 주변 세포를 구별할 공간적 이점이 있다. 다만 탐침이 붙도록 설계한 부위에 관한 정보이며 염색체나 유전체 전체를 빠짐없이 읽는 방법은 아니다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.004",
+      "type": "paragraph",
+      "markdown": "분리 탐침(break-apart probe)은 특정 유전자 영역 양쪽의 신호 관계를 이용해 재배열을 평가한다. 정상적으로 가까이 있는 두 신호가 떨어져 보이면 표적 부위 구조 변화의 단서가 된다. 이 방식은 상대 융합 유전자가 무엇인지 직접 정해 주지 않으며, 기능성 융합 전사체가 생성되었는지도 별도 문제다. 절편에서 핵이 잘려 신호 일부가 보이지 않거나 핵이 겹치는 상황을 고려해야 하므로 실제 검사에서는 유효한 핵과 신호 패턴을 검사별 기준에 따라 선택한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.005",
+      "type": "paragraph",
+      "markdown": "복제수 증가는 표적 신호와 대조 영역, 세포의 염색체 구성을 함께 보아 해석한다. 신호가 많다는 관찰만으로 국소 유전자 증폭과 염색체 수 증가를 같은 현상으로 분류할 수 없다. 절편 두께와 핵의 겹침, 신호 소실, 종양 내 이질성도 관찰값에 영향을 준다. 경계에 가까운 결과에서는 검사법의 판정 규칙과 표본 선택을 재확인한다. 특정 제품의 탐침 거리나 양성 핵 비율 기준을 다른 유전자 검사에 일괄 적용하지 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.006",
+      "type": "heading",
+      "text": "증폭할 서열을 정하는 PCR",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.007",
+      "type": "paragraph",
+      "markdown": "중합효소연쇄반응(polymerase chain reaction, PCR)은 프라이머가 결합하는 부위 사이의 서열을 증폭한다. 작은 양의 표적을 검출하는 데 유리하지만 어떤 프라이머와 탐침을 사용하는지가 검출 범위를 결정한다. 정해진 변이를 구분하도록 설계한 검사에서 음성이면 그 변이가 검출되지 않았다는 의미다. 같은 유전자의 다른 위치나 다른 형태의 변화까지 모두 정상으로 판정한 것은 아니다. 증폭산물이 생겼다는 사실과 그것이 목표 서열이라는 확인도 구별해야 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.008",
+      "type": "paragraph",
+      "markdown": "역전사 PCR은 RNA를 상보적 DNA로 바꾼 뒤 증폭하므로 발현된 전사체를 평가한다. 융합 전사체를 찾는 검사는 결합 부위와 상대 유전자에 대한 설계 범위가 맞아야 한다. 반면 DNA 검사에서는 전사되지 않는 재배열이나 큰 인트론의 절단 위치를 만날 수 있다. DNA 구조 변화가 없다는 결과와 검사 가능한 RNA에서 융합 전사체가 없다는 결과는 측정 대상이 다르다. 어느 방법을 추가할지는 의심하는 변화와 첫 검사가 놓칠 수 있는 부분을 기준으로 정한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.009",
+      "type": "paragraph",
+      "markdown": "PCR에서는 표적이 적어서 생기는 미검출과 반응 억제로 생기는 실패를 구분한다. 양성 대조는 시약과 검출이 작동하는지, 무주형 대조는 외부 핵산의 오염 가능성이 있는지 확인하는 데 쓰인다. 환자 검체의 내부 증폭 대조는 추출과 증폭이 가능한 상태인지 판단할 자료가 된다. 대조는 목적마다 답하는 질문이 다르므로 외부 양성 대조가 성공했다는 이유만으로 환자 검체도 적합했다고 판단하지 않는다. 충분히 증폭되지 않은 결과는 유효한 음성과 분리해 보고한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.010",
+      "type": "heading",
+      "text": "많은 유전자를 읽어도 남는 사각지대",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.011",
+      "type": "paragraph",
+      "markdown": "차세대염기서열분석(next-generation sequencing, NGS)은 다수의 핵산 절편을 병렬로 읽고 기준 서열과 비교하는 과정이다. 표적 패널은 선택한 유전자 또는 영역을 농축하므로 어떤 부위를 포함했는지와 어떤 변이형을 검증했는지가 중요하다. 단일염기변이와 작은 삽입·결실을 잘 검출하는 패널이 복제수 변화나 융합도 같은 성능으로 검출한다고 볼 수 없다. 검사의 이름에 유전자 수가 많다고 적혀 있어도 필요한 위치가 실제 분석 범위에 들어가는지 확인해야 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.012",
+      "type": "paragraph",
+      "markdown": "검출 성능은 실험실 과정과 생물정보 분석을 함께 거쳐 결정된다. 시료 준비, 표적 농축, 염기 읽기와 정렬, 변이 호출 및 필터링 중 어느 단계에서도 변화가 놓치거나 거짓 신호가 생길 수 있다. 반복서열이나 유사한 서열을 가진 유전자는 읽기 조각이 정확히 어느 위치에서 왔는지 모호할 수 있다. 삽입·결실의 길이와 구조에 따라 정렬과 호출 성능도 달라진다. 따라서 검사실이 해당 변이형과 어려운 영역에서 검증한 범위를 확인한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.013",
+      "type": "paragraph",
+      "markdown": "읽기 깊이는 특정 위치를 읽은 자료의 양을 나타내지만 독립된 원래 분자의 수와 일치하지 않을 수 있다. 적은 핵산을 반복 증폭하여 많은 읽기를 얻어도 처음 표본에 없던 변이 분자가 생기지는 않는다. 또한 평균 깊이는 일부 위치의 낮은 품질을 가릴 수 있어 각 표적의 유효한 분석 범위가 필요하다. 같은 깊이라도 배경 오류, 분자 중복과 검출 알고리즘에 따라 낮은 분율의 변이를 구분하는 성능이 달라진다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.014",
+      "type": "heading",
+      "text": "종양세포 비율과 변이 대립유전자 분율",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.015",
+      "type": "paragraph",
+      "markdown": "종양함량은 추출 대상으로 선택한 영역에서 종양세포가 차지하는 비율을 평가하는 개념이다. 괴사, 섬유화, 점액과 염증세포가 많으면 조직 조각의 크기와 종양세포 수가 일치하지 않는다. 형태가 보이는 절편에서 생존 종양의 위치를 확인하고 실제 추출 절편과 대응시킨다. 종양이 있는 영역을 선택해 주변 비종양 조직을 줄이면 상대적인 종양 비율은 높아질 수 있으나 남는 핵산의 절대량이 부족해질 수 있어 두 조건을 함께 고려한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.016",
+      "type": "paragraph",
+      "markdown": "변이 대립유전자 분율(variant allele fraction, VAF)은 분석된 해당 위치의 서열 중 변이를 지지하는 부분의 비율이다. 이는 종양세포 비율과 다른 분모를 사용한다. 계산 원리를 위한 가상 모형에서 모든 세포가 이배체이고 종양세포에만 같은 이형접합 변이가 하나씩 있으며 종양세포 비율이 40%라면, 변이 분율은 약 20%로 예상된다. 실제 검체에는 복제수 변화, 대립유전자 소실과 하위클론이 개입하므로 이 단순 계산을 종양함량의 역산이나 유전성 판정에 그대로 사용하지 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.017",
+      "type": "paragraph",
+      "markdown": "검출한계는 정해진 검체 조건과 변이형에서 검사실이 검출 성능을 확인한 범위다. 예를 들어 낮은 종양함량 때문에 기대되는 변이 분율이 검증 범위 아래로 내려가면, 해당 변화가 있어도 결과가 음성일 수 있다. 이를 보완하려면 종양이 더 많은 영역이나 다른 검체를 선택할 수 있다. 다만 종양함량만 올리면 모든 검사 실패가 해결되는 것은 아니다. 핵산의 손상과 절편당 세포 수, 해당 위치의 분석 가능성이 동시에 충족되어야 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.018",
+      "type": "heading",
+      "text": "핵산의 양·질과 음성 보고의 경계",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.019",
+      "type": "paragraph",
+      "markdown": "추출 핵산을 분석하는 복제수 검사는 여러 세포의 신호를 합쳐 보므로 종양과 정상세포의 혼합이 결과를 희석할 수 있다. FISH에서는 형태에 맞는 종양 핵을 골라 신호를 셀 수 있지만, 선택한 영역이 종양 전체를 대표하는지와 충분한 유효 핵이 있는지가 남는다. 두 검사 결과가 다를 때 평균 신호와 개별 세포 신호의 차이를 먼저 생각할 수 있다. 한 방법의 숫자를 다른 방법의 복제수 기준에 그대로 대입하지 않고 각 방법의 대조와 판정 규칙으로 해석한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.020",
+      "type": "paragraph",
+      "markdown": "검사실이 분율별 검출 성능을 검증할 때에는 실제 임상 검체와 비슷한 어려움을 포함해야 한다. 깨끗한 기준 핵산에서 낮은 분율을 찾는 성능이 분절되고 억제 물질이 있는 표본에서도 유지된다고 가정할 수 없다. 또한 특정 단일염기변이로 확인한 검출한계를 큰 삽입·결실이나 복제수 변화에 그대로 적용할 수는 없다. 보고된 검출한계를 읽을 때에는 분율의 숫자뿐 아니라 변이 종류와 투입량, 품질 조건을 함께 확인해야 환자 표본에 적용할 수 있다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.021",
+      "type": "paragraph",
+      "markdown": "핵산 분자는 병변의 위치 정보를 대부분 잃은 채 분석된다. 여러 성분이 섞인 절편에서 변이가 검출되었더라도 어느 세포집단이 이를 지녔는지는 추가 자료가 필요할 수 있다. 병변이 두 종류 섞여 있거나 염증세포가 우세한 경우에는 영역을 분리하여 평가할지 검토한다. 형태 검토 없이 추출물의 분자 변화만으로 관심 종양의 특성을 지정하면 분석 자체가 정확해도 생물학적 귀속이 잘못될 수 있다. 검체 선택 기록은 분자 결과의 해석을 다시 추적할 수 있게 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.022",
+      "type": "paragraph",
+      "markdown": "포르말린 고정과 조직 처리 과정은 핵산의 분절, 가교와 염기 손상을 만들 수 있다. 손상으로 생긴 서열 변화는 낮은 분율의 진짜 변이와 혼동될 수 있고, 분절이 심하면 필요한 길이의 표적을 충분히 증폭하지 못한다. 따라서 추출 농도가 높다는 사실만으로 분석 가능한 분자가 많다고 보지 않는다. 정량과 함께 검사법에 적합한 핵산 길이와 증폭 가능성을 평가하며, 허용 범위를 벗어난 검체의 결과를 정상 표본과 동일한 확신으로 해석하지 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.023",
+      "type": "paragraph",
+      "markdown": "탈회나 다른 고정 과정을 거친 검체도 모든 분석에 같은 영향을 주는 것은 아니다. 항원 검출이 가능한 절편이라도 핵산 분석에 적합하지 않을 수 있고 반대의 상황도 있다. RNA를 이용하는 검사는 그 검체에서 검사 가능한 전사체가 남아 있는지를 확인해야 한다. 여러 분석에서 반복되는 실패가 있으면 검사명을 바꾸기 전에 공통으로 사용하는 검체의 문제를 살핀다. 동일하게 손상된 핵산을 다른 장비에 다시 넣는 것만으로 독립된 확인이 이루어지지는 않는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.024",
+      "type": "paragraph",
+      "markdown": "최종 음성 결과는 표적 범위, 변이형, 유효한 검출한계와 품질 조건 안에서 해석한다. 충분한 분석이 이루어진 영역의 미검출, 품질 부족으로 평가하지 못한 영역, 설계에 포함되지 않은 영역을 구분하여 전달해야 한다. 추가 검사는 첫 검사와 다른 빈틈을 메울 수 있어야 한다. 특정 재배열을 의심할 때에는 탐침이나 RNA 분석의 범위를 검토하고, 드문 낮은 분율의 변이가 의심되면 새로운 대표 검체와 해당 분율에서 검증된 방법을 고려한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.molecular-methods.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "방법",
+          "직접 평가할 대상",
+          "설계 밖에 남는 정보"
+        ],
+        "rows": [
+          [
+            "FISH",
+            "선택한 핵의 탐침 위치·수",
+            "전 유전체 서열·미지 융합 상대"
+          ],
+          [
+            "표적 PCR",
+            "프라이머/탐침에 맞는 핵산",
+            "표적 밖 변화·부적합 검체의 유효 음성"
+          ],
+          [
+            "표적 NGS",
+            "패널 영역의 검증된 변이형",
+            "미포함 영역·미검증 변이형·품질 실패 영역"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 병리 전문의 검수 미실시",
+      "핵심 원리·해석 범위의 선택적 근거 대조이며 개별 암종 분류·치료 적응증 전수 검증은 아님"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.molecular-methods.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "diagnostic-pathology.specimen.interpretation"
+  ],
+  "relatedLessons": [
+    "diagnostic-pathology.integrated-diagnosis.predictive-markers"
+  ]
+}

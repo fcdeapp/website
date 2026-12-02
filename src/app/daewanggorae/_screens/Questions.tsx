@@ -8,6 +8,8 @@ import { useLoad } from "../_lib/hooks";
 import { useRecords } from "../_lib/store";
 import { latestAttempts } from "../_lib/records";
 import { Heading, Row, Select, State, url } from "../_components/UI";
+import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
+import type { Track } from "../_lib/types";
 import s from "../daewanggorae.module.css";
 export default function Questions() {
   const router = useRouter(),
@@ -21,10 +23,13 @@ export default function Questions() {
     [status, setStatus] = useState("all"),
     [query, setQuery] = useState(""),
     [limit, setLimit] = useState(40);
+  const [chosenTrack, setTrack] = useState<Track | undefined>(params.get("track") === "mdeet" ? "mdeet" : undefined);
   if (!r.data) return <State error={r.error} retry={r.retry} />;
   const c = r.data;
+  const track = chosenTrack || courseOf(c.lessons.find(x=>x.id===lesson) || c.subjects.find(x=>x.id===subject));
   const filtered = c.questions.filter(
     (q) =>
+      courseOf(q) === track &&
       (!domain || q.domainId === domain) &&
       (!subject || q.subjectId === subject) &&
       (!lesson || q.lessonId === lesson) &&
@@ -36,6 +41,7 @@ export default function Questions() {
   return (
     <>
       <Heading title="문제은행" detail="과목과 단원별로 풀어보는 학습 문항" />
+      <CourseSwitch value={track} onChange={value => { setTrack(value); setDomain(""); setSubject(""); setLesson(""); setLimit(40); }} />
       <Link className={s.button} href={url("history")}>학습 기록</Link>
       <label className={s.field}>
         문항 검색
@@ -57,7 +63,7 @@ export default function Questions() {
           }}
           options={[
             { id: "", title: "전체 분야" },
-            ...c.domains.map((x) => ({ id: x.id, title: x.title.ko })),
+            ...c.domains.filter(x=>courseOf(x)===track).map((x) => ({ id: x.id, title: x.title.ko })),
           ]}
         />
         <Select
@@ -69,7 +75,7 @@ export default function Questions() {
           }}
           options={[
             { id: "", title: "전체 과목" },
-            ...c.subjects.filter((x) => !domain || x.domainId === domain),
+            ...c.subjects.filter((x) => courseOf(x) === track && (!domain || x.domainId === domain)),
           ]}
         />
         <Select
@@ -80,6 +86,7 @@ export default function Questions() {
             { id: "", title: "전체 단원" },
             ...c.lessons.filter(
               (x) =>
+                courseOf(x) === track &&
                 (!domain || x.domainId === domain) &&
                 (!subject || x.subjectId === subject),
             ),

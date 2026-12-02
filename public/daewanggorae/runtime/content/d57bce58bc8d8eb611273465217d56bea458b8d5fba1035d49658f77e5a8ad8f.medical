@@ -1,0 +1,95 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "coordination",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "결정장 안정화 에너지와 열역학",
+  "en": "Crystal Field Stabilization and Thermodynamics"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics.lo.01",
+   "text": "팔면체 착이온의 결정장 안정화 에너지를 d 전자 수로 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics.lo.02",
+   "text": "수화 엔탈피와 격자 에너지의 두 봉우리 경향을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics.b.80e496227fb3",
+   "type": "heading",
+   "level": 2,
+   "text": "결정장 안정화 에너지"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics.b.8d4ce95c091e",
+   "type": "paragraph",
+   "markdown": "팔면체 결정장에서 d 오비탈은 에너지가 낮은 t₂g 3개와 높은 e_g 2개로 갈라진다. t₂g 전자 하나는 −0.4Δₒ, e_g 전자 하나는 +0.6Δₒ만큼 에너지가 바뀌므로, 고스핀 배치에서 d⁰, d⁵, d¹⁰은 결정장 안정화 에너지가 0이고 d³과 d⁸이 가장 크다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics.b.931ffa3cd5a0",
+   "type": "equation",
+   "latex": "\\text{CFSE} = (-0.4\\,n_{t_{2g}} + 0.6\\,n_{e_g})\\,\\Delta_o",
+   "caption": "짝지음 에너지는 따로 고려"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics.b.559550696328",
+   "type": "heading",
+   "level": 2,
+   "text": "두 봉우리 모양"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics.b.2ed7557b9c6c",
+   "type": "paragraph",
+   "markdown": "4주기 M²⁺ 이온의 수화 엔탈피의 크기는 이온 반지름이 작아지는 순서대로 커지는데, 결정장 효과가 없다면 Ca²⁺, Mn²⁺, Zn²⁺을 잇는 매끄러운 곡선을 따른다. 실제 값은 결정장 안정화 에너지만큼 이 선보다 크며, 그 결과 V²⁺ 부근과 Ni²⁺ 부근에서 봉우리가 생긴다. 같은 경향이 할로젠화물의 격자 에너지에서도 나타난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.cfse-thermodynamics.b.91b22790a7a0",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** 기준선 위에 놓인 이온(d⁰, d⁵, d¹⁰)을 먼저 찾고, 나머지 이온이 선에서 벗어난 정도를 결정장 안정화 에너지와 대응시킨다."
+  }
+ ],
+ "keyFacts": [
+  "t₂g −0.4Δₒ, e_g +0.6Δₒ",
+  "고스핀 d⁰·d⁵·d¹⁰: CFSE 0",
+  "수화 엔탈피: 두 봉우리"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.crystal-field-stabilization-energy",
+   "ko": "결정장 안정화 에너지",
+   "en": "crystal field stabilization energy",
+   "definition": "d 오비탈 갈라짐으로 d 전자가 얻는 추가 안정화 에너지"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.hydration-enthalpy-cfse.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.coordination.crystal-field",
+  "mdeet-general-chemistry.coordination.isomerism",
+  "mdeet-general-chemistry.coordination.nomenclature-structure",
+  "mdeet-general-chemistry.coordination.spectrochemical-series",
+  "mdeet-general-chemistry.coordination.chelate-effect"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/coordination/sections/mdeet-general-chemistry.coordination.cfse-thermodynamics.json",
+ "prerequisites": []
+}

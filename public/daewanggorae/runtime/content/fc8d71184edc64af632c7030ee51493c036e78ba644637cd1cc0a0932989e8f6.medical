@@ -1,0 +1,113 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.muscle.sliding-filament",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "muscle",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "골격근의 구조와 활주 필라멘트 모델",
+  "en": "Skeletal Muscle Structure and the Sliding Filament Model"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.lo.01",
+   "text": "근절의 띠와 대를 필라멘트 배열로 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.lo.02",
+   "text": "근절 길이로 A띠, I띠, H대 길이를 계산한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.lo.03",
+   "text": "흥분-수축 연결에서 Ca²⁺와 ATP의 역할을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.b.4c25dbd1745f",
+   "type": "heading",
+   "level": 2,
+   "text": "근절의 띠"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.b.3ce516ac8481",
+   "type": "paragraph",
+   "markdown": "골격근 섬유 속 근육 원섬유는 근절이 반복된 구조이다. 근절은 Z선에서 Z선까지이며, Z선에 액틴 필라멘트가 붙고 가운데에 마이오신 필라멘트가 놓인다. 마이오신이 있는 구간 전체가 A띠, 액틴만 있는 구간이 I띠, 마이오신만 있는 가운데 구간이 H대이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.b.cd7fdf162720",
+   "type": "equation",
+   "latex": "A = \\ell_{\\text{myosin}},\\quad I = L - \\ell_{\\text{myosin}},\\quad H = L - 2\\,\\ell_{\\text{actin}}",
+   "caption": "L은 근절 길이, ℓ_actin은 한쪽 Z선에 붙은 액틴 필라멘트 길이이다. H가 0보다 작아지면 액틴끼리 겹친다."
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.b.5e62da633a77",
+   "type": "paragraph",
+   "markdown": "수축할 때 두 필라멘트의 길이는 그대로이고 액틴이 마이오신 사이로 미끄러져 들어간다. 따라서 A띠는 변하지 않고 I띠와 H대가 같은 양만큼 줄어든다. 근절이 줄어든 만큼 두 필라멘트가 겹치는 구간이 늘어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.b.47f93d2f5a92",
+   "type": "heading",
+   "level": 2,
+   "text": "흥분에서 수축까지"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.b.ee3b9999696b",
+   "type": "paragraph",
+   "markdown": "운동 뉴런의 아세틸콜린이 근섬유막을 탈분극시키면 활동 전위가 T관을 따라 들어가 근소포체에서 Ca²⁺를 방출시킨다. Ca²⁺가 트로포닌에 결합하면 트로포마이오신이 비켜나 액틴의 마이오신 결합 자리가 드러난다. 마이오신 머리는 ATP를 가수 분해한 에너지로 액틴을 당기고, 새 ATP가 결합해야 액틴에서 떨어진다. 이완할 때는 Ca²⁺가 ATP를 써서 근소포체로 다시 들어간다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.sliding-filament.b.aab98d5fd98f",
+   "type": "dataReading",
+   "styleCodes": [
+    "B8"
+   ],
+   "markdown": "**자료 해석 포인트.** 두 시점의 근절 모식도와 길이 자료가 주어진다. 위 식으로 각 띠의 길이를 표로 정리하고, 어떤 값이 변하지 않는지(A띠)부터 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "수축 시 A띠는 일정, I띠와 H대는 감소한다.",
+  "Ca²⁺는 트로포닌에 결합해 결합 자리를 연다.",
+  "교차 다리 회전과 Ca²⁺ 재흡수 모두 ATP를 쓴다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.sarcomere",
+   "ko": "근절",
+   "en": "sarcomere",
+   "definition": "Z선과 Z선 사이의 근육 수축 단위"
+  },
+  {
+   "conceptId": "concept.mdeet.troponin",
+   "ko": "트로포닌",
+   "en": "troponin",
+   "definition": "Ca²⁺와 결합해 트로포마이오신의 위치를 바꾸는 단백질"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.sarcomere-sliding.001",
+  "question.mdeet.bio.physiology.length-tension.001",
+  "question.mdeet.bio.physiology.force-velocity.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-animal-physiology.muscle.excitation-contraction",
+  "mdeet-animal-physiology.muscle.summation-tetanus",
+  "mdeet-animal-physiology.muscle.smooth-muscle",
+  "mdeet-animal-physiology.muscle.cardiac-muscle"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/muscle/sections/mdeet-animal-physiology.muscle.sliding-filament.json",
+ "prerequisites": []
+}

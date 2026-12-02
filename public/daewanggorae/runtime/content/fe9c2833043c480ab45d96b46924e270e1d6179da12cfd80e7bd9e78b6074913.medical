@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "urology.urinary-stones.metabolic-prevention",
+  "subjectId": "urology",
+  "chapterId": "urinary-stones",
+  "title": {
+    "ko": "재발 위험과 대사 평가·예방",
+    "en": "Recurrence Risk, Metabolic Evaluation and Prevention"
+  },
+  "path": "domains/06-surgery/subjects/urology/chapters/urinary-stones/sections/urology.urinary-stones.metabolic-prevention.json",
+  "learningObjectives": [
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.lo.01",
+      "text": "재발 위험과 임상적 부담에 따라 기본 및 특이 대사 평가를 구성한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.lo.02",
+      "text": "24시간 소변의 시점·채집·보관·대표성 및 결과 조합을 해석한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.lo.03",
+      "text": "수분·칼슘·나트륨·단백질·옥살산 조정의 생리적 표적과 지침 차이를 설명한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.lo.04",
+      "text": "원인별 예방 약물과 질환 관리의 효과·안전성 및 추적 평가를 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.001",
+      "type": "heading",
+      "text": "급성 사건 뒤에 남는 재발 위험",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.002",
+      "type": "paragraph",
+      "markdown": "결석의 제거는 현재의 결석 부담을 줄이지만 새로운 결석을 만드는 환경까지 없애지는 않는다. 재발 평가는 이전 결석 사건과 시술, 잔여 조각의 성장 및 새 결석 형성을 구분하는 데서 시작한다. 같은 결석으로 반복 통증을 겪은 것과 서로 다른 시점에 새 결석이 생긴 것은 다르다. 이전 영상과 실제 배출·제거 결과가 있어야 재발 양상을 정확히 기술할 수 있다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.003",
+      "type": "paragraph",
+      "markdown": "첫 결석 환자도 기본적인 병력과 혈액·소변 평가, 가능한 결석 성분 분석이 필요하다. 반복 결석, 어린 나이의 발병, 양측 또는 다발성 병변, 신석회증과 강한 가족력 등에서는 원인과 재발 위험을 더 자세히 평가한다. 단일신이나 신기능 저하가 있으면 재발 한 번의 영향도 클 수 있다. 결석 사건의 빈도와 재발했을 때의 임상적 부담을 함께 고려한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.004",
+      "type": "paragraph",
+      "markdown": "병력에서는 음식뿐 아니라 직업과 발한, 화장실과 물에 접근할 여건, 장 질환과 수술, 반복 감염과 약물·보충제를 확인한다. 검사 당일의 소변량이 적다는 결과는 생활 조건과 연결되어야 예방 계획으로 이어진다. 예를 들어 장시간 수분을 제한하는 작업 환경이 지속되면 하루 총섭취량에 대한 권고만으로 농축 시간대를 줄이기 어렵다. 실행 가능한 수분 분배 계획이 필요하다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.005",
+      "type": "heading",
+      "text": "대사 평가용 24시간 소변을 얻는 조건",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.006",
+      "type": "paragraph",
+      "markdown": "24시간 소변은 하루 동안 배출된 칼슘·옥살산·구연산·요산과 나트륨, 소변량 및 pH 등을 함께 평가한다. 크레아티닌은 채집의 적절성을 판단하는 보조 자료가 된다. 이 검사는 급성 감염과 구토, 금식·수액 치료로 달라진 상태보다 회복 후의 평소 식사와 수분 상태를 반영할 때 장기 예방에 유용하다. 검사 준비 때문에 갑자기 식단을 바꾸면 평소 위험을 과소평가할 수 있다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.007",
+      "type": "paragraph",
+      "markdown": "EAU 2026은 특이 대사 평가에서 연속된 두 번의 24시간 소변 채집을 권고한다. 하루 사이에도 식사와 활동에 따라 배설이 달라질 수 있기 때문이다. 급성 사건 뒤에는 환자가 안정되고 감염이 없으며 평소 섭취로 돌아온 시점을 선택한다. 특정 날짜가 되었다는 이유만으로 아직 수액이나 식이 제한의 영향을 받는 환자를 같은 조건으로 해석하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.008",
+      "type": "paragraph",
+      "markdown": "채집 시작 시의 첫 소변은 버리고 시간을 기록한 뒤, 이후 소변 전부와 다음 날 같은 시각의 마지막 소변을 모으는 방식이 흔히 사용된다. 실제 방법은 검사실 지침을 따른다. 한 번의 배뇨를 빠뜨리거나 정해진 시간을 넘겨 더 모으면 하루 배설량이 달라진다. 누락을 알리지 않은 결과를 생리적 이상으로 해석하면 불필요한 약물이나 잘못된 식이 제한으로 이어질 수 있다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.009",
+      "type": "paragraph",
+      "markdown": "소변의 보관 온도와 보존제는 세균 증식 및 성분 안정성에 영향을 준다. 특히 pH는 보존제나 오랜 방치 때문에 변할 수 있으므로 검사실과 채집 조건을 맞춘다. 알칼리 치료의 효과를 판단할 때에는 하루 평균 pH뿐 아니라 신선한 소변의 시간대별 pH가 도움이 될 수 있다. 혼합 검체의 값 하나가 하루의 최저·최고 pH를 모두 나타내지는 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.010",
+      "type": "paragraph",
+      "markdown": "24시간 크레아티닌이 예상과 다르면 누락이나 과다 채집을 의심하되, 체격과 근육량, 연령 및 식사도 고려한다. 정해진 크레아티닌 기준 하나만으로 모든 검체를 무효로 만들 수는 없다. 결과가 임상 맥락과 맞지 않으면 채집 방법을 확인하고 필요하면 다시 검사한다. 부정확한 자료를 바탕으로 약물 강도를 높이는 것보다 먼저 측정 조건을 바로잡는 편이 낫다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.011",
+      "type": "heading",
+      "text": "여러 배설값을 하나의 환경으로 읽기",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.012",
+      "type": "paragraph",
+      "markdown": "소변량 감소와 높은 칼슘·옥살산, 낮은 구연산이 함께 있으면 각 값을 따로 정상화하는 것보다 공통 원인을 찾는다. 설사나 산 부하가 있는지, 나트륨 섭취가 많은지, 식이 칼슘을 지나치게 제한했는지 확인한다. 참고범위 안의 결과도 결석 성분과 다른 항목의 조합에 따라 의미가 달라진다. 과포화도는 이러한 조합을 정리하는 데 도움이 되지만 채집의 정확성이 전제이다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.013",
+      "type": "paragraph",
+      "markdown": "혈액의 칼슘과 PTH, 중탄산염과 칼륨, 크레아티닌 등은 소변 배설 이상의 원인과 치료 안전성을 평가한다. 고칼슘혈증이 있으면 부갑상샘 질환 등 원인 치료가 필요할 수 있고, 산증과 높은 소변 pH가 함께 있으면 신세뇨관의 산 처리 장애를 검토한다. 소변 검사만으로 모든 원인 질환을 찾을 수는 없다. 혈액과 소변이 서로 다른 구획을 보여 준다는 점을 반영한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.014",
+      "type": "heading",
+      "text": "희석과 균형 잡힌 식사의 표적",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.015",
+      "type": "paragraph",
+      "markdown": "수분 섭취는 소변량을 늘려 결정 성분을 희석하는 기본 조치이다. CARI의 성인 영양 권고는 하루 소변량 2.5 L 이상을 달성하도록 섭취를 조절한다. 이는 모든 환자가 같은 양의 물을 마시라는 뜻이 아니며, 발한과 기후, 활동 및 장관 손실에 따라 필요한 섭취량이 달라진다. 심부전이나 진행된 신질환 등 체액 과부하 위험이 있으면 목표와 방법을 개별적으로 조정한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.016",
+      "type": "paragraph",
+      "markdown": "물을 하루 중 나누어 마시면 긴 농축 시간을 줄이는 데 도움이 된다. 섭취량 기록과 실제 소변량, 생활 시간표를 함께 검토하면 실행의 어려움을 찾을 수 있다. 당이 많이 든 음료를 계속 늘리는 방식은 대사 건강과 결석 위험에 불리할 수 있어 물을 기본으로 한다. 특정 음료에 구연산이 들어 있다는 사실만으로 의약품 알칼리 치료와 같은 효과가 있다고 판단하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.017",
+      "type": "paragraph",
+      "markdown": "칼슘석 환자에게는 식이 칼슘을 일률적으로 줄이는 대신 연령과 영양 상태에 맞는 정상 섭취를 유지하도록 한다. 식사 때 칼슘이 장내 옥살산과 결합하면 흡수를 줄일 수 있다. 보충제가 필요한 경우에는 목적과 복용 시점, 총섭취량을 검토한다. 식이 칼슘과 식사와 무관하게 추가한 고용량 제제를 같은 노출로 취급하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.018",
+      "type": "paragraph",
+      "markdown": "나트륨 섭취가 많으면 요중 칼슘 배설이 증가하는 데 기여할 수 있다. 따라서 칼슘석 예방에서는 식이 칼슘을 줄이기보다 나트륨 과잉을 줄이는 접근이 중요하다. 가공식품과 국물, 조미료 등 실제 공급원을 확인하고 소변 나트륨으로 경향을 보완한다. 한 번의 낮은 나트륨 배설이 장기 식습관을 증명하지는 않으므로 채집일의 섭취와 함께 해석한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.019",
+      "type": "paragraph",
+      "markdown": "동물성 단백질과 퓨린의 과도한 섭취는 산 부하와 요산 배설 등 여러 경로에 영향을 줄 수 있다. 그러나 모든 단백질을 과도하게 제한하면 영양 상태가 나빠질 수 있어 총량과 공급원을 조정한다. 채소와 과일을 포함한 균형 잡힌 식사를 기본으로 하되, 신기능 저하와 칼륨 제한이 필요한 환자는 조건이 다르다. 결석 성분만으로 전체 식단을 한 가지 금지 목록으로 만들지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.020",
+      "type": "paragraph",
+      "markdown": "옥살산칼슘석이라는 이유로 모든 옥살산 함유 식품을 광범위하게 배제하지 않는다. 요중 옥살산이 높으면 과도한 고옥살산 식품이나 보충제, 낮은 식이 칼슘과 장 흡수장애를 먼저 확인한다. EAU는 고옥살산뇨에서 제한을 고려하는 반면 CARI는 일반적인 저옥살산 식단에 반대하여, 권고의 대상과 강도가 같지 않다. 영양의 질을 유지하면서 확인된 위험 노출을 조정한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.021",
+      "type": "heading",
+      "text": "약물로 바꾸려는 생리적 변수",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.022",
+      "type": "paragraph",
+      "markdown": "구연산칼륨은 저구연산뇨나 지속적인 낮은 pH 등에서 고려하며, 소변 구연산과 pH를 변화시킨다. 신기능 저하와 고칼륨혈증 위험, 칼륨을 높이는 병용약을 확인하고 혈액 전해질을 감시한다. 인산칼슘석 위험이 있는 환자에서는 과도한 알칼리화로 과포화가 증가할 수 있다. 더 높은 pH를 항상 더 좋은 결과로 취급하지 않고 성분에 맞춰 조정한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.023",
+      "type": "paragraph",
+      "markdown": "티아지드계 또는 유사 이뇨제는 신장의 칼슘 재흡수를 높여 요중 칼슘 배설을 줄이는 데 사용된다. 재발성 칼슘석과 지속적인 고칼슘뇨에서 영양 조정 뒤 선택할 수 있지만, 요중 칼슘 감소가 실제 재발 감소를 언제나 보장하지는 않는다. 최근 무작위시험 결과와 지침의 권고 강도 차이를 반영하여 예상 이득과 이상반응, 환자의 재발 부담을 함께 판단한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.024",
+      "type": "paragraph",
+      "markdown": "이뇨제를 선택했다면 나트륨 섭취와 혈압, 신기능 및 전해질을 함께 추적한다. 저칼륨혈증은 구연산 배설을 낮출 수 있고, 저나트륨혈증이나 대사성 이상도 치료 부담이 된다. 칼슘 배설값만 좋아졌다고 예방 처방 전체가 적합하다고 판단하지 않는다. 효과가 부족할 때에는 복약과 식이, 채집 조건을 확인한 뒤 변경을 검토한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.025",
+      "type": "paragraph",
+      "markdown": "알로푸리놀 등 요산 생성에 작용하는 약물은 적합한 고요산뇨와 임상 조건에서 선택한다. 순수 요산석의 주요 문제가 낮은 소변 pH라면 요산 생성 억제만으로 그 환경이 충분히 바뀌지 않을 수 있다. 혈청 요산이 높다는 이유만으로 모든 결석 환자에게 같은 약을 처방하지 않는다. 소변 pH와 성분, 배설 양상 및 원래의 통풍 등 적응증을 구분한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.026",
+      "type": "heading",
+      "text": "특정 원인이 있는 환자와 장기 추적",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.027",
+      "type": "paragraph",
+      "markdown": "장성 고옥살산뇨에서는 장 질환과 지방 흡수장애, 설사·수분 손실을 다루고 식사 때의 칼슘 공급을 검토한다. 원발성 고옥살산뇨는 유전적 원인에 따른 특수 치료가 필요할 수 있어 일반 식이 조정만으로 충분하다고 보지 않는다. 시스틴뇨증에서는 더 많은 희석과 성분에 맞는 알칼리화, 필요 시 시스틴 결합 약물을 고려한다. 결석 형성 경로에 맞추어 예방 강도를 정한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.028",
+      "type": "paragraph",
+      "markdown": "감염석에서는 가능한 결석 제거와 감염 조절, 잔여 조각의 추적이 예방의 중요한 부분이다. 항균제 선택은 배양과 임상 상태를 반영하며 장기 억제요법을 모든 환자에게 동일하게 적용하지 않는다. 배출을 방해하는 해부학적 조건과 장치가 남아 있는지도 평가한다. 일반적인 수분·식이 조언만으로 지속적인 감염원을 대신할 수 없다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.029",
+      "type": "paragraph",
+      "markdown": "예방 치료 후에는 실제 소변 환경이 바뀌었는지와 약물 이상반응을 확인한다. EAU는 약물 예방을 시작한 뒤 첫 24시간 소변 재평가를 대개 8–12주에 제안하지만, 긴급한 전해질·신기능 감시는 그때까지 미루지 않는다. 이후 간격은 결석 활동성과 대사 이상, 치료 변화에 따라 정한다. 검사 일정은 치료 반응과 안전성을 서로 다른 시간 규모로 추적한다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.030",
+      "type": "paragraph",
+      "markdown": "장기 평가는 새 결석과 기존 결석 성장, 통증·감염·시술의 빈도 및 신기능을 함께 본다. 검사값이 좋아도 결석이 계속 생기면 채집의 대표성과 실제 성분, 남은 해부학적 문제를 다시 검토한다. 반대로 대사 수치가 조금 벗어나도 환자의 전체 경과와 약물 부담을 함께 판단한다. 예방의 목표는 검사지를 정상으로 만드는 데서 끝나지 않고 임상적 재발과 신장 손상을 줄이는 데 있다."
+    },
+    {
+      "id": "urology.urinary-stones.metabolic-prevention.b.031",
+      "type": "table",
+      "data": {
+        "columns": [
+          "확인 문제",
+          "예방 표적",
+          "안전성·반응 확인"
+        ],
+        "rows": [
+          [
+            "적은 소변량",
+            "실제 소변 희석과 수분 분배",
+            "체액 과부하·장관/발한 손실"
+          ],
+          [
+            "높은 칼슘 배설",
+            "나트륨 조정·원인 평가·선택적 약물",
+            "혈압·전해질·신기능·임상 재발"
+          ],
+          [
+            "높은 옥살산 배설",
+            "과도한 노출·장 흡수·식사 때 칼슘",
+            "과잉 제한과 영양 저하 방지"
+          ],
+          [
+            "낮은 구연산·낮은 pH",
+            "산 부하·알칼리 치료 적응증",
+            "칼륨·성분별 과도한 알칼리화"
+          ],
+          [
+            "지속적 결석 성장",
+            "순응·채집 대표성·성분/해부 재평가",
+            "검사 호전과 임상 재발을 별도 평가"
+          ]
+        ]
+      }
+    }
+  ],
+  "relatedLessons": [
+    "urology.urinary-stones.supersaturation",
+    "urology.urinary-stones.composition-causes",
+    "physiology.endocrine.calcium-phosphate",
+    "nephrology.ckd.evaluation"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 전문의·영양 검수 미실시; 국내 식사 기준·약제 허가와 개인별 pH/용량·기관별 추적 경로는 별도 확인 대상이다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

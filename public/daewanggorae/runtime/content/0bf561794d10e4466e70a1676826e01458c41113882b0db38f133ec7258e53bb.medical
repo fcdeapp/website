@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.coordination.crystal-field",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "coordination",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "결정장 이론",
+  "en": "Crystal Field Theory"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.lo.01",
+   "text": "팔면체 결정장에서 d 오비탈의 갈라짐을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.lo.02",
+   "text": "분광 화학 계열로 고스핀·저스핀을 판단한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.lo.03",
+   "text": "홀전자 수로 자기성을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.b.bbf0b888303f",
+   "type": "heading",
+   "level": 2,
+   "text": "d 오비탈이 갈라지는 이유"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.b.efb62d58415f",
+   "type": "paragraph",
+   "markdown": "팔면체 착물에서 여섯 리간드는 x, y, z 축 위에서 금속 이온에 다가온다. 축 방향으로 뻗은 d<sub>x²−y²</sub>와 d<sub>z²</sub>는 리간드 전자와 크게 반발해 에너지가 높아지고(e<sub>g</sub>), 축 사이로 뻗은 d<sub>xy</sub>, d<sub>yz</sub>, d<sub>xz</sub>는 상대적으로 낮아진다(t<sub>2g</sub>). 두 준위의 차가 결정장 갈라짐 에너지 Δ<sub>o</sub>다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.b.d4e948a21856",
+   "type": "heading",
+   "level": 2,
+   "text": "고스핀과 저스핀"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.b.6fd1f622f961",
+   "type": "paragraph",
+   "markdown": "d⁴~d⁷ 이온에서는 전자를 t<sub>2g</sub>에 짝지어 넣을지, e<sub>g</sub>에 홀로 올릴지가 Δ<sub>o</sub>와 전자쌍 형성 에너지의 크기로 정해진다. Δ<sub>o</sub>가 크면 짝지어 넣는 저스핀, 작으면 홀전자를 최대로 하는 고스핀 배치가 된다. Δ<sub>o</sub>는 리간드에 따라 I⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < en < CN⁻ < CO 순으로 커진다(분광 화학 계열).",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.b.555ece0d3c35",
+   "type": "paragraph",
+   "markdown": "홀전자가 있으면 상자기성, 없으면 반자기성이다. 같은 Fe²⁺(d⁶)라도 H₂O 착물은 고스핀으로 홀전자 4개, CN⁻ 착물은 저스핀으로 홀전자 0개다. 흡수하는 빛의 에너지도 Δ<sub>o</sub>에 대응하므로 착물의 색이 달라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.crystal-field.b.6ccc59470bec",
+   "type": "dataReading",
+   "styleCodes": [
+    "C5"
+   ],
+   "markdown": "**자료 해석 포인트.** d 오비탈 갈라짐 도표는 세로축에 '에너지' 화살표만 있고, 왼쪽에 자유 이온, 오른쪽에 e<sub>g</sub>·t<sub>2g</sub>가 그려진다. ① 금속 이온의 d 전자 수, ② 리간드 세기로 고·저스핀, ③ 홀전자 수 순서로 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "팔면체에서 e_g가 t_2g보다 에너지가 높다.",
+  "강한 장 리간드는 저스핀 배치를 만든다.",
+  "Fe²⁺ 착물: H₂O 고스핀(홀전자 4), CN⁻ 저스핀(0)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.crystal-field-splitting-energy",
+   "ko": "결정장 갈라짐 에너지",
+   "en": "crystal field splitting energy",
+   "definition": "리간드장에 의해 갈라진 d 오비탈 준위 사이의 에너지 차"
+  },
+  {
+   "conceptId": "concept.mdeet.spectrochemical-series",
+   "ko": "분광 화학 계열",
+   "en": "spectrochemical series",
+   "definition": "Δ의 크기에 따라 리간드를 늘어놓은 순서"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.crystal-field-iron-complexes.001",
+  "question.mdeet.chem.general.nickel-complex-magnetism.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.bonding.mo-theory",
+  "mdeet-general-chemistry.coordination.isomerism",
+  "mdeet-general-chemistry.coordination.nomenclature-structure",
+  "mdeet-general-chemistry.coordination.spectrochemical-series",
+  "mdeet-general-chemistry.coordination.chelate-effect"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/coordination/sections/mdeet-general-chemistry.coordination.crystal-field.json",
+ "prerequisites": []
+}

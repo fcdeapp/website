@@ -328,6 +328,6 @@ export function attemptSnapshot(q: DisplayQuestion, g: Grade) {
 }
 
 export function profileLabel(profile: string): string {
-  return ({kmle: "국시형", "basic-school": "기초의학 내신형", "clinical-school": "임상의학 내신형"} as Record<string,string>)[profile] || "";
+  return ({"mdeet-1": "MDEET 자연과학 Ⅰ", "mdeet-2": "MDEET 자연과학 Ⅱ", kmle: "국시형", "basic-school": "기초의학 내신형", "clinical-school": "임상의학 내신형"} as Record<string,string>)[profile] || "";
 }
 export const optionLabel = (index: number) => ["①", "②", "③", "④", "⑤"][index] || String(index + 1);

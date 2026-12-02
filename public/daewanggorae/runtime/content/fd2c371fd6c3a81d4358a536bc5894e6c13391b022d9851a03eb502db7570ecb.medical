@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "endocrinology.adrenal.aldosterone-excess",
+  "subjectId": "endocrinology",
+  "chapterId": "adrenal",
+  "title": {
+    "ko": "원발알도스테론증의 평가",
+    "en": "Evaluation of Primary Aldosteronism"
+  },
+  "learningObjectives": [
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.lo.01",
+      "text": "레닌·알도스테론·칼륨·혈압의 관계로 자율 분비를 추론한다."
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.lo.02",
+      "text": "2025 지침의 검사 조건과 분석법별 ARR·억제검사 적용을 설명한다."
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.lo.03",
+      "text": "CT와 AVS의 역할 및 아형별 치료와 치료 후 감시를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.001",
+      "type": "heading",
+      "text": "레닌 억제와 알도스테론 분비의 불균형",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.002",
+      "type": "paragraph",
+      "markdown": "원발알도스테론증(primary aldosteronism)은 알도스테론 생성이 정상적인 레닌-안지오텐신-알도스테론계의 조절에서 적어도 일부 벗어나 있는 질환군이다. 알도스테론 작용에 따른 나트륨 보존과 체액량 증가는 레닌을 억제한다. 따라서 특징적인 조합은 억제된 레닌에도 알도스테론이 충분히 억제되지 않는 것이다. 레닌이 낮다는 소견만으로 진단하지는 않는다. 염분 섭취가 많거나 다른 미네랄코르티코이드 작용이 증가한 경우에도 레닌이 억제될 수 있으며, 이때에는 알도스테론 자체도 낮을 수 있기 때문이다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.003",
+      "type": "paragraph",
+      "markdown": "원위 네프론의 나트륨 재흡수 증가와 칼륨·수소이온 배설 증가는 고혈압, 저칼륨혈증 및 대사알칼리증의 기전을 연결한다. 그러나 칼륨 농도는 질환의 정도, 식이와 약물, 신장 배설 조건에 따라 달라져 정상인 환자도 많다. 저칼륨혈증을 선별의 전제조건으로 삼으면 경미한 경우와 정상칼륨형 질환이 누락된다. 장기적으로는 혈압 수치 외에도 알도스테론 과다에 관련된 심혈관 및 신장 손상이 문제이므로, 일반 강압치료에 반응한다는 사실이 원인별 평가의 필요성을 없애지는 않는다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.004",
+      "type": "paragraph",
+      "markdown": "2025년 미국내분비학회 지침은 고혈압 환자 전체를 대상으로 레닌과 알도스테론을 이용한 선별을 조건부로 제안한다. 실제 적용 범위는 검사 자원과 지역 진료체계의 역량에 따라 달라질 수 있다. 저항성 고혈압, 저칼륨혈증이나 부신 종괴 등 사전확률을 높이는 단서는 평가의 우선순위를 정하는 데 여전히 유용하다. 이 확대된 권고와 과거의 고위험군 중심 선별 기준을 한 목록으로 섞어 모두 필수 조건인 것처럼 제시하지 않는다. 검사 목적은 치료할 수 있는 알도스테론 과다의 발견이다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.005",
+      "type": "heading",
+      "text": "선별검사를 성립시키는 채혈 조건",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.006",
+      "type": "paragraph",
+      "markdown": "선별 시에는 알도스테론과 레닌을 함께 측정하고 알도스테론-레닌비(ARR)를 계산한다. 칼륨은 진단비의 구성요소는 아니지만 알도스테론 분비와 검사 해석에 영향을 준다. 저칼륨혈증은 알도스테론을 낮춰 위음성을 만들 수 있으므로 가능한 범위에서 교정한다. 보통 아침에 앉은 자세에서 채혈하고, 검사 전 며칠 동안 과도한 나트륨 제한을 피한다. 자세와 식이, 채혈 시각을 일관되게 기록하면 경계 결과를 반복할 때 생리적 변동과 지속적인 자율 분비를 구분하는 데 도움이 된다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.007",
+      "type": "paragraph",
+      "markdown": "레닌은 혈장레닌활성도(PRA) 또는 직접레닌농도(DRC)로 보고되며 두 값은 단위와 측정 원리가 다르다. 알도스테론 역시 면역측정법과 질량분석법의 결과가 동일하지 않을 수 있다. 따라서 ARR의 숫자는 분자와 분모의 단위를 함께 읽어야 한다. 특히 레닌이 검출 하한에 가까우면 작은 수치 변화만으로 비가 크게 증가한다. 높은 ARR과 함께 레닌이 억제되어 있는지, 알도스테론이 실제로 부적절하게 유지되는지를 확인해야 분모만 작은 경우의 위양성을 줄일 수 있다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.008",
+      "type": "paragraph",
+      "markdown": "지침의 예로 알도스테론을 ng/dL, PRA를 ng/mL/h로 표시하는 면역측정 환경에서는 ARR 20 초과가 선별 양성을 시사하는 기준 중 하나다. 이때 PRA 1 ng/mL/h 이하의 억제와 알도스테론 10 ng/dL 이상의 부적절한 유지 같은 절대농도 조건을 함께 고려한다. 이 조합은 해당 단위와 분석법에 대한 안내값이며, DRC를 분모로 쓴 값이나 질량분석 결과에 같은 숫자를 적용하지 않는다. 실제 검사실의 검증된 기준과 사전확률, 교란요인에 맞추어 판정한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.009",
+      "type": "paragraph",
+      "markdown": "베타차단제와 일부 중추성 교감신경 억제제는 레닌을 낮춰 ARR을 높일 수 있다. 반대로 이뇨제, ACE 억제제와 안지오텐신수용체차단제 등은 레닌을 증가시키거나 알도스테론을 변화시켜 위음성 방향으로 작용할 수 있다. 미네랄코르티코이드수용체차단제와 ENaC 억제제도 중요한 교란약물이다. 다만 심한 고혈압이나 심부전 환자에서 모든 약을 일률적으로 중단하는 것은 안전하지 않다. 2025년 지침은 무중단 또는 최소 중단 전략을 포함하여 안전성과 실행 가능성에 따라 검사 조건을 정하도록 한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.010",
+      "type": "paragraph",
+      "markdown": "음성 결과가 나왔더라도 저칼륨혈증이나 레닌을 올리는 약물이 있었고 임상 의심이 높으면 조건을 개선하여 재검한다. 양성 결과에서 알도스테론 증가가 경미하고 레닌을 억제하는 약물이 사용 중이면 약물 효과를 다시 평가한다. 신장질환에서는 네프론 감소와 관류 변화가 레닌·알도스테론 모두에 영향을 주어 해석이 복잡하다. 이런 재평가는 단순히 원하는 결과가 나올 때까지 반복하는 과정이 아니라, 사전에 확인한 위양성·위음성 기전을 줄여 동일한 임상 질문에 답하는 절차다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.011",
+      "type": "heading",
+      "text": "억제검사가 답하는 질문과 적용 한계",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.012",
+      "type": "paragraph",
+      "markdown": "선별 양성 뒤의 알도스테론 억제검사는 분비가 정상적인 억제 자극에도 지속되는지를 평가한다. 생리식염수 부하나 경구 나트륨 부하, 캅토프릴을 이용한 방법은 서로 다른 생리적 자극과 검체를 사용한다. 시행 자세, 부하량과 판정 기준도 검사법별로 달라 한 방법의 기준을 다른 방법에 대입할 수 없다. 체액량 부하가 위험한 심부전이나 진행된 신장질환, 조절되지 않는 심한 고혈압에서는 부하검사 자체의 안전성을 고려하여 다른 접근을 선택한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.013",
+      "type": "paragraph",
+      "markdown": "2025년 지침은 모든 선별 양성자에게 억제검사를 기계적으로 요구하는 대신 수술 가능성과 편측성 질환의 확률, 검사 결과가 치료를 바꿀지를 고려한다. 생화학적 자율성이 뚜렷하여 억제검사의 위음성이 문제가 되는 상황이나, 수술을 원하지 않아 약물치료로 진행할 상황에서는 검사 생략을 고려할 수 있다. 반면 수술을 희망하고 편측성 가능성이 중간 정도인 환자에서는 진단의 불확실성을 줄이는 의미가 크다. 생략은 진단 근거가 불필요하다는 뜻이 아니라 추가 검사로 얻을 정보의 임상적 가치를 따지는 결정이다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.014",
+      "type": "heading",
+      "text": "구조 영상과 분비 편측성의 구분",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.015",
+      "type": "paragraph",
+      "markdown": "부신 CT는 종괴의 형태와 크기, 주변 구조 및 수술 계획에 필요한 정보를 제공한다. 그러나 보이는 결절이 호르몬 분비원인지까지 결정하지는 못한다. 기능이 없는 우연종 옆에 작은 분비 병변이 있거나, 영상에서 정상처럼 보여도 양측성 알도스테론 생성이 있을 수 있다. 수술로 한쪽 부신을 제거하려면 과다 분비가 그쪽에 치우쳐 있다는 기능적 근거가 중요하다. 따라서 수술을 고려하는 환자에서는 통상 CT와 부신정맥채혈(AVS)을 함께 사용하여 편측성을 평가한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.016",
+      "type": "paragraph",
+      "markdown": "AVS에서는 양쪽 부신정맥과 말초 혈액의 알도스테론 및 코르티솔을 비교한다. 코르티솔은 정맥관이 부신 배출혈을 적절히 채취했는지 확인하고 혈액 희석 정도를 보정하는 데 사용된다. 선택성의 기준을 충족한 뒤 보정된 양측 분비의 비를 해석해야 한다. 우측 부신정맥의 삽관 난도, 채혈의 동시성 및 ACTH 자극 프로토콜은 결과에 영향을 준다. 비대칭 코르티솔 분비가 있으면 보정에도 문제가 생길 수 있어, 절대농도 하나만 높은 쪽을 수술 부위로 결정하는 것은 적절하지 않다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.017",
+      "type": "heading",
+      "text": "아형에 맞는 치료와 치료 후 변화",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.018",
+      "type": "paragraph",
+      "markdown": "편측성 과다 분비가 확인되고 수술을 선택할 수 있는 환자에서는 일측 부신절제가 원인 치료가 될 수 있다. 양측성 질환, 수술을 원하지 않거나 위험이 큰 경우에는 MR 차단을 중심으로 치료한다. 부신 결절이 있는 원발알도스테론증 환자는 코르티솔 자율 분비가 동반되는지도 평가할 필요가 있다. 이는 AVS 해석과 수술 후 코르티솔 보충 계획을 바꾸기 때문이다. 알도스테론과 코르티솔 평가를 각각 수행하되 같은 부신의 수술 의사결정에서 두 결과를 통합한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.019",
+      "type": "paragraph",
+      "markdown": "MR 차단제는 나트륨 보존과 칼륨 소실에 관여하는 수용체 작용을 줄인다. 스피로놀락톤과 에플레레논은 선택성과 부작용, 상호작용 및 비용이 달라 환자 조건에 맞추어 고른다. 투여 중에는 혈압뿐 아니라 칼륨과 신장 기능을 반복 평가한다. 과여과가 줄면서 추정 사구체여과율이 감소할 수 있지만, 모든 감소를 치료에 따른 예상 변화로 돌리면 급성 신손상이나 과도한 차단을 놓친다. 병용하는 레닌-안지오텐신계 약물과 칼륨 보충, 탈수 여부를 함께 검토한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.020",
+      "type": "paragraph",
+      "markdown": "치료 후 레닌 억제가 풀리는 변화는 알도스테론 작용이 충분히 차단되는지를 평가할 추가 단서가 된다. 그러나 레닌은 염분 섭취와 병용약물, 신장 기능에도 좌우되므로 혈압과 칼륨이 조절된 모든 환자에게 일정한 레닌 숫자를 목표로 증량하는 규칙으로 사용하지 않는다. 수술 뒤에는 장기간 억제되었던 반대쪽 토리층의 회복이 늦어 고칼륨혈증이 생길 수 있어 초기 추적이 중요하다. 생화학적 과다가 해결되어도 오래된 혈관 변화와 동반 본태성 고혈압 때문에 약물치료가 남을 수 있다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.021",
+      "type": "table",
+      "data": {
+        "columns": [
+          "레닌",
+          "알도스테론",
+          "해석의 방향",
+          "다음 확인"
+        ],
+        "rows": [
+          [
+            "억제",
+            "부적절하게 유지/상승",
+            "원발알도스테론증 가능",
+            "조건·분석법·치료 계획에 맞춘 확인"
+          ],
+          [
+            "억제",
+            "억제",
+            "다른 미네랄코르티코이드 작용 등",
+            "감초·약물·다른 저레닌 원인"
+          ],
+          [
+            "활성화",
+            "상승",
+            "레닌 의존 자극 가능",
+            "관류·체액 상태·이뇨제 등"
+          ],
+          [
+            "약물 영향으로 증가",
+            "경계/낮음",
+            "선별 위음성 가능",
+            "안전한 조건 조정과 재검"
+          ]
+        ]
+      },
+      "verificationStatus": "independently_composed_from_checked_facts"
+    },
+    {
+      "id": "endocrinology.adrenal.aldosterone-excess.b.022",
+      "type": "equation",
+      "latex": "\\mathrm{ARR}=\\frac{A}{\\mathrm{PRA}}",
+      "variables": {
+        "A": "혈장 또는 혈청 알도스테론 농도; 여기서는 ng/dL",
+        "PRA": "혈장레닌활성도; 여기서는 ng/mL/h",
+        "ARR": "위 두 단위 조합에서 정의한 알도스테론-레닌비"
+      },
+      "assumptions": [
+        "동일 시점의 검체와 지정 분석법의 결과를 사용한다.",
+        "PRA 대신 DRC를 사용하는 경우 이 식의 수치 기준과 단위를 그대로 적용하지 않는다.",
+        "레닌이 검출 하한에 가까우면 비와 함께 절대농도를 해석한다."
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 내분비 전문의 검수 미실시",
+      "의학적 핵심 주장과 수치의 선택적 근거 대조이며 모든 임상 상황·국내 허가사항의 전수 검증은 아님"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/endocrinology/chapters/adrenal/sections/endocrinology.adrenal.aldosterone-excess.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "endocrinology.adrenal.steroid-axes",
+    "physiology.renal.raas"
+  ],
+  "relatedLessons": [
+    "endocrinology.adrenal.cortisol-excess",
+    "electrolytes.potassium.distribution-excretion"
+  ]
+}

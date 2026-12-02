@@ -1,0 +1,99 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "endocrine",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "혈당 조절",
+  "en": "Blood Glucose Regulation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.lo.01",
+   "text": "인슐린과 글루카곤의 분비 세포와 작용을 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.lo.02",
+   "text": "식사와 공복 시 호르몬 변화를 그래프로 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.lo.03",
+   "text": "1형과 2형 당뇨병을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.b.71318c7db679",
+   "type": "heading",
+   "level": 2,
+   "text": "두 호르몬의 길항"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.b.e7535d7fa172",
+   "type": "paragraph",
+   "markdown": "이자섬의 β세포는 혈당이 오르면 인슐린을 분비한다. 인슐린은 근육과 지방 세포의 포도당 흡수를 늘리고(포도당 운반체를 세포막으로 보냄), 간과 근육에서 글리코젠 합성을 촉진해 혈당을 낮춘다. α세포는 혈당이 낮을 때 글루카곤을 분비해 간의 글리코젠 분해와 포도당 신생을 촉진한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.b.9b23d2d400e4",
+   "type": "paragraph",
+   "markdown": "식사 후에는 혈당이 오르면서 인슐린이 함께 오르고 글루카곤은 내려간다. 공복이나 운동 중에는 반대가 된다. 에피네프린과 코르티솔도 혈당을 올리는 쪽으로 작용한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.b.ffaebd093647",
+   "type": "heading",
+   "level": 2,
+   "text": "당뇨병"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.b.945b88f8c673",
+   "type": "paragraph",
+   "markdown": "1형 당뇨병은 자가 면역으로 β세포가 파괴되어 인슐린이 거의 분비되지 않으므로 인슐린 투여가 필요하다. 2형 당뇨병은 표적 세포가 인슐린에 잘 반응하지 않는 저항성이 주된 원인이며, 초기에는 인슐린 농도가 오히려 높을 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.glucose-homeostasis.b.2a25f41abf12",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 식사 시점 이후 혈당과 두 호르몬의 시간 그래프가 나온다. 혈당과 같은 방향으로 움직이는 호르몬이 인슐린, 반대 방향이 글루카곤이다."
+  }
+ ],
+ "keyFacts": [
+  "인슐린: β세포, 혈당 ↓",
+  "글루카곤: α세포, 혈당 ↑",
+  "1형은 인슐린 결핍, 2형은 인슐린 저항성"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.gluconeogenesis",
+   "ko": "포도당 신생",
+   "en": "gluconeogenesis",
+   "definition": "아미노산, 젖산 등 탄수화물이 아닌 물질로 포도당을 만드는 과정"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.glucose-homeostasis.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.endocrine.feedback-axes",
+  "mdeet-animal-physiology.endocrine.calcium-homeostasis",
+  "mdeet-animal-physiology.endocrine.thyroid-axis",
+  "mdeet-animal-physiology.endocrine.appetite-regulation",
+  "mdeet-animal-physiology.endocrine.growth-hormone"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/endocrine/sections/mdeet-animal-physiology.endocrine.glucose-homeostasis.json",
+ "prerequisites": []
+}

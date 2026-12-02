@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.circulation.baroreflex",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "circulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "혈압의 신경성 조절",
+  "en": "Neural Regulation of Blood Pressure"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.lo.01",
+   "text": "압력 수용기 반사의 경로를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.lo.02",
+   "text": "혈압 변화에 따른 심장과 혈관의 반응을 예측한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.lo.03",
+   "text": "단기 조절과 장기 조절을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.b.e1e45c271c23",
+   "type": "heading",
+   "level": 2,
+   "text": "혈관벽의 감지기"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.b.990a518f4ff8",
+   "type": "paragraph",
+   "markdown": "경동맥동과 대동맥궁의 벽에는 늘어남을 감지하는 압력 수용기가 있다. 혈압이 오르면 벽이 더 늘어나 수용기의 흥분 빈도가 증가하고, 이 신호가 감각 신경을 따라 연수의 심장 혈관 중추로 간다. 압력 수용기는 평균 혈압뿐 아니라 혈압이 변하는 속도에도 민감하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.b.4d578f2e12fc",
+   "type": "heading",
+   "level": 2,
+   "text": "되먹임 반사"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.b.d619fc66ef64",
+   "type": "paragraph",
+   "markdown": "혈압이 오르면 중추는 부교감 신경의 활동을 높이고 교감 신경의 활동을 낮춘다. 그 결과 심장 박동이 느려지고 심실 수축력이 약해지며, 소동맥이 확장되어 혈압이 다시 내려간다. 혈압이 떨어지면 반대로 교감 신경이 강해져 박동 수와 수축력이 늘고 혈관이 수축한다. 누웠다가 갑자기 일어나면 혈액이 다리로 몰려 순간적으로 혈압이 떨어지는데, 이 반사가 몇 초 안에 혈압을 회복시킨다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.b.96cbd4ea6956",
+   "type": "paragraph",
+   "markdown": "압력 수용기 반사는 몇 초 단위의 빠른 조절이며, 혈압이 오랫동안 바뀌면 수용기가 새 수준에 적응한다. 장기적인 혈압은 콩팥이 체액량을 조절하는 레닌–안지오텐신–알도스테론계와 ADH가 주로 정한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.baroreflex.b.53e4282acd91",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 반사 자료에서는 압력 → 수용기 흥분 → 자율 신경 → 효과기의 순서로 화살표를 그리고, 각 단계에서 증가인지 감소인지를 표시하여 마지막 반응을 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "혈압↑ → 압력 수용기 흥분↑ → 부교감↑·교감↓ → 혈압↓",
+  "혈압↓ → 교감↑ → 박동 수·수축력↑, 혈관 수축",
+  "단기: 압력 수용기 반사 / 장기: 콩팥의 체액량 조절"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.baroreceptor",
+   "ko": "압력 수용기",
+   "en": "baroreceptor",
+   "definition": "경동맥동과 대동맥궁의 벽에서 혈관이 늘어나는 정도를 감지하는 감각 수용기"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.baroreceptor-reflex.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop",
+  "mdeet-animal-physiology.circulation.capillary-exchange",
+  "mdeet-animal-physiology.circulation.hemodynamics",
+  "mdeet-animal-physiology.circulation.cardiac-conduction",
+  "mdeet-animal-physiology.circulation.cardiac-output-fick",
+  "mdeet-animal-physiology.circulation.frank-starling"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/circulation/sections/mdeet-animal-physiology.circulation.baroreflex.json",
+ "prerequisites": []
+}

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.aromatic.heteroaromatic-compounds",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "aromatic",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "헤테로 방향족 화합물",
+  "en": "Heteroaromatic Compounds"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.heteroaromatic-compounds.lo.01",
+   "text": "피리딘, 피롤, 이미다졸의 π 전자 수를 세어 방향족성을 판단한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.heteroaromatic-compounds.lo.02",
+   "text": "N의 비공유 전자쌍 위치로 염기성 차이를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.heteroaromatic-compounds.b.d1ea93c53dfd",
+   "type": "heading",
+   "level": 2,
+   "text": "피리딘과 피롤"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.heteroaromatic-compounds.b.3950e4fa0d71",
+   "type": "paragraph",
+   "markdown": "피리딘은 벤젠의 CH 하나를 N으로 바꾼 구조로, 고리의 p 오비탈 6개에 π 전자 6개가 있다. N의 비공유 전자쌍은 고리 평면의 sp² 오비탈에 있어 π 전자계와 무관하므로 H⁺를 받아도 방향족성이 유지되며, 피리디늄 이온의 pKa는 5.2이다. 피롤은 N의 비공유 전자쌍이 p 오비탈에 들어가 C 4개의 π 전자 4개와 함께 6개를 이루므로 방향족이지만, 이 전자쌍이 H⁺와 결합하면 방향족성을 잃어 염기성이 매우 약하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.heteroaromatic-compounds.b.0d0004a7ff94",
+   "type": "heading",
+   "level": 2,
+   "text": "이미다졸"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.heteroaromatic-compounds.b.d97150e1991e",
+   "type": "paragraph",
+   "markdown": "이미다졸에는 두 종류의 N가 있다. N–H의 비공유 전자쌍은 피롤처럼 π 전자계에 들어가고, 다른 N의 비공유 전자쌍은 피리딘처럼 고리 평면에 있어 H⁺를 받는다. 이미다졸륨 이온의 pKa는 7 정도로 생리적 pH 부근이어서, 히스티딘 곁사슬이 효소의 활성 부위에서 산과 염기로 모두 작용한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.heteroaromatic-compounds.b.d1ac3234d5b2",
+   "type": "dataReading",
+   "styleCodes": [
+    "C11"
+   ],
+   "markdown": "**자료 해석 포인트.** 각 N의 비공유 전자쌍이 p 오비탈(π 전자계)과 sp² 오비탈(고리 평면) 중 어디에 있는지 먼저 표시한다."
+  }
+ ],
+ "keyFacts": [
+  "피리딘 N: sp² 전자쌍 → 염기성",
+  "피롤 N: 전자쌍이 π 전자계 → 염기성 매우 약함",
+  "이미다졸: 두 N의 역할이 다름"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.heterocyclic-compound",
+   "ko": "헤테로 고리 화합물",
+   "en": "heterocyclic compound",
+   "definition": "고리에 탄소 외의 원자(N, O, S 등)를 포함한 고리 화합물"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.heteroaromatic-basicity.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-organic-chemistry.aromatic.huckel-rule",
+  "mdeet-organic-chemistry.aromatic.eas",
+  "mdeet-organic-chemistry.aromatic.phenol-acidity",
+  "mdeet-organic-chemistry.aromatic.directing-effects",
+  "mdeet-organic-chemistry.aromatic.side-chain-reactions"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/aromatic/sections/mdeet-organic-chemistry.aromatic.heteroaromatic-compounds.json",
+ "prerequisites": []
+}

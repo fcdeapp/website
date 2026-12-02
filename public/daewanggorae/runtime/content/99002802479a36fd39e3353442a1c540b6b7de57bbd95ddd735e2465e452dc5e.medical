@@ -1,0 +1,89 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.neuron.refractory-period",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "neuron",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "불응기",
+  "en": "Refractory Periods"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.neuron.refractory-period.lo.01",
+   "text": "절대 불응기와 상대 불응기를 이온 통로의 상태로 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.refractory-period.lo.02",
+   "text": "불응기가 흥분 전도의 방향과 빈도를 제한하는 까닭을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.neuron.refractory-period.b.41143e0b88f6",
+   "type": "heading",
+   "level": 2,
+   "text": "절대 불응기"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.refractory-period.b.7d06f780c38c",
+   "type": "paragraph",
+   "markdown": "활동 전위의 탈분극 직후 전압 개폐 Na⁺ 통로는 불활성화 문이 닫힌 상태가 된다. 이 통로는 막이 휴지 전위 근처로 돌아온 뒤에야 다시 열릴 준비가 되므로, 그 전에는 아무리 센 자극을 주어도 활동 전위가 생기지 않는다. 이 시기를 절대 불응기라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.refractory-period.b.8b97b82bee9d",
+   "type": "heading",
+   "level": 2,
+   "text": "상대 불응기"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.refractory-period.b.375b47880b46",
+   "type": "paragraph",
+   "markdown": "그다음에는 Na⁺ 통로가 차례로 회복되지만 전압 개폐 K⁺ 통로가 아직 열려 있어 막이 과분극되어 있다. 이때는 역치보다 센 자극을 주어야 활동 전위가 생기며, 이 시기를 상대 불응기라 한다. 불응기는 활동 전위가 방금 지나온 쪽으로 되돌아가지 못하게 하여 한 방향 전도를 만들고, 뉴런의 최대 발화 빈도를 정한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.refractory-period.b.4bd30bbfd695",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 두 자극 간격에 따른 역치 그래프에서 반응이 없는 구간은 절대 불응기, 역치가 1보다 큰 구간은 상대 불응기이다."
+  }
+ ],
+ "keyFacts": [
+  "절대 불응기: Na⁺ 통로 불활성화",
+  "상대 불응기: K⁺ 통로 열림, 과분극 → 더 센 자극 필요"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.refractory-period",
+   "ko": "불응기",
+   "en": "refractory period",
+   "definition": "활동 전위 직후 새 활동 전위가 생기지 않거나 생기기 어려운 시기"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.refractory-period.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-animal-physiology.neuron.synaptic-integration",
+  "mdeet-animal-physiology.neuron.resting-potential",
+  "mdeet-animal-physiology.neuron.myelin-conduction",
+  "mdeet-animal-physiology.neuron.autonomic",
+  "mdeet-animal-physiology.neuron.neuromuscular-junction"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/neuron/sections/mdeet-animal-physiology.neuron.refractory-period.json",
+ "prerequisites": []
+}

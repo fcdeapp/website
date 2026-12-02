@@ -1,0 +1,89 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.leveling-effect",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "용매의 평준화 효과",
+  "en": "The Leveling Effect of Solvents"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.leveling-effect.lo.01",
+   "text": "물에서 강산의 세기가 구별되지 않는 까닭을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.leveling-effect.lo.02",
+   "text": "용매의 염기성에 따라 산의 세기 차이가 드러나는 원리를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.leveling-effect.b.b61b549a581e",
+   "type": "heading",
+   "level": 2,
+   "text": "물이 강산을 같게 만든다"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.leveling-effect.b.ebb9628c9106",
+   "type": "paragraph",
+   "markdown": "HClO₄, HCl, HNO₃는 모두 물보다 훨씬 강한 산이어서 물에 녹으면 양성자를 완전히 내주고 H₃O⁺가 된다. 그 결과 수용액에 존재하는 가장 강한 산은 H₃O⁺이며, 세 산의 같은 농도 수용액은 pH가 같다. 이처럼 용매가 자기 짝산보다 강한 산들의 세기를 똑같이 만드는 현상을 평준화 효과라 한다. 마찬가지로 물에서 가장 강한 염기는 OH⁻이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.leveling-effect.b.e9b4f69c4fa4",
+   "type": "heading",
+   "level": 2,
+   "text": "차별화 용매"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.leveling-effect.b.5525c7abb217",
+   "type": "paragraph",
+   "markdown": "아세트산처럼 물보다 양성자를 덜 받는 용매에서는 강산도 일부만 이온화하므로 세기 차이가 드러나며, 이런 용매를 차별화 용매라 한다. 아세트산에서 측정한 pK로 보면 HClO₄ > HCl > HNO₃ 순으로 강하다. 반대로 액체 암모니아처럼 염기성이 큰 용매에서는 물에서 약산인 아세트산도 완전히 이온화한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.leveling-effect.b.52528cf02d1b",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 물에서의 이온화 정도가 모두 100 %이면 세기 비교는 다른 용매의 자료로만 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "물속 가장 강한 산: H₃O⁺, 가장 강한 염기: OH⁻",
+  "염기성이 약한 용매 → 강산 세기 구별"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.leveling-effect",
+   "ko": "평준화 효과",
+   "en": "leveling effect",
+   "definition": "용매보다 강한 산이나 염기가 모두 용매의 짝산이나 짝염기로 바뀌어 세기가 같아 보이는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.leveling-effect.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-general-chemistry.acid-base.weak-acid-titration",
+  "mdeet-general-chemistry.acid-base.buffers",
+  "mdeet-general-chemistry.acid-base.polyprotic",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.acid-base.indicators"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.leveling-effect.json",
+ "prerequisites": []
+}

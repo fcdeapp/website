@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.bonding.vsepr",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "bonding",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "원자가 껍질 전자쌍 반발 이론",
+  "en": "VSEPR Theory"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.lo.01",
+   "text": "중심 원자의 전자쌍 수로 전자쌍 배치와 분자 모양을 구별한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.lo.02",
+   "text": "비공유 전자쌍이 결합각에 미치는 영향을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.lo.03",
+   "text": "분자 모양으로 극성을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.b.2dbea7ef7ac5",
+   "type": "heading",
+   "level": 2,
+   "text": "전자쌍 배치와 분자 모양"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.b.014e27ba82e2",
+   "type": "paragraph",
+   "markdown": "중심 원자 주위의 전자쌍(공유 전자쌍과 비공유 전자쌍)은 서로 반발해 가능한 한 멀리 떨어진다. 전자쌍이 2, 3, 4, 5, 6개이면 각각 직선형, 평면 삼각형, 사면체, 삼각쌍뿔, 팔면체로 배치된다. 분자 모양은 원자의 위치만 보고 부르므로, 비공유 전자쌍이 있으면 전자쌍 배치와 분자 모양이 달라진다. 예를 들어 전자쌍 4개 중 1개가 비공유이면 삼각뿔(NH₃), 2개이면 굽은형(H₂O)이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.b.2e253e0a7758",
+   "type": "paragraph",
+   "markdown": "전자쌍 5개(삼각쌍뿔)에서는 비공유 전자쌍이 반발을 덜 받는 적도 자리를 먼저 차지한다. 비공유 전자쌍이 1, 2, 3개이면 분자 모양은 시소형(SF₄), T자형(ClF₃), 직선형(XeF₂)이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.b.2409720afc72",
+   "type": "heading",
+   "level": 2,
+   "text": "결합각과 극성"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.b.466618906549",
+   "type": "paragraph",
+   "markdown": "반발의 크기는 비공유-비공유 > 비공유-공유 > 공유-공유 순이다. 그래서 같은 사면체 배치라도 CH₄(109.5°) > NH₃(약 107°) > H₂O(약 104.5°) 순으로 결합각이 작아진다. 결합에 극성이 있어도 분자 모양이 대칭이면(BF₃, CO₂, CCl₄) 쌍극자가 상쇄되어 무극성 분자가 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.vsepr.b.778d7f70350c",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 분자 이름을 가리고 공유·비공유 전자쌍 수만 표로 주는 경우가 많다. 전자쌍 총수로 배치를 정하고, 비공유 전자쌍 수로 모양을 정한 뒤, 결합각과 극성 보기를 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "분자 모양은 원자 위치로만 부른다.",
+  "반발: 비공유-비공유 > 비공유-공유 > 공유-공유",
+  "대칭 분자는 무극성이다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.valence-shell-electron-pair-repulsion",
+   "ko": "VSEPR",
+   "en": "valence shell electron pair repulsion",
+   "definition": "전자쌍 반발로 분자 모양을 예측하는 모형"
+  },
+  {
+   "conceptId": "concept.mdeet.t-shaped",
+   "ko": "T자형",
+   "en": "T-shaped",
+   "definition": "전자쌍 5개 중 비공유 전자쌍 2개가 적도 자리를 차지한 분자 모양"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.vsepr-shapes.001",
+  "question.mdeet.chem.general.bond-angle-electronegativity.001",
+  "question.mdeet.chem.general.expanded-octet-geometry.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.bonding.mo-theory",
+  "mdeet-general-chemistry.bonding.intermolecular-forces",
+  "mdeet-general-chemistry.bonding.resonance-formal-charge",
+  "mdeet-general-chemistry.bonding.hybridization",
+  "mdeet-general-chemistry.bonding.molecular-polarity",
+  "mdeet-general-chemistry.bonding.ionic-lattice"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/bonding/sections/mdeet-general-chemistry.bonding.vsepr.json",
+ "prerequisites": []
+}

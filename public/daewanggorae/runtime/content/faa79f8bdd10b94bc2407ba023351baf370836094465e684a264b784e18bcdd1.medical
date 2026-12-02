@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "orthopedics.joint-instability.meniscus-cartilage",
+  "subjectId": "orthopedics",
+  "chapterId": "joint-instability",
+  "title": {
+    "ko": "반달연골과 관절연골 손상의 기능적 영향",
+    "en": "Functional Consequences of Meniscal and Articular Cartilage Injuries"
+  },
+  "path": "domains/06-surgery/subjects/orthopedics/chapters/joint-instability/sections/orthopedics.joint-instability.meniscus-cartilage.json",
+  "learningObjectives": [
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.lo.01",
+      "text": "반달연골과 관절연골의 기능 및 하중 전달을 구별한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.lo.02",
+      "text": "파열 형태·혈류·뿌리 연결과 치유 환경을 설명한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.lo.03",
+      "text": "기계적 차단과 비특이적인 통증·영상 소견을 구별한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.lo.04",
+      "text": "보존·봉합·부분절제 및 연골 복원의 보호 원리를 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.001",
+      "type": "heading",
+      "text": "서로 다른 두 연골 조직의 역할",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.002",
+      "type": "paragraph",
+      "markdown": "반달연골은 대퇴골과 경골 사이에 있는 섬유연골 구조이고, 관절연골은 뼈 끝의 관절면을 덮는 유리연골이다. 두 조직은 모두 하중을 받지만 같은 조직의 서로 다른 이름은 아니다. 반달연골은 관절면의 적합성을 높이고 하중을 분산하며 안정성에 기여한다. 관절연골은 접촉면이 낮은 마찰로 움직이고 하중을 견디는 데 관여한다. 진료 기록에 연골 손상이라고만 적혀 있으면 어느 조직의 어떤 병변인지 확인해야 한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.003",
+      "type": "paragraph",
+      "markdown": "쐐기 모양의 반달연골에 가해지는 압박은 조직을 바깥으로 밀어내려는 경향을 만든다. 원주 방향의 섬유 배열과 양끝 뿌리의 연결은 이 힘을 받아 하중을 분산하는 데 중요하다. 따라서 남아 있는 조직의 부피만으로 기능을 판단할 수 없다. 조직이 많이 남아 있어도 원주 방향의 연결이나 뿌리 부착이 끊어지면 하중을 전달하는 방식이 달라질 수 있다. 손상 형태와 위치를 함께 기록하는 이유가 여기에 있다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.004",
+      "type": "paragraph",
+      "markdown": "접촉압을 이해하기 위한 단순 모델에서는 같은 힘을 더 작은 면적으로 받으면 평균 압력이 커진다. 예를 들어 가상의 400 N을 200 mm²로 나누면 2 MPa이고, 힘이 같은데 면적을 100 mm²로 줄이면 4 MPa이다. 이는 힘을 면적으로 나눈 산술 예시이며 실제 무릎에서 압력이 고르게 분포한다는 뜻은 아니다. 관절 각도와 조직 상태에 따라 접촉 영역과 최대 압력은 달라지므로 이 계산을 환자의 연골 손상 예측식으로 사용하지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.005",
+      "type": "equation",
+      "latex": "\\bar p=\\frac{F}{A_{\\mathrm{contact}}}",
+      "variables": {
+        "\\bar p": "평균 접촉압 (N/mm² = MPa)",
+        "F": "접촉면에 전달되는 힘 (N)",
+        "A_{\\mathrm{contact}}": "접촉 면적 (mm²)"
+      },
+      "assumptions": [
+        "개념 비교에서 힘을 일정하게 두며 실제 관절의 균일 압력 분포를 가정하지 않는다.",
+        "400 N과 면적 예시는 실제 연구·환자 자료가 아닌 자체 구성 산술 예시다."
+      ]
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.006",
+      "type": "heading",
+      "text": "파열 형태와 하중 전달의 단절",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.007",
+      "type": "paragraph",
+      "markdown": "종주 파열, 방사상 파열, 수평 파열, 복합 파열은 조직이 갈라지는 방향과 형태를 구별하는 용어다. 같은 길이의 파열이라도 원주 섬유의 연속성을 얼마나 방해하는지, 전위되는 조각이 있는지에 따라 기능적 영향이 다르다. 종주 파열의 일부에서는 안쪽 조각이 전위되어 운동을 방해할 수 있다. 영상에 파열선이 있다는 사실과 실제로 불안정한 조직 조각이 있다는 판단은 구별해야 한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.008",
+      "type": "paragraph",
+      "markdown": "방사상 파열은 원주 방향 섬유를 가로지르므로 파열의 깊이와 범위에 따라 하중 전달에 영향을 줄 수 있다. 뿌리 손상도 반달연골의 고정과 힘 전달을 바꾸는 중요한 병변이다. 사체 무릎을 이용한 역학 연구에서는 내측 반달연골 후방 뿌리의 파열이 접촉압을 높이고, 특정 실험 조건에서 전절제와 비슷한 변화를 보였다. 이 결과는 기전의 근거이며 모든 환자의 증상이나 수술 성적이 전절제와 같다는 임상 예측은 아니다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.009",
+      "type": "paragraph",
+      "markdown": "반달연골이 관절면 밖으로 돌출된 소견은 하중 전달 기능을 해석할 때 살필 단서다. 그러나 영상 소견 하나로 증상의 원인을 확정하거나 모든 돌출을 같은 방식으로 치료하지 않는다. 파열 위치와 뿌리의 상태, 정렬과 동반 연골 병변을 함께 평가해야 한다. 무릎 인대손상과 회전 불안정이 동반되면 관절 내 힘의 분포와 반복 전단 환경이 달라질 수 있으므로, 반달연골만 고립해서 판단하기 어렵다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.010",
+      "type": "heading",
+      "text": "혈류와 치유 가능성을 구별하기",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.011",
+      "type": "paragraph",
+      "markdown": "반달연골의 주변부는 안쪽 자유연보다 혈류를 얻기 쉬우며 이 차이는 치유 가능성 판단에 중요하다. 흔히 쓰는 혈관 영역 구분은 이러한 경향을 설명하는 도구다. 그러나 특정 영역에 있다는 이유만으로 반드시 유합하거나 절대로 봉합할 수 없다고 단정하지 않는다. 파열 형태, 조직의 질, 경과 기간, 안정적으로 맞출 수 있는지와 환자의 전체 관절 상태가 함께 관여한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.012",
+      "type": "paragraph",
+      "markdown": "봉합은 파열된 조직의 연속성을 보존하면서 치유될 환경을 만드는 접근이다. 기술적으로 실을 걸 수 있다는 사실과 생물학적으로 치유를 기대할 수 있다는 판단은 다르다. 오래된 변성 조직이나 복잡한 파열에서는 유지할 조직과 안정화 가능성을 별도로 평가한다. 반대로 증상이 적고 전위되지 않은 병변은 영상에 파열이 보여도 즉시 절제할 대상이 아닐 수 있다. 해부학적 형태와 증상, 기능의 관계가 의사결정의 중심이다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.013",
+      "type": "paragraph",
+      "markdown": "급성 외상성 파열과 퇴행성 파열은 같은 권고를 그대로 적용할 집단이 아니다. AAOS의 2024년 급성 단독 반달연골 지침은 만성·퇴행성 파열, 뿌리 파열, 전방십자인대 등 동반 손상이 있는 경우를 적용 범위에서 제외한다. 따라서 그 지침의 보존 치료나 수술 원칙을 뿌리 손상이나 인대 재건 동반 사례의 세부 처방으로 확장하지 않는다. 공통된 보존 목표가 있더라도 실제 수술 선택과 재활은 해당 병변의 근거를 따로 검토한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.014",
+      "type": "heading",
+      "text": "걸림과 잠김의 의미를 확인하기",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.015",
+      "type": "paragraph",
+      "markdown": "걸린다거나 소리가 난다는 표현은 반달연골 파열에서 들을 수 있지만 특이적인 진단 소견은 아니다. 통증과 관절 부종으로 움직임을 멈춘 경우, 순간적인 딸깍거림, 전위된 조직이 실제 운동을 막는 경우는 서로 다르다. 환자가 어떤 자세에서 얼마나 오래 움직이지 못했고 이후 저절로 풀렸는지를 확인한다. 통증 때문에 펴지 못하는 상태와 관절 내 구조물이 운동을 방해하는 상태를 구분해야 평가의 우선순위를 정할 수 있다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.016",
+      "type": "paragraph",
+      "markdown": "관절선 압통과 반달연골 관련 유발 검사는 병력과 함께 해석한다. 단일 검사에서 통증이 재현되었다는 이유만으로 파열 부위와 치료 필요성을 확정하지 않는다. 급성 외상에서는 골절과 심한 인대 손상 가능성을 먼저 고려하고, 환자가 체중을 싣거나 회전하는 검사를 수행할 수 있는 상태인지 판단한다. 충분히 검사하지 못했다면 음성으로 처리하기보다 검사 제한을 기록하고 적절한 시점에 재평가한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.017",
+      "type": "paragraph",
+      "markdown": "전위된 파열이 운동범위를 실제로 제한한다고 의심되면 평가와 처치의 시급성을 높여야 한다. 다만 잠김이라는 단어만으로 수술을 자동 결정하지는 않는다. 골연골 조각이나 다른 관절 내 병변도 유사한 증상을 만들 수 있어 영상과 진찰을 맞춰야 한다. 지속되는 통증이나 잠김을 반복적인 강제 폄이나 비틀기로 해결하려는 접근은 피하고, 운동 제한의 원인을 확인하는 데 초점을 둔다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.018",
+      "type": "heading",
+      "text": "영상과 증상의 일치 여부",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.019",
+      "type": "paragraph",
+      "markdown": "단순 방사선사진은 반달연골 자체를 보여 주는 검사는 아니지만 골절, 정렬과 관절 간격 등 동반 상태를 평가한다. MRI는 급성 반달연골 병변의 형태와 위치를 확인하는 주요 영상이며 인대와 연골 등 다른 관절 내 구조도 함께 살필 수 있다. 판독지의 파열이라는 단어만 읽기보다 전위 여부, 뿌리 부착과 주변 조직, 손상 기전에 맞는 동반 소견을 함께 검토한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.020",
+      "type": "paragraph",
+      "markdown": "특히 퇴행성 변화가 있는 무릎에서는 MRI의 반달연골 이상과 현재 통증이 반드시 같은 원인을 뜻하지 않는다. 통증이 발생하는 위치와 활동, 부종의 양상, 운동범위, 다른 관절 병변을 대조하여 임상적 의미를 판단한다. 영상에서 여러 이상이 발견되더라도 각각이 증상에 기여하는 정도는 다를 수 있다. 영상상의 모양을 정상화하는 것만 목표로 삼으면 실제 기능 제한의 원인을 놓칠 수 있다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.021",
+      "type": "paragraph",
+      "markdown": "관절연골 병변은 표면의 일부 두께에 국한된 결손인지, 연골 전층을 지나 연골하골과 관련되는지에 따라 구분한다. 골연골 손상에서는 연골뿐 아니라 그 아래 뼈의 상태와 조각의 안정성도 중요하다. 단순 방사선사진이 정상이어도 순수 연골 병변이 배제되지는 않는다. 지속되는 관절 내 통증, 반복 부종이나 걸림이 있으면 최초의 인대 손상 진단만 유지하기보다 동반 관절면 병변을 재검토한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.022",
+      "type": "heading",
+      "text": "조직 보존과 증상 완화의 균형",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.023",
+      "type": "paragraph",
+      "markdown": "보존 치료는 증상을 관찰만 하는 것이 아니라 부종과 통증을 조절하고 관절운동 및 근력을 회복하면서 기능을 재평가하는 접근이다. 수술을 고려할 때는 조직을 최대한 보존할 수 있는지 검토한다. 봉합은 하중 전달 구조의 보존을 목표로 하지만 치유를 위한 보호와 더 긴 재활이 필요할 수 있다. 부분절제는 불안정한 조직 조각에 따른 증상을 줄일 수 있으나 제거한 조직의 하중 분산 기능까지 되돌리는 처치는 아니다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.024",
+      "type": "paragraph",
+      "markdown": "절제와 봉합의 선택을 단순히 빠른 복귀와 느린 복귀의 비교로 설명해서는 부족하다. 파열의 봉합 가능성, 조직의 질, 실제 기계적 증상, 남길 수 있는 조직과 장기적인 관절 하중을 함께 고려해야 한다. 부분절제가 필요하더라도 가능한 기능 조직을 보존하는 원리가 중요하다. 모든 통증이 파열 조각 때문에 생긴 것이 아니라면 절제 후에도 증상이 남을 수 있어 수술의 목표와 불확실성을 구체적으로 설명한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.025",
+      "type": "paragraph",
+      "markdown": "관절연골은 손상 후 정상 유리연골을 스스로 충분히 재생하는 능력이 제한적이다. 연골하골을 자극해 복구 반응을 유도하는 방법에서는 섬유연골이 형성될 수 있지만 이는 원래의 유리연골과 같은 조직이 아니다. 연골과 뼈를 함께 옮기는 방법 등은 다른 복원 원리를 사용한다. 어느 방식이든 결손의 위치와 크기, 연골하골, 정렬과 인대 안정성의 영향을 받으므로 한 술식의 이름만으로 정상 관절면 회복을 보장하지 않는다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.026",
+      "type": "table",
+      "data": {
+        "columns": [
+          "조직/처치",
+          "기능상의 목표",
+          "보호와 평가에서 고려할 점"
+        ],
+        "rows": [
+          [
+            "반달연골 보존·봉합",
+            "하중 전달의 연속성 유지",
+            "치유 가능성·고정 안정·하중/회전"
+          ],
+          [
+            "필요한 부분절제",
+            "불안정한 조직 조각의 증상 완화",
+            "남는 기능 조직·통증의 다른 원인"
+          ],
+          [
+            "연골하골 자극",
+            "복구 반응 유도",
+            "섬유연골은 원래 유리연골과 다름"
+          ],
+          [
+            "골연골 이식",
+            "관절면과 아래 뼈의 복원",
+            "병변 위치·정렬·동반 불안정"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.027",
+      "type": "heading",
+      "text": "기능 회복에서 보호할 구조를 명확히 하기",
+      "level": 2
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.028",
+      "type": "paragraph",
+      "markdown": "부분절제 뒤의 재활과 봉합 뒤의 재활은 같은 시간표로 다룰 수 없다. 봉합에서는 맞춘 조직에 가해지는 하중과 회전력을 고려해야 하고, 연골 복원술에서는 새로 형성되거나 이식된 관절면을 보호해야 한다. 허용 체중부하와 굽힘 범위는 병변 위치와 형태, 시행한 처치에 따라 달라진다. 다른 환자가 빠르게 걸었다는 이유만으로 동일한 진행을 적용하지 않으며 실제 수술 기록과 담당 치료 계획을 확인한다."
+    },
+    {
+      "id": "orthopedics.joint-instability.meniscus-cartilage.b.029",
+      "type": "paragraph",
+      "markdown": "경과 평가에서는 통증 감소뿐 아니라 부종의 재발, 완전 폄의 회복, 근력과 활동 중 걸림을 함께 살핀다. 하중을 늘린 뒤 관절이 반복해서 붓거나 운동범위가 줄어들면 회복 과정과 남은 기계적 문제를 재평가할 필요가 있다. 반대로 영상상의 파열 흔적이 남았다는 사실만으로 기능 회복을 부정하지 않는다. 목표는 가능한 조직을 보존하고 관절의 안정성과 하중 수용 능력을 회복하여 필요한 활동을 지속할 수 있게 하는 것이다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "정형외과·스포츠의학 전문가의 독립 의학 검수 미실시.",
+      "세부 수술 적응·재활 처방은 병변별 별도 검토 대상이며 실제 호스트 앱 UI 검수는 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

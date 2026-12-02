@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "diagnostic-pathology.integrated-diagnosis.stains-panels",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.002",
+      "sourceSha256": "85258cc2ecf76e1682c6b4d1700d2cc92c2bd73c70f61029736fc6f30f60f549",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.003",
+      "sourceSha256": "3a7060cf4de916e587d1727d2fa4b6461f039a43382d716edb2baf98ab90dacd",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.004",
+      "sourceSha256": "3c8a0732c54d4b407450e80d0d0c006694b62ba2eed037b3ddedfb9837e6b1ed",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.412b7c2d1b934ed7abb8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 139,
+            "end": 143,
+            "exact": "분자검사",
+            "prefix": "치, 염증 반응을 함께 확인하고 필요하면 배양이나 ",
+            "suffix": "로 보완한다. 항산균 염색에서도 균 수와 처리 조건"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C04.molecular-methods",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.molecular-methods"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.005",
+      "sourceSha256": "fde546108de7fef1d20c35620346b80b35b9549515523c4740bbc418e2a6e344",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.007",
+      "sourceSha256": "4f0a6fe1c830d2cb99ba82fd182a58d9223c4e60f92d7dc335a61ff1e0b74c19",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.008",
+      "sourceSha256": "feabf6bf6d770cf3ba0d87696cd731ef5880ffe76553737fa2acea42f17b5cad",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.53498be19b5ff859838b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 112,
+            "end": 159,
+            "exact": "내부 대조도 병변과 항원 보존 상태가 항상 같지는 않으므로 두 자료를 함께 해석한다.",
+            "prefix": " 겪은 고정이나 탈회까지 완전히 재현하지 못한다. ",
+            "suffix": " 환자 절편 전체가 염색되지 않았는데 외부 대조만 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "내외부 대조의 상보성과 한계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.009",
+      "sourceSha256": "efe5170b5e0ad21cdb7d40950f2fa271d3d9cac5c5299bf8c2a9be5c17f889b3",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.011",
+      "sourceSha256": "cead861b787a11e512b6da3280e80be956556a6cecc9e01408491bff82788538",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.012",
+      "sourceSha256": "a590b5c47b221b3317a7ebbda90c39fcd1d41218ea0ac02fdb74eed230b4cebd",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.3b829403711b1901af9e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 28,
+            "exact": "염색 강도와 양성 세포의 비율은 서로 다른 변수다.",
+            "prefix": "",
+            "suffix": " 적은 수의 세포가 강하게 염색되는 패턴과 대부분의"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "강도·범위·세포 선택의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.013",
+      "sourceSha256": "989d591bb6b341a17c1e44a2a742354cc470b4b39f4fc126f4ae5be4e261d9a5",
+      "sourceLengthUtf16": 227,
+      "annotations": [
+        {
+          "id": "ann.9af7f5c9709eae645ef5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 91,
+            "end": 98,
+            "exact": "치료 예측검사",
+            "prefix": "고 일정한 분포가 있어야 의미 있는 상황도 있다. ",
+            "suffix": "는 특정 점수체계와 판정 기준에 연결되므로 진단용 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C04.predictive-marker",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.predictive-markers"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.015",
+      "sourceSha256": "eb04db1a1935c721140b623f75df67c0ad3fa1873a8286f3b091a477f91167db",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.016",
+      "sourceSha256": "94c5564249e49901f961d19bcb6a81d7345db46ee26663402564597c768127ec",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.017",
+      "sourceSha256": "f6efd7946db6985dd9f539ad0f13372b0c2dd9e36ff86cc9767fdad90a804c4d",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.019",
+      "sourceSha256": "5982dc87eeaeaf1956da753584a7f0b0177e726e29f1dc614f4d00e554d5c4f5",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.020",
+      "sourceSha256": "7dd8ba9c78e52e37c65eba5b480c69e8fd1799f3bcfadbe30c4eae3a95fef7c9",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.021",
+      "sourceSha256": "97924c00ea2901dd3942c2805bcc907e0c7d2d9c8f981b6406cfef490933858d",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.022",
+      "sourceSha256": "6e0062e6379230eb5668e8ec1803c16824c03667920a2c9ca514be9800792ba6",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.78c018b43d2cb3b293cb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 180,
+            "end": 234,
+            "exact": "기술적 실패가 있는 상태에서 얻은 여러 음성은 여러 질환을 독립적으로 배제한 근거가 되지 못한다.",
+            "prefix": "광범위한 항원 소실이나 비종양성 병변도 고려한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "대조 실패와 패널 음성의 해석",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "diagnostic-pathology.integrated-diagnosis.stains-panels.b.023",
+      "sourceSha256": "e0e02873e228da27383e5c357c568b5106e1b937712da76913322743764ea11e",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    }
+  ]
+}

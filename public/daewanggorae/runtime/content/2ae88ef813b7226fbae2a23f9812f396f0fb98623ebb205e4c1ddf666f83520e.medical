@@ -1,0 +1,89 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.thermochemistry.born-haber-cycle",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "thermochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "보른–하버 순환",
+  "en": "The Born–Haber Cycle"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.born-haber-cycle.lo.01",
+   "text": "이온 결합 화합물의 생성 과정을 단계로 나누어 엔탈피를 더한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.born-haber-cycle.lo.02",
+   "text": "격자 에너지를 직접 측정하지 않고 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.born-haber-cycle.b.bcfaa7d1c10b",
+   "type": "heading",
+   "level": 2,
+   "text": "단계로 나누어 더하기"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.born-haber-cycle.b.df569482cfda",
+   "type": "paragraph",
+   "markdown": "NaCl(s)이 Na(s)와 Cl₂(g)로부터 생기는 과정은 Na의 승화, Na의 이온화, Cl₂의 해리, Cl의 전자 친화, 기체 이온의 결합으로 나뉜다. 헤스 법칙에 따라 이 단계들의 엔탈피 합은 생성 엔탈피와 같다. 격자 에너지는 직접 재기 어려우므로 다른 값들로부터 계산한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.born-haber-cycle.b.85f61aa1ba79",
+   "type": "equation",
+   "latex": "\\Delta H_f = \\Delta H_{\\text{승화}} + IE_1 + \\tfrac{1}{2}D(\\text{Cl–Cl}) + \\Delta H_{\\text{EA}} - U",
+   "caption": "U는 격자 에너지(양수)"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.born-haber-cycle.b.369868d8a375",
+   "type": "paragraph",
+   "markdown": "이온화와 원자화는 흡열이지만, 기체 이온이 결정을 이룰 때 큰 에너지가 방출되어 전체 생성이 발열이 된다. 격자 에너지는 이온의 전하 곱에 비례하고 이온 사이 거리에 반비례하므로 MgO가 NaCl보다 훨씬 크다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.born-haber-cycle.b.9f55720c4e53",
+   "type": "dataReading",
+   "styleCodes": [
+    "C8"
+   ],
+   "markdown": "**자료 해석 포인트.** 그림에서 화살표 방향(위는 흡열, 아래는 발열)과 단계별 화학종을 먼저 확인하고, 미지 값 하나를 나머지 값으로 구한다."
+  }
+ ],
+ "keyFacts": [
+  "생성 엔탈피 = 각 단계 엔탈피의 합",
+  "격자 에너지 ∝ 전하 곱 / 이온 사이 거리"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.lattice-energy",
+   "ko": "격자 에너지",
+   "en": "lattice energy",
+   "definition": "이온 결정 1 mol을 기체 상태의 이온으로 완전히 분리하는 데 필요한 에너지"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.born-haber-nacl.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.hess-law",
+  "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+  "mdeet-general-chemistry.thermochemistry.phase-change-heat",
+  "mdeet-general-chemistry.thermochemistry.calorimetry",
+  "mdeet-general-chemistry.thermochemistry.bond-enthalpy",
+  "mdeet-general-chemistry.thermochemistry.entropy"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/thermochemistry/sections/mdeet-general-chemistry.thermochemistry.born-haber-cycle.json",
+ "prerequisites": []
+}

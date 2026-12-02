@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.mendelian.lethal-alleles",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "mendelian",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "치사 유전자와 우열 관계의 변형",
+  "en": "Lethal Alleles and Modified Dominance"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.lo.01",
+   "text": "치사 대립유전자에 의한 분리비 변화를 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.lo.02",
+   "text": "불완전 우성과 공동 우성을 구별한다."
+  },
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.lo.03",
+   "text": "복대립 유전을 예로 든다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.b.e89ef2e9238a",
+   "type": "heading",
+   "level": 2,
+   "text": "2 : 1이 나오는 까닭"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.b.4d091350bbaa",
+   "type": "paragraph",
+   "markdown": "어떤 대립유전자는 눈에 보이는 형질에 대해서는 우성이지만, 동형 접합이 되면 발생에 꼭 필요한 기능이 사라져 개체가 죽는다. 이런 개체끼리 교배하면 수정란은 1 : 2 : 1로 생기지만 우성 동형 접합이 발생하지 못하므로, 살아남은 자손의 표현형 비는 3 : 1이 아니라 2 : 1이 된다. 이때 우성 형질을 나타내는 개체는 모두 이형 접합이며, 열성 개체와 교배하면 1 : 1이 나온다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.b.4a26b7cc9758",
+   "type": "heading",
+   "level": 2,
+   "text": "우열이 분명하지 않을 때"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.b.d5a725b0c202",
+   "type": "paragraph",
+   "markdown": "이형 접합의 표현형이 두 동형 접합의 중간이면 불완전 우성이라 한다. 붉은 꽃과 흰 꽃 순종을 교배해 분홍 꽃이 나오는 경우처럼, F₂의 표현형 비가 유전자형 비와 같은 1 : 2 : 1이 된다. 이형 접합에서 두 대립유전자의 산물이 모두 나타나면 공동 우성이라 하며, AB형 혈액형이 그 예이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.b.bc09e74a1a0e",
+   "type": "paragraph",
+   "markdown": "한 유전자 자리에 셋 이상의 대립유전자가 있는 것을 복대립 유전이라 한다. 사람의 ABO식 혈액형은 I<sup>A</sup>, I<sup>B</sup>, i 세 대립유전자로 결정된다. 한 개체는 이 중 두 개만 가진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.lethal-alleles.b.6ced0dc17d3a",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 분리비가 3 : 1이나 1 : 1에서 벗어나면 치사, 불완전 우성, 연관 가운데 무엇인지 생각한다. 2 : 1은 우성 동형 접합 치사, 1 : 2 : 1은 불완전 우성의 신호이다."
+  }
+ ],
+ "keyFacts": [
+  "우성 동형 접합 치사 → 2 : 1",
+  "불완전 우성 → F₂ 1 : 2 : 1(표현형 = 유전자형)",
+  "공동 우성(AB형), 복대립(ABO)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.lethal-allele",
+   "ko": "치사 대립유전자",
+   "en": "lethal allele",
+   "definition": "특정 유전자형이 되면 개체가 발생 도중에 죽게 하는 대립유전자"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.lethal-allele-ratio.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.mendelian.pedigree-analysis",
+  "mdeet-genetics.mendelian.epistasis",
+  "mdeet-genetics.mendelian.independent-assortment",
+  "mdeet-genetics.mendelian.genomic-imprinting",
+  "mdeet-genetics.mendelian.polygenic-inheritance",
+  "mdeet-genetics.mendelian.population-genetics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/mendelian/sections/mdeet-genetics.mendelian.lethal-alleles.json",
+ "prerequisites": []
+}

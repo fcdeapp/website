@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.stereochemistry.cis-trans-isomers",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "stereochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "시스–트랜스 이성질체의 성질",
+  "en": "Properties of Cis–Trans Isomers"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.stereochemistry.cis-trans-isomers.lo.01",
+   "text": "시스–트랜스 이성질체가 부분입체 이성질체임을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.stereochemistry.cis-trans-isomers.lo.02",
+   "text": "말레산과 푸마르산의 물리적·화학적 성질 차이를 구조로 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.stereochemistry.cis-trans-isomers.b.0fbbea4f0720",
+   "type": "heading",
+   "level": 2,
+   "text": "부분입체 이성질체"
+  },
+  {
+   "id": "mdeet-organic-chemistry.stereochemistry.cis-trans-isomers.b.097cf1503be3",
+   "type": "paragraph",
+   "markdown": "C=C 결합은 회전하지 않으므로 두 탄소에 각각 다른 원자단이 붙으면 같은 쪽(시스)과 반대쪽(트랜스)에 놓인 두 이성질체가 생긴다. 이들은 서로 거울상이 아닌 입체 이성질체, 즉 부분입체 이성질체이므로 녹는점, 용해도, 쌍극자 모멘트, 산의 세기가 모두 다르다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.stereochemistry.cis-trans-isomers.b.153dab5b7afb",
+   "type": "heading",
+   "level": 2,
+   "text": "말레산과 푸마르산"
+  },
+  {
+   "id": "mdeet-organic-chemistry.stereochemistry.cis-trans-isomers.b.81930dc59c26",
+   "type": "paragraph",
+   "markdown": "시스 형태인 말레산은 두 –COOH가 가까워 분자 내 수소 결합을 하고 극성이 커서 물에 잘 녹으며, 분자가 대칭적으로 쌓이지 못해 녹는점이 낮다. 트랜스 형태인 푸마르산은 분자 사이 수소 결합으로 촘촘한 결정을 만들어 녹는점이 높고 물에 잘 녹지 않는다. 말레산은 첫 번째 이온화로 생긴 음이온이 분자 내 수소 결합으로 안정화되어 pKa1이 작고 pKa2가 크며, 가열하면 두 –COOH가 탈수하여 고리 모양의 말레산 무수물이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.stereochemistry.cis-trans-isomers.b.204b21bb1352",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 고리 형성이나 분자 내 상호 작용처럼 두 작용기가 가까이 있어야 일어나는 성질이 시스 이성질체를 가리킨다."
+  }
+ ],
+ "keyFacts": [
+  "시스–트랜스 = 부분입체 이성질체",
+  "말레산(시스): 녹는점 낮음, 무수물 형성",
+  "푸마르산(트랜스): 녹는점 높음"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.diastereomers",
+   "ko": "부분입체 이성질체",
+   "en": "diastereomers",
+   "definition": "서로 거울상 관계가 아닌 입체 이성질체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.maleic-fumaric-acids.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.bonding.molecular-polarity",
+  "mdeet-general-chemistry.bonding.intermolecular-forces",
+  "mdeet-organic-chemistry.stereochemistry.fischer-meso",
+  "mdeet-organic-chemistry.stereochemistry.optical-activity",
+  "mdeet-organic-chemistry.stereochemistry.cip-configuration",
+  "mdeet-organic-chemistry.stereochemistry.disubstituted-cyclohexanes"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/stereochemistry/sections/mdeet-organic-chemistry.stereochemistry.cis-trans-isomers.json",
+ "prerequisites": []
+}

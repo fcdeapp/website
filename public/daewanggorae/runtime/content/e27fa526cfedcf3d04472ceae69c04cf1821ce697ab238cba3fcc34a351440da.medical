@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.thermochemistry.coupled-reactions",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "thermochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "반응의 짝지음",
+  "en": "Coupled Reactions"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.coupled-reactions.lo.01",
+   "text": "비자발적 반응이 자발적 반응과 짝지어 진행되는 원리를 자유 에너지로 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.coupled-reactions.lo.02",
+   "text": "짝지은 반응의 ΔG°와 K를 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.coupled-reactions.b.0af0fdcc6620",
+   "type": "heading",
+   "level": 2,
+   "text": "자유 에너지를 더한다"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.coupled-reactions.b.dfac5152f414",
+   "type": "paragraph",
+   "markdown": "자유 에너지는 상태 함수이므로 두 반응을 더한 반응의 ΔG°는 각 반응의 ΔG°의 합이다. ΔG° > 0인 반응도, 그 생성물을 소모하거나 반응물을 공급하는 ΔG°가 큰 음수인 반응과 짝지으면 전체 ΔG°가 음수가 되어 자발적으로 진행한다. 짝지음이 성립하려면 두 반응이 공통 물질을 통해 실제로 연결되어 있어야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.coupled-reactions.b.1fb7e0d8630c",
+   "type": "paragraph",
+   "markdown": "금속 제련에서 TiO₂를 Cl₂와 반응시키는 반응은 ΔG° > 0이지만, 탄소를 함께 넣으면 탄소가 산소를 CO로 소모하여 전체 반응이 자발적이 된다. 생체에서는 ATP 가수 분해(ΔG°′ ≒ −30.5 kJ/mol)가 포도당 인산화처럼 ΔG°′ > 0인 반응과 효소의 활성 부위에서 짝지어진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.coupled-reactions.b.ba0443c78eef",
+   "type": "equation",
+   "latex": "\\Delta G^\\circ_{\\text{전체}} = \\Delta G^\\circ_1 + \\Delta G^\\circ_2, \\quad K_{\\text{전체}} = K_1 K_2",
+   "caption": "짝지은 반응"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.coupled-reactions.b.8f523dba5936",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 공통 물질이 한 반응의 생성물이자 다른 반응의 반응물인지 확인한 뒤 ΔG°를 더하고 부호로 K와 1의 크기를 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "ΔG°(전체) = ΣΔG°",
+  "ΔG° < 0 ↔ K > 1",
+  "공통 물질로 연결되어야 짝지음"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.coupled-reactions",
+   "ko": "짝지은 반응",
+   "en": "coupled reactions",
+   "definition": "공통 물질을 통해 연결되어 한 반응의 자유 에너지 감소가 다른 반응을 진행시키는 반응 쌍"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.coupled-reaction-titanium.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.thermochemistry.hess-law",
+  "mdeet-general-chemistry.thermochemistry.phase-change-heat",
+  "mdeet-general-chemistry.thermochemistry.calorimetry",
+  "mdeet-general-chemistry.thermochemistry.bond-enthalpy"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/thermochemistry/sections/mdeet-general-chemistry.thermochemistry.coupled-reactions.json",
+ "prerequisites": []
+}

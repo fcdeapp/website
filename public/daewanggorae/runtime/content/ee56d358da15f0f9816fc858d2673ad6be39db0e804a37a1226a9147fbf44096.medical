@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.atomic-structure.effective-nuclear-charge",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "atomic-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "유효 핵전하와 가려막기",
+  "en": "Effective Nuclear Charge and Shielding"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.effective-nuclear-charge.lo.01",
+   "text": "슬레이터 규칙으로 가장 바깥 전자의 유효 핵전하를 어림한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.effective-nuclear-charge.lo.02",
+   "text": "유효 핵전하로 원자 반지름과 이온화 에너지의 주기성을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.effective-nuclear-charge.b.c5acb062db52",
+   "type": "heading",
+   "level": 2,
+   "text": "전자가 느끼는 핵전하"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.effective-nuclear-charge.b.edfe40418b81",
+   "type": "paragraph",
+   "markdown": "다전자 원자에서 한 전자는 핵의 양전하를 그대로 느끼지 못하고, 핵과 자신 사이에 있는 다른 전자들에 의해 일부가 가려진다. 전자가 실제로 느끼는 핵전하를 유효 핵전하라 하며, Z_eff = Z − S로 나타낸다. 같은 주기에서 오른쪽으로 갈수록 핵전하는 1씩 늘지만 같은 껍질의 전자는 서로를 조금밖에 가리지 못하므로 Z_eff가 커진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.effective-nuclear-charge.b.107641800b63",
+   "type": "equation",
+   "latex": "Z_{\\text{eff}} = Z - S",
+   "caption": "S: 가려막기 상수"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.effective-nuclear-charge.b.7ae5e0af2fd0",
+   "type": "paragraph",
+   "markdown": "슬레이터 규칙에 따르면 ns, np 전자에 대해 같은 껍질 전자는 0.35, 바로 안쪽 껍질 전자는 0.85, 그보다 안쪽 전자는 1.00만큼 가린다. 예를 들어 Na의 3s 전자는 Z_eff = 11 − (8 × 0.85 + 2 × 1.00) = 2.2이다. Z_eff가 커지면 전자가 핵에 더 끌려 원자 반지름은 작아지고 이온화 에너지는 커진다. 같은 껍질에서 s 전자는 p 전자보다 핵 가까이 침투하므로 덜 가려진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.effective-nuclear-charge.b.2618f8a7592e",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** Z_eff가 단조 증가하는 순서로 원자를 먼저 배열한 뒤, 이온화 에너지가 꺾이는 2족–13족, 15족–16족 쌍을 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "Z_eff = Z − S",
+  "같은 주기: 오른쪽으로 Z_eff 증가 → 반지름 감소",
+  "s 전자가 p 전자보다 침투가 크다"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.effective-nuclear-charge",
+   "ko": "유효 핵전하",
+   "en": "effective nuclear charge",
+   "definition": "다른 전자의 가려막기를 뺀, 한 전자가 실제로 느끼는 핵전하"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.effective-nuclear-charge.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.periodic-trends",
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.atomic-structure.quantum-numbers",
+  "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum",
+  "mdeet-general-chemistry.atomic-structure.successive-ionization",
+  "mdeet-general-chemistry.atomic-structure.photoelectric"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/atomic-structure/sections/mdeet-general-chemistry.atomic-structure.effective-nuclear-charge.json",
+ "prerequisites": []
+}

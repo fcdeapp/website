@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "transfusion-medicine.patient-blood-management.platelet-support",
+  "subjectId": "transfusion-medicine",
+  "chapterId": "patient-blood-management",
+  "path": "domains/09-clinical-diagnostics/subjects/transfusion-medicine/chapters/patient-blood-management/sections/transfusion-medicine.patient-blood-management.platelet-support.json",
+  "title": {
+    "ko": "혈소판 보충과 지혈 기능 평가",
+    "en": "Platelet Support and Hemostatic Assessment"
+  },
+  "learningObjectives": [
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.lo.01",
+      "text": "혈소판 수·기능과 원인·출혈·시술 조건에 따라 보충 필요성을 설명한다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.lo.02",
+      "text": "현행 대상군별 예방 문턱과 지침 차이 및 단위의 의미를 구별한다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.lo.03",
+      "text": "조기 증가량·CCI와 면역/비면역 불응을 연결하고 선택 제제의 역할을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "보충할 대상은 수와 기능이다"
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.002",
+      "type": "paragraph",
+      "markdown": "혈소판 수혈은 출혈을 치료하거나 특정 상황에서 출혈을 예방하기 위해 시행한다. 말초혈액의 혈소판 수는 공급된 세포의 수적 여유를 보여주지만 혈관 손상 부위에서의 부착·활성화·응집과 응고 표면 제공 능력을 모두 측정하지는 않는다. 항혈소판제, 요독증이나 심폐우회 뒤의 기능 변화가 있으면 수가 보존되어도 지혈이 충분하지 않을 수 있다. 혈소판 기능이 보존되어도 피브리노겐이 부족하면 견고한 혈전 형성이 제한된다. 반대로 수가 낮더라도 안정된 비출혈 상태와 이미 중추신경계 출혈이 발생한 상태의 치료 필요성은 다르다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.003",
+      "type": "paragraph",
+      "markdown": "혈소판 감소의 원인은 생산 저하, 파괴·소모와 비장 격리 등으로 나누어 평가한다. 항암치료 뒤의 저생산 상태에서는 골수 회복까지 예방적 보충의 역할이 있을 수 있다. 패혈증이나 파종혈관내응고에서는 새로 투여한 혈소판도 빠르게 소모되므로 원인 조절이 반응을 결정한다. 비장비대가 있으면 순환에서 관찰되는 증가량이 작을 수 있다. 같은 수치를 보충하더라도 혈소판이 줄어드는 경로와 회복 예상 시점에 따라 효과의 지속 시간이 달라진다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.004",
+      "type": "paragraph",
+      "markdown": "혈전성 혈소판감소성 자반증과 헤파린유발 혈소판감소증은 낮은 혈소판 수와 혈전 위험이 함께 있는 대표적 상황이다. 이런 경우 수치 정상화만을 목표로 혈소판을 반복 투여하는 접근은 적절하지 않으며 생명을 위협하는 출혈 등 예외 상황에서 개별 판단이 필요하다. 면역혈소판감소증에서도 투여한 혈소판이 빠르게 제거될 수 있어 위중한 출혈에서는 즉각적인 지혈 보조와 면역성 파괴를 줄이는 원인 치료를 함께 고려한다. 예방적 보충과 응급 출혈 치료를 구별하는 이유다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "예방적 문턱의 대상군과 시술 맥락"
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.006",
+      "type": "paragraph",
+      "markdown": "2025년 AABB·ICTMG 지침은 출혈이 없는 저생산성 혈소판감소 환자 중 항암치료를 받거나 동종 조혈모세포이식을 받는 경우에 혈소판 수 10×10⁹/L(10,000/μL) 미만을 예방적 수혈의 기준으로 권고한다. 이 문턱을 모든 혈소판감소 질환에 적용하지 않는다. 자가이식이나 재생불량빈혈의 안정된 비출혈 성인에서는 일률적인 예방적 수혈을 권하지 않는 조건부 권고가 따로 존재한다. 진단명, 치료 단계와 출혈 상태가 먼저 정해져야 숫자의 의미가 구체화된다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.007",
+      "type": "paragraph",
+      "markdown": "시술 전 평가에서는 출혈 발생 가능성과 출혈했을 때의 결과, 압박 가능성, 시술 방법과 숙련도를 고려한다. 같은 중심정맥관이라도 압박 가능한 부위와 깊은 비압박 부위의 위험이 같지 않다. 혈소판 수가 안정적인지 계속 떨어지는지, 항응고제나 응고인자 이상이 겹치는지도 확인한다. 예방적 수혈의 문턱은 시술을 안전하게 시행하는 전체 조건의 일부이며, 초음파 유도와 적절한 접근법, 시술 뒤 관찰을 대신하는 보증 수치가 아니다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.008",
+      "type": "paragraph",
+      "markdown": "2025년 지침의 성인 압박 가능한 부위 중심정맥관 삽입은 10×10⁹/L 미만, 저위험 중재영상 시술은 20×10⁹/L 미만, 고위험 중재영상 시술과 주요 비신경축 수술은 50×10⁹/L 미만에서 수혈을 권고하는 조건부 범주에 속한다. 요추천자는 20×10⁹/L 미만이라는 별도 권고가 있다. 요추천자 기준을 경막외·척추마취나 신경외과 수술로 확대하지 않으며, 각 항목의 근거 확실성과 적용되는 시술을 함께 표시해야 한다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.009",
+      "type": "paragraph",
+      "markdown": "국내 2022년 수혈가이드라인에는 일부 시술에서 다른 수치와 유지 범위가 제시되어 있어 국제 2025년 문턱과 차이가 난다. 서로 다른 문서의 높은 값과 낮은 값을 임의로 골라 하나의 최신 표로 합치면 권고의 대상과 시점이 지워진다. 실제 기관에서는 채택한 지침과 시술 부서의 기준, 환자의 복합 위험을 확인해야 한다. 교육적으로도 어느 지침의 어떤 대상군에 대한 값인지를 남기고, 낮은 문턱을 선택할 수 있는 조건과 기관 적용 절차를 구분한다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.010",
+      "type": "paragraph",
+      "markdown": "활동성 출혈에서는 출혈 부위와 중증도, 소모 속도 및 다른 지혈 결함이 치료를 주도한다. 혈소판 수가 낮지 않은 항혈소판제 복용 환자라고 모두 혈소판 투여가 유익한 것도 아니다. 2025년 지침은 수술하지 않는 성인 두개내출혈에서 혈소판 수가 100×10⁹/L를 넘는 경우 항혈소판제 사용자를 포함해 수혈을 권하지 않는다. 이 조건은 혈소판감소를 동반한 위중한 출혈이나 긴급 수술 환자와 다르므로 출혈이라는 한 단어로 범위를 넓혀서는 안 된다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "투여량보다 먼저 반응을 정의한다"
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.012",
+      "type": "paragraph",
+      "markdown": "적혈구 수혈과 마찬가지로 혈소판 제제에서도 한 단위가 뜻하는 실제 함량을 확인해야 한다. 국가와 제조 방식에 따라 단위당 세포 수는 달라질 수 있다. 전혈 유래 농축 제제와 성분채혈 제제의 단위를 그대로 비교하면 실제 투여량을 잘못 추정할 수 있다. 환자 크기와 제제의 혈소판 함량을 확인하고 어떤 시간의 증가량을 기대하는지 정한다. 저생산성 환자의 예방적 용량을 비교한 PLADO 시험에서는 더 많은 용량이 출혈 예방의 추가 이익으로 곧바로 이어지지 않았다. 반응이 부족할 때 용량만 늘리는 접근을 재검토하게 하는 근거다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.013",
+      "type": "paragraph",
+      "markdown": "수혈 뒤 평가는 지혈 여부와 혈소판 증가량을 나누어 시행한다. 출혈이 멎었는지, 새로운 출혈이 생겼는지 확인하면서 투여 전과 투여 후의 채혈 시점을 기록한다. 수혈 종료 뒤 10–60분의 조기 수치는 초기 회수율을 평가하는 데 이용되며, 더 늦은 수치는 순환 내 생존과 지속 소모의 영향을 더 많이 받는다. 다음 날의 낮은 수치만으로 처음부터 전혀 증가하지 않았다고 판단할 수 없으므로 불응성이 의심되면 조기 검사를 계획적으로 확보한다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.014",
+      "type": "paragraph",
+      "markdown": "단순 증가량은 수혈 후 혈소판 수에서 수혈 전 수를 뺀 값이다. 교정혈소판증가치(corrected count increment, CCI)는 여기에 체표면적과 투여한 혈소판 수를 반영하여 서로 다른 체격과 용량을 보정한다. 계산에서는 혈소판 수를 /μL로 쓸지 ×10⁹/L로 쓸지, 투여량을 실제 세포 수로 넣을지 10¹¹개 단위로 넣을지를 명확히 해야 한다. 같은 이름의 결과라도 단위 관례가 다르면 숫자를 직접 비교할 수 없다. 사용한 식과 분모를 함께 기록해야 추적 비교가 가능하다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.015",
+      "type": "paragraph",
+      "markdown": "가상 예로 체표면적 1.8 m²인 성인이 혈소판 3×10¹¹개를 투여받고 조기 혈소판 수가 4,000/μL에서 10,000/μL로 증가했다고 가정한다. 증가량 6,000/μL에 1.8을 곱하고 투여량의 10¹¹개 단위 값 3으로 나누면 CCI는 3,600이다. 이는 계산법을 보이는 예시이며 실제 환자 자료나 진단선은 아니다. 체표면적과 투여량의 보정 뒤에도 증가가 작은지 살핀다는 목적이 중요하며, 한 번의 계산으로 면역성 원인을 확정하지 않는다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "불응성의 원인을 나누는 과정"
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.017",
+      "type": "paragraph",
+      "markdown": "혈소판 수혈 불응성은 적절한 투여에도 기대한 증가가 반복적으로 부족한 상태다. 기관에 따라 조기 CCI의 5,000 또는 7,500 같은 기준을 사용하므로 반복 측정의 조건과 기준을 일치시킨다. 투여량, 채혈 시점과 제제 적합성을 확인하고 두 차례 이상의 조기 반응을 검토하면 일회성 변동의 영향을 줄일 수 있다. 불응성은 임상 표현이고 동종면역은 그 원인 중 하나다. 이 둘을 같은 말로 기록하면 더 흔한 소모와 격리의 원인을 놓칠 수 있다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.018",
+      "type": "paragraph",
+      "markdown": "비면역성 요인에는 발열·패혈증, 진행 중 출혈, 파종혈관내응고와 비장비대 등이 있다. 초기에는 증가했다가 빠르게 감소하는 경과는 지속 소모나 격리를 생각하게 한다. 다만 심한 비면역성 소모가 조기 증가부터 낮게 만들 수도 있고 면역·비면역 기전이 함께 존재할 수도 있다. 조기 반응과 다음 날 결과를 기계적인 이분법으로 읽기보다 실제 감염·출혈·비장 상태와 함께 대조해야 한다. 원인 치료가 되지 않으면 선택된 혈소판도 충분한 효과를 내지 못할 수 있다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.019",
+      "type": "paragraph",
+      "markdown": "면역성 불응성에서는 주로 사람백혈구항원(HLA) 제I형 항체를, 상황에 따라 사람혈소판항원(HPA) 항체와 다른 면역 요인을 평가한다. 과거 수혈과 임신력, 항체검사와 조기 반응을 수혈 부서와 함께 검토한다. 항체가 검출되었다는 사실만으로 현재의 낮은 증가량이 전부 면역 때문이라고 확정하지 않으며, 항체의 특이성과 공여 혈소판의 항원이 맞물리는지를 확인한다. 이런 연결이 성립하면 항체를 피하도록 제제를 선택하는 목적이 명확해진다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.020",
+      "type": "paragraph",
+      "markdown": "교차시험 적합 혈소판은 환자 혈장과 반응하지 않는 제제를 찾아 공급하는 방법이고, HLA 선택 혈소판은 항원형이나 항체 특이성에 맞추어 부적합 노출을 줄이는 방법이다. 어느 방법이 유리한지는 감작 정도, 공여자와 검사 자원, 필요한 공급 속도에 따라 달라진다. 선택 제제에서도 투여 후 조기 반응과 지혈을 확인한다. HLA 선택이 성공하지 않았다는 이유만으로 같은 제제를 계속 반복하기보다 비면역성 소모나 HPA 항체 등의 설명을 재검토한다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.021",
+      "type": "paragraph",
+      "markdown": "위중한 출혈이 있는데 선택 제제 확보에 시간이 걸리면 현재 가능한 지혈 지원과 원인 치료를 병행하면서 공급 계획을 조정해야 한다. 검사 완료를 기다리는 동안 출혈 자체가 악화될 수 있기 때문이다. 반대로 출혈이 없는 환자에게 확인되지 않은 면역성 불응성을 이유로 희소한 제제를 계속 요구하면 임상 이익 없이 노출과 자원 부담만 늘 수 있다. 치료의 긴급도, 실제 반응과 제제 선택의 근거를 반복하여 공유하는 것이 불응성 관리의 실질적인 목표다."
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.022",
+      "type": "equation",
+      "latex": "\\mathrm{CCI}=\\frac{(P_{post}-P_{pre})\\,A}{N_{11}}",
+      "variables": {
+        "P_{post}, P_{pre}": "수혈 후와 전의 혈소판 수(/μL)",
+        "A": "체표면적(m²)",
+        "N_{11}": "실제 투여 혈소판 수를 10¹¹개 단위로 나타낸 수"
+      },
+      "assumptions": [
+        "조기 반응 평가는 수혈 종료 뒤 10–60분 채혈 조건과 실제 투여량을 확인한다.",
+        "이 식으로 계산한 숫자의 관례와 ×10⁹/L 기반 관례를 직접 혼용하지 않는다.",
+        "단일 CCI 결과만으로 면역성 불응을 확정하지 않는다."
+      ]
+    },
+    {
+      "id": "transfusion-medicine.patient-blood-management.platelet-support.b.023",
+      "type": "table",
+      "data": {
+        "title": "혈소판 반응 평가의 질문",
+        "columns": [
+          "평가 단계",
+          "확인할 자료",
+          "해석"
+        ],
+        "rows": [
+          [
+            "투여 전",
+            "출혈·원인·제제 세포량·체격",
+            "필요 기능과 기대 반응 설정"
+          ],
+          [
+            "종료 10–60분",
+            "전후 수치·실제 투여량·CCI",
+            "초기 회수율; 단일 값으로 면역 확정 불가"
+          ],
+          [
+            "반복/지연 평가",
+            "조기 반응·다음 날 경과·감염/출혈",
+            "지속 소모·격리·제거를 임상과 대조"
+          ],
+          [
+            "선택 제제 적용",
+            "항체·교차시험/HLA·실제 반응",
+            "불응의 원인에 맞는 지원; 비면역 요인 병행"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "수혈의학·관련 임상 전문의의 독립 검수 미실시.",
+      "국가·제품별 허가·급여·기관 처방과 투여량/속도는 별도 적용 검토가 필요함."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "hematology.anemia.reticulocytes",
+    "hematology.hemostasis.platelet-coagulation",
+    "transfusion-medicine.compatibility.components-reactions",
+    "general-surgery.assessment.anemia-hemostasis",
+    "transfusion-medicine.reactions.initial-differential"
+  ]
+}

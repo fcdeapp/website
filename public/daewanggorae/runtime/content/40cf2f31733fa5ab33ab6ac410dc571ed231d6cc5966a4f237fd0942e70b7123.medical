@@ -1,0 +1,123 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "nomenclature-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "유기 화합물의 명명법과 골격 구조식",
+  "en": "IUPAC Nomenclature and Skeletal Formulas"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.lo.01",
+   "text": "골격 구조식에서 탄소 수와 수소 수를 읽는다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.lo.02",
+   "text": "주사슬과 번호 매기기 규칙으로 IUPAC 이름을 붙인다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.lo.03",
+   "text": "알코올과 할로젠화 알킬의 차수를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.b.2db27b6dc87f",
+   "type": "heading",
+   "level": 2,
+   "text": "골격 구조식 읽기"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.b.678c152fc109",
+   "type": "paragraph",
+   "markdown": "골격 구조식에서 선의 끝과 꺾인 점은 탄소이고, 탄소에 붙은 수소는 생략한다. 각 탄소는 결합이 4개가 되도록 수소를 가진다고 보면 된다. 탄소와 수소 이외의 원자(O, N, 할로젠)는 기호로 적는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.b.ca51843a52c6",
+   "type": "heading",
+   "level": 2,
+   "text": "이름 붙이는 순서"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.b.e8170e2fac32",
+   "type": "paragraph",
+   "markdown": "① 가장 우선하는 작용기를 정한다. 알코올은 접미사 '-올', 알켄은 '-엔'으로 나타낸다. ② 그 작용기를 포함하는 가장 긴 탄소 사슬을 주사슬로 한다. ③ 작용기에 가장 작은 번호가 오도록 번호를 붙이고, 같으면 치환기 번호의 조합이 가장 작게 한다. ④ 치환기를 알파벳 순으로 적고, 같은 치환기가 여럿이면 다이-, 트라이-를 붙인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.b.3204da7051ac",
+   "type": "paragraph",
+   "markdown": "예를 들어 CH₂=CH−CH(CH₃)−CH₂−CH₃은 이중 결합이 1번에서 시작하도록 번호를 붙여 3-메틸펜트-1-엔이다. 반대쪽부터 번호를 붙여 '펜트-4-엔'이라 하면 규칙 ③에 어긋난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.b.8df9180c11b0",
+   "type": "heading",
+   "level": 2,
+   "text": "차수"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.b.63ed51205476",
+   "type": "paragraph",
+   "markdown": "−OH나 할로젠이 붙은 탄소가 다른 탄소 몇 개와 결합하는지에 따라 1차, 2차, 3차로 나눈다. 차수는 산화 반응(1차 → 알데하이드, 2차 → 케톤, 3차는 잘 산화되지 않음)과 치환·제거 반응의 경로를 판단하는 데 쓰인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.b.b06de5f544e1",
+   "type": "dataReading",
+   "styleCodes": [
+    "C11"
+   ],
+   "markdown": "**자료 해석 포인트.** 여러 화합물의 골격 구조식이 나란히 나온다. 꺾인 점을 세어 주사슬을 확인하고, 양쪽 끝에서 번호를 모두 매겨 본 뒤 규칙에 맞는 쪽을 고른다."
+  }
+ ],
+ "keyFacts": [
+  "주사슬은 주 작용기를 포함하는 가장 긴 사슬이다.",
+  "주 작용기에 가장 작은 번호를 준다.",
+  "차수는 작용기가 붙은 탄소에 결합한 탄소 수로 정한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.skeletal-formula",
+   "ko": "골격 구조식",
+   "en": "skeletal formula",
+   "definition": "탄소와 그에 붙은 수소를 생략하고 결합만 선으로 그린 구조식"
+  },
+  {
+   "conceptId": "concept.mdeet.parent-chain",
+   "ko": "주사슬",
+   "en": "parent chain",
+   "definition": "이름의 기본이 되는 가장 긴 탄소 사슬"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.iupac-names.001",
+  "question.mdeet.chem.organic.iupac-stereodescriptors.001",
+  "question.mdeet.chem.organic.structure-name-pairs.001",
+  "question.mdeet.chem.organic.alkenol-name.001",
+  "question.mdeet.chem.organic.cyclohexenone-name.001",
+  "question.mdeet.chem.organic.branched-ester-name.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.nomenclature-structure.conformations",
+  "mdeet-organic-chemistry.nomenclature-structure.spectroscopy",
+  "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers",
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-organic-chemistry.nomenclature-structure.epoxides",
+  "mdeet-organic-chemistry.nomenclature-structure.hybridization-bond-length"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/nomenclature-structure/sections/mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature.json",
+ "prerequisites": []
+}

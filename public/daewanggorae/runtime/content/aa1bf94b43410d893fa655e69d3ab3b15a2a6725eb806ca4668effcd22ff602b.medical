@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.electrochemistry.corrosion",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "electrochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "금속의 부식과 방지",
+  "en": "Corrosion and Its Prevention"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.corrosion.lo.01",
+   "text": "철이 부식되는 전기 화학 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.corrosion.lo.02",
+   "text": "표준 환원 전위로 도금 금속의 효과를 판단한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.corrosion.lo.03",
+   "text": "희생 양극과 음극 보호를 예로 든다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.corrosion.b.6b85380bd9f0",
+   "type": "heading",
+   "level": 2,
+   "text": "부식은 작은 전지"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.corrosion.b.2787526b2c08",
+   "type": "paragraph",
+   "markdown": "물과 O₂가 있으면 철 표면의 한 부분에서는 Fe가 Fe²⁺으로 산화되고, 전자는 금속을 따라 다른 부분으로 이동하여 O₂를 OH⁻로 환원한다. 산화가 일어나는 곳과 환원이 일어나는 곳이 떨어져 있는 작은 전지가 철 표면에 만들어지는 셈이다. Fe²⁺은 다시 O₂와 반응하여 녹(Fe₂O₃·xH₂O)이 된다. 염화 이온처럼 전해질이 많으면 이온이 잘 이동하여 부식이 빨라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.corrosion.b.ceb2406cd0a7",
+   "type": "heading",
+   "level": 2,
+   "text": "도금과 희생 양극"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.corrosion.b.703634c51458",
+   "type": "paragraph",
+   "markdown": "철을 아연으로 도금하면, 흠집이 나도 E°가 더 작은 아연이 산화 전극이 되어 먼저 산화되고 철은 보호된다. 이처럼 더 쉽게 산화되는 금속을 붙여 대신 부식되게 하는 것을 희생 양극법이라 하며, 배의 선체나 지하 배관에 마그네슘이나 아연 덩어리를 연결한다. 반면 주석처럼 E°가 철보다 큰 금속으로 도금하면 흠집이 났을 때 철이 산화 전극이 되어 오히려 부식이 빨라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.corrosion.b.5dba4c7e4a53",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** E° 표가 주어지면 맞닿은 두 금속 중 E°가 작은 쪽을 산화 전극으로 표시하고, 보호하려는 금속이 환원 전극 쪽에 있는지 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "산화 부위: Fe → Fe²⁺, 환원 부위: O₂ → OH⁻",
+  "아연 도금: 희생 양극으로 철 보호",
+  "주석 도금: 흠집 나면 철 부식 가속"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.sacrificial-anode",
+   "ko": "희생 양극",
+   "en": "sacrificial anode",
+   "definition": "보호할 금속보다 산화되기 쉬워 대신 산화되도록 연결한 금속"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.corrosion-sacrificial-anode.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.electrochemistry.galvanic-cell",
+  "mdeet-general-chemistry.electrochemistry.electrolysis",
+  "mdeet-general-chemistry.electrochemistry.concentration-cells",
+  "mdeet-general-chemistry.electrochemistry.standard-potentials",
+  "mdeet-general-chemistry.electrochemistry.nernst-equation",
+  "mdeet-general-chemistry.electrochemistry.combining-potentials"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/electrochemistry/sections/mdeet-general-chemistry.electrochemistry.corrosion.json",
+ "prerequisites": []
+}

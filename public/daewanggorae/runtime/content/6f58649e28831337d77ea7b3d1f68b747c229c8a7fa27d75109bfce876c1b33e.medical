@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "urology.urinary-stones.composition-causes",
+  "subjectId": "urology",
+  "chapterId": "urinary-stones",
+  "title": {
+    "ko": "결석 성분과 원인 질환의 연결",
+    "en": "Stone Composition and Underlying Causes"
+  },
+  "path": "domains/06-surgery/subjects/urology/chapters/urinary-stones/sections/urology.urinary-stones.composition-causes.json",
+  "learningObjectives": [
+    {
+      "id": "urology.urinary-stones.composition-causes.lo.01",
+      "text": "결석 성분과 혼합 조성·분석 방법을 원인 탐색의 출발점으로 해석한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.lo.02",
+      "text": "칼슘석에서 혈중 칼슘·PTH·요중 배설과 장·신세뇨관 질환을 연결한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.lo.03",
+      "text": "요산·감염·시스틴·약물 및 드문 결석의 형성 조건을 구분한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.lo.04",
+      "text": "영상 특징·결정뇨·유전 평가의 의미와 한계를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "urology.urinary-stones.composition-causes.b.001",
+      "type": "heading",
+      "text": "성분 분석에서 원인 가설로",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.002",
+      "type": "paragraph",
+      "markdown": "결석의 성분은 어떤 환경에서 결정이 자랐는지를 보여 주는 단서이다. 그러나 한 성분이 곧 하나의 원인 질환을 의미하지는 않는다. 옥살산칼슘석은 흔하지만 고칼슘뇨, 고옥살산뇨, 낮은 구연산이나 소변량 등 여러 조합에서 형성된다. 성분 분석의 목적은 질환명을 자동으로 붙이는 것이 아니라, 다음 혈액·소변 검사와 병력 확인의 방향을 정하는 데 있다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.003",
+      "type": "paragraph",
+      "markdown": "실제 결석은 여러 성분이 섞여 있거나 중심부와 표면의 조성이 다를 수 있다. 처음 생긴 핵 위에 다른 환경에서 다른 성분이 덧붙었기 때문이다. 배출하거나 제거한 조각의 분석은 중요한 자료이지만, 일부 조각만으로 전체 결석의 모든 층을 대표한다고 가정하지 않는다. 이후 재발석의 성분이 달라졌다면 새로운 질환, 감염 또는 치료에 따른 소변 환경의 변화를 검토한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.004",
+      "type": "paragraph",
+      "markdown": "회수한 결석은 적절한 용기에 보관하여 분석실로 보내고, 약제나 이물질이 섞이지 않도록 한다. 적외선분광법이나 X선회절법은 결정 성분을 확인하는 표준적인 방법이다. 육안의 색과 표면, 단순한 화학 반응만으로 성분을 확정하는 데는 한계가 있다. 결석이 작거나 부서졌다고 분석 가치가 없어지는 것은 아니므로 가능한 검체를 확보한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.005",
+      "type": "heading",
+      "text": "칼슘석에서 혈액과 소변이 말하는 차이",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.006",
+      "type": "paragraph",
+      "markdown": "옥살산칼슘석 환자의 혈청 칼슘은 정상일 수 있다. 요중 칼슘 배설이 많아도 혈액의 농도는 장·뼈·신장의 조절로 유지될 수 있기 때문이다. 따라서 혈액검사와 대사 평가용 소변검사는 서로를 대신하지 않는다. 재발성 결석에서 혈청 칼슘이 정상이라는 이유로 고칼슘뇨 평가를 생략하면 교정 가능한 위험 인자를 놓칠 수 있다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.007",
+      "type": "paragraph",
+      "markdown": "혈중 칼슘이 높으면 부갑상샘호르몬(PTH)을 칼슘값과 함께 해석하여 원발성 부갑상샘기능항진증 등을 평가한다. 높은 칼슘에서는 정상적으로 PTH가 억제되어야 하므로 참고범위 안의 수치도 부적절하게 높을 수 있다. 비타민 D 대사 이상이나 다른 고칼슘 원인도 병력에 따라 검토한다. 요로결석이 있다는 사실만으로 부갑상샘 질환을 확정하지는 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.008",
+      "type": "paragraph",
+      "markdown": "특발성 고칼슘뇨는 명백한 전신 원인이 확인되지 않은 상태에서 칼슘 배설이 많은 경우를 설명한다. 그러나 이 용어는 식이 나트륨, 보충제와 약물, 뼈 대사와 가족력을 확인하지 않아도 된다는 뜻이 아니다. 칼슘 배설은 하루 단위로 변하고 신기능 및 채집 상태의 영향을 받으므로, 한 번의 경계값을 절대적인 질환 경계로 사용하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.009",
+      "type": "paragraph",
+      "markdown": "칼슘석이라고 모두 같은 물성이 있는 것은 아니다. 옥살산칼슘의 수화 형태나 인산칼슘의 결정형에 따라 단단함과 분쇄 반응이 달라질 수 있다. 이러한 정보는 체외충격파 치료 선택을 보완하지만, 성분만으로 시술 성공을 예측할 수는 없다. 크기와 위치, 피부에서 결석까지의 거리, 하부 신배의 배출 조건 등도 함께 작용한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.010",
+      "type": "heading",
+      "text": "높은 소변 pH와 인산칼슘석",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.011",
+      "type": "paragraph",
+      "markdown": "인산칼슘석에서는 높은 소변 pH, 고칼슘뇨와 낮은 구연산 등을 확인한다. 원위 신세뇨관산증은 산 배설의 장애 때문에 전신 산증이 있는데도 소변을 충분히 산성화하지 못할 수 있다. 낮은 구연산과 높은 pH가 함께 인산칼슘 결정 형성에 유리하게 작용한다. 혈청 중탄산염과 칼륨, 감염 여부 및 신석회증 소견을 함께 평가한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.012",
+      "type": "paragraph",
+      "markdown": "한 번 알칼리성 소변이 나왔다고 원위 신세뇨관산증으로 진단할 수는 없다. 식사 후 변화, 감염, 알칼리 치료나 검체 방치도 pH에 영향을 준다. 필요한 경우 반복 검사와 전문적인 산성화 기능 평가를 선택한다. 혈액의 산염기 상태와 신선한 소변을 동시에 읽어야 신장이 현재 산 부하에 적절히 반응하는지 판단할 수 있다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.013",
+      "type": "paragraph",
+      "markdown": "토피라메이트나 아세타졸아미드처럼 탄산탈수효소에 영향을 주는 약물은 소변의 pH와 구연산 배설을 바꾸어 결석 위험에 관여할 수 있다. 약물성 결석 위험은 약 자체가 결정으로 석출되는 경우와 이런 간접 작용을 구별한다. 약을 복용한다는 이유만으로 임의로 중단하기보다 시작 시점, 결석 성분과 검사 변화 및 원래 치료의 필요성을 함께 검토한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.014",
+      "type": "heading",
+      "text": "옥살산 증가의 출처를 찾기",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.015",
+      "type": "paragraph",
+      "markdown": "고옥살산뇨에서는 식이와 보충제, 장 흡수와 내인성 생성을 구분한다. 고용량 비타민 C는 체내 대사 과정에서 옥살산 부담을 늘릴 수 있어 복용량과 기간을 확인한다. 그러나 모든 옥살산 증가를 특정 채소 섭취로 설명하면 장 질환이나 유전적 대사 이상을 놓칠 수 있다. 소변량과 칼슘·구연산의 동반 변화도 함께 평가한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.016",
+      "type": "paragraph",
+      "markdown": "장성 고옥살산뇨는 지방 흡수장애와 특정 장 수술, 만성 장 질환 등과 연결된다. 지방산이 장내 칼슘을 묶으면 자유 옥살산의 흡수가 증가할 수 있고, 설사는 소변량과 구연산을 줄일 수 있다. 그래서 이 환자에게는 옥살산 함량의 제한만큼 식사 때 칼슘이 적절히 공급되는지, 지방 흡수와 수분 손실이 어떤지도 중요하다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.017",
+      "type": "paragraph",
+      "markdown": "어린 나이의 발병, 반복되는 양측 결석과 신석회증, 강한 가족력 또는 신기능 저하가 동반된 현저한 옥살산 이상에서는 원발성 고옥살산뇨를 고려한다. 이는 간의 대사 경로 이상으로 옥살산 생성이 증가하는 유전 질환군이다. 유전적 원인 평가는 대사 검사와 함께 진행하며, 특정 소변값 하나만으로 유전자형이나 치료 반응을 확정하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.018",
+      "type": "paragraph",
+      "markdown": "신기능이 크게 떨어지면 소변으로 배출되는 옥살산량이 체내 생성 부담을 충분히 반영하지 못할 수 있다. 결석과 신석회증의 과거 경과, 혈액 및 유전 검사 등 필요한 정보를 함께 해석한다. 현재 소변 배설량이 높지 않다는 이유로 오래된 유전적 질환을 배제하면 원인 평가가 늦어진다. 여과 기능은 대사 표지자의 해석 조건 자체를 바꾼다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.019",
+      "type": "heading",
+      "text": "요산석은 요산 농도만의 문제가 아니다",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.020",
+      "type": "paragraph",
+      "markdown": "요산석의 대표적인 형성 조건은 지속적으로 낮은 소변 pH이다. 인슐린 저항성과 대사증후군, 만성 설사 등에 동반되는 산 처리의 변화가 관여할 수 있다. 고요산뇨나 적은 소변량도 위험을 더하지만, 혈청 요산이 정상이라고 요산석이 배제되지는 않는다. 혈액 요산, 요중 배설량, pH를 각각 다른 정보로 읽어야 한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.021",
+      "type": "paragraph",
+      "markdown": "요산석은 단순 방사선사진에서 보이지 않을 수 있어 방사선투과성이라는 표현을 쓴다. 이는 비조영 CT에서도 보이지 않는다는 뜻이 아니다. CT는 많은 요산석을 확인할 수 있으며, 이중에너지 CT가 성분 추정에 도움을 줄 수 있다. 영상의 감쇠값이나 소변 pH만으로 순수 요산석을 확정하지 않고, 가능하면 실제 분석 결과와 대조한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.022",
+      "type": "paragraph",
+      "markdown": "요산과 암모늄요산염은 이름이 비슷해도 같은 결석으로 취급할 수 없다. 형성되는 소변 조건과 임상 배경이 다를 수 있으며, 순수 요산석에 사용하는 경구 알칼리 용해 전략을 모든 요산염 결석에 그대로 적용하지 않는다. 결석 보고서에서 실제 성분명이 무엇인지 확인하는 과정이 치료 선택과 연결된다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.023",
+      "type": "heading",
+      "text": "감염석과 요로감염의 관계",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.024",
+      "type": "paragraph",
+      "markdown": "스트루바이트(struvite)는 인산마그네슘암모늄을 주성분으로 하는 감염 관련 결석이다. 요소분해효소 양성 세균이 만드는 암모니아와 알칼리성 환경이 결정 형성에 관여한다. 대표적인 균종을 외우는 것과 별개로 실제 배양과 감수성을 확인해야 한다. 모든 요로감염이 스트루바이트석을 만드는 것은 아니며, 기존 비감염성 결석에 세균이 이차적으로 자리 잡을 수도 있다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.025",
+      "type": "paragraph",
+      "markdown": "감염석은 빠르게 커져 신우와 신배를 따라 사슴뿔 모양을 보일 수 있다. 그러나 사슴뿔 결석이라는 말은 모양과 범위를 기술하며, 모든 경우의 성분을 확정하는 용어는 아니다. 칼슘 성분 등 다른 결석도 비슷한 형태를 만들 수 있다. 감염 여부, 성분 분석과 신장 기능을 함께 평가해야 제거 및 재발 방지 전략을 정할 수 있다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.026",
+      "type": "paragraph",
+      "markdown": "결석 내부와 요로에 남은 세균은 재감염과 재성장의 바탕이 될 수 있다. 중간뇨 배양이 음성이어도 결석이나 신우 소변의 배양 결과가 다를 수 있어 시술 중 검체가 유용한 경우가 있다. 감염석 관리는 항균치료와 가능한 결석 제거를 연결하며, 잔여 조각의 의미도 재평가한다. 항균제만으로 모든 결석성 감염원이 사라진다고 기대하지 않는다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.027",
+      "type": "heading",
+      "text": "시스틴석과 드문 성분이 주는 신호",
+      "level": 2
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.028",
+      "type": "paragraph",
+      "markdown": "시스틴뇨증(cystinuria)은 근위세뇨관의 아미노산 수송 이상 때문에 시스틴과 이염기성 아미노산의 재흡수가 감소하는 유전 질환이다. 이 가운데 소변에서 잘 녹지 않는 시스틴이 결석을 형성한다. 단백질 대사에서 자주 쓰는 시스테인과 시스틴을 혼동하지 않는다. 이른 발병과 반복 결석은 단서지만 성인기에 처음 확인될 수도 있다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.029",
+      "type": "paragraph",
+      "markdown": "신선한 소변에서 육각형 결정이 관찰되면 시스틴뇨증을 의심할 수 있다. 그러나 결정이 보이지 않는 검체도 있어 음성 소견만으로 배제하지 않는다. 결석 성분 분석과 적절한 소변 아미노산 평가, 임상 맥락에 따른 유전 검사를 연결한다. 예방에서는 충분한 희석과 알칼리화가 중요하며, 일반적인 칼슘석 예방을 그대로 반복하는 것만으로 충분하지 않을 수 있다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.030",
+      "type": "paragraph",
+      "markdown": "약물이 직접 소변에서 석출되는 결석이나 잔틴, 2,8-디히드록시아데닌 같은 드문 성분도 있다. 일부 약물 결석은 일반적인 영상 검출에 제한이 생길 수 있다. 약물력과 유전적 대사 질환의 단서를 실제 성분 분석에 연결하면 흔한 칼슘석으로 오인하여 반복 치료하는 일을 줄일 수 있다. 불명확한 분석 결과는 검체와 분석 방법을 다시 확인한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.031",
+      "type": "paragraph",
+      "markdown": "원인 평가의 마지막 단계에서는 성분, 혈액과 소변, 약물·식이·가족력, 영상의 분포가 하나의 설명과 얼마나 잘 맞는지 검토한다. 여러 원인이 동시에 존재할 수 있으므로 가장 눈에 띄는 이상 하나를 찾았다고 나머지를 지우지 않는다. 성분은 치료를 좁히는 출발점이며, 반복되는 결석의 시간 경과를 설명할 수 있는지까지 확인해야 한다."
+    },
+    {
+      "id": "urology.urinary-stones.composition-causes.b.032",
+      "type": "table",
+      "data": {
+        "columns": [
+          "확인 성분 또는 소견",
+          "주요 원인 가설",
+          "다음 평가"
+        ],
+        "rows": [
+          [
+            "옥살산칼슘",
+            "칼슘·옥살산·구연산·소변량의 조합",
+            "혈액·24시간 소변과 장·약물력"
+          ],
+          [
+            "인산칼슘",
+            "높은 pH·고칼슘뇨·RTA 등",
+            "전해질·중탄산염·감염 및 약물 확인"
+          ],
+          [
+            "요산",
+            "낮은 소변 pH가 중요한 경우",
+            "pH·요산 배설·실제 성분 대조"
+          ],
+          [
+            "스트루바이트",
+            "요소분해효소 관련 감염",
+            "배양·잔여 결석·배출 장애"
+          ],
+          [
+            "시스틴",
+            "유전적 수송 이상",
+            "성분·시스틴 배설·가족 및 임상 맥락"
+          ]
+        ]
+      }
+    }
+  ],
+  "relatedLessons": [
+    "physiology.endocrine.calcium-phosphate",
+    "electrolytes.acid-base.systematic-analysis",
+    "urology.urinary-stones.supersaturation",
+    "urology.urinary-stones.management-selection"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 전문의 검수 미실시; 희귀 유전질환의 전체 진단·치료 및 국내 검사 접근성은 포함 범위 밖이다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

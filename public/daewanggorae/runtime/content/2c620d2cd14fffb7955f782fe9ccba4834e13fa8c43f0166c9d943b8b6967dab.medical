@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "β-케토 에스터와 탈카복실화",
+  "en": "β-Keto Esters and Decarboxylation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters.lo.01",
+   "text": "두 카보닐 사이 α 수소의 산성도를 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters.lo.02",
+   "text": "아세토아세트산 에스터 합성으로 메틸 케톤을 만드는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters.lo.03",
+   "text": "β-케토산의 탈카복실화를 예로 든다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters.b.77a4ff331bd0",
+   "type": "heading",
+   "level": 2,
+   "text": "산성이 큰 α 수소"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters.b.83094a86cbac",
+   "type": "paragraph",
+   "markdown": "카보닐기 옆 탄소(α 탄소)의 수소는 떨어져 나가면 생긴 음이온이 카보닐 산소로 비편재화되므로 약간의 산성을 띤다. 아세토아세트산 에틸처럼 두 카보닐기 사이에 낀 CH₂의 수소는 음전하가 두 카보닐로 퍼지므로 pKa가 11 정도로, 에탄올(16)보다도 산성이 크다. 그래서 에톡사이드로 거의 완전히 엔올레이트가 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters.b.86074c6fd88a",
+   "type": "heading",
+   "level": 2,
+   "text": "알킬화와 탈카복실화"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters.b.0a6128713d2f",
+   "type": "paragraph",
+   "markdown": "엔올레이트는 1차 할로젠화 알킬과 SN2 반응하여 α 탄소에 알킬기를 붙인다. 이어 산 수용액에서 가열하면 에스터가 가수 분해되어 β-케토산이 되고, β-케토산은 고리 모양 전이 상태를 거쳐 CO₂를 잃고 엔올을 거쳐 케톤이 된다. 결과적으로 아세톤의 한 메틸기에 알킬기를 붙인 메틸 케톤이 생긴다. 말론산 에스터로 같은 과정을 거치면 카복실산을 얻는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.beta-keto-esters.b.df4c4b970afe",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12"
+   ],
+   "markdown": "**자료 해석 포인트.** 합성 경로에서는 붙인 알킬기를 CH₃COCH₂– 뒤에 이어 적어 최종 케톤의 탄소 수를 센다."
+  }
+ ],
+ "keyFacts": [
+  "두 카보닐 사이 CH₂: pKa 약 11",
+  "엔올레이트 + RX(SN2) → α-알킬화",
+  "β-케토산 가열 → CO₂ 방출 → 케톤"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.decarboxylation",
+   "ko": "탈카복실화",
+   "en": "decarboxylation",
+   "definition": "카복실기가 CO₂로 떨어져 나가는 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.acetoacetic-ester-synthesis.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+  "mdeet-organic-chemistry.carbonyl.aldol-enolate",
+  "mdeet-organic-chemistry.carbonyl.nucleophilic-addition"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.beta-keto-esters.json",
+ "prerequisites": []
+}

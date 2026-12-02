@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.biomolecules.dna-denaturation",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "biomolecules",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "DNA의 변성과 재결합",
+  "en": "DNA Denaturation and Renaturation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.lo.01",
+   "text": "DNA 이중 나선을 안정시키는 힘을 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.lo.02",
+   "text": "변성 온도와 G+C 함량의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.lo.03",
+   "text": "재결합과 혼성화를 생명 공학 기술과 관련짓는다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.b.84f83bf23d2b",
+   "type": "heading",
+   "level": 2,
+   "text": "두 가닥을 붙잡는 힘"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.b.c38b267144c8",
+   "type": "paragraph",
+   "markdown": "DNA 이중 나선은 마주 보는 염기 사이의 수소 결합과, 위아래로 포개진 염기쌍 사이의 쌓임 상호 작용으로 안정된다. G–C 쌍은 수소 결합이 3개라 2개인 A–T 쌍보다 안정하고 쌓임 효과도 크다. 반면 인산 골격의 음전하끼리는 서로 밀어내므로, 용액의 염 농도가 높으면 이 반발이 가려져 이중 나선이 더 안정해진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.b.72c34685a0d3",
+   "type": "heading",
+   "level": 2,
+   "text": "녹는 온도"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.b.25aef963087d",
+   "type": "paragraph",
+   "markdown": "DNA 용액을 가열하면 어느 온도 범위에서 두 가닥이 갑자기 풀린다. 단일 가닥은 염기가 드러나 260 nm 빛을 더 많이 흡수하므로 흡광도로 변성을 추적할 수 있다. 분자의 절반이 풀리는 온도를 변성 온도(<i>T</i><sub>m</sub>)라 하며, G+C 비율이 높을수록, 염 농도가 높을수록 <i>T</i><sub>m</sub>이 높다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.b.f1faba00e74a",
+   "type": "paragraph",
+   "markdown": "천천히 식히면 상보적인 가닥이 다시 짝을 찾아 이중 나선을 이룬다. 서로 다른 출처의 단일 가닥도 염기 서열이 상보적이면 결합하는데, 이를 혼성화라 한다. PCR의 변성·결합 단계, 블롯의 탐침, DNA 칩은 모두 이 성질을 이용한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.dna-denaturation.b.d1c19238f44a",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 변성 자료에서는 G+C 비율로 A, T, G, C 각각의 비율을 먼저 구하고(A = T, G = C), 주어진 온도가 각 DNA의 Tm보다 높은지 낮은지로 풀린 정도를 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "수소 결합 + 염기 쌓임이 이중 나선 안정화",
+  "G+C↑, 염 농도↑ → Tm↑",
+  "재결합·혼성화 → PCR, 블롯 탐침"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.melting-temperature",
+   "ko": "변성 온도",
+   "en": "melting temperature",
+   "definition": "이중 가닥 DNA 분자의 절반이 단일 가닥으로 풀리는 온도"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.dna-melting-gc.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.blotting",
+  "mdeet-cell-biology.biomolecules.protein-structure",
+  "mdeet-cell-biology.biomolecules.nucleic-acids",
+  "mdeet-cell-biology.biomolecules.carbohydrates",
+  "mdeet-cell-biology.biomolecules.lipids-membrane-fluidity",
+  "mdeet-cell-biology.biomolecules.protein-folding"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/biomolecules/sections/mdeet-cell-biology.biomolecules.dna-denaturation.json",
+ "prerequisites": []
+}

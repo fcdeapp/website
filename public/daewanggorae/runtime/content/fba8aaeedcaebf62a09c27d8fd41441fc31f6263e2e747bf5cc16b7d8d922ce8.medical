@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "oncology.emergencies.malignant-hypercalcemia",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.002",
+      "sourceSha256": "7218039424cee1f7a47490311866ba18ba27f21935a57d61aab7f6bd1e89e520",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.003",
+      "sourceSha256": "742e0659e68907fd4b6d0129363f7038ae29f0cfa927930c26caa679de833580",
+      "sourceLengthUtf16": 213,
+      "annotations": [
+        {
+          "id": "ann.31e949a7025d726b4629",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 23,
+            "end": 30,
+            "exact": "부갑상샘호르몬",
+            "prefix": "정상 상태에서는 세포외액 칼슘이 증가하면 ",
+            "suffix": "(parathyroid hormone, PTH)이 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physiology.endocrine.calcium-phosphate",
+          "targetDocumentId": "physiology.endocrine.calcium-phosphate"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.004",
+      "sourceSha256": "cdf3a507b7efa95104888477c180eda3732c73b140c5f47d60d619e07c7f75e6",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.005",
+      "sourceSha256": "d445112fcff33e9474c1c07ae9e6a8a1014730d99050c19c145bbaf5b98c7a4d",
+      "sourceLengthUtf16": 187,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.006",
+      "sourceSha256": "16c009d9960efed697c49f10d9ba4aa1c42536ab2787c2a90f9312d5f67b0763",
+      "sourceLengthUtf16": 188,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.008",
+      "sourceSha256": "5db72fa825367a35bce26ec554714bd2df38493c9105d5c2ae9195a656ceabb2",
+      "sourceLengthUtf16": 199,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.009",
+      "sourceSha256": "62a2d5c029fb314a6e8c4d5afbf413e7ad98ecae239c7410ef25a1307c062732",
+      "sourceLengthUtf16": 191,
+      "annotations": [
+        {
+          "id": "ann.c89cc0f1788605bd4099",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 81,
+            "end": 127,
+            "exact": "계산값은 단백결합 변화에 대한 근사치이며 실제 이온화 칼슘을 측정한 결과가 아니다.",
+            "prefix": " 단위는 mg/dL, 알부민 단위는 g/dL이다. ",
+            "suffix": " 중증 질환, 신기능 저하, 큰 단백질 이상이나 산"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.056a9899de212f2b8245",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 154,
+            "end": 160,
+            "exact": "산염기 이상",
+            "prefix": ". 중증 질환, 신기능 저하, 큰 단백질 이상이나 ",
+            "suffix": "이 있으면 교정값과 실제 생리적 상태가 어긋날 수 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.electrolytes.acid-base.systematic-analysis",
+          "targetDocumentId": "electrolytes.acid-base.systematic-analysis"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.010",
+      "sourceSha256": "eab489f7b795ee5b203acd491e9f4f8cc1c514d14b299fc6d80ec03783b87171",
+      "sourceLengthUtf16": 194,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.011",
+      "sourceSha256": "cf2b9565455af588bc7f87cd555d574abeba39daf2072b8b9e3d7cb0f93bef77",
+      "sourceLengthUtf16": 185,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.013",
+      "sourceSha256": "b9360b031b85a60408929fabe6bb093491ec3fdeacbb0b3e9a5bdd75b9d2ba0a",
+      "sourceLengthUtf16": 186,
+      "annotations": [
+        {
+          "id": "ann.2457c16f020f42a874a5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 93,
+            "end": 137,
+            "exact": "유효 순환량이 감소하면 사구체여과와 칼슘 배설이 줄어 고칼슘혈증이 더 악화된다.",
+            "prefix": "에 물을 충분히 섭취하지 못하면 탈수가 심해진다. ",
+            "suffix": " 높은 칼슘과 신손상이 서로를 강화하는 이 순환은 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.4456aeedd3a3accd705e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 145,
+            "end": 148,
+            "exact": "신손상",
+            "prefix": "설이 줄어 고칼슘혈증이 더 악화된다. 높은 칼슘과 ",
+            "suffix": "이 서로를 강화하는 이 순환은 초기 수액 치료의 생"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.nephrology.acute.aki",
+          "targetDocumentId": "nephrology.acute.aki"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.014",
+      "sourceSha256": "7fa986bc949cfbad4ebb32f9dc32c86eb7ad3bb59397b736d2cf242a27860bd8",
+      "sourceLengthUtf16": 194,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.015",
+      "sourceSha256": "4a1497e70206acc892a0bfc87b86f413d3273bf54f26339f2e6c0dbe6fadf5d9",
+      "sourceLengthUtf16": 207,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.017",
+      "sourceSha256": "b8864b80adea531f110553181089d8b2919ec51df60b5648a8badc01a8783e37",
+      "sourceLengthUtf16": 181,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.018",
+      "sourceSha256": "3459b05a1c6d0973ba4e23c76ff0d403b8d886dded45d821a68eddd013f58b64",
+      "sourceLengthUtf16": 203,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.019",
+      "sourceSha256": "e2752584b3b9748fad63e4c667aad981d898e6b658d3e0dd1a23e9215a5671af",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.021",
+      "sourceSha256": "99a7d08db2e0f3aeb9f6bb8e83fae7cdb581799d7d01cb81b85b07d44fc32ee5",
+      "sourceLengthUtf16": 180,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.022",
+      "sourceSha256": "330e62c38dab1b1c1a0c21e46463c37f7a50be42621f543f39d3f2229507561f",
+      "sourceLengthUtf16": 212,
+      "annotations": [
+        {
+          "id": "ann.4b9a8907e60afa2c3186",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 184,
+            "end": 212,
+            "exact": "장기 효과가 나타나기 전의 공백을 메우는 역할이다.",
+            "prefix": ", 사용은 일반적으로 48–72시간으로 제한한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 임상 판단의 적용 조건을 담은 문장",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.023",
+      "sourceSha256": "6b0edd65f183f1dc95ff85a532ea1ca6563c075e44fe0d1d1e21ed21c8286e99",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.024",
+      "sourceSha256": "baa5203a475db3f4b0d7c6b3f5808751eedcc054e203255652731181eaee80a3",
+      "sourceLengthUtf16": 187,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.025",
+      "sourceSha256": "0e85c2917f7eb4aa9552344c3bce602c29c05ad63da3171ec756bc5c45dfd45a",
+      "sourceLengthUtf16": 186,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.026",
+      "sourceSha256": "c52f7c591524e205451874011a754fa922846aae3275131179962475c7d7a10c",
+      "sourceLengthUtf16": 191,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.028",
+      "sourceSha256": "c91e73a082d4eeef1475662b5793635bd4060f3554b077e82d1491982366ddf3",
+      "sourceLengthUtf16": 189,
+      "annotations": []
+    },
+    {
+      "blockId": "oncology.emergencies.malignant-hypercalcemia.b.029",
+      "sourceSha256": "78f2fc117f2b4dede241d72d58d57b41fdfe35461f13cb40297c26637fd9388d",
+      "sourceLengthUtf16": 206,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "hematology.hemolysis.mechanisms-markers",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.002",
+      "sourceSha256": "7224364d47f1bc54e56f0085b11fc7abd2eb792e413e4e572ba30d9282e25a9d",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.6c937868a28ff8d4218a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 105,
+            "end": 110,
+            "exact": "망상적혈구",
+            "prefix": " 용어가 아니다. 평소 혈색소가 정상인 사람에서도 ",
+            "suffix": " 증가와 간접 빌리루빈 상승이 지속되면 보상된 용혈"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.fec5506483a11f5d",
+          "targetDocumentId": "hematology.anemia.reticulocytes"
+        },
+        {
+          "id": "ann.c129e1e297c3e69d6ab5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 205,
+            "end": 236,
+            "exact": "빈혈의 심도는 파괴 속도와 보상 능력의 차이를 반영한다.",
+            "prefix": "파괴와 함께 생산을 제한하는 요인을 찾아야 한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.003",
+      "sourceSha256": "d8954f6bd77d439b9aeb39ed1cc63d1d5d3da77de4bb7d8d8a6b3c4191337df2",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.005",
+      "sourceSha256": "116d6e00762222b49cc4cc9680d64457165b96ca9165db086b8caa1234b97edb",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.b61b25afac7b328f6517",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 75,
+            "end": 77,
+            "exact": "보체",
+            "prefix": "통과에 필요한 변형 능력이 감소하거나 표면에 항체·",
+            "suffix": "가 붙으면 제거가 촉진된다. 대식세포가 세포 전체를"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.841b1d4d1d705967",
+          "targetDocumentId": "immunology.innate.complement"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.006",
+      "sourceSha256": "8bb60a3847c1c584954ffbd66cad3d68faf8ffb80fbe9f932189f03057f73acc",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.007",
+      "sourceSha256": "08d0bc7b4df6490417caecd6b239d55d528d1cc42ae2cb99bf05f291da771e1f",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.009",
+      "sourceSha256": "cf0250ca20c371b25a700241f03f6b9122348ae4f86362d8f663282f31822b5d",
+      "sourceLengthUtf16": 260,
+      "annotations": [
+        {
+          "id": "ann.aeece195e1302844eda4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 200,
+            "end": 260,
+            "exact": "낮은 합토글로빈은 파괴 증가의 유용한 단서이지만 그 값 하나가 용혈의 위치와 원인을 모두 지정하지는 않는다.",
+            "prefix": " 합성을 높여 소비에 따른 감소를 가릴 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.010",
+      "sourceSha256": "1f2e12a44f3ca31bf3d9989be8634ae0cdcd55d63c20fbff65dfa1887544c885",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.011",
+      "sourceSha256": "cf36e679cdcea2ea31a77800e7bbf54d2893a382fef5b0e45922d6e7721b27e5",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.012",
+      "sourceSha256": "c6dd9b04ec64c8be2f095df4e08f7ee071e103c931fad2e15e653ea153579a24",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.013",
+      "sourceSha256": "9a3549c73c1222c353b020cbdcc2a55bb65d52bd46ea3fcda3b01aa32dc7ed32",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.015",
+      "sourceSha256": "b2daf24c8f1ff7ccee0e92c431b74ea96fbc33b317dba61ed2007ca74d03f0b9",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.016",
+      "sourceSha256": "f6c06d9c4f340adcdd3da2bff39cca8b0128be811e8517f06c631cfd304bc2e8",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.8393c412050f969a6ac3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 168,
+            "end": 177,
+            "exact": "직접항글로불린검사",
+            "prefix": "환에서 생긴다. 형태에 맞춰 검사 가설을 좁힌 뒤 ",
+            "suffix": "나 막·효소 검사 등으로 원인을 확인한다. 특징적인"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.hypersensitivity.antibody-hemolysis-dat",
+          "targetDocumentId": "immunology.hypersensitivity.antibody-hemolysis-dat"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.017",
+      "sourceSha256": "6db6d1a94c66f10b73fc30bab4bdcb94310e4cb67b300a2cac82756089b87a07",
+      "sourceLengthUtf16": 260,
+      "annotations": [
+        {
+          "id": "ann.a955deadb2bc73a11b3b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 111,
+            "end": 159,
+            "exact": "체외 용혈만으로 환자의 골수 반응이나 지속적 간접 빌리루빈 증가까지 설명되지는 않는다.",
+            "prefix": ", 검사실의 용혈 지수와 재채혈 결과를 비교한다. ",
+            "suffix": " 따라서 재채혈에서 LDH가 낮아졌다는 이유만으로 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 해석 또는 병태생리의 판단 조건을 짧게 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.019",
+      "sourceSha256": "a2d0d4c8a9c3a2d3a3144dbbcfbba7e518e76f8a522b36eee66702b032520787",
+      "sourceLengthUtf16": 248,
+      "annotations": [
+        {
+          "id": "ann.6dc2133c0c41672df98c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 229,
+            "end": 235,
+            "exact": "미세혈관병성",
+            "prefix": "소판 감소, 신장·신경학적 이상이 동반되면 긴급한 ",
+            "suffix": " 원인 평가를 병행한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hematology.hemolysis.fragmentation-hemolysis",
+          "targetDocumentId": "hematology.hemolysis.fragmentation-hemolysis"
+        }
+      ]
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.020",
+      "sourceSha256": "f056a4b92f16dc402398da1dd71ad028756820e97602d17030c64de2a0d313a8",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "hematology.hemolysis.mechanisms-markers.b.021",
+      "sourceSha256": "a6256d940ef503858b3e01ce818e044b07d12fc27fb5e542ef993861d255185f",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    }
+  ]
+}

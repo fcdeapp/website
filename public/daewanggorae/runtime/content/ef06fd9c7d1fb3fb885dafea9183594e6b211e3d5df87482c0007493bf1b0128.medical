@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.bonding.ionic-lattice",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "bonding",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "이온 결합과 격자 에너지",
+  "en": "Ionic Bonding and Lattice Energy"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.lo.01",
+   "text": "격자 에너지를 결정하는 요인을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.lo.02",
+   "text": "등전자 이온의 반지름을 비교한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.lo.03",
+   "text": "격자 에너지와 녹는점, 용해성의 관계를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.b.46a29de7dd89",
+   "type": "heading",
+   "level": 2,
+   "text": "이온의 크기"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.b.6b29325e509e",
+   "type": "paragraph",
+   "markdown": "원자가 전자를 잃어 양이온이 되면 바깥 껍질이 비거나 전자 사이 반발이 줄어 원자보다 작아지고, 전자를 얻어 음이온이 되면 반발이 커져 원자보다 커진다. 전자 수가 같은 등전자 이온은 핵의 양성자 수가 많을수록 전자를 강하게 끌어당겨 작다. Ne과 전자 배치가 같은 O²⁻, F⁻, Na⁺, Mg²⁺는 이 순서로 작아진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.b.2cf63852351e",
+   "type": "heading",
+   "level": 2,
+   "text": "격자 에너지"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.b.b15a1a926e0f",
+   "type": "paragraph",
+   "markdown": "격자 에너지는 이온 결정 1 mol을 기체 상태의 이온으로 완전히 떼어 놓는 데 필요한 에너지이다. 쿨롱 법칙에 따라 두 이온의 전하 곱에 비례하고 이온 중심 사이 거리에 반비례한다. 이온이 작을수록, 전하가 클수록 격자 에너지가 크다. 전하의 영향이 특히 커서 +2, −2 이온으로 된 MgO의 격자 에너지는 NaCl의 네 배가 넘는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.b.8eea995ecb35",
+   "type": "paragraph",
+   "markdown": "격자 에너지는 직접 측정하기 어려워 승화, 이온화, 전자 친화도, 생성 엔탈피를 연결한 본–하버 순환으로 구한다. 격자 에너지가 큰 화합물일수록 녹는점이 높고 단단하며, 물에 잘 녹지 않는 경향이 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.ionic-lattice.b.060d231ef3f1",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 이온 결합 화합물을 비교할 때는 전하 곱을 먼저 비교하고, 전하가 같으면 이온 반지름의 합으로 비교한다. 등전자 이온은 양성자 수만 보면 된다."
+  }
+ ],
+ "keyFacts": [
+  "양이온 < 원자 < 음이온, 등전자 이온은 양성자↑ → 반지름↓",
+  "격자 에너지 ∝ 전하 곱 / 이온 사이 거리",
+  "격자 에너지↑ → 녹는점↑"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.lattice-energy",
+   "ko": "격자 에너지",
+   "en": "lattice energy",
+   "definition": "이온 결정 1 mol을 기체 상태의 이온들로 분리하는 데 필요한 에너지"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.lattice-energy.001",
+  "question.mdeet.chem.general.isoelectronic-radii.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.electron-affinity",
+  "mdeet-general-chemistry.bonding.mo-theory",
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-general-chemistry.bonding.intermolecular-forces",
+  "mdeet-general-chemistry.bonding.resonance-formal-charge",
+  "mdeet-general-chemistry.bonding.hybridization"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/bonding/sections/mdeet-general-chemistry.bonding.ionic-lattice.json",
+ "prerequisites": []
+}

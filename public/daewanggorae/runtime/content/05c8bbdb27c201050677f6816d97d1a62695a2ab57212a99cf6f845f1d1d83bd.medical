@@ -1,0 +1,89 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.wittig-reaction",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "Wittig 반응",
+  "en": "The Wittig Reaction"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.wittig-reaction.lo.01",
+   "text": "인 일라이드와 카보닐 화합물의 반응으로 알켄이 생기는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.wittig-reaction.lo.02",
+   "text": "일라이드의 종류에 따른 E/Z 선택성을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.wittig-reaction.b.16ad9a9b4850",
+   "type": "heading",
+   "level": 2,
+   "text": "C=O를 C=C로"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.wittig-reaction.b.6a622ccf3273",
+   "type": "paragraph",
+   "markdown": "트라이페닐포스핀과 할로젠화 알킬로 만든 포스포늄염을 강한 염기로 처리하면 탄소 음이온과 P⁺가 이웃한 일라이드(Ph₃P=CHR)가 생긴다. 일라이드의 탄소가 알데하이드나 케톤의 카보닐 탄소를 공격하면 4원자 고리인 옥사포스페테인을 거쳐, 매우 안정한 P=O 결합을 가진 Ph₃P=O가 빠져나가고 원래 C=O 자리에 C=C가 생긴다. 이중 결합의 위치가 정확히 정해지는 것이 큰 장점이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.wittig-reaction.b.88c568b8796f",
+   "type": "heading",
+   "level": 2,
+   "text": "입체 선택성"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.wittig-reaction.b.9f02162de96a",
+   "type": "paragraph",
+   "markdown": "R이 알킬기인 불안정한 일라이드는 주로 (Z)-알켄을 만든다. R이 –CO₂R′처럼 탄소 음이온을 공명으로 안정화하는 기이면 일라이드가 안정화되어 반응이 가역적으로 진행되고, 열역학적으로 안정한 (E)-알켄이 주로 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.wittig-reaction.b.f29baefefac3",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12"
+   ],
+   "markdown": "**자료 해석 포인트.** 생성물을 쓸 때는 카보닐 O와 일라이드의 PPh₃를 지우고 두 탄소를 이중 결합으로 잇는다."
+  }
+ ],
+ "keyFacts": [
+  "R₂C=O + Ph₃P=CHR′ → R₂C=CHR′ + Ph₃P=O",
+  "안정화된 일라이드 → (E), 불안정한 일라이드 → (Z)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.ylide",
+   "ko": "일라이드",
+   "en": "ylide",
+   "definition": "음전하와 양전하가 이웃한 원자에 있는 중성 분자"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.wittig-olefination.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+  "mdeet-organic-chemistry.carbonyl.aldol-enolate",
+  "mdeet-organic-chemistry.carbonyl.nucleophilic-addition",
+  "mdeet-organic-chemistry.carbonyl.carboxylic-acids",
+  "mdeet-organic-chemistry.carbonyl.esterification"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.wittig-reaction.json",
+ "prerequisites": []
+}

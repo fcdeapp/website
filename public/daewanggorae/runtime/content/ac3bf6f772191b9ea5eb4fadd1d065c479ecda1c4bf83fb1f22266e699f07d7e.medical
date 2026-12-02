@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.cell-structure.autophagy",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "cell-structure",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "자가포식",
+  "en": "Autophagy"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.autophagy.lo.01",
+   "text": "자가포식소체가 만들어져 리소좀과 융합하는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.autophagy.lo.02",
+   "text": "LC3-Ⅱ와 p62의 양으로 자가포식의 형성과 분해를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.autophagy.b.41aa688f075c",
+   "type": "heading",
+   "level": 2,
+   "text": "세포가 자기 성분을 분해하는 길"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.autophagy.b.e079a96c2612",
+   "type": "paragraph",
+   "markdown": "영양분이 부족하면 mTOR 활성이 떨어지고, 세포질의 일부를 이중막이 둘러싸 자가포식소체가 만들어진다. 자가포식소체는 리소좀과 융합하여 안의 단백질과 세포 소기관을 분해하고, 생긴 아미노산과 지방산은 다시 에너지와 합성 재료로 쓰인다. 손상된 미토콘드리아나 엉긴 단백질을 골라 없애는 것도 자가포식의 중요한 역할이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.autophagy.b.1041c9a1cc8a",
+   "type": "heading",
+   "level": 2,
+   "text": "LC3와 p62로 측정하기"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.autophagy.b.078f7921d8c4",
+   "type": "paragraph",
+   "markdown": "세포질의 LC3-Ⅰ에 포스파티딜에탄올아민이 붙은 LC3-Ⅱ는 자가포식소체 막에 결합하므로 자가포식소체의 수를 반영한다. 그러나 LC3-Ⅱ는 리소좀에서 함께 분해되므로, 그 양만 보면 형성이 늘었는지 분해가 막혔는지 구별되지 않는다. 그래서 리소좀 산성화를 막는 바필로마이신 A를 처리했을 때와 처리하지 않았을 때를 비교하여 자가포식 흐름을 판단한다. 분해 대상 단백질을 자가포식소체로 데려오는 p62는 자가포식이 활발할수록 줄어든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.autophagy.b.be14a5054e28",
+   "type": "dataReading",
+   "styleCodes": [
+    "B6"
+   ],
+   "markdown": "**자료 해석 포인트.** 분해를 막은 레인끼리 LC3-Ⅱ를 비교하면 형성 정도를, 같은 조건에서 바필로마이신 유무를 비교하면 분해 정도를 읽는다."
+  }
+ ],
+ "keyFacts": [
+  "굶김 → mTOR 억제 → 자가포식 증가",
+  "LC3-Ⅱ: 자가포식소체 표지",
+  "p62: 자가포식으로 분해되는 단백질"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.autophagosome",
+   "ko": "자가포식소체",
+   "en": "autophagosome",
+   "definition": "세포질 성분을 이중막으로 둘러싼 소포로, 리소좀과 융합하여 내용물을 분해한다"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.autophagy-flux-lc3.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.cell-structure.protein-targeting",
+  "mdeet-cell-biology.cell-structure.cytoskeleton",
+  "mdeet-cell-biology.cell-structure.cell-cycle",
+  "mdeet-cell-biology.cell-structure.cell-junctions",
+  "mdeet-cell-biology.cell-structure.secretory-pathway",
+  "mdeet-cell-biology.cell-structure.cell-fractionation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/cell-structure/sections/mdeet-cell-biology.cell-structure.autophagy.json",
+ "prerequisites": []
+}

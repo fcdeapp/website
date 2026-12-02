@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "gynecology.benign-pelvic-masses.adnexal-risk",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.002",
+      "sourceSha256": "7c418d8ebd553fec91e2f2c51156a26a3b968d989344056f47a2f64f727505d1",
+      "sourceLengthUtf16": 285,
+      "annotations": [
+        {
+          "id": "ann.d18b791cae525fa9209c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 14,
+            "end": 60,
+            "exact": "악성 가능성, 현재의 응급 합병증, 증상과 생식 기능에 대한 영향을 따로 정리한다.",
+            "prefix": "부속기 종괴의 평가에서는 ",
+            "suffix": " 악성 가능성이 낮은 병변도 염전이나 출혈로 긴급 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "구조·기능의 연결 또는 실제 판단의 적용 조건을 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.003",
+      "sourceSha256": "53fc41dd025c7991d3fd1e8b070520ec6503eba3a137e9d52afde6dc06953e2b",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.004",
+      "sourceSha256": "488759fc788506a65fcc9444df3b2ee80c638747dd17dcdfed8bdabd7fa953b9",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.006",
+      "sourceSha256": "ac41d1f1d2c2d485bc2af5ee611e5488f25cb0f28f04875a736fdc6a2364e6a3",
+      "sourceLengthUtf16": 329,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.007",
+      "sourceSha256": "c6335846777b094aa9e653b730c57228aa810e756efd9778df4efc61ce2a5535",
+      "sourceLengthUtf16": 279,
+      "annotations": [
+        {
+          "id": "ann.46f07c547da3f09d27a8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 259,
+            "end": 261,
+            "exact": "근종",
+            "prefix": "는 그 임상 맥락으로 다룬다. 자궁 기원이 확인된 ",
+            "suffix": "도 부속기 분류의 표적이 아니다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C06.leiomyoma",
+          "targetDocumentId": "gynecology.benign-pelvic-masses.uterine-leiomyoma"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.008",
+      "sourceSha256": "a24c9af804999a7f51605317c69f4f7a3cd13a3249a5a6f47984e5c95feac93d",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.010",
+      "sourceSha256": "7a8a1b520380b46473640626a77488b8597e535c274db633785d535b656bf182",
+      "sourceLengthUtf16": 288,
+      "annotations": [
+        {
+          "id": "ann.88839bbfd5e546a72775",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 69,
+            "end": 75,
+            "exact": "자궁샘근육증",
+            "prefix": "는 단독 검사가 아니다. 폐경 전에는 자궁내막증과 ",
+            "suffix": ", 근종 및 염증성 상태 등에서도 상승할 수 있어 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C06.adenomyosis",
+          "targetDocumentId": "gynecology.benign-pelvic-masses.adenomyosis"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.011",
+      "sourceSha256": "f8c43d0b639f93a362dfff7fde99404b2c2c4d7e0aaa6020f4436b26a1c53d3f",
+      "sourceLengthUtf16": 308,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.012",
+      "sourceSha256": "fea16b4c9f2a1e17e240001e27defda4d955ca2e20120606e739f52f2f2af93a",
+      "sourceLengthUtf16": 285,
+      "annotations": [
+        {
+          "id": "ann.723fcd7dd89080056c32",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 158,
+            "end": 184,
+            "exact": "이 값은 450%의 암 위험이라는 뜻이 아니다.",
+            "prefix": "A125가 50 IU/mL라면 지수는 450이다. ",
+            "suffix": " 같은 CA125라도 구조와 폐경 상태에 따라 선별"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "구조·기능의 연결 또는 실제 판단의 적용 조건을 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.013",
+      "sourceSha256": "2d2b332c117c6617f2746bc7a74953ac9b79197bd16ed3d9d4d50c704c0cb802",
+      "sourceLengthUtf16": 281,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.015",
+      "sourceSha256": "1257500473368109a68dc5e394e2559fad4d7821f48555983fe421c37f91fea7",
+      "sourceLengthUtf16": 290,
+      "annotations": [
+        {
+          "id": "ann.25e732ea10733fabae8b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 166,
+            "end": 197,
+            "exact": "영상의 이름이 비슷해도 관찰의 목적과 기간이 같지 않다.",
+            "prefix": "성장과 구조 변화를 감시하는 질문이 된다. 따라서 ",
+            "suffix": " 기능성 난소낭종과 양성 부속기 종괴에서 다룬 전형"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "구조·기능의 연결 또는 실제 판단의 적용 조건을 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.6ff49fc9209b9582d5ca",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 198,
+            "end": 217,
+            "exact": "기능성 난소낭종과 양성 부속기 종괴",
+            "prefix": "이름이 비슷해도 관찰의 목적과 기간이 같지 않다. ",
+            "suffix": "에서 다룬 전형적 형태와 자연경과는 이 계획의 전제"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.gynecology.benign-pelvic-masses.functional-cysts",
+          "targetDocumentId": "gynecology.benign-pelvic-masses.functional-cysts"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.016",
+      "sourceSha256": "04f3eb79c2b3c1b4a2d77e2c67a77d146a314b9ce37a04e2bce110c1dcbf1847",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.017",
+      "sourceSha256": "7a33952504dcd386b10daf3e7eab53bb524e5bb46dc171839ec5e47da4bb6bb6",
+      "sourceLengthUtf16": 283,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.019",
+      "sourceSha256": "a22f86364d0413d3d710c5de41cab8cbacf8b5a9b9d731fb59792aac9a7362d5",
+      "sourceLengthUtf16": 281,
+      "annotations": [
+        {
+          "id": "ann.274b0c8cde297c6266a8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 232,
+            "end": 247,
+            "exact": "급성 골반통의 해부학적 감별",
+            "prefix": "우에는 현재 순환과 출혈의 지속을 먼저 판단한다. ",
+            "suffix": "에 해당하는 경로를 양성 영상 범주의 추적 계획보다"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.gynecology.pelvic-pain.acute-differential",
+          "targetDocumentId": "gynecology.pelvic-pain.acute-differential"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.020",
+      "sourceSha256": "f54e1c79a8a9baef19e788a6637e01f0f38dd45cce2c4a13561ef42a61e64d30",
+      "sourceLengthUtf16": 299,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.adnexal-risk.b.021",
+      "sourceSha256": "3a87bf52c3735469228f820b6fe1c28558f6b5f126c01578f0f1cff437e842ad",
+      "sourceLengthUtf16": 290,
+      "annotations": []
+    }
+  ]
+}

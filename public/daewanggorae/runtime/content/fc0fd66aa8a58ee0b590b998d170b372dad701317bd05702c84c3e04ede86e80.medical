@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.cell-structure.cell-junctions",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "cell-structure",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "세포 연접과 세포 외 기질",
+  "en": "Cell Junctions and the Extracellular Matrix"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-junctions.lo.01",
+   "text": "밀착 연접, 부착 연접, 데스모솜, 간극 연접의 구조와 기능을 비교한다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-junctions.lo.02",
+   "text": "추적 물질 실험으로 연접의 종류를 판단한다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-junctions.lo.03",
+   "text": "세포 외 기질과 인테그린의 역할을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-junctions.b.98b56c727d99",
+   "type": "heading",
+   "level": 2,
+   "text": "네 가지 연접"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-junctions.b.4c8b05b1e1cc",
+   "type": "paragraph",
+   "markdown": "상피세포는 여러 종류의 연접으로 이웃 세포와 이어진다. 정단면 가까이의 밀착 연접은 막 단백질이 띠처럼 이어져 세포 사이 틈을 막는다. 그 덕분에 물질은 세포 사이로 새지 못하고 세포막의 운반체를 거쳐야 하며, 정단면과 기저측면의 막 단백질도 서로 섞이지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-junctions.b.af20f1851790",
+   "type": "paragraph",
+   "markdown": "부착 연접과 데스모솜은 카드헤린이 이웃 세포의 카드헤린과 결합해 세포를 붙잡는 구조이다. 부착 연접은 액틴 필라멘트에, 데스모솜은 중간 섬유에 연결되어 조직이 잡아당기는 힘에 버티게 한다. 카드헤린의 결합에는 Ca²⁺가 필요하므로 배양액에서 Ca²⁺를 빼면 세포 사이 연결이 느슨해진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-junctions.b.13721a66159b",
+   "type": "paragraph",
+   "markdown": "간극 연접은 코넥신 통로가 두 세포의 세포질을 직접 잇는 구조로, 이온과 분자량 1000 안팎보다 작은 분자만 지나간다. 심장 근육에서는 이 통로를 통해 활동 전위가 세포에서 세포로 빠르게 퍼진다. 세포 아래쪽에서는 인테그린이 세포 외 기질의 단백질과 결합해 세포를 바닥에 고정한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-junctions.b.c1bb2f1b8241",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 형광 물질을 세포 안에 주입하는 실험은 간극 연접을, 세포층 한쪽 배양액에 넣는 실험은 밀착 연접을 알아보는 것이다. 분자 크기 조건과 Ca²⁺ 제거 조건이 각각 무엇을 바꾸는지 대응시킨다."
+  }
+ ],
+ "keyFacts": [
+  "밀착 연접: 세포 사이 틈 차단",
+  "부착 연접·데스모솜: 카드헤린, Ca²⁺ 의존",
+  "간극 연접: 세포질 연결, 작은 분자만 통과"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.gap-junction",
+   "ko": "간극 연접",
+   "en": "gap junction",
+   "definition": "이웃 세포의 세포질을 직접 잇는 통로 구조"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.cell-junctions.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.secondary-active",
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-cell-biology.cell-structure.protein-targeting",
+  "mdeet-cell-biology.cell-structure.cytoskeleton",
+  "mdeet-cell-biology.cell-structure.cell-cycle",
+  "mdeet-cell-biology.cell-structure.secretory-pathway"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/cell-structure/sections/mdeet-cell-biology.cell-structure.cell-junctions.json",
+ "prerequisites": []
+}

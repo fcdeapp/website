@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dermatology.eczema-psoriasis.seborrheic-patterns",
+  "subjectId": "dermatology",
+  "chapterId": "eczema-psoriasis",
+  "title": {
+    "ko": "지루피부염과 국소 습진의 감별",
+    "en": "Seborrheic Dermatitis and Differential Diagnosis of Localized Eczema"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/dermatology/chapters/eczema-psoriasis/sections/dermatology.eczema-psoriasis.seborrheic-patterns.json",
+  "learningObjectives": [
+    {
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.lo.01",
+      "text": "피지 부위와 말라세지아/숙주 반응을 지루피부염의 임상에 연결한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.lo.02",
+      "text": "화폐상·울체성·건조성·수포성 국소 습진을 진균·건선·접촉 질환과 감별한다."
+    },
+    {
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.lo.03",
+      "text": "피부 염증 조절과 정맥 환류·장벽·노출 관리를 구별하여 결합한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "지루피부염은 피지 분포와 숙주 반응을 함께 본다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "지루피부염은 두피와 눈썹·미간, 코입술주름, 귀 주변과 앞가슴처럼 피지샘이 풍부한 부위에 생기는 재발성 염증성 피부질환이다. 얇고 경계가 덜 선명한 인설성 판이 특징적이지만 피부색과 부위에 따라 발적이나 색소 변화가 다르게 보인다. 피지가 많이 분비된다는 사실만으로 진단하지 않으며, 얼굴이 건조하고 당긴다는 증상도 지루피부염을 배제하지 않는다. 분포·병변의 두께·경과를 함께 묶어 해석한다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "말라세지아는 정상 피부에도 존재하는 효모이며, 피지 지질과 미생물의 대사, 장벽과 숙주 염증 반응의 상호작용이 지루피부염에 관여한다. 따라서 균이 검출되었다는 사실만으로 병변의 원인이 확정되지 않고, 균의 존재를 곧바로 청결 부족이나 다른 사람에게서 옮은 감염으로 설명할 수도 없다. 항진균제가 도움이 되는 것은 미생물과 관련된 자극을 줄이는 치료적 의미를 가지며, 모든 병변이 침습성 진균 감염이라는 뜻은 아니다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "영아의 두피에는 기름진 인설이 붙는 양상으로 나타날 수 있고 접힘 부위와 기저귀 부위가 함께 침범되기도 한다. 아토피피부염에서는 더 뚜렷한 가려움과 건조, 연령에 따른 다른 부위의 분포가 감별에 도움을 준다. 두 질환의 경계가 처음부터 분명하지 않을 수도 있으므로 한 시점의 두피 인설만으로 이후 경과를 예측하지 않는다. 성인의 심하고 광범위한 지루 양상에서는 동반 상태와 병력을 살피되, 흔한 국소 병변만으로 면역결핍을 단정하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.004"
+    },
+    {
+      "type": "heading",
+      "text": "두피·얼굴의 인설을 구별하는 질문",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "두피에서 판이 두껍고 경계가 명확하며 머리선 밖으로 이어지거나 다른 부위의 전형적 판·손발톱 변화가 있으면 건선을 고려한다. 지루피부염과 건선의 특징이 겹치는 양상도 있어 인설이 기름지냐 마르냐만으로 양자를 완전히 가를 수 없다. 국소 스테로이드에 반응했다는 사실 역시 두 질환을 구분하는 특이적 검사 결과가 아니다. 두피 이외의 피부와 손발톱을 함께 진찰하면 국소 소견만 볼 때보다 진단의 맥락이 분명해진다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "두피 인설에 국소 탈모나 끊어진 모발, 염증성 덩이가 동반되면 두부백선 등 모발을 침범하는 질환을 평가한다. 샴푸나 염색 뒤 귀와 목, 이마 경계를 따라 악화하는 경우에는 접촉 피부염의 노출 경로를 조사한다. 얼굴의 지속적인 인설도 지루피부염 외에 백선·접촉 반응·아토피피부염 등에서 생길 수 있다. 병변이 예상한 범위를 벗어나거나 치료 중 형태가 바뀌면 기존 진단에 맞춰 약의 강도만 높이지 않는다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "지루피부염의 치료는 말라세지아 관련 부담을 줄이는 국소 항진균 치료와 염증의 조절을 결합할 수 있다. 두피에는 모발 사이에 도달하는 제형, 얼굴에는 얇은 피부에 적합한 제형을 선택한다. 강한 스테로이드를 얼굴에 오래 사용하는 방식은 피부 위축과 혈관 확장 등의 위해를 늘릴 수 있다. 재발이 흔하므로 호전 뒤 유지 관리와 악화 시의 단기 항염증 치료를 구별하고, 실제 사용 중 자극이나 새로운 접촉 반응이 생기지 않는지도 살핀다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.008"
+    },
+    {
+      "type": "heading",
+      "text": "화폐상 습진과 원형 병변의 감별",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "화폐상 습진은 동전 모양의 비교적 경계가 뚜렷한 습진성 판으로 나타나며 팔다리, 특히 다리에 흔하다. 급성에는 진물과 작은 수포가, 만성에는 건조한 인설과 가려움이 두드러질 수 있다. 판 사이 피부의 건조와 국소 손상, 접촉 요인 또는 정맥 질환이 함께 작용할 수 있어 모양만으로 하나의 원인을 정하지 않는다. 둥근 형태는 병변의 배치를 묘사하는 단서이지 진균 감염 또는 특정 알레르기의 동의어가 아니다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "체부백선에서는 주변부의 활동성 인설과 상대적으로 옅은 중심부가 단서가 될 수 있으나 전형적인 고리 모양이 항상 유지되지는 않는다. 특히 항염증제를 사용하면 가장자리의 염증이 덜 선명해져 습진처럼 보일 수 있다. 의심될 때에는 적절한 부위에서 진균 검체를 얻고 임상 소견과 함께 해석한다. 반대로 모든 원형 인설성 판을 백선으로 취급하면 건조와 염증이 지속되는 화폐상 습진의 치료가 지연될 수 있다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "화폐상 습진에서는 병변의 염증을 조절하면서 판 사이를 포함한 건조한 피부의 장벽을 관리한다. 국소 항염증제의 반응이 불충분하면 도포 방식뿐 아니라 진균 감염과 접촉 알레르기의 가능성도 검토한다. 가피와 삼출이 있다는 이유만으로 항생제를 상시 병용하지 않고 감염의 임상 근거를 따로 평가한다. 만성적으로 재발하거나 제품 도포 부위에서 악화하면 첩포검사로 확인할 질문을 구체화하여 원인 성분의 관련성을 조사할 수 있다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.012"
+    },
+    {
+      "type": "heading",
+      "text": "울체피부염에서는 정맥 고혈압이 선행한다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "울체피부염은 하지 정맥 기능 저하에 따른 지속적인 정맥압 증가와 조직의 염증 반응에 연결된다. 종아리 근육 펌프와 정맥판막 기능이 충분하지 않으면 서 있을 때 혈액이 정체되고 부종과 피부 변화가 생길 수 있다. 발목 주변의 습진성 인설과 가려움에 갈색 색소침착, 정맥류나 만성 부종이 동반되면 이 기전을 고려한다. 색소 변화에는 헤모시데린 침착이 관여하며, 오래 지속되면 피부와 피하조직의 경화가 함께 나타날 수 있다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "양쪽 아래다리의 오랜 부종과 인설성 발적을 모두 세균성 연조직염으로 분류하면 정맥 정체의 원인을 놓친다. 그러나 울체피부염이 있다고 감염이나 혈전증이 생기지 않는 것은 아니다. 갑자기 한쪽이 더 붓고 아프거나 열감·발열과 빠른 악화가 있으면 새로 발생한 과정을 평가해야 한다. 좌우 대칭성, 증상의 속도, 압통과 전신 상태는 감별의 자료이며 어느 한 소견만으로 감염의 유무를 확정하지 않는다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "울체피부염의 국소 항염증 치료는 피부 반응을 줄이지만 정맥 고혈압 자체를 해결하지 않는다. 부종 관리와 가능한 범위의 보행·다리 올리기, 적절한 정맥 질환 평가를 함께 고려한다. 압박은 정맥 환류를 돕는 수단이지만 적용 전 동맥 관류와 동반 상태를 평가하여 적합한 방법과 강도를 정해야 한다. 피부가 붉다는 이유로 임의로 강한 압박을 가하거나, 염증이 줄었다는 이유로 하지 부종의 지속을 무시해서는 안 된다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "하지에 오래 사용하는 연고와 드레싱·접착 성분은 접촉 알레르기의 원인이 될 수 있다. 정맥 질환의 분포를 넘어 새로 번지는 습진이나 특정 재료를 댄 부위의 악화는 노출 기록과 함께 살핀다. 피부의 미란이나 궤양이 있다면 주위 피부의 습진 치료와 상처 자체의 평가를 구분한다. 뼈 돌출부의 압력과 전단이 중심인 압박손상의 기전과 달리, 울체피부염에서는 정맥 환류 장애가 반복되는 염증의 중요한 배경이다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.017"
+    },
+    {
+      "type": "heading",
+      "text": "건조습진과 한포진은 모양에서 기전으로 좁힌다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "건조습진에서는 심한 건조 위에 얕은 균열이 그물처럼 생기고 가려움과 발적이 동반될 수 있다. 나이가 많은 사람의 정강이와 건조한 계절, 과도한 세정이나 난방 노출은 장벽 손상의 맥락을 제공한다. 보습과 자극 감소에 반응하는지를 보면서 염증 부위에는 필요한 항염증 치료를 병행한다. 다만 갑작스러운 광범위 인설과 체중 감소 등 다른 증상이 있으면 계절성 건조만으로 설명하지 말고 약물과 전신 상태를 평가한다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "한포진은 손가락 옆면과 손바닥·발바닥에 깊게 박힌 듯한 작은 수포가 반복되고 이후 벗겨지는 양상으로 나타날 수 있다. 이름과 달리 단순한 땀샘 막힘으로 설명되는 질환은 아니며 발한과 접촉 자극 등이 악화에 관여할 수 있다. 한쪽에만 지속되는 수포·인설은 손발백선의 가능성을, 만성·비전형적 경과는 접촉 알레르기를 함께 조사한다. 수포가 있다는 이유만으로 한포진이라는 진단명을 붙이면 다른 손 습진의 원인을 놓칠 수 있다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "국소 병변에서 두꺼워진 피부선과 긁음이 두드러지면 가려움과 문지름이 병변을 유지하는 태선화의 역할을 평가한다. 하지만 그 부위를 가렵게 만든 초기 질환은 별도로 찾아야 한다. 손가락 사이 등 특징적인 부위의 병변과 접촉자의 가려움이 동반되면 옴과 같은 감염성 원인도 감별 범위에 포함한다. 국소 습진이라는 묘사는 이후 질문의 시작이며, 원인과 무관하게 같은 치료를 무한히 반복하는 최종 진단이 아니다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.021"
+    },
+    {
+      "type": "heading",
+      "text": "검사와 추적은 서로 다른 불확실성을 줄인다",
+      "level": 2,
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "진균 검사는 진균이 병변에 관여하는지, 첩포검사는 지연형 접촉 감작과 관련성이 있는지, 생검은 어떤 조직 반응이 있는지를 각각 묻는다. 어느 검사도 국소 피부염의 모든 원인을 한 번에 가려내지 못한다. 검사를 선택할 때에는 표적 병변과 이전 항염증·항진균 치료를 기록하고, 결과가 나와도 나이·분포·경과와 맞는지 다시 확인한다. 임상 가설이 불분명한 상태에서 검사를 많이 하는 것보다 검사별 질문을 분리하는 편이 해석에 도움이 된다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "예상한 치료에도 병변이 계속 커지거나 한쪽의 비전형적 판이 오래 유지되면 진단을 재평가한다. 노출의 지속이나 치료 사용의 어려움뿐 아니라 다른 염증성 질환과 종양성 질환 등도 상황에 따라 고려하여 전문 진찰과 생검의 필요성을 판단한다. 모든 만성 습진을 종양으로 의심한다는 뜻은 아니다. 처음 세운 진단과 맞지 않는 형태·분포·시간 경과를 구체적으로 설명할 수 있는지 점검하는 것이 재평가의 기준이다.",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.024"
+    },
+    {
+      "type": "table",
+      "id": "dermatology.eczema-psoriasis.seborrheic-patterns.b.025",
+      "data": {
+        "columns": [
+          "양상",
+          "기전/연관 단서",
+          "추가로 구별할 대상"
+        ],
+        "rows": [
+          [
+            "지루 분포의 얇은 인설",
+            "피지 부위·말라세지아/숙주 반응",
+            "건선·백선·접촉 반응"
+          ],
+          [
+            "동전 모양 습진 판",
+            "건조·국소 손상·가려움",
+            "체부백선·건선"
+          ],
+          [
+            "발목 주변 습진과 부종",
+            "정맥 고혈압·색소침착",
+            "감염·급성 혈전·접촉 알레르기"
+          ],
+          [
+            "손발의 반복 깊은 수포",
+            "수포성 습진 양상",
+            "한쪽 백선·접촉 반응"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 피부과 전문의 의학 검수 미실시",
+      "국내 허가·급여·기관별 진료 적용과 실제 호스트 앱 화면 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

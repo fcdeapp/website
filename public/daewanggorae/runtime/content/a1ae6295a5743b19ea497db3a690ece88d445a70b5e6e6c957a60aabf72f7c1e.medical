@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rheumatology.crystals.urate-lowering",
+  "subjectId": "rheumatology",
+  "chapterId": "crystals",
+  "title": {
+    "ko": "요산저하치료와 장기 관리",
+    "en": "Urate-Lowering Therapy and Long-Term Management"
+  },
+  "path": "domains/05-internal-medicine/subjects/rheumatology/chapters/crystals/sections/rheumatology.crystals.urate-lowering.json",
+  "learningObjectives": [
+    {
+      "id": "rheumatology.crystals.urate-lowering.lo.01",
+      "text": "임상적 통풍과 무증상 고요산혈증의 치료 적응증을 구분한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.lo.02",
+      "text": "목표 요산에 따른 저용량 시작·적정·예방·유지 전략을 설명한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.lo.03",
+      "text": "약물 과민반응·상호작용·심혈관 시험의 대상 차이를 치료 안전성에 적용한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "치료의 대상은 임상적 통풍이다"
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.002",
+      "type": "paragraph",
+      "markdown": "요산저하치료(urate-lowering therapy, ULT)는 체내 요산의 평형을 바꾸어 기존 MSU 결정의 용해를 촉진하고 새로운 침착의 가능성을 낮추는 장기 치료다. 치료의 필요성은 높은 검사값 하나보다 통풍이 만든 질병 부담을 기준으로 판단한다. 2020 ACR 지침은 통풍결절, 통풍에 기인한 영상상 손상, 잦은 발작을 강한 치료 적응증으로 제시하며 잦은 발작은 연간 2회 이상으로 정의한다. 발작의 횟수 외에도 결절로 인한 기능 저하와 지속적인 관절 손상은 장기 치료의 기대 이득을 높인다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.003",
+      "type": "paragraph",
+      "markdown": "첫 발작을 경험한 환자 모두에게 같은 강도로 약물 시작을 권고하지는 않는다. ACR은 합병증이 없는 첫 발작에서 일률적인 ULT 시작에 조건부로 반대하지만, 만성콩팥병 3단계 이상, 혈중 요산 9 mg/dL 초과 또는 요로결석이 동반된 경우에는 시작을 조건부로 권고한다. 이는 첫 발작이라는 사건 하나만 보지 않고 이후의 질환 부담과 치료 제약을 함께 고려한 판단이다. 이미 여러 차례 발작했으나 빈도가 낮은 환자에서도 잠재적 이득과 장기 복약의 부담을 비교하여 치료를 논의할 수 있다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.004",
+      "type": "paragraph",
+      "markdown": "무증상 고요산혈증과 임상적 통풍의 치료 적응증은 구분한다. 혈중 요산이 높은 집단에서 콩팥병이나 심혈관질환이 더 흔하다는 관찰만으로, 요산을 낮추면 그 질환의 진행을 예방한다고 결론지을 수 없다. 통풍 병력이 없는 진행 위험이 높은 만성콩팥병 환자를 대상으로 한 CKD-FIX 시험에서 알로푸리놀은 위약보다 여과율 감소를 늦추지 못했다. 이 결과는 해당 시험의 대상과 치료 목적에 대한 근거이며, 통풍을 가진 콩팥병 환자의 ULT 적응증까지 부정하는 것으로 확대하지 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "목표 농도를 유지하는 적정"
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.006",
+      "type": "paragraph",
+      "markdown": "장기 치료는 정해진 용량을 처방한 사실보다 실제 혈중 요산이 목표에 도달했는지로 조절한다. ACR이 제시한 일반 목표는 6 mg/dL 미만이며, 반복 측정에 따라 용량을 적정하는 treat-to-target 전략을 권고한다. 시작 전의 값에서 많이 낮아졌더라도 아직 목표보다 높다면 결정 용해에 충분한 환경이 지속되지 않을 수 있다. 반대로 목표에 도달한 뒤에는 그 상태가 유지되는지와 발작·결절의 시간적 변화를 함께 확인한다. 생화학적 반응과 임상적 회복은 서로 연결되지만 같은 방문에서 동시에 완성될 필요는 없다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.007",
+      "type": "paragraph",
+      "markdown": "시작 용량을 낮추는 것과 최종 유지 용량을 낮게 고정하는 것은 목적이 다르다. 낮은 시작 용량은 약물 과민반응과 초기 요산 변화에 따른 발작 부담을 줄이려는 전략이고, 이후의 용량 적정은 목표 농도를 달성하려는 과정이다. 알로푸리놀은 ACR에서 하루 100 mg 이하로 시작하며 콩팥 기능이 저하된 경우 더 낮은 시작 용량을 고려하도록 제시한다. 실제 증량은 신장·간기능과 부작용, 검사 반응을 보며 진행한다. 낮게 시작했다는 이유로 효과가 불충분한 용량을 장기간 그대로 유지하는 것은 목표 기반 치료와 맞지 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.008",
+      "type": "paragraph",
+      "markdown": "알로푸리놀 용량 적정 연구는 크레아티닌청소율에 근거한 용량을 사용해도 목표에 도달하지 못한 통풍 환자에서 단계적 증량이 목표 달성에 기여할 수 있음을 보였다. 이 근거는 신기능 저하가 있으면 증량이 언제나 금지된다는 해석을 지지하지 않는다. 그렇다고 모든 중증 콩팥병 환자에게 제한 없이 높은 용량을 허용하는 자료도 아니다. 시작 시의 안전성과 유지 치료의 효과를 구분하고, 환자의 내약성과 해당 제제의 허가 범위 안에서 반복 검사에 따라 조절하는 것이 연구 결과를 적용하는 방식이다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "생성 억제와 약물 안전성"
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.010",
+      "type": "paragraph",
+      "markdown": "알로푸리놀과 페북소스타트는 잔틴산화효소 억제를 통해 요산 생성 경로를 낮춘다. 소변으로 요산을 더 밀어내는 배설촉진제와 작용 방향이 다르므로, 콩팥 기능이나 결석 병력이 약제 선택에 미치는 영향도 같지 않다. ACR은 알로푸리놀을 만성콩팥병 환자를 포함한 통풍의 우선 일차 ULT로 권고한다. 효소를 억제하는 같은 계열에 속하더라도 과민반응과 약물 상호작용, 심혈관 위험 관련 자료와 허가 조건이 약제마다 다르므로 하나를 사용할 수 없다는 사실만으로 다른 약물의 안전성을 자동 보장하지 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.011",
+      "type": "paragraph",
+      "markdown": "알로푸리놀의 중증 피부 이상반응 위험은 HLA-B*58:01과 관련된다. ACR은 한국인·한족 중국인·태국인 등 이 대립유전자의 빈도가 높은 집단과 아프리카계 미국인에서 시작 전 검사를 조건부로 권고한다. 양성 결과는 심각한 과민반응의 위험을 바꾸는 정보로 활용하며, 음성 결과도 모든 약물 발진을 배제하지는 못한다. 시작 후 발진과 점막 병변, 발열 또는 전신 장기 이상이 발생하면 단순한 불편감으로 보고 증량을 이어갈 상황이 아니다. 약물 과민반응의 가능성을 평가하면서 중단과 대체 치료를 판단한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.012",
+      "type": "paragraph",
+      "markdown": "아자티오프린과 메르캅토푸린은 잔틴산화효소와 연결되는 대사 경로 때문에 ULT 처방 전 확인해야 하는 약물이다. 알로푸리놀 병용 시에는 이들 약물의 노출과 골수억제 위험이 증가하므로 원래 약물의 허가정보에 따른 감량과 면밀한 감시가 필요하다. 페북소스타트의 미국 허가정보에서는 아자티오프린 또는 메르캅토푸린 병용이 금기다. 같은 효소 억제제라는 이유로 두 약물의 병용 지침을 같은 문장으로 합치지 않는다. 이식 환자나 염증성 장질환 환자의 약물 목록이 특히 중요한 이유가 여기에 있다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.013",
+      "type": "paragraph",
+      "markdown": "페북소스타트의 심혈관 안전성 자료는 시험 대상과 설계에 따라 구분해서 읽는다. 기존 심혈관질환이 있는 통풍 환자의 CARES 시험에서는 복합 심혈관 사건의 비열등성과 별개로 페북소스타트군의 심혈관 사망과 전체 사망이 더 높았다. 반면 알로푸리놀을 사용하던 고령 통풍 환자를 대상으로 한 FAST 시험에서는 일차 심혈관 결과의 비열등성이 확인되었고 사망 증가가 관찰되지 않았다. 두 연구의 결과를 단순 평균하거나 한쪽만 선택하기보다, 모집 환자의 위험 수준과 제외 기준, 추적과 분석 방식이 다름을 고려해야 한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.014",
+      "type": "paragraph",
+      "markdown": "FAST는 최근 심근경색·뇌졸중이나 중증 심부전, 중증 신기능 장애가 있는 환자를 제외했으므로 그 결과를 이러한 집단에 그대로 확대할 수 없다. 또한 미국 페북소스타트 허가정보에는 심혈관 사망 경고와 알로푸리놀에 충분히 반응하지 않거나 사용할 수 없는 상황에 대한 제한이 있다. 임상시험에서 특정 안전성 결과가 보고되었다는 사실과 각 국가의 허가 적응증은 별도로 확인할 정보다. 약제 선택 기록에는 과거 심혈관 사건과 알로푸리놀의 반응·내약성을 포함해 실제 판단 근거를 남긴다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "배설촉진제와 불응성 질환"
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.016",
+      "type": "paragraph",
+      "markdown": "요산 배설촉진제는 세뇨관 재흡수에 영향을 주어 소변으로 배설되는 요산을 늘리는 접근이다. 약리 표적이 존재해도 여과 능력이 크게 줄어든 상황에서는 충분한 임상 효과를 얻기 어렵고, 소변 요산 부하가 늘면 결석 위험이 문제가 될 수 있다. ACR은 중등도 이상 만성콩팥병에서 프로베네시드보다 잔틴산화효소 억제제를 우선한다. 배설촉진제를 단독 또는 병용으로 고려할 때에는 이전 결석과 신기능, 동반 약물 및 실제 목표 달성 여부를 평가한다. 단순히 소변 배설량이 낮다는 이유만으로 약제 선택을 끝내지 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.017",
+      "type": "paragraph",
+      "markdown": "페글로티케이스는 요산을 더 용해되기 쉬운 대사산물로 바꾸는 재조합 효소 제제로, 통상적인 경구 치료로 조절되지 않는 일부 만성 통풍에서 사용되는 정맥 치료다. 주입 반응과 면역원성에 대한 감시가 필요하며, G6PD 결핍에서는 용혈과 메트헤모글로빈혈증 위험 때문에 금기다. 미국 허가정보의 면역조절제 병용과 주입 전 요산 측정은 효과 저하 및 안전성 평가와 연결된다. 이는 일반적인 첫 ULT를 대신하는 간단한 선택지가 아니며, 약제의 공급·허가 조건과 환자의 난치성 질병 부담을 함께 고려하는 치료다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "초기 예방과 지속적인 추적"
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.019",
+      "type": "paragraph",
+      "markdown": "ULT를 시작하거나 적정하는 초기에는 항염증 예방치료를 함께 고려한다. 혈중 요산이 낮아지는 동안에도 기존 결정 부담이 남고 침착물이 변하므로 발작이 생길 수 있기 때문이다. ACR은 적절한 항염증 예방치료를 적어도 3~6개월 시행하고 이후 발작이 계속되는지 평가하여 연장을 판단하도록 권고한다. 예방치료의 선택은 콜히친과 NSAID, 글루코코르티코이드의 독성 및 동반 질환에 따라 달라진다. 예방 기간의 제시와 모든 환자에게 동일 약물을 동일 용량으로 투여한다는 처방은 구분해야 한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.020",
+      "type": "paragraph",
+      "markdown": "추적에서는 요산 농도와 함께 실제 복용량, 누락과 중단 사유, 부작용을 확인한다. 목표에 도달하지 못한 원인이 불충분한 적정인지 복용 지속의 어려움인지, 다른 약물이나 생리 상태의 변화인지에 따라 다음 조치가 달라진다. 결절의 크기와 기능, 발작 횟수는 비교할 수 있도록 일정한 방식으로 기록한다. 초기의 발작 감소만으로 요산 농도를 더는 확인하지 않거나, 목표에 도달한 한 차례 검사만으로 이후 재상승을 고려하지 않는 접근은 누적 침착의 시간적 성격을 반영하지 못한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.021",
+      "type": "paragraph",
+      "markdown": "약을 중단하면 요산 농도가 다시 오를 수 있으므로 목표를 달성한 뒤에도 유지 치료의 필요성을 설명한다. ACR은 ULT를 중단하기보다 지속하는 방향을 조건부로 권고한다. 요산 농도가 낮아졌다는 검사 결과를 투약 종료 신호로 받아들이면 장기간 형성된 결정이 충분히 줄기 전에 치료가 중단될 수 있다. 반대로 약물 과민반응이나 중대한 위해가 생긴 경우의 중단은 이런 유지 원칙과 다른 문제다. 치료를 지속할지의 판단에는 임상적 관해, 잔존 결절과 위해, 환자의 선호를 구체적으로 반영한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.022",
+      "type": "paragraph",
+      "markdown": "생활 조절과 동반 질환 관리는 장기 치료의 지속성을 뒷받침한다. 과도한 음주와 고과당 음료를 줄이고 체중을 관리하는 접근은 건강상의 이득이 있지만, 필요한 ULT를 식이요법만으로 대체하는 근거는 아니다. 고혈압과 심혈관 위험, 콩팥 기능을 평가하면서 요산을 높일 수 있는 약물을 안전하게 조정할 수 있는지도 검토한다. 발작이 없던 기간과 검사값의 변화를 치료 목표에 연결하면, 증상이 있을 때만 약을 찾는 방식에서 지속적인 질환 조절로 관리의 초점이 이동한다."
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering.b.023",
+      "type": "table",
+      "data": {
+        "columns": [
+          "관리 단계",
+          "확인할 내용",
+          "판단의 기준"
+        ],
+        "rows": [
+          [
+            "시작 결정",
+            "발작·결절·통풍 기인 손상과 위험 조건",
+            "임상적 질병 부담"
+          ],
+          [
+            "적정",
+            "반복 요산·내약성·실제 복용",
+            "목표 농도 도달과 안전성"
+          ],
+          [
+            "초기 예방",
+            "발작 지속과 약제 위해",
+            "예방 기간 이후에도 재평가"
+          ],
+          [
+            "유지",
+            "요산 재상승·결절·기능·중단 사유",
+            "한 번의 정상 검사보다 지속 경과"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 류마티스 전문의 검수 미실시",
+      "국내 제제별 허가·급여 및 모든 특수군 처방의 전수 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "rheumatology.crystals.urate-deposition",
+    "rheumatology.crystals.gout-flares",
+    "nephrology.ckd.evaluation"
+  ],
+  "relatedLessons": [
+    "rheumatology.crystals.urate-deposition",
+    "rheumatology.crystals.gout-diagnosis",
+    "rheumatology.crystals.gout-flares",
+    "rheumatology.crystals.cppd"
+  ]
+}

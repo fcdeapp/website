@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "nomenclature-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "벤젠 유도체의 명명",
+  "en": "Naming Benzene Derivatives"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature.lo.01",
+   "text": "관용명을 모체로 쓰는 벤젠 유도체를 구별한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature.lo.02",
+   "text": "위치 번호와 알파벳 순서를 지켜 치환 벤젠의 IUPAC 이름을 쓴다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature.b.5c4b98d69fda",
+   "type": "heading",
+   "level": 2,
+   "text": "모체 정하기"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature.b.477b582b9dd8",
+   "type": "paragraph",
+   "markdown": "벤젠 유도체 중 톨루엔, 페놀, 아닐린, 벤조산, 벤즈알데하이드, 아세토페논 등은 관용명을 그대로 모체 이름으로 쓴다. 우선순위가 가장 높은 작용기가 붙은 모체를 고르고, 그 작용기가 붙은 탄소를 1번으로 한다. 카복실산은 알데하이드, 케톤, 알코올, 아민보다 우선한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature.b.c6c6e22189a2",
+   "type": "heading",
+   "level": 2,
+   "text": "번호와 이름 순서"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature.b.b00ff3559d22",
+   "type": "paragraph",
+   "markdown": "1번에서 시작해 나머지 치환기의 위치 번호 조합이 가장 작아지는 방향으로 번호를 매긴다. 치환기 이름은 번호와 관계없이 알파벳 순서로 쓰며, di-, tri- 같은 접두사는 알파벳 순서에 넣지 않는다. 이치환 벤젠은 o-(1,2), m-(1,3), p-(1,4)로 부르기도 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature.b.db7dd6b04e2e",
+   "type": "dataReading",
+   "styleCodes": [
+    "C11"
+   ],
+   "markdown": "**자료 해석 포인트.** 모체 작용기를 1번에 두고 시계 방향과 반시계 방향으로 각각 번호를 매겨 위치 번호 조합을 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "우선 작용기 탄소 = 1번",
+  "위치 번호 조합 최소",
+  "치환기는 알파벳 순서"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.parent-name",
+   "ko": "모체 이름",
+   "en": "parent name",
+   "definition": "치환기 이름을 붙이는 바탕이 되는 화합물의 이름"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.substituted-benzoic-name.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature",
+  "mdeet-organic-chemistry.nomenclature-structure.conformations",
+  "mdeet-organic-chemistry.nomenclature-structure.spectroscopy",
+  "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers",
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-organic-chemistry.nomenclature-structure.epoxides"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/nomenclature-structure/sections/mdeet-organic-chemistry.nomenclature-structure.aromatic-nomenclature.json",
+ "prerequisites": []
+}

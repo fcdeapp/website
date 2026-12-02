@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nephrology.glomerular.rapidly-progressive",
+  "subjectId": "nephrology",
+  "chapterId": "glomerular",
+  "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.rapidly-progressive.json",
+  "title": {
+    "ko": "급속진행 사구체신염과 초승달 병변",
+    "en": "Rapidly Progressive Glomerulonephritis and Crescentic Injury"
+  },
+  "learningObjectives": [
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.lo.01",
+      "text": "급속진행 임상 경과와 초승달의 활동성·만성성을 구별한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.lo.02",
+      "text": "항GBM·면역복합체·pauci-immune 신염을 혈청·생검·폐 침범으로 감별한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.lo.03",
+      "text": "긴급 치료와 혈장교환의 병인별 목적·한계 및 중복 양성의 추적 원칙을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.001",
+      "type": "heading",
+      "text": "임상 속도와 조직 병변을 구별하기",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.002",
+      "type": "paragraph",
+      "markdown": "급속진행 사구체신염(rapidly progressive glomerulonephritis, RPGN)은 짧은 기간에 사구체 손상과 신기능 소실이 진행하는 임상 상황을 가리킨다. 초승달은 사구체 모세혈관벽의 심한 손상 뒤 보먼공간에 세포와 기질이 축적된 병리 소견이다. 두 표현이 자주 함께 나타나지만 동의어는 아니다. 초승달이 일부 있어도 기능이 안정적인 경우가 있고, 심한 기능 저하의 정도는 초승달 비율 외에 괴사, 세뇨관 손상과 기존 만성 병변에도 좌우된다. 임상 시간축과 조직 정보를 별도로 기록한 뒤 연결해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.003",
+      "type": "paragraph",
+      "markdown": "괴사와 기저막 파열로 혈장 성분과 염증 매개체가 보먼공간에 도달하면 벽측상피세포와 유입 세포의 반응이 촉진된다. 초기의 세포성 초승달은 활동성 손상에 가까우며 이후 섬유세포성·섬유성 구조로 바뀌면서 회복 가능성이 달라진다. 그러나 형태만으로 손상이 시작된 날짜나 회복량을 정확히 계산할 수는 없다. 보존된 정상 사구체의 비율, 전반경화와 간질섬유화도 함께 보아 현재 억제할 수 있는 반응과 이미 소실된 구조를 구별한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.004",
+      "type": "paragraph",
+      "markdown": "혈뇨와 적혈구원주, 빠른 크레아티닌 상승은 긴급 평가의 조합이다. 이전 크레아티닌과 최근 소변량을 확인하고 고칼륨혈증, 산증과 폐울혈 같은 즉각적인 합병증을 평가한다. 동시에 약물·감염·혈역학과 폐쇄 등 다른 급성콩팥손상 원인이 겹치는지 살핀다. 가역적 원인을 확인하는 절차 때문에 면역성 손상에 대한 평가가 지연되어서는 안 되며, 반대로 사구체신염을 의심한다는 이유로 모든 기능 저하를 면역 반응 하나로 설명해서도 안 된다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.005",
+      "type": "heading",
+      "text": "기전 분류를 위한 동시 평가",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.006",
+      "type": "paragraph",
+      "markdown": "초기 혈액검사에는 항사구체기저막(anti-GBM) 항체와 미엘로퍼옥시다아제(MPO)·단백분해효소 3(PR3)에 대한 항호중구세포질항체(ANCA), 보체를 포함하고 임상 맥락에 따라 항핵항체·질환 특이 항체, 감염 검사와 단클론 단백 평가를 추가한다. 치료 전 검체를 확보하는 것이 유리하지만 위중한 환자에서 검체 채취나 검사 회신을 기다리느라 필요한 치료를 늦추지 않는다. 혈청 양성은 조직과 임상에 대조할 자료이며, 항체 음성도 모든 면역성 신염을 배제하지 못한다. 가능한 신속한 생검이 원인과 회복 가능성의 판단을 보완한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.007",
+      "type": "paragraph",
+      "markdown": "면역형광의 큰 분류는 선상 침착을 보이는 항기저막 질환, 과립상 침착의 면역복합체성 신염, 면역침착이 적은 pauci-immune 신염이다. 각 분류는 치료의 병인 표적을 다르게 설정한다. 다만 혼합된 양상, 비전형적 항체 검사와 제한된 표본이 존재하므로 이를 기계적인 세 칸 분류로 끝내지 않는다. 광학현미경의 괴사·초승달, 전자현미경의 침착 위치와 혈청 결과를 함께 대조하면 분류 사이의 불일치가 실제 중복 질환인지 검사 한계인지 판단할 수 있다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.008",
+      "type": "paragraph",
+      "markdown": "폐·신장 증후군이 의심되면 산소포화도, 호흡 상태와 헤모글로빈 추세, 흉부 영상을 함께 평가한다. 폐포출혈은 객혈이 없을 때도 나타날 수 있으며 폐부종과 감염이 비슷한 영상 소견을 만들 수 있다. 빈혈이 빠르게 진행하거나 저산소증이 심하면 호흡 안정화와 출혈·감염 평가를 병행한다. 항GBM 질환과 ANCA 관련 혈관염이 주요 원인이지만 이 조합 자체가 둘 중 하나를 확정하는 것은 아니므로, 감염과 심장 원인 등의 가능성도 임상에 맞게 검토한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.009",
+      "type": "heading",
+      "text": "항GBM 질환의 치료 표적",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.010",
+      "type": "paragraph",
+      "markdown": "항GBM 질환에서는 주로 제4형 콜라겐 α3 사슬의 비콜라겐 영역에 대한 자가항체가 신장과 폐의 기저막 손상을 일으킨다. 신장 침범만 나타날 수도 있고 폐포출혈이 겹칠 수도 있다. 혈청 항체와 기저막을 따른 선상 IgG 침착이 진단의 핵심 자료지만 일부에서는 통상 검사로 혈중 항체가 검출되지 않아 조직이 결정적 역할을 한다. 빠르게 진행하는 경과에서 한 번의 음성 혈청 결과를 이유로 강한 임상 의심을 즉시 철회하지 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.011",
+      "type": "paragraph",
+      "markdown": "항GBM 질환의 치료는 이미 존재하는 항체를 제거하고 새 항체 생성을 억제하며 조직의 염증 반응을 줄이는 세 목표를 가진다. 혈장교환, 시클로포스파미드와 글루코코르티코이드의 병용은 이 목적에 대응한다. 진단이 강하게 의심되고 장기 손상이 진행하는 상황에서는 확진 절차와 치료 준비를 병행한다. 혈장교환은 항체를 제거할 수 있지만 생성 자체를 막는 치료는 아니므로 면역억제 없이 시행했을 때의 효과와 병용 치료의 목적을 혼동하지 않는다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.012",
+      "type": "paragraph",
+      "markdown": "치료 시작 당시 투석이 필요한지, 생검에서 정상 사구체가 얼마나 남았는지와 만성 손상의 정도는 신장 회복 가능성을 판단하는 자료다. 투석 의존 상태이고 충분한 표본에서 초승달이 전반적이거나 광범위한 전반경화가 있으며 폐출혈이 없는 경우에는 집중 치료의 이익이 매우 제한적일 수 있다. 그러나 투석 필요성 하나만으로 모든 환자의 치료를 포기하지 않는다. 폐포출혈은 신장 회복과 별개의 생명 위협이므로 장기별 치료 목표를 따로 평가해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.013",
+      "type": "paragraph",
+      "markdown": "항GBM 항체와 ANCA가 함께 양성인 중복 질환은 초기에는 항GBM 손상의 긴급성을 가지면서 장기적으로 혈관염의 재발 위험도 가질 수 있다. 따라서 한 종류의 항체 양성을 확인한 뒤 다른 검사를 생략하지 않는다. 항GBM 단독 질환에서 일반적으로 장기 유지 면역억제가 필요하지 않다는 원칙을 중복 양성 환자에게 그대로 적용하면 재발 위험을 놓칠 수 있다. 초기 관해 유도와 이후 유지 치료의 필요성은 서로 다른 병인과 시간축을 반영한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.014",
+      "type": "heading",
+      "text": "ANCA 관련 및 면역복합체성 손상",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.015",
+      "type": "paragraph",
+      "markdown": "ANCA 관련 신염은 괴사와 초승달이 심해도 면역형광 침착이 적은 양상을 보일 수 있다. MPO 또는 PR3 항체와 상기도·폐·피부·신경 등 장기 침범을 평가하되 신장에 국한된 표현도 가능하다. 항체가 음성이어도 pauci-immune 신염이 존재하며, 감염이나 약물이 ANCA 양성과 비슷한 임상상을 만들 수도 있다. 혈청 결과를 질환명으로 치환하기보다 조직과 전신 소견이 같은 기전을 가리키는지 확인하는 과정이 필요하다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.016",
+      "type": "paragraph",
+      "markdown": "장기를 위협하는 ANCA 관련 신염의 관해 유도에는 리툭시맙 또는 시클로포스파미드와 글루코코르티코이드를 중심으로 한 치료를 고려한다. 선택은 중증도와 재발 여부, 항체 유형, 가임력과 이전 누적 노출, 감염 위험 등에 따라 달라진다. 스테로이드의 위해를 줄이는 전략은 중요하지만 신속한 염증 억제라는 목적과 균형을 이루어야 한다. 임상시험에서 검증된 감량 전략과 임의로 조기에 약을 중단하는 행동을 같은 것으로 설명해서는 안 된다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.017",
+      "type": "paragraph",
+      "markdown": "ANCA 관련 혈관염에서 혈장교환을 모든 환자에게 추가하는 접근은 근거가 부족하다. PEXIVAS에서는 전체 연구 집단의 사망 또는 말기신장질환 복합 결과에 유의한 개선이 확인되지 않았다. 다만 심한 신기능 저하나 빠른 악화, 저산소증을 동반한 폐포출혈 등에서는 기대 이익과 중증 감염 위험을 개별적으로 비교하여 고려한다. 이 판단은 항GBM 중복 질환에서 항체 제거를 목적으로 혈장교환을 시행하는 근거와 구별해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.018",
+      "type": "paragraph",
+      "markdown": "면역복합체성 초승달 신염에는 IgA 신병증, 루푸스 신염과 감염관련 신염 등 서로 다른 원인이 포함된다. 조직의 초승달 비율보다 먼저 원인과 현재 기능 저하의 속도를 확인해야 한다. 특히 감염성 심내막염은 저보체혈증, 혈뇨와 신기능 저하를 만들고 ANCA가 양성인 예도 있어 혈관염과 혼동될 수 있다. 발열과 심잡음, 배양 및 영상의 맥락을 확인하여 활동성 감염을 놓친 상태에서 면역억제만 강화하는 상황을 피한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.019",
+      "type": "heading",
+      "text": "긴급 치료 이후의 재평가",
+      "level": 2
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.020",
+      "type": "paragraph",
+      "markdown": "치료가 시작된 뒤에는 신기능과 소변량뿐 아니라 산소화와 출혈, 감염의 변화를 함께 본다. 고칼륨혈증이나 폐부종에 대한 신대체요법이 필요해도 염증 조절의 효과가 나타나기 전의 보조 치료일 수 있다. 크레아티닌 한 번의 상승이나 항체 역가 하나로 실패를 판정하지 않으며, 회복 지연이 활동성 질환, 이미 남은 만성 손상, 약물 독성 또는 새 감염 중 무엇과 연결되는지 재평가한다. 원인에 따라 치료를 강화할 수도 줄일 수도 있어야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.021",
+      "type": "paragraph",
+      "markdown": "관해 이후에는 재발 위험과 치료 독성이 추적의 두 축이 된다. 혈뇨가 남았다고 모두 활동성 신염으로 보거나 항체 역가 상승만으로 임상 재발을 확정하지 않는다. 반대로 새로운 단백뇨 증가, 기능 저하나 폐·신경 증상이 있으면 이전의 안정 상태와 비교하여 재발을 평가한다. 감염 예방, 혈구 수와 약물 관련 부작용의 관찰을 지속하면서 질환별 유지 치료를 조정한다. 초기의 빠른 진단과 장기 관리는 서로 다른 단계이지만 같은 원인 분류에 근거해야 한다."
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive.b.022",
+      "type": "table",
+      "data": {
+        "title": "초승달 신염의 기전과 치료 표적",
+        "columns": [
+          "기전",
+          "대표 자료",
+          "치료를 결정하는 연결"
+        ],
+        "rows": [
+          [
+            "항GBM",
+            "선상 IgG·항GBM 항체",
+            "항체 제거·생성 억제·염증 조절"
+          ],
+          [
+            "면역복합체성",
+            "과립상 침착·원인별 혈청/감염 소견",
+            "원인에 따른 치료; 감염 여부 우선 확인"
+          ],
+          [
+            "Pauci-immune",
+            "괴사/초승달에 비해 적은 침착·MPO/PR3",
+            "혈관염 관해 유도; 혈장교환 개별 판단"
+          ],
+          [
+            "항GBM/ANCA 중복",
+            "두 항체·조직·전신 표현의 결합",
+            "항GBM의 긴급성과 혈관염 재발 추적"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "신장내과 전문의의 독립 검수 및 학습자 대상 검토 미실시.",
+      "약제별 국내 허가·급여·처방 용량은 이 초안의 확인 범위에 포함하지 않음.",
+      "ADVOCATE 철회 이후 avacopan의 임상적 위치와 국가별 규제 현황은 후속 전문 검토 대상으로 보류함."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "physiology.renal.filtration",
+    "immunology.autoimmunity.renal-immunofluorescence",
+    "nephrology.acute.aki",
+    "nephrology.ckd.evaluation"
+  ]
+}

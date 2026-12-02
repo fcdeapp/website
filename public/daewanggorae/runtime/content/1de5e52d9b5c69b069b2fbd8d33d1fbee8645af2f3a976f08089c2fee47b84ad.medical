@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "gynecology.benign-pelvic-masses.cavity-polyps",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.002",
+      "sourceSha256": "e8a9ae83464460aa9a22d69d4deff273c2cb7c31af740defc0beb7c4a0ab1fd3",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.003",
+      "sourceSha256": "a514641c5579ae39610037def823ccbb88fec49e4c2c472a8e0cd3aeda1491a1",
+      "sourceLengthUtf16": 283,
+      "annotations": [
+        {
+          "id": "ann.40fb92ccec369d98f41f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 246,
+            "end": 283,
+            "exact": "국소 병변의 존재와 증상에 대한 기여는 차례로 판단할 두 질문이다.",
+            "prefix": "상, 폐경 여부 및 다른 내막 위험을 함께 본다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "구조·기능의 연결 또는 실제 판단의 적용 조건을 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.004",
+      "sourceSha256": "bd9c1c76ded7a91552fd4c1994d35105298448ff1d93be9ad69a03e23609b95b",
+      "sourceLengthUtf16": 267,
+      "annotations": [
+        {
+          "id": "ann.77ac1b7a9ba254d88ac3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 15,
+            "end": 21,
+            "exact": "점막하 근종",
+            "prefix": "자궁강에서 감별할 병변에는 ",
+            "suffix": "과 국소 내막 비후, 혈괴 등이 있다. 임신 관련 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C06.leiomyoma",
+          "targetDocumentId": "gynecology.benign-pelvic-masses.uterine-leiomyoma"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.005",
+      "sourceSha256": "1f649297be071cd04c0b75acc29dbb61692f281ecf0bac3d3c7a48e28a663407",
+      "sourceLengthUtf16": 264,
+      "annotations": [
+        {
+          "id": "ann.71efd7c44f1f8c94dd86",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 214,
+            "end": 232,
+            "exact": "비정상 자궁출혈의 병태생리와 평가",
+            "prefix": "복하기보다 자궁강 안의 표적이 있는지에 집중한다. ",
+            "suffix": "는 이러한 원인 분류와 국소 평가를 연결하는 배경이"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.gynecology.bleeding.abnormal-uterine-bleeding",
+          "targetDocumentId": "gynecology.bleeding.abnormal-uterine-bleeding"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.007",
+      "sourceSha256": "ceec01bba51f142c8d23c000f1603af2cd81eda9c6e11b9863078222545f80fa",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.008",
+      "sourceSha256": "c8c68902e4a32ae00f1228352c0aa21e1ada2ca4fc9fc7ae028c4921e119ceb6",
+      "sourceLengthUtf16": 299,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.009",
+      "sourceSha256": "2265c4c16dd74c08d166ff2a38431cc5136519d5a0d3398d4d8a13bc14dc7f1f",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.010",
+      "sourceSha256": "ca01e420957211a6aa780f6a560dd9e95a8cd7feedb21aeda9ddf109db135285",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.012",
+      "sourceSha256": "f5607f91398745f13dfb5f017e230aae17680fbf064ce246377e518987c8835d",
+      "sourceLengthUtf16": 252,
+      "annotations": [
+        {
+          "id": "ann.aef905b6cbfc112b2c99",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 150,
+            "end": 200,
+            "exact": "양성 내막 조각이 나왔다는 사실과 영상에서 보인 병변의 성격이 확인되었다는 판단은 다르다.",
+            "prefix": "은 표본이 표적을 포함하지 못할 수 있다. 따라서 ",
+            "suffix": " 검체를 보낼 때 채취 부위를 명확히 하면 병리 결"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "구조·기능의 연결 또는 실제 판단의 적용 조건을 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.013",
+      "sourceSha256": "b1b84bb6776cb0da7628eb8b3aae122fcef543a23f8c1dc94bf1476c642a2f0d",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.014",
+      "sourceSha256": "d92ead268fe2cc28fc03c572959b89e7de9af9788c31e7fe9f0a9f8c5aae9893",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.eacfb3134aa2fbab7266",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 197,
+            "end": 211,
+            "exact": "자궁내막증식증과 종양 위험",
+            "prefix": "는 해당 자료의 대상이 누구였는지 확인해야 한다. ",
+            "suffix": "에서 다루는 병리학적 이형성과 동반 병변의 문제는 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.gynecology.endometrium.hyperplasia",
+          "targetDocumentId": "gynecology.endometrium.hyperplasia"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.016",
+      "sourceSha256": "890d99df0c83b150fe3d2c50f3c6413c005d30553550b5cbd4baed7c1d9a9038",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.017",
+      "sourceSha256": "d96b5579b9313e406fba336b3dd46a34289d5cf3be268b79682d13797afbc551",
+      "sourceLengthUtf16": 273,
+      "annotations": [
+        {
+          "id": "ann.3327ab1c4f4d80350c63",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 60,
+            "end": 117,
+            "exact": "제거 후에는 병변이 실제로 없어졌는지와 출혈이 줄었는지, 조직 결과가 양성인지가 각각 확인되어야 한다.",
+            "prefix": "제거로 표적을 얻고 출혈 개선을 기대할 수 있다. ",
+            "suffix": " 폴립 하나가 제거되었다고 자궁내막 전체에 대한 모"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "구조·기능의 연결 또는 실제 판단의 적용 조건을 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.018",
+      "sourceSha256": "49b28487e895c30c76cbb46d3289bbcad433e6abbec848d2965f81a8a12aa5df",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "gynecology.benign-pelvic-masses.cavity-polyps.b.019",
+      "sourceSha256": "bdc4bc01426dd85788f5fae7b283e4207fff9e4576f99354661d68c72d9cf1f1",
+      "sourceLengthUtf16": 299,
+      "annotations": []
+    }
+  ]
+}

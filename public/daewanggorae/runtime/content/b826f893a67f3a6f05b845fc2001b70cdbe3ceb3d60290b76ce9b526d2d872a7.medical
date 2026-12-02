@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.membrane-transport.lipid-permeability",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "membrane-transport",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "지질 이중층의 투과성",
+  "en": "Permeability of Lipid Bilayers"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.lipid-permeability.lo.01",
+   "text": "물질의 지질 용해도와 막 투과 계수의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.lipid-permeability.lo.02",
+   "text": "투과 계수 그래프에서 단순 확산과 단백질을 통한 수송을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.lipid-permeability.b.00c058ca0444",
+   "type": "heading",
+   "level": 2,
+   "text": "단순 확산은 지질에 녹는 정도로 정해진다"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.lipid-permeability.b.756f63a660a0",
+   "type": "paragraph",
+   "markdown": "단백질이 없는 지질 이중층을 지나려면 물질이 물에서 빠져나와 소수성 탄화수소층에 녹아 들어간 뒤 반대쪽 물로 나와야 한다. 따라서 투과 계수는 물질이 물보다 기름에 녹는 정도인 분배 계수에 비례하고, 분자가 작을수록 커진다. 기체(O₂, CO₂)와 작은 소수성 분자는 빠르게, 요소나 글리세롤 같은 작은 극성 분자는 느리게, 이온과 포도당은 거의 통과하지 못한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.lipid-permeability.b.b3c59737a368",
+   "type": "equation",
+   "latex": "J = P\\,(C_1 - C_2), \\quad P = \\dfrac{K D}{x}",
+   "caption": "P는 투과 계수, K는 분배 계수, D는 막 안의 확산 계수, x는 막 두께"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.lipid-permeability.b.7ea97d45930e",
+   "type": "heading",
+   "level": 2,
+   "text": "직선에서 벗어난 점이 뜻하는 것"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.lipid-permeability.b.1fedde7770de",
+   "type": "paragraph",
+   "markdown": "여러 물질의 log P를 log K에 대해 나타내면 지질 이중층에서는 한 직선 위에 놓인다. 실제 세포막에서 어떤 물질의 투과 계수가 이 직선보다 훨씬 크면 그 물질을 옮기는 운반체나 통로 단백질이 있다는 뜻이다. 적혈구 막의 요소 수송체와 아쿠아포린이 그 예이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.lipid-permeability.b.1f047bb67ff8",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 로그 눈금 그래프에서는 세로 간격 1이 10배 차이이므로, 같은 물질의 두 점이 2칸 떨어져 있으면 투과 계수는 100배 차이이다."
+  }
+ ],
+ "keyFacts": [
+  "투과 계수 ∝ 분배 계수",
+  "작고 소수성일수록 잘 통과",
+  "직선보다 큰 투과 계수 → 수송 단백질 관여"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.partition-coefficient",
+   "ko": "분배 계수",
+   "en": "partition coefficient",
+   "definition": "물질이 물과 기름 두 층에 나뉘어 녹을 때 기름층 농도와 물층 농도의 비"
+  },
+  {
+   "conceptId": "concept.mdeet.permeability-coefficient",
+   "ko": "투과 계수",
+   "en": "permeability coefficient",
+   "definition": "단위 농도 차이당 막을 지나는 물질의 이동 속도를 나타내는 값"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.permeability-partition.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.secondary-active",
+  "mdeet-cell-biology.membrane-transport.osmosis-tonicity",
+  "mdeet-cell-biology.membrane-transport.transport-kinetics",
+  "mdeet-cell-biology.membrane-transport.endocytosis",
+  "mdeet-cell-biology.membrane-transport.na-k-pump",
+  "mdeet-cell-biology.membrane-transport.water-channels"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/membrane-transport/sections/mdeet-cell-biology.membrane-transport.lipid-permeability.json",
+ "prerequisites": []
+}

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "infectious-diseases.sepsis.recognition-differential",
+  "subjectId": "infectious-diseases",
+  "chapterId": "sepsis",
+  "path": "domains/05-internal-medicine/subjects/infectious-diseases/chapters/sepsis/sections/infectious-diseases.sepsis.recognition-differential.json",
+  "title": {
+    "ko": "패혈증의 인지와 감별",
+    "en": "Recognition and Differential Diagnosis of Sepsis"
+  },
+  "learningObjectives": [
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.lo.01",
+      "text": "Sepsis-3의 정의와 SOFA·qSOFA의 목적 및 한계를 설명한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.lo.02",
+      "text": "감염 환자에서 기저 기능과 새로운 장기 기능 저하를 구분한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.lo.03",
+      "text": "감염원과 주요 비감염성 대안을 병행 평가한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.lo.04",
+      "text": "불확실성과 긴급성을 함께 고려해 재평가 계획을 세운다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "감염이 의심되는 환자의 새로운 기능 저하"
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.002",
+      "type": "paragraph",
+      "markdown": "패혈증의 임상 판단은 감염이 있을 가능성과 새로 발생한 장기 기능장애를 연결하는 작업이다. 열이 난다는 이유만으로 패혈증을 진단하거나, 혈압이 정상이라는 이유만으로 배제하면 안 된다. 폐렴이 의심되는 환자가 산소를 새로 필요로 하거나 평소 명료하던 환자가 혼돈을 보이면 혈압 저하 이전에도 평가를 시작한다. 증상이 시작된 순서, 기저 기능, 투약과 처치, 최근 입원력을 확인하면 감염이 현재의 변화에 기여했을 가능성을 판단하는 데 도움이 된다. 원인에 대한 확신이 낮아도 진행하는 기능 저하를 지켜보기만 해서는 안 된다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.003",
+      "type": "paragraph",
+      "markdown": "2016년 Sepsis-3는 감염에 대한 조절되지 않은 숙주 반응으로 생긴 생명 위협적 장기 기능장애를 패혈증으로 정의했다. 이를 임상적으로 표현하는 기준으로 감염과 관련된 순차적 장기부전 평가(Sequential Organ Failure Assessment, SOFA) 점수의 급성 증가가 2점 이상인 상태를 제시했다. SOFA는 호흡, 응고, 간, 순환, 중추신경, 신장 기능을 모아 보는 도구다. 이 기준은 서로 다른 환자와 연구 집단에서 기능장애를 공통 언어로 표현하게 하지만, 모든 검사 결과가 나온 뒤에야 치료할 수 있다는 뜻은 아니다. 점수 산출과 원인 평가, 필요한 치료는 병행할 수 있다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.004",
+      "type": "paragraph",
+      "markdown": "기저 장기 기능장애가 알려져 있지 않으면 Sepsis-3의 임상 적용에서 기저 SOFA를 0으로 가정할 수 있다. 그러나 이미 만성 장기 기능장애가 확인된 환자에게 이 가정을 기계적으로 적용하면 새 손상의 크기를 과장할 수 있다. 반대로 기저 상태를 모른다는 이유로 모든 이상을 만성이라고 취급하면 급성 악화를 놓친다. 이전 검사와 평소 산소 사용, 의식 및 일상 기능을 가능한 범위에서 확인하고 현재 확보되지 않은 정보도 구분해 둔다. 점수의 불확실성은 임상 위험이 없다는 뜻이 아니라 해석의 제한이다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.005",
+      "type": "paragraph",
+      "markdown": "패혈성 쇼크는 패혈증 가운데 순환과 세포·대사 이상이 특히 심한 상태다. Sepsis-3의 임상 기준은 저혈량이 교정된 상태에서 평균동맥압을 65 mmHg 이상 유지하기 위해 승압제가 필요하고 젖산이 2 mmol/L를 초과하는 경우다. 두 조건을 모두 확인하기 전에도 순환 부전이 명백하면 치료를 시작한다. 기준을 충족하지 않는 저혈압이나 고젖산혈증 역시 원인 평가와 대응이 필요한 위험 신호일 수 있다. 정의는 환자군을 구분하는 기준이고, 응급 처치의 시작을 허용하는 문턱과 항상 같지는 않다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "선별 도구가 알려 주는 것과 남기는 것"
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.007",
+      "type": "paragraph",
+      "markdown": "quick SOFA(qSOFA)는 호흡수 증가, 수축기 혈압 저하, 의식 변화를 이용해 불량한 경과의 위험을 빠르게 포착하려고 제안된 도구다. 제시된 기준은 호흡수 분당 22회 이상, 수축기 혈압 100 mmHg 이하, 의식 변화이며 이 가운데 두 항목 이상이면 주의가 필요하다. 다만 음성 결과로 패혈증을 배제할 수 없고, 양성 결과로 감염 원인을 확정할 수도 없다. 점수가 높을 때 해야 할 일은 진단명을 자동 부여하는 것이 아니라 장기 기능과 감염 가능성을 더 신속하게 평가하는 것이다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.008",
+      "type": "paragraph",
+      "markdown": "2026년 성인 Surviving Sepsis Campaign 지침은 병원 내 급성 질환 성인의 패혈증 선별에서 qSOFA 하나만 사용하는 것보다 NEWS·NEWS2, MEWS 또는 SIRS를 사용하도록 권고한다. 이 권고는 어느 도구든 양성이면 패혈증이라는 뜻이 아니다. 선별에서는 놓치는 환자를 줄이는 성격이 중요하고, 진단에서는 감염 및 기능장애의 다른 원인을 가려야 한다. 빈맥과 호흡수 증가를 잘 포착하는 도구는 감염 외 상황에서도 자주 경고할 수 있다. 경고 이후 누가 환자를 보고 어떤 자료를 확인할지까지 연결되어야 선별 체계가 작동한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.009",
+      "type": "paragraph",
+      "markdown": "SIRS 항목은 체온, 맥박, 호흡, 백혈구와 같은 전신 반응을 살핀다. 이 반응은 감염에서도 나타나지만 수술, 외상, 췌장염 등에서도 생길 수 있다. 한편 면역 반응이 약하거나 약물의 영향을 받는 감염 환자는 전형적인 반응이 두드러지지 않을 수 있다. 따라서 SIRS는 패혈증에 반드시 필요하지도 충분하지도 않다. 같은 이유로 염증 지표 하나에 진단을 맡길 수 없다. 검사 수치의 변화가 감염 가능성을 높였는지, 낮췄는지와 별개로 현재 어떤 장기가 위험한지를 계속 확인해야 한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.010",
+      "type": "paragraph",
+      "markdown": "프로칼시토닌이나 다른 바이오마커는 임상 맥락을 보완할 수 있으나 초기 항균치료를 시작할지 결정하는 단독 기준이 되지 못한다. 결과가 낮아도 감염 부위와 발병 시점, 숙주 상태에 따라 감염 가능성이 남고, 높아도 감염만을 원인으로 단정하기 어렵다. 특히 쇼크 환자에서 이 검사 결과를 기다리느라 필요한 치료가 늦어지지 않도록 한다. 반면 치료가 진행된 뒤 중단 시점을 판단할 때의 검사 역할은 별도로 검토할 수 있다. 같은 검사라도 시작 결정과 중단 결정에서 묻는 질문과 필요한 근거가 다르다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "감염원과 비감염성 원인을 함께 찾기"
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.012",
+      "type": "paragraph",
+      "markdown": "감염원 탐색에서는 먼저 증상과 진찰이 가리키는 해부학적 부위를 정리한다. 호흡기 증상과 산소 요구량, 배뇨 증상과 폐쇄 가능성, 복통과 복막 자극, 피부 병변과 삽입 기구를 확인하는 이유는 검사 목록을 늘리기 위해서가 아니다. 어떤 검체가 의미 있고 어떤 부위에 배액이나 감압이 필요한지 결정하기 위해서다. 병력 청취가 어려운 환자에서는 보호자와 이전 기록이 단서를 줄 수 있다. 다만 검사에서 우연히 발견된 이상을 현재의 기능 저하를 충분히 설명하는 감염원으로 곧바로 채택해서는 안 된다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.013",
+      "type": "paragraph",
+      "markdown": "소변이나 호흡기 검체에서 미생물이 검출되어도 그 부위가 실제 감염원인지 따져야 한다. 집락화와 오염은 특히 기구 사용이나 최근 의료 노출이 있는 환자에서 판단을 어렵게 한다. 반대로 혈액배양이 음성인 상태에서도 임상적으로 감염이 유력할 수 있다. 미생물검사의 결과, 영상, 국소 증상, 장기 기능의 경과가 하나의 설명과 얼마나 잘 맞는지를 검토한다. 불확실성을 줄이는 가장 유용한 다음 검사가 무엇인지 먼저 정하면, 의미가 불분명한 양성 결과를 추가로 만들어 진단을 더 흐리는 일을 줄일 수 있다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.014",
+      "type": "paragraph",
+      "markdown": "비감염성 질환도 발열, 혈압 저하, 젖산 상승과 장기 기능장애를 만들 수 있다. 출혈과 심인성 쇼크, 폐색전증 같은 순환 장애, 중증 췌장염, 약물·독성 반응, 내분비 응급질환 등은 임상 상황에 따라 감별한다. 모든 환자에게 같은 검사를 일괄 적용하기보다 증상 시작의 급격함, 흉통이나 출혈 단서, 노출력, 심장과 폐의 소견이 각 가설에 맞는지 살핀다. 감염과 비감염성 원인은 동시에 존재할 수도 있다. 하나의 진단이 확인되었다고 나머지 설명이 모두 사라지는 것은 아니다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.015",
+      "type": "paragraph",
+      "markdown": "예를 들어 폐렴이 의심되는 환자의 저혈압이 심해졌을 때 이를 곧바로 혈관 확장의 진행으로만 해석하면 위험하다. 새 흉통, 급격한 산소화 악화, 심기능 변화가 동반되면 다른 순환 부전의 가능성을 다시 살핀다. 반대로 감염이 명백하지 않은 상태에서 저혈압이 심하다고 경험적 항균제를 시작한 뒤에도 진단 탐색은 계속되어야 한다. 초기 처치는 불확실성 아래의 위험 판단이며 최종 원인 판정과 구분된다. 이후의 자료가 초기 가설과 맞지 않으면 치료를 유지할 근거도 다시 검토한다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "판단의 시간축과 재평가"
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.017",
+      "type": "paragraph",
+      "markdown": "초기 평가에서는 감염의 개연성과 즉각적인 생리적 위험을 서로 다른 축으로 정리하면 유용하다. 감염이 확실하지 않아도 쇼크가 있으면 지연의 위험이 크고, 쇼크가 없으며 감염 가능성도 낮으면 짧은 시간 안의 추가 평가가 불필요한 항균제 노출을 줄일 수 있다. 2026년 지침도 패혈성 쇼크 및 감염 가능성이 높은 패혈증과, 쇼크 없이 감염 여부가 아직 불확실한 경우를 나누어 접근한다. 구체적인 채취·투약 시점과 감염원 처치는 미생물검사·항균치료와 감염원 조절에서 다룬다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.018",
+      "type": "paragraph",
+      "markdown": "재평가에서는 단일 검사값보다 같은 환자의 변화가 중요하다. 새로 필요한 산소, 승압제의 증감, 의식과 피부 관류, 소변량의 경과를 함께 보면 초기 진단과 처치가 현재 상황을 설명하는지 확인할 수 있다. 검사 수치가 좋아져도 지지 치료가 더 많이 필요해졌다면 회복이라고 판단하기 어렵다. 반대로 기능 회복이 진행 중인데 일부 염증 지표가 늦게 떨어진다고 치료 실패를 단정하지 않는다. 평가 시각과 그때의 지지 수준을 같이 기록해야 서로 다른 시점의 수치를 공정하게 비교할 수 있다."
+    },
+    {
+      "id": "infectious-diseases.sepsis.recognition-differential.b.019",
+      "type": "paragraph",
+      "markdown": "패혈증은 확진 검사 하나로 진단 과정이 종료되는 질환이 아니다. 최초 의심 시점에는 가능한 감염원과 위험한 기능장애를 찾고, 초기 처치 뒤에는 예상했던 반응이 나타나는지 확인하며, 결과가 모이면 감염의 위치와 병원체, 비감염성 대안을 다시 정리한다. 이 과정에서 진단의 확신은 높아질 수도 낮아질 수도 있다. 환자 인계에는 진단명뿐 아니라 아직 해결되지 않은 질문과 악화 시 다시 볼 기준이 필요하다. 불확실성을 명확히 표현하는 일은 치료를 미루는 이유가 아니라 다음 평가를 정확하게 만드는 수단이다."
+    }
+  ],
+  "relatedLessons": [
+    "infectious-diseases.sepsis.dysregulated-response",
+    "infectious-diseases.sepsis.perfusion-assessment",
+    "infectious-diseases.sepsis.microbiology-source-control",
+    "infectious-diseases.sepsis.organ-support-reassessment",
+    "critical-care.shock.hemodynamics",
+    "infectious-diseases.antibiotics.stewardship",
+    "critical-care.respiratory.ventilation-oxygenation"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "감염내과·중환자의학 독립 전문가 검수 미실시.",
+      "2026 지침은 공식 공개 권고를 확인했으며 모든 근거표·저널 전문 검토는 미실시.",
+      "국내 기관별 내성·약제 용량·실제 진료 프로토콜은 별도 검토가 필요함."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

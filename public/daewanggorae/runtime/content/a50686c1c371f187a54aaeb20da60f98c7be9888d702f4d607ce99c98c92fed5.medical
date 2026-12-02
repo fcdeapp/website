@@ -1,0 +1,114 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.gene-regulation.lac-operon",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "gene-regulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "원핵생물의 유전자 발현 조절: 젖당 오페론",
+  "en": "Prokaryotic Gene Regulation: the lac Operon"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.lo.01",
+   "text": "젖당 오페론의 구조와 음성 조절을 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.lo.02",
+   "text": "시스 작용 요소와 트랜스 작용 인자를 구별한다."
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.lo.03",
+   "text": "부분 이배체 실험 결과를 해석한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.b.008b5971c1da",
+   "type": "heading",
+   "level": 2,
+   "text": "구조와 기본 조절"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.b.e60217fd7ded",
+   "type": "paragraph",
+   "markdown": "대장균의 젖당 오페론은 프로모터, 작동자, 그리고 lacZ·lacY·lacA 구조 유전자로 이루어지며 하나의 mRNA로 함께 전사된다. 따로 떨어진 lacI 유전자는 억제 단백질을 만든다. 젖당이 없으면 억제 단백질이 작동자에 결합해 RNA 중합 효소의 전사를 막는다. 젖당이 있으면 그 이성질체(알로락토스)가 억제 단백질에 결합해 모양을 바꾸고, 억제 단백질이 작동자에서 떨어져 전사가 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.b.72e100b3fa85",
+   "type": "paragraph",
+   "markdown": "포도당이 있으면 cAMP 농도가 낮아 CAP-cAMP 복합체에 의한 활성화가 약해지므로, 젖당이 있어도 발현이 낮게 유지된다. 그래서 오페론 조절 실험은 대개 포도당이 없는 조건을 기본으로 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.b.b13a61f9ac19",
+   "type": "heading",
+   "level": 2,
+   "text": "시스와 트랜스"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.b.4958a0322228",
+   "type": "paragraph",
+   "markdown": "억제 단백질은 세포질에 퍼지는 단백질이므로 다른 DNA 분자에 있는 오페론에도 작용한다(트랜스 작용). 반면 작동자는 단백질이 결합하는 DNA 자리이므로 자신과 같은 DNA 분자의 유전자만 조절한다(시스 작용). 야생형 lacI를 가진 F′ 플라스미드를 넣어 조절이 회복되면 결함은 억제 단백질 쪽, 회복되지 않으면 작동자 쪽이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.b.665b597f6763",
+   "type": "paragraph",
+   "markdown": "유도체와 결합하지 못하는 억제 단백질(초억제자)은 젖당이 있어도 작동자에서 떨어지지 않는다. 야생형 억제 단백질을 더해도 이 돌연변이 억제 단백질이 작동자를 계속 막으므로 우성으로 나타난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.lac-operon.b.db255f029c31",
+   "type": "dataReading",
+   "styleCodes": [
+    "B9",
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 오페론 선형도와 균주별 발현 표(+/−)가 함께 나온다. ① 항상 켜짐, 항상 꺼짐, 정상 조절을 먼저 분류하고, ② 부분 이배체 행에서 회복 여부로 시스·트랜스를 판정한다."
+  }
+ ],
+ "keyFacts": [
+  "억제 단백질은 트랜스로, 작동자는 시스로 작용한다.",
+  "lacI 결실은 야생형 lacI로 회복된다.",
+  "초억제자는 우성이다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.operator",
+   "ko": "작동자",
+   "en": "operator",
+   "definition": "억제 단백질이 결합하는 DNA 서열"
+  },
+  {
+   "conceptId": "concept.mdeet.merodiploid",
+   "ko": "부분 이배체",
+   "en": "merodiploid",
+   "definition": "일부 유전자를 두 벌 가지도록 플라스미드를 도입한 세균"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.lac-operon-merodiploid.001",
+  "question.mdeet.bio.genetics.ara-operon-regulation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.gene-regulation.rna-interference",
+  "mdeet-genetics.gene-regulation.eukaryotic-transcription",
+  "mdeet-genetics.gene-regulation.trp-operon",
+  "mdeet-genetics.gene-regulation.epigenetics",
+  "mdeet-genetics.gene-regulation.transcription-factor-domains",
+  "mdeet-genetics.gene-regulation.x-inactivation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/gene-regulation/sections/mdeet-genetics.gene-regulation.lac-operon.json",
+ "prerequisites": []
+}

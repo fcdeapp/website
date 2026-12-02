@@ -1,0 +1,87 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.linkage.tetrad-analysis",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "linkage",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "사분자 분석",
+  "en": "Tetrad Analysis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.linkage.tetrad-analysis.lo.01",
+   "text": "순서 사분자에서 제1 분열 분리와 제2 분열 분리를 구별한다."
+  },
+  {
+   "id": "mdeet-genetics.linkage.tetrad-analysis.lo.02",
+   "text": "제2 분열 분리 빈도로 유전자와 동원체 사이 거리를 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.linkage.tetrad-analysis.b.70686cf8dd44",
+   "type": "heading",
+   "level": 2,
+   "text": "감수 분열의 산물이 그대로 남는 자낭"
+  },
+  {
+   "id": "mdeet-genetics.linkage.tetrad-analysis.b.26c1abd7017a",
+   "type": "paragraph",
+   "markdown": "붉은빵곰팡이 같은 자낭균류에서는 감수 분열로 생긴 4개의 핵이 한 번 더 체세포 분열하여 8개의 홀씨가 생기고, 이 홀씨들이 분열 순서대로 자낭 안에 한 줄로 늘어선다. 따라서 한 번의 감수 분열에서 생긴 산물을 모두 한꺼번에 분석하는 독특한 재료가 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.linkage.tetrad-analysis.b.6756d73f4fc0",
+   "type": "paragraph",
+   "markdown": "유전자와 동원체 사이에서 교차가 없으면 상동 염색체가 감수 1분열에서 갈라지므로 대립유전자 배열이 4 : 4가 된다(제1 분열 분리). 교차가 한 번 일어나면 같은 염색체의 두 염색 분체가 서로 다른 대립유전자를 가지게 되어 감수 2분열에서야 대립유전자가 갈라지고, 배열은 2 : 2 : 2 : 2 또는 2 : 4 : 2가 된다(제2 분열 분리).",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.linkage.tetrad-analysis.b.9b3d3e6bca99",
+   "type": "equation",
+   "latex": "\\text{유전자–동원체 거리(cM)} = \\dfrac{1}{2} \\times \\dfrac{\\text{제2 분열 분리 자낭 수}}{\\text{전체 자낭 수}} \\times 100",
+   "caption": "교차가 일어난 자낭에서도 염색 분체 4개 중 2개만 재조합형"
+  },
+  {
+   "id": "mdeet-genetics.linkage.tetrad-analysis.b.29a9ee18871e",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 두 유전자가 동원체의 같은 쪽에 있으면 두 거리의 차가, 반대쪽에 있으면 합이 두 유전자 사이 거리이다."
+  }
+ ],
+ "keyFacts": [
+  "4 : 4 배열 = 제1 분열 분리",
+  "2 : 2 : 2 : 2, 2 : 4 : 2 = 제2 분열 분리",
+  "거리 = ½ × 제2 분열 분리 비율 × 100"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.second-division-segregation",
+   "ko": "제2 분열 분리",
+   "en": "second-division segregation",
+   "definition": "유전자와 동원체 사이의 교차로 대립유전자가 감수 2분열에서 갈라지는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.tetrad-centromere-mapping.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.linkage.linkage-mapping",
+  "mdeet-genetics.linkage.three-point-cross",
+  "mdeet-genetics.linkage.sex-linkage-nondisjunction"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/linkage/sections/mdeet-genetics.linkage.tetrad-analysis.json",
+ "prerequisites": []
+}

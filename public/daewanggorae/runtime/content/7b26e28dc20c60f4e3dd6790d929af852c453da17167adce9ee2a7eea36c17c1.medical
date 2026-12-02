@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiology.chest-reading.nodules-comparison",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.002",
+      "sourceSha256": "faabb7793d7a67f81494b198832be2dbf30569b4d39fa5eebfaaac961ca9f08d",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.003",
+      "sourceSha256": "6914e0b28e56082f0179b439fa00133d8cd5e28e388951cafd45178bc6a388e4",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.004",
+      "sourceSha256": "8d0add4a891f03cf61330230b440722a6f8a49708860a9626b0b1adf49859101",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.005",
+      "sourceSha256": "1462e619fe6ffb5366bb6dddacb453a98d29bfb45a12807326f3fb0636d6337f",
+      "sourceLengthUtf16": 282,
+      "annotations": [
+        {
+          "id": "ann.0a974a20a1768a311f36",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 253,
+            "end": 271,
+            "exact": "흉부 단순촬영의 투사와 영상 품질",
+            "prefix": " 위험 평가에 영향을 준다. 획득 조건의 대조는 「",
+            "suffix": "」의 원리에 따른다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiology.chest-reading.projection-quality",
+          "targetDocumentId": "radiology.chest-reading.projection-quality"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.007",
+      "sourceSha256": "235321e85993137939dc5cc0971c4b824ea362ecbb7585b4999c8b678ab892cf",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.65ebe9a280e75b8829eb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 80,
+            "end": 108,
+            "exact": "35세 이상 성인의 흉부촬영에서 발견된 미확정 결절",
+            "prefix": "다. ACR의 우연히 발견된 폐결절 적합성 기준은 ",
+            "suffix": "에 대해 일반적으로 비조영 흉부 CT를 다음 검사로"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.008",
+      "sourceSha256": "819f6f88963ae4ce22a85a93ff9ce253e3fffc40b28e71a5b7f439690356c427",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.009",
+      "sourceSha256": "995cd4b1c6a1f14f19a5a759e95c007d8e8b44d5dd743d3e84afd509cb4f2e73",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.a66dd4b51e323d16a62d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 49,
+            "end": 54,
+            "exact": "간유리음영",
+            "prefix": "가 가려지는 조밀한 성분을 평가하고, 아고형결절은 ",
+            "suffix": " 성분을 포함하며 순수 간유리형과 부분고형으로 구분"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C01.ground-glass",
+          "targetDocumentId": "radiology.chest-reading.airspace-interstitial"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.010",
+      "sourceSha256": "7f6bc6280d67cbdbb4c36dabb1b364ee6ea6bbee6a3bbb2e821b8de062c133c8",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.011",
+      "sourceSha256": "b09f7755d118dec23be1a50d3ec2c50150e72f1db0e47b005a6afad20264c6dd",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.013",
+      "sourceSha256": "07ce77fb3cbc5c0dede204e7ea1224c8ddb5012b6d67f5e42f2bfc95fed2dbfc",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.014",
+      "sourceSha256": "24602bf1cf0df2dce9fee357ff7ddd25ee87c314fda276cc08b74b5202c915d9",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.015",
+      "sourceSha256": "e0356ccb602b30660caa36b9da357598cd3d17d96f999d62f7f0caa597fa5eb8",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.e6813a120398813309c7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 37,
+            "exact": "단기간의 안정성은 그 기간에 측정 가능한 변화가 없었다는 정보이다.",
+            "prefix": "",
+            "suffix": " 천천히 자라는 아고형결절과 비교적 빠르게 변하는 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.017",
+      "sourceSha256": "e539f0c6774272526cb712e769967c4de10232e476ac6195fb7db049a739ceef",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.bf6b6aac310780ee5334",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 73,
+            "end": 126,
+            "exact": "폐암 검진, 면역저하 또는 알려진 원발암이 있는 상황에는 같은 표를 기계적으로 적용하지 않는다.",
+            "prefix": "다루며, 주된 적용 대상은 35세 이상 성인이다. ",
+            "suffix": " 어린 연령에서는 암의 사전 가능성과 반복 피폭의 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "영상 형성 기전과 위치·용적·진단 판단을 연결하는 핵심 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.018",
+      "sourceSha256": "0ed06f15c89ce8960db213cf9331df53d9c8b27c322a493e472803fce0ca4ba5",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.019",
+      "sourceSha256": "0e4592da0e9e26c1b4d827ef9b8c18b4496572b8a7a8b41542c62607062932fe",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.020",
+      "sourceSha256": "822142ab513419b2a92200b17b17d4160ca9bf5503e994be0c57d9c90dbd08a1",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.021",
+      "sourceSha256": "e3b88b919b393f6f1ee18886ddeaa204fae558dd418683792879d86de772f099",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.023",
+      "sourceSha256": "7b0fe84cc8ffd27ef0640ab30fdd6b81e02016b4c1cddea00b359fe54c88214e",
+      "sourceLengthUtf16": 259,
+      "annotations": [
+        {
+          "id": "ann.07d1d1bf5147b80771a5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 101,
+            "end": 120,
+            "exact": "흉부 병변의 위치 추론과 경계 징후",
+            "prefix": " 윤곽과 측면의 흉골 뒤·척추옆 공간을 이용하여 「",
+            "suffix": "」의 원리로 위치를 추론한 뒤 단면에서 병변의 중심"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiology.chest-reading.localization-signs",
+          "targetDocumentId": "radiology.chest-reading.localization-signs"
+        }
+      ]
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.024",
+      "sourceSha256": "f0f20e9b478af8a588f48fc85dc6100647890a90a9d4c1a9237a6eed3686dfd5",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "radiology.chest-reading.nodules-comparison.b.025",
+      "sourceSha256": "015ec13329a069d4fedd8588ff8df0ccda4ef2b3b8e05f2a6365b0624c24d98d",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    }
+  ]
+}

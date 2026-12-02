@@ -1,0 +1,51 @@
+{
+  "id": "rheumatology.chapter.crystals",
+  "subjectId": "rheumatology",
+  "title": {
+    "ko": "결정관절염의 기전과 진단·치료 원리",
+    "en": "Crystal Arthropathies"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "rheumatology.crystals.urate-deposition",
+      "title": {
+        "ko": "요산 대사와 요산염 결정 침착",
+        "en": "Urate Metabolism and Monosodium Urate Deposition"
+      },
+      "path": "domains/05-internal-medicine/subjects/rheumatology/chapters/crystals/sections/rheumatology.crystals.urate-deposition.json"
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis",
+      "title": {
+        "ko": "통풍의 임상 양상과 진단",
+        "en": "Clinical Features and Diagnosis of Gout"
+      },
+      "path": "domains/05-internal-medicine/subjects/rheumatology/chapters/crystals/sections/rheumatology.crystals.gout-diagnosis.json"
+    },
+    {
+      "id": "rheumatology.crystals.gout-flares",
+      "title": {
+        "ko": "급성 통풍 발작의 치료 원리",
+        "en": "Principles of Treating Acute Gout Flares"
+      },
+      "path": "domains/05-internal-medicine/subjects/rheumatology/chapters/crystals/sections/rheumatology.crystals.gout-flares.json"
+    },
+    {
+      "id": "rheumatology.crystals.urate-lowering",
+      "title": {
+        "ko": "요산저하치료와 장기 관리",
+        "en": "Urate-Lowering Therapy and Long-Term Management"
+      },
+      "path": "domains/05-internal-medicine/subjects/rheumatology/chapters/crystals/sections/rheumatology.crystals.urate-lowering.json"
+    },
+    {
+      "id": "rheumatology.crystals.cppd",
+      "title": {
+        "ko": "칼슘피로인산염 결정 침착질환",
+        "en": "Calcium Pyrophosphate Deposition Disease"
+      },
+      "path": "domains/05-internal-medicine/subjects/rheumatology/chapters/crystals/sections/rheumatology.crystals.cppd.json"
+    }
+  ]
+}

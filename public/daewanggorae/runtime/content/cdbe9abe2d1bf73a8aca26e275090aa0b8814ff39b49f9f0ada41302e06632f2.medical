@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.respiration.fuel-oxidation",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "respiration",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "지방과 단백질의 분해와 호흡률",
+  "en": "Fat and Protein Oxidation and Respiratory Quotient"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.lo.01",
+   "text": "지방산의 β 산화 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.lo.02",
+   "text": "아미노산이 세포 호흡에 쓰이는 경로를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.lo.03",
+   "text": "호흡률로 주로 쓰이는 에너지원을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.b.ad588315c13c",
+   "type": "heading",
+   "level": 2,
+   "text": "지방과 단백질도 연료가 된다"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.b.29247221b99e",
+   "type": "paragraph",
+   "markdown": "지방은 글리세롤과 지방산으로 분해된다. 글리세롤은 해당 과정의 중간 산물로 바뀌어 들어가고, 지방산은 미토콘드리아 기질에서 β 산화를 거친다. β 산화는 지방산의 카복실기 쪽에서 탄소 2개씩을 아세틸 CoA로 잘라 내며, 한 번 자를 때마다 NADH와 FADH₂가 하나씩 생긴다. 지방산은 산소가 적고 C–H 결합이 많아 같은 질량에서 탄수화물보다 두 배 이상 많은 ATP를 만든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.b.83050a817ec3",
+   "type": "paragraph",
+   "markdown": "단백질은 아미노산으로 분해된 뒤 아미노기가 떨어져 나가고(탈아미노 반응), 남은 탄소 골격이 피루브산, 아세틸 CoA, TCA 회로의 중간 산물로 바뀌어 산화된다. 떨어진 아미노기는 암모니아가 되며, 사람에서는 간에서 요소로 바뀌어 배설된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.b.108c5c5d1622",
+   "type": "heading",
+   "level": 2,
+   "text": "호흡률"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.b.92bfa0f7b0db",
+   "type": "paragraph",
+   "markdown": "호흡률은 호흡 기질이 산화될 때 생성된 CO₂ 부피를 소비된 O₂ 부피로 나눈 값이다. 탄수화물은 1.0, 단백질은 약 0.8, 지방은 약 0.7이다. 탄수화물을 많이 먹은 직후에는 호흡률이 1에 가깝고, 오래 굶어 지방을 주로 쓰면 0.7 쪽으로 낮아진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.fuel-oxidation.b.4b56b42c0665",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 호흡률 문제는 완전 산화 반응식을 세워 CO₂ 계수를 O₂ 계수로 나눈다. 분자 속 산소 비율이 낮을수록 O₂가 더 많이 필요하므로 호흡률이 작다."
+  }
+ ],
+ "keyFacts": [
+  "지방산: β 산화로 아세틸 CoA 생성, 질량당 에너지 큼",
+  "아미노산: 탈아미노 후 탄소 골격 산화, 질소는 요소로",
+  "호흡률: 탄수화물 1.0 > 단백질 0.8 > 지방 0.7"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.respiratory-quotient",
+   "ko": "호흡률",
+   "en": "respiratory quotient",
+   "definition": "호흡 기질이 산화될 때 생성된 CO₂의 부피를 소비된 O₂의 부피로 나눈 값"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.metabolism.respiratory-quotient.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.biomolecules.carbohydrates",
+  "mdeet-biochemistry.respiration.fatty-acid-oxidation",
+  "mdeet-biochemistry.respiration.oxidative-phosphorylation",
+  "mdeet-biochemistry.respiration.fermentation",
+  "mdeet-biochemistry.respiration.glycolysis-tca",
+  "mdeet-biochemistry.respiration.ketone-bodies"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/respiration/sections/mdeet-biochemistry.respiration.fuel-oxidation.json",
+ "prerequisites": []
+}

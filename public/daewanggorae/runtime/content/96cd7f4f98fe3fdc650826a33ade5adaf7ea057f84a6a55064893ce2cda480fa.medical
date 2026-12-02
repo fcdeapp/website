@@ -1,0 +1,82 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.prokaryotes.quorum-sensing",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "prokaryotes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "정족수 감지",
+  "en": "Quorum Sensing"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.quorum-sensing.lo.01",
+   "text": "세균이 세포 밀도를 감지하여 유전자 발현을 바꾸는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.quorum-sensing.lo.02",
+   "text": "신호 합성 효소와 수용체 돌연변이의 표현형을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.quorum-sensing.b.9afd75053097",
+   "type": "heading",
+   "level": 2,
+   "text": "세포 밀도를 감지하는 신호"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.quorum-sensing.b.2dd156aa2995",
+   "type": "paragraph",
+   "markdown": "많은 세균은 작은 신호 물질을 꾸준히 만들어 내보낸다. 그람 음성균의 AHL(아실 호모세린 락톤)은 막을 통과하여 확산하므로, 세포가 적을 때는 묽어지고 세포 밀도가 높아지면 세포 안팎의 농도가 함께 올라간다. 농도가 문턱값을 넘으면 AHL이 수용체 단백질에 결합하고, 이 복합체가 전사 활성자로 작용하여 표적 유전자를 한꺼번에 켠다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.quorum-sensing.b.4146eb91c793",
+   "type": "paragraph",
+   "markdown": "발광 세균에서 luxI는 AHL 합성 효소를, luxR는 AHL 수용체이자 전사 활성자를 암호화한다. luxI 결손은 AHL을 넣어 주면 발광이 회복되지만, luxR 결손은 AHL을 넣어도 빛을 내지 못한다. 정족수 감지는 생물막 형성, 독소 분비 같은 집단 행동에도 쓰인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.quorum-sensing.b.5a47ae4dfee8",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 세포당 발광 그래프에서 야생형은 문턱 밀도 부근에서 급격히 오르고, 신호를 밖에서 넣어 준 합성 효소 결손은 밀도와 관계없이 높다."
+  }
+ ],
+ "keyFacts": [
+  "신호 합성 효소 결손 → 신호 첨가로 회복",
+  "수용체 결손 → 신호 첨가로도 회복 안 됨"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.quorum-sensing",
+   "ko": "정족수 감지",
+   "en": "quorum sensing",
+   "definition": "세균이 신호 물질의 농도로 세포 밀도를 감지하여 유전자 발현을 조절하는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.quorum-sensing-lux.001"
+ ],
+ "relatedLessons": [
+  "mdeet-microbiology.prokaryotes.bacterial-growth",
+  "mdeet-microbiology.prokaryotes.gene-transfer",
+  "mdeet-microbiology.prokaryotes.antibiotics",
+  "mdeet-microbiology.prokaryotes.cell-envelope",
+  "mdeet-microbiology.prokaryotes.catabolite-repression"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/prokaryotes/sections/mdeet-microbiology.prokaryotes.quorum-sensing.json",
+ "prerequisites": []
+}

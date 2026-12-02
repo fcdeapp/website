@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "lymphocytes-antibodies",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "보조 T 세포와 세포독성 T 세포",
+  "en": "Helper and Cytotoxic T Cells"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.lo.01",
+   "text": "CD4⁺ T 세포와 CD8⁺ T 세포가 인식하는 MHC를 구별한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.lo.02",
+   "text": "보조 T 세포가 체액성 면역과 세포성 면역을 돕는 방식을 설명한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.lo.03",
+   "text": "세포독성 T 세포가 표적 세포를 죽이는 과정을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.b.57a30c967402",
+   "type": "heading",
+   "level": 2,
+   "text": "두 종류의 T 세포"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.b.8819f5eb3b91",
+   "type": "paragraph",
+   "markdown": "T 세포는 표면의 보조 수용체에 따라 나뉜다. CD4를 가진 T 세포는 대부분 보조 T 세포로, 항원 제시 세포의 MHC Ⅱ 분자에 실린 항원 조각을 인식한다. MHC Ⅱ는 대식 세포, 수지상 세포, B 림프구처럼 외부 물질을 삼켜 분해하는 세포에 있다. CD8을 가진 T 세포는 세포독성 T 세포로, 거의 모든 유핵 세포에 있는 MHC Ⅰ 분자에 실린 항원 조각을 인식한다. MHC Ⅰ에는 세포 안에서 만들어진 단백질, 예를 들어 바이러스 단백질의 조각이 실린다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.b.53fb597a1dcd",
+   "type": "heading",
+   "level": 2,
+   "text": "돕는 세포와 죽이는 세포"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.b.ae37622015df",
+   "type": "paragraph",
+   "markdown": "활성화된 보조 T 세포는 같은 항원을 인식한 B 림프구에 결합하고 사이토카인을 분비하여, B 림프구가 증식하고 형질 세포로 분화해 항체를 만들게 한다. 단백질 항원에 대한 항체 생성은 대부분 이 도움이 있어야 일어난다. 보조 T 세포는 세포독성 T 세포의 증식도 돕고 대식 세포를 활성화한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.b.75985af4cd6e",
+   "type": "paragraph",
+   "markdown": "세포독성 T 세포는 감염 세포나 암세포의 MHC Ⅰ–항원 복합체를 인식하면 퍼포린과 그랜자임을 분비하여 그 세포가 세포 자멸사하게 한다. HIV는 CD4⁺ T 세포를 감염시켜 없애므로, 체액성 면역과 세포성 면역이 모두 약해진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.b.54252b60ff94",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** T 세포 제거 실험에서는 항체 생성이 사라졌는지와 감염 세포 제거가 사라졌는지를 따로 본다. 항체가 사라지면 보조 T 세포, 감염 세포 제거만 사라지면 세포독성 T 세포의 결손이다."
+  }
+ ],
+ "keyFacts": [
+  "CD4⁺(보조 T) ↔ MHC Ⅱ / CD8⁺(세포독성 T) ↔ MHC Ⅰ",
+  "보조 T 세포: B 세포·세포독성 T 세포 활성화 도움",
+  "세포독성 T 세포: 퍼포린·그랜자임으로 감염 세포 제거"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.helper-t-cell",
+   "ko": "보조 T 세포",
+   "en": "helper T cell",
+   "definition": "MHC Ⅱ에 실린 항원을 인식하고 사이토카인으로 다른 면역 세포의 활성화를 돕는 CD4⁺ T 세포"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.t-cell-depletion.001",
+  "question.mdeet.bio.immunity.thymocyte-selection.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.lymphocytes-antibodies.humoral-cellular",
+  "mdeet-immunology.lymphocytes-antibodies.antibody-structure",
+  "mdeet-immunology.lymphocytes-antibodies.mhc-restriction",
+  "mdeet-immunology.lymphocytes-antibodies.clonal-selection",
+  "mdeet-immunology.lymphocytes-antibodies.blood-groups",
+  "mdeet-immunology.lymphocytes-antibodies.transplant-rejection"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/lymphocytes-antibodies/sections/mdeet-immunology.lymphocytes-antibodies.t-cell-subsets.json",
+ "prerequisites": []
+}

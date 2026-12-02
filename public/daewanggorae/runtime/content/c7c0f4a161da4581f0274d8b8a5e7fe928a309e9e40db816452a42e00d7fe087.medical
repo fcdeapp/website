@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "signal-transduction",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "세포 내 수용체와 세포막 수용체",
+  "en": "Intracellular versus Cell-Surface Receptors"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors.lo.01",
+   "text": "호르몬의 화학적 성질에 따라 수용체 위치를 예측한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors.lo.02",
+   "text": "세포 내 수용체가 전사를 조절하는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors.lo.03",
+   "text": "반응 속도와 억제제 실험으로 신호 경로를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors.b.88b1f1df82c6",
+   "type": "heading",
+   "level": 2,
+   "text": "지용성 신호"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors.b.d093be76e77c",
+   "type": "paragraph",
+   "markdown": "스테로이드 호르몬, 갑상샘 호르몬, 비타민 D 같은 지용성 신호 분자는 인지질 이중층을 통과해 세포질이나 핵의 수용체와 결합한다. 호르몬-수용체 복합체는 DNA의 특정 서열에 결합해 표적 유전자의 전사를 늘리거나 줄인다. 새 mRNA와 단백질이 만들어져야 하므로 반응에 수 시간 이상 걸리고, 전사나 번역 억제제에 의해 막힌다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors.b.2f322c47d7f2",
+   "type": "heading",
+   "level": 2,
+   "text": "수용성 신호"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors.b.0cbaaef75ab3",
+   "type": "paragraph",
+   "markdown": "펩타이드 호르몬, 카테콜아민 같은 수용성 신호 분자는 막을 통과하지 못하고 세포막 수용체(G 단백질 연결 수용체, 수용체 타이로신 인산화 효소, 리간드 개폐성 이온 통로)에 결합한다. 세포 안에서는 2차 전달자와 인산화 연쇄 반응이 이미 있는 단백질의 활성을 바꾸므로 수 초에서 수 분 안에 반응이 나타난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.intracellular-receptors.b.e790c59392ab",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 호르몬별 수용체 위치, 반응 시간, 억제제 처리 결과가 표로 나온다. 전사 억제제에 반응이 막히는지가 핵심 단서이며, 막히면 유전자 발현을 거치는 경로이다."
+  }
+ ],
+ "keyFacts": [
+  "지용성 호르몬 → 세포 내 수용체 → 전사 조절",
+  "수용성 호르몬 → 세포막 수용체 → 2차 전달자",
+  "전사 억제제에 막히면 유전자 발현 경로"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.intracellular-receptor",
+   "ko": "세포 내 수용체",
+   "en": "intracellular receptor",
+   "definition": "세포질이나 핵에서 지용성 신호와 결합하는 수용체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.signaling.steroid-vs-peptide.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.signal-transduction.gpcr-camp",
+  "mdeet-biochemistry.signal-transduction.rtk-ras",
+  "mdeet-biochemistry.signal-transduction.ip3-calcium",
+  "mdeet-biochemistry.signal-transduction.insulin-signaling",
+  "mdeet-biochemistry.signal-transduction.no-cgmp",
+  "mdeet-biochemistry.signal-transduction.wnt-pathway"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/signal-transduction/sections/mdeet-biochemistry.signal-transduction.intracellular-receptors.json",
+ "prerequisites": []
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "neonatology.respiratory-disorders.pulmonary-hypertension",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.002",
+      "sourceSha256": "f534a332b8d9fdcf0dd21ffde0424cebd9a8460666bd6db6f3ebd3d7e3e1827d",
+      "sourceLengthUtf16": 321,
+      "annotations": [
+        {
+          "id": "ann.a9ee684627162d2ef0e3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 127,
+            "end": 143,
+            "exact": "출생 전후 순환과 호흡의 전환",
+            "prefix": " 상승하여 폐혈류와 산소화가 손상되는 증후군이다. ",
+            "suffix": "에서 설명한 정상 적응을 전제로, 폐가 공기로 차는"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.neonatology.transition.circulation",
+          "targetDocumentId": "neonatology.transition.circulation"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.003",
+      "sourceSha256": "6ad542615640913afb18baefd1d9e48ea0fb7689ae1899b194f1129945e4548c",
+      "sourceLengthUtf16": 277,
+      "annotations": [
+        {
+          "id": "ann.7664bec01f2a68da8cba",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 84,
+            "end": 123,
+            "exact": "압력 하나로 모든 환아를 같은 폐혈관 수축 상태로 분류하면 부적절하다.",
+            "prefix": "나 좌심방 압력이 높아도 폐동맥압이 오를 수 있어 ",
+            "suffix": " PPHN의 평가에서는 폐를 통과하는 저항이 높은지"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.004",
+      "sourceSha256": "ea58fbaf79fe6391fd0c5925dd2cdc044b5db57e10f403f913712b80b3399cc4",
+      "sourceLengthUtf16": 270,
+      "annotations": [
+        {
+          "id": "ann.605e7b7e4e14a4749f1b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 69,
+            "end": 73,
+            "exact": "태변흡인",
+            "prefix": ", 폐 자체의 발육 저하가 각각 관여할 수 있다. ",
+            "suffix": "·폐렴·RDS는 저산소혈증과 염증을 통해 폐혈관 부"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.neonatology.respiratory-disorders.meconium-aspiration",
+          "targetDocumentId": "neonatology.respiratory-disorders.meconium-aspiration"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.006",
+      "sourceSha256": "8870904885e59b205e98ecc56bf171ee11e90285a96e34833dd479973252cdd2",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.007",
+      "sourceSha256": "d4e70da524183822d5dfe66191ed5c0d8494abf358537acf242b690ed10f961a",
+      "sourceLengthUtf16": 267,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.008",
+      "sourceSha256": "127f68d4177f1e0d26f4d963443f6c53900764e03cc50aeb30378a3a1f94f6a5",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.010",
+      "sourceSha256": "d6e54abcef717246b15a3e6667b2f21b5a0ea750d669a7f593843d7c848ce7bc",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.011",
+      "sourceSha256": "e3fa0d5d13137f20e1abeeebb01a06bc4a87dbfd025a293cbeb323e183481ce0",
+      "sourceLengthUtf16": 270,
+      "annotations": [
+        {
+          "id": "ann.3983ba334e5faf773d04",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 30,
+            "exact": "전·후관 차이가 작아도 폐고혈압은 남아 있을 수 있다.",
+            "prefix": "",
+            "suffix": " 심방 수준의 우좌단락이 크면 상·하체 모두 산소화"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.013",
+      "sourceSha256": "0f7add213cb391ff9d2633670d79959344d75394795106a2d647e2fa4869e03e",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.014",
+      "sourceSha256": "0ecbb459428cbb940ca187e6ee27bef27930d3bb9ff8a1a7e753107636bba3c2",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.015",
+      "sourceSha256": "06ee7b222748ab21ceeb8e07b924db9a2493c853142bef913e3318c956d7cc05",
+      "sourceLengthUtf16": 271,
+      "annotations": [
+        {
+          "id": "ann.4c73a1b44642486baae7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 22,
+            "end": 57,
+            "exact": "폐 쪽으로 혈류를 더 보내는 치료가 폐울혈을 악화시킬 수 있다.",
+            "prefix": "폐정맥의 폐쇄나 왼심실 기능 저하에서는 ",
+            "suffix": " 동맥관의 우좌단락이 전신혈류 유지에 필요한 선천심"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "호흡 기능·치료 표적·단락/검사 해석의 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.017",
+      "sourceSha256": "4d1f15e4f1c7fbec92ebc5845b289a421124d649f48b7846706b843d84792d26",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.018",
+      "sourceSha256": "9cb34e9a0470e8679c3bc0231f5e8cb05ced0e42d6563ce9744ca475df4aee03",
+      "sourceLengthUtf16": 297,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.019",
+      "sourceSha256": "d023a569c855532dbe69d60746b84c6642aff1aa62eeed8a445c0b439dce262e",
+      "sourceLengthUtf16": 288,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.021",
+      "sourceSha256": "6bed188ffba955d2baece11c71f686d72f512bad3024d97df6f94de3a900e733",
+      "sourceLengthUtf16": 300,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.022",
+      "sourceSha256": "ea45c490cb0dec1083fb9c743bfc4c84268da4b311917fd63100cf72eb57a0b2",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "neonatology.respiratory-disorders.pulmonary-hypertension.b.023",
+      "sourceSha256": "271323177b1f79626a03109351d7b3e42b6e4e318e398709c1a197d7aacd4fc9",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    }
+  ]
+}

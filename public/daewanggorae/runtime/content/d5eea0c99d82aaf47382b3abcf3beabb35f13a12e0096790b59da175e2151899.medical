@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "laboratory-medicine.analytical-interpretation.precision-bias",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.002",
+      "sourceSha256": "7bf9878d33088f34dc721c04743a5a565d8b58a9a229a1da98bc0c54668c6eba",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.003",
+      "sourceSha256": "f532fd502053644839c8da74e8dda6b39ab556c15c69382789ced6f301956fe9",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.005",
+      "sourceSha256": "81f446c6c003371f09e319c770e1fb6da9ddc4e41d05754e1d7404bd5d71248b",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.006",
+      "sourceSha256": "004e2e751d07923b7472fb66944d8752393b4e9da4f4d740be1b3f3aa149ab0e",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.007",
+      "sourceSha256": "aa690dd49a67913cf062454b2cb832632bd5ddec096951f8e627c1d1ab81c620",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.009",
+      "sourceSha256": "e083e12dea2b04882f8643c46732d04daa55a4bcd72b1b327787d1fa5262f9ac",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.010",
+      "sourceSha256": "ab4b5dbd132fc209e981aaa13434d6666f4f88f601d09c7ec805c80a0a730032",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.011",
+      "sourceSha256": "c892f8df04e8108d1deaca615bb236371b619f8497b85170c2cecb1c10f2e577",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.a20e4022273b17c9ff12",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 196,
+            "end": 204,
+            "exact": "검출·정량 한계",
+            "prefix": "큰 CV가 되므로, 저농도 성능은 절대 표준편차와 ",
+            "suffix": "의 관계까지 살펴야 해석할 수 있다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C02.detection-limit",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.detection-quantification"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.012",
+      "sourceSha256": "131f8ebe4266814bb70bd1cc6421f8913c05cfb91d3ad813d85e9d7de1a1abae",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.014",
+      "sourceSha256": "7fb8f4767f5b77e58480adb3791ad3bc1af9315ac161f154d6f28ceb79abc462",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.6fdb92ffa7ef488016ee",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 144,
+            "end": 197,
+            "exact": "그 집단 전체가 같은 교정 편향을 공유한다면 집단 평균과의 일치는 참값에 대한 일치와 달라진다.",
+            "prefix": "평균은 비교집단에서 얼마나 벗어났는지를 보여준다. ",
+            "suffix": " 비교 대상으로 삼은 값이 무엇을 대표하는지 먼저 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "비교집단 일치와 정확성의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.015",
+      "sourceSha256": "7cbcdd6603ff8c967eeb1f2d2f9a5f4cf21414ba882e3d311c20974131d4f2fb",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.5470fbd4b4d8f692a52e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 133,
+            "end": 169,
+            "exact": "각각 불확도에 기여하는 문서화된 교정 사슬로 기준에 연결하는 성질",
+            "prefix": " 개념이 구별된다. 계량학적 소급성은 측정 결과를 ",
+            "suffix": "이다. 소급 가능한 교정체계를 갖추는 것은 비교 가"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "소급성의 구성 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.016",
+      "sourceSha256": "c5f646d645afe87fee10835cf461f8e35c2c2962fe74d2dd17a4a426d68f65e8",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.018",
+      "sourceSha256": "3a22243f49a7de9b87666731db6e0a8d8ae8caf02a06f61685b6a18f902e6eca",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.019",
+      "sourceSha256": "1c6f668616ce24041be23a3a9bd2bf021633f8eb1ba8773321cda5456b26ba34",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.020",
+      "sourceSha256": "1418d48f074f73c6ef51c5f1f3c070800fd164f210c6a7b6016c97fdf0aca9dd",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.021",
+      "sourceSha256": "e9608141926da93909918d261b76e84a2618192cfc8755394e9c2e463d717a6e",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.d408626bade1bc4ea7e5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 36,
+            "end": 84,
+            "exact": "개별 환자에게만 존재하는 간섭항체나 특정 약물, 검체 오염은 관리물질에 없을 수 있다.",
+            "prefix": "지정한 물질과 농도에서의 분석 안정성을 보여준다. ",
+            "suffix": " 따라서 관리가 양호한 날에도 임상상과 모순되는 환"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "내부관리로 배제할 수 없는 환자 특이 오류",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.e0568bcffd88051a245f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 128,
+            "end": 139,
+            "exact": "검사 전 과정의 품질",
+            "prefix": " 임상상과 모순되는 환자 결과는 별도로 검토한다. ",
+            "suffix": "은 환자 확인과 채취·운반을 포함하며, 이 정보가 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.laboratory-medicine.quality.preanalytics",
+          "targetDocumentId": "laboratory-medicine.quality.preanalytics"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.023",
+      "sourceSha256": "5b01dd54b9e239409f3446eaa6bb266b96b231e012be99250f0a5cb9ed0788fe",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.024",
+      "sourceSha256": "76efa376089377146c529802b698578bff542a597d238a86f4372a9c459f5559",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.026",
+      "sourceSha256": "20c2dfead1131bb1c6eb2fafeb9c7a5ed053d33733cce819984c65620bc5c35d",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.027",
+      "sourceSha256": "ee1a3fc02084c3428d3bcb53d0e66ac86b17e0ce7dcc0e980bb79017ae239d9e",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.precision-bias.b.028",
+      "sourceSha256": "4c221dcd240afb017297307d3de654a2c5d653d29fdcb89e695341a73cc1ba05",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    }
+  ]
+}

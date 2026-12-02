@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.signal-transduction.ip3-calcium",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "signal-transduction",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "IP₃, DAG와 Ca²⁺ 신호",
+  "en": "IP₃, DAG, and Calcium Signaling"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.ip3-calcium.lo.01",
+   "text": "Gq 연결 수용체의 신호 전달 경로를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.ip3-calcium.lo.02",
+   "text": "IP₃와 DAG가 각각 일으키는 반응을 구별한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.ip3-calcium.lo.03",
+   "text": "억제제 실험으로 경로의 순서를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.ip3-calcium.b.3f27743a5bb7",
+   "type": "heading",
+   "level": 2,
+   "text": "하나의 효소, 두 개의 2차 전달자"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.ip3-calcium.b.0153a501e7fd",
+   "type": "paragraph",
+   "markdown": "어떤 G 단백질 연결 수용체는 Gq 단백질을 통해 세포막의 인지질 분해 효소 C(PLC)를 활성화한다. PLC는 막의 인지질 PIP₂를 잘라 물에 녹는 IP₃와 막에 남는 DAG를 동시에 만든다. 따라서 PLC가 막히면 두 2차 전달자가 모두 생기지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.ip3-calcium.b.1fa0610d2824",
+   "type": "paragraph",
+   "markdown": "IP₃는 세포질로 퍼져 소포체 막의 IP₃ 수용체에 결합한다. 이 수용체는 Ca²⁺ 통로이므로 열리면 소포체에 저장된 Ca²⁺가 세포질로 쏟아져 나온다. 세포질 Ca²⁺는 칼모듈린 등과 결합해 여러 효소를 조절하고, 근육 수축이나 분비를 일으킨다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.ip3-calcium.b.44d6adffda8b",
+   "type": "paragraph",
+   "markdown": "DAG는 막에 남아 단백질 인산화 효소 C(PKC)를 막으로 끌어오고, Ca²⁺와 함께 PKC를 활성화한다. 그래서 Ca²⁺ 증가가 막히면 PKC 활성화도 줄어든다. 신호가 끝나면 Ca²⁺ 펌프가 Ca²⁺를 소포체와 세포 밖으로 내보내 농도를 되돌린다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.ip3-calcium.b.b99ca163e3be",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 단계별 측정값 표에서는 PLC → IP₃ → Ca²⁺ → PKC의 순서로 처음 사라진 단계 바로 앞이 막힌 곳이다. DAG는 IP₃와 같은 단계에서 생긴다는 점을 이용한다."
+  }
+ ],
+ "keyFacts": [
+  "PLC: PIP₂ → IP₃ + DAG",
+  "IP₃ → 소포체 IP₃ 수용체 → Ca²⁺ 방출",
+  "DAG + Ca²⁺ → PKC 활성"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.inositol-trisphosphate",
+   "ko": "IP₃",
+   "en": "inositol trisphosphate",
+   "definition": "PIP₂가 분해되어 생기며 소포체의 Ca²⁺ 방출을 일으키는 2차 전달자"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.signaling.ip3-calcium.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.signal-transduction.gpcr-camp",
+  "mdeet-biochemistry.signal-transduction.intracellular-receptors",
+  "mdeet-biochemistry.signal-transduction.rtk-ras",
+  "mdeet-biochemistry.signal-transduction.insulin-signaling",
+  "mdeet-biochemistry.signal-transduction.no-cgmp",
+  "mdeet-biochemistry.signal-transduction.wnt-pathway"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/signal-transduction/sections/mdeet-biochemistry.signal-transduction.ip3-calcium.json",
+ "prerequisites": []
+}

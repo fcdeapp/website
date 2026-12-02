@@ -1,0 +1,97 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.electrochemistry.combining-potentials",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "electrochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "표준 전위의 조합과 불균등화",
+  "en": "Combining Standard Potentials and Disproportionation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.combining-potentials.lo.01",
+   "text": "두 반쪽 반응의 표준 전위로 새 반쪽 반응의 전위를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.combining-potentials.lo.02",
+   "text": "불균등화 반응의 자발성을 표준 전위로 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.combining-potentials.b.2b48744267b0",
+   "type": "heading",
+   "level": 2,
+   "text": "전위는 그대로 더하지 않는다"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.combining-potentials.b.b20bb6ebf8f6",
+   "type": "paragraph",
+   "markdown": "두 반쪽 반응을 더해 새 반쪽 반응을 만들 때는 전위가 아니라 자유 에너지를 더한다. ΔG° = −nFE°이므로 전자 수가 다른 반쪽 반응을 합하면 새 전위는 각 전위를 전자 수로 가중 평균한 값이 된다. 반면 산화 반쪽 반응과 환원 반쪽 반응을 합한 전지 반응의 전위는 두 전위의 차로 구한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.combining-potentials.b.539b27ed3b61",
+   "type": "equation",
+   "latex": "E^\\circ_3 = \\dfrac{n_1E^\\circ_1 + n_2E^\\circ_2}{n_1 + n_2}",
+   "caption": "연속된 두 반쪽 반응을 합한 반쪽 반응의 표준 전위"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.combining-potentials.b.ce40a2134661",
+   "type": "heading",
+   "level": 2,
+   "text": "불균등화"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.combining-potentials.b.4231967105a2",
+   "type": "paragraph",
+   "markdown": "한 화학종이 산화되는 동시에 환원되는 반응을 불균등화라 한다. 중간 산화 상태의 화학종이 더 낮은 상태로 환원되는 전위가 더 높은 상태로부터 자신이 되는 환원 전위보다 크면 불균등화가 자발적이다. 수용액에서 Cu⁺은 Cu⁺/Cu의 E°(+0.52 V)가 Cu²⁺/Cu⁺의 E°(+0.15 V)보다 커서 Cu²⁺과 Cu로 불균등화한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.combining-potentials.b.50d6f982ea1a",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 전위 표에서 같은 원소의 산화 상태를 높은 것부터 나열하고, 중간 화학종의 오른쪽 전위와 왼쪽 전위를 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "반쪽 반응끼리 합칠 때는 nE°를 더해 전자 수로 나눔",
+  "전지 전위 = 환원 전위(환원극) − 환원 전위(산화극)",
+  "중간 화학종의 오른쪽 E° > 왼쪽 E° → 불균등화"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.disproportionation",
+   "ko": "불균등화",
+   "en": "disproportionation",
+   "definition": "같은 화학종의 일부는 산화되고 일부는 환원되는 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.copper-disproportionation.001",
+  "question.mdeet.chem.general.silver-chloride-ksp-potential.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+  "mdeet-general-chemistry.electrochemistry.galvanic-cell",
+  "mdeet-general-chemistry.electrochemistry.electrolysis",
+  "mdeet-general-chemistry.electrochemistry.concentration-cells",
+  "mdeet-general-chemistry.electrochemistry.standard-potentials",
+  "mdeet-general-chemistry.electrochemistry.nernst-equation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/electrochemistry/sections/mdeet-general-chemistry.electrochemistry.combining-potentials.json",
+ "prerequisites": []
+}

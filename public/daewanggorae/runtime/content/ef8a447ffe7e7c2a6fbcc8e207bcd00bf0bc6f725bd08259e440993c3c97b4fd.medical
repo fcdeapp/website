@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rheumatology.crystals.gout-diagnosis",
+  "subjectId": "rheumatology",
+  "chapterId": "crystals",
+  "title": {
+    "ko": "통풍의 임상 양상과 진단",
+    "en": "Clinical Features and Diagnosis of Gout"
+  },
+  "path": "domains/05-internal-medicine/subjects/rheumatology/chapters/crystals/sections/rheumatology.crystals.gout-diagnosis.json",
+  "learningObjectives": [
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.lo.01",
+      "text": "통풍의 발작·무증상기·만성 결절 소견을 구분한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.lo.02",
+      "text": "관절액·혈중 요산·영상 검사의 역할과 한계를 해석한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.lo.03",
+      "text": "결정 양성에서도 감염 감별이 필요한 이유와 분류 기준의 용도를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "발병 양상과 질환의 시간 경과"
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.002",
+      "type": "paragraph",
+      "markdown": "통풍의 임상 진단은 염증이 발생한 위치와 진행 속도, 이전의 유사한 사건, 결정에 대한 직접 증거를 연결하는 과정이다. 관절염의 패턴과 염증성 질환 접근에서 구분하는 단관절·소수관절·다관절 양상은 출발점이 된다. 전형적인 첫 발작에서는 한 관절이 빠르게 붓고 붉어지며 가벼운 접촉에도 심한 통증을 보일 수 있다. 그러나 급격한 통증의 강도는 통풍에만 특이하지 않다. 초진에서 감염과 외상, 관절 내 출혈을 함께 고려해야 하는 이유는 시간 경과와 염증의 표현형이 서로 겹치기 때문이다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.003",
+      "type": "paragraph",
+      "markdown": "첫째 중족지관절의 급성 관절염인 족무지통풍은 진단 가능성을 높이는 소견이다. 발목과 중족부, 무릎도 흔히 침범하며, 질환이 오래되면 손과 손목을 포함한 여러 관절의 발작이나 지속적인 염증이 나타날 수 있다. 통증이 가장 심했던 때까지 걸린 시간과 완전히 회복되었는지 여부를 확인하면 단순히 통증 기간만 묻는 것보다 정보가 많다. 고령자나 오래된 통풍에서는 처음부터 전형적인 발의 단관절염만 기대하기 어려우므로, 분포가 비전형적이라는 이유로 결정을 찾는 검사를 생략하지 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.004",
+      "type": "paragraph",
+      "markdown": "발작 사이의 무증상기는 염증이 가라앉은 상태를 뜻하며, 조직에서 결정이 사라진 상태를 보장하지 않는다. 병력이 길어지면서 발작 빈도가 늘고 회복되지 않는 통증과 가동 제한이 남는다면 지속 활막염, 결절 또는 구조 손상을 평가한다. 요산저하치료를 받고 있는지와 실제 복용 양상은 현재 영상과 관절액 검사의 해석에도 영향을 준다. 과거 높은 요산 수치나 통풍이라는 진단명이 있었다는 기록만으로 이번의 새로운 관절염을 모두 같은 원인으로 귀속시키지 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.005",
+      "type": "paragraph",
+      "markdown": "통풍결절은 귓바퀴나 손가락, 팔꿈치 주변, 힘줄 등에서 관찰될 수 있으며 단단한 결절과 표면의 흰 침착물이 단서가 된다. 결절의 개수와 크기, 피부 손상, 기능 장애를 구체적으로 기술하면 장기 추적의 기준이 된다. 류마티스결절과 석회 침착, 감염성 병변도 비슷하게 보일 수 있으므로 모양이 전형적이지 않으면 검체 확인이 유용하다. 결절이 크거나 관절을 변형시킨 경우에는 현재의 발작 여부와 무관하게 장기간 누적된 결정 부담을 보여준다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "관절액에서 얻는 직접 증거"
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.007",
+      "type": "paragraph",
+      "markdown": "관절액에서 MSU 결정을 확인하면 통풍을 뒷받침하는 직접적인 근거가 된다. 천자 전에는 어느 부위에 삼출이 있는지와 피부 상태를 살피고, 검체를 얻으면 결정 검사뿐 아니라 감염 평가에 필요한 미생물 검사와 세포 분석을 계획한다. 적은 검체를 얻은 상황에서는 검사실과 우선순위를 조율해야 한다. 특히 감염이 의심되는 급성 단관절염에서 결정 검사를 의뢰했다는 이유로 배양을 누락하면 서로 다른 질문 중 하나만 답한 셈이 된다. 초음파는 삼출 위치의 확인과 안전한 천자 경로 설정을 도울 수 있다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.008",
+      "type": "paragraph",
+      "markdown": "MSU 결정은 흔히 길고 가는 침 모양이며, 보상 편광현미경에서 강한 음성 복굴절을 보인다. 긴 축이 보상판의 느린 축과 평행한 방향에서는 노란색, 수직 방향에서는 파란색으로 관찰되는 것이 전형적이다. 이 방향 관계를 정하지 않은 사진의 색만 외우면 현미경의 회전과 보상판 설정에 따라 해석을 바꾸기 쉽다. 결정의 형태와 복굴절의 부호, 세포 내외 위치를 함께 확인하고 장비의 기준 축을 알고 판독해야 한다. 염증세포 안의 결정은 병태생리와 연결되지만 세포 밖 결정도 의미 있는 소견이다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.009",
+      "type": "paragraph",
+      "markdown": "결정 검사 음성은 결정이 전혀 없다는 사실과 동일하지 않다. 결정 수가 적거나 검체가 충분하지 않은 경우, 관찰자의 숙련도와 검사 조건이 적절하지 않은 경우에는 검출이 어려울 수 있다. 이미 요산저하치료로 결정 부담이 줄어든 환자에서는 오래전의 진단을 현재 검체 하나로 재현하기도 어렵다. 임상 가능성이 높은데 검사가 음성이면 검체와 판독의 질, 다른 관절이나 결절의 검사 가능성, 영상의 추가 가치를 검토한다. 반대로 음성 결과를 무시한 채 전형적 병력이라는 이유만으로 감염 감별을 끝내지는 않는다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.010",
+      "type": "paragraph",
+      "markdown": "관절액 백혈구 수와 호중구 비율은 염증의 강도를 보여주지만 원인에 따라 분포가 겹친다. 결정관절염에서도 매우 높은 백혈구 수가 나올 수 있고, 감염성 관절염에서도 면역저하나 초기 병기에 따라 기대보다 낮은 수치가 관찰될 수 있다. 따라서 어느 한 경계값을 넘으면 감염, 그 아래이면 통풍이라는 이분법은 부정확하다. Gram 염색이 음성이어도 감염 가능성은 남고, 배양 결과는 항균제 선행 투여와 채취량 등의 영향을 받는다. 각 검사의 목적과 불완전성을 분리해 해석해야 한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "혈중 요산과 염증 수치의 위치"
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.012",
+      "type": "paragraph",
+      "markdown": "고요산혈증은 통풍의 위험 배경을 알려주지만 통증의 원인이나 결정의 존재를 단독으로 증명하지 않는다. 지속적인 고요산혈증이 있어도 아직 임상적 통풍이 나타나지 않은 사람이 있고, 다른 원인으로 아픈 관절을 가진 환자에게 우연히 높은 요산 값이 나올 수도 있다. 높은 수치가 관절염의 원인이라는 판단에는 그 관절의 양상과 결정 또는 영상 자료가 연결되어야 한다. 혈중 요산은 통풍의 진단을 보조하는 지표이면서 장기 치료의 조절 지표라는 서로 다른 역할을 가진다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.013",
+      "type": "paragraph",
+      "markdown": "급성 염증 시기의 요산 값은 평소의 장기 노출을 충실하게 대표하지 않을 수 있다. 발작 중 한 번 정상 범위로 측정되었다면 그 사실만으로 통풍을 배제하기보다, 발작이 가라앉은 뒤의 재측정과 이전 검사 기록을 통해 시간적 변화를 확인한다. 동시에 현재 요산저하제의 복용 여부와 최근의 체액 상태, 약물 변경을 살핀다. 검사 시점을 적지 않고 정상 또는 상승으로만 기록하면 급성 발작의 진단 자료와 장기 치료의 목표값을 혼동하기 쉽다. 염증 수치도 마찬가지로 측정 시점과 임상 경과를 함께 기록한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.014",
+      "type": "paragraph",
+      "markdown": "혈액의 CRP와 말초 백혈구 증가는 관절 내 염증 반응에 동반될 수 있으나, 무균성 염증과 감염을 완벽하게 분리하지 못한다. 발열도 어느 쪽에서나 생길 수 있다. 혈역학적 불안정, 균혈증 가능성, 피부 감염, 최근 관절 시술과 면역억제 같은 배경이 감염의 사전확률을 바꾼다. 특히 이전에 통풍을 확진받았다는 사실은 새로운 감염을 막아주는 조건이 아니다. 감염이 우려되는 상황에서는 그 가능성에 대한 평가를 현재 사건의 자료로 다시 구성한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "영상이 보여주는 침착과 손상"
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.016",
+      "type": "paragraph",
+      "markdown": "초음파는 관절의 삼출과 활막 변화뿐 아니라 연골 표면의 요산염 침착을 시사하는 이중윤곽징후와 결절을 보여줄 수 있다. 다만 모든 밝은 선이 같은 침착을 뜻하지는 않으며, 정상 경계면의 반사와 다른 결정의 위치를 구별할 숙련이 필요하다. 관절 연골 표면을 따라 보이는 소견과 연골 내부의 석회 침착은 해부학적 위치가 다르다. 검사를 의뢰할 때에는 현재 염증의 확인, 천자 보조, 결정 침착의 확인 중 어떤 질문에 답하려는지 명확히 해야 한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.017",
+      "type": "paragraph",
+      "markdown": "이중에너지 CT(dual-energy CT, DECT)는 물질의 서로 다른 X선 감쇠 특성을 이용해 요산염 침착을 구별하는 데 도움을 준다. 염색된 영역의 부피는 처리 알고리즘과 검출 한계의 영향을 받으므로, 색 표시 자체를 화학 분석과 완전히 동일하게 해석하지 않는다. 피부·손발톱 주변의 인공물이나 작은 침착물의 미검출 가능성을 검토해야 한다. 초음파와 DECT는 비침습적 정보를 더하지만 검사의 선택은 질환 단계, 침범 부위와 장비·판독의 전문성을 함께 고려한 결과여야 한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.018",
+      "type": "paragraph",
+      "markdown": "2023 EULAR 영상 권고는 특징적인 초음파 또는 DECT 소견이 있으면 통풍의 확인을 위해 언제나 관절액 검사가 필요한 것은 아니라고 제시한다. 이 권고의 질문은 요산염 침착의 진단 확인에 관한 것이다. 현재의 뜨겁고 부은 관절에서 감염을 배제하려는 질문까지 영상으로 대신한다는 뜻은 아니다. 결정 침착의 증거가 충분한 사람에게도 세균성 관절염이 동반될 수 있으므로, 감염 가능성이 있으면 천자와 미생물학적 평가가 여전히 중요하다. 두 질문을 분리하면 영상 권고와 응급 감염 평가를 모순 없이 적용할 수 있다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.019",
+      "type": "paragraph",
+      "markdown": "단순 방사선사진은 초기 통풍에서 뚜렷한 변화를 보이지 않을 수 있지만 오래된 질환의 미란과 관절 구조 손상, 연부조직 결절을 평가하는 데 유용하다. 뼈 손상은 현재 발작의 세기보다 누적 경과를 반영할 수 있다. 영상 소견을 추적할 때에는 통증의 변화와 동일한 시간 척도로 해석하지 않으며, 증상이 줄었다고 미란이 곧 회복되었다고 기록하지 않는다. 칼슘피로인산염 결정 침착질환에서는 연골석회화의 위치와 관절 분포가 다른 해석 단서를 제공한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "분류 기준과 개별 환자의 판단"
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.021",
+      "type": "paragraph",
+      "markdown": "연구의 분류 기준은 비교 가능한 환자 집단을 구성하려는 도구다. 2015 ACR/EULAR 통풍 분류 기준은 발작의 양상, 혈중 요산과 결정 검사, 영상 정보를 체계적으로 다루지만, 모든 임상 상황의 진단 절차를 점수 하나로 바꾸기 위해 만든 것은 아니다. 응급실의 첫 단관절염에서 낮은 분류 점수를 근거로 감염 검사를 중단하거나, 기준을 만족했다는 이유로 현재의 다른 병태를 무시하는 방식은 목적에 맞지 않는다. 개별 환자의 판단은 이번 사건의 긴급성과 직접 증거의 질을 함께 반영해야 한다."
+    },
+    {
+      "id": "rheumatology.crystals.gout-diagnosis.b.022",
+      "type": "table",
+      "data": {
+        "columns": [
+          "임상 질문",
+          "우선 연결하는 자료",
+          "자료의 한계"
+        ],
+        "rows": [
+          [
+            "어떤 결정인가",
+            "관절액 또는 결절의 결정 검사",
+            "검체량·관찰자·낮은 결정 부담"
+          ],
+          [
+            "감염이 동반되는가",
+            "배양·염색과 현재 임상 상태",
+            "결정 양성으로 감염 배제 불가"
+          ],
+          [
+            "침착은 어디에 있는가",
+            "초음파·DECT와 부위별 평가",
+            "인공물·작은 침착·판독 전문성"
+          ],
+          [
+            "누적 손상이 있는가",
+            "진찰과 단순 방사선사진",
+            "초기 영상이 정상일 수 있음"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 류마티스 전문의 검수 미실시",
+      "국내 제제별 허가·급여 및 모든 특수군 처방의 전수 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "rheumatology.joints.inflammatory-patterns",
+    "rheumatology.crystals.urate-deposition"
+  ],
+  "relatedLessons": [
+    "rheumatology.crystals.urate-deposition",
+    "rheumatology.crystals.gout-flares",
+    "rheumatology.crystals.urate-lowering",
+    "rheumatology.crystals.cppd"
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "laboratory-medicine.analytical-interpretation.precision-bias",
+  "subjectId": "laboratory-medicine",
+  "chapterId": "analytical-interpretation",
+  "title": {
+    "ko": "검사의 정밀도·편향과 분석 성능",
+    "en": "Precision, Bias and Analytical Performance"
+  },
+  "learningObjectives": [
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.lo.01",
+      "text": "측정대상량의 정의와 정밀도·편향·정확도를 구별한다."
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.lo.02",
+      "text": "반복성·중간정밀도·재현성의 조건 및 불확도 성분을 설명한다."
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.lo.03",
+      "text": "내부정도관리와 외부평가가 검출하는 문제 및 한계를 평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.001",
+      "type": "heading",
+      "text": "측정하려는 양과 측정 절차",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.002",
+      "type": "paragraph",
+      "markdown": "검사 결과를 정의하려면 분석물의 이름뿐 아니라 어떤 검체에서 어떤 형태의 양을 측정했는지 정해야 한다. 측정대상량(measurand)은 측정하려는 양이며, 혈청에 존재하는 특정 물질의 물질량농도와 효소의 촉매활성농도는 서로 다른 종류의 양이다. 총량과 유리형, 분자 자체와 그 분자의 기능도 같은 측정대상으로 취급할 수 없다. 측정 절차는 검체 처리와 반응 조건, 신호 검출, 교정 및 값의 계산을 연결하여 그 양을 수치로 나타낸다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.003",
+      "type": "paragraph",
+      "markdown": "같은 검사명이 붙어 있어도 항체가 인식하는 분자 부위나 교정물질이 다르면 실제로 포착하는 분자 형태가 달라질 수 있다. 그러므로 검사실 사이의 값이 다를 때 단위 환산부터 시행하고 끝낼 수는 없다. 단위가 같다는 것은 수치 표현의 척도가 같다는 뜻이며 측정대상의 정의와 분석 선택성이 동등하다는 증거는 아니다. 방법 비교를 시작할 때에는 검체 종류, 측정 원리, 교정의 소급성 및 보고 항목의 정의를 함께 확인한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.004",
+      "type": "heading",
+      "text": "반복값의 산포와 중심의 이동",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.005",
+      "type": "paragraph",
+      "markdown": "정밀도(precision)는 정해진 조건에서 같은 또는 유사한 대상을 반복 측정했을 때 값들이 서로 가까운 정도다. 정밀도가 높을수록 반복값의 산포가 작다. 이를 수치화할 때는 표준편차나 분산, 변이계수처럼 비정밀도를 나타내는 지표를 사용한다. 한 번 측정한 값이 소수점 여러 자리까지 표시되었다는 사실로는 정밀도를 평가할 수 없다. 반복 자료와 그 자료를 얻은 조건이 있어야 산포의 크기를 추정할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.006",
+      "type": "paragraph",
+      "markdown": "편향(bias)은 계통측정오차의 추정값이다. 적절한 기준값과 반복 측정 평균의 차이를 이용하여 방향과 크기를 평가한다. 같은 검체를 여러 번 측정하여 값들이 좁게 모여도 그 중심이 기준값에서 벗어날 수 있다. 반대로 평균은 기준값과 가까우나 개별 결과가 넓게 흩어질 수도 있다. 정확도(accuracy)는 결과가 참값에 가까운 정도에 관한 개념으로, 정밀도 하나 또는 편향 하나의 수치만으로 대체하여 표현하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.007",
+      "type": "paragraph",
+      "markdown": "우연오차는 반복 측정 사이에서 예측하기 어렵게 달라지는 성분이고 계통오차는 일정하게 유지되거나 예측 가능한 방식으로 변하는 성분이다. 계통오차가 언제나 고정된 양만 더하는 것은 아니다. 농도에 비례하는 오차나 시간에 따라 진행하는 교정의 표류도 가능하다. 따라서 한 농도의 반복 측정이 양호하다는 관찰은 전체 측정 범위의 편향과 장기간의 안정성을 함께 보장하지 않는다. 성능의 각 성분을 구분하여 관찰할 설계가 필요하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.008",
+      "type": "heading",
+      "text": "반복성·중간정밀도·재현성",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.009",
+      "type": "paragraph",
+      "markdown": "반복성(repeatability)은 같은 절차, 작업자, 측정 시스템과 장소를 유지하며 짧은 시간 안에 반복한 조건의 정밀도다. 한 검체를 한 분석회차에서 여러 번 재는 실험은 단기적인 흡입·반응·검출의 산포를 관찰하기에 적합하다. 그러나 다음 날의 새 교정, 다른 작업자, 시약의 시간 변화가 들어오는 실제 운영 상황은 충분히 포함하지 못한다. 실험 조건을 쓰지 않은 채 반복성 수치만 제시하면 그 적용 범위를 알기 어렵다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.010",
+      "type": "paragraph",
+      "markdown": "중간정밀도(intermediate precision)는 같은 장소에서 더 긴 기간에 걸쳐 교정, 작업자나 다른 명시된 조건을 변화시키며 평가하는 정밀도다. 일상 진료에서 며칠 또는 몇 주 간격으로 얻는 결과를 비교할 때에는 이 조건의 분석변이가 관련된다. 재현성(reproducibility)은 장소나 측정 시스템 등 더 넓은 조건이 달라졌을 때의 정밀도이며 무엇을 바꾸었는지 명시해야 한다. 세 용어를 단지 값이 다시 비슷하게 나왔다는 뜻으로 섞으면 서로 다른 오차원을 놓친다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.011",
+      "type": "paragraph",
+      "markdown": "정밀도 평가에서는 환자 결과를 사용할 농도대를 포함시킨다. 낮은 농도와 높은 농도에서 오차 구조가 같지 않기 때문이다. 표준편차가 농도와 함께 증가하는 분석에서는 변이계수(CV)가 비교에 편리하다. CV는 표준편차를 평균으로 나눈 뒤 백분율로 나타낸다. 평균이 0에 가까워지면 같은 작은 절대 산포도 큰 CV가 되므로, 저농도 성능은 절대 표준편차와 검출·정량 한계의 관계까지 살펴야 해석할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.012",
+      "type": "paragraph",
+      "markdown": "가상의 분석물 평균이 100 μmol/L이고 반복 측정 표준편차가 2 μmol/L이면 CV는 2%다. 이 계산은 특정 장비의 허용기준을 제시한 것이 아니다. 같은 표준편차라도 평균이 10 μmol/L이면 CV는 20%가 되어 상대적인 산포가 커진다. 또한 두 자료가 한 회차의 반복인지 장기간의 자료인지에 따라 포함하는 변동 성분이 달라진다. 성능표를 읽을 때에는 숫자 옆의 농도와 실험 조건이 수치 자체만큼 해석에 필요하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.013",
+      "type": "heading",
+      "text": "기준값·교정·소급성",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.014",
+      "type": "paragraph",
+      "markdown": "편향을 추정할 기준값은 근거가 있어야 한다. 상위 기준측정절차 또는 적합한 인증표준물질에서 부여한 값과 일상법의 결과를 비교할 수 있지만 기준값에도 불확도가 있다. 여러 검사실의 평균이나 같은 제조사 장비의 평균은 비교집단에서 얼마나 벗어났는지를 보여준다. 그 집단 전체가 같은 교정 편향을 공유한다면 집단 평균과의 일치는 참값에 대한 일치와 달라진다. 비교 대상으로 삼은 값이 무엇을 대표하는지 먼저 구별해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.015",
+      "type": "paragraph",
+      "markdown": "교정(calibration)은 명시된 조건에서 표준이 제공하는 값과 불확도, 측정 시스템의 지시값을 연결하고 그 관계로 측정 결과를 얻는 과정이다. 장비를 조작하여 지시값을 바꾸는 조정과는 개념이 구별된다. 계량학적 소급성은 측정 결과를 각각 불확도에 기여하는 문서화된 교정 사슬로 기준에 연결하는 성질이다. 소급 가능한 교정체계를 갖추는 것은 비교 가능성의 중요한 기반이지만 검체 특이 간섭이나 부적절한 시료 채취까지 해결하지는 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.016",
+      "type": "paragraph",
+      "markdown": "표준물질이나 관리물질의 기질이 환자 검체와 다르면 측정법들이 그 물질에 반응하는 관계도 달라질 수 있다. 교환가능성(commutability)은 여러 측정 절차 사이에서 그 물질이 보이는 결과 관계가 실제 임상 검체의 관계와 얼마나 부합하는지에 관한 성질이다. 가공된 물질에서 보인 차이를 환자 검체의 차이로 곧바로 옮기려면 이 성질을 검토해야 한다. 모든 목적의 관리물질에 같은 역할을 요구하기보다 교정, 일상 감시, 외부평가의 용도를 구분한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.017",
+      "type": "heading",
+      "text": "내부정도관리로 감시하는 변화",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.018",
+      "type": "paragraph",
+      "markdown": "내부정도관리(internal quality control)는 환자 검체와 함께 적절한 관리물질을 측정하여 분석 과정의 안정성을 감시한다. 미리 정한 평균과 산포에 대한 관리값의 위치를 시간순으로 놓으면 갑작스러운 중심 이동, 점진적인 표류, 불규칙한 산포 증가를 구별하는 데 도움이 된다. 서로 다른 농도의 물질은 분석 범위의 다른 부분을 감시한다. 낮은 농도에서만 생긴 변화가 높은 농도의 관리물질 하나에서는 잘 드러나지 않을 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.019",
+      "type": "paragraph",
+      "markdown": "관리한계는 안정된 분석 과정의 통계적 특성과 검출하려는 오류를 바탕으로 정하며 임상적으로 허용할 오차와 동일한 뜻은 아니다. 민감한 규칙은 작은 이상을 일찍 찾는 대신 실제 오류가 없을 때도 경고를 늘릴 수 있다. 관리물질이 평균에서 일정 거리 떨어졌다는 사실을 무조건 같은 조치로 연결하지 않고 적용한 규칙과 다른 수준의 관리값, 이전 결과를 함께 검토한다. 검사 종류와 운영 조건에 맞는 규칙을 사전에 정해 적용하는 것이 중요하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.020",
+      "type": "paragraph",
+      "markdown": "관리 결과가 부적절하면 해당 분석회차의 환자 결과를 보류하고 원인을 조사할 수 있다. 시약 상태, 교정과 장비 유지관리, 흡입 과정 및 관리물질 자체의 이상을 구별한 뒤 조치의 효과를 확인한다. 이미 보고한 환자 결과에 영향이 있었는지도 시간 범위를 정하여 평가한다. 관리값이 우연히 한 번 정상으로 돌아왔다는 관찰만으로 이전 이상이 해소되었다고 처리하면 반복되는 계통오차를 숨길 수 있다. 조치와 재개 판단을 추적 가능하게 기록한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.021",
+      "type": "paragraph",
+      "markdown": "내부정도관리는 지정한 물질과 농도에서의 분석 안정성을 보여준다. 개별 환자에게만 존재하는 간섭항체나 특정 약물, 검체 오염은 관리물질에 없을 수 있다. 따라서 관리가 양호한 날에도 임상상과 모순되는 환자 결과는 별도로 검토한다. 검사 전 과정의 품질은 환자 확인과 채취·운반을 포함하며, 이 정보가 분석 관리기록과 결합되어야 결과의 신뢰성을 평가할 수 있다. 동일 검체 재측정의 일치만으로 모든 과정을 검증할 수는 없다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.022",
+      "type": "heading",
+      "text": "외부평가가 제공하는 독립된 비교",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.023",
+      "type": "paragraph",
+      "markdown": "외부정도평가(external quality assessment)는 외부에서 제공한 시료의 결과를 기준값이나 참여 검사실의 결과와 비교하여 수행 능력을 평가한다. 숙련도시험은 대표적인 방식이며 일상 내부관리에서 발견하지 못한 검사실 간 차이를 드러낼 수 있다. 동일한 방법을 사용하는 집단과의 비교는 일상법의 운영 문제를 찾는 데 유용하고, 상위 기준값과의 비교는 적합한 시료에서 정확성의 평가를 강화한다. 평가의 목적에 따라 비교집단과 목표값 설정이 달라진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.024",
+      "type": "paragraph",
+      "markdown": "외부평가에서 좋은 성적을 얻었다고 그 사이 모든 날의 분석이 안정적이었다는 뜻은 아니다. 반대로 비정상 점수가 나왔을 때에는 실제 편향, 입력·단위 오류, 시료 취급 문제 및 물질의 기질효과를 구별해야 한다. 특히 환자 검체와 교환가능성이 입증되지 않은 물질에서는 방법 간 차이를 해석하는 데 제약이 있다. 내부관리의 연속 감시와 외부평가의 독립 비교가 서로 다른 정보를 제공하므로 두 자료를 원인 조사와 개선에 함께 사용한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.025",
+      "type": "heading",
+      "text": "측정불확도와 임상적으로 필요한 성능",
+      "level": 2
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.026",
+      "type": "paragraph",
+      "markdown": "측정불확도(measurement uncertainty)는 사용한 정보에 근거하여 측정대상량에 부여하는 값들의 산포를 나타내는 음이 아닌 매개변수다. 이미 알려진 한 결과의 오류를 계산해 되돌리는 값과는 다르다. 반복 산포뿐 아니라 기준값 부여와 교정, 보정 등에 관련된 성분도 포함될 수 있다. 어떤 변동 성분을 포함하고 어떤 측정 모델을 사용했는지 밝혀야 서로 다른 불확도 추정치를 비교할 수 있다. 환자의 생물학적 변이를 분석 불확도에 자동으로 합산하지는 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.027",
+      "type": "paragraph",
+      "markdown": "표준불확도는 표준편차로 표현되는 불확도이고 확장불확도는 결합표준불확도에 포함인자를 적용한 것이다. 포함인자 2를 사용했다고 모든 상황에서 정확히 같은 포함확률이 성립하는 것은 아니다. 분포와 유효 자유도 등 적용 조건을 확인해야 한다. 한 결과가 임상 결정값에 매우 가까울 때 불확도는 작은 차이를 과도하게 확정적으로 읽지 않도록 돕지만, 불확도 구간이 겹치는지만으로 진단이나 치료의 규칙을 새로 만들 수는 없다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.028",
+      "type": "paragraph",
+      "markdown": "분석 성능의 허용 목표는 그 결과가 쓰이는 임상 질문과 연결된다. 환자 결과에 미치는 영향, 생물학적 변이 또는 현재 달성 가능한 성능 등을 바탕으로 목표를 설정하는 접근은 서로 다른 근거를 가진다. 제조사의 성능 주장은 해당 조건에서 얻은 자료이며 검사실은 자신의 환경에서 필요한 성능을 확인해야 한다. 분석적 성능이 우수하다는 것과 질환을 잘 구별하거나 환자 결과를 개선한다는 임상적 성능은 평가하는 질문과 자료가 다르다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.029",
+      "type": "table",
+      "data": {
+        "title": "분석 성능을 평가하는 서로 다른 질문",
+        "columns": [
+          "관찰",
+          "평가하는 성질",
+          "추가 확인"
+        ],
+        "rows": [
+          [
+            "같은 조건에서 반복값이 모임",
+            "정밀도",
+            "농도·기간·변경 조건"
+          ],
+          [
+            "기준값과 평균의 차이",
+            "편향",
+            "기준값의 근거·불확도"
+          ],
+          [
+            "관리값의 시간순 이동",
+            "일상 분석 안정성",
+            "규칙·시약·교정·조치 기록"
+          ],
+          [
+            "외부 시료의 검사실 간 차이",
+            "외부 수행 능력",
+            "목표값·비교집단·교환가능성"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "laboratory-medicine.analytical-interpretation.precision-bias.b.030",
+      "type": "equation",
+      "latex": "\\mathrm{CV}(\\%)=100\\frac{s}{\\bar{x}}",
+      "variables": {
+        "CV": "변이계수(%)",
+        "s": "명시된 반복조건의 표준편차; 평균과 같은 단위",
+        "xbar": "같은 반복 자료의 평균"
+      },
+      "assumptions": [
+        "평균이 양수이고 0 부근에서 상대 산포가 불안정하지 않은 조건에 적용한다.",
+        "농도와 측정조건을 함께 명시한다.",
+        "이 식 자체가 임상적 허용기준을 정하지 않는다."
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 진단검사의학 전문가 검수 미실시",
+      "특정 검사·장비별 도입 검증 및 임상 기준 적용의 승인 자료가 아님"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/laboratory-medicine/chapters/analytical-interpretation/sections/laboratory-medicine.analytical-interpretation.precision-bias.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

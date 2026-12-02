@@ -44,6 +44,9 @@ const labels: Record<string, string> = {
 };
 export function Structured({ data }: { data: unknown }) {
   if (data == null) return null;
+  // Qualitative measurements such as + / ++ / − are values, not Markdown lists.
+  if (typeof data === "string" && /^[+*−-]+$/.test(data.trim()))
+    return <span>{data}</span>;
   if (typeof data !== "object") return <Text text={String(data)} />;
   if (Array.isArray(data))
     return (
@@ -146,6 +149,20 @@ function Figure({
   );
 }
 export function Block({ block: b }: { block: ContentBlock }) {
+  // MDEET extends the shared medicine contract with a reading guide.
+  if ((b as { type: string }).type === "dataReading") {
+    const raw = (b as unknown as { markdown?: string }).markdown?.trim() || "";
+    const lead = raw.match(/^\*\*(.+?)\.?\*\*\s*/);
+    const body = lead ? raw.slice(lead[0].length) : raw;
+    return (
+      <aside className={s.callout}>
+        <h3>{lead ? lead[1].replace(/\.$/, "") : "자료 해석"}</h3>
+        {body.split(/\s*(?=[①-⑳])/).filter(Boolean).map((step, i) => (
+          <Text key={i} text={step} />
+        ))}
+      </aside>
+    );
+  }
   switch (b.type) {
     case "heading":
       return b.level <= 2 ? <h2>{b.text}</h2> : <h3>{b.text}</h3>;

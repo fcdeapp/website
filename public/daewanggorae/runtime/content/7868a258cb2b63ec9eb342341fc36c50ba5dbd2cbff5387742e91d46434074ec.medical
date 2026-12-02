@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "substitution-elimination",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "윌리엄슨 에테르 합성",
+  "en": "Williamson Ether Synthesis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis.lo.01",
+   "text": "알콕사이드와 할로젠화 알킬의 SN2 반응으로 에테르를 만드는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis.lo.02",
+   "text": "비대칭 에테르의 합성 경로를 SN2와 E2의 경쟁으로 고른다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis.b.6399210a056f",
+   "type": "heading",
+   "level": 2,
+   "text": "알콕사이드의 SN2 반응"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis.b.895c75b59d35",
+   "type": "paragraph",
+   "markdown": "알코올을 NaH나 Na로 처리하면 알콕사이드가 생기고, 알콕사이드가 할로젠화 알킬의 탄소를 이탈기 반대쪽에서 공격하면 에테르가 생긴다. SN2 반응이므로 속도는 알콕사이드와 할로젠화 알킬의 농도에 모두 비례하고, 메틸 > 1차 > 2차 순으로 잘 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis.b.332e2f022805",
+   "type": "heading",
+   "level": 2,
+   "text": "어느 쪽을 알콕사이드로 할까"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis.b.47ef417f6558",
+   "type": "paragraph",
+   "markdown": "알콕사이드는 강한 염기이기도 하다. 3차 할로젠화 알킬과 만나면 SN2는 입체 장애로 막히고 E2 반응이 우세하여 알켄이 생긴다. 따라서 tert-뷰틸 메틸 에테르는 CH₃ONa와 (CH₃)₃CBr이 아니라 (CH₃)₃CONa와 CH₃Br로 만든다. 즉 가지가 많은 쪽을 알콕사이드로, 덜 치환된 쪽을 할로젠화 알킬로 고른다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis.b.351558251165",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12"
+   ],
+   "markdown": "**자료 해석 포인트.** 합성 경로 문항에서는 할로젠화 알킬의 차수를 먼저 보고, 3차이면 제거 생성물을 떠올린다."
+  }
+ ],
+ "keyFacts": [
+  "RO⁻ + R′X → ROR′ (SN2)",
+  "3차 할로젠화 알킬 + 알콕사이드 → E2",
+  "가지 많은 쪽을 알콕사이드로"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.alkoxide",
+   "ko": "알콕사이드",
+   "en": "alkoxide",
+   "definition": "알코올의 O–H에서 양성자가 떨어진 음이온 RO⁻"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.williamson-ether-route.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.sn1-sn2",
+  "mdeet-organic-chemistry.substitution-elimination.e2-regioselectivity",
+  "mdeet-organic-chemistry.substitution-elimination.nucleophilicity-solvent",
+  "mdeet-organic-chemistry.substitution-elimination.e1-rearrangement",
+  "mdeet-organic-chemistry.substitution-elimination.alcohol-conversions",
+  "mdeet-organic-chemistry.substitution-elimination.e2-cyclohexanes"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/substitution-elimination/sections/mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis.json",
+ "prerequisites": []
+}

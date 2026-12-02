@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "oncology.emergencies.spinal-cord-compression",
+  "subjectId": "oncology",
+  "chapterId": "emergencies",
+  "title": {
+    "ko": "악성종양 관련 척수 압박",
+    "en": "Malignant Spinal Cord Compression"
+  },
+  "path": "domains/05-internal-medicine/subjects/oncology/chapters/emergencies/sections/oncology.emergencies.spinal-cord-compression.json",
+  "learningObjectives": [
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.lo.01",
+      "text": "종양성 신경 압박과 척추 불안정성을 구분하고 기능 손상에 연결한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.lo.02",
+      "text": "통증·보행·감각·방광 변화로 압박을 조기에 인지하고 기준 기능을 기록한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.lo.03",
+      "text": "전 척추 MRI 및 대체 검사의 목적과 긴급도를 설명한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.lo.04",
+      "text": "체위 보호·스테로이드·조직 진단·감압·방사선치료의 우선순위와 예외를 판단한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.001",
+      "type": "heading",
+      "text": "통증에서 시작되는 신경학적 응급",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.002",
+      "type": "paragraph",
+      "markdown": "악성종양 관련 척수 압박(malignant spinal cord compression, MSCC)은 종양이나 종양으로 손상된 척추 구조가 척수 또는 신경 구조를 압박하는 상태이다. 많은 경우 척추뼈 전이가 경막외 공간으로 자라거나 병적 골절과 함께 발생한다. 보행과 배뇨 기능을 잃기 전에 인지하는 것이 중요하므로, 이미 마비가 생긴 환자만을 대상으로 하는 진단으로 이해해서는 안 된다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.003",
+      "type": "paragraph",
+      "markdown": "뼈 안의 병변, 척추의 기계적 불안정성, 경막외 종양에 의한 신경 압박은 서로 관련되지만 각각 다른 문제를 만든다. 신경 압박이 적어도 하중을 견디지 못하는 척추는 움직일 때 심한 통증을 일으킬 수 있다. 반대로 골 파괴가 눈에 띄지 않아도 연부조직 종괴가 신경을 누를 수 있다. 영상에서는 뼈의 상태와 신경관 안의 병변을 함께 평가한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.004",
+      "type": "paragraph",
+      "markdown": "압박이 지속되면 신경 조직의 직접 변형에 정맥 울혈과 부종, 관류 장애가 겹칠 수 있다. 초기 기능 저하는 압박과 부종이 줄면 회복될 여지가 있지만, 허혈성 손상과 조직 손상이 진행할수록 회복이 제한된다. 이 때문에 처음 진찰에서 남아 있는 보행 능력과 증상이 악화되는 속도가 치료 계획에 중요하다. 영상상의 종괴 크기만으로 기능의 가역성을 판단하지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.005",
+      "type": "paragraph",
+      "markdown": "척수 아래쪽에서는 마미 신경근이 압박될 수 있어 허리·다리 통증, 감각 변화, 배뇨 장애가 나타난다. 모든 환자에서 같은 감각 수준이나 상위운동신경원 징후가 뚜렷한 것은 아니다. 통증의 위치와 다리 소견이 한 분절에 깔끔하게 들어맞지 않는다고 종양성 압박을 배제하지 않는다. 여러 부위의 병변이 함께 존재할 가능성도 영상 범위를 정할 때 고려한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.006",
+      "type": "heading",
+      "text": "평소와 달라진 척추 통증을 해석하기",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.007",
+      "type": "paragraph",
+      "markdown": "암의 병력이 있는 환자에게 새로 생긴 지속적 척추 통증, 진행하는 통증, 수면을 방해하는 야간통은 척추 전이를 의심하게 한다. 기침이나 힘주기로 악화되는 통증, 몸을 움직이거나 앉고 설 때 심해지는 통증도 확인한다. 진통제에 일시적으로 반응했다는 사실은 종양성 원인을 배제하지 못한다. 이전 통증과 성격 및 기능 제한이 달라졌는지를 구체적으로 묻는다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.008",
+      "type": "paragraph",
+      "markdown": "기계적 통증은 체위 변화나 하중에 따라 심해지며 척추 불안정성 평가가 필요하다는 단서가 된다. 신경근 통증은 몸통이나 사지로 퍼질 수 있고, 감각 이상이 동반될 수 있다. 그러나 통증 양상만으로 병변의 구조를 확정할 수는 없다. 기능 저하와 신경학적 증상이 더해지면 통증의 명칭을 정하는 과정에서 긴급 영상과 전문 평가가 늦어져서는 안 된다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.009",
+      "type": "paragraph",
+      "markdown": "다리의 힘이 빠지는 느낌, 계단 오르기의 어려움, 보행 불안정은 초기 기능 변화일 수 있다. 환자가 통증 때문에 움직이지 않는 것인지 실제 근력이 떨어진 것인지는 진찰로 구분한다. 배뇨 시작의 어려움이나 요폐, 대변 조절 변화, 회음부 감각 저하는 척수 또는 마미 압박을 의심하게 하는 소견이다. 실금이 생길 때까지 기다리는 방식은 진행된 기능 손상만 포착하게 된다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.010",
+      "type": "paragraph",
+      "markdown": "암이 아직 진단되지 않은 환자도 척수 압박으로 처음 내원할 수 있다. 원인 종양을 찾는 평가가 필요하지만, 진행하는 신경 증상이 있으면 원발암 확정과 압박 해소 계획을 병행한다. 한편 암 환자에게도 퇴행성 질환, 감염, 골다공증성 골절 등 다른 원인이 생긴다. 병력의 암 진단이 영상과 진찰을 대신하는 것은 아니다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.011",
+      "type": "heading",
+      "text": "처음 진찰에서 남겨야 하는 기능의 기준선",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.012",
+      "type": "paragraph",
+      "markdown": "초기 기록에는 증상 시작 시점, 최근 악화 속도, 독립 보행 여부와 보조 도구 사용, 방광·장 기능을 포함한다. 근력과 감각, 건반사, 필요에 따른 회음부 감각 등은 병변의 위치와 기능 손상을 평가하는 데 사용한다. 치료 뒤 좋아졌는지 판단하려면 처음 상태가 구체적으로 남아 있어야 하므로, 단순히 신경학적 이상 있음이라고 기록하는 것은 부족하다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.013",
+      "type": "paragraph",
+      "markdown": "진찰 중에는 통증과 불안정성 때문에 일어설 수 없는 환자에게 보행을 강요하지 않는다. 가능한 범위에서 누운 자세의 근력과 감각을 확인하고, 자세 변경 때 통증이나 신경 증상이 악화되는지 관찰한다. 척추가 불안정한 상태에서 이동이나 검사를 위한 움직임이 추가 위험을 만들 수 있으므로, 필요한 이송 방법과 체위는 평가 초기에 함께 정한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.014",
+      "type": "paragraph",
+      "markdown": "신경학적 이상이 한 번의 진찰에서 뚜렷하지 않아도 진행성 증상이 있으면 재평가가 필요하다. 진통이나 진정으로 환자의 반응이 달라질 수 있으므로 투약 시점도 기록한다. 치료 전후의 근력, 감각, 배뇨 기능 변화를 같은 방식으로 비교하면 실제 악화와 검사 조건의 차이를 구분하기 쉽다. 관찰 중 새 기능 저하는 다음 정규 회진까지 미룰 소견이 아니다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.015",
+      "type": "heading",
+      "text": "전 척추 MRI가 필요한 이유",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.016",
+      "type": "paragraph",
+      "markdown": "척수 압박이 의심되면 자기공명영상(MRI)으로 종양의 범위, 신경 압박, 척수 내 변화 및 동반 병변을 평가한다. NICE NG234는 의심되는 MSCC에서 가능한 한 빨리, 늦어도 24시간 이내에 MRI를 시행하도록 권고한다. 이는 24시간을 기다려도 된다는 뜻이 아니며, 진행하는 신경학적 이상이 있으면 즉각적인 진단과 치료 연결이 필요하다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.017",
+      "type": "paragraph",
+      "markdown": "검사는 증상이 가장 심한 한 부위만으로 제한하지 않는다. 전 척추의 시상면 T1 또는 STIR 영상으로 병변을 찾고, T2 영상으로 척수·마미의 압박과 척수 내 변화를 평가하며, 중요한 이상 부위는 축상면으로 보완한다. 떨어진 부위의 병변을 놓치면 치료 범위와 안정성 판단이 달라질 수 있다. 검사 범위는 신경학적 소견과 함께 영상의학과가 조율한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.018",
+      "type": "paragraph",
+      "markdown": "단순 방사선촬영에서 뚜렷한 이상이 없다고 척추 전이나 척수 압박을 배제할 수 없다. 컴퓨터단층촬영(CT)은 골 파괴와 정렬, 안정화 계획에 유용하고 MRI가 금기인 경우 대안으로 사용한다. 추가적인 척수강조영술이 필요하면 전문적인 환경에서 시행한다. MRI가 불가능하다는 이유로 평가 자체를 중단하는 대신, 무엇을 확인해야 하는지에 맞추어 대체 검사를 정한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.019",
+      "type": "paragraph",
+      "markdown": "척추 전이가 알려져 있지만 압박 증상이 없는 환자의 추적 검사와, 새 신경 증상 때문에 시행하는 응급 MRI는 목적이 다르다. 모든 무증상 전이 환자에게 압박을 조기에 찾기 위한 MRI를 반복하는 것과 증상성 환자의 긴급 영상은 같은 권고가 아니다. 기존 추적 검사 일정이 잡혀 있더라도 새로운 근력 저하나 방광 기능 변화가 생기면 별도의 응급 평가로 전환한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.020",
+      "type": "heading",
+      "text": "진단을 기다리는 동안의 보호와 약물",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.021",
+      "type": "paragraph",
+      "markdown": "압박이 의심되고 신경 증상이 척추 불안정성을 시사하면 이송 단계부터 지체 없이 척추의 움직임을 줄인다. 움직일 때 중등도 이상의 통증이 있는 경우에도 보호가 필요할 수 있다. 체위는 하중을 줄이되 호흡곤란과 통증을 고려해 조정한다. 모든 환자에게 같은 자세로 장기간 침상 안정을 강요하는 방식은 적절한 안정성 평가를 대신하지 못한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.022",
+      "type": "paragraph",
+      "markdown": "글루코코르티코이드는 종양 주위 부종을 줄이는 데 사용되지만 척추를 기계적으로 안정화하거나 압박 종괴를 즉시 제거하지는 않는다. NICE의 성인 권고에서는 MSCC의 신경 증상 또는 징후가 있으면 덱사메타손 16 mg을 경구 또는 이에 상응하는 비경구 용량으로 가능한 한 빨리 투여한다. 이후 수술이나 방사선치료를 기다리는 동안의 투여와 감량은 치료 일정 및 임상 상태에 맞춘다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.023",
+      "type": "paragraph",
+      "markdown": "스테로이드를 시작한 뒤에는 혈당을 감시하고 위장관 보호 등 관련 위험을 검토한다. 영상과 평가에서 압박이 배제되면 계속 투여할 적응증이 있는지 다시 판단한다. 신경 증상이 없는 환자에게 종양성 척추 통증이라는 이유만으로 같은 처방을 일률적으로 적용하지 않는다. 심한 통증이나 혈액종양 등 선택된 상황은 별도 평가가 필요하다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.024",
+      "type": "paragraph",
+      "markdown": "림프종이나 골수종이 의심되지만 신경 증상은 없는 경우에는 스테로이드가 조직 진단과 이후 치료에 영향을 줄 수 있어 투여 전에 혈액종양 전문 평가가 권고된다. 반면 진행하는 신경 손상이 있는 환자에서는 기능 보존의 긴급성이 함께 작용한다. 조직을 먼저 얻을 것인지의 판단은 진단의 중요성과 현재 손상의 속도를 함께 반영해야 하며, 안정된 환자의 순서를 그대로 적용하지 않는다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.025",
+      "type": "heading",
+      "text": "감압·안정화·방사선치료의 선택",
+      "level": 2
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.026",
+      "type": "paragraph",
+      "markdown": "수술은 압박을 해소하고 불안정한 척추를 지지하며 필요한 경우 조직을 확보하는 역할을 한다. 방사선치료는 종양을 조절하여 통증과 압박을 줄이는 데 사용되지만, 붕괴한 뼈의 하중 지지 능력을 곧바로 복원하는 치료는 아니다. 종양의 방사선 민감도만으로 수술 필요성을 결정하지 않으며, 압박의 정도와 골성 요소, 안정성, 전신 상태를 함께 평가한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.027",
+      "type": "paragraph",
+      "markdown": "치료 계획에는 현재 보행 기능, 신경학적 악화 속도, 종양의 범위와 특성, 이전 치료, 수술을 견딜 수 있는 상태와 환자의 목표가 포함된다. 예후·안정성 점수는 판단을 정리하는 보조 도구이며 단독 결정 기준은 아니다. 신경학적 악화를 멈추거나 되돌리기 위한 수술이 적합하다면 가능한 한 신속히 시행하도록 계획하고, 검사와 협의 과정이 연속적으로 이어져야 한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.028",
+      "type": "paragraph",
+      "markdown": "수술에 적합하지 않은 MSCC에서는 긴급 방사선치료를 검토한다. NICE는 치료하기로 결정한 경우 가능한 한 빨리, 24시간 이내에 제공하도록 권고하면서 전신 예후와 장기간의 완전 마비 등 특정 상황의 예외도 다룬다. 완전 마비의 지속 시간 하나만으로 모든 수술 가능성을 배제하지는 않는다. 회복 가능성과 부담의 판단은 개별 임상 상태를 반영한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.029",
+      "type": "paragraph",
+      "markdown": "원발암이 알려지지 않은 경우 조직 진단은 이후 항종양 치료에 중요하다. 그러나 생검 결과를 기다릴 여유가 있는지는 신경학적 상태가 결정한다. 즉각적인 치료가 필요하지 않고 결과가 치료 선택을 바꾸는 경우에는 영상 유도 생검 등을 계획할 수 있다. 응급 감압이 필요한 환자와 안정된 환자의 조직 획득 순서는 동일하지 않다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.030",
+      "type": "paragraph",
+      "markdown": "초기 압박 치료 뒤에도 통증, 방광·장 기능, 피부 압박 손상, 혈전 위험과 이동 능력을 다시 평가한다. 안정성이 확보되면 가능한 기능을 유지하도록 재활과 보조 도구를 계획하고, 필요 이상으로 움직임을 제한하지 않는다. 치료 성공은 영상에서 종괴가 줄었는지와 함께 환자가 유지하거나 회복한 보행·자기관리 기능으로 평가한다. 새 통증이나 신경 증상의 재발은 이전 치료의 효과와 별도로 재평가한다."
+    },
+    {
+      "id": "oncology.emergencies.spinal-cord-compression.b.031",
+      "type": "table",
+      "data": {
+        "columns": [
+          "판단 축",
+          "확인할 사항",
+          "임상적 의미"
+        ],
+        "rows": [
+          [
+            "신경 기능",
+            "보행·근력·감각·방광·악화 속도",
+            "기능 보존을 위한 긴급도 결정"
+          ],
+          [
+            "척추 안정성",
+            "움직임 관련 통증·골 파괴·정렬",
+            "이송 보호 및 안정화 필요성"
+          ],
+          [
+            "종양 특성",
+            "조직형·방사선 반응·이전 치료",
+            "종양 조절 수단 선택"
+          ],
+          [
+            "전신 상태",
+            "치료를 견딜 기능·범위·환자 목표",
+            "치료 부담과 예상 이득의 판단"
+          ]
+        ]
+      }
+    }
+  ],
+  "relatedLessons": [
+    "neuroanatomy.spinal-cord.tracts",
+    "neurology.examination.localizing-weakness",
+    "oncology.principles.staging-and-response"
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "척추외과·방사선종양학 독립 검수 미실시; NICE 성인 권고의 적용을 지역 진료 체계와 대조해야 한다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

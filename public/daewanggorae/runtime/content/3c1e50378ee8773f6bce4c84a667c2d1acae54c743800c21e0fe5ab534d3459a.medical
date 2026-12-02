@@ -1,0 +1,106 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.atomic-structure.photoelectric",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "atomic-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "광전 효과와 빛의 입자성",
+  "en": "Photoelectric Effect and Photons"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.lo.01",
+   "text": "광전 효과의 실험 결과를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.lo.02",
+   "text": "광자의 에너지와 일함수로 광전자의 최대 운동 에너지를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.lo.03",
+   "text": "빛의 세기와 진동수의 효과를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.b.db7cb264b9a6",
+   "type": "heading",
+   "level": 2,
+   "text": "파동으로는 설명되지 않는 결과"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.b.0cd7fee06cdc",
+   "type": "paragraph",
+   "markdown": "금속 표면에 빛을 비추면 전자가 튀어나오는데, 이를 광전 효과라 한다. 실험 결과 문턱 진동수보다 낮은 빛은 아무리 세게 비추어도 전자가 나오지 않았고, 문턱 진동수보다 높은 빛은 약하게 비추어도 곧바로 전자가 나왔다. 빛을 세게 하면 나오는 전자 수는 늘었지만 전자의 최대 운동 에너지는 변하지 않았다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.b.23c032f6fc5f",
+   "type": "heading",
+   "level": 2,
+   "text": "광자 하나, 전자 하나"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.b.c816d022ccaa",
+   "type": "paragraph",
+   "markdown": "아인슈타인은 빛이 <i>hν</i>의 에너지를 가진 광자로 이루어져 있다고 보았다. 광자 하나가 전자 하나에 에너지를 모두 주고, 전자가 금속에서 빠져나오는 데 필요한 최소 에너지인 일함수 <i>W</i>를 뺀 나머지가 광전자의 최대 운동 에너지가 된다. 빛의 세기는 광자의 수에 해당하므로 전자의 수만 바꾼다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.b.ee1647370972",
+   "type": "equation",
+   "latex": "E_{k,\\max} = h\\nu - W, \\qquad W = h\\nu_0",
+   "caption": "광전 효과의 에너지 관계"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.b.c678ebb2ab8e",
+   "type": "paragraph",
+   "markdown": "진동수에 대한 최대 운동 에너지 그래프는 기울기가 <i>h</i>인 직선이고, 가로축 절편이 문턱 진동수이다. 금속마다 일함수가 달라 절편은 다르지만 기울기는 같다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.photoelectric.b.ab14808ad401",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 광전 효과 자료는 단위(×10¹⁴ Hz, ×10⁻¹⁹ J)를 맞춘 뒤 광자 에너지를 계산하고, 두 점이 주어지면 일함수를 하나 구한 다음 다른 점으로 검산한다."
+  }
+ ],
+ "keyFacts": [
+  "문턱 진동수 미만 → 세기와 무관하게 방출 없음",
+  "최대 운동 에너지 = hν − W",
+  "세기 → 광전자 수, 진동수 → 운동 에너지"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.work-function",
+   "ko": "일함수",
+   "en": "work function",
+   "definition": "금속 표면에서 전자 하나를 떼어 내는 데 필요한 최소 에너지"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.photoelectric-effect.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.periodic-trends",
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.atomic-structure.quantum-numbers",
+  "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum",
+  "mdeet-general-chemistry.atomic-structure.successive-ionization",
+  "mdeet-general-chemistry.atomic-structure.wave-particle"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/atomic-structure/sections/mdeet-general-chemistry.atomic-structure.photoelectric.json",
+ "prerequisites": []
+}

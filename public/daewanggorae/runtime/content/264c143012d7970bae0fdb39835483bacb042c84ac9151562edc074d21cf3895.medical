@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "rheumatology.crystals.urate-deposition",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.002",
+      "sourceSha256": "80aecae4f516bb0c330ab4087ce905e684e2e4eab90a0f890deb0631b15561db",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.003",
+      "sourceSha256": "b408a230d1ec97cea15a18ed18825bf249119208a87c21374da54aecdb66900f",
+      "sourceLengthUtf16": 291,
+      "annotations": [
+        {
+          "id": "ann.cf266ee24ac1ea52395e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 237,
+            "end": 258,
+            "exact": "현재 농도와 누적 결정 부담을 분리하면",
+            "prefix": " 범위의 검사값이 나왔다고 즉시 소실되지 않는다. ",
+            "suffix": " 무증상 고요산혈증과 발작 사이의 시간차를 설명할 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·검사 목적·치료 안전성의 조건을 구별하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.004",
+      "sourceSha256": "91695958dcc77df691e8208f0e3262950056c6705276f7d1df484a245ecb8ca4",
+      "sourceLengthUtf16": 264,
+      "annotations": [
+        {
+          "id": "ann.95a4746ed094c68d4ec3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 6,
+            "exact": "요산저하치료",
+            "prefix": "",
+            "suffix": "가 생성 속도를 줄이거나 배설을 늘리는 데 비해, "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.rheumatology.crystals.urate-lowering",
+          "targetDocumentId": "rheumatology.crystals.urate-lowering"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.006",
+      "sourceSha256": "d8f6d40bff8fb5cbe5fe50b97f2145b0f98b5c1e144ac74e5f0fe79b388c689a",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.007",
+      "sourceSha256": "0b5a9715a460f2bb76845c05e1ac726b9ef97bc6ef50ef5025b8bfa587108f3c",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.008",
+      "sourceSha256": "f90dc596a272c415a1a1667cad15cce6afdac65c0d4ef58d62275799364d1681",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.2ce3cddea2e47cc97da9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 5,
+            "exact": "만성콩팥병",
+            "prefix": "",
+            "suffix": "에서는 전체 여과 능력 감소와 세뇨관 운반의 변화가"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.159be36f6802076a",
+          "targetDocumentId": "nephrology.ckd.evaluation"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.010",
+      "sourceSha256": "44fb6b68d50bda7d16446562afa2aa03664982e82ae6188f3ab3c086cd20c459",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.011",
+      "sourceSha256": "f54fb3f8f8f59a79b866a54d06a4b2bce9221c77e7e375360f825c65313d616b",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.012",
+      "sourceSha256": "62c5f961e39cab1250ddc7e8f7ff8e5c84eb1b2c29c68db124d5bd3a64ac134c",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.014",
+      "sourceSha256": "1951a88dcb8efde110404b2379d4cf6efa899f76b36d52ed478a94c212f2cb3d",
+      "sourceLengthUtf16": 283,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.015",
+      "sourceSha256": "ea5c57c68cbb444435b0210361127af29e72f9d7b340547c2a25f55ffba64b98",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.016",
+      "sourceSha256": "5435de7841ada4f4dbc6583444c61e7fa2e8e5d3651c486a1f9898acdecd7c11",
+      "sourceLengthUtf16": 272,
+      "annotations": [
+        {
+          "id": "ann.26f15a35db54530f920f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 20,
+            "end": 66,
+            "exact": "혈중 요산을 지속적으로 낮추면 조직액과 침착물 사이의 평형이 용해 쪽으로 이동하지만",
+            "prefix": "결정의 용해 역시 시간에 의존한다. ",
+            "suffix": ", 큰 침착물이 줄어드는 데에는 작은 침착물보다 긴"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·검사 목적·치료 안전성의 조건을 구별하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.018",
+      "sourceSha256": "0affee8f0aecfeda740304c68abe40698539644ac587419c523bfa55f6077b5c",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.019",
+      "sourceSha256": "431dc0f2ff41898b397beff268453e7f4c567438375d7c6830f1a37b8d9553e5",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.020",
+      "sourceSha256": "0ed56a1c1d833064242269eba1a4de61d88491882f71f695bab7675e33f8ddba",
+      "sourceLengthUtf16": 259,
+      "annotations": [
+        {
+          "id": "ann.0cae832017d121871ff9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 184,
+            "end": 206,
+            "exact": "염증 해소와 결정 제거가 서로 다른 과정",
+            "prefix": "의 종료를 하나의 경로로 환원하는 근거는 아니다. ",
+            "suffix": "이라는 점은 항염증제 중단 시점과 요산저하치료의 장"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·검사 목적·치료 안전성의 조건을 구별하는 핵심 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "rheumatology.crystals.urate-deposition.b.021",
+      "sourceSha256": "ad27007a52267d4b5ba351c5fd44eace01b51586af36567014738806495fa736",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    }
+  ]
+}

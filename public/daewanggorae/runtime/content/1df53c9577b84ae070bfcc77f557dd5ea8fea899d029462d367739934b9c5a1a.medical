@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "카복실산의 산성도",
+  "en": "Acidity of Carboxylic Acids"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.lo.01",
+   "text": "카복실산이 알코올보다 강한 산인 까닭을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.lo.02",
+   "text": "유발 효과로 치환 카복실산의 pKa를 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.lo.03",
+   "text": "짝산과 짝염기의 세기 관계를 적용한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.b.f807de2895c9",
+   "type": "heading",
+   "level": 2,
+   "text": "공명으로 안정한 짝염기"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.b.5a2c20a0e627",
+   "type": "paragraph",
+   "markdown": "카복실산의 pKa는 4~5 정도로 알코올(16~18)보다 훨씬 작다. 카복실산이 H⁺를 내놓아 생긴 카복실산 음이온은 음전하가 두 산소에 똑같이 나뉘는 공명 구조를 가지므로 안정하다. 알코올의 짝염기인 알콕사이드 이온은 음전하가 산소 하나에 몰려 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.b.51f44010c85a",
+   "type": "heading",
+   "level": 2,
+   "text": "치환기의 유발 효과"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.b.49b473c39d31",
+   "type": "paragraph",
+   "markdown": "카복실기 가까이에 전기 음성도가 큰 원자가 있으면 시그마 결합을 통해 전자를 끌어당겨 짝염기의 음전하를 분산시킨다. 그래서 할로젠이 많을수록, 전기 음성도가 클수록, 카복실기에 가까울수록 산이 강해진다. 반대로 알킬기는 전자를 조금 밀어 주므로 산을 약하게 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.b.6a87029c3ea5",
+   "type": "paragraph",
+   "markdown": "산이 강할수록 그 짝염기는 약하다. 같은 농도의 수용액에서 강한 산일수록 이온화가 많아 pH가 낮고, 그 산의 나트륨염 수용액은 짝염기가 약하므로 pH가 덜 높다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.carboxylic-acids.b.a0f0f7ab9d26",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** pKa 표는 작은 값일수록 강한 산이라는 점부터 확인하고, 치환기의 수와 거리로 순서를 맞춘다. 짝염기를 묻는 보기는 순서를 뒤집어 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "카복실산 음이온: 공명 안정화",
+  "전자 끄는 치환기 많을수록·가까울수록 산성↑",
+  "산이 강할수록 짝염기는 약함"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.inductive-effect",
+   "ko": "유발 효과",
+   "en": "inductive effect",
+   "definition": "시그마 결합을 따라 전자 밀도가 한쪽으로 치우치는 효과"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.carboxylic-acidity.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis",
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+  "mdeet-organic-chemistry.carbonyl.aldol-enolate",
+  "mdeet-organic-chemistry.carbonyl.nucleophilic-addition",
+  "mdeet-organic-chemistry.carbonyl.esterification"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.carboxylic-acids.json",
+ "prerequisites": []
+}

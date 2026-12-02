@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "gastroenterology.esophagus.reflux-disease",
+  "subjectId": "gastroenterology",
+  "chapterId": "esophagus",
+  "title": {
+    "ko": "위식도역류질환의 기전과 평가",
+    "en": "Mechanisms and Assessment of Gastroesophageal Reflux Disease"
+  },
+  "learningObjectives": [
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.lo.01",
+      "text": "역류 장벽·청소·점막 방어의 이상을 증상과 합병증에 연결한다."
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.lo.02",
+      "text": "내시경 및 치료 전후 역류검사의 선택과 결과의 의미를 설명한다."
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.lo.03",
+      "text": "산 억제·생활 조정·침습 치료가 바꾸는 기능과 적용 조건을 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "역류가 질환으로 이어지는 조건"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.002",
+      "type": "paragraph",
+      "markdown": "위식도역류는 위 내용물이 식도로 되돌아오는 현상이고, 위식도역류질환(gastroesophageal reflux disease, GERD)은 이러한 역류가 불편한 증상이나 합병증을 일으키는 상태이다. 식후에 일시적으로 역류하는 현상은 건강한 사람에게도 나타난다. 임상에서는 역류의 존재뿐 아니라 노출의 양과 지속, 점막 손상 및 환자가 경험하는 증상의 관계를 평가한다. 속쓰림이 심한 환자와 내시경에서 미란이 심한 환자가 언제나 동일한 집단은 아니며, 증상 부담과 조직 손상을 각각 기술해야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.003",
+      "type": "paragraph",
+      "markdown": "식도위접합부의 역류 장벽은 하부식도괄약근과 횡격막 다리의 협동으로 형성된다. 식도가 배 안에 놓이는 부분과 주변 지지 구조도 압력 차이에 대항하는 데 기여한다. 삼킴과 무관한 일과성 하부식도괄약근 이완은 위의 공기를 배출하는 생리적 경로이지만 액체가 함께 올라오는 통로가 될 수 있다. 괄약근 압력이 낮거나 위 내용물과 접합부의 위치 관계가 변하면 역류에 대한 방어가 약해진다. 이 기전은 위에서 산이 많이 만들어지는 현상과 구분하여 이해한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.004",
+      "type": "paragraph",
+      "markdown": "열공탈장에서는 하부식도괄약근과 횡격막 다리의 위치가 벌어지면서 장벽의 협동이 약해질 수 있다. 복부 비만에 따른 압력과 큰 식사 뒤 위 팽창도 위에서 식도로 향하는 흐름에 영향을 준다. 그러나 해부학적 탈장의 유무만으로 역류의 실제 부담과 증상의 원인을 모두 설명할 수는 없다. 병변의 위치와 크기를 확인한 다음 산 노출, 식도 청소와 증상 양상을 함께 평가한다. 열공탈장의 유형과 수술 해부는 기존 「식도열공탈장과 장벽·통과의 변화」에서 다루며 이 절에서는 역류 장벽의 기능에 초점을 둔다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "청소와 점막 방어"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.006",
+      "type": "paragraph",
+      "markdown": "식도로 올라온 내용물은 연동운동에 의해 위(胃)로 돌아가고, 남은 산은 침의 삼킴과 완충 작용을 통해 제거된다. 음식덩이의 부피를 없애는 기계적 청소와 점막 표면의 산을 줄이는 화학적 청소가 함께 작동한다. 연동이 약하거나 침 분비가 줄면 같은 역류 사건도 접촉 시간이 길어질 수 있다. 누운 자세와 수면 중에는 중력과 삼킴의 도움도 줄어 야간 증상이 나타나기 쉽다. 역류가 몇 번 일어났는지와 식도가 얼마나 오래 유해한 환경에 놓였는지는 별도의 지표이다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.007",
+      "type": "paragraph",
+      "markdown": "역류성 점막 손상에는 산과 소화 성분의 노출, 상피 장벽의 변화와 염증 반응이 관여한다. 지속적인 손상은 미란이나 궤양을 만들고 치유 과정의 섬유화는 소화성 협착으로 이어질 수 있다. 점막의 방어와 감각 처리에도 개인차가 있어 내시경에서 손상이 크지 않아도 증상이 심할 수 있다. 반대로 증상이 약한 환자에게도 합병증이 존재할 수 있다. 이 차이 때문에 증상 점수 하나를 점막 손상의 정도나 장기 위험의 직접적인 대리 지표로 사용하기 어렵다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.008",
+      "type": "heading",
+      "level": 2,
+      "text": "전형적 증상과 감별"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.009",
+      "type": "paragraph",
+      "markdown": "속쓰림은 흉골 뒤에서 위쪽으로 올라오는 작열감으로 표현되고, 역류는 위 내용물이 뚜렷한 구역이나 힘주기 없이 입이나 인두 쪽으로 되돌아오는 증상이다. 음식이 식도에 저류한 뒤 올라오는 이완불능증, 식사 후 되새김질과 같은 행동성 현상도 역류로 표현될 수 있다. 따라서 역류물의 맛과 성상, 식후 경과 시간, 야간 발생과 삼킴곤란을 함께 문진한다. 흉통이 주된 증상이라면 심장질환 등 긴급한 원인을 먼저 평가한 뒤 식도 원인을 검토한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.010",
+      "type": "paragraph",
+      "markdown": "기침, 쉰 목소리와 인두 불편감은 역류와 연관될 수 있지만 알레르기, 후두 질환과 호흡기 원인 등에서도 흔하다. 전형적인 속쓰림이나 역류 없이 식도 밖 증상만 있는 경우에는 역류의 사전 가능성과 경쟁 원인을 먼저 평가한다. 후두의 발적이나 산 억제제에 대한 부분 반응만으로 원인 관계를 확정하기는 어렵다. 역류가 객관적으로 확인된 환자라도 모든 기침이 역류 때문에 생긴다고 볼 수 없으므로 증상의 발생 맥락과 검사의 목적을 명확하게 해야 한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "경험적 치료와 내시경의 역할"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.012",
+      "type": "paragraph",
+      "markdown": "경고 소견이 없는 전형적 속쓰림·역류에서는 일정 기간 산 억제 치료를 시행하여 증상 반응을 평가할 수 있다. 약물 반응은 임상적 관리에 유용하지만 역류질환만을 선택적으로 검출하는 확진 검사는 아니다. 자연적인 변동과 다른 산 관련 증상도 반응에 영향을 준다. 반응이 불충분하면 복용 여부와 시점, 증상의 성격부터 확인한다. 처음부터 삼킴곤란, 출혈이나 설명되지 않는 체중 감소가 있다면 경험적 약물치료를 이유로 필요한 내시경 평가를 미루지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.013",
+      "type": "paragraph",
+      "markdown": "내시경은 미란성 식도염의 범위와 협착, 다른 점막 질환 및 바렛식도 의심 병변을 관찰하는 검사이다. 로스앤젤레스 분류는 관찰된 점막 결손의 범위를 기술하는 체계이며 증상의 심한 정도를 그대로 점수화한 것은 아니다. 산 억제 치료로 손상이 치유된 뒤에는 원래의 미란이 보이지 않을 수 있어 이전 검사와 투약 상태를 함께 확인한다. 정상 내시경은 역류질환을 완전히 배제하지 않는다. 점막이 보존되어도 병적인 산 노출이나 역류 사건과 관련된 감각 이상이 존재할 수 있다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.014",
+      "type": "paragraph",
+      "markdown": "내시경에서 보이는 정상 편평상피와 다른 원주상피성 점막은 바렛식도를 의심하게 한다. 진단은 식도위접합부의 위치를 정확히 확인하고 적절한 생검으로 장상피화생 여부를 평가하는 과정과 연결된다. 역류 증상이 오래되었다는 사실만으로 바렛식도를 진단하거나, 바렛식도가 있다는 사실만으로 암이 이미 생겼다고 판단하지 않는다. 이형성과 종양 위험의 평가는 병변의 범위와 조직 진단에 따라 계획한다. 바렛 점막의 존재와 현재 속쓰림의 강도도 반드시 비례하지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "역류검사를 해석하는 기준점"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.016",
+      "type": "paragraph",
+      "markdown": "역류 모니터링을 선택할 때에는 역류질환이 아직 객관적으로 입증되지 않았는지, 이미 입증된 질환에서 치료 중 증상이 남는지를 구분한다. 전자에서는 산 억제제를 중단한 상태의 검사가 원래 산 노출의 존재를 확인하는 데 적합하다. 후자에서는 최적화한 치료를 유지하면서 임피던스-pH 검사로 남은 역류와 증상의 관계를 평가할 수 있다. 두 상황은 서로 다른 질문에 답하므로 같은 수치라도 검사 중 투약 상태를 모르면 의미가 달라진다. 검사 계획에는 과거의 객관적 진단 근거를 포함한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.017",
+      "type": "paragraph",
+      "markdown": "pH 검사는 식도 내 산성 환경을 기록하고 임피던스 검사는 내용물의 이동을 전기적 특성의 변화로 감지한다. 함께 사용하면 산성도가 약해진 역류의 이동도 평가할 수 있다. 산 노출시간은 기록 시간 중 산성 환경에 놓인 비율을 나타내고, 증상 연관 지표는 환자가 표시한 증상과 역류 사건의 시간 관계를 비교한다. 후자의 신뢰도는 증상을 정확히 표시했는지와 기록된 사건 수에 영향을 받는다. 시간적으로 가까웠다는 결과가 역류와 무관한 다른 기전을 모두 배제하는 것은 아니다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.018",
+      "type": "paragraph",
+      "markdown": "검사 기간에 나타나는 산 노출은 날마다 달라질 수 있다. 식사와 활동이 평상시와 크게 다르거나 증상 기록이 거의 없었다면 결과를 해석할 때 그 조건을 고려한다. 경계 범위의 결과에서는 내시경 소견과 보조 지표를 함께 평가하며, 서로 다른 장비나 검사 조건의 기준을 섞지 않는다. 식도내압검사는 괄약근과 연동을 평가하고 카테터 위치 결정 및 운동질환 감별에 도움을 주지만, 그 자체가 병적인 산 노출을 측정하는 역류 확진 검사는 아니다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.019",
+      "type": "paragraph",
+      "markdown": "산 노출은 정상 범위이지만 역류 사건과 증상의 연관이 확인되는 역류과민성과, 적절한 평가에서 그러한 연관이 지지되지 않는 기능성 속쓰림은 치료 표적이 달라질 수 있다. 기능성 증상을 고려할 때에도 호산구성 식도염과 주요 운동질환 등 설명 가능한 원인의 평가가 필요하다. 감각 과민이나 과도한 증상 경계가 관여하는 경우에는 신경조절과 행동적 접근이 도움이 될 수 있다. 객관적 역류가 없는 환자에게 약물 용량만 계속 늘리거나 항역류 시술을 적용하는 것은 해당 기전에 맞지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "손상과 증상을 줄이는 치료 원리"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.021",
+      "type": "paragraph",
+      "markdown": "생활 조정은 환자의 노출 요인과 증상 패턴에 맞춘다. 과체중에서는 체중 감소가 도움이 되고, 야간 증상에서는 늦은 식사와 누운 자세의 관계 및 침상 머리 쪽을 높이는 방법을 고려한다. 모든 환자에게 긴 금지 음식 목록을 적용하기보다 재현성 있는 유발 요인과 실제 섭취·영양을 확인한다. 이러한 조정은 역류를 일으키는 압력과 자세, 음식의 부하를 바꾸는 방법이다. 뚜렷한 점막 손상이나 합병증이 있는 경우 필요한 약물치료를 대체하는 것으로 해석하지 않는다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.022",
+      "type": "paragraph",
+      "markdown": "양성자펌프억제제(PPI)는 위벽세포의 산 분비 최종 경로를 억제하여 역류물의 산성도와 점막 손상을 줄인다. 대부분의 표준 제형에서는 식사에 따른 펌프 활성과 약물 노출이 맞도록 식전에 복용하는 것이 중요하다. 산이 줄어도 모든 역류 사건과 액체의 이동 자체가 사라지는 것은 아니어서 속쓰림과 역류가 서로 다른 정도로 호전될 수 있다. 효과가 부족할 때에는 복약의 지속성과 복용 시점을 먼저 점검하고, 확인된 질환과 증상에 따라 치료를 조정한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.023",
+      "type": "paragraph",
+      "markdown": "증상이 호전되면 유지 치료가 필요한 근거를 다시 확인한다. 중증 미란성 식도염이나 소화성 협착처럼 재발 손상의 위험이 큰 상태와, 합병증 없이 증상만 조절하는 상태는 장기 치료의 목적이 다르다. 필요한 최소 유효 치료로 증상과 치유를 유지하는 접근이 기본이며, 장기간 투약한다는 사실만으로 자동 중단하거나 적응증이 사라졌는데도 계속 유지하지 않는다. 장기 약물 위해에 대한 관찰 연구의 연관성과 직접적인 인과는 구분하고 환자의 적응증과 동반 위험에 맞추어 판단한다.",
+      "verificationStatus": "draft"
+    },
+    {
+      "id": "gastroenterology.esophagus.reflux-disease.b.024",
+      "type": "paragraph",
+      "markdown": "항역류 수술과 일부 내시경 중재는 접합부 장벽을 보강하여 역류를 줄이는 접근이다. 시술 전에 병적 역류의 객관적 근거와 증상의 연관성을 확인하고, 이완불능증을 배제하며 식도 연동 기능을 평가한다. 출구 저항을 높이는 치료는 기존 통과 장애가 있는 환자에서 삼킴곤란을 악화시킬 수 있다. 수술 후에는 역류 개선뿐 아니라 삼킴과 팽만, 재발 증상을 함께 관찰한다. 침습적 치료의 선택은 약물에 반응하지 않았다는 사실 하나보다 확인된 기전과 해부학적 조건 및 환자가 중요하게 여기는 결과에 근거한다.",
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "소화기내과 전문의의 독립적인 문단별 의학 검수 미실시",
+      "실서비스 호스트의 실제 라우트·클릭·스크롤 복원 미검증",
+      "독립 집필 및 내부 중복 대조는 수행했으나 전용 표절 검사·법률 검토 미실시"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/gastroenterology/chapters/esophagus/sections/gastroenterology.esophagus.reflux-disease.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

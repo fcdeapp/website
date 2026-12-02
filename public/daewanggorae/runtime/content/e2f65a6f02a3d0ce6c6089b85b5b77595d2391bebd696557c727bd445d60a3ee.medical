@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "obstetrics.labor.mechanism-presentation",
+  "subjectId": "obstetrics",
+  "chapterId": "labor",
+  "title": {
+    "ko": "태위·태향과 분만 기전",
+    "en": "Fetal Presentation, Position and Mechanisms of Labor"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/obstetrics/chapters/labor/sections/obstetrics.labor.mechanism-presentation.json",
+  "learningObjectives": [
+    {
+      "id": "obstetrics.labor.mechanism-presentation.lo.01",
+      "text": "태위·태세·선진부·태향을 모체 기준축에 맞춰 기술한다."
+    },
+    {
+      "id": "obstetrics.labor.mechanism-presentation.lo.02",
+      "text": "진입·하강·회전과 신전의 공간 관계 및 산류·주형이 진찰에 미치는 영향을 설명한다."
+    },
+    {
+      "id": "obstetrics.labor.mechanism-presentation.lo.03",
+      "text": "비정상 선진부의 통과 제한과 분만 중 초음파의 보조 역할을 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "태아와 모체에 각각 기준축을 둔다",
+      "level": 2,
+      "id": "obstetrics.labor.mechanism-presentation.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "태위(lie)는 태아의 긴 축과 모체 자궁의 긴 축 사이의 관계이다. 두 축이 나란하면 종위, 거의 직각이면 횡위이며 그 사이의 기울어진 관계를 사위라고 한다. 선진부(presentation)는 골반 입구 쪽에 먼저 놓인 태아의 부분으로, 두부·둔부·어깨 등의 구분이 여기에 해당한다. 태아의 머리가 아래에 있는 종위라는 정보만으로 머리의 굴곡 정도와 후두의 방향까지 알 수는 없다. 태위와 선진부, 태향을 각각 기록해야 통과해야 할 공간을 구체적으로 설명할 수 있다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "태세(attitude)는 태아 신체 각 부분 사이의 자세, 특히 머리와 목의 굴곡·신전 관계를 가리킨다. 두정위에서는 목이 굴곡되어 턱이 가슴 쪽으로 가까워진다. 태향(position)은 선진부의 기준점이 모체 골반의 어느 방향을 향하는지 나타낸다. 두정위에서는 후두를, 안면위에서는 턱을 기준으로 삼는다. 같은 왼쪽이라는 말도 태아 자신의 왼쪽과 모체 골반의 왼쪽이 다르므로, 진찰 결과와 약어를 해석할 때 먼저 모체 기준의 방향을 정해야 한다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "좌전방후두위(left occiput anterior, LOA)는 태아 후두가 모체 골반의 왼쪽 앞쪽을 향한다는 뜻이다. 이때 태아 얼굴은 대체로 반대쪽을 향하지만 약어의 기준점은 얼굴이 아니라 후두이다. 후방후두위에서는 후두가 모체의 등쪽을 향하고, 횡후두위에서는 가쪽을 향한다. 분만 중 회전으로 태향은 변할 수 있으므로 입원 당시 방향을 분만 종료까지 고정된 속성으로 취급하지 않는다. 진행이 멈추거나 분만 방법을 선택할 때에는 현재의 방향을 다시 확인한다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.004"
+    },
+    {
+      "type": "heading",
+      "text": "산도의 곡선과 머리의 변형",
+      "level": 2,
+      "id": "obstetrics.labor.mechanism-presentation.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "골반의 입구·중간면·출구는 하나의 곧은 원통을 이루지 않는다. 뼈의 윤곽과 주요 직경의 방향이 높이에 따라 달라지며 산도의 축은 앞쪽으로 굽는다. 태아는 머리와 어깨의 긴 직경을 통과하기 유리한 방향으로 바꾸면서 내려온다. 골반바닥은 하강을 허용하며 변형되는 연부조직이자 선진부가 방향을 바꾸는 데 영향을 주는 저항면이다. 뼈골반의 크기만 충분하다고 모든 태세와 태향의 태아가 같은 방식으로 통과하는 것은 아니다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "굴곡된 머리는 상대적으로 작은 앞뒤 직경을 선진시키는 반면, 굴곡이 불충분하거나 신전되면 골반에 걸리는 머리의 단면이 달라진다. 머리는 단단한 구형 물체처럼 움직이지 않는다. 봉합과 숫구멍을 사이에 둔 뼈의 상대 위치가 변하면서 주형(moulding)이 일어나 통과 형상에 영향을 준다. 주형은 진행 중 나타날 수 있지만, 심해지는 뼈 중첩과 하강 정지가 함께 있으면 산도와 태아 사이의 부적합을 평가할 단서가 된다. 겉으로 보이는 머리 윤곽만으로 태아의 실제 뼈 높이를 정하지 않는다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "산류(caput succedaneum)는 선진부 두피의 부종이다. 두피의 가장 낮은 지점은 아래로 이동해 보여도 그 밑의 뼈는 여전히 높은 위치일 수 있다. 내진으로 산류와 뼈의 기준점을 혼동하면 하강을 실제보다 많이 진행한 것으로 기록할 수 있다. 산류는 봉합과 숫구멍의 촉지도 어렵게 하므로 태향 판단의 불확실성을 키운다. 산류의 크기, 주형의 정도와 뼈의 하강을 따로 살피면 진행 소견들이 서로 맞는지 확인할 수 있다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.008"
+    },
+    {
+      "type": "heading",
+      "text": "진입과 하강을 구별해 읽는다",
+      "level": 2,
+      "id": "obstetrics.labor.mechanism-presentation.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "진입(engagement)은 태아 머리의 양두정골 직경이 골반 입구를 통과한 상태를 뜻한다. 하강도(station)는 선진부의 뼈 기준점과 모체 궁둥뼈가시를 지나는 기준면 사이의 높이를 나타낸다. 기준면과 같은 높이가 0이며 그 위는 음수, 아래는 양수로 기록한다. 센티미터 간격을 쓰는 척도인지 다른 등급 척도인지 기관의 기록 체계를 확인해야 한다. 태아의 가장 넓은 머리 단면이 입구를 지난 사건과 앞쪽에서 만져지는 뼈 지점의 높이는 측정 대상부터 다르다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "두정위에서 진입과 0 station은 흔히 연결되어 설명되지만, 머리의 기울어짐과 주형이 있으면 두 지표가 완전히 일치하지 않을 수 있다. 머리의 시상봉합이 골반의 중앙에서 벗어난 비동시성 진입(asynclitism)에서는 한쪽 두정골이 먼저 내려온다. 적은 기울어짐은 통과 과정에서 나타날 수 있으나 심한 비대칭과 지속적인 진행 정지는 별도의 평가가 필요하다. 복부에서 만져지는 머리의 정도와 내진의 하강도가 불일치하면 기준점과 진찰 조건을 다시 검토한다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "하강은 제2기에만 일어나는 독립된 한 동작이 아니다. 제1기부터 진행할 수 있으며 굴곡·내회전·신전과 겹쳐 계속된다. 초산부에서는 진통 전에 진입이 이루어지기도 하고, 경산부에서는 더 늦게 진행하기도 한다. 따라서 아직 진입하지 않았다는 관찰의 의미는 산모의 분만력과 경부 상태, 수축 및 태향에 따라 달라진다. 높은 머리에서 파수를 시행하면 선진부가 골반 입구를 충분히 막지 못하여 제대 탈출 위험이 커질 수 있다는 점도 처치 계획에 포함한다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.012"
+    },
+    {
+      "type": "heading",
+      "text": "회전과 신전이 통과 방향을 바꾼다",
+      "level": 2,
+      "id": "obstetrics.labor.mechanism-presentation.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "통상적인 두정위 분만 기전은 진입·하강·굴곡·내회전·신전·복구와 외회전·만출로 설명한다. 이 구분은 움직임을 관찰하고 기술하는 틀이며 각 단계가 끝나야 다음 단계가 시작되는 엄격한 순서를 뜻하지 않는다. 예를 들어 머리는 내려오면서 굴곡을 유지하고 내회전을 함께 할 수 있다. 분만의 진행을 평가할 때에는 교과서의 회전 순서 이름보다 현재 어느 높이에서 어떤 방향 변화가 실제로 일어나는지가 중요하다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "골반으로 내려온 머리가 내회전하면 후두가 흔히 모체의 앞쪽을 향해 치골결합 아래에 접근한다. 이 과정은 머리의 방향이 골반 출구의 공간 관계에 적합해지는 변화이다. 후방후두위에서도 앞쪽으로 회전해 질식분만할 수 있으므로 처음부터 후방이라는 이유만으로 분만 실패를 확정하지 않는다. 반면 회전하지 않은 채 높은 위치에 머물고 산류와 주형이 진행하면 힘을 더 가하는 것만으로 해결되는지 의문을 가져야 한다. 방향과 하강의 변화는 같은 시간축에서 관찰한다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "후두가 치골결합 아래를 지지점으로 삼으면서 머리가 신전하면 이마와 얼굴·턱이 차례로 회음부 쪽을 통과한다. 머리의 전방 회전과 이 신전은 서로 다른 축의 운동이다. 머리가 나온 뒤에는 목의 비틀림이 풀리는 복구(restitution)가 나타나고, 어깨가 골반 안에서 회전하는 움직임과 연결되어 머리의 외회전이 관찰된다. 이를 머리만 잡아 돌려 만들어야 하는 동작으로 해석하면 안 된다. 정상 기전의 설명은 견인이나 회전 술기의 시행 지시가 아니다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.016"
+    },
+    {
+      "type": "heading",
+      "text": "진찰이 불확실할 때 얻을 정보",
+      "level": 2,
+      "id": "obstetrics.labor.mechanism-presentation.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "복부 촉진은 태아의 등과 큰 부분, 선진부와 진입 정도를 추정하는 데 도움을 준다. 내진에서는 시상봉합과 앞·뒤 숫구멍의 위치를 찾아 후두의 방향을 파악한다. 뒤 숫구멍은 상대적으로 작고 삼각형이며 앞 숫구멍은 더 크고 마름모 모양인 해부학적 차이를 이용한다. 그러나 산류와 주형, 머리의 높이 또는 진찰의 어려움이 있으면 표지를 잘못 인식할 수 있다. 잘 만져지지 않는 상황에서도 확정적인 방향을 기록하면 이후 기구 적용과 분만 판단에 오류가 이어질 수 있다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "분만 중 초음파는 복부 접근으로 머리와 척추의 방향을 확인하거나 회음부 접근으로 하강과 머리의 관계를 살피는 보조 수단이다. 초음파에서 측정한 각도나 거리와 내진의 station은 서로 다른 좌표 체계이므로 검증된 관계와 촬영면을 확인해야 한다. ISUOG의 분만 중 초음파 지침은 특히 태향이 불확실하거나 진행이 늦고 기구분만을 고려하는 상황에서 이 정보를 다룬다. 초음파가 자세 판단의 정확도를 높인다는 근거와 모든 저위험 산모에서 일률적으로 시행하면 결과가 좋아진다는 주장은 구분한다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "진찰은 검사자의 목적뿐 아니라 산모의 동의와 편안함을 전제로 한다. 필요한 이유를 설명하고, 얻을 정보가 실제 계획을 바꿀 수 있는지 판단한 뒤 시행한다. 반복 내진의 횟수가 많아진다고 작은 방향 차이를 확실히 알게 되는 것은 아니며 파수 뒤에는 감염 위험도 고려해야 한다. 검사자는 현재 판단의 확실성, 불일치하는 복부·내진 소견과 초음파 확인 여부를 기록한다. 이후 평가자가 같은 기준점을 이어받을 수 있어야 공간 관계의 변화가 진행 정보로 남는다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.020"
+    },
+    {
+      "type": "heading",
+      "text": "다른 선진부에서 달라지는 통과 조건",
+      "level": 2,
+      "id": "obstetrics.labor.mechanism-presentation.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "두부 선진부라도 목이 심하게 신전된 안면위에서는 턱이 기준점이다. 턱이 앞쪽으로 돌아 치골결합 아래에 놓이면 선택된 조건에서 질식분만이 가능하지만, 지속적인 후방 턱 위치에서는 이미 신전된 목이 더 필요한 통과 운동을 하기 어렵다. 지속적인 전액위(brow presentation)는 더 큰 머리 단면이 입구에 걸려 진입이 제한되는 경우가 많다. 두정위의 후두 방향과 안면위의 턱 방향을 같은 약어처럼 해석하지 않아야 분만 가능성의 차이를 설명할 수 있다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "횡위에서 어깨가 선진하거나 둔부가 선진하는 상황은 정상 두정위의 기전을 그대로 적용할 수 없다. 태아의 크기와 주수, 정확한 선진부 및 모체·태아의 상태에 따라 계획된 분만 경로와 응급 대응이 달라진다. 머리가 아직 나오지 않은 둔위와 머리가 나온 뒤 어깨가 걸린 상황은 해부학적 폐색의 위치가 전혀 다르다. 정상 분만의 움직임을 안다는 것은 이런 차이를 식별할 기준을 갖는다는 의미이며, 비정상 선진부를 단순한 자세 변경만으로 모두 교정할 수 있다는 뜻은 아니다.",
+      "id": "obstetrics.labor.mechanism-presentation.b.023"
+    },
+    {
+      "id": "obstetrics.labor.mechanism-presentation.b.024",
+      "type": "table",
+      "data": {
+        "columns": [
+          "공간 정보",
+          "기준",
+          "오인하기 쉬운 정보"
+        ],
+        "rows": [
+          [
+            "태위",
+            "태아와 모체의 긴 축",
+            "후두가 향한 방향"
+          ],
+          [
+            "태세",
+            "머리·목과 몸통의 관계",
+            "머리의 현재 높이"
+          ],
+          [
+            "태향",
+            "선진부 기준점과 모체 골반",
+            "태아 자신의 좌우"
+          ],
+          [
+            "하강도",
+            "선진부 뼈와 궁둥뼈가시 기준면",
+            "부종이 있는 두피의 최하점"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 산과 전문의 검수 미실시",
+      "국내 기관별 처방·감시 프로토콜과 실제 서비스 화면 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

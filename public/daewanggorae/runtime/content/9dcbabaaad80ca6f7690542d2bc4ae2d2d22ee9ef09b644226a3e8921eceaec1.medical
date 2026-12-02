@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "laboratory-medicine.analytical-interpretation.reference-decision",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.002",
+      "sourceSha256": "3e33f9aba880cf2338ed3d44687342ea51c85797bf377d3dad2f723ba69dcf4e",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.003",
+      "sourceSha256": "4600834e09253e1bba2645b8e55c534b9fb9f967f0aa3a5221144ca574c70034",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.004",
+      "sourceSha256": "06621a0517cc3b001ee9a0baf655229539b4683ca67a686ae643f11bf5f089cc",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.006",
+      "sourceSha256": "a86c535380fc62cc294d28c743ef4818a4ce540aa7a6b9728323b61658f5a109",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.ed38667e98c2b5f99e5f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 165,
+            "end": 188,
+            "exact": "그 참고집단의 일부는 구간 밖에 위치한다.",
+            "prefix": "수 있다. 중앙 95% 구간을 적절히 설정했더라도 ",
+            "suffix": " 구간 밖이라는 표시를 질환 확진으로 곧바로 읽을 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "중앙 참고구간의 통계적 성격",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.007",
+      "sourceSha256": "c6f2d60c0c15ef69b21f22dda152a941b7138f06609f3c776aeba4929d258eb0",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.008",
+      "sourceSha256": "194b7299bd9b6aad47606bd3a975d6faf20f05bcc57950415ba8a6170470b45e",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.2bef39001eb5b1d48a7d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 53,
+            "end": 57,
+            "exact": "신뢰구간",
+            "prefix": "로 표본에 따라 달라진다. 따라서 참고한계에 대한 ",
+            "suffix": "은 그 한계값의 추정 불확실성을 나타내며 참고구간과"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.77cbeb95f38406c9",
+          "targetDocumentId": "biostatistics.inference.uncertainty"
+        },
+        {
+          "id": "ann.53fb2f55fbf8a8d1c58f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 117,
+            "end": 174,
+            "exact": "한계의 신뢰구간은 같은 모집단에서 다시 표집했을 때 그 경계 추정이 얼마나 달라질 수 있는지를 다룬다.",
+            "prefix": " 다르다. 참고구간이 개인값의 분포를 기술한다면, ",
+            "suffix": " 참고개인 수를 늘리면 한계 추정이 안정될 수 있지"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "참고구간과 경계의 추정 불확실성 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.010",
+      "sourceSha256": "73ae3df5eaafa5014eccd6441fa7484a0bf890c3b45264ee887595108565df9e",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.011",
+      "sourceSha256": "2bb3dac47389d3b4869f1ae7a453db8a7e311c0374e8023d8365884b28c2cd60",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.012",
+      "sourceSha256": "ebf6ca136588d1fdd2cf76fdee78d88d058143b1b02490983fb0e6ec6fe3d3ac",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.014",
+      "sourceSha256": "c3768de73eb3fc0faa9e33762e43cf09e3aacd6e9fb54c57ad84dcc00ef11cbd",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.015",
+      "sourceSha256": "dde26675b6be44f364b7c8405c830ff837e4c45c0b4cdc2edc5e7d93956cba0c",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.016",
+      "sourceSha256": "0e6f45a2d11a9c315290ed3c981a1385a56367e3fc6f4e0e0ab39ce26e1223da",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.018",
+      "sourceSha256": "ae49c6980408e5b981353f6be53420ec46e8fb3aaab182acdbe0860cd211c958",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.019",
+      "sourceSha256": "ea3900daa3f1a7e8148b7732af096fcc5b2bcb7bc88e0775aa62dc477dfefa04",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.021",
+      "sourceSha256": "d8fa8201b2ef424c6d0a1856ceb36e49b3cf3f4947b6a8de87cb72dfcfdc3a79",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.8bf63757dbea00cc3b53",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 37,
+            "end": 70,
+            "exact": "진단이나 위험 분류, 치료 등 특정 임상 행동을 정하는 기준",
+            "prefix": "계(clinical decision limit)는 ",
+            "suffix": "이다. 참고구간이 비교집단의 분포를 기술하는 데서 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "임상 의사결정 한계의 목적",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.022",
+      "sourceSha256": "9a57fa98cca4f0c9f6368317add04b8c648637d5d3073682558b46dd95032f93",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.bbb3439c8f89336ef6c9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 84,
+            "end": 89,
+            "exact": "분석불확도",
+            "prefix": "완전히 다른 상태일 필요는 없다. 경계 부근에서는 ",
+            "suffix": "와 생물학적 변이, 재검 조건 및 함께 사용하는 임"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C02.measurement-uncertainty",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.precision-bias"
+        }
+      ]
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.023",
+      "sourceSha256": "a14679754d7c625bc9b9018bcea57da93e76a59ee1ca4b0e937e351d2125078b",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.025",
+      "sourceSha256": "16e2f1891e4636a2e2ed9fa7192bcb497602723eb94bc91f7015abbd9cbd0661",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "laboratory-medicine.analytical-interpretation.reference-decision.b.026",
+      "sourceSha256": "71e19c0556426e1f7a2ceea689ac756e4c8cf8af627c33df472e0c20ddd7cbb5",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.15a17f712b26071ca089",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 108,
+            "end": 125,
+            "exact": "생물학적 변이와 연속 검사 해석",
+            "prefix": " 수치는 급격한 새 변화와 다른 질문을 제기한다. ",
+            "suffix": "은 개인의 평소 변동과 분석변이를 결합하여 이 차이"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.laboratory-medicine.analytical-interpretation.serial-variation",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.serial-variation"
+        }
+      ]
+    }
+  ]
+}

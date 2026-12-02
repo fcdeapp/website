@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns",
+  "subjectId": "diagnostic-pathology",
+  "chapterId": "integrated-diagnosis",
+  "title": {
+    "ko": "조직 구조·세포 형태와 진단 추론",
+    "en": "Tissue Architecture, Cytomorphology and Diagnostic Reasoning"
+  },
+  "learningObjectives": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.lo.01",
+      "text": "조직과 세포진이 보존하는 공간·세포 정보를 비교한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.lo.02",
+      "text": "반응성·종양성 변화와 분화의 형태 근거를 해석한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.lo.03",
+      "text": "형태 패턴으로 검증 가능한 감별과 대표성의 한계를 정한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.001",
+      "type": "heading",
+      "text": "절편에 남아 있는 공간과 떨어져 나온 세포",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.002",
+      "type": "paragraph",
+      "markdown": "조직 형태는 세포의 모양과 세포가 놓인 자리를 함께 읽는 자료다. 같은 상피세포라도 표면에 연속된 층을 이루는지, 샘의 내강을 둘러싸는지, 기질 속에 불규칙한 작은 무리로 흩어져 있는지에 따라 의미가 달라진다. 헤마톡실린·에오신 염색(H&E)은 핵과 세포질의 대비를 제공하지만 진단은 색 자체보다 배열과 경계를 해석하는 과정에서 이루어진다. 장기의 정상 구획을 알아야 병변이 기존 구조를 보존하며 커졌는지, 이를 밀거나 대체했는지 판단할 수 있다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.003",
+      "type": "paragraph",
+      "markdown": "조직 절편은 입체 구조를 얇게 자른 단면이다. 관을 비스듬하게 자르면 내강이 불분명해지고, 구불구불한 샘은 떨어진 여러 단면으로 나타날 수 있다. 따라서 한 시야에서 세포가 고립되어 보인다는 소견을 곧바로 침윤의 증거로 삼기보다 인접 구조와 절단 방향을 확인한다. 더 깊은 절편에서 관계가 드러날 수 있으나 이미 소실된 경계나 채취되지 않은 부위를 복구할 수는 없다. 관찰한 단면의 정보와 병변 전체에 대한 추론을 구별해야 한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.004",
+      "type": "paragraph",
+      "markdown": "세포진은 개별 세포의 핵막, 염색질, 핵소체와 세포질을 자세히 보여주고, 세포가 뭉치는 방식과 배경 물질도 제공한다. 도말 과정에서 세포가 펼쳐지므로 조직에서 겹쳐 보이던 핵을 더 잘 비교할 수 있다. 반면 원래 세포가 어떤 기저막이나 혈관, 피막과 맞닿아 있었는지는 제한적으로 남는다. 세포블록은 모인 세포를 절편으로 만들어 보조검사를 가능하게 하지만 채취 당시의 장기 구조 전체를 다시 구성하는 방법은 아니다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.005",
+      "type": "paragraph",
+      "markdown": "검체가 적합한지는 질문에 따라 달라진다. 세포진에서 악성 세포를 확인할 수 있어도 특정 병변의 침윤 범위를 정하는 데 필요한 경계는 없을 수 있다. 림프종이 의심되는 경우에는 세포 모양만으로 해결되지 않는 아형이 있고 조직 구조, 면역표현형 등의 자료가 필요하다. 세침흡인 세포형태만을 이용한 배제와 확정에는 이런 한계가 따른다. 반대로 적절히 검증한 보조검사를 함께 이용하면 작은 세포검체에서도 유용한 진단 자료를 얻을 수 있다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.006",
+      "type": "heading",
+      "text": "저배율의 분포에서 고배율의 세포로",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.007",
+      "type": "paragraph",
+      "markdown": "저배율에서는 병변의 중심과 가장자리, 정상 조직과의 경계, 세포밀도와 기질의 분포를 먼저 파악한다. 샘을 이루는 부위와 고형 부위가 섞여 있는지, 결절성 또는 미만성으로 확장하는지에 따라 감별의 출발점이 달라진다. 고배율에서 눈에 띄는 세포 하나를 먼저 선택하면 전체 병변을 대표하지 않는 퇴행성 세포나 반응성 세포에 해석이 끌릴 수 있다. 저배율 지도를 만든 뒤 특징이 반복되는 영역과 예외적인 영역을 각각 살핀다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.008",
+      "type": "paragraph",
+      "markdown": "고배율에서는 핵과 세포질의 상대적 크기, 핵의 윤곽, 염색질 분포, 핵소체, 유사분열을 비교한다. 세포 크기의 불균일성과 과염색성은 비정상의 단서지만 그 정도만으로 악성을 결정하지 않는다. 세포 집단 안에서 변화가 얼마나 일관되게 반복되는지, 주변 정상세포와의 차이가 무엇인지가 필요하다. 큰 핵소체는 활발한 단백질 합성과 연관될 수 있어 재생세포에서도 나타난다. 반면 비정상 유사분열과 파괴적 성장 양상이 함께 있으면 다른 무게의 근거가 된다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.009",
+      "type": "paragraph",
+      "markdown": "분화는 종양이 특정 정상 조직의 구조나 기능적 성질을 얼마나 나타내는가에 관한 개념이다. 샘 형성, 각질화와 세포접착, 특정 계통의 단백질 발현은 서로 보완적인 단서가 된다. 분화가 뚜렷하지 않은 종양에서는 세포가 발생한 장기를 모양만으로 찾기 어려워 감별 범위가 넓어진다. 다만 저분화라는 표현을 모든 장기의 동일한 등급 점수로 옮길 수는 없다. 등급은 종양 종류마다 정해진 평가 요소와 체계를 적용하며, 분화도는 그중 일부를 구성할 수 있다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.010",
+      "type": "paragraph",
+      "markdown": "성장 패턴은 가능한 진단을 좁히는 형식이지 질환명과 일대일로 대응하는 암호가 아니다. 방추형 세포가 길게 배열되면 간엽성 분화를 고려하지만 상피성 종양도 유사한 형태를 보일 수 있다. 응집력이 약한 둥근 세포에서는 혈액림프계 병변과 다른 저분화 종양이 감별에 들어온다. 이때 우선 넓은 계통을 구분하고, 다음 검사에서 어떤 결과가 각 가설을 지지하거나 약화할지 정한다. 형태의 구체성이 검사 선택의 구체성을 결정한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.011",
+      "type": "heading",
+      "text": "반응성 변화가 종양과 겹치는 지점",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.012",
+      "type": "paragraph",
+      "markdown": "침윤을 판단할 때에는 비정상 세포가 장기의 정상 구획을 어떻게 넘는지 본다. 상피층 안의 증식과 기질 속의 불규칙한 세포집단은 서로 다른 공간 관계다. 주변 기질의 변화는 이 판단을 돕지만 섬유화 자체는 손상 뒤에도 나타날 수 있다. 기저막을 강조하는 염색도 끊어진 부위가 실제 침윤인지 절단과 처리의 영향인지 형태와 대응하여 읽어야 한다. 생검에 필요한 경계가 없으면 세포의 악성 소견과 침윤 여부에 대한 결론의 확실성이 서로 달라질 수 있다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.013",
+      "type": "paragraph",
+      "markdown": "비종양성 질환에서도 분포는 원인 가설을 가른다. 염증이 상피를 주로 손상시키는지, 혈관 주변에 모이는지, 간질에 넓게 퍼지는지를 관찰하면 조직 반응의 중심을 정할 수 있다. 같은 종류의 염증세포가 보이더라도 장기 구조 안에서의 위치와 동반 손상이 다르면 감별이 달라진다. 병변의 공간 패턴을 먼저 서술하면 세포 수가 많고 적다는 인상보다 재검토 가능한 관찰을 남길 수 있다. 다만 패턴 자체가 여러 원인에 공통될 때에는 임상 정보와 별도 검사가 필요하다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.014",
+      "type": "paragraph",
+      "markdown": "세포진의 배경은 채취된 세포를 해석할 맥락을 제공한다. 점액, 괴사성 잔해와 염증세포가 함께 있는지, 특정 세포집단이 그 배경 안에서 반복되는지를 살핀다. 그러나 배경이 풍부하다고 관심 세포가 충분한 것은 아니다. 혈액이 대부분인 표본에서 소수 비정상 세포의 존재는 의미가 있어도 음성 결과로 병변을 배제할 정보는 부족할 수 있다. 이런 비대칭 때문에 검체의 적합성과 양성 소견의 의미를 따로 판단하며, 채취한 재료의 상태를 판독 범위에 반영한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.015",
+      "type": "paragraph",
+      "markdown": "손상 뒤 재생하는 조직에서는 세포 수와 유사분열이 늘고 핵이 커질 수 있다. 반응성 변화는 손상 부위와의 공간적 관계, 여러 성숙 단계의 공존, 주변 조직과 이어지는 양상을 함께 보아 해석한다. 그러나 염증이 있다는 이유로 종양을 배제할 수는 없다. 종양이 궤양이나 괴사를 만들면서 이차 염증을 유발할 수 있기 때문이다. 병변의 주된 세포집단과 이에 반응하는 염증·기질 세포를 구별하면 무엇을 표적으로 보조검사할지 명확해진다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.016",
+      "type": "paragraph",
+      "markdown": "세포집단이 균일하면 클론성 증식을 의심할 수 있으나 형태의 단조로움과 악성은 같은 개념이 아니다. 어떤 종양은 매우 다양한 모양을 보이고, 일부 반응성 면역 증식에서는 특정 클론이 우세해질 수 있다. 림프구 수용체 유전자 재배열이 검출되었다는 이유만으로 형태와 임상 소견을 건너뛰어 림프종으로 분류하면 이런 생물학적 겹침을 놓친다. 클론성 검사는 특정 질문에 답하는 보조 자료이며, 검사 전의 의심 정도와 검사한 세포집단의 성격에 따라 해석한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.017",
+      "type": "paragraph",
+      "markdown": "괴사와 출혈은 병변의 활동성을 보여주지만 원인에 대한 정보는 별도로 필요하다. 허혈, 감염, 시술과 치료도 조직을 괴사시킬 수 있으며, 괴사만 담긴 검체에서는 살아 있는 병변의 계통을 확인하기 어렵다. 괴사 주변에서 남은 세포를 찾고 그 세포가 병변인지 반응인지 검토한다. 재채취를 고려할 때는 단순히 더 많은 조직을 얻는 것보다 살아 있는 병변을 포함할 위치를 정하는 일이 중요하다. 검사에 투입할 대상이 없으면 민감한 분석법도 질문에 답하지 못한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.018",
+      "type": "heading",
+      "text": "형태 패턴을 검증 가능한 가설로 바꾸기",
+      "level": 2
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.019",
+      "type": "paragraph",
+      "markdown": "가령 폐의 작은 생검에서 점액성 샘 구조가 보인다면 샘상피 분화라는 관찰과 폐 원발이라는 추론을 분리한다. 다른 장기의 샘암종 전이도 비슷한 구조를 만들 수 있으므로 과거 종양의 형태, 병변의 분포와 영상, 적절한 면역표현형을 비교해야 한다. 어느 표지자가 양성일 때에도 그 발현이 감별에 포함된 다른 종양에서 나타나는지를 확인한다. 같은 소견이 여러 가설에 공통되면 그 소견만 추가로 확인하는 검사는 감별 능력을 거의 늘리지 못한다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.020",
+      "type": "paragraph",
+      "markdown": "감별 목록은 가능한 모든 질환을 나열하기보다 실제 관찰과 맞는 가설을 우선순위로 둔다. 각 가설에 대해 지지하는 형태, 설명하지 못하는 소견, 이를 구별할 검사를 정리하면 이후 결과가 예상과 다를 때 되돌아갈 지점이 생긴다. 예를 들어 특정 계통을 의심했으나 관련 단백질이 보이지 않으면 가설 자체와 검체의 항원 보존을 모두 점검한다. 예상에서 벗어난 결과를 맞추기 위해 처음 관찰한 형태를 뒤늦게 바꾸면 독립된 근거를 잃게 된다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.021",
+      "type": "paragraph",
+      "markdown": "작은 검체에서 확실한 것은 관찰한 범위의 소견이다. 병변의 일부만 채취하면 고형 성분이나 더 높은 등급의 부위, 치료에 저항하는 하위집단이 빠질 수 있다. 반대로 작은 고등급 부위가 전체 종양에서 차지하는 비율을 작은 생검만으로 추정할 수도 없다. 대표성은 유효한 세포가 있다는 적합성과 별도의 문제다. 결과가 영상의 크기나 진행 속도를 설명하지 못하면 표본이 실제 임상 질문을 대표하는지를 다시 묻는다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.022",
+      "type": "paragraph",
+      "markdown": "검체를 여러 검사에 배분할 때에는 형태를 보존할 절편과 필요한 보조검사의 우선순위를 함께 정한다. 초기 계통 구분에 도움이 적은 염색을 계속 추가하면 이후 치료 관련 분자검사에 쓸 조직이 부족해질 수 있다. 충분한 진단 근거가 모였을 때 멈추는 판단도 진단 과정의 일부다. 남은 의문이 분류에 필수적인지, 추가 결과가 치료 판단을 바꿀지에 따라 조직을 소비할 이유가 달라진다. 조직량의 많고 적음보다 질문과 근거의 대응이 검사 계획을 이끈다."
+    },
+    {
+      "id": "diagnostic-pathology.integrated-diagnosis.morphology-patterns.b.023",
+      "type": "table",
+      "data": {
+        "columns": [
+          "관찰 자료",
+          "잘 보존하는 정보",
+          "남는 질문"
+        ],
+        "rows": [
+          [
+            "조직 절편",
+            "구획·배열·경계와 세포의 관계",
+            "절단 방향·표본 밖 범위"
+          ],
+          [
+            "세포 도말",
+            "개별 세포와 세포군·배경",
+            "본래의 기질·피막과 공간 관계"
+          ],
+          [
+            "세포블록",
+            "포집된 세포의 절편과 보조검사 대상",
+            "전체 장기 구조·채취 대표성"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 병리 전문의 검수 미실시",
+      "핵심 원리·해석 범위의 선택적 근거 대조이며 개별 암종 분류·치료 적응증 전수 검증은 아님"
+    ]
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/diagnostic-pathology/chapters/integrated-diagnosis/sections/diagnostic-pathology.integrated-diagnosis.morphology-patterns.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "diagnostic-pathology.specimen.interpretation"
+  ],
+  "relatedLessons": [
+    "diagnostic-pathology.integrated-diagnosis.stains-panels"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.enzymes.catalytic-efficiency",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "enzymes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "촉매 효율과 기질 특이성",
+  "en": "Catalytic Efficiency and Specificity"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.enzymes.catalytic-efficiency.lo.01",
+   "text": "k_cat, K_m, k_cat/K_m의 의미를 구별한다."
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.catalytic-efficiency.lo.02",
+   "text": "기질 농도가 높을 때와 낮을 때 반응 속도를 결정하는 상수를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.enzymes.catalytic-efficiency.b.33e13cac5261",
+   "type": "heading",
+   "level": 2,
+   "text": "세 가지 상수"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.catalytic-efficiency.b.738bf1668f49",
+   "type": "paragraph",
+   "markdown": "k_cat은 효소 한 분자가 기질로 포화되었을 때 1초에 생성물로 바꾸는 기질 분자 수로, 전환수라고도 한다. 최대 반응 속도는 V_max = k_cat[E]ₜ이다. K_m은 반응 속도가 V_max의 절반일 때의 기질 농도이며, 값이 작을수록 낮은 농도에서도 효소가 포화되므로 친화도가 크다고 본다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.catalytic-efficiency.b.eb7d71b4e1e1",
+   "type": "equation",
+   "latex": "v = \\dfrac{k_{cat}[E]_t[S]}{K_m + [S]}",
+   "caption": "미카엘리스–멘텐 식"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.catalytic-efficiency.b.677ddb258dd8",
+   "type": "heading",
+   "level": 2,
+   "text": "기질 농도가 낮을 때"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.catalytic-efficiency.b.24f896c02e86",
+   "type": "paragraph",
+   "markdown": "[S]가 K_m보다 훨씬 작으면 식이 v ≈ (k_cat/K_m)[E]ₜ[S]로 바뀐다. 이때 반응 속도를 정하는 것은 k_cat/K_m이며, 이를 특이성 상수 또는 촉매 효율이라 한다. 여러 기질이 한 효소를 두고 경쟁할 때에도 각 기질이 반응하는 비율은 k_cat/K_m의 비에 따른다. k_cat/K_m의 상한은 효소와 기질이 확산으로 만나는 속도(10⁸~10⁹ M⁻¹s⁻¹)이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.catalytic-efficiency.b.76888a833e7a",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 표에 여러 기질의 상수가 주어지면 '높은 [S] → k_cat', '낮은 [S] → k_cat/K_m', '친화도 → K_m'으로 나누어 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "V_max = k_cat[E]ₜ",
+  "K_m이 작을수록 친화도가 크다",
+  "낮은 [S]에서 속도는 k_cat/K_m이 정한다"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.turnover-number",
+   "ko": "전환수",
+   "en": "turnover number",
+   "definition": "포화 상태에서 효소 한 분자가 단위 시간에 처리하는 기질 분자 수(k_cat)"
+  },
+  {
+   "conceptId": "concept.mdeet.specificity-constant",
+   "ko": "특이성 상수",
+   "en": "specificity constant",
+   "definition": "k_cat/K_m. 기질 농도가 낮을 때의 촉매 효율"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.metabolism.kcat-km-specificity.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.enzymes.kinetics-inhibition",
+  "mdeet-biochemistry.enzymes.allosteric-regulation",
+  "mdeet-biochemistry.enzymes.temperature-ph",
+  "mdeet-biochemistry.enzymes.cofactors"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/enzymes/sections/mdeet-biochemistry.enzymes.catalytic-efficiency.json",
+ "prerequisites": []
+}

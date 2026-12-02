@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.prokaryotes.catabolite-repression",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "prokaryotes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "이중 생장과 이화물 억제",
+  "en": "Diauxic Growth and Catabolite Repression"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.lo.01",
+   "text": "두 가지 당이 있을 때 세균의 이중 생장 곡선을 해석한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.lo.02",
+   "text": "포도당이 lac 오페론의 발현을 낮추는 기작을 설명한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.lo.03",
+   "text": "돌연변이주의 생장 곡선을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.b.10115ba11e05",
+   "type": "heading",
+   "level": 2,
+   "text": "두 번 자라는 세균"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.b.757aa642aa34",
+   "type": "paragraph",
+   "markdown": "대장균을 포도당과 젖당이 함께 든 배지에 기르면 먼저 포도당만 쓰며 자라다가, 포도당이 떨어지면 잠시 생장이 멈춘 뒤 젖당을 쓰며 다시 자란다. 이처럼 생장 곡선에 지수기가 두 번 나타나는 것을 이중 생장이라 한다. 중간의 정체기는 젖당 분해에 필요한 효소를 새로 만드는 데 걸리는 시간이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.b.9065b7f499ea",
+   "type": "heading",
+   "level": 2,
+   "text": "포도당이 젖당 이용을 막는 방법"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.b.2b293548425b",
+   "type": "paragraph",
+   "markdown": "lac 오페론이 많이 전사되려면 젖당(알로락토스)이 억제자를 떼어 내는 것만으로는 부족하고, cAMP와 결합한 CAP 단백질이 프로모터 앞에 붙어 RNA 중합 효소를 끌어와야 한다. 포도당이 운반되는 동안에는 아데닐산 고리화 효소의 활성이 낮아 cAMP가 적다. 또 포도당 운반 과정은 젖당 투과 효소의 작용을 억제하여 유도자가 세포 안으로 덜 들어오게 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.b.967b2d79c65b",
+   "type": "paragraph",
+   "markdown": "포도당이 없어지면 cAMP 농도가 높아지고 젖당이 세포 안으로 들어와 lac 오페론이 충분히 발현된다. 억제자 유전자가 결손된 돌연변이주에서도 포도당이 있는 동안에는 CAP–cAMP가 부족하여 발현이 낮다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.catabolite-repression.b.b730c8b70738",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 로그 눈금 생장 곡선에서는 직선 구간의 기울기로 세대 시간을 비교하고, 정체기의 시작과 끝을 배지 속 당 농도 변화와 맞추어 본다."
+  }
+ ],
+ "keyFacts": [
+  "이중 생장: 포도당 먼저, 정체기 후 젖당",
+  "lac 오페론 최대 발현 = 억제자 해리 + CAP–cAMP 결합",
+  "포도당 운반 중 cAMP 감소와 유도자 유입 감소"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.catabolite-repression",
+   "ko": "이화물 억제",
+   "en": "catabolite repression",
+   "definition": "선호하는 탄소원이 있을 때 다른 탄소원 이용 유전자의 발현이 낮게 유지되는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.diauxic-growth.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.signal-transduction.gpcr-camp",
+  "mdeet-microbiology.prokaryotes.bacterial-growth",
+  "mdeet-microbiology.prokaryotes.gene-transfer",
+  "mdeet-microbiology.prokaryotes.antibiotics",
+  "mdeet-microbiology.prokaryotes.cell-envelope",
+  "mdeet-microbiology.prokaryotes.quorum-sensing"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/prokaryotes/sections/mdeet-microbiology.prokaryotes.catabolite-repression.json",
+ "prerequisites": []
+}

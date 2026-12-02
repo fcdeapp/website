@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "endocrinology.adrenal.steroid-axes",
+  "subjectId": "endocrinology",
+  "chapterId": "adrenal",
+  "title": {
+    "ko": "부신 스테로이드 합성과 조절 축",
+    "en": "Adrenal Steroidogenesis and Regulatory Axes"
+  },
+  "learningObjectives": [
+    {
+      "id": "endocrinology.adrenal.steroid-axes.lo.01",
+      "text": "부신겉질의 구역별 효소와 호르몬 산물을 연결한다."
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.lo.02",
+      "text": "ACTH 축과 레닌·칼륨 조절을 검사 조합으로 설명한다."
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.lo.03",
+      "text": "혈중 운반·국소 대사·수용체 작용이 검사 해석에 미치는 영향을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.001",
+      "type": "heading",
+      "text": "구역별 효소가 만드는 호르몬의 차이",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.002",
+      "type": "paragraph",
+      "markdown": "부신겉질은 콜레스테롤을 공통 출발물질로 사용하지만 각 층에서 만드는 최종 산물은 다르다. 바깥쪽 토리층은 알도스테론, 다발층은 코르티솔, 안쪽 그물층은 부신 안드로겐 전구체의 생성에 주로 관여한다. 이러한 구획은 세포의 위치와 효소 발현이 함께 형성하는 기능적 분업이다. 부신 전체가 커졌다는 영상 소견만으로 어느 호르몬이 증가했는지를 정할 수 없는 이유도 여기에 있다. 뒤배벽에서 부신정맥이 주위 큰 혈관과 연결되는 관계는 호르몬 합성 구획과 별개의 해부학적 정보이다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.003",
+      "type": "paragraph",
+      "markdown": "혈액에서 유입되거나 세포 안에서 합성된 콜레스테롤은 필요에 따라 미토콘드리아 안쪽 막으로 공급된다. Steroidogenic acute regulatory protein(StAR)은 급성 자극에 반응하여 이 공급 과정에 관여한다. CYP11A1은 콜레스테롤의 곁사슬을 절단하여 프레그네놀론을 만든다. 따라서 효소 단백질이 존재해도 기질이 효소에 도달하지 못하면 합성량은 줄어든다. 분비 과립에 완성 호르몬을 많이 저장하는 펩타이드 분비세포와 달리, 스테로이드 생성세포의 급성 반응은 기질 이동과 합성 흐름의 변화에 크게 의존한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.004",
+      "type": "paragraph",
+      "markdown": "토리층은 CYP17A1 발현이 부족하여 코르티솔과 안드로겐 합성의 17α-수산화 경로로 잘 들어가지 않는다. 이 층에서 프로게스테론 계열 전구체는 CYP21A2를 거쳐 데옥시코르티코스테론으로 전환되며, CYP11B2가 알도스테론 생성의 마지막 반응들을 담당한다. 다발층에서는 17α-수산화된 전구체가 11-데옥시코르티솔을 거쳐 CYP11B1의 작용으로 코르티솔이 된다. 두 효소의 이름이 비슷하더라도 CYP11B1과 CYP11B2의 발현 위치와 반응 범위는 같지 않다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.005",
+      "type": "paragraph",
+      "markdown": "그물층의 안드로겐 생성에는 CYP17A1의 17,20-분해효소 활성과 이를 돕는 세포 내 조건이 관여한다. 생성된 디하이드로에피안드로스테론(DHEA)은 황산화되어 DHEAS로 순환하거나 다른 조직에서 더 강한 안드로겐으로 전환될 수 있다. 그러므로 부신이 만드는 전구체의 농도와 표적 조직의 최종 안드로겐 작용은 구분하여 해석한다. 여성에서 빠르게 진행하는 남성화와 부신성 전구체 증가는 원인 평가의 단서가 되지만, DHEAS 하나로 모든 안드로겐 과다의 발생 위치를 확정하지는 않는다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.006",
+      "type": "heading",
+      "text": "ACTH와 레닌이 제공하는 서로 다른 조절 정보",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.007",
+      "type": "paragraph",
+      "markdown": "시상하부의 코르티코트로핀방출호르몬(CRH)과 바소프레신 신호는 뇌하수체의 부신겉질자극호르몬(ACTH) 분비에 영향을 준다. ACTH는 다발층과 그물층의 수용체에 작용하여 스테로이드 합성을 촉진하고 장기적으로 피질의 기능과 크기를 유지한다. 코르티솔이 시상하부와 뇌하수체에 제공하는 음성되먹임 때문에 정상 축에서는 코르티솔 증가 뒤 ACTH 자극이 줄어든다. 시상하부-뇌하수체 축과 되먹임의 일반 원리를 부신에 적용하면 말초 생성 장애와 중추 자극 부족에서 나타나는 검사 조합을 설명할 수 있다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.008",
+      "type": "paragraph",
+      "markdown": "ACTH와 코르티솔의 분비에는 일주기와 짧은 박동성 변화가 중첩된다. 통상적인 수면 주기에서는 아침에 농도가 높고 야간에 낮지만, 교대근무나 수면 장애가 있으면 시계 시간과 생리적 휴식기가 일치하지 않을 수 있다. 감염, 수술, 저혈당과 같은 자극은 평소의 시간 패턴 위에 추가 신호를 제공한다. 따라서 낮에 측정한 정상범위의 코르티솔이 중증 스트레스에 적절한 반응이라는 뜻은 아니며, 야간 억제를 평가하는 검사는 실제 수면 일정과 함께 해석해야 한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.009",
+      "type": "paragraph",
+      "markdown": "알도스테론의 지속적인 조절에는 레닌-안지오텐신-알도스테론계와 혈중 칼륨이 중심적으로 관여한다. 신장 관류나 원위부 나트륨 전달의 변화에 따라 레닌이 분비되고, 이어 형성된 안지오텐신 II가 토리층의 합성을 자극한다. 혈중 칼륨 상승도 토리층을 직접 자극할 수 있다. ACTH가 알도스테론에 영향을 주더라도 이 사실이 알도스테론을 ACTH 의존 호르몬으로 분류하는 근거는 되지 않는다. 중추성 ACTH 결핍에서 알도스테론 분비가 대체로 보존되는 점은 두 조절계의 차이를 반영한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.010",
+      "type": "paragraph",
+      "markdown": "염분 섭취와 자세는 레닌과 알도스테론을 동시에 바꾼다. 나트륨 섭취를 줄이거나 서 있는 시간이 늘어나면 생리적 레닌 자극이 커질 수 있으므로, 같은 알도스테론 농도도 억제된 레닌과 동반되는지 활성화된 레닌과 동반되는지에 따라 의미가 달라진다. 원발알도스테론증에서는 체액량 증가에 따른 레닌 억제에도 알도스테론 생성이 충분히 꺼지지 않는다. 조절호르몬과 말초호르몬을 함께 측정하는 이유는 그 순간의 농도보다 분비를 유발한 자극과 반응의 관계를 파악하기 위해서다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.011",
+      "type": "heading",
+      "text": "혈중 운반과 조직 내 활성의 조절",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.012",
+      "type": "paragraph",
+      "markdown": "혈중 코르티솔의 상당 부분은 코르티솔결합글로불린(CBG)과 알부민에 결합한다. 임상에서 흔히 측정하는 혈청 총코르티솔에는 이 결합분이 포함된다. 경구 에스트로겐이나 임신으로 CBG가 증가하면 자유호르몬 작용이 같은 비율로 증가하지 않아도 총농도는 높아질 수 있다. 반대로 신증후군이나 심한 간질환, 중증 염증에서 결합단백질이 감소하면 총농도가 낮아 보일 수 있다. 검사 결과가 증상이나 다른 축 검사와 맞지 않을 때에는 결합 상태와 분석법을 먼저 확인한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.013",
+      "type": "paragraph",
+      "markdown": "코르티솔은 세포 안의 글루코코르티코이드수용체(GR)에 결합하여 유전자 발현을 조절한다. 수용체와 공동조절인자의 분포, 국소 대사효소의 활성은 같은 혈중 농도에 대한 조직별 반응을 바꾼다. 간에서는 공복 시 포도당 공급을 지원하고, 근육과 지방에서는 기질의 동원 및 인슐린 작용에 영향을 준다. 생리적 스트레스 반응에 필요한 작용이 장기간 과도하게 지속되면 근육 단백질 소실과 고혈당으로 연결될 수 있다. 혈중 호르몬 증가와 조직 손상의 정도 사이에는 노출 기간과 조직 감수성도 개입한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.014",
+      "type": "paragraph",
+      "markdown": "미네랄코르티코이드수용체(MR)는 알도스테론뿐 아니라 코르티솔에도 결합할 수 있다. 신장의 알도스테론 반응성 세포에서는 11β-하이드록시스테로이드탈수소효소 2형이 코르티솔을 코르티손으로 바꾸어 수용체 주변의 활성 코르티솔 노출을 줄인다. 감초 성분에 의한 이 효소의 억제는 알도스테론 증가 없이 나트륨 보존, 저칼륨혈증과 고혈압을 만들 수 있다. 이 경우 체액량 증가로 레닌뿐 아니라 알도스테론도 억제될 수 있으므로, 저칼륨성 고혈압을 모두 알도스테론 과다로 설명하면 원인을 잘못 분류하게 된다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.015",
+      "type": "paragraph",
+      "markdown": "알도스테론은 원위 네프론에서 나트륨 재흡수와 칼륨 배설을 촉진하는 수송 단백질의 발현과 활성을 조절한다. 이 과정의 실제 칼륨 배설량은 원위부에 도달하는 나트륨, 관류와 유량, 산염기 상태에도 좌우된다. 혈중 칼륨이 정상인 원발알도스테론증과, 알도스테론이 높아도 칼륨이 충분히 배설되지 않는 진행된 신장질환이 모두 가능한 이유다. 수용체 자극의 방향을 아는 것과 최종 전해질 농도를 예측하는 것은 필요한 정보의 범위가 다르다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.016",
+      "type": "heading",
+      "text": "합성 경로를 검사 해석으로 옮기기",
+      "level": 2
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.017",
+      "type": "paragraph",
+      "markdown": "스테로이드 합성 장애에서는 최종 호르몬의 감소와 차단 앞쪽 전구체의 축적이 함께 나타날 수 있다. 코르티솔 감소로 ACTH 자극이 증가하면 남아 있는 합성 경로로 더 많은 기질이 흐르기도 한다. 예를 들어 21-수산화효소 기능 저하에서 17-하이드록시프로게스테론이 진단에 사용되는 것은 이 전구체가 코르티솔로 진행하는 경로와 연결되기 때문이다. 성인에서도 증상의 시작 시기와 생화학 소견에 따라 선천성 합성 장애를 감별에 포함한다. 전구체와 최종 산물, ACTH 자극의 관계에 맞추어 필요한 검사를 선택한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.018",
+      "type": "paragraph",
+      "markdown": "약물에 의한 합성 억제도 효소 차단과 비슷한 방향의 변화를 만들 수 있다. 코르티솔을 낮추는 약물이 전구체를 증가시키면 일부 전구체의 미네랄코르티코이드 작용이나 검사 항체의 교차반응이 치료 평가를 복잡하게 한다. 반면 외인성 글루코코르티코이드는 수용체 작용을 제공하면서 ACTH와 내인성 코르티솔을 억제한다. 약을 복용하는 동안 쿠싱 양상이 있으면서 혈중 내인성 코르티솔은 낮을 수 있는 조합은 이런 되먹임으로 설명된다. 검사 항목을 고르기 전에 약물의 합성 억제, 수용체 작용, 분석 간섭을 구분하여 확인한다.",
+      "verificationStatus": "source_cross_checked_editorial_draft"
+    },
+    {
+      "id": "endocrinology.adrenal.steroid-axes.b.019",
+      "type": "table",
+      "data": {
+        "columns": [
+          "기능 구역",
+          "주된 산물",
+          "분비 조절에서 볼 정보",
+          "대표 효소 연결"
+        ],
+        "rows": [
+          [
+            "토리층",
+            "알도스테론",
+            "레닌·안지오텐신 II 및 칼륨",
+            "CYP11B2; CYP17A1 발현 부족"
+          ],
+          [
+            "다발층",
+            "코르티솔",
+            "ACTH와 시간·스트레스",
+            "CYP17A1·CYP21A2·CYP11B1"
+          ],
+          [
+            "그물층",
+            "DHEA·DHEAS 등 전구체",
+            "ACTH와 전구체 생성",
+            "CYP17A1·SULT2A1"
+          ]
+        ]
+      },
+      "verificationStatus": "independently_composed_from_checked_facts"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-02",
+    "unresolvedIssues": [
+      "독립 내분비 전문의 검수 미실시",
+      "의학적 핵심 주장과 수치의 선택적 근거 대조이며 모든 임상 상황·국내 허가사항의 전수 검증은 아님"
+    ]
+  },
+  "path": "domains/05-internal-medicine/subjects/endocrinology/chapters/adrenal/sections/endocrinology.adrenal.steroid-axes.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "endocrinology.pituitary.feedback",
+    "anatomy.retroperitoneum.kidney-ureter"
+  ],
+  "relatedLessons": [
+    "endocrinology.adrenal.adrenal-insufficiency",
+    "endocrinology.adrenal.aldosterone-excess"
+  ]
+}

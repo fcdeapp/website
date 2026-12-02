@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "anesthesiology.general-anesthesia.intravenous-kinetics",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.002",
+      "sourceSha256": "261be7c58f1045b0598a1993bfbbad519fa3ce45550f158686e8574a2864e344",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.003",
+      "sourceSha256": "11fd792e65306c0460a2c6a84a6ad14b3482a9a631479a2c82e76d23c8c637a5",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.943575430320ca8be45b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 53,
+            "end": 56,
+            "exact": "약동학",
+            "prefix": " 혈장 농도 사이의 지연을 설명하기 위해 사용하는 ",
+            "suffix": "·약력학 모형의 개념이다. 뇌의 한 위치에서 실제로"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.term.5b6a5f213a56c7b7",
+          "targetDocumentId": "pharmacology.general.pharmacokinetics"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.004",
+      "sourceSha256": "0f6cc976b149a57208e16e78b26c9e26042b0c0f79f053e2b8bbfcde539abe28",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.5fa2a917be1ae6765c3b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 45,
+            "exact": "일회 투여 뒤 빠른 각성은 약물이 모두 대사되어 몸에서 사라졌다는 의미가 아니다.",
+            "prefix": "",
+            "suffix": " 뇌처럼 혈류가 풍부한 조직에서 약물이 빠져나와 근"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.006",
+      "sourceSha256": "5f80d8b76719c1436d5a572e18ee659d48e4686db6beaec14154ae4a0fb1db27",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.007",
+      "sourceSha256": "2f4142d1b8e220874d1e127d10f099f51193d85eee87bf593bed8b19529c861a",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.f4c202635dbf58219648",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 93,
+            "end": 114,
+            "exact": "여기서 상황은 주입 지속시간을 뜻한다.",
+            "prefix": "도가 절반으로 감소하는 데 걸리는 시간을 말한다. ",
+            "suffix": " 이 값은 장시간의 말기 소실반감기와 다르며 구획 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.008",
+      "sourceSha256": "c46f20f29efa3b846669a349f22aec2f67cf8bf9d01103a582387c8b5bc92e6b",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.009",
+      "sourceSha256": "2a4053dcbb5cb84df919ffeedded4bcbc92a96f170d6c10c8033680acc9571bf",
+      "sourceLengthUtf16": 254,
+      "annotations": [
+        {
+          "id": "ann.e6396c9ca3cbb00eef7b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 172,
+            "end": 206,
+            "exact": "펌프가 예측한 혈장 또는 효과처 농도는 실제 측정값이 아니며,",
+            "prefix": "탕으로 주입 속도를 바꾸어 목표 농도에 접근한다. ",
+            "suffix": " 정맥 경로가 정상이고 입력한 환자 정보와 모형의 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "작용 표적·농도·회복 판단의 핵심 관계를 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.011",
+      "sourceSha256": "a2889ee9c5e006cfdc921f7152bfa7af649a271ea0f706c4e3d49865e4b0de04",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.012",
+      "sourceSha256": "c4de22b64a216a2b41aacf57cde4ddb541502873ef147a6aec9d9e8096816913",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.dd8e903ac50f7302731d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 198,
+            "end": 200,
+            "exact": "뇌파",
+            "prefix": "니다. 유도 때 관찰한 반응과 혈압·환기, 가능한 ",
+            "suffix": " 자료로 임상적 보정을 계속하면서 예상과 다른 반응"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.components-depth",
+          "targetDocumentId": "anesthesiology.general-anesthesia.components-depth"
+        }
+      ]
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.014",
+      "sourceSha256": "0ca40c8077ffbef4e0364059cd2fa0fb2aa63050c0735eac0cd634bf55f680c5",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.015",
+      "sourceSha256": "cad8df1191fc53221873d735616dbee6ff0a2a088a5d643d79e3dd238da3468f",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.016",
+      "sourceSha256": "45c11e5fa8a85ff8e898cd2694948815946cc66c7d3ae2badb097ab782a4a1d8",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.017",
+      "sourceSha256": "af5fb683332029edd199a3c9dc230a1fa86c4326fd715f60061f702d3dde96ae",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.018",
+      "sourceSha256": "97591c51429435a309797806c014a6630be368592ceccf1872eabfbca5985066",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.020",
+      "sourceSha256": "07c13b148b921eabe36c094fc2982e4b6c90dffae656f284eab968d4988f8930",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.021",
+      "sourceSha256": "f0f8bb8bc51ebb254d4bceb346256922e0fd842ebd429089572f0493f377fced",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.023",
+      "sourceSha256": "a09cd2cb5ba8f112efd72974d4eea792542180a203bdc831e1c1c0b448d8d139",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "anesthesiology.general-anesthesia.intravenous-kinetics.b.024",
+      "sourceSha256": "7f751a58c156b79287ae8f194c8b8ec3213b5d9372ae5b50948698621238736f",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.c5ab0e449ac000c51ef4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 134,
+            "end": 138,
+            "exact": "잔여차단",
+            "prefix": "적 원인을 평가한다. 명령에 반응하지 않는 이유가 ",
+            "suffix": "인지 의식 저하인지도 나누어야 한다. 특정 약물의 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anesthesiology.general-anesthesia.neuromuscular-recovery",
+          "targetDocumentId": "anesthesiology.general-anesthesia.neuromuscular-recovery"
+        }
+      ]
+    }
+  ]
+}

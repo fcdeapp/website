@@ -1,0 +1,59 @@
+{
+  "id": "nephrology.chapter.glomerular",
+  "subjectId": "nephrology",
+  "title": {
+    "ko": "사구체질환의 임상·병리 연결",
+    "en": "Glomerular Diseases"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "nephrology.glomerular.syndrome-patterns",
+      "title": {
+        "ko": "사구체 손상과 임상 증후군",
+        "en": "Glomerular Injury and Clinical Syndromes"
+      },
+      "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.syndrome-patterns.json"
+    },
+    {
+      "id": "nephrology.glomerular.nephrotic-consequences",
+      "title": {
+        "ko": "신증후군의 전신 영향과 평가",
+        "en": "Systemic Consequences and Assessment of Nephrotic Syndrome"
+      },
+      "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.nephrotic-consequences.json"
+    },
+    {
+      "id": "nephrology.glomerular.iga-infection-related",
+      "title": {
+        "ko": "IgA 신병증과 감염관련 사구체신염",
+        "en": "IgA Nephropathy and Infection-Related Glomerulonephritis"
+      },
+      "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.iga-infection-related.json"
+    },
+    {
+      "id": "nephrology.glomerular.podocyte-disease",
+      "title": {
+        "ko": "미세변화질환과 국소분절사구체경화증",
+        "en": "Minimal Change Disease and Focal Segmental Glomerulosclerosis"
+      },
+      "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.podocyte-disease.json"
+    },
+    {
+      "id": "nephrology.glomerular.membranous-nephropathy",
+      "title": {
+        "ko": "막신병증의 병태생리와 위험 평가",
+        "en": "Pathogenesis and Risk Assessment of Membranous Nephropathy"
+      },
+      "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.membranous-nephropathy.json"
+    },
+    {
+      "id": "nephrology.glomerular.rapidly-progressive",
+      "title": {
+        "ko": "급속진행 사구체신염과 초승달 병변",
+        "en": "Rapidly Progressive Glomerulonephritis and Crescentic Injury"
+      },
+      "path": "domains/05-internal-medicine/subjects/nephrology/chapters/glomerular/sections/nephrology.glomerular.rapidly-progressive.json"
+    }
+  ]
+}

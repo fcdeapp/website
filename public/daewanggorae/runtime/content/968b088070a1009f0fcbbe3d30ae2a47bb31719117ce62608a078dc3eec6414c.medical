@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "dermatology.eczema-psoriasis.atopic-dermatitis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.002",
+      "sourceSha256": "39caed46f9db178df47e3958b57665589a43de40857d16d0eb273be3dd3818b6",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.003",
+      "sourceSha256": "f5548d3bf5972b205c1f21cc8bfb316bd5c0eb727fb2d8b5f60f6e9dd1f20a78",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.9a4433a07dfeb505322f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 173,
+            "end": 228,
+            "exact": "장벽과 염증 사이의 되먹임은 보습만으로 조절되지 않는 병변에서 항염증 치료를 병행하는 근거가 된다.",
+            "prefix": "기 항체가 많은 병 중 하나로만 설명하기 어렵다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.004",
+      "sourceSha256": "8666386b0bdd2de81efc2e974271a28beeeffe63fc2124db50533b9faab2494e",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.006",
+      "sourceSha256": "bd769bb8866c003604a6fceba86ca7ac32753b3fd380cb719319357f90988bfe",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.09a69c8f5dd4dca5b4f1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 200,
+            "end": 205,
+            "exact": "지루피부염",
+            "prefix": "정도, 수면 변화와 다른 부위의 건조를 함께 보아 ",
+            "suffix": "이나 자극성 피부염 등과 구별한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C09.seborrhoeic-dermatitis",
+          "targetDocumentId": "dermatology.eczema-psoriasis.seborrheic-patterns"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.007",
+      "sourceSha256": "fe42efd9f02308703d6574efcceb92f05cc6cd9ab0c7aa346e2eca998183841c",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.dcd5ef4578b9af3b5666",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 122,
+            "end": 160,
+            "exact": "감작이 확인되어도 그것만으로 현재 피부염의 원인이 입증되지는 않는다.",
+            "prefix": "니다. 혈청 총 IgE가 높거나 특정 항원에 대한 ",
+            "suffix": " 반대로 IgE가 높지 않은 임상적 아토피피부염도 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.008",
+      "sourceSha256": "d551061f6a13352a6683a643fb0223ec46a7f4fe42789685007c53f8c7d2836a",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.010",
+      "sourceSha256": "0ffc2b2287ba93333c5182b0e3d5d12f078a8ebbbecd8bd34168cb1ea270d1a4",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.011",
+      "sourceSha256": "b40219b48984990de913a6b3886739c1b742028416d110657bd2e13e2d349f2c",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.013",
+      "sourceSha256": "d3eb3d9a98fcb18fb5334a98cbdb44bdb11382b07e23f818996106bf20ea113a",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.557e097ea3dd5273e8f7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 120,
+            "end": 124,
+            "exact": "첩포검사",
+            "prefix": "분에 대한 접촉 반응의 원인이 될 수 있다. 이때 ",
+            "suffix": "는 지연형 접촉 알레르기라는 질문에 답하도록 선택하"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase2.C09.patch-test",
+          "targetDocumentId": "dermatology.eczema-psoriasis.contact-dermatitis"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.014",
+      "sourceSha256": "f6e90a09315ca08d51d21415acf98587a623b29749d1f37024e2a2930923bb70",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.016",
+      "sourceSha256": "706d5c505112dac71455b79e50547aaa32612f493aad6a33d65c33e2e2065421",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.5d4023f5a39362c8cb2f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 34,
+            "end": 55,
+            "exact": "집락화와 임상적 감염은 동일하지 않다.",
+            "prefix": "의 피부에서 황색포도알균이 검출되는 것은 흔하지만 ",
+            "suffix": " 진물이나 가피도 비감염성 급성 염증에서 생길 수 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 해석 전제의 핵심 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.017",
+      "sourceSha256": "571e5d39685894b1be6a2373969c443081f859e900eaa3e2ec6516ed827b644f",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.019",
+      "sourceSha256": "db3a524fd7632d34f6a4e2ca3ff874aa69218fee2e146b74dc55adc4b54b91d5",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.020",
+      "sourceSha256": "be937a174ebdda4843dce87629149036c700887e78927ad1ef8b37c4eb240e15",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.022",
+      "sourceSha256": "3a252c6470de59852a6db2e60ca65b1b4333f3f397a08033265ca66b01286e26",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.023",
+      "sourceSha256": "858e785b8c7803fc8d01165262fbb4fb21a1e4815e644c369f57d4862a80c2ac",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "dermatology.eczema-psoriasis.atopic-dermatitis.b.024",
+      "sourceSha256": "8d0d0521300bb27fc3157a8206a0ff81f8e5286d90e61935fe164e5710112c2e",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    }
+  ]
+}

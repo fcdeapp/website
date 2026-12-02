@@ -1,0 +1,96 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.respiration-gas.oxygen-content",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "respiration-gas",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "혈액의 산소 함량",
+  "en": "Blood Oxygen Content"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.oxygen-content.lo.01",
+   "text": "산소 포화도와 산소 함량을 구별한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.oxygen-content.lo.02",
+   "text": "빈혈과 일산화 탄소 중독이 산소 운반에 미치는 영향을 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.oxygen-content.b.837a4348fa10",
+   "type": "heading",
+   "level": 2,
+   "text": "포화도와 함량"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.oxygen-content.b.85e79a4f8ed5",
+   "type": "paragraph",
+   "markdown": "산소 포화도는 헤모글로빈의 산소 결합 자리 중 O₂가 붙은 비율이고, 산소 함량은 혈액 100 mL에 들어 있는 O₂의 양이다. 헤모글로빈 1 g은 O₂ 1.34 mL와 결합하므로 산소 함량은 대부분 헤모글로빈 농도와 포화도의 곱으로 정해지고, 녹아 있는 O₂는 아주 적다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.oxygen-content.b.506f7ff9e124",
+   "type": "equation",
+   "latex": "C_{O_2} = 1.34 \\times [\\text{Hb}] \\times S_{O_2} + 0.003 \\times P_{O_2}",
+   "caption": "mL O₂/100 mL 혈액"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.oxygen-content.b.53353c50cdc8",
+   "type": "heading",
+   "level": 2,
+   "text": "빈혈과 CO 중독"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.oxygen-content.b.64d2cc8c21ed",
+   "type": "paragraph",
+   "markdown": "빈혈에서는 헤모글로빈 양이 줄어 함량 곡선이 같은 모양으로 낮아지지만 동맥혈의 포화도와 산소 분압은 정상이다. CO는 헤모글로빈과 O₂보다 훨씬 강하게 결합하여 결합 자리를 차지하고, 남은 자리의 O₂ 친화도를 높여 곡선을 왼쪽으로 옮긴다. 그래서 CO 중독은 같은 정도의 빈혈보다 조직에 O₂를 더 적게 내놓는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.oxygen-content.b.7f570c2b8752",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 동맥(100 mmHg)과 정맥(40 mmHg)에서 함량의 차를 구하면 조직에 내놓은 O₂의 양이 된다."
+  }
+ ],
+ "keyFacts": [
+  "함량 ∝ Hb 농도 × 포화도",
+  "빈혈: 포화도 정상, 함량 감소",
+  "CO: 함량 감소 + 곡선 왼쪽 이동"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.oxygen-content",
+   "ko": "산소 함량",
+   "en": "oxygen content",
+   "definition": "혈액 100 mL에 들어 있는 O₂의 양(mL)"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.oxygen-content-anemia-co.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.respiration-gas.o2-transport",
+  "mdeet-animal-physiology.respiration-gas.lung-volumes",
+  "mdeet-animal-physiology.respiration-gas.co2-transport",
+  "mdeet-animal-physiology.respiration-gas.ventilation-control",
+  "mdeet-animal-physiology.respiration-gas.dead-space",
+  "mdeet-animal-physiology.respiration-gas.lung-compliance"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/respiration-gas/sections/mdeet-animal-physiology.respiration-gas.oxygen-content.json",
+ "prerequisites": []
+}
