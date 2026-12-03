@@ -6,18 +6,19 @@ import styles from "../styles/components/WebFooter.module.css";
 type TermsType = "service" | "privacy" | "community";
 
 const quickLinks = [
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/about", label: "About Us", labelKo: "서비스 소개" },
+  { href: "/contact", label: "Contact", labelKo: "문의하기" },
+  { href: "/faq", label: "FAQ", labelKo: "자주 묻는 질문" },
 ];
 
 const legalLinks: Array<{
   label: string;
+  labelKo: string;
   type: TermsType;
 }> = [
-  { label: "Terms of Service", type: "service" },
-  { label: "Privacy Policy", type: "privacy" },
-  { label: "Community Guidelines", type: "community" },
+  { label: "Terms of Service", labelKo: "이용약관", type: "service" },
+  { label: "Privacy Policy", labelKo: "개인정보 처리방침", type: "privacy" },
+  { label: "Community Guidelines", labelKo: "커뮤니티 이용규칙", type: "community" },
 ];
 
 const socialLinks = [
@@ -48,7 +49,8 @@ const socialLinks = [
   },
 ];
 
-export default function WebFooter() {
+export default function WebFooter({ lang = "en" }: { lang?: "en" | "ko" }) {
+  const isKorean = lang === "ko";
   const handleTermsClick = (type: TermsType) => {
     if (typeof window !== "undefined") {
       localStorage.setItem("termsType", type);
@@ -56,16 +58,16 @@ export default function WebFooter() {
   };
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} lang={lang}>
       <div className={styles.footerShell}>
         <div className={styles.brandPanel}>
           <Link href="/" className={styles.wordmark}>
             Abrody<span>.</span>
           </Link>
           <p className={styles.brandText}>
-            Language learning through photos,
+            {isKorean ? "사진과 짧은 수업으로 배우고," : "Language learning through photos,"}
             <br />
-            short lessons, and everyday practice.
+            {isKorean ? "일상에서 연습하는 외국어." : "short lessons, and everyday practice."}
           </p>
         </div>
         <div className={styles.footerColumns}>
@@ -74,13 +76,13 @@ export default function WebFooter() {
             <ul className={styles.footerLinks}>
               {quickLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
+                  <Link href={item.href}>{isKorean ? item.labelKo : item.label}</Link>
                 </li>
               ))}
             </ul>
           </section>
           <section>
-            <h2 className={styles.footerTitle}>Legal</h2>
+            <h2 className={styles.footerTitle}>{isKorean ? "약관 및 정책" : "Legal"}</h2>
             <ul className={styles.footerLinks}>
               {legalLinks.map((item) => (
                 <li key={item.type}>
@@ -88,14 +90,14 @@ export default function WebFooter() {
                     href="/terms"
                     onClick={() => handleTermsClick(item.type)}
                   >
-                    {item.label}
+                    {isKorean ? item.labelKo : item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </section>
           <section>
-            <h2 className={styles.footerTitle}>Follow</h2>
+            <h2 className={styles.footerTitle}>{isKorean ? "소셜 미디어" : "Follow"}</h2>
             <ul className={styles.footerLinks}>
               {socialLinks.map((item) => (
                 <li key={item.label}>

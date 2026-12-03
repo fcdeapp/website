@@ -159,7 +159,7 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <WebFooter />
+      <WebFooter lang={lang} />
     </MotionConfig>
   );
 }
