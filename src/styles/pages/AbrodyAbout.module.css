@@ -326,6 +326,20 @@
   }
 }
 
+.languageLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.languageLink:hover { color: var(--accent); text-decoration: underline; }
+.languageLink:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+
 /* App recordings share the same quiet layout in both languages. */
 .demos {
   max-width: 1160px;

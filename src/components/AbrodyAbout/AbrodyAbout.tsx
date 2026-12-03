@@ -132,6 +132,13 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
             </motion.h1>
             <motion.p className={styles.heroLead} variants={rise}>{c.heroLead}</motion.p>
             <motion.div variants={rise}><StoreButtons lang={lang} /></motion.div>
+            {lang === "ko" && (
+              <motion.div variants={rise}>
+                <a className={styles.languageLink} href="/about?lang=en" hrefLang="en">
+                  영문 버전으로 보기
+                </a>
+              </motion.div>
+            )}
           </motion.div>
           <ScreenStack shots={c.shots} alts={c.shotAlt} />
         </section>

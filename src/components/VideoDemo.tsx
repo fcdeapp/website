@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./VideoDemo.module.css";
 
-type Props = { name: string; title: string; description: string; caption?: string; compact?: boolean; edited?: boolean; lang?: "en" | "ko" };
+type Props = { name: string; title: string; description: string; caption?: string; compact?: boolean; edited?: boolean; lang?: "en" | "ko"; clickToToggle?: boolean };
 
 /** Silent recordings and reels; load near the viewport and loop when visible. */
-export default function VideoDemo({ name, title, description, caption, compact, edited, lang = "en" }: Props) {
+export default function VideoDemo({ name, title, description, caption, compact, edited, lang = "en", clickToToggle = false }: Props) {
   const labels = lang === "ko"
     ? { unavailable: "영상을 불러올 수 없습니다", retry: "다시 시도", edited: "일부 구간을 줄인 영상", caption: "앱 사용 화면", pause: "일시정지", play: "재생" }
     : { unavailable: "Video unavailable", retry: "Retry", edited: "Shortened demo", caption: "In the app", pause: "Pause", play: "Play" };
@@ -96,18 +96,20 @@ export default function VideoDemo({ name, title, description, caption, compact, 
           poster={`/videos/abrody/${name}.webp`} aria-label={`${title}. ${description}`}
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onError={() => { setFailed(true); setPlaying(false); }} />
-        {!playing && <button type="button" className={styles.playOverlay} onClick={toggle}
+        {clickToToggle && <button type="button" className={styles.videoToggle} onClick={toggle}
+          aria-label={`${failed ? labels.retry : playing ? labels.pause : labels.play} ${title}`} />}
+        {!clickToToggle && !playing && <button type="button" className={styles.playOverlay} onClick={toggle}
           aria-label={`${failed ? labels.retry : labels.play} ${title}`}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           {failed ? labels.retry : labels.play}
         </button>}
       </div>
-      <div className={styles.controls}>
+      {!clickToToggle && <div className={styles.controls}>
         <span>{failed ? labels.unavailable : caption ?? (edited ? labels.edited : labels.caption)}</span>
         <button type="button" onClick={toggle} aria-label={`${failed ? labels.retry : playing ? labels.pause : labels.play} ${title}`}>
           {failed ? labels.retry : playing ? labels.pause : labels.play}
         </button>
-      </div>
+      </div>}
     </div>
   );
 }
