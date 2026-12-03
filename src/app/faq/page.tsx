@@ -1,5 +1,7 @@
 "use client";
 
+import { useAbrodyLanguage } from "../../i18n/AbrodyLanguage";
+
 import Head from "next/head";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
@@ -14,6 +16,7 @@ interface QnAItem {
 }
 
 export default function Faq() {
+  const { lang, copy } = useAbrodyLanguage();
   const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   const [qnaData, setQnaData] = useState<QnAItem[]>([]);
@@ -22,24 +25,26 @@ export default function Faq() {
   const [inquiryText, setInquiryText] = useState("");
   const [loading, setLoading] = useState<boolean>(true);
 
-  const t = (text: string, fallback?: string) => fallback || text;
+  const t = (text: string, fallback?: string) => copy(fallback || text);
 
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => { AOS.init({ duration: 900, once: true }); }, []);
   useEffect(() => {
-    AOS.init({ duration: 900, once: true });
-    const fetchQnA = async () => {
-      try {
-        const lang = "en";
-        const response = await axios.get(`${SERVER_URL}/api/qna?lang=${lang}`);
-        setQnaData(response.data || []);
-      } catch (error: any) {
-        console.error("Error fetching QnA data:", error);
-        alert(t("error", "Error") + ": " + t("failed_to_load_qna", "Failed to load FAQ data."));
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchQnA();
-  }, [SERVER_URL]);
+    const controller = new AbortController();
+    setLoading(true);
+    setFailed(false);
+    setQnaData([]);
+    setExpandedItems([]);
+    axios.get(`${SERVER_URL}/api/qna?lang=${lang}`, { signal: controller.signal })
+      .then(({ data }) => {
+        if (!Array.isArray(data) || !data.every(item => typeof item.question === 'string' && typeof item.answer === 'string')) throw new Error('Invalid FAQ response');
+        if (!controller.signal.aborted) setQnaData(data);
+      })
+      .catch(() => { if (!controller.signal.aborted) setFailed(true); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [SERVER_URL, lang, attempt]);
 
   // 토글: reflow 후 안전하게 높이/투명도 애니메이션
   const toggleItem = (index: number) => {
@@ -109,8 +114,7 @@ export default function Faq() {
       alert(
         t("error", "Error") +
           ": " +
-          (error.message ||
-            t("error_occurred_during_submission", "An error occurred during submission."))
+          t("error_occurred_during_submission", "An error occurred during submission.")
       );
     }
   };
@@ -126,7 +130,7 @@ export default function Faq() {
       <header className={styles.hero} data-aos="fade-down">
         <div className={styles.starfield} aria-hidden />
         <div className={styles.heroInner}>
-          <span className={styles.sectionKicker}>Support</span>
+          <span className={styles.sectionKicker}>{copy("Support")}</span>
           <h1 className={styles.heroTitle}>{t("faq_header", "Frequently Asked Questions")}</h1>
           <p className={styles.heroSubtitle}>
             {t(
@@ -134,9 +138,7 @@ export default function Faq() {
               "Find answers to common questions, tips, and how Abrody works."
             )}
           </p>
-          <a href="#faq-list" className={styles.scrollHint}>
-            ↓ Browse questions
-          </a>
+          <a href="#faq-list" className={styles.scrollHint}>{copy("↓ Browse questions")}</a>
         </div>
       </header>
 
@@ -157,7 +159,7 @@ export default function Faq() {
             className={styles.faqList}
             data-aos="fade-up"
             data-aos-delay="50"
-            aria-label="Frequently Asked Questions"
+            aria-label={copy("Frequently Asked Questions")}
           >
             {qnaData.map((item, index) => {
               const isOpen = expandedItems.includes(index);
@@ -206,34 +208,30 @@ export default function Faq() {
           </div>
         )}
 
+        {!loading && failed && <div className={styles.emptyCard} role="status">
+          <p>{copy("Failed to load FAQ data.")}</p>
+          <button type="button" className={styles.btn} onClick={() => setAttempt(value => value + 1)}>{lang === 'ko' ? '다시 시도' : 'Try again'}</button>
+        </div>}
         {/* 빈 상태 */}
-        {!loading && qnaData.length === 0 && (
+        {!loading && !failed && qnaData.length === 0 && (
           <div className={styles.emptyCard} data-aos="zoom-in">
-            <h3>No FAQs yet</h3>
-            <p>
-              We’re preparing helpful answers. In the meantime, feel free to reach out with
-              your questions.
-            </p>
+            <h3>{copy("No FAQs yet")}</h3>
+            <p>{copy("We’re preparing helpful answers. In the meantime, feel free to reach out with your questions.")}</p>
             <button
               className={`${styles.btn} ${styles.btnPrimary}`}
               onClick={() => setInquiryVisible(true)}
-            >
-              Ask a question
-            </button>
+            >{copy("Ask a question")}</button>
           </div>
         )}
 
         {/* 문의하기 CTA 스트립 */}
         <div className={styles.inquiryStrip} data-aos="zoom-in" data-aos-delay="120">
           <div className={styles.inquiryText}>
-            <strong>Still need help?</strong> Send us your question — we’ll get back to you.
-          </div>
+            <strong>{copy("Still need help?")}</strong>{copy("Send us your question — we’ll get back to you.")}</div>
           <button
             className={`${styles.btn} ${styles.btnLight}`}
             onClick={() => setInquiryVisible(true)}
-          >
-            Contact support
-          </button>
+          >{copy("Contact support")}</button>
         </div>
       </main>
 
@@ -248,7 +246,7 @@ export default function Faq() {
             <button
               className={styles.modalClose}
               onClick={() => setInquiryVisible(false)}
-              aria-label="Close modal"
+              aria-label={copy("Close modal")}
             >
               ✕
             </button>

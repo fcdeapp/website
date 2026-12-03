@@ -1,5 +1,7 @@
 "use client";
 
+import { useAbrodyLanguage } from "../../i18n/AbrodyLanguage";
+
 import Head from "next/head";
 import React, { useState } from "react";
 import styles from "../../styles/pages/Contact.module.css";
@@ -23,6 +25,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
 }
 
 export default function Contact() {
+  const { copy } = useAbrodyLanguage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -62,54 +65,52 @@ export default function Contact() {
   return (
     <>
       <Head>
-        <title>Contact | Abrody</title>
+        <title>{copy("Contact | Abrody")}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
 
       <div className={styles.page}>
         <main className={styles.shell}>
           <header className={styles.hero}>
-            <h1 className={styles.title}>Contact us</h1>
-            <p className={styles.lead}>Questions, ideas or feedback are always welcome.</p>
+            <h1 className={styles.title}>{copy("Contact us")}</h1>
+            <p className={styles.lead}>{copy("Questions, ideas or feedback are always welcome.")}</p>
           </header>
 
           {/* Ways to reach us: one soft card of quiet rows with round icon islands. */}
-          <section className={styles.infoCard} aria-label="Contact details">
+          <section className={styles.infoCard} aria-label={copy("Contact details")}>
             <a className={styles.infoRow} href="mailto:support@fcde.app">
               <span className={styles.iconIsland}><Icon name="mail" /></span>
-              <span className={styles.infoText}><span className={styles.infoLabel}>Email</span>support@fcde.app</span>
+              <span className={styles.infoText}><span className={styles.infoLabel}>{copy("Email")}</span>support@fcde.app</span>
             </a>
             <a className={styles.infoRow} href="tel:+821068549906">
               <span className={styles.iconIsland}><Icon name="phone" /></span>
-              <span className={styles.infoText}><span className={styles.infoLabel}>Phone</span>+82 10-6854-9906</span>
+              <span className={styles.infoText}><span className={styles.infoLabel}>{copy("Phone")}</span>+82 10-6854-9906</span>
             </a>
             <div className={styles.infoRow}>
               <span className={styles.iconIsland}><Icon name="place" /></span>
               <span className={styles.infoText}>
-                <span className={styles.infoLabel}>Office</span>
-                4F A108, Sinchon Building, 34 Suji-ro 342beon-gil, Suji-gu, Yongin-si, Gyeonggi-do
-              </span>
+                <span className={styles.infoLabel}>{copy("Office")}</span>{copy("4F A108, Sinchon Building, 34 Suji-ro 342beon-gil, Suji-gu, Yongin-si, Gyeonggi-do")}</span>
             </div>
           </section>
 
           <section id="contact-form" className={styles.formCard}>
-            <h2 className={styles.formTitle}>Send a message</h2>
+            <h2 className={styles.formTitle}>{copy("Send a message")}</h2>
             <form className={styles.form} onSubmit={handleSubmit} noValidate>
               <div className={styles.row}>
                 <label className={styles.field}>
-                  <span>Name</span>
-                  <input type="text" name="name" autoComplete="name" placeholder="Your name"
+                  <span>{copy("Name")}</span>
+                  <input type="text" name="name" autoComplete="name" placeholder={copy("Your name")}
                     value={name} onChange={(e) => setName(e.target.value)} required />
                 </label>
                 <label className={styles.field}>
-                  <span>Email</span>
+                  <span>{copy("Email")}</span>
                   <input type="email" name="email" autoComplete="email" placeholder="you@example.com"
                     value={email} onChange={(e) => setEmail(e.target.value)} required />
                 </label>
               </div>
               <label className={styles.field}>
-                <span>Message</span>
-                <textarea name="message" rows={6} placeholder="How can we help?"
+                <span>{copy("Message")}</span>
+                <textarea name="message" rows={6} placeholder={copy("How can we help?")}
                   value={message} onChange={(e) => setMessage(e.target.value)} required />
               </label>
 
@@ -117,13 +118,13 @@ export default function Contact() {
               <div className={`${styles.reveal} ${status ? styles.revealOpen : ""}`} aria-live="polite">
                 <div className={styles.revealInner}>
                   {status && (
-                    <p className={`${styles.status} ${status.kind === "error" ? styles.statusError : ""}`}>{status.text}</p>
+                    <p className={`${styles.status} ${status.kind === "error" ? styles.statusError : ""}`}>{copy(status.text)}</p>
                   )}
                 </div>
               </div>
 
               <button type="submit" className={styles.submit} disabled={sending}>
-                {sending ? "Sending…" : "Send message"}
+                {copy(sending ? "Sending…" : "Send message")}
               </button>
             </form>
           </section>

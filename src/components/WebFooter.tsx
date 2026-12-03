@@ -1,4 +1,5 @@
 "use client";
+import { useAbrodyLanguage } from "../i18n/AbrodyLanguage";
 
 import Link from "next/link";
 import styles from "../styles/components/WebFooter.module.css";
@@ -49,7 +50,9 @@ const socialLinks = [
   },
 ];
 
-export default function WebFooter({ lang = "en" }: { lang?: "en" | "ko" }) {
+export default function WebFooter({ lang: providedLanguage }: { lang?: "en" | "ko" }) {
+  const { lang: siteLanguage } = useAbrodyLanguage();
+  const lang = providedLanguage ?? siteLanguage;
   const isKorean = lang === "ko";
   const handleTermsClick = (type: TermsType) => {
     if (typeof window !== "undefined") {

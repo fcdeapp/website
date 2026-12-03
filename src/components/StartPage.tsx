@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import i18n from "../config/i18n";
+import { chooseAbrodyLanguage } from "../i18n/AbrodyLanguage";
 import { countries } from "../constants/countries";
 import styles from "../styles/pages/StartPage.module.css";
 
@@ -453,7 +454,7 @@ export default function StartPage({ onFinish }: StartPageProps) {
       window.localStorage.setItem("selectedOriginCountry", countryEntry.name);
       window.localStorage.setItem("hasSeenStartPage", "true");
 
-      await i18n.changeLanguage(langEntry.code);
+      window.localStorage.setItem("language", i18n.language);
       finish();
 
       return true;
@@ -487,7 +488,7 @@ export default function StartPage({ onFinish }: StartPageProps) {
       window.localStorage.setItem("selectedOriginCountry", selectedOriginCountry);
       window.localStorage.setItem("hasSeenStartPage", "true");
 
-      await i18n.changeLanguage(selectedLanguage);
+      chooseAbrodyLanguage(selectedLanguage);
       finish();
     } catch (error) {
       console.error("Error saving start page settings", error);

@@ -1,5 +1,7 @@
 "use client";
 
+import { useAbrodyLanguage } from "../i18n/AbrodyLanguage";
+
 import Head from "next/head";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
@@ -75,6 +77,7 @@ function PlayMark() {
 }
 
 export default function Home() {
+  const { lang, copy } = useAbrodyLanguage();
   const [preview, setPreview] = useState<Preview | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -94,29 +97,29 @@ export default function Home() {
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Abrody | Your Moments, in Another Language</title>
+        <title>{copy("Abrody | Your Moments, in Another Language")}</title>
 
         <meta
           name="description"
-          content="Collect words from your own photos with Abrody. Keep everyday discoveries in another language, explore selected objects in 3D, and revisit your collection."
+          content={copy("Collect words from your own photos with Abrody. Keep everyday discoveries in another language, explore selected objects in 3D, and revisit your collection.")}
         />
 
         <meta
           property="og:title"
-          content="Abrody — Your moments, in another language"
+          content={copy("Abrody — Your moments, in another language")}
         />
         <meta
           name="twitter:title"
-          content="Abrody — Your moments, in another language"
+          content={copy("Abrody — Your moments, in another language")}
         />
 
         <meta
           property="og:description"
-          content="A favourite dessert. A flower on your walk. Turn the things you notice into a collection of words that’s yours."
+          content={copy("A favourite dessert. A flower on your walk. Turn the things you notice into a collection of words that’s yours.")}
         />
         <meta
           name="twitter:description"
-          content="Save moments as photo vocabulary, explore selected objects in 3D, and make the words you collect your own."
+          content={copy("Save moments as photo vocabulary, explore selected objects in 3D, and make the words you collect your own.")}
         />
 
         <meta property="og:type" content="website" />
@@ -135,37 +138,28 @@ export default function Home() {
         />
         <meta
           name="twitter:image:alt"
-          content="Abrody visual language learning app"
+          content={copy("Abrody visual language learning app")}
         />
       </Head>
       <MotionConfig reducedMotion="user">
       <div className={styles.page}>
         <section className={styles.hero} aria-labelledby="home-title">
           <motion.div className={styles.heroCopy} initial="hidden" animate="visible" variants={group}>
-            <motion.h1 id="home-title" variants={rise}>
-              Your moments,
-              <br />
-              in another language.
-            </motion.h1>
-            <motion.p className={styles.heroText} variants={rise}>
-              A favourite dessert. A flower on your walk. Something new on a trip.
-              Turn the things you notice into a collection of words that’s yours.
-            </motion.p>
+            <motion.h1 id="home-title" variants={rise}>{copy("Your moments,")}<br />{copy("in another language.")}</motion.h1>
+            <motion.p className={styles.heroText} variants={rise}>{copy("A favourite dessert. A flower on your walk. Something new on a trip. Turn the things you notice into a collection of words that’s yours.")}</motion.p>
             <motion.div className={styles.heroActions} variants={rise}>
-              <a className={styles.storeDark} href={IOS_LINKS[0].href} target="_blank" rel="noopener noreferrer">
+              <a className={styles.storeDark} href={IOS_LINKS[lang === "ko" ? 3 : 0].href} target="_blank" rel="noopener noreferrer">
                 <AppleMark /> App Store
               </a>
               <a className={styles.storeLight} href={ANDROID_LINK} target="_blank" rel="noopener noreferrer">
                 <PlayMark /> Google Play
               </a>
             </motion.div>
-            <motion.a className={styles.textLink} href="#how" variants={rise}>
-              How it works
-            </motion.a>
+            <motion.a className={styles.textLink} href="#how" variants={rise}>{copy("How it works")}</motion.a>
           </motion.div>
 
           {/* Three Abrody word cards, fanned out with plenty of room around them. */}
-          <div className={styles.cardStage} aria-label="Abrody word cards">
+          <div className={styles.cardStage} aria-label={copy("Abrody word cards")}>
             <div className={styles.cardFan}>
               {CARDS.map((card, i) => (
                 <motion.div key={card.src} className={`${styles.fanCard} ${styles[`fanCard${i}`]}`}
@@ -174,7 +168,7 @@ export default function Home() {
                   transition={{ duration: 1.2, ease: EASE, delay: 0.25 + i * 0.14 }}>
                   <div className={styles.fanFloat} style={{ animationDelay: `${i * -2.2}s` }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={card.src} alt={card.alt} width={1026} height={1283} loading="eager" decoding="async" />
+                    <img src={card.src} alt={copy(card.alt)} width={1026} height={1283} loading="eager" decoding="async" />
                   </div>
                 </motion.div>
               ))}
@@ -185,77 +179,62 @@ export default function Home() {
         <section className={styles.how} id="how" aria-labelledby="how-title">
           <div className={styles.howCopy}>
           <motion.div className={styles.sectionIntro} {...inView} variants={rise}>
-            <h2 id="how-title">
-              Start with something
-              <br />
-              worth keeping.
-            </h2>
+            <h2 id="how-title">{copy("Start with something")}<br />{copy("worth keeping.")}</h2>
           </motion.div>
           <motion.div className={styles.steps} {...inView} variants={group}>
             <motion.article variants={rise}>
-              <h3>Capture a moment.</h3>
-              <p>
-                Your morning coffee, a market find, a familiar corner. Take a
-                photo of something you want to keep.
-              </p>
+              <h3>{copy("Capture a moment.")}</h3>
+              <p>{copy("Your morning coffee, a market find, a familiar corner. Take a photo of something you want to keep.")}</p>
             </motion.article>
             <motion.article variants={rise}>
-              <h3>Find its words.</h3>
-              <p>
-                Choose an object in your photo and discover its name in another
-                language, with a meaning and an example to go with it.
-              </p>
+              <h3>{copy("Find its words.")}</h3>
+              <p>{copy("Choose an object in your photo and discover its name in another language, with a meaning and an example to go with it.")}</p>
             </motion.article>
             <motion.article variants={rise}>
-              <h3>Add it to your collection.</h3>
-              <p>
-                Keep the photo and its words together. Come back whenever you
-                want to remember what caught your eye.
-              </p>
+              <h3>{copy("Add it to your collection.")}</h3>
+              <p>{copy("Keep the photo and its words together. Come back whenever you want to remember what caught your eye.")}</p>
             </motion.article>
           </motion.div>
           </div>
           <div className={styles.howVideo}>
-            <VideoDemo name="discovery-fillet" title="Collect a word from a photo"
-              description="A dessert photo is analysed, an object is selected, and its cutout is saved to the vocabulary collection." />
+            <VideoDemo name="discovery-fillet" title={copy("Collect a word from a photo")}
+              description={copy("A dessert photo is analysed, an object is selected, and its cutout is saved to the vocabulary collection.")} />
           </div>
         </section>
 
         <section className={styles.appSection} aria-labelledby="app-title">
           <motion.div className={styles.sectionHeading} {...inView} variants={group}>
-            <motion.h2 id="app-title" variants={rise}>A collection only you could make.</motion.h2>
-            <motion.p variants={rise}>
-              Your photos, your discoveries. Words that bring you back to a moment.
-            </motion.p>
+            <motion.h2 id="app-title" variants={rise}>{copy("A collection only you could make.")}</motion.h2>
+            <motion.p variants={rise}>{copy("Your photos, your discoveries. Words that bring you back to a moment.")}</motion.p>
           </motion.div>
           <motion.div className={styles.screens} {...inView} variants={group}>
             {SCREENS.map((screen) => (
               <motion.figure key={screen.src} variants={rise}>
                 {screen.src === SCREENS[2].src ? (
-                  <VideoDemo name="tactile-fillet" title="Moments worth keeping" compact clickToToggle
-                    caption="3D & word cards"
-                    description="A cake turns in 3D, followed by a collection of photo word cards." />
+                  <VideoDemo name="tactile-fillet" title={copy("Moments worth keeping")} compact clickToToggle
+                    caption={copy("3D & word cards")}
+                    description={copy("A cake turns in 3D, followed by a collection of photo word cards.")} />
                 ) : <button
                   type="button"
                   className={styles.screenButton}
                   onClick={() =>
-                    setPreview({ src: screen.src, title: screen.title })
+                    setPreview({ src: lang === "ko" ? screen.src.replace("iPhoneEN", "iPhoneKR") : screen.src, title: copy(screen.title) })
                   }
-                  aria-label={`Enlarge app screenshot: ${screen.title}`}
+                  aria-label={`${lang === "ko" ? "앱 화면 확대" : "Enlarge app screenshot"}: ${copy(screen.title)}`}
                 >
                   <Image
-                    src={screen.src}
-                    alt={screen.title}
+                    src={lang === "ko" ? screen.src.replace("iPhoneEN", "iPhoneKR") : screen.src}
+                    alt={copy(screen.title)}
                     width={1290}
                     height={2796}
                     unoptimized
                     loading="lazy"
                   />
-                  <span aria-hidden="true">View</span>
+                  <span aria-hidden="true">{copy("View")}</span>
                 </button>}
                 <figcaption>
-                  <h3>{screen.title}</h3>
-                  <p>{screen.caption}</p>
+                  <h3>{copy(screen.title)}</h3>
+                  <p>{copy(screen.caption)}</p>
                 </figcaption>
               </motion.figure>
             ))}
@@ -269,22 +248,22 @@ export default function Home() {
         >
           <motion.div className={styles.downloadInner} {...inView} variants={group}>
             <motion.div variants={rise}>
-              <h2 id="download-title">Collect your first word.</h2>
-              <p>Available on iPhone, iPad, and Android.</p>
+              <h2 id="download-title">{copy("Collect your first word.")}</h2>
+              <p>{copy("Available on iPhone, iPad, and Android.")}</p>
             </motion.div>
             <motion.div className={styles.stores} variants={rise}>
               <div className={styles.storeButtons}>
-                <a className={styles.storeDark} href={IOS_LINKS[0].href} target="_blank" rel="noopener noreferrer">
+                <a className={styles.storeDark} href={IOS_LINKS[lang === "ko" ? 3 : 0].href} target="_blank" rel="noopener noreferrer">
                   <AppleMark /> App Store
                 </a>
                 <a className={styles.storeLight} href={ANDROID_LINK} target="_blank" rel="noopener noreferrer">
                   <PlayMark /> Google Play
                 </a>
               </div>
-              <div className={styles.countryLinks} aria-label="Other App Store regions">
+              <div className={styles.countryLinks} aria-label={copy("Other App Store regions")}>
                 {IOS_LINKS.map((link) => (
-                  <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.label}
+                  <a key={copy(link.label)} href={link.href} target="_blank" rel="noopener noreferrer">
+                    {copy(link.label)}
                   </a>
                 ))}
               </div>
@@ -310,7 +289,7 @@ export default function Home() {
             <div className={styles.dialogHeading}>
               <h2 id="preview-title">{preview.title}</h2>
               <button type="button" autoFocus className={styles.closeButton} onClick={() => setPreview(null)}
-                aria-label="Close preview">
+                aria-label={copy("Close preview")}>
                 <AbrodyIcon name="close" size={23} />
               </button>
             </div>

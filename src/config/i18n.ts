@@ -19,14 +19,6 @@ let i18nInitialized = false;
 export const initializeLanguage = async () => {
   // Static export has no browser storage. Keep its default language.
   if (typeof window === 'undefined') return;
-  let storedLanguage: string | null = null;
-  try {
-    storedLanguage = window.localStorage.getItem('language');
-  } catch {
-    // Browsers may disable storage; language selection must still initialize.
-  }
-  const language = storedLanguage || 'en';
-  await i18n.changeLanguage(language); // Promise 반환, 기다림
   i18nInitialized = true;
 };
 

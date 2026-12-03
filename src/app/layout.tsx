@@ -12,6 +12,7 @@ import PasswordExpiredModal from "../components/PasswordExpiredModal";
 import axios from "axios";
 import { getDistrictNameFromCoordinates } from "../utils/locationUtils";
 import { useRouter, usePathname } from "next/navigation";
+import { AbrodyLanguageCoordinator } from "../i18n/AbrodyLanguage";
 import Header from "../components/Header";
 import "./globals.css";
 import "../styles/react-calendar-overrides.css";
@@ -350,6 +351,7 @@ const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         <ConfigProvider>
           <ErrorBoundary>
             <I18nextProvider i18n={i18n}>
+              <AbrodyLanguageCoordinator />
               {maintenanceVisible && (
                 <MaintenanceModal
                   visible={maintenanceVisible}

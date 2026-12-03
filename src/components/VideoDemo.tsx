@@ -1,4 +1,5 @@
 "use client";
+import { useAbrodyLanguage } from "../i18n/AbrodyLanguage";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./VideoDemo.module.css";
@@ -6,7 +7,9 @@ import styles from "./VideoDemo.module.css";
 type Props = { name: string; title: string; description: string; caption?: string; compact?: boolean; edited?: boolean; lang?: "en" | "ko"; clickToToggle?: boolean };
 
 /** Silent recordings and reels; load near the viewport and loop when visible. */
-export default function VideoDemo({ name, title, description, caption, compact, edited, lang = "en", clickToToggle = false }: Props) {
+export default function VideoDemo({ name, title, description, caption, compact, edited, lang: providedLanguage, clickToToggle = false }: Props) {
+  const { lang: siteLanguage } = useAbrodyLanguage();
+  const lang = providedLanguage ?? siteLanguage;
   const labels = lang === "ko"
     ? { unavailable: "영상을 불러올 수 없습니다", retry: "다시 시도", edited: "일부 구간을 줄인 영상", caption: "앱 사용 화면", pause: "일시정지", play: "재생" }
     : { unavailable: "Video unavailable", retry: "Retry", edited: "Shortened demo", caption: "In the app", pause: "Pause", play: "Play" };

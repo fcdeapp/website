@@ -5,6 +5,8 @@ import styles from "../../styles/pages/Terms.module.css";
 import WebFooter from "../../components/WebFooter";
 import Licenses from "../../components/Licenses";
 
+import { useAbrodyLanguage } from "../../i18n/AbrodyLanguage";
+
 type TermsType = "service" | "privacy" | "community";
 
 const languageOptions = [
@@ -64,14 +66,16 @@ function Document({ content }: { content: string }) {
 }
 
 export default function TermsPage() {
+  const { lang, setLanguage: chooseLanguage } = useAbrodyLanguage();
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState<string>(lang);
   const [type, setType] = useState<TermsType>("privacy");
   const [languagesOpen, setLanguagesOpen] = useState(false);
   const [licensesVisible, setLicensesVisible] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  useEffect(() => setLanguage(lang), [lang]);
   const ko = language === "ko";
   const active = types.find((t) => t.id === type)!;
 
@@ -84,6 +88,7 @@ export default function TermsPage() {
 
   useEffect(() => {
     let cancelled = false;
+    setContent("");
     setLoading(true);
     setFailed(false);
     fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/terms/${type}/${language}`)
@@ -135,7 +140,7 @@ export default function TermsPage() {
               {languageOptions.map((l) => (
                 <button key={l.code} type="button" tabIndex={languagesOpen ? 0 : -1}
                   className={`${styles.chip} ${l.code === language ? styles.chipActive : ""}`}
-                  onClick={() => { setLanguage(l.code); setLanguagesOpen(false); }}>
+                  onClick={() => { setLanguage(l.code); if (l.code === "en" || l.code === "ko") chooseLanguage(l.code); setLanguagesOpen(false); }}>
                   {l.label}
                 </button>
               ))}

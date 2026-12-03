@@ -1,5 +1,7 @@
 "use client";
 
+import { useAbrodyLanguage } from "../i18n/AbrodyLanguage";
+
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
@@ -8,6 +10,7 @@ import ProfileWithFlag from "../components/ProfileWithFlag";
 import styles from "../styles/components/Header.module.css";
 
 export default function Header() {
+  const { lang, copy, setLanguage } = useAbrodyLanguage();
   const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -92,12 +95,10 @@ export default function Header() {
 
   return (
     <header className={styles.header}>
-      <a className={styles.skip} href="#site-content">
-        Skip to content
-      </a>
+      <a className={styles.skip} href="#site-content">{copy("Skip to content")}</a>
       <nav
         className={styles.inner}
-        aria-label="Primary navigation"
+        aria-label={copy("Primary navigation")}
         onKeyDown={(event) => {
           if (event.key === "Escape" && menuOpen) {
             setMenuOpen(false);
@@ -105,9 +106,14 @@ export default function Header() {
           }
         }}
       >
-        <Link href="/" className={styles.brand} aria-label="Abrody home">
+        <Link href="/" className={styles.brand} aria-label={copy("Abrody home")}>
           Abrody<span>.</span>
         </Link>
+        <div className={styles.headerControls}>
+          <div className={styles.languages} aria-label={copy("Language")}>
+            <button type="button" lang="ko" aria-pressed={lang === "ko"} onClick={() => setLanguage("ko")}>한국어</button>
+            <button type="button" lang="en" aria-pressed={lang === "en"} onClick={() => setLanguage("en")}>EN</button>
+          </div>
         <button
           ref={menuButtonRef}
           type="button"
@@ -116,8 +122,9 @@ export default function Header() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? "Close" : "Menu"}
+          {copy(menuOpen ? "Close" : "Menu")}
         </button>
+        </div>
         <div
           className={`${styles.navigation} ${menuOpen ? styles.open : ""}`}
           onClick={(event) => {
@@ -136,17 +143,15 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={(pathname === href || (href === "/about" && pathname === "/about-kr")) ? "page" : undefined}
               >
-                {label}
+                {copy(label)}
               </Link>
             ))}
             <Link
               href="/terms"
               aria-current={pathname === "/terms" ? "page" : undefined}
-            >
-              Terms
-            </Link>
+            >{copy("Terms")}</Link>
           </div>
           <div className={styles.actions}>
             {isLoggedIn ? (
@@ -155,13 +160,11 @@ export default function Header() {
                   className={styles.textButton}
                   type="button"
                   onClick={handleLogout}
-                >
-                  Log out
-                </button>
+                >{copy("Log out")}</button>
                 <button
                   type="button"
                   className={styles.profile}
-                  aria-label="Your profile"
+                  aria-label={copy("Your profile")}
                   onClick={() => router.push("/myProfile")}
                 >
                   <ProfileWithFlag
@@ -174,12 +177,8 @@ export default function Header() {
               </>
             ) : (
               <>
-                <Link href="/login" className={styles.login}>
-                  Log in
-                </Link>
-                <Link href="/signUpForm" className={styles.signup}>
-                  Sign up
-                </Link>
+                <Link href="/login" className={styles.login}>{copy("Log in")}</Link>
+                <Link href="/signUpForm" className={styles.signup}>{copy("Sign up")}</Link>
               </>
             )}
           </div>

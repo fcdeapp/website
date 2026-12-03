@@ -195,3 +195,11 @@
   .navigation.open { animation: none; }
   .links a { transition: none; }
 }
+
+.headerControls { display: flex; align-items: center; gap: 8px; order: 2; }
+.languages { display: flex; align-items: center; gap: 2px; white-space: nowrap; }
+.languages button { border: 0; background: transparent; color: #817980; padding: 8px; min-height: 44px; cursor: pointer; font: inherit; font-size: 12px; border-radius: 12px; }
+.languages button[aria-pressed="true"] { color: #923b59; background: #faf4f6; }
+.languages button:focus-visible { outline: 2px solid #923b59; outline-offset: 2px; }
+@media (max-width: 900px) { .headerControls { order: initial; justify-self: end; } }
+@media (max-width: 380px) { .headerControls { gap: 2px; } .menuButton { min-width: 52px; padding-inline: 10px; } .languages button { padding-inline: 6px; } }
