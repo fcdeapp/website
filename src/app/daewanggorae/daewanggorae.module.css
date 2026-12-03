@@ -374,9 +374,9 @@ a.row:hover .rowText > strong {
 }
 .reader {
   display: grid;
-  grid-template-columns: 200px minmax(0, 760px) 200px;
-  gap: 28px;
-  margin: 0 -16px;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 840px;
+  margin: 0 auto;
 }
 .aside {
   align-self: start;
@@ -560,7 +560,7 @@ a.row:hover .rowText > strong {
 }
 .anatomyGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
 }
 .viewer {
@@ -706,23 +706,7 @@ a.row:hover .rowText > strong {
 .endLinks a:last-child {
   text-align: right;
 }
-@media (min-width: 1440px) {
-  .main:has(.reader) {
-    max-width: 1440px;
-  }
-  .reader {
-    grid-template-columns: 220px minmax(0, 840px) 220px;
-  }
-}
 @media (max-width: 1100px) {
-  .reader {
-    grid-template-columns: 180px minmax(0, 1fr);
-  }
-  .reader > .aside:last-child {
-    grid-column: 2;
-    position: static;
-    max-height: none;
-  }
   .header {
     gap: 30px;
   }
@@ -1000,3 +984,15 @@ a.row:hover .rowText > strong {
 @media (prefers-reduced-motion: reduce) {
   .shell .courseSwitch::before, .option, .shell input, .shell select, .shell textarea { transition: none; }
 }
+
+/* The reading canvas stays quiet; secondary tools expand within the page. */
+.homeReading { max-width: 880px; margin: 0 auto; }
+.homeIntro { padding: 24px 0 56px; border-bottom: 0; }
+.homeIntro h2 { max-width: 660px; font-size: clamp(26px, 3vw, 36px); line-height: 1.5; font-weight: 600; }
+.homeIntro p { margin-top: 16px; line-height: 1.85; }
+.toolLinks a { display: block; padding: 12px 0; line-height: 1.7; color: var(--muted); }
+.toolLinks a:hover, .toolLinks a[aria-current] { color: var(--navy); }
+.headerTools a { border-radius: 50%; width: 44px; background: var(--bg); transition: background 240ms, transform 300ms; }
+.headerTools a:hover { transform: translateY(-2px); background: var(--tint); }
+.viewer { border-radius: 24px; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .headerTools a { transition: none; transform: none; } }

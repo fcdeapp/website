@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { List, SlidersHorizontal, BookOpen } from "lucide-react";
+import { IslandGroups } from "../_components/Island";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { getCatalog, getLesson } from "../_lib/content";
@@ -33,14 +35,6 @@ function Reader({ id }: { id: string }) {
     [sceneBlock, setSceneBlock] = useState("");
   const lastBlock = useRef("");
   const initial = useRef(false);
-  const [tocOpen, setTocOpen] = useState(false);
-  useEffect(() => {
-    const media = matchMedia("(min-width: 801px)");
-    const update = () => setTocOpen(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
   const scale = Number(records["preference:settings"]?.data.fontScale) || 1;
   useEffect(() => {
     if (!r.data) return;
@@ -142,7 +136,13 @@ function Reader({ id }: { id: string }) {
       )
     : [];
   return (
-    <ReaderContext.Provider value={{data:annotations.data ?? null, enabled:records["preference:settings"]?.data.readerHighlights !== false}}>
+    <ReaderContext.Provider
+      value={{
+        data: annotations.data ?? null,
+        enabled:
+          records["preference:settings"]?.data.readerHighlights !== false,
+      }}
+    >
       <div className={s.breadcrumb}>
         <Link href={url("textbook")}>교과서</Link>
         <span>/</span>
@@ -151,35 +151,136 @@ function Reader({ id }: { id: string }) {
         <Link href={url("chapter", chapterId)}>{chapter?.title}</Link>
       </div>
       <div className={s.reader}>
-        <aside className={s.aside}>
-          <details
-            open={tocOpen}
-            onToggle={(e) => setTocOpen(e.currentTarget.open)}
-          >
-            <summary>이 단원의 목차</summary>
-            {l.blocks
-              .filter((b) => b.type === "heading")
-              .map((b) => (
-                <a key={b.id} href={"#" + b.id}>
-                  {b.type === "heading" ? b.text : ""}
-                </a>
-              ))}
-          </details>
-          <details>
-            <summary>같은 챕터</summary>
-            {c.lessons
-              .filter((x) => x.chapterId === chapterId)
-              .map((x) => (
-                <Link
-                  key={x.id}
-                  aria-current={x.id === id ? "page" : undefined}
-                  href={url("lesson", x.id)}
-                >
-                  {x.title}
-                </Link>
-              ))}
-          </details>
-        </aside>
+        <IslandGroups
+          groups={[
+            {
+              key: "contents",
+              label: "목차",
+              icon: List,
+              content: (
+                <>
+                  {" "}
+                  <div className={s.toolLinks}>
+                    <details open>
+                      <summary>이 단원의 목차</summary>
+                      {l.blocks
+                        .filter((b) => b.type === "heading")
+                        .map((b) => (
+                          <a key={b.id} href={"#" + b.id}>
+                            {b.type === "heading" ? b.text : ""}
+                          </a>
+                        ))}
+                    </details>
+                    <details>
+                      <summary>같은 챕터</summary>
+                      {c.lessons
+                        .filter((x) => x.chapterId === chapterId)
+                        .map((x) => (
+                          <Link
+                            key={x.id}
+                            aria-current={x.id === id ? "page" : undefined}
+                            href={url("lesson", x.id)}
+                          >
+                            {x.title}
+                          </Link>
+                        ))}
+                    </details>
+                  </div>
+                </>
+              ),
+            },
+            {
+              key: "reading",
+              label: "읽기 도구",
+              icon: SlidersHorizontal,
+              content: (
+                <>
+                  {" "}
+                  <label className={s.field}>
+                    본문 검색
+                    <input
+                      type="search"
+                      value={find}
+                      onChange={(e) => setFind(e.target.value)}
+                      placeholder="단어 찾기"
+                    />
+                  </label>
+                  <label className={s.check}>
+                    <input
+                      type="checkbox"
+                      checked={
+                        records["preference:settings"]?.data
+                          .readerHighlights !== false
+                      }
+                      onChange={(e) =>
+                        void saveRecord("preference", "settings", {
+                          ...records["preference:settings"]?.data,
+                          readerHighlights: e.target.checked,
+                        }).catch((e) => setError(String(e)))
+                      }
+                    />
+                    핵심 내용 강조
+                  </label>
+                  {annotations.error && (
+                    <p className={s.notice}>
+                      어휘 링크를 불러오지 못했습니다.{" "}
+                      <button onClick={annotations.retry}>다시 시도</button>
+                    </p>
+                  )}
+                  <label className={s.field}>
+                    글자 크기
+                    <select
+                      value={scale}
+                      onChange={(e) =>
+                        void saveRecord("preference", "settings", {
+                          ...records["preference:settings"]?.data,
+                          fontScale: Number(e.target.value),
+                        }).catch((e) => setError(String(e)))
+                      }
+                    >
+                      {[0.9, 1, 1.1, 1.2, 1.35].map((n) => (
+                        <option key={n} value={n}>
+                          {Math.round(n * 100)}%
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </>
+              ),
+            },
+            {
+              key: "related",
+              label: "함께 읽기",
+              icon: BookOpen,
+              content: (
+                <div className={s.toolLinks}>
+                  {" "}
+                  {!!l.prerequisites?.length && (
+                    <details open>
+                      <summary>먼저 읽을 단원</summary>
+                      {l.prerequisites.map((x) => (
+                        <Link key={x} href={url("lesson", x)}>
+                          {c.lessons.find((y) => y.id === x)?.title || x}
+                        </Link>
+                      ))}
+                    </details>
+                  )}
+                  {!!l.relatedLessons?.length && (
+                    <details open>
+                      <summary>함께 읽기</summary>
+                      {l.relatedLessons.map((x) => (
+                        <Link key={x} href={url("lesson", x)}>
+                          {c.lessons.find((y) => y.id === x)?.title || x}
+                        </Link>
+                      ))}
+                    </details>
+                  )}
+                  <Link href={url("bookmarks")}>북마크와 필기</Link>
+                </div>
+              ),
+            },
+          ]}
+        />
         <article
           className={s.article}
           style={{ "--reader-scale": scale } as CSSProperties}
@@ -435,66 +536,11 @@ function Reader({ id }: { id: string }) {
             )}
           </div>
         </article>
-        <aside className={s.aside}>
-          <details open>
-            <summary>읽기 도구</summary>
-            <label className={s.field}>
-              본문 검색
-              <input
-                type="search"
-                value={find}
-                onChange={(e) => setFind(e.target.value)}
-                placeholder="단어 찾기"
-              />
-            </label>
-            <label className={s.check}><input type="checkbox" checked={records["preference:settings"]?.data.readerHighlights !== false} onChange={e => void saveRecord("preference","settings",{...records["preference:settings"]?.data,readerHighlights:e.target.checked}).catch(e=>setError(String(e)))} />핵심 내용 강조</label>
-            {annotations.error && <p className={s.notice}>어휘 링크를 불러오지 못했습니다. <button onClick={annotations.retry}>다시 시도</button></p>}
-            <label className={s.field}>
-              글자 크기
-              <select
-                value={scale}
-                onChange={(e) =>
-                  void saveRecord("preference", "settings", {
-                    ...records["preference:settings"]?.data,
-                    fontScale: Number(e.target.value),
-                  }).catch((e) => setError(String(e)))
-                }
-              >
-                {[0.9, 1, 1.1, 1.2, 1.35].map((n) => (
-                  <option key={n} value={n}>
-                    {Math.round(n * 100)}%
-                  </option>
-                ))}
-              </select>
-            </label>
-          </details>
-          {!!l.prerequisites?.length && (
-            <details open>
-              <summary>먼저 읽을 단원</summary>
-              {l.prerequisites.map((x) => (
-                <Link key={x} href={url("lesson", x)}>
-                  {c.lessons.find((y) => y.id === x)?.title || x}
-                </Link>
-              ))}
-            </details>
-          )}
-          {!!l.relatedLessons?.length && (
-            <details open>
-              <summary>함께 읽기</summary>
-              {l.relatedLessons.map((x) => (
-                <Link key={x} href={url("lesson", x)}>
-                  {c.lessons.find((y) => y.id === x)?.title || x}
-                </Link>
-              ))}
-            </details>
-          )}
-          <Link href={url("bookmarks")}>북마크와 필기</Link>
-          {error && (
-            <p role="alert" className={s.error}>
-              {error}
-            </p>
-          )}
-        </aside>
+        {error && (
+          <p role="alert" className={s.error}>
+            {error}
+          </p>
+        )}
       </div>
     </ReaderContext.Provider>
   );

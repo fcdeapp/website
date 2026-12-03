@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { CalendarDays, NotebookPen, UserRound } from "lucide-react";
+import { IslandGroups } from "../_components/Island";
 import { useState } from "react";
 import { getCatalog, getLesson } from "../_lib/content";
 import { useLoad } from "../_lib/hooks";
@@ -16,17 +18,66 @@ export function Study() {
   return (
     <>
       <Heading title="나의 학습" />
-      {[
-        ["review", "복습", `${due}개 예정`],
-        ["bookmarks", "북마크와 필기", "표시해 둔 문단·문항·개인 메모"],
-        ["plan", "학습 계획", "오늘 읽을 내용과 나의 목표"],
-        ["statistics", "학습 기록", "열람 시간·진도·문제 풀이"],
-        ["history", "문제풀이 기록", "당시 선택한 답과 해설 다시 보기"],
-        ["account", "계정과 동기화", "게스트 학습 / 대왕고래 계정"],
-        ["settings", "설정", "화면·콘텐츠·저장 공간"],
-      ].map(([path, title, detail]) => (
-        <Row key={path} title={title} detail={detail} href={url(path)} />
-      ))}
+      <div className={s.homeReading}>
+        <Row
+          title="복습"
+          detail={
+            due
+              ? `${due}개 항목을 복습할 시간입니다.`
+              : "학습한 내용을 차근차근 돌아보세요."
+          }
+          href={url("review")}
+        />
+        <IslandGroups
+          groups={[
+            {
+              key: "plan",
+              label: "학습 계획",
+              icon: CalendarDays,
+              content: <Row title="오늘의 계획과 목표" href={url("plan")} />,
+            },
+            {
+              key: "records",
+              label: "학습 기록",
+              icon: NotebookPen,
+              content: (
+                <>
+                  <Row
+                    title="북마크와 필기"
+                    detail="표시해 둔 문단·문항·개인 메모"
+                    href={url("bookmarks")}
+                  />
+                  <Row
+                    title="학습 통계"
+                    detail="열람 시간·진도·문제 풀이"
+                    href={url("statistics")}
+                  />
+                  <Row
+                    title="문제풀이 기록"
+                    detail="당시 선택한 답과 해설 다시 보기"
+                    href={url("history")}
+                  />
+                </>
+              ),
+            },
+            {
+              key: "account",
+              label: "내 설정",
+              icon: UserRound,
+              content: (
+                <>
+                  <Row title="계정과 동기화" href={url("account")} />
+                  <Row
+                    title="설정"
+                    detail="화면·콘텐츠·저장 공간"
+                    href={url("settings")}
+                  />
+                </>
+              ),
+            },
+          ]}
+        />
+      </div>
     </>
   );
 }
@@ -324,8 +375,18 @@ export function Review() {
           {l.data ? (
             fact ? (
               <>
-                <div className={s.reviewHeading}><Link href={url("lesson",lessonId)}>{l.data.title.ko}</Link><span>{index + 1} / {l.data.keyFacts?.length}</span></div>
-                <progress className={s.reviewProgress} value={index} max={l.data.keyFacts?.length || 1} aria-label="복습 진행" />
+                <div className={s.reviewHeading}>
+                  <Link href={url("lesson", lessonId)}>{l.data.title.ko}</Link>
+                  <span>
+                    {index + 1} / {l.data.keyFacts?.length}
+                  </span>
+                </div>
+                <progress
+                  className={s.reviewProgress}
+                  value={index}
+                  max={l.data.keyFacts?.length || 1}
+                  aria-label="복습 진행"
+                />
                 <h2>이 단원의 핵심 개념을 떠올려 보세요.</h2>
                 <div className={s.flashBody}>
                   {revealed ? (
