@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState, useRef, useId } from "react";
 import { useSearchParams } from "next/navigation";
 import { loadQuestion, submitQuestion } from "../_lib/questions";
-import { Grade, attemptSnapshot, profileLabel, optionLabel } from "../_lib/questions/model";
+import { Grade, attemptSnapshot, profileLabel } from "../_lib/questions/model";
 import { openQuestionPrint } from "../_lib/questions/print";
 import { QuestionFootnotes } from "../_components/QuestionFootnotes";
 import Evidence from "../_components/Evidence";
@@ -127,29 +127,30 @@ function Question({
         <legend className={s.muted}>답안을 선택하세요</legend>
         <div className={s.options}>
           {q.options.map((o, i) => (
-            <label
-              key={o.id}
-              className={s.option}
-              data-selected={selected === o.id}
-              data-correct={submitted && o.id === grading?.answer}
-              data-incorrect={submitted && selected === o.id && !grading?.correct}
-            >
-              <input
-                type="radio"
-                name={"answer-" + q.id}
-                value={o.id}
-                checked={selected === o.id}
-                onChange={() => setSelected(o.id)}
-              />
-              <span className={s.optionNumber}>{optionLabel(i)}</span>
-              <div className={s.optionCopy}>
-                <Text text={o.text} />
-                {(selected === o.id || (submitted && o.id === grading?.answer)) && <span className={s.optionStatus}>{submitted ? (o.id === grading?.answer ? "정답" : "선택한 답") : "선택됨"}</span>}
-                {submitted && grading?.optionRationales?.[o.id] && (
-                  <small>{grading?.optionRationales[o.id]}</small>
-                )}
-              </div>
-            </label>
+            <div key={o.id} className={s.optionItem}>
+              <label
+                className={s.option}
+                data-selected={selected === o.id}
+                data-correct={submitted && o.id === grading?.answer}
+                data-incorrect={submitted && selected === o.id && !grading?.correct}
+              >
+                <input
+                  type="radio"
+                  name={"answer-" + q.id}
+                  value={o.id}
+                  checked={selected === o.id}
+                  onChange={() => setSelected(o.id)}
+                />
+                <span className={s.optionNumber}>{i + 1}</span>
+                <div className={s.optionCopy}>
+                  <Text text={o.text} />
+                  {submitted && (selected === o.id || o.id === grading?.answer) && <span className={s.optionStatus}>{o.id === grading?.answer ? "정답" : "선택한 답"}</span>}
+                </div>
+              </label>
+              {submitted && grading?.optionRationales?.[o.id] && (
+                <div className={s.optionRationale}><Text text={grading.optionRationales[o.id]} /></div>
+              )}
+            </div>
           ))}
         </div>
       </fieldset>

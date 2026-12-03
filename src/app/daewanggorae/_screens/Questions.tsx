@@ -41,8 +41,11 @@ export default function Questions() {
   return (
     <>
       <Heading title="문제은행" detail="과목과 단원별로 풀어보는 학습 문항" />
+      <div className={s.libraryToolbar}>
       <CourseSwitch value={track} onChange={value => { setTrack(value); setDomain(""); setSubject(""); setLesson(""); setLimit(40); }} />
       <Link className={s.button} href={url("history")}>학습 기록</Link>
+      </div>
+      <div className={s.filterPanel}>
       <label className={s.field}>
         문항 검색
         <input
@@ -103,7 +106,8 @@ export default function Questions() {
           ]}
         />
       </div>
-      <div className={s.actions}>
+      </div>
+      <div className={s.resultToolbar}>
         <span className={s.muted}>{filtered.length}문항</span>
         <button
           disabled={!filtered.length}
