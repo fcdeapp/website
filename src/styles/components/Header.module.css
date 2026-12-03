@@ -2,19 +2,21 @@
   position: sticky;
   top: 0;
   z-index: 900;
-  background: var(--site-paper);
-  border-bottom: 1px solid var(--site-rule);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
 }
 .inner {
   max-width: 1440px;
-  min-height: 64px;
+  min-height: 68px;
   margin: auto;
   padding: 0 40px;
   display: flex;
-  gap: 48px;
+  gap: 32px;
   align-items: center;
 }
 .brand {
+  flex-shrink: 0;
   font-size: 25px;
   font-weight: 700;
   letter-spacing: -1px;
@@ -24,70 +26,102 @@
 .brand span {
   color: var(--site-brand-dot, #9e4039);
 }
+.navigation {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+}
 .links {
   display: flex;
-  align-items: stretch;
-  gap: 28px;
-  align-self: stretch;
+  gap: 4px;
 }
 .links a {
   display: flex;
   align-items: center;
-  padding-top: 2px;
-  border-bottom: 2px solid transparent;
-  font-size: 13px;
-  color: var(--site-muted);
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 22px;
+  font-size: 14px;
+  color: #686168;
   text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .links a:hover,
 .links a[aria-current] {
-  color: var(--site-ink);
-  border-bottom-color: var(--site-ink);
+  color: #272529;
+  background: #f7f5f6;
 }
 .actions {
   margin-left: auto;
   display: flex;
-  gap: 20px;
+  gap: 8px;
   align-items: center;
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .actions a {
   text-decoration: none;
   color: var(--site-ink);
 }
-.login {
-  padding: 8px 0;
+.login,
+.textButton {
+  padding: 10px 16px;
+  border-radius: 22px;
 }
-.login:hover {
-  text-decoration: underline;
+.login:hover,
+.textButton:hover {
+  background: #f7f5f6;
 }
 .actions .signup {
-  background: var(--site-action);
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: #272529;
   color: white;
-  padding: 8px 16px;
-  border: 1px solid var(--site-action);
-  border-radius: 3px;
+  font-weight: 600;
 }
 .actions .signup:hover {
-  background: var(--site-action-hover);
+  background: #3a363c;
 }
 .textButton,
 .profile,
 .menuButton {
   font: inherit;
-  background: none;
   color: var(--site-ink);
   border: 0;
-  padding: 8px 0;
+  cursor: pointer;
+}
+.textButton,
+.profile {
+  background: none;
+}
+.actions a,
+.textButton,
+.profile {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .profile {
-  padding: 0;
-  min-width: 32px;
-  min-height: 32px;
+  padding: 6px;
+  min-width: 44px;
+  border-radius: 50%;
 }
 .menuButton {
   display: none;
+  min-height: 44px;
+  min-width: 76px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: #f7f5f6;
+  font-size: 14px;
+}
+.inner a:focus-visible,
+.inner button:focus-visible {
+  outline: 2px solid var(--site-action, #a54568);
+  outline-offset: 3px;
 }
 .skip {
   position: fixed;
@@ -102,114 +136,62 @@
 .skip:focus {
   transform: none;
 }
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .inner {
-    padding: 0 20px;
-    gap: 20px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 64px;
+    padding: 10px 20px;
+    column-gap: 16px;
+    row-gap: 0;
   }
   .brand {
     font-size: 23px;
+    justify-self: start;
   }
   .menuButton {
     display: block;
-    margin-left: auto;
+  }
+  .navigation {
+    display: none;
+    grid-column: 1 / -1;
+    min-width: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 4px 12px;
+  }
+  .navigation.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    animation: headerMenuIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .links a {
+    padding: 12px 16px;
+    overflow-wrap: anywhere;
+    background: #f7f5f6;
+  }
+  .links a[aria-current] {
+    background: #eee8ec;
   }
   .actions {
     margin-left: 0;
-    gap: 14px;
-  }
-  .links {
-    display: none;
-    order: 4;
-    width: 100%;
-    padding: 0 0 12px;
-    gap: 24px;
+    justify-content: flex-end;
     flex-wrap: wrap;
-  }
-  .links.open {
-    display: flex;
-  }
-  .links a {
-    padding: 8px 0;
-  }
-}
-
-/* Soft, rounded Abrody look: translucent paper, pill links and pill actions. */
-.header {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  border-bottom: 0;
-}
-.inner {
-  min-height: 68px;
-  gap: 32px;
-}
-.links {
-  align-self: center;
-  gap: 4px;
-}
-.links a {
-  padding: 8px 14px;
-  border-bottom: 0;
-  border-radius: 18px;
-  font-size: 14px;
-  color: #686168;
-  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.links a:hover,
-.links a[aria-current] {
-  color: #272529;
-  border-bottom-color: transparent;
-  background: #f7f5f6;
-}
-.actions {
-  gap: 8px;
-  font-size: 14px;
-}
-.login {
-  padding: 9px 16px;
-  border-radius: 20px;
-  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.login:hover {
-  text-decoration: none;
-  background: #f7f5f6;
-}
-.actions .signup {
-  padding: 9px 18px;
-  border: 0;
-  border-radius: 20px;
-  background: #272529;
-  font-weight: 600;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.actions .signup:hover {
-  background: #3a363c;
-  transform: translateY(-1px);
-}
-.menuButton {
-  padding: 8px 16px;
-  border-radius: 20px;
-  background: #f7f5f6;
-}
-@media (max-width: 768px) {
-  .links {
-    gap: 6px;
-  }
-  .links a {
-    padding: 10px 16px;
-    background: #f7f5f6;
-  }
-  .links.open {
-    animation: headerMenuIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 @keyframes headerMenuIn {
   from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: none; }
+  to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .links.open { animation: none; }
+  .navigation.open { animation: none; }
+  .links a { transition: none; }
 }

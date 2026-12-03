@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import axios from "axios";
@@ -11,7 +11,16 @@ export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userId, setUserId] = useState<string>("");
@@ -86,76 +95,94 @@ export default function Header() {
       <a className={styles.skip} href="#site-content">
         Skip to content
       </a>
-      <nav className={styles.inner} aria-label="Primary navigation">
+      <nav
+        className={styles.inner}
+        aria-label="Primary navigation"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && menuOpen) {
+            setMenuOpen(false);
+            menuButtonRef.current?.focus();
+          }
+        }}
+      >
         <Link href="/" className={styles.brand} aria-label="Abrody home">
           Abrody<span>.</span>
         </Link>
         <button
+          ref={menuButtonRef}
+          type="button"
           className={styles.menuButton}
           aria-controls="site-navigation"
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? "Close" : "Menu"}
         </button>
         <div
-          className={`${styles.links} ${menuOpen ? styles.open : ""}`}
+          className={`${styles.navigation} ${menuOpen ? styles.open : ""}`}
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest("a, button")) {
+              setMenuOpen(false);
+            }
+          }}
           id="site-navigation"
         >
-          {[
-            ["/about", "About"],
-            ["/business", "Company"],
-            ["/contact", "Contact"],
-          ].map(([href, label]) => (
+          <div className={styles.links}>
+            {[
+              ["/about", "About"],
+              ["/business", "Company"],
+              ["/contact", "Contact"],
+            ].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+              >
+                {label}
+              </Link>
+            ))}
             <Link
-              key={href}
-              href={href}
-              aria-current={pathname === href ? "page" : undefined}
+              href="/terms"
+              aria-current={pathname === "/terms" ? "page" : undefined}
             >
-              {label}
+              Terms
             </Link>
-          ))}
-          <Link
-            href="/terms"
-            aria-current={pathname === "/terms" ? "page" : undefined}
-          >
-            Terms
-          </Link>
-        </div>
-        <div className={styles.actions}>
-          {isLoggedIn ? (
-            <>
-              <button
-                className={styles.textButton}
-                type="button"
-                onClick={handleLogout}
-              >
-                Log out
-              </button>
-              <button
-                type="button"
-                className={styles.profile}
-                aria-label="Your profile"
-                onClick={() => router.push("/myProfile")}
-              >
-                <ProfileWithFlag
-                  userId={userId}
-                  profileImage={profileImage || undefined}
-                  profileThumbnail={profileThumbnail || undefined}
-                  size={32}
-                />
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href="/login" className={styles.login}>
-                Log in
-              </Link>
-              <Link href="/signUpForm" className={styles.signup}>
-                Sign up
-              </Link>
-            </>
-          )}
+          </div>
+          <div className={styles.actions}>
+            {isLoggedIn ? (
+              <>
+                <button
+                  className={styles.textButton}
+                  type="button"
+                  onClick={handleLogout}
+                >
+                  Log out
+                </button>
+                <button
+                  type="button"
+                  className={styles.profile}
+                  aria-label="Your profile"
+                  onClick={() => router.push("/myProfile")}
+                >
+                  <ProfileWithFlag
+                    userId={userId}
+                    profileImage={profileImage || undefined}
+                    profileThumbnail={profileThumbnail || undefined}
+                    size={32}
+                  />
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className={styles.login}>
+                  Log in
+                </Link>
+                <Link href="/signUpForm" className={styles.signup}>
+                  Sign up
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </nav>
     </header>
