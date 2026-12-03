@@ -764,3 +764,12 @@
 @media (prefers-reduced-motion: reduce) {
   .fanFloat { animation: none; }
 }
+
+/* App recordings sit beside the explanation, without a device mockup. */
+.how { align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 80px; }
+.howCopy { min-width: 0; }
+.howCopy .steps { margin-top: 28px; }
+.howCopy .steps article { grid-template-columns: 1fr; gap: 8px; }
+.howVideo { width: 100%; max-width: 360px; justify-self: center; }
+@media (max-width: 1000px) { .how { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 700px) { .how { grid-template-columns: 1fr; gap: 32px; } }

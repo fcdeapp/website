@@ -5,6 +5,7 @@ import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { motion, MotionConfig, type Variants } from "framer-motion";
 import styles from "../styles/Home.module.css";
+import VideoDemo from "../components/VideoDemo";
 import WebFooter from "../components/WebFooter";
 import AbrodyIcon from "../components/AbrodyIcon";
 
@@ -24,17 +25,17 @@ const ANDROID_LINK =
 
 const SCREENS = [
   {
-    title: "A little learning, every day.",
-    caption: "Lessons and short quizzes, together in one place.",
+    title: "Make those words your own.",
+    caption: "Revisit the words you’ve collected with lessons and short quizzes.",
     src: "/journey/iPhoneEN261202S.png",
   },
   {
-    title: "Keep the words you find.",
-    caption: "Build a vocabulary collection from your own photos.",
+    title: "A new word in every photo.",
+    caption: "Keep the things you notice, with words to remember them by.",
     src: "/journey/iPhoneEN261202S2.png",
   },
   {
-    title: "Look a little closer.",
+    title: "Words worth another look.",
     caption: "Explore selected objects in 3D, from every angle.",
     src: "/journey/iPhoneEN261202S3.png",
   },
@@ -93,29 +94,29 @@ export default function Home() {
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Abrody | Learn Languages from What You See</title>
+        <title>Abrody | Your Moments, in Another Language</title>
 
         <meta
           name="description"
-          content="Abrody is a visual language learning app. Take a photo, turn real objects into vocabulary, practice with short quizzes, and remember words through your own moments."
+          content="Collect words from your own photos with Abrody. Keep everyday discoveries in another language, explore selected objects in 3D, and revisit your collection."
         />
 
         <meta
           property="og:title"
-          content="Abrody — Learn languages from what you see"
+          content="Abrody — Your moments, in another language"
         />
         <meta
           name="twitter:title"
-          content="Abrody — Learn languages from what you see"
+          content="Abrody — Your moments, in another language"
         />
 
         <meta
           property="og:description"
-          content="Start with a photo, explore words visually, and practice with short quizzes that fit your day."
+          content="A favourite dessert. A flower on your walk. Turn the things you notice into a collection of words that’s yours."
         />
         <meta
           name="twitter:description"
-          content="Visual vocabulary, 3D-style exploration, and quick quizzes for everyday language learning."
+          content="Save moments as photo vocabulary, explore selected objects in 3D, and make the words you collect your own."
         />
 
         <meta property="og:type" content="website" />
@@ -142,13 +143,13 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="home-title">
           <motion.div className={styles.heroCopy} initial="hidden" animate="visible" variants={group}>
             <motion.h1 id="home-title" variants={rise}>
-              Learn the words
+              Your moments,
               <br />
-              around you.
+              in another language.
             </motion.h1>
             <motion.p className={styles.heroText} variants={rise}>
-              A bowl on the table. A pair of shoes by the door. Turn the things
-              around you into words you’ll remember.
+              A favourite dessert. A flower on your walk. Something new on a trip.
+              Turn the things you notice into a collection of words that’s yours.
             </motion.p>
             <motion.div className={styles.heroActions} variants={rise}>
               <a className={styles.storeDark} href={IOS_LINKS[0].href} target="_blank" rel="noopener noreferrer">
@@ -182,49 +183,58 @@ export default function Home() {
         </section>
 
         <section className={styles.how} id="how" aria-labelledby="how-title">
+          <div className={styles.howCopy}>
           <motion.div className={styles.sectionIntro} {...inView} variants={rise}>
             <h2 id="how-title">
               Start with something
               <br />
-              you already know.
+              worth keeping.
             </h2>
           </motion.div>
           <motion.div className={styles.steps} {...inView} variants={group}>
             <motion.article variants={rise}>
-              <h3>Take a photo.</h3>
+              <h3>Capture a moment.</h3>
               <p>
-                Your morning coffee, your desk, the view outside. Start with a
-                moment from your day.
+                Your morning coffee, a market find, a familiar corner. Take a
+                photo of something you want to keep.
               </p>
             </motion.article>
             <motion.article variants={rise}>
-              <h3>Find the words.</h3>
+              <h3>Find its words.</h3>
               <p>
-                Explore objects in your photo, learn their meanings, and see how
-                to use them in a sentence.
+                Choose an object in your photo and discover its name in another
+                language, with a meaning and an example to go with it.
               </p>
             </motion.article>
             <motion.article variants={rise}>
-              <h3>Come back to them.</h3>
+              <h3>Add it to your collection.</h3>
               <p>
-                Save your vocabulary and revisit it in short quizzes. A few
-                words at a time.
+                Keep the photo and its words together. Come back whenever you
+                want to remember what caught your eye.
               </p>
             </motion.article>
           </motion.div>
+          </div>
+          <div className={styles.howVideo}>
+            <VideoDemo name="photo-to-words" title="Photo to vocabulary demo" edited
+              description="A dessert photo is analysed, an object is selected, and its cutout is saved to the vocabulary collection." />
+          </div>
         </section>
 
         <section className={styles.appSection} aria-labelledby="app-title">
           <motion.div className={styles.sectionHeading} {...inView} variants={group}>
-            <motion.h2 id="app-title" variants={rise}>See it. Keep it. Use it.</motion.h2>
+            <motion.h2 id="app-title" variants={rise}>A collection only you could make.</motion.h2>
             <motion.p variants={rise}>
-              Your photos become a collection of things you can say.
+              Your photos, your discoveries. Words that bring you back to a moment.
             </motion.p>
           </motion.div>
           <motion.div className={styles.screens} {...inView} variants={group}>
             {SCREENS.map((screen) => (
               <motion.figure key={screen.src} variants={rise}>
-                <button
+                {screen.src === SCREENS[2].src ? (
+                  <VideoDemo name="explore-3d" title="3D vocabulary demo" compact
+                    description="A saved cake model is rotated to see it from different angles." />
+                ) : <button
                   type="button"
                   className={styles.screenButton}
                   onClick={() =>
@@ -241,7 +251,7 @@ export default function Home() {
                     loading="lazy"
                   />
                   <span aria-hidden="true">View</span>
-                </button>
+                </button>}
                 <figcaption>
                   <h3>{screen.title}</h3>
                   <p>{screen.caption}</p>
@@ -258,7 +268,7 @@ export default function Home() {
         >
           <motion.div className={styles.downloadInner} {...inView} variants={group}>
             <motion.div variants={rise}>
-              <h2 id="download-title">Learn wherever you are.</h2>
+              <h2 id="download-title">Collect your first word.</h2>
               <p>Available on iPhone, iPad, and Android.</p>
             </motion.div>
             <motion.div className={styles.stores} variants={rise}>

@@ -1,0 +1,13 @@
+.demo { width: 100%; min-width: 0; }
+.frame { height: 540px; background: #f7f5f6; border-radius: 32px; overflow: hidden; display: flex; justify-content: center; }
+.frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.compact .frame { height: 420px; border-radius: 36px; }
+.compact { position: relative; }
+.compact .controls { position: absolute; top: 8px; right: 8px; padding: 0; }
+.compact .controls span { display: none; }
+.compact .controls button { background: #fff; }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 12px 0; color: #686168; font-size: 12px; }
+.controls button { border: 0; background: transparent; color: #833751; padding: 8px 12px; min-height: 44px; border-radius: 20px; font: inherit; cursor: pointer; }
+.controls button:hover { background: #faf0f3; }
+.controls button:focus-visible { outline: 2px solid #a44765; outline-offset: 2px; }
+@media (max-width: 560px) { .frame { height: 500px; } .compact .frame { height: 420px; } }
