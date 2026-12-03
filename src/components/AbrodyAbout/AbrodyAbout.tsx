@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import { motion, MotionConfig, useScroll, useSpring, useTransform, type Variants } from "framer-motion";
 import styles from "../../styles/pages/AbrodyAbout.module.css";
 import WebFooter from "../WebFooter";
+import VideoDemo from "../VideoDemo";
 
 /* The Abrody app's motion: long, soft ease-out with a small lift. */
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,26 +22,34 @@ const ANDROID_URL = "https://play.google.com/store/apps/details?id=com.fcdeapp.f
 
 const COPY = {
   ko: {
-    title: "Abrody | 사진으로 배우는 언어",
-    description: "사진 속 사물이 배우는 언어의 단어가 되는 언어 학습 앱, Abrody.",
-    heroTitle: ["찍은 사진이", "오늘의 단어가 돼요"],
+    title: "Abrody | 나의 순간을 외국어로 모으다",
+    description: "좋아하는 디저트, 산책길의 꽃, 여행에서 발견한 것들. 나의 순간을 외국어로 모으는 Abrody.",
+    heroTitle: ["나의 순간을,", "다른 언어로."],
     heroLead:
-      "책상 위 컵, 길에서 본 간판. 사진을 찍으면 Abrody가 사물을 오려 내고 배우는 언어로 이름을 붙여 줘요.",
+      "좋아하는 디저트, 산책길의 꽃, 여행에서 발견한 것들. 그냥 지나치기 아쉬운 순간을 사진으로 남기고, 다른 언어의 단어로 모아 보세요.",
     shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
     shotAlt: ["자몽 타르트 사진으로 만든 단어 카드", "팬케이크 사진으로 만든 단어 카드", "롤케이크 사진으로 만든 단어 카드"],
-    endTitle: "오늘 본 것 하나로 시작해 보세요",
+    demos: [
+      { name: "photo-to-words", title: "사진 한 장에, 새로운 단어 하나.", description: "사진 속 사물을 오려 내고, 원하는 언어로 이름을 붙여요. 뜻과 예문을 함께 보며 나만의 단어장을 채워 보세요." },
+      { name: "explore-3d", title: "다시 꺼내 보고 싶은 단어들.", description: "3D로 만든 사물은 돌려 보며 새로운 각도에서 만날 수 있어요. 단어와 함께 그 순간의 모습도 간직해 보세요." },
+    ],
+    endTitle: "오늘의 순간 하나부터 모아 보세요",
     appStore: "App Store에서 받기",
     googlePlay: "Google Play에서 받기",
   },
   en: {
-    title: "Abrody | Learn a language from your photos",
-    description: "Abrody turns the things in your photos into words in the language you're learning.",
-    heroTitle: ["Your photos become", "today's words"],
+    title: "Abrody | Your moments, in another language",
+    description: "Collect the things you notice, in another language. Your photos become a collection of words that's yours.",
+    heroTitle: ["Your moments,", "in another language."],
     heroLead:
-      "A mug on your desk, a sign down the street. Take a photo and Abrody cuts out the object and names it in the language you're learning.",
+      "A favourite dessert. A flower on your walk. Something new on a trip. Turn the things you notice into a collection of words that’s yours.",
     shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
     shotAlt: ["A word card made from a photo of a grapefruit tart", "A word card made from a photo of pancakes", "A word card made from a photo of a roll cake"],
-    endTitle: "Start with one thing you saw today",
+    demos: [
+      { name: "photo-to-words", title: "A new word in every photo.", description: "Cut out an object from your photo and give it a name in another language. Explore its meaning and examples as you build your own collection." },
+      { name: "explore-3d", title: "Words worth another look.", description: "Explore selected objects in 3D, from every angle. Keep a little of the moment alongside the word." },
+    ],
+    endTitle: "Collect your first word.",
     appStore: "Download on the App Store",
     googlePlay: "Get it on Google Play",
   },
@@ -126,6 +135,20 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
           </motion.div>
           <ScreenStack shots={c.shots} alts={c.shotAlt} />
         </section>
+
+        <div className={styles.demos}>
+          {c.demos.map((demo, index) => (
+            <section className={styles.demoSection} key={demo.name} aria-labelledby={`demo-${demo.name}`}>
+              <div className={styles.demoText}>
+                <h2 id={`demo-${demo.name}`}>{demo.title}</h2>
+                <p>{demo.description}</p>
+              </div>
+              <div className={styles.demoMedia}>
+                <VideoDemo {...demo} lang={lang} edited={index === 0} />
+              </div>
+            </section>
+          ))}
+        </div>
 
         <section className={styles.end}>
           <motion.div className={styles.endInner} initial="hidden" whileInView="visible"

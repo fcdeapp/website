@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./VideoDemo.module.css";
 
-type Props = { name: string; title: string; description: string; compact?: boolean; edited?: boolean };
+type Props = { name: string; title: string; description: string; compact?: boolean; edited?: boolean; lang?: "en" | "ko" };
 
 /** Silent app recordings; load near the viewport and play once when visible. */
-export default function VideoDemo({ name, title, description, compact, edited }: Props) {
+export default function VideoDemo({ name, title, description, compact, edited, lang = "en" }: Props) {
+  const labels = lang === "ko"
+    ? { unavailable: "영상을 불러올 수 없습니다", edited: "일부 구간을 줄인 영상", caption: "앱 사용 화면", pause: "일시정지", replay: "다시 재생", play: "재생" }
+    : { unavailable: "Video unavailable", edited: "Shortened demo", caption: "In the app", pause: "Pause", replay: "Replay", play: "Play" };
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const pausedByUser = useRef(false);
@@ -82,9 +85,9 @@ export default function VideoDemo({ name, title, description, compact, edited }:
           onError={() => { setFailed(true); setPlaying(false); }} />
       </div>
       <div className={styles.controls}>
-        <span>{failed ? "Video unavailable" : edited ? "Shortened demo" : "In the app"}</span>
-        {!failed && <button type="button" onClick={toggle} aria-label={`${playing ? "Pause" : ended ? "Replay" : "Play"} ${title}`}>
-          {playing ? "Pause" : ended ? "Replay" : "Play"}
+        <span>{failed ? labels.unavailable : edited ? labels.edited : labels.caption}</span>
+        {!failed && <button type="button" onClick={toggle} aria-label={`${playing ? labels.pause : ended ? labels.replay : labels.play} ${title}`}>
+          {playing ? labels.pause : ended ? labels.replay : labels.play}
         </button>}
       </div>
     </div>

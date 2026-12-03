@@ -325,3 +325,48 @@
     transition: none;
   }
 }
+
+/* App recordings share the same quiet layout in both languages. */
+.demos {
+  max-width: 1160px;
+  margin: clamp(64px, 9vw, 120px) auto 0;
+  padding: 0 24px;
+}
+.demoSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+}
+.demoSection + .demoSection { margin-top: clamp(64px, 9vw, 120px); }
+.demoText { max-width: 440px; }
+.demoText h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.3vw, 42px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.demoText p {
+  margin: 24px 0 0;
+  color: var(--secondary);
+  font-size: 18px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+.demoMedia { min-width: 0; }
+@media (min-width: 761px) {
+  .demoSection:nth-child(even) .demoMedia { grid-column: 1; grid-row: 1; }
+  .demoSection:nth-child(even) .demoText { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 760px) {
+  .demoSection { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .demoText { max-width: 34em; }
+}
+@media (max-width: 560px) {
+  .demos { padding: 0 16px; }
+  .demoText { padding: 0 8px; }
+  .demoText p { font-size: 16px; margin-top: 16px; }
+}
