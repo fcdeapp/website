@@ -1,0 +1,171 @@
+/* Printed matter for Daewanggorae (same as the app): A4 cloth books, contents pages,
+   exam papers and two-column test sheets. Colours come from the .shell tokens. */
+
+/* ── Book cover (A4, 1 : √2) ── */
+.book {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.4142;
+  padding: 0 4px 5px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.book:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.book:hover, .bookOpen { transform: translateY(-6px); }
+.pages {
+  position: absolute; inset: 4px 0 0 7px;
+  border-radius: 3px; background: var(--paper); border: 1px solid var(--border);
+}
+.cloth {
+  position: relative; display: flex; flex-direction: column; height: 100%;
+  border-radius: 2px 7px 7px 2px; background: var(--navy); overflow: hidden;
+  box-shadow: 0 2px 10px rgb(20 44 67 / .08);
+  transition: box-shadow .5s cubic-bezier(.22, 1, .36, 1);
+}
+.bookOpen .cloth { box-shadow: 0 10px 28px rgb(20 44 67 / .16); }
+.spine { position: absolute; inset: 0 auto 0 0; width: 10px; background: rgb(0 0 0 / .2); }
+.spine::after { content: ""; position: absolute; top: 0; bottom: 0; left: 14px; width: 1px; background: rgb(255 255 255 / .12); }
+.coverText {
+  display: flex; flex: 1; flex-direction: column;
+  padding: 22px 16px 18px 26px; color: var(--bg);
+}
+.coverText strong { font-size: 17px; line-height: 1.4; letter-spacing: -.02em; word-break: keep-all; }
+.rule { width: 26px; height: 1px; margin-top: 14px; background: currentColor; opacity: .5; }
+.subtitle { margin-top: 10px; font-size: 13px; opacity: .75; }
+.grow { flex: 1; }
+.footer { font-size: 12px; opacity: .7; }
+.ribbon { height: 3px; background: rgb(255 255 255 / .15); }
+.ribbon span { display: block; height: 3px; background: var(--bg); }
+
+.small .coverText { padding: 14px 10px 12px 18px; }
+.small .coverText strong { font-size: 13.5px; }
+.small .spine { width: 7px; }
+.small .spine::after { left: 10px; }
+.small .rule { margin-top: 10px; width: 20px; }
+
+/* ── Shelf ── */
+.shelf { display: grid; gap: 28px; }
+.shelfBooks { display: grid; gap: 22px; align-items: end; }
+.openPage {
+  display: flex; margin-top: 22px;
+  border: 1px solid var(--border); border-radius: 4px; background: var(--paper);
+  box-shadow: 0 2px 12px rgb(20 44 67 / .06);
+}
+.gutter { flex: none; width: 14px; background: var(--bg); border-right: 1px solid var(--border); }
+.openBody { flex: 1; min-width: 0; padding: 12px 22px; }
+
+/* A page turning down from its top edge. */
+.turn { transform-origin: top center; animation: turnDown .5s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes turnDown {
+  from { opacity: 0; transform: perspective(900px) rotateX(-22deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Contents line ── */
+.toc {
+  display: flex; align-items: flex-end; gap: 12px;
+  padding: 13px 6px; border-radius: 8px;
+  transition: background .2s ease;
+}
+.toc:hover { background: var(--bg); }
+.tocNumber { min-width: 24px; color: var(--muted); font-size: 14px; }
+.tocTitle { display: grid; flex-shrink: 1; min-width: 0; font-size: 15.5px; line-height: 1.5; }
+.tocTitle small { color: var(--muted); font-size: 12.5px; }
+.leader { flex: 1; min-width: 20px; margin-bottom: 7px; border-bottom: 1px dotted var(--muted); opacity: .7; }
+.tocMeta { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+/* ── Exam paper ── */
+.paper { position: relative; margin-bottom: 30px; }
+.sheet {
+  position: absolute; left: 8px; right: 8px; top: 0; bottom: -6px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--paper);
+  transition: opacity .4s ease;
+}
+.sheet2 { left: 16px; right: 16px; bottom: -12px; }
+.paperOpen .sheet { opacity: 0; }
+.paperFace {
+  position: relative; border: 1px solid var(--border); border-radius: 6px; background: var(--paper);
+  box-shadow: 0 2px 12px rgb(20 44 67 / .06);
+}
+.paperHead {
+  display: grid; justify-items: center; width: 100%; padding: 22px 26px 18px;
+  border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; text-align: center;
+}
+.paperHead strong { font-size: 19px; letter-spacing: -.02em; }
+.paperHead small { margin-top: 4px; color: var(--muted); font-size: 12.5px; }
+.doubleRule { width: 100%; height: 5px; margin-top: 14px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.preview { display: grid; gap: 4px; width: 100%; margin-top: 14px; text-align: left; color: var(--muted); font-size: 13.5px; }
+.preview span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.paperBody { padding: 0 22px 18px; }
+
+.section { border-top: 1px solid var(--bg); }
+.section:first-child { border-top: 0; }
+.sectionHead {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 6px;
+  border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer;
+}
+.sectionHead:hover { background: var(--bg); }
+.sectionHead span { flex: 1; text-align: left; }
+.sectionHead small { color: var(--muted); }
+.chevron, .chevronOpen { color: var(--muted); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.chevronOpen { transform: rotate(180deg); }
+
+/* ── Test sheets ── */
+.pagesWrap { padding: 4px 0 8px; }
+.sheets {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; cursor: grab;
+}
+.sheets::-webkit-scrollbar { display: none; }
+.sheets:active { cursor: grabbing; }
+.sheets:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.sheetPage {
+  flex: 0 0 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0 28px;
+  align-content: start; scroll-snap-align: start; user-select: none;
+}
+.column { display: grid; grid-auto-rows: 132px; min-width: 0; }
+.item {
+  display: flex; gap: 8px; min-width: 0; padding: 12px 6px; border-radius: 6px; overflow: hidden;
+  transition: background .2s ease;
+}
+.item:hover { background: var(--bg); }
+.item b { font-size: 14px; line-height: 21px; }
+.itemText { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.itemStem {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  font-size: 14px; line-height: 21px;
+}
+.itemText small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 12px; line-height: 17px; }
+.itemStatus { color: var(--muted); }
+.folio { margin-top: 6px; text-align: center; color: var(--muted); font-size: 12.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .turn { animation: none; }
+  .book, .cloth, .sheet, .chevron, .chevronOpen { transition: none; }
+}
+
+/* These are buttons; the site's general button style (border, pill radius, padding, hover tint)
+   must not reach them, so the doubled class outranks ".shell button". */
+.book.book {
+  display: block; min-height: 0; padding: 0 4px 5px 0; border: 0; border-radius: 0;
+  background: none; line-height: inherit;
+}
+.book.book:hover { background: none; border-color: transparent; transform: translateY(-6px); }
+.book.book:active { transform: translateY(-3px); }
+.paperHead.paperHead {
+  display: grid; justify-items: center; align-items: start; min-height: 0; padding: 22px 26px 18px;
+  border: 0; border-radius: 6px 6px 0 0; background: none; line-height: 1.5;
+}
+.paperHead.paperHead:hover { background: none; border-color: transparent; }
+.sectionHead.sectionHead {
+  display: flex; min-height: 48px; padding: 0 6px; border: 0; border-radius: 8px; background: none;
+  justify-content: flex-start;
+}
+.sectionHead.sectionHead:hover { background: var(--bg); border-color: transparent; }
+.item b { flex: none; }
+.paperHead.paperHead .doubleRule { justify-self: stretch; }

@@ -10,6 +10,7 @@ import { latestAttempts, nextReview } from "../_lib/records";
 import { Heading, Row, State, url } from "../_components/UI";
 import { Text } from "../_components/Text";
 import s from "../daewanggorae.module.css";
+import { BookCover } from "../_components/Book";
 export function Study() {
   const records = useRecords();
   const due = recordsOf(records, "review").filter(
@@ -307,27 +308,27 @@ export function Statistics() {
       </div>
       <section className={s.section}>
         <h2>과목별 교과서 진도</h2>
+        {/* Each subject is a small book; the ribbon along its foot shows how far it has been read. */}
         {r.data ? (
-          r.data.subjects.map((sub) => {
-            const lessons = r.data!.lessons.filter(
-                (l) => l.subjectId === sub.id,
-              ),
-              done = lessons.filter(
-                (l) => records["progress:" + l.id]?.data.completed,
-              ).length;
-            return (
-              <Row
-                key={sub.id}
-                title={sub.title}
-                meta={`${done} / ${lessons.length}`}
-                href={url("subject", sub.id)}
-              />
-            );
-          })
+          <div className={s.progressShelf}>
+            {r.data.subjects.map((sub) => {
+              const lessons = r.data!.lessons.filter((l) => l.subjectId === sub.id),
+                done = lessons.filter((l) => records["progress:" + l.id]?.data.completed).length;
+              return (
+                <BookCover
+                  key={sub.id}
+                  small
+                  title={sub.title}
+                  footer={`${done} / ${lessons.length}`}
+                  progress={lessons.length ? done / lessons.length : 0}
+                  href={url("subject", sub.id)}
+                />
+              );
+            })}
+          </div>
         ) : (
           <State error={r.error} retry={r.retry} />
         )}
-        <p className={s.notice}>작성된 학습 단원만 진도에 포함합니다.</p>
       </section>
     </>
   );

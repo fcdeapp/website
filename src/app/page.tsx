@@ -35,8 +35,8 @@ const SCREENS = [
     src: "/journey/iPhoneEN261202S2.png",
   },
   {
-    title: "Words worth another look.",
-    caption: "Explore selected objects in 3D, from every angle.",
+    title: "Moments worth keeping.",
+    caption: "From objects in 3D to photo word cards, keep a little of the moment.",
     src: "/journey/iPhoneEN261202S3.png",
   },
 ];
@@ -232,8 +232,9 @@ export default function Home() {
             {SCREENS.map((screen) => (
               <motion.figure key={screen.src} variants={rise}>
                 {screen.src === SCREENS[2].src ? (
-                  <VideoDemo name="explore-3d" title="3D vocabulary demo" compact
-                    description="A saved cake model is rotated to see it from different angles." />
+                  <VideoDemo name="tactile-collection" title="Moments worth keeping" compact
+                    caption="3D & word cards"
+                    description="A cake turns in 3D, followed by a collection of photo word cards." />
                 ) : <button
                   type="button"
                   className={styles.screenButton}

@@ -1,5 +1,7 @@
 .demo { width: 100%; min-width: 0; }
-.frame { height: 540px; background: #f7f5f6; border-radius: 32px; overflow: hidden; display: flex; justify-content: center; }
+.frame { position: relative; height: 540px; background: #f7f5f6; border-radius: 32px; overflow: hidden; display: flex; justify-content: center; }
+.playOverlay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 20px; border: 1px solid #eee8eb; border-radius: 28px; background: #fff; color: #833751; font: inherit; cursor: pointer; }
+.playOverlay:focus-visible { outline: 2px solid #a44765; outline-offset: 3px; }
 .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .compact .frame { height: 420px; border-radius: 36px; }
 .compact { position: relative; }

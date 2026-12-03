@@ -17,6 +17,7 @@ import s from "../daewanggorae.module.css";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
 import SceneViewer from "../_components/SceneViewer";
+import { BookCover, BookShelf, TocRow } from "../_components/Book";
 export function Home() {
   const r = useLoad(getCatalog, "catalog");
   const records = useRecords();
@@ -192,7 +193,7 @@ export function Textbook() {
   const domains = r.data?.domains.filter((d) => courseOf(d) === track) || [];
   return (
     <>
-      <Heading title="교과서" detail="목차를 펼쳐 공부할 과목을 선택하세요." />
+      <Heading title="교과서" />
       <IslandGroups
         groups={[
           {
@@ -224,57 +225,37 @@ export function Textbook() {
           },
         ]}
       />
-      <p className={s.notice}>
-        {track === "medicine" ? "의학" : "MDEET"} ·{" "}
-        {domain ? domains.find((d) => d.id === domain)?.title.ko : "전체 분야"}
-      </p>
       {r.data ? (
-        <>
-          <div className={s.bookShelf}>
-            {domains
-              .filter((d) => !domain || d.id === domain)
-              .map((d) => {
-                const subjects = r.data!.subjects.filter(
-                  (x) => x.domainId === d.id,
-                );
-                const lessons = r.data!.lessons.filter(
-                  (x) => x.domainId === d.id,
-                );
-                const number = String(domains.indexOf(d) + 1).padStart(2, "0");
-                return (
-                  <details
-                    className={s.bookVolume}
-                    key={d.id}
-                    open={domain === d.id || undefined}
-                  >
-                    <summary className={s.bookCover}>
-                      <span className={s.bookTop}>
-                        {track === "medicine" ? "의학 교과서" : "MDEET 교과서"}
-                        <span>대왕고래.</span>
-                      </span>
-                      <span className={s.bookNumber}>{number}</span>
-                      <h2>{d.title.ko}</h2>
-                      <span className={s.bookBottom}>
-                        {subjects.length}개 과목 · {lessons.length}개 학습 절
-                        <span>목차 펼치기 +</span>
-                      </span>
-                    </summary>
-                    <div className={s.bookContents}>
-                      {subjects.map((x, i) => (
-                        <Row
-                          key={x.id}
-                          number={String(i + 1).padStart(2, "0")}
-                          title={x.title}
-                          detail={`${r.data!.lessons.filter((l) => l.subjectId === x.id).length}개 학습 절`}
-                          href={url("subject", x.id)}
-                        />
-                      ))}
-                    </div>
-                  </details>
-                );
-              })}
-          </div>
-        </>
+        // Each field is an A4 book; opening one lays its contents page out under its row.
+        <BookShelf
+          key={track}
+          items={domains
+            .filter((d) => !domain || d.id === domain)
+            .map((d) => ({ d, subjects: r.data!.subjects.filter((x) => x.domainId === d.id) }))
+            .filter((x) => x.subjects.length)}
+          keyOf={(x) => x.d.id}
+          initial={domain || undefined}
+          cover={(x, open, toggle) => (
+            <BookCover
+              title={x.d.title.ko}
+              subtitle={`${x.subjects.length}과목`}
+              footer={track === "medicine" ? "의학 교과서" : "MDEET 교과서"}
+              open={open}
+              onClick={toggle}
+            />
+          )}
+          contents={(x) =>
+            x.subjects.map((sub, i) => (
+              <TocRow
+                key={sub.id}
+                number={String(i + 1).padStart(2, "0")}
+                title={sub.title}
+                meta={`${r.data!.lessons.filter((l) => l.subjectId === sub.id).length}단원`}
+                href={url("subject", sub.id)}
+              />
+            ))
+          }
+        />
       ) : (
         <State error={r.error} retry={r.retry} />
       )}
@@ -305,12 +286,15 @@ export function Subject() {
         .filter((x) => x.subjectId === id)
         .map((x, i) => {
           const ls = c.lessons.filter((l) => l.chapterId === x.id);
+          const done = ls.filter((l) => records["progress:" + l.id]?.data.completed).length;
+          // The subject's contents page: chapters with dotted leaders, as in a book.
           return (
-            <Row
+            <TocRow
               key={x.id}
               number={String(i + 1).padStart(2, "0")}
               title={x.title}
-              detail={`${ls.length}개 단원 · ${ls.filter((l) => records["progress:" + l.id]?.data.completed).length}개 완료`}
+              detail={done ? `${done}/${ls.length} 학습 완료` : undefined}
+              meta={`${ls.length}절`}
               href={url("chapter", x.id)}
             />
           );
@@ -334,34 +318,19 @@ export function Chapter() {
         <span>/</span>
         <Link href={url("subject", sub?.id)}>{sub?.title}</Link>
       </div>
-      <div className={s.chapterHead}>
-        <span className={s.chapterNumber}>
-          {String(
-            c.chapters
-              .filter((x) => x.subjectId === ch.subjectId)
-              .findIndex((x) => x.id === ch.id) + 1,
-          ).padStart(2, "0")}
-        </span>
-        <div>
-          <h1>{ch.title}</h1>
-          <p className={s.muted}>
-            {c.lessons.filter((x) => x.chapterId === id).length}개 학습 절
-          </p>
-        </div>
+      {/* A quiet chapter title, as in a textbook: no coloured number or summary line. */}
+      <div className={s.chapterTitle}>
+        <h1>{ch.title}</h1>
       </div>
       {c.lessons
         .filter((x) => x.chapterId === id)
         .map((x, i) => (
-          <Row
+          <TocRow
             key={x.id}
             number={String(i + 1).padStart(2, "0")}
             title={x.title}
             detail={x.titleEn}
-            meta={
-              records["progress:" + x.id]?.data.completed
-                ? "학습 완료"
-                : undefined
-            }
+            meta={records["progress:" + x.id]?.data.completed ? "완료" : undefined}
             href={url("lesson", x.id)}
           />
         ))}

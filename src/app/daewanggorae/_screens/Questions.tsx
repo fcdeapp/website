@@ -4,13 +4,13 @@ import { Search, SlidersHorizontal, PencilLine } from "lucide-react";
 import { IslandGroups } from "../_components/Island";
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { profileLabel } from "../_lib/questions/model";
 import { getCatalog } from "../_lib/content";
 import { useLoad } from "../_lib/hooks";
 import { useRecords } from "../_lib/store";
 import { latestAttempts } from "../_lib/records";
-import { Heading, Row, Select, State, url } from "../_components/UI";
+import { Heading, Select, State, url } from "../_components/UI";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
+import { ExamItem, ExamPages, PaperFold, PaperSection } from "../_components/Book";
 import type { Track } from "../_lib/types";
 import s from "../daewanggorae.module.css";
 export default function Questions() {
@@ -23,8 +23,7 @@ export default function Questions() {
     [subject, setSubject] = useState(params.get("subject") || ""),
     [lesson, setLesson] = useState(params.get("lesson") || ""),
     [status, setStatus] = useState("all"),
-    [query, setQuery] = useState(""),
-    [limit, setLimit] = useState(40);
+    [query, setQuery] = useState("");
   const [chosenTrack, setTrack] = useState<Track | undefined>(
     params.get("track") === "mdeet" ? "mdeet" : undefined,
   );
@@ -47,9 +46,31 @@ export default function Questions() {
         (status === "new" && !attempts[q.id]) ||
         (status === "wrong" && attempts[q.id]?.data.correct === false)),
   );
+  // Each question as a line on a printed paper: "1." and the opening of the stem.
+  const item = (q: (typeof filtered)[number], i: number) => (
+    <ExamItem
+      key={q.id}
+      number={i + 1}
+      title={q.title}
+      detail={c.lessons.find((l) => l.id === q.lessonId)?.title}
+      status={!attempts[q.id] ? undefined : attempts[q.id].data.correct ? "정답" : "오답"}
+      href={url("quiz") + "?ids=" + encodeURIComponent(q.id)}
+    />
+  );
+  const papers = c.domains
+    .filter((d) => courseOf(d) === track)
+    .map((d) => {
+      const inDomain = filtered.filter((q) => q.domainId === d.id);
+      const subjects = c.subjects
+        .filter((x) => x.domainId === d.id)
+        .map((x) => ({ subject: x, questions: inDomain.filter((q) => q.subjectId === x.id) }))
+        .filter((x) => x.questions.length);
+      return { domain: d, count: inDomain.length, subjects };
+    })
+    .filter((g) => g.count);
   return (
     <>
-      <Heading title="문제은행" detail="과목과 단원별로 풀어보는 학습 문항" />
+      <Heading title="문제은행" />
       <IslandGroups
         groups={[
           {
@@ -88,7 +109,6 @@ export default function Questions() {
                     setDomain("");
                     setSubject("");
                     setLesson("");
-                    setLimit(40);
                   }}
                 />
                 <div className={s.filters}>
@@ -184,12 +204,8 @@ export default function Questions() {
           },
         ]}
       />
-      <div className={s.resultToolbar}>
-        <span className={s.muted}>
-          {track === "medicine" ? "의학" : "MDEET"} · {filtered.length}문항
-          {query && ` · “${query}”`}
-        </span>
-        {(query || domain || subject || lesson || status !== "all") && (
+      {(query || domain || subject || lesson || status !== "all") && (
+        <div className={s.resultToolbar}>
           <button
             onClick={() => {
               setQuery("");
@@ -197,36 +213,33 @@ export default function Questions() {
               setSubject("");
               setLesson("");
               setStatus("all");
-              setLimit(40);
             }}
           >
             조건 지우기
           </button>
-        )}
-      </div>
-      {filtered.slice(0, limit).map((q, i) => (
-        <Row
-          key={q.id}
-          number={String(i + 1).padStart(2, "0")}
-          title={q.title}
-          detail={[
-            c.lessons.find((l) => l.id === q.lessonId)?.title,
-            profileLabel(q.profile || ""),
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-          meta={
-            !attempts[q.id]
-              ? "미풀이"
-              : attempts[q.id].data.correct
-                ? "정답"
-                : "오답"
-          }
-          href={url("quiz") + "?ids=" + encodeURIComponent(q.id)}
-        />
-      ))}
-      {filtered.length > limit && (
-        <button onClick={() => setLimit((n) => n + 40)}>문항 더 보기</button>
+        </div>
+      )}
+      {query ? (
+        // A search shows its matches directly, still set as a test sheet.
+        <ExamPages>{filtered.map(item)}</ExamPages>
+      ) : (
+        // One exam paper per field, lying in a stack; it unfolds into its subjects, then sheets.
+        papers.map((g) => (
+          <PaperFold
+            key={`${track}:${g.domain.id}`}
+            title={g.domain.title.ko}
+            count={`${g.count}문항`}
+            preview={g.subjects.flatMap((x) => x.questions).slice(0, 2).map((q) => q.title)}
+            initial={papers.length === 1}
+          >
+            {g.subjects.map(({ subject: x, questions }) => (
+              <PaperSection key={x.id} title={x.title} count={questions.length}
+                initial={papers.length === 1 && g.subjects.length === 1}>
+                <ExamPages>{questions.map(item)}</ExamPages>
+              </PaperSection>
+            ))}
+          </PaperFold>
+        ))
       )}
       {!filtered.length && <State empty="조건에 맞는 문항이 없습니다." />}
     </>
