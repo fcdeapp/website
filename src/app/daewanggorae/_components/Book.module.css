@@ -158,7 +158,7 @@
 .book.book:hover { background: none; border-color: transparent; transform: translateY(-6px); }
 .book.book:active { transform: translateY(-3px); }
 .paperHead.paperHead {
-  display: grid; justify-items: center; align-items: start; min-height: 0; padding: 22px 26px 18px;
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; justify-items: center; align-items: start; width: 100%; min-height: 0; padding: 22px 26px 18px;
   border: 0; border-radius: 6px 6px 0 0; background: none; line-height: 1.5;
 }
 .paperHead.paperHead:hover { background: none; border-color: transparent; }
@@ -169,3 +169,13 @@
 .sectionHead.sectionHead:hover { background: var(--bg); border-color: transparent; }
 .item b { flex: none; }
 .paperHead.paperHead .doubleRule { justify-self: stretch; }
+
+/* ── Papers side by side on wide screens ── */
+.stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 34px 24px;
+  align-items: start;
+}
+.stack > .paper { margin-bottom: 0; }
+.stack > .paperOpen { grid-column: 1 / -1; }

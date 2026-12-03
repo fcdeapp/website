@@ -10,7 +10,7 @@ import { useRecords } from "../_lib/store";
 import { latestAttempts } from "../_lib/records";
 import { Heading, Select, State, url } from "../_components/UI";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
-import { ExamItem, ExamPages, PaperFold, PaperSection } from "../_components/Book";
+import { ExamItem, ExamPages, PaperFold, PaperSection, PaperStack } from "../_components/Book";
 import type { Track } from "../_lib/types";
 import s from "../daewanggorae.module.css";
 export default function Questions() {
@@ -224,7 +224,8 @@ export default function Questions() {
         <ExamPages>{filtered.map(item)}</ExamPages>
       ) : (
         // One exam paper per field, lying in a stack; it unfolds into its subjects, then sheets.
-        papers.map((g) => (
+        <PaperStack>
+        {papers.map((g) => (
           <PaperFold
             key={`${track}:${g.domain.id}`}
             title={g.domain.title.ko}
@@ -239,7 +240,8 @@ export default function Questions() {
               </PaperSection>
             ))}
           </PaperFold>
-        ))
+        ))}
+        </PaperStack>
       )}
       {!filtered.length && <State empty="조건에 맞는 문항이 없습니다." />}
     </>

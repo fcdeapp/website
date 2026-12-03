@@ -148,6 +148,14 @@ export function PaperFold({ title, count, preview = [], initial = false, childre
   );
 }
 
+/**
+ * Papers laid side by side: one per row on phones, two or three on wider screens. An opened paper
+ * takes the whole row so its sheets have room.
+ */
+export function PaperStack({ children }: { children: ReactNode }) {
+  return <div className={b.stack}>{children}</div>;
+}
+
 /** A section inside a paper (a subject): a quiet line that unfolds its questions. */
 export function PaperSection({ title, count, initial = false, children }: {
   title: string; count?: number; initial?: boolean; children: ReactNode;
@@ -189,8 +197,10 @@ export function ExamItem({ number, title, detail, status, href }: {
 export function ExamPages({ children }: { children: ReactNode[] }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [page, setPage] = useState(0);
-  const two = width >= 520;
-  const per = two ? 8 : 5;
+  // As many columns as the width reads comfortably: one on phones, two on tablets, three on wide screens.
+  const columns = width >= 980 ? 3 : width >= 520 ? 2 : 1;
+  const rowsPerSheet = columns === 1 ? 5 : 4;
+  const per = rowsPerSheet * columns;
   const sheets: ReactNode[][] = [];
   for (let i = 0; i < children.length; i += per) sheets.push(children.slice(i, i + per));
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -232,15 +242,17 @@ export function ExamPages({ children }: { children: ReactNode[] }) {
         onPointerLeave={() => { if (drag.current) { drag.current = null; go(page); } }}
         onClickCapture={(e) => { if (dragged.current) { e.preventDefault(); e.stopPropagation(); dragged.current = false; } }}
       >
-        {sheets.map((sheet, i) => {
-          const half = two ? Math.ceil(sheet.length / 2) : sheet.length;
-          return (
-            <div key={i} className={b.sheetPage} aria-label={`${i + 1}쪽`}>
-              <div className={b.column}>{sheet.slice(0, Math.min(half, 4))}</div>
-              {two && <div className={b.column}>{sheet.slice(Math.min(half, 4))}</div>}
-            </div>
-          );
-        })}
+        {sheets.map((sheet, i) => (
+          <div key={i} className={b.sheetPage} aria-label={`${i + 1}쪽`}
+            style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+            {/* Columns fill top to bottom, left to right, as on paper. */}
+            {Array.from({ length: columns }, (_, c) => (
+              <div key={c} className={b.column}>
+                {sheet.slice(c * Math.ceil(sheet.length / columns), (c + 1) * Math.ceil(sheet.length / columns))}
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
       {sheets.length > 1 && <p className={b.folio}>- {page + 1} -</p>}
     </div>

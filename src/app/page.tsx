@@ -216,7 +216,7 @@ export default function Home() {
           </motion.div>
           </div>
           <div className={styles.howVideo}>
-            <VideoDemo name="photo-to-words" title="Photo to vocabulary demo" edited
+            <VideoDemo name="discovery-fillet" title="Collect a word from a photo"
               description="A dessert photo is analysed, an object is selected, and its cutout is saved to the vocabulary collection." />
           </div>
         </section>
@@ -232,7 +232,7 @@ export default function Home() {
             {SCREENS.map((screen) => (
               <motion.figure key={screen.src} variants={rise}>
                 {screen.src === SCREENS[2].src ? (
-                  <VideoDemo name="tactile-collection" title="Moments worth keeping" compact
+                  <VideoDemo name="tactile-fillet" title="Moments worth keeping" compact
                     caption="3D & word cards"
                     description="A cake turns in 3D, followed by a collection of photo word cards." />
                 ) : <button

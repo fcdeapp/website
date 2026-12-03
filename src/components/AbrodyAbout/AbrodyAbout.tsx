@@ -30,8 +30,8 @@ const COPY = {
     shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
     shotAlt: ["자몽 타르트 사진으로 만든 단어 카드", "팬케이크 사진으로 만든 단어 카드", "롤케이크 사진으로 만든 단어 카드"],
     demos: [
-      { name: "photo-to-words", title: "사진 한 장에, 새로운 단어 하나.", description: "사진 속 사물을 오려 내고, 원하는 언어로 이름을 붙여요. 뜻과 예문을 함께 보며 나만의 단어장을 채워 보세요." },
-      { name: "tactile-collection", title: "다시 꺼내 보고 싶은 순간들.", description: "손끝으로 돌려 보는 3D, 사진으로 남긴 단어 카드. 좋아했던 순간을 나만의 방식으로 간직해 보세요.", caption: "3D와 단어 카드" },
+      { name: "discovery-fillet", title: "사진 한 장에, 새로운 단어 하나.", description: "사진 속 사물을 오려 내고, 원하는 언어로 이름을 붙여요. 뜻과 예문을 함께 보며 나만의 단어장을 채워 보세요." },
+      { name: "tactile-fillet", title: "다시 꺼내 보고 싶은 순간들.", description: "손끝으로 돌려 보는 3D, 사진으로 남긴 단어 카드. 좋아했던 순간을 나만의 방식으로 간직해 보세요.", caption: "3D와 단어 카드" },
     ],
     endTitle: "오늘의 순간 하나부터 모아 보세요",
     appStore: "App Store에서 받기",
@@ -46,8 +46,8 @@ const COPY = {
     shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
     shotAlt: ["A word card made from a photo of a grapefruit tart", "A word card made from a photo of pancakes", "A word card made from a photo of a roll cake"],
     demos: [
-      { name: "photo-to-words", title: "A new word in every photo.", description: "Cut out an object from your photo and give it a name in another language. Explore its meaning and examples as you build your own collection." },
-      { name: "tactile-collection", title: "Moments worth keeping.", description: "Turn an object in 3D. Keep a photo as a word card. A little of the moment stays with every word you collect.", caption: "3D & word cards" },
+      { name: "discovery-fillet", title: "A new word in every photo.", description: "Cut out an object from your photo and give it a name in another language. Explore its meaning and examples as you build your own collection." },
+      { name: "tactile-fillet", title: "Moments worth keeping.", description: "Turn an object in 3D. Keep a photo as a word card. A little of the moment stays with every word you collect.", caption: "3D & word cards" },
     ],
     endTitle: "Collect your first word.",
     appStore: "Download on the App Store",
@@ -137,14 +137,14 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
         </section>
 
         <div className={styles.demos}>
-          {c.demos.map((demo, index) => (
+          {c.demos.map((demo) => (
             <section className={styles.demoSection} key={demo.name} aria-labelledby={`demo-${demo.name}`}>
               <div className={styles.demoText}>
                 <h2 id={`demo-${demo.name}`}>{demo.title}</h2>
                 <p>{demo.description}</p>
               </div>
               <div className={styles.demoMedia}>
-                <VideoDemo {...demo} lang={lang} edited={index === 0} />
+                <VideoDemo {...demo} lang={lang} />
               </div>
             </section>
           ))}
