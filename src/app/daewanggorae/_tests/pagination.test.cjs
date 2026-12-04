@@ -32,3 +32,19 @@ test('one question per column remains available and an empty paper has no placem
 test('invalid geometry cannot silently produce broken pages', () => {
   for (const h of [[NaN], [Infinity], [-1], [501]]) assert.throws(() => paginateQuestions(h, 500, false));
 });
+test('two-row exam pages reserve a real inter-row gap', () => {
+  const [page] = paginateQuestions([180, 130, 200, 140], 500, false,
+    { rowGap: 40, maxPerPage: 4, pairedRows: true });
+  assert.equal(page.left[1].top, 240);
+  assert.equal(page.right[1].top, 240);
+});
+test('four questions that fit only without the gap fall back to two, never three', () => {
+  const pages = paginateQuestions([210, 80, 220, 240], 500, false,
+    { rowGap: 50, maxPerPage: 4, pairedRows: true });
+  assert.deepEqual(pages.map(p => [...p.left, ...p.right].map(q => q.index)), [[0, 1], [2, 3]]);
+});
+test('question papers use at most two rows and leave an odd final question on its own page', () => {
+  const pages = paginateQuestions([20, 20, 20, 20, 20, 20, 20], 500, false,
+    { rowGap: 50, maxPerPage: 4, pairedRows: true });
+  assert.deepEqual(pages.map(p => p.left.length + p.right.length), [4, 2, 1]);
+});

@@ -1,3 +1,4 @@
+import { paperIssue } from "./eligibility";
 import { mdeetSpec, scienceReference } from "./reference";
 import { paginateQuestions } from "./pagination";
 import type { DisplayQuestion } from "../questions/model";
@@ -98,7 +99,7 @@ async function figure(item: Extract<QuestionMedia, { type: "diagram" }>) {
   if (item.src) return `<figure class="fig">${inlineSvg(await readText(item.src))}</figure>`;
   const index = await content.read<{ diagrams: { id: string; path: string }[] }>("diagrams/index.json");
   const entry = index.diagrams.find((d) => d.id === item.diagramRef);
-  if (!entry) return "";
+  if (!entry) throw new Error("필수 그림 자료 누락");
   const doc = responsiveDiagram(parseDiagram(await content.read(entry.path), item.diagramRef), 420, 1);
   return `<figure class="fig">${inlineSvg(diagramSvg(doc, INK))}</figure>`;
 }
@@ -231,6 +232,8 @@ async function v2Body(q: DisplayQuestion) {
 /** One question as it is set on the paper; the number is filled in when the paper is laid out. */
 export async function paperQuestion(id: string): Promise<PaperQuestion> {
   const q = await loadQuestion(id);
+  const issue = paperIssue(q, parsePrompt(q.prompt).material.some(line => line.kind !== "gap"));
+  if (issue) throw new Error(issue);
   const { intro, parts, lead, bogi } = q.format === "v2" ? await v2Body(q) : await legacyBody(q);
   const points = /\[(\d+)점\]\s*$/.exec(lead);
   const leadText = lead.replace(/\s*\[\d+점\]\s*$/, "");
@@ -273,10 +276,10 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 .col { position: relative; min-width: 0; min-height: 0; padding: calc(var(--u) * 5.2) calc(var(--u) * 4.8) 0 0; overflow: hidden }
 .col + .col { padding: calc(var(--u) * 5.2) 0 0 calc(var(--u) * 5); border-left: calc(var(--u) * 0.3) solid #000 }
 
-/* A question: the number hangs left of every line. */
-.q { position: relative; padding: 0 0 calc(var(--u) * 9) calc(var(--u) * 4.2); font-size: calc(var(--u) * var(--body-size)); line-height: 1.65; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; text-align: justify }
+/* Reserve a number column plus a separate gap, including for two-digit numbers. */
+.q { position: relative; padding: 0 0 calc(var(--u) * 9) 2.4em; font-size: calc(var(--u) * var(--body-size)); line-height: 1.65; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; text-align: justify }
 .q p { margin: 0 }
-.q .no { position: absolute; left: 0; top: 0; font-weight: 800; letter-spacing: 0 }
+.q .no { position: absolute; left: 0; top: 0; width: 1.8em; text-align: right; white-space: nowrap; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums }
 .q .stem + .box, .q .stem + .fig, .q .stem + .tbl, .q .stem + .evidence { margin-top: calc(var(--u) * 3.4) }
 .q u { text-underline-offset: .18em; text-decoration-thickness: .06em }
 .box { border: calc(var(--u) * 0.3) solid #000; padding: calc(var(--u) * 2.8) calc(var(--u) * 3.2); margin: calc(var(--u) * 3) 0 calc(var(--u) * 4) }
@@ -371,14 +374,25 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 .periodic.series { width: 78%; margin: calc(var(--u) * 5) auto 0; font-size: calc(var(--u) * 2.8) }
 .periodic.series th:first-child { width: calc(var(--u) * 23) }
 .periodic.series td { height: calc(var(--u) * 12) }
-:root[data-kind="solutions"] .q { font-size: calc(var(--u) * 3.6); line-height: 1.7 }
-.answer-line { font-weight: 700; margin-bottom: calc(var(--u) * 3) !important }
-.answer-options { margin-top: calc(var(--u) * 4) }
-.answer-option { margin-top: calc(var(--u) * 3); break-inside: avoid }
+:root[data-kind="solutions"] .q { font-size: calc(var(--u) * 3.8); line-height: 1.75 }
+.q.answer-entry { padding-left: 0; text-align: left; letter-spacing: -.025em }
+.solution-head { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); border-bottom: calc(var(--u) * .25) solid #555; padding: 0 0 calc(var(--u) * 2.2); margin-bottom: calc(var(--u) * 4) }
+.q .solution-head .no { position: static; width: auto; text-align: left; font-family: 'Nanum Gothic', sans-serif; font-size: 1.25em; font-weight: 800 }
+.answer-line { display: inline-flex; align-items: center; gap: calc(var(--u) * 2); white-space: nowrap; font-family: 'Nanum Gothic', sans-serif }
+.answer-label { font-size: .78em; letter-spacing: .08em; color: #444 }
+.answer-line strong { font-size: 1.1em; font-weight: 700 }
+.answer-entry h3 { font-family: 'Nanum Gothic', sans-serif; font-size: .85em; font-weight: 700; margin: 0 0 calc(var(--u) * 2); color: #333 }
+.solution-summary { margin-bottom: calc(var(--u) * 5) }
+.answer-options { border-top: calc(var(--u) * .2) solid #bbb; padding-top: calc(var(--u) * 3) }
+.answer-option { display: flex; align-items: baseline; gap: calc(var(--u) * 1.8); margin-top: calc(var(--u) * 3); break-inside: avoid }
+.answer-option .option-number { flex: 0 0 1.2em }
+.answer-option > div { flex: 1; min-width: 0 }
 .answer-option b { font-weight: 700 }
-.answer-option p { margin-top: calc(var(--u) * 1) }
-.answer-missing { font-family: 'Nanum Gothic', sans-serif; font-size: .85em }
-:root[data-kind="answers"] .q { padding-bottom: calc(var(--u) * 5) }
+.answer-option p { margin-top: calc(var(--u) * .8) }
+.answer-missing { color: #555; font-size: .9em }
+:root[data-kind="answers"] .q { padding-bottom: calc(var(--u) * 4) }
+:root[data-kind="answers"] .solution-head { margin-bottom: 0; padding: calc(var(--u) * 2) 0; border-bottom-color: #bbb }
+
 
 @media print {
   html, body { background: #fff }
@@ -445,6 +459,10 @@ function coverPage(doc: Document, settings: PaperSettings, count: number) {
  */
 export function layoutPaper(doc: Document, settings: PaperSettings) {
   settings = resolvePaperSettings(settings);
+  // Measure in paper pixels, not the preview's zoomed screen pixels.
+  const fitStyle = doc.getElementById("fit");
+  const previewFit = fitStyle?.textContent || "";
+  if (fitStyle) fitStyle.textContent = "";
   const src = doc.getElementById("src")!;
   const pages = doc.getElementById("pages")!;
   const questions = [...src.querySelectorAll<HTMLElement>("article.q"), ...pages.querySelectorAll<HTMLElement>("article.q")];
@@ -465,6 +483,9 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
   const [column, otherColumn] = probe.querySelectorAll<HTMLElement>(".col");
   const style = doc.defaultView!.getComputedStyle(column);
   const height = column.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  // Reserve an additional 18mm (A3) between rows, beyond the question's 9mm end margin.
+  // Measuring in the page's own units keeps A4 and preview scaling proportional.
+  const rowGap = parseFloat(style.paddingTop) * (18 / 5.2);
   const measured = questions.map((q, i) => {
     q.style.zoom = "";
     q.style.marginTop = "";
@@ -483,7 +504,11 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
     }
     return size;
   });
-  const plan = paginateQuestions(sizes, height, settings.spacious);
+  const plan = paginateQuestions(sizes, height, settings.spacious,
+    !settings.kind || settings.kind === "questions"
+      ? { rowGap, maxPerPage: 4, pairedRows: true }
+      : {},
+  );
 
   let folio = 1;
   if (settings.cover) pages.append(coverPage(doc, settings, questions.length));
@@ -516,6 +541,7 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
     const content = [...last.querySelectorAll<HTMLElement>("article.q")].reduce((bottom, q) => Math.max(bottom, q.getBoundingClientRect().bottom), 0);
     if (content > room - 8) check.remove();
   }
+  if (fitStyle) fitStyle.textContent = previewFit;
   return { pages: pages.children.length };
 }
 

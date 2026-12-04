@@ -22,12 +22,13 @@ export function solutionMarkup(question: DisplayQuestion, grade: Grade, kind: Ex
   const answerIndex = question.options.findIndex(o => o.id === grade.answer);
   if (grade.id !== question.id || grade.revision !== question.revision || grade.fingerprint !== question.fingerprint || answerIndex < 0)
     throw new Error("문항과 해설의 버전이 다릅니다.");
-  const answer = `<p class="answer-line">정답　${optionLabel(answerIndex)}</p>`;
-  const details = kind === "solutions" ? `<p>${paperText(grade.explanation)}</p><div class="answer-options">${question.options.map((option, i) => {
+  const answer = `<span class="answer-line"><span class="answer-label">정답</span> <strong>${optionLabel(answerIndex)}</strong></span>`;
+  const details = kind === "solutions" ? `<section class="solution-summary"><h3>해설</h3><p>${paperText(grade.explanation)}</p></section><section class="answer-options"><h3>선지별 풀이</h3>${question.options.map((option, i) => {
     const rationale = grade.optionRationales[option.id];
-    return `<section class="answer-option"><b>${optionLabel(i)} ${paperText(option.text)}</b><p${rationale ? "" : ' class="answer-missing"'}>${paperText(rationale || "이 선지의 개별 해설은 아직 제공되지 않습니다.")}</p></section>`;
-  }).join("")}</div>` : "";
-  return { id: question.id, html: `<article class="q"><b class="no"></b>${answer}${details}</article>` };
+    return `<section class="answer-option"><span class="option-number">${optionLabel(i)}</span><div><b>${paperText(option.text)}</b><p${rationale ? "" : ' class="answer-missing"'}>${paperText(rationale || "이 선지의 개별 해설은 아직 제공되지 않습니다.")}</p></div></section>`;
+  }).join("")}</section>` : "";
+  return { id: question.id, html: `<article class="q answer-entry"><header class="solution-head"><b class="no"></b>${answer}</header>${details}</article>` };
+
 }
 export async function paperAnswer(id: string, kind: Exclude<PaperKind, "questions">) {
   const { question, grade } = await solution(id);

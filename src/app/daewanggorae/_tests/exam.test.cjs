@@ -30,9 +30,26 @@ test('solution PDFs preserve revision, correct option and every rationale; escap
  const q={id:'q',revision:'r',fingerprint:'f',options:[{id:'A',text:'<img>'},{id:'B',text:'둘'}]};
  const g={id:'q',revision:'r',fingerprint:'f',answer:'B',explanation:'설명',optionRationales:{A:'첫 선지 해설',B:'둘째 선지 해설'}};
  const html=solutionMarkup(q,g,'solutions').html;
- for(const text of ['정답　②','첫 선지 해설','둘째 선지 해설','&lt;img&gt;'])assert.ok(html.includes(text));
+ for(const text of ['정답</span> <strong>②','첫 선지 해설','둘째 선지 해설','&lt;img&gt;'])assert.ok(html.includes(text));
  assert.ok(!html.includes('<img>'));assert.ok(!solutionMarkup(q,g,'answers').html.includes('첫 선지 해설'));
  assert.throws(()=>solutionMarkup(q,{...g,revision:'old'},'solutions'));
  assert.ok(paperDocument([solutionMarkup(q,g,'solutions')],{...defaultSettings,kind:'solutions'}).includes('data-kind="solutions"'));
  assert.equal(resolvePaperSettings({...defaultSettings,kind:'solutions'}).cover,false);
+});
+test('paper completeness rejects missing referenced material, empty tables and unsupported media',()=>{
+ const {paperIssue}=require('../_lib/exam/eligibility.ts');
+ const q={format:'legacy',prompt:'다음은 반응식이다.\n\n<보기>\nㄱ. 문장',options:[{text:'ㄱ'},{text:'ㄴ'}],evidence:[]};
+ assert.match(paperIssue(q,false),/누락/);
+ assert.equal(paperIssue(q,true),undefined);
+ assert.equal(paperIssue({...q,prompt:'가장 적절한 것은?'},false),undefined);
+ assert.equal(paperIssue({...q,media:{items:[{stage:'question',type:'table',columns:[{label:'값'}],rows:[{cells:[0]}]}]}},false),undefined);
+ assert.match(paperIssue({...q,media:{items:[{stage:'question',type:'table',columns:[],rows:[]}]}},false),/누락/);
+ assert.match(paperIssue({...q,media:{items:[{stage:'question',type:'anatomy3d'}]}},false),/미지원/);
+});
+test('paper eligibility audit is current and catches the incomplete reaction question',()=>{
+ const {execFileSync}=require('node:child_process'),path=require('node:path');
+ execFileSync(process.execPath,[path.join(__dirname,'../_scripts/audit-exam.cjs'),'--check'],{stdio:'pipe'});
+ const audit=require('../_lib/exam/eligibility.generated.json');
+ assert.ok(audit.excluded['question.mdeet.chem.general.coupled-reaction-titanium.001']);
+ assert.ok(!audit.excluded['question.pathology.hemodynamics.coagulation-control.001']);
 });

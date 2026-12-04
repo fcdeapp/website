@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowDown, ArrowUp, Check, Plus, Shuffle, X } from "lucide-react";
-import { getCatalog } from "../_lib/content";
+import audit from "../_lib/exam/eligibility.generated.json";
+import { getCatalog, getManifest } from "../_lib/content";
 import { useLoad } from "../_lib/hooks";
 import { profileLabel } from "../_lib/questions/model";
 import {
@@ -34,9 +35,15 @@ function writeDraft(draft: Draft) {
   try { localStorage.setItem(KEY, JSON.stringify({ ...draft, layoutVersion: 2 })); } catch {}
 }
 
+async function getPaperCatalog() {
+  const [catalog, manifest] = await Promise.all([getCatalog(), getManifest()]);
+  if (manifest.fingerprint !== audit.fingerprint) throw new Error("문항 자료를 확인하고 있습니다. 잠시 후 다시 시도해 주세요.");
+  return { ...catalog, questions: catalog.questions.filter(q => !Object.prototype.hasOwnProperty.call(audit.excluded, q.id)) };
+}
+
 export default function ExamBuilder() {
   const params = useSearchParams();
-  const r = useLoad(getCatalog, "catalog");
+  const r = useLoad(getPaperCatalog, "paper-catalog");
   const [ids, setIds] = useState<string[]>([]);
   const [settings, setSettings] = useState<PaperSettings>(defaultSettings);
   const [kind, setKind] = useState<PaperKind>("questions");
@@ -47,7 +54,7 @@ export default function ExamBuilder() {
     [lesson, setLesson] = useState(""),
     [query, setQuery] = useState(""),
     [shown, setShown] = useState(PAGE),
-    [randomCount, setRandomCount] = useState("10");
+    [randomCount, setRandomCount] = useState("30");
 
   // The selection survives a reload; a link with ?ids= starts a new paper from those questions.
   useEffect(() => {
