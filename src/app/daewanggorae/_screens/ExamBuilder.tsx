@@ -1,19 +1,18 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowDown, ArrowUp, Check, FileDown, Plus, Shuffle, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Plus, Shuffle, X } from "lucide-react";
 import { getCatalog } from "../_lib/content";
 import { useLoad } from "../_lib/hooks";
 import { profileLabel } from "../_lib/questions/model";
 import {
   defaultSettings,
-  defaultSubject,
-  layoutPaper,
-  paperDocument,
-  paperQuestion,
-  type PaperQuestion,
+  resolvePaperSettings,
+  type PaperKind,
   type PaperSettings,
 } from "../_lib/exam/paper";
+import PaperPreview from "./ExamPaperPreview";
+import { courseSelection } from "../_lib/exam/selection";
 import { Heading, Select, State } from "../_components/UI";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
@@ -24,15 +23,15 @@ const KEY = "com.fcde.daewanggorae.web.v1:exam-paper";
 const LIMIT = 80;
 const PAGE = 30;
 
-type Draft = { ids: string[]; settings: PaperSettings };
+type Draft = { ids: string[]; settings: PaperSettings; track?: Track };
 function readDraft(): Draft | undefined {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (raw && Array.isArray(raw.ids)) return { ids: raw.ids.filter((v: unknown) => typeof v === "string"), settings: { ...defaultSettings, ...raw.settings } };
+    if (raw && Array.isArray(raw.ids)) return { ids: raw.ids.filter((v: unknown) => typeof v === "string"), settings: { ...defaultSettings, ...raw.settings, ...(raw.layoutVersion === 2 ? {} : { spacious: false }) }, track: raw.track === "medicine" ? "medicine" : "mdeet" };
   } catch {}
 }
 function writeDraft(draft: Draft) {
-  try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch {}
+  try { localStorage.setItem(KEY, JSON.stringify({ ...draft, layoutVersion: 2 })); } catch {}
 }
 
 export default function ExamBuilder() {
@@ -40,6 +39,7 @@ export default function ExamBuilder() {
   const r = useLoad(getCatalog, "catalog");
   const [ids, setIds] = useState<string[]>([]);
   const [settings, setSettings] = useState<PaperSettings>(defaultSettings);
+  const [kind, setKind] = useState<PaperKind>("questions");
   const [restored, setRestored] = useState(false);
   const [track, setTrack] = useState<Track>(params.get("track") === "medicine" ? "medicine" : "mdeet");
   const [domain, setDomain] = useState(""),
@@ -51,19 +51,24 @@ export default function ExamBuilder() {
 
   // The selection survives a reload; a link with ?ids= starts a new paper from those questions.
   useEffect(() => {
+    if (!r.data) return;
     const fromLink = (params.get("ids") || "").split(",").filter(Boolean);
     const draft = readDraft();
-    if (fromLink.length) setIds(fromLink.slice(0, LIMIT));
-    else if (draft) setIds(draft.ids.slice(0, LIMIT));
+    if (fromLink.length) {
+      setIds([...new Set(fromLink)].slice(0, LIMIT));
+      const first = r.data.questions.find(q => q.id === fromLink[0]);
+      if (!params.get("track") && first) setTrack(courseOf(first));
+    }
+    else if (draft) { setIds(draft.ids.slice(0, LIMIT * 2)); if (!params.get("track")) setTrack(draft.track || "mdeet"); }
     if (draft) setSettings(draft.settings);
     setRestored(true);
-  }, [params]);
-  useEffect(() => { if (restored) writeDraft({ ids, settings }); }, [ids, settings, restored]);
+  }, [params, r.data]);
+  useEffect(() => { if (restored) writeDraft({ ids, settings, track }); }, [ids, settings, restored, track]);
 
   if (!r.data) return <State error={r.error} retry={r.retry} />;
   const c = r.data;
   const byId = new Map(c.questions.map((q) => [q.id, q]));
-  const chosen = ids.filter((id) => byId.has(id));
+  const chosen = courseSelection(ids, track, c.questions);
   const chosenSet = new Set(chosen);
   const lessonTitle = new Map(c.lessons.map((l) => [l.id, l.title]));
   const subjectTitle = new Map(c.subjects.map((l) => [l.id, l.title]));
@@ -77,14 +82,14 @@ export default function ExamBuilder() {
       (!words || (q.title + " " + (lessonTitle.get(q.lessonId) || "")).toLowerCase().includes(words)),
   );
   const toggle = (id: string) =>
-    setIds((list) => (list.includes(id) ? list.filter((v) => v !== id) : list.length >= LIMIT ? list : [...list, id]));
+    setIds((list) => (list.includes(id) ? list.filter((v) => v !== id) : courseSelection(list, track, c.questions).length >= LIMIT ? list : [...list, id]));
   const move = (index: number, by: number) =>
     setIds((list) => {
-      const next = list.filter((id) => byId.has(id));
+      const next = courseSelection(list, track, c.questions);
       const to = index + by;
       if (to < 0 || to >= next.length) return next;
       [next[index], next[to]] = [next[to], next[index]];
-      return next;
+      return [...list.filter(id => !next.includes(id)), ...next];
     });
   const addRandom = () => {
     const pool = filtered.map((q) => q.id).filter((id) => !chosenSet.has(id));
@@ -92,10 +97,9 @@ export default function ExamBuilder() {
       const j = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
     }
-    setIds((list) => [...list.filter((id) => byId.has(id)), ...pool].slice(0, Math.min(LIMIT, list.length + Number(randomCount))));
+    setIds((list) => [...list, ...pool.slice(0, Math.min(LIMIT - chosen.length, Number(randomCount)))]);
   };
-  const autoSubject = defaultSubject(chosen.map((id) => byId.get(id)?.profile));
-  const paper: PaperSettings = { ...settings, subject: settings.subject.trim() || autoSubject };
+  const paper = resolvePaperSettings({ ...settings, course: track, subject: settings.subject.trim() || "의학" });
   const set = <K extends keyof PaperSettings>(key: K, value: PaperSettings[K]) => setSettings((v) => ({ ...v, [key]: value }));
 
   return (
@@ -105,7 +109,7 @@ export default function ExamBuilder() {
         <div className={x.controls}>
           <section className={x.card} aria-labelledby="exam-pick">
             <h2 id="exam-pick">문항 고르기</h2>
-            <CourseSwitch className={x.courseSwitch} value={track} onChange={(v) => { setTrack(v); setDomain(""); setSubject(""); setLesson(""); setShown(PAGE); }} />
+            <CourseSwitch className={x.courseSwitch} value={track} onChange={(v) => { setTrack(v); setKind("questions"); setDomain(""); setSubject(""); setLesson(""); setShown(PAGE); }} />
             <div className={x.filters}>
               <Select label="분야" value={domain} onChange={(v) => { setDomain(v); setSubject(""); setLesson(""); setShown(PAGE); }}
                 options={[{ id: "", title: "전체 분야" }, ...c.domains.filter((d) => courseOf(d) === track).map((d) => ({ id: d.id, title: d.title.ko }))]} />
@@ -157,7 +161,7 @@ export default function ExamBuilder() {
           <section className={x.card} aria-labelledby="exam-chosen">
             <div className={x.cardHead}>
               <h2 id="exam-chosen">고른 문항 <small>{chosen.length}</small></h2>
-              {!!chosen.length && <button type="button" className={x.textButton} onClick={() => setIds([])}>모두 빼기</button>}
+              {!!chosen.length && <button type="button" className={x.textButton} onClick={() => setIds(list => list.filter(id => !chosenSet.has(id)))}>모두 빼기</button>}
             </div>
             {chosen.length ? (
               <ol className={x.chosen}>
@@ -182,16 +186,18 @@ export default function ExamBuilder() {
           <section className={x.card} aria-labelledby="exam-settings">
             <h2 id="exam-settings">시험지 구성</h2>
             <div className={x.settings}>
-              <label className={s.field}><span>시험 이름</span>
-                <input value={settings.title} maxLength={40} onChange={(e) => set("title", e.target.value)} /></label>
-              <label className={s.field}><span>과목</span>
-                <input value={settings.subject} maxLength={20} placeholder={autoSubject} onChange={(e) => set("subject", e.target.value)} /></label>
-              <label className={s.field}><span>교시</span>
-                <input value={settings.period} maxLength={3} inputMode="numeric" onChange={(e) => set("period", e.target.value)} /></label>
-              <label className={s.field}><span>시험 시간(분)</span>
-                <input value={settings.minutes} maxLength={3} inputMode="numeric" placeholder="표시 안 함" onChange={(e) => set("minutes", e.target.value.replace(/\D/g, ""))} /></label>
+              {track === "mdeet" ? <>
+                <Select label="시험 과목" value={settings.science || "1"} onChange={v => set("science", v === "2" ? "2" : "1")}
+                  options={[{ id: "1", title: "자연과학Ⅰ" }, { id: "2", title: "자연과학Ⅱ" }]} />
+                <div className={x.examIdentity}><strong>{paper.title}</strong><span>제{paper.period}교시 · {paper.science === "2" ? "10:45~12:00" : "09:00~10:15"} · 75분</span></div>
+              </> : <>
+                <label className={s.field}><span>시험 이름</span><input value={settings.title} maxLength={40} onChange={e => set("title", e.target.value)} /></label>
+                <label className={s.field}><span>과목</span><input value={settings.subject} maxLength={20} placeholder="의학" onChange={e => set("subject", e.target.value)} /></label>
+                <label className={s.field}><span>교시</span><input value={settings.period} maxLength={3} inputMode="numeric" onChange={e => set("period", e.target.value)} /></label>
+                <label className={s.field}><span>시험 시간(분)</span><input value={settings.minutes} maxLength={3} inputMode="numeric" placeholder="표시 안 함" onChange={e => set("minutes", e.target.value.replace(/\D/g, ""))} /></label>
+              </>}
               <Select label="배치" value={settings.spacious ? "spacious" : "compact"} onChange={(v) => set("spacious", v === "spacious")}
-                options={[{ id: "spacious", title: "한 단에 한 문항" }, { id: "compact", title: "이어서 배치" }]} />
+                options={[{ id: "compact", title: "이어서 배치" }, { id: "spacious", title: "한 단에 한 문항" }]} />
               <Select label="용지" value={settings.size} onChange={(v) => set("size", v === "A3" ? "A3" : "A4")}
                 options={[{ id: "A4", title: "A4" }, { id: "A3", title: "A3 (시험지 원래 크기)" }]} />
             </div>
@@ -202,146 +208,13 @@ export default function ExamBuilder() {
           </section>
         </div>
 
-        <PaperPreview ids={chosen} settings={paper} />
+        <div className={x.paperArea}>
+          <div className={x.documentTabs} role="group" aria-label="문서 종류">
+            {([["questions", "문제지"], ["answers", "정답지"], ["solutions", "정답 및 해설"]] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</button>)}
+          </div>
+          <PaperPreview key={kind} ids={chosen} settings={paper} kind={kind} />
+        </div>
       </div>
     </>
-  );
-}
-
-/** Loads the chosen questions, lays them on paper in an isolated frame and prints that frame. */
-function PaperPreview({ ids, settings }: { ids: string[]; settings: PaperSettings }) {
-  const [loaded, setLoaded] = useState<Record<string, PaperQuestion | { error: string }>>({});
-  const [attempt, setAttempt] = useState(0);
-  const pending = useRef(new Set<string>());
-  useEffect(() => {
-    const missing = ids.filter((id) => !loaded[id] && !pending.current.has(id));
-    if (!missing.length) return;
-    missing.forEach((id) => pending.current.add(id));
-    let index = 0;
-    const worker = async () => {
-      while (index < missing.length) {
-        const id = missing[index++];
-        let result: PaperQuestion | { error: string };
-        try { result = await paperQuestion(id); } catch (e) { result = { error: e instanceof Error ? e.message : String(e) }; }
-        pending.current.delete(id);
-        setLoaded((v) => ({ ...v, [id]: result }));
-      }
-    };
-    void Promise.all(Array.from({ length: Math.min(4, missing.length) }, worker));
-  }, [ids, loaded, attempt]);
-
-  const ready = ids.filter((id) => loaded[id] && "html" in loaded[id]!).map((id) => loaded[id] as PaperQuestion);
-  const failed = ids.filter((id) => loaded[id] && "error" in loaded[id]!);
-  const waiting = ids.length - ready.length - failed.length;
-
-  // Typing in the settings should not rebuild the paper on every key.
-  const [stable, setStable] = useState(settings);
-  useEffect(() => {
-    const t = setTimeout(() => setStable(settings), 350);
-    return () => clearTimeout(t);
-  }, [settings]);
-  const html = useMemo(() => (waiting || !ready.length ? "" : paperDocument(ready, stable)),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [waiting, ready.map((q) => q.id).join(","), stable]);
-
-  const frame = useRef<HTMLIFrameElement>(null);
-  const wrap = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-  const [pages, setPages] = useState(0);
-  const [laidOut, setLaidOut] = useState(false);
-  const fit = useCallback(() => {
-    const doc = frame.current?.contentDocument, box = wrap.current;
-    if (!doc?.getElementById("fit") || !box) return;
-    const pageWidth = (stable.size === "A3" ? 297 : 210) * (96 / 25.4);
-    const scale = Math.min(1, (box.clientWidth - 24) / pageWidth);
-    doc.getElementById("fit")!.textContent = `@media screen{.pages{zoom:${scale.toFixed(4)}}}`;
-    setHeight(Math.ceil(doc.documentElement.scrollHeight));
-  }, [stable.size]);
-  useEffect(() => {
-    const box = wrap.current;
-    if (!box) return;
-    const observer = new ResizeObserver(() => fit());
-    observer.observe(box);
-    return () => observer.disconnect();
-  }, [fit]);
-
-  const onLoad = async () => {
-    const doc = frame.current?.contentDocument;
-    if (!doc?.getElementById("pages")) return;
-    setLaidOut(false);
-    try {
-      await Promise.all([
-        doc.fonts.load('16px "Nanum Myeongjo"', "가나다"),
-        doc.fonts.load('bold 16px "Nanum Myeongjo"', "가나다"),
-        doc.fonts.load('16px "Nanum Gothic"', "가"),
-        doc.fonts.load('16px "Black Han Sans"', "가"),
-        doc.fonts.load('italic bold 16px Tinos', "1"),
-      ]);
-      await doc.fonts.ready;
-    } catch {}
-    const result = layoutPaper(doc, stable);
-    setPages(result.pages);
-    fit();
-    setLaidOut(true);
-  };
-
-  const print = () => {
-    const win = frame.current?.contentWindow, doc = frame.current?.contentDocument;
-    if (!win || !doc) return;
-    // iPhone and iPad print the whole tab rather than a frame, so the paper gets a tab of its own.
-    const touchMac = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
-    if (/iPad|iPhone|iPod/.test(navigator.userAgent) || touchMac) {
-      const tab = window.open("", "_blank");
-      if (tab) {
-        tab.document.open();
-        tab.document.write("<!doctype html>" + doc.documentElement.outerHTML.replace(/<style id="fit">[\s\S]*?<\/style>/, ""));
-        tab.document.close();
-        void tab.document.fonts.ready.then(() => tab.print());
-        return;
-      }
-    }
-    win.focus();
-    win.print();
-  };
-
-  return (
-    <section className={x.preview} aria-label="시험지 미리보기">
-      <div className={x.toolbar}>
-        <span className={x.count}>
-          {ids.length ? `${ready.length}문항${laidOut && pages ? ` · ${pages}쪽` : ""}` : "시험지"}
-          {stable.size === "A3" ? " · A3" : " · A4"}
-        </span>
-        <button type="button" className={s.primary} disabled={!laidOut || !!waiting || !ready.length} onClick={print}>
-          <FileDown size={17} aria-hidden /> PDF로 저장
-        </button>
-      </div>
-      <p className={x.hint}>인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 이 모양 그대로 파일로 받을 수 있습니다.</p>
-      {!!failed.length && (
-        <div className={x.failed} role="alert">
-          <span>{failed.length}문항을 불러오지 못해 시험지에서 뺐습니다.</span>
-          <button type="button" onClick={() => {
-            setLoaded((v) => { const next = { ...v }; failed.forEach((id) => delete next[id]); return next; });
-            setAttempt((n) => n + 1);
-          }}>다시 불러오기</button>
-        </div>
-      )}
-      <div ref={wrap} className={x.stage}>
-        {!ids.length ? (
-          <div className={x.blank}><p>문항을 고르면 이곳에 시험지가 만들어집니다.</p></div>
-        ) : !html ? (
-          <div className={x.blank} role="status"><p>시험지를 만들고 있습니다{waiting ? ` (${ready.length + failed.length}/${ids.length})` : ""}</p></div>
-        ) : (
-          <iframe
-            ref={frame}
-            title="시험지"
-            srcDoc={html}
-            sandbox="allow-same-origin allow-modals"
-            onLoad={() => void onLoad()}
-            className={x.frame}
-            style={{ height: height || 600, opacity: laidOut ? 1 : 0 }}
-          />
-        )}
-      </div>
-    </section>
   );
 }

@@ -1,3 +1,5 @@
+import { mdeetSpec, scienceReference } from "./reference";
+import { paginateQuestions } from "./pagination";
 import type { DisplayQuestion } from "../questions/model";
 import { loadQuestion } from "../questions";
 import { renderEvidence } from "../questions/render";
@@ -18,7 +20,11 @@ import type { QuestionMedia } from "../schemas/question-media";
  */
 
 export type PaperSize = "A4" | "A3";
+export type PaperKind = "questions" | "answers" | "solutions";
 export type PaperSettings = {
+  course?: "medicine" | "mdeet";
+  science?: "1" | "2";
+  kind?: PaperKind;
   /** The line above the period on the cover. */
   title: string;
   /** "제 1 교시" */
@@ -48,7 +54,7 @@ const map = (table: Record<string, string>) => (run: string) => [...run].map((c)
  * Unicode super/subscripts set as raised digits of the paper's own typeface (the web font has no
  * glyphs for them, and borrowed ones sit at the wrong size).
  */
-function inline(text: string) {
+export function paperText(text: string) {
   return h(text)
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ]+/g, (run) => `<sup>${map(SUP)(run)}</sup>`)
     .replace(/[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₒₙₓ]+/g, (run) => `<sub>${map(SUB)(run)}</sub>`)
@@ -98,8 +104,8 @@ async function figure(item: Extract<QuestionMedia, { type: "diagram" }>) {
 }
 
 function table(item: Extract<QuestionMedia, { type: "table" }>) {
-  const head = item.columns.map((c) => `<th>${inline(c.label + (c.unit ? ` (${c.unit})` : ""))}</th>`).join("");
-  const rows = item.rows.map((r) => `<tr>${r.cells.map((cell) => `<td>${inline(String(cell ?? ""))}</td>`).join("")}</tr>`).join("");
+  const head = item.columns.map((c) => `<th>${paperText(c.label + (c.unit ? ` (${c.unit})` : ""))}</th>`).join("");
+  const rows = item.rows.map((r) => `<tr>${r.cells.map((cell) => `<td>${paperText(String(cell ?? ""))}</td>`).join("")}</tr>`).join("");
   return `<div class="tbl"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -149,23 +155,24 @@ function lineHTML(line: Line) {
     case "gap": return '<div class="gap"></div>';
     case "media": return line.html;
     case "label": return `<p class="label">${h(line.text)}</p>`;
-    case "text": return `<p class="para">${inline(line.text)}</p>`;
-    case "bullet": return `<p class="hang"><span class="mk dot" aria-label="◦"></span><span>${inline(line.text)}</span></p>`;
-    default: return `<p class="hang step"><span class="mk">${h(line.mark)}</span><span>${inline(line.text)}</span></p>`;
+    case "text": return `<p class="para">${paperText(line.text)}</p>`;
+    case "bullet": return `<p class="hang"><span class="mk dot" aria-label="◦"></span><span>${paperText(line.text)}</span></p>`;
+    default: return `<p class="hang step"><span class="mk">${h(line.mark)}</span><span>${paperText(line.text)}</span></p>`;
   }
 }
 
 function optionsHTML(q: DisplayQuestion) {
   const marks = ["①", "②", "③", "④", "⑤", "⑥", "⑦"];
   // Short answers (ㄱ, ㄴ / numbers) sit on one line at even tab stops; sentences get a line each.
-  const short = q.options.every((o) => o.text.length <= 10 && !o.text.includes("\n"));
-  return `<div class="opts ${short ? "row" : "list"}">${q.options.map((o, i) => `<p><span class="mk">${marks[i] || i + 1}</span><span>${inline(o.text)}</span></p>`).join("")}</div>`;
+  const short = q.options.every((o) => o.text.length <= 8 && !o.text.includes("\n"))
+    && q.options.reduce((sum, o) => sum + [...o.text].reduce((n, c) => n + (/^[\x00-\x7F]$/.test(c) ? .55 : 1), 0), 0) <= 16;
+  return `<div class="opts ${short ? "row" : "list"}">${q.options.map((o, i) => `<p><span class="mk">${marks[i] || i + 1}</span><span>${paperText(o.text)}</span></p>`).join("")}</div>`;
 }
 
 function bogiHTML(lines: string[]) {
   return `<div class="bogi"><span class="bogi-title">&lt;보 기&gt;</span>${lines.map((l) => {
     const m = /^([ㄱ-ㅎ]\.)\s*(.*)$/.exec(l);
-    return m ? `<p class="hang"><span class="mk">${h(m[1])}</span><span>${inline(m[2])}</span></p>` : `<p class="para">${inline(l)}</p>`;
+    return m ? `<p class="hang"><span class="mk">${h(m[1])}</span><span>${paperText(m[2])}</span></p>` : `<p class="para">${paperText(l)}</p>`;
   }).join("")}</div>`;
 }
 
@@ -229,9 +236,9 @@ export async function paperQuestion(id: string): Promise<PaperQuestion> {
   const leadText = lead.replace(/\s*\[\d+점\]\s*$/, "");
   const html =
     `<article class="q"><b class="no"></b>` +
-    (intro ? `<p class="stem">${inline(intro)}</p>` : "") +
+    (intro ? `<p class="stem">${paperText(intro)}</p>` : "") +
     parts +
-    (leadText ? `<p class="lead">${inline(leadText)}${points ? ` <span class="pts">[${points[1]}점]</span>` : ""}</p>` : "") +
+    (leadText ? `<p class="lead">${paperText(leadText)}${points ? ` <span class="pts">[${points[1]}점]</span>` : ""}</p>` : "") +
     (bogi.length ? bogiHTML(bogi) : "") +
     optionsHTML(q) +
     `</article>`;
@@ -244,7 +251,7 @@ const FONTS =
   "https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700;800&family=Tinos:ital,wght@1,700&display=block";
 
 export const PAPER_CSS = `
-:root { --u: 1mm; --body-size: 3.8; --table-size: 2.95; --ink: #000; color-scheme: light }
+:root { --u: 1mm; --body-size: 4.1; --table-size: 3.45; --ink: #000; color-scheme: light }
 :root[data-size="A4"] { --u: 0.70711mm }
 * { box-sizing: border-box }
 html, body { margin: 0; background: #eceef0; color: #000 }
@@ -290,13 +297,16 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 .evidence { margin: calc(var(--u) * 3) 0; font-family: inherit }
 .evidence .dataset-evidence, .evidence .evidence { margin: 0; padding: 0; background: none; color: #000; font: inherit }
 .evidence table { width: 100% }
-/* Data drawn for the screen keeps its content but takes the paper's ruled-table look. */
+/* Dataset tables carry screen-specific class rules. Anchor typography on the table itself,
+   then style cells and their inline content separately: blanket table-descendant inheritance
+   would override cell sizes and let the dataset's 12–13px table font leak back in. */
 .q .evidence div, .q .evidence figure, .q .evidence section { border: 0 !important; box-shadow: none !important; background: none !important; border-radius: 0 !important }
-.q .evidence table { table-layout: auto !important; border-collapse: collapse !important; border: 0 !important; margin: 0 auto !important }
+.q .evidence table { font-family: inherit !important; font-size: calc(var(--u) * var(--table-size)) !important; line-height: 1.5 !important; letter-spacing: -.03em !important; table-layout: auto !important; border-collapse: collapse !important; border: 0 !important; margin: 0 auto !important }
 .q .evidence th, .q .evidence td { font-family: inherit !important; font-size: calc(var(--u) * var(--table-size)) !important; font-weight: 400 !important; line-height: 1.5 !important; letter-spacing: -.03em !important; padding: calc(var(--u) * 1.1) calc(var(--u) * 2.4) !important; border: calc(var(--u) * 0.3) solid #000 !important; text-align: center !important; vertical-align: middle !important; height: auto !important; width: auto !important }
 .q .evidence p, .q .evidence li { font-family: inherit !important; font-size: inherit !important; line-height: 1.65 !important }
 .q .evidence figcaption { font-family: inherit !important; font-size: calc(var(--u) * var(--table-size)) !important; line-height: 1.5 !important }
-.q .evidence table *, .q .evidence p *, .q .evidence li * { font-family: inherit !important; font-size: inherit !important }
+.q .evidence table :where(th, td) *, .q .evidence p *, .q .evidence li * { font-family: inherit !important; font-size: inherit !important }
+.q .evidence :is(table, p, li) :is(sup, sub) { font-size: .66em !important; line-height: 0 !important }
 .q .evidence svg { max-width: 100%; height: auto }
 .evidence img { max-width: 100%; height: auto }
 .lead { margin-top: calc(var(--u) * 4.2) }
@@ -339,6 +349,37 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 .check p { margin: 0 }
 .check p + p { display: flex; gap: calc(var(--u) * 2) }
 
+.science-reference { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 3.5); line-height: 1.5 }
+.science-reference h2 { font-family: 'Nanum Gothic', sans-serif; font-size: calc(var(--u) * 4.2); text-align: center; margin: calc(var(--u) * 4) 0 calc(var(--u) * 2.5) }
+.reference-intro { margin: 0 0 calc(var(--u) * 3) }
+.constants { display: grid; grid-template-columns: 1fr 1fr; border: calc(var(--u) * .3) solid; font-size: calc(var(--u) * 3.3) }
+.constants dl { margin: 0; padding: calc(var(--u) * 3) calc(var(--u) * 4) }
+.constants dl > div { display: grid; grid-template-columns: 1.6fr .4fr 1.5fr; align-items: baseline; gap: calc(var(--u) * 1); margin: calc(var(--u) * 1.4) 0 }
+.constants dd { margin: 0; white-space: nowrap }
+.constants sub, .constants sup { font-size: .65em; line-height: 0 }
+.constant-right { border-left: calc(var(--u) * .15) solid }
+.constant-right p { text-align: center; margin: 0 0 calc(var(--u) * 3) }
+.fraction { display: inline-flex; vertical-align: middle; flex-direction: column; text-align: center; line-height: 1.25 }
+.fraction > span:first-child { border-bottom: calc(var(--u) * .15) solid }
+.periodic { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: 'Nanum Gothic', sans-serif; font-size: calc(var(--u) * 3); line-height: 1.25 }
+.periodic td, .periodic th { border: calc(var(--u) * .15) solid #000; text-align: center; padding: calc(var(--u) * .6) 0; height: calc(var(--u) * 12); font-weight: 400 }
+.periodic td > span { display: block; white-space: nowrap }
+.periodic td small { font-size: .55em; vertical-align: baseline; margin-right: .08em }
+.periodic thead th { height: calc(var(--u) * 10) }
+.periodic th:first-child, .periodic th:last-child { width: calc(var(--u) * 14) }
+.periodic .periodic-gap { border: 0 }
+.periodic.series { width: 78%; margin: calc(var(--u) * 5) auto 0; font-size: calc(var(--u) * 2.8) }
+.periodic.series th:first-child { width: calc(var(--u) * 23) }
+.periodic.series td { height: calc(var(--u) * 12) }
+:root[data-kind="solutions"] .q { font-size: calc(var(--u) * 3.6); line-height: 1.7 }
+.answer-line { font-weight: 700; margin-bottom: calc(var(--u) * 3) !important }
+.answer-options { margin-top: calc(var(--u) * 4) }
+.answer-option { margin-top: calc(var(--u) * 3); break-inside: avoid }
+.answer-option b { font-weight: 700 }
+.answer-option p { margin-top: calc(var(--u) * 1) }
+.answer-missing { font-family: 'Nanum Gothic', sans-serif; font-size: .85em }
+:root[data-kind="answers"] .q { padding-bottom: calc(var(--u) * 5) }
+
 @media print {
   html, body { background: #fff }
   .pages { display: block; padding: 0; gap: 0 }
@@ -348,9 +389,10 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 `;
 
 export function paperDocument(questions: PaperQuestion[], settings: PaperSettings) {
-  const title = [settings.title, settings.subject].filter(Boolean).join(" ");
+  settings = resolvePaperSettings(settings);
+  const title = [settings.title, settings.subject, settings.kind === "answers" ? "정답지" : settings.kind === "solutions" ? "정답 및 해설" : "문제지"].filter(Boolean).join(" ");
   const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
-  return `<!doctype html><html lang="ko" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${extensionCSS}${PAPER_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
+  return `<!doctype html><html lang="ko" data-kind="${settings.kind || "questions"}" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${extensionCSS}${PAPER_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
 }
 
 // ── Laying the questions onto pages ──────────────────────────────────────────
@@ -365,7 +407,7 @@ function el(doc: Document, tag: string, className?: string, html?: string) {
 function questionPage(doc: Document, settings: PaperSettings, folio: number) {
   const page = el(doc, "section", `page ${folio % 2 ? "odd" : "even"}`);
   const inner = el(doc, "div", "inner");
-  const head = el(doc, "header", "head", `<span class="folio">${folio}</span><span class="subject">${subjectMarkup(settings.subject)}</span>`);
+  const head = el(doc, "header", "head", `<span class="folio">${folio}</span><span class="subject">${subjectMarkup(settings.subject)}${settings.kind === "answers" ? " · 정답" : settings.kind === "solutions" ? " · 정답 및 해설" : ""}</span>`);
   const cols = el(doc, "div", "cols", '<div class="col"></div><div class="col"></div>');
   inner.append(head, cols);
   page.append(inner);
@@ -374,11 +416,14 @@ function questionPage(doc: Document, settings: PaperSettings, folio: number) {
 
 function coverPage(doc: Document, settings: PaperSettings, count: number) {
   const page = el(doc, "section", "page cover odd");
+  const exam = settings.course === "mdeet" ? mdeetSpec(settings.science) : undefined;
   const notes = [
-    "검사가 시작되기 전에 문제지를 넘기지 마십시오.",
+    "검사가 시작되기 전에 문제지를 넘기지 마십시오." + (exam ? " 문항을 미리 볼 경우 부정행위에 해당될 수 있습니다." : ""),
     `이 문제지는 <b>${count}문항</b>으로 구성되어 있습니다. 검사가 시작되면 문항 수를 확인하십시오.`,
+    ...(exam ? ["배점이 <b>3점</b>과 <b>5점</b>인 문항에는 배점이 표시되어 있습니다. 나머지 문항은 <b>4점</b>입니다."] : []),
     "문제지에 성명과 수험 번호를 정확히 표기하십시오.",
-    ...(Number(settings.minutes) > 0 ? [`시험 시간은 <b>${Math.round(Number(settings.minutes))}분</b>입니다.`] : []),
+    "답안지에 수험 번호와 답을 표기할 때에는 답안지 우측에 있는 ‘답안지 작성 시 반드시 지켜야 하는 사항’에 따라 표기하십시오.",
+    ...(Number(settings.minutes) > 0 ? [`시험 시간은 <b>${exam ? exam.time + " (" : ""}${Math.round(Number(settings.minutes))}분${exam ? ")" : ""}</b>입니다.`] : []),
   ];
   page.innerHTML = `<div class="inner">
     <div class="cv-title">${h(settings.title)}</div>
@@ -388,7 +433,8 @@ function coverPage(doc: Document, settings: PaperSettings, count: number) {
       <span class="cv-number">수험 번호 :<span class="cv-boxes"><i></i><i></i></span><span class="cv-dash" aria-label="－"></span><span class="cv-boxes"><i></i><i></i><i></i><i></i><i></i></span></span>
       <span class="folio">1</span>
     </div>
-    <ul class="cv-notes">${notes.map((n) => `<li><span>○</span><span>${n}</span></li>`).join("")}</ul>
+    <ul class="cv-notes">${notes.map((n) => `<li><span>◦</span><span>${n}</span></li>`).join("")}</ul>
+    ${exam && settings.science === "2" ? scienceReference() : ""}
   </div>`;
   return page;
 }
@@ -398,6 +444,7 @@ function coverPage(doc: Document, settings: PaperSettings, count: number) {
  * heights depend on them. A question taller than a column is reduced to fit it.
  */
 export function layoutPaper(doc: Document, settings: PaperSettings) {
+  settings = resolvePaperSettings(settings);
   const src = doc.getElementById("src")!;
   const pages = doc.getElementById("pages")!;
   const questions = [...src.querySelectorAll<HTMLElement>("article.q"), ...pages.querySelectorAll<HTMLElement>("article.q")];
@@ -415,47 +462,54 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
   });
   const probe = questionPage(doc, settings, 2);
   pages.append(probe);
-  const column = probe.querySelector<HTMLElement>(".col")!;
+  const [column, otherColumn] = probe.querySelectorAll<HTMLElement>(".col");
   const style = doc.defaultView!.getComputedStyle(column);
   const height = column.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
   const measured = questions.map((q, i) => {
     q.style.zoom = "";
+    q.style.marginTop = "";
     q.querySelector(".no")!.textContent = `${i + 1}.`;
     column.append(q);
-    return q.getBoundingClientRect().height;
+    const leftHeight = q.getBoundingClientRect().height;
+    otherColumn.append(q);
+    return Math.max(leftHeight, q.getBoundingClientRect().height);
   });
   probe.remove();
 
-  const columns: HTMLElement[][] = [];
-  let used = Infinity;
-  questions.forEach((q, i) => {
-    let size = measured[i];
+  const sizes = measured.map((size, i) => {
     if (size > height) {
-      q.style.zoom = String(Math.floor((height / size) * 1000) / 1000);
-      size = height;
+      questions[i].style.zoom = String(Math.floor((height / size) * 1000) / 1000);
+      return height;
     }
-    if (settings.spacious || used + size > height) {
-      columns.push([]);
-      used = 0;
-    }
-    columns[columns.length - 1].push(q);
-    used += size;
+    return size;
   });
+  const plan = paginateQuestions(sizes, height, settings.spacious);
 
   let folio = 1;
   if (settings.cover) pages.append(coverPage(doc, settings, questions.length));
   else folio = 0;
   let last: HTMLElement | undefined;
-  for (let i = 0; i < Math.max(columns.length, 1); i += 2) {
+  for (const placement of plan.length ? plan : [{ left: [], right: [] }]) {
     const page = questionPage(doc, settings, ++folio);
-    const [left, right] = page.querySelectorAll<HTMLElement>(".col");
-    columns[i]?.forEach((q) => left.append(q));
-    columns[i + 1]?.forEach((q) => right.append(q));
     pages.append(page);
+    const [left, right] = page.querySelectorAll<HTMLElement>(".col");
+    for (const [col, items] of [[left, placement.left], [right, placement.right]] as const) {
+      const padding = doc.defaultView!.getComputedStyle(col);
+      for (const item of items) {
+        // Position the unscaled slot rather than the question: zoom must not move its baseline.
+        const slot = el(doc, "div", "slot");
+        slot.style.position = "absolute";
+        slot.style.top = `${parseFloat(padding.paddingTop) + item.top}px`;
+        slot.style.left = padding.paddingLeft;
+        slot.style.right = padding.paddingRight;
+        slot.append(questions[item.index]);
+        col.append(slot);
+      }
+    }
     last = right;
   }
   // The reminder at the foot of the last column, when there is room for it.
-  if (last) {
+  if (last && (!settings.kind || settings.kind === "questions")) {
     const check = el(doc, "div", "check", "<p>* 확인 사항</p><p><span>○</span><span>문제지와 답안지의 해당란에 필요한 내용을 정확하게 표기했는지 확인하십시오.</span></p>");
     last.append(check);
     const room = last.getBoundingClientRect().bottom - check.getBoundingClientRect().height;
@@ -470,10 +524,24 @@ export const defaultSettings: PaperSettings = {
   period: "1",
   subject: "",
   minutes: "",
+  science: "1",
   cover: true,
-  spacious: true,
+  spacious: false,
   size: "A4",
 };
+
+/** MDEET I/II is an explicit paper choice, independent of question labels. */
+export function resolvePaperSettings(settings: PaperSettings): PaperSettings {
+  const kind = settings.kind || "questions";
+  const exam = settings.course === "mdeet" ? mdeetSpec(settings.science) : undefined;
+  return {
+    ...settings,
+    ...(exam ? { title: exam.title, subject: exam.subject, period: exam.period, minutes: exam.minutes } : {}),
+    kind,
+    cover: kind === "questions" && settings.cover,
+    spacious: kind === "questions" && settings.spacious,
+  };
+}
 
 /** The subject printed on the paper when none is typed: 자연과학Ⅰ/Ⅱ for MDEET, 의학 otherwise. */
 export function defaultSubject(profiles: (string | undefined)[]) {
