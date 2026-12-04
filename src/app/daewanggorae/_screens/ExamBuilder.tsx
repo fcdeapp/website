@@ -105,7 +105,7 @@ export default function ExamBuilder() {
         <div className={x.controls}>
           <section className={x.card} aria-labelledby="exam-pick">
             <h2 id="exam-pick">문항 고르기</h2>
-            <CourseSwitch value={track} onChange={(v) => { setTrack(v); setDomain(""); setSubject(""); setLesson(""); setShown(PAGE); }} />
+            <CourseSwitch className={x.courseSwitch} value={track} onChange={(v) => { setTrack(v); setDomain(""); setSubject(""); setLesson(""); setShown(PAGE); }} />
             <div className={x.filters}>
               <Select label="분야" value={domain} onChange={(v) => { setDomain(v); setSubject(""); setLesson(""); setShown(PAGE); }}
                 options={[{ id: "", title: "전체 분야" }, ...c.domains.filter((d) => courseOf(d) === track).map((d) => ({ id: d.id, title: d.title.ko }))]} />

@@ -120,3 +120,24 @@
 .frame { display: block; width: 100%; border: 0; background: transparent; transition: opacity .35s ease; }
 .blank { display: grid; place-items: center; min-height: 420px; padding: 24px; color: #6b7680; font-size: 14px; text-align: center; }
 .blank p { margin: 0; }
+
+/* Both labels occupy the same measured track as the sliding selection. */
+.controls .card .courseSwitch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 232px);
+  margin-bottom: 4px;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 24px;
+}
+.controls .card .courseSwitch::before {
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 12px) / 2);
+}
+.controls .card .courseSwitch button {
+  min-width: 0;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+}

@@ -83,7 +83,7 @@ function inlineSvg(svg: string) {
   const width = box ? Number(box[1]) : 540;
   // About 0.2 mm (A3) per drawing unit: a 540-wide figure fills a column, small ones stay small.
   return out.replace(/<svg\b([^>]*)>/, (_, attrs: string) =>
-    `<svg${attrs.replace(/\s(width|height)="[^"]*"/g, "")} style="width:min(100%, calc(var(--u) * ${(width * 0.2).toFixed(1)}));height:auto" aria-hidden="true">`);
+    `<svg${attrs.replace(/\s(width|height)="[^"]*"/g, "").replace(/\sstyle="[^"]*"/g, "")} style="${h(/\sstyle="([^"]*)"/.exec(attrs)?.[1] || "")};width:min(100%, calc(var(--u) * ${(width * 0.2).toFixed(1)}));height:auto;font-family:inherit" aria-hidden="true">`);
 }
 
 const INK = { surface: "#ffffff", ink: "#000000", muted: "#000000", border: "#000000", primary: "#000000", secondary: "#000000", tertiary: "#000000" };
@@ -244,7 +244,7 @@ const FONTS =
   "https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700;800&family=Tinos:ital,wght@1,700&display=block";
 
 export const PAPER_CSS = `
-:root { --u: 1mm; --ink: #000; color-scheme: light }
+:root { --u: 1mm; --body-size: 3.8; --table-size: 2.95; --ink: #000; color-scheme: light }
 :root[data-size="A4"] { --u: 0.70711mm }
 * { box-sizing: border-box }
 html, body { margin: 0; background: #eceef0; color: #000 }
@@ -267,7 +267,7 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 .col + .col { padding: calc(var(--u) * 5.2) 0 0 calc(var(--u) * 5); border-left: calc(var(--u) * 0.3) solid #000 }
 
 /* A question: the number hangs left of every line. */
-.q { position: relative; padding: 0 0 calc(var(--u) * 9) calc(var(--u) * 4.2); font-size: calc(var(--u) * 3.3); line-height: 1.74; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; text-align: justify }
+.q { position: relative; padding: 0 0 calc(var(--u) * 9) calc(var(--u) * 4.2); font-size: calc(var(--u) * var(--body-size)); line-height: 1.65; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; text-align: justify }
 .q p { margin: 0 }
 .q .no { position: absolute; left: 0; top: 0; font-weight: 800; letter-spacing: 0 }
 .q .stem + .box, .q .stem + .fig, .q .stem + .tbl, .q .stem + .evidence { margin-top: calc(var(--u) * 3.4) }
@@ -283,9 +283,9 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 .label { margin-top: calc(var(--u) * .6) }
 .gap { height: calc(var(--u) * 3.2) }
 .fig { margin: calc(var(--u) * 2.6) 0; text-align: center; break-inside: avoid }
-.fig svg { display: inline-block; max-width: 100%; color: #000 }
+.fig svg { display: inline-block; max-width: 100%; color: #000; font-family: inherit }
 .tbl { margin: calc(var(--u) * 2.6) 0; display: flex; justify-content: center }
-.tbl table, .evidence table { border-collapse: collapse; font-size: calc(var(--u) * 3.05); line-height: 1.5; letter-spacing: -.03em; max-width: 100% }
+.tbl table, .evidence table { border-collapse: collapse; font-size: calc(var(--u) * var(--table-size)); line-height: 1.5; letter-spacing: -.03em; max-width: 100% }
 .tbl th, .tbl td, .evidence th, .evidence td { border: calc(var(--u) * 0.3) solid #000; padding: calc(var(--u) * 1.1) calc(var(--u) * 2.6); text-align: center; vertical-align: middle; font-weight: 400; background: none !important; color: #000 !important }
 .evidence { margin: calc(var(--u) * 3) 0; font-family: inherit }
 .evidence .dataset-evidence, .evidence .evidence { margin: 0; padding: 0; background: none; color: #000; font: inherit }
@@ -293,8 +293,9 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 /* Data drawn for the screen keeps its content but takes the paper's ruled-table look. */
 .q .evidence div, .q .evidence figure, .q .evidence section { border: 0 !important; box-shadow: none !important; background: none !important; border-radius: 0 !important }
 .q .evidence table { table-layout: auto !important; border-collapse: collapse !important; border: 0 !important; margin: 0 auto !important }
-.q .evidence th, .q .evidence td { font-family: inherit !important; font-size: calc(var(--u) * 3.05) !important; font-weight: 400 !important; line-height: 1.5 !important; letter-spacing: -.03em !important; padding: calc(var(--u) * 1.1) calc(var(--u) * 2.4) !important; border: calc(var(--u) * 0.3) solid #000 !important; text-align: center !important; vertical-align: middle !important; height: auto !important; width: auto !important }
-.q .evidence p, .q .evidence li, .q .evidence figcaption { font-family: inherit !important; font-size: calc(var(--u) * 3.05) !important; line-height: 1.6 !important }
+.q .evidence th, .q .evidence td { font-family: inherit !important; font-size: calc(var(--u) * var(--table-size)) !important; font-weight: 400 !important; line-height: 1.5 !important; letter-spacing: -.03em !important; padding: calc(var(--u) * 1.1) calc(var(--u) * 2.4) !important; border: calc(var(--u) * 0.3) solid #000 !important; text-align: center !important; vertical-align: middle !important; height: auto !important; width: auto !important }
+.q .evidence p, .q .evidence li { font-family: inherit !important; font-size: inherit !important; line-height: 1.65 !important }
+.q .evidence figcaption { font-family: inherit !important; font-size: calc(var(--u) * var(--table-size)) !important; line-height: 1.5 !important }
 .q .evidence table *, .q .evidence p *, .q .evidence li * { font-family: inherit !important; font-size: inherit !important }
 .q .evidence svg { max-width: 100%; height: auto }
 .evidence img { max-width: 100%; height: auto }
