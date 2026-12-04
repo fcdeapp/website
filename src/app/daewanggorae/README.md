@@ -13,6 +13,7 @@
 | `/daewanggorae/lesson?id=anatomy.thorax.heart` | 전체 본문, 목표·표·수식·도표·3D, 북마크·메모·강조·읽기 위치 |
 | `/daewanggorae/anatomy` | 3D 장면 / 구조 검색; `?scene=…`, `?concept=…` 직접 연결 |
 | `/daewanggorae/questions` | 분야·과목·단원·풀이 상태 필터, 랜덤 10문항 |
+| `/daewanggorae/exam` | MDEET·의학 문항을 골라 실제 시험지(표지·2단·A4/A3) 배치로 미리보기, 인쇄·PDF 저장; `?ids=…`, `?track=` |
 | `/daewanggorae/quiz?ids=…` | 제출·해설·오답 기록·연속 풀이, 문항별 표·도표·3D |
 | `/daewanggorae/search` | 한국어·영어·FMA 검색 |
 | `/daewanggorae/study` | 학습 관리 |

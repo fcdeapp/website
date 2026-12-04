@@ -196,6 +196,9 @@ export default function Questions() {
                 >
                   랜덤 10문항
                 </button>
+                <Link className={s.button} href={url("exam") + "?track=" + track}>
+                  시험지 만들기
+                </Link>
                 <Link className={s.button} href={url("history")}>
                   학습 기록
                 </Link>

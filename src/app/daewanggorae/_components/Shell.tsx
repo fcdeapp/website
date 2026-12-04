@@ -55,7 +55,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       ? path.startsWith("/daewanggorae/" + slug) ||
         (slug === "textbook" &&
           /\/(subject|chapter|lesson)(?:\/|$)/.test(path)) ||
-        (slug === "questions" && path.includes("/quiz")) ||
+        (slug === "questions" && /\/(quiz|exam)(?:\/|$)/.test(path)) ||
         (slug === "study" &&
           /\/(review|history|bookmarks|statistics|plan|account|settings|terms|sources)$/.test(
             path,
