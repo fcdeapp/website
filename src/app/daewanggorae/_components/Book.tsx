@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import b from "./Book.module.css";
@@ -10,7 +11,7 @@ import b from "./Book.module.css";
  */
 
 /** A portrait A4 cover: navy cloth, a darker spine, page block at the fore-edge and foot. */
-export function BookCover({ title, subtitle, footer, progress, open, onClick, href, small }: {
+export function BookCover({ title, subtitle, footer, progress, open, onClick, href, small, coverImage }: {
   title: string;
   subtitle?: string;
   footer?: string;
@@ -20,8 +21,13 @@ export function BookCover({ title, subtitle, footer, progress, open, onClick, hr
   onClick?: () => void;
   href?: string;
   small?: boolean;
+  coverImage?: string;
 }) {
-  const body = (
+  const body = coverImage ? (
+    <span className={b.illustration}>
+      <Image src={coverImage} alt="" fill sizes="(min-width: 1100px) 280px, (min-width: 700px) 30vw, 45vw" unoptimized />
+    </span>
+  ) : (
     <>
       <span className={b.pages} aria-hidden />
       <span className={b.cloth}>
@@ -41,7 +47,7 @@ export function BookCover({ title, subtitle, footer, progress, open, onClick, hr
       </span>
     </>
   );
-  const cls = `${b.book} ${small ? b.small : ""} ${open ? b.bookOpen : ""}`;
+  const cls = `${b.book} ${coverImage ? b.illustrated : ""} ${small ? b.small : ""} ${open ? b.bookOpen : ""}`;
   if (href) return <Link className={cls} href={href} aria-label={[title, footer].filter(Boolean).join(", ")}>{body}</Link>;
   return (
     <button type="button" className={cls} onClick={onClick} aria-expanded={open}

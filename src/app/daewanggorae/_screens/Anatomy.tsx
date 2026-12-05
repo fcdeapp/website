@@ -1,14 +1,33 @@
 "use client";
 import Link from "next/link";
-import { Search, Layers, BookOpen } from "lucide-react";
+import { Search, BookOpen, ChevronDown } from "lucide-react";
 import { IslandGroups } from "../_components/Island";
-import { useState, useDeferredValue } from "react";
+import { useState, useDeferredValue, useMemo, useId, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { getCatalog, getConcepts } from "../_lib/content";
 import { useLoad } from "../_lib/hooks";
 import { Heading, Row, State, url } from "../_components/UI";
 import SceneViewer from "../_components/SceneViewer";
 import s from "../daewanggorae.module.css";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { groupConcepts, byInitial } from "../_lib/anatomyGroups";
+import x from "./Anatomy.module.css";
+
+function AnatomyFold({ title, count, number, children, nested = false }: { title: string; count: number; number?: number; children: ReactNode; nested?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const reduce = useReducedMotion();
+  return <section className={`${x.fold} ${nested ? x.nested : ""}`} data-open={open}>
+    <button type="button" className={x.foldButton} aria-expanded={open} aria-controls={id} onClick={() => setOpen(v => !v)}>
+      {number !== undefined && <span className={x.number}>{String(number).padStart(2, "0")}</span>}
+      <span className={x.title}>{title}</span><span className={x.count}>{count}</span>
+      <ChevronDown size={18} strokeWidth={1.5} className={open ? x.arrowOpen : x.arrow} aria-hidden />
+    </button>
+    <AnimatePresence initial={false}>{open && <motion.div id={id} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduce ? 0 : .35, ease: [.22, .68, 0, 1] }} style={{ overflow: "hidden" }}>
+      <div className={x.contents}>{children}</div>
+    </motion.div>}</AnimatePresence>
+  </section>;
+}
 export default function Anatomy() {
   const params = useSearchParams(),
     sceneId = params.get("scene") || undefined,
@@ -21,9 +40,9 @@ export default function Anatomy() {
     "anatomy",
   );
   const [query, setQuery] = useState(""),
-    [limit, setLimit] = useState(50),
-    [tab, setTab] = useState("scene");
+    [limit, setLimit] = useState(50);
   const q = useDeferredValue(query.trim().toLowerCase());
+  const groups = useMemo(() => r.data ? groupConcepts(r.data.concepts) : [], [r.data]);
   if (!r.data) return <State error={r.error} retry={r.retry} />;
   const { catalog, concepts } = r.data,
     c = conceptId ? concepts[conceptId] : undefined;
@@ -156,75 +175,28 @@ export default function Anatomy() {
                 ),
               },
               {
-                key: "browse",
-                label: "탐색 방식",
-                icon: Layers,
-                content: (
-                  <>
-                    {" "}
-                    <div
-                      className={s.tabs}
-                      role="tablist"
-                      aria-label="해부학 탐색 방식"
-                    >
-                      {[
-                        ["scene", "학습 장면"],
-                        ["concept", "해부학 구조"],
-                      ].map(([id, label]) => (
-                        <button
-                          key={id}
-                          role="tab"
-                          aria-selected={tab === id}
-                          onClick={() => {
-                            setTab(id);
-                            setLimit(50);
-                          }}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                ),
+                key: "scenes", label: "학습 장면", icon: BookOpen, badge: catalog.scenes.length,
+                content: <><h2>교과서와 함께 보는 장면</h2>{catalog.scenes.map(scene => <Row key={scene.id} title={scene.title} detail={catalog.lessons.find(l => l.id === scene.lessonId)?.title} href={url("anatomy") + "?scene=" + encodeURIComponent(scene.id)} />)}</>,
               },
             ]}
           />
-          <p className={s.notice}>
-            {tab === "scene" ? "학습 장면" : "해부학 구조"}
-            {query && ` · “${query}”`}
-          </p>
-          {tab === "scene" ? (
-            catalog.scenes
-              .filter((x) => x.title.toLowerCase().includes(q))
-              .map((x, i) => (
-                <Row
-                  key={x.id}
-                  title={x.title}
-                  number={String(i + 1).padStart(2, "0")}
-                  detail={
-                    catalog.lessons.find((l) => l.id === x.lessonId)?.title
-                  }
-                  href={url("anatomy") + "?scene=" + encodeURIComponent(x.id)}
-                />
-              ))
-          ) : (
+          {q ? (
             <>
-              <p className={s.notice}>{list.length}개 구조</p>
-              {list.slice(0, limit).map((x) => (
-                <Row
-                  key={x.id}
-                  title={x.nameKo || x.nameEn}
-                  detail={[x.nameEn, x.fmaId].join(" · ")}
-                  href={url("anatomy") + "?concept=" + encodeURIComponent(x.id)}
-                />
-              ))}
-              {list.length > limit && (
-                <button onClick={() => setLimit((n) => n + 50)}>
-                  구조 더 보기
-                </button>
-              )}
-              {!list.length && <State empty="검색 결과가 없습니다." />}
+              <p className={s.notice}>“{query}” · {list.length}개 구조</p>
+              {catalog.scenes.filter(scene => scene.title.toLowerCase().includes(q)).map(scene => <Row key={scene.id} title={scene.title} detail="학습 장면" href={url("anatomy") + "?scene=" + encodeURIComponent(scene.id)} />)}
+              {list.slice(0, limit).map(concept => <Row key={concept.id} title={concept.nameKo || concept.nameEn} detail={[concept.nameEn, concept.fmaId].join(" · ")} href={url("anatomy") + "?concept=" + encodeURIComponent(concept.id)} />)}
+              {list.length > limit && <button onClick={() => setLimit(n => n + 50)}>구조 더 보기</button>}
+              {!list.length && !catalog.scenes.some(scene => scene.title.toLowerCase().includes(q)) && <State empty="검색 결과가 없습니다." />}
             </>
+          ) : (
+            <div className={x.groups} aria-label="계통별 해부학 구조">
+              {groups.map((group, i) => <AnatomyFold key={group.key} number={i + 1} title={group.title} count={group.concepts.length}>
+                {group.concepts.length <= 40 ? group.concepts.map(concept => <Row key={concept.id} title={concept.nameKo || concept.nameEn} detail={[concept.nameEn, concept.fmaId].join(" · ")} href={url("anatomy") + "?concept=" + encodeURIComponent(concept.id)} />)
+                  : byInitial(group.concepts).map(part => <AnatomyFold key={part.key} title={part.key} count={part.items.length} nested>
+                    {part.items.map(concept => <Row key={concept.id} title={concept.nameKo || concept.nameEn} detail={[concept.nameEn, concept.fmaId].join(" · ")} href={url("anatomy") + "?concept=" + encodeURIComponent(concept.id)} />)}
+                  </AnatomyFold>)}
+              </AnatomyFold>)}
+            </div>
           )}
         </>
       )}

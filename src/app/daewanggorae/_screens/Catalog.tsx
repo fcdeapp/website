@@ -17,6 +17,7 @@ import s from "../daewanggorae.module.css";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
 import HomeExams from "./HomeExams";
+import { bookCover } from "../_lib/bookCovers";
 import { BookCover, BookShelf, TocRow } from "../_components/Book";
 export function Home() {
   const r = useLoad(getCatalog, "catalog");
@@ -190,6 +191,7 @@ export function Textbook() {
           cover={(x, open, toggle) => (
             <BookCover
               title={x.d.title.ko}
+              coverImage={bookCover(x.d.id)}
               subtitle={`${x.subjects.length}과목`}
               footer={track === "medicine" ? "의학 교과서" : "MDEET 교과서"}
               open={open}
