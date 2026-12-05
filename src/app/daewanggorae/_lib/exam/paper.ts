@@ -1,3 +1,4 @@
+import { matchesScience } from "./selection";
 import { questionPoints } from "./score";
 import { FORECAST_CSS, forecastGroupMarkup, forecastOverview, type ExamForecast } from "./forecast";
 import { matchesPurpose, purposeInfo, type MedicalPurpose } from "./purpose";
@@ -28,6 +29,7 @@ export type PaperSize = "A4" | "A3";
 export type PaperKind = "questions" | "answers" | "solutions";
 export type PaperSettings = {
   forecast?: ExamForecast;
+  benchmarks?: Record<string, { year: string; mean: string; sd?: string; maxScore: string; source: string }>;
   course?: "medicine" | "mdeet";
   medicalPurpose?: MedicalPurpose;
   science?: "1" | "2";
@@ -415,11 +417,13 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 
 export function paperDocument(questions: PaperQuestion[], settings: PaperSettings) {
   settings = resolvePaperSettings(settings);
+  if (settings.course === "mdeet" && questions.some(q => !matchesScience(q, settings.science || "1")))
+    throw new Error("선택한 자연과학 과목과 다른 문항이 포함되어 있습니다.");
   if (settings.course === "medicine" && settings.medicalPurpose && questions.some(q => !matchesPurpose(q, settings.medicalPurpose!)))
     throw new Error("시험 목적과 다른 유형의 문항이 포함되어 있습니다. 문항을 다시 선택해 주세요.");
   const title = [settings.title, settings.subject, settings.kind === "answers" ? "정답지" : settings.kind === "solutions" ? "정답 및 해설" : "문제지"].filter(Boolean).join(" ");
   const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
-  return `<!doctype html><html lang="ko" data-kind="${settings.kind || "questions"}" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${paperEvidenceCSS(extensionCSS)}${PAPER_CSS}${FORECAST_CSS}.forecast-page .forecast-report{font-size:calc(var(--u)*4.1)}.forecast-page .forecast-report h2{font-size:calc(var(--u)*7);margin-bottom:calc(var(--u)*7)}.forecast-page .forecast-report svg{max-height:calc(var(--u)*100)}.forecast-page .forecast-metrics dd{font-size:calc(var(--u)*9)}.forecast-page .forecast-metrics dt,.forecast-page .forecast-note,.forecast-page .forecast-comparison,.forecast-page .forecast-bands{font-size:calc(var(--u)*3.8)}.forecast-page .forecast-bands th,.forecast-page .forecast-bands td{padding:calc(var(--u)*2.2)}.forecast-page .forecast-assumptions p{font-size:calc(var(--u)*3.4)}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
+  return `<!doctype html><html lang="ko" data-kind="${settings.kind || "questions"}" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${paperEvidenceCSS(extensionCSS)}${PAPER_CSS}${FORECAST_CSS}.forecast-page .forecast-report{font-size:calc(var(--u)*4.6)}.forecast-page .forecast-report h2{font-size:calc(var(--u)*6.5);margin-bottom:calc(var(--u)*4)}.forecast-page .forecast-report svg{width:100%;height:auto;max-height:none}.forecast-page .forecast-metrics dd{font-size:calc(var(--u)*7)}.forecast-page .forecast-metrics dt,.forecast-page .forecast-note,.forecast-page .forecast-comparison{font-size:calc(var(--u)*4)}.forecast-page .forecast-bands{font-size:calc(var(--u)*4.9)}.forecast-page .forecast-bands th,.forecast-page .forecast-bands td{padding:calc(var(--u)*3.2) calc(var(--u)*2)}.forecast-page .forecast-footnote{font-size:calc(var(--u)*3.6)}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
 }
 
 // ── Laying the questions onto pages ──────────────────────────────────────────
@@ -531,7 +535,7 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
     const groups=forecast.status==='forecast'||forecast.status==='separate-populations' ? forecast.groups : [];
     for (const group of groups.length ? groups : [undefined]) {
       const page=el(doc,"section","page forecast-page");
-      const inner=el(doc,"div","inner forecast-report",`<h2>시험 구성과 예상 성적</h2>${forecastOverview(forecast)}${group ? forecastGroupMarkup(group) : ''}<div class="forecast-assumptions"><p>실측 응시자료가 없는 잠정 예측입니다. 실제 평균·표준편차 및 신뢰구간이 아닙니다. ${h(forecast.assumptions)}</p><p>성적 구간 또는 능력값 내의 조건부 독립을 가정한 점수 분포입니다. 다른 응시 집단 간 비교나 공식 시험의 난이도 판정으로 사용하지 않습니다.</p></div>`);
+      const inner=el(doc,"div","inner forecast-report",`<h2>시험 분석</h2>${forecastOverview(forecast)}${group ? forecastGroupMarkup(group) : ''}<p class="forecast-footnote">문항 난이도로 예상한 결과이며, 실제 성적과 차이가 있을 수 있습니다.</p>`);
       page.append(inner); pages.append(page); folio++;
     }
   } else if (settings.cover) { pages.append(coverPage(doc, settings, questions.length)); folio++; }

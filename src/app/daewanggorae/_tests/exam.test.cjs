@@ -88,3 +88,12 @@ test('purpose-specific PDF identity cannot silently mix national and school prof
  const html=paperDocument([{...q,profile:'kmle'}],national);
  assert.ok(html.includes('대왕고래 국시 대비 학습지'));assert.ok(!html.includes('320문항으로 구성'));
 });
+
+test('MDEET subject controls selected questions, order and printed document, without erasing the other subject draft',()=>{
+ const {paperSelection}=require('../_lib/exam/selection.ts');
+ const c=[{id:'i1',track:'mdeet',profile:'mdeet-1'},{id:'ii1',track:'mdeet',profile:'mdeet-2'},{id:'ii2',track:'mdeet',profile:'mdeet-2'}];
+ const ids=['i1','ii1','ii2'];assert.deepEqual(paperSelection(ids,'mdeet',c,'kmle','2'),['ii1','ii2']);assert.deepEqual(paperSelection(ids,'mdeet',c,'kmle','1'),['i1']);assert.equal(ids.length,3);
+ const settings={...defaultSettings,course:'mdeet',science:'2'};
+ assert.throws(()=>paperDocument([{...c[0],html:'<article class="q"></article>'}],settings),/자연과학/);
+ assert.doesNotThrow(()=>paperDocument([{...c[1],html:'<article class="q"></article>'}],settings));
+});

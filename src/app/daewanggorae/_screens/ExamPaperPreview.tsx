@@ -1,7 +1,7 @@
 "use client";
 import { paperFilename } from "../_lib/exam/filename";
 import ExamForecastPanel from "./ExamForecast";
-import { loadForecast, unavailableForecast, type ExamForecast, type ForecastSelection } from "../_lib/exam/forecast";
+import { forecastForPaper, loadForecast, unavailableForecast, type ExamForecast, type ForecastSelection } from "../_lib/exam/forecast";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FileDown } from "lucide-react";
 import { layoutPaper, paperDocument, paperQuestion, type PaperQuestion, type PaperSettings, type PaperKind } from "../_lib/exam/paper";
@@ -10,7 +10,7 @@ import { paperAnswer } from "../_lib/exam/answers";
 import s from "../daewanggorae.module.css";
 import x from "./ExamBuilder.module.css";
 /** Loads the chosen questions, lays them on paper in an isolated frame and prints that frame. */
-export default function PaperPreview({ ids, settings, kind = "questions" }: { ids: string[]; settings: PaperSettings; kind?: PaperKind }) {
+export default function PaperPreview({ ids, settings, kind = "questions", onSettings }: { ids: string[]; settings: PaperSettings; kind?: PaperKind; onSettings: (settings: PaperSettings) => void }) {
   const [loaded, setLoaded] = useState<Record<string, PaperQuestion | { error: string }>>({});
   const [attempt, setAttempt] = useState(0);
   const pending = useRef(new Set<string>());
@@ -64,7 +64,8 @@ export default function PaperPreview({ ids, settings, kind = "questions" }: { id
     const t = setTimeout(() => setStable(settings), 350);
     return () => clearTimeout(t);
   }, [settings]);
-  const documentForecast = kind === "questions" ? undefined : forecast || undefined;
+  const contextualForecast = useMemo(() => forecastForPaper(forecast, settings), [forecast, settings]);
+  const documentForecast = kind === "questions" ? undefined : contextualForecast || undefined;
   const documentSettings = useMemo(() => ({ ...stable, kind, forecast: documentForecast }), [stable, kind, documentForecast]);
   const prepared = useMemo(() => {
     try { return { html: (waiting || !ready.length || (kind !== "questions" && !forecast)) ? "" : paperDocument(ready, documentSettings), error: "" }; }
@@ -174,7 +175,7 @@ export default function PaperPreview({ ids, settings, kind = "questions" }: { id
 
   return (
     <section className={x.preview} aria-label={kind === "questions" ? "시험지 미리보기" : kind === "answers" ? "정답지 미리보기" : "해설지 미리보기"}>
-      {!!ids.length && <ExamForecastPanel forecast={forecast} loading={forecastLoading} retry={()=>setForecastAttempt(n=>n+1)} />}
+      {!!ids.length && <ExamForecastPanel settings={settings} onSettings={onSettings} forecast={contextualForecast} loading={forecastLoading} retry={()=>setForecastAttempt(n=>n+1)} />}
       <div className={x.toolbar}>
         <span className={x.count}>
           {ids.length ? `${ready.length}문항${laidOut && pages ? ` · ${pages}쪽` : ""}` : "시험지"}

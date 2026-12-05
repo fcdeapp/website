@@ -227,7 +227,7 @@ export function LegacyQuestionAdapter(
       ? { ...media, items: media.items.filter((m) => m.stage === "question") }
       : undefined,
     evidence: [],
-    profile: "unclassified",
+    profile: q.examMetadata && typeof q.examMetadata === "object" && (q.examMetadata as Record<string, unknown>).paper === "natural-science-1" ? "mdeet-1" : q.examMetadata && typeof q.examMetadata === "object" && (q.examMetadata as Record<string, unknown>).paper === "natural-science-2" ? "mdeet-2" : "unclassified",
     shell: "unclassified",
     responseType: "unclassified",
     classification: "unclassified",

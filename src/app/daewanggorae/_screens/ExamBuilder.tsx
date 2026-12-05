@@ -14,7 +14,7 @@ import {
 } from "../_lib/exam/paper";
 import PaperPreview from "./ExamPaperPreview";
 import { medicalPurposes, matchesPurpose, inferPurpose, isMedicalPurpose, purposeInfo, type MedicalPurpose } from "../_lib/exam/purpose";
-import { paperSelection } from "../_lib/exam/selection";
+import { paperSelection, matchesScience } from "../_lib/exam/selection";
 import { Heading, Select, State } from "../_components/UI";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
@@ -72,6 +72,9 @@ export default function ExamBuilder() {
     }
     else if (draft) { setPurpose(draft.purpose || inferPurpose(draft.ids, r.data.questions)); setIds(draft.ids.slice(0, LIMIT * 3)); if (!params.get("track")) setTrack(draft.track || "mdeet"); }
     if (draft) setSettings(draft.settings);
+    const requestedScience=params.get("science");
+    if(requestedScience==='1'||requestedScience==='2') setSettings(v=>({...v,science:requestedScience}));
+    else if(fromLink.length) {const profiles=new Set(r.data.questions.filter(q=>fromLink.includes(q.id)).map(q=>q.profile));if(profiles.size===1 && profiles.has('mdeet-2'))setSettings(v=>({...v,science:'2'}));}
     setRestored(true);
   }, [params, r.data]);
   useEffect(() => { if (restored) writeDraft({ ids, settings, track, purpose }); }, [ids, settings, restored, track, purpose]);
@@ -79,7 +82,7 @@ export default function ExamBuilder() {
   if (!r.data) return <State error={r.error} retry={r.retry} />;
   const c = r.data;
   const byId = new Map(c.questions.map((q) => [q.id, q]));
-  const chosen = paperSelection(ids, track, c.questions, purpose).slice(0, LIMIT);
+  const chosen = paperSelection(ids, track, c.questions, purpose, settings.science || "1").slice(0, LIMIT);
   const chosenSet = new Set(chosen);
   const lessonTitle = new Map(c.lessons.map((l) => [l.id, l.title]));
   const subjectTitle = new Map(c.subjects.map((l) => [l.id, l.title]));
@@ -87,6 +90,7 @@ export default function ExamBuilder() {
   const filtered = c.questions.filter(
     (q) =>
       courseOf(q) === track &&
+      (track !== "mdeet" || matchesScience(q, settings.science || "1")) &&
       (track !== "medicine" || matchesPurpose(q, purpose)) &&
       (track !== "medicine" || purpose !== "school" || !schoolProfile || q.profile === schoolProfile) &&
       (!domain || q.domainId === domain) &&
@@ -95,10 +99,10 @@ export default function ExamBuilder() {
       (!words || (q.title + " " + (lessonTitle.get(q.lessonId) || "")).toLowerCase().includes(words)),
   );
   const toggle = (id: string) =>
-    setIds((list) => (list.includes(id) ? list.filter((v) => v !== id) : paperSelection(list, track, c.questions, purpose).length >= LIMIT ? list : [...list, id]));
+    setIds((list) => (list.includes(id) ? list.filter((v) => v !== id) : paperSelection(list, track, c.questions, purpose, settings.science || "1").length >= LIMIT ? list : [...list, id]));
   const move = (index: number, by: number) =>
     setIds((list) => {
-      const next = paperSelection(list, track, c.questions, purpose);
+      const next = paperSelection(list, track, c.questions, purpose, settings.science || "1");
       const to = index + by;
       if (to < 0 || to >= next.length) return next;
       [next[index], next[to]] = [next[to], next[index]];
@@ -238,7 +242,7 @@ export default function ExamBuilder() {
           <div className={x.documentTabs} role="group" aria-label="문서 종류">
             {([["questions", "문제지"], ["answers", "정답지"], ["solutions", "정답 및 해설"]] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</button>)}
           </div>
-          <PaperPreview key={`${track}:${purpose}:${kind}`} ids={chosen} settings={paper} kind={kind} />
+          <PaperPreview key={`${track}:${purpose}:${settings.science || "1"}:${kind}`} ids={chosen} settings={paper} kind={kind} onSettings={setSettings} />
         </div>
       </div>
     </>
