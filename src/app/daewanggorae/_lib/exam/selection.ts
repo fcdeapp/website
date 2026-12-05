@@ -1,3 +1,4 @@
+import { matchesMedicalSection, type MedicalSection } from "./medicalSections";
 import { matchesPurpose, type MedicalPurpose, type QuestionScope } from "./purpose";
 import type { Track } from "../types";
 export function courseSelection(ids: string[], track: Track, catalog: { id: string; track?: Track }[]) {
@@ -5,8 +6,8 @@ export function courseSelection(ids: string[], track: Track, catalog: { id: stri
   return [...new Set(ids)].filter(id => byId.has(id) && (byId.get(id)?.track || "medicine") === track);
 }
 
-export function paperSelection(ids: string[], track: Track, catalog: QuestionScope[], purpose: MedicalPurpose, science?: "1" | "2") {
-  const eligible = track === "medicine" ? catalog.filter(q => matchesPurpose(q, purpose)) : catalog;
+export function paperSelection(ids: string[], track: Track, catalog: QuestionScope[], purpose: MedicalPurpose, science?: "1" | "2", medicalSection: MedicalSection = "all") {
+  const eligible = track === "medicine" ? catalog.filter(q => matchesPurpose(q, purpose) && (purpose !== "kmle" || matchesMedicalSection(q, medicalSection))) : catalog;
   return courseSelection(ids, track, science && track === "mdeet" ? eligible.filter(q => matchesScience(q, science)) : eligible);
 }
 

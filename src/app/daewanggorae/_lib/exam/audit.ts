@@ -70,5 +70,13 @@ export function auditPaper(doc: Document, expected: PaperSnapshot[]): void {
     }
     for(const svg of report.querySelectorAll('svg')) {const rect=svg.getBoundingClientRect();if(!rect.width || !rect.height || rect.bottom>bounds.bottom+1)problems.push("시험 분석 그래프 잘림");}
   }
+  for (const body of doc.querySelectorAll<HTMLElement>('#pages .notice-body')) {
+    const bounds=body.getBoundingClientRect();
+    if(body.scrollHeight>body.clientHeight+2 || body.scrollWidth>body.clientWidth+2)problems.push('자료 안내 페이지 영역 초과');
+    for(const element of body.querySelectorAll<HTMLElement>('p, b')) {
+      const rect=element.getBoundingClientRect();
+      if(rect.bottom>bounds.bottom+1 || rect.right>bounds.right+1)problems.push('자료 안내 잘림');
+    }
+  }
   if (problems.length) throw new Error([...new Set(problems)].join(" / "));
 }

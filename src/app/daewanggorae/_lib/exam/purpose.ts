@@ -1,5 +1,5 @@
 export type MedicalPurpose = "kmle" | "school" | "comprehensive";
-export type QuestionScope = {id: string; track?: "medicine" | "mdeet"; profile?: string};
+export type QuestionScope = {id: string; track?: "medicine" | "mdeet"; profile?: string; subjectId?: string; domainId?: string; medicalSection?: string};
 export const medicalPurposes = [
   {id: "kmle", title: "국시 대비", subject: "국시 대비", description: "국시형 문항으로 구성하는 연습용 시험지입니다."},
   {id: "school", title: "의대 내신", subject: "의대 내신", description: "기초의학·임상의학 내신형 문항을 과목별로 고릅니다."},

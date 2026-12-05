@@ -1,3 +1,5 @@
+import { getCatalog } from "../content";
+import { medicalSectionOf } from "./medicalSections";
 import { questionPoints } from "./score";
 import { loadQuestion, submitQuestion } from "../questions";
 import { optionLabel, type DisplayQuestion, type Grade } from "../questions/model";
@@ -33,5 +35,5 @@ export function solutionMarkup(question: DisplayQuestion, grade: Grade, kind: Ex
 }
 export async function paperAnswer(id: string, kind: Exclude<PaperKind, "questions">) {
   const { question, grade } = await solution(id);
-  return solutionMarkup(question, grade, kind);
+  return {...solutionMarkup(question, grade, kind), medicalSection: medicalSectionOf((await getCatalog()).questions.find(entry=>entry.id===id) || {})};
 }

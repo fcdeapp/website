@@ -1,3 +1,6 @@
+import { collectPaperNotices, PAPER_COPYRIGHT } from "./notices";
+import { safeNoteLink } from "../questions/presentation";
+import { medicalSectionOf, medicalSectionTitle, type MedicalSection } from "./medicalSections";
 import { matchesScience } from "./selection";
 import { questionPoints } from "./score";
 import { FORECAST_CSS, forecastGroupMarkup, forecastOverview, type ExamForecast } from "./forecast";
@@ -11,7 +14,7 @@ import { loadQuestion } from "../questions";
 import { renderEvidence } from "../questions/render";
 import { prepareEvidence } from "../questions/compiledEvidence";
 import extensionCSS from "../questions/generated/question-evidence-css.json";
-import { content, readText } from "../content";
+import { content, readText, getCatalog } from "../content";
 import { parseDiagram } from "../diagrams/validate";
 import { responsiveDiagram } from "../diagrams/responsive";
 import { diagramSvg } from "../diagrams/svg";
@@ -32,6 +35,7 @@ export type PaperSettings = {
   benchmarks?: Record<string, { year: string; mean: string; sd?: string; maxScore: string; source: string }>;
   course?: "medicine" | "mdeet";
   medicalPurpose?: MedicalPurpose;
+  medicalSection?: MedicalSection;
   science?: "1" | "2";
   kind?: PaperKind;
   /** The line above the period on the cover. */
@@ -49,7 +53,7 @@ export type PaperSettings = {
 };
 
 /** A question already turned into paper markup. */
-export type PaperQuestion = { id: string; html: string; profile?: string; revision?: string; fingerprint?: string; points?: number };
+export type PaperQuestion = { medicalSection?: MedicalSection; id: string; html: string; profile?: string; revision?: string; fingerprint?: string; points?: number };
 
 const h = (value: unknown) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -64,7 +68,11 @@ const map = (table: Record<string, string>) => (run: string) => [...run].map((c)
  * glyphs for them, and borrowed ones sit at the wrong size).
  */
 export function paperText(text: string) {
+  // Escape first, then restore only attribute-free inline typography tags.
+  // Never accept arbitrary HTML, event attributes, links, or embedded media.
   return h(text)
+    .replace(/&lt;(\/?)(i|em|b|strong|sub|sup|u)\s*&gt;/gi, (_, slash: string, tag: string) => `<${slash}${tag.toLowerCase()}>`)
+    .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ]+/g, (run) => `<sup>${map(SUP)(run)}</sup>`)
     .replace(/[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₒₙₓ]+/g, (run) => `<sub>${map(SUB)(run)}</sub>`)
     .replace(/℃/g, '<span class="nb">°C</span>')
@@ -256,8 +264,9 @@ export async function paperQuestion(id: string): Promise<PaperQuestion> {
     (leadText ? `<p class="lead">${paperText(leadText)}${points ? ` <span class="pts">[${points}점]</span>` : ""}</p>` : "") +
     (bogi.length ? bogiHTML(bogi) : "") +
     optionsHTML(q) +
+    (q.presentation?.notes.length ? `<aside class="paper-source-notes">${q.presentation.notes.map(note=>`<p>${paperText(note.text)}${(note.links || []).filter(link=>safeNoteLink(link.href)).map(link=>` <a href="${h(link.href)}">${h(link.label)}</a>`).join("")}</p>`).join("")}</aside>` : "") +
     `</article>`;
-  return { id, html, profile: q.profile, revision: q.revision, fingerprint: q.fingerprint, points: questionPoints(q) };
+  return { medicalSection: medicalSectionOf((await getCatalog()).questions.find(entry=>entry.id===id) || {}), id, html, profile: q.profile, revision: q.revision, fingerprint: q.fingerprint, points: questionPoints(q) };
 }
 
 // ── The paper ────────────────────────────────────────────────────────────────
@@ -362,8 +371,17 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 
 /* The last page closes with the reminder to check the answer sheet. */
 .check { word-break: keep-all; position: absolute; left: calc(var(--u) * 5); right: 0; bottom: calc(var(--u) * 3); font-family: 'Nanum Gothic', sans-serif; font-weight: 800; font-size: calc(var(--u) * 3.3); line-height: 1.6 }
+.paper-note-ref { position:absolute; left:3em; top:-.2em; color:inherit; font-size:.65em; text-decoration:none; line-height:1 }
+.notice-body { flex:1; min-height:0; padding-top:calc(var(--u)*6); font-size:calc(var(--u)*3.8); line-height:1.75; overflow-wrap:anywhere }
+.notice-body h2 { font-size:calc(var(--u)*5); margin:0 0 calc(var(--u)*5) }
+.notice-body p { margin:0 }
+.notice-entry { display:grid; grid-template-columns:calc(var(--u)*17) 1fr; gap:calc(var(--u)*3); margin:calc(var(--u)*4) 0; break-inside:avoid }
+.notice-entry b { font-weight:700 }
+.notice-entry a { color:inherit; text-decoration:underline }
+.notice-rights { padding-top:calc(var(--u)*5); border-top:calc(var(--u)*.2) solid #aaa }
+.notice-copyright { padding-top:calc(var(--u)*4); font-size:calc(var(--u)*3.5) }
 .check p { margin: 0 }
-.check p + p { display: flex; gap: calc(var(--u) * 2) }
+.check p + p { margin-top:calc(var(--u)*2) }
 
 .science-reference { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 3.5); line-height: 1.5 }
 .science-reference h2 { font-family: 'Nanum Gothic', sans-serif; font-size: calc(var(--u) * 4.2); text-align: center; margin: calc(var(--u) * 4) 0 calc(var(--u) * 2.5) }
@@ -423,6 +441,8 @@ export function paperDocument(questions: PaperQuestion[], settings: PaperSetting
     throw new Error("시험 목적과 다른 유형의 문항이 포함되어 있습니다. 문항을 다시 선택해 주세요.");
   const title = [settings.title, settings.subject, settings.kind === "answers" ? "정답지" : settings.kind === "solutions" ? "정답 및 해설" : "문제지"].filter(Boolean).join(" ");
   const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
+  if(settings.course === "medicine" && settings.medicalPurpose === "kmle" && settings.medicalSection && settings.medicalSection !== "all" && questions.some(q=>q.medicalSection!==settings.medicalSection))
+    throw new Error("선택한 국시 과목과 문항 구성이 다릅니다.");
   return `<!doctype html><html lang="ko" data-kind="${settings.kind || "questions"}" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${paperEvidenceCSS(extensionCSS)}${PAPER_CSS}${FORECAST_CSS}.forecast-page .forecast-report{font-size:calc(var(--u)*4.6)}.forecast-page .forecast-report h2{font-size:calc(var(--u)*6.5);margin-bottom:calc(var(--u)*4)}.forecast-page .forecast-report svg{width:100%;height:auto;max-height:none}.forecast-page .forecast-metrics dd{font-size:calc(var(--u)*7)}.forecast-page .forecast-metrics dt,.forecast-page .forecast-note,.forecast-page .forecast-comparison{font-size:calc(var(--u)*4)}.forecast-page .forecast-bands{font-size:calc(var(--u)*4.9)}.forecast-page .forecast-bands th,.forecast-page .forecast-bands td{padding:calc(var(--u)*3.2) calc(var(--u)*2)}.forecast-page .forecast-footnote{font-size:calc(var(--u)*3.6)}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
 }
 
@@ -484,6 +504,7 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
   const src = doc.getElementById("src")!;
   const pages = doc.getElementById("pages")!;
   const questions = [...src.querySelectorAll<HTMLElement>("article.q"), ...pages.querySelectorAll<HTMLElement>("article.q")];
+  const notices = collectPaperNotices(doc, questions);
   const expected = questions.map(snapshotQuestion);
   pages.innerHTML = "";
 
@@ -559,13 +580,37 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
     }
     last = right;
   }
-  // The reminder at the foot of the last column, when there is room for it.
-  if (last && (!settings.kind || settings.kind === "questions")) {
-    const check = el(doc, "div", "check", "<p>* 확인 사항</p><p><span>○</span><span>문제지와 답안지의 해당란에 필요한 내용을 정확하게 표기했는지 확인하십시오.</span></p>");
-    last.append(check);
-    const room = last.getBoundingClientRect().bottom - check.getBoundingClientRect().height;
-    const content = [...last.querySelectorAll<HTMLElement>("article.q")].reduce((bottom, q) => Math.max(bottom, q.getBoundingClientRect().bottom), 0);
-    if (content > room - 8) check.remove();
+  if (!settings.kind || settings.kind === "questions") {
+    const reminder = "문제지와 답안지의 해당란에 필요한 내용을 정확하게 표기했는지 확인하십시오.";
+    if(notices.length) {
+      let body: HTMLElement;
+      const nextNoticePage=()=>{
+        const page=questionPage(doc,settings,++folio);page.classList.add('notice-page');
+        page.querySelector('.cols')!.remove();
+        body=el(doc,'div','notice-body','<h2>확인 사항</h2>');page.querySelector('.inner')!.append(body);pages.append(page);
+      };
+      nextNoticePage();
+      const append=(node: HTMLElement)=>{
+        body!.append(node);
+        if(body!.scrollHeight>body!.clientHeight+1){node.remove();nextNoticePage();body!.append(node);}
+        if(body!.scrollHeight>body!.clientHeight+1)throw new Error('자료 안내가 인쇄 영역을 초과합니다.');
+      };
+      append(el(doc,'p','notice-reminder',reminder));
+      let previous=0;
+      for(const note of notices){
+        const entry=el(doc,'div','notice-entry',`<b>${note.number}번 *</b><p>${note.html}</p>`);
+        if(previous!==note.number)entry.id=`paper-notice-${note.number}`;
+        append(entry);previous=note.number;
+      }
+      append(el(doc,'p','notice-rights','외부 자료의 저작권과 이용 조건은 위 출처·라이선스 표기를 따릅니다.'));
+      append(el(doc,'p','notice-copyright',PAPER_COPYRIGHT));
+      if(pages.querySelectorAll('.notice-entry').length!==notices.length)throw new Error('자료 안내 누락');
+    } else if(last) {
+      const check=el(doc,'div','check',`<p>* 확인 사항</p><p>${reminder}</p><p>${PAPER_COPYRIGHT}</p>`);last.append(check);
+      const room=last.getBoundingClientRect().bottom-check.getBoundingClientRect().height;
+      const content=[...last.querySelectorAll<HTMLElement>('article.q')].reduce((bottom,q)=>Math.max(bottom,q.getBoundingClientRect().bottom),0);
+      if(content>room-8){check.remove();const page=questionPage(doc,settings,++folio);page.querySelectorAll('.col')[1].append(check);pages.append(page);}
+    }
   }
   auditPaper(doc, expected);
   if (fitStyle) fitStyle.textContent = previewFit;
@@ -588,13 +633,14 @@ export function resolvePaperSettings(settings: PaperSettings): PaperSettings {
   const kind = settings.kind || "questions";
   const exam = settings.course === "mdeet" ? mdeetSpec(settings.science) : undefined;
   const medical = settings.course === "medicine" ? purposeInfo(settings.medicalPurpose || "kmle") : undefined;
+  const selectedSection = medical?.id === "kmle" && settings.medicalSection && settings.medicalSection !== "all" ? medicalSectionTitle(settings.medicalSection) : undefined;
   const medicalSubject = medical && (!settings.subject.trim() || settings.subject === "의학") ? medical.subject : settings.subject;
   return {
     ...settings,
     ...(medical ? {
       medicalPurpose: medical.id,
-      title: !settings.title.trim() || settings.title === defaultSettings.title ? `대왕고래 ${medical.title} 학습지` : settings.title,
-      subject: medicalSubject.startsWith(medical.subject) ? medicalSubject : `${medical.subject} · ${medicalSubject}`,
+      title: !settings.title.trim() || settings.title === defaultSettings.title ? `대왕고래 ${selectedSection || medical.title} 학습지` : settings.title,
+      subject: selectedSection || (medicalSubject.startsWith(medical.subject) ? medicalSubject : `${medical.subject} · ${medicalSubject}`),
     } : {}),
     ...(exam ? { title: exam.title, subject: exam.subject, period: exam.period, minutes: exam.minutes } : {}),
     kind,

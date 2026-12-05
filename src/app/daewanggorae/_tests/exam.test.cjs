@@ -127,3 +127,35 @@ test('scored selection preserves count and finds nearest available total for res
  assert.equal(ids.reduce((sum,id)=>sum+remainder.find(q=>q.id===id).points,0),9);
  assert.throws(()=>randomScoredSelection([{id:'bad',points:NaN}],1,4));
 });
+
+test('paper and solution text preserve authored scientific typography without executing HTML',()=>{
+ const {paperText}=require('../_lib/exam/paper.ts');
+ assert.equal(paperText('Δ<i>G</i>°, <i>T</i><sub>m</sub>, x<sup>2</sup>'), 'Δ<i>G</i>°, <i>T</i><sub>m</sub>, x<sup>2</sup>');
+ assert.equal(paperText('<EM>a</EM><br/>**강조** H₂O'), '<em>a</em><br><b>강조</b> H<sub>2</sub>O');
+ const unsafe=paperText('<i onclick="alert(1)">a</i><img src=x onerror=alert(1)><script>alert(1)</script>');
+ assert.ok(!unsafe.includes('<img'));assert.ok(!unsafe.includes('<script'));assert.ok(!unsafe.includes('<i onclick'));
+ assert.equal(paperText('a < b & c > d'),'a &lt; b &amp; c &gt; d');
+ const q={id:'q',revision:'r',fingerprint:'f',options:[{id:'A',text:'<i>a</i>'},{id:'B',text:'<i>b</i>'}]};
+ const html=solutionMarkup(q,{...q,answer:'A',explanation:'Δ<i>G</i>',optionRationales:{A:'<i>T</i><sub>m</sub>',B:'<i>E</i>°'}},'solutions').html;
+ assert.ok(html.includes('Δ<i>G</i>'));assert.ok(html.includes('<i>T</i><sub>m</sub>'));assert.ok(!html.includes('&lt;i&gt;'));
+});
+
+test('medical exam sections isolate selection, titles and PDF output',()=>{
+ const {paperSelection}=require('../_lib/exam/selection.ts');
+ const {medicalSectionOf}=require('../_lib/exam/medicalSections.ts');
+ const catalog=[{id:'g',profile:'kmle',domainId:'03-pathology-pharmacology'},{id:'s',profile:'kmle',domainId:'05-internal-medicine'},{id:'l',profile:'kmle',domainId:'10-prevention-clerkships',subjectId:'medical-law'},{id:'unknown',profile:'kmle'}];
+ const ids=catalog.map(q=>q.id);
+ for(const [section,id,title] of [['general','g','의학총론'],['specific','s','의학각론'],['law','l','보건의약관계법규']]){
+  assert.deepEqual(paperSelection(ids,'medicine',catalog,'kmle',undefined,section),[id]);
+  const settings=resolvePaperSettings({...defaultSettings,course:'medicine',medicalPurpose:'kmle',medicalSection:section});
+  assert.equal(settings.subject,title);assert.ok(settings.title.includes(title));assert.ok(!settings.title.includes('국시 대비'));
+  const q={id,profile:'kmle',medicalSection:section,html:'<article class="q"><b class="no"></b>문항</article>'};
+  assert.doesNotThrow(()=>paperDocument([q],settings));
+  assert.throws(()=>paperDocument([{...q,medicalSection:'all'}],settings));
+ }
+ assert.deepEqual(paperSelection(ids,'medicine',catalog,'kmle'),ids);
+ assert.equal(medicalSectionOf({subjectId:'medical-law',domainId:'10-prevention-clerkships'}),'law');
+ assert.equal(medicalSectionOf({}),undefined);
+ assert.deepEqual(ids,['g','s','l','unknown']);
+ const custom=resolvePaperSettings({...defaultSettings,title:'내 시험',course:'medicine',medicalPurpose:'kmle',medicalSection:'law'});assert.equal(custom.title,'내 시험');
+});

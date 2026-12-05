@@ -12,6 +12,7 @@ import {
   type PaperKind,
   type PaperSettings,
 } from "../_lib/exam/paper";
+import { medicalSections, matchesMedicalSection } from "../_lib/exam/medicalSections";
 import PaperPreview from "./ExamPaperPreview";
 import { medicalPurposes, matchesPurpose, inferPurpose, isMedicalPurpose, purposeInfo, type MedicalPurpose } from "../_lib/exam/purpose";
 import { paperSelection, matchesScience, randomScoredSelection } from "../_lib/exam/selection";
@@ -82,7 +83,7 @@ export default function ExamBuilder() {
   if (!r.data) return <State error={r.error} retry={r.retry} />;
   const c = r.data;
   const byId = new Map(c.questions.map((q) => [q.id, q]));
-  const chosen = paperSelection(ids, track, c.questions, purpose, settings.science || "1").slice(0, LIMIT);
+  const chosen = paperSelection(ids, track, c.questions, purpose, settings.science || "1", settings.medicalSection).slice(0, LIMIT);
   const chosenSet = new Set(chosen);
   const lessonTitle = new Map(c.lessons.map((l) => [l.id, l.title]));
   const subjectTitle = new Map(c.subjects.map((l) => [l.id, l.title]));
@@ -92,6 +93,7 @@ export default function ExamBuilder() {
       courseOf(q) === track &&
       (track !== "mdeet" || matchesScience(q, settings.science || "1")) &&
       (track !== "medicine" || matchesPurpose(q, purpose)) &&
+      (track !== "medicine" || purpose !== "kmle" || matchesMedicalSection(q, settings.medicalSection)) &&
       (track !== "medicine" || purpose !== "school" || !schoolProfile || q.profile === schoolProfile) &&
       (!domain || q.domainId === domain) &&
       (!subject || q.subjectId === subject) &&
@@ -99,10 +101,10 @@ export default function ExamBuilder() {
       (!words || (q.title + " " + (lessonTitle.get(q.lessonId) || "")).toLowerCase().includes(words)),
   );
   const toggle = (id: string) =>
-    setIds((list) => (list.includes(id) ? list.filter((v) => v !== id) : paperSelection(list, track, c.questions, purpose, settings.science || "1").length >= LIMIT ? list : [...list, id]));
+    setIds((list) => (list.includes(id) ? list.filter((v) => v !== id) : paperSelection(list, track, c.questions, purpose, settings.science || "1", settings.medicalSection).length >= LIMIT ? list : [...list, id]));
   const move = (index: number, by: number) =>
     setIds((list) => {
-      const next = paperSelection(list, track, c.questions, purpose, settings.science || "1");
+      const next = paperSelection(list, track, c.questions, purpose, settings.science || "1", settings.medicalSection);
       const to = index + by;
       if (to < 0 || to >= next.length) return next;
       [next[index], next[to]] = [next[to], next[index]];
@@ -140,6 +142,12 @@ export default function ExamBuilder() {
               </div>
               <p className={x.quiet}>{purposeInfo(purpose).description}</p>
               {purpose === "school" && <Select label="내신 범위" value={schoolProfile} onChange={v => { setSchoolProfile(v); setShown(PAGE); }} options={[{id:"",title:"기초·임상의학"},{id:"basic-school",title:"기초의학 내신"},{id:"clinical-school",title:"임상의학 내신"}]} />}
+              {purpose === "kmle" && <>
+                <div className={`${x.purposeSwitch} ${x.sectionSwitch}`} role="group" aria-label="국시 과목">
+                  {medicalSections.map(section=><button key={section.id} type="button" aria-pressed={(settings.medicalSection || "all")===section.id} onClick={()=>{set("medicalSection",section.id);setDomain("");setSubject("");setLesson("");setShown(PAGE);}}>{section.title}</button>)}
+                </div>
+                <p className={x.quiet}>교과서 과목·분야를 기준으로 나눈 학습 범위입니다.</p>
+              </>}
               {purpose === "kmle" && <details className={x.blueprint}>
                 <summary>실제 국가시험의 구성</summary>
                 <dl><div><dt>의학총론</dt><dd>60문항</dd></div><div><dt>의학각론</dt><dd>240문항</dd></div><div><dt>보건의약관계법규</dt><dd>20문항</dd></div></dl>
@@ -249,7 +257,7 @@ export default function ExamBuilder() {
           <div className={x.documentTabs} role="group" aria-label="문서 종류">
             {([["questions", "문제지"], ["answers", "정답지"], ["solutions", "정답 및 해설"]] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</button>)}
           </div>
-          <PaperPreview key={`${track}:${purpose}:${settings.science || "1"}:${kind}`} ids={chosen} settings={paper} kind={kind} onSettings={setSettings} />
+          <PaperPreview key={`${track}:${purpose}:${settings.medicalSection || "all"}:${settings.science || "1"}:${kind}`} ids={chosen} settings={paper} kind={kind} onSettings={setSettings} />
         </div>
       </div>
     </>
