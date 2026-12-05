@@ -12,6 +12,8 @@ import s from "../daewanggorae.module.css";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { groupConcepts, byInitial } from "../_lib/anatomyGroups";
 import x from "./Anatomy.module.css";
+import { BookCover, BookShelf } from "../_components/Book";
+import { anatomyCover } from "../_lib/anatomyCovers";
 
 function AnatomyFold({ title, count, number, children, nested = false }: { title: string; count: number; number?: number; children: ReactNode; nested?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -189,14 +191,20 @@ export default function Anatomy() {
               {!list.length && !catalog.scenes.some(scene => scene.title.toLowerCase().includes(q)) && <State empty="검색 결과가 없습니다." />}
             </>
           ) : (
-            <div className={x.groups} aria-label="계통별 해부학 구조">
-              {groups.map((group, i) => <AnatomyFold key={group.key} number={i + 1} title={group.title} count={group.concepts.length}>
+            <BookShelf items={groups} keyOf={group => group.key}
+              cover={(group, open, toggle) => <div className={x.book}>
+                <BookCover title={group.title} subtitle={`${group.concepts.length}개 구조`}
+                  coverImage={anatomyCover(group.key)} open={open} onClick={toggle} />
+                <p className={x.bookCaption}>{group.concepts.length.toLocaleString()}개 구조</p>
+              </div>}
+              contents={group => <>
+                <div className={x.bookHeading}><h2>{group.title}</h2><span>{group.concepts.length.toLocaleString()}개 구조</span></div>
                 {group.concepts.length <= 40 ? group.concepts.map(concept => <Row key={concept.id} title={concept.nameKo || concept.nameEn} detail={[concept.nameEn, concept.fmaId].join(" · ")} href={url("anatomy") + "?concept=" + encodeURIComponent(concept.id)} />)
                   : byInitial(group.concepts).map(part => <AnatomyFold key={part.key} title={part.key} count={part.items.length} nested>
                     {part.items.map(concept => <Row key={concept.id} title={concept.nameKo || concept.nameEn} detail={[concept.nameEn, concept.fmaId].join(" · ")} href={url("anatomy") + "?concept=" + encodeURIComponent(concept.id)} />)}
                   </AnatomyFold>)}
-              </AnatomyFold>)}
-            </div>
+              </>}
+            />
           )}
         </>
       )}

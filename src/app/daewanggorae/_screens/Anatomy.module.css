@@ -15,3 +15,4 @@
 .nested .contents { padding: 0 8px 16px; }
 @media (max-width: 650px) { .groups { grid-template-columns: minmax(0, 1fr); gap: 12px; } .fold .foldButton { padding: 22px 20px; min-height: 84px; gap: 12px; } .contents { padding: 0 20px 20px; } .title { font-size: 16px; } .nested .foldButton { padding: 16px 4px; min-height: 60px; } }
 @media (prefers-reduced-motion: reduce) { .arrow, .arrowOpen { transition: none; } }
+.book{min-width:0}.bookCaption{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center;font-variant-numeric:tabular-nums}.bookHeading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 24px}.bookHeading h2{font-size:22px;font-weight:500;margin:0}.bookHeading>span{font-size:12px;color:var(--muted);white-space:nowrap}
