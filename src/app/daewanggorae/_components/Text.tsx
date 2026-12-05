@@ -13,7 +13,7 @@ declare global {
   }
 }
 let task: Promise<void> | undefined;
-function renderer() {
+export function loadTextRenderer() {
   return (task ||= new Promise<void>((resolve, reject) => {
     if (window.DGText) {
       resolve();
@@ -48,7 +48,7 @@ export function Text({
   useEffect(() => {
     let active = true;
     setHtml("");
-    void renderer()
+    void loadTextRenderer()
       .then(async () => {
         const result = formula ? window.DGText!.formula(text) : blockId ? await window.DGText!.reader(text, blockId, reader.data, reader.enabled) : window.DGText!.markdown(text);
         if (active) setHtml(result);

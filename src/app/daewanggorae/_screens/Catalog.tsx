@@ -18,6 +18,7 @@ import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
 import HomeExams from "./HomeExams";
 import { bookCover } from "../_lib/bookCovers";
+import TextbookDownload from "../_components/TextbookDownload";
 import { BookCover, BookShelf, TocRow } from "../_components/Book";
 export function Home() {
   const r = useLoad(getCatalog, "catalog");
@@ -198,8 +199,9 @@ export function Textbook() {
               onClick={toggle}
             />
           )}
-          contents={(x) =>
-            x.subjects.map((sub, i) => (
+          contents={(x) => <>
+            <TextbookDownload catalog={r.data!} domainId={x.d.id} />
+            {x.subjects.map((sub, i) => (
               <TocRow
                 key={sub.id}
                 number={String(i + 1).padStart(2, "0")}
@@ -207,7 +209,7 @@ export function Textbook() {
                 meta={`${r.data!.lessons.filter((l) => l.subjectId === sub.id).length}단원`}
                 href={url("subject", sub.id)}
               />
-            ))
+            ))}</>
           }
         />
       ) : (
