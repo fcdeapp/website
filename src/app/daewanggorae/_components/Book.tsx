@@ -2,7 +2,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import b from "./Book.module.css";
 
 /**
@@ -128,28 +129,27 @@ export function TocRow({ number, title, detail, meta, href }: {
   );
 }
 
-/** An exam paper on a stack: title over a double rule; the first lines show faintly until opened. */
-export function PaperFold({ title, count, preview = [], initial = false, children }: {
-  title: string; count?: string; preview?: string[]; initial?: boolean; children: ReactNode;
+/** Question-bank categories share the home page's overlapping-paper composition. */
+export function PaperFold({ title, count, track = "medicine", number, initial = false, children }: {
+  title: string; count?: string; track?: "medicine" | "mdeet"; number?: number; initial?: boolean; children: ReactNode;
 }) {
   const [open, setOpen] = useState(initial);
+  const id = useId();
+  const reduce = useReducedMotion();
   return (
     <section className={`${b.paper} ${open ? b.paperOpen : ""}`}>
-      <span className={b.sheet} aria-hidden />
-      <span className={`${b.sheet} ${b.sheet2}`} aria-hidden />
-      <div className={b.paperFace}>
-        <button type="button" className={b.paperHead} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          <strong>{title}</strong>
-          {count && <small>{count}</small>}
-          <span className={b.doubleRule} aria-hidden />
-          {!open && preview.length > 0 && (
-            <span className={b.preview}>
-              {preview.slice(0, 2).map((line, i) => <span key={i}><b>{i + 1}.</b> {line}</span>)}
-            </span>
-          )}
-        </button>
-        {open && <div className={`${b.paperBody} ${b.turn}`}>{children}</div>}
-      </div>
+      <button type="button" className={b.paperHead} aria-expanded={open} aria-controls={id} onClick={() => setOpen(v => !v)}>
+        <span className={b.paperLabel}>{track === "medicine" ? "의학" : "MDEET"}{number !== undefined && <span>{String(number).padStart(2, "0")}</span>}</span>
+        <strong>{title}</strong>
+        {count && <span className={b.paperCount}>{count}</span>}
+        <span className={b.paperArtwork} aria-hidden="true">
+          <span className={`${b.paperSheet} ${b.paperBack}`}><Image src={`/daewanggorae/exam-previews/${track}-2.png`} alt="" width={540} height={764} unoptimized /></span>
+          <span className={`${b.paperSheet} ${b.paperFront}`}><Image src={`/daewanggorae/exam-previews/${track}-1.png`} alt="" width={540} height={764} unoptimized /></span>
+        </span>
+      </button>
+      <AnimatePresence initial={false}>{open && <motion.div id={id} initial={{height: 0, opacity: 0}} animate={{height: "auto", opacity: 1}} exit={{height: 0, opacity: 0}} transition={{duration: reduce ? 0 : .4, ease: [.22, .68, 0, 1]}} style={{overflow: "hidden"}}>
+        <div className={b.paperBody}>{children}</div>
+      </motion.div>}</AnimatePresence>
     </section>
   );
 }

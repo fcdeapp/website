@@ -228,12 +228,13 @@ export default function Questions() {
       ) : (
         // One exam paper per field, lying in a stack; it unfolds into its subjects, then sheets.
         <PaperStack>
-        {papers.map((g) => (
+        {papers.map((g, index) => (
           <PaperFold
             key={`${track}:${g.domain.id}`}
             title={g.domain.title.ko}
             count={`${g.count}문항`}
-            preview={g.subjects.flatMap((x) => x.questions).slice(0, 2).map((q) => q.title)}
+            track={track}
+            number={index + 1}
             initial={papers.length === 1}
           >
             {g.subjects.map(({ subject: x, questions }) => (
