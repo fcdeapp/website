@@ -14,7 +14,7 @@ import {
 } from "../_lib/exam/paper";
 import PaperPreview from "./ExamPaperPreview";
 import { medicalPurposes, matchesPurpose, inferPurpose, isMedicalPurpose, purposeInfo, type MedicalPurpose } from "../_lib/exam/purpose";
-import { paperSelection, matchesScience } from "../_lib/exam/selection";
+import { paperSelection, matchesScience, randomScoredSelection } from "../_lib/exam/selection";
 import { Heading, Select, State } from "../_components/UI";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
@@ -109,12 +109,19 @@ export default function ExamBuilder() {
       return [...list.filter(id => !next.includes(id)), ...next];
     });
   const addRandom = () => {
-    const pool = filtered.map((q) => q.id).filter((id) => !chosenSet.has(id));
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
+    const pool = filtered.filter(q => !chosenSet.has(q.id));
+    const count = Math.min(pool.length, LIMIT - chosen.length, Number(randomCount));
+    let added: string[];
+    if(track === "mdeet") {
+      const points: Record<string,number> = audit.points;
+      const currentTotal = chosen.reduce((sum,id)=>sum+points[id],0);
+      added = randomScoredSelection(pool.map(q=>({id:q.id,points:points[q.id]})), count, 4*(chosen.length+count)-currentTotal);
+    } else {
+      const shuffled = pool.map(q=>q.id);
+      for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+      added=shuffled.slice(0,count);
     }
-    setIds((list) => [...list, ...pool.slice(0, Math.min(LIMIT - chosen.length, Number(randomCount)))]);
+    setIds(list=>[...new Set([...list,...added])]);
   };
   const paper = resolvePaperSettings({ ...settings, course: track, medicalPurpose: purpose, subject: settings.subject.trim() || (track === "medicine" ? purposeInfo(purpose).subject : "의학") });
   const set = <K extends keyof PaperSettings>(key: K, value: PaperSettings[K]) => setSettings((v) => ({ ...v, [key]: value }));

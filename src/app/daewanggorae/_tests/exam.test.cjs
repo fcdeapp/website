@@ -97,3 +97,33 @@ test('MDEET subject controls selected questions, order and printed document, wit
  assert.throws(()=>paperDocument([{...c[0],html:'<article class="q"></article>'}],settings),/자연과학/);
  assert.doesNotThrow(()=>paperDocument([{...c[1],html:'<article class="q"></article>'}],settings));
 });
+
+test('random MDEET selection reaches 120 points in each actual paper without duplicates',()=>{
+ const {randomScoredSelection}=require('../_lib/exam/selection.ts');
+ const audit=require('../_lib/exam/eligibility.generated.json');
+ const manifest=JSON.parse(fs.readFileSync('public/daewanggorae/runtime/manifest.json'));
+ const catalog=JSON.parse(fs.readFileSync('public/daewanggorae/runtime/content/'+manifest.files['compiled/catalog.json'].file));
+ for(const profile of ['mdeet-1','mdeet-2']) {
+  const pool=catalog.questions.filter(q=>q.profile===profile && audit.points[q.id]).map(q=>({id:q.id,points:audit.points[q.id]}));
+  const original=JSON.stringify(pool),results=new Set();
+  for(let i=0;i<5;i++) {
+   const ids=randomScoredSelection(pool,30,120);
+   assert.equal(ids.length,30);assert.equal(new Set(ids).size,30);
+   assert.equal(ids.reduce((sum,id)=>sum+audit.points[id],0),120);
+   results.add([...ids].sort().join(','));
+  }
+  assert.ok(results.size>1);assert.equal(JSON.stringify(pool),original);
+ }
+});
+test('scored selection preserves count and finds nearest available total for restricted pools',()=>{
+ const {randomScoredSelection}=require('../_lib/exam/selection.ts');
+ const pool=Array.from({length:35},(_,i)=>({id:String(i),points:3}));
+ assert.equal(randomScoredSelection(pool,30,120).length,30);
+ assert.equal(randomScoredSelection(pool,30,120).reduce((sum,id)=>sum+pool[+id].points,0),90);
+ assert.equal(randomScoredSelection(pool,40,160).length,35);
+ assert.deepEqual(randomScoredSelection([],30,120),[]);
+ const remainder=[{id:'a',points:3},{id:'b',points:4},{id:'c',points:5}];
+ const ids=randomScoredSelection(remainder,2,9);
+ assert.equal(ids.reduce((sum,id)=>sum+remainder.find(q=>q.id===id).points,0),9);
+ assert.throws(()=>randomScoredSelection([{id:'bad',points:NaN}],1,4));
+});
