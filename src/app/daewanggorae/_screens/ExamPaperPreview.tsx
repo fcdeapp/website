@@ -10,7 +10,7 @@ import { paperAnswer } from "../_lib/exam/answers";
 import s from "../daewanggorae.module.css";
 import x from "./ExamBuilder.module.css";
 /** Loads the chosen questions, lays them on paper in an isolated frame and prints that frame. */
-export default function PaperPreview({ ids, settings, kind = "questions", onSettings, showForecast = true }: { ids: string[]; settings: PaperSettings; kind?: PaperKind; onSettings: (settings: PaperSettings) => void; showForecast?: boolean }) {
+export default function PaperPreview({ ids, settings, kind = "questions", onSettings, showForecast = true, nativeExport = false }: { ids: string[]; settings: PaperSettings; kind?: PaperKind; onSettings: (settings: PaperSettings) => void; showForecast?: boolean; nativeExport?: boolean }) {
   const [loaded, setLoaded] = useState<Record<string, PaperQuestion | { error: string }>>({});
   const [attempt, setAttempt] = useState(0);
   const pending = useRef(new Set<string>());
@@ -132,7 +132,8 @@ export default function PaperPreview({ ids, settings, kind = "questions", onSett
     setValidating(true); setValidationError("");
     // Open synchronously on iOS to retain the user gesture; populate only after validation.
     const touchDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const tab = touchDevice ? window.open("", "_blank") : null;
+    const nativeBridge = (window as unknown as {ReactNativeWebView?: {postMessage: (value: string) => void}}).ReactNativeWebView;
+    const tab = touchDevice && !nativeBridge ? window.open("", "_blank") : null;
     try {
       // The read-only grading endpoint verifies answer existence and revision. Answers stay
       // out of the question document and are never stored as learner attempts.
@@ -152,6 +153,12 @@ export default function PaperPreview({ ids, settings, kind = "questions", onSett
     setValidating(false);
     const printTitle = paperFilename(documentSettings, ready.length).replace(/\.pdf$/, "");
     doc.title = printTitle;
+    if(nativeBridge) {
+      const root=doc.documentElement.cloneNode(true) as HTMLElement;
+      root.querySelector('#fit')?.remove();
+      nativeBridge.postMessage(JSON.stringify({type:'daewanggorae:exam-pdf',filename:paperFilename(documentSettings,ready.length),html:'<!doctype html>'+root.outerHTML}));
+      return;
+    }
     // iPhone and iPad print the whole tab rather than a frame, so the paper gets a tab of its own.
     const touchMac = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
     if (/iPad|iPhone|iPod/.test(navigator.userAgent) || touchMac) {
@@ -185,7 +192,7 @@ export default function PaperPreview({ ids, settings, kind = "questions", onSett
           <FileDown size={17} aria-hidden /> {validating ? "문항·정답 확인 중" : <>{kind === "questions" ? "문제지" : kind === "answers" ? "정답지" : "해설지"} PDF로 저장</>}
         </button>
       </div>
-      <p className={x.hint}>인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 이 모양 그대로 파일로 받을 수 있습니다.</p>
+      <p className={x.hint}>{nativeExport ? "PDF로 저장한 뒤 파일 앱에 보관하거나 공유할 수 있습니다." : "인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 이 모양 그대로 파일로 받을 수 있습니다."}</p>
       {prepared.error && <div className={x.failed} role="alert">{prepared.error}</div>}
       {validationError && <div className={x.failed} role="alert">PDF 검사를 통과하지 못했습니다. {validationError}<button type="button" onClick={() => void onLoad()}>다시 검사</button></div>}
       {!!failed.length && (

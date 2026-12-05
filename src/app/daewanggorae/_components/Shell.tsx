@@ -61,6 +61,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             path,
           ))
       : path === "/daewanggorae";
+  if(path.replace(/\/$/, '') === '/daewanggorae/practice')return <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko"><main id="whale-content" style={{padding:16}}>{children}</main></div>;
   return (
     <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko">
       <Suspense fallback={null}>
