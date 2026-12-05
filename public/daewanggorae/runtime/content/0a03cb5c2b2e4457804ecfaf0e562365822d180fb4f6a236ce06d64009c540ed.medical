@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "breast-surgery.breast-cancer-local-care.axillary-management",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.002",
+      "sourceSha256": "995624fc567dbf115468a13d6ed7e7313537ed7abef257d3319ccaefbaaa6785",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.003",
+      "sourceSha256": "ff66e7463e17408f0f091f4b64b3b799f9c830953d3799f635ff1e17154fefcb",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.004",
+      "sourceSha256": "9f874548878fe48aa0766da80d91b4ee139e375f9d9fd0c0025329af7bf62878",
+      "sourceLengthUtf16": 260,
+      "annotations": [
+        {
+          "id": "ann.6716a1dd98928c91bc69",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 123,
+            "end": 128,
+            "exact": "영상 의심",
+            "prefix": "어 생검으로 전이가 증명된 림프절은 단순한 ",
+            "suffix": "과 다른 증거를 갖는다. 치료 전 기록에서 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s4.l5",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.extent-staging"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.006",
+      "sourceSha256": "3b5480943d0dbb1cf8b1e83f4b037e17c8d2003af24c39515b0088a137ca579e",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.523ce3a3b8f7539647e6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 187,
+            "end": 233,
+            "exact": "두 전략은 얻는 정보의 양과 근거 집단이 다르므로 기록과 설명에서도 구별해야 한다.",
+            "prefix": "성이어서 곽청을 하지 않는 경로와 다르다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "액와부 축소 치료의 서로 다른 경로와 기준 자료를 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.007",
+      "sourceSha256": "517ab84649115dc44cfdfa0c9633ba3cc7e5d0e960327a5226187ead9748a6f6",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.008",
+      "sourceSha256": "acd7ebee6dac47adb45b4a93b9c370390c6adfa380d9f4c6a780e37d3fb15743",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.009",
+      "sourceSha256": "afb193ee29a62f8dea26fd27d8ade9235819ac1ff8581b46c14bcce93021dd08",
+      "sourceLengthUtf16": 302,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.010",
+      "sourceSha256": "3816bf2b6fa5e7be5f87800eed2c6441a4df37c7dc544fe96acd9bc2c7c5cd9a",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.7234876379dfa70aa0af",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 7,
+            "exact": "유방절제 환자",
+            "prefix": "",
+            "suffix": "에게 Z0011의 조건을 그대로 적용할 수는"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s4.l3",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.breast-operation"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.011",
+      "sourceSha256": "d9ba6d86acbbdab2d5a6e6a82040987f3904f69c013903363c2edf06d3971e37",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.013",
+      "sourceSha256": "7dd7df94255feb8052c673e9d35d904da98b14b86ed4d5ca8cac968ea4e33a50",
+      "sourceLengthUtf16": 229,
+      "annotations": [
+        {
+          "id": "ann.2a0b59604b477ca0f738",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 140,
+            "end": 177,
+            "exact": "처음 양성 부위의 조직 확인과 위치 기록은 이때 중요한 기준점이다.",
+            "prefix": "도와 잔존 병변의 분포를 별도로 평가한다. ",
+            "suffix": " 영상상 반응이 좋다는 사실을 병리학적 완전"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "액와부 축소 치료의 서로 다른 경로와 기준 자료를 구별",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.cb1afc47a3a89c889453",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 194,
+            "end": 203,
+            "exact": "병리학적 완전반응",
+            "prefix": " 기준점이다. 영상상 반응이 좋다는 사실을 ",
+            "suffix": "으로 간주하면 남아 있는 전이를 놓칠 수 있"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s4.l4",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.multimodal-followup"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.014",
+      "sourceSha256": "3df9939d4c303ab33d9e9d26dc614431aaf1c987e7eddbeea5c1fd972ac1d243",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.015",
+      "sourceSha256": "baf44c19e42261554c47469cc532d2191e9f81eb6dd1039f8886980044ef5002",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.016",
+      "sourceSha256": "8c70f3e4323e4a715c1155965deccae4ea0d3a9423bc32fe4bc521721928276a",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.017",
+      "sourceSha256": "e2586e30ddce164302a580a488cf8792934f9f3856d0ad4d5b8efaaf494b9f9a",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.019",
+      "sourceSha256": "4dd3dba92c690db1d596be9217b483911a16bda95b5a88c30e6b4422bbd6f7a9",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.020",
+      "sourceSha256": "177d7e86bba91c10b72b74e3d5c125e994bce26e68dd9c952fe9c8c3860edd2c",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.axillary-management.b.021",
+      "sourceSha256": "0a7b2aef762c0bcbd5cbbf46470bb95a965f19ec13f9daaceff23483e72a5b93",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    }
+  ]
+}

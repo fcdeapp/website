@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "카보닐기의 친핵성 첨가",
+  "en": "Nucleophilic Addition to the Carbonyl Group"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.lo.01",
+   "text": "알데하이드와 케톤의 반응성 차이를 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.lo.02",
+   "text": "아세탈, 이민, 옥심이 생기는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.lo.03",
+   "text": "아세탈을 보호기로 쓰는 원리를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.b.f57881430ade",
+   "type": "heading",
+   "level": 2,
+   "text": "부분 양전하를 띤 탄소"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.b.d74f5a1dbae7",
+   "type": "paragraph",
+   "markdown": "C=O 결합의 탄소는 산소에 전자를 빼앗겨 부분 양전하를 띠므로 친핵체의 공격을 받는다. 알데하이드는 탄소에 붙은 알킬기가 하나뿐이어서 입체 장애가 작고 양전하를 덜어 주는 효과도 작으므로 케톤보다 반응성이 크다. NaBH₄나 LiAlH₄의 수소화 이온이 첨가되면 알코올이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.b.9f92386c3df0",
+   "type": "heading",
+   "level": 2,
+   "text": "알코올과 아민의 첨가"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.b.c024a67cb2fc",
+   "type": "paragraph",
+   "markdown": "산 촉매에서 알코올이 첨가되면 먼저 헤미아세탈이 되고, 알코올이 한 번 더 반응하면서 물이 빠져 아세탈이 된다. 에틸렌 글라이콜 같은 다이올을 쓰면 고리 아세탈이 생긴다. 아세탈은 염기와 친핵체에는 안정하지만 산 수용액에서는 다시 카보닐 화합물로 돌아가므로, 분자의 다른 부분을 염기 조건에서 반응시키는 동안 C=O를 지키는 보호기로 쓰인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.b.3d1fdcdd7a86",
+   "type": "paragraph",
+   "markdown": "1차 아민이 첨가된 뒤 물이 빠지면 C=N 결합을 가진 이민이 생긴다. 하이드록실아민(NH₂OH)과 반응하면 옥심, 하이드라진과 반응하면 하이드라존이 생기며, 모두 물 한 분자가 빠지는 축합이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.nucleophilic-addition.b.df58f84c5407",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 생성물의 분자식을 출발 물질의 합과 비교하여 H₂O가 빠졌는지 확인한다. 빠졌으면 아세탈이나 이민류, 그대로이면 단순 첨가 생성물이다."
+  }
+ ],
+ "keyFacts": [
+  "알데하이드 > 케톤 (반응성)",
+  "아세탈: 산 촉매로 생성·분해, 염기에 안정",
+  "1차 아민 + C=O → 이민(C=N) + H₂O"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.acetal",
+   "ko": "아세탈",
+   "en": "acetal",
+   "definition": "한 탄소에 OR기 두 개가 결합한 작용기"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.cyclohexanone-additions.001",
+  "question.mdeet.chem.organic.conjugate-addition.001",
+  "question.mdeet.chem.organic.cyanohydrin-hydrolysis.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.carbonyl.hydride-reduction",
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+  "mdeet-organic-chemistry.carbonyl.aldol-enolate",
+  "mdeet-organic-chemistry.carbonyl.carboxylic-acids"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.nucleophilic-addition.json",
+ "prerequisites": []
+}

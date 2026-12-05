@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.electrochemistry.nernst-equation",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "electrochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "네른스트 식과 자유 에너지",
+  "en": "The Nernst Equation and Free Energy"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.lo.01",
+   "text": "표준 전지 전위와 ΔG°, 평형 상수의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.lo.02",
+   "text": "네른스트 식으로 비표준 조건의 전지 전위를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.lo.03",
+   "text": "전위가 세기 성질임을 이해한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.b.427fa91c6571",
+   "type": "heading",
+   "level": 2,
+   "text": "전위와 자유 에너지"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.b.2e9c0694e89e",
+   "type": "paragraph",
+   "markdown": "화학 전지가 할 수 있는 최대 전기적 일은 자유 에너지 감소량과 같다. 옮겨지는 전자의 몰수를 <i>n</i>, 패러데이 상수를 <i>F</i>라 하면 Δ<i>G</i> = −<i>nFE</i>이고, 표준 상태에서는 Δ<i>G</i>° = −<i>nFE</i>°이다. <i>E</i>° > 0이면 Δ<i>G</i>° < 0이므로 표준 상태에서 자발적이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.b.7a9874789ec2",
+   "type": "paragraph",
+   "markdown": "전위는 전자 1몰당 에너지에 해당하는 세기 성질이다. 반응식의 계수를 2배로 하면 <i>n</i>과 Δ<i>G</i>°는 2배가 되지만 <i>E</i>°는 변하지 않는다. 그래서 반쪽 반응의 표준 환원 전위를 조합할 때 계수를 곱하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.b.f9a2be8979e5",
+   "type": "heading",
+   "level": 2,
+   "text": "농도가 바뀌면"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.b.d0fe0926c801",
+   "type": "paragraph",
+   "markdown": "Δ<i>G</i> = Δ<i>G</i>° + <i>RT</i> ln <i>Q</i>를 전위로 바꾸면 네른스트 식이 된다. 25 ℃에서 상용로그로 쓰면 다음과 같다. 반응물 농도가 크거나 생성물 농도가 작을수록 <i>Q</i>가 작아져 전위가 커진다. 전지가 방전되어 평형에 이르면 <i>E</i> = 0, <i>Q</i> = <i>K</i>이므로 log <i>K</i> = <i>nE</i>°/0.0592이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.b.70b71dede254",
+   "type": "equation",
+   "latex": "E = E^\\circ - \\frac{0.0592\\,\\mathrm{V}}{n}\\log Q",
+   "caption": "25 ℃에서의 네른스트 식"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.nernst-equation.b.694f85a7316b",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 네른스트 식 문제는 전지 반응식에서 Q를 먼저 쓰고(고체는 제외), n을 확인한 뒤 log Q의 부호로 전위가 E°보다 큰지 작은지를 예상하고 계산한다."
+  }
+ ],
+ "keyFacts": [
+  "ΔG° = −nFE°, log K = nE°/0.0592 (25 ℃)",
+  "E는 세기 성질: 계수와 무관",
+  "E = E° − (0.0592/n) log Q, 평형에서 E = 0"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.nernst-equation",
+   "ko": "네른스트 식",
+   "en": "Nernst equation",
+   "definition": "전지 전위를 표준 전지 전위와 반응 지수로 나타낸 식"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.nernst-zn-cu.001",
+  "question.mdeet.chem.general.cell-potential-free-energy.001",
+  "question.mdeet.chem.general.hydrogen-electrode-ph.001",
+  "question.mdeet.chem.general.cell-potential-temperature.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.electrochemistry.electrolysis",
+  "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+  "mdeet-general-chemistry.electrochemistry.standard-potentials",
+  "mdeet-general-chemistry.electrochemistry.galvanic-cell",
+  "mdeet-general-chemistry.electrochemistry.concentration-cells",
+  "mdeet-general-chemistry.electrochemistry.combining-potentials"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/electrochemistry/sections/mdeet-general-chemistry.electrochemistry.nernst-equation.json",
+ "prerequisites": []
+}

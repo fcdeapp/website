@@ -1,0 +1,97 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.buffers",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "완충 용액",
+  "en": "Buffer Solutions"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.buffers.lo.01",
+   "text": "완충 용액의 pH를 헨더슨-하셀바흐 식으로 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.buffers.lo.02",
+   "text": "강산·강염기를 넣었을 때의 변화를 양적 관계로 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.buffers.lo.03",
+   "text": "완충 용량의 의미를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.buffers.b.96c99a983e59",
+   "type": "heading",
+   "level": 2,
+   "text": "짝산과 짝염기의 쌍"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.buffers.b.5e9596f4b219",
+   "type": "paragraph",
+   "markdown": "약산과 그 짝염기(또는 약염기와 그 짝산)를 비슷한 양으로 섞은 용액은 강산이나 강염기를 조금 넣어도 pH가 크게 변하지 않는다. 넣은 H⁺는 짝염기 A⁻와 반응해 HA가 되고, 넣은 OH⁻는 HA와 반응해 A⁻가 되기 때문이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.buffers.b.8b7c966428ee",
+   "type": "equation",
+   "latex": "\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}",
+   "caption": "같은 부피 안에서는 농도 비 대신 몰수 비를 써도 된다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.buffers.b.c723382c3624",
+   "type": "paragraph",
+   "markdown": "[A⁻] = [HA]일 때 pH = pKa이며, 이때 완충 작용이 가장 크다. 넣은 강산의 양이 짝염기의 양을 넘으면 완충 작용이 사라진다. 비교 대상인 순수한 물은 강산 0.02 mol만 넣어도 pH가 7에서 1.7로 떨어진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.buffers.b.216fb6745281",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 완충 용액 조성과 첨가한 강산·강염기의 몰수가 주어진다. 반응 전·후 몰수 표를 먼저 쓰고, 남은 HA와 A⁻의 비로 pH를 구한다."
+  }
+ ],
+ "keyFacts": [
+  "[A⁻] = [HA]이면 pH = pKa",
+  "강산은 A⁻를 HA로 바꾼다.",
+  "완충 작용은 pKa 근처에서 가장 크다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.buffer-solution",
+   "ko": "완충 용액",
+   "en": "buffer solution",
+   "definition": "약산과 짝염기를 함께 포함해 pH 변화를 줄이는 용액"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.buffer-strong-acid.001",
+  "question.mdeet.chem.general.buffer-capacity.001",
+  "question.mdeet.chem.general.buffer-partial-neutralization.001",
+  "question.mdeet.chem.general.ph-mixing-acetate-hcl.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-general-chemistry.acid-base.weak-acid-titration",
+  "mdeet-general-chemistry.acid-base.polyprotic",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.acid-base.indicators",
+  "mdeet-general-chemistry.acid-base.acid-strength-structure"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.buffers.json",
+ "prerequisites": []
+}

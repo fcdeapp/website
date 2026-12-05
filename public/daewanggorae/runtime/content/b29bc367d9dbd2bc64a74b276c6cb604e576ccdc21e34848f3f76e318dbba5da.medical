@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiation-oncology.planning-toxicity.targets-motion",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.002",
+      "sourceSha256": "080f1fbb6af5a796937912aebbee31319ffd31f2c0bd2b8571174c84ec879295",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.003",
+      "sourceSha256": "5290002cc36132008286279b7f614094e4e54cc75b495a92c011df4c7e7b35cc",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.004",
+      "sourceSha256": "b871fad318959576c7578ceaa08a2c088cce7b4362d78d00d1e708b13cab8a50",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.005",
+      "sourceSha256": "f3c52d2b0ce9f6ea9bac544ccbc8cb7b4f0c575ff690c12f41427d1936df688e",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.cf34ba73f9d93341a1bf",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 5,
+            "exact": "조영 CT",
+            "prefix": "",
+            "suffix": "는 혈관과 종괴의 관계를, MRI는 일부 연부조직 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiology.ct.attenuation-contrast",
+          "targetDocumentId": "radiology.ct.attenuation-contrast"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.007",
+      "sourceSha256": "ba7481cd306882f75491746e5723a7384e9e6de012469c4d4188f0efe48d9fd6",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.e22fb5cd7035f09bb8fe",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 94,
+            "end": 146,
+            "exact": "CTV에 포함되는 미세 침범의 판단과 PTV를 만드는 위치 여유의 판단은 서로 다른 질문이다.",
+            "prefix": "의 불확실성을 계획에 반영하는 기하학적 도구이다. ",
+            "suffix": " 영상유도로 위치 재현성이 좋아지면 일부 기하학적 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.008",
+      "sourceSha256": "339eb6a8eb0527229e8840e3b97f31ae5f33f29f68ab9ab5e90520dd1a203992",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.6f85b588cfea2df7967a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 178,
+            "end": 185,
+            "exact": "숨참기나 추적",
+            "prefix": " 전략에 똑같이 필요한 고정 단계인 것은 아니다. ",
+            "suffix": "을 사용하는 경우에는 그 전략에서 실제로 남는 변동"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.external-techniques",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.external-techniques"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.009",
+      "sourceSha256": "4b6e03062f2f90e4ff2d12bb7d2cca1c063e18979c458301e3a64b34af474b32",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.eae7d3f6c76101e79e27",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 104,
+            "end": 139,
+            "exact": "분할 횟수가 많다고 지속되는 편향까지 저절로 사라지지는 않는다.",
+            "prefix": "은 선량 경계를 흐리게 하는 효과를 낼 수 있다. ",
+            "suffix": " 초기 기준 영상과 고정 장치, 반복 영상의 이동 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.010",
+      "sourceSha256": "5214066ab112c5c4c9fadfd5c3f3ea6c24df2ba1376bc1c84a4aae8f0608b62e",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.011",
+      "sourceSha256": "42830960411e6edfe9ad2d9fb62bd3848f6ccf7944056bf32af0eecbb8ae3673",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.013",
+      "sourceSha256": "6c7a874b67e59e5f9199d642f96a96eec99e7782694da11693bb7801c7a73c25",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.2dc98af16b1b6fd635f9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 104,
+            "end": 109,
+            "exact": "선량 지표",
+            "prefix": "전체 외곽과 실제 평가할 부분을 일관되게 정의해야 ",
+            "suffix": "를 비교할 수 있다. 예를 들어 같은 이름의 장기도"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.dose-distribution",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.dose-distribution"
+        },
+        {
+          "id": "ann.316f7be4dc00e4420167",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 183,
+            "end": 225,
+            "exact": "윤곽의 정의는 계산 뒤 붙이는 이름이 아니라 계산 결과를 규정하는 입력이다.",
+            "prefix": "렸는지에 따라 평균 선량과 체적 비율이 달라진다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.014",
+      "sourceSha256": "bb471678a7dbf4ea0b39d054003a20484e0d9b9fb3e624004da31113cb194c5d",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.015",
+      "sourceSha256": "06d25f4dd1577279d63ebe3c2fcda384d177866bfe7e439a79af38785e80cc83",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.016",
+      "sourceSha256": "d62730b50284bce1d3283c598475652105768bb7af1ea4a5d1f1c1851acd52a0",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.018",
+      "sourceSha256": "49b87055a1e77360c3825c167bca8945ab9f8314ea33775499a7a65b304ec634",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.019",
+      "sourceSha256": "2e00c205869552d67003d144778d3f40c25fc118e930ef8b3b7c399d9b7aee95",
+      "sourceLengthUtf16": 196,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.020",
+      "sourceSha256": "ff3771b92c5194fafe519418c37e5be76e6ad5ea1f667abeaf78e33fac72dcb8",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.021",
+      "sourceSha256": "28218e4fa7166c6ae6d18bb1b686d07bb04e5c5587247363570aebbbfbc69d79",
+      "sourceLengthUtf16": 210,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.023",
+      "sourceSha256": "c75634b8f2ac7b42d88b113f31e8cb95f528e90382467e11e9b162b6230902c5",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.targets-motion.b.024",
+      "sourceSha256": "2a4f5a3ae1663bac594b5d32c1788c29d5a1b5056582f96e4dae84719c412327",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    }
+  ]
+}

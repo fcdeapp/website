@@ -107,7 +107,16 @@ test("every authored lesson, question, scene and diagram resolves", () => {
       assert.ok(lessons.has(id), id);
   }
   for (const e of catalog.questions) {
-    const q = read(e.path);
+    const raw = read(e.path);
+    if (raw.schemaVersion === '2.0.0') {
+      const revisions = read('compiled/question-revisions.json');
+      const binding = revisions.candidates.find(q=>q.id===e.id);
+      assert.ok(binding && binding.path===e.path && !e.lessonId);
+      assert.equal(raw.response.options.length,5);
+      assert.equal(raw.answer,undefined);
+      continue;
+    }
+    const q=raw;
     parseQuestionMedia(q.media);
     assert.ok(lessons.has(q.lessonId));
     assert.ok(q.options.length >= 2);

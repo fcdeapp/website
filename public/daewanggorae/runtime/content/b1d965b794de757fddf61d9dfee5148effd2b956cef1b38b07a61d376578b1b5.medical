@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "thoracic-surgery",
+  "title": {
+    "ko": "심장혈관흉부외과"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "thoracic-surgery.chapter.pleura",
+      "path": "domains/06-surgery/subjects/thoracic-surgery/chapters/pleura/chapter.json"
+    },
+    {
+      "id": "thoracic-surgery.chapter.pulmonary-resection",
+      "path": "domains/06-surgery/subjects/thoracic-surgery/chapters/pulmonary-resection/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "thoracic-surgery.plan.001",
+    "thoracic-surgery.plan.002",
+    "thoracic-surgery.plan.003",
+    "thoracic-surgery.plan.004",
+    "thoracic-surgery.plan.005",
+    "thoracic-surgery.plan.006",
+    "thoracic-surgery.pleura.pneumothorax",
+    "thoracic-surgery.pulmonary-resection.operability-reserve",
+    "thoracic-surgery.pulmonary-resection.anatomic-resection",
+    "thoracic-surgery.pulmonary-resection.oncologic-selection",
+    "thoracic-surgery.pulmonary-resection.air-leak-pleural-space",
+    "thoracic-surgery.pulmonary-resection.recovery-complications"
+  ]
+}

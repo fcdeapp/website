@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ophthalmology.glaucoma.angle-closure",
+  "subjectId": "ophthalmology",
+  "chapterId": "glaucoma",
+  "path": "domains/09-clinical-diagnostics/subjects/ophthalmology/chapters/glaucoma/sections/ophthalmology.glaucoma.angle-closure.json",
+  "title": {
+    "ko": "폐쇄각의 해부학적 기전과 평가",
+    "en": "Anatomic Mechanisms and Assessment of Angle Closure"
+  },
+  "learningObjectives": [
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.lo.01",
+      "text": "폐쇄각의증·폐쇄각·폐쇄각녹내장을 각·안압·신경 소견으로 구분한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.lo.02",
+      "text": "동공차단·고원홍채·수정체·후방 압박 기전을 검사와 치료에 연결한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.lo.03",
+      "text": "급성 각 폐쇄의 긴급 관리와 양안 평가 및 예방 시술의 적용 범위를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.001",
+      "type": "heading",
+      "text": "전방각 접촉과 손상 단계의 구분",
+      "level": 2
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.002",
+      "type": "paragraph",
+      "markdown": "전방각은 각막 주변부와 홍채 뿌리 사이에서 섬유주 유출로에 접근하는 공간이다. 주변 홍채가 섬유주에 닿으면 방수가 배출되는 입구가 가려지며, 이 접촉이 넓거나 오래 지속될수록 안압 상승과 영구적 유착의 가능성이 커진다. 중심 전방이 어느 정도 깊어 보이는 눈에서도 주변부만 좁을 수 있으므로 중심 깊이만으로 전방각 전체를 판정하지 않는다. 세극등으로 주변 전방 깊이를 추정하는 검사는 위험을 선별하는 데 유용하지만, 홍채와 섬유주의 실제 접촉 범위와 유착을 확인하는 전방각경검사를 대신하지 않는다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.003",
+      "type": "paragraph",
+      "markdown": "전방각경검사에서는 조명과 렌즈 압력 자체가 관찰 대상을 바꿀 수 있다. 밝은 빛으로 동공이 수축하거나 렌즈로 각막을 과하게 누르면 원래 좁았던 각이 열려 보일 수 있으므로, 어두운 환경에서 최소한의 빛으로 먼저 관찰하고 필요한 경우 압박검사를 추가한다. 압박 시 홍채가 뒤로 이동하며 열리는 부위는 접촉성 폐쇄를 시사한다. 반면 주변홍채앞유착(peripheral anterior synechiae, PAS)이 형성된 부위는 같은 조작으로 분리되지 않아 유출로의 지속적인 폐쇄를 나타낸다. 검사 기록에는 폐쇄의 범위와 유착을 구분해 남긴다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.004",
+      "type": "paragraph",
+      "markdown": "일차폐쇄각의 단계는 전방각 소견, 안압, 시신경 손상을 함께 사용해 나눈다. 일차폐쇄각의증은 폐쇄를 일으킬 만한 홍채섬유주 접촉이 있으나 안압 상승, 유착, 녹내장성 시신경 손상이 확인되지 않은 상태다. 일차폐쇄각에서는 안압 상승이나 유착이 나타나며, 녹내장성 시신경병증까지 동반하면 일차폐쇄각녹내장에 해당한다. 진료 시점의 안압이 낮아졌더라도 이미 생긴 신경 손상이 사라지는 것은 아니다. 접촉 범위의 구체적인 판정 기준은 적용하는 지침과 검사 조건을 밝혀 사용해야 한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.005",
+      "type": "paragraph",
+      "markdown": "급성과 만성이라는 구분은 이러한 손상 단계와 별개의 시간적 특성을 가리킨다. 급격한 각 폐쇄와 안압 상승은 신경 손상의 확정 여부와 관계없이 응급 평가 대상이며, 만성 폐쇄는 통증 없이 유착과 손상이 축적되기도 한다. 따라서 급성 발작이 없었다는 병력만으로 폐쇄각 질환을 배제할 수 없다. 전안부 OCT는 홍채와 각의 형태를 보완해 보여 주지만, 빛·자세에 따른 변화와 영상에서 접촉을 판정하는 방식이 전방각경검사와 다르므로 두 결과를 같은 측정값처럼 치환하지 않는다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.006",
+      "type": "heading",
+      "text": "동공차단과 동공을 우회하지 않는 폐쇄",
+      "level": 2
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.007",
+      "type": "paragraph",
+      "markdown": "동공차단에서는 후방에서 전방으로 넘어가는 방수의 흐름에 저항이 생긴다. 홍채 뒤쪽 압력이 앞쪽보다 상대적으로 높아지면 주변 홍채가 앞으로 볼록해져 섬유주를 덮는다. 레이저 주변홍채절개술은 홍채 주변부에 별도의 통로를 만들어 앞뒤 압력차를 줄이는 치료다. 이 통로는 섬유주나 쉴렘관을 직접 뚫는 것이 아니며, 동공차단을 풀어 홍채가 유출로에서 물러날 수 있게 한다. 이미 넓은 유착이나 섬유주 기능 손상이 남아 있으면 통로가 열려도 안압 상승이 지속될 수 있다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.008",
+      "type": "paragraph",
+      "markdown": "고원홍채 형태에서는 섬모체돌기의 위치와 주변 홍채 지지가 각의 협소에 기여한다. 중심 전방이 비교적 깊어도 홍채 뿌리가 앞으로 지지되면 주변 각은 좁게 유지된다. 전방각 압박검사에서 홍채 윤곽이 두 번 솟는 형태가 관찰될 수 있으며, 초음파생체현미경검사는 홍채 뒤쪽의 섬모체 구조를 확인하는 데 도움이 된다. 동공차단 요소가 함께 있으면 홍채절개술로 일부 개선되지만, 개통된 절개공이 있는데도 폐쇄가 남는 경우에는 비차단 기전을 다시 평가해야 한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.009",
+      "type": "paragraph",
+      "markdown": "수정체는 두께와 위치를 통해 홍채 앞 공간에 영향을 준다. 수정체가 전방으로 돌출되거나 팽창하면 주변 전방이 더 좁아지고 동공차단이 심해질 수 있다. 반면 홍채 뒤에서 안구 내용물이 앞으로 밀리는 경우에는 홍채와 수정체가 함께 전진해 중심과 주변 전방이 모두 얕아질 수 있다. 포도막 삼출이나 일부 수술 후 상태가 이러한 후방 압박 기전을 일으킨다. 폐쇄각이라는 공통된 모양을 보더라도 수정체의 문제인지, 동공차단인지, 후방 압박인지를 구별해야 약물과 시술의 방향이 정해진다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.010",
+      "type": "paragraph",
+      "markdown": "약물 병력은 이런 구분에 직접 연결된다. 산동을 유발하는 약물은 해부학적으로 좁은 각에서 동공차단성 폐쇄를 촉진할 수 있다. 토피라메이트와 관련된 일부 급성 폐쇄는 섬모체맥락막 삼출과 전방 이동이 기전이어서 양안에 발생할 수 있으며, 동공차단을 전제로 한 홍채절개술만으로 해결되지 않는다. 근시성 굴절 변화와 중심 전방의 급격한 얕아짐은 이 상황을 의심하는 단서다. 원인 약물의 조정과 염증·삼출의 처치는 투약 목적과 전신 상태를 함께 검토해 결정한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.011",
+      "type": "heading",
+      "text": "급성 폐쇄에서 압력과 원인을 함께 다루는 이유",
+      "level": 2
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.012",
+      "type": "paragraph",
+      "markdown": "급성 각 폐쇄에서는 안통, 두통, 시력 저하, 빛 주위 무지개 번짐과 함께 구역·구토가 나타날 수 있다. 각막부종은 안압 상승으로 각막의 투명성이 손상된 결과이며, 중간 정도로 확대되고 반응이 둔한 동공이 동반되기도 한다. 충혈안에서 통증·시력 저하의 해석은 이 증상을 보이는 다른 응급 질환과의 구별을 다룬다. 폐쇄각이 의심되는 경우에는 시력, 안압, 각막과 동공, 전방 깊이 및 가능한 전방각 소견을 신속히 확인하며 증상이 가라앉을 때까지 관찰만 하지는 않는다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.013",
+      "type": "paragraph",
+      "markdown": "초기 치료는 높은 안압을 낮춰 각막과 시신경의 부담을 줄이면서 폐쇄 기전을 확인할 수 있는 상태를 만드는 데 목적이 있다. 방수 생성을 억제하는 국소 약물과 필요에 따른 전신 약물이 사용되며, 선택은 심폐 기능과 신기능, 전해질·산염기 상태에 영향을 받는다. 전신 탄산탈수효소억제제와 고삼투압제는 각각 대사 및 체액 부담을 일으킬 수 있어 모든 환자에게 같은 조합으로 투여하지 않는다. 각막 혼탁이 줄어 동공차단을 직접 해소할 수 있게 되면 홍채절개술 등의 근본 처치로 연결한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.014",
+      "type": "paragraph",
+      "markdown": "축동제의 효과도 기전에 따라 달라진다. 동공차단성 폐쇄에서 홍채를 당겨 각을 여는 데 도움이 될 수 있지만, 매우 높은 안압으로 홍채괄약근이 허혈 상태이면 초기 반응이 약할 수 있다. 수정체성 또는 후방 압박 기전에서는 섬모체와 홍채수정체의 위치 변화 때문에 축동이 오히려 폐쇄를 악화시킬 수 있다. 따라서 안압이 높고 각이 닫혔다는 소견만으로 축동제를 반복하는 방식은 적절하지 않다. 치료 전후 전방 깊이, 동공과 각의 변화를 다시 관찰해야 기전 판단과 실제 반응이 맞는지 확인할 수 있다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.015",
+      "type": "paragraph",
+      "markdown": "일차 동공차단성 급성 발작이 한쪽에서 일어났다면 반대쪽 눈의 해부학적 위험도 함께 평가한다. 증상이 없는 반대쪽 눈에도 좁은 각이 있으면 예방적 홍채절개술이 필요한 경우가 많다. 그러나 이 상황과 건강검진에서 우연히 좁은 각만 발견된 사람의 예방 전략은 위험의 크기가 다르다. 양안 평가에는 전방각과 유착, 안압, 시신경 상태가 포함되며, 발작을 보인 눈은 급성기가 지나도 남은 유출 장애와 신경 손상을 확인하는 추적이 필요하다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.016",
+      "type": "heading",
+      "text": "예방적 시술과 수정체 제거의 적용 범위",
+      "level": 2
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.017",
+      "type": "paragraph",
+      "markdown": "폐쇄각의증 전체에 같은 예방 시술을 적용할 근거는 제한적이다. ZAP 연구는 중국 지역사회에서 선별된 양안 폐쇄각의증 환자의 한쪽 눈을 홍채절개술로 치료하고 반대쪽 눈과 비교했다. 치료는 연구에서 정한 폐쇄각 관련 복합 사건을 줄였지만 절대 발생률 자체가 낮았다. 이 결과는 이미 발작을 겪은 반대쪽 눈의 높은 위험을 부정하지 않으며, 관찰된 사건 감소를 곧바로 모든 의증 환자의 실명 예방 효과로 해석해서도 안 된다. 개인의 기저 위험과 연구의 결과 지표를 나누어 적용해야 한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.018",
+      "type": "paragraph",
+      "markdown": "추적이나 응급 진료에 접근하기 어려운 상황, 반복적인 산동의 필요, 유일하게 기능하는 눈과 같은 조건은 예방 전략의 판단에 영향을 준다. 이때 해부학적 협소 정도와 유착 유무를 함께 검토하며, 시술의 잠재 이익을 일시적 안압 상승·염증 등 위해와 비교한다. 경과 관찰을 선택한 경우에도 각 폐쇄 증상의 발생 양상과 재평가 계획을 임상 기록에 남겨야 한다. 전방각이 좁다는 설명만 하고 안압과 신경 상태의 기초 자료를 남기지 않으면 이후 질환 단계가 바뀌었는지 판단하기 어렵다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure.b.019",
+      "type": "paragraph",
+      "markdown": "수정체 제거는 전방 공간을 늘리고 동공차단 요소를 줄일 수 있다. EAGLE 연구에서는 백내장이 없는 50세 이상 중 새로 진단된 일차폐쇄각이면서 안압이 30 mmHg 이상이거나 일차폐쇄각녹내장이 있는 환자를 대상으로 조기 수정체 제거와 홍채절개술 중심의 표준 치료를 비교했다. 이러한 선택된 대상에서 얻은 결과를 안압과 신경이 정상인 모든 좁은 각에 확대할 수는 없다. 수술의 해부학적 이득과 수술 위험, 남은 시기능, 유착 범위를 함께 고려해야 하며, 각이 넓어진 뒤에도 기존 신경 손상의 진행 여부는 별도로 추적한다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "2022 RCOphth 지침은 발행 연도와 검토기한을 구분했으며 2025 EGS와 함께 대조했다. 실제 응급 처방·술기 프로토콜은 제시하지 않았다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "ophthalmology.glaucoma.aqueous-neuropathy",
+    "ophthalmology.glaucoma.structure-function",
+    "ophthalmology.glaucoma.open-angle",
+    "ophthalmology.glaucoma.secondary-treatment"
+  ],
+  "prerequisites": [
+    "ophthalmology.red-eye.pain-vision"
+  ]
+}

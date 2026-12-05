@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "toxicology.common-overdoses.opioids-sedatives",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.002",
+      "sourceSha256": "7c01fbd14fa48841d48913e4cae43f01c9a420d9e234182373030a2c4a7dc11b",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.003",
+      "sourceSha256": "41bed4aef557b00dbb07613e629eef185feb15c380ce682db06cb3d7ab6b2677",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.004",
+      "sourceSha256": "630269940ebd15eb4f15f9043b5dba49474033106125a014eaa0602fc6830c30",
+      "sourceLengthUtf16": 204,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.006",
+      "sourceSha256": "da112b3de46a7d230e32c4bfe4f686d631047dd53aadd83bb45f5b934d963afb",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.bd5665857db4cc3b0c79",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 179,
+            "end": 183,
+            "exact": "혈액가스",
+            "prefix": "다. 호흡의 깊이와 규칙성, 기도 소리 및 ",
+            "suffix": "나 적합한 호기말 이산화탄소 감시를 임상 상"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.laboratory-medicine.acid-base.blood-gas-interpretation",
+          "targetDocumentId": "laboratory-medicine.acid-base.blood-gas-interpretation"
+        },
+        {
+          "id": "ann.5e86249d0ce3cbe8f763",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 29,
+            "end": 33,
+            "exact": "폐포환기",
+            "prefix": "정은 혈색소의 산소포화도를 보여주며 충분한 ",
+            "suffix": "를 직접 확인하는 장치는 아니다. 보충 산소"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.critical-care.respiratory.ventilation-oxygenation",
+          "targetDocumentId": "critical-care.respiratory.ventilation-oxygenation"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.007",
+      "sourceSha256": "bbd5329c529e0649d05a2cd8e7447ff5ab7bc8aa258c4c0edb6b80e354ea7eb7",
+      "sourceLengthUtf16": 208,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.008",
+      "sourceSha256": "56d7c22d38c51f7cf79bec97a01ff80e5d4886bd27fe40b8999cedf8d74354b4",
+      "sourceLengthUtf16": 192,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.010",
+      "sourceSha256": "c22e96192128f40e543867a6eb22b9c421be5813af91f92f073323e2993f412b",
+      "sourceLengthUtf16": 205,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.011",
+      "sourceSha256": "427711a7c8a29fbddf59b7735bec1abb6467da530a12d1edd20267bbb0425ad5",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.929c52ac18676a723a00",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 38,
+            "end": 59,
+            "exact": "재진정과 호흡 억제가 돌아올 수 있다.",
+            "prefix": "보다 오래 지속되면 처음 호흡이 회복된 뒤 ",
+            "suffix": " 이 변화는 첫 처치가 아무 효과가 없었다는"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "원인 약물과 길항제의 작용시간 차이",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.012",
+      "sourceSha256": "0fe60eb7b3106af28b82128eccb343d4a6796d1748861be5e9590a4b931a20b0",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.014",
+      "sourceSha256": "c71fe105716242a237a001e4ed6c2568f2405d54b3912d945062135eb4c3bd4e",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.015",
+      "sourceSha256": "975e25632909d448251b79835c9a570f524d3ddf7e33f8746e9bf0d1daa1f098",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.2a2c45c37e8ccb1ef27b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 13,
+            "end": 33,
+            "exact": "효과적인 자발환기의 회복과 기도 보호",
+            "prefix": "맥박이 있는 환자에서는 ",
+            "suffix": "가 중요한 반응이다. 환자를 즉시 완전히 각"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "임상 역전의 실제 목표",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.016",
+      "sourceSha256": "3f77a4c98904869ae28d3cda3b8acb0b6dc88d8c7620e899c2bbde98e85486a3",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.018",
+      "sourceSha256": "d76bc4d2f62c27b1e2bd099a5f46eeed800deaa24a23a1f201986240d736f151",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.019",
+      "sourceSha256": "46263e3858bc6c2c2ac7acf77dea8c7097b35703af5af6235f211c728a4d8d77",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.021",
+      "sourceSha256": "a9078e65fb3df65997bd1c2e224e997499ae9e1dd8eda64ace86df200262119c",
+      "sourceLengthUtf16": 227,
+      "annotations": [
+        {
+          "id": "ann.6d5b82ac6b144414fdee",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 180,
+            "end": 227,
+            "exact": "원인이 불명확한 혼수 환자에게 진단적 각성제처럼 일괄 투여하는 방식은 적절하지 않다.",
+            "prefix": "가 드러날 수 있어 특히 주의가 필요하다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "플루마제닐 선별 사용의 이유",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.022",
+      "sourceSha256": "8c3d288d16951ccb3921b1aecde206bcd6319f9d2a84f77cabf77a63b912a394",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.37cf36c6674181707678",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 115,
+            "end": 123,
+            "exact": "삼환계 항우울제",
+            "prefix": " 및 심전도를 평가하여 대상자를 선별한다. ",
+            "suffix": " 같은 심장독성·경련 유발 약물이 함께 있을"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E02.cardiotoxic-poisoning",
+          "targetDocumentId": "toxicology.common-overdoses.cardiotoxic-drugs"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.023",
+      "sourceSha256": "9509b3aba535c0ef1e9e24b62cfe0c87bf30d091b0b7ecd401d1324644f7fd40",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.025",
+      "sourceSha256": "b1b56892c8ae18242ccf006f228ff234e194a3a8b4bd01f1b127cc3b0e5e2738",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.026",
+      "sourceSha256": "b3759bdda8793c20c4ff62061a4947399fc04d227a4a495912a4a6ef70ae8e80",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.028",
+      "sourceSha256": "19faf6e6b544b550ade3f4571e3f6e0eff3d2f718640730f614c177f9eba00aa",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.opioids-sedatives.b.029",
+      "sourceSha256": "fd07fe12130b6fda27b128509748351b5d6303f8847ab98fcb23ae6ce124afd8",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    }
+  ]
+}

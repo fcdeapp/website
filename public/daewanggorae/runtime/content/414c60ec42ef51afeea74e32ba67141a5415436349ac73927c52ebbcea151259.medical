@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.002",
+      "sourceSha256": "ddde06660f3e99db3f4e30879bb6f51b789a04cd9e1652f805cc366a4e3e7350",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.cf282e687c6b4d924a69",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 125,
+            "end": 130,
+            "exact": "조직 진단",
+            "prefix": "이나 미분화암, 림프종에 그대로 옮길 수는 없다. ",
+            "suffix": "과 영상이 어떤 질환을 가리키는지 먼저 확인하고, "
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.cytology-uncertainty",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty"
+        },
+        {
+          "id": "ann.e4fd7c101d97eadb5157",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 169,
+            "end": 175,
+            "exact": "림프절 치료",
+            "prefix": "을 가리키는지 먼저 확인하고, 원발 병변의 제거와 ",
+            "suffix": ", 이후 방사성요오드 치료 및 장기 추적이 각각 어"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.nodes-local-invasion",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.003",
+      "sourceSha256": "09e150752daee55ca439806da4a79aee0a4378e571c3ea82cb04b135ee5f4c2d",
+      "sourceLengthUtf16": 220,
+      "annotations": [
+        {
+          "id": "ann.fa3fc135e31c0b945460",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 33,
+            "end": 38,
+            "exact": "칼슘 조절",
+            "prefix": "에는 생존과 재발 위험의 감소뿐 아니라 음성·연하·",
+            "suffix": " 및 호르몬 기능의 보존이 포함된다. 사망 위험이 "
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.calcium-voice-followup",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.004",
+      "sourceSha256": "4db6aaacceb66d8dd453dec4c2910fe959288965985186f76004d114361e964a",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.006",
+      "sourceSha256": "b88ab387c29f0debd47e58ac32ca77d3be87cf909222b51b693e63a68a14f8d8",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.a1e40d189f96e2c04bc7",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 120,
+            "end": 126,
+            "exact": "호르몬 공급",
+            "prefix": " 노출되는 위험이 다르다. 엽절제 후 남은 조직이 ",
+            "suffix": "을 유지할 가능성이 있지만, 기존 갑상샘염이나 기능"
+          },
+          "conceptId": "reader.section.endocrinology.thyroid.hormone-synthesis",
+          "targetDocumentId": "endocrinology.thyroid.hormone-synthesis"
+        },
+        {
+          "id": "ann.0b57fc82ff5f0ecbdd5e",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 76,
+            "end": 82,
+            "exact": "반대쪽 신경",
+            "prefix": "는 양쪽 조직을 제거하는 범위를 가지며 두 수술은 ",
+            "suffix": "과 부갑상샘 혈류에 노출되는 위험이 다르다. 엽절제"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid.recurrent-laryngeal-nerve",
+          "targetDocumentId": "endocrine-surgery.thyroid.recurrent-laryngeal-nerve"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.007",
+      "sourceSha256": "2dc9b7a3c75668b5fa0873366edfd1529c671aa64e4cf3838a8379848ca95d5f",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.009",
+      "sourceSha256": "59decb7da787b933c26185e7a501c67309ca5b801fefb724092167b059c72f8e",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.ff3c5506286bf5b99bd0",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 181,
+            "end": 212,
+            "exact": "수술 여부를 판단한 뒤 어떤 범위가 적절한지를 묻는 권고",
+            "prefix": " 갑상샘암을 모두 즉시 수술하라는 의미가 아니다. ",
+            "suffix": "라는 점을 보존해야 한다."
+          },
+          "level": "key",
+          "reason": "수술 시행 여부와 범위의 다른 질문",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.010",
+      "sourceSha256": "5a79db4c2321eeb1e8c7f4cd362f1da71f96309d68d1f8a2c5be8f0d96aeebfd",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.011",
+      "sourceSha256": "c5ce14e42a06cc0db80395599b647ea1c0b6d2bf3313e4616cef887010693631",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.012",
+      "sourceSha256": "15d913a7251f9a2f515f84343417615f785f15c6e9045482de10a8692ace35f3",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.014",
+      "sourceSha256": "088d6cdc9dff133ba71d9e937ebb9f92531ae6976ee134a7adc307f9e0db2457",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.67f28743a292648db417",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 170,
+            "end": 231,
+            "exact": "임상적 림프절·원격전이, 육안적 주변 침범과 기관·되돌이후두신경 침범, 공격적인 조직형이 없는 낮은 위험 조건",
+            "prefix": "는 악성으로 판단된 1 cm 이하 미세유두암이다. ",
+            "suffix": "을 확인해야 한다."
+          },
+          "level": "key",
+          "reason": "능동감시 대상 확인",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.015",
+      "sourceSha256": "404f2802ab2c87a8fc7c0c224ef9bd8f7165e0636c0ea075d59ef26081e9126a",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.016",
+      "sourceSha256": "388c1b4af2b5ca1a84052b4cff11a6561311e8588ec5db34c2b42f5ea93830aa",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.017",
+      "sourceSha256": "c9efe94d5690b264903a53c045105f3ddbb99a07681047e12372ebbb52698895",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.018",
+      "sourceSha256": "2038b9c55ec6d416125369dcc036141282ee28f7a8de7bddfa9d3313e2f0bac5",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.020",
+      "sourceSha256": "72af4f7ac74d1e4eb735524578deabc815b78f03507d8985a9b457c0d6f8a8cc",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.ecd9088c5bcbcec15a0d",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 68,
+            "end": 108,
+            "exact": "최종 병리에서 암으로 확인되었다는 사실만으로 언제나 필요한 것은 아니다.",
+            "prefix": "뒤 남은 반대쪽 조직을 추가로 제거하는 선택이다. ",
+            "suffix": " 이미 충분히 제거한 낮은 위험의 암이면 엽절제만으"
+          },
+          "level": "key",
+          "reason": "완결절제의 실제 필요 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.021",
+      "sourceSha256": "b8b2997cf02fc3054442d4ff1b8f208829dd30cd4823d721b334d338f4a09094",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.022",
+      "sourceSha256": "236d1c39b645ea2c0b6d892c77a1cb038660c5c48ac91d350aad9d8c90cdca1d",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.024",
+      "sourceSha256": "1292d11e6be10f95ddabfedcb96fd84561b738ac8df6f2c3b3927b3e44e3b450",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery.b.025",
+      "sourceSha256": "454b643abce37d1ac5786428f7e0e2f6c08f2e7a580bd877f9f293381a646f9d",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    }
+  ]
+}

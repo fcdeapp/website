@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "circulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "심장 주기와 압력-부피 고리",
+  "en": "Cardiac Cycle and Pressure-Volume Loop"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.lo.01",
+   "text": "심장 주기의 네 단계를 판막 개폐와 연결한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.lo.02",
+   "text": "압력-부피 고리에서 박출량과 박출률을 구한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.lo.03",
+   "text": "후부하 증가가 고리를 바꾸는 방식을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.b.05510019e060",
+   "type": "heading",
+   "level": 2,
+   "text": "네 단계"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.b.5f8d24d40940",
+   "type": "paragraph",
+   "markdown": "심실이 수축을 시작하면 심실 압력이 심방보다 높아져 방실 판막이 닫힌다. 아직 대동맥 압력보다 낮아 반월 판막도 닫혀 있으므로 부피는 그대로이고 압력만 오른다(등용적 수축기). 심실 압력이 대동맥 압력을 넘으면 반월 판막이 열려 혈액이 나간다(박출기). 수축이 끝나 압력이 대동맥보다 낮아지면 반월 판막이 닫히고, 다시 부피 변화 없이 압력이 떨어진다(등용적 이완기). 압력이 심방보다 낮아지면 방실 판막이 열려 심실이 채워진다(충만기).",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.b.38a38a4113ce",
+   "type": "heading",
+   "level": 2,
+   "text": "고리 읽기"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.b.8d3b994fd90a",
+   "type": "paragraph",
+   "markdown": "압력-부피 고리는 이 네 단계를 시계 반대 방향으로 한 바퀴 도는 닫힌 곡선이다. 오른쪽 세로선의 부피가 확장기말 부피, 왼쪽 세로선의 부피가 수축기말 부피이며 둘의 차가 1회 박출량이다. 박출률은 1회 박출량을 확장기말 부피로 나눈 값이다. 오른쪽 세로선의 위쪽 끝이 반월 판막이 열리는 지점이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.b.53ea09a860c8",
+   "type": "paragraph",
+   "markdown": "대동맥 혈압이 높아지면(후부하 증가) 반월 판막이 더 높은 압력에서 열리고, 같은 수축력으로는 혈액을 덜 내보내 수축기말 부피가 커진다. 그 결과 고리는 위로 높아지고 폭은 좁아진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.b.86e84dc62bf8",
+   "type": "dataReading",
+   "styleCodes": [
+    "B5"
+   ],
+   "markdown": "**자료 해석 포인트.** 고리 문제는 꼭짓점이나 특정 시점(ⓐ, ⓑ)을 판막 사건과 연결하는 데서 시작한다. 세로선은 등용적 구간, 가로 방향 이동은 판막이 열린 구간이다. 두 고리를 비교할 때는 같은 축에서 확장기말·수축기말 부피와 판막이 열리는 압력을 따로 읽는다."
+  }
+ ],
+ "keyFacts": [
+  "등용적 구간에서는 모든 판막이 닫혀 부피가 일정하다.",
+  "1회 박출량 = 확장기말 부피 − 수축기말 부피",
+  "후부하가 커지면 수축기말 부피가 증가한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.ejection-fraction",
+   "ko": "박출률",
+   "en": "ejection fraction",
+   "definition": "1회 박출량을 확장기말 부피로 나눈 값"
+  },
+  {
+   "conceptId": "concept.mdeet.afterload",
+   "ko": "후부하",
+   "en": "afterload",
+   "definition": "심실이 혈액을 내보낼 때 극복해야 하는 압력"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.pressure-volume-loop.001",
+  "question.mdeet.bio.physiology.wiggers-aortic-stenosis.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.circulation.capillary-exchange",
+  "mdeet-animal-physiology.circulation.hemodynamics",
+  "mdeet-animal-physiology.circulation.cardiac-conduction",
+  "mdeet-animal-physiology.circulation.baroreflex",
+  "mdeet-animal-physiology.circulation.cardiac-output-fick",
+  "mdeet-animal-physiology.circulation.frank-starling"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/circulation/sections/mdeet-animal-physiology.circulation.cardiac-cycle-pv-loop.json",
+ "prerequisites": []
+}

@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.aromatic.diazonium-salts",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "aromatic",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "아릴 다이아조늄 염",
+  "en": "Arenediazonium Salts"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.lo.01",
+   "text": "나이트로벤젠에서 아닐린, 다이아조늄 염을 거치는 합성 경로를 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.lo.02",
+   "text": "다이아조늄기를 다른 작용기로 바꾸는 반응을 예로 든다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.lo.03",
+   "text": "아조 짝지음 반응의 생성물을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.b.fa9de8f86cde",
+   "type": "heading",
+   "level": 2,
+   "text": "아닐린에서 다이아조늄 염으로"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.b.d0d66b0dcb66",
+   "type": "paragraph",
+   "markdown": "벤젠을 진한 질산과 황산으로 나이트로화한 뒤 Sn이나 Fe와 HCl로 환원하면 아닐리늄 이온이 생기고, 염기로 중화하면 아닐린을 얻는다. 아닐린을 0~5 ℃에서 NaNO₂와 HCl로 처리하면 아미노기가 –N₂⁺로 바뀐 벤젠다이아조늄 염이 된다. 이 염은 온도가 올라가면 N₂를 내놓고 분해되므로 차갑게 유지하며 바로 다음 반응에 쓴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.b.4acfadeb5cdb",
+   "type": "heading",
+   "level": 2,
+   "text": "–N₂⁺의 치환"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.b.cdd812e0cbf9",
+   "type": "paragraph",
+   "markdown": "N₂는 매우 안정한 이탈기여서 –N₂⁺는 여러 작용기로 바뀐다. CuCl, CuBr, CuCN을 쓰는 Sandmeyer 반응으로 –Cl, –Br, –CN을, 물과 가열하여 –OH를, H₃PO₂로 –H를 넣는다. –NH₂는 강한 o,p-지향기이므로, 아미노기로 위치를 정해 치환기를 넣은 뒤 다이아조늄 염을 거쳐 아미노기를 없애면 직접 친전자성 치환으로 만들기 어려운 배열을 얻는다. 아닐린에 바로 Br₂를 반응시키면 세 자리가 모두 브로민화되므로, 브로모벤젠 하나만 얻으려면 Sandmeyer 반응이 알맞다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.b.7327397e6b6a",
+   "type": "paragraph",
+   "markdown": "다이아조늄 이온은 약한 친전자체여서 페놀이나 아닐린처럼 전자가 풍부한 고리와만 반응한다. 페놀의 염기성 용액에서는 주로 파라 위치에 결합하여 –N=N–으로 두 고리가 이어진 아조 화합물이 생기는데, 공액이 길어져 색을 띠므로 염료로 쓰인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.diazonium-salts.b.ad45fc31d50a",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12"
+   ],
+   "markdown": "**자료 해석 포인트.** 반응 경로 도식에서는 각 화살표의 시약을 '나이트로화 → 환원 → 다이아조화 → 치환/짝지음'의 단계에 대응시키고, 고리 수와 작용기 변화를 화합물마다 적는다."
+  }
+ ],
+ "keyFacts": [
+  "ArNO₂ → (Sn, HCl; NaOH) → ArNH₂ → (NaNO₂, HCl, 0~5 ℃) → ArN₂⁺",
+  "Sandmeyer: CuCl/CuBr/CuCN",
+  "아조 짝지음: 페놀·아닐린의 파라 위치, 두 고리 연결",
+  "아닐린 + Br₂ → 2,4,6-트라이브로모아닐린"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.diazotization",
+   "ko": "다이아조화",
+   "en": "diazotization",
+   "definition": "1차 방향족 아민을 아질산과 반응시켜 다이아조늄 염으로 만드는 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.diazonium-route.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.sn1-sn2",
+  "mdeet-organic-chemistry.aromatic.eas",
+  "mdeet-organic-chemistry.aromatic.huckel-rule",
+  "mdeet-organic-chemistry.aromatic.phenol-acidity",
+  "mdeet-organic-chemistry.aromatic.directing-effects",
+  "mdeet-organic-chemistry.aromatic.side-chain-reactions"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/aromatic/sections/mdeet-organic-chemistry.aromatic.diazonium-salts.json",
+ "prerequisites": []
+}

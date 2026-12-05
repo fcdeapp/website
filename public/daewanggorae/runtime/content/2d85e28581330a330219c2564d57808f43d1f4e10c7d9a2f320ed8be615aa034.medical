@@ -1,0 +1,91 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.signal-transduction.wnt-pathway",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "signal-transduction",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "Wnt/β-카테닌 신호",
+  "en": "Wnt/β-Catenin Signaling"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.wnt-pathway.lo.01",
+   "text": "Wnt가 없을 때와 있을 때 β-카테닌의 운명을 비교한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.wnt-pathway.lo.02",
+   "text": "이중 돌연변이의 표현형으로 신호 경로 구성 요소의 순서를 정한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.wnt-pathway.b.59281c0a6668",
+   "type": "heading",
+   "level": 2,
+   "text": "분해 복합체가 정하는 β-카테닌의 양"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.wnt-pathway.b.545afbaf231e",
+   "type": "paragraph",
+   "markdown": "Wnt가 없을 때 세포질에서는 APC, 액신, GSK3, CK1이 분해 복합체를 이루어 β-카테닌을 인산화한다. 인산화된 β-카테닌은 유비퀴틴이 붙어 프로테아솜에서 분해되므로 핵으로 들어가지 못한다. Wnt가 Frizzled와 공동 수용체 LRP에 결합하면 Dishevelled를 거쳐 분해 복합체가 억제되고, β-카테닌이 쌓여 핵으로 들어가 TCF와 함께 표적 유전자의 전사를 일으킨다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.wnt-pathway.b.2b5e828cba2a",
+   "type": "heading",
+   "level": 2,
+   "text": "경로의 순서와 질병"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.wnt-pathway.b.9ad5d442ded8",
+   "type": "paragraph",
+   "markdown": "억제 단계가 이어진 경로에서 이중 돌연변이는 뒤쪽 구성 요소의 표현형을 따른다. APC를 잃으면 Wnt 없이도 β-카테닌이 쌓이고, 수용체가 없어도 같은 결과가 나오므로 APC는 수용체보다 뒤쪽에 있다. 대장암의 상당수에서 APC 기능 상실이나 분해되지 않는 β-카테닌 돌연변이가 발견된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.wnt-pathway.b.b772b0f4f319",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** Wnt 없이도 표적 유전자가 켜지는 돌연변이는 억제자의 기능 상실, Wnt가 있어도 꺼지는 돌연변이는 활성 요소의 기능 상실로 분류한다."
+  }
+ ],
+ "keyFacts": [
+  "Wnt 없음: β-카테닌 인산화 → 분해",
+  "Wnt 있음: 분해 복합체 억제 → β-카테닌 핵 이동",
+  "이중 돌연변이 = 뒤쪽 요소의 표현형"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.catenin",
+   "ko": "β-카테닌",
+   "en": "β-catenin",
+   "definition": "세포 접착에 관여하며 Wnt 신호가 있으면 핵에서 전사 보조 인자로 작용하는 단백질"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.signaling.wnt-beta-catenin-epistasis.001",
+  "question.mdeet.bio.development.planarian-wnt-polarity.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.gene-regulation.protein-degradation",
+  "mdeet-biochemistry.signal-transduction.gpcr-camp",
+  "mdeet-biochemistry.signal-transduction.intracellular-receptors",
+  "mdeet-biochemistry.signal-transduction.rtk-ras",
+  "mdeet-biochemistry.signal-transduction.ip3-calcium",
+  "mdeet-biochemistry.signal-transduction.insulin-signaling"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/signal-transduction/sections/mdeet-biochemistry.signal-transduction.wnt-pathway.json",
+ "prerequisites": []
+}

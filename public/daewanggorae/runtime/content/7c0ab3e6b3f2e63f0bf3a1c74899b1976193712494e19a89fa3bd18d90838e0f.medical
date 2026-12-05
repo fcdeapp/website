@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "endocrine-surgery",
+  "title": {
+    "ko": "내분비외과"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "endocrine-surgery.chapter.thyroid",
+      "path": "domains/06-surgery/subjects/endocrine-surgery/chapters/thyroid/chapter.json"
+    },
+    {
+      "id": "endocrine-surgery.chapter.thyroid-surgical-care",
+      "path": "domains/06-surgery/subjects/endocrine-surgery/chapters/thyroid-surgical-care/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "endocrine-surgery.plan.001",
+    "endocrine-surgery.plan.002",
+    "endocrine-surgery.plan.003",
+    "endocrine-surgery.plan.004",
+    "endocrine-surgery.plan.005",
+    "endocrine-surgery.plan.006",
+    "endocrine-surgery.thyroid.recurrent-laryngeal-nerve",
+    "endocrine-surgery.thyroid-surgical-care.nodule-risk",
+    "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty",
+    "endocrine-surgery.thyroid-surgical-care.extent-of-surgery",
+    "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion",
+    "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup"
+  ]
+}

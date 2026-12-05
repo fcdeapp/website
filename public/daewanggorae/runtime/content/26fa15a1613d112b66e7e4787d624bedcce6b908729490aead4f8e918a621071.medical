@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nuclear-medicine.pet-interpretation.detection-quantification",
+  "subjectId": "nuclear-medicine",
+  "chapterId": "pet-interpretation",
+  "title": {
+    "ko": "PET 검출·보정과 정량의 원리",
+    "en": "PET Detection, Corrections and Quantification"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/nuclear-medicine/chapters/pet-interpretation/sections/nuclear-medicine.pet-interpretation.detection-quantification.json",
+  "learningObjectives": [
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.lo.01",
+      "text": "양전자 방출·소멸과 동시계수의 공간 정보를 구별한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.lo.02",
+      "text": "감쇠·산란·무작위 사건과 보정의 역할 및 잔여 오차를 설명한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.lo.03",
+      "text": "재구성·공간분해능·부분용적과 움직임이 정량에 미치는 영향을 설명한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.lo.04",
+      "text": "계수·방사능 농도·세포 기능의 해석 단계를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.001",
+      "type": "heading",
+      "text": "계수 사건에서 공간 분포까지",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.002",
+      "type": "paragraph",
+      "markdown": "양전자방출단층촬영(positron emission tomography, PET)이 먼저 얻는 자료는 암세포의 위치 목록이 아니라 검출기에 도착한 광자의 사건들이다. 방사성핵종이 양전자를 방출하면 양전자는 주변 물질에서 에너지를 잃으며 이동한 뒤 전자와 소멸한다. 통상적인 PET에서는 이때 생기는 약 511 keV의 광자 쌍을 이용한다. 따라서 핵종의 붕괴 위치, 양전자의 소멸 위치, 재구성 영상에서 밝게 나타난 위치는 서로 관련되지만 물리적으로 같은 점이라고 단정할 수 없다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.003",
+      "type": "paragraph",
+      "markdown": "서로 마주 보는 두 검출기가 정해진 짧은 시간창 안에서 광자를 검출하면 동시계수 후보가 된다. 이상적인 참동시계수에서는 두 광자가 같은 소멸 사건에서 나와 거의 반대 방향으로 진행한다. 두 검출기를 연결한 반응선은 소멸 위치가 놓였을 가능성을 제공한다. 한 쌍의 검출만으로 그 선의 어느 지점에서 사건이 일어났는지는 확정되지 않으며, 여러 방향에서 모은 사건을 함께 이용해 분포를 추정한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.004",
+      "type": "paragraph",
+      "markdown": "양전자가 소멸하기 전 이동하는 거리는 핵종과 주변 매질의 영향을 받는다. 같은 분자 표적을 보더라도 표지 핵종이 달라지면 이 물리적 퍼짐의 기여가 달라질 수 있다. 여기에 검출기의 유한한 크기와 소멸 광자 방향의 작은 불일치 등이 더해져 공간분해능을 제한한다. 검출기의 위치를 정밀하게 안다는 사실만으로 원래 추적자 분자의 위치를 무한히 정확하게 복원할 수는 없다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.005",
+      "type": "paragraph",
+      "markdown": "TOF(time of flight), 즉 비행시간차 정보를 이용하는 PET는 광자 쌍이 양쪽 검출기에 도착한 시간의 차이로 반응선 위의 가능한 위치 범위를 좁힌다. 시간차 측정에는 불확실성이 남으므로 사건마다 완전한 좌표를 붙이는 방식은 아니다. 위치에 관한 추가 정보가 재구성의 잡음 특성을 개선할 수 있지만, 이를 양전자 이동이나 작은 병변의 부분용적 효과가 모두 사라진다는 의미로 해석해서는 안 된다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.006",
+      "type": "heading",
+      "text": "감쇠·산란·무작위 동시계수",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.007",
+      "type": "paragraph",
+      "markdown": "광자가 몸을 통과하는 동안 흡수되거나 산란되어 유효한 쌍으로 검출되지 않으면 실제 방사능이 있어도 계수는 줄어든다. 깊은 조직과 얕은 조직의 같은 방사능 농도가 같은 검출 계수를 만들지 않을 수 있는 이유다. 감쇠보정은 이러한 위치별 검출 손실을 추정해 반영하는 과정이다. 보정하지 않은 영상의 밝기 차이를 그대로 장기의 추적자 농도 차이라고 읽으면 신체 두께와 조직의 영향을 질병으로 오인할 수 있다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.008",
+      "type": "paragraph",
+      "markdown": "PET/CT에서는 CT 자료로 조직별 감쇠 지도를 만들고 PET 광자의 에너지에 맞게 변환하여 사용한다. CT에서 측정하는 엑스선의 에너지 조건은 PET의 511 keV 광자와 같지 않으므로 단순히 CT 밝기를 그대로 곱하는 작업은 아니다. CT의 물성 해석 자체는 CT 감쇠·창 설정과 조영 시기의 해석과 연결되지만, 여기서 중요한 질문은 해당 CT 지도가 PET 촬영 당시의 조직 위치와 감쇠를 적절히 대표하는가이다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.009",
+      "type": "paragraph",
+      "markdown": "호흡에 따른 횡격막 위치 변화나 촬영 사이의 움직임으로 CT와 PET가 어긋나면 잘못된 조직의 감쇠값이 적용될 수 있다. 금속 주변의 CT 이상이나 높은 밀도의 물질도 국소적인 보정 오류에 관여한다. 의심되는 섭취는 융합영상의 정합 상태와 보정 전후 자료를 함께 살핀다. 다만 비감쇠보정 영상도 깊이에 따른 계수 손실을 포함하므로, 그것을 오류가 전혀 없는 절대적인 기준 영상으로 취급하지 않는다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.010",
+      "type": "paragraph",
+      "markdown": "산란 동시계수에서는 적어도 한 광자가 물질과 상호작용하여 방향을 바꾼 뒤 검출된다. 검출기 두 곳을 직선으로 연결해도 원래 소멸 위치를 올바르게 가리키지 않을 수 있어 배경과 농도 추정에 오차가 생긴다. 에너지창은 일부 산란 사건을 배제하지만 전부를 구별하지는 못한다. 남은 산란 성분은 물리 모형과 자료를 이용해 추정하므로, 산란보정이 시행되었다는 기록과 잔여 오차가 없다는 주장은 구별해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.011",
+      "type": "paragraph",
+      "markdown": "무작위 동시계수는 서로 다른 붕괴에서 나온 광자가 우연히 같은 시간창 안에 들어온 경우다. 이는 한 소멸에서 나온 쌍의 방향이 바뀌는 산란과 발생 원리가 다르다. 지연 시간창이나 단일 광자 계수에 근거한 추정 등이 보정에 쓰인다. 방사능을 늘리면 참사건만 비례해 늘어난다고 가정할 수 없으며, 무작위 사건 증가와 검출계의 처리 능력도 함께 고려해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.012",
+      "type": "table",
+      "data": {
+        "columns": [
+          "측정 단계",
+          "오차 또는 조건",
+          "해석에 미치는 영향"
+        ],
+        "rows": [
+          [
+            "동시계수",
+            "산란·무작위 사건",
+            "원래 위치와 무관한 기여가 섞임"
+          ],
+          [
+            "감쇠보정",
+            "조직 감쇠·PET/CT 위치 불일치",
+            "실제 농도와 다른 국소 값이 생길 수 있음"
+          ],
+          [
+            "재구성",
+            "잡음·필터·해상도 모형",
+            "윤곽과 최대값이 달라질 수 있음"
+          ],
+          [
+            "공간분해능",
+            "작은 병변·주변 고섭취·움직임",
+            "저섭취와 측정 손실의 감별 필요"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.013",
+      "type": "heading",
+      "text": "농도 추정과 재구성의 조건",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.014",
+      "type": "paragraph",
+      "markdown": "검출기는 매우 가까운 시간에 연달아 들어온 사건을 모두 처리하지 못할 수 있다. 이러한 불감시간 손실과 검출기별 감도 차이를 적절히 보정하지 않으면 계수를 방사능 농도로 환산하는 관계가 흔들린다. 정량 영상에는 영상장치뿐 아니라 주사할 방사능을 측정하는 장치와의 교차 보정도 필요하다. 화면에 정교한 숫자가 출력된다는 사실은 그 숫자의 정확도가 자동으로 확보되었다는 뜻이 아니다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.015",
+      "type": "paragraph",
+      "markdown": "방사능 농도는 보정된 계수와 장치의 교정 정보를 바탕으로 얻는 추정량이다. 주사 시각과 측정 시각의 붕괴보정 기준, 실제 투여 방사능, 주사기 잔량이 서로 맞아야 이후의 정규화도 의미를 갖는다. 주사 부위에 추적자가 새어 나가면 기록상 투여량과 실제 전신에 전달된 양이 달라질 수 있다. 이런 문제는 단순한 영상 잡음이 아니라 정량값의 분모와 생체 전달 과정에 동시에 영향을 준다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.016",
+      "type": "paragraph",
+      "markdown": "재구성은 많은 반응선의 측정값으로부터 체내 분포를 추정하는 역문제다. 반복 재구성의 설정, 잡음 억제, 공간 필터와 해상도 모형에 따라 같은 원자료도 다른 윤곽과 최대값을 보일 수 있다. 병변을 잘 보이게 하는 설정과 여러 장비 사이의 수치를 일관되게 비교하는 설정의 목적은 완전히 같지 않다. 추적 검사에서 설정을 바꾸었다면 생물학적 변화와 처리 방법의 변화를 분리해 검토해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.017",
+      "type": "paragraph",
+      "markdown": "영상의 복셀은 값을 저장하는 격자 단위이고 공간분해능은 서로 가까운 구조를 구별하는 능력이다. 복셀을 작게 나누어도 검출과 재구성 과정에서 이미 퍼진 신호가 그만큼 정밀한 독립 정보로 바뀌지는 않는다. 더 촘촘한 격자에서 병변의 경계가 매끄럽거나 날카로워 보일 수 있지만, 그것만으로 작은 림프절의 종양세포를 직접 분해해 보았다고 말할 수 없다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.018",
+      "type": "paragraph",
+      "markdown": "해상도 회복을 위한 모형은 작은 병변의 대비를 높이는 데 도움이 될 수 있지만, 적용 방식에 따라 가장자리의 값이나 최대값에도 영향을 준다. 한 장비의 선명한 영상에서 측정한 SUVmax와 다른 재구성의 SUVmax를 같은 조건의 생체 지표처럼 비교해서는 안 된다. 정량 결과를 전달할 때는 지표 이름뿐 아니라 재구성 조건과 품질관리의 일관성이 그 해석을 뒷받침하는지 확인한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.019",
+      "type": "heading",
+      "text": "작은 병변과 생물학적 해석의 경계",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.020",
+      "type": "paragraph",
+      "markdown": "부분용적 효과는 유한한 공간분해능 때문에 구조의 방사능이 주변과 섞여 측정되는 현상이다. 작은 고섭취 병변에서는 신호가 주변으로 퍼져 병변 내부의 농도가 실제보다 낮게 추정될 수 있다. 반대로 저섭취 구조는 가까운 고섭취 장기의 영향을 받을 수 있다. 따라서 작은 병변의 낮은 측정값은 생물학적 활성이 낮다는 설명과 측정 과정에서 대비가 줄었다는 설명을 모두 남긴다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.021",
+      "type": "paragraph",
+      "markdown": "부분용적 영향은 병변 크기 하나로만 결정되지 않는다. 병변과 배경의 대비, 모양, 내부 이질성, 장치의 분해능과 재구성 설정이 함께 작용한다. 모든 PET에 공통인 하나의 직경을 정해 그보다 크면 정량이 완전하고 작으면 모두 안 보인다고 나누는 것은 부정확하다. 크기 보정값을 적용하려 해도 실제 모양과 주변 배경에 대한 가정이 맞는지 검증해야 하며 보정 수치를 곧 참값으로 간주하지 않는다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.022",
+      "type": "paragraph",
+      "markdown": "호흡성 움직임은 촬영 시간 동안 병변 신호를 여러 위치에 분산시켜 경계를 흐리게 하고 최대 농도를 낮출 수 있다. 특히 작은 폐 병변이나 횡격막 부근에서는 낮은 섭취의 해석에 움직임을 포함해야 한다. CT는 비교적 짧은 시점의 구조를, PET는 더 긴 시간에 걸친 사건의 누적을 대표할 수 있어 두 영상의 윤곽이 다르다. 이 차이를 종양이 실제로 이동하거나 범위가 변한 것으로 곧바로 해석하지 않는다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.023",
+      "type": "paragraph",
+      "markdown": "PET의 한 복셀은 그 공간에서 기여한 신호의 혼합을 나타낸다. 그 안에는 종양세포뿐 아니라 혈액, 정상 실질, 염증세포와 주변 구조의 신호가 섞일 수 있다. 방사능 농도를 추정하는 물리적 정확성과 그 농도가 어떤 세포의 어떤 기능을 뜻하는지는 다른 단계의 질문이다. 특정 분자 과정과의 연결은 추적자의 수송·결합·대사와 촬영 조건에 관한 지식이 있어야 성립한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification.b.024",
+      "type": "paragraph",
+      "markdown": "방사성추적자의 분포와 기능영상이 제시하는 동태의 개념 위에서, 여기서는 검출된 사건이 어떻게 농도 추정으로 바뀌는지를 구별한다. 이후 FDG의 정상 분포와 검사 조건에서는 같은 측정법에도 조직의 포도당 처리와 환자 준비가 왜 다른 분포를 만드는지 다룬다. 숫자의 상승을 질병의 상승으로 연결하기 전에 추적자, 보정, 정합, 크기와 움직임을 차례로 검토하는 것이 판독의 출발점이다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "핵의학·의학물리 전문가의 독립 검수 미실시.",
+      "FDG 2025 v3.0 본문 접근 제한: 2015 v2.0에서 확인한 안정적 원리만 활용하고 준비 수치·약물 조정 처방을 제시하지 않음.",
+      "PERCIST 원문 전체 미열람: 공개 초록·측정 정의 및 열람한 공동 지침의 범위에 한정.",
+      "호스트 UI의 실제 클릭·뒤로 가기·스크롤 복원·접근성 검사 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

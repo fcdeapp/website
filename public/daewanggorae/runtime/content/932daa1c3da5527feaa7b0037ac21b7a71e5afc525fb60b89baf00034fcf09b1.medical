@@ -1,0 +1,185 @@
+{
+  "id": "neurosurgery.head-injury.contusion-axonal",
+  "subjectId": "neurosurgery",
+  "chapterId": "head-injury",
+  "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/sections/neurosurgery.head-injury.contusion-axonal.json",
+  "title": {
+    "ko": "뇌좌상과 미만성 축삭손상",
+    "en": "Cerebral Contusions and Diffuse Axonal Injury"
+  },
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.lo.01",
+      "text": "직접·반충 손상과 좌상의 출혈·부종 진행을 연결한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.lo.02",
+      "text": "축삭의 역학적·지연성 손상과 기능 장애를 설명한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.lo.03",
+      "text": "진찰과 CT·MRI 불일치 및 장기 예후 추론의 한계를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "국소 조직 파괴와 분산된 연결 손상"
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.002",
+      "type": "paragraph",
+      "markdown": "뇌좌상(cerebral contusion)은 충격과 조직 변형으로 뇌 표면 및 인접 실질의 미세혈관과 조직이 손상되는 병변이다. 출혈점과 부종이 함께 나타나며, 표면의 작은 병변이 주변 조직의 기능 장애와 연결될 수 있다. 손상 부위는 충격이 가해진 곳과 일치할 수도 있고 반대편에 생길 수도 있다. 단단한 두개골 안에서 뇌가 이동하고 변형되는 과정이 손상의 분포를 결정하므로, 두피 상처의 위치를 그대로 뇌좌상의 지도로 옮길 수는 없다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.003",
+      "type": "paragraph",
+      "markdown": "직접손상(coup injury)은 충격 부근에서, 반충손상(contrecoup injury)은 충격 반대편에서 나타나는 손상을 설명한다. 실제 사고에서는 회전과 병진 운동이 함께 일어나고 두개저의 불규칙한 면과 뇌의 접촉도 관여한다. 이 때문에 이마엽과 관자엽의 아래쪽 등에서 좌상이 관찰될 수 있다. 두 용어는 충격과 병변의 공간적 관계를 표현하지만, 하나의 영상만으로 사고 순간의 모든 힘과 자세를 역산하는 공식은 아니다. 골절·혈종·축삭손상이 함께 있는지도 살핀다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.004",
+      "type": "paragraph",
+      "markdown": "좌상 부위에서는 혈관벽 손상에 의한 출혈과 세포 손상에 의한 부종이 겹친다. 초기에는 작은 출혈들이 흩어져 보이다가 추적 영상에서 더 넓은 출혈성 병변으로 드러날 수 있으며, 주변 부종도 압박을 증가시킨다. 병변이 커지는 현상은 새로운 외상 없이도 일어난다. 이미 손상된 미세혈관의 출혈 진행과 이차 조직 반응이 이어지기 때문이다. 따라서 처음 영상의 출혈량을 손상의 최종 크기로 취급하지 않고 촬영 시각과 이후 임상 변화를 연결한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.005",
+      "type": "paragraph",
+      "markdown": "좌상의 진행 위험은 손상 기전과 최초 병변의 크기, 응고 이상, 연령 등과 관련되지만, 위험 요인 목록만으로 개별 환자의 진행을 확정할 수는 없다. 항혈전제 복용은 응고 상태의 평가를 요구하며 초기 영상과 진찰을 더 주의 깊게 연결할 이유가 된다. 진행성 병변에서는 출혈 성분의 확대와 부종 증가가 함께 일어날 수 있어, 추적 CT에서 밝은 혈액 부분만 비교하면 전체 공간 점유 효과를 과소평가한다. 뇌실·기저수조와 인접 구조의 변화까지 검토한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "병변의 위치에서 기능 장애로"
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.007",
+      "type": "paragraph",
+      "markdown": "좌상의 임상 증상은 크기와 위치, 동반 손상에 의해 달라진다. 운동 영역 주변 병변은 편측성 운동 이상과 연결될 수 있고, 이마엽·관자엽 손상은 급성 각성의 변화뿐 아니라 이후 행동 조절과 기억 기능의 문제로 나타날 수 있다. 혼수 환자에게는 이러한 세부 기능을 충분히 평가하기 어려워 급성기의 진찰이 손상의 전부를 드러내지 않는다. 전신 상태와 각성이 회복된 뒤 기능을 다시 평가해야 초기 영상과 실제 생활의 장애 사이를 연결할 수 있다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.008",
+      "type": "paragraph",
+      "markdown": "좌상이 악화하면서 의식이 떨어지면 혈종의 확대, 주변 부종, 발작과 전신 악화를 구분해 평가한다. 공간 점유 효과가 뚜렷해지거나 병변에 부합하는 신경학적 악화가 진행하고 두개내 고혈압이 치료에 반응하지 않으면 수술적 평가가 필요하다. 반대로 압박이 크지 않고 임상·생리 상태가 유지되는 병변은 면밀한 관찰과 영상 추적으로 관리할 수 있다. 두 선택의 경계는 처음의 크기만으로 고정되지 않으며, 이후 변화가 관찰 전략을 수술 전략으로 전환할 근거가 된다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.009",
+      "type": "paragraph",
+      "markdown": "좌상 제거와 광범위한 압력 조절은 서로 연관되지만 같은 질문은 아니다. 국소적으로 접근 가능한 종괴가 압박의 중심인지, 분산된 손상과 전반적 부종이 주된 문제인지에 따라 치료 목표가 달라진다. 좌상이 커질 가능성이 있다는 이유로 모든 작은 병변을 미리 제거하는 접근의 유효성이 확립된 것은 아니다. 수술이 기능하는 조직과 주변 혈관에 줄 위험도 고려해야 하며, 진행성 신경학적 변화와 영상·감시 자료를 바탕으로 손상 부담과 감압 효과를 비교한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "축삭에 가해지는 변형과 지연되는 장애"
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.011",
+      "type": "paragraph",
+      "markdown": "외상성 축삭손상(traumatic axonal injury)은 빠른 가속·감속과 회전 운동에 따른 조직 변형이 백질 연결을 손상시키는 현상이다. 회색질과 백질 경계, 뇌량, 깊은 백질과 뇌간 등에서 병변이 관찰될 수 있다. 널리 분포한 축삭손상을 미만성 축삭손상(diffuse axonal injury, DAI)이라고 부르지만, 영상·임상·병리에서 사용하는 정의의 범위가 완전히 같지는 않다. 작은 출혈점의 존재를 기술하는 것과 조직학적으로 축삭의 상태를 증명하는 것은 구분해야 한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.012",
+      "type": "paragraph",
+      "markdown": "축삭은 길게 뻗은 세포 구조를 따라 물질을 운반하고 전기 신호를 전달한다. 외력에 의한 빠른 변형은 세포막과 세포골격, 축삭 내 수송을 교란하고 칼슘 조절 및 단백질 분해 과정에 영향을 준다. 일부 축삭은 즉시 심하게 손상되지만, 처음에는 이어져 있던 축삭이 이후 부종과 구조 붕괴를 거쳐 분리되는 이차 축삭절단도 관여한다. 따라서 축삭손상 전체를 충격 순간에 모든 신경섬유가 끊어진 현상으로 이해하면 이후 진행하는 생물학적 손상과 회복 가능성의 차이를 놓친다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.013",
+      "type": "paragraph",
+      "markdown": "축삭손상은 피질의 한 지점보다 여러 영역 사이의 연결 효율을 떨어뜨릴 수 있다. 이 때문에 영상에서 작은 병변만 보이는데 의식 장애가 심하거나, 각성이 회복된 뒤에도 주의·처리 속도·기억의 문제가 남는 양상이 설명된다. 반면 이런 불일치가 곧 DAI의 확정 진단을 뜻하지는 않는다. 저산소·저관류, 약물, 대사 이상, 발작과 동반 손상을 먼저 검토해야 하며, 진찰과 추가 영상은 서로 경쟁하는 설명이 아니라 남은 원인을 좁혀 가는 자료다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.014",
+      "type": "paragraph",
+      "markdown": "과거의 병리학적 축삭손상 분류는 손상 분포와 조직 소견에 기반한다. 이를 MRI에서 비슷한 위치에 보이는 병변에 적용할 때는 원래의 분류와 영상 분류 사이의 검증 한계를 명시해야 한다. 뇌량이나 뇌간 병변은 임상적 의미가 있지만, 어느 한 위치의 병변만으로 개인의 장기 기능을 고정적으로 예측하는 데에는 한계가 있다. 영상에서 보이는 분포는 손상 부담에 관한 자료이며, 실제 의식 회복의 경과와 여러 기능 영역의 반복 평가가 추가되어야 예후 판단이 구체화된다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "CT와 MRI의 관찰 범위"
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.016",
+      "type": "paragraph",
+      "markdown": "CT는 급성 출혈과 압박을 신속히 찾지만 비출혈성 축삭손상이나 미세한 병변에는 민감도가 제한된다. 피질과 깊은 구조에 뚜렷한 큰 종괴가 없는데 의식 저하가 지속될 때는 처음 CT가 답하지 못한 질문을 정리한다. 신경학적 검사와 약물·전신 요인을 재검토한 뒤 MRI가 작은 출혈성 병변, 조직의 확산 변화와 비출혈성 손상을 평가하는 데 도움이 될 수 있다. 응급으로 제거할 큰 혈종을 찾는 질문과 연결망 손상의 범위를 보는 질문은 영상 선택에서 다른 우선순위를 갖는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.017",
+      "type": "paragraph",
+      "markdown": "MRI에서는 감수성강조영상이나 T2* 계열 영상이 작은 출혈의 자성 효과에 민감하고, 확산강조영상과 FLAIR 등은 다른 조직 변화를 보여 준다. 서로 다른 시퀀스가 보여 주는 병변 수가 다른 것은 각 영상이 측정하는 물리적 특성이 다르기 때문이다. 관찰되는 점상 저신호를 모두 외상성 축삭손상의 조직학적 확정 소견으로 바꾸지는 않는다. 기존 미세출혈이나 다른 질환과의 감별, 손상 뒤 촬영 시점, 병변 분포를 함께 고려하여 해석한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.018",
+      "type": "paragraph",
+      "markdown": "MRI의 더 많은 병변이 항상 즉각적인 치료 변경으로 이어지는 것은 아니다. 환자가 안전하게 촬영을 견딜 수 있는지와 추가 정보가 진단·예후 평가·재활 계획에 어떤 영향을 줄지를 검토한다. 특히 호흡·순환이 불안정한 환자에서는 장시간 검사와 이동 중 감시가 부담이 된다. 병변이 보이지 않거나 적게 보이는 결과도 신경 기능의 정상 회복을 보장하지 않는다. 영상의 해상도와 선택된 시퀀스가 검출할 수 있는 손상의 범위에는 물리적·생물학적 한계가 있기 때문이다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.019",
+      "type": "heading",
+      "level": 2,
+      "text": "불일치를 설명하되 예후를 고정하지 않기"
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.020",
+      "type": "paragraph",
+      "markdown": "MRI에서 관찰되는 축삭손상 분포와 장기 결과 사이에는 집단 수준의 관련성이 보고되어 있다. 그러나 연구마다 DAI 정의, MRI 시점, 동반 손상과 결과 측정이 다르고 방법론적 편향도 존재한다. 일부 코호트에서는 MRI상의 DAI가 퇴원 시 기능과 관련되었으나 장기 기능·삶의 질·생존과의 관련성은 일관되지 않았다. 이런 자료는 위험에 대한 설명을 정교하게 하지만, 개인이 어느 시점에 어떤 기능을 회복할지 단일 영상 소견으로 확정하는 근거가 되지는 않는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.021",
+      "type": "paragraph",
+      "markdown": "추적 평가는 각성에서 명령 수행, 의사소통과 일상생활로 이어지는 변화를 기록한다. 외형적으로 힘이 회복되어도 복잡한 정보를 처리하거나 충동을 조절하는 능력이 뒤처질 수 있으므로 운동 회복과 인지 회복을 별도로 살핀다. 재활팀은 실제 활동에서 드러나는 제한을 관찰하고, 신경외과·신경과·중환자 진료팀은 새 악화나 치료 가능한 동반 원인을 평가한다. 좌상과 축삭손상이 함께 존재하는 환자에서는 이 과정이 국소 손상과 분산된 연결 손상의 영향을 나누어 이해하는 데 도움이 된다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.022",
+      "type": "paragraph",
+      "markdown": "외상 뒤 의식 저하와 영상의 불일치는 평가가 틀렸다는 표시보다 추가 질문이 남았다는 신호로 읽는다. 큰 병변이 없어도 기능 장애가 심할 수 있고, 큰 좌상이 보여도 현재 의식 변화의 일부는 약물이나 전신 상태에서 올 수 있다. 시간에 따른 진찰·영상·생리 자료의 변화가 서로 맞물리는지 비교하면 가설을 수정할 수 있다. 영상으로 제거 가능한 종괴를 찾는 판단, 이차 손상을 줄이는 관리, 이후 회복을 평가하는 작업을 병행하는 것이 두 병변을 임상적으로 연결하는 방식이다."
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal.b.023",
+      "type": "table",
+      "data": {
+        "title": "좌상과 축삭손상의 평가",
+        "columns": [
+          "관점",
+          "뇌좌상",
+          "외상성 축삭손상"
+        ],
+        "rows": [
+          [
+            "주된 손상",
+            "국소 조직·미세혈관 파괴",
+            "연결 섬유의 변형·수송 장애"
+          ],
+          [
+            "진행",
+            "출혈 확대와 주변 부종",
+            "일부 지연성 축삭절단과 연결 장애"
+          ],
+          [
+            "영상 질문",
+            "국소 종괴·압박이 커지는가",
+            "CT로 설명되지 않는 의식 장애가 있는가"
+          ],
+          [
+            "추적 질문",
+            "국소 기능과 잔여 장애",
+            "주의·인지 등 분산 기능의 회복"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 신경외과 전문의 검수 미실시",
+      "실제 호스트 UI의 이동·스크롤 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

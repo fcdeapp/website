@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "epidemiology.design-measures-causality.frequency-time",
+  "subjectId": "epidemiology",
+  "chapterId": "design-measures-causality",
+  "title": {
+    "ko": "발생·유병과 관찰 시간",
+    "en": "Incidence, Prevalence and Observation Time"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/epidemiology/chapters/design-measures-causality/sections/epidemiology.design-measures-causality.frequency-time.json",
+  "learningObjectives": [
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.lo.01",
+      "text": "대상집단·위험집단과 누적발생·발생률·유병의 분모를 구분한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.lo.02",
+      "text": "사람시간을 계산하고 위험과 발생률의 단위·가정을 설명한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.lo.03",
+      "text": "이동·탈락·경쟁 사건이 지표와 해석에 미치는 영향을 평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.001",
+      "type": "heading",
+      "text": "분모와 시작 상태",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.002",
+      "type": "paragraph",
+      "markdown": "질병 빈도를 표현하는 지표는 사건의 수와 그 사건이 생길 기회를 함께 기술한다. 같은 수의 새 환자가 발생해도 관찰한 인구가 다르거나 관찰 기간이 다르면 질병 발생의 크기를 동일하게 해석할 수 없다. 분모를 정할 때에는 어느 지역이나 기관의 누구를 대상으로 하는지, 어떤 질환 상태에서 관찰을 시작하는지, 언제까지 결과를 확인하는지 먼저 정한다. 환자 수의 증가는 실제 발생의 증가 외에도 인구 이동이나 발견 기회의 변화에서 생길 수 있다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.003",
+      "type": "paragraph",
+      "markdown": "대상집단은 연구가 설명하려는 사람들의 범위이고, 위험집단은 정의한 사건을 새로 경험할 가능성이 있어 그 사건의 분모에 포함되는 사람들이다. 첫 발병을 연구하면 시작 시 이미 해당 질환을 가진 사람은 원칙적으로 새 발병의 위험집단에서 제외된다. 재발이나 반복 입원을 연구한다면 상태의 정의와 재진입 조건이 달라진다. 따라서 같은 환자 기록에서도 첫 사건과 모든 사건의 빈도는 다른 질문에 답하며, 사람 수와 사건 수를 구분하여 보존해야 한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.004",
+      "type": "paragraph",
+      "markdown": "결과를 질병의 생물학적 시작으로 정의할지, 증상 발현이나 최초 진단으로 정의할지도 중요하다. 검사 간격이 긴 경우 실제 발병 시점은 두 관찰 사이에 있을 수 있으며, 처음 기록된 날짜가 발병일과 같지는 않다. 진단 능력이나 검사 접근성이 바뀌면 관찰된 발생 시점도 달라질 수 있다. 두 시기를 비교할 때에는 같은 정의를 적용했는지와 기록에서 확인할 수 있는 범위를 살펴야, 발견이 빨라진 현상을 질병 자체가 더 많이 생긴 것으로 오해하지 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.005",
+      "type": "heading",
+      "text": "기간 내 위험과 발생 속도",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.006",
+      "type": "paragraph",
+      "markdown": "누적발생은 시작 시 사건이 없던 집단에서 정해진 기간 안에 새 사건을 경험하는 비율이다. 분자에 들어간 사람이 시작 분모에 속하고 모든 사람의 결과가 같은 종료 시점까지 확인되는 닫힌 집단에서는 새 사건 수를 초기 위험집단 크기로 나누어 계산할 수 있다. 이 값에는 반드시 관찰 기간이 붙어야 한다. 한 달의 위험과 여러 해의 위험을 기간 표시 없이 비교하면, 같은 비율이라는 이유로 서로 다른 발생 과정을 동일하게 보게 된다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.007",
+      "type": "paragraph",
+      "markdown": "독립 구성한 교육용 가정에서 질환이 없는 200명을 같은 기준으로 등록하고, 1년 동안 탈락과 사망 없이 모든 첫 사건을 확인했다고 하자. 16명이 첫 사건을 경험하면 1년 누적발생은 16/200으로 8%다. 이 값은 실제 특정 질환이나 연구의 발생 자료가 아니다. 등록 상태와 추적 조건을 고정한 가정 안에서 200명 중 16명이 그 기간에 사건을 경험했다는 뜻이며, 다음 해에도 같은 위험이 반복된다는 정보는 포함하지 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.008",
+      "type": "paragraph",
+      "markdown": "발생률은 새 사건 수를 사건 위험에 노출되어 관찰된 사람시간으로 나눈 값이다. 첫 사건을 대상으로 하면 각 사람은 관찰 시작부터 첫 사건, 사망, 추적 중단 또는 관찰 종료 중 먼저 도달한 시점까지 시간을 기여한다. 위 가상 집단이 사건 발생으로 관찰 시간을 마치기까지 합계 190사람년을 제공했다고 추가 가정하면 발생률은 16/190, 약 84.2건/1,000사람년이다. 이 추가 가정은 앞선 1년 누적발생과 양립할 수 있지만, 그 비율만으로 사람시간을 역산할 수는 없다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.009",
+      "type": "paragraph",
+      "markdown": "발생률의 단위에는 시간의 역수가 들어가며 그 자체가 개인의 일정 기간 발병 확률은 아니다. 시간에 따라 발생 강도가 변하거나 경쟁 사건이 있으면 같은 평균 발생률에서도 기간별 위험이 달라질 수 있다. 일정한 발생 강도와 경쟁 사건이 없는 단순 모형에서는 생존확률을 통해 기간 위험과 연결할 수 있지만, 발생률에 기간을 곱하는 방식은 제한된 근사다. 특히 누적 위험이 커질수록 이미 사건을 경험한 사람이 계속 같은 분모에 남아 있는 것처럼 계산하는 오류가 커진다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.010",
+      "type": "paragraph",
+      "markdown": "사람시간은 관찰 기간이 서로 다른 사람들을 공통 단위로 합칠 수 있게 한다. 그러나 합계가 같다고 관찰의 내용까지 같지는 않다. 고령자의 짧은 관찰과 젊은 사람의 긴 관찰, 등록 직후와 장기 생존 이후의 시간은 발생 강도가 다를 수 있다. 전체 사건 수를 전체 사람시간으로 나누는 계산 자체에 항상 일정한 발생 강도를 요구하는 것은 아니지만, 그 평균을 다른 시간 구성의 집단에 적용하려면 차이를 고려해야 한다. 연령이나 경과 시간에 따른 구분은 이 정보를 보존하는 한 방법이다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.011",
+      "type": "heading",
+      "text": "유병이 나타내는 현재의 부담",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.012",
+      "type": "paragraph",
+      "markdown": "시점유병은 정해진 순간에 해당 상태를 가진 사람이 그 시점의 집단에서 차지하는 비율이다. 이미 오래전 발병한 사람과 최근 발병한 사람이 함께 분자에 들어간다. 따라서 유병은 새로 질환이 생기는 속도 외에도 회복, 사망, 진단 이후의 지속 기간과 관련된다. 치료가 생존을 늘려 질환을 가진 채 살아가는 기간이 길어지면 발생이 증가하지 않아도 유병이 높아질 수 있다. 높은 유병을 예방 실패의 직접 지표로 읽기 전에 이 경로들을 구분해야 한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.013",
+      "type": "paragraph",
+      "markdown": "기간유병은 일정 기간 중 어느 때든 해당 상태를 가진 사람을 포함하는 방식으로, 특정 시점의 유병과 다른 집계다. 질환이 짧게 반복되는 경우와 오래 지속되는 경우에서 집계의 의미가 달라지므로 기간과 중복 집계 기준을 명시한다. 의료 이용 자료에서 그 기간에 진료받은 사람만 세면 의료 이용이 없는 유병자는 빠질 수 있다. 진료 기록상 유병과 지역사회 전체 유병의 차이는 자료가 포착하는 대상의 범위에서 생길 수 있으며 통계적 정밀도만으로 해결되지 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.014",
+      "type": "paragraph",
+      "markdown": "발생과 평균 질병 지속 기간으로 유병을 설명하는 관계는 일정한 인구 구조와 발생·이탈 과정 등 제한된 조건에서 유용한 근사다. 급격한 유행, 치료 도입, 대규모 이동이 있으면 현재 유병은 과거의 발생과 생존이 누적된 결과이므로 한 시점의 발생률만으로 설명하기 어렵다. 유병이 높다는 관찰은 돌봄과 치료 자원 계획에 의미가 있지만, 원인 노출과 새 발병 사이의 시간 순서를 직접 알려 주지는 않는다. 어떤 정책 질문에 어느 지표가 맞는지 먼저 정해야 한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.015",
+      "type": "heading",
+      "text": "이동과 관찰 중단",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.016",
+      "type": "paragraph",
+      "markdown": "열린 집단에서는 사람이 다른 시점에 들어오고 나가므로 초기 인원 하나를 모든 새 사건의 분모로 쓰기 어렵다. 사람시간을 이용하면 실제로 관찰한 위험 기간을 합칠 수 있지만, 사건 확인이 가능한 시점과 집단 구성 변화가 함께 기록되어야 한다. 주소 이동이 곧 관찰 중단인지, 다른 기관의 사건도 연계해 확인할 수 있는지에 따라 추적의 끝이 달라진다. 행정상 등록되어 있다는 사실만으로 그 기간의 사건이 모두 파악되었다고 가정해서는 안 된다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.017",
+      "type": "paragraph",
+      "markdown": "추적 중단을 뜻하는 중도절단은 그 시점까지 사건이 없었다는 정보와 이후 상태를 알 수 없다는 정보를 구분한다. 끝까지 관찰한 사람만 남겨 누적발생을 계산하면 건강 상태나 접근성에 따른 선택이 생길 수 있다. 생존분석 방법을 사용해도 관찰 중단과 이후 사건 위험의 관계에 관한 가정은 남는다. 측정한 조건을 고려한 뒤에도 위험이 높은 사람이 더 빨리 사라진다면, 관찰된 시간만 더하는 것으로 그들의 남은 결과가 복원되지는 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.018",
+      "type": "paragraph",
+      "markdown": "탈락 비율이 두 집단에서 같다는 사실만으로 탈락에 따른 편향이 없다고 판단할 수 없다. 같은 비율이라도 한쪽에서는 증상이 심해져 중단하고 다른 쪽에서는 회복하여 중단했다면 남은 집단의 비교가 달라질 수 있다. 탈락의 시점과 이유, 그 직전 상태를 살펴야 하며, 가능한 경우 외부 기록 연계로 결과를 보완한다. 보완이 안 되는 부분은 관찰되지 않은 결과에 어떤 가정을 두었는지와 그 가정 변화가 결론에 미치는 영향으로 다룬다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.019",
+      "type": "heading",
+      "text": "경쟁 사건과 지표의 해석",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.020",
+      "type": "paragraph",
+      "markdown": "경쟁 사건은 관심 사건이 이후에 발생할 가능성을 막는 사건이다. 예를 들어 특정 비치명적 질환의 첫 발생을 추적하는 동안 그 전에 사망하면 이후 그 질환의 발생을 경험할 수 없다. 이 사망은 단순히 연락이 끊겨 상태를 모르는 경우와 다르다. 실제 환경에서 일정 기간 안에 관심 질환을 경험할 확률을 구하려는지, 경쟁 사망의 영향을 다르게 둔 모형을 구하려는지에 따라 질문과 필요한 분석이 달라진다. 사건을 표에서 지우는 방식으로 두 질문을 같게 만들 수 없다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.021",
+      "type": "paragraph",
+      "markdown": "원인별 발생률을 계산할 때에는 경쟁 사건 이후의 시간을 위험시간에서 빼는 것이 적절할 수 있다. 그러나 그 발생률과 경쟁 사건의 과정을 함께 고려해야 실제 누적발생을 설명할 수 있다. 경쟁 사건을 일반 중도절단처럼 처리한 생존곡선에서 1을 뺀 값은 실제 경쟁 환경의 누적발생과 다른 양이 될 수 있다. 관심 질환이 줄어 보이는 이유가 생존 개선인지, 반대로 경쟁 사망이 늘어 기회가 줄어든 것인지에 따라 임상적 해석도 크게 달라진다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.022",
+      "type": "paragraph",
+      "markdown": "동일한 집단의 빈도를 보고할 때에는 분자와 분모, 단위, 기간 및 관찰 종료 규칙이 함께 있어야 한다. 첫 발병을 집계한 위험과 반복 사건을 포함한 의료 이용률을 같은 지표처럼 놓으면 비교의 의미가 흐려진다. 코호트·환자대조군 연구의 표본 구성은 이러한 시간과 분모가 실제 연구 표집에 어떻게 들어가는지 다룬다. 어떤 계산법이 더 정교한가보다, 계산한 값이 처음 정한 사람과 사건에 관한 질문에 답하는지가 우선이다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.frequency-time.b.023",
+      "type": "equation",
+      "latex": "R(1)=16/200=0.08,\\quad IR=16/190\\approx0.08421\\ \\mathrm{year}^{-1}",
+      "variables": {
+        "R(1)": "첫 사건의 1년 위험(무차원)",
+        "IR": "첫 사건 수/관찰한 위험 사람시간(사람년당 사건 수)"
+      },
+      "assumptions": [
+        "독립 가상 집단 200명·1년 추적·첫 사건 16건; 탈락·사망 없음",
+        "총 위험시간 190사람년은 별도 가정: 예를 들어 16건 모두 0.375년에 발생하면 184×1+16×0.375=190",
+        "실제 연구·질환 빈도나 임상 기준값이 아님"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의·교육학적 검수 및 실제 호스트 UI 검증 미실시",
+      "역학적 가정·개입 정의와 실제 자료 생성 과정의 적합성은 적용 시 재평가 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "biostatistics.inference.uncertainty",
+    "epidemiology.causal-inference.bias-confounding",
+    "clinical-reasoning.diagnostic-process.probability-thresholds"
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "breast-surgery.breast-cancer-local-care.biology-pathology",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.002",
+      "sourceSha256": "b8f02135f590bdd5821a950add8fe49e5fe956431ef973d65a55708d9534778e",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.003",
+      "sourceSha256": "87cc52bb9e7799586b5a15ace16148f437772e4554c5ba817f7c4ed3d73cda96",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.b04a2190fa58f6bb967d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 174,
+            "end": 178,
+            "exact": "유방절제",
+            "prefix": "대조하는 이유가 여기에 있다. 이 가능성은 ",
+            "suffix": " 시 감시림프절 평가를 함께 고려하는 근거와"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s1.l3",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.breast-operation"
+        },
+        {
+          "id": "ann.98059d5ae36430b051ef",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 181,
+            "end": 189,
+            "exact": "감시림프절 평가",
+            "prefix": "가 여기에 있다. 이 가능성은 유방절제 시 ",
+            "suffix": "를 함께 고려하는 근거와도 연결된다. 처음 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s1.l4",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.axillary-management"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.004",
+      "sourceSha256": "f68d666469e5208b9d4a175045fe27e4b55e3e210d524ccbf3fc84a468f84dee",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.19d40acb7583a098f367",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 42,
+            "end": 103,
+            "exact": "침윤 성분이 비교적 작아도 주변 관내 병변이 넓으면 음성 절제연을 확보하면서 유방을 보존하기 어려울 수 있다.",
+            "prefix": " 범위는 수술에서 서로 다른 정보를 준다. ",
+            "suffix": " 따라서 영상상의 전체 이상 범위, 병리에서"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "침윤 크기와 전체 분포 또는 낮은 표지자 발현의 임상 의미를 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.005",
+      "sourceSha256": "4ee8a571db6f9efa5a33aafdb1cb05b9f286929443352a7867b903849ec40319",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.007",
+      "sourceSha256": "b10a5990725260feca4e9eef4b0596cf9c1600da71ffab0dd75dc9bdeaf1176b",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.008",
+      "sourceSha256": "a703c6416b76625b86c45c7d2528a51f4be19ce4dca8de81f6dc7b0c01f7b10c",
+      "sourceLengthUtf16": 280,
+      "annotations": [
+        {
+          "id": "ann.470b6a6c0098193bedc9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 231,
+            "end": 280,
+            "exact": "낮은 양성을 명백한 고발현과 동일한 생물학으로 가정하거나 음성처럼 임의 처리하지 않는다.",
+            "prefix": "의 비율과 해석 문구를 함께 읽어야 한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "침윤 크기와 전체 분포 또는 낮은 표지자 발현의 임상 의미를 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.009",
+      "sourceSha256": "bcb4e68725a027dbeb66ec9aac039a97fd69ff058b2e6919d51f1dd747101bfe",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.010",
+      "sourceSha256": "e440b315f9f54ca54c84ccf996bc55fc3de1dcc1d9a454cb329a0b77191f7d32",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.011",
+      "sourceSha256": "b7eba455d720242722ecab40167321aa08c597f8feb55016415f68a3c743ae4a",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.013",
+      "sourceSha256": "671268bfc8b04681c4820389aff47ebf466b8ca9868e54751175d07735154821",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.014",
+      "sourceSha256": "cb533b9c7a4e278baa7a99aebd2c4956d5531a739275fe5a80d7ccea38fdd0c6",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.015",
+      "sourceSha256": "04089b184ca6f015f59e2e49f325ec45a1f4ec60f861457126a9516439339301",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.016",
+      "sourceSha256": "dfc25c4deea09e80dfcff9b6afa6705dd1d486764ba2b3f4353ec34d33328b87",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.018",
+      "sourceSha256": "8788c9bc3f2eef77708194e89b3dc60923411f8df5677e60fd606a37a2ce75b5",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.019",
+      "sourceSha256": "4e69f8b89aedcd4b1d85cb554ebd1dd8890672282e1a127cb19de5e1aa7046aa",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.3f7eaaf4a5031358d402",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 228,
+            "end": 231,
+            "exact": "불일치",
+            "prefix": "다르다. 재검이 무엇을 해결하려는지 정해야 ",
+            "suffix": "의 원인을 좁히고 불필요한 반복을 줄일 수 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s1.l5",
+          "targetDocumentId": "diagnostic-pathology.integrated-diagnosis.predictive-markers"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.020",
+      "sourceSha256": "c3c5b7b54a338b1a1ce2822d91b035b8c0b9bb44c213f714d2f21c0bd33b4aaf",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.biology-pathology.b.021",
+      "sourceSha256": "4e8a3f210f8dfc5cc14ecc4acba8a4c3f031ba62c49be41f0acfe62b1140e7dd",
+      "sourceLengthUtf16": 267,
+      "annotations": []
+    }
+  ]
+}

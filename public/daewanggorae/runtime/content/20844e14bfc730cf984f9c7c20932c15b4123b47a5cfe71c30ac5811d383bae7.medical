@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "plastic-surgery.burn-injury.scar-contracture",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.002",
+      "sourceSha256": "b05e38272a10c2aac32ffd78b49d528e240660dc2dfdcf7c50a55390f9e30062",
+      "sourceLengthUtf16": 259,
+      "annotations": [
+        {
+          "id": "ann.90c46a7aeeb832899061",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 69,
+            "end": 73,
+            "exact": "재상피화",
+            "prefix": "감염과 재손상에 영향을 받는다. 진피 손상이 깊고 ",
+            "suffix": "가 지연될수록 염증과 기질 침착이 지속될 여지가 커"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.plastic-surgery.burn-injury.local-wound-management",
+          "targetDocumentId": "plastic-surgery.burn-injury.local-wound-management"
+        },
+        {
+          "id": "ann.536f55c7c6329fcad09e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 85,
+            "end": 87,
+            "exact": "기질",
+            "prefix": ". 진피 손상이 깊고 재상피화가 지연될수록 염증과 ",
+            "suffix": " 침착이 지속될 여지가 커진다. 따라서 화상 치료 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.general-surgery.wound.remodeling-scar",
+          "targetDocumentId": "general-surgery.wound.remodeling-scar"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.003",
+      "sourceSha256": "dfc647d7079cbd817fde4463e3df9dd7cd8f8a7d8b9adbffa9b551c62882f9a7",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.004",
+      "sourceSha256": "f1a471a8952659453f48dc443be0732fbb9e903732091f0099bfeb69dae77996",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.14dfd5b9bc8eacd40078",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 74,
+            "exact": "비후성 흉터는 원래 손상 범위 안에서 두꺼워지고 융기하는 양상이며, 구축은 피부와 연부조직이 짧아져 움직임과 형태를 제한하는 상태다.",
+            "prefix": "",
+            "suffix": " 두 현상은 함께 생길 수 있지만 두께가 크다고 반"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.006",
+      "sourceSha256": "23c516f33336f244d6420aa59ec3d92a4d80d59dd598fe494909e6382fdc01c8",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.007",
+      "sourceSha256": "3922deb1f4047fb739887f20e74b315f695dcfba2eabfd00dc9bf1f64086bf67",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.008",
+      "sourceSha256": "a753ea4e71c51911b5f99da8892db658f7e2ed39249be0268e114a206b8f8e51",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.010",
+      "sourceSha256": "b9692df6fe990e816950e33e4c3f8e47161a122e03ee739b80044c1f322f4f4a",
+      "sourceLengthUtf16": 274,
+      "annotations": [
+        {
+          "id": "ann.285f4002f5ed8322b03a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 187,
+            "end": 212,
+            "exact": "관절 범위, 근력과 지구력을 나누어 평가한다.",
+            "prefix": "움직여도 오래 서 있거나 걷기 어려울 수 있으므로 ",
+            "suffix": " 기능 회복은 특정 스트레칭 하나보다 움직일 수 있"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.011",
+      "sourceSha256": "3236b4f38950b4f33de36c556d87516978703f5368dabd88cbe29c3ce7773d7a",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.0c780273f74db1793da9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 161,
+            "end": 165,
+            "exact": "압박손상",
+            "prefix": "부목 아래 피부를 관찰할 수 없는 시간이 길어지면 ",
+            "suffix": "과 신경혈관 압박을 놓칠 수 있다. 부종이 줄거나 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.dermatology.pressure-injury.tissue-loading",
+          "targetDocumentId": "dermatology.pressure-injury.tissue-loading"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.012",
+      "sourceSha256": "1f23f5a16a23a2a03c89f84e4d2de149a84593398d30d6db5101db2d0c009db7",
+      "sourceLengthUtf16": 269,
+      "annotations": [
+        {
+          "id": "ann.164b52aea251911a6b90",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 2,
+            "end": 6,
+            "exact": "피부이식",
+            "prefix": "새 ",
+            "suffix": " 부위는 초기 밀착과 혈관 연결을 보호해야 하지만,"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.plastic-surgery.reconstruction.graft-and-flap",
+          "targetDocumentId": "plastic-surgery.reconstruction.graft-and-flap"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.014",
+      "sourceSha256": "d2bfc4abc8ee48b2c8f7fc4b7d3b4e9fb52c8600f8eb9308b102ab5c0dfa3d0d",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.015",
+      "sourceSha256": "1e72184410cf8f056d9cc55bfc07b782d983a046cf68f2e58a8e331f086c7148",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.016",
+      "sourceSha256": "b19a00b7b1cf255dac97d3204667558b83fd31df337ac7929d010d1b5ba265c7",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.018",
+      "sourceSha256": "3f4f0076198f235b299041d018d6576028bb1dd882fe0dbcbd1a8d298d96a966",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.019",
+      "sourceSha256": "9e7231124b10c42dcf79f847a6fe8db46853c6ecf5c7787907ed7727e4aba876",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.021",
+      "sourceSha256": "2a6b4e9f545f5a0e1b8952c871e089714147197b2df7d3aa3204ff2e0ca13559",
+      "sourceLengthUtf16": 271,
+      "annotations": [
+        {
+          "id": "ann.c8d2580a04dc7d679ca0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 137,
+            "end": 179,
+            "exact": "모든 구축을 정해진 개월 수까지 기다린 뒤 수술한다는 규칙은 적절하지 않다.",
+            "prefix": "상된다면 더 이른 교정이 필요할 수 있다. 따라서 ",
+            "suffix": " 현재 기능 손실과 진행 위험, 보존적 치료의 반응"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.022",
+      "sourceSha256": "95c04a2bae2956fad11923954991d976de341d2a6d976440369508ed5a8ba7ac",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.024",
+      "sourceSha256": "d27345e76c536eb0f5a565dd980012c95266ef2bae47b18fbb1392641f60e3de",
+      "sourceLengthUtf16": 281,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.scar-contracture.b.025",
+      "sourceSha256": "ae5c4b03136887b861ce4c6e42e54f7f8bd26b9e8eeea27ce6ae067087178210",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    }
+  ]
+}

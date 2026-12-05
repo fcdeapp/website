@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "physical-examination.cardiopulmonary.cardiac-auscultation",
+  "subjectId": "physical-examination",
+  "chapterId": "cardiopulmonary",
+  "title": {
+    "ko": "심음·잡음과 심장주기의 연결",
+    "en": "Heart Sounds, Murmurs and Their Relation to the Cardiac Cycle"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/physical-examination/chapters/cardiopulmonary/sections/physical-examination.cardiopulmonary.cardiac-auscultation.json",
+  "learningObjectives": [
+    {
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.lo.01",
+      "text": "S1/S2와 추가음을 기계적 심장주기의 사건에 연결한다."
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.lo.02",
+      "text": "잡음의 시기·강도·위치·방사 및 체위·호흡·동적 반응을 기술한다."
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.lo.03",
+      "text": "청진의 확률적 의미와 부하 조건을 고려하여 심초음파 확인 필요성을 판단한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "제1·제2심음으로 기계적 심장주기의 경계를 정한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "심음은 혈류와 심장 구조물이 급격히 긴장하거나 감속하면서 발생하는 진동이다. 제1심음(S1)은 방실판막의 닫힘에 연결되는 사건으로 심실 수축기의 시작을, 제2심음(S2)은 반달판막 폐쇄에 이어지는 진동으로 기계적 수축기의 끝을 표시한다. 판막이 부딪치는 소리만으로 설명하기보다 판막·혈액·심실과 큰 혈관이 결합한 진동으로 이해한다. 두 심음을 식별한 뒤 잡음과 추가음이 그 사이 또는 다음 구간의 어디에 있는지 배치한다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "수축기는 S1부터 S2까지, 이완기는 S2부터 다음 S1까지로 구분한다. 빠른 심박수에서는 이완기가 짧아져 간격만으로 두 소리를 가리기 어려울 수 있다. 심음과 동시에 한쪽 경동맥의 상승을 부드럽게 촉지하면 S1 직후 시작되는 박출과 연결할 수 있다. 말초 맥박은 압력파가 전달되는 시간이 더해지므로 요골맥박의 도착을 심음의 발생 시점과 동일하게 놓지 않는다. 불규칙한 리듬에서는 여러 박동을 반복하여 관찰한다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "S2의 대동맥 성분(A2)과 폐동맥 성분(P2)은 보통 A2가 먼저 들리고 자발 흡기 때 간격이 벌어진다. 흡기에 우심계 환류와 폐혈관의 압력·용적 관계가 달라져 우심실 박출 종료가 상대적으로 늦어지는 생리와 연결된다. 호기에 거의 합쳐지는지, 호흡과 무관하게 갈라져 있는지, 흡기에 오히려 좁아지는지를 구별한다. 양압환기와 불규칙 호흡에서는 평소와 같은 호흡 변화를 전제하지 않고 관찰 조건을 기록한다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "지속적이거나 고정된 분열, 역설적 분열은 전도와 박출 시간 또는 심장 내 혈류의 변화를 평가하게 하는 단서이다. 한 번 두 소리가 들렸다고 바로 특정 기형이나 전도장애를 지정하지 않고, 추가음이 S2 분열처럼 들린 것은 아닌지 확인한다. 폐동맥 영역과 심첨부를 비교하고 체위와 호흡에서의 재현성을 본다. 이런 확인은 심장주기 안의 위치가 비슷한 소리를 분리하여 이후의 검사 질문을 정확하게 만든다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.005"
+    },
+    {
+      "type": "heading",
+      "text": "청진 위치와 청진기 접촉의 의미",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "대동맥 영역은 오른쪽 제2늑간 흉골 옆, 폐동맥 영역은 왼쪽 제2늑간, 삼첨판 영역은 왼쪽 아래 흉골연, 승모판 영역은 심첨부를 중심으로 청진한다. 이 위치는 판막이 흉벽 바로 아래에 놓인다는 해부학적 투영이 아니라 소리가 잘 전달되는 관찰 영역이다. 각 영역에서 심음·잡음을 듣고 가장 강한 지점과 다른 방향으로 이어지는 범위를 확인한다. 하나의 점만 듣는 대신 인접 영역을 이동하며 비교해야 방사와 국소음을 구분할 수 있다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "청진판은 비교적 높은 음의 심음과 잡음을 듣는 데 사용하고, 벨은 피부에 가볍게 대어 낮은 음의 진동을 찾는다. 벨을 세게 누르면 피부가 팽팽해져 낮은 음의 전달 조건이 바뀔 수 있다. 왼쪽으로 돌아누우면 심첨부가 흉벽에 가까워져 낮은 이완기 소리를 찾기 쉬워지고, 앉아 앞으로 기울인 자세에서는 일부 대동맥 역류음이나 마찰음이 더 잘 들릴 수 있다. 자세 변화의 효과에는 혈류 변화와 전달 거리의 변화가 함께 관여한다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.008"
+    },
+    {
+      "type": "heading",
+      "text": "추가음은 빠른 충만과 심방 수축을 구별한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "제3심음(S3)은 S2 뒤 이완기 초기에 들리는 낮은 음으로 빠른 심실 충만에 따른 진동과 관련된다. 젊은 사람 등에서는 생리적으로 들릴 수 있고, 다른 임상 상황에서는 용적 부담과 심실 기능 이상을 평가하는 단서가 된다. 심첨부에서 가볍게 댄 벨로 듣고 나이·증상·정맥압·호흡음 및 다른 검사와 연결한다. 소리 하나를 곧바로 특정 박출률이나 심부전 유형으로 바꾸지 않고 그 소리가 나타난 충만 조건을 생각한다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "제4심음(S4)은 다음 S1 직전의 이완기 후반에 들리며 유효한 심방 수축이 상대적으로 잘 늘어나지 않는 심실을 채우는 과정에 연결된다. 따라서 심방 수축이 조직적으로 이루어지지 않는 심방세동에서는 전형적인 S4의 설명이 성립하지 않는다. S3와 S4는 심실의 서로 다른 충만 시점에 관련되며 빈맥에서는 서로 가까워져 구별이 어려워질 수 있다. 소리의 높낮이와 위치뿐 아니라 심박수와 리듬을 먼저 확인하면 시간 관계를 해석하기 쉽다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "수축기 클릭과 이완기 개방음, 심낭마찰음도 심장주기 안에서 위치를 정하여 기술한다. 클릭은 박출 초반이나 수축기 중간 이후에 들릴 수 있고, 개방음은 S2 뒤에 있어 S3 또는 S2 분열과 혼동될 수 있다. 마찰음은 긁는 듯한 성질과 심장 운동에 맞는 반복성을 보일 수 있다. 청진기를 움직여 발생 위치와 호흡 관련성을 확인하고, 모든 추가음을 하나의 갤럽 리듬으로 묶지 않는다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.012"
+    },
+    {
+      "type": "heading",
+      "text": "잡음은 시기·모양·방향으로 기술한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "잡음은 혈류가 구조물과 상호작용하며 만드는 지속적인 진동이다. 통로가 좁거나 역방향 압력차가 있을 때 생길 수 있고 정상 판막에서도 유량이 늘면 수축기 잡음이 들릴 수 있다. 먼저 수축기·이완기·연속성 중 어디에 해당하는지 정한 뒤 시작과 끝, 점차 커지거나 작아지는 모양, 음조와 질감을 기록한다. 가장 잘 들리는 위치와 목·겨드랑이·등으로의 방사는 소리가 전달되는 방향을 보여 준다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "박출성 수축기 잡음은 박출이 시작된 뒤 커졌다가 줄어드는 양상으로 들릴 수 있다. 오른쪽 위 흉골연에서 잘 들리고 목으로 전달되는 소리는 대동맥 유출 경로를 평가하게 한다. 심첨부에서 수축기 내내 이어지며 겨드랑이로 전달되는 소리는 승모판 역류의 단서가 될 수 있다. 그러나 체형과 제트 방향, 여러 병변의 공존에 따라 분포가 달라질 수 있어 시간·위치·방사를 한 묶음으로 해석한다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "이완기 초반의 높은 하강성 잡음은 반달판막을 통한 역류와, 이완기 중후반의 낮은 구르는 듯한 잡음은 방실판막 유입 경로의 제한 등과 연결한다. 이완기 잡음은 구조와 기능의 이상을 조사할 근거가 되므로 소리가 약하더라도 시기를 정확히 확인한다. 수축기에서 이완기로 연속되는 소리는 심장주기의 양쪽 구간에서 압력차가 유지되는 경로를 검토하게 한다. 각 잡음의 의미는 압력차가 언제 어느 두 구획 사이에 생기는지에서 출발한다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "잡음 강도는 통상 여섯 단계로 기술하며 약한 소리의 인지 정도와 청진기 접촉을 줄여도 들리는 정도를 구분한다. 수축기 잡음에서 4단계 이상에는 일반적으로 촉지되는 진동인 스릴(thrill)이 동반된다. 강도는 구조 이상 외에 유량·압력차·전달 조건에도 영향을 받으므로 청진 등급을 병변의 면적이나 역류량으로 직접 환산하지 않는다. 특히 전방 유량이 적은 상태에서는 심한 병변의 소리가 기대보다 작을 수 있어 맥박과 증상 및 영상 정보를 함께 본다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.017"
+    },
+    {
+      "type": "heading",
+      "text": "호흡과 동적 변화는 부하 조건을 바꾼다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "자발 흡기에 우심계로 돌아오는 혈액이 증가하면 삼첨판 역류를 비롯한 일부 오른심장 잡음이 커질 수 있다. 왼심장 잡음의 변화는 폐순환을 거치는 시간과 흉벽 전달 조건도 영향을 받는다. 숨을 크게 들이마시는 동작 자체가 심장을 폐로 덮어 소리를 약하게 만들 수도 있어, 처음에는 자연스러운 호흡에서 변화를 듣는다. 흡기에 커지는지라는 질문은 유용하지만 판막의 좌우를 무조건 결정하는 이분법으로 쓰지 않는다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "일어설 때나 발살바 힘주기 동안에는 심실로 돌아오는 혈액과 심실 용적이 감소하는 방향으로 변할 수 있다. 많은 유량성 잡음은 약해지지만 비후성 심근병증의 동적 유출로 폐쇄 잡음은 더 뚜렷해질 수 있다. 승모판탈출의 클릭은 심실 용적이 줄면 수축기 안에서 더 일찍 나타날 수 있다. 발살바의 힘주기와 해제 직후는 혈역학이 다르므로 동작 이름만 적기보다 어느 단계에서 무엇이 변했는지 기록한다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "쪼그려 앉거나 일어서는 동작은 환류와 동맥 부하를 함께 바꾸고, 등척성 손쥐기는 동맥 부하를 증가시키는 방향으로 작용한다. 승모판 역류 등에서는 손쥐기 때 잡음이 커지는 반응이 관찰될 수 있다. 반응은 병변·리듬·심실 기능과 수행 방식에 따라 달라진다. 동적 진찰은 안전하게 협조할 수 있는 환자에서 목적을 정하여 시행하며 실신·흉통이나 심한 호흡곤란이 있는 상황에서 감별을 위해 무리한 부하를 주지 않는다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.021"
+    },
+    {
+      "type": "heading",
+      "text": "음향 소견을 구조와 기능의 확인으로 연결한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "청진으로 얻는 것은 특정 조건에서 들리는 진동의 패턴이며 판막 면적과 압력차·심실 기능을 직접 측정한 값이 아니다. 판막질환의 통합 평가와 혈류 수지에 따라 심초음파에서는 판막의 형태와 운동, 혈류 및 심장방의 반응을 함께 평가한다. 잡음에 호흡곤란·실신·흉통 또는 비정상 심전도 등 관련 소견이 동반되면 영상 평가의 필요성과 긴급성이 달라진다. 새로운 병력과 진찰 변화를 이전의 양성 잡음이라는 기록만으로 덮지 않는다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "약한 잡음의 검출은 주변 소음과 검자의 청력·경험, 환자의 체위와 호흡에 영향을 받는다. 소리가 없다는 결과를 구조적 심장질환 전체의 배제로 사용하는 대신, 어느 영역을 어떤 조건에서 들었는지와 임상적 의심을 함께 남긴다. 반복 진찰에서 시기와 분포가 달라졌다면 기기·체위와 부하 조건을 맞추어 재확인한다. 여러 검자의 판단이 다를 때에는 동일 지점에서 S1과 S2부터 함께 확인하는 것이 명칭만 맞추는 것보다 유용하다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.024"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "심음·잡음은 경정맥압과 정맥파의 진찰, 말초 맥박과 관류, 호흡음이 제공하는 정보를 결합할 때 순환 상태에 대한 설명력이 높아진다. 예를 들어 약한 전방 맥박과 저관류가 동반된 잡음은 같은 음향 패턴이라도 안정된 환자와 다른 평가를 요구한다. 기록에는 관찰한 소견과 그로부터 제기한 가설을 구분하고 필요한 확인 검사를 명시한다. 진찰의 반복은 소리의 변화와 환자의 기능 변화를 시간상 연결하는 과정이다.",
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.025"
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation.b.026",
+      "type": "table",
+      "data": {
+        "columns": [
+          "시간/관찰",
+          "주기와의 관계",
+          "추가 확인"
+        ],
+        "rows": [
+          [
+            "S1–S2",
+            "기계적 수축기",
+            "경동맥 상승과 동시 비교"
+          ],
+          [
+            "S2 뒤 초기 낮은 음",
+            "빠른 충만 관련 S3 가능",
+            "나이·부하·심실 기능 맥락"
+          ],
+          [
+            "S1 직전 낮은 음",
+            "심방 수축 관련 S4 가능",
+            "리듬과 심실 순응도"
+          ],
+          [
+            "잡음의 최대점/방사",
+            "흐름과 음향 전달",
+            "시기·부하 조건·영상 확인"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 임상 전문의 검수 미실시",
+      "실제 호스트 앱 클릭·스크롤 및 임상 현장의 진찰 재현성 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

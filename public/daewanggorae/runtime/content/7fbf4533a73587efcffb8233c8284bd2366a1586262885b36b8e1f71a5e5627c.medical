@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "transplant-surgery.kidney-transplantation.long-term-surveillance",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.002",
+      "sourceSha256": "ca2528c13b2287790d82c5c1d2daa80c6241fb3f2234729d1d916ab77796838e",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.003",
+      "sourceSha256": "91c37eac9b2eb92fcf0ceaf780016cdc13ec61e26b80303811689e7139c8ff66",
+      "sourceLengthUtf16": 264,
+      "annotations": [
+        {
+          "id": "ann.e821c3b402e6b12d60e6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 194,
+            "end": 199,
+            "exact": "조직 평가",
+            "prefix": "적에서 단백뇨의 증가는 크레아티닌 변화가 작더라도 ",
+            "suffix": "를 고려할 이유가 될 수 있다. 단백 배설량을 낮추"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.transplant-surgery.kidney-transplantation.early-graft-dysfunction",
+          "targetDocumentId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction"
+        },
+        {
+          "id": "ann.88b27ea5a01505551616",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 217,
+            "end": 264,
+            "exact": "단백 배설량을 낮추는 치료와 그 원인을 규명하는 과정은 서로 보완하는 별도의 목표다.",
+            "prefix": "작더라도 조직 평가를 고려할 이유가 될 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.004",
+      "sourceSha256": "de7946b9af77babdd94420f97f5845845214f1571a13fa597afc84486cd3face",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.006",
+      "sourceSha256": "c0963d5e4445261413362119a227062661c40715635e435fe02f2c7c6240f03a",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.dbfb3eef9298073d681d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 96,
+            "end": 175,
+            "exact": "현재 활성 염증이 남아 있는지, 혈관과 사구체에 어떤 변화가 있는지, 과거 표본과 비교해 진행했는지를 확인해야 치료 가능성을 평가할 수 있다.",
+            "prefix": "과 면역 손상이 같은 만성 형태로 모일 수 있다. ",
+            "suffix": " 이미 형성된 흉터를 면역억제 강화만으로 되돌릴 것"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.007",
+      "sourceSha256": "d5a35c76fb6fe6335cf496c5aa0bb8f4228cb04eadebf1cf70fcb48a52def411",
+      "sourceLengthUtf16": 276,
+      "annotations": [
+        {
+          "id": "ann.585ea9b1caca583a8f1b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 5,
+            "exact": "새 DSA",
+            "prefix": "",
+            "suffix": "는 장기 추적에서 복약·약물 노출과 면역 손상을 다"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.transplant-surgery.kidney-transplantation.compatibility-risk",
+          "targetDocumentId": "transplant-surgery.kidney-transplantation.compatibility-risk"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.008",
+      "sourceSha256": "144d2b2cf0f004ceaabc294539a61b66437d3d7d610def3fb16119a3ad8e7476",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.010",
+      "sourceSha256": "bb317699b61291bed2ee521da9b790c3645fad6f82d19cc41ed9a8b1e10c78bb",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.305066fd20f4f776558c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 148,
+            "end": 157,
+            "exact": "림프구 고갈 치료",
+            "prefix": "수혜자에게도 기회감염 위험이 커질 수 있다. 최근 ",
+            "suffix": ", 혈구감소와 영양 상태, 예방 약제의 복용·중단을"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.transplant-surgery.kidney-transplantation.immunosuppression-balance",
+          "targetDocumentId": "transplant-surgery.kidney-transplantation.immunosuppression-balance"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.011",
+      "sourceSha256": "5838af1fc81f50d6014ba4dbe5fb9b68a3f8fb8b10f1310e731364f439b59ed7",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.012",
+      "sourceSha256": "302dc6ad1236aded1ddad2d3a9f66cdd2f377c78489a14acc81e297d00f2e82d",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.014",
+      "sourceSha256": "f21bb2a59d6d8e3c24f234babf2573e16c5e326ad01d51c2878e1a6fb2bce817",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.015",
+      "sourceSha256": "fbe71e0181daf5d4e3fb0c07314607494ecdc1bcb47afad145ec1a1736536351",
+      "sourceLengthUtf16": 270,
+      "annotations": [
+        {
+          "id": "ann.dec4dbc5a4335a065c1c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 50,
+            "end": 94,
+            "exact": "감량은 바이러스에 대한 방어를 회복시키는 이익과 거부반응 위험을 동시에 만든다.",
+            "prefix": "계적으로 줄이는 전략이 중요한 치료가 된다. 이때 ",
+            "suffix": " 바이러스 수치의 하강 속도, 이식편 기능과 DSA"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.016",
+      "sourceSha256": "014c55ad81964a27c71212ee104e7095df924477f8d3dfa3e00c9ac9c9231350",
+      "sourceLengthUtf16": 283,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.018",
+      "sourceSha256": "9697bfbab966a5be89b069af3008bb1c9e245ee26197990200fdaee07d4b4efd",
+      "sourceLengthUtf16": 330,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.019",
+      "sourceSha256": "24e9ec17f32732a94d54a23d673ef43823c478954361cdd551b7bec154c1b6d0",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.020",
+      "sourceSha256": "28b7d6e818e1636750880908b5b4be644fca74d831586e2273dbce248a4273c0",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.022",
+      "sourceSha256": "2e33df9677aafa9e03fdf46f5f0ad50608198d82e37e6597c48d5e837110d211",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.023",
+      "sourceSha256": "94623a69870eb74efcadc9b989e9ce50d58ee54615002c42763523168acb50d0",
+      "sourceLengthUtf16": 281,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.long-term-surveillance.b.024",
+      "sourceSha256": "0a146257950f962370c7305de3a8c2d8ca5c35638de9cba98ab5317797685fff",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    }
+  ]
+}

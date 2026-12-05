@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "clinical-reasoning.diagnostic-process.cognition-safeguards",
+  "subjectId": "clinical-reasoning",
+  "chapterId": "diagnostic-process",
+  "title": {
+    "ko": "진단 오류의 인지·시스템 요인과 대응",
+    "en": "Cognitive and System Factors in Diagnostic Error and Safeguards"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/clinical-reasoning/chapters/diagnostic-process/sections/clinical-reasoning.diagnostic-process.cognition-safeguards.json",
+  "learningObjectives": [
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.lo.01",
+      "text": "인지 과정과 업무흐름에서 진단 실패 지점을 구분한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.lo.02",
+      "text": "모순과 대안을 검토하는 진단 점검을 구체적 행동으로 연결한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.lo.03",
+      "text": "협업·기록·결과 전달과 피드백의 안전 조건을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.001",
+      "type": "heading",
+      "text": "오류가 생기는 지점을 찾기",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.002",
+      "type": "paragraph",
+      "markdown": "진단 오류를 검토할 때에는 틀린 진단명이 최종 기록에 남았다는 사실에서 거슬러 올라가 정보가 어디에서 끊겼는지 확인한다. 필요한 정보가 처음부터 수집되지 않았는지, 수집된 자료를 해석하는 과정에서 다른 뜻으로 바꾸었는지, 적절한 판단이 전달이나 실행으로 이어지지 않았는지가 서로 다른 문제다. 같은 잘못된 결과라도 원인이 다르면 대응도 달라진다. 개인의 지식 부족이나 특정 편향 이름 하나로 과정을 요약하면 실제로 바꿀 수 있는 업무 조건이 드러나지 않는다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.003",
+      "type": "paragraph",
+      "markdown": "빠른 패턴 인식은 익숙한 상황에서 효율적인 가설을 만드는 능력이다. 모든 판단을 느린 분석으로 바꾸는 것은 현실적이지 않으며, 느리게 생각했다는 사실도 정확성을 보증하지 않는다. 필요한 것은 익숙한 패턴과 맞지 않는 정보가 들어왔을 때 검토 방식이 전환되는 조건이다. 반복 방문, 예상과 다른 경과, 설명되지 않는 중증도처럼 현재 설명의 한계를 드러내는 신호를 알아차려야, 속도를 유지하면서도 필요한 지점에서 가설을 다시 열 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.004",
+      "type": "paragraph",
+      "markdown": "상황인식은 현재 자료를 아는 것에 더해 그 자료가 지금 무엇을 뜻하고 가까운 시간에 어떤 결과로 이어질지를 이해하는 과정과 관련된다. 개별 수치가 기준 범위 안에 있어도 전체 경과가 악화되는 방향일 수 있으며, 한 번의 안정적인 관찰이 다음 시간의 안전을 보증하지 않는다. 정보를 볼 때 현재 상태, 직전 상태와의 차이, 앞으로 확인할 변화를 연결하면 기록의 조각들이 경과 속에 놓인다. 이 연결이 끊기는 교대와 이동 시점은 별도의 주의가 필요한 지점이다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.005",
+      "type": "heading",
+      "text": "첫 설명이 굳어지는 과정",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.006",
+      "type": "paragraph",
+      "markdown": "고정은 처음 세운 설명이 이후 자료를 해석하는 틀이 되어 반대 정보를 충분히 반영하지 못하는 형태로 나타날 수 있다. 진단명이 붙은 뒤에는 후속 기록에서 그 진단을 뒷받침하는 소견만 반복되고, 당시의 불확실성이 지워지기도 한다. 조기종결은 필요한 대안 검토가 끝나기 전에 정보 탐색을 닫는 과정이다. 두 현상은 함께 나타날 수 있지만, 진단을 빠르게 제시했다는 이유만으로 오류라고 부를 수는 없다. 중요한 것은 종료 조건과 반대 자료를 실제로 검토했는지다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.007",
+      "type": "paragraph",
+      "markdown": "독립적으로 구성한 가정 상황에서 복통을 이전부터 있던 기능성 문제로 설명한 기록이 전달되었다고 하자. 다음 담당자가 새로 생긴 지속적인 악화나 다른 동반 소견을 그 진단에 맞추어 해석하면, 과거 설명의 범위가 현재 문제까지 확장된다. 대응은 이전 진단을 무조건 버리는 것이 아니라, 무엇이 이전과 같고 무엇이 새로 달라졌는지를 다시 정하는 일이다. 새로운 사실을 먼저 기술한 뒤 가설을 비교하면 과거 표제가 관찰 자체를 대신하는 일을 줄일 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.008",
+      "type": "paragraph",
+      "markdown": "사회적 낙인이나 특정 행동에 대한 평가가 증상의 설명을 앞질러서도 안 된다. 환자가 불안을 표현하거나 여러 기관을 방문했다는 사실은 진료 과정의 정보가 될 수 있지만, 신체 문제의 부재를 입증하지 않는다. 환자가 제기한 우려에서 어떤 변화와 단서를 얻을 수 있는지 확인하고 관찰 가능한 자료와 분리해 해석한다. 모든 호소를 동일한 위험으로 취급하는 대신, 사람에 대한 인상이 아니라 현재 문제의 조건으로 우선순위를 정하는 방식이 필요하다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.009",
+      "type": "paragraph",
+      "markdown": "이미 시행한 검사와 처치에 들인 노력은 새 판단에서 매몰된 비용이 될 수 있다. 앞선 선택을 유지해야 과거의 노력이 정당화된다는 압력이 생기면, 새 자료가 불리해도 진단을 고치기 어려워진다. 진단 수정의 근거는 현재 얻은 정보와 앞으로의 이득·위해다. 앞선 판단이 당시 자료에서 타당했는지와 지금도 유지해야 하는지는 분리해 평가할 수 있다. 이 구분을 허용하는 팀에서는 계획 변경을 개인의 실패로만 해석하는 압력이 줄어든다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.010",
+      "type": "heading",
+      "text": "점검을 구체적인 과제로 만들기",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.011",
+      "type": "paragraph",
+      "markdown": "진단 점검은 막연히 더 조심하겠다는 다짐보다 현재 가설의 약한 연결을 드러내는 방식이어야 한다. 선두 가설로 설명되지 않는 주요 소견이 무엇인지, 위험한 대안을 낮춘 근거가 무엇인지, 그 근거가 직접 확인된 것인지를 검토할 수 있다. 점검 결과는 추가 질문, 자료 확인, 관찰 계획 중 하나로 이어져야 한다. 모든 가능한 질환을 처음부터 열거하면 시간이 늘고 우선순위가 흐려지므로, 현재 결정에 영향을 주는 불확실성에 초점을 맞춘다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.012",
+      "type": "paragraph",
+      "markdown": "반대 가설을 떠올리는 과정에서도 균형이 필요하다. 선두 가설을 무너뜨릴 가능성이 있는 자료를 검토하는 것은 유용하지만, 가능성이 극히 낮은 대안을 끝없이 추가하면 검사 위해가 커질 수 있다. 반대 가설이 왜 현재 환자에서 의미 있는지와 어떤 정보로 다음 행동이 달라지는지를 함께 설명한다. 사전확률과 검사·치료 문턱으로 연결되는 이 검토는 불확실성을 모두 제거하려는 시도와 구별된다. 위험을 관리할 수 있는 수준의 판단 근거를 만드는 것이 목적이다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.013",
+      "type": "paragraph",
+      "markdown": "인지 과정을 점검하는 교육이나 도구가 있다는 사실과 실제 진료의 진단 오류를 줄였다는 효과는 구분해야 한다. 모의 상황에서 추론이 나아진 결과가 다양한 환자와 업무 조건에 그대로 적용된다고 단정할 수 없다. 점검표를 도입할 때에는 사용 부담, 중요한 항목의 누락, 점검 뒤 실제 행동이 이어졌는지를 함께 평가한다. 서명이 남았다는 사실만으로 사고 과정이 개선되었다고 볼 수 없으며, 도구가 임상 결과에 미친 효과는 별도 자료로 확인해야 한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.014",
+      "type": "heading",
+      "text": "협업과 정보 전달",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.015",
+      "type": "paragraph",
+      "markdown": "두 번째 의견은 같은 정보를 같은 표현으로 반복 전달받아 동의하는 과정만으로 끝나면 독립성이 작다. 자문을 요청할 때에는 관찰한 사실과 현재 해석을 구분하고, 해결하려는 불일치나 질문을 명확히 한다. 가능하다면 상대가 자료를 직접 검토한 뒤 자신의 설명을 제시하도록 하면 첫 진단명의 영향이 줄어들 수 있다. 의견이 다를 때에는 직위에 따른 선택보다 어떤 사실과 가정에서 차이가 생겼는지를 확인해야 후속 행동의 근거가 남는다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.016",
+      "type": "paragraph",
+      "markdown": "환자와 보호자, 간호 인력, 검사실과 영상의학 인력은 서로 다른 시간과 장소에서 정보를 얻는다. 한 사람이 놓친 기능 변화나 검체 문제를 다른 구성원이 먼저 알아차릴 수 있다. 이런 관찰을 진단에 반영하려면 질문을 제기할 통로와 응답할 사람이 있어야 한다. 의견을 들었다는 형식만 갖추고 결론에 영향이 없는 구조에서는 협업의 정보 이득이 제한된다. 제기된 우려가 어떤 평가나 계획 변경으로 이어졌는지 알려 주면 다음 관찰도 공유하기 쉬워진다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.017",
+      "type": "paragraph",
+      "markdown": "정보 전달에서는 자료의 압축과 손실을 구분한다. 모든 검사값을 나열하면 중요한 변화가 묻히고, 진단명 하나만 전달하면 근거와 미해결 과제가 사라진다. 인계에는 현재 문제, 남은 중요한 대안, 기다리는 결과, 재평가 조건과 담당자가 드러나야 한다. 받는 사람이 이해한 계획을 확인하고 질문할 기회가 있어야 전달이 완료된다. 문서를 보냈거나 전자기록을 열람할 수 있다는 사실은 그 정보가 해석되고 행동으로 이어졌다는 증거가 아니다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.018",
+      "type": "heading",
+      "text": "업무흐름과 전자기록",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.019",
+      "type": "paragraph",
+      "markdown": "결과 관리의 실패는 검사 정확도와 무관하게 진단 지연을 만들 수 있다. 결과가 도착했으나 담당자가 명확하지 않거나, 휴무·교대·퇴원 과정에서 확인 책임이 사라지면 자료가 판단에 도달하지 못한다. SAFER의 검사 결과 관리 권고는 책임과 전달 경로를 명확히 하는 안전 실무의 근거를 제공한다. 이는 미국의 정보기술 안전 지침을 참고한 원리이며 국내의 법적 의무를 그대로 규정한 설명은 아니다. 기관의 실제 업무 구조에 맞는 책임과 대체 경로가 필요하다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.020",
+      "type": "paragraph",
+      "markdown": "전자기록에서 복사된 문장은 원래의 조건과 확인 시점을 잃을 수 있다. 이전의 의심 진단이 매 방문의 확정 진단처럼 보이거나, 당시의 음성 소견이 현재에도 관찰된 것으로 남는 경우다. 기록을 이어 사용할 때에는 계속 유효한 사실과 새로 확인할 항목을 구분한다. 수정된 결과와 과거 결과도 알아볼 수 있어야 한다. 기록의 양을 늘리는 것보다 정보가 언제 누구에게서 나온 것인지 보존하는 일이 진단 판단의 연속성에 직접 관련된다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.021",
+      "type": "paragraph",
+      "markdown": "경고와 의사결정 지원은 필요한 정보를 제때 보이게 할 수 있지만, 경고의 수가 많아지면 중요한 신호가 다른 알림에 묻힐 수 있다. 잘못된 입력이나 적용 집단 차이는 추천을 왜곡하고, 추천이 제시되었다는 이유로 별도 확인을 생략하는 위험도 있다. 도구를 쓸 때에는 어떤 입력과 조건에서 나온 결과인지 검토하고, 임상상과 불일치하면 원자료로 돌아갈 수 있어야 한다. 기술의 도입 여부보다 경고 이후 실제 확인과 조치가 이루어지는지를 평가한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.022",
+      "type": "heading",
+      "text": "피드백과 학습",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.023",
+      "type": "paragraph",
+      "markdown": "오류 검토에는 당시 이용할 수 있었던 정보와 이후에 알게 된 정보를 구분하는 작업이 필요하다. 결과를 알고 나면 초기 단서가 실제보다 명백해 보일 수 있으며, 나쁜 결과가 났다는 이유만으로 모든 초기 선택을 잘못이라고 평가하기 쉽다. 반대로 좋은 결과가 나왔어도 중요한 정보가 누락된 위험한 과정이 있었을 수 있다. 결과와 과정을 함께 검토하면 우연히 무사했던 사례와 당시 합리적 선택에도 악화된 사례를 구분하여 학습할 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards.b.024",
+      "type": "paragraph",
+      "markdown": "진단에 대한 피드백은 누가 틀렸는지 통보하는 데 그치지 않아야 한다. 어떤 시점에서 어떤 단서가 새로 나타났고, 그 자료가 이전 가설을 어떻게 바꾸었는지 알 수 있어야 다음 판단에 적용할 수 있다. 시간 경과·치료 반응과 진단 재평가에서 보존하는 경과와 판단의 기록이 이 연결을 가능하게 한다. 개선 조치도 교육, 정보 접근, 결과 전달 중 실제 실패 지점에 맞춰 선택하고, 도입 뒤 같은 문제가 줄었는지 확인해야 한다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의·교육학적 검수 및 실제 호스트 UI 검증 미실시",
+      "기관별 경로·개별 환자 치료 지침을 대체하지 않는 추론 교육 초안"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "biostatistics.diagnosis.bayes",
+    "clinical-reasoning.diagnosis.problem-representation",
+    "history-taking.interview.structure",
+    "laboratory-medicine.analytical-interpretation.serial-variation"
+  ]
+}

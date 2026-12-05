@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "breast-surgery.breast-cancer-local-care.extent-staging",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.002",
+      "sourceSha256": "b0b5c71a87852cbd3901520167608b1f6fb70f2150f742bc9b06b00a804e6b39",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.9ffefe9efaa5b3c2a549",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 112,
+            "end": 118,
+            "exact": "음성 절제연",
+            "prefix": " 가리는 초기 평가와 달리, 이후의 질문은 ",
+            "suffix": "을 확보할 국소치료가 가능한지와 치료를 먼저"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s2.l3",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.breast-operation"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.003",
+      "sourceSha256": "a40e7a9f9608086915152b88ce970eab1d1a5321fcaf3076ef46cf7feff91194",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.b7af3a8d259d2089876c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 120,
+            "end": 125,
+            "exact": "관내 성분",
+            "prefix": "검사 특성과 종양의 성장 양상을 검토한다. ",
+            "suffix": "의 석회화가 침윤 종괴보다 넓게 퍼져 있을 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s2.l4",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.biology-pathology"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.004",
+      "sourceSha256": "0b68080ef147e193c0476f0b1302e48782fbafee96100d6e86b8e9bfa21ff99c",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.005",
+      "sourceSha256": "b80bf33ac6ac4569852523372add7c09af037f327ca386c1b8d15b9ffcf39cfb",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.007",
+      "sourceSha256": "1859df929619b9fa343faf86e93cc935ba6f861308e733d934e2b367472c0681",
+      "sourceLengthUtf16": 254,
+      "annotations": [
+        {
+          "id": "ann.0eeb14bb1f4cdd52fd30",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 214,
+            "end": 254,
+            "exact": "검사를 선택할 때에는 남은 질문과 결과에 따라 바뀔 결정을 먼저 정한다.",
+            "prefix": "좋은 치료 결과를 준다는 사실은 구별된다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "추가 검사 선택과 치료 전후 범위 해석의 조건을 제시",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.008",
+      "sourceSha256": "d57099d56f54b5b98e3fef41738e32b8d4881d9b010ee4dbaef38d32119cd89b",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.009",
+      "sourceSha256": "39388442a16777da52765876c0e2fef666af3fd1ac7745a62ff06bdf617b39ea",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.011",
+      "sourceSha256": "ef8492f3d759733320f71fdc1fe977a1dbe2850be39141dd1769bc3468b53de5",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.72712ad6f8a63a2b86f5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 176,
+            "end": 184,
+            "exact": "감시림프절 평가",
+            "prefix": "데 도움이 된다. 영상상 음성인 액와부에서 ",
+            "suffix": "가 추가 정보를 줄 수 있는 이유와, 일부 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s2.l5",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.axillary-management"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.012",
+      "sourceSha256": "4bdae6a4ae4692e80853b258552048b88b879f03ecaf8e7d772495edb32b0953",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.013",
+      "sourceSha256": "75bd17d5d9d63f8fbafd4bd39afc73a5e90ef81d830b18f57aa6c6d47a181de1",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.014",
+      "sourceSha256": "f39ec8131c94fdd1091f34eb7a2d582c7af2bda524d21f90be3e0cf01d8c1a08",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.016",
+      "sourceSha256": "1d61e3829904ecc02e0225b879b8ebaaa2c46dd760739237d204803cc23eb4a3",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.017",
+      "sourceSha256": "c90ade35703230c96e5e6c2dcb8cd74e7e315e338c9b1afc3f9b0d3c03429113",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.94e900c112348a8f7516",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 211,
+            "end": 253,
+            "exact": "작은 잔존 크기만 남기면 치료가 줄인 부담과 초기 위험을 모두 놓치게 된다.",
+            "prefix": "근거를 해당 집단에 맞게 적용할 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "추가 검사 선택과 치료 전후 범위 해석의 조건을 제시",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.018",
+      "sourceSha256": "3cef768211622524d7718b2a4c3f4476c9e1025f7e6e6620877fa2599476615c",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.020",
+      "sourceSha256": "e8ee7cc705f5dcb3818dc675e6a388842a7413b260764b722f3402e92999401d",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.021",
+      "sourceSha256": "2be20a540ffb3516eac18791eb3484fad40029e265eb824155436716ea298889",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.extent-staging.b.022",
+      "sourceSha256": "66b250c75ef6d99e599d08ea30cb1500aac98fc97e259633feade26ffc8f6f0e",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    }
+  ]
+}

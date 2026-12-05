@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "neurosurgery.head-injury.monitoring-reassessment",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.002",
+      "sourceSha256": "79b8911087ff5bec715a04201e8291b2f47f64eadb0cfc3139ba7a8681f169fc",
+      "sourceLengthUtf16": 256,
+      "annotations": [
+        {
+          "id": "ann.a812269781959cbc1461",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 101,
+            "end": 111,
+            "exact": "진찰이 제한된 상태",
+            "prefix": "심하고 CT에서 외상성 병변이 확인되거나, ",
+            "suffix": "에서 진행 위험이 큰 환자는 신경학적 관찰과"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s5.l3",
+          "targetDocumentId": "neurosurgery.head-injury.examination-imaging"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.003",
+      "sourceSha256": "6de7683ae844aea824f792fb2a66dce94ac6dff5e9800aadb99236e727737fdc",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.004",
+      "sourceSha256": "d485cbf0ec9c9ae8925e47e39edf852d394f0bfaaa63a97cbc32a12fb146d646",
+      "sourceLengthUtf16": 259,
+      "annotations": [
+        {
+          "id": "ann.1c4a362c81d7034091dd",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 199,
+            "end": 259,
+            "exact": "감시값은 진찰이나 영상을 대신하는 독립 판정이 아니라 서로 다른 시간·공간 범위의 관찰을 이어 주는 정보다.",
+            "prefix": "화가 생기면 구조적 원인을 다시 평가한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 판단 조건의 연결을 보여 주는 짧은 구간을 수동 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.005",
+      "sourceSha256": "d81a5569ecec606c6762bd62fe640b440be5b88cb04e8526480595c13c438f44",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.007",
+      "sourceSha256": "2330d1d41cdc7d9634aefa5ba42d5b632efcc211eb3f3402ab0af703bb1242bd",
+      "sourceLengthUtf16": 288,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.008",
+      "sourceSha256": "4454dd3acb17d02af7ecd413bceba50576967e02389abc9ee8d243e93c7d8407",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.009",
+      "sourceSha256": "3a0d3058739f069fab87315eef55707922166f0a3aa2cfb48e927653597d9169",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.11357f2b5d48416e1e5e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 101,
+            "end": 107,
+            "exact": "진행성 혈종",
+            "prefix": "변화가 발생했는지 살핀다. 동시에 영상에서 ",
+            "suffix": "이나 부종, 뇌실의 변화가 의심되는지 검토한"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s5.l4",
+          "targetDocumentId": "neurosurgery.head-injury.extra-axial-hematomas"
+        },
+        {
+          "id": "ann.0b72ef411adc76a23d8f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 110,
+            "end": 112,
+            "exact": "부종",
+            "prefix": " 살핀다. 동시에 영상에서 진행성 혈종이나 ",
+            "suffix": ", 뇌실의 변화가 의심되는지 검토한다. 일시"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s5.l5",
+          "targetDocumentId": "neurosurgery.head-injury.primary-secondary"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.010",
+      "sourceSha256": "f69e41caaf9731b0b6dd5df3e11d0b22a62b6f13749715e58b891395c6f1ab74",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.012",
+      "sourceSha256": "18ab152983d5f74ef37c6ee0025c735c4a3229618bd4a7309db53a6bdeeb00ab",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.013",
+      "sourceSha256": "024541d3d4c5c334a0cced2bee626d8d11119ba13f9e1568a73ae406e3d67cd1",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.014",
+      "sourceSha256": "35cca6b81d2351933d15b65fba279ecafd19c8777d379b5db037e283b05e7190",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.015",
+      "sourceSha256": "2457bc5c0d3af224fcecdb52e39b78ae2b94e5099437806dcf5f3c615c3c3f4e",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.016",
+      "sourceSha256": "a3ee25c33eb5af38be4acdbfecf4eb61056caed7ba165ad699fe45c9bf3f863a",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.018",
+      "sourceSha256": "a81e85b02d34b70434ea7c15258063f354a31f062770d997a345a6b3d321ce36",
+      "sourceLengthUtf16": 359,
+      "annotations": [
+        {
+          "id": "ann.5b2486ecd0f1d9f8f6d9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 95,
+            "end": 125,
+            "exact": "수술 후 압력 감소와 기능 회복은 같은 결과가 아니다.",
+            "prefix": " 두개강의 공간적 제약을 줄이는 전략이며, ",
+            "suffix": " BTF의 2020 감압 권고 갱신은 DEC"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 판단 조건의 연결을 보여 주는 짧은 구간을 수동 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.019",
+      "sourceSha256": "f994c1c9b0b893a669da05425bcfdfc173e296f143a17ac599b9bc343fc0d7f0",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.020",
+      "sourceSha256": "66b273a12ef1c8a03eca2c776ca44be3021b9c87a964507afa150bbcebeb1bc9",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.022",
+      "sourceSha256": "5a05ee075131d18afd09e7c5469f06a651ea55a6e9ecfe5fc769794e3b03718a",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.5b987bbd560dc24c1bdd",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 123,
+            "end": 128,
+            "exact": "인지·운동",
+            "prefix": " 신경과·재활의학과와 치료팀은 발작, 의식·",
+            "suffix": " 및 의사소통의 회복을 평가한다. 퇴원과 전"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s5.l6",
+          "targetDocumentId": "neurosurgery.head-injury.contusion-axonal"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.monitoring-reassessment.b.023",
+      "sourceSha256": "69edbcbbc22dbaadd293fd492286e1b891205e17054f34ed98ab4f0ec45b21d0",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    }
+  ]
+}

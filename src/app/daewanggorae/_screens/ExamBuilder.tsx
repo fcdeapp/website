@@ -13,7 +13,8 @@ import {
   type PaperSettings,
 } from "../_lib/exam/paper";
 import PaperPreview from "./ExamPaperPreview";
-import { courseSelection } from "../_lib/exam/selection";
+import { medicalPurposes, matchesPurpose, inferPurpose, isMedicalPurpose, purposeInfo, type MedicalPurpose } from "../_lib/exam/purpose";
+import { paperSelection } from "../_lib/exam/selection";
 import { Heading, Select, State } from "../_components/UI";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
@@ -24,11 +25,11 @@ const KEY = "com.fcde.daewanggorae.web.v1:exam-paper";
 const LIMIT = 80;
 const PAGE = 30;
 
-type Draft = { ids: string[]; settings: PaperSettings; track?: Track };
+type Draft = { ids: string[]; settings: PaperSettings; track?: Track; purpose?: MedicalPurpose };
 function readDraft(): Draft | undefined {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (raw && Array.isArray(raw.ids)) return { ids: raw.ids.filter((v: unknown) => typeof v === "string"), settings: { ...defaultSettings, ...raw.settings, ...(raw.layoutVersion === 2 ? {} : { spacious: false }) }, track: raw.track === "medicine" ? "medicine" : "mdeet" };
+    if (raw && Array.isArray(raw.ids)) return { ids: raw.ids.filter((v: unknown) => typeof v === "string"), settings: { ...defaultSettings, ...raw.settings, ...(raw.layoutVersion === 2 ? {} : { spacious: false }) }, track: raw.track === "medicine" ? "medicine" : "mdeet", purpose: isMedicalPurpose(raw.purpose) ? raw.purpose : undefined };
   } catch {}
 }
 function writeDraft(draft: Draft) {
@@ -49,6 +50,8 @@ export default function ExamBuilder() {
   const [kind, setKind] = useState<PaperKind>("questions");
   const [restored, setRestored] = useState(false);
   const [track, setTrack] = useState<Track>(params.get("track") === "medicine" ? "medicine" : "mdeet");
+  const [purpose, setPurpose] = useState<MedicalPurpose>(isMedicalPurpose(params.get("purpose")) ? params.get("purpose") as MedicalPurpose : "kmle");
+  const [schoolProfile, setSchoolProfile] = useState("");
   const [domain, setDomain] = useState(""),
     [subject, setSubject] = useState(""),
     [lesson, setLesson] = useState(""),
@@ -63,19 +66,20 @@ export default function ExamBuilder() {
     const draft = readDraft();
     if (fromLink.length) {
       setIds([...new Set(fromLink)].slice(0, LIMIT));
+      setPurpose(isMedicalPurpose(params.get("purpose")) ? params.get("purpose") as MedicalPurpose : inferPurpose(fromLink, r.data.questions));
       const first = r.data.questions.find(q => q.id === fromLink[0]);
       if (!params.get("track") && first) setTrack(courseOf(first));
     }
-    else if (draft) { setIds(draft.ids.slice(0, LIMIT * 2)); if (!params.get("track")) setTrack(draft.track || "mdeet"); }
+    else if (draft) { setPurpose(draft.purpose || inferPurpose(draft.ids, r.data.questions)); setIds(draft.ids.slice(0, LIMIT * 3)); if (!params.get("track")) setTrack(draft.track || "mdeet"); }
     if (draft) setSettings(draft.settings);
     setRestored(true);
   }, [params, r.data]);
-  useEffect(() => { if (restored) writeDraft({ ids, settings, track }); }, [ids, settings, restored, track]);
+  useEffect(() => { if (restored) writeDraft({ ids, settings, track, purpose }); }, [ids, settings, restored, track, purpose]);
 
   if (!r.data) return <State error={r.error} retry={r.retry} />;
   const c = r.data;
   const byId = new Map(c.questions.map((q) => [q.id, q]));
-  const chosen = courseSelection(ids, track, c.questions);
+  const chosen = paperSelection(ids, track, c.questions, purpose).slice(0, LIMIT);
   const chosenSet = new Set(chosen);
   const lessonTitle = new Map(c.lessons.map((l) => [l.id, l.title]));
   const subjectTitle = new Map(c.subjects.map((l) => [l.id, l.title]));
@@ -83,16 +87,18 @@ export default function ExamBuilder() {
   const filtered = c.questions.filter(
     (q) =>
       courseOf(q) === track &&
+      (track !== "medicine" || matchesPurpose(q, purpose)) &&
+      (track !== "medicine" || purpose !== "school" || !schoolProfile || q.profile === schoolProfile) &&
       (!domain || q.domainId === domain) &&
       (!subject || q.subjectId === subject) &&
       (!lesson || q.lessonId === lesson) &&
       (!words || (q.title + " " + (lessonTitle.get(q.lessonId) || "")).toLowerCase().includes(words)),
   );
   const toggle = (id: string) =>
-    setIds((list) => (list.includes(id) ? list.filter((v) => v !== id) : courseSelection(list, track, c.questions).length >= LIMIT ? list : [...list, id]));
+    setIds((list) => (list.includes(id) ? list.filter((v) => v !== id) : paperSelection(list, track, c.questions, purpose).length >= LIMIT ? list : [...list, id]));
   const move = (index: number, by: number) =>
     setIds((list) => {
-      const next = courseSelection(list, track, c.questions);
+      const next = paperSelection(list, track, c.questions, purpose);
       const to = index + by;
       if (to < 0 || to >= next.length) return next;
       [next[index], next[to]] = [next[to], next[index]];
@@ -106,7 +112,7 @@ export default function ExamBuilder() {
     }
     setIds((list) => [...list, ...pool.slice(0, Math.min(LIMIT - chosen.length, Number(randomCount)))]);
   };
-  const paper = resolvePaperSettings({ ...settings, course: track, subject: settings.subject.trim() || "의학" });
+  const paper = resolvePaperSettings({ ...settings, course: track, medicalPurpose: purpose, subject: settings.subject.trim() || (track === "medicine" ? purposeInfo(purpose).subject : "의학") });
   const set = <K extends keyof PaperSettings>(key: K, value: PaperSettings[K]) => setSettings((v) => ({ ...v, [key]: value }));
 
   return (
@@ -117,6 +123,19 @@ export default function ExamBuilder() {
           <section className={x.card} aria-labelledby="exam-pick">
             <h2 id="exam-pick">문항 고르기</h2>
             <CourseSwitch className={x.courseSwitch} value={track} onChange={(v) => { setTrack(v); setKind("questions"); setDomain(""); setSubject(""); setLesson(""); setShown(PAGE); }} />
+            {track === "medicine" && <>
+              <div className={x.purposeSwitch} role="group" aria-label="시험 목적">
+                {medicalPurposes.map(p => <button key={p.id} type="button" aria-pressed={purpose === p.id} onClick={() => { setPurpose(p.id); setKind("questions"); setDomain(""); setSubject(""); setLesson(""); setSchoolProfile(""); setShown(PAGE); }}>{p.title}</button>)}
+              </div>
+              <p className={x.quiet}>{purposeInfo(purpose).description}</p>
+              {purpose === "school" && <Select label="내신 범위" value={schoolProfile} onChange={v => { setSchoolProfile(v); setShown(PAGE); }} options={[{id:"",title:"기초·임상의학"},{id:"basic-school",title:"기초의학 내신"},{id:"clinical-school",title:"임상의학 내신"}]} />}
+              {purpose === "kmle" && <details className={x.blueprint}>
+                <summary>실제 국가시험의 구성</summary>
+                <dl><div><dt>의학총론</dt><dd>60문항</dd></div><div><dt>의학각론</dt><dd>240문항</dd></div><div><dt>보건의약관계법규</dt><dd>20문항</dd></div></dl>
+                <p>이곳에서는 선택한 자체 제작 문항으로 연습지를 만듭니다. 공식 시험의 과목별 비율과 전 범위를 재현한 모의고사는 아닙니다.</p>
+                <a href="https://www.kuksiwon.or.kr/subcnt/c_2/7/view.do?itm_seq=01&seq=7" target="_blank" rel="noreferrer">국시원 시험 안내</a>
+              </details>}
+            </>}
             <div className={x.filters}>
               <Select label="분야" value={domain} onChange={(v) => { setDomain(v); setSubject(""); setLesson(""); setShown(PAGE); }}
                 options={[{ id: "", title: "전체 분야" }, ...c.domains.filter((d) => courseOf(d) === track).map((d) => ({ id: d.id, title: d.title.ko }))]} />
@@ -198,8 +217,8 @@ export default function ExamBuilder() {
                   options={[{ id: "1", title: "자연과학Ⅰ" }, { id: "2", title: "자연과학Ⅱ" }]} />
                 <div className={x.examIdentity}><strong>{paper.title}</strong><span>제{paper.period}교시 · {paper.science === "2" ? "10:45~12:00" : "09:00~10:15"} · 75분</span></div>
               </> : <>
-                <label className={s.field}><span>시험 이름</span><input value={settings.title} maxLength={40} onChange={e => set("title", e.target.value)} /></label>
-                <label className={s.field}><span>과목</span><input value={settings.subject} maxLength={20} placeholder="의학" onChange={e => set("subject", e.target.value)} /></label>
+                <label className={s.field}><span>시험 이름</span><input value={settings.title === defaultSettings.title ? "" : settings.title} placeholder={`대왕고래 ${purposeInfo(purpose).title} 학습지`} maxLength={40} onChange={e => set("title", e.target.value)} /></label>
+                <label className={s.field}><span>과목</span><input value={settings.subject} maxLength={20} placeholder={purposeInfo(purpose).subject} onChange={e => set("subject", e.target.value)} /></label>
                 <label className={s.field}><span>교시</span><input value={settings.period} maxLength={3} inputMode="numeric" onChange={e => set("period", e.target.value)} /></label>
                 <label className={s.field}><span>시험 시간(분)</span><input value={settings.minutes} maxLength={3} inputMode="numeric" placeholder="표시 안 함" onChange={e => set("minutes", e.target.value.replace(/\D/g, ""))} /></label>
               </>}
@@ -219,7 +238,7 @@ export default function ExamBuilder() {
           <div className={x.documentTabs} role="group" aria-label="문서 종류">
             {([["questions", "문제지"], ["answers", "정답지"], ["solutions", "정답 및 해설"]] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</button>)}
           </div>
-          <PaperPreview key={kind} ids={chosen} settings={paper} kind={kind} />
+          <PaperPreview key={`${track}:${purpose}:${kind}`} ids={chosen} settings={paper} kind={kind} />
         </div>
       </div>
     </>

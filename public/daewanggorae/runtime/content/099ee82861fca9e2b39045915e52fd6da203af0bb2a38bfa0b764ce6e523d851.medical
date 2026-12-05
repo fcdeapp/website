@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "nomenclature-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "IR과 ¹H NMR로 구조 판단하기",
+  "en": "Structure Determination by IR and ¹H NMR"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.lo.01",
+   "text": "주요 작용기의 IR 흡수 위치를 안다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.lo.02",
+   "text": "¹H NMR의 신호 수, 화학적 이동, 적분, 갈라짐을 해석한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.lo.03",
+   "text": "분광 자료로 분자식이 같은 이성질체를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.b.6ac9c955b425",
+   "type": "heading",
+   "level": 2,
+   "text": "IR: 어떤 작용기가 있는가"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.b.3c62a187f81d",
+   "type": "paragraph",
+   "markdown": "적외선 스펙트럼에서 C=O 결합은 1700 cm⁻¹ 부근에 강한 흡수를 보인다. O–H는 3200~3550 cm⁻¹에서 넓은 흡수를, 카복실산의 O–H는 2500~3300 cm⁻¹의 매우 넓은 흡수를 보인다. 흡수가 없다는 사실도 정보이므로 1700 cm⁻¹ 부근이 비어 있으면 카보닐 화합물을 후보에서 지운다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.b.d83cec09ba20",
+   "type": "heading",
+   "level": 2,
+   "text": "¹H NMR: 수소가 몇 종류인가"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.b.35ab9e9a14c5",
+   "type": "paragraph",
+   "markdown": "¹H NMR 신호의 수는 화학적으로 다른 수소의 종류 수와 같다. 대칭으로 서로 바뀔 수 있는 수소는 한 신호로 나타난다. 알데하이드 수소는 δ 9~10, 방향족 수소는 δ 7 부근, 산소에 붙은 탄소의 수소는 δ 3.3~4에서 나타난다. 신호 면적은 그 종류의 수소 수에 비례하고, 이웃한 탄소에 수소가 <i>n</i>개 있으면 신호가 <i>n</i> + 1개로 갈라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.b.6d06f1628f66",
+   "type": "paragraph",
+   "markdown": "분자식에서 불포화도를 먼저 구하면 후보가 줄어든다. 예를 들어 C₄H₈O의 불포화도는 1이므로 C=O 하나, C=C 하나, 고리 하나 중 하나를 가진다. 여기에 IR과 NMR 자료를 차례로 대입하면 이성질체를 하나씩 가려낼 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.spectroscopy.b.ab503e1c989d",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 분광 자료 표는 IR로 작용기를 먼저 나누고, δ 9~10 신호 유무로 알데하이드와 케톤을 가른 뒤, 신호 수로 남은 후보를 정하는 순서로 읽는다."
+  }
+ ],
+ "keyFacts": [
+  "C=O ≈ 1700 cm⁻¹",
+  "신호 수 = 수소 종류 수, 알데하이드 H는 δ 9~10",
+  "n + 1 규칙으로 이웃 수소 수 판단"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.degree-of-unsaturation",
+   "ko": "불포화도",
+   "en": "degree of unsaturation",
+   "definition": "분자식에서 구한 고리와 π 결합 수의 합"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.c4h8o-spectra.001",
+  "question.mdeet.chem.organic.c8h10-isomers-nmr.001",
+  "question.mdeet.chem.organic.ir-isomer-identification.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.aromatic.huckel-rule",
+  "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature",
+  "mdeet-organic-chemistry.nomenclature-structure.conformations",
+  "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers",
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-organic-chemistry.nomenclature-structure.epoxides"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/nomenclature-structure/sections/mdeet-organic-chemistry.nomenclature-structure.spectroscopy.json",
+ "prerequisites": []
+}

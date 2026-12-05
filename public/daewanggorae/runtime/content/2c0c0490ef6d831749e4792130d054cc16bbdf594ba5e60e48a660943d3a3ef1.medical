@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "virology.dna-virus-disease.adenovirus-poxvirus",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.002",
+      "sourceSha256": "2b309b7f36e786a16171172783e31ca64c7a79abcc6fddb0daa423b8a2706655",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.003",
+      "sourceSha256": "11cad2587f593d880a3752b63d9188316360052777f88c227778dfb36f756173",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.004",
+      "sourceSha256": "36b645b47f38cf16602e4056fa43e93108fa82af4f2f6212b07b02388b2305cf",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.006",
+      "sourceSha256": "0612fd04602a405f773f4f73e80c24ea5d9d73f493ea82bbecde82dae886ffef",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.007",
+      "sourceSha256": "3971ada31148f95d3cd628c2ea496b523ea0d21b8af67c24eb6f3b1912d2e790",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.f244f3782381d6408414",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 189,
+            "end": 208,
+            "exact": "증상을 만드는 조직과 분석법을 대응",
+            "prefix": ". 어느 부위든 채취할 수 있다는 접근보다 ",
+            "suffix": "시키는 접근이 결과의 임상적 의미를 높인다."
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "장기별 검체 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.008",
+      "sourceSha256": "7dd2180d3428783d40ef09bc0a751e066dc1ce376ba53f851d4d47d308f8a76d",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.009",
+      "sourceSha256": "3871780baa5e428eef1ebc67d6fcd5f050328e83a1733f26e0ef8cfd865b0860",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.010",
+      "sourceSha256": "77d9a3ca65ed9eac2292b10c6a600cfe0f92df6c02b175056faaf50936acf5e0",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.012",
+      "sourceSha256": "c2e1c086db1da6fc3ba699155cc5fcd13261608fb0f863ac2ac277472271e51f",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.ce3c794da0c3ec6cb890",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 90,
+            "end": 98,
+            "exact": "DNA 바이러스",
+            "prefix": " 조절 체계를 바이러스가 확보해야 하므로, ",
+            "suffix": "는 모두 핵 내에서 같은 방식으로 증식한다는"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.virology.replication.host-cell",
+          "targetDocumentId": "virology.replication.host-cell"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.013",
+      "sourceSha256": "1015cc32e0626750841db7274f9600081c7e1a0b1927c2d17de41887e177df7b",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.014",
+      "sourceSha256": "02f3909a14815ceb96702300572f95f11638809ae2f9c1fae7a16af599921549",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.015",
+      "sourceSha256": "94fa5057e502f4f35fae506c94849a7fbc01e0d17043102fd977708df74ee279",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.017",
+      "sourceSha256": "826891eae4f450494a70a127b40b821ec7c70ff1d8c9124e74c3ca53def86f4f",
+      "sourceLengthUtf16": 227,
+      "annotations": [
+        {
+          "id": "ann.1fec9c7fa019adf04744",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 70,
+            "end": 93,
+            "exact": "날카로운 기구로 열거나 흡인할 필요는 없다",
+            "prefix": "출물, 가피 등에서 적절히 채취하며 수포를 ",
+            "suffix": ". 이는 HSV나 VZV 검체 채취 방법을 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "병변 채취 안전 원칙",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.ec30df2a4da1b3437ebe",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 98,
+            "end": 106,
+            "exact": "HSV나 VZV",
+            "prefix": " 기구로 열거나 흡인할 필요는 없다. 이는 ",
+            "suffix": " 검체 채취 방법을 병변 형태가 비슷하다는 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.virology.dna-virus-disease.hsv-vzv",
+          "targetDocumentId": "virology.dna-virus-disease.hsv-vzv"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.018",
+      "sourceSha256": "d1e7816db09ade8c6a00f08d727791513cdfb55ba9bf9ae2775d6767919f99fe",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.019",
+      "sourceSha256": "6f74db302d64cb5d02298ddeb7b1a753d2a5102d2d51dfff23b0291b9be8abbd",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.d560cd07271a63eb07f2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 137,
+            "end": 174,
+            "exact": "모든 중증·고위험 환자군에서 효과가 없다는 결론으로 확장하지 않는다",
+            "prefix": "이 개선되지 않았다고 설명한다. 이 결과를 ",
+            "suffix": ". 미국의 제한적 접근 절차와 개별 위험 평"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "시험 근거 범위",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.021",
+      "sourceSha256": "db3f6e0e0f8157192315ab74fa95379c70636ce37a4612e26a1565a6f04ade9f",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.d4c8c6f97b00f1a26530",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 115,
+            "end": 119,
+            "exact": "면역억제",
+            "prefix": " 분포와 전신 상태는 서로 다를 수 있다. ",
+            "suffix": " 환자에서 크거나 다수인 병변은 숙주 방어의"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.virology.dna-virus-disease.cmv-ebv",
+          "targetDocumentId": "virology.dna-virus-disease.cmv-ebv"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.022",
+      "sourceSha256": "dce22e8795dcab9cbd0788a18f345882992199aa2416aa194073517848c2cfd7",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.adenovirus-poxvirus.b.023",
+      "sourceSha256": "00c5d388df28479e6e348a51395076576bb500a9bf5c5242df9dfe9b8b4692c6",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    }
+  ]
+}

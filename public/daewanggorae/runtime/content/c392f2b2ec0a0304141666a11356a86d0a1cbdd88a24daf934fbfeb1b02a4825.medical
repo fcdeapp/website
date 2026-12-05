@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "mycology.invasive-mycoses.diagnostic-susceptibility",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.002",
+      "sourceSha256": "4f4aa4747a55742343921ef244ff4a1a3e5662307d498e390dd9003aa94ea556",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.003",
+      "sourceSha256": "2ba999d2a41f676258232af8f01a357ef3a62e6e3f04a1e55ef0e2faae22abdc",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.004",
+      "sourceSha256": "3b33a0be43229949c3912571e26a4a5af5fc662d6050241443da37893c961b7e",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.16772cdab79b8bbf2998",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 165,
+            "end": 203,
+            "exact": "같은 결론을 내리기보다, 그 성능이 어떤 집단과 검체에서 평가되었는지",
+            "prefix": "민감도와 특이도를 암기한 뒤 모든 환자에게 ",
+            "suffix": " 및 현재의 가능성이 얼마인지 연결해야 한다"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검사 전 확률과 대상군",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.005",
+      "sourceSha256": "c1d191edc2bad6cae656829738892840ec282aaffff750881e725739ade885d2",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.007",
+      "sourceSha256": "f31d55cbf5842052f2c3741f39f95ef2223e778cfac046ae98a32f28cf77b296",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.e698626768bcf068e65d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 156,
+            "end": 166,
+            "exact": "혈액의 칸디다 양성",
+            "prefix": " 부위의 음성으로 확대하지 않는다. 반대로 ",
+            "suffix": "은 임상적으로 무게 있게 평가한다. 배양의 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.mycology.invasive-mycoses.invasive-candidiasis",
+          "targetDocumentId": "mycology.invasive-mycoses.invasive-candidiasis"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.008",
+      "sourceSha256": "3f10fecab6c8748b88865d5f12d6023920354a84863a815be96951994b963436",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.009",
+      "sourceSha256": "4e210cd6d3807512e6778cf5a3de851a8c98e40884f3e95327d5c6b3c7a807b8",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.011",
+      "sourceSha256": "d5d3776daa167e6af1297afabc4a5a27687238a8513706c16f911ae157f88b65",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.012",
+      "sourceSha256": "f19a898553a0aebf8913716317caed43ad8764e6eb179edf4c93c306dc871b8f",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.0c6f5cabef9388c5f3b0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 5,
+            "exact": "갈락토만난",
+            "prefix": "",
+            "suffix": "은 아스페르길루스증에서 활용되지만 혈청과 B"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.mycology.invasive-mycoses.invasive-aspergillosis",
+          "targetDocumentId": "mycology.invasive-mycoses.invasive-aspergillosis"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.013",
+      "sourceSha256": "bd6c678552b04f1fe609ed328deab13b4720f7a008164a03a3a8e4826996c8f2",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.19b0ed4b58f0accbc5d1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 4,
+            "exact": "CrAg",
+            "prefix": "",
+            "suffix": "는 크립토코쿠스 감염의 중요한 표지지만 혈액"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.mycology.invasive-mycoses.cryptococcus",
+          "targetDocumentId": "mycology.invasive-mycoses.cryptococcus"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.015",
+      "sourceSha256": "d86f0c9c69d7048ab994db630e3032dbfd0b4f64947e088791a4ab271f0dbab3",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.47617464b87eb1330017",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 108,
+            "end": 116,
+            "exact": "폐포자충 PCR",
+            "prefix": "출할 수 있다는 해석 문제가 생긴다. 특히 ",
+            "suffix": " 양성은 검체 위치와 균 부담, 영상·산소화"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.mycology.invasive-mycoses.mucorales-pneumocystis",
+          "targetDocumentId": "mycology.invasive-mycoses.mucorales-pneumocystis"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.016",
+      "sourceSha256": "be6bbb787787e6c69b68ee02012d1cb49326a3b3e4479f9464e03e3cb8d3ed9d",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.018",
+      "sourceSha256": "10c99764d9889e80e75984f7c98aa5bac0e9a7a8d590bf9c426055144a09d0b6",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.019",
+      "sourceSha256": "1329fb52946131aee8f7a4debc9873b9d8f4284ebf9b207b6e237c43da1233a8",
+      "sourceLengthUtf16": 248,
+      "annotations": [
+        {
+          "id": "ann.08d453f7bc162cd550c1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 24,
+            "end": 46,
+            "exact": "I는 노출 증가 조건에서 감수성을 뜻하며",
+            "prefix": "EUCAST의 S는 표준 투여에서 감수성, ",
+            "suffix": ", R은 적절한 노출 증가에도 실패 가능성이"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "EUCAST I의 뜻",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.020",
+      "sourceSha256": "8c95a26a6ee0108e73f80ceb8e40c150a2a4630bb6b39d5565f65b28bac58261",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.021",
+      "sourceSha256": "3e201c21d786cb6bc048259abf712b6e7fa6271d9a1b5fbd151f9f159c851e53",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.a6d12918b6063326de5d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 45,
+            "end": 73,
+            "exact": "가까운 균종의 수치를 빌려 임의로 S를 붙이지 않고",
+            "prefix": "eakpoint가 없는 경우가 있다. 이때 ",
+            "suffix": ", 검증된 해석 지침과 실제 MIC 및 한계"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기준 없는 조합의 보고",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.023",
+      "sourceSha256": "6c4c3e2d781f1d69e7863092ba8ebe61c7ff603f13bf5afccf8bd6d3d5ac8da2",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.diagnostic-susceptibility.b.024",
+      "sourceSha256": "2fcb5ba6b66aff7729451fef969f9ba949b00fe8e11e4abacfbc62b8160efb15",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    }
+  ]
+}

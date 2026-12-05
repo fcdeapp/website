@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "nuclear-medicine.pet-interpretation.detection-quantification",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.002",
+      "sourceSha256": "305ccfbd8d6e49b31c6cab1e6a4b55b1f7de5b05be58dd37e763499b8d7ef00d",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.003",
+      "sourceSha256": "e219054e5b26ebba315df900101d5a8081f7747d6124f882b9046aa6a076c97c",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.ef9ac861ae80572d337d",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 142,
+            "end": 218,
+            "exact": "한 쌍의 검출만으로 그 선의 어느 지점에서 사건이 일어났는지는 확정되지 않으며, 여러 방향에서 모은 사건을 함께 이용해 분포를 추정한다.",
+            "prefix": " 반응선은 소멸 위치가 놓였을 가능성을 제공한다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "측정 조건·원인 추론 또는 치료 적용의 경계를 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_expert_certification"
+        }
+      ]
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.004",
+      "sourceSha256": "234ec510862eb901836cf56cee613efb52503675f62bca8fdc604048040654a6",
+      "sourceLengthUtf16": 204,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.005",
+      "sourceSha256": "3cd70f4bfc3e0ece69b69ae9938e887c3bc9611c5ba18e3324b232fff06d6d1b",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.007",
+      "sourceSha256": "3c294242e41d8619f2e17b2e2de1295dc84deab7739e221a13495716222313c6",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.008",
+      "sourceSha256": "cc70a8cc9e812928e5586345b9ed339c88f35bb7fd287a0180db4972bdbcf51b",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.296bef2be5b50d51ab29",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 149,
+            "end": 170,
+            "exact": "CT 감쇠·창 설정과 조영 시기의 해석",
+            "prefix": " 곱하는 작업은 아니다. CT의 물성 해석 자체는 ",
+            "suffix": "과 연결되지만, 여기서 중요한 질문은 해당 CT 지"
+          },
+          "conceptId": "reader.section.radiology.ct.attenuation-contrast",
+          "targetDocumentId": "radiology.ct.attenuation-contrast"
+        }
+      ]
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.009",
+      "sourceSha256": "a2ef361b69b0a7b3be43ea3e8861bbece2378cd60d72528438cbf8dbb23d519b",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.010",
+      "sourceSha256": "5f0e82c4c16a7c3209ed574471fe854a7d5c7119bdd48e9b03fd777812601862",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.011",
+      "sourceSha256": "80395544e8e752a31a2567c55a6140ea44b5e31a47aa1597696c9fdb5556ff28",
+      "sourceLengthUtf16": 198,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.014",
+      "sourceSha256": "db384f85ecb9bc0a7b07803fd99a9b9c5a0f665489d1fb5c6964a7662eaf7209",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.015",
+      "sourceSha256": "fb361bb3c578f64cd2a48993342388c12541733191dfbcd1d4900546ceaadbb7",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.016",
+      "sourceSha256": "bf39d9c6e6a4166984d2aef07ee3b6ca099a1918f6aca1f3d6fb2e99c5d23769",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.017",
+      "sourceSha256": "2ce430d4ec514ee16466391366c469028a29b298c33b21a7128dd0a469d9dc70",
+      "sourceLengthUtf16": 193,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.018",
+      "sourceSha256": "7085b552b2cb6753eb13c56c23e699d0a02c01ce7449a330345e8e0ca9dd18ff",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.020",
+      "sourceSha256": "3a7b1339199e386a8ce89464f36bb17beb4bcda31027618dd2cd540a79dc8e2a",
+      "sourceLengthUtf16": 205,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.021",
+      "sourceSha256": "d4e69ccde43065d2073e57f4b6ba7991c7783f68c5d8d2daf9528617c0cda910",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.022",
+      "sourceSha256": "312172758bc19e97f968356449e8539804c53c7f1ea4623aea61cd822ca3f87e",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.023",
+      "sourceSha256": "59cb54c6a4138a319d68c7917c03e247d3543bda6e1b45514816d0284edfdd51",
+      "sourceLengthUtf16": 203,
+      "annotations": [
+        {
+          "id": "ann.967341f05b89fd68382a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 89,
+            "end": 149,
+            "exact": "방사능 농도를 추정하는 물리적 정확성과 그 농도가 어떤 세포의 어떤 기능을 뜻하는지는 다른 단계의 질문이다.",
+            "prefix": ", 염증세포와 주변 구조의 신호가 섞일 수 있다. ",
+            "suffix": " 특정 분자 과정과의 연결은 추적자의 수송·결합·대"
+          },
+          "level": "key",
+          "reason": "측정 조건·원인 추론 또는 치료 적용의 경계를 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_expert_certification"
+        }
+      ]
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.detection-quantification.b.024",
+      "sourceSha256": "6b4d997ff1ac23dd575b6b2a8d645c2564efe38dcc26b96a5b20f31627c33a70",
+      "sourceLengthUtf16": 212,
+      "annotations": [
+        {
+          "id": "ann.9588a9aa9b0e4c64f39a",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 16,
+            "exact": "방사성추적자의 분포와 기능영상",
+            "prefix": "",
+            "suffix": "이 제시하는 동태의 개념 위에서, 여기서는 검출된 "
+          },
+          "conceptId": "reader.section.nuclear-medicine.imaging.tracer-kinetics",
+          "targetDocumentId": "nuclear-medicine.imaging.tracer-kinetics"
+        },
+        {
+          "id": "ann.dfb488779c83b3babbb5",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 75,
+            "end": 92,
+            "exact": "FDG의 정상 분포와 검사 조건",
+            "prefix": " 어떻게 농도 추정으로 바뀌는지를 구별한다. 이후 ",
+            "suffix": "에서는 같은 측정법에도 조직의 포도당 처리와 환자 "
+          },
+          "conceptId": "reader.section.nuclear-medicine.pet-interpretation.fdg-biodistribution",
+          "targetDocumentId": "nuclear-medicine.pet-interpretation.fdg-biodistribution"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "physical-examination.cardiopulmonary.conditions-measurement",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.002",
+      "sourceSha256": "9bea01856c1fd0457aaf3d17f926334d9cf2eba437a5d7967ad7865dbe224393",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.003",
+      "sourceSha256": "12d86bbc9d5f46c7c5cb5ac1eb689151bb0e6ecec2775492fe7edc00d1a51637",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.e59c3e5a2cc678634ed8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 174,
+            "end": 179,
+            "exact": "호흡 노력",
+            "prefix": "란으로 눕지 못하는 환자에게 표준 자세를 강요하면 ",
+            "suffix": "과 불안이 증가하여 관찰 조건도 변한다. 가능한 자"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physical-examination.cardiopulmonary.respiratory-inspection-percussion",
+          "targetDocumentId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.004",
+      "sourceSha256": "05264820709e04e503a576bb0ad19f7208243af57e41e248afd3219b03b2d3a1",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.006",
+      "sourceSha256": "1ce42bca79679f6e118445d49472a44d5ed0b75aacf1b318312d3cf7c3935bed",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.007",
+      "sourceSha256": "d3a10f0934c6d13f75251bf0915788825af258a9a8dc1e7c7050034ed8a18b72",
+      "sourceLengthUtf16": 230,
+      "annotations": [
+        {
+          "id": "ann.f8607034a38ef584fd7e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 192,
+            "end": 230,
+            "exact": "따라서 호흡수와 함께 깊이·노력·의식 및 산소 공급 조건을 기록한다.",
+            "prefix": "과 신경근 기능 저하는 환기를 감소시킬 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.008",
+      "sourceSha256": "bb100315907f4c09882cfa8410c3c555335a85d8f19cd933d8155da145d5fc36",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.009",
+      "sourceSha256": "d6659c9d3e71523da43b10606a9550f41bf000f0f5857edc1e054e3cf4f440c2",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.19935f03842b0c378682",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 199,
+            "end": 211,
+            "exact": "혈압과 의식·피부 관류",
+            "prefix": "맥이 없다는 사실만으로 충분한 순환을 추정하기보다 ",
+            "suffix": "를 같은 시점에서 평가한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physical-examination.cardiopulmonary.pulses-perfusion",
+          "targetDocumentId": "physical-examination.cardiopulmonary.pulses-perfusion"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.011",
+      "sourceSha256": "79d1765cba058980dafef536fb168928f6c2c0d9d8ce2bd156e222b6ab1f76b1",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.012",
+      "sourceSha256": "5ee24d25144f5d7170d99da94c3396c61db26c5b47f9dc3dbb864494c3e9fbee",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.013",
+      "sourceSha256": "5594383c0602411cd7ab5ee6d733cf2671e9aa3c0841c0ff4069d52899c8e03c",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.014",
+      "sourceSha256": "5ef2733c743f0f76ab3cc9d4b51254ff58bef2acc5a734d1def6fc1e4c73c83c",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.015",
+      "sourceSha256": "f6e45b0ea75e2b2163392b388ce1eb7b3d2f39830fc04437e8457f510304e44d",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.017",
+      "sourceSha256": "53c4c836cddac1735f04f6bc86996d3c111137e263ce502e1781a0a09acec252",
+      "sourceLengthUtf16": 215,
+      "annotations": [
+        {
+          "id": "ann.0ac69035a4e1c67b56d2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 71,
+            "end": 116,
+            "exact": "화면의 SpO₂는 동맥혈 산소분압이나 혈액 속 전체 산소량과 같은 변수가 아니다.",
+            "prefix": "용하여 동맥혈 산소포화도에 가까운 값을 추정한다. ",
+            "suffix": " 산소포화도가 유지되어도 혈색소가 적거나 심박출량이"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.018",
+      "sourceSha256": "bb5e94b828ce6ddca5a07e2820e3e344a6fd1eda25d70826e2077884a93dda45",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.019",
+      "sourceSha256": "419b71be3f1db41bffbc3a266bdfb305c9b39c64e4b60aed6e35b21f4517057d",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.020",
+      "sourceSha256": "78a202ab113bc23cee908b46bdb2202448fbb1eff052b3a71e337a98f8fcc8ff",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.022",
+      "sourceSha256": "7031207fbffabcc8cab78e6746c66fd8717f731b985a68e9a6cc13924be0ffc2",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.0a06858b4d9bd3285b32",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 187,
+            "end": 224,
+            "exact": "변화의 방향은 숫자보다 그 수치를 만든 생리 상태에 의해 결정된다.",
+            "prefix": "호흡이 늘었다면 피로 또는 환기 저하를 검토한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.023",
+      "sourceSha256": "743bb0662e5cba8b9e806ba7a7b62d6c51e87617c105a69d5c75d82ab26afa78",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.conditions-measurement.b.024",
+      "sourceSha256": "cc2f0fc58dc7896c803093cd09bd0018b9f3a388dda8d84fe1818ec5bf7d9751",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    }
+  ]
+}

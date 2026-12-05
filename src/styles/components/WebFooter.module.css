@@ -13,13 +13,17 @@
 .brandPanel {
   min-width: 0;
 }
-.wordmark {
-  font-size: 24px;
-  letter-spacing: -1px;
-  font-weight: 700;
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  width: 56px;
+  height: 52px;
   text-decoration: none;
-  color: inherit;
+  border-radius: 8px;
 }
+.brandMark img { display: block; width: 56px; height: auto; }
+.brandMark:focus-visible { outline: 2px solid var(--site-ink); outline-offset: 5px; }
+
 .brandText {
   font-size: 14px;
   line-height: 1.75;
@@ -81,9 +85,6 @@
   .footerColumns {
     grid-template-columns: 1fr 1.4fr;
   }
-  .footerBottom span {
-    display: none;
-  }
 }
 
 /* Soft, rounded Abrody look: the footer is a quiet rounded surface instead of a ruled band. */
@@ -93,10 +94,6 @@
   border-top: 0;
   border-radius: 40px;
   background: #f7f5f6;
-}
-.wordmark span,
-.wordmark :global(span) {
-  color: #9e4039;
 }
 .footerLinks a {
   display: inline-flex;

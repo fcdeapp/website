@@ -1,0 +1,190 @@
+{
+  "id": "otolaryngology.rhinology.acute-rhinosinusitis",
+  "subjectId": "otolaryngology",
+  "chapterId": "rhinology",
+  "title": {
+    "ko": "급성 비부비동염의 경과와 감별",
+    "en": "Course and Differential Diagnosis of Acute Rhinosinusitis"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/otolaryngology/chapters/rhinology/sections/otolaryngology.rhinology.acute-rhinosinusitis.json",
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.lo.01",
+      "text": "급성 증상의 시간 경과와 세균성 가능성을 성인 지침 조건에 맞추어 해석한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.lo.02",
+      "text": "감별·표적 배양·영상의 목적과 합병증 경고를 구분한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.lo.03",
+      "text": "관찰·지지 치료·항균제의 선택과 재평가 기준점을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "증상이 시작된 뒤의 변화"
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.002",
+      "type": "paragraph",
+      "markdown": "급성 비부비동염은 갑자기 발생한 비강·부비동의 염증 증후군으로, 코막힘과 전방 또는 후방 비루에 안면 압박감이나 후각 변화가 동반될 수 있다. 호흡기 바이러스 감염이 점막 부종과 분비 증가를 일으키는 경우가 흔하며, 초기에는 코와 부비동의 증상이 연속해서 나타난다. 급성의 기간 정의는 지침마다 같지 않다. 미국 AAO-HNSF의 성인 지침은 최대 4주 범위를 사용하고 EPOS는 12주 미만의 갑작스러운 증상과 삽화 사이 회복을 포함한다. 따라서 기간을 인용할 때에는 적용한 지침을 밝히며, 서로 다른 정의를 한 기준처럼 섞지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.003",
+      "type": "paragraph",
+      "markdown": "바이러스성 질환에서는 초기 증상이 심해진 뒤 점차 감소하는 경과가 흔하다. 발병 첫날부터 며칠 동안 비루가 끈끈해지고 색이 변하는 현상에는 호중구와 세포 잔해, 수분 함량의 변화가 관여한다. 노란색이나 녹색이라는 색깔 자체는 세균 배양 결과와 동일하지 않다. 평가에서는 처음 증상이 시작된 날, 가장 심했던 시점, 호전이 실제로 있었는지, 다시 악화한 날을 구분해 묻는다. 단순히 오래 아팠다는 말보다 시간에 따른 방향을 확인하는 일이 바이러스성 경과와 세균성 가능성의 구별에 더 유용하다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.004",
+      "type": "paragraph",
+      "markdown": "2025년 AAO-HNSF 성인 지침에서 급성 세균성 비부비동염을 의심하는 양상은 화농성 비루에 코막힘 또는 안면 통증·압박감이 동반되고, 상기도 증상 발생 뒤 적어도 10일 동안 호전 없이 지속되는 경우다. 또 다른 양상은 처음 호전하던 증상이 발병 10일 이내에 다시 나빠지는 이중 악화이다. 이 기준은 일상 진료에서 세균성 가능성이 높아진 환자를 가려내기 위한 임상 기준이다. 10일째가 되면 바이러스가 세균으로 변한다는 의미가 아니며, 호전 중인 가벼운 잔여 비루를 기간만으로 세균성 질환에 포함시키지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.005",
+      "type": "paragraph",
+      "markdown": "이중 악화에서는 새 발열, 증가한 비루, 다시 심해진 안면 통증 등 변화의 내용을 확인한다. 이전보다 약간 불편한 날이 있었다는 기억만으로 재악화를 확정하기보다, 호전 구간과 새로운 악화가 구별되는지 살핀다. 감염 사이의 새로운 노출이나 알레르기 자극, 기존 치성 병변도 증상을 바꿀 수 있다. 매우 심한 전신 증상이나 국소 통증이 있으면 일반적인 시간 기준이 충족될 때까지 평가를 미루지 않는다. 이때의 우선 과제는 외래의 세균성 추정 기준을 맞추는 일이 아니라 합병증과 다른 원인의 존재를 확인하는 일이다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "진찰과 감별의 목적"
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.007",
+      "type": "paragraph",
+      "markdown": "문진에는 증상의 좌우와 후각, 기침·인후 자극, 치아 통증과 치과 처치, 과거 비부비동 질환 및 최근 항균제 사용을 포함한다. 면역억제제 사용, 호중구감소증, 조절되지 않는 당뇨병은 같은 증상의 위험도를 바꾼다. 진찰에서는 활력징후와 전신 상태를 먼저 확인하고 비강 분비물과 점막을 관찰한다. 안면 압통은 염증 가능성을 보조하지만 병변 부위나 병원체를 정밀하게 지정하지 않는다. 눈꺼풀 부종이 있으면 시력과 동공, 안구운동, 안구 돌출을 추가로 평가하여 부비동 밖 전파의 단서를 찾는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.008",
+      "type": "paragraph",
+      "markdown": "비내시경에서 중비도로 나오는 화농성 분비물은 비부비동 염증의 위치를 뒷받침한다. 그러나 비강 입구에서 채취한 면봉 배양은 피부나 비강의 집락균이 섞일 수 있어 부비동 내부의 원인균을 정확히 대표하지 못한다. 일반적인 단순 급성 삽화마다 배양을 시행하지 않는 이유다. 적절한 치료에도 악화하거나 면역저하가 있는 경우에는 내시경으로 표적 부위에서 검체를 얻는 등 검사 질문을 구체화한다. 이미 투여한 항균제와 채취 방법을 알아야 음성 결과나 여러 균의 검출을 임상적으로 해석할 수 있다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.009",
+      "type": "paragraph",
+      "markdown": "안면 통증만으로 부비동염을 진단하면 편두통이나 치과 질환, 턱관절 문제와 신경통을 놓칠 수 있다. 편두통에는 자율신경 증상으로 코막힘이나 눈물이 함께 나타날 수 있어 비강 증상의 존재만으로 감별이 끝나지 않는다. 통증 삽화의 지속, 빛·소리에 대한 과민, 오심과 활동에 따른 변화, 실제 화농성 분비물이나 객관적 염증을 비교한다. 한쪽 상악 치아의 원인 병변은 통증이 약해도 부비동 증상을 만들 수 있다. 평가를 반복해도 감염에 맞는 경과가 없으면 같은 항균제를 연속해서 처방하는 근거가 약해진다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.010",
+      "type": "paragraph",
+      "markdown": "알레르기 비염에서는 특정 노출 뒤 반복되는 재채기와 가려움, 맑은 비루와 눈 증상이 감별에 도움이 된다. 급성 바이러스 감염과 알레르기 비염이 동시에 있을 수도 있으므로 모든 증상을 한 원인으로 묶을 필요는 없다. 기존 만성 비부비동염의 악화에서는 발병 전에도 코막힘이나 후각 저하가 지속되었는지 확인한다. 삽화 사이에 완전히 회복되는 반복성 급성 질환과 기저 증상이 남아 있는 만성 질환은 추적과 검사 계획이 다르다. 환자가 부르는 축농증이라는 이름보다 증상의 실제 지속성과 회복 여부가 분류의 기준이 된다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "영상이 필요한 질문"
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.012",
+      "type": "paragraph",
+      "markdown": "합병증이나 다른 진단의 의심이 없는 급성 비부비동염에는 일상적으로 영상검사를 시행하지 않는다. 감기만으로도 점막 비후나 액체가 관찰될 수 있고, 이러한 변화는 바이러스성과 세균성을 신뢰성 있게 나누어 주지 못한다. 영상에서 혼탁이 보였다는 이유로 항균제를 추가하면 검사가 해결하지 못하는 질문에 답을 부여하게 된다. 단순 방사선 사진으로 점막 수송과 자연공의 기능을 모두 평가하기도 어렵다. 초기 검사의 가치는 진단명을 영상으로 확인하는 데보다 현재 환자에서 치료 선택을 바꿀 정보를 얻는 데 있다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.013",
+      "type": "paragraph",
+      "markdown": "시력 변화, 안구운동 제한, 안구 돌출이나 심한 두통·의식 변화가 동반되면 영상의 목적은 안와 또는 두개내 전파 확인으로 바뀐다. 조영증강 CT는 뼈와 부비동·안와의 구조, 농양 의심 부위를 신속하게 평가하는 데 유용하고 MRI는 연부조직과 두개내·정맥계 침범의 추가 정보를 제공한다. 필요한 검사는 임상 질문과 검사 가용성, 조영제 및 환자 상태를 고려해 선택한다. 이런 상황에서는 모든 환자에게 동일한 외래 촬영을 예약해 두는 방식으로 대응하지 않는다. 긴급 진찰과 감염 치료, 관련 진료과의 평가가 영상 확인과 함께 진행되어야 한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.014",
+      "type": "heading",
+      "level": 2,
+      "text": "관찰과 증상 치료"
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.015",
+      "type": "paragraph",
+      "markdown": "2025년 AAO-HNSF 지침은 추적이 보장되는 합병증 없는 성인 급성 세균성 비부비동염에 항균제 없는 초기 관찰을 제안하도록 권고한다. 세균성 가능성이 높더라도 자연 회복과 약물 부작용을 함께 고려하기 때문이다. 관찰은 치료를 끝내는 결정이 아니라 증상 변화에 따라 다시 판단하는 계획이다. 재평가 방법과 악화 시 대응이 확보되어야 하며, 합병증·면역저하나 중대한 동반 질환이 있는 환자를 같은 낮은 위험군에 넣지 않는다. 심한 질환과 관찰 유지가 어려운 조건은 항균제 시작 여부 및 평가 장소를 달리하게 한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.016",
+      "type": "paragraph",
+      "markdown": "관찰 중에는 통증과 발열의 완화, 비강 분비물 제거와 점막 염증 조절을 위해 진통제, 비강내 스테로이드 또는 식염수 세척을 선택할 수 있다. 약물은 병원체 제거와 다른 표적을 가지며 증상 완화가 곧 세균성 확진이나 부정을 뜻하지 않는다. 국소 혈관수축제를 오래 사용하면 반동성 코막힘이 생길 수 있어 단기간 적용 여부를 별도로 판단한다. 졸음을 유발하는 항히스타민제나 여러 성분의 감기약은 동반 알레르기 여부와 연령, 기저 질환을 고려해야 한다. 모든 비루에 분비를 말리는 약물을 더하는 방식은 점액 제거를 불리하게 할 수 있다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.017",
+      "type": "paragraph",
+      "markdown": "관찰 기간의 해석에서는 발병일과 진단일을 구별한다. 2025년 지침의 설명은 세균성 질환을 진단한 뒤 대체로 3~5일의 관찰과 경과에 따른 조정을 다루며, 발병 시점과 중증도에 따라 판단이 달라진다. 이미 오래 지속되거나 악화하는 환자에게 진료를 받을 때마다 같은 관찰 기간을 새로 부여하는 방식은 적절하지 않다. 증상 기록과 추적 계획을 공유하면 호전 없는 지속과 실제 악화를 구별하기 쉬워진다. 눈이나 신경계의 경고 소견이 새로 나타나면 약속된 관찰 기간과 무관하게 합병증 평가로 전환한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "항균제 선택과 반응의 재평가"
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.019",
+      "type": "paragraph",
+      "markdown": "항균제 치료를 선택한 대부분의 성인에 대해 같은 미국 지침은 아목시실린 단독 또는 클라불란산과의 병용을 1차 선택으로 제시하며 치료 기간은 5~7일이다. 이는 합병증 없는 성인에 대한 범위로, 소아·임신·중증 감염이나 장기기능 이상에 그대로 적용하는 처방식이 아니다. 실제 약제와 용량은 국내 내성 자료와 약물 알레르기, 최근 항균제 노출, 신기능 등을 검토하여 결정한다. 페니실린 알레르기라는 기록도 과거 반응의 종류와 중증도를 구별해야 대안의 위험과 이득을 정확히 비교할 수 있다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.020",
+      "type": "paragraph",
+      "markdown": "적절한 항균제를 사용했는데도 3~5일 동안 호전이 없거나 악화하면 진단과 치료를 재평가한다. 이 시간은 항균제 시작 뒤의 반응을 보는 기간으로, 앞서 설명한 진단 후 관찰 기간과 기준점이 다르다. 복용 이행과 흡수, 원인균의 내성 외에도 치성 감염, 종괴, 진균 질환 및 안와·두개내 합병증을 검토한다. 필요하면 표적 배양과 영상검사로 질문을 좁힌다. 약제만 넓히는 접근은 감염원이 남거나 진단이 다른 경우 효과를 기대하기 어렵고, 불필요한 이상반응과 내성 선택을 늘릴 수 있다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.021",
+      "type": "paragraph",
+      "markdown": "추적에서 평가할 것은 분비물의 색만이 아니라 통증과 코막힘의 방향, 발열과 전신 상태, 수면·활동의 회복이다. 임상적으로 잘 회복하는 환자에게 영상의 정상화를 확인하려고 반복 촬영할 필요는 보통 없다. 반면 완전히 회복되지 않은 증상이 지속되면 초기 발병 전 상태와 비교하여 만성 질환 또는 다른 원인으로 평가를 확장한다. 항균제 투여 뒤 좋아졌다는 사실만으로 이전 원인을 확정하기도 어렵다. 자연 경과와 동시 증상 치료가 함께 작용하므로 반응을 해석할 때에는 치료 시점과 비교 가능한 증상 변화를 함께 기록한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis.b.022",
+      "type": "table",
+      "data": {
+        "title": "성인 급성 질환에서 재평가의 기준점",
+        "columns": [
+          "상황",
+          "관찰하는 시간축",
+          "다음 질문"
+        ],
+        "rows": [
+          [
+            "초기 감염 경과",
+            "발병일 이후 호전/이중 악화",
+            "세균성 가능성과 대체 진단"
+          ],
+          [
+            "합병증 없는 ABRS 관찰",
+            "진단 뒤 경과와 추적 확보",
+            "호전 여부와 항균제 필요성"
+          ],
+          [
+            "항균제 치료 중",
+            "적절한 약제 시작 뒤 3~5일",
+            "진단·복용·내성·감염원·합병증"
+          ],
+          [
+            "안과·신경 경고",
+            "현재의 기능 변화",
+            "기간과 무관한 긴급 평가"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의 검수 미실시",
+      "전체 문장별 다중 원전 대조와 출판 승인 미완료",
+      "국내 개별 약제 허가·용량·급여 상세표는 작성 범위 밖"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "anatomy.head-neck.nose-paranasal"
+  ],
+  "relatedLessons": [
+    "otolaryngology.rhinology.mucosa-drainage",
+    "otolaryngology.rhinology.chronic-rhinosinusitis",
+    "otolaryngology.rhinology.rhinitis-patterns",
+    "otolaryngology.rhinology.complications-unilateral"
+  ]
+}

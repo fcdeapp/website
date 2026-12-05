@@ -1,3 +1,4 @@
+import { questionPoints } from "./score";
 import { loadQuestion, submitQuestion } from "../questions";
 import { optionLabel, type DisplayQuestion, type Grade } from "../questions/model";
 import { paperText, type PaperKind, type PaperQuestion } from "./paper";
@@ -27,7 +28,7 @@ export function solutionMarkup(question: DisplayQuestion, grade: Grade, kind: Ex
     const rationale = grade.optionRationales[option.id];
     return `<section class="answer-option"><span class="option-number">${optionLabel(i)}</span><div><b>${paperText(option.text)}</b><p${rationale ? "" : ' class="answer-missing"'}>${paperText(rationale || "이 선지의 개별 해설은 아직 제공되지 않습니다.")}</p></div></section>`;
   }).join("")}</section>` : "";
-  return { id: question.id, html: `<article class="q answer-entry"><header class="solution-head"><b class="no"></b>${answer}</header>${details}</article>` };
+  return { id: question.id, profile: question.profile, revision: question.revision, fingerprint: question.fingerprint, points: questionPoints(question), html: `<article class="q answer-entry" data-paper-id="${question.id}"><header class="solution-head"><b class="no"></b>${answer}</header>${details}</article>` };
 
 }
 export async function paperAnswer(id: string, kind: Exclude<PaperKind, "questions">) {

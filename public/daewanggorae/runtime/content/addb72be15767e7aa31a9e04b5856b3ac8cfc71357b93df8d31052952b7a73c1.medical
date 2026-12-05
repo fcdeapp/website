@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "lymphocytes-antibodies",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "체액성 면역과 세포성 면역",
+  "en": "Humoral and Cell-mediated Immunity"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.lo.01",
+   "text": "B 세포와 T 세포의 기능을 구별한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.lo.02",
+   "text": "T 세포 의존성 항원과 비의존성 항원을 구별한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.lo.03",
+   "text": "결핍 동물 실험 결과로 림프구의 역할을 추론한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.b.4786fdae2f60",
+   "type": "heading",
+   "level": 2,
+   "text": "두 갈래의 적응 면역"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.b.723b2110bf99",
+   "type": "paragraph",
+   "markdown": "체액성 면역은 B 세포가 분화한 형질 세포가 항체를 분비해 세포 밖의 병원체와 독소를 중화하는 면역이다. 세포성 면역은 세포 독성 T 세포가 MHC 클래스 Ⅰ에 제시된 항원 조각을 인식해 감염된 세포를 직접 파괴하는 면역이다. 보조 T 세포는 사이토카인을 분비해 두 갈래를 모두 돕는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.b.95e986a8d8af",
+   "type": "paragraph",
+   "markdown": "대부분의 단백질 항원에 대한 항체 생성은 보조 T 세포의 도움이 있어야 일어난다. 반면 같은 구조가 반복되는 다당류처럼 B 세포 수용체 여러 개를 동시에 묶을 수 있는 항원은 T 세포의 도움 없이도 B 세포를 활성화할 수 있다. 이런 항원에 대한 반응은 기억 세포 형성과 항체 종류 전환이 약하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.b.49217b8ce191",
+   "type": "heading",
+   "level": 2,
+   "text": "1차 반응과 2차 반응"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.b.ccb2e2d02f41",
+   "type": "paragraph",
+   "markdown": "처음 항원에 노출되면 항체가 생기기까지 시간이 걸리고 양도 적다. 이때 만들어진 기억 B 세포와 기억 T 세포 때문에 같은 항원에 다시 노출되면 더 빨리, 더 많이, 친화도가 높은 항체가 생성된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.humoral-cellular.b.fb636fd61c87",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 결핍 생쥐나 세포 제거 실험은 ○/× 표로 제시된다. 한 세포가 없을 때 모든 반응이 사라지면 그 세포가 공통 단계에, 일부만 사라지면 특정 갈래에 필요하다는 뜻이다. 항원의 종류(단백질·다당류)가 함께 주어지면 T 세포 의존성을 묻는 것이다."
+  }
+ ],
+ "keyFacts": [
+  "형질 세포는 B 세포에서 분화해 항체를 분비한다.",
+  "단백질 항원에 대한 항체 생성에는 보조 T 세포가 필요하다.",
+  "세포 독성 T 세포는 MHC Ⅰ에 제시된 항원을 인식한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.plasma-cell",
+   "ko": "형질 세포",
+   "en": "plasma cell",
+   "definition": "항체를 대량 분비하는 B 세포 유래 세포"
+  },
+  {
+   "conceptId": "concept.mdeet.t-independent-antigen",
+   "ko": "T 세포 비의존성 항원",
+   "en": "T-independent antigen",
+   "definition": "보조 T 세포 없이 B 세포를 활성화할 수 있는 항원"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.lymphocyte-deficient-mice.001",
+  "question.mdeet.bio.immunity.precipitin-zones.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets",
+  "mdeet-immunology.innate-adaptive.primary-secondary-response",
+  "mdeet-immunology.lymphocytes-antibodies.antibody-structure",
+  "mdeet-immunology.lymphocytes-antibodies.mhc-restriction",
+  "mdeet-immunology.lymphocytes-antibodies.clonal-selection",
+  "mdeet-immunology.lymphocytes-antibodies.blood-groups"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/lymphocytes-antibodies/sections/mdeet-immunology.lymphocytes-antibodies.humoral-cellular.json",
+ "prerequisites": []
+}

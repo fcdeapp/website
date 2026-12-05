@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "virology.dna-virus-disease.adenovirus-poxvirus",
+  "subjectId": "virology",
+  "chapterId": "dna-virus-disease",
+  "path": "domains/04-immunity-infection/subjects/virology/chapters/dna-virus-disease/sections/virology.dna-virus-disease.adenovirus-poxvirus.json",
+  "title": {
+    "ko": "아데노바이러스와 폭스바이러스",
+    "en": "Adenoviruses and Poxviruses"
+  },
+  "learningObjectives": [
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.lo.01",
+      "text": "아데노바이러스의 상피 손상과 환경 저항성을 전파 관리에 연결한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.lo.02",
+      "text": "장기별 표현형과 검체·검사 패널을 대응시킨다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.lo.03",
+      "text": "폭스바이러스의 세포질 복제·숙주 범위와 엠폭스·물렁종의 차이를 설명한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.lo.04",
+      "text": "엠폭스 검체 채취와 미국 공중보건/치료 근거의 적용 범위를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "상피 손상과 환경에서의 지속"
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.002",
+      "type": "paragraph",
+      "markdown": "아데노바이러스는 외피가 없는 DNA 바이러스로, 상피세포에서의 증식과 세포 손상이 호흡기·결막·장관·요로 증상을 형성한다. 같은 이름으로 묶인 바이러스라도 유형과 조직 친화성이 달라 모든 감염이 한 장기에서 같은 경과를 보이지 않는다. 상피의 국소 손상은 분비물과 염증을 늘리고 장벽 기능을 약화시킨다. 발열이나 인후통이 비슷해 보이는 환자라도 결막 침범, 장관 증상, 혈뇨의 동반 여부를 살피면 원인과 검체 선택을 구체화할 수 있다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.003",
+      "type": "paragraph",
+      "markdown": "외피가 없다는 구조적 특성은 환경 저항성과 연결된다. 아데노바이러스는 여러 소독제에 저항할 수 있어 제품이 해당 바이러스에 유효한지와 표면 적용 조건을 확인해야 한다. 세척으로 유기물을 제거하는 과정과 소독으로 감염성을 낮추는 과정은 역할이 다르다. 오염된 기구를 단순히 닦은 사실만 기록하면 접촉 시간과 적용 범위의 적절함을 평가할 수 없다. 의료기관의 결막염 집단 발생에서는 손 위생과 공용 안과 기구의 처리 절차가 함께 검토 대상이 된다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.004",
+      "type": "paragraph",
+      "markdown": "호흡기 분비물, 직접 접촉, 오염된 물건과 분변을 통한 노출은 서로 다른 생활 공간에서 전파 기회를 만든다. 병원과 집단생활 시설에서는 환자 사이의 거리뿐 아니라 공용 표면과 기구를 공유하는 흐름도 관찰해야 한다. 증상이 소실된 뒤에도 바이러스가 배출될 수 있고, 면역저하 환자에서는 배출이 길어질 수 있다. 따라서 증상 종료일과 유전물질의 검출 종료일을 동일한 날짜로 가정하면 검사 결과와 전파 평가가 어긋난다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "장기별 표현형과 검체의 대응"
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.006",
+      "type": "paragraph",
+      "markdown": "호흡기 감염은 인두염과 발열에서 폐렴까지 나타날 수 있다. 결막염이 함께 있으면 인두결막열의 양상을 고려할 수 있지만, 안구 통증과 시력 저하 등은 단순 충혈보다 더 깊은 손상의 가능성을 제시한다. 폐렴에서는 산소화, 영상의 분포, 호흡 상태를 평가하고 다른 병인과의 동시 감염도 검토한다. 상기도 검체 양성은 호흡기 노출과 감염을 뒷받침하되, 하기도 손상의 원인을 해석할 때에는 질환 부위와 임상 경과의 합치가 필요하다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.007",
+      "type": "paragraph",
+      "markdown": "설사가 중심인 환자에서는 대변 검체와 검사 패널의 검출 대상을 확인한다. 장관형 아데노바이러스를 구분하는 패널과 호흡기 검체용 패널은 같은 병원체 이름을 표시해도 포함 유형과 검체 성능이 다를 수 있다. 결막염에는 결막 유래 검체, 혈뇨와 배뇨통이 있는 상황에는 요로 평가에 맞는 검체가 필요하다. 어느 부위든 채취할 수 있다는 접근보다 증상을 만드는 조직과 분석법을 대응시키는 접근이 결과의 임상적 의미를 높인다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.008",
+      "type": "paragraph",
+      "markdown": "면역저하 환자에서 혈액 아데노바이러스 DNA 검출은 전신 확산과 위험 평가에 활용될 수 있다. 그러나 소변이나 대변에서 양성이었다는 사실만으로 파종성 질환을 확정하지는 않는다. 조혈모세포이식 후의 출혈성 방광염, 간염, 폐렴 또는 여러 장기의 동시 악화에서는 국소 검체와 혈액의 연속 결과를 함께 살핀다. 바이러스량의 상승 방향이 증상과 나란히 진행하는지, 다른 병인이 공존하는지가 치료와 면역억제 조정의 맥락을 바꾼다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.009",
+      "type": "paragraph",
+      "markdown": "편도와 아데노이드, 장관에는 감염 이후 바이러스가 지속할 수 있어 무증상 상태의 양성이 가능하다. 호흡기 다중검사에서 여러 바이러스가 함께 검출되면 각각의 결과를 동등한 원인으로 나열하기보다 증상 발생 시점과 검체 부위를 비교한다. 이전부터 배출하던 바이러스와 새로 획득한 병원체가 한 표본에 포함될 수 있기 때문이다. 연속 검사에서 같은 유전물질이 남아 있다는 사실은 지속 감염을 보여줄 수 있지만, 새 임상 악화의 기전을 별도로 설명해야 한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.010",
+      "type": "paragraph",
+      "markdown": "2026년 12월 3일 확인한 미국 CDC 자료에서 일반적인 아데노바이러스 감염의 관리는 증상과 장기 기능을 지지하는 데 중심을 두며, 미국 FDA가 승인한 아데노바이러스 특이 항바이러스제는 제시되지 않는다. 이 사실은 중증 이식 환자에게 검토되는 비승인 약물이나 면역 조정이 전혀 없다는 의미는 아니다. 대상군의 위험과 약물 독성, 제한된 근거를 함께 비교해야 하며, 건강한 소아의 자연 회복 경과를 중증 면역저하 환자에게 적용하지 않는다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "폭스바이러스의 복제 장소와 숙주 범위"
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.012",
+      "type": "paragraph",
+      "markdown": "폭스바이러스는 큰 DNA 유전체를 가지면서 주로 세포질에서 복제한다. 세포질에서 전사와 복제를 진행하려면 필요한 효소와 조절 체계를 바이러스가 확보해야 하므로, DNA 바이러스는 모두 핵 내에서 같은 방식으로 증식한다는 설명의 예외가 된다. 그러나 복제 장소 하나로 임상 경과가 결정되지는 않는다. 피부와 점막에서 증식하는 방식, 숙주의 방어를 피하는 능력, 전신 확산 가능성이 결합하여 국소 구진에서 중증 전신 질환까지 서로 다른 표현을 만든다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.013",
+      "type": "paragraph",
+      "markdown": "같은 폭스바이러스과에 속해도 숙주 범위와 전파 생태는 다르다. 사람에서 유지되는 전염성 물렁종바이러스(molluscum contagiosum virus)의 국소 피부 감염과 동물 숙주를 포함하는 엠폭스바이러스의 감염을 한 전파 모형으로 설명할 수 없다. 바이러스과의 분류는 분자적 공통점을 제시하지만 노출력을 대신하지 않는다. 환자의 피부 병변을 평가할 때에는 사람 사이의 밀접 접촉, 동물 접촉, 오염 물품 노출 및 면역 상태를 해당 병원체의 생태와 맞추어 확인한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.014",
+      "type": "paragraph",
+      "markdown": "엠폭스(mpox)는 단단하고 깊게 자리한 병변이나 중심 함몰을 보일 수 있고, 통증과 점막 침범이 임상 부담을 크게 만들 수 있다. 병변 수가 적거나 특정 부위에 국한되어 나타나는 경우도 있으므로 광범위한 전신 발진이 없다는 이유로 배제하지 않는다. 생식기·항문 주위 병변과 심한 통증이 동반될 때에도 특정 인구 집단의 정체성을 진단 조건으로 삼지 않는다. 감염성 병변과의 접촉 등 실제 노출 경로와 임상 소견을 평가한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.015",
+      "type": "paragraph",
+      "markdown": "면역기능이 저하된 숙주에서는 병변이 진행하거나 광범위하게 퍼지고 깊은 조직 손상이 생길 수 있다. 임신부와 소아 역시 위험 평가에서 구분되는 대상이다. 피부 병변의 수만으로 중증도를 순위화하면 눈 침범, 기도와 점막 손상, 탈수, 통증에 의한 기능 장애를 놓칠 수 있다. 장기 기능과 병변의 위치, 새로운 병변이 생기는 속도를 함께 관찰하면 외형상 작은 병변이 갖는 임상적 중요성을 설명할 수 있다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "엠폭스 검사와 치료 근거의 범위"
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.017",
+      "type": "paragraph",
+      "markdown": "엠폭스 확인을 위한 PCR 검체는 피부 병변 유래 물질이 권장된다. 병변 표면, 삼출물, 가피 등에서 적절히 채취하며 수포를 날카로운 기구로 열거나 흡인할 필요는 없다. 이는 HSV나 VZV 검체 채취 방법을 병변 형태가 비슷하다는 이유만으로 그대로 옮기면 안 되는 구체적인 예다. 채취자는 개인보호구와 검사실의 용기·운반 요건을 확인하고, 검체 의뢰 시 임상적으로 의심하는 병원체와 채취 부위를 전달한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.018",
+      "type": "paragraph",
+      "markdown": "검사 양성 결과는 바이러스 유전물질을 확인하는 근거지만 개별 표본의 감염성이나 전파 가능 기간을 직접 측정하지는 않는다. 검체가 불충분한 음성도 임상적 의심과 병변 분포를 고려하여 해석한다. 수포·농포성 병변의 감별에는 다른 바이러스와 세균 감염 등이 포함되며 동시에 두 병인이 존재할 수도 있다. 양성 하나를 확인한 뒤 나머지 병변의 설명을 중단하면 병원체별로 필요한 감염관리나 추가 치료가 누락될 수 있다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.019",
+      "type": "paragraph",
+      "markdown": "엠폭스 치료의 실험실적 항바이러스 작용과 사람에서 확인된 임상 효과는 구별한다. 2026년 12월 3일 확인한 미국 CDC 임상 관리 자료는 테코비리마트를 평가한 무작위시험에서 비교군보다 병변 소실 시간이 개선되지 않았다고 설명한다. 이 결과를 모든 중증·고위험 환자군에서 효과가 없다는 결론으로 확장하지 않는다. 미국의 제한적 접근 절차와 개별 위험 평가가 별도로 존재하며, 그 절차를 한국의 승인·공급 조건으로 서술할 수 없다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "물렁종과 예방의 적용 범위"
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.021",
+      "type": "paragraph",
+      "markdown": "물렁종은 대개 표재성의 진주빛 구진과 중심 함몰로 나타나며, 건강한 숙주에서는 자연 소실할 수 있다. 중심 함몰이라는 형태가 엠폭스와 일부 겹치더라도 통증, 깊이, 분포와 전신 상태는 서로 다를 수 있다. 면역억제 환자에서 크거나 다수인 병변은 숙주 방어의 상태를 재평가할 계기가 된다. 병변 제거는 국소 조직에 작용하지만 통증과 흉터 등 치료 부담도 있으므로, 모든 구진의 즉시 제거가 같은 이득을 주는 것은 아니다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.022",
+      "type": "paragraph",
+      "markdown": "아데노바이러스와 폭스바이러스의 예방접종을 같은 공중보건 수단으로 묶어 일반화할 수 없다. 미국의 아데노바이러스 특정 유형 백신은 군 등 제한된 대상에 적용되며 일반 대중의 통상 접종과 구별된다. 엠폭스 백신도 국가별 위험군 정의와 제품 조건에 맞추어 적용된다. 이 구분은 2026년 12월 3일 확인한 미국 자료의 범위이며, 국내의 법정 신고·접종 자격·노출 후 대응 기간을 대신하는 기준으로 사용하지 않는다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.023",
+      "type": "paragraph",
+      "markdown": "두 바이러스군에서 공통적으로 중요한 관찰은 상피 병변이 외부 노출의 창구이면서 숙주 내부 손상을 드러내는 위치라는 점이다. 접촉을 줄이고 오염 기구를 처리하는 전략은 전파를 낮추는 데 작용하고, 면역 회복과 장기 지지는 이미 감염된 숙주의 손상 경로에 작용한다. 병변의 외관, 검체의 바이러스 신호, 전신 기능이 서로 다른 속도로 변할 수 있으므로 경과 기록에서도 이 세 층위를 구분한다. 이에 따라 감염관리의 종료 판단과 장기 회복 평가는 별개의 질문으로 남는다."
+    },
+    {
+      "id": "virology.dna-virus-disease.adenovirus-poxvirus.b.024",
+      "type": "table",
+      "data": {
+        "title": "장기와 병변 검체의 선택",
+        "columns": [
+          "의심 상황",
+          "검체/평가 방향",
+          "해석 경계"
+        ],
+        "rows": [
+          [
+            "아데노 호흡기 질환",
+            "적합한 호흡기 검체",
+            "상·하기도 차이와 패널 대상"
+          ],
+          [
+            "설사·혈뇨·결막염",
+            "증상 장기와 맞는 검체",
+            "무증상 배출·다른 병인"
+          ],
+          [
+            "엠폭스 병변",
+            "표면·삼출물·가피 PCR",
+            "날카로운 기구로 개방하지 않음"
+          ],
+          [
+            "물렁종",
+            "표재성 구진과 면역 상태",
+            "자연 경과·치료 부담"
+          ]
+        ]
+      }
+    }
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "감염내과·해당 장기 전문의의 독립 검수 미실시",
+      "국내 공중보건·접종·처방 기준으로의 별도 현지화 필요; 본문에 정량 처방표를 넣지 않음"
+    ]
+  }
+}

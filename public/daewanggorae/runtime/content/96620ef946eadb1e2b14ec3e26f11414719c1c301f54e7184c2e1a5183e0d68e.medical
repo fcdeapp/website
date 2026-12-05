@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.002",
+      "sourceSha256": "63a7c5463b6105b64894f1357c1550425d31d8d5f05fbf4ab6296d50411cf838",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.b3c72f09b83670046534",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 15,
+            "end": 20,
+            "exact": "원발 결절",
+            "prefix": "갑상샘암의 수술 전 평가는 ",
+            "suffix": "과 함께 경부 림프절 및 주변 장기의 관계를 조사한"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.nodule-risk",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.nodule-risk"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.003",
+      "sourceSha256": "0bae7d047c433d62ffebbfc9cf4ee635ef78ca89914879a11b59189dc4c2324f",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.004",
+      "sourceSha256": "34ec22d3d11cbcced8b868859281b4f4b06596bb2346438bdeeb11e961d8475e",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.006",
+      "sourceSha256": "62b357314b923b96a7af0f45e810db2da283a12d078b4652ef8ede76264932ef",
+      "sourceLengthUtf16": 214,
+      "annotations": [
+        {
+          "id": "ann.1619c19ffb1644896c0f",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 57,
+            "end": 101,
+            "exact": "영상상 림프절 음성이라는 임상적 분류는 현재 검사로 전이가 확인되지 않았다는 뜻",
+            "prefix": "치 때문에 초음파로 충분히 보이지 않을 수 있다. ",
+            "suffix": "이며 현미경적 전이를 모두 배제한 상태와 다르다. "
+          },
+          "level": "key",
+          "reason": "검사의 미세 전이 검출 한계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.007",
+      "sourceSha256": "3223237bfd21ab04a4fd2b902618a36f179407c131fdf19c5996d4a20e0d86e0",
+      "sourceLengthUtf16": 217,
+      "annotations": [
+        {
+          "id": "ann.fa393e47338487a2a208",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 11,
+            "end": 17,
+            "exact": "세침흡인검사",
+            "prefix": "의심스러운 림프절의 ",
+            "suffix": "는 전이를 확인하여 계획을 바꿀 수 있을 때 유용하"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.cytology-uncertainty",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.008",
+      "sourceSha256": "cc66f59c175069ab568e589ad832e64658a7306553db3c740e12d84a5a277a94",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.009",
+      "sourceSha256": "ef9da8b81c6a871f558aefb42266e500511a9288c40e6fc1b9ac636afc22baf6",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.011",
+      "sourceSha256": "68babe1037740b5ce9ae3de14f5108da28b7ef9298b954eb33f4da54b63a1ee4",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.012",
+      "sourceSha256": "06c6a2f91153386dad5848eefd762026f4a0b7aac3db2c7a1b62d30e6bb92e84",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.48a18181d3bcced7e190",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 207,
+            "end": 212,
+            "exact": "후속 치료",
+            "prefix": "람에게 적용하는 방식은 피한다. 원발종양의 평가와 ",
+            "suffix": "를 서로 단절시키지 않는 계획이 필요하다."
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.extent-of-surgery",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.014",
+      "sourceSha256": "ce131d70a838cac10e0616636670bc6ef20e8a0a650a9ca94cadd2d2723d676c",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.015",
+      "sourceSha256": "fc659ecdf45de082c876b1c5208950f1c15d52de48fe77a6398fbf379dd02908",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.016",
+      "sourceSha256": "cc05173d532128119e86bcf5fd72df1b070dbe3a27334a61882924b2567fe51d",
+      "sourceLengthUtf16": 241,
+      "annotations": [
+        {
+          "id": "ann.0478a27a1588fe6bd692",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 218,
+            "end": 241,
+            "exact": "병기 정확성과 치료 효과를 구별해야 한다.",
+            "prefix": " 경과와 재수술, 기능 손상을 포함한 순이득이다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "예방 절제의 정보와 순이득",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.017",
+      "sourceSha256": "1a389e9d2953bc19e1c354f55f7e294eb4e8788175ca485f073d0ac588d01027",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.019",
+      "sourceSha256": "b5886fd318a06ec8f8e6c6d7054b19d43e191ea13f80a2a96679c330fc33349c",
+      "sourceLengthUtf16": 203,
+      "annotations": [
+        {
+          "id": "ann.25adf6df4c0ce4a2be43",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 140,
+            "end": 145,
+            "exact": "성대 운동",
+            "prefix": "전 수술로 경계가 변할 수도 있다. 진찰과 영상, ",
+            "suffix": " 및 필요한 추가 평가를 결합해야 어떤 구조를 보존"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid.recurrent-laryngeal-nerve",
+          "targetDocumentId": "endocrine-surgery.thyroid.recurrent-laryngeal-nerve"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.020",
+      "sourceSha256": "8d6d03d35259d3cf3a1436f5ec1e8e473d4d54daae36bc7f95b5af519a2fefe8",
+      "sourceLengthUtf16": 222,
+      "annotations": [
+        {
+          "id": "ann.9226bb0762aa72e8276c",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 48,
+            "end": 97,
+            "exact": "이미 한쪽 성대 기능이 저하되어 있다면 반대쪽 신경의 손상이 기도에 주는 의미가 커진다.",
+            "prefix": "능성과 수술 후 기능을 해석하는 기준을 제공한다. ",
+            "suffix": " 반대로 목소리가 비교적 유지되어도 보상 때문에 운"
+          },
+          "level": "key",
+          "reason": "기존 기능과 보존의 여유",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.021",
+      "sourceSha256": "5f27960204c9cb681e40f93cc3db609fff58b43d881ffaedb7685a50b6971211",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.2f3e1c264035a14e43e2",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 204,
+            "end": 215,
+            "exact": "음성·연하·기도 기능",
+            "prefix": "에서 논의한다. 치료 뒤 남을 종양 부담과 가능한 ",
+            "suffix": "을 함께 예측하여 수술 목표와 한계를 정한다."
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.calcium-voice-followup",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.022",
+      "sourceSha256": "be1baa2ad7d9fcd5d0b2490b94c4c83fae398f17dbc123adb38b5b8ec13b73a4",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.023",
+      "sourceSha256": "2f1c836b0b4a08463403134d5f3ba29abc36c1a1e7bb82155d152f0a2cff1033",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion.b.025",
+      "sourceSha256": "c6611b60dcef3e35b5f2a346acf290144c100fbd60b2f02f499309490b9b83cd",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    }
+  ]
+}

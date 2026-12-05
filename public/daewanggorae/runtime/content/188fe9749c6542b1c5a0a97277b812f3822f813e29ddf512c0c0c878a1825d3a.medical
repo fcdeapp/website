@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "alkene-reactions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "알켄의 첨가 반응",
+  "en": "Addition Reactions of Alkenes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.lo.01",
+   "text": "HX 첨가의 위치 선택성을 탄소 양이온 안정성으로 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.lo.02",
+   "text": "수소화붕소화-산화의 위치·입체 선택성을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.lo.03",
+   "text": "제거 반응에서 염기 크기에 따른 주생성물을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.b.a2ae3a810ddf",
+   "type": "heading",
+   "level": 2,
+   "text": "마르코프니코프 첨가"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.b.c80af8adb32e",
+   "type": "paragraph",
+   "markdown": "HBr 같은 할로젠화 수소는 먼저 H⁺이 이중 결합에 붙어 탄소 양이온을 만들고, 이어서 X⁻가 결합한다. 더 안정한(더 많이 치환된) 탄소 양이온을 거치므로 H는 수소가 많은 탄소에, X는 치환기가 많은 탄소에 붙는다. 탄소 양이온은 평면이므로 입체 선택성은 없다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.b.7bec5e994079",
+   "type": "heading",
+   "level": 2,
+   "text": "수소화붕소화-산화"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.b.d4efa6aecfa3",
+   "type": "paragraph",
+   "markdown": "BH₃는 이중 결합에 한 단계로 첨가하며, 입체 장애가 작은 탄소에 B가, 다른 탄소에 H가 같은 면에서(syn) 붙는다. 이어서 H₂O₂와 NaOH로 처리하면 B가 같은 위치·같은 방향의 OH로 바뀐다. 결과적으로 반마르코프니코프 위치에 OH가 syn 첨가된 알코올이 생기며, 고리 알켄에서는 새 H와 OH가 같은 쪽에 놓인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.b.42b320dc53d3",
+   "type": "paragraph",
+   "markdown": "할로젠화 알킬의 E2 제거에서 작은 염기(에톡사이드)는 더 치환된 알켄(자이체프 생성물)을, 부피가 큰 염기(t-뷰톡사이드)는 입체 장애가 작은 쪽 수소를 떼어 덜 치환된 알켄(호프만 생성물)을 주로 만든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.addition-reactions.b.89eb80a03429",
+   "type": "dataReading",
+   "styleCodes": [
+    "C12",
+    "C11"
+   ],
+   "markdown": "**자료 해석 포인트.** 한 출발 알켄에서 두세 갈래로 나뉘는 반응 경로가 주어진다. 갈래마다 위치 선택성(마르코프니코프/반마르코프니코프)과 입체 선택성(syn/anti/없음)을 따로 적고 생성물 구조를 그린다."
+  }
+ ],
+ "keyFacts": [
+  "HX 첨가는 마르코프니코프 규칙을 따른다.",
+  "수소화붕소화-산화는 반마르코프니코프·syn 첨가다.",
+  "부피 큰 염기의 E2는 호프만 생성물을 준다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.regioselectivity",
+   "ko": "위치 선택성",
+   "en": "regioselectivity",
+   "definition": "가능한 여러 위치 중 한 위치에서 반응이 우세하게 일어나는 성질"
+  },
+  {
+   "conceptId": "concept.mdeet.syn-addition",
+   "ko": "syn 첨가",
+   "en": "syn addition",
+   "definition": "두 원자나 원자단이 이중 결합의 같은 면에 붙는 첨가"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.alkene-addition-oxidation.001",
+  "question.mdeet.chem.organic.hbr-peroxide-regiochemistry.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.e2-regioselectivity",
+  "mdeet-organic-chemistry.alkene-reactions.alkyne-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.oxidative-cleavage",
+  "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration",
+  "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes",
+  "mdeet-organic-chemistry.alkene-reactions.halogen-addition"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/alkene-reactions/sections/mdeet-organic-chemistry.alkene-reactions.addition-reactions.json",
+ "prerequisites": []
+}

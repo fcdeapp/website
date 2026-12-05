@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "plastic-surgery.burn-injury.systemic-resuscitation",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.002",
+      "sourceSha256": "2a3757f2bcdf4ed0aaa0ae642b88930748bea991b09f3dc186ccfacfa52655d2",
+      "sourceLengthUtf16": 256,
+      "annotations": [
+        {
+          "id": "ann.8424dd76ba85291f38d7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 98,
+            "end": 134,
+            "exact": "부종이 심한 환자가 동시에 혈관내 저혈량 상태일 수 있는 이유다.",
+            "prefix": "동하면 혈장량은 줄지만 피부와 장기는 붓게 된다. ",
+            "suffix": " 피부 장벽 소실에 따른 증발 손실도 체액 수요를 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.003",
+      "sourceSha256": "9c20252a71ce523742e874935b8fa81efc45d8b4c50dfff5c5408035000eeabd",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.004",
+      "sourceSha256": "37e0a93a10a9327b5a2046e0a89355aba96fdb70e226abb421190962da9bb4df",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.c7e19d5bee9e8a12eb1a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 155,
+            "end": 157,
+            "exact": "창상",
+            "prefix": "능했던 조직도 추가 손상을 입는다. 그러므로 국소 ",
+            "suffix": "의 보존과 전신 소생은 별개의 치료가 아니다. 충분"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.plastic-surgery.burn-injury.local-wound-management",
+          "targetDocumentId": "plastic-surgery.burn-injury.local-wound-management"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.006",
+      "sourceSha256": "1c7c4743d3dd3569b92e86cd0e70240cc52da8dbc14ca416658a236bec17ae26",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.037af4fab85dfe66b4a3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 14,
+            "end": 21,
+            "exact": "화상 TBSA",
+            "prefix": "화상 소생 공식은 체중과 ",
+            "suffix": "를 이용하여 초기 수액 필요량을 추정한다. 여기서 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.plastic-surgery.burn-injury.depth-extent",
+          "targetDocumentId": "plastic-surgery.burn-injury.depth-extent"
+        },
+        {
+          "id": "ann.47a8465be53f013dc29c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 214,
+            "end": 258,
+            "exact": "초기 추정치와 누적 실제 투여량을 구별하여 기록해야 처방 조정의 근거가 남는다.",
+            "prefix": " 기존 탈수 상태가 달라 이후 투여량도 달라진다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.007",
+      "sourceSha256": "d5a274d775df9124a8299b5dbae5c2f6b52d31c2ed12c745b42ce9fe8ff24414",
+      "sourceLengthUtf16": 290,
+      "annotations": [
+        {
+          "id": "ann.f1f16496fd5de83249ce",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 204,
+            "end": 208,
+            "exact": "전기손상",
+            "prefix": "환자의 반응에 따라 조절한다. 소아나 작은 화상, ",
+            "suffix": " 및 다른 종류의 쇼크까지 같은 근거가 그대로 적용"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.plastic-surgery.burn-injury.special-injuries",
+          "targetDocumentId": "plastic-surgery.burn-injury.special-injuries"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.008",
+      "sourceSha256": "713b80d2c51b8ccad61d1cfd49cb2a178ec4003c6ecf4cf4e63396e0f22084da",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.009",
+      "sourceSha256": "7c0bde5c02a653959e27e9598613741879ac861f45e2c7686d0cddf2ed64fc1c",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.011",
+      "sourceSha256": "1dfb383a488fba7e6e8a1c43d0b56359990ba62cca56aeffca1be9744963c72a",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.012",
+      "sourceSha256": "f1bfeedad8e070cafe0e99cf8aedd2c8eb6bc246e2768f85bbca530a0b5d6524",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.4489c709ccdd0e1b9f05",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 205,
+            "end": 249,
+            "exact": "소생은 증가만 하는 과정이 아니라 필요한 양을 단계적으로 다시 맞추는 과정이다.",
+            "prefix": "었다면 주입량을 낮출 기회를 놓치지 않아야 한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.013",
+      "sourceSha256": "72dc3bf0460965afb6b1a505949acb13f93f3f52329beac4d39ebc3143d7f45a",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.014",
+      "sourceSha256": "f7aa4766225e364f3a5b91317414497209dc5683f8921255a7dc215ec8db2a54",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.016",
+      "sourceSha256": "e9cfed98e856574eaf82f94b80c49f7b0b0f2a8302e0df964b2ab2b7ade63145",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.017",
+      "sourceSha256": "cbe6e7d84d4cc88bf2f24d948d271c5f7b2945921ccb85f420ebbaca2120d3ce",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.018",
+      "sourceSha256": "cadfb1836d21bf6a0a885e6f74620155b01113099ee154497c85c3ba08a52d9f",
+      "sourceLengthUtf16": 269,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.020",
+      "sourceSha256": "e905b6d1fd0e7840fcdcd51b4039cb75eb58dfbdbcb7888ddb2759f05ecf4412",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.021",
+      "sourceSha256": "1c949a5dea49e847e4c5a354f9fb0b142a71ae18cc132480bb45fe04e3344302",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.022",
+      "sourceSha256": "253b73ffb30f1a2e6603cb897fe4207191963627f8573a6cf504dd7e404f6161",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.systemic-resuscitation.b.023",
+      "sourceSha256": "a40dd44732e9c3eb22e9778ee3121a62406cd44d1138aa5fdac47ffa87602d25",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    }
+  ]
+}

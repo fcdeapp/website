@@ -1,0 +1,179 @@
+{
+  "id": "breast-surgery.breast-cancer-local-care.biology-pathology",
+  "subjectId": "breast-surgery",
+  "chapterId": "breast-cancer-local-care",
+  "path": "domains/06-surgery/subjects/breast-surgery/chapters/breast-cancer-local-care/sections/breast-surgery.breast-cancer-local-care.biology-pathology.json",
+  "title": {
+    "ko": "유방암의 병리·생물학과 임상적 질문",
+    "en": "Pathology, Biology and Clinical Questions in Breast Cancer"
+  },
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.lo.01",
+      "text": "침윤과 관내 병변의 차이를 림프절·국소치료의 질문에 연결한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.lo.02",
+      "text": "ER·PR·HER2·증식 표지자의 예후·예측 역할과 적용 한계를 구별한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.lo.03",
+      "text": "표본 대표성과 치료 전후의 불일치를 평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "침윤 여부가 바꾸는 치료의 질문"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.002",
+      "type": "paragraph",
+      "markdown": "유방암의 병리 진단에서 침윤 여부는 암세포가 어디까지 성장했는지를 보여 주며, 국소치료와 림프절 평가를 연결하는 출발점이 된다. 관상피내암(ductal carcinoma in situ, DCIS)은 악성 상피세포가 관 안에 머무는 병변이고, 침윤암은 기저막을 넘어 주변 기질로 퍼진 병변이다. 침윤이 확인되면 림프혈관을 통한 전파 가능성을 평가해야 한다. 반면 순수 DCIS에서는 유방 안의 병변 범위와 국소 재발 위험이 주된 질문이 되므로, 침윤암의 전신치료와 액와부 수술 원칙을 그대로 옮기지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.003",
+      "type": "paragraph",
+      "markdown": "중심부바늘생검에서 DCIS만 보였다는 결과는 채취한 조직에 침윤이 확인되지 않았다는 뜻이다. 큰 병변의 일부만 채취했다면 다른 영역의 침윤 성분이 남아 있을 수 있어 최종 절제 검체에서 진단이 달라질 수 있다. 영상에서 보이는 넓은 석회화나 종괴의 범위와 생검 위치를 대조하는 이유가 여기에 있다. 이 가능성은 유방절제 시 감시림프절 평가를 함께 고려하는 근거와도 연결된다. 처음 결과와 최종 결과의 차이를 곧바로 판독 오류로 해석하기보다 표본의 범위 차이를 먼저 확인한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.004",
+      "type": "paragraph",
+      "markdown": "침윤암의 크기와 관내 성분이 퍼진 범위는 수술에서 서로 다른 정보를 준다. 침윤 성분이 비교적 작아도 주변 관내 병변이 넓으면 음성 절제연을 확보하면서 유방을 보존하기 어려울 수 있다. 따라서 영상상의 전체 이상 범위, 병리에서 확인한 침윤 크기와 관내 성분의 분포를 각각 남긴다. 하나의 최대 직경으로 이 정보를 대신하면 종양 부담과 실제 절제 범위를 혼동하게 된다. 절제 계획은 암의 생물학뿐 아니라 남길 수 있는 유방의 형태와 방사선치료의 가능성에도 영향을 받는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.005",
+      "type": "paragraph",
+      "markdown": "조직형은 암세포가 형성하는 구조와 성장 양상을 설명한다. 침윤성 소엽암은 종괴 경계가 뚜렷하지 않거나 넓게 퍼지는 양상을 보여 임상·영상에서 범위 추정이 어려울 수 있다. 이런 특성은 추가 영상과 검체 평가의 필요성을 바꾸지만, 소엽암이라는 이름 자체가 모든 환자에서 유방절제를 요구하는 것은 아니다. 암의 분포를 충분히 확인하고 절제연과 미용적 결과, 방사선 계획을 연결해 판단한다. 조직형의 의미를 수술 이름 하나와 자동으로 짝짓지 않는 이유다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "분화도와 수용체를 서로 다른 축으로 읽기"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.007",
+      "type": "paragraph",
+      "markdown": "조직학적 등급은 샘 구조의 형성, 핵의 이상과 유사분열 같은 현미경 소견을 통해 분화와 증식의 성격을 평가한다. 이는 유방과 림프절에 퍼진 해부학적 범위와 다른 정보다. 작은 고등급 암은 국소 절제가 가능하면서도 전신 재발 위험의 평가가 중요할 수 있고, 저등급이라도 넓은 분포 때문에 큰 절제가 필요할 수 있다. 수술 범위와 약물치료의 필요성이 항상 같은 방향으로 움직이지 않는 것은 병변의 공간적 범위와 생물학적 위험이 서로 다른 축이기 때문이다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.008",
+      "type": "paragraph",
+      "markdown": "에스트로겐수용체(estrogen receptor, ER)는 종양세포가 호르몬 신호를 이용하는 성격과 내분비치료의 이득 가능성을 연결한다. ASCO/CAP 2020 지침은 검증된 면역조직화학검사에서 종양세포 핵의 1% 이상이 양성이면 ER 양성으로 해석하되, 1–10%는 낮은 양성 발현으로 별도 보고하도록 한다. 이 범위에서는 내분비치료 이득에 관한 자료가 제한되어 결과의 비율과 해석 문구를 함께 읽어야 한다. 낮은 양성을 명백한 고발현과 동일한 생물학으로 가정하거나 음성처럼 임의 처리하지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.009",
+      "type": "paragraph",
+      "markdown": "프로게스테론수용체(progesterone receptor, PR)는 ER 관련 신호의 맥락을 보완하며, ER 양성 침윤암에서 주로 예후 정보를 제공한다. ER과 PR이 같은 호르몬수용체라는 범주에 들어가더라도 검사 결과의 임상 역할이 완전히 같지는 않다. 두 결과가 형태 소견과 맞지 않거나 서로 예상과 다르면 양성·음성 두 단어만 남기기보다 실제 발현 비율, 내부 대조와 검체의 품질을 검토한다. 치료 판단은 수용체 한 항목에만 의존하지 않고 병기와 다른 생물학적 자료를 함께 사용한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.010",
+      "type": "paragraph",
+      "markdown": "사람표피성장인자수용체 2(human epidermal growth factor receptor 2, HER2)는 단백질 발현과 유전자 증폭을 평가하여 관련 치료의 선택에 사용한다. 면역염색은 단백질을, 제자리부합법은 유전자 상태를 측정하므로 검사 사이에 답하는 질문의 차이가 있다. 경계 결과는 해당 지침의 통합 판정 절차에 따라 해석하며, 모호한 결과를 단순히 양성이라고 올려 쓰거나 음성으로 낮춰 쓰지 않는다. 검사법과 실제 결과를 보존해야 다른 검체나 재발 시 결과와 비교할 수 있다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.011",
+      "type": "paragraph",
+      "markdown": "낮은 수준의 HER2 발현이 있는 암에서 특정 항체약물접합체를 사용할 수 있다는 사실은 전통적인 HER2 과발현·증폭 양성 분류와 구별된다. HER2 음성이라는 보고가 모든 HER2 단백질의 부재를 의미하지도 않는다. 약물의 적용은 질병 단계와 이전 치료, 검증된 검사 및 해당 시점의 허가 조건에 따라 달라지므로 조기 유방암의 수술 전 치료를 전이성 질환의 약제 적응증으로 결정해서는 안 된다. 수용체 결과는 분류의 언어와 치료 선택의 언어를 연결하되 그 적용 맥락을 유지해야 한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.012",
+      "type": "heading",
+      "level": 2,
+      "text": "증식과 재발 위험의 정보"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.013",
+      "type": "paragraph",
+      "markdown": "Ki-67은 증식과 관련된 핵 단백질의 발현을 평가하는 표지자다. 높은 발현은 활발한 증식과 관련될 수 있지만, 고정과 염색·판독 영역·계수 방법에 따라 수치가 달라진다. 종양 안에서도 증식이 균일하지 않아 작은 생검과 큰 절제 검체가 서로 다른 값을 보일 수 있다. 국제 Ki67 실무그룹의 권고도 분석의 표준화와 적용 집단의 제한을 강조한다. 따라서 특정 백분율 하나를 모든 아형에서 항암치료를 결정하는 보편적 문턱으로 쓰지 않고, 검사실의 재현성과 다른 임상 자료를 함께 해석한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.014",
+      "type": "paragraph",
+      "markdown": "ER·PR·HER2와 증식 지표를 조합한 임상적 아형 분류는 치료 방향을 정하는 데 유용하지만 유전자 발현으로 정의한 내재적 아형과 완전히 같은 체계는 아니다. 호르몬수용체 양성·HER2 음성이라는 묶음 안에도 증식, 등급, 림프절 상태와 장기 재발 위험이 다양한 암이 포함된다. 삼중음성 역시 세 표지자가 음성이라는 정의이지 하나의 균일한 분자 기전을 의미하지 않는다. 이런 이질성은 같은 기본 분류에서도 치료 순서와 기대 반응이 달라질 수 있는 배경이다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.015",
+      "type": "paragraph",
+      "markdown": "다유전자 발현검사는 여러 신호를 요약하여 검증된 집단의 재발 위험과 일부 치료 이득을 평가하도록 만들어졌다. 주로 호르몬수용체 양성·HER2 음성 조기 암에서 논의되며, 검사 종류와 림프절·폐경 상태에 따라 사용 근거가 다르다. 이를 모든 HER2 양성 암이나 삼중음성 암에 적용하는 공통 점수로 해석하지 않는다. 분자 점수가 낮아도 영상에서 확인한 넓은 병변을 절제하지 않아도 된다는 뜻은 아니며, 국소 분포와 전신 위험에 관한 질문은 각각 유지된다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.016",
+      "type": "paragraph",
+      "markdown": "예후 표지자는 질병의 경과와 관련된 정보를, 예측 표지자는 특정 치료의 효과 차이에 관한 정보를 준다. 유방암에서는 HER2 과발현이 치료 전 시대의 불리한 경과와 관련되면서 동시에 HER2 표적치료를 선택하는 근거가 된다는 점이 두 역할의 관계를 보여 준다. 오늘날의 예후를 설명할 때는 실제로 받을 수 있는 효과적인 치료를 함께 고려해야 한다. 표지자가 있다는 사실에서 과거의 자연경과를 그대로 현재의 개인 예후로 옮기면 치료가 바꾸는 위험을 놓치게 된다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.017",
+      "type": "heading",
+      "level": 2,
+      "text": "대표 검체와 불일치의 해결"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.018",
+      "type": "paragraph",
+      "markdown": "생검 검체는 형태와 치료 표지자를 평가할 수 있을 만큼 살아 있는 종양을 포함해야 한다. 고정 전 지연과 부적절한 처리, 괴사와 압착은 면역염색의 해석에 영향을 줄 수 있다. 특히 낮거나 음성인 결과에서는 적절한 내부·외부 대조가 검사 실패와 실제 저발현을 구분하는 데 중요하다. 병리 보고서의 수치는 검체 처리와 판독이라는 과정을 거친 값이므로, 결과가 예상과 맞지 않으면 처음부터 생물학적 변화로 설명하기 전에 분석 조건을 검토한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.019",
+      "type": "paragraph",
+      "markdown": "한 유방 안에 여러 병소가 있으면 서로 다른 병소의 조직형이나 수용체가 같지 않을 수 있다. 영상에서 가장 큰 병변 하나만 검사한 결과가 전체 병소를 대표하는지 임상적으로 검토해야 한다. 다른 위치의 병변이 별도 수술 범위를 결정하거나 치료 방향을 바꿀 수 있다면 조직 확인의 필요성이 커진다. 반대로 같은 블록의 절편을 반복하는 것은 새로운 병소를 확인한 검사와 다르다. 재검이 무엇을 해결하려는지 정해야 불일치의 원인을 좁히고 불필요한 반복을 줄일 수 있다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.020",
+      "type": "paragraph",
+      "markdown": "선행치료 뒤에는 감수성이 높은 세포가 줄고 남은 세포집단의 비율이 달라질 수 있다. 치료 전 생검과 잔존 병변의 결과가 다를 때는 이런 선택 효과와 함께 표본 크기, 종양세포의 양, 검사 조건을 비교한다. 재발 병변에서도 현재의 생물학을 확인할 검체가 치료 선택에 추가 정보를 줄 수 있지만, 과거의 유효한 양성 결과를 새 음성 한 건만으로 무조건 지우지는 않는다. 처음 진단과 치료 중 변화, 재발 시 자료를 시간 순서로 함께 보존한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.021",
+      "type": "paragraph",
+      "markdown": "병리 결과를 다학제 치료에 연결하려면 암의 침윤 여부와 조직형, 등급, 표지자, 검체 위치 및 치료 전후 시점이 같은 환자의 같은 병변을 가리키는지 확인해야 한다. 영상의 위치와 수술 검체의 방향, 병리의 잔존 병변이 연결되어야 절제연과 다음 치료의 질문이 명확해진다. 이 정보는 수술 범위를 무조건 늘리기 위한 목록이 아니라 어떤 국소치료가 가능한지와 전신치료에서 얻을 이득을 나누어 판단하는 근거다. 병리의 임상 가치는 보고된 항목의 수보다 실제 결정과의 연결에서 드러난다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.biology-pathology.b.022",
+      "type": "table",
+      "data": {
+        "title": "병리 정보가 바꾸는 임상 질문",
+        "columns": [
+          "정보",
+          "주요 질문",
+          "다른 정보와 연결할 점"
+        ],
+        "rows": [
+          [
+            "침윤·관내 성분",
+            "림프절 평가와 국소 범위는 어떻게 다른가",
+            "침윤 크기와 전체 관내 분포"
+          ],
+          [
+            "ER·PR·HER2",
+            "어떤 치료 맥락의 표지자인가",
+            "검사법·실제 값·질병 단계"
+          ],
+          [
+            "등급·증식",
+            "생물학적 위험과 증식은 어떤가",
+            "표본·분석 조건·적용 집단"
+          ],
+          [
+            "검체 일치성",
+            "결과가 어느 병소를 대표하는가",
+            "위치·시점·치료 노출"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 유방외과 전문의 검수 미실시",
+      "실제 호스트 UI의 이동·스크롤 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

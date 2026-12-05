@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mycology.invasive-mycoses.invasive-candidiasis",
+  "subjectId": "mycology",
+  "chapterId": "invasive-mycoses",
+  "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.invasive-candidiasis.json",
+  "title": {
+    "ko": "침습성 칸디다증과 혈류감염",
+    "en": "Invasive Candidiasis and Bloodstream Infection"
+  },
+  "learningObjectives": [
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.lo.01",
+      "text": "집락화·장벽/기기 진입과 칸디다혈증·심부 침범을 구분한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.lo.02",
+      "text": "숙주·균종·분류명과 검체의 맥락을 연결하여 배양을 해석한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.lo.03",
+      "text": "약물의 표적·장기 도달성과 감염원 조절을 연결한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.lo.04",
+      "text": "혈류 소실·전이성 병소·숙주 상태로 추적과 중단 목표를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "혈류에 도달하는 두 경로"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.002",
+      "type": "paragraph",
+      "markdown": "침습성 칸디다증(invasive candidiasis)은 칸디다가 혈류 또는 깊은 조직에 도달하여 발생하는 감염이다. 칸디다혈증(candidemia)은 그중 혈액에서 칸디다가 검출되는 상태를 가리킨다. 복강이나 간·비장 등에 국소 감염이 있으면서 혈액배양은 음성일 수 있으므로 두 용어의 범위는 같지 않다. 병원체가 정상적으로 존재하던 표면에서 어디로 이동했는지를 구분하면, 점막의 보균과 혈류의 양성이 임상적으로 다른 의미를 갖는 이유를 설명할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.003",
+      "type": "paragraph",
+      "markdown": "장관 점막이 손상되면 상재하던 칸디다가 장벽을 넘어 조직과 혈류로 진입할 수 있다. 항암치료에 의한 점막염, 복부 수술 후 문합부 누출, 장관의 해부학적 손상은 이런 이동을 가능하게 한다. 광범위 항균제는 경쟁 미생물을 바꾸어 집락의 구성을 변화시키지만, 항균제 노출만으로 실제 침습이 성립하는 것은 아니다. 점막의 손상 위치와 지속 여부, 호중구 기능, 복강 내 오염 공간이 결합하여 감염의 범위와 회복 조건을 결정한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.004",
+      "type": "paragraph",
+      "markdown": "혈관 내 카테터는 다른 진입 경로이자 감염이 지속되는 표면이다. 카테터에 형성된 생물막에서는 부착한 진균과 기질이 함께 존재하여 부유 세포의 약물 반응만으로 제거 가능성을 예측하기 어렵다. 카테터에서 혈류로 반복 유입되면 일시적으로 혈액배양이 음성이 되었다가 다시 양성으로 나타날 수도 있다. 다만 카테터가 있는 환자의 모든 칸디다혈증을 카테터 감염으로 확정하지는 않는다. 특히 심한 점막 손상이 있는 숙주에서는 장관 유래 감염도 함께 평가한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.005",
+      "type": "paragraph",
+      "markdown": "침습 후에는 감염의 입구와 정착한 장기가 달라질 수 있다. 혈류를 통해 심내막, 눈, 뼈와 관절 등의 부위에 파종하면 원래의 카테터나 복강 병변을 조절한 뒤에도 장기 감염이 남을 수 있다. 따라서 감염원을 찾는 질문과 전이성 병소를 찾는 질문을 분리한다. 지속 발열이나 칸디다혈증뿐 아니라 새로 발생한 국소 통증, 시각 증상, 신경학적 변화, 기구 관련 소견을 확인하면 혈액배양 결과가 설명하지 못하는 손상을 탐색할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "숙주와 균종이 달라지는 상황"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.007",
+      "type": "paragraph",
+      "markdown": "중환자에서 장기간의 기구 사용과 수술, 항균제 노출이 겹치면 침습성 칸디다증의 가능성이 커진다. 호중구감소 환자에서는 장관 장벽 손상과 제거 능력 저하가 연결되며, 조산아는 성인의 위험 평가를 그대로 적용할 수 없는 별도 집단이다. 위험 인자는 검사 전 확률을 높이는 자료이지만 진단 자체는 아니다. 혈역학적 악화가 있을 때에는 가능한 감염 부위와 검체를 신속히 평가하면서 초기 항진균 치료의 필요를 판단하고, 이후 정보를 얻으면 판단을 갱신한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.008",
+      "type": "paragraph",
+      "markdown": "칸디다라는 속 이름 아래에는 감수성과 임상적 행동이 다른 균종이 포함된다. Candida albicans, C. tropicalis, C. parapsilosis 등에서 균종 동정은 초기의 넓은 가정을 좁히는 출발점이다. 분류 개정으로 C. glabrata가 Nakaseomyces glabratus, C. krusei가 Pichia kudriavzevii로 보고될 수도 있다. 새 이름과 익숙한 이름이 같은 균을 가리키는지 확인해야 검사 이력과 감수성 자료가 끊기지 않는다. 이름의 변경을 새 감염의 발생으로 해석하지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.009",
+      "type": "paragraph",
+      "markdown": "Candida auris는 새 분류명 Candidozyma auris와 함께 표기될 수 있으며, 침습 감염 외에 피부 집락화와 의료기관 내 전파가 중요한 문제다. 집락화 환자에게 임상적 감염이 없으면 항진균제를 투여하여 보균을 없애는 접근은 권장되지 않는다. 그러나 치료하지 않는다는 판단이 감염관리의 종료를 뜻하지는 않는다. 침습 감염이 치료된 뒤에도 집락화가 남을 수 있으므로 환자 이동 시의 정보 전달과 접촉 환경 관리는 항진균제의 종료 여부와 별개로 유지된다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "검체가 만드는 진단의 경계"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.011",
+      "type": "paragraph",
+      "markdown": "칸디다혈증에서는 혈액배양으로 살아 있는 균을 확보하면 동정과 감수성 검사를 이어갈 수 있다. 혈액에서 칸디다가 자란 결과를 피부 상재균 오염이라는 이유만으로 가볍게 버리지 않는다. 채혈 시점과 선행 항진균제, 반복 결과를 검토하면서 실제 혈류감염으로 평가한다. 반대로 혈액배양 음성은 국소 심부 감염을 충분히 배제하지 못한다. 혈액에 균이 지속적으로 나타나지 않거나 치료 후 채취한 경우에는 질환이 있어도 배양되지 않을 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.012",
+      "type": "paragraph",
+      "markdown": "복부 수술 후에는 어떤 검체가 복강 감염을 대표하는지 확인해야 한다. 무균적으로 얻은 수술 검체와 오래 유지된 배액관에서 나온 균은 해석이 다르다. 장기간 배액관에 붙어 자란 칸디다는 원래 복강 병소의 상태와 다르게 검출될 수 있다. 검체 채취 당시의 누출, 농양, 괴사와 임상적 감염 소견을 함께 보아야 한다. 혈액배양이 음성이어도 깊은 공간의 적절한 검체와 병변이 합치하면 복강 칸디다증의 근거가 될 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.013",
+      "type": "paragraph",
+      "markdown": "객담이나 기도 분비물에서 칸디다가 자라는 것은 흔히 집락화를 반영하며, 그 결과만으로 칸디다 폐렴을 진단하지 않는다. 소변의 칸디다도 도뇨관, 요로 증상, 폐쇄, 비뇨기 시술과 숙주 상태에 따라 의미가 달라진다. 혈행성 신장 침범과 하부 요로 집락화를 같은 상태로 묶으면 치료 부위와 약제의 도달성을 잘못 설정할 수 있다. 비무균 검체 양성과 무균 부위 감염의 차이를 설명하는 것은 치료의 강도를 조절하는 데 직접적인 의미가 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.014",
+      "type": "paragraph",
+      "markdown": "혈중 β-D-글루칸은 배양을 보완할 수 있지만 칸디다에 특이적인 지표는 아니다. 다른 진균감염과 비감염성 교란이 양성을 만들 수 있으며, 환자의 노출과 검사실 방법을 확인해야 한다. 신속 핵산검사도 검출 가능한 균종과 검체 조건이 제한된다. 검사 속도가 빠르더라도 감염원이 어디에 있는지, 약제에 감수성인지, 조직 손상이 얼마나 남았는지를 모두 답하지는 못한다. 검사 결과를 얻는 목적을 정하면 배양·영상·감염원 평가의 역할을 유지할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "약물과 감염원 조절의 연결"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.016",
+      "type": "paragraph",
+      "markdown": "초기 치료는 중증도와 균종 가능성, 선행 항진균제 노출, 감염 부위에 따라 선택한다. 성인 칸디다혈증에서는 에키노칸딘계가 흔히 초기 선택에 포함되지만, 그 원칙을 중추신경계·눈·요로 침범에 똑같이 적용할 수는 없다. 세포벽 표적에 대한 활성이 있어도 특정 공간에서 필요한 노출이 확보되지 않을 수 있기 때문이다. 균종과 감수성이 확인되고 환자가 안정되면 더 좁고 적절한 치료로 전환할 조건을 평가한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.017",
+      "type": "paragraph",
+      "markdown": "감염원이 카테터일 가능성이 크고 안전하게 제거할 수 있다면 제거가 치료의 중요한 부분이 된다. 반면 대체 혈관 접근의 어려움, 혈소판 감소와 장관 유래 감염 가능성은 개별 판단을 요구한다. 복강 감염에서는 배액과 누출의 조절이 항진균제와 함께 필요할 수 있다. 항진균제의 선택이 적절해도 지속되는 오염이나 생물막이 남으면 칸디다혈증이 계속될 수 있어, 감수성 결과만 반복 확인하는 것으로 문제를 해결하지 못한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.018",
+      "type": "paragraph",
+      "markdown": "혈액배양의 추적은 혈류에서 균이 소실되는 시점을 확인하고 지속 감염을 포착하는 데 목적이 있다. 반복 양성이면 잔여 카테터, 혈전, 심내막 병소나 조절되지 않은 깊은 감염원을 검토한다. 이때 초기 약제의 감수성뿐 아니라 실제 투여와 장기별 도달성도 확인한다. 임상 호전과 배양 소실은 중요한 지표지만, 전이성 병소가 있는 환자에게는 혈액만 음성으로 바뀐 사실이 모든 치료 목표의 달성을 뜻하지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.019",
+      "type": "paragraph",
+      "markdown": "합병 병소가 없는 칸디다혈증의 치료 기간을 정할 때에는 첫 투약일만 세는 방식보다 혈류 소실 확인과 증상 회복의 관계가 중요하다. 호중구감소가 지속하거나 심내막염·안구·골관절 감염이 동반되면 필요한 목표와 기간이 달라진다. 모든 환자에게 같은 날짜 수를 적용하면 남은 병소를 과소평가하거나 불필요한 노출을 늘릴 수 있다. 중단 판단에는 감염원 조절, 반복 배양, 숙주 회복 및 해당 장기의 경과를 함께 기록한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "반응이 불충분할 때 재구성할 정보"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.021",
+      "type": "paragraph",
+      "markdown": "치료 중 재분리된 균은 초기 균종 및 감수성과 비교한다. 선행 약물은 감수성이 낮은 집단을 선택할 수 있지만, 임상 악화를 곧바로 획득 내성의 증거로 취급하지 않는다. 다른 균종의 혼합, 부족한 약물 노출, 잔여 감염원과 면역저하의 지속도 비슷한 경과를 만든다. 균종 동정과 검사법이 달라졌는지도 확인해야 한다. 같은 환자의 결과라도 비교 조건을 맞추어야 실제 미생물학적 변화를 설명할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.022",
+      "type": "paragraph",
+      "markdown": "안구 침범 평가에서는 환자가 증상을 표현할 수 있는지와 숙주 상태를 확인한다. 진정이나 의식 저하가 있으면 시각 증상이 없다는 기록의 배제력이 떨어진다. 검사 시점과 선별 범위에는 지침 간 차이가 있으므로 특정 기관의 방침을 모든 대상의 동일 규칙으로 기술하지 않는다. 임상적으로 의심되는 눈 침범이 있다면 혈중 활성이 좋은 약을 투여 중이라는 이유로 평가를 늦추지 않으며, 장기 진단에 따라 약제와 국소 치료의 필요를 검토한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.023",
+      "type": "paragraph",
+      "markdown": "예방은 집락을 모두 제거하려는 시도보다 불필요한 항균제와 혈관 내 기구 노출을 줄이고, 카테터 관리와 손 위생을 개선하며, 복부의 손상 조건을 조절하는 데 연결된다. 고위험군의 예방적 항진균제는 대상과 환경에 따른 별도 전략이다. 감염이 확인된 환자의 추적에서도 혈류 소실, 장기 회복, 감염관리 필요를 각각 평가한다. 이렇게 구분하면 치료가 끝난 뒤 남은 피부 집락화나 장기 후유증을 새 혈류감염과 혼동하지 않을 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis.b.024",
+      "type": "table",
+      "data": {
+        "title": "칸디다 검출의 위치와 후속 질문",
+        "columns": [
+          "검출 위치",
+          "주된 해석",
+          "후속 평가"
+        ],
+        "rows": [
+          [
+            "혈액",
+            "실제 혈류감염을 중하게 평가",
+            "감염원·반복 배양·파종"
+          ],
+          [
+            "깊은 복강 검체",
+            "임상/채취 조건과 합치",
+            "누출·농양·배액"
+          ],
+          [
+            "오래된 배액관·기도",
+            "집락화 가능성",
+            "검체 대표성·다른 병인"
+          ],
+          [
+            "피부 C. auris",
+            "보균과 임상 감염 구분",
+            "치료 적응과 별도 감염관리"
+          ]
+        ]
+      }
+    }
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "감염내과·해당 장기 전문의의 독립 검수 미실시",
+      "국내 검사법·감수성 판정 체계와 가용 약제 및 숙주별 상세 진료의 별도 검토 필요"
+    ]
+  }
+}

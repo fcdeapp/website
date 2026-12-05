@@ -2,6 +2,7 @@
 import { useAbrodyLanguage } from "../i18n/AbrodyLanguage";
 
 import Link from "next/link";
+import Image from "next/image";
 import styles from "../styles/components/WebFooter.module.css";
 
 type TermsType = "service" | "privacy" | "community";
@@ -64,18 +65,18 @@ export default function WebFooter({ lang: providedLanguage }: { lang?: "en" | "k
     <footer className={styles.footer} lang={lang}>
       <div className={styles.footerShell}>
         <div className={styles.brandPanel}>
-          <Link href="/" className={styles.wordmark}>
-            Abrody<span>.</span>
+          <Link href="/" className={styles.brandMark} aria-label={isKorean ? "어브로디 홈" : "Abrody home"}>
+            <Image src="/brand/abrody-coral-mark.svg" alt="Abrody" width={56} height={52} />
           </Link>
           <p className={styles.brandText}>
-            {isKorean ? "사진과 짧은 수업으로 배우고," : "Language learning through photos,"}
+            {isKorean ? "마주친 순간을 단어로," : "Turn everyday moments into words."}
             <br />
-            {isKorean ? "일상에서 연습하는 외국어." : "short lessons, and everyday practice."}
+            {isKorean ? "나만의 외국어 컬렉션." : "Your own language collection."}
           </p>
         </div>
         <div className={styles.footerColumns}>
           <section>
-            <h2 className={styles.footerTitle}>Abrody</h2>
+            <h2 className={styles.footerTitle}>{isKorean ? "둘러보기" : "Explore"}</h2>
             <ul className={styles.footerLinks}>
               {quickLinks.map((item) => (
                 <li key={item.href}>
@@ -115,7 +116,6 @@ export default function WebFooter({ lang: providedLanguage }: { lang?: "en" | "k
       </div>
       <div className={styles.footerBottom}>
         <p>© {new Date().getFullYear()} FacadeConnect Co., Ltd.</p>
-        <span>Abrody</span>
       </div>
     </footer>
   );

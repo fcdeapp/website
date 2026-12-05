@@ -1,3 +1,7 @@
+import { questionPoints } from "./score";
+import { FORECAST_CSS, forecastGroupMarkup, forecastOverview, type ExamForecast } from "./forecast";
+import { matchesPurpose, purposeInfo, type MedicalPurpose } from "./purpose";
+import { paperEvidenceCSS, snapshotQuestion, auditPaper } from "./audit";
 import { paperIssue } from "./eligibility";
 import { mdeetSpec, scienceReference } from "./reference";
 import { paginateQuestions } from "./pagination";
@@ -23,7 +27,9 @@ import type { QuestionMedia } from "../schemas/question-media";
 export type PaperSize = "A4" | "A3";
 export type PaperKind = "questions" | "answers" | "solutions";
 export type PaperSettings = {
+  forecast?: ExamForecast;
   course?: "medicine" | "mdeet";
+  medicalPurpose?: MedicalPurpose;
   science?: "1" | "2";
   kind?: PaperKind;
   /** The line above the period on the cover. */
@@ -41,7 +47,7 @@ export type PaperSettings = {
 };
 
 /** A question already turned into paper markup. */
-export type PaperQuestion = { id: string; html: string };
+export type PaperQuestion = { id: string; html: string; profile?: string; revision?: string; fingerprint?: string; points?: number };
 
 const h = (value: unknown) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -180,8 +186,6 @@ function bogiHTML(lines: string[]) {
 const strip = (markup: string) =>
   markup
     .replace(/<details[\s\S]*?<\/details>/gi, "")
-    .replace(/<caption[\s\S]*?<\/caption>/gi, "")
-    .replace(/<p class="caption">[\s\S]*?<\/p>/gi, "")
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi, "");
 
@@ -221,6 +225,9 @@ async function legacyBody(q: DisplayQuestion) {
 async function v2Body(q: DisplayQuestion) {
   await prepareEvidence(q.evidence);
   const markup = q.evidence.map((e, i) => strip(q.presentation?.evidenceMarkup[i] ?? renderEvidence(e)));
+  if (markup.some(m => !/<(?:svg|table|img)\b/i.test(m) && !m.replace(/<[^>]*>/g, "").trim()))
+    throw new Error("필수 문항 자료가 비어 있습니다.");
+  if (!q.leadIn.trim()) throw new Error("문항 발문이 없습니다.");
   return {
     intro: q.presentation?.displayStem ?? q.prompt,
     parts: markup.map((m) => `<div class="evidence">${m}</div>`).join(""),
@@ -232,20 +239,23 @@ async function v2Body(q: DisplayQuestion) {
 /** One question as it is set on the paper; the number is filled in when the paper is laid out. */
 export async function paperQuestion(id: string): Promise<PaperQuestion> {
   const q = await loadQuestion(id);
+  if (q.options.length !== 5) throw new Error("시험지 문항은 선지 5개가 필요합니다.");
   const issue = paperIssue(q, parsePrompt(q.prompt).material.some(line => line.kind !== "gap"));
   if (issue) throw new Error(issue);
   const { intro, parts, lead, bogi } = q.format === "v2" ? await v2Body(q) : await legacyBody(q);
-  const points = /\[(\d+)점\]\s*$/.exec(lead);
+  const printedPoints = /\[(\d+)점\]\s*$/.exec(lead);
+  const score = questionPoints(q);
+  const points = printedPoints?.[1] || (q.profile.startsWith("mdeet") && score !== 4 ? String(score) : "");
   const leadText = lead.replace(/\s*\[\d+점\]\s*$/, "");
   const html =
-    `<article class="q"><b class="no"></b>` +
+    `<article class="q" data-paper-id="${h(id)}"><b class="no"></b>` +
     (intro ? `<p class="stem">${paperText(intro)}</p>` : "") +
     parts +
-    (leadText ? `<p class="lead">${paperText(leadText)}${points ? ` <span class="pts">[${points[1]}점]</span>` : ""}</p>` : "") +
+    (leadText ? `<p class="lead">${paperText(leadText)}${points ? ` <span class="pts">[${points}점]</span>` : ""}</p>` : "") +
     (bogi.length ? bogiHTML(bogi) : "") +
     optionsHTML(q) +
     `</article>`;
-  return { id, html };
+  return { id, html, profile: q.profile, revision: q.revision, fingerprint: q.fingerprint, points: questionPoints(q) };
 }
 
 // ── The paper ────────────────────────────────────────────────────────────────
@@ -279,6 +289,7 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 /* Reserve a number column plus a separate gap, including for two-digit numbers. */
 .q { position: relative; padding: 0 0 calc(var(--u) * 9) 2.4em; font-size: calc(var(--u) * var(--body-size)); line-height: 1.65; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; text-align: justify }
 .q p { margin: 0 }
+.q, .q * { break-before: auto !important; break-after: auto !important; break-inside: auto !important; page-break-before: auto !important; page-break-after: auto !important; page-break-inside: auto !important }
 .q .no { position: absolute; left: 0; top: 0; width: 1.8em; text-align: right; white-space: nowrap; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums }
 .q .stem + .box, .q .stem + .fig, .q .stem + .tbl, .q .stem + .evidence { margin-top: calc(var(--u) * 3.4) }
 .q u { text-underline-offset: .18em; text-decoration-thickness: .06em }
@@ -404,9 +415,11 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 
 export function paperDocument(questions: PaperQuestion[], settings: PaperSettings) {
   settings = resolvePaperSettings(settings);
+  if (settings.course === "medicine" && settings.medicalPurpose && questions.some(q => !matchesPurpose(q, settings.medicalPurpose!)))
+    throw new Error("시험 목적과 다른 유형의 문항이 포함되어 있습니다. 문항을 다시 선택해 주세요.");
   const title = [settings.title, settings.subject, settings.kind === "answers" ? "정답지" : settings.kind === "solutions" ? "정답 및 해설" : "문제지"].filter(Boolean).join(" ");
   const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
-  return `<!doctype html><html lang="ko" data-kind="${settings.kind || "questions"}" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${extensionCSS}${PAPER_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
+  return `<!doctype html><html lang="ko" data-kind="${settings.kind || "questions"}" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${paperEvidenceCSS(extensionCSS)}${PAPER_CSS}${FORECAST_CSS}.forecast-page .forecast-report{font-size:calc(var(--u)*4.1)}.forecast-page .forecast-report h2{font-size:calc(var(--u)*7);margin-bottom:calc(var(--u)*7)}.forecast-page .forecast-report svg{max-height:calc(var(--u)*100)}.forecast-page .forecast-metrics dd{font-size:calc(var(--u)*9)}.forecast-page .forecast-metrics dt,.forecast-page .forecast-note,.forecast-page .forecast-comparison,.forecast-page .forecast-bands{font-size:calc(var(--u)*3.8)}.forecast-page .forecast-bands th,.forecast-page .forecast-bands td{padding:calc(var(--u)*2.2)}.forecast-page .forecast-assumptions p{font-size:calc(var(--u)*3.4)}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
 }
 
 // ── Laying the questions onto pages ──────────────────────────────────────────
@@ -432,6 +445,7 @@ function coverPage(doc: Document, settings: PaperSettings, count: number) {
   const page = el(doc, "section", "page cover odd");
   const exam = settings.course === "mdeet" ? mdeetSpec(settings.science) : undefined;
   const notes = [
+    ...(settings.course === "medicine" ? [settings.medicalPurpose === "kmle" ? "자체 제작 국시형 학습문항으로 구성한 연습용 시험지입니다." : settings.medicalPurpose === "school" ? "기초·임상의학 내신 학습을 위한 자체 제작 문항입니다." : "여러 출제 유형을 함께 구성한 의학 종합 학습지입니다."] : []),
     "검사가 시작되기 전에 문제지를 넘기지 마십시오." + (exam ? " 문항을 미리 볼 경우 부정행위에 해당될 수 있습니다." : ""),
     `이 문제지는 <b>${count}문항</b>으로 구성되어 있습니다. 검사가 시작되면 문항 수를 확인하십시오.`,
     ...(exam ? ["배점이 <b>3점</b>과 <b>5점</b>인 문항에는 배점이 표시되어 있습니다. 나머지 문항은 <b>4점</b>입니다."] : []),
@@ -466,6 +480,7 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
   const src = doc.getElementById("src")!;
   const pages = doc.getElementById("pages")!;
   const questions = [...src.querySelectorAll<HTMLElement>("article.q"), ...pages.querySelectorAll<HTMLElement>("article.q")];
+  const expected = questions.map(snapshotQuestion);
   pages.innerHTML = "";
 
   doc.querySelectorAll<SVGSVGElement>(".fig svg").forEach((svg) => {
@@ -510,9 +525,16 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
       : {},
   );
 
-  let folio = 1;
-  if (settings.cover) pages.append(coverPage(doc, settings, questions.length));
-  else folio = 0;
+  let folio = 0;
+  if (settings.kind && settings.kind !== "questions" && settings.forecast) {
+    const forecast=settings.forecast;
+    const groups=forecast.status==='forecast'||forecast.status==='separate-populations' ? forecast.groups : [];
+    for (const group of groups.length ? groups : [undefined]) {
+      const page=el(doc,"section","page forecast-page");
+      const inner=el(doc,"div","inner forecast-report",`<h2>시험 구성과 예상 성적</h2>${forecastOverview(forecast)}${group ? forecastGroupMarkup(group) : ''}<div class="forecast-assumptions"><p>실측 응시자료가 없는 잠정 예측입니다. 실제 평균·표준편차 및 신뢰구간이 아닙니다. ${h(forecast.assumptions)}</p><p>성적 구간 또는 능력값 내의 조건부 독립을 가정한 점수 분포입니다. 다른 응시 집단 간 비교나 공식 시험의 난이도 판정으로 사용하지 않습니다.</p></div>`);
+      page.append(inner); pages.append(page); folio++;
+    }
+  } else if (settings.cover) { pages.append(coverPage(doc, settings, questions.length)); folio++; }
   let last: HTMLElement | undefined;
   for (const placement of plan.length ? plan : [{ left: [], right: [] }]) {
     const page = questionPage(doc, settings, ++folio);
@@ -541,8 +563,9 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
     const content = [...last.querySelectorAll<HTMLElement>("article.q")].reduce((bottom, q) => Math.max(bottom, q.getBoundingClientRect().bottom), 0);
     if (content > room - 8) check.remove();
   }
+  auditPaper(doc, expected);
   if (fitStyle) fitStyle.textContent = previewFit;
-  return { pages: pages.children.length };
+  return { expected, pages: pages.children.length };
 }
 
 export const defaultSettings: PaperSettings = {
@@ -560,8 +583,15 @@ export const defaultSettings: PaperSettings = {
 export function resolvePaperSettings(settings: PaperSettings): PaperSettings {
   const kind = settings.kind || "questions";
   const exam = settings.course === "mdeet" ? mdeetSpec(settings.science) : undefined;
+  const medical = settings.course === "medicine" ? purposeInfo(settings.medicalPurpose || "kmle") : undefined;
+  const medicalSubject = medical && (!settings.subject.trim() || settings.subject === "의학") ? medical.subject : settings.subject;
   return {
     ...settings,
+    ...(medical ? {
+      medicalPurpose: medical.id,
+      title: !settings.title.trim() || settings.title === defaultSettings.title ? `대왕고래 ${medical.title} 학습지` : settings.title,
+      subject: medicalSubject.startsWith(medical.subject) ? medicalSubject : `${medical.subject} · ${medicalSubject}`,
+    } : {}),
     ...(exam ? { title: exam.title, subject: exam.subject, period: exam.period, minutes: exam.minutes } : {}),
     kind,
     cover: kind === "questions" && settings.cover,

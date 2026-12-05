@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk",
+  "subjectId": "endocrine-surgery",
+  "chapterId": "thyroid-surgical-care",
+  "title": {
+    "ko": "갑상샘 결절의 위험 평가와 검사 선택",
+    "en": "Risk Assessment and Test Selection in Thyroid Nodules"
+  },
+  "learningObjectives": [
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.lo.01",
+      "text": "발견·악성 가능성·기능·압박과 임상적 중요성을 구별한다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.lo.02",
+      "text": "임상 위험과 TSH·초음파의 형태/위치/크기를 표적 검사 선택에 연결한다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.lo.03",
+      "text": "관찰·재평가·치료 의뢰의 조건과 미해결 질문을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "발견된 결절과 치료할 질환을 구별하는 평가"
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.002",
+      "type": "paragraph",
+      "markdown": "갑상샘 결절(thyroid nodule)은 주변 실질과 구별되는 국소 병변이다. 결절이 있다는 사실에는 서로 다른 질문이 뒤따른다. 암일 가능성이 어느 정도인지, 호르몬을 자율적으로 만드는지, 기도나 식도에 압박을 주는지, 발견된 질환이 환자의 생애에 어떤 부담을 줄 것인지를 각각 평가한다. 영상에서 잘 보인다는 것은 검출의 성능에 관한 정보이고, 절제의 이득이 크다는 것은 질환의 경과와 치료 부담을 비교한 결과다. 두 판단 사이에는 위험을 분류하는 과정이 필요하다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.003",
+      "type": "paragraph",
+      "markdown": "우연히 발견되었다는 말은 발견 경로를 설명하며 양성을 보증하지 않는다. 반대로 초음파로 매우 작은 병변까지 발견할 수 있게 되었다고 모든 결절에서 즉시 세포검사와 수술로 이어지는 이득이 생기는 것은 아니다. 평생 임상 문제를 만들지 않았을 병변의 진단과 치료가 늘면 음성·부갑상샘 기능 손상이나 장기 약물 복용의 부담도 증가한다. 발견 이후의 평가에서는 놓쳤을 때의 위해와 검사·치료를 추가했을 때의 위해를 같은 시간 범위에서 비교한다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.004",
+      "type": "paragraph",
+      "markdown": "목의 종괴가 실제 갑상샘 결절인지 확인하는 것도 첫 평가에 포함된다. 림프절이나 다른 경부 종괴, 염증에 의한 비대가 비슷하게 만져질 수 있다. 진찰에서는 위치와 움직임, 압통 및 주변 림프절을 보고 영상의 병변과 대응시킨다. 크기가 갑자기 증가했다면 낭성 부위의 출혈과 염증, 공격적인 종양 등 경과가 다른 원인을 조사한다. 같은 크기의 종괴라도 발생 속도와 통증, 압박 증상의 관계가 필요한 평가의 긴급성을 바꾼다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "임상 위험과 기능이 서로 다른 검사를 요구하는 이유"
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.006",
+      "type": "paragraph",
+      "markdown": "소아기에 목을 포함하는 방사선 치료를 받은 병력과 관련 암의 가족력은 기본 위험을 해석하는 자료다. 가족의 병명과 조직형, 진단 시점 및 여러 가족 구성원에서의 발생을 구체적으로 확인하면 산발적인 흔한 결절과 유전성 질환의 질문을 구별할 수 있다. 기존 암이나 최근 경부 수술도 병변의 기원과 증상을 해석하는 데 관련된다. 위험 요인은 검사 전 확률을 바꾸지만 그 자체가 현재 결절의 조직 진단은 아니다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.007",
+      "type": "paragraph",
+      "markdown": "진행하는 쉰목소리, 삼킴곤란과 숨참, 고정된 종괴와 의심스러운 림프절은 주변 구조의 문제를 확인할 단서다. 그러나 음성 변화에는 후두 질환과 신경 장애 등 다른 원인도 있으므로 결절과 증상의 시간적·해부학적 관계를 맞춘다. 특히 호흡 장애가 있으면 악성 여부의 확정을 기다리는 것보다 기도 상태의 평가가 먼저 필요할 수 있다. 종양의 확률과 현재 장기 기능에 대한 위험은 서로 다른 속도로 임상 결정을 요구한다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.008",
+      "type": "paragraph",
+      "markdown": "갑상샘자극호르몬(thyroid-stimulating hormone, TSH)은 기능 평가의 출발점이다. TSH가 낮으면 자유호르몬 등으로 현재 기능 상태를 확인하고, 적절한 상황에서 갑상샘 스캔으로 결절의 자율 기능을 평가한다. 기능이 증가한 영역과 초음파 결절이 같은 위치인지 대조해야 호르몬 이상을 어떤 병변이 설명하는지 알 수 있다. 여러 결절이 있을 때에는 자율 기능을 보이는 결절과 그렇지 않은 결절을 하나의 기능 진단으로 묶지 않는다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.009",
+      "type": "paragraph",
+      "markdown": "혈액검사와 초음파는 질문이 다르다. TSH가 정상이어도 의심스러운 결절을 평가할 이유가 남고, 기능항진이 있다고 모든 결절이 악성인 것도 아니다. 수술을 계획한다면 조절되지 않은 호르몬 과다가 마취와 순환에 주는 부담도 별도로 평가한다. 기능 이상의 치료와 결절의 조직학적 평가를 구분하면 한 검사에서 얻은 안심이 다른 위험의 확인을 누락시키는 일을 줄일 수 있다. 기능 상태와 구조적 위험을 각각 기록하면 치료 준비와 조직 진단이 서로 다른 근거로 조정될 수 있다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "초음파에서 크기와 형태 및 위치를 함께 읽기"
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.011",
+      "type": "paragraph",
+      "markdown": "초음파에서는 액체와 고형 성분의 구성, 주변 조직에 비한 에코, 경계와 방향, 점상 고에코 등 여러 특징을 함께 읽는다. 같은 고형 결절에서도 이러한 특징의 조합에 따라 악성 가능성이 달라지며, 한 소견의 의미도 다른 구성에 영향을 받는다. 작은 밝은 점이 모두 동일한 병리 구조를 뜻하지 않으므로 낭성 부위와의 관계와 영상의 재현성을 확인한다. 관찰된 소견과 위험 범주를 함께 기록해야 나중에 판독이 바뀐 이유를 추적할 수 있다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.012",
+      "type": "paragraph",
+      "markdown": "명명된 초음파 위험분류는 소견을 일관되게 전달하고 검사 대상을 선택하는 도구다. 2024년 대한갑상선학회 결절 권고안은 개정된 국내 영상 분류를 활용한다. 다른 국가 체계와 범주 이름이나 숫자가 비슷해도 구성 규칙과 검사 크기 기준이 같다는 뜻은 아니다. 같은 결절에 적용한 체계를 기록하고 그 체계의 조건 안에서 해석해야 한다. 한 체계의 형태 기준과 다른 체계의 크기 경계만 취합하면 검증된 분류의 성능을 기대하기 어렵다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.013",
+      "type": "paragraph",
+      "markdown": "결절의 최대 지름은 검사를 고려하는 중요한 축이지만 조직의 성격이나 침범 방향을 대신하지 않는다. 비교적 작은 병변이 기관이나 신경 경로 가까이에 있으면 같은 크기의 샘 내부 병변과 다른 기능 위험을 만들 수 있다. 반대로 큰 낭성 병변의 압박은 악성 가능성과 별개로 치료의 이유가 될 수 있다. 초음파에서는 병변 자체의 모양 외에도 피막과 주변 구조 사이의 경계, 의심스러운 림프절을 확인하여 어떤 문제를 먼저 해결할지 정한다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.014",
+      "type": "paragraph",
+      "markdown": "여러 결절이 보이면 가장 큰 결절만을 대표로 삼아 나머지를 모두 같은 위험으로 취급하지 않는다. 검사 후보는 각 결절의 형태와 위치, 기능 및 크기를 대조하여 고른다. 표적을 왼쪽 결절 정도로만 기록하면 이후 커졌다고 판단한 병변이 원래 검사한 결절인지 혼동할 수 있다. 엽과 구체적인 위치, 영상 표지 및 측정값을 연결한 기록은 세포검사의 표본과 추적 영상이 같은 병변을 가리키게 하는 기반이 된다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.015",
+      "type": "paragraph",
+      "markdown": "갑상샘 실질 전체의 에코가 염증성 질환 때문에 낮아진 경우에는 결절과 주변 조직의 상대적 밝기가 달라 보일 수 있다. 이때 병변을 정상 실질 및 앞목 근육과 어떤 기준으로 비교했는지 확인한다. 경계가 잘 보이지 않는 소견과 실제로 불규칙하게 뻗는 경계도 구별해야 한다. 영상의 기본 기술이 달라지면 위험 범주가 바뀔 수 있으므로, 위험이 변했다는 결론에 앞서 원래 영상의 소견을 재현할 수 있는지 검토한다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "세포검사가 실제 결정을 바꾸는 시점"
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.017",
+      "type": "paragraph",
+      "markdown": "세침흡인검사(fine-needle aspiration, FNA)는 결절에서 얻은 세포를 평가하여 악성 가능성과 후속 선택을 구체화한다. 초음파 위험과 크기, 임상 위험 및 검사 결과가 치료를 바꿀 가능성을 함께 고려한다. 기관 침범이나 전이성 림프절이 의심되는 상황에서는 작은 크기만을 이유로 평가를 늦추기 어렵다. 반면 위험이 낮고 당장 치료 계획을 바꿀 가능성이 적은 작은 결절에서는 관찰을 택할 수 있다. 검사 여부는 결과 이후의 선택까지 포함한 판단이다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.018",
+      "type": "paragraph",
+      "markdown": "검사 전에는 표적의 위치와 고형 부분, 채취할 수 있는 조직 및 출혈 위험과 약물 정보를 확인한다. 낭성 병변에서 액체만 얻으면 실제로 평가해야 할 세포가 부족할 수 있고, 괴사나 염증이 많은 부분은 병변 전체를 대표하지 못할 수 있다. 따라서 검사 결과의 해석에는 초음파에서 어디를 채취했는지가 중요하다. 항혈전 치료의 조정은 약물과 출혈·혈전 위험을 고려한 임상 계획이며 결절이 있다는 이유로 일률적으로 중단하는 지시가 아니다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.019",
+      "type": "paragraph",
+      "markdown": "혈청 갑상샘글로불린(thyroglobulin, Tg)은 정상 여포조직에서도 생성되므로 초기 결절의 보편적인 암 판별 검사로 적절하지 않다. 수술 후에 잔존 조직이 줄어든 상황에서 사용하는 의미와 구별해야 한다. 칼시토닌 역시 다른 세포 계통과 관련되며 측정의 목적과 해석 조건이 다르다. 2024년 국내 권고안은 수술 또는 비수술적 치료 전 측정을 고려할 수 있다고 기술하지만, 모든 혈액 표지자를 모든 결절에서 같은 목적으로 사용하는 근거는 되지 않는다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.020",
+      "type": "paragraph",
+      "markdown": "다른 목적으로 시행한 대사 영상에서 갑상샘 섭취가 발견된 경우에는 국소 병변과 미만성 실질 변화를 구별한다. 국소 섭취는 해당 부위를 초음파로 확인하고 위험을 평가할 이유가 되며, 미만성 섭취가 염증성 갑상샘질환과 맞는 경우에는 기능과 임상 맥락을 살핀다. 섭취가 높다는 정보만으로 조직형이나 절제 범위를 확정하지 않는다. 이미 있는 영상 자료를 새로운 검사로 무조건 이어가기보다 실제로 해결되지 않은 질문을 정리한다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.021",
+      "type": "heading",
+      "level": 2,
+      "text": "관찰 계획과 치료 의뢰의 근거를 남기기"
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.022",
+      "type": "paragraph",
+      "markdown": "관찰을 선택했다면 비교할 결절과 기준 영상을 정하고, 크기뿐 아니라 형태와 주변 관계의 변화를 평가할 계획을 남긴다. 다른 단면에서 잰 작은 지름 차이는 측정 변동일 수 있고 낭성 성분의 변화는 전체 부피를 바꿀 수 있다. 추적에서 의미를 갖는 것은 같은 병변을 일관된 방식으로 비교했을 때 나타나는 경과다. 새 의심 소견이나 기능·압박 증상이 생기면 이전의 낮은 위험 평가를 유지할 수 있는지 다시 검토한다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.023",
+      "type": "paragraph",
+      "markdown": "양성 세포검사를 받은 결절도 압박과 미용적 부담, 반복되는 낭성 팽창이나 기능 이상 때문에 치료 대상이 될 수 있다. 이때 치료의 목표가 암 제거인지, 부피와 증상 감소인지에 따라 수술과 비수술적 중재의 비교가 달라진다. 비수술적 부피 감소를 고려할 때에도 병변의 성격을 적절히 확인해야 한다. 조직이 남는 치료를 선택하고도 완전 절제 후의 병리 정보와 같은 확실성을 얻었다고 기대할 수는 없다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.024",
+      "type": "paragraph",
+      "markdown": "의뢰에는 검사 결과 목록 외에 표적 결절의 위치, 미해결 의문과 기능·음성·기도 상태를 전달한다. 전이 또는 침범이 의심되는 병변과, 반복 불충분 검사로 조직 판단이 남은 병변은 외과에서 해결할 질문이 다르다. 환자의 동반질환과 장기 관찰 가능성도 치료의 실현 가능성을 바꾼다. 위험이 낮다는 설명에는 추적의 조건을, 수술을 고려한다는 설명에는 얻을 정보와 잃을 수 있는 기능을 함께 포함해야 다음 결정의 근거가 이어진다."
+    },
+    {
+      "id": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "판단 축",
+          "주요 정보",
+          "그 정보가 바꾸는 질문"
+        ],
+        "rows": [
+          [
+            "기능",
+            "TSH·호르몬·필요 시 스캔",
+            "자율 기능/수술 준비"
+          ],
+          [
+            "구조",
+            "형태·위치·크기·주변 관계",
+            "표적 검사/침범 평가"
+          ],
+          [
+            "증상",
+            "압박·음성·호흡/시간 경과",
+            "치료 목표와 긴급성"
+          ],
+          [
+            "실행 조건",
+            "동반질환·선호·추적 가능성",
+            "검사 후의 관찰/치료 실현 가능성"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 내분비외과/병리/영상 전문의 검수 미실시. 국가/판본별 환자 적용 및 기관 절차의 임상 확인 필요."
+    ]
+  },
+  "prerequisites": [
+    "endocrinology.thyroid.hormone-synthesis"
+  ],
+  "relatedLessons": [
+    "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty",
+    "endocrine-surgery.thyroid-surgical-care.extent-of-surgery",
+    "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion",
+    "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup"
+  ],
+  "path": "domains/06-surgery/subjects/endocrine-surgery/chapters/thyroid-surgical-care/sections/endocrine-surgery.thyroid-surgical-care.nodule-risk.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

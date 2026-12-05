@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls",
+  "subjectId": "nuclear-medicine",
+  "chapterId": "pet-interpretation",
+  "title": {
+    "ko": "종양 PET의 병기 평가와 함정",
+    "en": "Staging Assessment and Pitfalls in Oncologic PET"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/nuclear-medicine/chapters/pet-interpretation/sections/nuclear-medicine.pet-interpretation.oncologic-pitfalls.json",
+  "learningObjectives": [
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.lo.01",
+      "text": "종양의 특성과 임상 질문에 따라 PET의 역할을 설명한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.lo.02",
+      "text": "고섭취의 종양·염증·감염·치료 후 원인을 구별한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.lo.03",
+      "text": "작거나 저섭취인 병변에서 음성 PET의 한계를 설명한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.lo.04",
+      "text": "CT·조직·임상 자료와 불확실성을 통합해 판독 근거를 구성한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.001",
+      "type": "heading",
+      "text": "영상이 답해야 하는 임상 질문",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.002",
+      "type": "paragraph",
+      "markdown": "종양 PET를 해석할 때는 우선 어떤 암이 확인되었거나 의심되는지, 이번 검사가 무엇을 결정하기 위한 것인지 확인한다. 원발 병변의 범위를 묻는 검사와 치료 후 잔존 활성을 묻는 검사는 같은 국소 섭취에도 다른 맥락을 부여한다. 기존 조직검사, 이전 영상과 최근 치료를 알지 못한 채 밝은 부위를 모두 전이로 세는 방식은 병기 평가의 타당성을 낮춘다. 관찰 소견과 임상 질문 사이의 연결이 판독의 기본 구조다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.003",
+      "type": "paragraph",
+      "markdown": "암의 병기·분화도·치료반응에서 다루는 병기는 질병의 범위를 나타내는 체계이며 PET는 그 범위를 평가하는 자료 중 하나다. PET에서 병변이 더 잘 보였다는 사실만으로 모든 암종의 병기 정의를 새로 만드는 것은 아니다. 어떤 장기와 림프절 영역의 소견이 해당 암종에서 어떤 의미를 갖는지는 별도의 병기 체계와 임상 상황에 따라 정한다. 영상 검출의 향상과 병기 분류, 치료 효과의 향상은 구별해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.004",
+      "type": "paragraph",
+      "markdown": "추적자의 선택은 종양이 어떤 생물학적 특징을 보이는지에 의존한다. FDG는 포도당 처리에 관련된 분포를 보여 주며 모든 종양에 동등한 민감도를 갖지 않는다. 표적 추적자와 분자영상·치료 연계에서 다루는 PSMA나 소마토스타틴수용체 영상은 또 다른 표적을 본다. 한 추적자에서 음성이라고 다른 분자 특성까지 부재한 것은 아니고, 양성이라고 조직학적 진단을 대신하는 것도 아니다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.005",
+      "type": "heading",
+      "text": "고섭취 병변이 종양이라는 판단",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.006",
+      "type": "paragraph",
+      "markdown": "국소 섭취를 발견하면 먼저 위치, 형태, 주변 배경과의 대비를 확인한다. PET에서 한 덩어리처럼 보이는 신호가 CT에서는 림프절, 근육, 장관 또는 요관 중 어디에 대응하는지에 따라 의미가 달라진다. 영상의 정합이 어긋나면 다른 구조를 대응 병변으로 잘못 지정할 수 있다. 따라서 좌표가 비슷하다는 이유만으로 융합영상의 색이 덮인 구조를 원인 병변이라고 확정하지 않는다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.007",
+      "type": "paragraph",
+      "markdown": "FDG의 높은 축적은 종양뿐 아니라 감염, 염증과 상처 치유에서도 나타날 수 있다. 섭취가 매우 강하다는 이유로 염증을 배제하거나, 약하다는 이유로 악성 가능성을 없애는 보편적인 절단값은 없다. 종양의 조직형과 병변 크기, 주변 배경과 검사 조건이 수치에 영향을 주기 때문이다. SUV는 관찰을 정리하는 보조 지표이며 원인에 대한 판단은 분포와 임상 정보에서 나온다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.008",
+      "type": "paragraph",
+      "markdown": "염증성 병변은 종양과 함께 존재할 수도 있다. 종양이 확인된 환자의 모든 새로운 섭취를 같은 암의 진행으로 설명하면 동반 감염이나 치료 관련 반응을 놓칠 수 있다. 반대로 일부 병변에 염증 가능성이 있다는 이유로 전체 종양 부담을 과소평가해서도 안 된다. 각 소견이 알려진 질환의 분포와 일치하는지, 다른 설명이 더 설득력 있는지 병변별로 평가한 뒤 전체 양상을 종합한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.009",
+      "type": "paragraph",
+      "markdown": "수술 부위에는 조직 손상과 치유에 따른 섭취가 남을 수 있고, 방사선치료 부위에는 치료 범위와 연관된 염증 변화가 생길 수 있다. 이때 치료가 언제 어디에 이루어졌는지와 CT의 구조 변화를 함께 검토해야 한다. 모든 환자에게 공통인 한 시점 이후에는 염증이 완전히 사라진다고 가정하지 않는다. 검사 시기의 적절성은 암종, 치료 방식과 평가 목적에 맞추며 긴급한 임상 질문이 있으면 남는 제한을 명시한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.010",
+      "type": "paragraph",
+      "markdown": "골수와 비장의 미만성 섭취가 증가한 경우 최근 항암치료와 조혈 성장인자, 감염과 회복 상태를 확인한다. 이러한 맥락은 반응성 분포를 설명하는 데 도움이 되지만 미만성 섭취 자체가 악성 침범을 절대로 배제하는 것은 아니다. 국소적으로 다른 병변이 섞였는지, 혈액검사와 다른 영상이 무엇을 보여 주는지 통합한다. 배경 장기의 반응은 병변 판독뿐 아니라 그 장기를 기준으로 삼는 비교에도 영향을 줄 수 있다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.011",
+      "type": "heading",
+      "text": "음성 영상이 남기는 불확실성",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.012",
+      "type": "paragraph",
+      "markdown": "작은 병변은 살아 있는 종양세포가 있어도 부분용적 효과와 배경에 묻혀 분명하지 않을 수 있다. PET에서 보이는 한계는 눈금 하나로 고정되지 않으며 병변의 크기·섭취·위치와 장비 조건에 달려 있다. 림프절이 작고 PET 음성이라는 관찰은 그 안에 종양세포가 전혀 없다는 조직학적 증명과 다르다. 미세 전이가 중요한 치료 결정에서는 해당 검사로 배제 가능한 범위를 분명히 해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.013",
+      "type": "paragraph",
+      "markdown": "종양의 살아 있는 세포가 적거나 FDG 이용이 상대적으로 낮으면 병변 대비가 약할 수 있다. 큰 덩어리라도 괴사와 저세포성 부분이 많으면 모든 부위가 강하게 보이지 않을 수 있으며, 같은 환자의 여러 병변도 서로 다른 섭취를 보일 수 있다. 따라서 특정 암이 대체로 FDG 고섭취라는 설명을 개별 병변의 필수 조건으로 바꾸지 않는다. 기존 조직과 현재 분포가 맞지 않을 때는 생물학적 차이와 측정 한계를 모두 검토한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.014",
+      "type": "table",
+      "data": {
+        "columns": [
+          "관찰",
+          "가능한 해석",
+          "다음 검토"
+        ],
+        "rows": [
+          [
+            "고섭취",
+            "종양·감염·염증·치유",
+            "위치·형태·최근 치료와 임상 자료"
+          ],
+          [
+            "음성/저섭취",
+            "저발현·작은 병변·높은 배경",
+            "배제 가능한 범위와 다른 검사"
+          ],
+          [
+            "PET/CT 불일치",
+            "다른 성질·시점 또는 기술 오차",
+            "정합·CT 목적·과거 영상과 조직"
+          ],
+          [
+            "예상 밖 단독 병변",
+            "전이 외의 원인도 가능",
+            "치료 영향과 확인의 위험/이익"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.015",
+      "type": "paragraph",
+      "markdown": "뇌와 요로처럼 정상 신호가 높은 부위에서는 병변이 존재해도 주변과 구별되기 어렵다. 호흡성 움직임은 작은 폐 병변의 신호를 퍼뜨리고 PET와 CT의 위치 대응도 어렵게 할 수 있다. 이런 경우에는 단순히 SUV가 낮다는 표현보다 관찰 조건상 민감도가 제한되는 위치와 원인을 기술하는 것이 유용하다. 필요한 추가 평가는 남은 임상 질문을 가장 잘 해결할 검사에 맞추어 선택한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.016",
+      "type": "paragraph",
+      "markdown": "전신 PET라는 이름도 실제로 모든 신체 부위를 같은 품질로 조사했다는 뜻은 아니다. 획득 범위 밖의 구조, 다른 자세나 움직임으로 평가가 어려운 부위, 높은 생리적 섭취에 가린 부위를 확인한다. 음성 보고의 범위를 검사로 평가한 영역에 맞추어야 한다. 환자의 국소 증상이나 다른 검사에서 의심되는 이상이 남아 있다면, PET 음성만으로 그 질문을 종료하는 데에는 근거가 부족할 수 있다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.017",
+      "type": "heading",
+      "text": "CT·조직·시간 경과와의 통합",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.018",
+      "type": "paragraph",
+      "markdown": "PET/CT의 CT가 감쇠보정과 위치 확인을 위한 저선량 검사인지, 특정 장기를 평가하는 진단용 CT인지 구별한다. 같은 기계에서 얻은 CT라도 조영 여부와 촬영 조건에 따라 구조 평가의 범위가 다르다. PET에서 병변이 보이지 않고 저선량 CT에서도 분명하지 않다는 두 관찰이 정밀 조영 CT나 MRI까지 음성인 것과 같지는 않다. CT의 목적을 확인하는 일은 추가 검사의 중복과 누락을 줄이는 데 중요하다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.019",
+      "type": "paragraph",
+      "markdown": "CT에서 뚜렷한 구조 이상이 있는데 FDG 섭취가 낮다면 PET와 CT 중 하나를 무조건 버리는 대신 불일치의 이유를 찾는다. 저섭취 종양, 치료 후 변화, 괴사 또는 측정 한계가 가능한지 검토하고 이전 영상과 조직 자료를 연결한다. 반대로 PET에만 국소 신호가 보이고 구조 이상이 미미하면 초기 병변과 정상·염증성 분포의 가능성을 비교한다. 두 방식의 불일치는 오류의 증거일 수도 있지만 서로 다른 성질을 관찰한 결과일 수도 있다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.020",
+      "type": "paragraph",
+      "markdown": "새로운 한 병변이 근치 목적의 치료를 바꾸거나 다른 질환의 치료를 시작하게 할 정도로 중요하면 진단의 확실성을 별도로 검토한다. 모든 불확실한 섭취에 조직검사가 필요한 것은 아니지만, 결과가 치료에 미칠 영향과 조직 확인의 위험·실현 가능성을 함께 판단해야 한다. 이미 암이 있다는 사실이 새 병변의 원인까지 보증하지는 않는다. 단독으로 예상 밖의 부위에 나타난 소견에서는 별개의 종양이나 양성 원인도 남겨 둔다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.021",
+      "type": "paragraph",
+      "markdown": "조직검사는 특정 위치에서 얻은 표본을 직접 평가한다는 강점이 있지만 전신의 모든 병변을 대표하지는 않는다. 영상은 넓은 범위의 이질성을 보여 주지만 세포 형태와 분자 진단을 직접 제공하지 않는다. 따라서 영상과 조직이 다를 때 어느 한쪽이 항상 우월하다고 일반화하기보다 표본 위치, 채취 시점, 치료 이후 변화와 영상의 기술적 조건을 대조한다. 필요한 경우 다른 병변의 평가가 진단을 바꾸는지 검토한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.022",
+      "type": "paragraph",
+      "markdown": "이전 검사와의 비교는 크기 변화뿐 아니라 섭취의 위치와 범위, 정상 배경의 차이까지 포함한다. 과거에 비슷한 신호가 안정적으로 있었는지, 새로 등장했는지, 치료 범위와 겹치는지가 원인 추론에 도움을 준다. 다만 과거 영상이 다른 추적자나 다른 획득 조건으로 만들어졌다면 밝기의 직접 비교에는 제한이 있다. 시간 경과라는 정보와 측정 조건의 차이를 함께 남겨야 변화의 의미가 과장되지 않는다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.023",
+      "type": "heading",
+      "text": "판독 결론의 확실성과 한계",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.024",
+      "type": "paragraph",
+      "markdown": "보고서는 관찰 사실과 해석의 확실성을 구분해 전달한다. 위치·형태·섭취 정도와 비교 소견을 기술한 뒤 알려진 종양과 일치하는지, 불확실한지, 다른 원인이 의심되는지 설명한다. 가능성의 나열만으로 결론을 대신하기보다 어떤 근거가 해석을 지지하고 어떤 제한이 남는지 연결해야 한다. 병기나 치료 방향에 영향을 줄 소견은 그 영향과 추가 확인의 필요성을 임상 질문에 맞추어 제시한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.025",
+      "type": "paragraph",
+      "markdown": "FDG의 정상 분포와 검사 조건에 관한 기록은 보고서 끝의 형식적인 항목이 아니라 판독 근거다. 고혈당, 주사 누출, 근육 활동이나 움직임이 있으면 그 영향이 어디에 미치는지 기술한다. 검사 전체가 무효인지, 일부 부위의 민감도가 제한되는지, 정량 비교만 특히 조심해야 하는지 구별한다. 막연히 제한적 검사라고 적는 것보다 어떤 결론까지 가능한지를 명시하는 편이 후속 판단에 도움이 된다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.026",
+      "type": "paragraph",
+      "markdown": "연속 PET와 치료반응의 해석은 이처럼 검출과 원인 판단을 분리한 뒤 시간에 따른 변화를 평가한다. 새로 보이는 부위, 약해진 신호, 남아 있는 덩어리는 각각 여러 원인을 가질 수 있다. 현재의 한 영상에서 악성을 판단하는 문제와 여러 검사 사이에서 치료 효과를 판단하는 문제는 이어져 있지만 동일하지 않다. 먼저 이번 영상에서 신뢰할 관찰을 정한 뒤 비교 가능한 조건인지 확인해야 한다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "핵의학·의학물리 전문가의 독립 검수 미실시.",
+      "FDG 2025 v3.0 본문 접근 제한: 2015 v2.0에서 확인한 안정적 원리만 활용하고 준비 수치·약물 조정 처방을 제시하지 않음.",
+      "PERCIST 원문 전체 미열람: 공개 초록·측정 정의 및 열람한 공동 지침의 범위에 한정.",
+      "호스트 UI의 실제 클릭·뒤로 가기·스크롤 복원·접근성 검사 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

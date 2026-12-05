@@ -53,3 +53,38 @@ test('paper eligibility audit is current and catches the incomplete reaction que
  assert.ok(audit.excluded['question.mdeet.chem.general.coupled-reaction-titanium.001']);
  assert.ok(!audit.excluded['question.pathology.hemodynamics.coagulation-control.001']);
 });
+test('paper isolates dataset responsive/print pagination rules while retaining evidence styles',()=>{
+ const {paperEvidenceCSS}=require('../_lib/exam/audit.ts');
+ const input='.table{color:black}@media print{.q{break-before:page}.x{margin:4mm}}@media(max-width:480px){.x{font-size:30px}}.after{width:100%}';
+ assert.equal(paperEvidenceCSS(input),'.table{color:black}.after{width:100%}');
+ assert.throws(()=>paperEvidenceCSS('@media print{.q{color:red}'));
+ const html=paperDocument([],{...defaultSettings});
+ assert.ok(!html.includes('@media (max-width:480px)'));
+ assert.ok(html.includes('page-break-before: auto !important'));
+});
+test('national, school and comprehensive papers use explicit profiles and retain saved selections',()=>{
+ const {paperSelection}=require('../_lib/exam/selection.ts');
+ const {inferPurpose}=require('../_lib/exam/purpose.ts');
+ const c=[{id:'k',profile:'kmle'},{id:'b',profile:'basic-school'},{id:'c',profile:'clinical-school'},{id:'u'},{id:'m',track:'mdeet',profile:'mdeet-1'}];
+ const ids=['k','b','c','u','m'];
+ assert.deepEqual(paperSelection(ids,'medicine',c,'kmle'),['k']);
+ assert.deepEqual(paperSelection(ids,'medicine',c,'school'),['b','c']);
+ assert.deepEqual(paperSelection(ids,'medicine',c,'comprehensive'),['k','b','c','u']);
+ assert.deepEqual(paperSelection(ids,'mdeet',c,'school'),['m']);
+ assert.deepEqual(ids,['k','b','c','u','m']);
+ assert.equal(inferPurpose(['k'],c),'kmle');assert.equal(inferPurpose(['b','c'],c),'school');assert.equal(inferPurpose(['k','b'],c),'comprehensive');
+});
+test('purpose-specific PDF identity cannot silently mix national and school profiles',()=>{
+ const q={id:'school',profile:'basic-school',html:'<article class="q"></article>'};
+ const national={...defaultSettings,course:'medicine',medicalPurpose:'kmle'};
+ assert.throws(()=>paperDocument([q],national),/시험 목적/);
+ assert.throws(()=>paperDocument([{...q,profile:undefined}],national),/시험 목적/);
+ assert.doesNotThrow(()=>paperDocument([q],{...national,medicalPurpose:'school'}));
+ const resolved=resolvePaperSettings(national);
+ assert.equal(resolved.title,'대왕고래 국시 대비 학습지');assert.equal(resolved.subject,'국시 대비');
+ const school=resolvePaperSettings({...national,medicalPurpose:'school',subject:'생화학'});
+ assert.equal(school.subject,'의대 내신 · 생화학');assert.deepEqual(resolvePaperSettings(school),school);
+ assert.equal(resolvePaperSettings({...national,title:'나의 시험'}).title,'나의 시험');
+ const html=paperDocument([{...q,profile:'kmle'}],national);
+ assert.ok(html.includes('대왕고래 국시 대비 학습지'));assert.ok(!html.includes('320문항으로 구성'));
+});

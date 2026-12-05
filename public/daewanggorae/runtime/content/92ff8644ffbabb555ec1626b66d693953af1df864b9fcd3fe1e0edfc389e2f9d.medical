@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "epidemiology.design-measures-causality.association-impact",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.002",
+      "sourceSha256": "600ac7057d023fa47dedbab369887aa1fa123c535faec4985ddef63d7e113ddf",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.003",
+      "sourceSha256": "99c9898d4daa6286799b8f41fa4ec5e03c796cbd2c85254f7229af96ace5edb5",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.004",
+      "sourceSha256": "6e45075603c7c0891e402c3101de555c67ecc8787ba84d8da0420a9e24e1cd52",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.005",
+      "sourceSha256": "ea668190e73e973451b859029022167275284292f9883649963c10a19d4d861c",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.006",
+      "sourceSha256": "2be5996296c8827591ca8a8c7d34a0ad9c43bee443c3996da9c195d130ac74c8",
+      "sourceLengthUtf16": 247,
+      "annotations": [
+        {
+          "id": "ann.e279ad1b436a26576539",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 94,
+            "end": 133,
+            "exact": "같은 상대위험에서도 사건의 흔함에 따라 오즈비와 절대 차이가 달라진다.",
+            "prefix": " 약 2.67이고 위험차는 20%포인트다. ",
+            "suffix": " 로지스틱 모형에서 얻은 오즈비를 보고할 때"
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.008",
+      "sourceSha256": "ec110e31fb6ed65e9da18c84e687a51566f788ac9c7a472f756f1bfe5a91ecfe",
+      "sourceLengthUtf16": 243,
+      "annotations": [
+        {
+          "id": "ann.1923d244953f2964226f",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 19,
+            "exact": "코호트·환자대조군 연구의 표본 구성",
+            "prefix": "",
+            "suffix": "에서 다루듯, 환자대조군의 오즈비가 원천집단"
+          },
+          "conceptId": "reader.section.epidemiology.design-measures-causality.observational-designs",
+          "targetDocumentId": "epidemiology.design-measures-causality.observational-designs"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.009",
+      "sourceSha256": "6a75bf2b549d95f9807ebf913fe079ca4b1d5ffe9ca78f4a7c9f79561949570a",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.011",
+      "sourceSha256": "9865b312571573a44371621fa0ca4858618186f259a0a1968850ad1b8b593ab4",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.6d0751ef2fd40266630a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 162,
+            "end": 210,
+            "exact": "상대위험은 모두 0.5지만 같은 수의 사람에게 적용했을 때 줄어드는 사건 수가 다르다.",
+            "prefix": "서 20%가 10%로 줄면 10%포인트다. ",
+            "suffix": " 실제 중재의 효능을 가정한 예가 아니라 기"
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.012",
+      "sourceSha256": "df380fc35166f26d0eea73efd090170cd40c69f62351c2e630a83ed7b7349a0a",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.013",
+      "sourceSha256": "4e56d06d45c9801a86c1d85e66147d3e5914a013eca1b0373b196db09690738b",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.0c6308228284338352c1",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 115,
+            "end": 129,
+            "exact": "사전확률과 검사·치료 문턱",
+            "prefix": "유지 가정과 위험 추정의 근거를 확인한다. ",
+            "suffix": "은 이득과 위해를 행동 선택에 연결하지만, "
+          },
+          "conceptId": "reader.section.clinical-reasoning.diagnostic-process.probability-thresholds",
+          "targetDocumentId": "clinical-reasoning.diagnostic-process.probability-thresholds"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.015",
+      "sourceSha256": "a3ce6526625c16766aa56e27addd46429c721bfc2750678dc14a51ccd5c54587",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.016",
+      "sourceSha256": "57537f42852bf9da7d1e4267f52b98ef833638ecfcd7266e7465c3a3026598a5",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.ed50c7965d2fb9857977",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 92,
+            "end": 102,
+            "exact": "편향·교란·효과수정",
+            "prefix": "층 사이 효과 차이의 직접 증거가 아니다. ",
+            "suffix": "의 입문 설명을 전제로, 여기서는 어느 척도"
+          },
+          "conceptId": "reader.section.epidemiology.causal-inference.bias-confounding",
+          "targetDocumentId": "epidemiology.causal-inference.bias-confounding"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.017",
+      "sourceSha256": "9d2f034a3ce079a684efb437001c497d962c31030e900b812a4449749f0219d0",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.019",
+      "sourceSha256": "55c8679f75de289ba483786be72df718eb05bbf0b3ca7a2d3596a734103db1d7",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.020",
+      "sourceSha256": "32537a0d1cd4e6f3960c589134e08941fcd601763664ebf54203b30e8e64f0e9",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.021",
+      "sourceSha256": "9e2f83db5c032a2b63b6bb108aeaba6b17a9b82312b316458a2e4f1ed89795b0",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.022",
+      "sourceSha256": "1411b349baa75008e7edb5392d678a6b87361d19ee90a44ae4f692cc230b75c2",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.959403e55cd1ce4409ec",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 32,
+            "exact": "여러 노출에 대해 계산한 기여분율은 단순히 더할 수 없다.",
+            "prefix": "",
+            "suffix": " 같은 사건이 여러 원인의 영향을 함께 받을"
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.association-impact.b.024",
+      "sourceSha256": "d7839159ec5c747e9631efcb5b34e7a1c1145f4411442fa84b8a912493262615",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.899ae3e26808c74164c7",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 134,
+            "end": 146,
+            "exact": "추정·신뢰구간·가설검정",
+            "prefix": "에서 달라질 상대 관계가 감춰질 수 있다. ",
+            "suffix": "에서 다루는 불확실성과 함께 설계·측정·선택"
+          },
+          "conceptId": "reader.section.biostatistics.inference.uncertainty",
+          "targetDocumentId": "biostatistics.inference.uncertainty"
+        }
+      ]
+    }
+  ]
+}

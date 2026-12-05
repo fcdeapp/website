@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.esterification",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "에스터화와 비누화",
+  "en": "Esterification and Saponification"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.lo.01",
+   "text": "산 촉매 에스터화의 메커니즘과 평형 이동 방법을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.lo.02",
+   "text": "비누화가 비가역적으로 진행되는 까닭을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.lo.03",
+   "text": "동위 원소 표지로 끊어지는 결합을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.b.54cc48bbc376",
+   "type": "heading",
+   "level": 2,
+   "text": "산 촉매 에스터화"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.b.a828a007d547",
+   "type": "paragraph",
+   "markdown": "카복실산과 알코올을 산 촉매와 함께 가열하면 에스터와 물이 생긴다. 산이 카보닐 산소에 양성자를 붙여 카보닐 탄소를 더 친전자성으로 만들면 알코올의 산소가 이 탄소를 공격하여 사면체 중간체가 생긴다. 양성자가 옮겨 간 뒤 카복실산의 OH가 물로 떨어져 나가고 C=O가 다시 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.b.b80adc1e6ebd",
+   "type": "paragraph",
+   "markdown": "이 반응은 모든 단계가 가역적이라 평형 상수가 크지 않다. 알코올을 과량 쓰거나 생기는 물을 계속 제거하면 평형이 에스터 쪽으로 이동한다. ¹⁸O로 표지한 알코올을 쓰면 ¹⁸O가 에스터의 C–O–C 자리에 남고 물에는 들어가지 않는데, 이것이 알코올의 산소가 카보닐 탄소를 공격한다는 증거이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.b.c22e2a7cd29d",
+   "type": "heading",
+   "level": 2,
+   "text": "염기에 의한 가수 분해"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.b.2452ab4d2983",
+   "type": "paragraph",
+   "markdown": "에스터를 NaOH 수용액과 가열하면 OH⁻가 카보닐 탄소를 공격해 사면체 중간체를 만들고, 알콕시 이온이 떨어져 나가 카복실산이 된다. 카복실산은 곧바로 알콕시 이온이나 OH⁻에 양성자를 내주어 카복실산 이온이 되는데, 이 카복실산 이온은 알코올의 공격을 받지 않으므로 반응이 거꾸로 가지 않는다. 지방을 이렇게 분해해 비누를 만들므로 비누화라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.esterification.b.2012800a7aab",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 표지 원자 문제에서는 끊어지는 결합이 아실 탄소–산소인지 알킬 탄소–산소인지 정한 뒤, 표지 원자가 그 결합의 어느 쪽에 있는지 따라간다."
+  }
+ ],
+ "keyFacts": [
+  "산 촉매 에스터화: 가역, 물 제거·과량 알코올로 이동",
+  "알코올의 O가 에스터에 남음(¹⁸O 증거)",
+  "비누화: 카복실산 이온 생성 → 비가역"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.saponification",
+   "ko": "비누화",
+   "en": "saponification",
+   "definition": "에스터를 염기로 가수 분해하여 카복실산 이온과 알코올을 얻는 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.ester-isotope-labeling.001",
+  "question.mdeet.chem.organic.formate-ester-deduction.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+  "mdeet-organic-chemistry.carbonyl.aldol-enolate",
+  "mdeet-organic-chemistry.carbonyl.nucleophilic-addition",
+  "mdeet-organic-chemistry.carbonyl.carboxylic-acids"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.esterification.json",
+ "prerequisites": []
+}

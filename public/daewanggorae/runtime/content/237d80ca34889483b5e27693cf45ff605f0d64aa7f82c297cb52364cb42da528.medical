@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "reproductive-medicine.infertility-assessment.assisted-reproduction",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.002",
+      "sourceSha256": "7969f6d67a377235fe5a9218397da2f9348a73f3273fd69c54844dd2bbacf713",
+      "sourceLengthUtf16": 337,
+      "annotations": [
+        {
+          "id": "ann.1ab65200bb5620a32d7c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 48,
+            "end": 65,
+            "exact": "배란유도는 배란이 드문 환자에서",
+            "prefix": " 강하게 하는 순서만으로 설명할 수 없다. ",
+            "suffix": " 난포 발달과 배란 기회를 회복하는 표적을 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E07.induction-target",
+          "targetDocumentId": "reproductive-medicine.infertility-assessment.ovulatory-disorders"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.003",
+      "sourceSha256": "9b2101d7c787162d127bd032390748b69339b363505459701daccf1a1859885b",
+      "sourceLengthUtf16": 297,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.004",
+      "sourceSha256": "4a1a195c97175c4770e389fbc21aa3a0cfcebdca4b66597d968f00415a96a97d",
+      "sourceLengthUtf16": 299,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.005",
+      "sourceSha256": "86aedc8ffc8aedd6747580fcd30faa5302647158193ada6c907ef5671f6c9520",
+      "sourceLengthUtf16": 317,
+      "annotations": [
+        {
+          "id": "ann.52c816097d3948712629",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 195,
+            "end": 245,
+            "exact": "남성 요인이나 이전 수정 실패가 없는 환자에서 일률적인 ICSI가 생아출산을 개선하지 못함",
+            "prefix": "술은 아니다. ASRM의 2026년 의견은 ",
+            "suffix": "을 강조한다. 수정 실패를 줄일 가능성과 생"
+          },
+          "kind": "highlight",
+          "level": "critical",
+          "reason": "수정 방법과 최종 결과의 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.007",
+      "sourceSha256": "b5650912f5a008260adf8ac7eeaada029e256f1a3691a9e2cb1e9a359cb40f7a",
+      "sourceLengthUtf16": 286,
+      "annotations": [
+        {
+          "id": "ann.4903d94ffde751e8b77d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 60,
+            "end": 71,
+            "exact": "배란·난관·정액 결과",
+            "prefix": " 이동할지는 두 사람의 연령과 난임 기간, ",
+            "suffix": " 및 이전 반응을 통합해 정한다. 원인불명 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E07.integrated-fertility-assessment",
+          "targetDocumentId": "reproductive-medicine.infertility-assessment.couple-assessment"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.008",
+      "sourceSha256": "a7cf5f839f40e4da7a935ac98fc628b66b9b8787cc8681554c25e4eacedc5cef",
+      "sourceLengthUtf16": 279,
+      "annotations": [
+        {
+          "id": "ann.af29192a836c8cda65c1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 44,
+            "end": 52,
+            "exact": "AMH와 AFC",
+            "prefix": "반응, 기존 약물 반응과 안전을 반영한다. ",
+            "suffix": "는 반응 예측에 도움이 되지만 생아출산의 보"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E07.reserve-response-markers",
+          "targetDocumentId": "reproductive-medicine.infertility-assessment.female-anatomic-reserve"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.010",
+      "sourceSha256": "069e6f093537327a525e97364c89c3a11e9ce1f309892f41c46c01b6117b18ee",
+      "sourceLengthUtf16": 274,
+      "annotations": [
+        {
+          "id": "ann.4f4f67200fa7d4165f4f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 49,
+            "end": 102,
+            "exact": "치료를 시작한 주기당 생아출산율과 배아를 실제 이식한 경우의 이식당 생아출산율도 분모가 다르다.",
+            "prefix": "지속 임신과 생아출산은 서로 다른 결과다. ",
+            "suffix": " 반응이 낮아 채취나 이식 전에 중단된 사람"
+          },
+          "kind": "highlight",
+          "level": "critical",
+          "reason": "성공률을 비교할 분모",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.011",
+      "sourceSha256": "0e6744bdde820a30ded39e54c39ff7e0c8663938aff649524239214c1fd8a9a4",
+      "sourceLengthUtf16": 298,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.012",
+      "sourceSha256": "82398307dc6838f6de7682d9a06605eb3d6dcf419afd6a9923f0d7428919a718",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.014",
+      "sourceSha256": "da23a051111dae76392f1a7ad13a3bce3183240b2785eb457f054e58662c7918",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.015",
+      "sourceSha256": "2177e97a1da738ff0589872f8a0bbe5242561d4e84f2de12a72beaae35cb7bc3",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.017",
+      "sourceSha256": "c5651494be02971164622cd7a316b53aa6746f1166799057338eabc7a851e863",
+      "sourceLengthUtf16": 313,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.018",
+      "sourceSha256": "cbe9f4695414e355d6567e199ad668ddb7b5ad1dc33e6f9d772b91657c424d96",
+      "sourceLengthUtf16": 306,
+      "annotations": [
+        {
+          "id": "ann.44317d2f418c478e5aed",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 154,
+            "end": 214,
+            "exact": "전 배아 동결은 임신 관련 후기 악화를 줄이는 데 도움이 되지만 모든 초기 과자극을 완전히 없애지는 않는다.",
+            "prefix": "증 OHSS 위험을 줄이기 위한 선택이다. ",
+            "suffix": " 실제 반응과 사용한 유도 약제, 임신 여부"
+          },
+          "kind": "highlight",
+          "level": "critical",
+          "reason": "예방 뒤에도 필요한 추적",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.019",
+      "sourceSha256": "630ce5bae17358f227110e39f89a53cff9a316d85eca92ab37a9dea841b691a5",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.021",
+      "sourceSha256": "7f1846e50823aad1da69bd217b258d0f7e0a69797d92d9a0c131de96035fade4",
+      "sourceLengthUtf16": 284,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.assisted-reproduction.b.022",
+      "sourceSha256": "0f69ed9bf3746976f3e39ac74ef1d3ea921431d53250f593355badf7b6020c84",
+      "sourceLengthUtf16": 303,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "medical-ethics.clinical-ethical-decisions.capacity-supported",
+  "subjectId": "medical-ethics",
+  "chapterId": "clinical-ethical-decisions",
+  "title": {
+    "ko": "의사결정능력 평가와 의사결정 지원",
+    "en": "Assessment of Decision-Making Capacity and Supported Decision-Making"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/medical-ethics/chapters/clinical-ethical-decisions/sections/medical-ethics.clinical-ethical-decisions.capacity-supported.json",
+  "learningObjectives": [
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.lo.01",
+      "text": "의사결정능력을 결정별·시점별로 이해·인식·추론·표현에 연결하여 평가한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.lo.02",
+      "text": "장애·언어·환경과 가역적 원인에 맞는 지원 및 재평가를 설명한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.lo.03",
+      "text": "자발성과 능력, 진단명·법률상 후견과 임상 평가를 구별한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.lo.04",
+      "text": "평가 근거·남는 참여·능력 회복 시점을 기록과 후속 결정에 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.001",
+      "type": "heading",
+      "text": "결정의 대상과 시점을 먼저 정하기",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.002",
+      "type": "paragraph",
+      "markdown": "의사결정능력(decision-making capacity)은 환자가 지금 제시된 선택을 스스로 판단할 수 있는지에 관한 임상적 평가다. 치료를 받는 데 필요한 능력을 환자의 모든 생활 영역에 일괄 적용하지 않는다. 같은 환자가 간단한 검사에는 충분히 결정할 수 있어도 여러 위험과 장기적인 결과를 비교하는 처치에서는 추가 지원이 필요할 수 있다. 평가를 시작할 때 어떤 결정을 언제까지 해야 하며 선택의 결과가 무엇인지 명확히 정해야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.003",
+      "type": "paragraph",
+      "markdown": "능력은 질병의 경과와 진료 환경에 따라 달라질 수 있다. 밤에 섬망이 심한 환자를 한 번 면담한 결과와, 원인을 치료하고 주의가 회복된 때의 결과는 같지 않을 수 있다. 이전에 능력이 없었다는 기록은 현재 평가에 참고할 자료이지 이후의 모든 결정을 대신하는 영구적인 표지가 아니다. 필요한 결정을 안전하게 미룰 수 있는지와 회복될 가능성을 함께 검토하면 환자가 직접 참여할 기회를 보존할 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.004",
+      "type": "paragraph",
+      "markdown": "설명·동의와 공동 의사결정에서 다룬 정보 제공은 평가의 전제다. 아직 충분히 전달하지 않은 내용을 환자가 설명하지 못했다면 설명의 부족과 능력의 제한을 구별해야 한다. 또한 의료진이 권고한 선택을 수용하는지는 능력과 별개의 문제다. 적극적으로 동의하는 환자에게도 의미를 이해하지 못하는 문제가 있을 수 있고, 권고를 거절하는 환자가 일관된 가치와 충분한 이해를 보일 수도 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.005",
+      "type": "heading",
+      "text": "이해와 자신의 상황에 대한 인식",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.006",
+      "type": "paragraph",
+      "markdown": "이해(understanding)는 진단명이나 위험 항목을 그대로 암기하는 능력으로 평가하지 않는다. 환자가 치료의 목적과 주요 이익·부담, 가능한 대안 및 아무 조치를 하지 않을 때의 의미를 자신의 말로 설명할 수 있는지 확인한다. 전문용어를 정확히 말하지 못해도 실제 선택의 차이를 파악할 수 있다. 반대로 설명 문구를 반복하더라도 서로 다른 대안의 결과를 혼동한다면 어느 부분을 다시 전달해야 하는지 살핀다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.007",
+      "type": "paragraph",
+      "markdown": "인식 또는 자기 상황에의 적용(appreciation)은 설명한 정보가 자신에게도 해당할 수 있음을 파악하는 과정이다. 질환의 일반적인 위험을 설명하면서도 자신의 상태와 어떤 관계가 있는지 전혀 연결하지 못할 수 있다. 이때 우려되는 것은 의료진과 낙관성의 정도가 다르다는 사실 자체가 아니라, 의사결정에 필요한 현실적인 가능성을 자신의 문제로 검토할 수 있는지다. 견해 차이의 이유와 정보가 해석되는 방식을 구체적으로 확인한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.008",
+      "type": "paragraph",
+      "markdown": "교육을 위한 가상 상황에서, 환자가 감염 치료를 미루면 악화될 수 있다는 설명을 되풀이하지만 자신은 검사를 받은 적이 없다고 말한다고 하자. 이를 즉시 비합리적 거부로 기록하기보다 검사 결과를 전달받았는지, 기억과 주의에 문제가 있는지, 의료진의 설명을 믿지 못하는 이유가 있는지 확인한다. 잘못 전달된 사실이나 과거의 불신 경험이 수정될 수 있는지에 따라 지원 방법과 이후 평가가 달라진다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.009",
+      "type": "heading",
+      "text": "추론과 선택 표현의 평가",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.010",
+      "type": "paragraph",
+      "markdown": "추론(reasoning)은 환자가 서로 다른 선택의 결과를 비교하고 자신에게 중요한 이유와 연결하는 능력이다. 전문 지식에 근거해 의사와 같은 결론에 도달해야 한다는 뜻은 아니다. 예를 들어 일시적인 기능 저하의 가능성보다 치료 부담을 더 크게 여길 수 있다. 선택의 근거가 환자의 가치와 관련 정보를 연결하는지, 설명이 달라져도 비교의 틀이 유지되는지 살펴야 한다. 의사가 선호하지 않는 가치에 낮은 점수를 주는 방식으로 평가하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.011",
+      "type": "paragraph",
+      "markdown": "선택의 표현은 말로 대답하는 방식에 한정되지 않는다. 글, 그림, 보완대체의사소통이나 적절한 몸짓으로 의사를 전달할 수 있는 환자도 있다. 말하기 장애가 있어도 이해와 추론이 보존될 수 있으므로, 언어 산출의 어려움을 곧 능력 부재로 해석하지 않는다. 표현 수단이 안정적으로 환자의 의도를 반영하는지 확인하고 충분한 응답 시간을 주어야 한다. 보호자가 대신 답하는 상황에서는 환자가 직접 표현할 조건을 따로 마련한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.012",
+      "type": "paragraph",
+      "markdown": "선택이 달라진 이유도 평가에 포함한다. 새 정보를 이해한 뒤 마음을 바꾸거나 숙고 과정에서 우선순위를 수정하는 것은 의사결정의 자연스러운 일부다. 반면 짧은 면담 사이에도 선택을 유지하기 어렵고 그 이유를 설명하지 못한다면 주의·기억·환경 요인을 살핀다. 일관성은 처음 답을 끝까지 고수하는지의 검사가 아니라, 결정 과정이 환자의 실제 이해와 가치에 근거하는지를 확인하는 단서다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.013",
+      "type": "table",
+      "data": {
+        "columns": [
+          "평가 축",
+          "확인할 기능",
+          "오해를 줄이는 검토"
+        ],
+        "rows": [
+          [
+            "이해",
+            "선택지와 중요한 결과를 설명",
+            "암기·전문용어 시험과 구별"
+          ],
+          [
+            "인식",
+            "정보를 자신의 상황에 적용",
+            "낙관성·불신의 원인과 현실 연결"
+          ],
+          [
+            "추론",
+            "결과를 가치와 연결해 비교",
+            "의료진의 선호와 같은 결론을 강요하지 않음"
+          ],
+          [
+            "표현",
+            "적절한 수단으로 선택 전달",
+            "말하기 장애·지원 필요를 따로 확인"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.014",
+      "type": "heading",
+      "text": "장애와 환경에 맞춘 지원",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.015",
+      "type": "paragraph",
+      "markdown": "지원 의사결정(supported decision-making)은 다른 사람이 환자의 선택을 대신 정하기 전에 환자가 결정할 수 있는 조건을 마련하는 접근이다. 청력 보조기, 시각 자료, 쉬운 문장과 통역, 조용한 공간 및 휴식은 각각 다른 장벽에 대응한다. 설명·이해 확인과 공유의사결정에서 다룬 이해 확인을 이용하되, 같은 문장을 반복하는 것만으로 지원을 다했다고 판단하지 않는다. 환자가 어려워하는 단계가 정보 수용인지 비교인지 표현인지를 구별해야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.016",
+      "type": "paragraph",
+      "markdown": "언어가 다른 환자에게 가족 통역만 의존하면 민감한 내용이 빠지거나 가족의 견해가 환자의 답으로 전달될 수 있다. 전문적인 언어 지원을 고려하고 환자 본인에게 질문하며 전달의 정확성을 확인한다. 통역이 있다는 사실만으로 자발성과 비밀유지 문제가 모두 해결되지는 않는다. 환자가 특정 가족 앞에서는 자신의 선호를 말하기 어려운지 확인하여 면담의 참여자와 정보 공유 범위도 조정한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.017",
+      "type": "paragraph",
+      "markdown": "정보를 한꺼번에 많이 제시하면 피로와 주의 저하 때문에 비교가 어려워질 수 있다. 결정을 구성하는 중요한 쟁점을 나누고, 현재 선택에 필요한 내용부터 설명한 뒤 환자가 연결할 수 있는지 확인한다. 기억을 돕는 자료를 보면서 결정할 수 있다는 사실은 그 결정을 혼자 기억해서 수행해야만 능력이 있다는 주장과 다르다. 지원 수단을 사용한 상태에서 실제로 판단이 가능한지를 평가하는 것이 목적이다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.018",
+      "type": "heading",
+      "text": "가역적 제한과 강압을 구별하기",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.019",
+      "type": "paragraph",
+      "markdown": "저산소증, 감염, 대사 이상, 약물의 영향과 섬망은 의사결정 과정에 영향을 줄 수 있는 임상적 요인이다. 통증과 불안, 수면 부족이 면담 수행을 악화시키는 상황도 검토한다. 가능한 원인을 교정하고 적절한 시점에 재평가하되, 모든 원인이 사라질 때까지 필요한 치료 결정을 무기한 미루는 것은 아니다. 결정의 긴급성과 교정에 필요한 시간, 그동안 가능한 덜 제한적인 대안을 함께 판단한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.020",
+      "type": "paragraph",
+      "markdown": "자발성을 해치는 압력과 정보를 처리하는 능력의 제한은 별도로 평가한다. 가족의 위협 때문에 원치 않는 처치를 선택하는 환자는 내용을 이해하고 비교할 능력이 있어도 자유롭게 결정하지 못할 수 있다. 반대로 가족이 조언하거나 숙고를 돕는다는 사실만으로 강압이 성립하지는 않는다. 환자가 누구의 참여를 원하는지, 의견을 달리했을 때 어떤 결과를 두려워하는지 확인하면 지원 관계와 부당한 영향력을 구분하는 데 도움이 된다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.021",
+      "type": "paragraph",
+      "markdown": "의사결정 지원은 환자가 의료진의 결론을 받아들일 때까지 설득을 반복하는 절차가 아니다. 지원 뒤에도 환자가 다른 가치를 선택한다면 그 이유와 이해를 평가한다. 특정 선택에만 능력 검사를 요구하면 거부를 무효화하는 수단이 될 수 있으므로, 동의와 거부에 대해 같은 기능적 기준을 적용해야 한다. 위험이 큰 결정에서는 확인을 더 충실히 하고 판단 근거를 명료하게 남기되 정답에 맞춘 기준을 만들지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.022",
+      "type": "heading",
+      "text": "임상 평가와 법적 권한의 경계",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.023",
+      "type": "paragraph",
+      "markdown": "임상적 능력 평가는 해당 진료에서 관찰된 기능을 기술하며 법률상 행위능력이나 후견의 범위와 구별한다. 정신질환이나 치매의 진단, 장애 등록, 성년후견의 존재만으로 환자의 모든 신상 결정을 대신할 수 있다고 판단하지 않는다. 한국 민법 제947조의2는 피성년후견인도 상태가 허락하는 범위에서 자신의 신상을 단독으로 결정하도록 규정한다. 후견 여부를 확인하는 일과 지금의 결정에 참여할 수 있는지 살피는 일은 함께 필요하다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.024",
+      "type": "paragraph",
+      "markdown": "인지 선별검사는 기억과 주의 등 관련 정보를 얻는 도구지만 치료 결정 자체의 능력을 직접 대체하지 않는다. 점수가 낮다는 이유로 모든 선택을 배제하거나, 점수가 높다는 이유로 자기 상황의 인식과 추론을 확인하지 않을 수는 없다. 정형화된 평가 도구도 면담을 구조화하는 데 사용하며 결과를 실제 선택과 연결한다. 이견이 크거나 의사소통이 복잡하면 정신건강·신경·언어 등 필요한 전문 평가를 더할 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.025",
+      "type": "paragraph",
+      "markdown": "기록에는 결정의 대상, 면담 시점과 긴급성, 설명한 핵심 내용, 제공한 지원 및 이해·인식·추론·표현에서 관찰한 반응을 남긴다. 판단 결과만 적으면 나중에 상태가 바뀌었을 때 무엇을 다시 확인해야 하는지 알기 어렵다. 환자가 치료를 싫어한다는 평가 대신 어떤 결과를 알고 무엇을 중요하게 여겼는지 구체적으로 기록해야 한다. 평가가 제한되었다면 이유와 남은 질문, 재평가의 조건을 명시한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.026",
+      "type": "heading",
+      "text": "제한이 있어도 남는 참여",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.027",
+      "type": "paragraph",
+      "markdown": "하나의 중요한 처치를 독립적으로 결정하기 어렵더라도 편안함의 목표, 설명을 들을 사람과 일상의 선호를 표현할 수 있다. 대리결정과 환자의 가치·최선의 이익에서는 이러한 참여를 환자의 이전 의사 및 적절한 대리결정과 연결한다. 환자의 참여 정도를 결정권이 전부 있거나 전혀 없다는 두 범주로만 다루면 아직 표현할 수 있는 가치가 사라진다. 남은 기능과 원하는 지원에 맞추어 계속 의견을 확인해야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.capacity-supported.b.028",
+      "type": "paragraph",
+      "markdown": "응급 상황에서 환자가 결정에 참여하지 못하면 지연의 위해와 적용 가능한 법적 근거를 확인하여 필요한 조치를 판단한다. 그 사유가 끝난 뒤에도 응급 당시의 결정을 이후 모든 치료의 포괄적인 허가로 사용하지 않는다. 상태가 회복되면 현재의 환자에게 이후 계획과 이미 시행한 처치의 의미를 설명하고 새 결정에 참여시킨다. 능력 평가는 자율성을 제한할 이유를 찾는 데서 끝나는 것이 아니라 다시 돌려줄 시점까지 추적하는 과정이다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "의료윤리·법률 전문가의 독립 검수 미실시.",
+      "법률은 확인한 조문과 적용 시점에 한정하며 개별 사건/하위 규정 전체를 검수한 것은 아님.",
+      "호스트 앱의 실제 클릭·뒤로 가기·스크롤 복원·접근성 검수 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

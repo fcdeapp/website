@@ -27,6 +27,7 @@ export type DisplayQuestion = {
   revision: string;
   fingerprint: string;
   format: "legacy" | "v2";
+  points?: number;
   lessonId: string;
   prompt: string;
   leadIn: string;
@@ -217,6 +218,7 @@ export function LegacyQuestionAdapter(
     revision,
     fingerprint,
     format: "legacy",
+    points: q.examMetadata && typeof q.examMetadata === "object" && Number.isInteger((q.examMetadata as Record<string, unknown>).points) ? Number((q.examMetadata as Record<string, unknown>).points) : undefined,
     lessonId: text(q.lessonId),
     prompt: text(q.prompt),
     leadIn: "",

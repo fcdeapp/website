@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mycology.invasive-mycoses.invasive-aspergillosis",
+  "subjectId": "mycology",
+  "chapterId": "invasive-mycoses",
+  "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.invasive-aspergillosis.json",
+  "title": {
+    "ko": "침습성 아스페르길루스증",
+    "en": "Invasive Aspergillosis"
+  },
+  "learningObjectives": [
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.lo.01",
+      "text": "포자 제거 실패와 호중구·기도/혈관 침범을 임상 표현에 연결한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.lo.02",
+      "text": "숙주별 영상과 BAL/혈청·배양·항원·PCR의 한계를 구분한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.lo.03",
+      "text": "치료 약물의 활성과 노출 및 돌파 감염 재평가 원리를 설명한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.lo.04",
+      "text": "면역 회복·영상·장기 기능을 시간축에서 평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "흡입 노출이 침습으로 이어지는 조건"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.002",
+      "type": "paragraph",
+      "markdown": "아스페르길루스의 분생포자(conidium)는 공기 중에 존재하며 호흡을 통해 기도로 들어온다. 흡입한 포자가 섬모 청소와 식세포 작용으로 제거되는 동안에는 노출이 곧 질환을 뜻하지 않는다. 반면 포자가 발아하여 균사를 만들고 상피와 깊은 조직으로 진행하면 침습성 질환이 성립할 수 있다. 환자를 평가할 때에는 배양된 진균의 이름과 함께 기도의 구조, 호중구의 수와 기능, 면역억제의 시점이 어떻게 달라졌는지 확인한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.003",
+      "type": "paragraph",
+      "markdown": "오래 지속되는 호중구감소에서는 발아한 균사를 억제할 능력이 약해져 폐실질과 혈관으로 침범할 위험이 커진다. 호중구 수가 회복되어도 스테로이드나 다른 면역억제제의 영향이 남을 수 있으며, 세포 수가 정상이라고 모든 방어 기능이 정상인 것은 아니다. 만성육아종병처럼 산화성 살균 기능에 문제가 있는 경우도 수의 부족과 다른 경로로 위험이 형성된다. 면역저하라는 공통 명칭 안에서 손상된 기능을 구별하면 검사 민감도와 임상 표현의 차이를 이해할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.004",
+      "type": "paragraph",
+      "markdown": "아스페르길루스와 관련된 질환에는 기도 집락화, 알레르기성 질환, 기존 공동 안의 균구와 침습성 감염이 포함된다. 공동에서 균이 자라는 모습이 곧 주변 혈관의 침범을 뜻하지 않으며, 알레르기 반응이 중심인 상태를 침습 감염의 치료 모형으로 설명해서도 안 된다. 그러나 이전에 구조적 폐질환과 집락화가 있던 환자에게 새로운 면역억제가 생기면 위험의 맥락이 바뀐다. 과거 결과를 현재의 원인 판단에 사용하려면 그 사이 숙주 조건의 변화를 포함해야 한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "기도와 혈관에서 다른 손상 양상"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.006",
+      "type": "paragraph",
+      "markdown": "균사가 혈관벽을 침범하면 혈전과 관류 장애가 생기고 그 주변에서 출혈과 조직 괴사가 발생할 수 있다. 폐결절 주변의 출혈성 변화와 흉통, 객혈을 연결하는 기전이 여기에 있다. 혈행성 파종은 뇌를 포함한 다른 장기의 병변을 만들 수 있다. 폐렴이라는 이름만으로 호흡기 내부에 국한된 질환으로 보지 않고, 새 신경학적 증상이나 피부 병변 등 다른 부위의 이상이 나타나는지 함께 관찰한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.007",
+      "type": "paragraph",
+      "markdown": "기도 침범이 두드러지는 환자에서는 기관지 점막의 궤양이나 가성막 등으로 질환이 나타날 수 있다. 폐이식 환자의 문합부와 기도 방어 손상, 중증 호흡기 바이러스 감염 뒤의 상피 손상은 전형적인 장기 호중구감소와 다른 조건을 만든다. 이때 혈관 침범 중심의 모형만으로 검사를 설계하면 국소 기도 질환을 놓칠 수 있다. 기관지내시경의 관찰과 적절한 하기도 검체가 어떤 정보를 더할지, 시술 위험과 함께 평가한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.008",
+      "type": "paragraph",
+      "markdown": "중환자실의 인플루엔자 또는 코로나바이러스 감염과 연관된 아스페르길루스증에서는 중증 폐질환 자체가 영상과 호흡 상태를 바꾼다. 원래의 바이러스 폐렴, 세균 동시감염, 혈전성 질환과 진균 침범이 비슷한 악화를 만들 수 있으므로 숙주·영상·진균학 자료를 같은 시간축에 놓는다. 상기도에서 얻은 양성과 기관지폐포세척액에서 얻은 양성은 동일한 근거가 아니다. 특정 중환자군의 정의를 혈액종양 환자 기준으로 바꾸어 적용하지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "영상은 침범의 단서와 채취 위치를 제공한다"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.010",
+      "type": "paragraph",
+      "markdown": "흉부 컴퓨터단층촬영(CT)은 단순촬영보다 작은 결절과 침윤을 확인하는 데 도움이 된다. 결절 주위 간유리음영인 달무리징후(halo sign)는 출혈을 동반한 혈관 침범의 단서가 될 수 있지만 아스페르길루스에만 나타나는 형태는 아니다. 반대로 비호중구감소 숙주나 기도 중심 질환에서는 전형적인 달무리가 뚜렷하지 않을 수 있다. 특정 영상 기호의 유무를 진단의 단일 관문으로 삼기보다 손상의 분포와 숙주 조건을 대응시킨다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.011",
+      "type": "paragraph",
+      "markdown": "공동화나 공기초승달징후는 병변의 경과와 면역 회복 과정에서 나타날 수 있다. 치료 뒤 병변 크기가 일시적으로 증가하는 경우에는 면역 회복에 따른 염증과 감염의 진행을 구분해야 한다. 다만 영상 악화를 모두 회복 반응으로 설명하면 출혈이나 새로운 감염을 놓칠 수 있다. 증상, 산소화, 면역세포의 변화, 항진균제 노출과 영상 시점을 함께 검토하고 임상적으로 악화하는 환자의 재평가를 정기 촬영 일정 때문에 미루지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.012",
+      "type": "paragraph",
+      "markdown": "영상은 검체 채취 방법을 정하는 데에도 사용된다. 말초의 국소 결절은 기도를 통해 얻은 세척액이 병변을 충분히 대표하지 못할 수 있고, 중심 기도 병변은 기관지 관찰이 직접적인 정보를 줄 수 있다. 기관지폐포세척(bronchoalveolar lavage, BAL)은 배양과 세포검사, 항원 또는 핵산검사를 결합할 기회를 제공한다. 그러나 심한 저산소혈증이나 출혈 위험이 크면 시술의 안전성과 대체 검체를 함께 판단해야 하며, 조직 확인만을 위해 불필요한 위험을 감수하지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "배양·항원·핵산의 서로 다른 의미"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.014",
+      "type": "paragraph",
+      "markdown": "호흡기 배양에서 아스페르길루스를 확보하면 종 동정과 감수성 평가로 이어갈 수 있다. 하지만 기도 집락화나 환경 오염으로도 검출될 수 있어 검체의 질과 손상 부위의 합치를 확인한다. 반대로 침습 질환에서 배양이 음성인 경우도 적지 않으며 혈액배양에 기대어 폐 아스페르길루스증을 배제하기 어렵다. 배양과 조직은 서로 보완하는 정보이며, 조직에서 균사와 조직 손상이 함께 관찰되면 침습을 지지하는 근거의 성격이 달라진다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.015",
+      "type": "paragraph",
+      "markdown": "갈락토만난(galactomannan, GM)은 진균의 세포벽 성분을 이용하는 항원검사다. 혈청에서의 검출은 숙주와 침범 방식의 영향을 받으며 혈액종양·조혈모세포이식 환자에서 평가된 성능을 다른 집단에 그대로 적용할 수 없다. 국소 기도 병변에서는 혈청 결과보다 BAL 결과가 더 많은 정보를 줄 수 있지만, 검체별 기준과 분석법을 구분해야 한다. 혈청과 BAL의 수치를 동일한 척도처럼 비교하거나 한 검체의 판정 기준을 다른 검체에 옮기지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.016",
+      "type": "paragraph",
+      "markdown": "사상균에 활성이 있는 예방 또는 치료 약제를 이미 투여하면 항원과 배양의 검출 가능성이 달라진다. 따라서 예방 중의 혈청 GM 음성이 새 호흡기 병변의 진균 원인을 충분히 배제하지는 않는다. 양성의 경우에도 다른 진균과의 교차반응, 검체 처리와 노출을 검토한다. 선행 약제의 종류와 시작일을 결과지와 함께 기록하면 검사 전 확률과 검사 성능이 동시에 변하는 상황을 설명할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.017",
+      "type": "paragraph",
+      "markdown": "아스페르길루스 핵산검사는 검사 표적과 검체, 추출·증폭 방법에 따라 성능이 달라진다. 유전물질의 검출은 균을 확인하는 데 도움을 주지만 살아 있는 균의 존재와 조직 침범을 동시에 입증하는 것은 아니다. 일부 검사에서 아졸 내성 관련 변이를 함께 탐색할 수 있으나, 특정 변이가 없다는 결과가 모든 내성 기전을 배제하지는 않는다. 배양을 얻을 기회를 유지하면 표현형 감수성과 분자 표지를 연결할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "치료 표적과 실제 노출을 연결한다"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.019",
+      "type": "paragraph",
+      "markdown": "침습성 아스페르길루스증의 약물 치료는 균사의 성장과 확산을 억제하는 데 목적이 있다. 보리코나졸 등 활성이 있는 약제의 선택에는 균종, 과거 아졸 노출, 내성 가능성과 감염 부위가 관여한다. 칸디다혈증에 적합한 초기 약물의 원칙을 모든 사상균 감염에 그대로 적용할 수는 없다. 특히 뮤코르진균증과의 감별은 선택한 약제가 원인체를 충분히 덮는지에 영향을 주므로, 형태와 검체 결과를 얻으면 초기 가정을 다시 검토한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.020",
+      "type": "paragraph",
+      "markdown": "아졸계 약물은 흡수와 대사, 병용 약물에 따라 노출이 달라질 수 있어 치료약물농도감시(therapeutic drug monitoring, TDM)가 도움이 되는 상황이 있다. 농도가 낮으면 감수성 균이라도 충분한 효과를 얻기 어렵고, 과도한 노출은 독성의 부담을 높일 수 있다. 그러나 혈중 농도 하나가 폐 병변의 활성과 면역 회복을 대신 평가하지는 않는다. 채혈 시점, 투약 이력, 간기능과 상호작용을 확인해야 농도 측정이 처방 조정의 근거가 된다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.021",
+      "type": "paragraph",
+      "markdown": "반응이 불충분하면 흡수 불량이나 상호작용, 내성, 다른 사상균 또는 동시감염을 나누어 평가한다. 예방 중 발생한 돌파 감염에서는 기존 약제에 노출되었다는 사실이 원인체와 감수성의 사전 가정을 바꾼다. 병변을 다시 채취할 필요와 약제 변경의 시급성은 환자의 안정성에 따라 달라진다. 가능하면 배양과 감수성 정보를 확보하되 결과를 기다리는 동안 진행성 침범을 방치하지 않는 판단이 필요하다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.022",
+      "type": "heading",
+      "level": 2,
+      "text": "면역 회복과 경과를 읽는 시간축"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.023",
+      "type": "paragraph",
+      "markdown": "치료 경과는 발열의 소실만으로 판단하지 않는다. 호흡 기능과 새로운 파종 소견, 영상, 적합한 경우 항원 추세를 함께 평가한다. 호중구 회복이나 면역억제 감소는 진균 조절에 유리할 수 있지만 염증의 강도를 바꾸므로 영상과 증상이 같은 속도로 호전되지 않을 수 있다. 특정 항원의 음전만을 치료 종료의 충분조건으로 사용하면 남은 병변이나 계속되는 면역억제를 놓칠 수 있어, 병원체와 숙주의 변화가 함께 기록되어야 한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.024",
+      "type": "paragraph",
+      "markdown": "고위험 환자의 예방에서는 공사 먼지와 공기 중 포자 노출을 줄이는 환경 관리가 약물 예방과 다른 단계에 작용한다. 예방 약제를 복용 중이어도 새로운 임상 병변에 대한 평가가 필요하며, 예방으로 발생 위험이 낮아졌다는 사실과 발생한 감염을 치료할 능력은 구분된다. 이후 항암치료나 이식 관련 면역억제를 계속해야 한다면 이전 침습 감염의 잔여 상태가 새 치료 계획에 영향을 준다. 과거 감염의 조절과 앞으로의 재활성 위험을 함께 검토한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis.b.025",
+      "type": "table",
+      "data": {
+        "title": "아스페르길루스 자료의 역할",
+        "columns": [
+          "자료",
+          "알 수 있는 점",
+          "해석 조건"
+        ],
+        "rows": [
+          [
+            "CT",
+            "손상의 분포·채취 위치",
+            "기호만으로 균종 확정 불가"
+          ],
+          [
+            "BAL/배양",
+            "하기도의 진균학 자료",
+            "집락·오염·시술 안전성"
+          ],
+          [
+            "혈청/BAL GM",
+            "각 구획의 항원",
+            "숙주·선행 약물·방법"
+          ],
+          [
+            "PCR/감수성",
+            "균/일부 표지·표현형",
+            "검출 범위·장기 침범·노출"
+          ]
+        ]
+      }
+    }
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "감염내과·해당 장기 전문의의 독립 검수 미실시",
+      "국내 검사법·감수성 판정 체계와 가용 약제 및 숙주별 상세 진료의 별도 검토 필요"
+    ]
+  }
+}

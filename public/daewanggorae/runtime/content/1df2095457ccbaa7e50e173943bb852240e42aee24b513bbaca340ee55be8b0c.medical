@@ -1,0 +1,185 @@
+{
+  "id": "breast-surgery.breast-cancer-local-care.breast-operation",
+  "subjectId": "breast-surgery",
+  "chapterId": "breast-cancer-local-care",
+  "path": "domains/06-surgery/subjects/breast-surgery/chapters/breast-cancer-local-care/sections/breast-surgery.breast-cancer-local-care.breast-operation.json",
+  "title": {
+    "ko": "유방보존과 유방절제의 선택 원리",
+    "en": "Principles of Choosing Breast Conservation and Mastectomy"
+  },
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.lo.01",
+      "text": "유방보존·유방절제를 방사선·전신치료와 함께 비교한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.lo.02",
+      "text": "침윤암·DCIS 절제연과 지침별 추가 수술 조건을 구별한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.lo.03",
+      "text": "형태·기능·재건·환자 선호를 수술 계획에 반영한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "유방보존은 수술과 후속 치료의 결합이다"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.002",
+      "type": "paragraph",
+      "markdown": "유방보존치료는 암을 포함한 유방 조직을 절제하고 적절한 방사선치료를 연결하여 국소 조절을 얻는 치료 전략이다. 선택된 조기 침윤암에서 유방보존치료와 유방절제의 생존 결과가 동등하다는 근거는 두 치료가 모두 적절히 시행된 집단의 비교에서 형성되었다. 따라서 보존수술의 가능성을 판단할 때에는 암을 제거할 수 있는지뿐 아니라 이후 방사선치료와 필요한 전신치료를 받을 수 있는지도 함께 검토한다. 절제량이 적다는 이유만으로 치료 전체가 항상 간단하거나 부담이 작아지는 것은 아니다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.003",
+      "type": "paragraph",
+      "markdown": "유방절제는 유방 안의 넓은 병변을 제거할 수 있지만 보이지 않는 전신 질환을 대신 치료하지 않는다. 수술 뒤 약물치료의 필요성은 종양의 생물학과 전신 재발 위험에 따라 남을 수 있으며, 흉벽·구역 림프절 방사선치료가 필요한 경우도 있다. 유방을 전부 제거하면 모든 재발이 사라지고 방사선이나 약물도 필요 없다는 이해는 치료 목표를 혼동한다. 수술 전에는 예상되는 전체 치료 경로를 설명하여 수술 이름에 대한 기대와 실제 얻을 수 있는 효과를 맞춘다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.004",
+      "type": "paragraph",
+      "markdown": "보존 가능성에는 종양의 절대 크기보다 종양과 유방의 크기 비율 및 전체 병변의 분포가 중요하다. 같은 크기의 암도 유방이 작거나 중요한 형태를 크게 바꾸는 위치에 있으면 절제 뒤 결과가 달라진다. 여러 병소를 함께 제거해야 하는 경우에는 전체 절제량과 남길 조직의 혈류·형태, 절제연 확인을 검토한다. 영상상 범위가 넓더라도 선행치료에 반응하여 선택지가 바뀔 수 있고, 반대로 작은 침윤 초점 주위의 넓은 관내 병변이 보존을 제한할 수 있다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.005",
+      "type": "paragraph",
+      "markdown": "암이 넓게 흩어져 충분한 절제연 확보가 어렵거나 반복 절제 뒤에도 양성 절제연이 남는 경우에는 유방절제의 이득을 검토한다. 염증성 유방암은 통상적인 유방보존 대상과 다른 치료 경로를 요구한다. 이전 방사선치료, 결합조직질환과 같은 조건은 새로운 조사 계획의 안전성을 바꿀 수 있지만 모든 상황을 같은 절대 금기로 단순화하지 않는다. 진료 경험과 현재 가능한 방사선 전략, 예상되는 국소 제어와 합병증을 함께 평가해야 한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "절제연이 말해 주는 것과 말해 주지 않는 것"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.007",
+      "type": "paragraph",
+      "markdown": "절제연은 절제한 조직의 경계와 암세포 사이의 관계를 병리학적으로 평가한 결과다. 검체의 방향과 경계 표기가 정확해야 어느 쪽에 추가 절제가 필요한지 연결할 수 있다. 잉크가 묻은 경계에 암세포가 닿는 양성 절제연은 암이 남아 있을 가능성을 높이는 정보다. 반면 음성 절제연의 폭을 계속 넓히는 일이 항상 추가적인 국소 재발 감소로 이어지는지는 별도의 근거가 필요하다. 경계의 종양 유무와 안전한 폭의 선택은 관련되지만 같은 판단은 아니다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.008",
+      "type": "paragraph",
+      "markdown": "SSO–ASTRO의 침윤암 절제연 합의는 조기 침윤암에 유방보존수술과 전유방 방사선치료를 시행하는 맥락에서 잉크에 종양이 닿지 않는 기준을 지지한다. 이 근거는 폭이 더 넓은 음성 절제연을 얻기 위해 정상 조직을 계속 제거할 때의 추가 이득이 뚜렷하지 않다는 판단과 연결된다. 암의 등급이 높거나 젊다는 이유만으로 모든 음성 절제연을 같은 넓이까지 재절제하는 근거는 아니다. 적용하는 병변이 침윤암인지와 예정된 후속 치료를 함께 확인한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.009",
+      "type": "paragraph",
+      "markdown": "순수 DCIS에서는 관을 따라 남아 있을 병변과 국소 재발의 문제가 있어 침윤암의 절제연 원칙을 그대로 적용하지 않는다. SSO–ASTRO–ASCO 2016 합의는 전유방 방사선치료를 받는 DCIS에서 2 mm를 적절한 음성 절제연의 기준으로 제시한다. 다만 음성이면서 2 mm보다 좁다는 사실만으로 유방절제를 요구하지 않으며, 추가 절제의 필요성은 잔여 병변 가능성과 다른 위험을 함께 검토한다. 방사선치료를 생략하는 상황까지 같은 기준의 효과가 검증되었다고 확대하지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.010",
+      "type": "paragraph",
+      "markdown": "절제연 권고는 기관·국가와 판본에 따라 세부 접근이 다를 수 있다. NICE NG101의 2024 권고는 잉크에 암이 닿으면 추가 수술을 제안하고, 침윤암에서 0 mm 초과 1 mm 미만 또는 순수 DCIS에서 0 mm 초과 2 mm 미만이면 추가 수술을 고려하도록 구분한다. 이때 환자의 상황·동반 질환·종양 특성과 방사선 등 후속 치료를 함께 논의한다. 이 조건을 미국 합의의 기준과 합쳐 하나의 보편적 재절제 숫자로 만들지 않고 실제 적용 지침을 명시한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.011",
+      "type": "paragraph",
+      "markdown": "재절제 여부는 병리 결과와 수술·영상의 일치성을 통해 결정한다. 경계의 어느 방향에 얼마나 넓은 종양이 있는지, 잔여 석회화와 병소가 의심되는지, 추가 절제로 적절한 형태를 유지할 수 있는지가 중요하다. 이미 제거한 피부나 근막 방향의 경계와 더 제거할 유방 조직이 있는 방향도 임상적으로 다를 수 있다. 방사선치료가 양성 절제연의 문제를 무조건 상쇄한다고 보거나, 좁은 경계 하나만으로 모든 보존 전략을 포기하지 않도록 전체 자료를 연결한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.012",
+      "type": "heading",
+      "level": 2,
+      "text": "방사선 계획이 수술 선택에 미치는 영향"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.013",
+      "type": "paragraph",
+      "markdown": "전유방 방사선치료는 남은 유방 안의 현미경적 병변을 제어하여 같은 쪽 유방의 재발 위험을 낮추는 목적을 가진다. 일부 선택된 저위험군에서는 방사선 생략이나 부분유방 조사가 논의될 수 있으나, 연령·종양 특성·절제연·내분비치료 등 검증된 조건과 맞는지 확인해야 한다. 보존수술을 받았다는 이유만으로 방사선이 항상 동일한 범위로 시행되는 것도, 나이가 많다는 한 조건만으로 언제나 생략할 수 있는 것도 아니다. 생략의 대가는 주로 어떤 재발 위험의 변화인지 설명한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.014",
+      "type": "paragraph",
+      "markdown": "유방절제 뒤의 방사선은 흉벽과 구역 림프절의 잔여 위험을 다룬다. 림프절 부담과 국소 침범, 절제연 및 선행치료 전후의 자료는 조사 필요성과 범위를 바꾼다. 따라서 재건을 계획하는 시점에 방사선 가능성을 미리 논의해야 한다. 수술 뒤에 병리 결과가 추가되어 계획이 바뀔 수 있다는 점도 설명한다. 방사선을 피하려는 목적으로 더 큰 수술을 선택했지만 결과적으로 방사선이 필요한 경우, 수술 전 전달한 정보의 범위가 환자의 기대와 치료 수용에 큰 영향을 준다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.015",
+      "type": "paragraph",
+      "markdown": "방사선치료를 실제로 받을 수 있는지는 의학적 적합성뿐 아니라 이동·돌봄·직장과 치료 일정의 부담에도 영향을 받는다. 이러한 조건은 환자 선호의 배경이며, 치료 효과가 비슷한 선택지 사이에서 의미 있는 차이가 된다. 다만 접근의 어려움을 곧바로 특정 수술의 의학적 우월성으로 설명하지 않는다. 가능한 조사 일정과 지원 체계를 함께 검토한 뒤 수술·재건·약물치료의 연속성을 평가하면, 환자는 선택의 이유와 이후 필요한 치료를 더 정확히 이해할 수 있다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "형태와 기능을 고려하는 재건의 선택"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.017",
+      "type": "paragraph",
+      "markdown": "종양성형수술은 암의 적절한 절제와 유방 형태의 보존을 함께 추구하는 접근이다. 더 큰 절제를 가능하게 할 수 있지만 절제연 평가가 쉬워지거나 재발 위험이 자동으로 줄어드는 보증은 아니다. 조직의 재배치 뒤에는 원래 종양 자리와 수술 부위를 병리·영상·방사선팀이 추적할 수 있어야 한다. 형태의 개선과 국소 치료의 정확성을 함께 계획해야 하며, 최종 병리에서 추가 절제가 필요한 경우 어떤 선택지가 남는지도 수술 전에 검토한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.018",
+      "type": "paragraph",
+      "markdown": "유방절제 뒤 재건은 즉시 시행하거나 이후로 미룰 수 있고, 재건하지 않는 선택도 가능하다. 보형물과 자가조직은 수술 부담과 회복 기간, 장기 관리가 다르며 동반 질환과 이전 치료에 따라 적합성이 바뀐다. 재건은 유방의 외형을 회복하는 목적을 가지지만 감각과 기능이 원래대로 완전히 돌아오는 것을 뜻하지 않는다. 환자가 중요하게 여기는 신체상과 추가 수술에 대한 태도, 장기 합병증과 추후 치료 계획을 포함해 선택한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.019",
+      "type": "paragraph",
+      "markdown": "방사선치료는 재건 부위의 섬유화와 통증, 모양 변화 및 일부 재건 실패의 위험에 영향을 줄 수 있다. 따라서 즉시 재건과 지연 재건의 비교에는 방사선 가능성과 상처 회복, 보조치료 시작의 지연 위험이 포함된다. 방사선이 필요할 수 있다는 이유만으로 모든 즉시 재건을 배제하는 접근도 적절하지 않다. 외과·성형외과·방사선종양학과가 가능한 경로와 불확실한 최종 병리 조건을 함께 검토해야 수술 뒤 선택지가 뜻밖에 좁아지는 일을 줄일 수 있다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "환자가 선택하는 범위와 남는 위험"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.021",
+      "type": "paragraph",
+      "markdown": "수술에 대한 선호는 보존에 대한 희망뿐 아니라 재발의 두려움, 반복 수술에 대한 부담과 신체상, 치료를 받는 생활 조건에 의해 형성된다. 동등한 생존 근거가 적용되는 집단이라도 두 선택의 재수술·방사선·재건 부담은 같지 않다. 환자의 선택을 존중하려면 먼저 수술 범위를 늘릴 때 줄어드는 위험과 남는 전신 위험을 구체적으로 설명해야 한다. 확인된 반대쪽 병변이 없는 상황에서 예방적 수술을 논의하는 문제는 현재 유방암의 치료와 구분하여 다룬다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.022",
+      "type": "paragraph",
+      "markdown": "최종 수술 계획은 병변의 전체 지도와 절제연 확보 가능성, 방사선·전신치료의 연계 및 환자의 선호를 함께 반영한다. 수술 후에는 실제 검체의 침윤 크기와 관내 성분·절제연·림프절 결과를 처음 계획과 비교한다. 결과가 예상과 다르면 추가 절제나 후속 치료의 필요성을 다시 평가한다. 수술 선택은 처음 결정으로 끝나는 일이 아니라 확인된 자료가 늘어날 때마다 종양학적 조절과 형태·기능·삶의 부담 사이의 균형을 갱신하는 과정이다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.breast-operation.b.023",
+      "type": "table",
+      "data": {
+        "title": "수술 선택에 포함되는 치료 전체",
+        "columns": [
+          "관점",
+          "보존치료",
+          "유방절제"
+        ],
+        "rows": [
+          [
+            "유방 내 조절",
+            "병소 절제와 적절한 방사선 연계",
+            "넓은 유방 조직 제거와 잔여 위험 평가"
+          ],
+          [
+            "후속 치료",
+            "일부 예외를 제외한 방사선 계획 중요",
+            "병리·위험에 따라 방사선이 남을 수 있음"
+          ],
+          [
+            "형태·기능",
+            "절제량·위치·종양성형 계획",
+            "재건 여부·시점·장기 부담"
+          ],
+          [
+            "전신 위험",
+            "생물학에 맞는 약물치료 검토",
+            "큰 절제가 전신치료를 대체하지 않음"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 유방외과 전문의 검수 미실시",
+      "실제 호스트 UI의 이동·스크롤 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

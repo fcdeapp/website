@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "epidemiology.design-measures-causality.validity-causal-target",
+  "subjectId": "epidemiology",
+  "chapterId": "design-measures-causality",
+  "title": {
+    "ko": "타당도·인과 목표와 결과 적용",
+    "en": "Validity, Causal Targets and Application of Findings"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/epidemiology/chapters/design-measures-causality/sections/epidemiology.design-measures-causality.validity-causal-target.json",
+  "learningObjectives": [
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.lo.01",
+      "text": "인과 질문과 교환가능성·양성확률·일관성의 조건을 연결한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.lo.02",
+      "text": "설계·분석에서 교란·선택·측정·역인과를 다루는 한계를 평가한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.lo.03",
+      "text": "표적 집단으로의 전달 조건과 정책 판단의 추가 근거를 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.001",
+      "type": "heading",
+      "text": "인과 질문을 먼저 고정하기",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.002",
+      "type": "paragraph",
+      "markdown": "타당한 추론은 관찰된 비교가 어떤 질문에 답하는지 정하는 데서 시작한다. 누구에게 언제 어떤 중재를 적용하는 전략과 무엇을 비교하며, 어느 기간의 어떤 결과를 보려는지가 명확해야 한다. 약제를 한 번 처방하는 전략과 지속 복용을 지원하는 전략은 같은 노출 표제 아래에서도 다른 개입이다. 결과가 특정 증상의 변화인지 첫 입원인지 사망인지에 따라서도 필요한 자료와 경쟁 사건의 의미가 달라진다. 효과라는 표현에 앞서 비교의 대상과 시간을 고정해야 한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.003",
+      "type": "paragraph",
+      "markdown": "추정목표는 알고 싶은 비교를 뜻하며, 그 값을 구하기 위해 사용하는 통계 방법이나 계산 결과와 구분된다. 같은 추정목표를 여러 방법으로 추정할 수 있고, 같은 회귀 모형도 분석 대상과 시간 정의에 따라 다른 목표를 겨냥할 수 있다. 분석법의 이름이 정교하다는 이유로 질문이 적절하게 정의되었다고 볼 수 없다. 무작위시험의 배정·추적과 비교에서 확인한 목표와 관찰의 연결은 관찰자료에서도 필요하며, 자료가 크다는 사실이 이 연결을 대신하지 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.004",
+      "type": "paragraph",
+      "markdown": "관찰자료로 치료 시작의 효과를 평가한다면 가능한 표적 시험의 구조를 먼저 기술할 수 있다. 참여 기준을 충족한 시점에 두 전략 중 무엇을 선택할 수 있었는지, 그때부터 어떤 결과를 같은 방식으로 확인할지를 정한다. 이 틀은 실제로 무작위배정을 했다는 뜻이 아니다. 관찰자료에서 모사할 부분과 모사할 수 없는 배정의 차이를 드러내는 방식이다. 시작점과 추적을 정렬해도 치료 선택의 원인을 충분히 측정하지 못했다면 인과 해석의 불확실성은 남는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.005",
+      "type": "heading",
+      "text": "비교 가능성의 조건",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.006",
+      "type": "paragraph",
+      "markdown": "조건부 교환가능성은 측정해 고려한 조건 안에서 실제로 다른 전략을 받은 집단이 같은 전략을 받았더라면 비교 가능한 결과를 보였을 것이라는 가정과 관련된다. 환자 상태가 치료 선택과 예후에 영향을 주면 그 조건을 고려하지 않은 비교는 치료 영향과 원래 위험을 섞는다. 편향·교란·효과수정의 기초를 전제로, 어떤 변수의 어느 시점 측정이 이 비교를 가능하게 하는지까지 확인해야 한다. 자료에서 균형이 좋아졌다는 사실만으로 미측정 원인의 영향이 사라졌다고 증명할 수는 없다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.007",
+      "type": "paragraph",
+      "markdown": "양성확률 조건은 표적 집단에서 필요한 조건별로 비교할 전략을 실제로 받을 가능성이 있어야 한다는 뜻이다. 특정 상태의 환자는 모두 같은 치료만 받았다면, 그 상태에서 다른 치료의 결과를 자료만으로 직접 비교할 근거가 없다. 회귀식이 숫자를 출력해도 관찰되지 않은 조합을 모형으로 외삽한 것일 수 있다. 비교가 겹치는 범위로 대상을 제한할 수 있으나 그때에는 원래 전체 집단과 다른 질문이 된다. 제한 후 얻은 결과를 제외된 환자에게 자동 적용하지 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.008",
+      "type": "paragraph",
+      "markdown": "일관성은 관찰한 중재를 받은 결과가 명확히 정의한 해당 전략의 잠재적 결과와 연결되어야 한다는 조건이다. 같은 노출 범주 안에 강도와 기간, 제공 방식이 매우 다른 중재를 섞으면 무엇을 바꾸었을 때의 효과인지 불분명해진다. 약제 이름 외에 시작 시점과 지속 규칙, 동반 지원이 필요한 이유다. 또한 한 사람의 중재가 다른 사람의 결과에 영향을 주는 상황에서는 개인별 독립 개입만으로 질문을 정의하기 어려울 수 있다. 그 영향이 예상되면 집단과 제공 범위까지 명시한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.009",
+      "type": "paragraph",
+      "markdown": "이 조건들은 관찰된 자료의 적합도 하나로 모두 확인되지 않는다. 서로 다른 분석 방법에서 비슷한 결과가 나와도 같은 측정 오류나 미측정 교란을 공유할 수 있다. 반대로 결과가 달라지면 무조건 한 방법이 틀렸다고 결론내리기보다, 분석 대상과 조정 조건, 결측 가정이 달라진 부분을 찾는다. 인과 추론의 설득력은 가정의 개수보다 질문과 자료 생성 과정에 맞는 가정을 명시하고 그 취약한 부분을 검토하는 데 달려 있다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.010",
+      "type": "heading",
+      "text": "설계와 분석의 역할 나누기",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.011",
+      "type": "paragraph",
+      "markdown": "설계에서는 원천집단과 시작점을 맞추고 비교 가능한 전략을 정의하며 필요한 교란 정보를 결과 전에 확보한다. 분석은 그렇게 확보한 자료에서 조건별 차이를 조정하거나 공통 집단으로 표준화하는 역할을 할 수 있다. 연구가 시작되기 전의 중증도를 측정하지 않았다면 나중의 복잡한 모형이 그 정보를 자동으로 만들어 주지는 않는다. 누락된 정보를 대신하는 변수를 사용하더라도 그것이 원래 조건을 얼마나 반영하는지 별도 근거가 필요하다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.012",
+      "type": "paragraph",
+      "markdown": "조정 변수는 결과와 통계적으로 관련된 모든 항목을 넣는 방식으로 정하지 않는다. 중재 이후 생긴 변수는 효과의 일부를 전달하거나 추적에 남는 과정과 관련될 수 있어, 목표에 따라 조건화가 비교를 바꾼다. 기존 입문 절의 매개변수·충돌변수 구분을 전제로 발생 순서와 인과적 위치를 검토한다. 총효과를 묻는지 직접 경로의 효과를 묻는지에 따라 필요한 비교가 달라지므로, 조정했다는 단어만으로 더 타당한 결과라고 평가하지 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.013",
+      "type": "paragraph",
+      "markdown": "시간에 따라 바뀌는 중증도가 이후 치료를 결정하고 이전 치료의 영향도 받는다면, 한 번의 기초 조정으로 충분하지 않을 수 있다. 그렇다고 모든 시점의 중증도를 보통 회귀식에 동시에 넣는 것이 항상 해결책도 아니다. 이전 치료가 만든 변화의 경로를 막거나 잘못된 조건화를 만들 수 있기 때문이다. 이 경우 반복 측정과 전략의 정의, 시간 순서를 반영한 별도의 방법과 가정이 필요하다. 필요한 자료가 없는 상황을 계산법의 이름으로 가려서는 안 된다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.014",
+      "type": "heading",
+      "text": "선택과 측정의 경로",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.015",
+      "type": "paragraph",
+      "markdown": "연구 참여와 추적 지속은 관찰할 자료의 범위를 결정한다. 자료가 확보된 사람만 남기는 과정이 노출과 예후에 함께 관련되면 최종 표본의 비교가 원천집단의 비교와 달라질 수 있다. 결과를 확인한 사람의 수가 많아도 제외된 사람에게 특정 위험이 집중되어 있으면 영향을 무시하기 어렵다. 등록부터 분석까지 단계별 수와 제외 이유를 연결하면 어떤 선택이 어디에서 생겼는지 검토할 수 있다. 이 정보는 표본 크기를 하나의 숫자로 제시하는 것으로 대체되지 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.016",
+      "type": "paragraph",
+      "markdown": "결측을 보완하거나 선택 확률로 가중하는 방법은 관찰된 변수로 누락 과정을 설명할 수 있다는 등의 가정에 의존한다. 어떤 상태에서는 결과가 거의 관찰되지 않으면 가중치가 커져 추정이 불안정해질 수도 있다. 방법을 사용했다는 사실보다 누락 원인을 무엇으로 측정했고 어떤 자료가 극단적인 비중을 갖는지 확인해야 한다. 보완 전후의 표본과 결과를 제시하고 가정을 달리한 분석을 비교하면, 계산된 한 값 뒤에 있는 취약성을 드러낼 수 있다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.017",
+      "type": "paragraph",
+      "markdown": "측정 오류는 표본이 커져도 지속될 수 있다. 실제 질환 발생 대신 진단 코드나 검사 시행을 결과로 사용하면 의료 접근성과 평가 빈도가 결과에 들어갈 수 있다. 노출군에서 추적 검사가 더 잦다면 더 많은 사건이 발견될 기회를 갖는다. 이때 기록된 진단의 차이가 생물학적 발생의 차이인지 구분하려면 결과 정의의 검증과 관찰 기회의 비교가 필요하다. 모든 사람에게 같은 코드 목록을 적용했다는 사실만으로 같은 질환 상태를 같은 정확도로 측정했다고 볼 수 없다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.018",
+      "type": "paragraph",
+      "markdown": "역인과는 질환 과정이 노출을 바꾸는 방향에서 생길 수 있다. 진단 전에 측정한 체중이나 행동도 이미 진행 중인 질환의 영향을 받았을 수 있으므로, 기록 날짜가 진단보다 앞선다는 사실만으로 원인 방향이 정해지지 않는다. 생물학적으로 가능한 잠복 기간과 증상 전 변화를 고려하고, 시작 직후 사건을 제외하는 등 분석을 바꿀 때에는 바뀐 대상과 시간도 밝혀야 한다. 이런 분석은 가정을 점검하는 근거가 될 수 있으나 모든 역인과를 제거했다는 증명은 아니다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.019",
+      "type": "heading",
+      "text": "표적 집단으로 옮기는 조건",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.020",
+      "type": "paragraph",
+      "markdown": "연구 내부의 비교가 타당하더라도 다른 집단에 같은 평균 효과가 적용되는지는 별도의 질문이다. 연관성·절대위험과 인구집단 영향에서 보듯 기준 위험과 효과수정 요인의 분포가 바뀌면 평균 절대 효과가 달라질 수 있다. 표적 집단의 연령·중증도만 대략 비슷하다는 설명보다, 효과를 바꿀 것으로 예상되는 조건과 실제 중재 제공 방식이 어떻게 다른지 검토해야 한다. 이 차이를 알 수 없으면 적용 범위의 불확실성으로 남겨야 한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.021",
+      "type": "paragraph",
+      "markdown": "표준화나 가중으로 표적 집단의 구성을 반영하려면 그 집단의 관련 변수 분포와 연구 안에서 대응되는 비교 정보가 필요하다. 특정 환자군이 연구에서 완전히 제외되어 있으면 단순히 가중치를 바꾸어 그들의 효과를 직접 관찰한 것처럼 만들 수 없다. 측정한 조건 안에서 효과를 옮길 수 있다는 가정도 필요하다. 표적 집단을 좁혀 가능한 비교를 만들 수 있지만, 그렇게 얻은 결론과 처음 의도한 전체 집단의 결론은 구분하여 보고한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.022",
+      "type": "paragraph",
+      "markdown": "진료와 정책에서 중재를 실행하는 과정은 연구에서의 제공과 다를 수 있다. 등록된 환자는 반복적인 지원을 받았지만 실제 사업에서는 접근과 지속 참여가 제한될 수 있고, 비교군의 표준 진료도 지역과 시기에 따라 달라질 수 있다. 같은 치료명이라는 이유만으로 같은 전략을 구현했다고 판단하기 어렵다. 연구 결과를 옮길 때에는 대상자의 차이와 제공 방식의 차이를 함께 명시해야 효과가 달라질 가능성이 어디에서 생기는지 설명할 수 있다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.023",
+      "type": "heading",
+      "text": "관찰 결과와 정책 결정",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.024",
+      "type": "paragraph",
+      "markdown": "정책 판단은 어떤 변화가 어떤 결과를 만들 것인가라는 인과적 근거 외에도 위해, 실행 가능성, 접근성과 분배의 문제를 포함한다. 관찰된 연관이 크다는 사실만으로 그 노출을 바꾸는 구체적 정책이 가능하거나 같은 효과를 만든다고 보장되지 않는다. 반대로 모든 인과 불확실성이 사라질 때까지 아무 판단도 할 수 없다는 뜻도 아니다. 이용 가능한 근거와 가정을 명시하고, 결정 이후 무엇을 관찰하여 계획을 수정할지 정하는 방식으로 판단을 구조화할 수 있다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.validity-causal-target.b.025",
+      "type": "paragraph",
+      "markdown": "결과를 적용할 때에는 관찰한 사실, 그 사실에서 목표 효과를 추정하기 위해 둔 가정, 실제 선택에 추가한 가치 판단을 구분하여 전달한다. 불확실성이 큰 부분은 추가 자료 수집이나 시행 후 평가의 질문으로 남길 수 있다. 연구가 새로 제공한 정보와 자료만으로 답하지 못한 부분을 함께 제시하면, 연관을 곧바로 인과로 확정하거나 한계가 있다는 이유로 정보를 모두 버리는 양극단을 피할 수 있다. 비교의 범위와 조건을 보존하는 것이 연구 결과를 책임 있게 사용하는 기반이다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의·교육학적 검수 및 실제 호스트 UI 검증 미실시",
+      "역학적 가정·개입 정의와 실제 자료 생성 과정의 적합성은 적용 시 재평가 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "biostatistics.inference.uncertainty",
+    "epidemiology.causal-inference.bias-confounding",
+    "clinical-reasoning.diagnostic-process.probability-thresholds"
+  ]
+}

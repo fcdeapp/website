@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.002",
+      "sourceSha256": "cf7e53812a32b3fdea738ae48e4b5b13f444323b3ddd2dfa497816e3b75ccac9",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.003",
+      "sourceSha256": "39fa75817fa013487a3b6f0db63886df83e27ae581e772754027f12d55aa8aae",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.ccdea2b6a967624bc7be",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 14,
+            "exact": "암의 병기·분화도·치료반응",
+            "prefix": "",
+            "suffix": "에서 다루는 병기는 질병의 범위를 나타내는 체계이며"
+          },
+          "conceptId": "reader.section.oncology.principles.staging-and-response",
+          "targetDocumentId": "oncology.principles.staging-and-response"
+        },
+        {
+          "id": "ann.3816452c0bc75fcf5b2e",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 188,
+            "end": 225,
+            "exact": "영상 검출의 향상과 병기 분류, 치료 효과의 향상은 구별해야 한다.",
+            "prefix": "는 별도의 병기 체계와 임상 상황에 따라 정한다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "측정 조건·원인 추론 또는 치료 적용의 경계를 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_expert_certification"
+        }
+      ]
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.004",
+      "sourceSha256": "d60293bedbb623a759be519f1b2dedc83345a80e3b904071af469f5b5c06403e",
+      "sourceLengthUtf16": 210,
+      "annotations": [
+        {
+          "id": "ann.e81b8d34fbcb7f2a6a8d",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 88,
+            "end": 106,
+            "exact": "표적 추적자와 분자영상·치료 연계",
+            "prefix": " 주며 모든 종양에 동등한 민감도를 갖지 않는다. ",
+            "suffix": "에서 다루는 PSMA나 소마토스타틴수용체 영상은 또"
+          },
+          "conceptId": "reader.section.nuclear-medicine.pet-interpretation.targeted-tracers",
+          "targetDocumentId": "nuclear-medicine.pet-interpretation.targeted-tracers"
+        }
+      ]
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.006",
+      "sourceSha256": "bd31defb6317119fa628d4b7bf9d760f361ee02236f29035f9b3a1ffc3fee4b2",
+      "sourceLengthUtf16": 208,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.007",
+      "sourceSha256": "1baabc7c048fe42685622437b98766be75fc3525248718f5b4748692dfb26f96",
+      "sourceLengthUtf16": 205,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.008",
+      "sourceSha256": "3b8c214acb51146828de5259bead640b25e2d70c3c2d4c83d77a3835a31f6b42",
+      "sourceLengthUtf16": 208,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.009",
+      "sourceSha256": "21bdc06fc515381f463fbe711808e1179949f1eea2463e03b73844e760f2284a",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.010",
+      "sourceSha256": "6e9f112e1f652bf8e9515aaa1035a35913cc61ce2a1af3a76b19c8dfe93030b0",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.012",
+      "sourceSha256": "bd7f3aabdbb244c96332df5fd6ec8fe25bf9530ea7961d357412590afafc6add",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.013",
+      "sourceSha256": "995ccc1a78d6c934de52a8a0e0297bead7158c8f1754b467494dd466372a8469",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.015",
+      "sourceSha256": "eb16f14f9248941b8f1cbddb6e712ef74d84664e7723d24b2ac721134aefebe0",
+      "sourceLengthUtf16": 210,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.016",
+      "sourceSha256": "522d6efe9515892c85211c743236daea14b6fbcf2a9582b33ce6af26c176bfcc",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.018",
+      "sourceSha256": "38a9b57ad6e654872fc946b75cdf1ad0f34e93f6ea8a7b3ca874b0b735a814e5",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.019",
+      "sourceSha256": "4abfcdf5b42fcfd36ce66fa0b3038a280070f5245a00c05c1272aa64dcb15f1f",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.020",
+      "sourceSha256": "92a7a216629b99052a17992e409a56605f9760d8638c1f4afa024e2ed5dbed22",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.13fc618e736e7a33ec9a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 148,
+            "end": 183,
+            "exact": "이미 암이 있다는 사실이 새 병변의 원인까지 보증하지는 않는다.",
+            "prefix": " 확인의 위험·실현 가능성을 함께 판단해야 한다. ",
+            "suffix": " 단독으로 예상 밖의 부위에 나타난 소견에서는 별개"
+          },
+          "level": "key",
+          "reason": "측정 조건·원인 추론 또는 치료 적용의 경계를 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_expert_certification"
+        }
+      ]
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.021",
+      "sourceSha256": "f6ee0da6902d9d29fdfc54e88441caa5c68463ee4d4fc9e887fb50d637ffe64a",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.022",
+      "sourceSha256": "117df0a18b4c0834306f15cafc064390750ea921650aadfb56b8f27bec9c0e78",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.024",
+      "sourceSha256": "64362e152cb56e4015441519ac31026a9485c94268118cbed8b19514ab8a4877",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.025",
+      "sourceSha256": "30eea53c52b858c31bf7fa08521c8007124bde74cfcf8546220cf8f012db1cca",
+      "sourceLengthUtf16": 217,
+      "annotations": [
+        {
+          "id": "ann.d2e0e730b35c41c891f8",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 17,
+            "exact": "FDG의 정상 분포와 검사 조건",
+            "prefix": "",
+            "suffix": "에 관한 기록은 보고서 끝의 형식적인 항목이 아니라"
+          },
+          "conceptId": "reader.section.nuclear-medicine.pet-interpretation.fdg-biodistribution",
+          "targetDocumentId": "nuclear-medicine.pet-interpretation.fdg-biodistribution"
+        }
+      ]
+    },
+    {
+      "blockId": "nuclear-medicine.pet-interpretation.oncologic-pitfalls.b.026",
+      "sourceSha256": "164261cc4d4ca6338ceddbe6773c43edbad3d7f945f9dae98daf69c8e5e5c080",
+      "sourceLengthUtf16": 217,
+      "annotations": [
+        {
+          "id": "ann.8bbe4fc37388d62e6815",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 16,
+            "exact": "연속 PET와 치료반응의 해석",
+            "prefix": "",
+            "suffix": "은 이처럼 검출과 원인 판단을 분리한 뒤 시간에 따"
+          },
+          "conceptId": "reader.section.nuclear-medicine.pet-interpretation.serial-response",
+          "targetDocumentId": "nuclear-medicine.pet-interpretation.serial-response"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "toxicology.common-overdoses.cardiotoxic-drugs",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.002",
+      "sourceSha256": "c9110c7eec8672a4c5c94bc6f8a1c2b8243708ec59461d6d9d0a29ba9764ca82",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.003",
+      "sourceSha256": "8b250ab873b91f0d33f05c0b450e92a86b3148e0384bb709805a1b03a688eec1",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.005",
+      "sourceSha256": "e87893fba8e6a80e1ad9c929218592cef8070773d2d0faae140797d06b2062d3",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.006",
+      "sourceSha256": "5598b22a2b3341c00fcf7529bba3e8f1954e805a4885a114a5d08f4411146924",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.007",
+      "sourceSha256": "4acc2c481f41fb6283a0d29600f834dbab51339b1dbd929ee487c09f2a4fdea2",
+      "sourceLengthUtf16": 238,
+      "annotations": [
+        {
+          "id": "ann.8cdb97c5ea1b27a96132",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 176,
+            "end": 181,
+            "exact": "항부정맥제",
+            "prefix": "한 재분극 이상으로 해석하지 않는다. 기존 ",
+            "suffix": " 단원의 전도와 재분극 구별은 중독에서도 유"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.cardiology.arrhythmias.antiarrhythmic-risk",
+          "targetDocumentId": "cardiology.arrhythmias.antiarrhythmic-risk"
+        },
+        {
+          "id": "ann.26647d91223f63237ec2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 37,
+            "end": 42,
+            "exact": "고칼륨혈증",
+            "prefix": "나트륨통로 차단의 확진으로 읽지는 않는다. ",
+            "suffix": "과 기저 각차단, 허혈 등도 전도 이상을 만"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.electrolytes.potassium.distribution-excretion",
+          "targetDocumentId": "electrolytes.potassium.distribution-excretion"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.009",
+      "sourceSha256": "e1b2ca583fdc93e33cf97022369b0ee296a9b1fcc0b2aa47bbc29829a2da9cf4",
+      "sourceLengthUtf16": 207,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.010",
+      "sourceSha256": "e1989d71eb7a6b6ffc4662a6a36dbf8f1f0d0dddda0257d0b5f46f8522c7a1ff",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.011",
+      "sourceSha256": "0f3fe7025e52b59ac601cd438d25e14338308e623828576a12875c36dd9f9939",
+      "sourceLengthUtf16": 210,
+      "annotations": [
+        {
+          "id": "ann.e546a995c29eec4e6216",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 5,
+            "exact": "살리실산염",
+            "prefix": "",
+            "suffix": " 중독에서도 중탄산염이 사용되지만 그때의 조"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E02.salicylate-tox",
+          "targetDocumentId": "toxicology.common-overdoses.salicylates"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.013",
+      "sourceSha256": "d61a8ca69f3c129dd36307d243e526c6039b63ecd10266556041f244e54966e2",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.014",
+      "sourceSha256": "d23e60cf826cc7077868a3c943b0eab9fab338db49833a72f22502446bae4ea7",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.015",
+      "sourceSha256": "34b4c603d5baea1ed15ac7e3024a4c1f84d72353562c968fd6168a217083e9f5",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.017",
+      "sourceSha256": "d82f4fac6788d23e630e4405d6da5a92dd107ba96e1d011374d54dc592bed5ad",
+      "sourceLengthUtf16": 204,
+      "annotations": [
+        {
+          "id": "ann.e87610797f19b4c56d4a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 93,
+            "end": 114,
+            "exact": "심근 대사와 수축을 지원하는 데 있다.",
+            "prefix": " 높은 혈당을 낮추는 일상적인 교정과 달리 ",
+            "suffix": " 혈관 확장이 큰 경우에는 이와 별개로 혈관"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "중독에서 고용량 인슐린의 목적",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.018",
+      "sourceSha256": "302adfa82def4558c5e046161680cdc45a085b2960f1d4b1f280ba133933362f",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.020",
+      "sourceSha256": "61ac6b24f2e2357ef41d3be7efa7ef2039b5b24336c0e782ea7ffe1c2d6b799a",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.021",
+      "sourceSha256": "6d695a856ec907cb7c0c82010dbf28dace1493a552b0cc5a72f2b76ca4648d98",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.022",
+      "sourceSha256": "e53680e739676ade30d63af8f4e619d73f7a43b7be26df4421da2b0fdcf81c9a",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.024",
+      "sourceSha256": "2faf70c54fb6e5256b7268b1d86c6982dad008afc31f2e852379d7015fdc61de",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.025",
+      "sourceSha256": "2669427139ec82ed9d2a0bebc6f22e74aa464506d4263f447bcbb7ef1f0ea603",
+      "sourceLengthUtf16": 222,
+      "annotations": [
+        {
+          "id": "ann.a713fd42b087fd42d534",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 69,
+            "end": 90,
+            "exact": "전기적 포획과 맥박·혈압의 기계적 반응",
+            "prefix": "면 관류가 충분히 회복되지 않을 수 있다. ",
+            "suffix": "을 구분하는 이유다. 지질유제도 모든 지용성"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "리듬과 실제 관류의 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.026",
+      "sourceSha256": "110f90e8883a1298dca61611a2bef2dd45c19ebb062c52034a969acd91c7cbf7",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.028",
+      "sourceSha256": "e7c43389605b7b1eb8b335698c4b0fecb1f6082b06980b74a678f9f2e9c2d30f",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.259066f255e02edc966f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 159,
+            "end": 192,
+            "exact": "QT가 길다는 소견만으로 소탈롤의 체외 제거를 결정하는 방식",
+            "prefix": "로 투석 적응을 동일하게 적용하지 않는다. ",
+            "suffix": "도 권고의 임상 조건을 충분히 반영하지 못한"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "단일 심전도 소견보다 임상 조건을 반영하는 제거 판단",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.cardiotoxic-drugs.b.029",
+      "sourceSha256": "f9430b935e34e3a834bb6f0fe54f7754ef183d5cd265250bca8e1a4972a69d8f",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    }
+  ]
+}

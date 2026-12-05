@@ -176,9 +176,9 @@ function Question({
                 풀이 완료 · 학습 기록
               </Link>
             )}
-            <Link className={s.button} href={url("lesson", q.lessonId)}>
+            {!!q.lessonId && <Link className={s.button} href={url("lesson", q.lessonId)}>
               관련 교과서 읽기
-            </Link>
+            </Link>}
           </div>
         </section>
       ) : (

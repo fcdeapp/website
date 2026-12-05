@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pediatric-surgery.neonatal-obstruction.presentation-localization",
+  "subjectId": "pediatric-surgery",
+  "chapterId": "neonatal-obstruction",
+  "path": "domains/06-surgery/subjects/pediatric-surgery/chapters/neonatal-obstruction/sections/pediatric-surgery.neonatal-obstruction.presentation-localization.json",
+  "title": {
+    "ko": "신생아 장폐색의 증상과 위치 추론",
+    "en": "Presentation and Localization of Neonatal Intestinal Obstruction"
+  },
+  "learningObjectives": [
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.lo.01",
+      "text": "출생·수유·구토·팽만·태변의 시간축으로 폐쇄 위치와 완전성을 추론한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.lo.02",
+      "text": "체액·전해질·산염기 변화와 관류 위험을 연결한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.lo.03",
+      "text": "검사가 답하는 질문과 안정화·이송의 긴급성을 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.001",
+      "type": "heading",
+      "text": "출생 후 시간축에서 드러나는 통과 장애",
+      "level": 2
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.002",
+      "type": "paragraph",
+      "markdown": "신생아 장폐색은 수유한 내용물과 위장관 분비물, 삼킨 공기가 정상 경로를 따라 이동하지 못하는 상태다. 장관의 내강이 끊기거나 좁아진 구조적 폐쇄와 장벽 신경의 이상으로 내용물을 밀어내지 못하는 기능적 폐쇄가 같은 구토·팽만으로 나타날 수 있다. 출생 뒤 처음 증상이 나타난 시각은 출생 전 형성된 병변이 얼마나 일찍 드러났는지를 보여 주지만 병변의 발생 시각과 일치하지는 않는다. 수유 시작 전후의 변화, 위관 배액과 태변 기록을 함께 놓아야 통과 장애의 시간축을 해석할 수 있다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.003",
+      "type": "paragraph",
+      "markdown": "산전 초음파에서 위나 장의 확장과 양수과다증이 있었다면 출생 직후 평가의 출발점이 달라진다. 태아가 삼킨 양수의 이동과 흡수가 막히면 양수량 증가에 기여할 수 있으며, 비교적 높은 위치의 폐쇄에서 이러한 단서가 나타날 수 있다. 그러나 양수과다증에는 다른 원인도 많고 원위부 병변은 산전 영상에서 뚜렷하지 않을 수 있다. 정상이라고 보고된 산전 검사를 출생 후 장관 통과의 확인으로 대신하지 않는다. 출생 뒤 실제 구토와 복부 소견이 생기면 그 시점의 해부·생리를 새로 평가한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.004",
+      "type": "paragraph",
+      "markdown": "상부 폐쇄에서는 수유나 분비물이 짧은 근위부 공간에 고여 이른 구토가 두드러질 수 있다. 하부 폐쇄에서는 그 앞에 놓인 장관이 더 많이 확장될 수 있어 복부팽만이 먼저 눈에 띄기도 한다. 이 관계는 위치를 추론하는 경향이며 정확한 병명을 결정하는 규칙은 아니다. 불완전 폐쇄는 일부 내용물과 공기를 통과시켜 처음에는 수유를 견디는 것처럼 보이다가 섭취량이 늘며 드러날 수 있다. 완전 폐쇄에서도 출생 직후 장내 공기가 충분히 분포하기 전에는 영상의 확장이 뚜렷하지 않을 수 있다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.005",
+      "type": "heading",
+      "text": "담즙·팽만·태변이 주는 서로 다른 정보",
+      "level": 2
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.006",
+      "type": "paragraph",
+      "markdown": "담즙성 구토는 대체로 녹색의 위장관 내용물을 뜻하며 단순한 황색 위 내용물과 구분해 확인한다. 담즙이 십이지장으로 들어온 뒤 위쪽으로 역류할 수 있으므로 녹색 구토는 담즙 유입부 아래의 통과 장애를 우선 검토하게 한다. 다만 구토 색만으로 폐쇄 위치와 원인을 확정할 수는 없다. 담즙이 섞이지 않은 구토도 유두보다 위쪽의 십이지장 폐쇄 등에서 나타날 수 있다. 색에 대한 전달이 불분명하면 실제 관찰한 내용물과 기록을 확인하며, 명백한 녹색 구토를 생리적 역류로 처리하지 않는다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.007",
+      "type": "paragraph",
+      "markdown": "복부팽만은 막힌 위치뿐 아니라 폐쇄의 지속 시간, 장운동과 감압 여부에 영향을 받는다. 십이지장 수준의 병변이나 초기 중장염전에서는 배가 비교적 편평할 수 있고, 원위부 폐쇄에서는 여러 장고리가 팽창해 횡격막 운동과 호흡에 부담을 줄 수 있다. 따라서 팽만이 작다는 사실은 장관 혈류가 안전하다는 근거가 아니다. 팽만의 범위와 압통, 복벽의 색 변화 및 호흡 양상을 연속적으로 관찰하면 단순한 내용물 정체에서 장벽 손상이나 전신 악화로 넘어가는 변화를 포착하는 데 도움이 된다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.008",
+      "type": "paragraph",
+      "markdown": "태변이 나오지 않거나 배출이 늦은 병력은 원위부 통과 장애와 장운동 이상을 검토하게 한다. 재태주수와 전신 상태에 따라 배출 양상이 달라질 수 있으므로 지연을 특정 질환의 진단과 바로 연결하지 않는다. 반대로 태변을 한 번 보았다고 선천성 장폐쇄를 배제하지 않는다. 병변 아래쪽에 출생 전부터 남아 있던 내용물이 배출될 수 있고 불완전 폐쇄에서는 일부 통과가 가능하기 때문이다. 자발 배출인지 직장 자극 뒤 배출인지, 양과 색이 어떠했는지를 구분해 이후 경과와 비교한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.009",
+      "type": "paragraph",
+      "markdown": "항문이 정상 위치에 개방되어 있는지 확인하는 진찰은 폐쇄 위치 추론의 일부다. 눈에 보이는 항문 개구가 있다는 사실만으로 그 위쪽 장관의 연속성이나 신경 지배까지 확인된 것은 아니다. 서혜부의 종창과 복벽 이상, 다른 기형도 살펴 장관 밖에서 통과를 제한하는 원인이 있는지 확인한다. 수유·소변·구토·태변 기록은 서로 다른 기능을 반영하므로 어느 한 기록만으로 통과와 관류의 질문을 모두 해결하려 해서는 안 된다. 히르슈스프룽병의 신경절과 기능 폐쇄는 내강이 이어져도 통과가 제한되는 경우를 설명한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.010",
+      "type": "heading",
+      "text": "관강 안의 정체가 순환과 대사로 이어지는 과정",
+      "level": 2
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.011",
+      "type": "paragraph",
+      "markdown": "폐쇄된 장 안으로 소화액이 계속 분비되면 섭취하지 못하는 상황에서도 체액 손실이 진행할 수 있다. 구토나 위관으로 실제 배출되는 양과 장내에 갇힌 양은 모두 순환에 사용 가능한 체액을 줄이는 방향으로 작용한다. 여기에 장벽 부종과 염증이 더해지면 혈관 안과 밖의 분포도 변한다. 겉으로 관찰되는 구토량만을 총손실로 간주하면 부족을 과소평가할 수 있다. 신생아는 여유가 작으므로 체중, 소변량, 말초 관류와 호흡·심박의 경과를 함께 보며 재평가한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.012",
+      "type": "paragraph",
+      "markdown": "산염기 변화는 손실되는 액체의 구성과 조직 관류에 따라 달라진다. 위산 손실이 이어지면 염소 소실과 연관된 대사알칼리증이 나타날 수 있지만, 장 허혈이나 쇼크가 진행하면 젖산 증가와 대사산증이 동반될 수 있다. 두 기전이 겹치면 하나의 산염기 수치가 실제 위험을 단순하게 표현하지 못한다. 정상에 가까운 pH만 보고 순환과 장관이 안정적이라고 해석하지 않는 이유다. 전해질과 혈액가스는 손실·신장 배설·보충 및 관류의 맥락에서 읽어야 한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.013",
+      "type": "paragraph",
+      "markdown": "혈당과 체온도 초기 안정화의 일부다. 수유 중단과 질병 스트레스가 겹친 신생아에서는 에너지 공급이 흔들릴 수 있으며, 검사와 이송 중 열 손실은 대사 부담을 늘린다. 초기 치료는 단순히 수액을 시작했다는 행위로 평가하지 않고 산소화, 관류, 소변과 혈당·전해질의 반응으로 확인한다. 신생아 수유·체중 궤적과 수분 상태는 일반적인 섭취와 수분 평가를 다루며, 폐쇄가 의심되는 상황에서는 그 정보에 장내 정체와 지속 배액이라는 추가 손실을 연결한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.014",
+      "type": "paragraph",
+      "markdown": "장벽 혈류가 위협받으면 통과 장애의 문제는 전신 질환으로 확대된다. 정맥 울혈과 부종, 동맥 공급 저하로 점막이 손상되면 장 점막의 방어 기능이 약해지고 염증·감염 및 천공 위험이 커진다. 지속되는 압통, 혈변, 복벽 발적이나 변색, 처짐과 순환 악화는 이러한 경과를 우려하게 한다. 그러나 이 소견들이 모두 나타날 때까지 기다리는 것은 초기 염전을 놓칠 수 있다. 장회전이상과 중장염전에서는 초기 담즙성 구토와 아직 가벼운 복부 소견이 왜 함께 나타날 수 있는지 설명한다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.015",
+      "type": "heading",
+      "text": "영상을 선택하기 전에 정리할 임상 질문",
+      "level": 2
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.016",
+      "type": "paragraph",
+      "markdown": "단순 복부 X선은 확장된 장고리의 분포와 원위부 가스, 복강 내 자유공기 등 초기 정보를 제공한다. 상부에서 몇 개의 공기 공간만 두드러지는 양상과 여러 장고리가 확장된 양상은 다음 검사의 방향을 달리한다. 출생 후 공기의 이동 시간과 위관 감압의 영향도 고려해야 한다. 정상에 가까운 가스 분포나 가스가 적은 복부 영상으로 장회전이상·초기 염전을 배제하지 않는다. 단순촬영이 보여 주는 것은 내용물의 분포이며 장간막 고정이나 모든 장관 혈류를 직접 확인한 결과가 아니기 때문이다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.017",
+      "type": "paragraph",
+      "markdown": "상부 위장관 조영검사는 십이지장의 통과와 십이지장공장굽이의 위치를 평가하는 데 쓰이며, 장회전이상과 관련된 비정상 경로를 확인할 수 있다. 하부 폐쇄 양상에서는 조영관장으로 대장의 구경과 통과, 사용되지 않아 작은 대장이나 전환부의 가능성을 살핀다. 검사는 서로 다른 질문을 다루므로 복부가 팽창했다는 이유로 같은 조영검사를 일괄 적용하지 않는다. 초음파는 장관과 장간막혈관의 배열, 소용돌이 소견 및 장벽 상태를 평가하는 데 활용되며, 해석에는 검사 경험과 영상의 완전성이 필요하다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.018",
+      "type": "paragraph",
+      "markdown": "임상적으로 안정적인 담즙성 구토와 압통·젖산산증·쇼크가 동반된 구토는 같은 속도로 검사 계획을 진행할 상황이 아니다. BAPM 2024 틀은 재태주수와 전신 소견에 따라 평가와 이송의 긴급성을 구분한다. 안정적이고 다른 단서가 없는 경우에도 장회전이상을 확인할 계획이 필요하지만, 급성 복부 소견이 있으면 시간에 민감한 외과 평가가 우선이다. 감압이나 일시적인 증상 호전은 원인 평가가 끝났음을 뜻하지 않는다. 특히 염전이 강하게 의심되는 불안정한 환자에서 확인 영상의 대기는 수술적 판단을 지연시킬 수 있다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.019",
+      "type": "heading",
+      "text": "감압·안정화와 원인 치료의 연결",
+      "level": 2
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.020",
+      "type": "paragraph",
+      "markdown": "폐쇄가 의심되면 경구 공급을 중단하고 적절한 위장관 감압과 정맥 접근을 확보하여 흡인과 추가 팽창을 줄인다. 위관의 위치와 기능을 확인하고 배액량을 기록해야 감압 실패와 지속 손실을 구별할 수 있다. 수액·전해질 조정은 재태주수, 체중과 순환·신장 상태 및 배액의 변화를 반영한다. 감염이나 장벽 손상이 우려될 때에는 배양과 항균 치료를 포함한 평가를 진행하며, 이를 구조적 원인에 대한 평가와 병행한다. 특정 수액 속도나 약물 조합을 모든 신생아에게 공통으로 적용하지 않는다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.021",
+      "type": "paragraph",
+      "markdown": "외과적 치료가 필요한 병변에서도 안정화는 수술을 대신하는 단계가 아니라 안전한 마취와 원인 교정을 가능하게 하는 과정이다. 반면 관류를 잃는 염전에서는 모든 검사 수치가 정상화될 때까지 기다릴 수 없다. 이송을 준비할 때에는 감압 상태, 정맥 접근과 주입, 체온과 호흡 지원 및 악화 소견을 수신 팀과 공유한다. 진단을 어느 정도 확신하는지와 아직 배제하지 못한 위험을 함께 전달해야 검사 반복과 지연을 줄일 수 있다. 치료의 속도는 병명뿐 아니라 현재 장관 생존과 전신 상태에 의해 결정된다."
+    },
+    {
+      "id": "pediatric-surgery.neonatal-obstruction.presentation-localization.b.022",
+      "type": "table",
+      "data": {
+        "title": "초기 정보가 답하는 질문과 남는 한계",
+        "columns": [
+          "자료",
+          "주요 질문",
+          "남는 평가"
+        ],
+        "rows": [
+          [
+            "구토 색·발생 시각",
+            "담즙 유입과 통과 장애의 단서",
+            "정확한 원인·장관 관류"
+          ],
+          [
+            "팽만·태변 경과",
+            "위치·지속 시간·원위부 통과",
+            "배출 후에도 남는 폐쇄"
+          ],
+          [
+            "단순 복부 X선",
+            "가스 분포·확장·자유공기",
+            "회전·고정·초기 염전 배제"
+          ],
+          [
+            "상부 조영·표적 초음파",
+            "십이지장 경로·장간막 배열",
+            "검사 완전성과 긴급한 외과 판단"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 소아외과·신생아 전문의 검수와 국내 기관별 이송 프로토콜 대조는 미실시. 영국 BAPM 틀을 개별 처방으로 치환하지 않았다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "pediatric-surgery.neonatal-obstruction.duodenal-obstruction",
+    "pediatric-surgery.neonatal-obstruction.jejunoileal-atresia",
+    "pediatric-surgery.neonatal-obstruction.malrotation-volvulus",
+    "pediatric-surgery.neonatal-obstruction.hirschsprung"
+  ],
+  "prerequisites": [
+    "neonatology.feeding.weight-hydration"
+  ]
+}

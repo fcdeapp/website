@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mycology.chapter.invasive-mycoses",
+  "subjectId": "mycology",
+  "title": {
+    "ko": "침습성 진균감염의 숙주·병원체·진단",
+    "en": "Host, Pathogen and Diagnosis in Invasive Mycoses"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "mycology.invasive-mycoses.invasive-candidiasis",
+      "title": {
+        "ko": "침습성 칸디다증과 혈류감염",
+        "en": "Invasive Candidiasis and Bloodstream Infection"
+      },
+      "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.invasive-candidiasis.json"
+    },
+    {
+      "id": "mycology.invasive-mycoses.invasive-aspergillosis",
+      "title": {
+        "ko": "침습성 아스페르길루스증",
+        "en": "Invasive Aspergillosis"
+      },
+      "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.invasive-aspergillosis.json"
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus",
+      "title": {
+        "ko": "크립토코쿠스 감염과 중추신경 침범",
+        "en": "Cryptococcus Infection and Central Nervous System Involvement"
+      },
+      "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.cryptococcus.json"
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis",
+      "title": {
+        "ko": "뮤코르진균증과 폐포자충 감염",
+        "en": "Mucormycosis and Pneumocystis Infection"
+      },
+      "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.mucorales-pneumocystis.json"
+    },
+    {
+      "id": "mycology.invasive-mycoses.diagnostic-susceptibility",
+      "title": {
+        "ko": "진균 진단·감수성 결과의 임상적 해석",
+        "en": "Clinical Interpretation of Fungal Diagnostics and Susceptibility"
+      },
+      "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.diagnostic-susceptibility.json"
+    }
+  ]
+}

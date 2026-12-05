@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.nomenclature-structure.conformations",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "nomenclature-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "형태 분석: 에테인과 뷰테인",
+  "en": "Conformational Analysis of Ethane and Butane"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.conformations.lo.01",
+   "text": "뉴먼 투영식으로 엇갈린 형태와 가려진 형태를 구별한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.conformations.lo.02",
+   "text": "뷰테인의 안티·고시·가려진 형태의 에너지를 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.conformations.lo.03",
+   "text": "형태 이성질체와 구조·입체 이성질체를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.conformations.b.4c5382ff114e",
+   "type": "heading",
+   "level": 2,
+   "text": "단일 결합 회전"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.conformations.b.c1e429f49f41",
+   "type": "paragraph",
+   "markdown": "C−C 단일 결합은 회전할 수 있어 같은 분자가 여러 공간 배치(형태)를 가진다. 결합 축을 따라 바라본 뉴먼 투영식에서 앞뒤 탄소의 치환기가 서로 엇갈린 형태가 가려진 형태보다 안정하다. 가려진 형태에서는 결합 전자쌍 사이 반발(비틀림 변형)이 생기기 때문이며, 에테인에서 그 차이는 약 12 kJ/mol이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.conformations.b.270af9ba0735",
+   "type": "paragraph",
+   "markdown": "뷰테인의 C2−C3 결합을 회전시키면 두 메틸기의 이면각에 따라 에너지가 달라진다. 180°(안티)가 가장 안정하고, 60°(고시)는 메틸기 사이 입체 반발로 약 3.8 kJ/mol 높다. 120°의 가려진 형태는 약 16 kJ/mol, 두 메틸기가 겹치는 0°는 약 19 kJ/mol로 가장 불안정하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.conformations.b.8b0ce0128e94",
+   "type": "paragraph",
+   "markdown": "형태 사이의 장벽은 실온의 열에너지로 쉽게 넘을 수 있어 형태 이성질체는 빠르게 서로 바뀌며 분리할 수 없다. 결합을 끊어야 바뀌는 구조 이성질체나 입체 이성질체와 다른 점이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.nomenclature-structure.conformations.b.a10d62aca3b1",
+   "type": "dataReading",
+   "styleCodes": [
+    "C8"
+   ],
+   "markdown": "**자료 해석 포인트.** 이면각에 따른 에너지 곡선이 나온다. 골짜기는 엇갈린 형태, 봉우리는 가려진 형태이며, 이면각 값으로 안티와 고시를 구별한다."
+  }
+ ],
+ "keyFacts": [
+  "엇갈린 형태 > 가려진 형태 (안정성)",
+  "뷰테인: 안티 < 고시 < 가려진 형태 (에너지)",
+  "형태 이성질체는 실온에서 분리할 수 없다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.conformer",
+   "ko": "형태 이성질체",
+   "en": "conformer",
+   "definition": "단일 결합 회전만으로 서로 바뀌는 공간 배치"
+  },
+  {
+   "conceptId": "concept.mdeet.gauche",
+   "ko": "고시",
+   "en": "gauche",
+   "definition": "두 치환기의 이면각이 60°인 엇갈린 형태"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.butane-conformations.001",
+  "question.mdeet.chem.organic.dibromobutane-newman.001",
+  "question.mdeet.chem.organic.ring-strain-combustion.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.nomenclature-structure.iupac-nomenclature",
+  "mdeet-organic-chemistry.nomenclature-structure.spectroscopy",
+  "mdeet-organic-chemistry.nomenclature-structure.alcohols-ethers",
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-organic-chemistry.nomenclature-structure.epoxides",
+  "mdeet-organic-chemistry.nomenclature-structure.hybridization-bond-length"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/nomenclature-structure/sections/mdeet-organic-chemistry.nomenclature-structure.conformations.json",
+ "prerequisites": []
+}

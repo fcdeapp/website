@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "ophthalmology.glaucoma.structure-function",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.002",
+      "sourceSha256": "36aef5c4f98d4623b6c8d572715257423df21087d36729ffcf6dee77188f6720",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.003",
+      "sourceSha256": "0124e43367b68a526430f25bba2b03031b0dee87270d9ddbf65627f995900a58",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.004",
+      "sourceSha256": "1a41fae1e4f3356dd2a26363b1573707bcc78b4b8a09e5645dcedb1acda2ee1d",
+      "sourceLengthUtf16": 266,
+      "annotations": [
+        {
+          "id": "ann.c8235ed633e2c87d276d",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 5,
+            "exact": "전방각검사",
+            "prefix": "",
+            "suffix": "는 녹내장의 기전을 분류하는 데 필요한 해부학적 정"
+          },
+          "conceptId": "reader.phase3.D06.angle-assessment",
+          "targetDocumentId": "ophthalmology.glaucoma.angle-closure"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.006",
+      "sourceSha256": "da62cf297e6d78312308681e0de25d89d3066cfddbfad6b96c5ec52cdb538c39",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.007",
+      "sourceSha256": "edea31bf48ceae6acce06adbbc880deba032a450db0cb0d08a4e7c97dd80cb24",
+      "sourceLengthUtf16": 280,
+      "annotations": [
+        {
+          "id": "ann.0752bcbd74bbc9510f67",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 216,
+            "end": 230,
+            "exact": "안구 광학·망막과 시각경로",
+            "prefix": " 손상된 섬유 다발의 경로를 따라 검토해야 한다. ",
+            "suffix": "에서 다루는 망막 투사와 구분하여 읽으면 유두 주변"
+          },
+          "conceptId": "reader.section.ophthalmology.vision.optics-pathway",
+          "targetDocumentId": "ophthalmology.vision.optics-pathway"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.008",
+      "sourceSha256": "4b216f9ad8b1c2400f176f14f26b17ac12e567f341d53145e12b1628dcd52957",
+      "sourceLengthUtf16": 294,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.010",
+      "sourceSha256": "086b3d92c6e5c92a337724a6977d831c89ad054ba2134ea65f37499b9ab75446",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.930e8cfd6603ed5d0fdf",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 64,
+            "end": 102,
+            "exact": "분할선이 잘못 놓이면 실제 변화 없이 두껍거나 얇게 계산될 수 있다.",
+            "prefix": " 소프트웨어가 정한 경계 사이의 조직을 계측하므로 ",
+            "suffix": " 눈의 움직임과 낮은 신호, 중심 이탈, 매체 혼탁"
+          },
+          "level": "key",
+          "reason": "OCT 해석 전에 영상 품질을 확인하는 이유",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.011",
+      "sourceSha256": "e4f36b33191cdd3bec9b2d33202ebbff465b2698cedae625d48610cbd0f41833",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.012",
+      "sourceSha256": "906c2507621706666e81a4538ac3d51f1de41bce0a5ae1bdb4fd7220000ea311",
+      "sourceLengthUtf16": 283,
+      "annotations": [
+        {
+          "id": "ann.aa47aecaa0d2e2c02a85",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 114,
+            "end": 152,
+            "exact": "RNFL 추세가 평평해졌다고 기능 손실도 멈췄다고 해석하면 안 된다.",
+            "prefix": "한계가 두께 변화의 여지를 줄이기 때문이다. 이때 ",
+            "suffix": " 황반의 일부 지표와 남은 시야는 다른 범위의 변화"
+          },
+          "level": "key",
+          "reason": "진행된 손상에서 바닥효과의 의미",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.014",
+      "sourceSha256": "bc5dabdd8d40ecbd52980728626717fdde219ab88c425bc9e5ae5bdecbb4d7a8",
+      "sourceLengthUtf16": 295,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.015",
+      "sourceSha256": "ac4a027a58aab5d58c37acdcf4190eaca5de0e6cf23b12c4a4d7a5606b68a7ef",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.016",
+      "sourceSha256": "dc113b55d493cf2397edc275b9f580de560e48e5b308a262379bd34724f32e57",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.017",
+      "sourceSha256": "4ef7d891a03f1094fa32d8ca726ef60886ca675110577aecd9b5e5eb2d6c4944",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.019",
+      "sourceSha256": "17d9428da98e35cc1344add3ede57c5f83874137c24796b533b97c330890b1c3",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.020",
+      "sourceSha256": "ce12fd3dc4cc4a36ea61252732de6619eca95cd4da730f8a40b7cccc782c1724",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.bdbdf530722a3113b4bc",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 203,
+            "end": 261,
+            "exact": "통계적으로 유의한 변화가 실제 녹내장성 진행인지 판단한 뒤 그 속도가 남은 시기능을 위협하는지를 평가해야",
+            "prefix": "화나 혼탁 및 분할 오류가 만든 추세도 검토한다. ",
+            "suffix": " 치료 조정으로 이어진다."
+          },
+          "level": "key",
+          "reason": "통계 변화에서 임상적 진행 판단으로 연결",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.structure-function.b.021",
+      "sourceSha256": "b806104a403e84a78c0017ea1c6bacdbf56fed35c3b26e76572e6a6e2850513a",
+      "sourceLengthUtf16": 290,
+      "annotations": []
+    }
+  ]
+}

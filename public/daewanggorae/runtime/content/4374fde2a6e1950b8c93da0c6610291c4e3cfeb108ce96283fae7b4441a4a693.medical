@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "thoracic-surgery.pulmonary-resection.operability-reserve",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.002",
+      "sourceSha256": "31ac8321ceac134b3e1dee05714441ffbc9279d88836370aab0726bf71036be3",
+      "sourceLengthUtf16": 256,
+      "annotations": [
+        {
+          "id": "ann.1013a4ad5196ffc03815",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 170,
+            "end": 230,
+            "exact": "종양학적 절제 가능성(resectability)과 생리적 수술 감내 가능성(operability)을 구별하면",
+            "prefix": " 때문에 수술이 적절한 국소치료가 아닐 수 있다. ",
+            "suffix": " 검사 결과가 어느 질문에 답하는지 명확해진다."
+          },
+          "level": "key",
+          "reason": "두 의사결정 축의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.003",
+      "sourceSha256": "38e15718fc725f5d90f153d687b7a877ea12479a4a07ad5afedfb386908fb78e",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.fa3e4ce485eb7e15eaeb",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 119,
+            "end": 123,
+            "exact": "구역절제",
+            "prefix": "여유가 함께 관련된다. 같은 종양에서도 쐐기절제, ",
+            "suffix": ", 폐엽절제와 전폐절제가 요구하는 기능의 여유는 다"
+          },
+          "conceptId": "reader.phase3.D04.segmentectomy",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.anatomic-resection"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.004",
+      "sourceSha256": "ab351f6e85463003532d18ca1dc40ae76ace3d282a9f91c5055cebd5837c786b",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.006",
+      "sourceSha256": "01eb6d8f649c84b3be15b28aa4f178b0f22d7190914e013466c696002319ce5e",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.9980e7cd09ada033a11b",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 17,
+            "end": 21,
+            "exact": "FEV1",
+            "prefix": "노력성호기량의 첫 1초 부피인 ",
+            "suffix": "은 기도를 통한 공기 배출과 연관된 기능을 평가한다"
+          },
+          "conceptId": "reader.section.pulmonology.testing.spirometry-quality",
+          "targetDocumentId": "pulmonology.testing.spirometry-quality"
+        },
+        {
+          "id": "ann.ba8d4723d8ffa5bf7125",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 51,
+            "end": 65,
+            "exact": "일산화탄소확산능(DLCO)",
+            "prefix": "기도를 통한 공기 배출과 연관된 기능을 평가한다. ",
+            "suffix": "은 폐포와 모세혈관 사이의 전달 및 혈색소와의 결합"
+          },
+          "conceptId": "reader.section.pulmonology.testing.diffusing-capacity",
+          "targetDocumentId": "pulmonology.testing.diffusing-capacity"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.007",
+      "sourceSha256": "32b0dee1a9113a8ee380e73f50be492364d5bbee6f0a8701f0256fd076a525aa",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.008",
+      "sourceSha256": "0f3fc589102f9f1651653eec020e58c480489871f3a300fb7b15e874c8927a6c",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.010",
+      "sourceSha256": "145b5517537a3278e50b94457a8607715c5692552a68720424c4c189484eaccf",
+      "sourceLengthUtf16": 259,
+      "annotations": [
+        {
+          "id": "ann.76ebe6d4cb6d1fe45a74",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 51,
+            "end": 85,
+            "exact": "현재 기능에서 절제될 부분의 기여를 제외하여 남는 기능을 추정",
+            "prefix": "stoperative function, ppo)은 ",
+            "suffix": "하는 개념이다. 단순한 해부학적 계산은 폐구역들이 "
+          },
+          "level": "key",
+          "reason": "예측 기능의 계산 원리",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.011",
+      "sourceSha256": "ecf5dc46ff05c28790cbcd10fe5f86932cffa06158d0ee05ecb58eb88b68f4fd",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.012",
+      "sourceSha256": "a9bde82271f4ba35c76cac96cc52e57dfee3a4f4a77e11dc4ed151ea1a2ded11",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.013",
+      "sourceSha256": "67c32315630173a0c2e7513782ae7bb61f7d2ac9dcef4b301d5bd38646aa2422",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.2f442b941af708e24c03",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 125,
+            "end": 129,
+            "exact": "공기누출",
+            "prefix": "수는 없다. 남은 폐의 질과 절제 위치가 다르고, ",
+            "suffix": "과 회복 지연의 위험이 함께 커질 수 있다. 기능 "
+          },
+          "conceptId": "reader.section.thoracic-surgery.pulmonary-resection.air-leak-pleural-space",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.015",
+      "sourceSha256": "658b3992dad0f5c6b992094452561ffa5c4141576fa27fe1cab1474b27148573",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.016",
+      "sourceSha256": "540867deed94a35d61d72555a8d214c8f848a4611bccfc39c188b6d4fa9d823d",
+      "sourceLengthUtf16": 243,
+      "annotations": [
+        {
+          "id": "ann.3f6efc3db3ae15e6cd1e",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 65,
+            "end": 103,
+            "exact": "산소를 들여와 폐에서 전달하고 혈류로 운반하여 근육에서 사용하는 과정",
+            "prefix": "탄소 배출, 환기 및 순환 반응을 함께 측정한다. ",
+            "suffix": "의 어느 부분이 제한되는지를 살핀다. 측정한 최대치"
+          },
+          "level": "key",
+          "reason": "운동 평가의 통합 경로",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.017",
+      "sourceSha256": "4ce92581b66aa9d0f6cc6a03f0f4a0575cfd299327246f2004cfdd799ee06bfe",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.018",
+      "sourceSha256": "0fba9f829a2f81e2efb91162fafdfb7fe1696d29197526fa7ec81548caff0d85",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.019",
+      "sourceSha256": "b4671ec8d543577ce0f414e89e0d87ecc1e8f02836151aac202d6921cb9d6c51",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.021",
+      "sourceSha256": "795480f442b37070e83686abfd968d6bdca85a3fea9d7c0695a34c43e05eb931",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.022",
+      "sourceSha256": "355011a2f76e9bae0668678dcae88fea83dc81e26b349a2343c0aec0656aea0f",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.023",
+      "sourceSha256": "f3ace56f40c4c0f67f0331a40fd8c39ee5c7b9b466886d2708e5ac152ed82224",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.operability-reserve.b.024",
+      "sourceSha256": "1b807944accca98267b25e818d21d8234cd0e24fe894cd61b38c14568fedc583",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.kinetics.radioactive-decay",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "kinetics",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "방사성 붕괴와 연대 측정",
+  "en": "Radioactive Decay and Dating"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.radioactive-decay.lo.01",
+   "text": "방사성 붕괴가 1차 반응을 따름을 이용하여 남은 비율과 경과 시간을 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.radioactive-decay.lo.02",
+   "text": "¹⁴C 연대 측정의 가정을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.radioactive-decay.b.1d51a1070bea",
+   "type": "heading",
+   "level": 2,
+   "text": "온도와 관계없는 1차 반응"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.radioactive-decay.b.9995c91587e6",
+   "type": "paragraph",
+   "markdown": "방사성 핵의 붕괴 속도는 남아 있는 핵의 수에 비례하는 1차 반응이며, 온도, 압력, 화학 결합 상태에 거의 영향을 받지 않는다. 따라서 반감기는 처음 양과 관계없이 일정하고, 반감기 n번이 지나면 처음 양의 (1/2)ⁿ이 남는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.radioactive-decay.b.62bbf80523c4",
+   "type": "equation",
+   "latex": "\\ln\\dfrac{N_0}{N} = kt, \\quad t_{1/2} = \\dfrac{\\ln 2}{k}",
+   "caption": "1차 붕괴"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.radioactive-decay.b.f6818fe4fb11",
+   "type": "paragraph",
+   "markdown": "대기에서 계속 만들어지는 ¹⁴C는 CO₂로 생물에 들어가, 살아 있는 동안 생물의 ¹⁴C/¹²C는 대기와 같게 유지된다. 생물이 죽으면 ¹⁴C가 보충되지 않고 반감기 5730년으로 줄어들므로, 남은 비율로 죽은 뒤 지난 시간을 구한다. 이 방법은 대기의 ¹⁴C/¹²C가 시간에 따라 거의 일정했다는 가정에 기대며, 5만 년 이내의 시료에 쓴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.radioactive-decay.b.1a4425d55057",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 남은 비율이 1/2의 거듭제곱이면 반감기 횟수를 세고, 그렇지 않으면 ln 식으로 시간을 구한다."
+  }
+ ],
+ "keyFacts": [
+  "방사성 붕괴 = 1차 반응",
+  "남은 양 = (1/2)ⁿ",
+  "¹⁴C 반감기 5730년"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.half-life",
+   "ko": "반감기",
+   "en": "half-life",
+   "definition": "반응물의 양이 처음의 절반으로 줄어드는 데 걸리는 시간"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.carbon14-dating.001",
+  "question.mdeet.chem.general.nuclear-binding-energy.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.rate-law",
+  "mdeet-general-chemistry.kinetics.integrated-rate-laws",
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.kinetics.reaction-mechanisms",
+  "mdeet-general-chemistry.kinetics.catalysis"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/kinetics/sections/mdeet-general-chemistry.kinetics.radioactive-decay.json",
+ "prerequisites": []
+}

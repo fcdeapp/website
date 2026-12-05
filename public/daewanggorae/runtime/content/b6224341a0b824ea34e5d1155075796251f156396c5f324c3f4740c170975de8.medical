@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "toxicology.common-overdoses.salicylates",
+  "subjectId": "toxicology",
+  "chapterId": "common-overdoses",
+  "title": {
+    "ko": "살리실산염 중독과 산염기·분포 변화",
+    "en": "Salicylate Poisoning and Acid-Base and Distribution Changes"
+  },
+  "learningObjectives": [
+    {
+      "id": "toxicology.common-overdoses.salicylates.lo.01",
+      "text": "호흡중추 자극과 산화적 인산화 탈결합을 혼합 산염기 소견에 연결한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.lo.02",
+      "text": "pH·단백결합·신기능과 급성/만성 노출에서 농도·조직 독성의 관계를 해석한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.lo.03",
+      "text": "환기·체액/칼륨·알칼리화·체외 제거의 표적과 한계를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.001",
+      "type": "heading",
+      "text": "호흡 자극과 에너지 생산의 분리",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.002",
+      "type": "paragraph",
+      "markdown": "살리실산염(salicylate) 중독에서는 호흡중추 자극과 세포 대사 이상이 동시에 일어날 수 있다. 연수의 호흡조절이 자극되면 폐포환기가 증가하고 이산화탄소분압이 낮아져 일차 호흡성 알칼리증을 만든다. 이 빠른 호흡을 모두 대사산증에 대한 보상으로 설명하면 일차적인 호흡중추 자극을 빠뜨린다. 의식과 체온, 혈액가스를 함께 확인해야 호흡의 증가가 어떤 생리 변화를 반영하는지 구별할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.003",
+      "type": "paragraph",
+      "markdown": "살리실산염은 미토콘드리아의 산화적 인산화를 탈결합하여 산소 이용과 ATP 생산의 효율을 떨어뜨린다. 대사 기질 소비와 열 생산이 증가하고 유기산이 축적되면서 대사산증이 발생한다. 따라서 호흡성 알칼리증과 대사산증은 서로 독립적으로 존재할 수 있다. 두 과정의 효과가 겹치면 pH가 정상에 가까워 보이더라도 이산화탄소와 중탄산염의 감소가 함께 나타날 수 있으며, 정상 pH를 정상 대사 상태로 읽어서는 안 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.004",
+      "type": "paragraph",
+      "markdown": "발열과 발한, 빠른 호흡은 불감성 수분 손실을 늘리고 구토와 신장의 전해질·수분 손실이 더해지면 혈관 내 용적이 감소한다. 용적 감소는 신장 배설을 저해하고 산염기 조절도 어렵게 하여 독성의 지속에 기여한다. 빠른 호흡과 탈수, 산증을 서로 분리된 증상으로 나열하기보다 약물 작용과 제거 장애가 되먹임을 만드는 과정으로 이해할 수 있다. 보충 치료가 제거 전략과 연결되는 이유다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.005",
+      "type": "heading",
+      "text": "혈액 pH가 조직 노출을 바꾸는 과정",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.006",
+      "type": "paragraph",
+      "markdown": "살리실산은 약산이며 혈액 pH가 낮아지면 비이온화 형태의 비율이 증가한다. 비이온화 형태는 세포막을 통과하기 쉬워 중추신경계를 비롯한 조직으로 분포하기 유리하다. 이미 산증이 생긴 환자에서 혈중 농도가 감소해도 의식이 나빠질 수 있는 이유 중 하나가 이 재분포다. 혈액 속 총농도가 줄었다는 관찰과 조직의 유효 노출이 줄었다는 판단은 같은 정보가 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.007",
+      "type": "paragraph",
+      "markdown": "혈중 총농도에는 단백질에 결합한 분획과 자유 분획이 함께 포함된다. 높은 노출에서 결합 부위가 포화되면 자유 분획의 비율이 커지고 조직 이동과 제거의 조건이 달라질 수 있다. 알부민과 신장 기능, 노출의 지속 시간도 해석에 관여한다. 검사실에 표시된 숫자를 환자의 뇌 안 농도로 직접 치환할 수 없는 이유는 pH에 따른 이온화와 단백결합, 혈액과 조직 사이의 분포가 함께 작동하기 때문이다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.008",
+      "type": "paragraph",
+      "markdown": "혈중 농도를 연속 측정할 때에는 동시에 채혈한 혈액가스와 전해질, 의식 및 호흡 경과를 붙여 읽는다. 서로 다른 시점의 낮은 농도와 정상 pH만 골라 조합하면 실제 악화 순서가 지워질 수 있다. 농도 감소와 함께 pH·신기능·의식이 호전되는 경우와, 농도 감소 중 산혈증과 혼수가 진행하는 경우는 다른 상황이다. 후자는 제거가 충분하다는 신호로 해석해서는 안 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.009",
+      "type": "heading",
+      "text": "급성 흡수와 만성 축적의 다른 모습",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.010",
+      "type": "paragraph",
+      "markdown": "급성 노출에서도 흡수가 끝나는 시점은 일정하지 않다. 제형과 위장관 상태에 따라 흡수가 늦어질 수 있어 초기 수치가 낮거나 후속 농도가 상승하는 경과가 가능하다. 첫 검사 시각과 복용 시각을 함께 기록하고 농도 추세가 충분히 설명되는지 평가한다. 아세트아미노펜에서 사용하는 농도-시간 도표를 살리실산염에 옮겨 적용하지 않으며, 과거의 Done 노모그램도 급성·만성 중독의 신뢰할 만한 판단 도구로 취급하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.011",
+      "type": "paragraph",
+      "markdown": "만성 축적은 반복 복용과 배설 감소가 결합하여 발생할 수 있다. 특히 고령자에서 혼돈과 발열, 저산소혈증이나 탈수가 앞에 나타나면 감염이나 다른 내과 질환으로 보이기 쉽다. 급성 중독의 높은 농도를 기대하면 상대적으로 낮은 혈중 수치에서도 중증 조직 독성이 있는 환자를 놓칠 수 있다. 복용량을 한 번의 사건으로 묻기보다 최근의 사용 기간과 신장 기능 변화, 섭취 감소 및 병용 약물을 조사해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.012",
+      "type": "paragraph",
+      "markdown": "이명과 오심, 과호흡은 노출을 의심하는 단서지만 모두 나타나야 진단이 성립하는 것은 아니다. 소아에서는 전형적인 호흡성 알칼리증이 뚜렷하지 않을 수 있으며, 진정제의 동시 노출은 환기 반응을 억제할 수 있다. 특정 소견이 없을 때에는 연령과 동반 약물, 질환의 시점을 확인한다. 반대로 이명 하나가 있다는 이유로 의식 변화와 대사산증의 다른 원인을 모두 같은 중독에 귀속시키지도 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.013",
+      "type": "heading",
+      "text": "농도 단위와 산염기 검사에서 생기는 오류",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.014",
+      "type": "paragraph",
+      "markdown": "살리실산염 농도 보고에는 mg/dL, mg/L, mmol/L 등 서로 다른 단위가 사용된다. 같은 숫자라도 단위가 다르면 의미가 크게 달라지므로 연속 결과를 비교할 때 검사실 단위와 적용 기준을 확인한다. 다른 기관에서 전원된 환자의 수치를 현재 보고와 그대로 이어 그리면 단위 차이가 급격한 호전이나 악화처럼 보일 수 있다. 수치의 변화가 생리적 경과인지 보고 방식의 차이인지 먼저 정리한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.015",
+      "type": "paragraph",
+      "markdown": "음이온차는 유기산 축적을 의심하는 자료지만 살리실산염 중독의 충분한 선별검사는 아니다. 일부 분석 장비에서는 살리실산염이 염소 측정에 간섭하여 염소가 높게 보고되고 계산한 음이온차가 작아질 수 있다. 임상상과 혈액가스가 중독을 시사하는데 차이가 높지 않으면 직접 약물농도와 분석 방법을 검토한다. 계산값의 전제가 되는 측정치가 영향을 받으면 계산을 정확히 해도 해석은 틀릴 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.016",
+      "type": "paragraph",
+      "markdown": "산염기 평가에서는 pH뿐 아니라 이산화탄소와 중탄산염, 음이온차 및 임상적 환기를 함께 본다. 원래의 호흡기 질환이나 신장 기능 저하가 있으면 전형적인 양상에서 벗어날 수 있다. 기존 혈액가스 해석 단원의 보상과 혼합 장애 원리를 적용하되, 이 중독에서는 pH 자체가 조직 분포를 바꾸므로 평가 지표이자 독성 경과의 한 조건이 된다. 혈액가스 재검은 치료가 분포 조건을 개선했는지도 보여준다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.017",
+      "type": "heading",
+      "text": "보충과 알칼리화의 서로 다른 표적",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.018",
+      "type": "paragraph",
+      "markdown": "용적과 전해질 보충은 신장 관류를 회복하고 배설이 가능한 조건을 만드는 조치다. 저칼륨혈증이 있으면 신장의 산 배설 방향 때문에 소변 알칼리화가 어려워질 수 있어 칼륨을 함께 평가한다. 단순히 많은 소변을 만드는 것보다 적절한 순환량과 소변 pH를 확보하는 것이 살리실산염 제거에 중요하다. 심부전이나 폐손상이 동반되면 투여할 수 있는 수분량에 제한이 생겨 다른 제거 전략의 필요가 커진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.019",
+      "type": "paragraph",
+      "markdown": "정맥 중탄산염 치료는 혈액을 알칼리 쪽으로 유지하여 중추신경계 분포를 줄이는 목적과 소변에서 이온화된 약물의 재흡수를 줄이는 목적을 가진다. 혈액 pH와 소변 pH는 같은 구획의 값이 아니므로 한쪽의 목표 달성을 다른 쪽의 충분한 반응으로 대신하지 않는다. 호흡성 알칼리증이 이미 있다는 사실만으로 체내 중탄산염 결핍이나 소변의 산성화를 배제할 수 없다. 혈액과 소변을 각각 추적해야 하는 이유다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.020",
+      "type": "paragraph",
+      "markdown": "치료 중에는 나트륨과 칼륨, 산염기 상태 및 체액 과다의 발생을 관찰한다. 알칼리화가 어려운 이유가 약제 부족인지 신장 기능 저하·칼륨 이상·용적 제한인지 구분해야 다음 치료 표적을 정할 수 있다. 저혈당뿐 아니라 신경계의 포도당 이용 문제도 의식 변화 평가에 포함된다. 혈당이 한 번 정상으로 측정되었다고 중추신경계의 대사적 요구와 이후 변화를 모두 설명한 것은 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.021",
+      "type": "heading",
+      "text": "호흡 보조가 분포를 악화시키지 않도록 하는 조건",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.022",
+      "type": "paragraph",
+      "markdown": "중독 환자의 깊고 빠른 자발호흡은 산증을 완화하는 중요한 기능일 수 있다. 이 과호흡만을 불편한 호흡 양상으로 보고 억제하면 이산화탄소가 축적되고 pH가 떨어져 조직 분포가 악화될 수 있다. 진정·근이완을 동반한 기도 확보에서도 환기 중단과 이후의 분당환기 감소가 문제가 된다. 호흡수만 맞추는 것으로 충분하지 않으며 실제 일회호흡량과 이산화탄소 제거의 유지가 중요하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.023",
+      "type": "paragraph",
+      "markdown": "의식 악화나 기도 보호 실패, 폐손상 때문에 삽관이 필요한 경우에는 그 필요를 무시하지 않는다. 대신 기존의 높은 환기 요구와 산염기 상태를 고려하여 시술 전후 환기·산혈증을 관리한다. 오피오이드·진정제 중독에서 억제된 환기를 회복시키는 상황과 달리, 살리실산염에서는 유지되던 보상 기능을 잃지 않는 것이 중요한 과제가 된다. 같은 기도 처치라도 바탕의 생리 조건에 따라 위험이 달라진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.024",
+      "type": "heading",
+      "text": "체외 제거를 고려하는 임상적 전환",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.025",
+      "type": "paragraph",
+      "markdown": "혈액투석은 살리실산염을 제거하면서 산염기·전해질과 체액 문제를 함께 교정할 수 있다. 중증 중추신경계 소견, 새로 발생한 저산소혈증, 신장 기능 저하나 표준 치료의 실패는 혈중 수치와 별도로 중요한 판단 자료다. EXTRIP 권고는 농도와 신기능, 임상 상태를 구분하여 체외 치료의 조건을 제시한다. 모든 환자에게 하나의 농도 경계만 적용하면 만성 축적과 배설 장애에서의 위험을 제대로 반영하지 못한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.026",
+      "type": "paragraph",
+      "markdown": "투석 준비에는 시간이 필요하므로 호전되지 않는 산증과 의식 악화가 있을 때 농도의 다음 결과만 기다리며 판단을 미루지 않는다. 준비 중 가능한 알칼리화와 지지 치료를 이어가고 실제 체외 제거 뒤에도 증상과 농도, 산염기 상태의 재변화를 확인한다. 치료 종료는 혈액에서 약물이 줄었다는 사실과 임상적 회복이 함께 설명되는지 검토하는 과정이다. 흡수의 지속과 조직 분포의 시간차를 끝까지 고려해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.027",
+      "type": "paragraph",
+      "markdown": "치료 반응을 기록할 때에는 의식, 호흡과 산소화, 신기능 및 연속 농도를 묶어 비교한다. pH가 개선되어 조직 이동이 억제된 결과와 실제 체외 제거로 약물량이 줄어든 결과는 관련되지만 서로 다른 작용이다. 어느 하나만 성공했는지, 두 과정이 함께 회복 방향으로 움직이는지를 구별하면 추가 치료의 이유를 설명할 수 있다. 급성 섭취와 만성 축적에서 이러한 회복 궤적이 다를 수 있음도 추적 계획에 반영한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates.b.028",
+      "type": "table",
+      "data": {
+        "title": "살리실산염에서 농도와 임상 경과의 대조",
+        "columns": [
+          "관찰",
+          "가능한 설명",
+          "함께 확인할 자료"
+        ],
+        "rows": [
+          [
+            "초기 낮은 농도",
+            "흡수가 아직 진행 중",
+            "제형·반복 농도·노출 시각"
+          ],
+          [
+            "농도 감소 중 의식 악화",
+            "pH 변화와 조직 분포 악화 가능",
+            "혈액가스·신기능·동반 노출"
+          ],
+          [
+            "정상 근처 pH·낮은 CO2/HCO3",
+            "호흡성 알칼리증과 대사산증 공존 가능",
+            "각 과정·보상·경과"
+          ],
+          [
+            "알칼리화 반응 부족",
+            "칼륨/용적·배설·수분 제한",
+            "혈액/소변 pH·전해질·장기 상태"
+          ],
+          [
+            "만성 사용·비특이적 혼돈",
+            "상대적으로 낮은 수치의 조직 독성 가능",
+            "사용 기간·신장·산소화·전신 상태"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 임상독성학·응급의학 전문가 검수 미실시",
+      "특수군·개별 처방 용량/속도·국내 허가와 기관별 절차의 완결 지침이 아님"
+    ]
+  },
+  "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.salicylates.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

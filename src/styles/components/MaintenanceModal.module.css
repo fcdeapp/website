@@ -1,57 +1,82 @@
 .overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.7);
+  inset: 0;
+  z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgba(32, 29, 34, 0.24);
+  animation: backdropIn 220ms ease-out;
 }
 
 .container {
-  width: 85%;
-  max-width: 500px;
-  padding: 32px;
-  border-radius: 3px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 40px 36px 32px;
+  border-radius: 36px;
   text-align: center;
-  background: var(--site-action);
-  box-shadow: none;
+  background: #fff;
+  color: #29272c;
+  font-family: var(--site-font);
+  box-shadow: 0 16px 64px rgba(32, 29, 34, 0.08);
+  animation: panelIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .title {
-  font-size: 24px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 16px;
+  margin: 0 0 16px;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
 }
 
 .message {
-  font-size: 16px;
-  color: #fff;
-  line-height: 22px;
-  margin-bottom: 20px;
+  margin: 0 0 20px;
+  font-size: 15px;
+  color: #67636a;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
 }
 
 .support {
-  font-size: 14px;
-  color: #fff;
-  opacity: 0.8;
-  margin-bottom: 32px;
+  margin: 0 0 28px;
+  font-size: 13px;
+  color: #77717b;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
 }
 
 .button {
-  background-color: #fff;
-  padding: 12px 40px;
-  border-radius: 3px;
-  border: none;
+  min-height: 48px;
+  min-width: 144px;
+  max-width: 100%;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #f3f2f4;
+  font: inherit;
   cursor: pointer;
+  transition: background-color 220ms ease, transform 220ms ease;
 }
 
-.buttonText {
-  color: var(--site-accent);
-  font-size: 16px;
-  font-weight: 700;
+.button:hover { background: #eae8ed; }
+.button:active { transform: scale(0.98); }
+.button:focus-visible { outline: 2px solid #77717c; outline-offset: 4px; }
+.buttonText { color: #514c56; font-size: 14px; font-weight: 500; line-height: 1.5; }
+
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes panelIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 480px) {
+  .overlay { padding: 20px; }
+  .container { padding: 32px 24px 24px; border-radius: 30px; }
+  .title { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .container { animation: none; }
+  .button { transition: none; }
 }

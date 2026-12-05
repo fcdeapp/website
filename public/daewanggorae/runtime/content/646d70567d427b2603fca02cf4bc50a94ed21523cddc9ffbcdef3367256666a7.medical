@@ -1,0 +1,103 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.biotech-methods.genome-editing",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "biotech-methods",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "CRISPR–Cas9 유전체 편집",
+  "en": "Genome Editing with CRISPR–Cas9"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.lo.01",
+   "text": "Cas9이 목표 DNA를 찾아 자르는 조건을 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.lo.02",
+   "text": "절단 후 수선 경로에 따라 유전자 결실과 정밀 교정을 구별한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.lo.03",
+   "text": "편집 결과를 확인하는 실험 자료를 해석한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.b.9fb7ab323d7d",
+   "type": "heading",
+   "level": 2,
+   "text": "안내 RNA와 PAM"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.b.2f3bf4710cc2",
+   "type": "paragraph",
+   "markdown": "Cas9은 안내 RNA(sgRNA)와 복합체를 이루어 sgRNA의 약 20개 염기와 상보적인 DNA 부위를 찾는다. 목표 서열 바로 뒤에 PAM이라는 짧은 서열(흔히 쓰는 Cas9은 NGG)이 있어야 결합하고, 조건이 맞으면 두 가닥을 모두 잘라 이중 가닥 절단을 만든다. 같은 서열이라도 PAM이 없으면 자르지 못하므로, 세균은 자기 유전체 속 CRISPR 배열을 자르지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.b.972d55df0b46",
+   "type": "heading",
+   "level": 2,
+   "text": "절단 이후의 수선"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.b.0cbe751c2cab",
+   "type": "paragraph",
+   "markdown": "세포는 이중 가닥 절단을 주로 비상동 말단 연결로 이어 붙인다. 이 과정에서 몇 개의 염기가 더해지거나 빠지기 쉬워, 번역틀이 바뀌면 그 뒤에 종결 코돈이 일찍 나타나 기능을 잃은 단백질이 된다. 원하는 서열을 가진 주형 DNA를 함께 넣으면 일부 세포에서는 상동 재조합으로 그 서열이 정확히 들어간다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.b.135e382a07ff",
+   "type": "paragraph",
+   "markdown": "편집이 끝난 세포 집단은 대립유전자마다 서로 다른 결실을 가지는 경우가 많으므로, 단일 세포에서 얻은 클론의 염기 서열을 각각 확인한다. 번역틀이 유지되는 3의 배수 결실은 기능이 남아 있기도 하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.genome-editing.b.b556e9f4570c",
+   "type": "dataReading",
+   "styleCodes": [
+    "B6",
+    "B8"
+   ],
+   "markdown": "**자료 해석 포인트.** 편집 결과 자료에서는 결실 길이가 3의 배수인지, PAM과 절단 위치가 어디인지 먼저 표시하고 단백질 크기 변화를 예측한다."
+  }
+ ],
+ "keyFacts": [
+  "sgRNA 상보 서열 + PAM(NGG) → Cas9 이중 가닥 절단",
+  "비상동 말단 연결 → 삽입·결실 → 번역틀 이동",
+  "주형 DNA + 상동 재조합 → 정밀 교정",
+  "3의 배수 결실은 번역틀 유지"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.protospacer-adjacent-motif",
+   "ko": "PAM",
+   "en": "protospacer adjacent motif",
+   "definition": "Cas9이 목표 DNA에 결합하는 데 필요한, 목표 서열 바로 뒤의 짧은 염기 서열"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.crispr-knockout.001",
+  "question.mdeet.bio.genetics.cre-lox-conditional.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.pcr-restriction",
+  "mdeet-genetics.biotech-methods.dna-sequencing",
+  "mdeet-genetics.biotech-methods.blotting",
+  "mdeet-genetics.biotech-methods.cloning-vectors",
+  "mdeet-genetics.biotech-methods.monoclonal-antibodies",
+  "mdeet-genetics.biotech-methods.quantitative-pcr"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/biotech-methods/sections/mdeet-genetics.biotech-methods.genome-editing.json",
+ "prerequisites": []
+}

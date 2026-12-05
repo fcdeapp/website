@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness",
+  "subjectId": "medical-ethics",
+  "chapterId": "clinical-ethical-decisions",
+  "title": {
+    "ko": "의료자원 배분과 공정성",
+    "en": "Allocation of Health Care Resources and Fairness"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/medical-ethics/chapters/clinical-ethical-decisions/sections/medical-ethics.clinical-ethical-decisions.allocation-fairness.json",
+  "learningObjectives": [
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.lo.01",
+      "text": "개별 적응·이익과 희소 자원의 우선 배정을 구별한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.lo.02",
+      "text": "필요·긴급성·예후 및 장애/사회적 가치 판단의 한계를 설명한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.lo.03",
+      "text": "형평·기회비용·일관성과 자원별 맥락을 비교한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.lo.04",
+      "text": "설명·이의·재검토와 진료 연속성을 포함한 공정한 절차를 논증한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.001",
+      "type": "heading",
+      "text": "한 환자의 이익과 공유 자원의 한계",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.002",
+      "type": "paragraph",
+      "markdown": "의료자원 배분은 이익이 예상되는 진료를 누구에게 어떤 조건과 순서로 제공할지 결정하는 문제다. 자원에는 병상과 장비뿐 아니라 숙련된 인력의 시간, 약제, 검사와 돌봄의 기회도 포함된다. 진료 담당자는 환자의 이익을 위해 노력하면서 동시에 같은 자원을 필요로 하는 다른 환자의 존재를 고려해야 한다. 한 환자에게 도움이 된다는 판단만으로 그 자원을 우선 배정할 이유가 충분한지까지 결정되지는 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.003",
+      "type": "paragraph",
+      "markdown": "희소성이 실제로 어떤 수준인지 먼저 확인해야 한다. 평소의 대기 문제, 일시적인 인력 부족, 대규모 재난에서 수요가 공급을 넘는 상황은 선택할 수 있는 대안과 정당화의 부담이 다르다. 전원이나 인력 조정으로 문제를 줄일 수 있는데도 즉시 배제 기준을 적용하면 피할 수 있는 손실을 만들 수 있다. 자원 확대와 낭비 감소를 검토하는 일도 배분 책임의 일부이며, 제한이 있다고 선언하는 것만으로 모든 순위 결정이 정당해지지는 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.004",
+      "type": "paragraph",
+      "markdown": "특정 환자에게 해당 치료의 적응이 있는지와 적응이 있는 여러 환자 사이에서 누구를 먼저 도울지는 구분한다. 효과가 기대되지 않는 처치를 제공하지 않는 임상 판단과, 도움이 될 수 있지만 부족해서 제공하지 못하는 배분 판단은 근거가 다르다. 후자의 문제를 효과가 없다는 설명으로 바꾸어 말하면 환자에게 실제 이유가 숨겨진다. 설명과 기록에는 치료의 적절성, 자원의 제약 및 선택의 근거를 각각 밝힌다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.005",
+      "type": "heading",
+      "text": "필요와 이익을 측정할 때의 질문",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.006",
+      "type": "paragraph",
+      "markdown": "의료적 필요는 질환의 심각성, 치료가 없을 때의 위해 및 지연을 감당할 수 있는 정도와 관계한다. 현재 가장 위중한 환자를 돕는 원리는 절박한 필요에 응답하지만, 다른 모든 조건을 대신하지는 않는다. 같은 중증도에서도 자원으로 얻을 이익과 회복 가능성이 다를 수 있다. 필요를 무엇으로 정의하는지에 따라 우선순위가 바뀌므로 중증이라는 한 단어를 여러 의미로 사용하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.007",
+      "type": "paragraph",
+      "markdown": "예상 이익을 고려할 때는 어떤 결과와 시간 범위를 비교하는지 명시해야 한다. 당장의 생존, 단기 기능 회복과 장기적인 예후는 같은 지표가 아니다. 예측 모델을 사용할 수 있더라도 해당 환자군에서 어느 정도 신뢰할 수 있는지와 불확실성을 확인한다. 숫자가 제시되었다는 사실은 가치 판단이 사라졌다는 뜻이 아니다. 어떤 결과를 더 중요하게 볼지와 차이를 어느 정도 의미 있게 볼지는 별도의 윤리적 논거가 필요하다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.008",
+      "type": "paragraph",
+      "markdown": "예후를 추정할 때에는 장애 자체의 존재와 지금 치료로 얻을 이익의 차이를 구별한다. 도움을 받아 생활한다는 사실을 낮은 사회적 가치나 치료 가치로 바꾸면 부당한 차별이 된다. 반면 특정 동반 질환이 해당 치료의 효과나 위험에 실제로 영향을 준다면 그 관련성을 근거로 검토할 수 있다. 환자의 삶을 외부 관찰자가 불행하다고 추정하는 판단과 구체적인 임상 예후 자료는 같은 기준으로 다루지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.009",
+      "type": "heading",
+      "text": "동등한 존중과 형평의 관계",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.010",
+      "type": "paragraph",
+      "markdown": "동등한 존중은 모든 사람에게 같은 관심을 기울인다는 요구이며 언제나 모든 사람에게 동일한 자원을 나누어 준다는 뜻은 아니다. 필요한 지원이 다른 환자에게 동일한 방문 횟수만 제공하면 실제 치료 접근은 달라질 수 있다. 형평(equity)을 고려하려면 언어, 이동과 경제적 장벽처럼 기회를 가로막는 조건을 확인한다. 관련 없는 차이를 배제하는 일과 불리한 조건을 보정하는 일은 함께 검토될 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.011",
+      "type": "paragraph",
+      "markdown": "선착순은 이해하기 쉽고 평상시 예약에서 실용적일 수 있지만 누구나 같은 속도로 접근할 수 있다는 가정이 숨어 있다. 병원 가까이 사는 사람, 정보를 빨리 얻는 사람과 온라인 예약을 쉽게 쓰는 사람이 유리할 수 있다. 도착 순서가 의료적 필요와 맞지 않는 상황에서는 특히 한계가 커진다. 따라서 선착순을 사용하려면 그 자원의 성격과 접근 조건에서 왜 적절한지 설명하고, 알려진 장벽을 줄이는 방법을 함께 검토한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.012",
+      "type": "paragraph",
+      "markdown": "임상적으로 의미 있는 차이가 거의 없는 후보 사이에서는 추첨 등 동등한 기회를 주는 절차를 논의할 수 있다. 다만 차이가 없다는 판단을 누가 어떤 정보로 했는지가 먼저 명확해야 한다. 추첨은 비교해야 할 정보를 생략하는 방법이 아니며 모든 자원에 보편적으로 우월한 규칙도 아니다. 적용 집단, 참여 자격과 절차를 사전에 정하면 결과가 마음에 들지 않는다는 이유로 규칙을 바꾸는 일을 줄일 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.013",
+      "type": "heading",
+      "text": "기회비용을 드러내는 비교",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.014",
+      "type": "paragraph",
+      "markdown": "기회비용(opportunity cost)은 한 선택으로 인해 포기하는 다른 가능한 이익이다. 병상을 한 환자에게 제공하면 같은 시간에 다른 환자에게 제공할 수 없는 일이 생길 수 있다. 이를 고려하는 목적은 환자를 비용으로만 평가하는 데 있지 않다. 자원의 사용이 어떤 다른 진료 기회를 줄이는지 드러내어, 숨은 손실까지 논의하기 위해서다. 개별 환자에게 비용을 부담시킬지의 문제와 사회가 자원을 배분하는 문제도 구별한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.015",
+      "type": "paragraph",
+      "markdown": "교육용 가정으로, 동일한 인력 시간에 두 환자의 짧은 처치 또는 한 환자의 긴 처치만 가능하다고 하자. 도울 수 있는 사람 수만 세면 짧은 처치가 우선인 것처럼 보일 수 있다. 그러나 각 처치가 필요한 이유와 긴급성, 지연으로 잃는 이익, 대체할 수 있는 경로가 제시되지 않았으므로 그 정보만으로 순위를 정할 수 없다. 계산할 수 있는 수량과 계산에 앞서 정해야 할 비교 기준을 분리하는 예다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.016",
+      "type": "paragraph",
+      "markdown": "비용이나 자원 소요가 낮다는 이유로 더 적절한 치료를 배제하는 일과, 효과가 비슷한 대안 중 부담이 적은 방법을 고르는 일은 다르다. 낭비를 줄여 다른 환자의 접근을 넓힐 수 있는 상황에서는 적절한 자원 관리가 개별 진료의 질과 충돌하지 않을 수 있다. 반대로 예상 절감만 강조하고 환자에게 생기는 위해를 숨기면 공정성을 평가하기 어렵다. 경제적 결과와 임상 결과를 함께 제시하여 누가 어떤 부담을 지는지 확인한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.017",
+      "type": "heading",
+      "text": "일관된 기준과 자의적인 예외",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.018",
+      "type": "paragraph",
+      "markdown": "기준은 관련된 사정이 같은 환자에게 일관되게 적용되어야 한다. 유명세, 개인적 친분, 기부나 기관의 수익 같은 요인은 의료적 필요와 구별하여 검토한다. 특정 사람에게만 기준을 완화하면 비슷한 사정의 다른 환자가 그 이유를 알거나 다툴 기회를 잃는다. 예외가 필요하다면 임상적으로 관련 있는 사유를 밝히고 같은 사유가 있는 환자에게도 적용될 수 있는지 확인해야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.019",
+      "type": "paragraph",
+      "markdown": "질병 발생에 대한 비난을 진료 순위로 옮기는 방식도 주의해야 한다. 생활 습관과 질병 사이의 관계는 복잡하고 통제할 수 있는 조건도 사람마다 다르다. 누가 더 책임이 있다는 평가만으로 치료 기회를 줄이면 실제 필요와 이익에서 벗어날 수 있다. 치료 성공에 직접 필요한 조건을 평가할 때에는 그 관련성을 설명하고, 조건을 충족하기 어렵게 만드는 장벽을 지원할 수 있는지도 검토한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.020",
+      "type": "paragraph",
+      "markdown": "기관의 수익 목표나 특정 부서의 성과가 기준에 개입하면 임상적 정당화와 다른 이해가 섞인다. 전문직의 이해충돌과 윤리적 이견에서 다룰 판단의 독립성은 배분에도 적용된다. 담당자가 자신의 환자를 옹호하는 일은 필요하지만, 기관 전체의 비교 규칙을 개인적 협상으로 계속 바꾸면 일관성이 약해진다. 자원 기준을 정하는 절차와 개별 예외를 검토하는 책임을 명료하게 나누어야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.021",
+      "type": "heading",
+      "text": "결과를 다툴 수 있는 절차",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.022",
+      "type": "paragraph",
+      "markdown": "공정한 절차는 결정 기준과 근거를 공개하고 관련된 사람들이 의견을 제시할 수 있게 하며, 잘못된 사실이나 적용 오류를 수정할 경로를 마련한다. 결과를 설명한다는 것은 점수만 통보하는 것보다 넓다. 어떤 정보가 비교에 사용되었고 어떤 차이가 결정에 중요했는지 이해할 수 있어야 한다. 반대 의견이 존재할 수 있다는 사실을 인정하면서도 결정할 책임과 시간 범위를 명시해야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.023",
+      "type": "paragraph",
+      "markdown": "긴급한 상황에서는 모든 이의 절차를 충분히 마친 뒤 결정하기 어려울 수 있다. 그렇더라도 기록과 가능한 신속 검토, 사후 평가를 없애는 이유가 되지는 않는다. 지연에 따른 위해와 재검토의 기회를 함께 고려하여 실제로 작동하는 절차를 설계한다. 재난 당시의 예외 기준을 자원이 회복된 뒤에도 관행적으로 유지하지 않고, 제약의 정도와 새로운 근거에 따라 적용을 종료하거나 수정할 조건을 정한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.024",
+      "type": "paragraph",
+      "markdown": "이의가 제기되면 담당자의 선의를 확인하는 것만으로 끝내지 않는다. 입력 정보가 정확했는지, 기준이 해당 환자군에 적절했는지, 비슷한 환자에게 다르게 적용되었는지 살핀다. 여러 사례를 검토하면 개인이 의도하지 않았어도 특정 집단에 불리한 결과가 반복되는지 볼 수 있다. 감사와 재평가는 누군가를 비난하기 위한 절차에 한정되지 않으며, 기준이 실제 현장에서 예상대로 작동하는지 확인하는 책임이다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "판단 축",
+          "검토하는 질문",
+          "피할 단순화"
+        ],
+        "rows": [
+          [
+            "필요/긴급성",
+            "치료가 없거나 지연되면 어떤 위해가 생기는가",
+            "중증이라는 단어로 모든 비교를 대신함"
+          ],
+          [
+            "예상 이익",
+            "이 자원이 누구에게 어떤 결과를 줄 수 있는가",
+            "예측 점수를 가치 중립적인 정답으로 봄"
+          ],
+          [
+            "형평/기회",
+            "실제 접근 장벽은 무엇인가",
+            "동일 절차가 항상 동등한 기회라고 봄"
+          ],
+          [
+            "절차/책임",
+            "근거를 설명하고 오류를 고칠 수 있는가",
+            "선의나 개인 협상으로 규칙을 대신함"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.026",
+      "type": "heading",
+      "text": "배정되지 않은 환자에게 남는 책임",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.027",
+      "type": "paragraph",
+      "markdown": "희소 자원을 배정받지 못했다는 사실이 다른 적절한 치료와 돌봄에서 제외된다는 뜻은 아니다. 가능한 대안, 증상 완화와 추적 및 전원 가능성을 설명하고 진료의 연속성을 유지한다. 의사결정능력이 있는 환자의 질문과 이의는 직접 듣고, 참여가 어려우면 적절한 지원과 대리결정을 연결한다. 배분 기준을 적용하는 일과 환자를 존중하며 돌보는 일은 동시에 요구된다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.allocation-fairness.b.028",
+      "type": "paragraph",
+      "markdown": "동일한 원리를 적용하더라도 자원의 종류와 진료 환경에 따라 합리적인 우선순위는 달라질 수 있다. 감염 예방 물품, 응급 병상과 정규 재활 시간표는 목적과 긴급성이 다르므로 하나의 점수표로 모두 해결하지 않는다. 예후와 필요의 근거, 형평과 일관성, 기회비용 및 절차를 명시하여 그 선택이 왜 정당한지 검토한다. 윤리적 배분은 보편적인 순위표의 암기보다 다른 사람에게 설명하고 재검토할 수 있는 판단을 만드는 과정이다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "의료윤리·법률 전문가의 독립 검수 미실시.",
+      "법률은 확인한 조문과 적용 시점에 한정하며 개별 사건/하위 규정 전체를 검수한 것은 아님.",
+      "호스트 앱의 실제 클릭·뒤로 가기·스크롤 복원·접근성 검수 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

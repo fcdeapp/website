@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "virology.dna-virus-disease.cmv-ebv",
+  "subjectId": "virology",
+  "chapterId": "dna-virus-disease",
+  "path": "domains/04-immunity-infection/subjects/virology/chapters/dna-virus-disease/sections/virology.dna-virus-disease.cmv-ebv.json",
+  "title": {
+    "ko": "거대세포바이러스와 엡스타인바바이러스",
+    "en": "Cytomegalovirus and Epstein-Barr Virus"
+  },
+  "learningObjectives": [
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.lo.01",
+      "text": "CMV 조혈/단핵구 계열 잠복과 EBV B세포 지속을 숙주 면역 감시에 연결한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.lo.02",
+      "text": "EBV·CMV 항체 양상의 시간 정보를 해석한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.lo.03",
+      "text": "혈액 DNA·조직·장기 소견과 무증상 검출을 구별한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.lo.04",
+      "text": "선천성 CMV의 시간 조건과 EBV 관련 종양의 확인 및 치료 표적을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "서로 다른 잠복 세포와 면역 감시"
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.002",
+      "type": "paragraph",
+      "markdown": "거대세포바이러스(cytomegalovirus, CMV)와 엡스타인바바이러스(Epstein-Barr virus, EBV)는 모두 헤르페스바이러스지만 주된 잠복 세포와 질환의 조직적 양상이 다르다. CMV의 잠복 저장소는 조혈전구세포와 단핵구 계열을 포함하며 세포 분화와 활성화가 생산성 감염 전환에 관계한다. EBV는 B세포 계열에 지속하면서 숙주의 림프구 조절과 상호작용한다. 신경절 잠복을 보이는 HSV의 모형을 이들 바이러스에 그대로 적용하면 혈액과 조직 검사의 차이를 놓치기 쉽다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.003",
+      "type": "paragraph",
+      "markdown": "단핵구에서 바이러스 유전체가 검출된다는 사실은 그 세포가 다량의 감염성 입자를 생산하고 있다는 뜻과 같지 않다. CMV 잠복에는 바이러스 유전자 발현의 억제와 세포 내부 환경의 조절이 관여하며, 단핵구가 분화하는 과정은 재활성화가 가능한 조건을 바꾼다. 배양 세포에서 관찰한 잠복 전환 기전은 숙주 내 지속을 설명하는 근거지만, 특정 환자의 장기 질환을 그 실험 하나로 예측할 수는 없다. 임상에서는 저장소의 존재와 실제 조직 손상에 대한 증거를 따로 수집한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.004",
+      "type": "paragraph",
+      "markdown": "EBV가 감염된 B세포의 증식과 생존에 영향을 줄 때 숙주의 T세포 반응은 감염 세포 집단의 팽창을 제한한다. 전염성 단핵구증에서 보이는 비정형 림프구의 상당수는 바이러스에 감염된 B세포 자체가 아니라 이에 반응하는 활성 T세포다. 말초혈액의 형태 변화가 어떤 세포 집단을 반영하는지 구분하면, 림프구 증가를 곧바로 악성 B세포 증식으로 읽는 오류를 줄일 수 있다. 발열과 인후염, 림프절 비대는 이런 숙주 반응과 함께 형성된다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.005",
+      "type": "paragraph",
+      "markdown": "건강한 숙주에서 두 바이러스의 감염은 무증상이거나 단핵구증 유사 질환으로 나타날 수 있다. EBV에서는 인두염과 경부 림프절 비대가 두드러질 수 있고, CMV에서도 오래 지속되는 발열과 간염 양상이 가능하다. 그러나 증상 조합은 원인 확인을 위한 출발점이며 검사법을 대신하지 않는다. 이식, 항암치료, 선천성 감염에서는 동일한 바이러스가 훨씬 다른 질환 스펙트럼을 보이므로, 건강한 성인의 자연 경과를 다른 숙주 집단에 그대로 일반화하지 않는다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "일차 감염과 과거 감염을 구별하는 혈청학"
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.007",
+      "type": "paragraph",
+      "markdown": "EBV 혈청검사는 항원별 항체의 출현 순서를 이용한다. 바이러스 캡시드 항원(viral capsid antigen, VCA)에 대한 IgM은 초기 감염을 지지하고, VCA IgG는 감염 뒤 장기간 지속한다. EBV 핵항원(EBNA)에 대한 항체는 보통 초기 급성기보다 늦게 나타난다. 따라서 VCA IgM 양성이면서 EBNA 항체가 없는 조합과 VCA IgG 및 EBNA 항체가 함께 있는 조합은 서로 다른 시간 상태를 시사한다. 해석에는 증상 시작일과 채혈일을 함께 적는다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.008",
+      "type": "paragraph",
+      "markdown": "이종친화항체 검사는 EBV의 특정 항원을 직접 확인하는 검사가 아니다. 소아에서 음성인 경우가 있고 다른 상황에서 양성이 될 수 있어, 전염성 단핵구증을 의심하는 모든 환자에게 같은 확정력을 부여할 수 없다. 조기항원 항체 역시 일부 건강한 사람에게 지속할 수 있으므로 양성만으로 임상적 재활성화 질환을 선언하지 않는다. 항체 역가가 높게 보인다는 이유만으로 피로의 원인을 활동성 EBV로 고정하면 다른 원인에 대한 평가가 지연된다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.009",
+      "type": "paragraph",
+      "markdown": "CMV IgG 양성은 이전 노출을 보여주지만 감염 시점을 특정하지 않는다. IgM은 일차 감염 이외의 상황에서도 검출될 수 있으며, IgG 결합력 검사는 항체 반응의 성숙 정도를 보조적으로 평가한다. 최근 감염이 중요한 임신 상황에서는 이전 혈청과의 비교, 혈청전환, 결합력 결과와 채혈 시점을 함께 검토한다. 모체의 최근 감염을 추정하는 검사와 태아 감염을 직접 확인하는 검사는 대상과 검체가 다르므로 같은 결론으로 합쳐 기록하지 않는다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "혈액의 바이러스량과 병든 장기의 차이"
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.011",
+      "type": "paragraph",
+      "markdown": "면역저하 환자에서 CMV 정량 핵산검사는 혈액의 바이러스 DNA 변화를 추적하는 도구다. 연속 측정은 증식의 방향과 치료 반응에 대한 정보를 주지만, 검체가 혈장인지 전혈인지와 검사법의 차이가 수치에 영향을 준다. 서로 다른 검사실의 값을 하나의 연속선처럼 놓으면 실제 변화와 분석 차이를 혼동할 수 있다. 임상적으로는 동일한 측정 조건을 유지하고 증상, 면역억제 강도, 이식 이후 시기와 함께 추세를 평가한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.012",
+      "type": "paragraph",
+      "markdown": "CMV 장기 질환은 바이러스가 검출되는 것에 더하여 해당 장기에 합당한 손상이 존재하는 상태다. 예를 들어 설사 환자에서 혈액 DNA 양성은 소화관 병인 평가를 지지하지만, 대장 조직의 염증과 세포 변화 및 바이러스 항원 확인은 장기 침범을 더 직접적으로 연결한다. 반대로 혈액의 양이 낮거나 검출되지 않아도 국소 장기 질환이 남을 수 있다. 조직에서의 단순 유전체 검출 또한 주변의 감염 세포나 배출을 반영할 수 있어 형태학적 맥락이 필요하다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.013",
+      "type": "paragraph",
+      "markdown": "눈에서 발생한 CMV 질환은 기능을 잃을 수 있는 조직에서 진행하므로 혈액 결과만 기다리는 접근에 한계가 있다. 망막의 특징적인 병변과 안과적 평가는 장기 수준의 정보를 제공한다. 소화관, 폐, 망막은 채취 가능한 검체와 진단의 위험이 서로 달라 같은 확인 절차를 일률적으로 요구할 수 없다. 조직을 얻을 때에는 채취 부위와 병변의 분포도 중요하며, 표본이 손상 부위를 대표하지 못하면 음성 결과의 배제력이 줄어든다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.014",
+      "type": "paragraph",
+      "markdown": "이식 후 EBV DNA가 증가하는 상황은 림프구 증식성 질환의 위험 평가에 활용되지만, 혈액 DNA 양성이 곧 이식후림프증식질환(post-transplant lymphoproliferative disorder, PTLD)의 확진은 아니다. 새로운 림프절 비대나 장기 병변이 동반되면 영상으로 분포를 평가하고 가능한 병변에서 조직을 얻는다. 조직에서는 세포 구성과 구조 변화, 면역표현형 및 EBV 관련 신호를 연결한다. 무증상 DNA 검출 단계와 증상성 종괴 단계는 서로 다른 임상 문제다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.015",
+      "type": "paragraph",
+      "markdown": "EBV 암호화 소형 RNA에 대한 제자리부합법(EBER in situ hybridization)은 조직 안에서 바이러스 관련 신호가 어느 세포에 있는지 보여준다. 조직을 통째로 추출하여 PCR을 시행하는 것보다 위치 정보를 보존한다는 장점이 있다. 종양성 세포에 신호가 있는지, 반응성 림프구에만 있는지에 따라 인과 해석이 달라진다. 또한 PTLD에는 EBV 비관련 형태도 있으므로, 혈액 EBV 음성을 근거로 모든 이식 후 림프증식성 병변을 제외해서는 안 된다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "태아·신생아 감염과 장기 추적"
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.017",
+      "type": "paragraph",
+      "markdown": "선천성 CMV는 임신 중 모체의 일차 감염뿐 아니라 비일차 감염에서도 발생할 수 있다. 모체에게 증상이 없거나 과거 항체가 있다고 해서 태아 감염 가능성이 완전히 사라지는 것은 아니다. 신생아는 출생 시 증상이 뚜렷하지 않아도 청각 이상이 나중에 확인될 수 있어 진단과 기능 추적을 분리하여 계획한다. 감염의 존재를 확인하는 검사와 발달·청각 손상의 정도를 평가하는 검사는 서로 보완하며, 양성 검사 하나가 장기 예후 전체를 결정하지 않는다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.018",
+      "type": "paragraph",
+      "markdown": "선천성 감염을 확인하려는 신생아 검체는 출생 후 3주 이내라는 시간 조건이 중요하다. 그 이후 검출은 출생 후 획득한 감염과 구분하기 어려워진다. 타액 PCR은 유용하지만 수유 직후 모유에 포함된 바이러스의 영향을 받을 수 있으므로 채취 조건을 지키고 양성은 소변 검사로 확인한다. 항체만으로 신생아의 선천성 CMV를 확정하지 않는 이유는 모체에서 전달된 IgG와 신생아 자체 감염을 분리해야 하기 때문이다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.019",
+      "type": "heading",
+      "level": 2,
+      "text": "지속감염, 종양, 치료의 서로 다른 표적"
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.020",
+      "type": "paragraph",
+      "markdown": "EBV는 일부 림프종과 비인두암 등 종양과 관련되지만 흔한 EBV 감염의 대부분이 종양으로 진행하는 것은 아니다. 잠복 유전자 발현 양상, 세포 계열, 숙주의 면역 감시 및 추가 변화가 종양 발생의 맥락을 형성한다. 감염 세포에서 증식이 유리해지는 기전과 실제 종양이 성립하는 과정은 연결되어 있으면서도 동일하지 않다. 그래서 일반인의 과거 감염 항체를 암 선별검사로 취급하거나 항체 양성자 전체를 종양 고위험군으로 묶는 것은 적절하지 않다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.021",
+      "type": "paragraph",
+      "markdown": "동종 조혈모세포이식 후 EBV 관련 PTLD에서는 바이러스 입자 생성만 줄이는 접근으로 이미 팽창한 감염 B세포 집단을 충분히 조절하기 어렵다. ECIL-6 지침은 이 대상군에서 면역억제 조정과 B세포 표적 치료 등 질환 단계에 맞는 전략을 논의한다. 이 원리를 건강한 성인의 단핵구증 치료로 옮겨 적용해서는 안 된다. 같은 바이러스라도 치료의 직접 표적이 생산성 복제인지 감염 세포 집단인지에 따라 선택의 근거가 달라진다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.022",
+      "type": "paragraph",
+      "markdown": "CMV 관리에서는 고위험 숙주의 바이러스 증식을 억제하는 약물과 감염 감시를 결합한다. 예방적 투약, 정기 검사에 따른 선제 치료, 증상성 장기 질환 치료는 시작 조건이 다른 전략이다. 약물 선택에는 장기 침범 부위, 흡수 가능성, 골수와 신장 기능, 기존 약제 노출 및 내성 가능성이 관여한다. 혈액 DNA가 감소해도 장기 기능의 회복에는 시간이 필요하고, 독성으로 생긴 혈구 감소를 바이러스 손상의 지속으로 오인하지 않도록 시간 순서를 검토한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.023",
+      "type": "paragraph",
+      "markdown": "CMV와 EBV의 전파를 줄이는 조치는 감염성 체액과의 접촉을 줄이는 데서 출발한다. 그러나 장기간 잠복과 무증상 배출이 가능한 감염에서 모든 노출을 가시적 증상만으로 식별할 수는 없다. 면역저하 환자를 평가할 때에는 과거 감염력과 함께 새 면역억제, 이식 관련 노출, 예방 및 감시 이력을 확인한다. 이후 관찰도 검사 양성 여부에만 한정하지 않고 발열, 림프절·장기 병변과 기능 변화를 연결하여 재활성화가 임상 질환으로 이어지는지를 평가한다."
+    },
+    {
+      "id": "virology.dna-virus-disease.cmv-ebv.b.024",
+      "type": "table",
+      "data": {
+        "title": "CMV·EBV 결과가 답하는 질문",
+        "columns": [
+          "검사",
+          "제공하는 정보",
+          "추가로 필요한 맥락"
+        ],
+        "rows": [
+          [
+            "EBV VCA/EBNA 항체",
+            "감염 시간 상태",
+            "증상일·채혈일과 조합"
+          ],
+          [
+            "CMV IgG/IgM·결합력",
+            "노출·최근 감염 추정",
+            "혈청전환·면역·임신 맥락"
+          ],
+          [
+            "혈액 정량 DNA",
+            "전신 바이러스 신호의 추세",
+            "검체·분석법·숙주"
+          ],
+          [
+            "장기/병변 조직",
+            "손상과 바이러스의 위치",
+            "형태·면역표현형·장기 소견"
+          ]
+        ]
+      }
+    }
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "감염내과·해당 장기 전문의의 독립 검수 미실시",
+      "국내 공중보건·접종·처방 기준으로의 별도 현지화 필요; 본문에 정량 처방표를 넣지 않음"
+    ]
+  }
+}

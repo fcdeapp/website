@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "neurosurgery",
+  "title": {
+    "ko": "신경외과"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "neurosurgery.chapter.physiology",
+      "path": "domains/06-surgery/subjects/neurosurgery/chapters/physiology/chapter.json"
+    },
+    {
+      "id": "neurosurgery.chapter.head-injury",
+      "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "neurosurgery.plan.001",
+    "neurosurgery.plan.002",
+    "neurosurgery.plan.003",
+    "neurosurgery.plan.004",
+    "neurosurgery.plan.005",
+    "neurosurgery.plan.006",
+    "neurosurgery.physiology.intracranial-pressure",
+    "neurosurgery.head-injury.primary-secondary",
+    "neurosurgery.head-injury.examination-imaging",
+    "neurosurgery.head-injury.extra-axial-hematomas",
+    "neurosurgery.head-injury.contusion-axonal",
+    "neurosurgery.head-injury.monitoring-reassessment"
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiation-oncology.planning-toxicity.brachy-stereotactic",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.002",
+      "sourceSha256": "3e758afe892be21f7c774eba52198264783e7a81199662513ab0504b1bbdfd69",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.003",
+      "sourceSha256": "6e9be08e81bc4ac477e8ec6581e874c24a5e13e77ea58a8377d0e0bb941781a2",
+      "sourceLengthUtf16": 216,
+      "annotations": [
+        {
+          "id": "ann.03e3b11c0343809afe29",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 48,
+            "end": 108,
+            "exact": "선원 가까이에서는 작은 거리 변화가 상대적으로 큰 선량 차이를 만들 수 있어 표적과 장기의 위치가 중요하다.",
+            "prefix": " 기하학적 퍼짐은 역제곱 관계로 설명할 수 있다. ",
+            "suffix": " 실제 선원은 길이와 외피를 가지며 조직에서 흡수·"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.004",
+      "sourceSha256": "bb502082ffd807a9bb3e91cda94505c34bd2b054912a173c5869210cdeae8694",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.85693b46deaceea9f55b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 146,
+            "end": 151,
+            "exact": "표적 피복",
+            "prefix": " 시간이라도 어디에 얼마나 오래 머물렀는지에 따라 ",
+            "suffix": "과 장기 노출이 달라진다. 시간의 합만 확인하는 검"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.dose-distribution",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.dose-distribution"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.005",
+      "sourceSha256": "e090c841108de3b17dc667fc0c38e4f73dcd9252be0707caff0c20a3ff75398d",
+      "sourceLengthUtf16": 209,
+      "annotations": [
+        {
+          "id": "ann.73b2ea1804bd010e079a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 56,
+            "end": 66,
+            "exact": "선량률과 지속 시간",
+            "prefix": " 조사 시간의 구조와 선원이 남는 조건이 다르다. ",
+            "suffix": ", 분할 간격이 생물학적 효과에 영향을 주므로 총 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.principles.radiobiology",
+          "targetDocumentId": "radiation-oncology.principles.radiobiology"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.007",
+      "sourceSha256": "6beb05b82dd9a42a9982556ba647746fa4cc16f68f3a211e65f90ae134b9a357",
+      "sourceLengthUtf16": 207,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.008",
+      "sourceSha256": "a9c72dc19a6af11d7095cb0ac52f0392130a06a7ca253e5f3243f199754b330b",
+      "sourceLengthUtf16": 208,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.009",
+      "sourceSha256": "dc5be78acdbbcf250a7b3def53d3925437f0cfa91bbeec08131dc785775ffe6c",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.010",
+      "sourceSha256": "23e9796d38d3f645aad587ac57c1742363ba31afffd92ade66b634e581b418f9",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.011",
+      "sourceSha256": "6568f5b477a7622bfc2f3b5cf980103f1e9f1ca3d60467319b4002f8ae3f3bc3",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.013",
+      "sourceSha256": "bdea1f2fae9cc81dd1dc4860231b87d0d9e6eba7e0c3f7ff29b4a6de7137d834",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.014",
+      "sourceSha256": "b6a73327c7e854bd34ba635dd6f7b2507dd1eaa75c20533a24d930ddf03091eb",
+      "sourceLengthUtf16": 205,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.015",
+      "sourceSha256": "454af3b01f50b57773c5de712fe49246f9ebd676c86c9753707023bb2e89b5f3",
+      "sourceLengthUtf16": 214,
+      "annotations": [
+        {
+          "id": "ann.0b6918ad9325175678c6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 108,
+            "end": 161,
+            "exact": "두 구조가 맞닿으면 아무리 날카로운 빔도 그 사이에 실제로 존재하지 않는 거리를 만들지 못한다.",
+            "prefix": "리 떨어진 조직과 같은 수준으로 분리할 수 없다. ",
+            "suffix": " 표적 피복과 위험장기 보호 사이의 절충을 검토하고"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.016",
+      "sourceSha256": "0b1f090ff1feb099cf17a1a9942d45a808d4cb18a94d5e201755183a6dbc8898",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.018",
+      "sourceSha256": "090648085a6b647e2090ee8f404758e72caee17e5c37a4ba6cf23cf88345f2f9",
+      "sourceLengthUtf16": 212,
+      "annotations": [
+        {
+          "id": "ann.4dfa1aa59e3bee2d7237",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 163,
+            "end": 212,
+            "exact": "기계의 위치 정확도와 환자의 실제 표적 위치 정확도를 하나의 숫자로 합쳐 부르지 않는다.",
+            "prefix": "더해 치료 중의 안정성을 확인해야 하는 이유이다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.019",
+      "sourceSha256": "43ce6bf1155616d0db80a5b2d297c2a9299909e3cca5c78852d7f74090b731a7",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.020",
+      "sourceSha256": "76a7d9e2f32273883bc7339590b6443416489f9cdcda5bbd785778891d273a86",
+      "sourceLengthUtf16": 230,
+      "annotations": [
+        {
+          "id": "ann.4be42c15870dd99bcf45",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 67,
+            "end": 76,
+            "exact": "숨참기·동조·추적",
+            "prefix": "위치가 계획의 움직임 전략과 일치하는지 확인한다. ",
+            "suffix": "은 서로 다른 방식으로 시간과 위치를 제한하며 남기"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.external-techniques",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.external-techniques"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.022",
+      "sourceSha256": "863a60dda2c50505eaf23e2434f291b55a7d8065ef8290af9c324a679d443e18",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.023",
+      "sourceSha256": "6d30d54aaf1818480f2435ee744596cbdc28cd1ad5f9a4a27d5dc2030f0ed398",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.brachy-stereotactic.b.024",
+      "sourceSha256": "e98a1638dc6d87282cea6e75c3d142d2a881eb4872cb43fb34172e88f2e551be",
+      "sourceLengthUtf16": 207,
+      "annotations": [
+        {
+          "id": "ann.5932fc859278cda01245",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 80,
+            "end": 95,
+            "exact": "염증과 부종, 괴사 및 재발",
+            "prefix": " 크기가 일시적으로 증가하거나 조영 양상이 바뀌면 ",
+            "suffix": "의 가능성을 검토한다. 근접치료 후 적용기 삽입에 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.toxicity-followup",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.toxicity-followup"
+        }
+      ]
+    }
+  ]
+}

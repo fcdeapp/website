@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.002",
+      "sourceSha256": "6efa52c72a2ddfcba03136fa65e72885edd28936238624b463e8c10f4b28f058",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.003",
+      "sourceSha256": "38f030eeb12df4f522f06239c1ab727904421a7d1043f36e9dc93e820a95712c",
+      "sourceLengthUtf16": 238,
+      "annotations": [
+        {
+          "id": "ann.099d3a26e9e7e598639d",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 44,
+            "exact": "검체가 불충분하다는 결과와 세포가 충분하지만 성격이 불확실하다는 결과는 다르다.",
+            "prefix": "",
+            "suffix": " 전자는 진단에 사용할 재료의 양과 질에 문제가 있"
+          },
+          "level": "key",
+          "reason": "재료 부족과 진단 불확실성",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.004",
+      "sourceSha256": "bcb1f518f40d7ffdee90bf3fc9b56a305f6bf4030d8b3846e95239fcc1e2128f",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.006",
+      "sourceSha256": "c2d4a81dc1f8c1d703aeddd64d5e6cdde87c696cb804fb88d3ae2dd8fd864d77",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.159dc21616b78ccd5ba2",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 75,
+            "end": 78,
+            "exact": "초음파",
+            "prefix": "한 세포가 적을 수 있다. 불충분 결과가 나왔다면 ",
+            "suffix": "에서 실제 채취 부위와 남은 고형 부분을 재검토한다"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.nodule-risk",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.nodule-risk"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.007",
+      "sourceSha256": "7b3b1b829aba225d6116aabf0dea31602062383d17c34676119cd4eff15c9be5",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.008",
+      "sourceSha256": "350193ac3b6fa603883097910ed593374191ecefcdfea3dfc41aacb6820c5aca",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.010",
+      "sourceSha256": "7961c6f5ac0418045074122e6d318fe7429ea5a9765e519efff3d19d0a6c92a2",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.011",
+      "sourceSha256": "668ff88cba20d4846c181684c4d0ecfe7e471e0c465c145bb03fb8aa6209a896",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.24c6b65561e6564866ad",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 44,
+            "end": 94,
+            "exact": "여포암과 선종을 구별하는 피막 또는 혈관 침범은 세포 몇 개만으로 충분히 평가하기 어렵다.",
+            "prefix": "서는 세포가 이루는 여포성 증식이 중요한 정보다. ",
+            "suffix": " 피막과 종양 경계의 관계를 여러 부위에서 보아야 "
+          },
+          "level": "key",
+          "reason": "진단 수술이 필요한 구조적 이유",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.012",
+      "sourceSha256": "f6e8f173beb8251d4be956ecee3173563efb8bf5fa2fb01c7591e74574a4ddbb",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.014",
+      "sourceSha256": "c0bb86031004e9a50e18aa1437ec018b0fa0198c5efdbbc90448d57271325d98",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.015",
+      "sourceSha256": "26a03db4f89d08a8f712e7ee5597c5b08a5c2c3251bc3a561b90256890d116d5",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.017",
+      "sourceSha256": "866b3c9ecc609e554fc154ab675d234a85f3664cad7db9349d424c1ffc927d36",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.018",
+      "sourceSha256": "2a123780ec5159ee00d387cc435dbd4affad627d3f3f5933399200e80746edc2",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.9998e0b16459cb2ad247",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 4,
+            "end": 47,
+            "exact": "양성예측도와 음성예측도는 검사 성능뿐 아니라 검사 전 악성 가능성에 의존한다.",
+            "prefix": "검사의 ",
+            "suffix": " 설명을 위한 독립적인 가상 집단에서, 1,000개"
+          },
+          "level": "key",
+          "reason": "예측도의 적용 분모",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.019",
+      "sourceSha256": "97604dbd3aafdc837f405d6c0671d80a331d936c654ba7f6fd4b505e9e7a2ba5",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.020",
+      "sourceSha256": "948b396e9a85d8d94ea5d801f9dd36547b0163febc7b0b7261f6152d33e495a5",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.021",
+      "sourceSha256": "f15cae7d3bc250a8e8c0272090ea27040525578e872361d84429fcf10dab2732",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.022",
+      "sourceSha256": "10291d4bb63a7e8e001fc546dd029746413e6b479df6041d54ea2c0bab662b52",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.024",
+      "sourceSha256": "1ac9b3635ac0e276e305f96eb46c46635c5c1c46600dc64f542708082ab43784",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.3ce6b395bc11691462ce",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 217,
+            "end": 220,
+            "exact": "전절제",
+            "prefix": "해야 한다. 불확정이라는 이유만으로 모두 처음부터 ",
+            "suffix": "를 받아야 하는 것은 아니다."
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.extent-of-surgery",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery"
+        },
+        {
+          "id": "ann.60ba69f2d64bb765e621",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 126,
+            "end": 130,
+            "exact": "완결절제",
+            "prefix": "을 달성할 수 있고, 더 높은 위험 소견이 나오면 ",
+            "suffix": "와 후속 치료를 다시 검토한다. 따라서 첫 수술의 "
+          },
+          "conceptId": "reader.phase4.E04.completion",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty.b.025",
+      "sourceSha256": "821e811913ad4208352ada79657ee3463fd3d5d16790c62a7b2a72f8c3ecba26",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.electrochemistry.concentration-cells",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "electrochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "네른스트 식과 농도차 전지",
+  "en": "The Nernst Equation and Concentration Cells"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.lo.01",
+   "text": "네른스트 식으로 비표준 상태의 전지 전위를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.lo.02",
+   "text": "농도차 전지의 산화 전극과 환원 전극을 정한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.lo.03",
+   "text": "전지 전위와 반응 지수, 평형 상수의 관계를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.b.9f32539b8928",
+   "type": "heading",
+   "level": 2,
+   "text": "농도가 전위를 바꾼다"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.b.df7614653b26",
+   "type": "paragraph",
+   "markdown": "표준 상태가 아닐 때 전지 전위는 반응 지수 <i>Q</i>에 따라 달라진다. 25 ℃에서 네른스트 식은 <i>E</i> = <i>E</i>° − (0.059/<i>n</i>) log <i>Q</i>로 쓸 수 있다. 반응이 진행되어 <i>Q</i>가 커지면 전위가 줄고, <i>Q</i>가 평형 상수 <i>K</i>와 같아지면 전위가 0이 되어 전류가 흐르지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.b.1463c4623afc",
+   "type": "equation",
+   "latex": "E = E^\\circ - \\frac{0.059}{n}\\log Q \\quad (25^\\circ\\text{C})",
+   "caption": "평형에서 E = 0이므로 E° = (0.059/n) log K이다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.b.d6a7d9f14990",
+   "type": "heading",
+   "level": 2,
+   "text": "농도차 전지"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.b.2e6327086582",
+   "type": "paragraph",
+   "markdown": "같은 금속과 같은 이온으로 두 반쪽 전지를 만들고 이온 농도만 다르게 하면 표준 전지 전위는 0이지만 전위가 생긴다. 진한 쪽에서 이온이 환원되어 금속으로 석출되고 묽은 쪽에서 금속이 산화되어 녹으므로, 진한 쪽 전극이 (+)극이다. 작동할수록 두 농도가 가까워져 전위가 줄어든다. 신경 세포막의 평형 전위도 같은 원리로 이해할 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.concentration-cells.b.9bc5b3f5f1e2",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 전지 표기에서 농도만 다른 두 반쪽 전지가 나오면 log(진한 농도/묽은 농도)에 0.059/n을 곱한다. 농도 비가 10배 커질 때마다 전위는 0.059/n씩 커지므로 전위가 '몇 배'라는 보기는 로그 값의 비로 따진다."
+  }
+ ],
+ "keyFacts": [
+  "E = E° − (0.059/n) log Q",
+  "농도차 전지: E° = 0, 진한 쪽이 (+)극",
+  "작동하면 농도 차이·전위 감소"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.concentration-cell",
+   "ko": "농도차 전지",
+   "en": "concentration cell",
+   "definition": "같은 전극 물질로 이온 농도만 다르게 만든 전지"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.concentration-cell.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.electrochemistry.nernst-equation",
+  "mdeet-general-chemistry.electrochemistry.galvanic-cell",
+  "mdeet-general-chemistry.electrochemistry.electrolysis",
+  "mdeet-general-chemistry.electrochemistry.standard-potentials",
+  "mdeet-general-chemistry.electrochemistry.combining-potentials",
+  "mdeet-general-chemistry.electrochemistry.corrosion"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/electrochemistry/sections/mdeet-general-chemistry.electrochemistry.concentration-cells.json",
+ "prerequisites": []
+}

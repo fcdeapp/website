@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.002",
+      "sourceSha256": "4d7ca7dfb34512bbf29f33a739fa45b52c5f50321e6d2678c41b588f380e890b",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.68618a17738779cc99c1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 222,
+            "end": 227,
+            "exact": "호흡 부하",
+            "prefix": "축하거나 날숨에 복근을 적극적으로 사용하는 모습은 ",
+            "suffix": "가 커졌다는 단서이다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physiology.respiratory.mechanics-compliance",
+          "targetDocumentId": "physiology.respiratory.mechanics-compliance"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.003",
+      "sourceSha256": "cdc3d2e06d4ddd236177e73110aa9faaeb24e75013bc0e38818119ad9cf01f42",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.004",
+      "sourceSha256": "c187d29e7ecf18358cbdb4beed54f38a081cfa5d562128b9e0885b1aa38624d9",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.005",
+      "sourceSha256": "12f2e5bf0ed5c8edee69d7f35e4acdda686bc9ff72344bfba7d7390a78d9b5b8",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.007",
+      "sourceSha256": "7b1d231e74868f6d0a9646110c3854caafede7d3744db1d6709cd3b05490c6b8",
+      "sourceLengthUtf16": 211,
+      "annotations": [
+        {
+          "id": "ann.f82dab860d9a62e7574b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 115,
+            "end": 157,
+            "exact": "손의 높이와 압력이 다르면 검사자가 만든 비대칭이 환자의 소견처럼 나타난다.",
+            "prefix": " 깊게 들이마실 때 벌어지는 정도와 시점을 본다. ",
+            "suffix": " 환자의 협조가 가능한 범위에서 같은 깊이로 반복하"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.008",
+      "sourceSha256": "4a85a35995d259ba6d4063451ee43a50bd777a58e7a70ca3d1863d27bb70bd7a",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.90e011d4efd6685a5746",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 214,
+            "end": 217,
+            "exact": "호흡음",
+            "prefix": " 있는지까지 직접 지정하지는 않는다. 타진과 진동·",
+            "suffix": "이 이 위치 정보를 보완한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physical-examination.cardiopulmonary.respiratory-auscultation",
+          "targetDocumentId": "physical-examination.cardiopulmonary.respiratory-auscultation"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.009",
+      "sourceSha256": "3f3c22ff783841b041ab00744b0bc02c8939b7a9820bfcdc994bb6b3322f50ed",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.010",
+      "sourceSha256": "a3b319cf25043100749a8af35193649c2391e739c44a8e010cda1e6d3b34da8a",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.012",
+      "sourceSha256": "e9b9992484a5ff792783edcb95256b514b823da41e81443367607bfdf2df9596",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.013",
+      "sourceSha256": "37c60257535abb62b1cfac85f25cc0db71443083d77a0a997bc1ae6a87f8d4dc",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.f9ee72b974f33bd54eac",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 189,
+            "end": 240,
+            "exact": "같은 둔탁음이 있어도 진동이 증가했는지 감소했는지는 병변의 구획을 구별하는 데 도움이 된다.",
+            "prefix": "는 전달 경로가 달라져 촉각진동이 감소하기 쉽다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.014",
+      "sourceSha256": "c1ff21e80e5d74bdba54868fac4add87eeb5c492c8ecef6694fdba058de4ead8",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.016",
+      "sourceSha256": "62861235ea123991606076076233090b8ba96f2769e3aed6a8dc8433b0d4e244",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.017",
+      "sourceSha256": "2c9cf241715bd7482867f99ea515ee2722c40a6c435cb014fbb2dc0c5fead1de",
+      "sourceLengthUtf16": 210,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.018",
+      "sourceSha256": "30b00e2d57688578f944843bfa98235e3fb9f7b05b0c1bb79729b31b262ee218",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.019",
+      "sourceSha256": "81eb7a995d197ca97f3311a7cf0ed5c48dbbec3b01209ece870fba23fe2c932b",
+      "sourceLengthUtf16": 217,
+      "annotations": [
+        {
+          "id": "ann.a10fdecfa6a4ee9585c4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 174,
+            "end": 217,
+            "exact": "체표의 해부학적 위치를 먼저 정하는 것이 소리의 명칭을 고르는 것보다 앞선다.",
+            "prefix": "상 장기의 소리를 흉부 병변으로 오인할 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.021",
+      "sourceSha256": "7a6c8177847e5d86e61d19ed2ebb7e3e872e5897b23ec2e5d53656d48c7334b1",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.022",
+      "sourceSha256": "ddca67b9d58acacf1825695c5f9c51845b28c747cbe3afddbdfbb719d8fb3940",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.024",
+      "sourceSha256": "7a28f6a0126b2ee2051570a15df9571bc66a2a5c13d80447c81e9927b0044a67",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.025",
+      "sourceSha256": "a821fdb36fb474c723cc33aba64f5fd2de05a9ab112da5d85afe326f4636374d",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.71483e7d5f495c905131",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 142,
+            "end": 156,
+            "exact": "급성 호흡곤란의 초기 평가",
+            "prefix": " 제기된 질문을 흉부 영상이나 초음파로 확인하되, ",
+            "suffix": "와 연결하여 안정성 판단을 병행한다. 반복 진찰에서"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.emergency-medicine.dyspnea.initial-assessment",
+          "targetDocumentId": "emergency-medicine.dyspnea.initial-assessment"
+        }
+      ]
+    }
+  ]
+}

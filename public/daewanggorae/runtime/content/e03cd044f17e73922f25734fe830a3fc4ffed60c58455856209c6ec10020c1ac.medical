@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "reproduction-development",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "핵 이식과 신경능선: 분화 능력의 변화",
+  "en": "Nuclear Transfer and the Neural Crest"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.lo.01",
+   "text": "핵 이식 실험으로 분화한 세포의 유전체가 보존됨을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.lo.02",
+   "text": "신경능선 세포의 이동과 분화 결과를 예로 든다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.lo.03",
+   "text": "이식 실험에서 세포의 분화 능력이 제한되어 가는 과정을 해석한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.b.6949b7a5bd06",
+   "type": "heading",
+   "level": 2,
+   "text": "분화해도 유전자는 남는다"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.b.176bc1e50b8c",
+   "type": "paragraph",
+   "markdown": "핵을 없앤 개구리 난자에 다른 세포의 핵을 넣으면, 난자의 세포질이 그 핵의 유전자 발현을 처음 상태로 되돌려 배아 발생을 시작하게 할 수 있다. 분화한 올챙이 장 상피 세포의 핵으로도 생식 능력이 있는 성체가 생긴 것은 분화한 세포에도 발생에 필요한 유전 정보가 모두 남아 있음을 보여 준다. 다만 핵을 꺼낸 세포의 발생 단계가 늦을수록 성공률은 낮다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.b.438e0ad275d5",
+   "type": "paragraph",
+   "markdown": "포유류에서도 체세포 핵 이식으로 복제 동물을 얻었고, 몇 가지 전사 인자를 넣어 체세포를 유도 만능 줄기세포(iPS 세포)로 되돌릴 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.b.60a7bd26f630",
+   "type": "heading",
+   "level": 2,
+   "text": "신경능선 세포"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.b.e5ee9c023322",
+   "type": "paragraph",
+   "markdown": "신경관이 닫힐 때 신경관 등쪽 가장자리에서 떨어져 나온 세포 무리를 신경능선이라 한다. 이 세포들은 온몸으로 이동하여 감각 신경절과 자율 신경절, 부신 수질, 피부의 멜라닌 세포가 되고, 머리 쪽 신경능선은 얼굴의 연골과 뼈도 만든다. 외배엽에서 생겼지만 중배엽 조직처럼 보이는 구조까지 만든다는 점에서 '제4의 배엽'이라 부르기도 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.b.d5816c4b1370",
+   "type": "paragraph",
+   "markdown": "메추라기 세포는 핵 속 염색질 덩어리로 닭 세포와 구별되므로, 메추라기 조직을 닭 배아에 이식하면 이식 세포의 이동과 운명을 추적할 수 있다. 몸통 신경능선을 머리로 옮기면 연골을 만들지 못하는데, 이는 신경능선 세포의 분화 능력이 위치에 따라 이미 제한되어 있음을 보여 준다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.b.2be1ad7258cb",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 이식 표에서는 공여 부위, 이식 위치, 결과 조직을 한 줄씩 비교하여 결과가 출신을 따르는지(이미 결정됨) 위치를 따르는지(유도됨) 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "분화한 세포의 핵도 전체 유전 정보 보존",
+  "핵 이식 성공률은 발생 단계가 늦을수록 감소",
+  "신경능선: 신경절·부신 수질·멜라닌 세포·(머리) 연골"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.neural-crest",
+   "ko": "신경능선",
+   "en": "neural crest",
+   "definition": "신경관 등쪽에서 떨어져 나와 이동하며 여러 조직으로 분화하는 외배엽성 세포 무리"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.development.nuclear-transfer.001",
+  "question.mdeet.bio.development.neural-crest-chimera.001",
+  "question.mdeet.bio.development.ips-reprogramming.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.reproduction-development.menstrual-cycle",
+  "mdeet-animal-physiology.reproduction-development.induction-organizer",
+  "mdeet-animal-physiology.reproduction-development.male-hormones",
+  "mdeet-animal-physiology.reproduction-development.fertilization",
+  "mdeet-animal-physiology.reproduction-development.cell-fate-determinants",
+  "mdeet-animal-physiology.reproduction-development.pattern-formation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/reproduction-development/sections/mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest.json",
+ "prerequisites": []
+}

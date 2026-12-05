@@ -1,0 +1,51 @@
+{
+  "id": "nuclear-medicine.chapter.pet-interpretation",
+  "subjectId": "nuclear-medicine",
+  "title": {
+    "ko": "PET의 측정·추적자 분포와 임상 해석",
+    "en": "Measurement, Tracer Distribution and Clinical Interpretation in PET"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "nuclear-medicine.pet-interpretation.detection-quantification",
+      "title": {
+        "ko": "PET 검출·보정과 정량의 원리",
+        "en": "PET Detection, Corrections and Quantification"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/nuclear-medicine/chapters/pet-interpretation/sections/nuclear-medicine.pet-interpretation.detection-quantification.json"
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.fdg-biodistribution",
+      "title": {
+        "ko": "FDG의 정상 분포와 검사 조건",
+        "en": "Normal FDG Biodistribution and Examination Conditions"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/nuclear-medicine/chapters/pet-interpretation/sections/nuclear-medicine.pet-interpretation.fdg-biodistribution.json"
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.oncologic-pitfalls",
+      "title": {
+        "ko": "종양 PET의 병기 평가와 함정",
+        "en": "Staging Assessment and Pitfalls in Oncologic PET"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/nuclear-medicine/chapters/pet-interpretation/sections/nuclear-medicine.pet-interpretation.oncologic-pitfalls.json"
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.serial-response",
+      "title": {
+        "ko": "연속 PET와 치료반응의 해석",
+        "en": "Interpretation of Serial PET and Treatment Response"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/nuclear-medicine/chapters/pet-interpretation/sections/nuclear-medicine.pet-interpretation.serial-response.json"
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers",
+      "title": {
+        "ko": "표적 추적자와 분자영상·치료 연계",
+        "en": "Targeted Tracers and Links Between Molecular Imaging and Therapy"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/nuclear-medicine/chapters/pet-interpretation/sections/nuclear-medicine.pet-interpretation.targeted-tracers.json"
+    }
+  ]
+}

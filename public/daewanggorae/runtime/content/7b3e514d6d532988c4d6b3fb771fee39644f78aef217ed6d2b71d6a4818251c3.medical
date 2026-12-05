@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment",
+  "subjectId": "clinical-reasoning",
+  "chapterId": "diagnostic-process",
+  "title": {
+    "ko": "시간 경과·치료 반응과 진단 재평가",
+    "en": "Time Course, Treatment Response and Diagnostic Reassessment"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/clinical-reasoning/chapters/diagnostic-process/sections/clinical-reasoning.diagnostic-process.longitudinal-reassessment.json",
+  "learningObjectives": [
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.lo.01",
+      "text": "예상 경과와 재평가 조건을 설정한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.lo.02",
+      "text": "치료 반응·무반응·새 문제의 대안 설명을 비교한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.lo.03",
+      "text": "추적 책임·접근성·진단 수정의 기록과 소통을 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.001",
+      "type": "heading",
+      "text": "경과를 예측 가능한 관찰로 바꾸기",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.002",
+      "type": "paragraph",
+      "markdown": "진단 가설은 현재 소견의 설명과 함께 앞으로 예상되는 변화를 포함한다. 같은 진단명을 붙였더라도 어떤 증상이 먼저 변하고 어떤 이상이 오래 남을 것으로 보는지에 따라 후속 판단이 달라진다. 예상 경과를 정할 때에는 질환의 일반적인 특성과 환자의 초기 중증도, 동반 질환, 이미 시작한 치료를 함께 고려한다. 경과가 예상과 다를 때 다시 평가하려면, 처음의 예상과 그 전제가 기록에 남아 있어야 한다. 막연히 경과 관찰이라고 적으면 무엇을 확인할지 불분명해진다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.003",
+      "type": "paragraph",
+      "markdown": "시간은 자료를 추가하지만 기다림에는 비용이 있다. 변화가 나타나야 구별 가능한 가설도 있는 반면, 기다리는 동안 회복 가능성을 잃을 위험이 큰 질환도 있다. 따라서 관찰을 선택할 때에는 환자가 현재 안정적이라는 사실과, 예정된 다음 평가까지 안전하다고 보는 근거를 구분해야 한다. 시급한 위험을 평가하지 않은 채 시간이 진단을 알려 줄 것이라고 기대해서는 안 된다. 관찰의 적절성은 가설의 시간 특성과 악화 시 대응 가능성에 달려 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.004",
+      "type": "paragraph",
+      "markdown": "재평가 간격은 모든 환자에게 적용하는 하나의 숫자로 정할 수 없다. 예상되는 변화 속도, 놓쳤을 때의 위해, 결과가 도착하는 시점과 환자의 접근성을 함께 고려한다. 예정된 재평가보다 먼저 행동해야 할 변화도 따로 정해야 한다. 위험 신호가 나타나면 일정이 앞당겨질 수 있고, 필요한 결과가 지연되면 계획 자체를 바꿀 수 있다. 간격을 정했다는 사실보다 그 간격을 선택한 이유와 변경 조건이 임상 판단의 내용을 드러낸다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.005",
+      "type": "heading",
+      "text": "호전이 진단을 증명하지 않는 이유",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.006",
+      "type": "paragraph",
+      "markdown": "치료 후 호전은 중요한 정보지만 원인의 확인과 동일하지 않다. 질환의 자연 경과, 함께 시행한 처치, 활동 변화나 비특이적인 증상 완화가 같은 시기에 영향을 줄 수 있다. 치료가 작용하는 기전이 여러 원인에 공통이면 호전은 그 기전과 관련된 현상을 지지해도 특정 질환을 구분하는 힘은 작다. 진단을 갱신할 때에는 무엇이 언제 얼마나 달라졌는지와 그 변화가 비교 가설에서도 예상되는지를 대조해야 한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.007",
+      "type": "paragraph",
+      "markdown": "독립적으로 구성한 가정 상황에서 원인이 정해지지 않은 통증이 진통 조치 후 감소했다고 하자. 이 관찰은 통증의 강도가 바뀌었다는 근거이며 통증을 만든 병변이 해결되었다는 직접 증거는 아니다. 통증이 덜해진 상태에서도 기능이나 생리적 상태가 악화되는지 별도로 평가해야 한다. 반응의 해석 범위를 정하지 않으면 증상 조절을 원인 치료로 읽게 된다. 이 예시는 실제 환자나 상용 증례를 옮긴 것이 아니라 측정한 결과와 원인 추론을 구분하기 위한 구성이다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.008",
+      "type": "paragraph",
+      "markdown": "치료 전 상태가 특히 나빴던 시점만 기준으로 삼으면 이후 변화가 실제 효과보다 크게 보일 수 있다. 한 번의 극단값과 다음 값의 비교는 우연한 변동이나 측정 조건 차이도 포함하기 때문이다. 생물학적 변이와 연속 검사 해석의 원리를 전제로, 치료 전후의 임상 상태와 전체 시간 경과를 함께 보존한다. 호전한 항목만 선택하지 않고 악화하거나 변하지 않은 항목도 확인하면, 반응을 한 방향으로 해석하는 경향을 줄일 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.009",
+      "type": "paragraph",
+      "markdown": "반응이 특정 질환에 비교적 특징적일 수 있더라도, 그 특징이 현재 환자에서 적용되는 조건을 확인해야 한다. 관찰 기간이 충분했는지, 함께 바뀐 요인이 무엇인지, 다른 가설에서도 같은 반응이 가능한지를 검토한다. 치료를 진단 도구로 사용하는 선택은 효과의 발현 속도와 위해, 더 직접적인 확인 수단의 유무에 따라 제한된다. 특히 반응을 기다리는 동안 위험한 질환의 평가나 필요한 조치가 늦어질 수 있다면, 치료 반응만으로 진단을 해결하려는 경로는 부적절할 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.010",
+      "type": "heading",
+      "text": "무반응과 새 문제의 해석",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.011",
+      "type": "paragraph",
+      "markdown": "예상한 반응이 없으면 진단 오류 외에도 실제 치료가 전달되었는지를 확인해야 한다. 약물의 사용 방법과 지속 여부, 흡수나 제거에 영향을 주는 조건, 치료 대상에 도달했는지 등이 기대와 다를 수 있다. 병력청취의 구조와 정보의 신뢰성에 따라 비난 없는 방식으로 실제 사용을 확인하면, 처방 기록과 환자가 경험한 치료 사이의 차이를 찾을 수 있다. 처방이 존재한다는 사실만으로 적절한 노출과 효과 발현의 기회가 확보되었다고 판단하지 않는다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.012",
+      "type": "paragraph",
+      "markdown": "진단이 맞더라도 치료 목표의 일부만 해결되거나 다른 과정이 지속되면 호전이 제한될 수 있다. 되돌릴 수 없는 손상, 합병증, 병존 질환은 원인에 대한 조치와 별도로 경과를 바꾼다. 따라서 무반응을 만났을 때에는 진단 가설, 치료의 실행, 합병증과 동시 문제를 분리해 검토한다. 하나의 설명에 모든 실패를 넣으면 불필요한 치료 강화나 성급한 진단 폐기로 이어질 수 있다. 어떤 연결이 확인되었고 어느 연결이 아직 가정인지 드러내는 것이 우선이다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.013",
+      "type": "paragraph",
+      "markdown": "치료 뒤 새로 생긴 증상에는 원래 질환의 진행과 치료로 생긴 문제가 모두 후보가 된다. 시간적 선후 관계는 약물 이상반응이나 시술 합병증을 의심하게 하지만 인과관계를 확정하지는 않는다. 시작 시점과 노출 변화, 알려진 기전, 다른 설명을 대조하고 지금의 위험에 대응한다. 새 문제를 모두 기존 진단에 흡수하면 원인 평가가 닫히며, 반대로 시간상 뒤따랐다는 이유만으로 치료 탓으로 돌리면 진행 중인 질환을 놓칠 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.014",
+      "type": "heading",
+      "text": "재평가를 여는 변화",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.015",
+      "type": "paragraph",
+      "markdown": "위험 신호는 추상적인 중증도 표현보다 현재 가설과 계획을 바꾸는 관찰로 정의해야 한다. 새로운 의식 변화나 호흡 상태의 악화처럼 즉각적인 생리적 위험을 시사하는 변화는 예정된 추적과 다른 대응이 필요하다. 동시에 질환과 상황에 맞는 특정 변화도 있다. 모든 환자에게 긴 위험 신호 목록을 제시하면 중요한 내용이 묻힐 수 있으므로, 남은 위험과 직접 연결되는 항목을 선정하고 그 변화가 왜 계획을 바꾸는지 설명한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.016",
+      "type": "paragraph",
+      "markdown": "악화 여부는 한 숫자만으로 판단되지 않는다. 환자가 평소 하던 활동을 수행하는 능력, 증상의 지속성과 빈도, 새로 생긴 다른 장기의 문제는 검사값과 다른 정보를 준다. 환자와 보호자가 알아차린 변화는 진료실의 한 시점 관찰에서 보이지 않을 수 있다. 이런 정보를 해석할 때에는 언제부터 무엇이 달라졌는지 구체적으로 확인한다. 정상 범위의 단일 결과가 시간에 따른 기능 저하를 설명하지 못한다면, 그 불일치를 남겨 두고 가설을 다시 비교한다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.017",
+      "type": "paragraph",
+      "markdown": "반복 방문은 이전 결론이 맞았음을 확인하는 절차로 시작해서는 안 된다. 이전 방문 뒤 추가된 정보와 예측에서 벗어난 경과를 먼저 정리하고, 이전 평가의 대상과 시점을 확인한다. 당시의 검사 음성은 당시 조건에서 특정 질문에 답한 것이므로, 새로운 문제가 생겼거나 표적이 변한 현재 상황에 그대로 옮길 수 없다. 연속 검사와 불일치 결과의 해석을 적용하면, 과거 자료를 버리지 않으면서도 현재의 판단에 필요한 새로운 질문을 만들 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.018",
+      "type": "heading",
+      "text": "추적과 안전망의 실행 가능성",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.019",
+      "type": "paragraph",
+      "markdown": "안전망은 남은 불확실성을 설명하고 변화가 생겼을 때 다시 진료에 연결되는 계획이다. 무엇이 예상되는 경과이고 어떤 변화에 어떻게 대응할지, 예정된 평가가 언제 어떤 방식으로 이루어질지가 포함된다. 검사 음성이나 임시 진단명을 전달하는 것만으로 이런 연결이 생기지는 않는다. 특히 지금 평가를 종료한 이유와 이후 다시 여는 조건을 함께 설명하면, 환자가 현재 판단을 영구적인 배제로 받아들이는 일을 줄일 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.020",
+      "type": "paragraph",
+      "markdown": "안전망의 내용이 있어도 실행할 수 없는 계획이면 효과가 제한된다. 연락 수단, 언어, 이동과 비용, 돌봄 지원, 실제 예약 가능성은 다음 평가로 이어지는 조건이다. 환자의 책임으로 단순화하기보다 무엇이 가능한지 확인하고 접근이 어려우면 계획을 조정해야 한다. 전달한 내용을 환자가 자신의 말로 설명하는 방식은 이해의 차이를 드러낼 수 있지만, 설명을 되풀이했다는 사실만으로 모든 실행 장애가 해결되지는 않는다. 이해와 접근성을 각각 확인할 필요가 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.021",
+      "type": "paragraph",
+      "markdown": "검사가 미결인 상태에서 진료 장소가 바뀌면 결과를 확인할 주체와 필요한 행동을 함께 넘겨야 한다. 수신 목록에 이름을 넣는 일, 결과를 읽는 일, 임상적으로 해석하는 일, 환자에게 알리고 조치하는 일은 서로 다른 단계다. 어느 단계에서 책임이 이어지는지 명확히 해야 정보가 중간에 멈추지 않는다. 결과가 예상 시점까지 오지 않거나 담당자가 부재할 때의 대체 경로도 있어야, 정상적으로 도착한 결과만 관리하는 체계를 넘어설 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.022",
+      "type": "heading",
+      "text": "진단 수정과 기록의 연속성",
+      "level": 2
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.023",
+      "type": "paragraph",
+      "markdown": "새 자료로 진단이 바뀌면 기존 기록을 모두 지우기보다 당시의 가설과 새 판단을 시간 순서로 구분한다. 어떤 소견 때문에 가설의 순위를 바꾸었고, 이전 치료를 어떻게 조정했는지 남기면 다음 담당자가 수정의 논리를 이해할 수 있다. 이전 진단명에 대한 문제 목록도 현재 상태에 맞게 검토해야 한다. 본문 기록에서만 가설을 고쳐도 다른 화면의 확정 진단처럼 남아 있으면, 이후 처치와 설명에 오래된 판단이 다시 영향을 줄 수 있다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.024",
+      "type": "paragraph",
+      "markdown": "진단 수정은 환자에게도 전달되어야 한다. 이전에 어떤 불확실성이 있었고 새 정보가 무엇을 바꾸었는지 설명하면, 계획이 달라진 이유와 다음에 확인할 과제가 연결된다. 불확실성이 남아 있으면 그 범위도 함께 드러낸다. 설명을 피하려고 확진되지 않은 상태를 확진처럼 표현하면 이후의 재평가가 어려워진다. 진단 오류의 인지·시스템 요인과 대응에서 다루는 팀의 정보 흐름과 환자와의 소통은 같은 진단 과정의 서로 다른 연결 지점이다."
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.025",
+      "type": "paragraph",
+      "markdown": "재평가 뒤에는 지금의 가설뿐 아니라 다음 판단에 필요한 미해결 과제를 정리한다. 증상은 호전했으나 원인이 충분히 설명되지 않은 경우, 위험한 대안은 낮아졌으나 다른 문제가 지속되는 경우를 구분한다. 관찰을 계속할지, 추가 정보를 얻을지, 현재 평가를 종료할지는 이 남은 문제의 성격에 따라 달라진다. 시간이 흐른 뒤의 결과를 원래 판단으로 되돌려 연결하면, 진료는 개별 방문의 결론을 쌓는 과정에서 가설을 수정하고 학습하는 연속 과정으로 이어진다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의·교육학적 검수 및 실제 호스트 UI 검증 미실시",
+      "기관별 경로·개별 환자 치료 지침을 대체하지 않는 추론 교육 초안"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "biostatistics.diagnosis.bayes",
+    "clinical-reasoning.diagnosis.problem-representation",
+    "history-taking.interview.structure",
+    "laboratory-medicine.analytical-interpretation.serial-variation"
+  ]
+}

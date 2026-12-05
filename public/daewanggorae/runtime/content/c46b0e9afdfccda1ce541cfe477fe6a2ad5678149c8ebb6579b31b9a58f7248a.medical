@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.reproduction-development.male-hormones",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "reproduction-development",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "남성 생식 기관과 호르몬",
+  "en": "Male Reproductive Hormones"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.lo.01",
+   "text": "GnRH, LH, FSH, 테스토스테론, 인히빈의 작용을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.lo.02",
+   "text": "정자 형성 과정과 세르톨리 세포의 역할을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.lo.03",
+   "text": "정소 제거·호르몬 투여 실험을 해석한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.b.3532d6d503f6",
+   "type": "heading",
+   "level": 2,
+   "text": "시상 하부–뇌하수체–정소"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.b.342e36b75665",
+   "type": "paragraph",
+   "markdown": "시상 하부의 GnRH는 뇌하수체 전엽에서 LH와 FSH 분비를 촉진한다. LH는 정소의 라이디히 세포에 작용해 테스토스테론을 분비하게 하고, FSH는 세정관의 세르톨리 세포에 작용해 정자 형성을 돕게 한다. 세르톨리 세포가 정자 형성을 지원하려면 높은 농도의 테스토스테론도 함께 필요하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.b.f15d202184a2",
+   "type": "paragraph",
+   "markdown": "테스토스테론은 시상 하부와 뇌하수체에 음성 피드백을 걸어 주로 LH 분비를 억제한다. 세르톨리 세포가 분비하는 인히빈은 뇌하수체에 작용해 FSH 분비를 선택적으로 억제한다. 그래서 정소를 제거하면 두 피드백이 모두 사라져 GnRH, LH, FSH가 함께 증가한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.b.b26cc4f0c0f9",
+   "type": "heading",
+   "level": 2,
+   "text": "정자 형성"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.b.8116f7ef6268",
+   "type": "paragraph",
+   "markdown": "세정관 벽의 정원 세포는 체세포 분열로 수를 늘린 뒤 1차 정모 세포가 되어 감수 분열을 거쳐 반수체 정세포 4개를 만든다. 정세포는 세르톨리 세포의 도움을 받아 편모와 첨체를 갖춘 정자로 변한다. 이 과정은 사춘기 이후 평생 이어진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.male-hormones.b.a1e37a845453",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 정소 제거 후 한 가지 호르몬만 보충하는 표에서는 보충한 호르몬이 어느 호르몬을 정상으로 되돌렸는지를 짝지어 피드백 관계를 읽는다."
+  }
+ ],
+ "keyFacts": [
+  "LH → 라이디히 세포 → 테스토스테론",
+  "FSH → 세르톨리 세포 → 정자 형성·인히빈",
+  "테스토스테론 ⊣ LH(주로), 인히빈 ⊣ FSH"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.sertoli-cell",
+   "ko": "세르톨리 세포",
+   "en": "Sertoli cell",
+   "definition": "세정관에서 정자 형성을 지원하고 인히빈을 분비하는 세포"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.testis-feedback.001",
+  "question.mdeet.bio.development.sry-amh-duct.001",
+  "question.mdeet.bio.development.temperature-sex-determination.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.endocrine.feedback-axes",
+  "mdeet-animal-physiology.reproduction-development.menstrual-cycle",
+  "mdeet-animal-physiology.reproduction-development.induction-organizer",
+  "mdeet-animal-physiology.reproduction-development.fertilization",
+  "mdeet-animal-physiology.reproduction-development.cell-fate-determinants",
+  "mdeet-animal-physiology.reproduction-development.pattern-formation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/reproduction-development/sections/mdeet-animal-physiology.reproduction-development.male-hormones.json",
+ "prerequisites": []
+}

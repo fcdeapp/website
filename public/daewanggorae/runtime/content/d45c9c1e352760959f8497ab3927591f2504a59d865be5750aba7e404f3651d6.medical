@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "clinical-reasoning.chapter.diagnostic-process",
+  "subjectId": "clinical-reasoning",
+  "title": {
+    "ko": "진단 가설·검사 문턱·재평가의 임상추론",
+    "en": "Clinical Reasoning About Hypotheses, Testing Thresholds and Reassessment"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "clinical-reasoning.diagnostic-process.competing-hypotheses",
+      "title": {
+        "ko": "감별진단의 우선순위와 경쟁 가설",
+        "en": "Prioritizing Differential Diagnoses and Competing Hypotheses"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/clinical-reasoning/chapters/diagnostic-process/sections/clinical-reasoning.diagnostic-process.competing-hypotheses.json"
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.probability-thresholds",
+      "title": {
+        "ko": "사전확률과 검사·치료 문턱",
+        "en": "Pretest Probability and Testing and Treatment Thresholds"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/clinical-reasoning/chapters/diagnostic-process/sections/clinical-reasoning.diagnostic-process.probability-thresholds.json"
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.sequential-discordant-tests",
+      "title": {
+        "ko": "연속 검사와 불일치 결과의 해석",
+        "en": "Sequential Testing and Interpretation of Discordant Results"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/clinical-reasoning/chapters/diagnostic-process/sections/clinical-reasoning.diagnostic-process.sequential-discordant-tests.json"
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.cognition-safeguards",
+      "title": {
+        "ko": "진단 오류의 인지·시스템 요인과 대응",
+        "en": "Cognitive and System Factors in Diagnostic Error and Safeguards"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/clinical-reasoning/chapters/diagnostic-process/sections/clinical-reasoning.diagnostic-process.cognition-safeguards.json"
+    },
+    {
+      "id": "clinical-reasoning.diagnostic-process.longitudinal-reassessment",
+      "title": {
+        "ko": "시간 경과·치료 반응과 진단 재평가",
+        "en": "Time Course, Treatment Response and Diagnostic Reassessment"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/clinical-reasoning/chapters/diagnostic-process/sections/clinical-reasoning.diagnostic-process.longitudinal-reassessment.json"
+    }
+  ]
+}

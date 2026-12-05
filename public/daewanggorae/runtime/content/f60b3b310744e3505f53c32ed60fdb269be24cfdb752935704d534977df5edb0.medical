@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "virology",
+  "title": {
+    "ko": "바이러스학"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "virology.chapter.replication",
+      "path": "domains/04-immunity-infection/subjects/virology/chapters/replication/chapter.json"
+    },
+    {
+      "id": "virology.chapter.dna-virus-disease",
+      "path": "domains/04-immunity-infection/subjects/virology/chapters/dna-virus-disease/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "virology.plan.001",
+    "virology.plan.002",
+    "virology.plan.003",
+    "virology.plan.004",
+    "virology.plan.005",
+    "virology.plan.006",
+    "virology.replication.host-cell",
+    "virology.dna-virus-disease.hsv-vzv",
+    "virology.dna-virus-disease.cmv-ebv",
+    "virology.dna-virus-disease.adenovirus-poxvirus",
+    "virology.dna-virus-disease.papilloma-polyoma",
+    "virology.dna-virus-disease.parvovirus-b19"
+  ]
+}

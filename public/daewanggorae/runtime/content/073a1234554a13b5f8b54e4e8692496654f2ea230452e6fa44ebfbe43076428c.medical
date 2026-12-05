@@ -1,0 +1,114 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.weak-acid-titration",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "약산의 적정",
+  "en": "Titration of a Weak Acid"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.lo.01",
+   "text": "약산 용액의 pH와 이온화 백분율을 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.lo.02",
+   "text": "반당량점에서 pH = pKa임을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.lo.03",
+   "text": "당량점 용액이 염기성인 이유를 계산으로 보인다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.b.29d0527f88db",
+   "type": "heading",
+   "level": 2,
+   "text": "약산 용액"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.b.206b3559e440",
+   "type": "paragraph",
+   "markdown": "약산 HA는 물에서 일부만 이온화한다. 초기 농도 C, 이온화 상수 K<sub>a</sub>일 때 이온화가 작으면 [H⁺] ≈ √(K<sub>a</sub>C)로 근사할 수 있다. 이온화 백분율은 [H⁺]/C × 100이며, 같은 산이라도 묽을수록 커진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.b.2a14bdce3be5",
+   "type": "heading",
+   "level": 2,
+   "text": "적정 곡선의 특징점"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.b.dff4ff35cc2e",
+   "type": "paragraph",
+   "markdown": "강염기를 넣기 시작하면 HA가 A⁻로 바뀌며 HA/A⁻ 완충 용액이 된다. 넣은 염기가 당량의 절반일 때 [HA] = [A⁻]이므로 헨더슨-하셀바흐 식에서 pH = pK<sub>a</sub>가 된다. 이 구간에서는 염기를 넣어도 pH가 천천히 변한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.b.d02daf3a4ee7",
+   "type": "equation",
+   "latex": "\\mathrm{pH} = \\mathrm{p}K_a + \\log\\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}",
+   "caption": "헨더슨-하셀바흐 식"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.b.b26f060f90a4",
+   "type": "paragraph",
+   "markdown": "당량점에서는 용액에 A⁻만 남는다. A⁻는 물과 반응해 OH⁻를 만들므로(K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub>) 당량점의 pH는 7보다 크다. 이때 A⁻ 농도는 처음 산 농도가 아니라 부피가 늘어난 뒤의 농도로 계산해야 한다. 같은 농도의 산과 염기를 쓰면 당량점에서 부피가 2배가 되어 농도는 절반이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.weak-acid-titration.b.746ef04413c5",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** 적정 곡선에는 ●와 a, b, c 같은 표시점이 찍힌다. ① 당량점 부피를 먼저 읽고, ② 그 절반 지점의 pH로 pKa를, ③ 시작점 pH로 이온화 정도를, ④ 당량점에서는 희석된 짝염기 농도로 pH를 구한다."
+  }
+ ],
+ "keyFacts": [
+  "반당량점에서 pH = pKa이다.",
+  "약산-강염기 적정의 당량점 pH는 7보다 크다.",
+  "당량점의 짝염기 농도는 희석을 반영해 구한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.half-equivalence-point",
+   "ko": "반당량점",
+   "en": "half-equivalence point",
+   "definition": "가한 염기가 당량의 절반인 지점"
+  },
+  {
+   "conceptId": "concept.mdeet.buffer-solution",
+   "ko": "완충 용액",
+   "en": "buffer solution",
+   "definition": "약산과 그 짝염기가 함께 있어 pH 변화를 줄이는 용액"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.weak-acid-titration.001",
+  "question.mdeet.chem.general.ammonia-titration-curve.001",
+  "question.mdeet.chem.general.pyridine-titration.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.acid-base.buffers",
+  "mdeet-general-chemistry.acid-base.indicators",
+  "mdeet-general-chemistry.acid-base.polyprotic",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.acid-base.acid-strength-structure",
+  "mdeet-general-chemistry.acid-base.water-autoionization"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.weak-acid-titration.json",
+ "prerequisites": []
+}
