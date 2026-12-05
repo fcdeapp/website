@@ -211,7 +211,7 @@ export default function Home() {
             {SCREENS.map((screen) => (
               <motion.figure key={screen.src} variants={rise}>
                 {screen.src === SCREENS[2].src ? (
-                  <VideoDemo name="tactile-fillet" title={copy("Moments worth keeping")} compact clickToToggle
+                  <VideoDemo name="discovery-waffle" title={copy("Moments worth keeping")} compact clickToToggle
                     caption={copy("3D & word cards")}
                     description={copy("A cake turns in 3D, followed by a collection of photo word cards.")} />
                 ) : <button
