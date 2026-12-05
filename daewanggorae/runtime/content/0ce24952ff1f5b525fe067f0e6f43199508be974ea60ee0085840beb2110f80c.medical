@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiation-oncology.planning-toxicity.dose-distribution",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.002",
+      "sourceSha256": "08d65720b97b47d3e4cd22ea91e75674be5a34d6506b52ec9c8da34157ff1943",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.003",
+      "sourceSha256": "c02821f7622d3ac5286decab857f64f93404a1623f438794442bd3d1d5a7b9a2",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.004",
+      "sourceSha256": "2213fbacd6d96575a9599ca2f795ac74d3d152d11ca07a30803adc89e538ef26",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.93cf6447374bc1a234c6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 196,
+            "end": 201,
+            "exact": "위치 오차",
+            "prefix": "피복을 평가할 때에는 낮은 영역의 위치와 지속적인 ",
+            "suffix": "에서 그 영역이 어떻게 달라지는지를 확인한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.targets-motion",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.targets-motion"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.005",
+      "sourceSha256": "2745ce02afa51919799519ff9480face2deac60a969929e1980335a462cab759",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.007",
+      "sourceSha256": "d3c74d5ce1c315172091ff9b8d4bc4d875ec93da6cc20271ec2fc059594ada4d",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.008",
+      "sourceSha256": "ad345f7141b8e736ceee5a2963c2e640a826361640efaedf755b3a31274ac4ec",
+      "sourceLengthUtf16": 210,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.009",
+      "sourceSha256": "aa60dc51d8cec3d6fe293ba01d769e4bf83248dbc4a7b0316bacda873c370927",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.010",
+      "sourceSha256": "64036d8370f2fa7a288ebd4654bfe53e15ec24c9c00bb4d64b5a34670dbc0384",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.011",
+      "sourceSha256": "c70963c6de36c9b9b64de2f73e04784657b46446e7dc11795c3a1f1860da9eca",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.013",
+      "sourceSha256": "c54b27cf9682017a1897e5d27d2bfc2d6fda5ed8c941d643b0bb204e993f3d28",
+      "sourceLengthUtf16": 212,
+      "annotations": [
+        {
+          "id": "ann.c24d4d2a0b824d3413fe",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 36,
+            "exact": "DVH는 선량이 어느 해부학적 위치에 놓였는지를 보존하지 않는다.",
+            "prefix": "",
+            "suffix": " 체적과 선량의 조합이 같아도 고선량 부위가 장기의"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.014",
+      "sourceSha256": "1b19642e586e8731480956aac4b0251696b148b871052ac1cf98754a8e730b06",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.015",
+      "sourceSha256": "9a8860be2547ce7944057e42ee6396d8b0fb2234cad855a8dd1f7869cbd3e96b",
+      "sourceLengthUtf16": 210,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.017",
+      "sourceSha256": "2dc3630aa0aa3f51aa8b382094985bd0e42c2cbe0895fe567aa9cbc5c2e5dba1",
+      "sourceLengthUtf16": 217,
+      "annotations": [
+        {
+          "id": "ann.e988272d50371c18a677",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 9,
+            "exact": "정상 조직 합병증",
+            "prefix": "",
+            "suffix": "의 확률은 선량과 체적 외에도 분할, 치료 기간, "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.toxicity-followup",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.toxicity-followup"
+        },
+        {
+          "id": "ann.8ad90a5e1703aa28f453",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 61,
+            "end": 118,
+            "exact": "같은 선량체적 지표라도 수술로 기능이 감소한 장기나 기존 질환이 있는 장기에서 의미가 달라질 수 있다.",
+            "prefix": "기간, 동반 약물 및 기저 기능의 영향을 받는다. ",
+            "suffix": " 계획 제한을 참고할 때에는 연구의 대상군과 손상 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.9332bc34aea27079631d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 190,
+            "end": 195,
+            "exact": "분할 방식",
+            "prefix": "법을 확인한다. 특정 상황에서 제시된 지표를 다른 ",
+            "suffix": "이나 장기 상태에 그대로 옮기지 않는다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.principles.radiobiology",
+          "targetDocumentId": "radiation-oncology.principles.radiobiology"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.018",
+      "sourceSha256": "ff50e522232b2da04cc0e4364f8d98058df1676ae40997c031678488d7e0e2d4",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.019",
+      "sourceSha256": "e748f6afaa12ee8c81f126a9682dd56a4c543d0d69fd5ab38aa8706e2a3fcdf0",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.021",
+      "sourceSha256": "8e779a9175b5ab783814c78eeadd675cec4a9e201fe60689e3f8bcfe2687de87",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.022",
+      "sourceSha256": "ecae9ad6c4807646aa56d4058052bfdb27f8767525011d6ec20c99f4e4fcb864",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.023",
+      "sourceSha256": "2927bc8dbbe3a99122e7f30d2304ffefcc452e72b5f9d5cd9d55f157c4f101e3",
+      "sourceLengthUtf16": 219,
+      "annotations": [
+        {
+          "id": "ann.cdf17af359db6e309811",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 176,
+            "end": 219,
+            "exact": "누적 선량에는 정합과 계산의 불확실성을 명시하고 중요한 부위는 따로 검토한다.",
+            "prefix": " 최고점을 같은 곳에 놓는 오류가 생길 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.dose-distribution.b.024",
+      "sourceSha256": "5a0bc128136dd1f1afe2034564bb6e290f6b51a002b65cddeca282ac5616c012",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    }
+  ]
+}

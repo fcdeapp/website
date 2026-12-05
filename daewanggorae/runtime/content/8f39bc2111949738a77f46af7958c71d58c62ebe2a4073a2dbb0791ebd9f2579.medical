@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "parasitology.intestinal-protozoa.giardiasis",
+  "subjectId": "parasitology",
+  "chapterId": "intestinal-protozoa",
+  "title": {
+    "ko": "편모충증과 장 흡수 장애",
+    "en": "Giardiasis and Intestinal Malabsorption"
+  },
+  "learningObjectives": [
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.lo.01",
+      "text": "편모충의 소장 부착과 장벽·솔가장자리 기능 변화 및 영양 손상을 연결한다."
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.lo.02",
+      "text": "간헐 배출과 검사 방법에 따른 검체 선택·반복 검사의 의미를 설명한다."
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.lo.03",
+      "text": "지속 증상에서 잔존 감염·재감염·복용 문제·숙주 요인을 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.001",
+      "type": "heading",
+      "text": "소장 표면에 머무는 편모충",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.002",
+      "type": "paragraph",
+      "markdown": "편모충증(giardiasis)의 원인인 Giardia duodenalis는 G. lamblia 또는 G. intestinalis라는 이름으로도 불린다. 이 이름들은 임상 문헌에서 같은 원충을 가리키는 데 사용되므로 검사명과 병력에서 표현이 달라도 별개 감염으로 합산하지 않는다. 환경 저항성을 가진 포낭이 섭취되면 소장에서 탈낭하고 영양형이 나타난다. 영양형은 주로 십이지장과 근위 공장 부위에서 증식하며 복측 부착원반을 이용해 점막 표면에 붙는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.003",
+      "type": "paragraph",
+      "markdown": "원충이 주로 머무는 장소는 소장 관강과 상피의 표면이다. 조직 안으로 깊게 침습하는 이질아메바와 달리, 점막에 붙어 있는 상태에서 상피 기능과 소화·흡수에 영향을 줄 수 있다. 따라서 심한 혈성 설사나 조직 파괴가 없어도 지방변과 영양 손상이 나타나는 이유를 설명할 수 있다. 원충의 존재 위치, 상피 기능의 변화, 환자가 보이는 증상을 서로 연결하면 단순히 설사를 일으키는 감염이라는 설명보다 병태생리를 구체적으로 이해할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.004",
+      "type": "paragraph",
+      "markdown": "영양형 일부는 장을 통과하면서 다시 포낭을 형성하고 대변으로 배출된다. 포낭은 배출 당시 또는 그 직후에 감염성을 가질 수 있어 사람 간 전파가 가능하다. 오염된 음용수와 레저용수, 음식뿐 아니라 보육시설이나 가정에서의 손과 물체도 연결 통로가 된다. 동물에도 Giardia 감염이 존재하지만 사람과 동물에서의 유전형과 전파 양상이 다양하므로 동물 접촉력 하나만으로 감염원을 확정하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.005",
+      "type": "heading",
+      "text": "부착과 상피 장벽의 기능 변화",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.006",
+      "type": "paragraph",
+      "markdown": "상피는 영양분을 통과시키는 표면이면서 장관 내용물과 체내 환경을 구분하는 장벽이다. 편모충의 부착은 이 두 기능에 영향을 줄 수 있다. 배양된 사람 장상피 유사 세포를 이용한 연구에서는 영양형과의 접촉에 따라 세포골격과 밀착연접 관련 단백질의 분포가 변하고 장벽의 전기적 저항이 낮아지는 소견이 관찰되었다. 이는 기능적 투과성 변화의 근거이며 모든 환자에서 같은 정도의 장벽 손상이 존재한다는 뜻은 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.007",
+      "type": "paragraph",
+      "markdown": "솔가장자리에는 이당류 분해효소와 영양분 수송에 필요한 단백질이 배열되어 있다. 실험적 감염 모형에서 이러한 단백질의 위치와 효소 활성이 달라진다는 관찰은 원충이 단순히 흡수면을 물리적으로 덮는 것 이상으로 상피 기능을 바꿀 수 있음을 시사한다. 실제 임상에서 나타나는 흡수장애에는 원충과의 상호작용, 점막의 변화 및 숙주의 반응이 함께 관여하며 그 비중은 감염 기간과 개인 상태에 따라 달라진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.008",
+      "type": "paragraph",
+      "markdown": "융모와 미세융모의 변화 및 솔가장자리 효소 기능 저하는 여러 영양분의 처리에 영향을 줄 수 있다. 특히 감염 뒤 일시적으로 유당을 충분히 분해하지 못하면 관강에 남은 당과 그 발효산물 때문에 복부 팽만과 설사가 이어질 수 있다. 이 과정은 원충의 생존 여부와 상피 회복 속도가 항상 같지 않음을 보여준다. 기생충이 제거된 뒤에도 증상이 남는 환자에서 지속 감염과 기능 회복의 지연을 구분해야 하는 기전적 이유다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.009",
+      "type": "heading",
+      "text": "설사의 양상과 영양 상태",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.010",
+      "type": "paragraph",
+      "markdown": "증상은 무증상 정착에서 복부 불편, 가스, 오심과 반복 설사, 체중 감소까지 다양하다. 지방의 소화·흡수가 영향을 받으면 변이 기름지고 악취가 심하며 물에 뜨는 양상을 보일 수 있다. 이러한 변 성상은 편모충증을 의심하는 단서지만 특정 원충을 확정하는 소견은 아니다. 병력에서는 증상의 시작과 지속 기간, 물·식품 노출, 다른 사람의 유사 증상 및 이전 약제 사용을 함께 확인한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.011",
+      "type": "paragraph",
+      "markdown": "혈변이나 고열이 임상상의 중심이라면 비침습성 소장 감염만으로 전체 상태를 설명할 수 있는지 다시 검토한다. 다른 병원체의 동시 감염이나 별도의 장질환이 함께 존재할 수 있기 때문이다. 반대로 심한 염증 표지가 없다고 기능적 손상과 영양 영향을 가볍게 볼 수는 없다. 장기간 지속되는 지방변과 식사 감소는 섭취 부족과 흡수 저하를 함께 만들며, 체중 변화와 일상 기능이 질환 부담을 보여준다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.012",
+      "type": "paragraph",
+      "markdown": "소아에서는 체중과 성장의 경과, 식사량을 특히 주의하여 평가한다. 성인에서도 감염 전 체중과 현재 상태, 설사의 빈도, 수분 섭취와 소변량을 함께 확인하면 기능적 영향을 판단하는 데 도움이 된다. 혈청의 한 영양 지표만으로 소장 흡수 상태 전체를 판단하기보다는 임상 경과와 섭취·소실을 종합한다. 흡수장애의 일반적인 생리와 원인 감별은 소화기학의 해당 단원에 연결하고, 편모충증에서는 감염과 연관된 변화에 초점을 둔다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.013",
+      "type": "heading",
+      "text": "간헐 배출을 반영한 진단",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.014",
+      "type": "paragraph",
+      "markdown": "편모충은 대변에서 항상 같은 양으로 배출되지 않는다. 한 번의 현미경검사가 음성이면 그 검체와 검사 범위에서 원충을 발견하지 못했다는 정보가 되며 지속적으로 배제되었다는 뜻은 아니다. CDC는 정확한 진단을 위해 여러 날에 걸쳐 대변 세 검체를 채집하도록 권고한다. 이는 간헐 배출을 보완하려는 접근이며 같은 배변에서 표본만 여러 개 떼어 내는 것과 목적이 다르다. 적용은 검사법과 검사실의 검증된 채집 절차에 맞춘다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.015",
+      "type": "paragraph",
+      "markdown": "현미경은 포낭과 영양형을 직접 관찰하고 다른 기생충도 찾을 수 있지만 전처리와 판독의 영향을 받는다. 직접형광항체법(DFA)은 표적 항체의 형광으로 원충을 확인하며 대변 항원검사는 원충 성분의 존재를 검출한다. 핵산검사는 지정된 유전 표적을 증폭하여 감염을 확인한다. 검사 선택에서는 민감도라는 말 하나보다 표적, 적절한 검체, 처리 조건 및 실제 검사실의 수행 능력을 확인해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.016",
+      "type": "paragraph",
+      "markdown": "대변에서 Giardia가 확인되면 감염의 존재를 지지한다. 그러나 동시에 다른 원인이 있을 수 있어 현재의 모든 증상이 같은 감염에서 비롯되었는지는 임상상과 대조한다. 유전형을 구별하는 분자 분석은 일반적인 감염 확인보다 전파 조사에 더 상세한 정보를 제공할 수 있다. 일상 패널에서 Giardia 양성이 나왔다는 사실만으로 동물 유래인지 사람 간 전파인지까지 알 수 있는 것은 아니다. 검사 결과가 제공하는 동정 수준을 보존하여 해석한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.017",
+      "type": "heading",
+      "text": "숙주 방어와 반복 감염",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.018",
+      "type": "paragraph",
+      "markdown": "정착 후의 경과는 숙주 방어와 영양 상태, 원충의 성질 및 노출 환경의 영향을 받는다. 일부 환자에서는 감염이 오래 지속되거나 치료 뒤에도 양성이 반복될 수 있다. 이런 상황을 처음부터 약제 내성으로 분류하면 새로운 포낭을 섭취하는 재감염이나 복용 문제를 놓칠 수 있다. 반복 감염의 평가는 실제 감염이 남아 있는지 확인하는 단계와 왜 남아 있거나 다시 생겼는지 확인하는 단계를 나누어 진행한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.019",
+      "type": "paragraph",
+      "markdown": "치료 뒤 증상과 양성이 지속될 때에는 복용량과 기간, 실제 복용 여부 및 약물 흡수에 영향을 줄 상황을 확인한다. 가정이나 보육시설에서 감염자가 계속 배출하거나 오염된 물에 다시 노출되면 효과적인 치료 후에도 새 감염이 생길 수 있다. 적절한 치료와 재노출 평가 뒤에도 감염이 지속된다면 기저 면역결핍을 고려한다. 면역 상태의 검토는 반복 실패의 원인을 찾기 위한 것이며 단일 감염 자체로 면역결핍을 확정하는 절차는 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.020",
+      "type": "heading",
+      "text": "감염 치료와 수분·영양 회복",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.021",
+      "type": "paragraph",
+      "markdown": "메트로니다졸, 티니다졸, 니타족사나이드는 편모충 감염에 사용되는 약제다. 이들 사이의 선택은 연령과 임신 여부, 복용 편의, 이전 치료와 약제 가용성 등 환자 조건에 따라 달라질 수 있다. 원충 제거와 함께 탈수의 교정, 식사 유지 및 영양 회복을 평가한다. 설사가 심하여 경구 섭취가 어렵거나 순환 상태가 나빠진 경우에는 병원체를 확인하는 과정과 필요한 수분·전해질 보충을 병행해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.022",
+      "type": "paragraph",
+      "markdown": "치료 반응은 설사가 줄었는지뿐 아니라 식사와 체중, 복부 팽만 및 일상 기능이 회복되는지를 함께 본다. 일시적인 당 흡수 저하가 의심되면 식사와 증상의 관계를 평가하며, 장기간의 불필요한 제한으로 영양 섭취가 더 떨어지지 않도록 한다. 증상이 호전된 모든 사람에게 같은 방식의 반복 검사를 시행하는 것은 아니며, 지속 증상과 전파 관련 상황 등 추적 질문이 있는 경우에 적절한 검사를 선택한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.023",
+      "type": "heading",
+      "text": "치료 뒤 남은 증상의 원인 구분",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.024",
+      "type": "paragraph",
+      "markdown": "치료 뒤 복부 팽만과 묽은 변이 남아도 원충이 계속 증식한다는 의미로 바로 연결되지는 않는다. 상피의 기능 회복 지연이나 감염 후 장 증상이 이어질 수 있다. 반대로 복통이 줄었다고 원충이 반드시 제거되었다는 뜻도 아니다. 증상, 검체에서의 병원체 확인, 새로운 노출이라는 세 정보를 시간순으로 정리하면 남은 감염과 새 감염, 감염 후 현상을 구분하는 데 도움이 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.025",
+      "type": "paragraph",
+      "markdown": "지속 감염이 적절한 검사로 확인되고 재감염과 불충분한 복용이 배제된 경우에는 다른 계열을 조합하는 치료 등을 검토할 수 있다. 이 단계는 임의로 약제를 연속 교체하는 것과 구별된다. 검사 시점이 너무 이르면 치료 효과의 판단이 혼란스러울 수 있어 해당 검사와 치료에 적합한 추적 시점을 정한다. 임상적 호전과 기생충학적 결과가 다를 때에는 둘 중 하나를 버리기보다 차이를 설명할 정보를 보완한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.026",
+      "type": "heading",
+      "text": "생활환경에서의 감염 고리",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.027",
+      "type": "paragraph",
+      "markdown": "포낭은 물에서 생존할 수 있으므로 물이 맑게 보이는 것과 미생물학적으로 안전한 것은 다른 조건이다. 계곡물이나 처리되지 않은 물, 오염된 수영장 물을 삼킨 병력이 전파 평가에 포함된다. 여과와 적절한 수처리, 손 위생 및 배설물의 안전한 처리는 서로 다른 지점에서 포낭의 이동을 줄인다. 특정 소독제만으로 모든 오염 상황을 해결할 수 있다고 가정하기보다 물의 처리 과정과 재오염 가능성을 함께 살핀다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.028",
+      "type": "paragraph",
+      "markdown": "동거인이나 같은 시설 이용자에게 유사한 증상이 있으면 개별 치료만으로 노출원이 사라지는지 검토한다. 음식 준비 공간과 기저귀 교환 공간의 분리, 설사로 오염된 표면의 처리, 화장실 사용 뒤 손 씻기는 배출된 포낭이 다시 입에 도달하는 경로를 줄인다. 무증상 접촉자의 검사와 치료 여부는 노출과 전파 위험, 지역 지침에 따라 결정하며 모든 접촉자를 동일한 투약 대상으로 만들지 않는다. 환경과 행동의 변화가 재감염 평가의 일부가 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.giardiasis.b.029",
+      "type": "table",
+      "data": {
+        "title": "편모충 감염의 기능 변화와 관찰",
+        "columns": [
+          "관찰 수준",
+          "검토할 관계",
+          "환자 평가에서의 연결"
+        ],
+        "rows": [
+          [
+            "소장 표면 정착",
+            "영양형의 부착과 기능 변화",
+            "혈성 침습 없이도 흡수장애 가능"
+          ],
+          [
+            "솔가장자리",
+            "효소·수송 기능과 영양분 처리",
+            "식사와 팽만·묽은 변·회복 지연"
+          ],
+          [
+            "장벽",
+            "실험 모형의 연접·세포골격 변화",
+            "기전 근거와 환자별 손상 정도 구별"
+          ],
+          [
+            "영양과 수분",
+            "섭취 저하·흡수 저하·손실의 결합",
+            "체중·성장·소변·전해질의 경과"
+          ],
+          [
+            "생활환경",
+            "포낭 배출과 다시 섭취하는 경로",
+            "지속 감염과 재감염의 구별"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 기생충학·감염내과 전문가 검수 미실시",
+      "특수군의 개별 처방 용량·지역 허가/공중보건 규정은 완결적으로 다루지 않음"
+    ]
+  },
+  "path": "domains/04-immunity-infection/subjects/parasitology/chapters/intestinal-protozoa/sections/parasitology.intestinal-protozoa.giardiasis.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

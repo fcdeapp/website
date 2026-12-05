@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "thoracic-surgery.pulmonary-resection.recovery-complications",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.002",
+      "sourceSha256": "00ff0ebd75d9ba7103cdcaa232c53996799728b06b2197dcfb58216f34f3ae26",
+      "sourceLengthUtf16": 229,
+      "annotations": [
+        {
+          "id": "ann.ac6beccaab04a9f12e60",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 14,
+            "end": 53,
+            "exact": "제거한 조직의 영구적인 손실과 수술 직후의 일시적인 장애가 합쳐진 결과",
+            "prefix": "폐절제 뒤의 기능 저하는 ",
+            "suffix": "다. 남은 폐의 불완전한 팽창, 통증과 분비물 정체"
+          },
+          "level": "key",
+          "reason": "기능 손실과 회복 가능한 요인의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.558c38a71f79d76c6d10",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 193,
+            "end": 204,
+            "exact": "예상한 절제 후 기능",
+            "prefix": " 그대로 재생되었다는 뜻은 아니다. 수술 전 값, ",
+            "suffix": "과 현재 회복 시점의 값을 구분하여 비교한다."
+          },
+          "conceptId": "reader.phase3.D04.ppo",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.operability-reserve"
+        },
+        {
+          "id": "ann.9e7f1d15d491571609e5",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 75,
+            "end": 81,
+            "exact": "분비물 정체",
+            "prefix": "합쳐진 결과다. 남은 폐의 불완전한 팽창, 통증과 ",
+            "suffix": ", 근육 기능 저하가 초기 운동능력을 더 제한할 수"
+          },
+          "conceptId": "reader.section.general-surgery.respiratory.postoperative-hypoxemia",
+          "targetDocumentId": "general-surgery.respiratory.postoperative-hypoxemia"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.003",
+      "sourceSha256": "0fbc3f8178bb4f3cd445af70f9d6ffdf5903b4566610f1eaef8c0c70801b926d",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.005",
+      "sourceSha256": "42f9b092d6caecd69e3577cbfd50c9d23fce9146f010e92f678f9cc952c07df6",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.006",
+      "sourceSha256": "e1b46083a0a6d8d51b591e536ecc065f7c5567e3b9f71fc93d4296c445ab4eed",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.007",
+      "sourceSha256": "ffb0652d7b9714db200d3b495b368b4acf6755f488d8647230e59fc747375084",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.009",
+      "sourceSha256": "55772edd1394f9abe4df472049fe3a5867458623a31e4240bb955559e3bd6733",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.010",
+      "sourceSha256": "e880bea805688542842246d86957c9c95a71bcd32f2f59e019bfc52ee2d32108",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.853628e4f14bcb31e90a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 21,
+            "end": 46,
+            "exact": "과다하면 남은 폐의 부종과 산소화 장애를 악화",
+            "prefix": "수액은 순환을 유지하는 데 필요하지만 ",
+            "suffix": "할 수 있다. 반대로 지나친 제한은 저관류와 장기 "
+          },
+          "level": "key",
+          "reason": "순환량과 남은 폐의 관계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.011",
+      "sourceSha256": "b1bd7707dbae488b38c9c6c2b1e119ad32ed72d71d3bae8b76106637cc6d1257",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.013",
+      "sourceSha256": "48b3b81b4c2b9d234c384988ea12580eedd650be264d241cf379da0a000aed95",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.014",
+      "sourceSha256": "135295cb5d964521648843c52bb9a4012ebf09411d4f6396250c43a8ea32f4ac",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.015",
+      "sourceSha256": "b4c67dcc1bb41aa3fd66e5e4deae22ea6a1792ba2f96be70dc245e8fb919280c",
+      "sourceLengthUtf16": 222,
+      "annotations": [
+        {
+          "id": "ann.030153fc0bf1415b20d9",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 140,
+            "end": 142,
+            "exact": "재발",
+            "prefix": "제를 적용하는 것도 아니다. 리듬이 회복된 뒤에도 ",
+            "suffix": " 여부와 장기 위험을 평가할 인계가 필요하다. 초기"
+          },
+          "conceptId": "reader.section.thoracic-surgery.pulmonary-resection.oncologic-selection",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.oncologic-selection"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.017",
+      "sourceSha256": "04e2313d1df801eeea437ea616930f3dfd358cbde0a52c64cf46492d7f744334",
+      "sourceLengthUtf16": 216,
+      "annotations": [
+        {
+          "id": "ann.2333398dc991301640f0",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 136,
+            "end": 162,
+            "exact": "과도한 진정 없이 필요한 호흡과 활동을 가능하게",
+            "prefix": "진통의 목표는 휴식 시 점수만 낮추는 것이 아니라 ",
+            "suffix": " 하는 데 있다. 통증이 조절되어도 졸림과 저환기가"
+          },
+          "level": "key",
+          "reason": "진통을 기능 회복으로 평가",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.018",
+      "sourceSha256": "f9936dc9d1361a3de92bad26557a77c652d0c48b4f2777405aab8df464ed5b95",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.019",
+      "sourceSha256": "94449b8b2bb1f552325a0020b9fe277dcc8b323fce4cf13ac3cc3333e1a6b681",
+      "sourceLengthUtf16": 247,
+      "annotations": [
+        {
+          "id": "ann.e4ecaedcd964b4ba72fa",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 124,
+            "end": 129,
+            "exact": "배액 장치",
+            "prefix": "한다는 의미로 읽지는 않는다. 호흡·순환 안정성, ",
+            "suffix": "와 통증, 기립 시 증상을 확인하여 단계를 조정한다"
+          },
+          "conceptId": "reader.section.thoracic-surgery.pulmonary-resection.air-leak-pleural-space",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.020",
+      "sourceSha256": "dc5f0c095b4caf6c351be40c65005fc9ab93c3fb8496523366458ba4f21120a9",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.021",
+      "sourceSha256": "03bc50b7fe766017b702a373e2d9d43926d5d21421f9dbf4fa3f18de13058790",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.022",
+      "sourceSha256": "12433809e9c6c8c40f969c71ee52ed7965cb0df234fe439f4adaf85cbbb116cd",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.024",
+      "sourceSha256": "efa2152c5bd391b1d1f306aaf8af8aef776e0a5b4492134b94a15f683755cc8d",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.025",
+      "sourceSha256": "793805f12ea7e748503a164c41c1d9926e976ad52930af104d1b80fee06a7f9b",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.recovery-complications.b.026",
+      "sourceSha256": "9625ca71038023ab1f5bd44383764dfd848a6259cbd8a1ab58ae17d3f7ca1999",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    }
+  ]
+}

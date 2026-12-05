@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.002",
+      "sourceSha256": "cc2537aa218d145f0b8045bb489fec76ec5b8cbd3e6692205c505f70df067059",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.38839fb40115ca14e761",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 187,
+            "end": 193,
+            "exact": "림프절 범위",
+            "prefix": "나머지 소견을 맞추지 않는다. 실제 시행한 절제와 ",
+            "suffix": ", 수술 전 기능 및 증상의 발생 시점을 바탕으로 "
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.nodes-local-invasion",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.003",
+      "sourceSha256": "a96808fcd340e78309cd66fc5c3fe9b61b1a7f1d51c49bfced8a5bebf3b2ddfe",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.005",
+      "sourceSha256": "9ee26fd7708ea8fb3754065c50c1075399f0e20c56a3133fdd0eb3f226fbd0a1",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.49fd5b4bb7acbc284573",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 152,
+            "end": 155,
+            "exact": "전절제",
+            "prefix": "가 감소하고 칼슘 조절이 흔들릴 수 있다. 위험은 ",
+            "suffix": "와 완결절제, 양측 또는 이전 반대쪽 수술이 있는 "
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.extent-of-surgery",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery"
+        },
+        {
+          "id": "ann.4b9229205f5796fe8389",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 88,
+            "end": 94,
+            "exact": "갑상샘호르몬",
+            "prefix": "을 수 있다. 조직이 제거되거나 혈류가 저하되면 부",
+            "suffix": "(parathyroid hormone, PTH)의 "
+          },
+          "conceptId": "reader.section.endocrinology.thyroid.hormone-synthesis",
+          "targetDocumentId": "endocrinology.thyroid.hormone-synthesis"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.006",
+      "sourceSha256": "9420b9ec137dd9646079b3b7686be56ad4df4ced4e973d4f3516685fabaa0378",
+      "sourceLengthUtf16": 235,
+      "annotations": [
+        {
+          "id": "ann.ca184f829a2f5c507f14",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 60,
+            "exact": "PTH는 현재 분비 능력의 변화를 비교적 일찍 보여 줄 수 있고 혈중 칼슘의 감소와 증상은 뒤따를 수 있다.",
+            "prefix": "",
+            "suffix": " 따라서 수술 직후 한 번 칼슘이 정상이라는 결과로"
+          },
+          "level": "key",
+          "reason": "분비와 혈중 칼슘의 시간차",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.007",
+      "sourceSha256": "3cb1c4b3c3bc53ae73db8289b8f2e26e61fa833ec0617b43f7a7b033c1ae698b",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.008",
+      "sourceSha256": "f84c1626a1e9c1ca6a77ef9180221cee658b6769b46fb522088258f5a9229a47",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.009",
+      "sourceSha256": "e6e0a2105fe5827dacfadb864965c76293b771a3d7e73ac3ee30913e710adda9",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.010",
+      "sourceSha256": "3fd6a469a6852fd1072ff53242e71c324ba32d418a34bdf9ecc1ee9149e313d6",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.012",
+      "sourceSha256": "801c597337a4caa4e8607692253c9c35541344d69f8a7cd1c8a6a98d03b541a1",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.013",
+      "sourceSha256": "6ce561e67e6a6225f52d769647056f8e5d52700f13891877db366874f92cc334",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.e9c5feea6b464875af23",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 108,
+            "end": 145,
+            "exact": "목소리가 아주 나쁘지 않다는 사실이 호흡 안전을 보증하지는 않는다.",
+            "prefix": "다 기도 협착이 더 크게 드러날 수 있다. 따라서 ",
+            "suffix": " 새 흡기성 소리와 호흡곤란이 있으면 후두 부종과 "
+          },
+          "level": "key",
+          "reason": "음성과 기도 기능의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.6abc0e94cc33a1de4ee8",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 3,
+            "end": 10,
+            "exact": "성대 운동장애",
+            "prefix": "한쪽 ",
+            "suffix": "에서는 성문의 닫힘이 불충분하여 음성과 기침, 기도"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid.recurrent-laryngeal-nerve",
+          "targetDocumentId": "endocrine-surgery.thyroid.recurrent-laryngeal-nerve"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.014",
+      "sourceSha256": "879bb14236ae91f7ce74a2f233813f228db54969c68134c07d814279aa9f1433",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.015",
+      "sourceSha256": "ca8b209775bdd5cf351f89d36fb3d1863be515ba4e7500176ec6b552fbca8ea3",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.017",
+      "sourceSha256": "a01e03263744190825fe5fc12c4fc7f14e76e69271b3534473b598f915ccef87",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.018",
+      "sourceSha256": "f244d3002628dec7fd468cf16c71b3d79e087f30f95040ac17c00cc60aa47cce",
+      "sourceLengthUtf16": 248,
+      "annotations": [
+        {
+          "id": "ann.c75353999c97bdca3562",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 135,
+            "end": 179,
+            "exact": "불안정한 상태에서 영상으로 혈종을 확인하려고 필요한 대응을 지연해서는 안 된다.",
+            "prefix": " 기도와 출혈 원인에 대한 긴급 처치를 연결한다. ",
+            "suffix": " 상태 변화의 인지와 인력 동원, 기도 확보 및 출"
+          },
+          "level": "key",
+          "reason": "기도 위험의 긴급성",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.019",
+      "sourceSha256": "58f59beff80aa2b5f389ee2a4755b0f6adbbf0bb1a6403c42ad2e8f84228a025",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.020",
+      "sourceSha256": "5789151d1da0a2dfab650c34c9b9bc0576493c8fd2ad374a110a5445ff8fc322",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.022",
+      "sourceSha256": "821686acb073a175a9e6938520cdeceeb39cba97668469fe078f65ce7d49ea6e",
+      "sourceLengthUtf16": 211,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.023",
+      "sourceSha256": "c15dc5d0ca8fc52fdd56c97111ba865d2b56b85feee32d692ef581abead937f2",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.024",
+      "sourceSha256": "bcfc7b5033397f7c29933adb7ffadd79ae16b86599ef1c72090b532d0be869a5",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup.b.025",
+      "sourceSha256": "3185f6a0e312c8407a3a5ed657db7f135833271ae758b01992eb61c0003efe84",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.9c1f9b6aa329c607f3c5",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 65,
+            "end": 68,
+            "exact": "초음파",
+            "prefix": "못할 수 있다. 같은 분석법으로 본 항체의 경과와 ",
+            "suffix": " 등 구조적 평가를 연결하며, 표지자만으로 병변의 "
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.nodule-risk",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.nodule-risk"
+        }
+      ]
+    }
+  ]
+}

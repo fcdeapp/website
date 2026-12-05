@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "otolaryngology.rhinology.rhinitis-patterns",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.002",
+      "sourceSha256": "623da219c948e32d4baad9065f402530aac83982b280d5c7c11d5e6a7f9d36cf",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.003",
+      "sourceSha256": "e8c640f6572f43c1f863767c3a13eda5b9e00aadc08230379cbf9be6654fe989",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.004",
+      "sourceSha256": "b6cb8f0a57482693314e6fc19f6c3d8a0207d18a0e09dd1370bf70c97459679e",
+      "sourceLengthUtf16": 296,
+      "annotations": [
+        {
+          "id": "ann.26ebb8a3b4c50004cd0b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 154,
+            "end": 200,
+            "exact": "항원에 대한 양성 검사와 시간적으로 맞는 증상이 결합되어야 임상적 관련성이 커진다.",
+            "prefix": "지, 눈 가려움이 함께 생기는지를 묻는다. ",
+            "suffix": " 이 관계는 기존 감작 검사와 임상 알레르기"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "감작의 임상 연결",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.70791fc7886a1643b659",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 210,
+            "end": 228,
+            "exact": "감작 검사와 임상 알레르기의 연결",
+            "prefix": " 임상적 관련성이 커진다. 이 관계는 기존 ",
+            "suffix": " 본문에서 다룬 검사 해석을 비강 증상에 적"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.hypersensitivity.allergy-test-context",
+          "targetDocumentId": "immunology.hypersensitivity.allergy-test-context"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.006",
+      "sourceSha256": "98cbca31db1e16d4f7223fa4fd4a74737d7731b9564174c823de60e464fce84e",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.007",
+      "sourceSha256": "1a5477bd3851e75801de90c2542f3f1748944f567598935eb7c7bbbe4f51e71a",
+      "sourceLengthUtf16": 284,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.008",
+      "sourceSha256": "679c61cd4138c80511caf266ec455b093862daf9fd5b150ecd20fd1b42091c82",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.010",
+      "sourceSha256": "393fabeaddf5c7ccd3ad3ed4807cbaccb13edd8b51ac30d1319285c8ee6e0c87",
+      "sourceLengthUtf16": 294,
+      "annotations": [
+        {
+          "id": "ann.4b76d611a7dc19582f0c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 49,
+            "exact": "국소 혈관수축제를 반복 사용한 뒤 효과가 짧아지고 사용을 중단하면 더 심하게 막히는 양상",
+            "prefix": "",
+            "suffix": "은 약물성 비염을 의심하게 한다. 일시적 수"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "약물성 비염의 경과",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.011",
+      "sourceSha256": "8ba1df56867fdf72ba9b6c4ba09c2bd1c947e0462936aa5516c303dabc0569b7",
+      "sourceLengthUtf16": 289,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.012",
+      "sourceSha256": "6b8f71675fde517af5326280bb467cc9888fe91fce6abd75b83c11731c3b8507",
+      "sourceLengthUtf16": 288,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.014",
+      "sourceSha256": "f697e949c5909e9d77686d72a4f188c273d59fccc3b74f2dcb7f3ded7e599587",
+      "sourceLengthUtf16": 288,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.015",
+      "sourceSha256": "1ebe45819cd65358d6e559945b9f93ad4141f76b48629cc2c915d30d07d5dcac",
+      "sourceLengthUtf16": 296,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.016",
+      "sourceSha256": "53aaf357c3378925f899d19f31796c9c77562b77b4896f82b22fdbc872049be5",
+      "sourceLengthUtf16": 285,
+      "annotations": [
+        {
+          "id": "ann.a870250b2e39aae6264a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 100,
+            "end": 107,
+            "exact": "뇌척수액 누출",
+            "prefix": "두부 외상이나 수술 뒤의 맑은 편측 비루는 ",
+            "suffix": "을 고려하게 한다. 후각 저하와 깊은 비강 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D07.cranial-leak-assessment",
+          "targetDocumentId": "otolaryngology.rhinology.complications-unilateral"
+        },
+        {
+          "id": "ann.0e0273fc53791c6f3035",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 141,
+            "end": 149,
+            "exact": "만성 비부비동염",
+            "prefix": " 후각 저하와 깊은 비강 분비물이 오래가면 ",
+            "suffix": "을 평가한다. 비내시경은 이러한 구조와 분비"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.otolaryngology.rhinology.chronic-rhinosinusitis",
+          "targetDocumentId": "otolaryngology.rhinology.chronic-rhinosinusitis"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.018",
+      "sourceSha256": "3d03d13ae4a9096611c83c14566a1366bb5e0d32f3a654fec8613e4c030b7879",
+      "sourceLengthUtf16": 289,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.019",
+      "sourceSha256": "74bc98455d93e2bbd3a7d71af6e31c46a7f663597fa6a19548caa4243d4f01f0",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.020",
+      "sourceSha256": "90e420f81e219cb6d09c28b57c1a893f35141e3b7a9275d1d65179149ff53553",
+      "sourceLengthUtf16": 287,
+      "annotations": [
+        {
+          "id": "ann.d3efd14e5d4c6004b913",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 53,
+            "end": 106,
+            "exact": "이 작용은 비루 감소에 적합하지만 가려움이나 비갑개 충혈을 같은 정도로 해결하는 치료는 아니다.",
+            "prefix": "은 콜린성 분비를 억제하는 표적을 가진다. ",
+            "suffix": " 비강 건조와 코피 등 국소 이상반응을 관찰"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "분비 억제의 표적",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.rhinitis-patterns.b.021",
+      "sourceSha256": "b726f2ab954bd6b67cfe268b0427f5c4a71f5b5be29ce7a67ad244b6b1721ee3",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    }
+  ]
+}

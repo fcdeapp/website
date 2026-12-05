@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "plastic-surgery.burn-injury.special-injuries",
+  "subjectId": "plastic-surgery",
+  "chapterId": "burn-injury",
+  "title": {
+    "ko": "흡입·전기·화학 화상의 평가",
+    "en": "Assessment of Inhalational, Electrical and Chemical Burns"
+  },
+  "learningObjectives": [
+    {
+      "id": "plastic-surgery.burn-injury.special-injuries.lo.01",
+      "text": "흡입손상을 상기도·하기도와 가스 전신 독성으로 구분한다."
+    },
+    {
+      "id": "plastic-surgery.burn-injury.special-injuries.lo.02",
+      "text": "전류 경로·심부 근육·심장·신장의 위험을 피부 소견과 별도로 평가한다."
+    },
+    {
+      "id": "plastic-surgery.burn-injury.special-injuries.lo.03",
+      "text": "화학 노출의 지속·물질별 독성과 검사 교란·재평가를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "흡입손상을 기도와 전신 독성으로 나누기",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "화재에서의 손상은 피부에 전달된 열, 기도로 흡입된 연기와 가스, 산소가 부족한 환경의 영향을 함께 포함한다. 밀폐 공간에 머문 시간과 의식 소실, 탈출 경로와 연소 물질은 피부 면적만으로 알 수 없는 위험을 보여 준다. 연기에 노출된 환자에서는 상기도 부종과 하기도 염증, 일산화탄소 및 시안화물 독성을 각각 평가한다. 한 경로를 확인했다고 나머지 경로의 평가가 끝나지는 않는다. 피부 화상이 작아도 호흡과 신경·순환 기능의 중대한 문제가 존재할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "얼굴의 화염 화상, 그을린 코털과 입 안의 그을음은 흡입 노출을 의심하게 하는 단서다. 그러나 얼굴 피부가 탔다는 사실 자체가 기도 폐쇄의 발생을 확정하지는 않는다. 목소리 변화와 협착음, 호흡 노력 및 입·인두 부종의 경과를 함께 평가한다. 초기에는 기도가 열려 있어도 손상과 수액 소생으로 부종이 증가하면 이후 확보가 어려워질 수 있다. 필요한 기도 보호의 시점을 판단할 때에는 현재 증상뿐 아니라 진행 가능성, 이송 시간과 관찰·대응 여건도 고려한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "건조한 뜨거운 공기의 열은 주로 상기도에서 흡수되는 반면, 연기의 입자와 화학 성분은 하기도까지 도달하여 손상을 일으킬 수 있다. 하기도에서는 점막 손상과 분비물, 부종 및 탈락 조직이 기도 저항과 가스교환에 영향을 준다. 따라서 초기 산소화가 유지되어도 이후 호흡 악화가 나타날 수 있다. 상기도의 부종 위험과 폐 안의 염증·폐쇄 과정은 관찰 위치와 시간 경과가 다른 문제로 이해한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기관지내시경은 기도 안의 그을음과 발적·부종, 분비물과 점막 손상 정도를 직접 평가하는 데 도움을 준다. 다만 관찰 시점과 검사자가 보는 범위에 따라 소견이 달라질 수 있고, 그 결과만으로 가스 독성이나 모든 말초 폐손상을 정량화하지는 못한다. 흉부 영상도 초기에는 뚜렷한 이상이 없을 수 있어 정상 사진이 이후 손상을 배제하지 않는다. 산소 요구량과 호흡 노력, 가스교환 및 분비물 배출의 추세를 함께 추적해야 검사와 임상 경과가 연결된다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.005"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "산소 운반과 세포 이용의 장애",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "일산화탄소는 헤모글로빈과 결합하여 산소 운반을 줄이고 조직의 산소 이용에도 영향을 준다. 일반적인 두 파장 맥박산소측정기는 일산화탄소헤모글로빈이 있을 때 산소 상태를 정확히 반영하지 못할 수 있다. 또한 동맥혈 산소분압은 혈장에 녹은 산소를 반영하므로 산소 운반능 저하와 다른 정보를 준다. 따라서 정상처럼 보이는 포화도와 산소분압만으로 중독을 배제하지 않는다. 노출력과 의식·심장 상태를 평가하고 다파장 CO-oximetry로 일산화탄소헤모글로빈을 확인한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "일산화탄소헤모글로빈 수치는 채혈 전 산소 투여와 노출 종료 후 경과 시간에 따라 낮아질 수 있다. 측정값이 낮다는 이유로 현장의 의식 소실이나 흉통과 신경학적 이상을 설명에서 제외해서는 안 된다. 반대로 높은 수치 하나로 모든 증상의 원인과 예후를 확정하기도 어렵다. 산소 치료를 진행하면서 의식과 인지 기능, 심전도 및 필요한 심근 손상 검사를 통해 장기 영향을 평가한다. 고압산소 치료의 선택은 수치 외에 임상 중증도와 임신 등 환자 조건, 전문 치료 접근성을 포함하여 결정한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "시안화물은 미토콘드리아의 산소 이용을 방해하여 산소가 공급되어도 세포가 이를 효과적으로 쓰지 못하게 한다. 밀폐 화재 노출 뒤 의식 저하와 순환 불안정, 심한 젖산산증이 동반되면 이 독성을 고려한다. 다만 젖산 상승은 쇼크와 일산화탄소 중독, 경련에서도 나타날 수 있어 특이적인 확진 검사는 아니다. 신속한 혈중 시안화물 확진이 일반적으로 어렵기 때문에, 임상적 의심이 높은 상황에서는 확진 결과를 기다리는 시간이 치료 지연으로 이어지지 않도록 한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "하이드록소코발라민은 시안화물과 결합시키는 기전으로 사용되며, 투여 여부는 노출 상황과 임상적 의심에 근거한다. 이를 투여하는 동안에도 기도·환기와 순환 지지를 지체하지 않는다. 약물의 강한 색은 소변과 피부를 붉게 만들 수 있고 일부 검사와 장비 판독에 간섭할 수 있어 투여 시각을 검사실과 진료팀에 공유해야 한다. 투여 후 붉은 소변을 모두 횡문근융해에 의한 색소뇨로 해석하면 다른 손상 평가를 왜곡할 수 있다. 임상 변화와 검사 방식의 영향을 구별해 추적한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.010"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "전기 손상에서 피부 밖으로 시야 넓히기",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전기 관련 화상에는 전류가 몸을 통과한 손상과 전기 아크의 열에 의한 화상, 의복 발화에 따른 열화상이 섞일 수 있다. 전류의 경로와 접촉 시간, 전압과 전류의 형태, 조직 저항이 손상 양상을 바꾼다. 피부 접촉 자국이 작아도 깊은 근육과 혈관이 손상될 수 있으므로 입구와 출구처럼 보이는 자국만으로 전체 손상 경로를 확정하지 않는다. 당시 붙잡힌 상태, 추락과 충돌, 의식 소실을 확인하면 전류 손상과 동반 외상을 나누어 평가하는 데 도움이 된다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전류가 심장에 영향을 주면 부정맥과 심정지가 발생할 수 있어 초기 심전도와 순환 상태를 평가한다. 이후 감시의 강도와 기간은 전압과 경로, 의식 소실과 증상, 심전도 이상 및 동반 손상에 따라 정한다. 모든 경미한 저전압 노출과 고전압 전류 손상에 같은 관찰 계획을 적용할 근거는 없다. 근육의 강한 수축과 추락은 골절·탈구나 척추 손상을 동반할 수 있다. 눈에 띄는 화상에 집중하여 숨겨진 외상을 놓치지 않도록 전체 손상 기전을 재구성한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "깊은 근육 괴사에서는 크레아틴키나아제 상승과 미오글로빈 유출, 전해질 이상과 급성 신손상이 나타날 수 있다. 소변 시험지에서 헴 반응이 양성이면서 현미경상 적혈구가 그 정도로 많지 않으면 색소뇨를 고려하지만, 그 결과만으로 미오글로빈을 특이적으로 확정할 수는 없다. 소변 색과 신장 기능, 칼륨 및 근육 손상 표지자의 추세를 함께 본다. 표면 TBSA보다 실제 손상 조직의 양이 클 수 있으므로 수액과 감시 계획도 일반 열화상 공식만으로 제한하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전기손상 뒤 근육 부종은 근막으로 둘러싸인 공간의 압력을 높여 혈류와 신경 기능을 위협할 수 있다. 심해지는 통증과 수동 움직임에 대한 통증, 감각·운동 변화 및 팽창한 조직을 평가하며 말초 맥박이 남아 있다는 이유로 구획증후군을 배제하지 않는다. 피부의 단단한 가피를 절개하는 가피절개술과 깊은 근막 구획을 감압하는 근막절개술은 목표 조직이 다르다. 피부 화상만 풀어 주었다는 사실이 깊은 근육 구획의 압력까지 해결했다는 뜻은 아니므로 지속적인 재평가가 필요하다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.015"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "화학 손상은 물질과 접촉 경로부터 확인하기",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "화학물질은 농도와 양, 접촉 시간 및 조직 침투 특성에 따라 손상 깊이와 전신 영향을 달리 만든다. 산과 알칼리라는 분류는 반응을 이해하는 단서지만 실제 제품에는 여러 성분과 용매가 섞일 수 있다. 제품명, 안전자료와 노출 경로를 확보하고 남은 오염이 환자와 의료진에게 계속 접촉하는지 평가한다. 같은 피부 병변이라도 흡입·섭취와 눈 노출이 함께 있으면 평가 범위가 확장된다. 화학물질의 이름이 불확실할수록 임의로 다른 물질을 더하는 대응보다 오염 통제와 정확한 물질 확인이 우선한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "대부분의 피부 화학 노출에서는 오염된 의복과 남은 물질을 제거하고 충분한 세척으로 접촉을 줄이는 원리가 중요하다. 분말은 가능한 잔여물을 먼저 제거한 뒤 물질에 맞는 세척을 시행하며, 배액이 다른 피부나 눈으로 흘러 추가 손상을 만들지 않도록 한다. 다만 물과 반응하는 물질 등에는 예외가 있어 물질 정보와 독성 자문을 확인해야 한다. 산에 알칼리, 알칼리에 산을 임의로 넣어 중화하려 하면 반응열과 추가 손상이 생길 수 있다. 특정 중화제의 사용은 검증된 물질별 지침이 있을 때의 별도 판단이다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "눈의 화학 손상은 피부 화상 면적이 작아도 시력에 큰 영향을 줄 수 있다. 지속되는 물질 노출을 줄이는 세척과 안구 평가가 지체되지 않아야 하며, 결막 주머니 등에 남은 물질과 각막 손상을 확인한다. 피부 표면의 외관이나 통증 감소만으로 눈 손상이 해결되었다고 보지 않는다. 기도에 부식성 증기나 분진이 노출되었을 때도 피부의 세척과는 별도로 호흡기 증상과 부종·폐손상을 추적한다. 부위마다 같은 화학물질이 만드는 위험과 평가 도구가 다르다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "불산은 수소이온에 의한 국소 손상과 함께 불소이온의 조직 침투·전신 독성이 문제가 된다. 불소이온은 칼슘과 마그네슘에 영향을 주어 깊은 통증과 조직 파괴, 전해질 이상 및 부정맥을 일으킬 수 있다. 낮은 농도 노출에서는 초기 통증과 피부 변화가 지연될 수 있어 바로 아프지 않았다는 병력이 안전을 뜻하지 않는다. 칼슘을 이용한 특이 치료는 이런 기전을 표적으로 하지만 적용 경로와 범위는 노출 상태에 따라 전문적으로 결정한다. 단순한 산·알칼리 중화의 예로 설명하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.020"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "시간이 지나면서 드러나는 위험",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "특수 손상에서는 최초 평가가 안정적이어도 재평가할 위험을 구체적으로 남겨야 한다. 흡입손상은 진행하는 부종과 폐기능 변화, 일산화탄소 노출은 신경·심장 영향, 전기손상은 근육·혈관·신경 및 신장 기능, 화학물질은 지속 침투와 전신 독성을 추적한다. 이 위험들은 피부의 상피화 여부와 서로 다른 시간 경과를 보인다. 퇴원과 전원 계획은 현재의 피부 모양뿐 아니라 이후에 문제가 생겼을 때 관찰하고 대응할 수 있는 체계까지 포함해야 한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "인계에서는 화상 면적과 깊이에 더해 노출 물질·전류 조건과 밀폐 여부, 손상 시각과 증상의 변화, 세척·산소·수액 및 해독제 사용을 전달한다. 검사 결과에는 채혈 전 산소 투여나 하이드록소코발라민 같은 해석 교란 조건도 붙인다. 이런 시간 정보가 없으면 낮아진 독성 표지자를 노출 부재로, 약물로 변한 소변 색을 새로운 출혈로 오인할 수 있다. 특수 화상의 평가는 피부 병변에 이름을 붙이는 데서 끝나지 않고 노출에서 장기 손상과 추적 검사로 이어지는 경로를 설명하는 과정이다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.special-injuries.b.023"
+    },
+    {
+      "id": "plastic-surgery.burn-injury.special-injuries.b.024",
+      "type": "table",
+      "data": {
+        "title": "특수 손상의 표면 밖 평가",
+        "columns": [
+          "노출",
+          "피부 소견 밖의 위험",
+          "확인할 정보"
+        ],
+        "rows": [
+          [
+            "연기·고온 기체",
+            "기도 부종·하기도 염증",
+            "경로·시간·호흡 추세·필요시 내시경"
+          ],
+          [
+            "CO·시안화물",
+            "산소 운반·세포 이용 장애",
+            "노출력·의식·심장·채혈 전 치료"
+          ],
+          [
+            "전류 통과",
+            "부정맥·심부 근육·구획·신장",
+            "전류 조건·심전도·전해질·근육 표지자"
+          ],
+          [
+            "화학물질",
+            "지속 침투·눈/기도·전신 독성",
+            "정확한 물질·남은 오염·물질별 예외"
+          ]
+        ]
+      },
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 성형외과·화상 전문의의 문장별 검수 미실시",
+      "국내 기관별 임상 경로·제품별 허가 및 개별 환자 처방의 확정은 범위 밖"
+    ]
+  },
+  "path": "domains/06-surgery/subjects/plastic-surgery/chapters/burn-injury/sections/plastic-surgery.burn-injury.special-injuries.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "plastic-surgery.reconstruction.graft-and-flap",
+    "general-surgery.wound.hemostasis-inflammation",
+    "general-surgery.wound.remodeling-scar",
+    "dermatology.pressure-injury.tissue-loading"
+  ]
+}

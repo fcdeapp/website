@@ -1,0 +1,190 @@
+{
+  "id": "otolaryngology.rhinology.chronic-rhinosinusitis",
+  "subjectId": "otolaryngology",
+  "chapterId": "rhinology",
+  "title": {
+    "ko": "만성 비부비동염의 표현형과 평가",
+    "en": "Phenotypes and Assessment of Chronic Rhinosinusitis"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/otolaryngology/chapters/rhinology/sections/otolaryngology.rhinology.chronic-rhinosinusitis.json",
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.lo.01",
+      "text": "지속 증상과 객관적 염증으로 만성 비부비동염을 평가한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.lo.02",
+      "text": "용종 표현형·염증 내재형과 동반 질환을 구별한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.lo.03",
+      "text": "국소·전신·수술·생물학적 치료의 표적과 추적 항목을 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "지속되는 증상과 객관적 염증"
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.002",
+      "type": "paragraph",
+      "markdown": "만성 비부비동염(chronic rhinosinusitis, CRS)은 비강과 부비동에서 염증이 지속되는 이질적인 질환군이다. EPOS의 성인 증상 정의는 코막힘 또는 비루 중 적어도 하나를 포함하는 두 가지 이상의 증상이 12주 이상 지속되는 경우이며, 안면 통증·압박감과 후각 저하가 다른 증상에 해당한다. 임상 진단에서는 내시경이나 CT 등으로 염증의 객관적 근거를 확인한다. 오랜 코막힘과 두통만 기록하면 비염이나 일차 두통을 포함할 수 있고, 우연히 발견한 점막 비후만 기록하면 증상이 없는 영상 변화를 질환으로 분류할 수 있다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.003",
+      "type": "paragraph",
+      "markdown": "만성 질환의 시간축은 감기가 여러 번 생겼다는 횟수와 다르다. 삽화 사이에도 비루나 후각 저하가 남는지, 평상시 코막힘이 어느 정도인지, 급격한 악화가 기존 증상 위에 더해졌는지 구분한다. 반복되는 급성 삽화에서는 중간에 증상이 해소되는 기간이 있지만 만성 염증에서는 기저 장애가 이어진다. 항균제 투여 뒤 일시적으로 편해졌다는 병력만으로 이 구별이 해결되지는 않는다. 초기 평가에서 평상시 상태와 악화 시 상태를 따로 기술하면 장기 항염증 치료의 효과와 단기 감염 치료의 효과를 혼동하지 않게 된다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.004",
+      "type": "paragraph",
+      "markdown": "비내시경에서는 중비도와 후각열의 부종, 화농성 분비물, 용종의 유무와 좌우 분포를 확인한다. 용종에 가려 깊은 공간이 보이지 않는 경우에는 관찰의 한계를 기록한다. CT는 부비동별 염증 범위와 배출로, 골성 변화를 보여주며 수술을 검토할 때 주변 위험 구조의 지도가 된다. 영상 혼탁의 양이 후각이나 수면 장애의 크기와 항상 비례하지는 않는다. 치료 전후를 비교할 때에는 같은 평가 도구와 촬영 상황을 고려하고, 증상이 좋은데 영상 점수만 남았다는 이유로 치료 강도를 자동으로 올리지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "용종과 염증의 유형"
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.006",
+      "type": "paragraph",
+      "markdown": "비용종을 동반한 만성 비부비동염(CRSwNP)과 비용종이 없는 형태(CRSsNP)의 구분은 관찰 가능한 표현형에 따른다. 용종은 부종성 점막 조직이 비강으로 돌출한 것으로, 넓게 분포하면 기류와 후각 물질의 접근을 방해한다. 다만 비강에서 보이는 모든 돌출 조직이 같은 염증성 용종은 아니다. 편측 종괴나 출혈성·불규칙한 병변은 종양과 다른 국소 질환의 가능성을 평가해야 한다. 전형적인 양측성 비용종의 치료 논리를 조직학적 확인이 필요한 편측 병변에 그대로 적용하면 진단이 늦어질 수 있다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.007",
+      "type": "paragraph",
+      "markdown": "내재형(endotype)은 겉모습보다 염증을 구동하는 생물학적 경로를 기준으로 구분한다. 제2형 염증에는 IL-4·IL-5·IL-13과 호산구, 비만세포 등의 반응이 관여하며 용종과 천식이 동반된 일부 환자에서 두드러진다. 상피 장벽과 분비세포, 조직의 부종성 재형성이 함께 변화하면서 반복 염증을 유지할 수 있다. 그러나 용종 유무와 제2형 염증 여부는 완전히 같은 분류가 아니다. 비용종 환자의 염증 양상에는 지역과 개인에 따른 차이가 있고, 비용종이 없어도 제2형 반응이 존재할 수 있어 표현형만으로 모든 분자 표적을 정하지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.008",
+      "type": "paragraph",
+      "markdown": "혈액 호산구와 총 IgE, 조직 호산구 등은 염증 유형을 추정하는 자료가 될 수 있다. 혈액과 국소 조직이 같은 구획은 아니고, 최근 전신 스테로이드 사용은 호산구 수치를 낮출 수 있다. 하나의 경계값을 넘었다는 사실을 질환의 중증도나 특정 약물 반응의 확정으로 해석하면 오분류가 생긴다. 검사 시점과 이전 치료, 동반 천식 및 알레르기 병력을 함께 기록한다. 새로운 표적 치료를 검토할 때에는 생물학적 가능성과 해당 환자군에서 확인된 임상 이득을 구분하며, 승인된 적응증과 실제 적용 조건도 별도로 확인한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "다른 기도와 전신 상태"
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.010",
+      "type": "paragraph",
+      "markdown": "천식과 비부비동 염증은 상·하기도의 공통 염증 경로를 공유할 수 있다. 코 증상 때문에 수면과 운동이 제한되는 정도, 천식의 악화와 경구 스테로이드 사용이 어떤 시간 관계를 갖는지 확인한다. 코를 치료했다고 기관지의 기류 제한 평가를 생략할 수는 없지만 두 질환의 조절 상태를 함께 보면 반복 전신 치료의 부담을 줄이는 계획을 세우기 쉽다. 임상적으로 뚜렷한 알레르기가 동반되어도 모든 만성 비부비동염을 흡입 항원 알레르기 하나로 설명하지 않는다. 감작과 해당 장기 염증을 연결하는 근거가 각각 필요하다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.011",
+      "type": "paragraph",
+      "markdown": "천식과 재발성 비용종이 있는 환자에서 아스피린이나 다른 비스테로이드성 소염제 복용 뒤 호흡기 증상이 악화했다면 NSAID 악화 호흡기질환을 고려한다. 이 양상은 흔한 특정 항원 IgE 반응과 다른 약리학적 경로를 포함하므로 약물 이름과 복용 뒤의 증상, 과거 허용 약제를 구체적으로 확인한다. 의심되는 반응을 확인하려고 일상 환경에서 재복용을 시도하지 않는다. 유발검사와 탈감작은 적절한 대상 선정과 감시가 필요한 전문 영역이며, 이 절에서는 동반 질환이 재발 위험과 장기 치료 선택을 바꾼다는 의미로 연결한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.012",
+      "type": "paragraph",
+      "markdown": "어린 시절부터의 화농성 질환, 반복 폐 감염이나 기관지확장증, 비정상적으로 잦거나 심한 감염은 방어 기능의 이상을 묻는 단서다. 임상 맥락에 따라 항체 결핍, 일차섬모운동이상증, 낭성섬유증 등의 평가를 검토한다. 면역검사를 모든 코막힘 환자에게 동일하게 시행하기보다는 감염 병력과 다른 장기 소견이 만든 질문에 맞춘다. 국소 한 부비동에만 병변이 남는 경우에는 치성 원인과 이물·진균구 같은 국소 요인도 확인한다. 광범위한 일차 염증과 원인이 따로 있는 이차 질환은 동일한 장기 약물 계획으로 묶기 어렵다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "국소 치료의 전달과 반응"
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.014",
+      "type": "paragraph",
+      "markdown": "식염수 세척과 비강내 스테로이드는 만성 비부비동염의 증상을 조절하는 기본 국소 치료다. 세척은 분비물과 염증성 물질의 제거를 보조하고 스테로이드는 점막 염증을 억제한다. 반복 적용을 통해 얻는 효과를 평가해야 하므로 사용 빈도뿐 아니라 실제 전달 방식과 지속성을 확인한다. 분무액이 비중격에 집중되면 국소 자극과 출혈이 생길 수 있고, 큰 용종이나 폐쇄가 약물의 도달을 제한할 수 있다. 조절이 나쁘다는 사실을 약물 자체의 실패로 분류하기 전에 제형이 필요한 부위에 도달하는지 검토하는 이유다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.015",
+      "type": "paragraph",
+      "markdown": "국소 치료의 반응은 코막힘·비루·후각과 내시경 소견, 일상 기능을 나누어 기록한다. 후각 저하에는 냄새 분자의 접근 제한뿐 아니라 후각상피 염증도 관여할 수 있어 통기성 개선과 같은 속도로 회복되지 않을 수 있다. 치료 전의 상태와 환자가 가장 불편해한 기능을 정해 두면 다음 단계의 필요성을 판단하기 쉽다. 증상 점수와 내시경 점수는 서로 다른 정보를 제공하므로 하나가 좋아졌다는 이유로 다른 장애를 무시하지 않는다. 반대로 모든 항목을 완전한 정상으로 만들겠다는 목표는 반복적인 전신 약물의 위해를 늘릴 수 있다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.016",
+      "type": "paragraph",
+      "markdown": "전신 스테로이드는 일부 비용종 환자에서 빠르게 부종과 증상을 줄일 수 있지만 반복 노출에는 혈당 상승, 감염과 뼈 건강 등 누적 위해가 따른다. 짧은 호전 뒤 다시 악화하여 같은 약을 자주 쓰게 되는 경과는 장기 조절 전략을 재평가할 근거다. 비강내 약제와 전신 약제는 노출 범위가 다르므로 효과와 위해를 같은 이름의 약이라는 이유로 동일하게 취급하지 않는다. 전신 치료를 고려할 때에는 동반 질환과 최근 다른 질환 때문에 받은 스테로이드까지 합쳐 검토한다. 급성 침습성 감염이 의심되는 상황은 일반적인 염증 억제 계획과 구분한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.017",
+      "type": "heading",
+      "level": 2,
+      "text": "항균제·수술·표적 치료의 위치"
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.018",
+      "type": "paragraph",
+      "markdown": "지속되는 만성 염증은 지속되는 세균 감염과 같은 뜻이 아니다. 2025년 미국 성인 지침은 급성 악화가 없는 만성 비부비동염에 항균제를 일상적으로 사용하거나, CT 또는 수술의 필수 전제처럼 투여하지 않도록 권고한다. 화농성 악화와 면역저하 등으로 감염 평가가 필요하면 배양과 임상 경과를 바탕으로 개별 판단한다. 장기 저용량 마크롤라이드 등의 항염증 목적 사용도 근거와 대상이 균일하지 않으며 위해와 내성 문제가 있다. 분비물에서 균이 검출되었다는 사실만으로 무기한 항균제를 유지하는 논리는 성립하지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.019",
+      "type": "paragraph",
+      "markdown": "내시경 부비동수술은 병든 공간의 배출과 접근을 개선하여 국소 치료가 작용할 조건을 바꾸는 방법이다. 적절한 약물 치료에도 기능 장애가 크거나 국소 병변의 제거가 필요한 경우에 염증 범위와 환자의 부담을 함께 검토한다. 수술의 필요성을 판단할 때에는 CT 소견, 내시경, 증상과 이전 치료가 일치하는지 확인한다. 수술 뒤에도 염증 성향이 남을 수 있어 세척과 국소 치료, 추적 관찰이 이어진다. 재발한 용종은 수술 당시 배출로가 충분했는지 외에도 염증 내재형과 동반 질환, 약물 전달 상태를 다시 평가하게 한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.020",
+      "type": "paragraph",
+      "markdown": "생물학적 제제는 일부 중증·조절되지 않는 비용종 동반 질환에서 제2형 염증의 특정 신호를 표적으로 삼는다. 이전의 적절한 내과적·수술적 치료에도 장애가 남거나 수술이 적합하지 않은 조건에서 선택을 검토하며, 단순한 용종 발견이나 호산구 증가만으로 시작하지 않는다. 비용종이 없는 만성 비부비동염에 같은 제제를 일상적으로 사용하는 것도 2025년 미국 지침의 권고와 맞지 않는다. 구체적인 약제의 선택은 동반 천식과 다른 적응증, 안전성·비용 및 해당 국가의 허가 조건을 함께 평가한다. 모든 비용종 환자에게 같은 약을 우선하는 순서는 아니다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.021",
+      "type": "paragraph",
+      "markdown": "표적 치료를 시작한 뒤에도 평가할 것은 용종 크기 하나에 그치지 않는다. 후각과 코막힘, 질환 관련 삶의 질, 전신 스테로이드나 추가 수술의 필요성, 동반 천식과 이상반응을 추적하여 지속·변경·중단을 판단한다. 이러한 반응 평가는 치료 전 목표와 비교 가능한 자료가 있어야 의미가 있다. 생물학적 경로를 차단했다는 사실만으로 기능 회복을 보장할 수 없고, 반응이 부족하면 진단과 치료 전달, 다른 질환을 재검토한다. 염증 표적과 구조적 문제, 환자가 겪는 장애를 함께 추적하는 것이 장기간 치료 강도를 조절하는 근거가 된다."
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis.b.022",
+      "type": "table",
+      "data": {
+        "title": "만성 질환의 치료 표적 비교",
+        "columns": [
+          "접근",
+          "주요 표적",
+          "추적의 초점"
+        ],
+        "rows": [
+          [
+            "국소 항염증 치료",
+            "점막 염증과 부종",
+            "전달·지속 사용·증상/내시경"
+          ],
+          [
+            "선별적 전신 치료",
+            "광범위 염증 또는 확인된 감염",
+            "이득과 전신·누적 위해"
+          ],
+          [
+            "내시경 수술",
+            "배출·병소 제거·국소 치료 접근",
+            "개방성과 남은 염증"
+          ],
+          [
+            "생물학적 제제",
+            "선정된 중증 비용종 질환의 신호",
+            "기능·용종·전신 치료 부담·이상반응"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의 검수 미실시",
+      "전체 문장별 다중 원전 대조와 출판 승인 미완료",
+      "국내 개별 약제 허가·용량·급여 상세표는 작성 범위 밖"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "anatomy.head-neck.nose-paranasal"
+  ],
+  "relatedLessons": [
+    "otolaryngology.rhinology.mucosa-drainage",
+    "otolaryngology.rhinology.acute-rhinosinusitis",
+    "otolaryngology.rhinology.rhinitis-patterns",
+    "otolaryngology.rhinology.complications-unilateral"
+  ]
+}

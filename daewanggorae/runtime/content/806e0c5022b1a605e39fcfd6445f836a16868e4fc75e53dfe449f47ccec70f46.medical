@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "otolaryngology.rhinology.mucosa-drainage",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.002",
+      "sourceSha256": "24f861cfb24a6070b3f7721a6f638bceb024e9378d721fc8b6f31d4436cfc38f",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.003",
+      "sourceSha256": "ae3fc128879188611bc55b5d5d4f20db47e0dd9e6b6c5c17b1ff54e4b26ebc7f",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.004",
+      "sourceSha256": "664191c811532b3d2a3d731b2e9c21395c47a7e902f980390a1f3b171c3e1062",
+      "sourceLengthUtf16": 272,
+      "annotations": [
+        {
+          "id": "ann.2ec10c4d9cc2b37e6585",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 88,
+            "end": 116,
+            "exact": "분비물 제거에는 능동적인 점액섬모 청소가 필요하다.",
+            "prefix": ". 상악동의 자연공은 바닥보다 높기 때문에 ",
+            "suffix": " 중력은 자세에 따른 액체 분포를 바꾸지만 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "배출의 능동적 기능",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.cf7cf0706232c0734860",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 179,
+            "end": 195,
+            "exact": "코안·부비동·배출로와 신경혈관",
+            "prefix": "않는다. 배출 경로의 자세한 위치는 기존의 ",
+            "suffix": " 본문에 제시된 해부학적 관계를 따른다. 임"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.anatomy.head-neck.nose-paranasal",
+          "targetDocumentId": "anatomy.head-neck.nose-paranasal"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.006",
+      "sourceSha256": "e12dd7b93ce839445cf6dd413be338dc65218355944a9cf7c2c50ba810343fe5",
+      "sourceLengthUtf16": 285,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.007",
+      "sourceSha256": "93d394be01c3247beaa19ccd5fe5342b25262d75f10e721eb691f5bc5680f22f",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.008",
+      "sourceSha256": "437e9106b03fa837261a5db3a2b091fe3244e1d04b6402caa6373ef91c7597a5",
+      "sourceLengthUtf16": 298,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.010",
+      "sourceSha256": "9d02de88fcb93374854f803bf0ddb7ef61c9a9e8f67c01d304bd5b67520f3991",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.011",
+      "sourceSha256": "f8e0c7e966a401911089bc5a001aa1437a71f55a6aa3723bca9a12fdb760bd9e",
+      "sourceLengthUtf16": 293,
+      "annotations": [
+        {
+          "id": "ann.4485ded50fccfe2df3aa",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 153,
+            "end": 183,
+            "exact": "이 연결은 감염과 폐쇄가 서로 영향을 준다는 설명이다.",
+            "prefix": "이 되어 점막 회복을 더디게 할 수 있다. ",
+            "suffix": " 모든 급성 염증이 세균 증식으로 진행하는 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "인과 고리의 양방향성",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.ba7e97242951a5cf97a6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 274,
+            "end": 282,
+            "exact": "항균제의 필요성",
+            "prefix": "통해 판단한다. 해부학적 폐쇄의 존재만으로 ",
+            "suffix": "을 결정하지 않는다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D07.acute-antibiotic-context",
+          "targetDocumentId": "otolaryngology.rhinology.acute-rhinosinusitis"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.012",
+      "sourceSha256": "3223502695b25c7b6109431b691d8ce76699c1aafd36c9e1350cbe29965a9c80",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.013",
+      "sourceSha256": "ed3efc3e870e6dd64a4df90a51b7cf3cfdda5d51ba52ef1ee8ff475d0084a6ed",
+      "sourceLengthUtf16": 288,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.015",
+      "sourceSha256": "95db20deb0da0c8ee7797749898cc1a9263e5d88eecb054b246fbf100fcd441f",
+      "sourceLengthUtf16": 301,
+      "annotations": [
+        {
+          "id": "ann.92da707319d1547a2d00",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 206,
+            "end": 265,
+            "exact": "구조의 존재, 기능적으로 의미 있는 협착, 현재 증상의 원인이라는 세 판단에는 서로 다른 근거가 필요하다.",
+            "prefix": "설명하면 면역·점막 질환을 놓칠 수 있다. ",
+            "suffix": " 수술 가능성이 보인다는 사실이 곧 수술 효"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "변이와 증상 인과 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.016",
+      "sourceSha256": "abcfa2de5304879e3a5cadddba3be0fb10489e42694969f7a6134954d45d5c41",
+      "sourceLengthUtf16": 283,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.017",
+      "sourceSha256": "ead31e795397ccfc17b624cb7719d91b25c4e93b2490bf392309d49ac31fa72d",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.019",
+      "sourceSha256": "8459c4117d93760308d14346f5573ef61d2be2d09d0b8ef5d085702096a7f9a6",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.020",
+      "sourceSha256": "9fced154a6bf71e85d84906e3922e22aeed25e0b1dff26b07a26bb0c16885585",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.mucosa-drainage.b.021",
+      "sourceSha256": "0fff5242748fb876aa12ac346bf09e9ae0b741862b9f07e39cfcc32395f9f962",
+      "sourceLengthUtf16": 293,
+      "annotations": [
+        {
+          "id": "ann.1b0d4bd42028dbfba4d7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 225,
+            "end": 231,
+            "exact": "염증 표현형",
+            "prefix": "면 약물 전달과 사용 지속성, 동반 질환, ",
+            "suffix": "을 다시 검토한다. 구조·수송·염증을 나누어"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D07.sinonasal-inflammatory-phenotype",
+          "targetDocumentId": "otolaryngology.rhinology.chronic-rhinosinusitis"
+        }
+      ]
+    }
+  ]
+}

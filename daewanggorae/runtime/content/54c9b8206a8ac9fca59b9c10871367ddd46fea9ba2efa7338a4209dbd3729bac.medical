@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pediatric-surgery",
+  "title": {
+    "ko": "소아외과"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "pediatric-surgery.chapter.intestine",
+      "path": "domains/06-surgery/subjects/pediatric-surgery/chapters/intestine/chapter.json"
+    },
+    {
+      "id": "pediatric-surgery.chapter.neonatal-obstruction",
+      "path": "domains/06-surgery/subjects/pediatric-surgery/chapters/neonatal-obstruction/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "pediatric-surgery.plan.001",
+    "pediatric-surgery.plan.002",
+    "pediatric-surgery.plan.003",
+    "pediatric-surgery.plan.004",
+    "pediatric-surgery.plan.005",
+    "pediatric-surgery.plan.006",
+    "pediatric-surgery.intestine.intussusception",
+    "pediatric-surgery.neonatal-obstruction.presentation-localization",
+    "pediatric-surgery.neonatal-obstruction.duodenal-obstruction",
+    "pediatric-surgery.neonatal-obstruction.jejunoileal-atresia",
+    "pediatric-surgery.neonatal-obstruction.malrotation-volvulus",
+    "pediatric-surgery.neonatal-obstruction.hirschsprung"
+  ]
+}

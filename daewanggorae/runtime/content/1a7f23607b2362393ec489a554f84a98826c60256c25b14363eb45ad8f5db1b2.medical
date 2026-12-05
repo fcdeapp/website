@@ -1,0 +1,95 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "chemical-equilibrium",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "불균일 평형",
+  "en": "Heterogeneous Equilibria"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous.lo.01",
+   "text": "고체나 순수한 액체가 포함된 평형의 평형 상수 식을 쓴다."
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous.lo.02",
+   "text": "고체의 양이 평형에 영향을 주지 않음을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous.lo.03",
+   "text": "Kp와 Kc의 관계를 기체 몰수 변화로 나타낸다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous.b.e97fd0a6efe6",
+   "type": "heading",
+   "level": 2,
+   "text": "고체는 식에 넣지 않는다"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous.b.7454fcad31a0",
+   "type": "paragraph",
+   "markdown": "서로 다른 상이 함께 참여하는 평형을 불균일 평형이라 한다. 순수한 고체와 액체는 양이 변해도 활동도가 1로 일정하므로 평형 상수 식에 나타나지 않는다. CaCO₃(s) ⇌ CaO(s) + CO₂(g)의 평형 상수는 Kp = P(CO₂)이므로, 일정한 온도에서 고체가 조금이라도 남아 있으면 넣은 고체의 양이나 용기 크기와 관계없이 CO₂의 압력은 일정하다. 용기가 크면 같은 압력을 채우기 위해 더 많은 CaCO₃가 분해된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous.b.bf16487ea506",
+   "type": "equation",
+   "latex": "K_p = K_c (RT)^{\\Delta n}",
+   "caption": "Δn은 기체 생성물과 기체 반응물의 계수 차"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous.b.3b3fe5c6f2cd",
+   "type": "paragraph",
+   "markdown": "평형 상수 식에 기체만 남으므로 Kp와 Kc의 관계에서 Δn도 기체의 계수만 세어 구한다. CaCO₃ 분해에서 Δn = 1이므로 Kc = Kp/RT이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.heterogeneous.b.e1952440cb3a",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 여러 실험 조건이 주어지면 평형에서 고체가 남아 있는지 먼저 확인하고, 남아 있으면 기체의 압력은 Kp로 정해진다고 본다."
+  }
+ ],
+ "keyFacts": [
+  "순수한 고체·액체는 K 식에서 제외",
+  "고체가 남으면 기체 압력 일정",
+  "Kp = Kc(RT)^Δn, Δn은 기체만"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.heterogeneous-equilibrium",
+   "ko": "불균일 평형",
+   "en": "heterogeneous equilibrium",
+   "definition": "서로 다른 상의 물질이 함께 참여하는 평형"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.caco3-heterogeneous-equilibrium.001",
+  "question.mdeet.chem.general.nh4hs-decomposition.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.chemical-equilibrium.gas-phase",
+  "mdeet-general-chemistry.chemical-equilibrium.solubility",
+  "mdeet-general-chemistry.chemical-equilibrium.reaction-quotient",
+  "mdeet-general-chemistry.chemical-equilibrium.temperature-dependence",
+  "mdeet-general-chemistry.chemical-equilibrium.le-chatelier",
+  "mdeet-general-chemistry.chemical-equilibrium.complex-ion"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/chemical-equilibrium/sections/mdeet-general-chemistry.chemical-equilibrium.heterogeneous.json",
+ "prerequisites": []
+}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "toxicology.common-overdoses.acetaminophen",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.002",
+      "sourceSha256": "dcd3c23f999500cad0108dee363462de5b0261dbec90314bc211952f41f57c04",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.003",
+      "sourceSha256": "bc347e95bf42c4449cd39f2d222e500e781c2450a542afe80348f8b5f835e7ad",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.4e5321538996f64747d8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 128,
+            "end": 153,
+            "exact": "혈중에서 측정하는 아세트아미노펜은 주로 모약물",
+            "prefix": "유지가 어려워지고 괴사로 이어질 수 있다. ",
+            "suffix": "이며, 검사 수치가 이미 일어난 단백질 결합"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "모약물과 대사산물 손상 시계의 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.004",
+      "sourceSha256": "dfe011b1d69dfe852a84826b0ce463cffe2069fe49c0952879549054fd3f7220",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.006",
+      "sourceSha256": "5ad19de85c79eb727304cb856d5e6c84b19deb7bc637ac19af6f8a3dc4ff0d63",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.007",
+      "sourceSha256": "1a9e1b1587256d4a0f9c00b9a64dcf9d38508e08ed95c399eebfa3b0fa713d67",
+      "sourceLengthUtf16": 209,
+      "annotations": [
+        {
+          "id": "ann.b7f592a4dcfe215184a3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 80,
+            "end": 85,
+            "exact": "오피오이드",
+            "prefix": "처음 채혈 뒤에도 농도가 상승할 수 있다. ",
+            "suffix": "가 섞인 복합 진통제에서는 초기 의식·호흡 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E02.opioid-sedative-tox",
+          "targetDocumentId": "toxicology.common-overdoses.opioids-sedatives"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.008",
+      "sourceSha256": "54a26f025c56e50614327ff5b80ca229c6c87a9157e4b6c8740a3fbd1d284ff0",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.010",
+      "sourceSha256": "aacbca2920f5de35936e138985b9e10d6dd8117dd692f5a8903f653e37bc7eff",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.011",
+      "sourceSha256": "8d0917209e75201b165f1d2abdd5d4ba691cb12f319b3193b9f6a4ac9907dde3",
+      "sourceLengthUtf16": 226,
+      "annotations": [
+        {
+          "id": "ann.da72a4a954a43c152ca8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 162,
+            "end": 168,
+            "exact": "간손상 진단",
+            "prefix": "지면 장기 손상의 전신적 결과를 평가한다. ",
+            "suffix": "의 일반 원리는 기존 간질환 평가 단원과 연"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.hepatology.liver-diagnostics.liver-injury-workup",
+          "targetDocumentId": "hepatology.liver-diagnostics.liver-injury-workup"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.012",
+      "sourceSha256": "9061806be2b91c56f7fc5a6cd47f781a21ffb7818c4cb0a216e88936480dc178",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.014",
+      "sourceSha256": "1031c88e3d3b369bb46f1aa5bbe6c48d0d997248d83f7d1b4cf9496abdc6b54a",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.015",
+      "sourceSha256": "4e39cf57a00759d9f45a508a17bf874df3055d18bb5ccbe62c9eb700c199ef22",
+      "sourceLengthUtf16": 229,
+      "annotations": [
+        {
+          "id": "ann.f068f8fdcd8f30b352e4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 6,
+            "end": 55,
+            "exact": "반복된 과량 복용이나 시점이 불명확한 노출을 한 점으로 환산하여 평가하는 도구가 아니다.",
+            "prefix": "이 도표는 ",
+            "suffix": " 서방형 제제도 단순히 적용 불가라고 일괄 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "노모그램 적용의 전제",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.016",
+      "sourceSha256": "9ff30f9d5122b02620e4bcf89fa4959cbafe1d658297e4353f8b066862cb7d10",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.018",
+      "sourceSha256": "137e448c53bf8cba7ffd52afb3e24f919a174c9f45e47c4a17a13d60a8f98455",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.019",
+      "sourceSha256": "345a4806f84c13adf582c096cf9e2e088de30acf16a0b2abf36b5d2e89a18b6f",
+      "sourceLengthUtf16": 207,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.021",
+      "sourceSha256": "e3595aa3efd83d4c3a71b6da047d7f9f5a1340c0610627641fdb2e8293518515",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.022",
+      "sourceSha256": "83614bad1c496898900d4259a1f7757027e08c4f4b5ce705a46954c318ba5799",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.023",
+      "sourceSha256": "5e0920d85d1f8fe1feb34799a308b571efccf644948fc75b067c0f0a7ac791b2",
+      "sourceLengthUtf16": 209,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.025",
+      "sourceSha256": "31ef4e72fb0d0ad903b8398b70f0a6948cb81cb099944ad04bcb50469f074179",
+      "sourceLengthUtf16": 208,
+      "annotations": [
+        {
+          "id": "ann.3e6661f33e9c15fd4c54",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 8,
+            "end": 39,
+            "exact": "예정된 주입 시간이 지났다는 사실만으로 결정하지 않는다.",
+            "prefix": "해독제 종료는 ",
+            "suffix": " 2026년 ACMT 성명은 혈중 아세트아미"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "치료 종료에 필요한 경과 평가",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.acetaminophen.b.026",
+      "sourceSha256": "1f30c23114bcbee345d5fcf818aadcdb840f254ac48984b10218f543744cf857",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    }
+  ]
+}

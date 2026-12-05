@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "plastic-surgery.burn-injury.local-wound-management",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.002",
+      "sourceSha256": "f48fbd7d77ffe5a35ae552cdf060ce7d05143a8c64781403a877e014289d478c",
+      "sourceLengthUtf16": 262,
+      "annotations": [
+        {
+          "id": "ann.33560767ee0959748e8f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 66,
+            "end": 71,
+            "exact": "전신 순환",
+            "prefix": "위는 생존이 어렵지만 그 주변의 관류 저하 조직은 ",
+            "suffix": "과 국소 환경에 따라 경과가 달라질 수 있다. 이 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.plastic-surgery.burn-injury.systemic-resuscitation",
+          "targetDocumentId": "plastic-surgery.burn-injury.systemic-resuscitation"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.003",
+      "sourceSha256": "54d797aebb7b4b3926a154b32452f855a41995629d5f827f645df96b8eef1ed2",
+      "sourceLengthUtf16": 256,
+      "annotations": [
+        {
+          "id": "ann.b9d1264d7a9a900dd865",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 187,
+            "end": 192,
+            "exact": "관절 운동",
+            "prefix": " 부담이 커진다. 치유 지연은 감염 노출과 통증, ",
+            "suffix": " 제한의 기간도 늘린다. 초기 깊이의 명칭보다 시간"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.plastic-surgery.burn-injury.scar-contracture",
+          "targetDocumentId": "plastic-surgery.burn-injury.scar-contracture"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.004",
+      "sourceSha256": "06937846f1c1b863b4f39e3e7efce6d803db164380a8adbd82d4de232dbad6a4",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.006",
+      "sourceSha256": "38884181fdf48229f9211e58b7402ad4f3b215ff38eef7ae0eea06664d445c67",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.007",
+      "sourceSha256": "d38b4d7333309de4468c4d69e9a85e2e322f9e5902f4fb28831921dbe5e49f34",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.008",
+      "sourceSha256": "656e11decdbfb5fe326f25fd16cf0793299733d11e690978fec08c4a2dbef973",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.010",
+      "sourceSha256": "673d2be62debc85cfa24df4238d21d2e97251110551ee304acd77d0d95754647",
+      "sourceLengthUtf16": 259,
+      "annotations": [
+        {
+          "id": "ann.25ea09d3c184c37d7466",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 74,
+            "end": 105,
+            "exact": "집락화와 조직 침범을 일으킨 감염은 같은 상태가 아니다.",
+            "prefix": "더욱 제한된다. 그러나 표면 배양에서 균이 자라는 ",
+            "suffix": " 감염 평가에는 새로 늘어나는 삼출과 통증, 상처 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.011",
+      "sourceSha256": "5b437241ac151521faf2ce5567dab07062ea3dcc41e19e43e056fd90cde4462a",
+      "sourceLengthUtf16": 267,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.012",
+      "sourceSha256": "a0fa19a59411fc082d034f32f28d40e3cf0bb07293c98abb0da865e7feb38509",
+      "sourceLengthUtf16": 273,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.014",
+      "sourceSha256": "449391b31533105c974db4917252f0ce023b6bf140d2559d40d53478a000f50e",
+      "sourceLengthUtf16": 267,
+      "annotations": [
+        {
+          "id": "ann.90e47771d2be236cc793",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 188,
+            "end": 218,
+            "exact": "절제 시점과 범위, 덮을 방법은 분리된 결정이 아니다.",
+            "prefix": "깊이 추정, 환자의 전신 안정성을 함께 평가한다. ",
+            "suffix": " 제거 후의 결손을 어떻게 보호하고 폐쇄할지 계획해"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.015",
+      "sourceSha256": "db7dbc0170774b459abf98d8bc5de4cefda2adfe05e631eed90b39f75d1637b5",
+      "sourceLengthUtf16": 267,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.016",
+      "sourceSha256": "2633f5e2decb6f51e670cb702b297d0baeefce4f5255acc08a0d32e12a97a02b",
+      "sourceLengthUtf16": 268,
+      "annotations": [
+        {
+          "id": "ann.28f2e647627d2c4ca36b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 2,
+            "end": 6,
+            "exact": "피부이식",
+            "prefix": "자가",
+            "suffix": "은 공여부에서 얻을 수 있는 피부의 양과 수혜부의 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.plastic-surgery.reconstruction.graft-and-flap",
+          "targetDocumentId": "plastic-surgery.reconstruction.graft-and-flap"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.017",
+      "sourceSha256": "6ea1fed81de0525310736beb7a686a4058341b169d65da506cbe6d657e6ed968",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.019",
+      "sourceSha256": "9140bfdee28a08504cf5823dacd2603dee1ded2f548f9d27982cb64422cdf196",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.020",
+      "sourceSha256": "44d1baa9d22829093e9b05808b91d9a1136ba1fc010ba153b35c08a116cddfbd",
+      "sourceLengthUtf16": 281,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.021",
+      "sourceSha256": "3e86e84311bcdbe2f095e8dc422f38ba5942f2fbde1c7c5f1b4996e974f12053",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.023",
+      "sourceSha256": "102666b592ce611080a006fc50df0952dff7108293d2edd20737538e0d0c0ca9",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.5bcd30d43d6e446d5c1a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 55,
+            "end": 108,
+            "exact": "새 상피가 형성되었다는 결과는 정상 피부의 장벽과 기계적 성질이 모두 회복되었다는 뜻은 아니다.",
+            "prefix": "변화로 마찰성 수포와 반복 파열이 생길 수 있다. ",
+            "suffix": " 작은 재손상도 다시 통증과 활동 제한을 만들 수 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "plastic-surgery.burn-injury.local-wound-management.b.024",
+      "sourceSha256": "3d152c628a399fafa49c115a6080e8797e4332eb72020ad39cae9c3a06a7739c",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    }
+  ]
+}

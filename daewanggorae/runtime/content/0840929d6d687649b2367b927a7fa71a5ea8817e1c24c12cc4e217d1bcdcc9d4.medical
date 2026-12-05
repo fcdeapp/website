@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.coordination.spectrochemical-series",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "coordination",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "분광 화학 계열과 착이온의 색",
+  "en": "The Spectrochemical Series and Color"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.lo.01",
+   "text": "착이온이 흡수하는 빛의 파장과 결정장 갈라짐 에너지의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.lo.02",
+   "text": "분광 화학 계열로 리간드의 세기를 비교한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.lo.03",
+   "text": "d 전자 수에 따라 홀전자 수가 리간드에 무관한 경우를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.b.a2696c5db5aa",
+   "type": "heading",
+   "level": 2,
+   "text": "흡수와 색"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.b.9672a6df0f16",
+   "type": "paragraph",
+   "markdown": "팔면체 착이온에서 d 오비탈은 에너지가 낮은 t₂g 세 개와 높은 e_g 두 개로 갈라진다. 전자가 t₂g에서 e_g로 올라갈 때 갈라짐 에너지(Δo)에 해당하는 빛을 흡수하며, 우리는 흡수되지 않은 빛이 섞인 색, 대략 흡수한 빛의 보색을 본다. Δo가 클수록 흡수하는 빛의 파장이 짧다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.b.13f05b37c5a5",
+   "type": "heading",
+   "level": 2,
+   "text": "분광 화학 계열"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.b.e03acb2f14eb",
+   "type": "paragraph",
+   "markdown": "같은 금속 이온에서 Δo의 크기는 리간드에 따라 I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < en < CN⁻ < CO 순으로 커진다. 이 순서를 분광 화학 계열이라 한다. 같은 리간드라면 금속 이온의 전하가 클수록, 같은 족에서 아래 주기일수록 Δo가 크다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.b.cdbffea8381e",
+   "type": "paragraph",
+   "markdown": "Δo가 크면 낮은 스핀 배치가 될 가능성이 커지지만, d¹~d³와 d⁸~d¹⁰은 리간드의 세기와 관계없이 배치가 하나뿐이다. 예를 들어 Cr³⁺(d³)의 착이온은 모두 홀전자가 3개이다. en처럼 두 자리에 배위하는 리간드가 셋이면 배위수는 6이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.spectrochemical-series.b.6497d3055af4",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 흡수 파장 표에서는 파장이 짧은 순서로 Δo를 나열하고, 리간드 순서가 분광 화학 계열과 맞는지 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "흡수 파장 짧을수록 Δo 큼",
+  "F⁻ < H₂O < NH₃ < en < CN⁻",
+  "d³: 항상 홀전자 3개",
+  "en은 두 자리 리간드"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.spectrochemical-series",
+   "ko": "분광 화학 계열",
+   "en": "spectrochemical series",
+   "definition": "결정장 갈라짐을 크게 하는 정도에 따라 리간드를 나열한 순서"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.chromium-spectrochemical.001",
+  "question.mdeet.chem.general.titanium-absorption-spectrum.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.coordination.crystal-field",
+  "mdeet-general-chemistry.coordination.isomerism",
+  "mdeet-general-chemistry.coordination.nomenclature-structure",
+  "mdeet-general-chemistry.coordination.chelate-effect",
+  "mdeet-general-chemistry.coordination.cfse-thermodynamics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/coordination/sections/mdeet-general-chemistry.coordination.spectrochemical-series.json",
+ "prerequisites": []
+}

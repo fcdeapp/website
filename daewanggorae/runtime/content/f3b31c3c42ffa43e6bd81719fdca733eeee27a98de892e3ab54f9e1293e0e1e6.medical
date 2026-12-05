@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radiation-oncology.planning-toxicity.toxicity-followup",
+  "subjectId": "radiation-oncology",
+  "chapterId": "planning-toxicity",
+  "title": {
+    "ko": "급성·지연 독성과 치료 후 평가",
+    "en": "Acute and Late Toxicity and Post-Treatment Assessment"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.toxicity-followup.json",
+  "learningObjectives": [
+    {
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.lo.01",
+      "text": "급성 반응과 지연 손상을 조직 교체·재형성·체적·시간에 연결한다."
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.lo.02",
+      "text": "기저 기능·동반 치료와 치료 후 종양/염증/감염 등 경쟁 원인을 평가한다."
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.lo.03",
+      "text": "예방·기능 중심 지지·재활 및 추적 기록을 치료 계획과 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "반응을 시간과 조직의 기능에 배치한다",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "방사선 독성은 조사된 정상 조직에서 생기는 손상과 기능 변화의 임상적 표현이다. 평가에는 증상의 시작과 경과, 조사 부위·체적 및 분할, 동반 치료를 함께 기록한다. 치료 중 나타나는 점막 통증과 수개월 뒤의 호흡 기능 저하는 서로 다른 시간 구조를 가지며 같은 독성이라는 이름으로만 묶으면 발생 과정을 잃는다. 치료 전 기능과 비교할 수 있는 자료를 남겨야 새 증상과 기존 장애의 변화를 구별하기 쉽다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "세포 교체가 활발한 상피에서는 손상과 세포 공급의 균형이 무너지며 염증·표면 손실과 증상이 드러날 수 있다. 점막 손상은 통증뿐 아니라 삼킴·섭취 저하와 감염 위험의 변화를 통해 전신 상태에도 영향을 준다. 같은 국소 반응이 있어도 영양과 수분 상태, 면역 기능에 따라 임상적 부담은 달라진다. 관찰한 점막 소견과 실제 먹고 마시는 기능을 함께 평가하면 필요한 지지 조치를 구체적으로 정할 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "급성 반응의 발생 시점은 조직의 세포 교체 속도와 누적 노출, 조사 범위와 동반 치료에 따라 달라진다. 방사선 손상이 진행되는 속도와 손상된 세포가 표면에서 소실되는 속도가 달라 조사 직후 증상이 최대가 되지는 않을 수 있다. 치료가 끝난 뒤에도 한동안 증상이 지속되거나 악화할 수 있어 종료일만으로 회복을 가정하지 않는다. 경과를 설명할 때에는 예상되는 회복과 예상 범위를 벗어나는 악화를 함께 구분한다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "피부 반응은 조사된 범위와 마찰·습기, 접히는 부위 및 다른 피부 질환의 영향을 받는다. 발적과 건조, 표면 손상이나 진물이 나타나는 양상을 기록하고 통증과 감염 가능성을 함께 살핀다. 피부 변화가 있다는 이유만으로 장비의 과다 조사 오류를 확정할 수는 없으며 예상 부위·분포와 실제 계획을 대조한다. 반대로 예상하지 못한 위치나 양상이면 치료 전달과 국소 자극, 약물 등 다른 원인을 확인한다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.005"
+    },
+    {
+      "type": "heading",
+      "text": "지연 손상과 조직 재형성",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "지연 반응에는 실질 세포와 혈관·간질의 변화, 만성 염증과 조직 재형성이 함께 관여할 수 있다. 섬유성 조직이 늘고 탄성이 감소하면 장기가 움직이거나 늘어나는 기능이 제한될 수 있다. 조직이 얇아지거나 혈액 공급과 회복 능력이 변하면 손상이 늦게 드러날 수도 있다. 후기 장애는 급성 통증의 강도를 단순히 연장한 값으로 예측하기 어려워 증상이 적었던 환자에서도 장기 기능을 추적할 필요가 있다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "급성 점막 손상이 심하고 회복이 불충분하면 이후 구조와 기능 손상에 기여하는 연속적인 경로가 생길 수 있다. 한편 뚜렷한 초기 반응 없이 나중에 나타나는 손상도 있어 급성·지연의 구분은 발생 기전과 시간의 틀로 사용한다. 모든 장기에서 동일한 날짜를 경계로 생물학이 바뀌는 것은 아니다. 기록에 사용하는 시간 범주와 실제 증상의 시작·지속·회복 양상을 함께 남기면 경과를 더 정확히 비교할 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "목 주변의 연부조직과 관련 근육에 섬유화가 생기면 움직임과 삼킴·입 벌리기의 기능이 제한될 수 있다. 침 분비가 감소하면 건조감 외에 치아와 점막의 보호가 약해져 감염과 치과적 문제의 부담이 달라진다. 이런 결과는 같은 통증 점수로 모두 표현되지 않는다. 조직별 기능과 일상생활의 영향을 나누어 살펴야 회복이 가능한 증상과 장기적인 재활·예방이 필요한 문제를 구별할 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "폐나 심장, 신경계 등에서는 증상과 기능 변화가 조사 이후 서로 다른 속도로 나타날 수 있다. 조사 부위의 염증성 변화가 가라앉은 뒤에도 구조적 변화나 기능 저하가 남을 수 있고, 한 장기의 장애가 다른 장기의 부담을 늘릴 수도 있다. 환자가 호소하는 피로와 호흡곤란을 하나의 장기 독성으로 미리 지정하지 않고 진찰·검사·치료 이력으로 원인을 좁힌다. 독성의 시간 경과는 감별에 도움이 되는 정보이지 확정 진단 자체는 아니다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.010"
+    },
+    {
+      "type": "heading",
+      "text": "같은 계획에서도 위험이 다른 이유",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "독성의 위험은 총선량뿐 아니라 한 번의 선량, 노출된 체적과 공간 분포, 치료 기간 및 기존 조사에 영향을 받는다. 같은 장기 평균이라도 중요한 하위 구조에 노출이 집중된 경우는 다른 부담을 가질 수 있다. 치료 계획의 지표가 어떤 조직 기능을 보호하려는지 알면 이후 증상을 계획과 연결해 검토할 수 있다. 과거 다른 기관에서 받은 치료도 가능한 범위에서 실제 분포와 기록을 확인하여 현재 평가에 포함한다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "항암제와 표적치료·면역치료, 수술은 정상 조직 반응과 증상 감별을 복잡하게 할 수 있다. 동시 치료는 방사선에 대한 종양 반응을 높이려는 목적을 가질 수 있지만 정상 조직의 부담도 달라질 수 있다. 약물 자체의 점막·피부·폐 손상과 수술 후의 변화가 조사 영향과 겹칠 수 있어 치료 순서와 투여 시점이 중요하다. 같은 증상이 나타나도 어느 치료에 어느 정도 기여를 배분할지에는 임상적 검토가 필요하다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기저 폐질환과 심혈관질환, 당뇨병 및 영양 상태, 흡연과 기존 기능 제한은 치료 후 회복과 장애의 결과에 영향을 줄 수 있다. 장기 기능이 이미 낮으면 작은 추가 변화도 환자의 활동과 자립에 크게 작용할 수 있다. 기저 상태를 기록하는 목적은 위험 환자를 하나의 범주로 묶는 데 그치지 않고 무엇을 보호하고 어떤 기능을 반복 측정할지 정하는 데 있다. 같은 선량 계획도 환자가 견뎌야 할 임상적 부담은 다를 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.014"
+    },
+    {
+      "type": "heading",
+      "text": "종양의 변화·감염·독성을 구별하는 과정",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료 후 영상에서 커진 음영이나 조영 증강은 종양세포의 증가 외에 염증과 혈관 투과성, 부종 및 괴사에 의해서도 나타날 수 있다. 원래 병변의 위치와 조사된 선량 영역, 검사 시점과 연속 변화가 감별의 근거가 된다. 어떤 종양과 치료에서 일시적 변화가 흔한지에 관한 자료를 해당 상황에 맞춰 사용한다. 한 부위의 반응평가 규칙을 다른 장기의 모든 새 병변에 그대로 적용하지 않는다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "증상·진찰·영상이 서로 다른 방향을 보이면 먼저 자료의 시점과 검사 조건을 맞춘다. 이전 영상과 같은 병변을 비교했는지, 조영 시기와 촬영 방법이 달라졌는지, 스테로이드 등 병용 약물의 변화가 있었는지 확인한다. 안정된 상황에서는 적절한 간격의 경과 관찰과 추가 검사가 원인을 구별하는 데 도움을 줄 수 있다. 그러나 빠른 기능 악화나 신경학적 이상을 단지 치료 후 변화라고 부르며 평가를 미루지는 않는다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "흉부 조사 뒤 기침과 호흡곤란이 생기면 방사선 관련 폐 변화 외에도 감염, 혈전색전증과 심장 문제, 종양 진행 등을 함께 고려한다. 발생 시점과 산소화, 발열과 통증, 영상의 분포를 조사 범위 및 약물 이력과 대조한다. 조사 부위와 일치하는 변화는 방사선 기여를 지지할 수 있지만 다른 원인의 공존을 배제하지 않는다. 새로운 저산소증이나 급격한 호흡곤란에서는 원인 감별과 안정화의 긴급성을 우선 평가한다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "지속되는 국소 통증과 궤양, 출혈 또는 새로운 종괴도 재발과 감염·괴사 등 여러 가능성을 가진다. 조직 검사는 필요한 진단 정보를 줄 수 있지만 조사된 조직의 회복 상태와 시술 위험을 함께 고려한다. 영상의 확실성, 증상 경과와 결과가 실제 치료 결정을 바꿀지를 검토하여 추가 검사를 선택한다. 불확실한 상태는 추정 원인과 반대 근거, 추적할 소견을 구분해 기록하면 다음 평가에서 판단을 이어 갈 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.019"
+    },
+    {
+      "type": "heading",
+      "text": "예방과 지지치료는 기능의 악순환을 줄인다",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "독성 예방은 계획 단계의 장기 보호와 치료 전 기능 평가에서 시작한다. 예상되는 점막·치과·영양 문제를 미리 확인하면 치료 중 변화의 기준점을 얻고 필요한 협진을 준비할 수 있다. 치료 과정에서는 통증과 피부·점막 상태, 체중과 섭취, 수분 및 감염 징후를 반복 평가한다. 증상 때문에 먹지 못하고 기능이 저하되어 회복이 더 어려워지는 연결을 조기에 발견하는 것이 지지치료의 중요한 목적이다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "통증 완화와 영양·수분 지원, 국소 관리와 감염의 적절한 치료는 각각 해결하려는 문제와 방법이 다르다. 염증성 손상으로 판단되는 일부 상황에서는 항염증 치료를 검토할 수 있지만 감염 등 경쟁 원인과 환자의 상태를 함께 평가해야 한다. 손상 뒤의 모든 섬유화를 되돌리는 하나의 보편적 약물로 설명하지 않는다. 발생 부위와 회복 가능성, 기능 목표에 맞춰 재활과 증상 조절을 조합한다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료 중단이나 일정 변경이 필요할 정도의 독성이 생기면 현재 손상의 위험과 치료 지연이 종양 제어에 미칠 영향을 함께 검토한다. 남은 기간을 단순히 압축하거나 빠진 선량을 임의로 더하는 방식은 정상 조직 부담을 바꿀 수 있다. 변경에는 치료 목적과 분할 구조, 이미 전달한 선량 및 회복 상태를 반영한 전문적인 재평가가 필요하다. 원인과 조치, 새로운 계획의 근거를 기록하여 이후 평가와 연결한다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.023"
+    },
+    {
+      "type": "heading",
+      "text": "치료 종료 뒤에도 유지할 정보",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.024"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료 후 요약에는 표적과 조사 범위, 총선량과 분할·기간, 사용 기법 및 중요한 동반 치료를 남긴다. 급성 반응의 경과와 종료 시 기능 상태, 추적할 후기 위험도 포함한다. 이는 이후 진료자가 새 증상을 해석하고 재치료나 시술의 위험을 평가하는 자료가 된다. 선량 지표와 실제 삼차원 분포에 접근할 수 있어야 하나의 처방 숫자만으로 과거 노출을 추정하는 한계를 줄일 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.025"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "추적은 재발 확인과 정상 조직 기능, 일상생활의 회복을 함께 다룬다. 필요한 검사와 간격은 암종·부위·치료 및 증상에 따라 정하며 모든 환자에게 같은 영상 일정을 적용하지 않는다. 같은 기준의 기능 자료와 환자 보고 증상을 시간축에 놓으면 검사상 변화와 실제 부담의 관계가 드러난다. 늦게 생긴 장애를 이전 치료와 연결해 검토하면서도 노화와 새로운 질환 등 다른 원인을 계속 평가한다.",
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.026"
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup.b.027",
+      "type": "table",
+      "data": {
+        "columns": [
+          "평가 축",
+          "확인할 정보",
+          "연결할 판단"
+        ],
+        "rows": [
+          [
+            "시간과 분포",
+            "시작·지속·조사 부위와 일치",
+            "급성/지연·다른 원인"
+          ],
+          [
+            "기능",
+            "섭취·활동·장기 기능의 기준과 변화",
+            "지지·재활·긴급 평가"
+          ],
+          [
+            "동반 조건",
+            "약물·수술·기저질환·기존 조사",
+            "복합 손상과 회복 부담"
+          ],
+          [
+            "추적 자료",
+            "처방/분할·실제 분포·경과",
+            "재발 감별·후기 위험·재치료"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 방사선종양학 전문의·의학물리 전문가 검수 미실시",
+      "실제 호스트 앱 클릭·스크롤·임상 전달/계획 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

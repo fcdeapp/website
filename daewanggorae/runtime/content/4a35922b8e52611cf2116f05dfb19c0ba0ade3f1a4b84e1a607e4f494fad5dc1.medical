@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "radiation-oncology.planning-toxicity.external-techniques",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.002",
+      "sourceSha256": "65f9e87e5bef9cc4a8a7d64b5348d119a1a97944dce3c31148e864affb4c3a5c",
+      "sourceLengthUtf16": 261,
+      "annotations": [
+        {
+          "id": "ann.75b2cc02a1048c61fca8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 234,
+            "end": 243,
+            "exact": "정상 조직의 노출",
+            "prefix": "대 기여를 정한다. 조사야의 조형은 표적을 둘러싼 ",
+            "suffix": "을 공간적으로 조절하는 수단이다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.toxicity-followup",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.toxicity-followup"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.003",
+      "sourceSha256": "c8c3811c03c91a4bccad40f96bb5d0b6ddbbe7b94d67358b069950602e82c438",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.004",
+      "sourceSha256": "c2087484cae1b9c6dd51171c8fbb68c27881c5cea0445a0cbb49a851c537514b",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.005",
+      "sourceSha256": "b9049e04fa609ab2ae1f488396bc1ed43d2a76182e72c3f7c3e12f6998baae28",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.007",
+      "sourceSha256": "d849efd8639b8093a190dd44701397831cab4d3f105f45b7ab2817e27569ee18",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.052435ad39eec085e52b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 119,
+            "end": 161,
+            "exact": "최적화의 점수가 좋아졌다는 결과는 입력한 목적함수에 더 잘 맞았다는 뜻이다.",
+            "prefix": "허용 조건을 바꾸면 다른 절충점이 나올 수 있다. ",
+            "suffix": " 입력에 빠진 장기나 잘못 그린 표적의 문제까지 계"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.008",
+      "sourceSha256": "6bc4eb17ea9a575b63b0a259356d58904e8e3d23ebe90d8d2db936c4603767a5",
+      "sourceLengthUtf16": 214,
+      "annotations": [
+        {
+          "id": "ann.edcf68f896612da69df1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 162,
+            "end": 174,
+            "exact": "선량 분포와 계획 평가",
+            "prefix": " 실제 해부학적 장기와 구분한다. 최종 판단에서는 ",
+            "suffix": "를 함께 검토하여 최적화 숫자의 변화가 치료 목표에"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.dose-distribution",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.dose-distribution"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.009",
+      "sourceSha256": "374a3f392b24adc689b982d48c2548740bd8551a0e0decdbb0a2a0d45ba3afee",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.011",
+      "sourceSha256": "6d7628c05a7e5d1d6ec4ad278e88dc4c3c9d5affb92b81629e43a53f3e1c85f3",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.012",
+      "sourceSha256": "5747dd7ffbef1c45c9df461ced237980b558e958775f88e6c94ecaf4c389919b",
+      "sourceLengthUtf16": 217,
+      "annotations": [
+        {
+          "id": "ann.4f41222595a323a341f6",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 160,
+            "end": 173,
+            "exact": "표적과 중요한 주변 구조",
+            "prefix": " 영상 영역과 알고리즘의 영향을 받는다. 의료진은 ",
+            "suffix": "가 실제로 어디에 놓였는지 확인하고 교정이 다른 영"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.radiation-oncology.planning-toxicity.targets-motion",
+          "targetDocumentId": "radiation-oncology.planning-toxicity.targets-motion"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.013",
+      "sourceSha256": "6f96353984cc6bca5f74fa8028826d774adbc64dcdeee278747fe643167cb244",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.7b60ad3809dbc78290f3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 59,
+            "end": 103,
+            "exact": "침대의 이동은 환자 전체를 옮길 수 있지만 장기 내부의 변형을 되돌리지 못한다.",
+            "prefix": "형 정합은 형태가 달라진 조직의 대응을 추정한다. ",
+            "suffix": " 기준과 다른 충만이나 종양 변화를 발견하면 위치 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.014",
+      "sourceSha256": "c49f66cc62e613b6b12164109aa6d4e3f589c02416db1976e403571ced4312d4",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.016",
+      "sourceSha256": "a1195dfbb04090675a44e3e59a9e6de40b9a7fc648ca41d4bb26a9f5da4092b9",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.017",
+      "sourceSha256": "e357c90f2dcf238a741925a5295defddb405483c5c498e8f64eef1e9eb5a6582",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.018",
+      "sourceSha256": "3265eb0cc57afeef3d398322ec549a9720564bc9b4e279fdb15c9b3deb16b317",
+      "sourceLengthUtf16": 215,
+      "annotations": [
+        {
+          "id": "ann.8a6e8d74df8ce60b038e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 190,
+            "end": 215,
+            "exact": "측정·처리·전달의 전체 시간 관계를 검증한다.",
+            "prefix": "명칭만으로 모든 움직임이 제거됐다고 간주하지 않고 ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기하학·계획 지표·실제 전달 또는 기능 해석의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.019",
+      "sourceSha256": "0287dea1fa57e7ab9b6669020fe454b06e2eec8a80ceb3d95e9e16705556fedf",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.021",
+      "sourceSha256": "74765c2abd826ba31d4742ac529b6e3f2e595b7c01be6519c998eb0e84ea5d2d",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.022",
+      "sourceSha256": "b44e458b078ee504849fe30aac39f5470f40cad1e371c8da884b47c18cc78c1f",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.023",
+      "sourceSha256": "24e587e4feee14816a6cd5858704998773c61b313114f9efb5be03544d57ceda",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "radiation-oncology.planning-toxicity.external-techniques.b.024",
+      "sourceSha256": "922c9f2dc2fa2523b81ea87629266c54e7428f68ecc2493c898c69d28381d94a",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    }
+  ]
+}

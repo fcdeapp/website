@@ -1,0 +1,51 @@
+{
+  "id": "neurosurgery.chapter.head-injury",
+  "subjectId": "neurosurgery",
+  "title": {
+    "ko": "두부외상의 손상 기전과 신경외과적 평가",
+    "en": "Mechanisms and Neurosurgical Assessment of Head Injury"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "neurosurgery.head-injury.primary-secondary",
+      "title": {
+        "ko": "일차 뇌손상과 이차 손상의 진행",
+        "en": "Primary Brain Injury and Secondary Injury Progression"
+      },
+      "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/sections/neurosurgery.head-injury.primary-secondary.json"
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging",
+      "title": {
+        "ko": "두부외상의 신경학적 평가와 영상 선택",
+        "en": "Neurologic Assessment and Imaging Selection in Head Injury"
+      },
+      "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/sections/neurosurgery.head-injury.examination-imaging.json"
+    },
+    {
+      "id": "neurosurgery.head-injury.extra-axial-hematomas",
+      "title": {
+        "ko": "경막외·경막하혈종과 공간 점유 효과",
+        "en": "Epidural and Subdural Hematomas and Mass Effect"
+      },
+      "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/sections/neurosurgery.head-injury.extra-axial-hematomas.json"
+    },
+    {
+      "id": "neurosurgery.head-injury.contusion-axonal",
+      "title": {
+        "ko": "뇌좌상과 미만성 축삭손상",
+        "en": "Cerebral Contusions and Diffuse Axonal Injury"
+      },
+      "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/sections/neurosurgery.head-injury.contusion-axonal.json"
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment",
+      "title": {
+        "ko": "중증 두부외상의 감시와 재평가",
+        "en": "Monitoring and Reassessment in Severe Head Injury"
+      },
+      "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/sections/neurosurgery.head-injury.monitoring-reassessment.json"
+    }
+  ]
+}

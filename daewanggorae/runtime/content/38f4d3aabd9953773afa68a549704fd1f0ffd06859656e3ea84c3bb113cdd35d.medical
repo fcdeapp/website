@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radiation-oncology.planning-toxicity.external-techniques",
+  "subjectId": "radiation-oncology",
+  "chapterId": "planning-toxicity",
+  "title": {
+    "ko": "외부 방사선 기법과 영상유도",
+    "en": "External Beam Techniques and Image Guidance"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.external-techniques.json",
+  "learningObjectives": [
+    {
+      "id": "radiation-oncology.planning-toxicity.external-techniques.lo.01",
+      "text": "3D-CRT와 IMRT·VMAT의 조형·변조 및 최적화 목표를 구분한다."
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.external-techniques.lo.02",
+      "text": "영상 정합·위치 교정과 동조·숨참기·추적의 잔여 오차를 설명한다."
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.external-techniques.lo.03",
+      "text": "온라인/오프라인 적응과 품질 검증의 범위를 임상적 이익과 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "조사야의 모양과 조사야 안의 강도",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "삼차원조형방사선치료(three-dimensional conformal radiotherapy, 3D-CRT)는 삼차원 영상에 정의한 표적에 맞춰 여러 방향의 조사야를 구성한다. 다엽콜리메이터(multileaf collimator, MLC)는 금속 잎의 배열로 빔의 통과 범위를 조절한다. 빔 방향에서 본 표적의 투영과 주변 장기의 위치를 고려하여 입사 방향과 모양, 상대 기여를 정한다. 조사야의 조형은 표적을 둘러싼 정상 조직의 노출을 공간적으로 조절하는 수단이다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "세기조절방사선치료(intensity-modulated radiation therapy, IMRT)는 한 조사 방향 안에서도 위치별 입사 강도를 바꾸어 여러 빔이 합쳐진 선량 분포를 만든다. 표적이 오목하게 위험장기를 둘러싸는 형태에서도 피복과 장기 보호의 균형을 조절할 여지가 생긴다. 세밀한 변조는 선량의 자유도를 늘리지만 윤곽과 계산, 장비의 움직임이 정확해야 의미가 있다. 작은 공간 차이를 이용하는 만큼 실제 전달 조건을 함께 검증한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "고정 각도의 IMRT에서도 조사 방법은 다를 수 있다. 여러 고정된 잎 모양에서 조사한 뒤 빔을 끄고 다음 모양으로 이동하거나, 조사 중 잎을 움직여 통과량을 조절할 수 있다. 계획에 표시되는 강도 패턴을 만들기 위해 어떤 순서와 속도로 기계가 움직이는지 이해하면 전달 오차의 원인을 찾기 쉽다. 계산이 같은 최종 분포를 보여도 장비가 이를 만드는 과정의 복잡성과 움직임에 대한 민감도는 달라질 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "용적변조회전치료(volumetric modulated arc therapy, VMAT)는 갠트리가 회전하는 동안 잎의 위치와 선량률, 회전 속도 등을 조절하여 선량을 전달하는 IMRT 방식이다. 여러 방향의 기여를 연속적으로 구성할 수 있지만 회전 자체가 표적을 추적하거나 모든 장기의 부담을 줄이는 것은 아니다. 호나 입사 방향의 선택은 환자의 윤곽과 표적·위험장기의 배치, 장비의 전달 능력에 따라 달라진다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.005"
+    },
+    {
+      "type": "heading",
+      "text": "최적화 목표와 임상 판단",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "역계획(inverse planning)에서는 표적 피복과 위험장기 노출에 대한 목표를 입력하고 이를 만족하도록 빔의 강도나 전달 변수를 탐색한다. 목표의 가중치와 허용 조건을 바꾸면 다른 절충점이 나올 수 있다. 최적화의 점수가 좋아졌다는 결과는 입력한 목적함수에 더 잘 맞았다는 뜻이다. 입력에 빠진 장기나 잘못 그린 표적의 문제까지 계산이 알아서 해결하는 것은 아니므로 임상적 검토를 먼저 수행한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "계획을 반복하여 수정할 때에는 어떤 장기 지표를 낮추는 대신 표적의 어느 부분이나 다른 정상 조직의 부담이 커지는지 확인한다. 보조 구조는 경계의 선량 구배와 넓은 정상 조직 노출을 조절하는 데 사용할 수 있다. 이 과정에서 만들어진 구조는 실제 해부학적 장기와 구분한다. 최종 판단에서는 선량 분포와 계획 평가를 함께 검토하여 최적화 숫자의 변화가 치료 목표에 부합하는지 확인한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "3D-CRT와 IMRT·VMAT의 비교에는 표적 피복과 위험장기 지표 외에 낮은 선량의 확산, 치료 시간, 움직임 및 전달 복잡성을 포함한다. 형상이 단순하고 보호할 장기가 멀리 있는 경우와 여러 중요 구조가 밀접한 경우의 이득은 같지 않다. 더 새로운 기법의 이름을 붙이는 것과 실제 합병증 감소나 생존 향상을 입증하는 것은 서로 다른 단계이다. 환자군과 비교 치료가 같은 임상 자료에서 의미 있는 이득을 확인해야 한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.009"
+    },
+    {
+      "type": "heading",
+      "text": "영상유도로 바로잡는 것은 무엇인가",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "영상유도방사선치료(image-guided radiation therapy, IGRT)는 치료 때 얻은 영상과 기준 영상을 비교하여 위치와 해부학을 확인하고 필요한 교정을 시행하는 과정이다. 이는 빔 강도 변조의 방식과 다른 축의 개념으로, 여러 외부 방사선 기법에 결합할 수 있다. 평면 영상과 원뿔빔 CT, MRI 등은 보여 주는 구조와 촬영 시간·선량이 다르므로 확인하려는 표적과 오차의 종류에 맞게 선택한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "영상 정합의 기준을 뼈로 둘지 연부조직이나 표지자로 둘지는 표적의 움직임과 가시성에 따라 결정한다. 뼈가 맞아도 그 안의 장기가 이동할 수 있고, 삽입된 표지자도 종양 전체의 형태 변화를 모두 나타내지는 못한다. 자동 정합 결과는 선택한 영상 영역과 알고리즘의 영향을 받는다. 의료진은 표적과 중요한 주변 구조가 실제로 어디에 놓였는지 확인하고 교정이 다른 영역에 미치는 영향을 평가한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "강체 정합은 위치 이동과 회전으로 두 영상을 맞추고, 변형 정합은 형태가 달라진 조직의 대응을 추정한다. 침대의 이동은 환자 전체를 옮길 수 있지만 장기 내부의 변형을 되돌리지 못한다. 기준과 다른 충만이나 종양 변화를 발견하면 위치 교정만으로 충분한지 또는 준비·영상·계획을 다시 검토해야 하는지를 판단한다. 정합 숫자를 그대로 기계 이동에 연결하기 전에 적용 방향과 환자 위치를 확인하는 절차가 필요하다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "조사 전 교정은 그 분할에서 관찰한 위치 차이를 다루고, 여러 분할의 기록을 검토하는 과정은 지속적인 편향과 시간에 따른 변화를 찾는 데 유용하다. 영상의 획득·정합·판단·교정 뒤 확인이 한 흐름으로 연결되어야 한다. 영상 장치와 치료 빔의 좌표가 서로 맞는지도 품질관리의 대상이다. 이미지가 선명하다는 사실과 교정된 위치에서 실제 빔이 계획대로 도달한다는 사실은 별도로 확인한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.014"
+    },
+    {
+      "type": "heading",
+      "text": "움직이는 표적에 조사하는 시간 구조",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "자유호흡의 움직임을 포함하는 계획은 관찰된 이동 범위와 남은 위치 오차를 함께 고려한다. 호흡동조(gating)는 정해 둔 호흡 상태나 위치 범위에서 빔을 켜는 방식이다. 허용 범위를 좁히면 조사 중 움직임을 제한할 가능성이 있지만 빔이 켜지는 시간의 비율은 줄 수 있다. 대기와 전체 치료 시간이 길어지면 환자의 편안함과 기준 위치 유지가 달라질 수 있어 원래 의도한 이득을 재평가한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "숨참기는 호흡 상태를 일정하게 유지하여 표적과 장기 사이의 관계를 재현하려는 방법이다. 모의치료에서 가능했던 숨참기가 매회 같은 깊이와 기간으로 반복되는지 확인한다. 자세와 호흡 수준에 따라 심장 등 인접 장기의 위치가 달라질 수 있어 장기 보호의 기회가 생길 수 있다. 그러나 외부 호흡 신호와 내부 위치의 관계, 반복 사이의 변동을 확인하지 않은 채 여유를 줄이면 피복의 불확실성이 커질 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "실시간 추적은 치료 중 표적의 위치를 추정하여 빔이나 전달 장치의 방향·모양을 조절하는 접근이다. 영상 또는 표지자를 측정한 시점과 실제 교정이 이루어지는 시점 사이에는 지연이 존재한다. 예측 모형과 대리 신호의 정확성, 표적 변형 및 갑작스러운 움직임이 남은 오차를 결정한다. 추적이라는 명칭만으로 모든 움직임이 제거됐다고 간주하지 않고 측정·처리·전달의 전체 시간 관계를 검증한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "IMRT나 VMAT에서 기계의 움직임과 종양의 호흡 운동이 겹치면 계획한 강도 패턴과 실제 조직이 받는 패턴이 달라질 수 있다. 이를 상호작용 효과(interplay effect)로 설명한다. 여러 분할에서 일부 평균화될 수 있으나 분할 수와 호흡, 계획의 복잡성에 따라 그 정도가 다르다. 특히 분할 횟수가 적은 치료에서는 한 번의 불일치가 갖는 비중을 고려하여 움직임을 포함한 전달 평가를 수행한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.019"
+    },
+    {
+      "type": "heading",
+      "text": "해부학 변화에 대한 적응과 검증",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "적응방사선치료(adaptive radiotherapy)는 치료 중 얻은 새로운 해부학 등의 정보에 근거하여 계획을 재평가하고 필요할 때 바꾸는 과정이다. 온라인 적응은 해당 치료 시점에서 계획을 갱신하며, 오프라인 적응은 자료를 검토하여 이후 치료에 반영한다. 단순한 침대 이동과 달리 윤곽·선량·승인을 다시 검토할 수 있다. 변화의 원인이 일시적인 준비 상태인지 지속되는 종양·장기 변화인지 확인하여 적절한 대응을 정한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "새 영상에서 윤곽을 자동으로 옮겼다면 표적 경계와 장기, 겹치는 부위를 검토하고 계산에 적절한 영상 정보인지 확인한다. 온라인 과정에서는 검토와 계산에 걸린 동안 해부학이 다시 변할 수 있다. 새 계획의 분포가 적절한지와 실제 조사 시점의 상태가 여전히 그 계획에 맞는지를 모두 확인해야 한다. 최초 계획보다 지표가 조금 좋아졌다는 이유만으로 추가 작업과 지연의 부담이 항상 정당화되는 것은 아니다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "품질관리는 장비의 출력·기하학과 영상 정합, 계산 모델 및 개별 계획 전달을 서로 다른 층위에서 점검한다. 전체 과정을 모의하는 검증은 영상의 좌표가 계획을 거쳐 실제 조사 위치로 옮겨지는 연결을 확인하는 데 유용하다. 환자별 전달 검증에서 기준을 만족하더라도 잘못된 병변 선택이나 임상 표적 누락은 남을 수 있다. 기술 검증과 임상적 계획 승인을 구분하여 책임과 확인 항목을 유지한다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료 기법을 선택한 뒤에도 환자의 협조 가능성과 통증·호흡, 장기 기능 및 반복 치료의 부담을 추적한다. 계획 당시에 유지하던 자세나 호흡 방식이 어려워지면 원인을 평가하여 고정과 움직임 관리, 계획을 조정할 수 있다. 영상유도와 적응의 목적은 특정 장비를 사용하는 데 있지 않고 계획한 표적 치료와 정상 조직 보호를 실제 치료 과정에서 유지하는 데 있다. 각 단계의 변화와 조치 기록이 그 연속성을 보여 준다.",
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.024"
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.external-techniques.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "과정",
+          "주로 조절하는 변수",
+          "별도로 검증할 조건"
+        ],
+        "rows": [
+          [
+            "3D-CRT / IMRT / VMAT",
+            "조사야·강도·방향과 시간",
+            "계산·장비 전달·정상 조직 분포"
+          ],
+          [
+            "IGRT",
+            "치료 시점 위치와 교정",
+            "정합 기준·좌표·잔여 변형"
+          ],
+          [
+            "동조 / 숨참기 / 추적",
+            "움직임과 조사 시간의 관계",
+            "재현성·대리 신호·지연"
+          ],
+          [
+            "적응치료",
+            "새 정보에 따른 계획 갱신",
+            "윤곽·선량·승인·현재 해부학"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 방사선종양학 전문의·의학물리 전문가 검수 미실시",
+      "실제 호스트 앱 클릭·스크롤·임상 전달/계획 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "physical-examination.chapter.cardiopulmonary",
+  "subjectId": "physical-examination",
+  "title": {
+    "ko": "심폐 신체진찰의 소견과 생리적 해석",
+    "en": "Cardiopulmonary Examination and Physiological Interpretation"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "physical-examination.cardiopulmonary.conditions-measurement",
+      "title": {
+        "ko": "심폐진찰의 조건과 활력징후 해석",
+        "en": "Conditions of Cardiopulmonary Examination and Interpretation of Vital Signs"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/physical-examination/chapters/cardiopulmonary/sections/physical-examination.cardiopulmonary.conditions-measurement.json"
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion",
+      "title": {
+        "ko": "호흡의 시진·촉진·타진",
+        "en": "Inspection, Palpation and Percussion of the Respiratory System"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/physical-examination/chapters/cardiopulmonary/sections/physical-examination.cardiopulmonary.respiratory-inspection-percussion.json"
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.respiratory-auscultation",
+      "title": {
+        "ko": "호흡음과 부가 호흡음의 해석",
+        "en": "Interpretation of Breath Sounds and Adventitious Sounds"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/physical-examination/chapters/cardiopulmonary/sections/physical-examination.cardiopulmonary.respiratory-auscultation.json"
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.cardiac-auscultation",
+      "title": {
+        "ko": "심음·잡음과 심장주기의 연결",
+        "en": "Heart Sounds, Murmurs and Their Relation to the Cardiac Cycle"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/physical-examination/chapters/cardiopulmonary/sections/physical-examination.cardiopulmonary.cardiac-auscultation.json"
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion",
+      "title": {
+        "ko": "동맥 맥박·말초 관류와 통합 진찰",
+        "en": "Arterial Pulses, Peripheral Perfusion and Integrated Examination"
+      },
+      "path": "domains/10-prevention-clerkships/subjects/physical-examination/chapters/cardiopulmonary/sections/physical-examination.cardiopulmonary.pulses-perfusion.json"
+    }
+  ]
+}

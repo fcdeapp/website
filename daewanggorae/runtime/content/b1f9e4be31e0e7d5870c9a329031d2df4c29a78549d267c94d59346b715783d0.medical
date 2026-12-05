@@ -1,0 +1,51 @@
+{
+  "id": "radiation-oncology.chapter.planning-toxicity",
+  "subjectId": "radiation-oncology",
+  "title": {
+    "ko": "방사선치료의 표적·선량 계획과 독성",
+    "en": "Targets, Dose Planning and Toxicity in Radiation Therapy"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "radiation-oncology.planning-toxicity.targets-motion",
+      "title": {
+        "ko": "표적 체적·위험장기와 위치 변동",
+        "en": "Target Volumes, Organs at Risk and Geometric Variation"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.targets-motion.json"
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.dose-distribution",
+      "title": {
+        "ko": "선량 분포와 계획 평가",
+        "en": "Dose Distribution and Plan Evaluation"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.dose-distribution.json"
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.external-techniques",
+      "title": {
+        "ko": "외부 방사선 기법과 영상유도",
+        "en": "External Beam Techniques and Image Guidance"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.external-techniques.json"
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.brachy-stereotactic",
+      "title": {
+        "ko": "근접치료와 정위치료의 기하학",
+        "en": "Geometry of Brachytherapy and Stereotactic Treatment"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.brachy-stereotactic.json"
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.toxicity-followup",
+      "title": {
+        "ko": "급성·지연 독성과 치료 후 평가",
+        "en": "Acute and Late Toxicity and Post-Treatment Assessment"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.toxicity-followup.json"
+    }
+  ]
+}

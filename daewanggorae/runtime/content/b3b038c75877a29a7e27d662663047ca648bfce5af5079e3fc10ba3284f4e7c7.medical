@@ -1,0 +1,51 @@
+{
+  "id": "ophthalmology.chapter.glaucoma",
+  "subjectId": "ophthalmology",
+  "title": {
+    "ko": "녹내장의 시신경 손상과 구조·기능 평가",
+    "en": "Optic Nerve Injury and Structural and Functional Assessment in Glaucoma"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy",
+      "title": {
+        "ko": "방수 역학과 녹내장성 시신경 손상",
+        "en": "Aqueous Humor Dynamics and Glaucomatous Optic Neuropathy"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/ophthalmology/chapters/glaucoma/sections/ophthalmology.glaucoma.aqueous-neuropathy.json"
+    },
+    {
+      "id": "ophthalmology.glaucoma.structure-function",
+      "title": {
+        "ko": "시신경·망막신경섬유층과 시야 평가",
+        "en": "Optic Nerve, Retinal Nerve Fiber Layer and Visual Field Assessment"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/ophthalmology/chapters/glaucoma/sections/ophthalmology.glaucoma.structure-function.json"
+    },
+    {
+      "id": "ophthalmology.glaucoma.open-angle",
+      "title": {
+        "ko": "개방각녹내장의 위험과 장기 관리",
+        "en": "Risk and Long-Term Management of Open-Angle Glaucoma"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/ophthalmology/chapters/glaucoma/sections/ophthalmology.glaucoma.open-angle.json"
+    },
+    {
+      "id": "ophthalmology.glaucoma.angle-closure",
+      "title": {
+        "ko": "폐쇄각의 해부학적 기전과 평가",
+        "en": "Anatomic Mechanisms and Assessment of Angle Closure"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/ophthalmology/chapters/glaucoma/sections/ophthalmology.glaucoma.angle-closure.json"
+    },
+    {
+      "id": "ophthalmology.glaucoma.secondary-treatment",
+      "title": {
+        "ko": "이차녹내장과 치료 표적의 선택",
+        "en": "Secondary Glaucoma and Selection of Treatment Targets"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/ophthalmology/chapters/glaucoma/sections/ophthalmology.glaucoma.secondary-treatment.json"
+    }
+  ]
+}

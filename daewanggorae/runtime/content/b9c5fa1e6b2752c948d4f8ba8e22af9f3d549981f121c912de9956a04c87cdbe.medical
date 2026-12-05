@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "parasitology.intestinal-protozoa.giardiasis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.002",
+      "sourceSha256": "8836eb8d244a17b2899583c770dae103a692db4af2160b1efc575a1d42f0048b",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.003",
+      "sourceSha256": "ffcfa9ddbf9dcc415bfd1aa2dd5fce3da15c144b77a68d64e154c4d889d7dd56",
+      "sourceLengthUtf16": 242,
+      "annotations": [
+        {
+          "id": "ann.b2715ce8a9dc68a88adc",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 31,
+            "exact": "원충이 주로 머무는 장소는 소장 관강과 상피의 표면이다.",
+            "prefix": "",
+            "suffix": " 조직 안으로 깊게 침습하는 이질아메바와 달"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "편모충 정착의 위치",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.9b7580adae0551f89b16",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 47,
+            "end": 52,
+            "exact": "이질아메바",
+            "prefix": "피의 표면이다. 조직 안으로 깊게 침습하는 ",
+            "suffix": "와 달리, 점막에 붙어 있는 상태에서 상피 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D02.amebiasis",
+          "targetDocumentId": "parasitology.intestinal-protozoa.amebiasis"
+        }
+      ]
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.004",
+      "sourceSha256": "ad9f57c8d4075b75e95d9db5809fad290a7cbd6c663cb28ff9181507f42b2e2a",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.006",
+      "sourceSha256": "8adeb6177689994031c0a1966edad7866d127fbf6207c3f55a9207d32f608b22",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.007",
+      "sourceSha256": "033e65f95d2f1bc4519f0cb57bb193d41ca00312cb9c7d6bf96c8ff555d140d0",
+      "sourceLengthUtf16": 221,
+      "annotations": [
+        {
+          "id": "ann.678f64ffbe79bc4a9f26",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 150,
+            "end": 154,
+            "exact": "흡수장애",
+            "prefix": " 있음을 시사한다. 실제 임상에서 나타나는 ",
+            "suffix": "에는 원충과의 상호작용, 점막의 변화 및 숙"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.gastroenterology.digestion.malabsorption",
+          "targetDocumentId": "gastroenterology.digestion.malabsorption"
+        }
+      ]
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.008",
+      "sourceSha256": "2730fb91567e67fb46abddf7bdab354b82d036eca1a6df08d3a5faa72b54cb98",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.010",
+      "sourceSha256": "4cdb0b1dcb6819287bf49931ac40ff9d1a676e8c61e5d4e57167f2fa28c4d5ca",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.011",
+      "sourceSha256": "586ad82fa900cd3ee422e883dfd348f2d1cc7a831051447743025883e7eb30f0",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.012",
+      "sourceSha256": "0ff28ab8471237d02e2813c4fbd9cac09ce9bea2b427ac7f6cae3d533748e7cf",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.014",
+      "sourceSha256": "47c1de419a3f04936faeae5c321cf4b73a0bcf2823cf88e177881c3ebf0fbe71",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.4a7ff258ed2cf676a960",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 170,
+            "end": 204,
+            "exact": "같은 배변에서 표본만 여러 개 떼어 내는 것과 목적이 다르다.",
+            "prefix": "다. 이는 간헐 배출을 보완하려는 접근이며 ",
+            "suffix": " 적용은 검사법과 검사실의 검증된 채집 절차"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "간헐 배출과 시간 분리 채집",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.015",
+      "sourceSha256": "19cc0f8262d82cdadbb6f52564bc7821230371fb15eaeba97ce9de9dce13e2aa",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.016",
+      "sourceSha256": "e42b3d489bf82ae393b2accf4450fb90d558d800e8fc10012038a3e4019708d3",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.018",
+      "sourceSha256": "c55e44d2188d10c47c66d94897efc77441d2aa288f7bb9057dcfc36bfda590e5",
+      "sourceLengthUtf16": 221,
+      "annotations": [
+        {
+          "id": "ann.77a635240f8193399c30",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 163,
+            "end": 221,
+            "exact": "실제 감염이 남아 있는지 확인하는 단계와 왜 남아 있거나 다시 생겼는지 확인하는 단계를 나누어 진행한다.",
+            "prefix": "문제를 놓칠 수 있다. 반복 감염의 평가는 ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "지속 감염의 존재와 원인 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.019",
+      "sourceSha256": "cb1a9c43d941481c197fb969173f3bd8c37d80637d3d24c7d01cfb7553839728",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.021",
+      "sourceSha256": "d94d636a75cc91864b3b1f0376da829beb763a4f3cfbba452faaff23a6eb822d",
+      "sourceLengthUtf16": 218,
+      "annotations": [
+        {
+          "id": "ann.3f2cbd449fbcfd7055aa",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 199,
+            "end": 208,
+            "exact": "수분·전해질 보충",
+            "prefix": " 경우에는 병원체를 확인하는 과정과 필요한 ",
+            "suffix": "을 병행해야 한다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.pediatrics.gastroenteritis.transport-rehydration",
+          "targetDocumentId": "pediatrics.gastroenteritis.transport-rehydration"
+        }
+      ]
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.022",
+      "sourceSha256": "7ac12a723aa582392fcb18cafd398ce70d470d6508e23402d9d453ac4126cae4",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.024",
+      "sourceSha256": "416a63046ea96f72f0f2e16845b13e7481cf1483a36fc2d232e54fdef4a37dd5",
+      "sourceLengthUtf16": 206,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.025",
+      "sourceSha256": "a1185d729f111425b3dc5ff1f92c58cebde3be4b0b69d7e02291be6717e6b54d",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.027",
+      "sourceSha256": "c93682ad5a17c26ecf5d5d9353078982cd618ae3500528da4c43c7bec1c23a92",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "parasitology.intestinal-protozoa.giardiasis.b.028",
+      "sourceSha256": "fff58120ae2e12df75844f6051a32179fe07ebaa6b9cd6f0122fd3290876da2f",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    }
+  ]
+}

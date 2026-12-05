@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "toxicology.common-overdoses.opioids-sedatives",
+  "subjectId": "toxicology",
+  "chapterId": "common-overdoses",
+  "title": {
+    "ko": "오피오이드·진정제 중독의 호흡과 의식",
+    "en": "Respiration and Consciousness in Opioid and Sedative Poisoning"
+  },
+  "learningObjectives": [
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.lo.01",
+      "text": "수용체·환기·기도 보호와 혼합 노출의 임상 결과를 연결한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.lo.02",
+      "text": "길항제와 원인 약물의 시간차, 재진정과 검사 음성/양성의 한계를 설명한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.lo.03",
+      "text": "날록손·플루마제닐의 선택 목표와 금단·경련·동반 노출 위험을 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.001",
+      "type": "heading",
+      "text": "수용체 억제가 환기 실패로 이어지는 경로",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.002",
+      "type": "paragraph",
+      "markdown": "오피오이드(opioid)는 주로 μ 오피오이드 수용체를 통해 진통과 진정, 호흡 억제를 일으킨다. 중독에서는 호흡조절 회로의 반응이 둔해져 호흡수가 줄고 한 번에 들이쉬는 양도 감소할 수 있다. 이산화탄소가 축적되는 동안 환자는 단순히 잠든 것처럼 보일 수 있지만, 실제 문제는 조직의 환기 요구를 충족하지 못하는 것이다. 호흡의 유무만 확인하기보다 흉곽 움직임과 유효한 호흡량, 기도 유지 및 의식의 변화를 함께 관찰한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.003",
+      "type": "paragraph",
+      "markdown": "벤조디아제핀은 GABA-A 수용체 작용을 강화하여 중추신경계 억제를 일으킨다. 단독 과량 노출에서는 심한 순환 불안정이나 깊은 호흡 억제가 상대적으로 드물지만, 알코올과 오피오이드 등 다른 억제 물질이 함께 있으면 위험이 커진다. 상기도의 긴장 저하와 보호반사 소실도 호흡에 영향을 준다. 중추의 호흡 자극 부족, 기도 폐쇄와 흡인은 서로 다른 경로로 가스 교환을 악화시키므로 진정의 깊이만으로 원인을 분류하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.004",
+      "type": "paragraph",
+      "markdown": "오피오이드에 의한 축동은 가능한 노출을 좁히는 단서지만 호흡 억제의 정도를 계량하는 검사는 아니다. 저산소증과 동반 약물, 신경계 병변이 동공 소견을 바꿀 수 있다. 호흡이 느리고 의식이 저하된 환자에서는 저혈당과 뇌병변, 외상 및 다른 독성물질을 함께 고려한다. 전형적인 소견이 있으면 적절한 치료를 진행하되 이후 반응이 처음 가설과 얼마나 맞는지 다시 평가한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.005",
+      "type": "heading",
+      "text": "산소화와 이산화탄소 제거의 다른 지표",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.006",
+      "type": "paragraph",
+      "markdown": "맥박산소측정은 혈색소의 산소포화도를 보여주며 충분한 폐포환기를 직접 확인하는 장치는 아니다. 보충 산소를 받는 환자에서는 환기가 줄어도 포화도 저하가 늦게 드러날 수 있다. 가슴이 조금 움직인다는 관찰과 정상에 가까운 포화도가 함께 있어도 이산화탄소 축적이 진행할 수 있는 이유다. 호흡의 깊이와 규칙성, 기도 소리 및 혈액가스나 적합한 호기말 이산화탄소 감시를 임상 상태에 맞게 결합한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.007",
+      "type": "paragraph",
+      "markdown": "호기말 이산화탄소는 연속 환기 변화의 단서를 제공하지만 파형과 채취 조건을 함께 읽는다. 기도 폐쇄와 불규칙한 호흡, 산소 전달 장치의 영향으로 값의 의미가 달라질 수 있다. 혈액가스는 채혈 순간의 이산화탄소와 pH를 제공하며 의식 저하가 호흡성 산증과 연결되는지 평가하는 데 도움이 된다. 감시 장치의 한 수치에 의존하기보다 실제 호흡과 추세가 일치하는지 확인해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.008",
+      "type": "paragraph",
+      "markdown": "심한 저산소증은 환기 억제만으로 설명되지 않을 수 있다. 구토와 보호반사 저하가 있으면 흡인, 지속 의식 저하가 있으면 이차 폐손상 등을 조사한다. 날록손 뒤 자발호흡이 돌아와도 산소화가 충분하지 않다면 폐와 기도의 별도 문제가 남았을 가능성을 평가한다. 길항 반응과 가스 교환 회복은 서로 연관되지만 항상 같은 속도로 일어나는 과정은 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.009",
+      "type": "heading",
+      "text": "혼합 노출과 약동학의 시간차",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.010",
+      "type": "paragraph",
+      "markdown": "처방약과 비처방 물질이 섞인 노출에서는 오피오이드 작용을 길항해도 다른 진정 효과가 지속될 수 있다. 복합 제제의 성분과 서방형 여부, 마지막 복용 시점과 이전의 반복 사용을 조사한다. 간·신장 기능과 활성 대사산물, 약물 상호작용은 진정이 유지되는 시간을 바꾼다. 작용시간이 짧은 약물로 분류되었다고 실제 중독에서도 반드시 짧은 관찰만 필요하다고 결론내리지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.011",
+      "type": "paragraph",
+      "markdown": "오피오이드의 효과가 길항제보다 오래 지속되면 처음 호흡이 회복된 뒤 재진정과 호흡 억제가 돌아올 수 있다. 이 변화는 첫 처치가 아무 효과가 없었다는 뜻이 아니라, 수용체에서 약물과 길항제의 유효 작용 시간이 달랐다는 결과일 수 있다. 반복 평가에서는 길항제 투여와 호흡 회복, 다시 악화된 시점을 기록한다. 약물이 아직 흡수되거나 제거가 지연되는 상황인지 판단하는 데 이 기록이 유용하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.012",
+      "type": "paragraph",
+      "markdown": "반대로 오랫동안 의식이 회복되지 않는 상황을 모두 오피오이드가 더 강하게 남아 있기 때문이라고 해석하면 동반 진정제와 뇌손상, 대사 이상을 놓칠 수 있다. 길항제에 대한 반응의 정도를 환기·의식·순환으로 나누어 확인한다. 호흡은 좋아졌지만 의식 회복이 제한된 경우와 어느 기능도 변하지 않은 경우는 후속 원인 평가가 다르다. 치료 반응은 가설을 수정하는 정보이며 모든 동반 원인을 확정하거나 배제하는 검사가 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.013",
+      "type": "heading",
+      "text": "지지 치료와 길항제의 목표",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.014",
+      "type": "paragraph",
+      "markdown": "생명을 위협하는 오피오이드 중독에서는 기도와 환기를 확보하는 동안 적절한 길항제를 투여한다. 날록손(naloxone)은 오피오이드 수용체에서 작용을 차단하여 호흡 억제를 역전시킬 수 있지만, 약물이 반응하기까지의 시간 동안 환기 부족을 방치해서는 안 된다. 2025 AHA 권고는 호흡 보조와 표준 소생을 길항제 투여 때문에 지연하지 않는 원칙을 제시한다. 맥박이 있는 호흡정지와 심정지의 처치 목표도 구별한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.015",
+      "type": "paragraph",
+      "markdown": "맥박이 있는 환자에서는 효과적인 자발환기의 회복과 기도 보호가 중요한 반응이다. 환자를 즉시 완전히 각성시키는 정도만을 성공의 기준으로 삼으면 불필요하게 급격한 역전이 일어날 수 있다. 의료 환경에서는 환기 반응과 의존 여부, 동반 질환을 고려하여 투여를 조절한다. 심정지에서는 날록손이 양질의 압박·환기와 필요한 제세동을 대신하지 않으며, 길항제를 투여했다는 사실만으로 표준 소생의 목표가 바뀌지는 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.016",
+      "type": "paragraph",
+      "markdown": "적절한 초기 반응 뒤에도 호흡 억제가 반복되면 반복 투여나 지속 주입 등 길항 효과를 유지하는 방법을 검토한다. 투여 경로별 흡수와 효과 발현의 차이도 평가에 포함한다. 관찰 종료 시점은 사용한 오피오이드와 제형, 동반 물질 및 실제 회복 경과에 따라 달라진다. 한 번의 각성과 정상 호흡수만으로 이후 재악화가 배제되었다고 판단할 수 없는 이유는 남아 있는 약물의 시간축에 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.017",
+      "type": "heading",
+      "text": "급격한 역전과 금단의 위해",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.018",
+      "type": "paragraph",
+      "markdown": "오피오이드에 생리적 의존이 있는 환자에서 효과를 갑자기 제거하면 급성 금단이 유발될 수 있다. 발한과 초조, 통증·구토와 교감신경 활성 증가는 단순한 각성보다 큰 생리 변화를 만든다. 구토는 기도 보호가 불완전할 때 흡인 위험과 연결된다. 따라서 역전의 목표를 환기와 안전에 맞추는 것이 중요하며, 금단의 가능성이 있다고 생명을 위협하는 호흡 억제의 필요한 치료를 포기하지도 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.019",
+      "type": "paragraph",
+      "markdown": "심혈관 질환이나 수술 후 상태에서는 급격한 통증과 교감신경 반응의 영향도 고려한다. 치료 뒤 새로 나타난 빈맥과 혈압 변화는 중독의 지속, 금단 또는 동반 질환과 관련될 수 있다. 날록손 투여 전후에 무엇이 변했는지 비교하면 발생 순서를 구분하는 데 도움이 된다. 특정 시점에 약물이 투여되었다는 이유만으로 모든 이상반응의 인과성이 확정되는 것은 아니므로 임상 경과를 함께 검토한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.020",
+      "type": "heading",
+      "text": "플루마제닐을 일괄 각성제로 쓰지 않는 이유",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.021",
+      "type": "paragraph",
+      "markdown": "플루마제닐(flumazenil)은 GABA-A 수용체의 벤조디아제핀 결합 부위에서 길항한다. 벤조디아제핀의 중추 억제를 되돌릴 수 있지만 만성 사용으로 내성이 있거나 경련 위험이 높은 환자에서는 금단성 경련과 부정맥을 유발할 수 있다. 혼합 중독에서는 다른 약물의 경련 유발 효과가 드러날 수 있어 특히 주의가 필요하다. 원인이 불명확한 혼수 환자에게 진단적 각성제처럼 일괄 투여하는 방식은 적절하지 않다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.022",
+      "type": "paragraph",
+      "markdown": "다른 위험 요인이 없는 선택된 순수 벤조디아제핀 노출이나 의료 시술 관련 진정의 역전에서는 이익을 검토할 수 있다. 이 경우에도 사용 병력과 경련 질환, 동반 약물 및 심전도를 평가하여 대상자를 선별한다. 삼환계 항우울제 같은 심장독성·경련 유발 약물이 함께 있을 가능성은 판단을 바꾼다. AHA의 선별 사용 원칙과 소아기관 지침의 구체적인 적용 범위를 모든 혼합 중독의 공통 규칙으로 합치지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.023",
+      "type": "paragraph",
+      "markdown": "길항 뒤 다시 진정될 가능성과 호흡이 충분히 회복되지 않을 가능성도 남는다. 오피오이드와 벤조디아제핀의 혼합 노출이 의심되는 호흡 억제에서는 날록손이 먼저 고려될 수 있으나 비오피오이드 효과까지 역전시키지는 못한다. 어느 길항제를 선택해도 호흡 보조와 관찰은 독립적으로 필요하다. 심정지에서 플루마제닐을 소생 약물로 사용하는 근거와 선택된 환자의 진정 역전 근거는 구별해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.024",
+      "type": "heading",
+      "text": "독성 선별검사가 알려주지 못하는 것",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.025",
+      "type": "paragraph",
+      "markdown": "일반적인 소변 아편류 면역측정은 주로 모르핀 관련 구조를 표적으로 하므로 모든 오피오이드를 같은 민감도로 검출하지 않는다. 펜타닐을 표적으로 하지 않는 음성 검사는 펜타닐 노출을 배제할 수 없다. 약물별 별도 검사와 확인 분석의 가능성을 파악하되, 위험한 호흡 억제의 치료를 결과가 나올 때까지 미루지 않는다. 검사 패널의 이름보다 실제 분석 대상과 검출 한계가 음성의 범위를 정한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.026",
+      "type": "paragraph",
+      "markdown": "양성 소변 결과는 검사 한계 안에서 약물 또는 대사산물이 검출되었다는 뜻이다. 그 결과만으로 복용량과 정확한 시각, 현재 기능 장애의 정도나 의도를 결정할 수 없다. 벤조디아제핀 혈중 농도도 임상 소견과의 상관이 제한적이어서 혼수 깊이의 단순 척도로 사용하기 어렵다. 검사와 관찰이 맞지 않으면 검출 기간과 교차반응, 동반 노출을 확인한다. 양성 이름 하나로 원인 평가를 끝내지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.027",
+      "type": "heading",
+      "text": "회복 뒤에도 남는 평가 과제",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.028",
+      "type": "paragraph",
+      "markdown": "회복 평가는 깨어 있는지와 함께 안정된 환기·기도 보호·산소화가 유지되는지, 길항제 효과가 줄어든 뒤에도 재악화가 없는지를 포함한다. 실제 노출 약물과 제형이 불명확하면 그 불확실성도 관찰 계획에 반영한다. 오래 의식이 저하되었던 환자에서는 흡인과 저산소성 손상, 압박과 부동에 따른 합병증을 임상 상황에 맞게 조사한다. 오피오이드 효과의 역전과 이차 장기 손상의 해소는 별개의 회복 과정이다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.029",
+      "type": "paragraph",
+      "markdown": "급성 위험이 안정된 뒤에는 처방의 중복과 약물 상호작용, 반복 노출 가능성 및 의존과 금단 문제를 평가한다. 같은 사람이 진정제와 오피오이드를 사용하더라도 노출 사건의 의도와 배경을 검사 결과만으로 추정하지 않는다. 필요한 정신건강·물질사용 평가와 후속 치료를 연결하는 것은 급성 길항 처치와 다른 목적을 가진다. 단기 생리 회복이 확인된 상태에서도 이후의 약물 사용과 재발 위험에 대한 계획은 남는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives.b.030",
+      "type": "table",
+      "data": {
+        "title": "진정 역전에서 구별할 반응",
+        "columns": [
+          "반응 또는 상황",
+          "평가의 초점",
+          "남아 있는 문제"
+        ],
+        "rows": [
+          [
+            "날록손 뒤 자발환기 회복",
+            "오피오이드 효과 역전",
+            "혼합 진정·흡인·재호흡억제"
+          ],
+          [
+            "각성했으나 산소화 불충분",
+            "폐와 기도·가스 교환",
+            "환기 회복만으로 설명되지 않는 손상"
+          ],
+          [
+            "재진정",
+            "원인 약물과 길항제의 지속시간",
+            "반복 평가·길항 지속·다른 원인"
+          ],
+          [
+            "플루마제닐 검토",
+            "순수 노출과 위험 요인 선별",
+            "금단·경련·혼합 약물의 위해"
+          ],
+          [
+            "소변 선별 음성",
+            "실제 검사 표적·검출 기간",
+            "모든 오피오이드 배제 아님"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 임상독성학·응급의학 전문가 검수 미실시",
+      "특수군·개별 처방 용량/속도·국내 허가와 기관별 절차의 완결 지침이 아님"
+    ]
+  },
+  "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.opioids-sedatives.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

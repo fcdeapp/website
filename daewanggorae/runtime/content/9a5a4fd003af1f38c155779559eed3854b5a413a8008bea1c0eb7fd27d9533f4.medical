@@ -1,0 +1,190 @@
+{
+  "id": "otolaryngology.rhinology.rhinitis-patterns",
+  "subjectId": "otolaryngology",
+  "chapterId": "rhinology",
+  "title": {
+    "ko": "알레르기·비알레르기 비염의 기전",
+    "en": "Mechanisms of Allergic and Nonallergic Rhinitis"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/otolaryngology/chapters/rhinology/sections/otolaryngology.rhinology.rhinitis-patterns.json",
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.lo.01",
+      "text": "항원 노출·감작과 신경혈관 반응에 따른 비염 증상을 설명한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.lo.02",
+      "text": "검사의 범위와 약물성·직업성·혼합성 비염을 평가한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.lo.03",
+      "text": "우세 증상·전달·안전 조건에 맞춘 국소 치료를 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "노출과 증상의 일치"
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.002",
+      "type": "paragraph",
+      "markdown": "비염은 재채기, 비루, 가려움과 코막힘이 나타나는 비점막의 증상군이며 원인과 작동 경로가 다양하다. 알레르기 비염에서는 흡입 항원에 대한 IgE 관련 면역 반응이 증상을 일으키고, 비알레르기 비염에서는 자극에 대한 신경·혈관 반응이나 약물 등 다른 요인이 관여한다. 한 환자에게 두 기전이 겹치는 혼합성 비염도 있다. 증상 이름만으로 원인을 분류하기보다 언제 어떤 노출 뒤에 어느 증상이 반복되는지 확인한다. 이 분류는 검사 패널을 선택하는 일뿐 아니라 치료가 분비·염증·혈관 중 무엇을 겨냥해야 하는지를 정한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.003",
+      "type": "paragraph",
+      "markdown": "알레르기 비염에서 감작된 비점막의 비만세포가 관련 항원에 노출되면 히스타민과 다른 매개물질이 방출된다. 감각신경 자극은 가려움과 재채기를, 분비와 혈관 반응은 맑은 비루와 코막힘을 만든다. 뒤이어 염증세포가 모이고 반응이 지속되면 노출 직후의 짧은 증상뿐 아니라 오래가는 폐쇄가 나타날 수 있다. 이러한 시간 차이는 항히스타민제로 재채기는 줄었지만 코막힘은 남는 상황을 설명한다. 즉각 반응이 덜 보이는 날에도 염증 부담이 지속될 수 있어 한 시점의 재채기 횟수만으로 질환 조절을 평가하기 어렵다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.004",
+      "type": "paragraph",
+      "markdown": "계절성 꽃가루와 연중 실내 항원이라는 구별은 가능한 노출을 찾는 출발점이다. 실제 노출 강도는 지역과 주거 환경, 환기와 작업 조건에 따라 달라진다. 휴일이나 다른 장소에서 좋아지는지, 집을 청소하거나 특정 동물과 접촉한 뒤 달라지는지, 눈 가려움이 함께 생기는지를 묻는다. 항원에 대한 양성 검사와 시간적으로 맞는 증상이 결합되어야 임상적 관련성이 커진다. 이 관계는 기존 감작 검사와 임상 알레르기의 연결 본문에서 다룬 검사 해석을 비강 증상에 적용하는 부분이며, 피부나 혈액의 반응을 장기 증상과 자동으로 같게 두지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "비알레르기 반응의 경로"
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.006",
+      "type": "paragraph",
+      "markdown": "찬 공기, 온도 변화, 연기나 강한 냄새에 따라 생기는 비루와 코막힘에는 감각신경 및 자율신경 반사가 관여할 수 있다. 부교감신경의 콜린성 신호는 분비샘의 수양성 분비를 증가시키고, 혈관의 긴장 변화는 비갑개의 충혈을 바꾼다. 이때 자극 물질이 반드시 특정 IgE 항원일 필요는 없다. 음식 섭취 뒤의 맑은 비루처럼 분비가 두드러진 양상과 주로 코막힘을 호소하는 양상은 약물 표적이 다르다. 비알레르기 비염 전체를 하나의 혈관 이상으로 설명하기보다 우세한 증상과 유발 조건을 나누어 해석한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.007",
+      "type": "paragraph",
+      "markdown": "향이나 연기에 민감하다는 말은 자극 반응을 시사하지만 그 자체가 알레르기 여부를 확정하지는 않는다. 특정 꽃가루에 감작된 환자가 온도 변화에도 반응하면 항원 관련 반응과 비특이적 과민성이 함께 있을 수 있다. 치료 뒤에도 일부 증상이 남는 이유를 설명하려면 남은 증상이 처음과 같은 양상인지 확인해야 한다. 예를 들어 재채기·눈 가려움이 줄어든 뒤 식사 때의 맑은 비루만 남았다면 잔여 분비 반사가 치료 표적이 될 수 있다. 모든 잔여 증상을 동일 항원의 노출 실패로 설명하면 불필요한 회피 조치가 늘어난다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.008",
+      "type": "paragraph",
+      "markdown": "호르몬 변화와 임신, 노화에 따른 점막 기능 변화도 비염 양상에 영향을 준다. 임신 중의 코막힘을 모두 새 알레르기로 해석하거나, 평소 쓰던 복합 감기약을 같은 조건으로 적용하지 않는다. 연령과 임신 여부는 기전의 추정뿐 아니라 약물의 승인 범위와 전신 위해를 바꾼다. 고령에서 비루가 주된 경우에도 감각·자율신경 변화와 약물, 구조적 질환을 함께 검토한다. 임상 분류는 한 원인을 고정하는 이름표보다, 현재 환자에서 설명력이 큰 요인과 수정 가능한 조건을 정리하는 방식으로 사용한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.009",
+      "type": "heading",
+      "level": 2,
+      "text": "약물과 작업 환경"
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.010",
+      "type": "paragraph",
+      "markdown": "국소 혈관수축제를 반복 사용한 뒤 효과가 짧아지고 사용을 중단하면 더 심하게 막히는 양상은 약물성 비염을 의심하게 한다. 일시적 수축 효과를 얻기 위해 사용 빈도가 늘어나면 반동성 충혈이 다시 사용을 유도할 수 있다. 문진에서는 처방약뿐 아니라 약국에서 산 비강 분무제의 성분과 기간, 하루 사용 횟수를 구체적으로 확인한다. 치료에서는 원인 약물의 중단과 염증·폐쇄 조절을 계획하며 기저 비염이나 구조적 폐쇄도 함께 평가한다. 증상을 만든 원래 질환이 남아 있으면 약물 사용만 끊었다는 이유로 모든 코막힘이 해결되지는 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.011",
+      "type": "paragraph",
+      "markdown": "전신 약물도 혈관 긴장이나 점막 상태를 바꿀 수 있으므로 비염 평가에는 복용 목록 전체가 필요하다. 약을 시작하거나 증량한 시점과 코막힘의 발생을 비교하고, 중단의 이득과 원래 질환 조절의 손실을 함께 판단한다. 직업성 비염에서는 작업 중 발생 또는 악화와 휴무 중 호전의 관계를 기록한다. 고분자 항원에 대한 감작과 화학 자극에 의한 손상은 다른 기전이며, 작업장 물질의 이름과 노출 강도, 보호구와 환기, 동료의 증상을 확인한다. 직업성 천식이 동반될 가능성도 있어 기침·천명과 호흡 기능의 변화를 함께 평가한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.012",
+      "type": "paragraph",
+      "markdown": "직업 관련성을 판단할 때에는 기억에만 의존하기보다 작업과 휴무에 따른 증상·약물 사용의 변화를 같은 방식으로 기록하는 것이 도움이 된다. 특정 물질에 대한 검사가 없거나 표준화가 부족할 수 있고, 양성 결과가 나와도 실제 작업 노출과의 연결을 확인해야 한다. 비강 유발검사는 일부 전문 평가에서 쓰이지만 모든 직업성 비염에 필요한 일상 검사나 자가 노출 실험은 아니다. 원인 평가가 진행되는 동안 노출을 줄이는 조치와 작업 환경의 검토를 병행한다. 항원 회피라는 말만으로 구체적인 산업 노출 문제를 대신하지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "검사 선택과 해석의 범위"
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.014",
+      "type": "paragraph",
+      "markdown": "피부단자시험이나 혈청 항원특이 IgE 검사는 병력에서 의심한 흡입 항원에 대한 감작을 평가한다. 무분별하게 많은 항원을 검사하면 현재 증상과 무관한 양성 결과가 늘어날 수 있다. 피부시험은 대조 반응과 항히스타민제 등의 영향, 피부 상태를 확인해야 하고 혈청 검사는 사용한 항원과 분석법의 범위를 고려한다. 총 IgE만으로 원인 항원을 정하거나 비염의 중증도를 분류하기는 어렵다. 검사 결과는 노출 시기와 증상, 회피 또는 적절한 치료 뒤의 변화에 연결하여 해석한다. 양성 숫자 자체를 치료할 대상으로 삼지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.015",
+      "type": "paragraph",
+      "markdown": "전신 감작 검사에서 음성이면서 알레르기와 유사한 노출 관련 증상이 나타나는 환자도 있다. 국소 알레르기 비염이라는 표현은 일부 환자에서 비점막의 국소 반응이 관여할 수 있음을 뜻한다. 그러나 음성 검사만으로 그 진단이 자동으로 성립하는 것은 아니며, 비알레르기 자극 반응이나 검사에 포함되지 않은 노출도 검토해야 한다. 전문 환경에서 비강 유발검사 등이 진단을 보조할 수 있지만 검사 표준화와 이용 가능성에 제한이 있다. 국소 검사 결과를 일반적인 비루 환자에게 확대 해석하지 않고 실제로 답할 임상 질문이 있는지 먼저 판단한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.016",
+      "type": "paragraph",
+      "markdown": "비루가 편측으로 지속되거나 혈액·악취가 섞이면 일반적인 비염 분류에서 벗어나 국소 원인을 찾는다. 소아의 편측 악취성 분비물은 이물을, 두부 외상이나 수술 뒤의 맑은 편측 비루는 뇌척수액 누출을 고려하게 한다. 후각 저하와 깊은 비강 분비물이 오래가면 만성 비부비동염을 평가한다. 비내시경은 이러한 구조와 분비물의 위치를 확인할 때 유용하지만 전형적인 단순 알레르기 비염에 CT를 일상적으로 추가할 필요는 없다. 검사의 범위는 비염이라는 이름보다 지속성·편측성·출혈과 같은 구체적인 이상 양상에 따라 확장한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.017",
+      "type": "heading",
+      "level": 2,
+      "text": "증상에 맞춘 국소 치료"
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.018",
+      "type": "paragraph",
+      "markdown": "비강내 스테로이드는 점막 염증과 부종을 줄여 지속적인 알레르기 비염의 여러 증상에 작용한다. 비강내 항히스타민제는 재채기·비루와 일부 코막힘을 줄이는 선택지이며 비알레르기 비염에도 도움이 될 수 있다. ARIA-EAACI 2024~2025 개정의 비강내 치료 권고는 두 약제의 고정 복합제와 단독제를 비교하면서 증상 부담, 반응 속도, 비용과 선호를 함께 고려한다. 병용이 모든 개인과 모든 증상에서 항상 더 낫다는 의미는 아니다. 단독 치료에 충분히 반응하지 않거나 초기 증상 부담이 큰 조건에서 적합성을 검토한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.019",
+      "type": "paragraph",
+      "markdown": "효과가 부족하면 처방 강도를 올리기 전에 약물이 실제로 비강에 도달하는지 확인한다. 분무 방향과 흡입 강도, 정기 사용 여부, 불쾌한 맛이나 출혈 때문에 중단하는지를 살핀다. 비중격 쪽으로 반복 분사하면 국소 손상이 증가할 수 있으며, 약액을 강하게 들이마셔 인두로 넘기는 방법은 점막 전달에 불리할 수 있다. 약물 사용법의 조정과 제형 선택은 효과와 지속성에 영향을 준다. 정해진 약물을 사용했다는 기록과 충분한 기간 적절하게 적용했다는 사실을 구분해야 약물 반응의 평가가 정확해진다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.020",
+      "type": "paragraph",
+      "markdown": "수양성 전방 비루가 우세한 경우 비강내 이프라트로피움은 콜린성 분비를 억제하는 표적을 가진다. 이 작용은 비루 감소에 적합하지만 가려움이나 비갑개 충혈을 같은 정도로 해결하는 치료는 아니다. 비강 건조와 코피 등 국소 이상반응을 관찰하고, 분비물이 목 뒤로 넘어간다는 느낌만 있을 때에도 동일한 효과를 기대할 수 있는지 검토한다. 경구 항히스타민제를 선택할 때에는 진정과 인지 기능에 미치는 영향, 다른 약제와의 중복을 고려한다. 졸음으로 수면을 유도하는 효과를 질환으로 인한 수면 장애의 개선과 혼동하지 않는다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.021",
+      "type": "paragraph",
+      "markdown": "항원 회피와 면역치료는 임상적으로 관련된 항원이 확인된 경우에 검토한다. 환경 조치는 실제 노출원과 실행 가능성에 맞추고, 한 가지 청소 방법만으로 모든 증상의 소실을 기대하지 않는다. 알레르겐 면역치료는 감작 결과와 병력의 일치, 약물 치료 뒤의 부담, 동반 천식과 안전 조건을 평가하여 선택하는 전문 치료다. 비알레르기 자극 반응이나 미확인 항원에 같은 논리를 적용하지 않는다. 추적에서는 비루와 코막힘, 수면·학업·작업의 회복을 나누어 기록하여 어떤 기전이 조절되었고 어떤 장애가 남았는지 확인한다."
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns.b.022",
+      "type": "table",
+      "data": {
+        "title": "비염에서 증상과 치료 표적의 대응",
+        "columns": [
+          "양상",
+          "가능한 작동 경로",
+          "평가 또는 표적"
+        ],
+        "rows": [
+          [
+            "노출 관련 재채기·가려움",
+            "항원 관련 매개물질",
+            "병력과 감작의 임상 일치"
+          ],
+          [
+            "식사·찬 공기 뒤 전방 수양성 비루",
+            "분비 반사",
+            "분비 억제의 적합성"
+          ],
+          [
+            "지속 코막힘",
+            "염증·혈관·구조의 기여",
+            "국소 항염증 전달과 구조 평가"
+          ],
+          [
+            "국소 수축제 반복 후 악화",
+            "반동성 충혈",
+            "사용 이력과 중단·기저 질환 조절"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의 검수 미실시",
+      "전체 문장별 다중 원전 대조와 출판 승인 미완료",
+      "국내 개별 약제 허가·용량·급여 상세표는 작성 범위 밖"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "immunology.hypersensitivity.allergy-test-context"
+  ],
+  "relatedLessons": [
+    "otolaryngology.rhinology.mucosa-drainage",
+    "otolaryngology.rhinology.acute-rhinosinusitis",
+    "otolaryngology.rhinology.chronic-rhinosinusitis",
+    "otolaryngology.rhinology.complications-unilateral"
+  ]
+}

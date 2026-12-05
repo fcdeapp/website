@@ -1,0 +1,98 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.electrochemistry.electrolysis",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "electrochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "전기 분해와 패러데이 법칙",
+  "en": "Electrolysis and Faraday's Law"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.electrolysis.lo.01",
+   "text": "전기 분해에서 각 전극의 반응을 예측한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.electrolysis.lo.02",
+   "text": "전하량으로 생성물의 양을 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.electrolysis.lo.03",
+   "text": "전기 분해에 따른 용액의 변화를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.electrolysis.b.0dcf3bd97b91",
+   "type": "heading",
+   "level": 2,
+   "text": "어느 물질이 반응하는가"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.electrolysis.b.ba0c12eae4d5",
+   "type": "paragraph",
+   "markdown": "전기 분해에서 (−)극에서는 환원, (+)극에서는 산화가 일어난다. 수용액에서는 이온과 물이 경쟁한다. (−)극에서는 Cu²⁺, Ag⁺처럼 환원되기 쉬운 금속 이온이 석출되지만, Na⁺, K⁺ 같은 이온보다는 물이 환원되어 H₂가 생긴다. (+)극에서는 Cl⁻이 있으면 Cl₂가, SO₄²⁻나 NO₃⁻만 있으면 물이 산화되어 O₂와 H⁺가 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.electrolysis.b.96a929a878e6",
+   "type": "equation",
+   "latex": "n_{e^-} = \\frac{It}{F},\\quad F = 96500\\ \\text{C/mol}",
+   "caption": "생성물의 몰수는 전자 몰수를 반쪽 반응의 전자 계수로 나눈 값이다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.electrolysis.b.4548e9e1b352",
+   "type": "paragraph",
+   "markdown": "CuSO₄ 수용액을 백금 전극으로 전기 분해하면 Cu²⁺가 줄고 H⁺가 늘어나 용액의 색이 옅어지고 pH가 낮아진다. 두 전극에 흐른 전자 수는 같으므로 Cu와 O₂의 몰수 비는 2 : 1이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.electrolysis.b.e32fc86a14c4",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 전류와 시간 또는 생성물 하나의 양이 주어진다. 먼저 전자 몰수를 구하고 각 전극의 반쪽 반응에 나누어 준다."
+  }
+ ],
+ "keyFacts": [
+  "(−)극 환원, (+)극 산화",
+  "전자 몰수 = It / F",
+  "황산 이온이 있는 수용액의 (+)극에서는 O₂가 생긴다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.faraday-constant",
+   "ko": "패러데이 상수",
+   "en": "Faraday constant",
+   "definition": "전자 1몰의 전하량, 약 96500 C/mol"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.electrolysis-faraday.001",
+  "question.mdeet.chem.general.series-electrolysis.001",
+  "question.mdeet.chem.general.brine-electrolysis-ph.001",
+  "question.mdeet.chem.general.copper-electrorefining.001",
+  "question.mdeet.chem.general.silver-electroplating.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.electrochemistry.galvanic-cell",
+  "mdeet-general-chemistry.electrochemistry.concentration-cells",
+  "mdeet-general-chemistry.electrochemistry.standard-potentials",
+  "mdeet-general-chemistry.electrochemistry.nernst-equation",
+  "mdeet-general-chemistry.electrochemistry.combining-potentials",
+  "mdeet-general-chemistry.electrochemistry.corrosion"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/electrochemistry/sections/mdeet-general-chemistry.electrochemistry.electrolysis.json",
+ "prerequisites": []
+}

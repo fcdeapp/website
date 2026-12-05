@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.mendelian.independent-assortment",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "mendelian",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "독립의 법칙",
+  "en": "Independent Assortment"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.lo.01",
+   "text": "두 쌍의 대립유전자가 독립적으로 분리되는 원리를 감수 분열과 관련짓는다."
+  },
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.lo.02",
+   "text": "F₂ 표현형 비와 검정 교배 비를 구한다."
+  },
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.lo.03",
+   "text": "곱셈 규칙으로 유전자형 확률을 계산한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.b.bbb77c39349e",
+   "type": "heading",
+   "level": 2,
+   "text": "감수 분열에서 따로 움직인다"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.b.9c7115a6b7d1",
+   "type": "paragraph",
+   "markdown": "서로 다른 상동 염색체 쌍에 있는 두 유전자는 감수 제1분열 중기에 염색체 쌍이 배열되는 방향이 서로 무관하므로 독립적으로 생식세포에 나뉜다. 그래서 RrLl인 개체는 RL, Rl, rL, rl 네 종류의 생식세포를 같은 비율로 만든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.b.a5ed86b4ef68",
+   "type": "paragraph",
+   "markdown": "이런 개체끼리 교배하면 자손의 표현형은 9 : 3 : 3 : 1로 나타나고, 열성 동형 접합 개체와 검정 교배하면 1 : 1 : 1 : 1로 나타난다. 같은 염색체에 가까이 있는 유전자는 함께 움직이므로 이 비에서 벗어나며, 이때는 연관과 교차를 생각한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.b.2e6ac25e88cc",
+   "type": "heading",
+   "level": 2,
+   "text": "확률로 계산하기"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.b.43009e6c0877",
+   "type": "paragraph",
+   "markdown": "독립적인 두 유전자의 확률은 따로 구해 곱한다. Rr × Rr에서 우성 표현형 개체 중 이형 접합의 비율은 2/3이므로, 두 형질이 모두 우성인 개체 중 RrLl의 비율은 2/3 × 2/3 = 4/9이다. 두 형질 모두 열성인 개체는 유전자형이 하나뿐이므로 순종이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.independent-assortment.b.998c7294bfee",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 개체 수 자료는 전체 수에 9/16, 3/16, 1/16을 곱한 기대값과 비교한다. 비율 문제는 형질별로 나누어 구한 뒤 곱하고, 조건부 비율은 분모를 해당 표현형으로 바꾼다."
+  }
+ ],
+ "keyFacts": [
+  "다른 염색체의 유전자 → 독립적 분리",
+  "F₂ 9 : 3 : 3 : 1, 검정 교배 1 : 1 : 1 : 1",
+  "형질별 확률을 곱함(R_L_ 중 RrLl = 4/9)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.law-of-independent-assortment",
+   "ko": "독립의 법칙",
+   "en": "law of independent assortment",
+   "definition": "서로 다른 형질의 대립유전자 쌍이 생식세포를 만들 때 서로 영향 없이 나뉜다는 법칙"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.dihybrid-cross.001",
+  "question.mdeet.bio.genetics.multiple-alleles-coat.001",
+  "question.mdeet.bio.genetics.chi-square-test.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.linkage.linkage-mapping",
+  "mdeet-genetics.mendelian.pedigree-analysis",
+  "mdeet-genetics.mendelian.epistasis",
+  "mdeet-genetics.mendelian.lethal-alleles",
+  "mdeet-genetics.mendelian.genomic-imprinting",
+  "mdeet-genetics.mendelian.polygenic-inheritance"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/mendelian/sections/mdeet-genetics.mendelian.independent-assortment.json",
+ "prerequisites": []
+}

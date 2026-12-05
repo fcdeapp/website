@@ -1,0 +1,190 @@
+{
+  "id": "reproductive-medicine.infertility-assessment.male-infertility",
+  "subjectId": "reproductive-medicine",
+  "chapterId": "infertility-assessment",
+  "title": {
+    "ko": "남성 난임의 생성·수송·기능 평가",
+    "en": "Production, Transport and Functional Assessment in Male Infertility"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/reproductive-medicine/chapters/infertility-assessment/sections/reproductive-medicine.infertility-assessment.male-infertility.json",
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.lo.01",
+      "text": "정자 생성·내분비·수송·사정과 정액의 정보를 연결한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.lo.02",
+      "text": "정액검사의 변동·참고 하한·반복 검사와 표적 검사를 해석한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.lo.03",
+      "text": "임상/유전 원인과 원인 치료·보조생식·양측 시간 계획을 통합한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "생성·이동·사정의 서로 다른 단계"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.002",
+      "type": "paragraph",
+      "markdown": "남성 난임의 평가는 정자가 만들어지는 과정과 사정액으로 이동하는 통로, 사정과 정자의 기능을 구분하는 데서 시작한다. 고환의 정세관에서 생성된 정자는 부고환을 거치고 정관과 사정관을 통해 배출되며 부속샘의 분비물이 정액에 더해진다. 정액량은 이 모든 조직의 기능을 같은 비율로 반영하지 않는다. 정상적인 외관의 사정액에도 정자가 없을 수 있고, 양이 적다는 결과에도 채취 손실·역행성 사정·통로 이상 등 여러 원인이 있다. 병력과 진찰, 정액검사를 함께 사용해야 어느 단계가 제한되는지 판단할 수 있다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.003",
+      "type": "paragraph",
+      "markdown": "시상하부의 GnRH와 뇌하수체의 LH·FSH는 고환 기능을 조절한다. LH는 Leydig 세포의 안드로겐 생성에, FSH와 고환 내 안드로겐 환경은 Sertoli 세포를 통한 정자 생성의 지지에 관여한다. 혈액 테스토스테론 수치와 고환 안에서 정자 생성에 필요한 환경은 같은 측정값이 아니다. 외부에서 테스토스테론을 투여하면 혈액 수치는 높아지더라도 되먹임으로 성선자극호르몬이 억제되어 정자 생성이 감소할 수 있다. 생식력 개선을 위해 남성호르몬을 단순 보충한다는 설명이 잘못되는 이유다. 성기능 증상과 생식 목표를 함께 확인한 뒤 치료를 결정한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.004",
+      "type": "paragraph",
+      "markdown": "병력에는 과거 임신 기여 경험, 잠복고환과 교정 수술, 고환염과 외상·염전, 골반·서혜부 수술 및 항암·방사선 노출을 포함한다. 사춘기의 진행과 가족력, 만성 질환과 약물·안드로겐 사용, 최근 고열은 원인과 회복 가능성을 추정하는 자료다. 진찰에서는 고환의 크기와 상태, 부고환과 정관의 촉지, 정계정맥류와 다른 국소 이상을 평가한다. 정액의 이상은 생식 문제의 평가 기회인 동시에 고환과 내분비·전신 건강의 단서를 찾는 계기다. 정상 범위 정액검사만으로 이러한 병력과 이상 진찰 소견을 무시하지 않는다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "정액검사에서 확률을 읽기"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.006",
+      "type": "paragraph",
+      "markdown": "정액검사는 정액량과 정자 농도·총수, 운동성·형태 등 서로 다른 특성을 측정한다. 농도가 같은 두 검체도 사정액량이 다르면 총 정자 수가 다르고, 운동성 비율이 같아도 실제 이동 가능한 정자 수는 달라질 수 있다. 총운동정자수 같은 결합 지표는 이러한 양과 비율을 함께 보려는 목적을 갖는다. 다만 계산에 사용한 전체 운동성과 전진 운동성, 세척 전후 검체의 차이를 확인해야 같은 이름의 결과를 비교할 수 있다. 하나의 형태나 농도 수치만으로 자연 임신과 모든 보조생식 경로의 예후를 동일하게 정하지 않는다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.007",
+      "type": "paragraph",
+      "markdown": "참고 하한은 임신에 기여한 사람들의 분포에서 얻은 통계적 경계이며 가임과 불임을 완전히 나누는 선이 아니다. WHO 2021 자료를 사용하는 EAU 지침도 낮은 백분위 경계만으로 개인의 생식 가능성을 판정할 수 없음을 강조한다. 여러 지표에 뚜렷한 이상이 함께 있으면 남성 요인의 임상적 의미가 커지지만 여성 측 연령과 난관·배란 조건도 결과를 바꾼다. 하한을 조금 넘었다고 임신이 보장되는 것은 아니고, 조금 낮다고 반드시 체외수정만 가능한 것도 아니다. 정도와 반복성, 원인과 두 사람의 전체 경로를 결합해 설명한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.008",
+      "type": "paragraph",
+      "markdown": "정액 지표는 생물학적 변동과 채취 조건의 영향을 받는다. 금욕 기간과 검체의 완전한 채취 여부, 운반·분석까지의 시간, 검사실 방법을 기록하고 최근 발열이나 질환도 확인한다. 특히 정자가 많이 포함되는 초기 분획을 놓치면 결과가 달라질 수 있다. 첫 결과가 비정상이면 같은 조건을 가능한 한 맞추어 반복하는 것이 중요하다. AUA/ASRM 2020 요약은 이상 결과에서 대체로 1개월 이상 간격을 둔 두 번의 검사를 강조하며, 실제 반복 시점은 최근 질환과 심한 이상·시간의 제약에 맞춘다. 반복 검사와 필요한 전문 평가를 불필요하게 직렬로 지연시키지 않는다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.009",
+      "type": "paragraph",
+      "markdown": "무정자증은 적절한 검사에서 사정액 안의 정자가 확인되지 않는 상태로, 원심분리 침전물의 확인 등 검사 방법을 검토해야 한다. 단순히 농도가 매우 낮은 결과와 정자가 전혀 보이지 않는 결과를 구별한다. 사정액에 없다는 사실만으로 고환 내부에도 정자가 전혀 없다고 결론 내릴 수는 없다. 생성 장애와 통로 폐쇄, 사정 문제를 나누어 평가해야 원인 치료와 정자 채취 가능성의 논의가 달라진다. 재검에서도 무정자증이 확인되면 검사 결과의 반복을 넘어 병력·진찰·호르몬과 필요한 유전 평가를 통합한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "호르몬과 수송 경로의 구별"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.011",
+      "type": "paragraph",
+      "markdown": "정자 수 감소·무정자증, 고환 위축이나 성선기능 저하의 단서가 있으면 FSH와 테스토스테론 등을 평가한다. 낮은 테스토스테론과 낮거나 부적절하게 정상인 성선자극호르몬은 중추 신호 부족을, 높은 FSH와 작은 고환은 정자 생성 장애를 생각하게 한다. 그러나 정상 FSH가 모든 정세관에서 정상 생성이 이루어진다는 증거는 아니다. 혈액 수치와 고환 조직의 이질성을 함께 고려한다. LH와 프로락틴 등 추가 검사는 해당 패턴과 증상에 맞추어 선택하며 한 번의 값만으로 고환이나 뇌하수체의 확정 진단을 붙이지 않는다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.012",
+      "type": "paragraph",
+      "markdown": "정액량과 산도, 정관의 존재와 부고환 소견은 폐쇄 위치를 추정하는 자료다. 사정관 폐쇄나 선천성 정관 결손이 의심되면 관련 구조와 부속샘을 표적으로 평가한다. 역행성 사정이나 사정 장애에서는 병력과 선택적인 사정 후 소변 검사 등이 다른 질문에 답한다. 이러한 검사는 정자 생성 자체를 확인하는 검사와 역할이 다르다. 모든 남성 난임에 같은 골반 영상이나 수술적 고환 생검을 일괄적으로 적용하기보다 의심되는 경로에 맞춘다. 검사 결과가 관리 방향을 어떻게 바꿀지와 침습적 확인의 필요성을 먼저 설명한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "유전적 원인과 실제 검사 적응증"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.014",
+      "type": "paragraph",
+      "markdown": "심한 정자 생성 장애나 무정자증에서는 염색체와 Y염색체 미세결실 등 유전적 원인을 검토한다. 정자 농도의 정도뿐 아니라 FSH와 고환 상태, 일차 난임 여부 및 생성 장애의 임상 소견을 함께 사용한다. 지침별 검사 경계와 대상 조건이 다를 수 있으므로 어느 기준을 적용했는지 기록한다. 유전검사는 단순히 난임이라는 진단명을 더하는 목적을 넘어 정자 채취의 기대 가능성과 자손에게 전달될 위험을 설명하는 데 쓰인다. 모든 남성에게 같은 패널을 검사의 첫 단계로 붙이거나 음성 결과를 모든 유전적 원인의 부정으로 해석하지 않는다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.015",
+      "type": "paragraph",
+      "markdown": "정관 결손이나 원인불명의 폐쇄성 무정자증에서는 CFTR 관련 원인을 평가할 수 있다. 변이가 확인되거나 임상적으로 의심되는 경우에는 임신에 참여하는 다른 파트너의 유전 평가와 상담이 생식 계획을 바꿀 수 있다. 검출된 변이의 의미와 검사 범위, 자녀의 위험은 유전 양식과 파트너 결과에 따라 달라진다. 정자를 얻어 ICSI를 할 수 있다는 기술적 가능성과 유전적 위험이 해결되었다는 판단은 별개다. 이 절에서는 관련 검사의 선택 원리를 다루며 모든 변이와 배아 유전검사·법적 제도의 세부 체계를 재수록하지 않는다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.016",
+      "type": "paragraph",
+      "markdown": "정자 DNA 분절이나 산화 스트레스·항정자항체 검사는 일반 정액검사와 다른 특성을 다룬다. 모든 초기 난임 평가에 일률적으로 추가하면 치료를 바꾸지 못하는 결과가 늘 수 있다. 반복 유산이나 보조생식 실패, 설명되지 않는 남성 요인 등 특정 맥락에서는 추가 평가가 논의되며 지침별 적응증과 근거의 차이를 확인한다. 이상 결과가 특정 시술의 생아출산 개선을 자동 보장하지는 않는다. 검사법 간 경계값과 검체 조건이 다르므로 결과를 단순 비교하지 않고, 그 검사가 해결하려는 임상 질문과 이후 선택의 근거를 함께 제시한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.017",
+      "type": "heading",
+      "level": 2,
+      "text": "교정 가능한 원인과 우회 치료"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.018",
+      "type": "paragraph",
+      "markdown": "저성선자극호르몬성 성선기능 저하에서는 원인 평가와 성선자극 신호의 보충으로 정자 생성 회복을 도울 수 있다. 반면 고환의 일차 생성 장애에 같은 신호를 더한다고 동일한 반응을 기대할 수는 없다. 외인성 안드로겐이 원인이면 중단과 회복을 계획하되 회복 속도와 정도에 개인차가 있다. 약물 선택은 전신 상태와 원인, 생식 목표에 따라 이루어지며 구체적 자가 투여 처방으로 일반화하지 않는다. 반응 평가에는 호르몬 증상과 정액 변화를 함께 사용하고 여성 측 시간의 부담을 고려하여 보조생식 계획을 병행할 수 있다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.019",
+      "type": "paragraph",
+      "markdown": "정계정맥류의 교정은 임상적으로 확인되는 병변과 정액 이상, 난임이라는 조건을 검토하여 선택한다. 영상에서만 발견된 작은 정맥 확장을 모든 난임의 원인으로 지정하지 않는다. 수술로 정액 지표가 개선될 가능성과 임신까지 걸리는 시간, 합병증과 두 사람의 다른 요인을 함께 비교한다. 폐쇄성 질환에서는 재건과 정자 채취를 이용한 보조생식의 장단점이 다르다. 생성 장애에서도 일부 정자 채취가 가능할 수 있지만 검사 하나로 성공을 약속할 수 없다. 원인과 조직 상태에 맞춘 기대를 제시해야 반복 처치의 부담을 정확하게 논의할 수 있다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.020",
+      "type": "paragraph",
+      "markdown": "감염이 확인되면 원인과 전파 가능성에 맞추어 관리하지만 정액의 둥근 세포를 모두 세균 감염으로 보아 항균제를 쓰지는 않는다. 백혈구와 미성숙 생식세포를 구분하고 증상·검체를 해석해야 한다. 생활과 노출의 개선은 전신 건강과 생식 환경을 위한 합리적 조치지만, 항산화 보충제나 경험적 호르몬을 일괄적으로 사용하면 생아출산이 확실히 증가한다는 근거와는 구별한다. 시술로 정자를 확보하는 선택도 원인 평가와 건강 관리를 생략할 이유가 되지 않는다. 남성의 장기 건강과 현재 생식 계획을 함께 추적한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.021",
+      "type": "paragraph",
+      "markdown": "치료 반응은 정액 수치가 처음 참고 범위에 들어온 시점만으로 평가하지 않는다. 검체 조건과 변동을 고려하여 방향을 확인하고, 자연 임신·인공수정에 쓸 수 있는 정자 조건과 체외수정·ICSI의 필요성을 다시 검토한다. 여성 측 연령과 난소 반응, 난관 상태와 목표가 바뀌면 같은 정액 결과에서도 최적의 경로가 달라질 수 있다. 임신에 이르지 못한 경우에도 정자 생성·이동·수정 이후의 단계를 구분하여 실패 원인의 추정을 조정한다. 양측 평가의 원칙을 유지하면 한쪽의 검사값 변화에만 매달리며 전체 치료 시간을 잃는 일을 줄일 수 있다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.male-infertility.b.022",
+      "type": "table",
+      "data": {
+        "title": "남성 난임에서 단계별 정보를 읽기",
+        "columns": [
+          "단계",
+          "단서",
+          "평가 방향"
+        ],
+        "rows": [
+          [
+            "생성",
+            "고환·병력·정액·FSH/T",
+            "중추/고환 원인과 표적 유전 평가"
+          ],
+          [
+            "이동/사정",
+            "정관·정액량/산도·사정 병력",
+            "폐쇄와 역행성/사정 문제 구분"
+          ],
+          [
+            "정액 특성",
+            "총수·운동·형태와 반복성",
+            "채취 조건과 양측 예후 통합"
+          ],
+          [
+            "치료 반응",
+            "호르몬·정액·시간·임신",
+            "원인 회복과 우회 경로의 가치 비교"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의 검수 미실시",
+      "전체 문장별 다중 원전 대조와 출판 승인 미완료",
+      "국내 개별 약제 허가·용량·급여 상세표는 작성 범위 밖"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "reproductive-medicine.ovarian-cycle.feedback"
+  ],
+  "relatedLessons": [
+    "reproductive-medicine.infertility-assessment.couple-assessment",
+    "reproductive-medicine.infertility-assessment.ovulatory-disorders",
+    "reproductive-medicine.infertility-assessment.female-anatomic-reserve",
+    "reproductive-medicine.infertility-assessment.assisted-reproduction"
+  ]
+}

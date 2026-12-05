@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "physical-examination.cardiopulmonary.pulses-perfusion",
+  "subjectId": "physical-examination",
+  "chapterId": "cardiopulmonary",
+  "title": {
+    "ko": "동맥 맥박·말초 관류와 통합 진찰",
+    "en": "Arterial Pulses, Peripheral Perfusion and Integrated Examination"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/physical-examination/chapters/cardiopulmonary/sections/physical-examination.cardiopulmonary.pulses-perfusion.json",
+  "learningObjectives": [
+    {
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.lo.01",
+      "text": "동맥 압력파의 진폭·형태·리듬과 좌우/상하지 차이를 검사한다."
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.lo.02",
+      "text": "말초 관류·피부·부종을 측정 조건과 발생 기전에 연결한다."
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.lo.03",
+      "text": "동맥압·관류·정맥 울혈·호흡 소견을 같은 시간축에서 통합하고 재평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "동맥 맥박은 혈액 덩어리보다 빠르게 전달되는 압력파이다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "심실 박출로 큰 동맥이 팽창하면 압력 변화가 혈관벽과 혈액을 통해 말초로 전달된다. 손끝에서 만지는 맥박은 박출된 혈액 덩어리가 그 순간 해당 부위에 도착했다는 뜻이 아니다. 파형의 상승과 하강, 진폭은 박출의 크기·속도뿐 아니라 동맥의 탄성·말초 저항과 반사파에 영향을 받는다. 중심 동맥과 말초 동맥에서 같은 박동의 모양이 달라질 수 있어, 한 부위의 맥박 크기만으로 일회박출량을 계산하지 않는다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "경동맥은 심장 가까이의 박출 파형을 평가하는 데 유용하고 요골동맥은 횟수·리듬과 좌우 비교에 접근하기 쉽다. 경동맥은 목 근육을 이완시킨 상태에서 부드럽게 한쪽씩 촉지한다. 양쪽을 동시에 압박하거나 파형을 확인하려고 강하게 누르는 동작을 피한다. 검자가 느낀 상승 속도와 박동의 크기, 심음과의 관계를 나누어 기록하면 빠르게 상승하는 큰 맥박과 정상 크기이지만 늦게 올라오는 맥박의 차이를 기술할 수 있다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "박동의 상승이 작고 느린 양상은 좌심실 유출이 제한되는 상황과 연결될 수 있지만, 혈관의 경직과 저혈압·저유량도 촉지 소견에 영향을 준다. 빠르게 올라왔다가 빨리 줄어드는 양상은 큰 박출과 이완기 유출이 결합되는 상태에서 나타날 수 있다. 이런 표현은 원인을 지정한 진단명이 아니라 압력파를 기술한 결과이다. 혈압과 맥압, 잡음의 시기 및 영상 평가가 어떤 혈역학적 설명을 지지하는지 함께 확인한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "맥압은 같은 동맥에서의 수축기압과 이완기압의 차이이며 촉진에서 느낀 맥박의 강도와 완전히 같은 변수가 아니다. 맥압이 넓어지는 데에는 큰 일회박출량이나 동맥의 경직, 이완기 유출 증가 등이 관여할 수 있다. 좁은 맥압도 박출량과 혈관 조건을 함께 고려한다. 청진되는 잡음과 큰 말초 맥박이 동시에 있어도 이를 하나의 판막질환으로 바로 묶지 않고 두 소견이 같은 흐름과 부하 조건으로 설명되는지 살핀다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.005"
+    },
+    {
+      "type": "heading",
+      "text": "리듬·좌우·상하지의 차이를 분리하여 검사한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "요골맥박은 양쪽을 가능한 동시에 비교하여 크기와 도달 시점의 차이를 찾는다. 손과 팔의 높이, 온도 및 누르는 힘을 맞추고 차이가 있으면 다시 확인한다. 맥박을 억지로 더 세게 눌러 한쪽의 진폭을 다른 쪽과 같게 만들면 관찰해야 할 차이를 지워 버린다. 상완과 하지의 맥박도 연속된 동맥 경로를 따라 확인하여 한 부위의 국소 차이와 전신적인 작은 박동을 구별한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "상완동맥은 팔오금 안쪽에서 팔을 받친 채 촉지하고, 대퇴동맥은 서혜부의 해부학적 위치를 확인하여 검사한다. 슬와동맥은 무릎을 약간 굽혀 힘을 빼게 하고 손으로 다리를 지지하면서 깊은 박동을 찾는다. 후경골동맥은 안쪽 복사뼈 뒤쪽, 족배동맥은 발등에서 힘줄과 구분하여 촉지한다. 부종과 비만, 해부학적 변이는 접근을 어렵게 하므로 처음 만져지지 않은 결과와 적절한 재검사 뒤에도 찾지 못한 결과를 구별한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "동맥 맥박의 강도는 부위와 좌우를 명시하여 기록하고 동일한 기준으로 추적한다. 단계를 사용한다면 해당 기록 체계에서 각 단계가 뜻하는 바를 일관되게 적용하며, 약함과 소실의 판단이 재현되는지 확인한다. 촉지가 어렵거나 차이가 임상적으로 중요하면 도플러 등의 보조 평가를 사용한다. 발등 한 부위의 맥박이 안 만져진다는 이유만으로 전체 하지의 혈류가 없다고 결론내리거나, 한 맥박이 만져진다는 이유로 다른 혈관의 병변을 지우지 않는다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "상지에 비해 하지의 맥박이 약하거나 도달이 지연되는 경우에는 대동맥과 큰 동맥의 연결 경로를 검토한다. 양팔 혈압 차이가 지속될 때에도 측정 오차를 교정한 뒤 혈관 경로의 이상 가능성을 평가한다. 갑자기 생긴 차이인지 오래된 소견인지, 흉통·실신 또는 사지 증상이 있는지에 따라 긴급성이 달라진다. 표면에서 관찰한 차이는 병변의 위치를 좁히는 단서이며 실제 해부학적 범위는 필요한 혈관 평가로 확인한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.010"
+    },
+    {
+      "type": "heading",
+      "text": "말초동맥 소견은 피부와 기능의 변화에 연결한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "하지에서는 맥박 외에 피부의 색과 온도, 상처와 조직 손상, 움직일 때의 증상을 함께 살핀다. 운동 시 반복되는 종아리 통증과 휴식 후 완화, 낫지 않는 발 상처나 안정 시 통증은 서로 다른 순환 부담을 시사한다. 피부 변화가 어느 혈관 영역과 관련될 수 있는지 확인하고 발가락과 발바닥까지 관찰한다. 맥박 진폭이 정상처럼 느껴져도 측부순환과 휴식 상태의 혈류가 증상을 일으키는 병변을 완전히 드러내지 않을 수 있다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "발목상완지수(ABI)는 하지의 수축기압을 상지 압력과 비교하는 생리적 검사로, 병력과 진찰에서 말초동맥질환이 의심될 때 평가에 사용한다. 측정은 적절한 커프와 도플러, 자세 및 표준화된 절차를 요구한다. 당뇨병이나 만성콩팥병에서 동맥이 잘 압박되지 않으면 발목 압력이 높게 측정되어 해석이 제한될 수 있다. 이 경우 발가락 압력이나 파형 등 추가 평가가 필요한 이유를 혈관의 압축성과 연결하여 이해한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "급격한 사지 통증과 차가움, 색 변화·맥박 소실 또는 감각·운동 기능의 저하가 나타나면 급성 허혈 가능성을 신속히 평가한다. 심한 통증을 피부색 하나로 설명하지 않고 이전 맥박과의 차이 및 신경 기능을 함께 확인한다. 말초 맥박이 일부 유지되는 경우에도 조직의 국소 압력 증가나 미세순환 문제가 남을 수 있다. 시간에 따라 피부와 기능이 악화하는 상황에서는 진찰의 반복과 원인 평가가 긴급한 치료 결정을 지연시키지 않도록 한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.014"
+    },
+    {
+      "type": "heading",
+      "text": "피부 관류와 모세혈관 재충만을 표준화한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "피부 온도는 손등 등을 이용해 좌우와 몸통·말단을 비교하며 주위 온도와 노출 시간을 고려한다. 차고 축축한 사지는 교감신경성 수축과 저관류의 단서가 될 수 있고, 혈관이 확장된 분포성 순환 이상에서는 말초가 따뜻할 수도 있다. 피부색은 조명과 색소, 국소 혈관 반응에도 영향을 받는다. 창백·청색증·얼룩무늬 변화의 분포와 새로 생긴 정도를 기록하고 하나의 색을 순환 전체의 대리값으로 사용하지 않는다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "모세혈관 재충만은 손가락 끝이나 손톱바닥 등 정한 부위를 압박하여 창백하게 한 뒤 압박을 풀고 원래 색으로 돌아오는 시간을 관찰하는 방법이다. 부위·압박 방식·주위 온도와 검자의 판단에 영향을 받으므로 반복 평가에서는 조건을 일정하게 맞춘다. 손톱 색이나 조명 때문에 회복 시점이 불분명하면 그 한계를 기록한다. 재충만 시간의 변화는 피부 혈류의 보조 자료이며 심박출량이나 혈액량을 직접 잰 값은 아니다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "혈압이 유지되어도 말초 수축과 혈류 재분배 때문에 조직 관류가 나쁠 수 있고, 낮은 혈압이 평소부터 있던 사람은 같은 숫자에서 다른 상태일 수 있다. 의식 변화와 소변량 추세, 말초 온도·재충만 및 임상 상황을 함께 확인한다. 혈액 젖산 같은 검사는 추가 정보를 주지만 역시 생성과 제거의 여러 영향을 받는다. 전신 순환의 평가에서는 한 장기의 소견을 전체 장기의 관류가 같다는 가정으로 확대하지 않는다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.018"
+    },
+    {
+      "type": "heading",
+      "text": "부종은 혈관 안의 양과 조직 사이의 이동을 구별한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "부종은 간질 공간에 체액이 축적된 결과로, 모세혈관의 압력·투과성과 혈장 단백질 및 림프 배출이 영향을 준다. 눌렀을 때 남는 함요와 부위·범위·좌우 차이, 피부의 두께와 색 변화 및 통증을 함께 기록한다. 오래 서 있으면 발목에, 오래 누워 있으면 천골 등 의존부에 더 잘 나타날 수 있어 자세를 고려한다. 다리 앞면만 확인하고 부종이 없다고 쓰기보다 환자의 체위에 맞는 영역을 평가한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "양측 부종에 정맥압 상승과 폐울혈 소견이 동반되면 전신 정맥계와 심장의 충만 상태를 평가한다. 그러나 저알부민혈증과 정맥·림프 질환, 약물 등도 부종을 만들 수 있고 간질 부종과 유효 순환 혈액량의 감소가 공존할 수도 있다. 새로 생긴 한쪽의 통증성 부종은 국소 정맥 문제와 감염 등을 평가한다. 함요의 등급 하나만으로 체액량을 계산하거나 이뇨 필요성을 정하기보다 발생 기전과 장기 기능을 연결한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.021"
+    },
+    {
+      "type": "heading",
+      "text": "여러 표면 신호를 같은 시점의 순환으로 통합한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "통합 진찰에서는 동맥압과 압력파, 피부 관류, 정맥 울혈 및 호흡 소견을 각각의 측정 대상으로 유지한다. 큰 동맥의 맥박은 박출과 전달을, 피부 재충만은 말초 혈류를, 경정맥압은 우심방과 연결된 정맥계의 압력을 주로 반영한다. 이들은 혈액의 양이나 심장 기능 하나를 다른 방식으로 반복 측정한 값들이 아니다. 서로 맞지 않는 소견이 있으면 어느 구획과 기전이 달라졌는지 질문하면 혼합된 순환 상태를 이해하는 데 도움이 된다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "예를 들어 정맥 울혈과 말초 저관류는 함께 존재할 수 있고, 폐 수포음이 있는 환자에게 동시에 혈압 저하와 차가운 말단이 나타날 수도 있다. 관찰 소견을 하나의 진단 표제로 압축하기 전에 변화의 시작 시점과 치료·호흡 조건을 확인한다. 빠른 맥박과 따뜻한 말초가 있다는 이유로 충분한 산소 전달을 전제하지 않으며 의식과 소변량, 산소화와 혈색소 및 원인에 필요한 검사를 연결한다. 증상과 장기 기능의 방향이 표면 소견과 일치하는지 함께 평가한다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.024"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "재평가에서는 이전에 만졌던 동맥의 위치와 기록 기준, 혈압을 잰 팔과 체위, 피부 온도와 재충만의 조건을 맞춘다. 치료 뒤 맥박과 혈압이 바뀌면 피부·의식·호흡 노력과 울혈도 같은 시점에 다시 확인한다. 유량과 저항, 간질 체액이 변하는 속도가 서로 달라 모든 소견이 동시에 정상화되지는 않는다. 시간에 따른 관찰을 보존하면 실제 회복과 새로운 문제, 측정 조건의 변화를 구분하여 다음 평가와 치료 판단으로 이어 갈 수 있다.",
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.025"
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.pulses-perfusion.b.026",
+      "type": "table",
+      "data": {
+        "columns": [
+          "진찰 축",
+          "관찰 자료",
+          "통합 시 구별할 것"
+        ],
+        "rows": [
+          [
+            "동맥 압력/파형",
+            "혈압·맥박 진폭/상승·차이",
+            "박출량·탄성·저항/전달"
+          ],
+          [
+            "말초 관류",
+            "피부 온도·재충만·색·기능",
+            "주위 조건과 조직 혈류"
+          ],
+          [
+            "정맥/간질",
+            "경정맥압·부종 분포",
+            "충만압·투과성·림프/단백질"
+          ],
+          [
+            "시간상 변화",
+            "의식·소변·호흡과 중재 전후",
+            "관류·울혈·지원 수준의 다른 변화 속도"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 임상 전문의 검수 미실시",
+      "실제 호스트 앱 클릭·스크롤 및 임상 현장의 진찰 재현성 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

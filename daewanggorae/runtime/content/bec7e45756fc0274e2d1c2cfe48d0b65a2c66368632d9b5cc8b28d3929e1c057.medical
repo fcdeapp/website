@@ -1,0 +1,119 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.biomolecules.protein-structure",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "biomolecules",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "단백질의 구조 단계와 분석",
+  "en": "Levels of Protein Structure and Their Analysis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.lo.01",
+   "text": "단백질 구조의 1~4차 단계와 각 단계를 유지하는 결합을 구별한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.lo.02",
+   "text": "SDS-PAGE와 겔 여과가 측정하는 분자량의 차이를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.lo.03",
+   "text": "환원·비환원 전기 영동 결과로 소단위 구성을 추론한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.b.6ddc22d7646a",
+   "type": "heading",
+   "level": 2,
+   "text": "네 단계의 구조"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.b.4dd295a106ce",
+   "type": "paragraph",
+   "markdown": "단백질의 1차 구조는 아미노산이 펩타이드 결합으로 이어진 순서이다. 주사슬의 C=O와 N−H 사이 수소 결합이 α 나선과 β 병풍 같은 2차 구조를 만들고, 곁사슬 사이의 소수성 상호 작용, 이온 결합, 수소 결합, 이황화 결합이 사슬 전체를 3차 구조로 접는다. 여러 폴리펩타이드(소단위)가 모여 하나의 기능 단위를 이루면 그 배열을 4차 구조라고 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.b.f0ada1526ef1",
+   "type": "paragraph",
+   "markdown": "이황화 결합은 두 시스테인의 −SH가 산화되어 생기는 공유 결합이다. 한 사슬 안에서 생기면 3차 구조를 고정하고, 서로 다른 사슬 사이에서 생기면 소단위를 공유 결합으로 묶는다. 나머지 결합은 비공유 결합이어서 열, 극단적 pH, 변성제로 쉽게 끊긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.b.d6bc800573c0",
+   "type": "heading",
+   "level": 2,
+   "text": "세 가지 측정을 비교하기"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.b.3aa40e9f3524",
+   "type": "paragraph",
+   "markdown": "겔 여과 크로마토그래피는 변성시키지 않은 단백질을 크기대로 분리하므로 자연 상태 복합체 전체의 분자량을 준다. SDS는 단백질을 펴고 비공유 결합을 끊어 소단위를 떼어 놓지만 이황화 결합은 끊지 못한다. 여기에 환원제(머캅토에탄올 등)를 더하면 이황화 결합까지 끊겨 개별 폴리펩타이드의 분자량이 나온다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.b.9e25f5cdaac1",
+   "type": "paragraph",
+   "markdown": "그래서 세 값을 비교하면 결합 방식이 드러난다. 자연 상태 값이 비환원 SDS 값보다 크면 그 차이는 비공유 결합으로 모인 것이다. 비환원 SDS 값이 환원 SDS 값보다 크면 그 차이는 이황화 결합으로 묶인 것이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-structure.b.70db4606eb2b",
+   "type": "dataReading",
+   "styleCodes": [
+    "B6"
+   ],
+   "markdown": "**자료 해석 포인트.** 분자량 표준(M) 띠와 시료 띠의 위치를 맞대어 분자량을 읽는다. 표준이 로그 간격으로 놓여 있음에 주의한다. 비환원 → 환원에서 띠가 갈라지면 이황화 결합, 겔 여과 값이 띠의 몇 배인지로 소단위 수를 센다."
+  }
+ ],
+ "keyFacts": [
+  "이황화 결합은 공유 결합이며 환원제로만 끊긴다.",
+  "SDS는 비공유 결합만 끊는다.",
+  "겔 여과는 자연 상태 분자량을 준다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.quaternary-structure",
+   "ko": "4차 구조",
+   "en": "quaternary structure",
+   "definition": "여러 폴리펩타이드 소단위가 모인 배열"
+  },
+  {
+   "conceptId": "concept.mdeet.disulfide-bond",
+   "ko": "이황화 결합",
+   "en": "disulfide bond",
+   "definition": "두 시스테인의 황 원자 사이 공유 결합"
+  },
+  {
+   "conceptId": "concept.mdeet.sds-polyacrylamide-gel-electrophoresis",
+   "ko": "SDS-PAGE",
+   "en": "SDS polyacrylamide gel electrophoresis",
+   "definition": "SDS로 변성시킨 단백질을 크기에 따라 분리하는 전기 영동"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.quaternary-sds-page.001",
+  "question.mdeet.bio.cell.amino-acid-electrophoresis.001",
+  "question.mdeet.bio.cell.collagen-hydroxylation-scurvy.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.biomolecules.nucleic-acids",
+  "mdeet-cell-biology.biomolecules.carbohydrates",
+  "mdeet-cell-biology.biomolecules.lipids-membrane-fluidity",
+  "mdeet-cell-biology.biomolecules.dna-denaturation",
+  "mdeet-cell-biology.biomolecules.protein-folding"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/biomolecules/sections/mdeet-cell-biology.biomolecules.protein-structure.json",
+ "prerequisites": []
+}

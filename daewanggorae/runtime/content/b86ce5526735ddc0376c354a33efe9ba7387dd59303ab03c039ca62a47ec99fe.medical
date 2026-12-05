@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "clinical-reasoning.diagnostic-process.probability-thresholds",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.002",
+      "sourceSha256": "367d3a4f22c9720e81406ea088bec0f9ba5142b9a2200ffabd2c99fb5dad65c2",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.057a9991992f2a458fb5",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 183,
+            "end": 236,
+            "exact": "확률의 크기가 같아도 치료 위해와 지연의 손실이 다른 환자에서는 적절한 행동이 달라질 수 있다.",
+            "prefix": " 행동의 기대 결과가 더 나은지를 묻는다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "가설 비교·결정·안전 조건을 직접 설명하는 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.bc0c143267e49a1a54ab",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 95,
+            "end": 107,
+            "exact": "진단검사와 베이즈 추론",
+            "prefix": "사 전과 검사 후에 거듭 반영하지 않는다. ",
+            "suffix": "에서 다루는 확률 갱신이 질환 가능성을 바꾸"
+          },
+          "conceptId": "reader.section.biostatistics.diagnosis.bayes",
+          "targetDocumentId": "biostatistics.diagnosis.bayes"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.003",
+      "sourceSha256": "84e8a01d57e62df8ede9adbfeeb85bb746be845603a2b65e2c008cc35405d25c",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.004",
+      "sourceSha256": "c787c60cc0004027cbb53975c1b80d2c0833ec9583cede2aecaf7d5e5f9e3b17",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.006",
+      "sourceSha256": "ecdb5614e1539fe1cf4119c49b2f40d73892033cba601cc0b258a876cfc58965",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.007",
+      "sourceSha256": "1820ced81454c33321e27ab6377b3ab0c77ba958002c64acc05edcfafd7a2335",
+      "sourceLengthUtf16": 239,
+      "annotations": [
+        {
+          "id": "ann.c4e86dcaddc7832f300a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 205,
+            "end": 239,
+            "exact": "이 숫자를 실제 환자의 치료 시작 기준으로 옮길 근거는 없다.",
+            "prefix": "요한 확신이 높아진다는 관계를 보여 준다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "가설 비교·결정·안전 조건을 직접 설명하는 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.008",
+      "sourceSha256": "cfe23c0f5756aa682e58052ed389c1bf8f3ebed0c4a498dd5398df963327fcc6",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.009",
+      "sourceSha256": "c573d31278e21abea30ac2502241be251df6c4a8ac3da4b9f93acde3d8ed15b7",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.011",
+      "sourceSha256": "de76cccca47bddf496ee8a08e10e304732393acbf773db9305aea6ead14e0241",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.012",
+      "sourceSha256": "9c517fe4176f6105a2ee53d3b165636c265565ee2ee3eb4af2ece6ecccd88d15",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.013",
+      "sourceSha256": "b2e2d6c57fe36ec860b0fcd3b7f349ac80efe3677c903211b1c822ec56c23dd8",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.014",
+      "sourceSha256": "a22641f4f5409cdbc329733ad9a96139948fbcf0f0e08be0396cc1fc92817cb4",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.015",
+      "sourceSha256": "4d53925111270e644628eddc1dbd57475865e282821a52a159cf0dc2833762c6",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.6653fb912725009ed0ab",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 187,
+            "end": 206,
+            "exact": "시간 경과·치료 반응과 진단 재평가",
+            "prefix": "어떤 불확실성이 남았는지를 구분해야 한다. ",
+            "suffix": "는 이 남은 불확실성을 후속 계획으로 연결한"
+          },
+          "conceptId": "reader.section.clinical-reasoning.diagnostic-process.longitudinal-reassessment",
+          "targetDocumentId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.017",
+      "sourceSha256": "6957198409b706d72c89a16126f5cf65d94887d39e900c5c0d706ef23cf07c9c",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.018",
+      "sourceSha256": "d35a3f76b1d3b66d1d8e9aee8d3f1f34df2610ce5f93e019d41f893a9f075efb",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.efd9600b1221899b3606",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 41,
+            "exact": "검사가 늦게 가능하다는 사실은 질환의 생물학적 확률을 직접 높이지 않는다.",
+            "prefix": "",
+            "suffix": " 대신 기다리는 선택의 결과를 바꾸므로 행동"
+          },
+          "level": "key",
+          "reason": "가설 비교·결정·안전 조건을 직접 설명하는 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.019",
+      "sourceSha256": "90aab91020ac509e3c441b3a6a2a73184e36c45e4f72f9d5e3ff9aa9547de92c",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.020",
+      "sourceSha256": "cfea70acbdb4c5651c940d7f925393eaa7c8774725338991ce7f4218df0388cf",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.022",
+      "sourceSha256": "5083932eb679aedf9a92170c151adff53c0da18832fcd666c8e69c855ca501a1",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.probability-thresholds.b.023",
+      "sourceSha256": "65687b11115461282efe028840018d69d58797254197319808f048a127280d64",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    }
+  ]
+}

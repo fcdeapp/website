@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.thermochemistry.calorimetry",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "thermochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "열량 측정",
+  "en": "Calorimetry"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.lo.01",
+   "text": "비열과 열용량으로 열의 양을 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.lo.02",
+   "text": "열량계 자료로 반응 엔탈피를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.lo.03",
+   "text": "한계 반응물과 용액 질량이 온도 변화에 주는 영향을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.b.d94aaadd2f04",
+   "type": "heading",
+   "level": 2,
+   "text": "열과 온도 변화"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.b.ee77f896a4c6",
+   "type": "paragraph",
+   "markdown": "물질이 얻거나 잃은 열의 양은 q = m × c × Δ<i>T</i>로 구한다. c는 비열로 물질 1 g의 온도를 1 ℃ 올리는 데 드는 열이며, 물은 4.18 J/(g·℃)로 큰 편이다. 열량계 전체를 하나로 볼 때는 질량과 비열의 곱 대신 열용량 C를 쓴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.b.ed7d49adf6bd",
+   "type": "heading",
+   "level": 2,
+   "text": "반응 엔탈피 구하기"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.b.da1c7c078e5d",
+   "type": "paragraph",
+   "markdown": "단열된 열량계에서 반응이 방출한 열은 모두 용액과 열량계의 온도를 높이는 데 쓰인다. 일정한 압력에서 측정한 열은 엔탈피 변화와 같으므로 방출된 열을 반응한 물질의 양(mol)으로 나누면 ΔH를 얻는다. 열이 방출되면 ΔH는 음수이다. 통 열량계처럼 부피가 일정한 장치에서 잰 열은 내부 에너지 변화에 해당한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.b.88a43209b5a2",
+   "type": "paragraph",
+   "markdown": "온도 변화는 방출된 열을 용액 전체의 열용량으로 나눈 값이다. 그래서 반응하는 양이 같아도 용액이 많으면 온도가 덜 오르고, 한쪽 반응물만 늘리면 반응량은 그대로인데 용액만 많아져 온도 변화가 오히려 작아질 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.calorimetry.b.986676228232",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 여러 실험 조건이 표로 나오면 실험마다 한계 반응물의 양(mol)과 용액의 질량을 먼저 적는다. 온도 변화는 반응량에 비례하고 질량에 반비례한다."
+  }
+ ],
+ "keyFacts": [
+  "q = m c ΔT",
+  "ΔH = −q(방출) / 반응량",
+  "ΔT ∝ 반응량 / 용액 질량"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.specific-heat",
+   "ko": "비열",
+   "en": "specific heat",
+   "definition": "물질 1 g의 온도를 1 ℃ 높이는 데 필요한 열"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.calorimetry.001",
+  "question.mdeet.chem.general.bomb-calorimetry.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.internal-energy-enthalpy",
+  "mdeet-general-chemistry.thermochemistry.hess-law",
+  "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+  "mdeet-general-chemistry.thermochemistry.phase-change-heat",
+  "mdeet-general-chemistry.thermochemistry.bond-enthalpy",
+  "mdeet-general-chemistry.thermochemistry.entropy"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/thermochemistry/sections/mdeet-general-chemistry.thermochemistry.calorimetry.json",
+ "prerequisites": []
+}

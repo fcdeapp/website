@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "toxicology.common-overdoses.toxic-alcohols",
+  "subjectId": "toxicology",
+  "chapterId": "common-overdoses",
+  "title": {
+    "ko": "독성 알코올의 대사와 검사 간격",
+    "en": "Metabolism and Laboratory Gaps in Toxic Alcohol Poisoning"
+  },
+  "learningObjectives": [
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.lo.01",
+      "text": "메탄올·에틸렌글리콜의 대사산물과 시각·신장 및 산염기 손상을 연결한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.lo.02",
+      "text": "삼투질농도차·음이온차의 시간·계산식·혼합 노출·치료 영향을 해석한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.lo.03",
+      "text": "직접 분석과 간접 소견의 한계 및 대사 차단·체외 제거·회복 목표를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.001",
+      "type": "heading",
+      "text": "같은 알코올류 안의 서로 다른 손상 경로",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.002",
+      "type": "paragraph",
+      "markdown": "메탄올(methanol)과 에틸렌글리콜(ethylene glycol)은 모물질과 대사산물이 다른 임상 정보를 제공하는 독성 알코올이다. 초기에는 취한 듯한 의식·행동 변화가 나타날 수 있으나 이후의 주요 장기 손상은 대사 과정과 밀접하게 연결된다. 모물질의 혈중 농도가 감소하는 동안 산성 대사산물이 축적될 수 있어 술 취한 모습이 줄었다는 관찰을 안전한 회복으로 읽지 않는다. 노출과 대사, 검사 및 처치가 일어난 순서를 연결하는 평가가 필요하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.003",
+      "type": "paragraph",
+      "markdown": "메탄올은 알코올탈수소효소를 거치는 과정에서 포름알데히드와 포름산으로 전환된다. 포름산의 축적은 대사산증과 시각계 손상의 중요한 원인이다. 흐린 시야와 시력 저하, 의식 변화 및 빠른 호흡은 가능한 임상 소견이며 모든 증상이 처음부터 나타나는 것은 아니다. 시각 증상이 생기기 전의 정상 진찰이 독성 대사산물의 후속 생성을 배제하지 않으므로 노출 가능성과 연속 검사도 판단에 포함한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.004",
+      "type": "paragraph",
+      "markdown": "에틸렌글리콜은 글리콜알데히드와 글리콜산, 글리옥실산 및 옥살산 등으로 대사된다. 글리콜산은 산증에 중요한 역할을 하고 옥살산과 칼슘의 결합, 대사산물의 직접 손상은 신장 독성과 연결된다. 저칼슘혈증과 급성 신손상이 동반될 수 있지만 이러한 결과가 있어야만 노출이 성립하는 것은 아니다. 신장 손상이 나타나는 시점은 초기 중추 억제와 다를 수 있어 현재 장기 기능과 앞으로의 위험을 구별한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.005",
+      "type": "heading",
+      "text": "삼투질농도차와 음이온차가 보는 대상",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.006",
+      "type": "paragraph",
+      "markdown": "삼투질농도차(osmolal gap)는 측정한 혈청 삼투질농도와 주요 용질을 사용해 계산한 값 사이의 차이다. 계산에 포함되지 않은 모물질이 혈액에 남아 있으면 차이가 커질 수 있다. 반면 음이온차(anion gap)는 계산에 포함하지 않은 이온들의 변화를 반영하며 산성 대사산물의 축적을 의심하게 한다. 두 값은 같은 물질량을 서로 다른 단위로 표시하는 검사가 아니므로 한쪽에서 다른 쪽을 정확히 환산할 수 없다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.007",
+      "type": "paragraph",
+      "markdown": "초기에는 모물질이 많고 산성 대사산물이 적어 삼투질농도차만 두드러질 수 있다. 시간이 지나면 모물질이 대사되어 그 차이는 줄고 음이온차 대사산증이 뚜렷해질 수 있다. 이러한 변화는 가능한 경과를 설명하는 모형이며 모든 환자에서 두 값이 거울처럼 일정하게 움직인다는 법칙은 아니다. 흡수와 배설, 동반 질환 및 이미 시행한 치료가 서로 다른 속도로 두 검사를 바꾼다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.008",
+      "type": "paragraph",
+      "markdown": "늦게 채혈한 정상 삼투질농도차는 모물질이 더 이상 많지 않다는 상황과 양립하므로 중증 대사산물 독성을 배제하지 못한다. 반대로 초기의 정상 음이온차는 아직 충분한 산성 산물이 만들어지지 않은 경우에 나타날 수 있다. 어느 한 간격이 정상이라는 사실을 전체 독성 알코올 노출의 음성 검사처럼 쓰면 병태의 시간을 놓친다. 증상과 혈액가스, 직접 농도 및 노출 병력을 함께 검토해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.009",
+      "type": "heading",
+      "text": "계산식과 검체 시점의 일치",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.010",
+      "type": "paragraph",
+      "markdown": "삼투질농도 계산에는 나트륨과 포도당, 요소 관련 값의 단위가 맞아야 하며 에탄올을 어떻게 반영했는지 확인한다. 실제 측정과 계산에 넣은 검체가 서로 다른 시각이면 그 사이에 수액이나 대사 변화가 발생할 수 있다. 전원 전 삼투질농도와 치료 뒤 전해질을 조합하여 만든 값은 같은 시점의 간격을 나타내지 않을 수 있다. 계산식이 정확해도 입력한 자료의 시간과 단위가 맞지 않으면 임상 의미가 달라진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.011",
+      "type": "paragraph",
+      "markdown": "음이온차에도 칼륨 포함 여부와 알부민, 기저 검사실 범위가 영향을 준다. EXTRIP의 메탄올 요약에서는 칼륨을 제외한 식을, 에틸렌글리콜 요약에서는 칼륨을 포함한 식을 사용한다. 따라서 두 권고의 수치 경계를 같은 공식으로 계산한 값에 무조건 대입해서는 안 된다. 지침의 단위를 옮기는 것뿐 아니라 실제 계산식과 대상 조건을 보존해야 치료 기준을 올바르게 적용할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.012",
+      "type": "paragraph",
+      "markdown": "케톤산증과 젖산산증, 신장 기능 저하 등은 독성 알코올 없이도 검사 간격에 영향을 줄 수 있다. 알부민이 낮으면 산성 물질이 증가해도 음이온차의 겉보기 상승이 작아질 수 있다. 높은 간격은 추가 원인을 추적하는 단서이고 정확한 독물명을 보고하는 분석이 아니다. 다른 원인이 발견되었더라도 동시에 노출이 있었는지, 발견된 원인이 산증과 장기 소견을 충분히 설명하는지는 별도로 평가한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.013",
+      "type": "heading",
+      "text": "에탄올 동시 노출이 만드는 잠복",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.014",
+      "type": "paragraph",
+      "markdown": "에탄올은 알코올탈수소효소의 기질로서 메탄올과 에틸렌글리콜의 대사에 경쟁적으로 영향을 준다. 동시 노출이 있으면 독성 대사산물 생성과 산증의 발현이 늦어질 수 있다. 초기에는 에탄올의 취한 모습이 앞에 나타나고 이후 에탄올이 감소한 뒤 독성이 진행하는 경과가 가능하다. 처음 증상이 약하고 혈액가스가 비교적 안정적이었다는 사실만으로 충분한 관찰이 끝났다고 판단하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.015",
+      "type": "paragraph",
+      "markdown": "에탄올 자체도 삼투질농도에 기여하므로 계산에 포함하지 않으면 설명되지 않은 차이를 독성 알코올의 양으로 잘못 해석할 수 있다. 반대로 에탄올이 있다는 이유로 모든 차이와 의식 저하를 그 물질 하나에 귀속시키면 동반 노출을 놓친다. 직접 측정한 에탄올 농도와 같은 시점의 검사 자료, 제품 성분과 노출 상황을 함께 확인한다. 여러 알코올을 하나의 선별 결과로 구분할 수 있다고 전제하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.016",
+      "type": "heading",
+      "text": "확진 검사와 간접 소견의 역할",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.017",
+      "type": "paragraph",
+      "markdown": "특정 물질을 확인하려면 메탄올과 에틸렌글리콜을 실제 표적으로 하는 혈중 정량검사가 필요하다. 모든 병원이 이를 즉시 수행하는 것은 아니므로 검사의 가용성과 보고 시간을 파악한다. 검체 채취 시점과 해독제·투석을 시작한 시각도 결과 해석에 붙인다. 이미 치료하여 낮아진 모물질 농도는 치료 전의 노출량과 다르며, 늦은 시점의 낮은 농도만으로 이전 대사산물 손상을 배제할 수는 없다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.018",
+      "type": "paragraph",
+      "markdown": "에틸렌글리콜 노출에서 소변의 칼슘옥살산 결정은 의심을 보완하는 자료지만 발견되지 않아도 중독을 배제할 수 없다. 소변 형광도 제품 첨가물과 검사 조건의 영향을 받아 확진이나 배제의 기준으로 쓰기 어렵다. 저칼슘혈증과 신손상은 기전상 연결되는 결과이나 다른 질환에서도 생길 수 있다. 직접 분석과 임상 자료를 함께 사용하면서 하나의 특징적인 소견을 반드시 필요한 진단 조건으로 만들지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.019",
+      "type": "paragraph",
+      "markdown": "일부 분석 장비의 젖산 결과가 임상 상태와 맞지 않을 때에는 대사산물의 교차반응 같은 분석 간섭 가능성도 검토한다. 에틸렌글리콜 대사산물은 특정 젖산 측정법에서 잘못 높은 값을 만들 수 있다. 서로 다른 방법의 결과 차이는 단서가 될 수 있지만 모든 장비가 같은 간섭을 보이는 것은 아니다. 실제 저관류성 젖산 증가도 공존할 수 있어 장비 차이를 발견했다고 순환 평가를 중단하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.020",
+      "type": "heading",
+      "text": "대사 차단과 산증 교정의 별도 목표",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.021",
+      "type": "paragraph",
+      "markdown": "포메피졸(fomepizole)은 알코올탈수소효소를 억제하여 메탄올과 에틸렌글리콜이 독성 대사산물로 전환되는 과정을 제한한다. 이미 만들어진 산성 물질과 이미 발생한 시각·신장 손상을 직접 없애는 약제는 아니다. 따라서 대사 차단을 시작한 뒤에도 산증과 장기 기능을 평가하고 필요하면 체외 제거를 결합한다. 원인 물질이 더 이상 빠르게 대사되지 않게 하는 일과 현재 축적된 부담을 줄이는 일은 구별된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.022",
+      "type": "paragraph",
+      "markdown": "포메피졸로 대사가 차단되면 모물질이 상대적으로 오래 남아 검사 간격의 자연 경과가 바뀔 수 있다. 치료 전의 전형적인 시간 모형을 이후 결과에 그대로 대입하면 지속 모물질을 치료 실패로만 해석할 수 있다. 에탄올도 의료적 대사 차단에 사용될 수 있으나 감시와 부작용, 용량 조절의 조건이 다르다. 두 약제를 임의의 알코올 섭취와 동일한 조치로 취급하지 않으며 실제 임상 절차에 따라 사용한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.023",
+      "type": "paragraph",
+      "markdown": "산증 교정은 심한 산혈증의 생리적 위해를 줄이는 지지 치료다. 중탄산염 투여로 pH가 개선되어도 독성 대사산물의 추가 생성과 제거가 모두 해결된 것은 아니다. 메탄올에서 포름산의 처리에 관여하는 보조 치료도 원인에 맞추어 검토한다. 표적이 다른 치료의 반응을 구분하면 정상화된 pH만 보고 해독제를 성급히 종료하거나, 해독제를 투여했다는 이유로 심한 산증을 방치하는 오류를 피할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.024",
+      "type": "heading",
+      "text": "체외 치료의 물질별 판단",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.025",
+      "type": "paragraph",
+      "markdown": "메탄올과 에틸렌글리콜은 체외 치료로 모물질과 관련 대사산물을 제거하고 산염기 상태를 교정할 수 있다. 메탄올에서 새 시각 장애와 중증 신경계 소견, 지속 산증은 중요한 판단 자료다. 에틸렌글리콜에서는 신기능과 신경계 상태, 글리콜산 또는 음이온차 등이 고려된다. EXTRIP은 사용 중인 대사 차단제에 따라 모물질 농도와 삼투질농도차의 적용 조건도 나누므로 모든 독성 알코올에 동일한 농도 기준을 사용하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.026",
+      "type": "paragraph",
+      "markdown": "체외 제거와 함께 해독제가 제거될 수 있어 투석 여부는 해독제 투여 계획에도 영향을 준다. 제거 후에는 산염기 상태와 잔존 모물질, 장기 기능을 다시 확인하고 어떤 목표가 달성되었는지를 구별한다. 신기능 회복은 혈중 독물의 감소보다 늦을 수 있으며, 지속 신손상의 치료와 독물 제거 목적의 치료는 적응이 다르다. 간격의 감소와 임상적 회복, 해독제 종료를 하나의 같은 사건으로 기록하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.027",
+      "type": "heading",
+      "text": "케톤과 산증이 다른 양상을 보일 때",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.028",
+      "type": "paragraph",
+      "markdown": "이소프로판올(isopropanol)은 아세톤으로 대사되어 케톤이 검출되면서도 전형적인 높은 음이온차 대사산증이 두드러지지 않는 양상을 보일 수 있다. 의식 억제와 위장관 손상이 중요하며 메탄올·에틸렌글리콜과 같은 대사산물 모형을 적용하지 않는다. 심한 저혈압이나 다른 질환이 있으면 별도의 산증이 동반될 수 있으므로 산증의 존재만으로 원인 물질을 한 종류로 확정하거나 배제하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.029",
+      "type": "paragraph",
+      "markdown": "추적 평가에서는 노출, 에탄올 동시 존재, 대사 차단 시작과 투석을 같은 시간축에 표시하고 농도·두 간격·pH 및 장기 상태를 배열한다. 결과가 바뀌었다면 자연 대사 때문인지, 치료가 생성 또는 제거를 바꾸었기 때문인지 설명해야 한다. 모물질의 소실, 산증의 교정과 시각·신장 회복은 각각 다른 종말점이다. 어느 검사도 혼자 모든 목표를 대표하지 않으므로 마지막 평가에서도 처음의 노출 가설과 실제 회복 경과를 대조한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols.b.030",
+      "type": "table",
+      "data": {
+        "title": "독성 알코올 검사 간격에 영향을 주는 조건",
+        "columns": [
+          "조건",
+          "해석에 미치는 영향",
+          "남아 있는 확인"
+        ],
+        "rows": [
+          [
+            "이른 채혈",
+            "모물질 중심·산증이 아직 약할 수 있음",
+            "직접 농도·연속 가스/전해질"
+          ],
+          [
+            "늦은 채혈",
+            "모물질 감소 중 대사산물 손상 가능",
+            "장기 소견·산증·노출/처치 이력"
+          ],
+          [
+            "에탄올 동시 존재",
+            "삼투 기여와 대사 지연",
+            "에탄올 직접 측정·계산 반영"
+          ],
+          [
+            "ADH 차단 뒤",
+            "대사산물 생성과 모물질 지속 경과 변화",
+            "잔존 물질·장기 손상·제거 필요"
+          ],
+          [
+            "체외 제거 뒤",
+            "약물·대사산물·산염기 변화",
+            "해독제 계획·잔존/재변화·기능 회복"
+          ],
+          [
+            "AG 계산 비교",
+            "칼륨 포함 여부에 따라 수치 차이",
+            "물질별 권고의 실제 공식과 조건"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 임상독성학·응급의학 전문가 검수 미실시",
+      "특수군·개별 처방 용량/속도·국내 허가와 기관별 절차의 완결 지침이 아님"
+    ]
+  },
+  "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.toxic-alcohols.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

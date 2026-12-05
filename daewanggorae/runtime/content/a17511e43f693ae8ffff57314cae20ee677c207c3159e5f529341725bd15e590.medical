@@ -1,0 +1,206 @@
+{
+  "id": "neurosurgery.head-injury.monitoring-reassessment",
+  "subjectId": "neurosurgery",
+  "chapterId": "head-injury",
+  "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/sections/neurosurgery.head-injury.monitoring-reassessment.json",
+  "title": {
+    "ko": "중증 두부외상의 감시와 재평가",
+    "en": "Monitoring and Reassessment in Severe Head Injury"
+  },
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.lo.01",
+      "text": "중증 외상에서 진찰·영상·ICP·CPP 자료를 통합한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.lo.02",
+      "text": "치료 목표와 감시·약물·환기·감압의 위해를 비교한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.lo.03",
+      "text": "감시·감압 연구의 적용 조건과 다학제 기능 추적을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "감시가 필요한 환자와 판단의 기준점"
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.002",
+      "type": "paragraph",
+      "markdown": "중증 두부외상의 감시는 치료 가능한 악화를 조기에 발견하고, 치료의 효과와 위해를 반복 비교하기 위해 시행한다. 소생 뒤에도 의식 저하가 심하고 CT에서 외상성 병변이 확인되거나, 진찰이 제한된 상태에서 진행 위험이 큰 환자는 신경학적 관찰과 생리 감시의 필요성이 커진다. 감시 장치를 선택할 때에는 그 결과가 실제 치료 결정을 바꿀 수 있는지, 측정의 범위와 장치 관련 위험을 함께 검토한다. 기도·호흡·순환의 안정과 뇌손상 평가는 이 과정 내내 병행된다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.003",
+      "type": "paragraph",
+      "markdown": "Brain Trauma Foundation 제4판은 ICP 정보를 이용한 관리를 중증 외상 진료의 한 요소로 다루지만, 지침에 실린 모든 과거 문구가 같은 근거 수준을 갖는 것은 아니다. 과거 판에서 제시한 구체적 감시 대상 기준 중 일부는 현행 근거 기준을 충족하지 못한 권고로 별도 표시되어 있다. 이를 최신의 확정적 선정 규칙처럼 인용하지 않는다. 실제 판단에서는 소생 뒤 진찰, CT의 구조적 손상, 신경학적 변화를 관찰할 수 있는 정도와 치료 환경을 함께 고려한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.004",
+      "type": "paragraph",
+      "markdown": "침습적 ICP 감시는 연속적인 압력 변화와 치료 반응을 제공하지만 모든 뇌 영역의 상태를 직접 보여 주지는 않는다. 혈종 가까이의 국소 압박과 먼 부위의 측정값이 완전히 일치하지 않을 수 있고, 센서 위치와 영점·측정계 상태는 자료의 신뢰도에 영향을 준다. 따라서 압력 수치가 안정되어도 새 동공 변화나 편측성 악화가 생기면 구조적 원인을 다시 평가한다. 감시값은 진찰이나 영상을 대신하는 독립 판정이 아니라 서로 다른 시간·공간 범위의 관찰을 이어 주는 정보다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.005",
+      "type": "paragraph",
+      "markdown": "제4판은 중증 TBI에서 ICP가 22 mmHg를 초과하는 경우 치료하도록 권고하며, 치료 판단에 임상·CT 소견을 함께 사용하도록 한다. 이 역치는 분류를 돕지만 개별 압력 상승의 의미를 모두 담지는 못한다. 기침·자세 변화에 따른 짧은 상승인지, 반복되거나 지속되는 부담인지, 동공과 관류의 변화가 동반되는지에 따라 긴급성과 원인 평가가 달라진다. 수치가 역치에 도달할 때까지 뇌탈출 소견을 관찰만 하거나, 측정 오류를 확인하지 않고 치료 강도를 높이는 접근은 피한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "압력과 관류를 외상의 경과에 적용하기"
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.007",
+      "type": "paragraph",
+      "markdown": "뇌관류압(cerebral perfusion pressure, CPP)은 평균동맥압과 ICP의 차이로 표현되지만, 그 차이가 실제 조직 혈류나 산소 이용을 직접 측정하지는 않는다. 외상 뒤에는 자동조절과 미세순환이 손상되어 같은 CPP에서도 부위별 혈류가 다를 수 있다. 예를 들어 ICP 상승과 동시에 전신 저혈압이 발생하면 관류를 위협하는 두 요인이 겹친다. 이때 혈압을 지지하는 조치와 압력 상승의 원인 치료를 함께 검토해야 하며, 어느 한 수치의 회복만으로 전체 뇌의 대사 상태가 회복되었다고 판단하지 않는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.008",
+      "type": "paragraph",
+      "markdown": "제4판이 제시하는 성인 중증 TBI의 CPP 목표 범위는 60–70 mmHg이며, 어느 값이 적절한지는 자동조절 상태 등에 따라 달라질 수 있다. 수액과 승압제를 과도하게 사용해 CPP를 70 mmHg보다 높게 유지하려는 전략은 호흡기 위해를 늘릴 수 있어 권고되지 않는다. 따라서 목표 설정에는 뇌의 관류 위험뿐 아니라 폐·심장과 전신 순환의 부담이 함께 포함된다. 이 범위를 소아에게 그대로 적용하거나, 환자의 출혈·산소화 문제를 무시한 독립적인 숫자 처방으로 해석하지 않는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.009",
+      "type": "paragraph",
+      "markdown": "압력이 상승하면 먼저 임상 사건과 측정의 신뢰성을 대조한다. 흡인이나 기침 직후의 상승, 체위 변화, 발열·발작·통증, 저산소혈증과 환기 변화가 발생했는지 살핀다. 동시에 영상에서 진행성 혈종이나 부종, 뇌실의 변화가 의심되는지 검토한다. 일시적인 자극이 원인이면 그 사건을 조정한 뒤 반응을 볼 수 있지만, 새 국소 이상이나 지속되는 악화는 급성 구조적 원인을 찾는 재평가로 이어진다. 원인과 반응을 시간순으로 기록하면 다음 악화 때 같은 개입을 반복할 근거도 명확해진다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.010",
+      "type": "paragraph",
+      "markdown": "혈압과 ICP의 측정 시각을 맞추지 않으면 계산된 CPP의 해석이 흔들린다. 처치 전후의 수치와 파형을 비교할 때는 측정 기준과 환자의 자세, 감시계의 상태를 일관되게 확인한다. 평균값이 비슷해도 반복되는 저관류 구간이 있거나 특정 처치 직후 급격한 저하가 있을 수 있다. 연속 자료의 장점은 이런 사건의 연관성을 찾는 데 있으며, 기록의 빈틈과 장치 오류를 실제 생리 변화로 오인하지 않도록 임상 관찰과 교차 확인한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "치료 반응과 생리학적 대가"
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.012",
+      "type": "paragraph",
+      "markdown": "진통과 진정은 통증·흥분·기침에 의한 대사 수요와 압력 상승을 줄이는 데 도움이 되지만, 신경학적 진찰을 제한하고 혈압을 낮출 수 있다. 따라서 치료 뒤 ICP가 내려갔더라도 CPP와 산소화가 어떤 방향으로 변했는지 함께 확인한다. 각성 평가가 필요한 시점에는 진정의 필요성과 안전성을 다시 논의한다. 단순히 더 자주 깨우는 전략이나 지속적으로 깊게 진정하는 전략을 모든 환자에게 고정하기보다, 진행 위험과 현재의 생리 안정성에 따라 검사 가능 범위를 정한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.013",
+      "type": "paragraph",
+      "markdown": "고삼투압 치료는 혈관과 뇌조직 사이의 수분 이동 등을 통해 ICP를 낮추는 목적으로 사용되지만, 압력 감소가 곧 장기 기능 개선의 입증을 뜻하지는 않는다. 제4판은 임상 결과에 근거해 특정 고삼투압 제제를 우월한 표준으로 추천할 충분한 근거가 없다고 구분한다. 실제 관리에서는 체액·전해질과 신장 기능, 혈압 및 반복 투여 뒤 반응을 추적한다. 구체적인 제제·용량의 선택은 환자 상태와 현행 진료 체계에 따르며, 진행하는 종괴를 약물 반응만으로 계속 관찰할 근거가 되지는 않는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.014",
+      "type": "paragraph",
+      "markdown": "환기를 늘려 동맥혈 이산화탄소분압을 낮추면 뇌혈관 수축으로 ICP가 감소할 수 있지만, 동시에 뇌혈류가 줄어 허혈 위험이 높아질 수 있다. 제4판은 장기간의 예방적 과환기를 권고하지 않는다. 임박한 뇌탈출에 대한 일시적 대응과 일상적인 지속 치료를 구분해야 하는 이유가 이 생리적 교환관계에 있다. 산소포화도가 유지된다는 사실만으로 과환기에 따른 국소 관류 저하가 배제되지 않으므로, 환기 변경의 목적과 기간, 다른 감압 조치로 연결되는 계획을 함께 평가한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.015",
+      "type": "paragraph",
+      "markdown": "외상성 뇌 부종에 종양 주위 부종의 약물 전략을 그대로 적용하지 않는다. MRC CRASH 연구에서 성인 두부손상에 사용한 고용량 메틸프레드니솔론은 사망 위험을 높였고, BTF는 중증 TBI에서 예후 개선이나 ICP 감소를 위한 스테로이드 사용을 권고하지 않는다. 혈관 투과성과 염증이라는 공통 기전만으로 치료 효과를 추론할 수 없는 사례다. 다른 질환 때문에 필요한 스테로이드의 적응증과 외상성 뇌손상 자체를 치료하려는 투여 목적도 구분해 기록한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.016",
+      "type": "paragraph",
+      "markdown": "발열을 평가하고 대사 부담을 조정하는 일과 예방적 저체온으로 장기 예후를 개선하려는 전략은 다르다. POLAR 무작위시험은 성인 중증 외상에서 조기에 유도한 지속적 예방 저체온이 정상체온 관리보다 6개월 신경학적 결과를 개선하지 못했다고 보고했다. 이 결과를 발열을 방치해도 된다는 뜻으로 읽지 않으며, 반대로 체온을 더 낮추면 항상 신경 보호가 커진다고 추정하지도 않는다. 감염과 전신 상태를 함께 평가하면서 체온 관리가 초래하는 생리 변화와 합병증을 추적한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.017",
+      "type": "heading",
+      "level": 2,
+      "text": "수술과 감시 연구를 읽는 방식"
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.018",
+      "type": "paragraph",
+      "markdown": "치료에 반응하지 않는 두개내 고혈압에서는 국소 혈종 제거와 이차 감압두개절제술의 역할을 구분한다. 후자는 압력이 높아진 상태에서 두개강의 공간적 제약을 줄이는 전략이며, 수술 후 압력 감소와 기능 회복은 같은 결과가 아니다. BTF의 2020 감압 권고 갱신은 DECRA와 RESCUEicp의 자료를 반영했다. 갱신 권고는 연구 조건에 해당하는 후기 난치성 상승의 이차 감압은 사망과 기능 결과 개선을 위해 권고하지만, 조기 난치성 상승의 이차 감압은 같은 목적을 위해 권고하지 않는다. 연구마다 조기·후기 난치성 압력 상승의 정의와 등록 조건이 다르므로, 단순한 시계 시간이나 ICP 수치 하나로 모든 수술 상황을 같은 집단에 넣지 않는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.019",
+      "type": "paragraph",
+      "markdown": "RESCUEicp에서는 난치성 두개내 고혈압에 대한 감압수술이 사망을 줄였으나, 생존자 중 중증 장애 상태의 분포도 함께 달라졌다. 따라서 치료의 효과를 압력 감소 또는 생존 여부 하나로만 설명하면 중요한 결과가 누락된다. 예후 논의에는 기능 수준의 여러 범주, 평가 시점과 이후 회복의 가능성, 환자가 중요하게 여겼던 가치가 포함된다. 급성기의 의사결정은 제한된 시간 안에서 이루어지지만, 불확실성을 설명하고 이후 경과에 따라 판단을 갱신하는 과정이 필요하다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.020",
+      "type": "paragraph",
+      "markdown": "BEST:TRIP 시험은 볼리비아와 에콰도르의 중환자실에서 ICP 감시 기반의 특정 프로토콜과 영상·진찰 기반의 특정 프로토콜을 비교했고, 주 결과에서 감시 기반 전략의 우월성을 보이지 못했다. 비교군도 적극적인 치료와 반복 평가를 받았다는 점이 해석에 중요하다. 이 결과를 감시 장치가 모든 환경에서 불필요하다는 결론으로 넓히지 않는다. 측정 자료 자체의 가치와 그 자료를 이용하는 치료 체계의 효과, 연구가 수행된 자원·환자 조건을 나누어 검토해야 한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.021",
+      "type": "heading",
+      "level": 2,
+      "text": "급성기에서 기능 회복으로 이어지는 재평가"
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.022",
+      "type": "paragraph",
+      "markdown": "장기 추적의 기준은 초기 영상만이 아니라 입원 중의 임상 경과다. 신경외과·중환자팀은 재출혈과 압력 악화, 전신 합병증을 평가하고 간호팀은 반복 관찰에서 미세한 변화를 포착한다. 신경과·재활의학과와 치료팀은 발작, 의식·인지·운동 및 의사소통의 회복을 평가한다. 퇴원과 전원 시에는 마지막 신경학적 상태, 잔여 영상 병변과 필요한 재평가, 약물 및 재활 계획을 전달해야 한다. 급성기 생존을 확보한 뒤 실제 생활 기능의 회복을 계속 추적하는 연결이 치료의 다음 단계가 된다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.023",
+      "type": "paragraph",
+      "markdown": "예후는 초기 손상 부담, 저산소·저혈압의 동반, 이후의 합병증과 회복 경과에 따라 갱신된다. 약물이나 전신 상태가 반응을 가린 시점의 관찰로 장기 기능을 고정하지 않으며, 집단 수준의 위험 추정과 개인의 경과를 구분한다. 회복 과정에서는 운동 능력 외에 주의·기억·행동·정서와 수면, 보호자의 부담을 평가한다. 구조적 병변이 줄고 압력이 안정된 뒤에도 남는 장애를 측정하고 지원하는 일이 중증 두부외상의 신경외과적 평가를 장기 치료와 연결한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.024",
+      "type": "table",
+      "data": {
+        "title": "감시 자료의 상호 보완",
+        "columns": [
+          "자료",
+          "제공하는 정보",
+          "남는 한계"
+        ],
+        "rows": [
+          [
+            "반복 진찰",
+            "의식·동공·편측성의 변화",
+            "진정·근이완·전신 교란"
+          ],
+          [
+            "CT",
+            "출혈·종괴·뇌실과 수조의 구조",
+            "촬영 사이의 진행·미세 손상"
+          ],
+          [
+            "ICP·CPP",
+            "압력과 관류압의 추세·치료 반응",
+            "국소 조직 혈류·대사를 직접 측정하지 않음"
+          ],
+          [
+            "기능 추적",
+            "인지·운동·생활 활동의 변화",
+            "회복 시점과 동반 질환의 영향"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "neurosurgery.head-injury.monitoring-reassessment.b.025",
+      "type": "equation",
+      "latex": "\\Delta CPP = \\Delta MAP - \\Delta ICP",
+      "variables": {
+        "CPP": "뇌관류압, mmHg",
+        "MAP": "평균동맥압, mmHg",
+        "ICP": "두개내압, mmHg",
+        "Δ": "동일한 측정 조건에서 두 시점 사이의 변화"
+      },
+      "assumptions": [
+        "CPP=MAP−ICP의 압력 차 근사를 두 시점에 적용한다.",
+        "측정 기준과 자세가 비교 가능하고 시각이 정렬되어야 한다.",
+        "실제 뇌혈류·산소 이용 또는 자동조절 상태를 직접 계산하지 않는다."
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 신경외과 전문의 검수 미실시",
+      "실제 호스트 UI의 이동·스크롤 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

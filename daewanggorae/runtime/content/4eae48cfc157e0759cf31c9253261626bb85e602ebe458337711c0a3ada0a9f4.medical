@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure",
+  "subjectId": "medical-ethics",
+  "chapterId": "clinical-ethical-decisions",
+  "title": {
+    "ko": "비밀유지와 정보 공유의 정당화",
+    "en": "Confidentiality and Justification of Information Sharing"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/medical-ethics/chapters/clinical-ethical-decisions/sections/medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.json",
+  "learningObjectives": [
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.lo.01",
+      "text": "진료 목적·수신자·최소 필요 정보의 관계를 설명한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.lo.02",
+      "text": "동의·가족의 참여·법정 기록 열람과 정보 공유를 구별한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.lo.03",
+      "text": "중대한 위해의 윤리 논거와 국내 법률상 허용·신고 요건을 구분한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.lo.04",
+      "text": "전자기록 접근·재사용과 공개 전후 책임을 평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.001",
+      "type": "heading",
+      "text": "신뢰를 지탱하는 정보의 경계",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.002",
+      "type": "paragraph",
+      "markdown": "비밀유지(confidentiality)는 진료 과정에서 얻은 정보를 환자가 예상하지 못한 사람이나 목적으로 흘러가지 않도록 관리하는 전문직의 의무다. 환자는 고용이나 가족 관계에서 불이익을 걱정하면 중요한 증상과 생활 정보를 말하지 않을 수 있다. 정보를 보호하는 일은 진료의 자료를 충분히 얻고 지속적인 관계를 유지하는 조건이 된다. 보호 대상에는 진단명뿐 아니라 상담 내용, 검사와 치료를 받았다는 사실 및 다른 사람과의 관계에 관한 정보도 포함될 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.003",
+      "type": "paragraph",
+      "markdown": "정보를 수집할 필요와 다른 사람에게 공개할 필요는 각각 판단해야 한다. 어떤 내용이 치료 판단에 필요해 기록되었다고 해서 외부 설명에도 모두 필요한 것은 아니다. 공개를 검토할 때는 목적, 수신자, 정보의 범위와 시점을 정하고 환자의 의사 및 적용 가능한 법적 근거를 확인한다. 비밀유지는 아무 정보도 이동하지 못하게 하는 절대적인 봉쇄가 아니라, 이동의 이유와 한계를 설명할 수 있도록 통제하는 책임이다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.004",
+      "type": "paragraph",
+      "markdown": "한국의 건강 관련 개인정보는 개인정보 보호법상 민감정보에 해당한다. 같은 법 제23조는 별도 동의 또는 법령이 요구하거나 허용하는 경우 등 민감정보 처리의 근거를 규정한다. 진료라는 목적이 있다는 말만으로 모든 수집·조회·외부 제공이 정당화되는 것은 아니다. 의료법상의 정보 누설 금지와 진료기록 열람 규정도 함께 검토해야 하며, 하나의 동의서가 모든 기관과 목적의 정보 이동을 포괄한다고 가정하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.005",
+      "type": "heading",
+      "text": "진료팀 안에서도 필요한 만큼 공유하기",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.006",
+      "type": "paragraph",
+      "markdown": "다학제 진료에서는 처방, 검사 및 돌봄 계획이 안전하게 이어지도록 정보를 공유해야 한다. 그러나 같은 기관에서 일한다는 사실만으로 모든 기록에 대한 동일한 필요가 생기지는 않는다. 환자에게 직접 관여하는 업무와 필요한 정보의 관계를 확인하고, 해당 과제를 수행할 범위로 접근을 제한한다. 업무상 수신자에게 정보를 전달하는 일과 단체 대화방의 모든 구성원에게 기록 전체를 보내는 일은 수신 범위와 위험이 다르다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.007",
+      "type": "paragraph",
+      "markdown": "최소 필요 정보라는 원리는 의미 없는 최소 단어 수를 뜻하지 않는다. 약물 상호작용을 판단하는 데 관련 약물이나 장기 기능 정보가 필요하다면 이를 빼는 것이 오히려 안전을 해칠 수 있다. 반대로 투약 계획에 관계없는 상담의 세부 내용까지 일괄 전달할 이유는 없다. 정보가 없을 때 생길 임상적 위험과 정보가 공개될 때의 사생활 침해를 목적에 맞추어 비교해야 한다. 필요한 맥락을 보존하면서 과잉 공유를 줄이는 판단이다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.008",
+      "type": "paragraph",
+      "markdown": "환자가 특정 정보의 공유를 원하지 않는다면 그 이유와 걱정하는 수신자를 구체적으로 듣는다. 모든 진료를 거부한 것으로 해석하거나 반대로 아무 제한도 없는 것으로 취급하지 않는다. 정보 제한이 안전한 진료에 미칠 영향과 가능한 대안을 설명하고, 환자의 동의 범위와 적용 규정을 함께 검토한다. 치료에 필요한 공유를 논의할 때에도 환자를 배제한 상태에서 의료진의 편의만으로 범위를 정하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.009",
+      "type": "heading",
+      "text": "가족에게 알릴 정보와 환자의 선택",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.010",
+      "type": "paragraph",
+      "markdown": "가족은 돌봄과 의사소통의 중요한 협력자이지만 가족이라는 관계 자체가 모든 정보를 받을 권한을 의미하지는 않는다. 환자가 누구에게 어떤 내용을 알려도 되는지 표현할 수 있으면 이를 직접 확인한다. 보호자가 병원비를 부담하거나 매번 동행한다는 사실과 환자의 정보 공개 동의는 같은 근거가 아니다. 동석한 상황에서도 환자가 공개를 꺼리는 내용이 있을 수 있으므로 별도로 의견을 확인할 기회를 마련한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.011",
+      "type": "paragraph",
+      "markdown": "한국 의료법 제21조는 환자 본인의 기록 확인 요청과 제삼자의 열람·사본 제공을 구분하며, 예외에 해당하는 경우의 요건을 정한다. 환자의 동의서와 관계·권한을 증명하는 자료가 필요한 경우, 동의를 받을 수 없는 상태에 관한 별도 경우 등을 확인해야 한다. 친족관계만 확인하고 모든 사본을 제공하거나, 연락 담당자를 법률상 기록 수령권자로 자동 취급하지 않는다. 구체적인 서류와 예외는 해당 조항 및 하위 규정에 맞추어 적용한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.012",
+      "type": "paragraph",
+      "markdown": "가족으로부터 정보를 듣는 일과 가족에게 환자의 정보를 돌려주는 일도 구별한다. 예를 들어 가족이 복약 문제를 알려 왔다고 해서 의료진이 그 답으로 모든 진단과 상담 내용을 설명할 권한이 생기지는 않는다. 환자가 능력을 잃은 경우에는 대리결정과 환자의 가치·최선의 이익에서 다룬 권한과 참여를 확인하고, 결정과 돌봄에 필요한 범위를 검토한다. 알 권한이 있는 사람에게도 목적에 관계없는 내용을 넓게 제공하는 것은 별도 문제다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.013",
+      "type": "heading",
+      "text": "제삼자 위해에 관한 윤리적 검토",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.014",
+      "type": "paragraph",
+      "markdown": "환자의 비밀과 다른 사람의 안전이 충돌하는 상황에서는 위해의 구체성과 중대성, 발생 가능성과 긴급성을 평가한다. 막연한 불쾌감이나 의료진의 도덕적 비난만으로 예외를 정당화하지 않는다. 누구에게 어떤 위해가 우려되는지와 그 판단의 근거를 확인하고, 정보 공개가 실제로 위험을 줄일 수 있는지도 검토한다. 보호해야 할 의무를 주장하려면 공개 대상과 기대되는 예방 효과가 연결되어야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.015",
+      "type": "paragraph",
+      "markdown": "먼저 환자의 동의를 얻거나 환자와 함께 안전 계획을 세우는 등 덜 침해적인 수단을 검토한다. 그러나 동의를 구하는 과정 자체가 급박한 위해를 늘릴 수 있는지와 지연을 감당할 수 있는지도 판단해야 한다. 공개가 필요하다고 판단하더라도 피해 예방에 적절한 수신자와 정보만 선택한다. 식별할 수 있는 위협을 다루는 데 필요한 내용을 관련 기관에 전달하는 것과 환자의 과거 기록을 널리 알리는 것은 비례성이 다르다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.016",
+      "type": "paragraph",
+      "markdown": "해외 전문직 윤리 권고에서 제삼자 위해 방지를 공개의 논거로 다룬다는 사실이 곧 한국에서 동일한 공개 권한이나 의무를 만든다는 뜻은 아니다. 국내에서는 비밀유지 규정과 적용 가능한 예외, 다른 보호 의무의 법적 근거를 구체적으로 검토한다. 윤리적으로 공개를 검토할 이유가 있다는 판단과 법률상 허용·의무의 판단을 나누어 기록해야 한다. 외국의 경고 의무나 판례를 국내 모든 진료의 자동 규칙으로 적용하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.017",
+      "type": "heading",
+      "text": "법정 보고와 광범위한 공개의 차이",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.018",
+      "type": "paragraph",
+      "markdown": "의료법 제19조는 법령에 특별한 규정이 있는 경우 외에 업무상 알게 된 다른 사람의 정보 누설이나 발표를 금지한다. 따라서 외부 기관이 요청했다는 사실만으로 협조의 범위를 결정하지 않는다. 요청 주체의 권한과 목적, 요구된 정보 및 해당 예외의 조건을 확인한다. 요청이 정식 절차를 갖추었는지와 제출 범위가 근거에 맞는지를 기관의 관련 담당자와 검토하는 과정이 필요하다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.019",
+      "type": "paragraph",
+      "markdown": "법정 감염병 보고는 비밀유지와 공중보건 목적을 함께 검토하는 예다. 감염병예방법 제11조는 정해진 사실의 의료기관 내 보고와 관계 기관 신고 체계를 두며, 표본감시 대상의 처리 등 적용 구분도 포함한다. 이를 모든 감염 의심을 모든 직장이나 가족에게 알릴 의무로 확대하지 않는다. 법이 정한 대상·수신 기관·절차의 확인과, 진료·돌봄에 필요한 별도 설명의 범위를 구분한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.020",
+      "type": "paragraph",
+      "markdown": "공익이라는 표현도 수신자와 공개 방법을 무제한으로 넓혀 주지는 않는다. 법정 보고에 필요한 정보가 있다고 해서 언론이나 공개 게시판에 같은 내용을 올릴 근거가 생기는 것은 아니다. 수신 기관과 일반 대중은 정보를 이용하는 권한과 목적이 다르다. 보고 뒤에도 정보가 다른 목적으로 다시 쓰이거나 더 넓게 배포될 위험을 고려하여, 허용 범위와 책임 있는 전달 경로를 유지해야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.021",
+      "type": "table",
+      "data": {
+        "columns": [
+          "정보 이동",
+          "검토할 근거",
+          "범위의 제한"
+        ],
+        "rows": [
+          [
+            "진료팀 공유",
+            "실제 업무·진료 필요와 적절한 근거",
+            "수신자·내용을 목적에 맞춤"
+          ],
+          [
+            "가족/제삼자 제공",
+            "환자 의사·권한·기록 열람 요건",
+            "동행/비용 부담만으로 포괄 공개하지 않음"
+          ],
+          [
+            "법정 보고",
+            "해당 법령의 대상·수신 기관·절차",
+            "일반 대중 공개와 구별"
+          ],
+          [
+            "중대한 위해 방지",
+            "위험·대안·효과·국내 법적 검토",
+            "윤리 논거만으로 자동 공개 권한을 만들지 않음"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.022",
+      "type": "heading",
+      "text": "전자기록의 접근과 재사용",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.023",
+      "type": "paragraph",
+      "markdown": "전자기록은 진료 연속성을 높이지만 한 번에 많은 정보에 접근하고 복제할 수 있어 접근 권한과 실제 업무 필요를 함께 관리해야 한다. 유명인이나 지인의 기록이 궁금하다는 이유는 진료상 필요를 만들지 않는다. 개인별 접근 권한, 접속기록 확인과 필요한 보안 조치는 누가 어떤 목적으로 정보를 이용했는지 검토하는 기반이다. 비밀번호 공유처럼 사용자를 구분하지 못하게 하는 관행은 접근 책임을 흐리게 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.024",
+      "type": "paragraph",
+      "markdown": "의료법 제23조는 전자의무기록의 안전한 관리·보존과 정당한 사유 없는 개인정보 탐지·누출·변조·훼손의 금지를 규정한다. 기술적으로 화면을 열 수 있는지와 적법하고 정당하게 조회할 수 있는지는 다른 질문이다. 진료팀의 교육이나 질 향상이라는 목적을 제시할 때도 대상과 권한, 필요한 식별 정보 및 관리 방식을 따로 확인한다. 접근의 편리함을 동의나 다른 처리 근거의 대체물로 사용하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.025",
+      "type": "paragraph",
+      "markdown": "진료 자료를 전자우편이나 메신저, 외부 서비스로 옮길 때에는 수신자 오지정, 자동 동기화와 재전송 가능성을 검토한다. 이름을 지웠어도 날짜·사진·드문 질환과 사건의 조합으로 개인이 드러날 수 있다. 교육용이라고 명명하는 것만으로 비식별화나 적절한 처리 근거가 확보되지는 않는다. 목적에 필요한 정보와 승인된 경로를 사용하고, 보관과 삭제 및 접근 범위를 확인하는 것이 정보 재사용 판단의 일부다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.026",
+      "type": "heading",
+      "text": "공개 판단의 기록과 사후 책임",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.027",
+      "type": "paragraph",
+      "markdown": "정보 공개를 결정했다면 목적과 근거, 검토한 대안, 공개한 정보와 수신자 및 시점을 기록한다. 환자에게 알릴 수 있는 경우에는 공유의 이유와 범위를 설명하고, 설명하지 못했다면 그 이유를 남긴다. 기록은 공개를 한 뒤 형식적으로 정당화하는 문구가 아니라 당시의 필요와 비례성을 다른 사람이 검토할 수 있는 자료다. 새로운 정보가 생겨 공개 범위가 달라지면 같은 판단 과정을 다시 적용한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.confidentiality-disclosure.b.028",
+      "type": "paragraph",
+      "markdown": "잘못된 전송이나 부적절한 조회가 의심되면 우선 추가 노출을 줄이고 확인 가능한 사실을 보존하며 기관의 대응 절차를 따른다. 관련 법적 통지·신고 요건은 실제 사건에 맞게 확인하고, 추측만으로 피해가 없다고 단정하지 않는다. 환자 안전과 정보 보호의 문제를 숨기기 위해 기록을 삭제하거나 사실과 다르게 바꾸는 것은 문제를 해결하지 못한다. 공개 이전의 정당성 검토와 공개 이후의 책임 있는 대응은 함께 유지되어야 한다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "의료윤리·법률 전문가의 독립 검수 미실시.",
+      "법률은 확인한 조문과 적용 시점에 한정하며 개별 사건/하위 규정 전체를 검수한 것은 아님.",
+      "호스트 앱의 실제 클릭·뒤로 가기·스크롤 복원·접근성 검수 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mycology.invasive-mycoses.cryptococcus",
+  "subjectId": "mycology",
+  "chapterId": "invasive-mycoses",
+  "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.cryptococcus.json",
+  "title": {
+    "ko": "크립토코쿠스 감염과 중추신경 침범",
+    "en": "Cryptococcus Infection and Central Nervous System Involvement"
+  },
+  "learningObjectives": [
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.lo.01",
+      "text": "흡입·피막·숙주 면역과 폐/중추신경 파종을 연결한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.lo.02",
+      "text": "항원·배양·뇌척수액과 개방압의 서로 다른 질문을 설명한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.lo.03",
+      "text": "균 제거와 두개내압 관리의 목적 및 치료 단계의 차이를 구분한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.lo.04",
+      "text": "숙주별 면역 회복·IRIS와 배양 양성 재발의 평가 원리를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "폐의 감염에서 전신 파종으로"
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.002",
+      "type": "paragraph",
+      "markdown": "크립토코쿠스는 환경에서 흡입되어 폐에 감염을 형성할 수 있는 효모다. 폐에서 국소적으로 조절되거나 잠복해 있던 감염이 숙주 면역 변화와 함께 드러날 수 있고, 혈행성으로 중추신경계와 다른 장기에 파종할 수도 있다. 따라서 신경계 증상이 처음 발견된 시점이 최초 환경 노출 시점과 같지는 않다. 폐와 뇌의 병변을 각각 독립된 감염으로 가정하기보다 진입 부위와 파종 경로의 관계를 먼저 검토한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.003",
+      "type": "paragraph",
+      "markdown": "균체를 둘러싼 다당류 피막은 크립토코쿠스의 대표적 특징이며 식세포와의 상호작용 및 숙주 반응에 영향을 준다. 이 피막 성분은 항원검사의 표적이기도 하다. 따라서 피막은 병원성에 관여하는 구조인 동시에 진단에 활용되는 물질이라는 두 역할을 갖는다. 다만 검체에서 피막 항원이 검출되는 것과 살아 있는 효모가 계속 증식하는 것은 서로 다른 관찰이다. 항원과 배양 결과를 분리하여 해석해야 치료 뒤 남는 신호를 이해할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.004",
+      "type": "paragraph",
+      "markdown": "Cryptococcus neoformans와 C. gattii는 중요한 원인체이며 균종과 숙주 분포에는 차이가 있다. 진행된 HIV 감염, 장기이식, 면역억제 약물 사용은 위험을 높이지만 명백한 면역저하가 없는 사람에게도 질환이 생길 수 있다. 특히 C. gattii와 관련된 폐 또는 뇌의 종괴성 병변이 가능하므로 면역저하가 뚜렷하지 않다는 이유로 배제하지 않는다. 균종은 병변과 경과를 이해하는 단서이지 특정 숙주에게만 감염된다는 절대 경계는 아니다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.005",
+      "type": "paragraph",
+      "markdown": "폐 감염은 결절이나 침윤으로 발견될 수 있고 호흡기 증상이 크지 않은 경우도 있다. 폐 병변에서 크립토코쿠스가 확인되면 폐에만 국한되어 있는지와 파종 가능성을 구분하는 평가가 필요하다. 혈중 항원, 혈액배양, 신경학적 증상과 숙주 상태가 중추신경 평가의 필요를 판단하는 데 관여한다. 단순촬영에서 보이는 폐 병변의 크기만으로 뇌척수액의 상태를 예측할 수 없으므로 해부학적으로 다른 구획의 자료를 각각 확인한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "수막 침범과 두개내압의 임상적 의미"
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.007",
+      "type": "paragraph",
+      "markdown": "크립토코쿠스 수막염은 아급성 두통, 발열과 전신 쇠약으로 나타날 수 있으며 경부강직이 뚜렷하지 않을 수 있다. 숙주 면역이 심하게 저하되어 있으면 뇌척수액의 염증세포 반응도 작을 수 있어, 세포 수가 낮은 결과를 근거로 진균 수막염을 배제하기 어렵다. 의식 변화, 시각·청각 이상, 뇌신경 증상은 중추신경 손상을 시사한다. 증상의 강도와 염증세포 수가 균 부담에 비례한다고 가정하면 위험한 감염을 놓칠 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.008",
+      "type": "paragraph",
+      "markdown": "수막 감염에서는 뇌척수액의 흐름과 흡수 장애가 두개내압 상승으로 이어질 수 있다. 두통이나 시력 저하가 악화하는 상황은 항진균제의 활성만으로 설명되지 않으며 압력 자체의 영향을 평가해야 한다. 진단 목적의 요추천자에서 개방압을 측정하면 검체의 미생물학적 정보와 압력 정보를 함께 얻을 수 있다. 뇌척수액의 배양과 세포 수만 확인하고 압력을 기록하지 않으면 치료 가능한 손상 경로 하나를 놓치게 된다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.009",
+      "type": "paragraph",
+      "markdown": "두개내압 상승의 관리는 진균 제거와 병행하는 치료 목표다. 적절한 상황에서 치료적 뇌척수액 배액은 압력을 낮추고 증상을 개선하는 데 사용되며, 지속되는 압력 문제에는 배액이나 단락술 등 추가 방법이 필요할 수 있다. 이것은 모든 두개내 병변에 요추천자를 일률적으로 시행한다는 의미가 아니다. 의식 변화와 국소 신경학적 소견, 영상에서의 폐쇄나 종괴 효과, 시술 안전성을 함께 평가하고 그 원인에 맞게 압력을 조절한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.010",
+      "type": "paragraph",
+      "markdown": "크립토코쿠스 수막염의 압력 조절을 일반적인 뇌부종 약물로 자동 대체할 수는 없다. 만니톨이나 아세타졸아미드, 통상적 스테로이드 사용이 이 질환의 압력 문제를 같은 방식으로 해결한다는 근거는 없으며 위해가 생길 수 있다. 다만 면역회복염증증후군이나 종괴성 병변처럼 별도의 염증 상황에서 검토되는 치료는 구분해야 한다. 적용 목적을 분명히 하면 항진균 치료, 뇌척수액 배액, 특정 염증의 조절을 하나의 처치로 혼동하지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "항원·현미경·배양을 구획별로 해석한다"
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.012",
+      "type": "paragraph",
+      "markdown": "크립토코쿠스 항원(cryptococcal antigen, CrAg) 검사는 혈액과 뇌척수액 등에서 피막 성분을 확인하는 데 사용된다. 혈액 양성은 감염 가능성과 파종 위험 평가에 기여하지만 중추신경 침범의 정도와 개방압을 직접 알려주지 않는다. 뇌척수액 검사는 해당 구획의 항원과 배양, 세포·단백·당 및 압력 정보를 더한다. 각 검사가 제공하는 정보를 연결하면 혈중 항원만으로 뇌척수액 평가를 끝내는 해석을 피할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.013",
+      "type": "paragraph",
+      "markdown": "배양에서 효모가 자라면 생존 균의 존재를 확인하고 동정 및 필요시 감수성 평가를 진행할 수 있다. 현미경에서 효모가 보이는 것은 빠른 단서지만 낮은 균 부담에서는 보이지 않을 수 있다. 항원검사가 양성인데 현미경이 음성인 결과는 검사 표적과 검출 한계가 다르다는 점에서 설명된다. 배양은 시간이 걸리므로 초기 판단은 숙주와 증후군, 항원 자료를 바탕으로 이루어지며, 이후 생존 균에 대한 결과가 진단과 치료 반응의 해석을 보완한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.014",
+      "type": "paragraph",
+      "markdown": "치료 뒤 혈액이나 뇌척수액 항원이 계속 양성일 수 있어 항원 역가가 남았다는 사실을 곧바로 치료 실패로 읽지 않는다. 세포벽·피막 성분이 남는 시간과 배양에서 생존 균이 사라지는 시간은 같지 않다. 반대로 두통이 악화했다면 항원 추세만 보지 않고 압력 상승, 배양 양성 재발, 면역회복 관련 염증과 다른 병인을 나누어 평가한다. 같은 임상 악화라도 원인에 따라 항진균제 강화와 압력 조절, 염증 관리의 필요가 달라진다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.015",
+      "type": "paragraph",
+      "markdown": "혈중 항원이 증상보다 먼저 발견되는 고위험 HIV 환자에서는 임상 질환을 예방하기 위한 평가와 선제 치료의 맥락이 있다. 이 접근의 대상과 근거를 일반인의 무증상 선별검사로 확장하지 않는다. 특히 항원 양성자가 신경계 증상이 없는 것처럼 보이더라도 실제 중추신경 침범 여부를 확인할 필요가 있을 수 있다. 증상 유무, 항원 결과와 검사 접근성이 함께 작용하며, 증상성 수막염에 대한 치료를 무증상 항원혈증의 관리와 같은 강도로 취급하지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "치료 단계를 나누는 이유"
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.017",
+      "type": "paragraph",
+      "markdown": "중추신경계 크립토코쿠스증의 치료는 유도, 공고, 유지 단계로 구성된다. 유도 치료는 초기의 높은 생존 균 부담을 빠르게 줄이려는 목적을 갖고, 공고 치료는 남아 있는 감염을 안정적으로 조절하며, 유지 치료는 숙주 회복 전의 재발 위험을 낮춘다. 각 단계가 다른 기간과 약물 전략을 갖는 이유는 치료 시작 직후의 문제와 균 부담이 줄어든 뒤의 문제가 다르기 때문이다. 증상이 호전되었다는 이유만으로 뒤의 단계를 생략하면 재발 위험이 남는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.018",
+      "type": "paragraph",
+      "markdown": "암포테리신 B와 플루시토신 등을 사용하는 유도 치료는 조합의 효과와 독성 감시를 함께 고려한다. 신장 기능과 전해질, 혈구 수의 변화는 투여의 안전성과 실제 노출에 영향을 준다. 약물 이름만 같더라도 제형과 투여 일정이 다르면 근거와 감시 조건이 달라질 수 있다. 성인 HIV 수막염에서 자원 환경에 맞추어 검증된 요법을 비HIV 숙주나 다른 장기 감염에 자동 적용하지 않고, 대상군과 감염 범위에 맞는 근거를 확인한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.019",
+      "type": "paragraph",
+      "markdown": "임상 호전과 배양 결과, 압력 조절 및 면역 회복은 치료 단계 전환을 판단하는 서로 다른 축이다. 신기능 악화로 투약이 불충분해지거나 플루시토신 투여가 중단되면 계획한 유도 치료와 실제로 받은 치료가 달라진다. 이후 평가에서는 처방된 일정만이 아니라 실제 투여 이력과 독성 때문에 바뀐 부분을 확인해야 한다. 치료 중 남은 불확실성을 기록하면 증상 재발 시에 새 감염과 불충분한 초기 치료를 구분하는 데 도움이 된다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.020",
+      "type": "heading",
+      "level": 2,
+      "text": "면역 회복은 시점에 따라 다른 결과를 만든다"
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.021",
+      "type": "paragraph",
+      "markdown": "진행된 HIV 감염에서 항레트로바이러스 치료는 장기적인 방어 회복에 필요하지만, 크립토코쿠스 수막염에서 너무 이른 시작은 해로운 중추신경 염증과 관련될 수 있다. 따라서 항진균 치료 시작과 면역 회복 치료 시작을 항상 같은 날의 일로 묶지 않는다. 시작 시점에는 균 조절, 압력과 임상 경과 및 해당 지침의 조건이 관여한다. 이 원리를 HIV 비관련 환자의 면역억제 약물을 일괄 중단하는 규칙으로 옮겨서도 안 된다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.022",
+      "type": "paragraph",
+      "markdown": "면역회복염증증후군에서는 이전에 감염된 부위의 염증이 악화할 수 있어 미생물학적 재발과 감별해야 한다. 이식 환자에서도 면역억제의 급격한 변화가 염증과 이식편 문제를 동시에 바꿀 수 있다. 악화를 평가할 때에는 약물 순응도와 상호작용, 뇌척수액 배양, 압력과 영상을 함께 검토한다. 배양이 음성이라는 사실과 염증성 악화라는 진단을 동일시하지 않고, 다른 감염이나 비감염성 병변을 설명할 자료가 있는지도 확인한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.023",
+      "type": "paragraph",
+      "markdown": "추적 관찰에서는 재발 여부 외에 시력·청력, 인지 기능과 일상 기능의 변화를 평가한다. 균을 조절했더라도 압력과 염증으로 생긴 신경 손상이 남을 수 있으므로 항진균제 반응과 기능 회복의 속도는 다를 수 있다. 폐나 뇌의 종괴성 병변도 임상·미생물학적 호전보다 오래 영상에 남을 수 있다. 잔여 영상 하나만으로 약물 실패를 선언하지 않으면서도 새로운 증상과 압력 이상을 놓치지 않는 관찰이 필요하다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.cryptococcus.b.024",
+      "type": "table",
+      "data": {
+        "title": "크립토코쿠스 관리의 병행 목표",
+        "columns": [
+          "대상",
+          "평가 지표",
+          "치료 목적"
+        ],
+        "rows": [
+          [
+            "생존 균",
+            "배양·임상 경과",
+            "유도→공고→유지"
+          ],
+          [
+            "중추신경 압력",
+            "개방압·신경/시각 증상",
+            "뇌척수액 흐름과 압력 조절"
+          ],
+          [
+            "면역 회복",
+            "숙주·치료 시점·염증",
+            "재발 위험과 IRIS 균형"
+          ],
+          [
+            "잔여 항원/영상",
+            "배양·기능 변화와 대조",
+            "잔여 신호와 실패 구별"
+          ]
+        ]
+      }
+    }
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "감염내과·해당 장기 전문의의 독립 검수 미실시",
+      "국내 검사법·감수성 판정 체계와 가용 약제 및 숙주별 상세 진료의 별도 검토 필요"
+    ]
+  }
+}

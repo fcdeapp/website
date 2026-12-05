@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ophthalmology.glaucoma.aqueous-neuropathy",
+  "subjectId": "ophthalmology",
+  "chapterId": "glaucoma",
+  "path": "domains/09-clinical-diagnostics/subjects/ophthalmology/chapters/glaucoma/sections/ophthalmology.glaucoma.aqueous-neuropathy.json",
+  "title": {
+    "ko": "방수 역학과 녹내장성 시신경 손상",
+    "en": "Aqueous Humor Dynamics and Glaucomatous Optic Neuropathy"
+  },
+  "learningObjectives": [
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.lo.01",
+      "text": "방수 생성과 두 유출 경로를 안압 변화 및 치료 표적에 연결한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.lo.02",
+      "text": "사상판과 망막신경절세포 축삭의 손상을 구조 소견과 연결한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.lo.03",
+      "text": "고안압증과 녹내장성 신경병증을 구분하고 측정 안압의 한계를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.001",
+      "type": "heading",
+      "text": "방수의 순환과 압력이 정해지는 과정",
+      "level": 2
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.002",
+      "type": "paragraph",
+      "markdown": "방수(aqueous humor)는 수정체와 각막 사이의 공간을 채우며 투명한 안구 앞부분의 환경을 유지하는 액체다. 섬모체의 비색소상피에서 생성되어 홍채 뒤의 후방으로 들어오고, 동공을 지나 홍채 앞의 전방으로 이동한다. 여기서 후방은 유리체가 있는 안구 뒤쪽 전체를 뜻하지 않는다. 홍채와 수정체 사이의 작은 공간을 가리킨다. 이 구분은 방수가 어디에서 막힐 때 두 공간 사이에 압력 차가 생기는지 이해하는 데 필요하다. 방수의 이동 경로와 각막·수정체의 광학적 역할은 같은 구조를 서로 다른 기능의 관점에서 보는 설명이다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.003",
+      "type": "paragraph",
+      "markdown": "전방에 도달한 방수의 상당 부분은 홍채와 각막이 만나는 전방각의 섬유주를 통과하여 쉴렘관과 집합관, 정맥 계통으로 빠져나간다. 이 경로는 출구가 눈에 보이는지뿐 아니라 조직을 통과하는 저항에 의해 유량이 달라진다. 또 다른 부분은 섬모체근 사이와 맥락막 위 공간 등을 지나는 포도막공막 경로로 이동한다. 두 경로의 기여는 생리적 상태와 약물에 따라 달라질 수 있다. 따라서 전방각이 열려 있다는 소견은 방수가 충분히 잘 빠져나간다는 기능 검사 결과와 같지 않다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.004",
+      "type": "paragraph",
+      "markdown": "안압(intraocular pressure, IOP)은 방수의 생성과 유출이 이루는 균형에서 결정된다. 일정한 생성량에서도 유출 저항이 높아지거나 방수가 도달하는 정맥 쪽 압력이 올라가면 더 높은 안압에서 균형이 형성될 수 있다. 안구가 팽팽해 보이는지보다 실제 압력을 측정하는 이유도 여기에 있다. 생성 억제와 유출 촉진은 모두 안압을 낮출 수 있지만 작용하는 위치가 다르다. 약물이나 수술을 선택할 때에는 현재 제한되는 경로가 무엇인지와 어느 경로를 바꾸어 효과를 얻을지를 연결해야 한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.005",
+      "type": "paragraph",
+      "markdown": "개방각에서는 홍채가 섬유주 입구를 덮지 않은 상태에서도 유출 조직의 기능 저하로 저항이 증가할 수 있다. 폐쇄각에서는 주변 홍채가 섬유주와 접촉하여 방수가 출구에 접근하는 과정부터 제한된다. 두 상태 모두 안압 상승으로 나타날 수 있지만 해결해야 할 해부학적 조건은 다르다. 방수 생성을 줄여 압력을 낮추었다고 해서 홍채의 접촉이나 유착이 반드시 풀리는 것은 아니다. 폐쇄각의 해부학적 기전과 평가는 이런 공간적 차이를 진찰과 원인 치료로 연결한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.006",
+      "type": "heading",
+      "text": "압력을 받는 시신경유두와 사상판",
+      "level": 2
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.007",
+      "type": "paragraph",
+      "markdown": "망막신경절세포의 축삭은 망막 표면을 따라 모여 시신경유두를 통해 안구를 떠난다. 유두에서는 신경섬유가 공막의 통로를 지나고, 사상판(lamina cribrosa)의 구멍과 지지 조직 사이를 통과한다. 이 부위는 안구 내부와 뒤쪽 조직의 서로 다른 압력 환경 사이에 놓인 연결부다. 축삭은 여기에서 기계적 부하와 혈액 공급, 주변 세포의 지지를 함께 받는다. 안구 광학·망막과 시각경로에서 설명한 정보 전달 경로 가운데, 녹내장은 특히 이 신경절세포와 축삭 계통의 손상을 다룬다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.008",
+      "type": "paragraph",
+      "markdown": "압력이 가해지면 사상판과 주변 공막의 모양 및 응력 분포가 변할 수 있다. 같은 안압에서도 조직의 두께와 경직도, 유두의 형태와 과거 손상에 따라 축삭이 받는 부담은 달라진다. 사상판의 변형은 축삭 수송과 세포의 유지 환경을 교란하는 경로로 이해된다. 그러나 임상에서 안압 하나를 측정하여 특정 축삭에 작용한 힘이나 손상 정도를 직접 계산할 수는 없다. 압력은 바꿀 수 있는 중요한 위험요인이고, 실제 신경 손상은 유두·망막신경섬유층과 기능의 변화로 별도로 확인한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.009",
+      "type": "paragraph",
+      "markdown": "축삭은 긴 돌기를 유지하기 위해 에너지와 물질 수송을 필요로 한다. 수송과 대사 환경이 흔들리면 안구 안의 압력 변화가 신경세포의 생존 문제로 이어질 수 있다. 혈관 조절, 산화 스트레스와 신경교세포의 반응도 손상 및 조직 재구성에 관여하는 것으로 이해되지만 환자마다 각 경로의 기여를 분리해 측정하기는 어렵다. 기전에 대한 설명과 특정 신경보호 치료의 효과 입증은 다른 단계다. 임상적으로는 안압 저하의 이득을 확인하면서 구조·기능의 경과를 추적하는 접근이 중심을 이룬다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.010",
+      "type": "paragraph",
+      "markdown": "녹내장성 변화에서는 신경망막테가 국소적으로 얇아지거나 패이고, 망막신경섬유층에 쐐기 모양의 결손이 나타날 수 있다. 축삭이 모이는 유두의 변화와 섬유가 지나온 망막의 변화가 서로 연결되는 것이다. 한편 큰 유두에서는 생리적인 중심 함몰도 클 수 있으므로 함몰의 크기만으로 축삭 소실을 판단하기 어렵다. 남아 있는 테의 모양과 두께 분포, 양안 차이 및 이전 기록과의 변화를 살피는 편이 손상을 해석하는 데 더 직접적이다. 관찰할 조직과 비교할 기준을 먼저 정해야 한다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.011",
+      "type": "heading",
+      "text": "고안압과 녹내장은 서로 다른 진단 질문이다",
+      "level": 2
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.012",
+      "type": "paragraph",
+      "markdown": "고안압증(ocular hypertension)은 안압이 높지만 확인된 녹내장성 구조·기능 손상이 없는 상태를 가리킨다. 반대로 통상적인 안압 범위에서 녹내장성 손상이 나타나는 환자도 있다. 인구 집단의 압력 분포를 나누는 경계와 한 눈이 견딜 수 있는 압력은 같은 개념이 아니다. 따라서 안압 수치만으로 질환을 확정하면 고안압증을 모두 신경 손상으로 분류하거나 정상안압 표현형을 놓칠 수 있다. 측정한 압력과 확인된 손상, 향후 진행 위험을 구분하면 진단과 치료의 이유가 명확해진다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.013",
+      "type": "paragraph",
+      "markdown": "고안압증 치료 연구인 OHTS는 녹내장성 손상이 없던 고안압 성인에서 안압 저하가 발병을 지연하거나 줄일 수 있음을 보였다. 이 결과는 안압이 변형 가능한 위험요인이라는 근거이지만 고안압증 환자를 모두 같은 강도로 치료해야 한다는 결론은 아니다. 연구에 포함된 압력과 연령, 발병 위험 및 관찰 기간을 고려해야 한다. 아직 손상이 없는 환자에게서는 앞으로 시기능을 잃을 가능성과 치료의 장기 부담을 비교한다. 이미 손상이 확인된 환자에서는 남은 기능과 진행 속도가 선택에 더 직접적으로 들어간다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.014",
+      "type": "paragraph",
+      "markdown": "한 번 측정한 안압은 시간에 따라 변하는 압력의 한 장면이다. 측정 시각과 자세, 점안 시점 및 측정 방법이 결과에 영향을 준다. 진료실에서 낮게 측정되었다고 하루 전체의 노출이 같았다고 추정할 수 없고, 높게 나왔다고 그 값이 지속되었다고 가정할 수도 없다. 그렇다고 모든 환자에게 복잡한 연속 측정이 필요한 것은 아니다. 구조·기능의 진행과 기존 압력 기록이 어긋날 때 측정의 반복성과 시점, 약물 노출을 다시 검토하는 방식으로 정보의 공백을 줄인다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.015",
+      "type": "paragraph",
+      "markdown": "안압계는 안구 내부에 센서를 직접 넣는 대신 각막을 변형시키는 힘 등에서 압력을 추정한다. 각막의 두께와 생체역학, 수술 또는 병변은 측정값의 해석을 바꿀 수 있다. 이 때문에 얇은 각막에서 얻은 압력을 단순한 수식으로 일괄 보정하면 실제 조직 특성을 충분히 반영하지 못한다. 각막 정보는 측정의 맥락과 위험 평가에 활용하고, 신경 손상의 유무는 다른 자료와 연결하여 판단한다. 각막을 통과해 얻은 측정값과 시신경이 경험한 부하 사이에는 이러한 해석 과정이 필요하다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.016",
+      "type": "heading",
+      "text": "신경 손상을 압력의 치료 반응과 함께 읽기",
+      "level": 2
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.017",
+      "type": "paragraph",
+      "markdown": "녹내장의 기능 이상은 중심 시력표가 잘 보이는 동안에도 나타날 수 있다. 손상된 축삭이 담당하는 시야 위치와 양안의 보완, 변화에 대한 적응 때문에 환자가 초기 결손을 자각하지 못하는 경우도 있다. 따라서 증상이 없다는 사실이 기능이 정상이라는 확인을 대신하지 않는다. 반대로 흐리게 보인다는 호소는 굴절과 각막·수정체 또는 망막의 다른 문제로도 생긴다. 구조와 기능을 실제로 측정하여 증상의 원인을 정리하면, 녹내장이라는 진단 아래 다른 시력 저하 원인이 가려지는 일을 줄일 수 있다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.018",
+      "type": "paragraph",
+      "markdown": "안압 저하는 앞으로의 손상 위험을 줄이는 치료 목표이며 이미 소실된 축삭을 다시 만든다는 의미가 아니다. 치료 후 시야 수치가 조금 좋아졌다면 검사 학습과 변동, 광학 매체의 상태를 함께 검토한다. 반대로 현재 안압이 목표에 가까워도 반복되는 구조·기능 악화가 확인되면 그 목표의 적절성을 다시 판단해야 한다. 치료의 생리적 반응과 질환의 장기 경과를 서로 다른 시간축에서 관찰하는 것이다. 시신경·망막신경섬유층과 시야 평가는 이 두 시간축을 비교할 자료를 확보하는 과정이다."
+    },
+    {
+      "id": "ophthalmology.glaucoma.aqueous-neuropathy.b.019",
+      "type": "paragraph",
+      "markdown": "최초 기록에는 압력뿐 아니라 전방각의 상태와 유두·망막신경섬유층, 기능 검사의 기초 자료가 필요하다. 나중에 진행이 의심될 때 무엇과 비교하는지가 진단의 신뢰도를 좌우하기 때문이다. 고안압증, 녹내장 의심 상태, 확인된 녹내장은 당시 확보된 증거의 차이를 표현한다. 경계에 있는 결과는 반복 관찰로 분명해질 수 있으며 새로운 소견에 따라 분류가 바뀔 수 있다. 안압을 낮추는 치료를 했는지와 녹내장성 신경 손상을 확정했는지는 기록에서도 구분하여 이후 판단의 출발점을 보존한다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 안과 전문의 검수 미실시; 사상판 병태생리의 개인별 기여는 확정하지 않았다."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "ophthalmology.glaucoma.structure-function",
+    "ophthalmology.glaucoma.open-angle",
+    "ophthalmology.glaucoma.angle-closure",
+    "ophthalmology.glaucoma.secondary-treatment"
+  ],
+  "prerequisites": [
+    "ophthalmology.vision.optics-pathway"
+  ]
+}

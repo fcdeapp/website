@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "otolaryngology.rhinology.chronic-rhinosinusitis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.002",
+      "sourceSha256": "9aa00a96f0cc2579dd69d7b07413aca3f39bf1616ffaf27374fb34d107f29e35",
+      "sourceLengthUtf16": 300,
+      "annotations": [
+        {
+          "id": "ann.5cbbcb17d908deb0e69d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 173,
+            "end": 212,
+            "exact": "임상 진단에서는 내시경이나 CT 등으로 염증의 객관적 근거를 확인한다.",
+            "prefix": "박감과 후각 저하가 다른 증상에 해당한다. ",
+            "suffix": " 오랜 코막힘과 두통만 기록하면 비염이나 일"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "증상과 객관화의 결합",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.003",
+      "sourceSha256": "c965dbd666b682a6838aff03746cbd4ebd3d924128397e346a4ad9f96aa1f608",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.004",
+      "sourceSha256": "c75dddb71130098bc19d2716f739983d2ce0c851b41c7639f20fd7bcef831eda",
+      "sourceLengthUtf16": 275,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.006",
+      "sourceSha256": "2c889fb2453b18bb161a896865bc2e4ed252f24b97a749b4f0dc7c32ce8d1739",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.455f3dbfa5e7c7426a85",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 164,
+            "end": 169,
+            "exact": "편측 종괴",
+            "prefix": " 돌출 조직이 같은 염증성 용종은 아니다. ",
+            "suffix": "나 출혈성·불규칙한 병변은 종양과 다른 국소"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D07.unilateral-mass",
+          "targetDocumentId": "otolaryngology.rhinology.complications-unilateral"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.007",
+      "sourceSha256": "0aa90b4dce9a0d8bc9973b1d6ef8e0fc24b58458c3b4f96dad6b0e40db889eab",
+      "sourceLengthUtf16": 301,
+      "annotations": [
+        {
+          "id": "ann.96275adf8abc4034c80a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 181,
+            "end": 214,
+            "exact": "용종 유무와 제2형 염증 여부는 완전히 같은 분류가 아니다.",
+            "prefix": "면서 반복 염증을 유지할 수 있다. 그러나 ",
+            "suffix": " 비용종 환자의 염증 양상에는 지역과 개인에"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "표현형과 내재형 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.008",
+      "sourceSha256": "3ef94a8a12f5df3039dc106d2e11bc8260397bfede27cb049924d54aa576596d",
+      "sourceLengthUtf16": 285,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.010",
+      "sourceSha256": "9ebe8b9c0736664225d984cd601a77dade1fc9f585e21400839646cd9438e51b",
+      "sourceLengthUtf16": 282,
+      "annotations": [
+        {
+          "id": "ann.7bda2b003f99936b31f0",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 251,
+            "end": 272,
+            "exact": "감작과 해당 장기 염증을 연결하는 근거",
+            "prefix": "입 항원 알레르기 하나로 설명하지 않는다. ",
+            "suffix": "가 각각 필요하다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D07.clinical-sensitization-context",
+          "targetDocumentId": "immunology.hypersensitivity.allergy-test-context"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.011",
+      "sourceSha256": "a58e258ef3e71e8e94bdc5bf182b2edceefffc8b6cd791d15c34edc4d7b030ba",
+      "sourceLengthUtf16": 286,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.012",
+      "sourceSha256": "0d6e955d7b39e4fddd7c36b3a192392fb12f19cf0b48d8c6a3f2e0949c232db9",
+      "sourceLengthUtf16": 283,
+      "annotations": [
+        {
+          "id": "ann.b0c022bc892db3a9ddef",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 89,
+            "end": 98,
+            "exact": "일차섬모운동이상증",
+            "prefix": "는 단서다. 임상 맥락에 따라 항체 결핍, ",
+            "suffix": ", 낭성섬유증 등의 평가를 검토한다. 면역검"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D07.sinonasal-ciliary-dysfunction",
+          "targetDocumentId": "otolaryngology.rhinology.mucosa-drainage"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.014",
+      "sourceSha256": "04411da7038208c171600927b0ef648cf8e152a867ff9232ea58ee5c19b21ebb",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.015",
+      "sourceSha256": "9389391e3e59bb9307b64b13b85da7b421884a94df5b31b65a898715586e21c7",
+      "sourceLengthUtf16": 289,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.016",
+      "sourceSha256": "bbe31c1e6b43f7cdea934b60dd4866d2c4e1f6853b50f64ad76e9b9a80351692",
+      "sourceLengthUtf16": 297,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.018",
+      "sourceSha256": "25005d8cd8982f030aa9025288e08329ff1f67367d7818587aaf303886fba5f0",
+      "sourceLengthUtf16": 285,
+      "annotations": [
+        {
+          "id": "ann.a36b96e967d512aae07e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 51,
+            "end": 121,
+            "exact": "급성 악화가 없는 만성 비부비동염에 항균제를 일상적으로 사용하거나, CT 또는 수술의 필수 전제처럼 투여하지 않도록 권고한다.",
+            "prefix": "뜻이 아니다. 2025년 미국 성인 지침은 ",
+            "suffix": " 화농성 악화와 면역저하 등으로 감염 평가가"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "2025 성인 권고의 적용 조건",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.019",
+      "sourceSha256": "1a15b1d206bbc5e4343be0c5c8432ec9f8fea769aa07ab181fc43ccc609aa321",
+      "sourceLengthUtf16": 285,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.020",
+      "sourceSha256": "bf0c385fc76b112e3dffb8662a821ca37e22865f80c9eeefb372572d9607f030",
+      "sourceLengthUtf16": 303,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.chronic-rhinosinusitis.b.021",
+      "sourceSha256": "ea994bb7583103d6810d1b8d0d49d03298f6d58ffc7d2e79eea2030157b68c5d",
+      "sourceLengthUtf16": 293,
+      "annotations": []
+    }
+  ]
+}

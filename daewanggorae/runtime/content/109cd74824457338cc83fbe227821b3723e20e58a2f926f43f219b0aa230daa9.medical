@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "mycology.invasive-mycoses.invasive-aspergillosis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.002",
+      "sourceSha256": "98e987195ca0e353a9012bbb5badad2074ac9a4b9b92cd382f31d47e41df8719",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.003",
+      "sourceSha256": "6d84f2e866261de7ea4fab29fda809eb203ec21672a697db653f2520c91c35d1",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.4d86b664076c4bba968b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 60,
+            "end": 65,
+            "exact": "호중구 수",
+            "prefix": " 폐실질과 혈관으로 침범할 위험이 커진다. ",
+            "suffix": "가 회복되어도 스테로이드나 다른 면역억제제의"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.deficiency.pattern-based-evaluation",
+          "targetDocumentId": "immunology.deficiency.pattern-based-evaluation"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.004",
+      "sourceSha256": "96ac6054528add05080198cc9aef3be4930aebee6e210a40e10201dc697b9448",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.006",
+      "sourceSha256": "e6029f1195b0a31d858dd7f97e9a99bb2bfd48409cdc790b333f3948e0dd2aba",
+      "sourceLengthUtf16": 214,
+      "annotations": [
+        {
+          "id": "ann.73b405459aaeedcc3dd1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 28,
+            "exact": "균사가 혈관벽을 침범하면 혈전과 관류 장애가 생기고",
+            "prefix": "",
+            "suffix": " 그 주변에서 출혈과 조직 괴사가 발생할 수"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "혈관 침범의 손상 경로",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.007",
+      "sourceSha256": "1bda23650903d4840729b186562d145a90ea9465262138628a44964610e04882",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.008",
+      "sourceSha256": "ba757da2f96fa42c7c32d087808c6110ae7ea0637fbc777b4aa068d46c3af6e0",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.010",
+      "sourceSha256": "cc9726cb18eaedb4c5ed54b118e6e04f9e252033823481393c80dd82a5d3eaca",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.011",
+      "sourceSha256": "8a6c5040800808e8a9008f02ed029a6ed6e8b7bf063528d2f1e2712a60678b50",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.012",
+      "sourceSha256": "3196f5299727b37bddfc70fee7416b9b1efe3a4574b842bb77409772d72a99cb",
+      "sourceLengthUtf16": 267,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.014",
+      "sourceSha256": "18765b93dd5b223c8c90eba74dbbe1e54c7330732b7159c60c8c85cb0034d91e",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.015",
+      "sourceSha256": "02c58f4b6bfb78d21561277c9d76f00be7be2de4eb517c8fe8fe227375da8272",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.016",
+      "sourceSha256": "4061dca8b0fb44f276ae2b4bc8e0b553ddc9ef46a3f7b5317730e3d4f2c881aa",
+      "sourceLengthUtf16": 213,
+      "annotations": [
+        {
+          "id": "ann.039725628d5710797634",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 59,
+            "end": 105,
+            "exact": "예방 중의 혈청 GM 음성이 새 호흡기 병변의 진균 원인을 충분히 배제하지는 않는다",
+            "prefix": "과 배양의 검출 가능성이 달라진다. 따라서 ",
+            "suffix": ". 양성의 경우에도 다른 진균과의 교차반응,"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "선행 항진균제와 혈청 항원의 한계",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.017",
+      "sourceSha256": "2c71b6971aff581075afcff0fc94a0620648c52a6f60f93b6b4d9e56114e5ecf",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.4d340c4954266d1d8ebd",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 200,
+            "end": 207,
+            "exact": "표현형 감수성",
+            "prefix": "지는 않는다. 배양을 얻을 기회를 유지하면 ",
+            "suffix": "과 분자 표지를 연결할 수 있다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.mycology.invasive-mycoses.diagnostic-susceptibility",
+          "targetDocumentId": "mycology.invasive-mycoses.diagnostic-susceptibility"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.019",
+      "sourceSha256": "1ab75f5ea36a207d1a3904eaac9f6eed5058ff8400c3e1f6d54db87ee9e50078",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.2680f0c4f0a45ce94700",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 158,
+            "end": 164,
+            "exact": "뮤코르진균증",
+            "prefix": "균 감염에 그대로 적용할 수는 없다. 특히 ",
+            "suffix": "과의 감별은 선택한 약제가 원인체를 충분히 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.mycology.invasive-mycoses.mucorales-pneumocystis",
+          "targetDocumentId": "mycology.invasive-mycoses.mucorales-pneumocystis"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.020",
+      "sourceSha256": "1d5dedd22ec6c151aa3ddcaf21ab5b5a5dcba0ac57668f0b00bcfa415c9911cc",
+      "sourceLengthUtf16": 252,
+      "annotations": [
+        {
+          "id": "ann.52ee7e8a0829f0085eaa",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 201,
+            "end": 230,
+            "exact": "채혈 시점, 투약 이력, 간기능과 상호작용을 확인해야",
+            "prefix": "성과 면역 회복을 대신 평가하지는 않는다. ",
+            "suffix": " 농도 측정이 처방 조정의 근거가 된다."
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "약물농도 해석 조건",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.021",
+      "sourceSha256": "d84bbf42cebf7bdcec646ab4c03ccc10803ef638d678c45f2e557ad2c686aef3",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.023",
+      "sourceSha256": "dfba5970aa95ee04fb1a4ab4b8fe93a6ca83ceb40a140b2f231c4579247c24ae",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.invasive-aspergillosis.b.024",
+      "sourceSha256": "e5761b4bb2f350a3bc54dea92cf7b30624a82354c69127c80163fd479885405b",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    }
+  ]
+}

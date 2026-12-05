@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "plastic-surgery.burn-injury.systemic-resuscitation",
+  "subjectId": "plastic-surgery",
+  "chapterId": "burn-injury",
+  "title": {
+    "ko": "중증 화상의 전신 반응과 소생 원리",
+    "en": "Systemic Responses and Resuscitation Principles in Major Burns"
+  },
+  "learningObjectives": [
+    {
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.lo.01",
+      "text": "혈관 누출·저혈량·부종과 화상 쇼크의 관계를 설명한다."
+    },
+    {
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.lo.02",
+      "text": "성인·소아 및 지침별 수액 공식의 대상·시간·단위와 초기 추정의 한계를 구분한다."
+    },
+    {
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.lo.03",
+      "text": "관류·소변량·누적 수액과 예외 손상으로 소생 반응과 과다 소생을 재평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "혈관 안의 부족과 조직 부종이 공존하는 상태",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "넓은 화상에서는 손상 부위의 염증 반응이 전신으로 확장되면서 미세혈관 투과성이 증가한다. 혈관 안의 수분과 단백질이 간질로 이동하면 혈장량은 줄지만 피부와 장기는 붓게 된다. 부종이 심한 환자가 동시에 혈관내 저혈량 상태일 수 있는 이유다. 피부 장벽 소실에 따른 증발 손실도 체액 수요를 늘린다. 이때 소생의 목적은 빠져나간 체액을 단순히 같은 양만큼 채우는 것이 아니라, 변화하는 혈관 누출 속에서 장기 관류를 확보하면서 추가 부종의 해를 줄이는 것이다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "초기 화상 쇼크에는 정맥환류 감소와 심박출량 저하, 신경체액성 혈관수축이 함께 관여할 수 있다. 혈압이 어느 정도 유지되어도 말초와 장기 미세순환이 충분하다고 보장되지는 않는다. 반대로 초기 저혈압을 모두 화상 범위로 설명하면 동반 출혈이나 심장 문제, 긴장성 기흉 같은 다른 원인을 놓칠 수 있다. 화상 환자도 외상 환자로 평가하며 손상 기전과 발생 시각, 동반 손상을 확인한다. 피부 소견에 시선이 집중되기 쉬운 상황에서도 호흡·순환의 즉각적 위험을 먼저 분류해야 한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "부종은 혈관에서 체액이 빠져나갔다는 결과이면서 다시 조직 관류를 악화시키는 조건이 된다. 간질압과 산소 확산 거리가 증가하고, 팽창 여유가 작은 공간에서는 혈관과 신경이 압박될 수 있다. 화상 부위의 미세순환이 떨어지면 생존 가능했던 조직도 추가 손상을 입는다. 그러므로 국소 창상의 보존과 전신 소생은 별개의 치료가 아니다. 충분한 혈류를 유지하려는 수액 투여가 부종을 더할 수 있다는 상반된 작용 때문에 반복 평가와 조정이 필요하다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.004"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "공식은 어떤 값을 추정하는가",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "화상 소생 공식은 체중과 화상 TBSA를 이용하여 초기 수액 필요량을 추정한다. 여기서 TBSA는 표피 홍반을 제외한 부분층·전층 손상의 백분율이며, 체중 단위와 손상 시각을 정확히 확인해야 한다. 공식은 같은 면적의 모든 화상이 같은 투과성 변화와 소변 배설을 보인다고 증명한 식이 아니다. 실제 노출 깊이, 흡입손상과 소생 지연, 기존 탈수 상태가 달라 이후 투여량도 달라진다. 초기 추정치와 누적 실제 투여량을 구별하여 기록해야 처방 조정의 근거가 남는다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "미국화상학회의 2024년 지침은 성인에서 TBSA 20% 이상 화상의 손상 후 초기 48시간 소생을 대상으로 한다. 이 지침은 수액량을 줄이기 위한 시작 추정으로 첫 24시간에 체중 1 kg·화상 1%당 2 mL를 기반으로 소생을 시작하도록 권고한다. 이는 2 mL/kg/%TBSA라는 계수를 뜻하며, 이후 속도는 환자의 반응에 따라 조절한다. 소아나 작은 화상, 전기손상 및 다른 종류의 쇼크까지 같은 근거가 그대로 적용되는 것은 아니다. 계산된 하루 총량을 변화 없이 반드시 모두 주입하라는 지시로 해석하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기관과 지침에 따라 초기 수액 계수가 다른 이유는 적용 대상과 소생 전략, 근거의 범위가 다르기 때문이다. 예를 들어 NSW의 수정 Parkland 방식과 미국화상학회의 성인 지침은 서로 다른 초기 추정법을 제시한다. 한 지침의 총량 계수에 다른 지침의 소아 기준과 감량 규칙을 섞으면 출처가 없는 알고리즘이 된다. 특정 체계를 사용할 때에는 대상과 시간 기준, 재평가 방법까지 같은 맥락에서 이해해야 한다. 비교는 어느 숫자가 절대 정답인지보다 초기량을 어떻게 실제 반응에 맞추는지를 중심으로 한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "일부 공식에서 첫 24시간을 나누어 투여하도록 할 때 시간의 시작은 병원 도착이 아니라 손상 발생 시점이다. 이송 중 이미 투여한 수액은 누적량에 포함하고, 지연된 시간과 실제 관류 상태를 함께 확인한다. 늦게 도착했다는 이유로 계산상 부족분을 무조건 빠른 일시 주입으로 보충하면 순환 상태와 맞지 않는 과다 투여가 생길 수 있다. 손상 시각을 모르면 추정 근거와 불확실성을 기록해야 한다. 시간표는 환자의 반응을 대체하는 고정 일정이 아니라 초기 소생을 정리하는 틀이다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.009"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "감시 결과가 서로 다른 이유",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "소변량은 화상 소생 중 자주 이용하는 장기 관류의 추적 지표다. NSW 지침의 일반적인 시간당 목표는 성인 0.5 mL/kg, 소아 1 mL/kg이며 각 기관의 대상과 예외 조건을 함께 확인한다. 이러한 수치는 신장으로 전달되는 혈류와 여과·배설의 결과이지 전신 혈류의 직접 측정값은 아니다. 이뇨제, 고혈당에 의한 삼투성 이뇨와 기존 신장질환이 있으면 의미가 달라진다. 시간당 변화와 누적 체액수지, 혈압과 말초 관류를 연결해야 수액을 더 줄지 줄일지 판단할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "소변량이 감소하면 실제 저관류 외에 요도관의 막힘이나 위치, 신장 손상과 복압 상승을 검토한다. 관이 막힌 환자에게 소변량만 보고 수액을 계속 늘리면 치료에 대한 반응은 보이지 않으면서 부종이 악화될 수 있다. 소변량이 많아졌을 때에도 목표를 넘은 정도와 지속 시간, 다른 손실을 확인한다. 이미 충분한 관류가 확보되었다면 주입량을 낮출 기회를 놓치지 않아야 한다. 소생은 증가만 하는 과정이 아니라 필요한 양을 단계적으로 다시 맞추는 과정이다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "젖산과 염기 결핍의 추세는 조직 관류와 대사 회복을 평가하는 보조 자료다. 그러나 화재 현장에서는 일산화탄소와 시안화물 노출이 산소 전달·이용을 방해할 수 있고, 다른 외상과 약물도 젖산에 영향을 준다. 높은 젖산을 모두 수액 부족으로 설명하면 독성이나 지속 출혈의 평가가 늦어질 수 있다. 반대로 수치가 좋아지는 동안에도 말초 허혈과 부종성 합병증이 남을 수 있다. 의식, 피부 관류와 소변량, 산염기 변화가 같은 방향으로 회복되는지를 비교한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "정적인 중심정맥압이나 장비가 계산한 혈역학 변수는 환자의 충만 상태와 여러 기계적 조건을 함께 반영한다. 측정값이 낮거나 높다는 사실만으로 다음 수액에 심박출량이 증가할지 예측하기 어렵다. 기계환기, 흉강 내 압력과 우심 기능이 값의 의미를 바꿀 수 있다. 미국화상학회 지침은 경폐 열희석에서 유도한 변수로 화상 쇼크 소생을 조절하는 방법을 권고하지 않는다. 더 많은 감시 숫자를 얻는 것과 환자에게 유리한 수액 결정을 입증하는 것은 구별해야 한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.014"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "과소 소생과 과다 소생의 되먹임",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "소생이 부족하면 지속 저관류와 급성 신손상, 창상 깊이 증가가 문제가 된다. 반면 과다 소생은 폐부종과 기도 부종, 사지·복부·안와의 압력 상승을 악화시킬 수 있다. 복압 상승으로 신장 관류와 소변량이 감소하면 이를 다시 저혈량으로 오인하여 수액을 더 늘리는 악순환이 생긴다. 누적량이 예상보다 커지거나 호흡역학과 복부 상태가 나빠지면 부종성 합병증을 적극적으로 재평가해야 한다. 필요한 압력 감시는 위험 조건에 따라 선택하며 일률적인 수액 증가로 대응하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "이른바 fluid creep은 실제 투여량이 초기 예측량을 넘어 계속 증가하는 현상을 가리킨다. 면적 과대평가, 소변량 감소에 대한 반복 증량과 감량 지연, 다른 약물·수액의 누적 등이 관여할 수 있다. 초기 공식을 낮추는 선택만으로 이 현상이 모두 해결되지는 않는다. 간헐적인 변화에 즉시 큰 폭으로 반응하기보다 정해진 주기로 환자와 총투여량을 검토하고 증량한 이유가 여전히 남아 있는지 확인해야 한다. 인계에는 현재 속도뿐 아니라 지난 기간의 반응과 누적량을 포함한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "균형 결정질 수액은 초기 소생의 기본 재료로 널리 사용되며, 알부민은 큰 화상 등에서 총수액량과 소변량을 고려하여 선택할 수 있다. 알부민이 교질삼투압에 영향을 준다는 기전만으로 어느 시점과 환자에서든 결과가 좋아진다고 결론 내리지는 않는다. 미국화상학회 지침도 투여 시작 시점과 임상 결과에 관한 불확실성을 남긴다. 신선동결혈장, 고용량 비타민 C나 예방적인 조기 신대체요법을 보편적인 소생 보조법으로 확정할 근거도 충분하지 않다. 필요한 치료와 아직 연구 중인 전략을 구분한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.018"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "같은 공식으로 설명되지 않는 환자",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "소아는 체중과 피부 면적의 관계가 성인과 다르고, 평상시 유지 수분과 포도당 공급도 따로 고려해야 한다. 따라서 화상으로 인한 손실을 추정한 소생액만으로 전체 수액 처방이 끝나지 않는다. 모든 수액에 포함된 전해질과 당, 약물 용매까지 합산하고 혈당·소변량과 체온을 추적한다. 성인 기준을 체중에 비례하여 줄이는 방식만으로 소아의 생리적 여유를 반영하기 어렵다. 소생 기준과 유지액을 구별하는 것은 계산의 복잡성보다 서로 다른 손실과 필요를 빠뜨리지 않기 위한 것이다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전류가 깊은 근육을 통과한 환자는 피부 화상 TBSA가 작아도 광범위한 근육 괴사와 부종이 있을 수 있다. 횡문근융해에서 방출되는 색소와 전해질은 신장과 심장에 부담을 준다. 이때 일반 열화상의 면적 공식과 소변량 목표를 그대로 적용하면 실제 손상 부담을 과소평가할 수 있다. 소변 색, 근육 손상 표지자와 전해질, 신장 기능을 추적하며 전문 소생 계획을 조정한다. 관찰되는 피부 면적과 체액 이동을 유발하는 전체 조직 손상이 일치하지 않는 대표적인 경우다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "급성 저관류가 회복된 뒤에는 염증과 스트레스에 따른 대사항진과 단백질 소모가 회복을 어렵게 할 수 있다. 에너지 소비가 늘어나는 동안 섭취 부족과 근육 분해가 겹치면 창상 폐쇄와 재활을 지탱할 여유가 줄어든다. 체중은 부종 때문에 실제 조직 소모를 가릴 수 있으므로 섭취와 영양 요구, 근육과 기능을 함께 평가한다. 영양 공급은 환자의 순환과 장 기능에 맞추어 계획하고 통증·체온·감염 관리와 연결한다. 수액으로 혈압이 회복되었다는 결과만으로 중증 화상의 전신 문제가 종료되지는 않는다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "모세혈관 누출과 순환 상태가 바뀌면 초기의 높은 주입 속도가 더 이상 필요하지 않을 수 있다. 이후에는 창상과 수술 손실, 신장 기능과 체액 재분포를 바탕으로 수액 계획을 다시 세운다. 급성 소생, 유지 수분과 영양 공급, 감염이나 출혈에 의한 새로운 쇼크는 목적과 판단 기준이 다르다. 변화 시점과 판단 근거를 기록하면 초기 공식이 장기간의 관성적 처방으로 남는 것을 줄일 수 있다. 소생의 성공은 한 수치의 정상화보다 관류의 회복과 부종 부담의 통제, 다음 치료 단계로의 안전한 이행으로 평가한다.",
+      "verificationStatus": "draft",
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.023"
+    },
+    {
+      "id": "plastic-surgery.burn-injury.systemic-resuscitation.b.024",
+      "type": "table",
+      "data": {
+        "title": "소생 지표가 답하는 질문",
+        "columns": [
+          "지표",
+          "주된 정보",
+          "함께 검토할 교란"
+        ],
+        "rows": [
+          [
+            "초기 공식",
+            "체중·면적에 따른 시작 추정",
+            "손상 시각·사전 투여·대상군"
+          ],
+          [
+            "소변량",
+            "신장 관류와 배설의 결과",
+            "관 막힘·신손상·이뇨·복압"
+          ],
+          [
+            "젖산·산염기",
+            "대사·관류 추세",
+            "CO·시안화물·경련 등"
+          ],
+          [
+            "누적량·부종",
+            "투여 부담과 조직 변화",
+            "호흡·사지·복부·안와 압력"
+          ]
+        ]
+      },
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 성형외과·화상 전문의의 문장별 검수 미실시",
+      "국내 기관별 임상 경로·제품별 허가 및 개별 환자 처방의 확정은 범위 밖"
+    ]
+  },
+  "path": "domains/06-surgery/subjects/plastic-surgery/chapters/burn-injury/sections/plastic-surgery.burn-injury.systemic-resuscitation.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "plastic-surgery.reconstruction.graft-and-flap",
+    "general-surgery.wound.hemostasis-inflammation",
+    "general-surgery.wound.remodeling-scar",
+    "dermatology.pressure-injury.tissue-loading"
+  ]
+}

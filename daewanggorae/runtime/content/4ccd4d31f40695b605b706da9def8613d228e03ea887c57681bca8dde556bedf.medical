@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion",
+  "subjectId": "physical-examination",
+  "chapterId": "cardiopulmonary",
+  "title": {
+    "ko": "호흡의 시진·촉진·타진",
+    "en": "Inspection, Palpation and Percussion of the Respiratory System"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/physical-examination/chapters/cardiopulmonary/sections/physical-examination.cardiopulmonary.respiratory-inspection-percussion.json",
+  "learningObjectives": [
+    {
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.lo.01",
+      "text": "호흡 노력과 흉복부 운동·팽창의 대칭성을 관찰하고 재현한다."
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.lo.02",
+      "text": "촉각진동과 타진음의 변화를 기도·실질·흉막의 전달 경로에 연결한다."
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.lo.03",
+      "text": "해부학적 분포와 검사 조건을 기술하고 체표 진찰의 한계를 평가한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "호흡 노력은 흉곽과 복부의 움직임에 드러난다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "호흡의 시진은 환자가 안정된 자세에서 자발적으로 숨쉬는 모습을 전면과 측면에서 관찰하는 것으로 시작한다. 들숨 때 흉곽과 복부가 움직이는 방향, 호흡의 깊이와 규칙성, 날숨에 걸리는 시간을 본다. 정상적인 안정 호흡에서는 횡격막 수축으로 흉강이 넓어지고 복부가 바깥으로 움직이며 날숨은 대체로 수동적으로 이루어진다. 목과 어깨의 근육이 뚜렷하게 수축하거나 날숨에 복근을 적극적으로 사용하는 모습은 호흡 부하가 커졌다는 단서이다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "흉골 위나 쇄골 위, 늑간의 연부조직이 들숨 때 안으로 당겨지는 함몰은 흉곽 안의 음압이 크게 형성되는 상황과 연결된다. 상기도가 좁아졌거나 폐·흉곽의 역학이 불리할 때 환자는 같은 공기량을 들이마시기 위해 더 큰 압력차를 만들어야 한다. 입술을 오므려 내쉬거나 상체를 앞으로 기울여 팔을 지지하는 자세도 호흡을 보조하는 전략일 수 있다. 이러한 동작은 호흡 노력의 위치와 시기를 기술한 뒤 다른 소견과 연결한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "흉부와 복부가 서로 반대 방향으로 움직이는 경우에는 움직임의 위상과 체위를 확인한다. 들숨 때 복부가 안으로 들어가는 양상은 횡격막 기능 이상을 시사할 수 있고, 외상 뒤 흉벽의 일부만 역으로 움직이면 불안정한 흉벽 구획을 고려한다. 과팽창된 흉곽에서 하부 늑골이 들숨 때 안으로 끌리는 현상은 납작해진 횡격막의 힘 방향과 관련될 수 있다. 같은 역설 운동이라는 표현이라도 어느 부위가 어떤 기전으로 움직이는지 구분해야 한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "흉곽의 전후 직경과 척추 변형, 수술 흉터는 움직임을 해석하는 배경이다. 전후 직경이 커 보이는 모습은 과팽창에서 나타날 수 있지만 연령과 체형도 영향을 준다. 흉곽 모양만으로 폐기능검사의 기류 제한이나 잔기량을 추정하지 않는다. 관찰한 움직임이 평소부터 있던 것인지 새로 생긴 것인지, 통증으로 한쪽을 보호하는지 확인하면 구조적 변화와 급성 호흡 문제의 기여를 나눌 수 있다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.005"
+    },
+    {
+      "type": "heading",
+      "text": "팽창의 크기와 시점을 같은 높이에서 비교한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "전면과 후면의 좌우 흉곽을 비교할 때에는 몸통이 돌아가 있지 않은지 확인한다. 후면에서는 양손을 같은 높이의 아래 가쪽 흉곽에 놓고 엄지를 척추 양옆에 대어 깊게 들이마실 때 벌어지는 정도와 시점을 본다. 손의 높이와 압력이 다르면 검사자가 만든 비대칭이 환자의 소견처럼 나타난다. 환자의 협조가 가능한 범위에서 같은 깊이로 반복하여 어느 쪽의 움직임이 작거나 늦는지 기록한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "한쪽 팽창이 감소하면 흉수·기흉·폐 용적 감소뿐 아니라 흉벽 통증과 흉막 질환, 횡격막 운동 제한도 고려한다. 갈비뼈 통증이 있는 환자는 해당 부위를 덜 움직이며, 수술이나 신경 손상은 양측 호흡 운동의 동시성을 바꿀 수 있다. 팽창 감소는 그쪽 폐에 공기가 들어가는 양과 흉벽의 운동 결과를 보여 주지만 병변이 흉막에 있는지 실질에 있는지까지 직접 지정하지는 않는다. 타진과 진동·호흡음이 이 위치 정보를 보완한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "촉진에서는 통증의 위치와 피하의 공기 감촉도 확인한다. 피하기종의 바스락거리는 감촉은 공기가 연부조직에 있다는 단서이며, 폐포 안의 공기량을 손으로 측정하는 소견은 아니다. 기관 위치는 흉골 위에서 좌우 관계를 부드럽게 비교하되 목의 회전과 근육 긴장이 중심선의 판단에 영향을 주지 않도록 한다. 중심부 이동의 방향은 흉강 내 압력과 용적 변화의 결과로 해석하고, 새로 생긴 비대칭이나 호흡곤란과 함께 평가한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "흉곽의 큰 용적 감소는 종격 구조를 병변 쪽으로 당길 수 있고, 공간을 차지하는 큰 흉막 병변은 반대쪽으로 밀 수 있다. 실제 변위는 병변의 크기와 압력, 동반 무기폐에 따라 달라진다. 긴장성 기흉에서 기관 편위는 늦거나 관찰이 어려울 수 있으므로 이 소견이 나타날 때까지 위험 판단을 미루지 않는다. 심한 호흡 노력과 순환 악화가 있는 환자에서는 완전한 순서의 진찰보다 즉각적인 평가와 처치의 필요성이 우선한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.010"
+    },
+    {
+      "type": "heading",
+      "text": "촉각진동은 발성 신호가 흉벽에 도달한 결과이다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "촉각진동(tactile fremitus)은 성대에서 발생한 진동이 기도와 폐·흉막·흉벽을 통해 손에 전달되는 현상이다. 환자가 같은 짧은 구절을 일정한 목소리로 말하도록 하며 손바닥의 척측이나 손가락의 기저부를 대어 좌우의 대응 부위를 비교한다. 낮은 목소리와 큰 발성은 더 강한 신호를 만들고, 두꺼운 흉벽과 옷은 전달을 약화시킬 수 있다. 좌우 차이를 찾을 때에는 발성의 강도와 손의 접촉 조건을 먼저 일정하게 한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "공기가 많은 정상 폐는 성대에서 온 진동의 일부를 약화시킨다. 폐포 공간이 염증성 물질 등으로 채워진 폐경화(consolidation) 부위에서는 기도가 열려 있고 병변이 흉벽에 잘 연결되면 발성 진동이 더 뚜렷하게 전달될 수 있다. 반대로 흉막강에 공기나 액체가 끼면 폐에서 흉벽으로 가는 전달 경로가 달라져 촉각진동이 감소하기 쉽다. 같은 둔탁음이 있어도 진동이 증가했는지 감소했는지는 병변의 구획을 구별하는 데 도움이 된다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기관지가 막히면 소리의 공급 경로가 끊겨 실질이 조밀해져도 촉각진동이 약해질 수 있다. 흉수 위쪽의 압박된 폐와 흉수 자체를 덮는 흉벽에서도 서로 다른 진동 소견이 나타날 수 있다. 따라서 경화는 증가, 액체는 감소라는 관계를 모든 위치에 기계적으로 적용하기보다 기도 개방성과 병변의 깊이, 흉벽까지의 경로를 함께 생각한다. 미세한 차이는 재현이 어려워 타진과 청진 소견이 같은 위치에서 일치하는지도 확인한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.014"
+    },
+    {
+      "type": "heading",
+      "text": "타진음은 표면 아래의 공기와 조직 구성을 반영한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "간접 타진은 비우세 손의 가운데손가락을 늑간에 밀착하고 다른 손가락은 흉벽에서 떼어 둔 뒤, 반대 손가락으로 짧고 탄력 있게 두드려 시행한다. 타격은 손목에서 만들고 강도와 접촉 면적을 일정하게 유지한다. 갈비뼈·견갑골 위에서는 뼈가 소리에 영향을 주므로 가능한 늑간의 대응 위치를 비교한다. 한쪽을 아래까지 모두 두드린 후 기억으로 반대쪽과 비교하기보다 같은 높이를 번갈아 검사하면 작은 차이를 확인하기 쉽다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "타진으로 생긴 진동은 표면 아래 조직의 밀도와 공기 함량, 흉벽의 두께에 따라 주파수와 지속시간이 달라진다. 정상 폐의 공명음에 비해 공기가 줄고 조직이나 액체의 비중이 커지면 짧고 둔탁한 소리가 나타난다. 공기가 과도하게 많거나 흉막강에 모이면 과공명 양상이 될 수 있다. 이는 흉부 단면의 특정 깊이를 영상처럼 분리하는 검사가 아니라 여러 층이 합쳐 만든 음향적 반응이다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "폐경화와 흉수는 모두 둔탁한 타진음을 만들 수 있지만 촉각진동과 호흡음의 조합은 달라질 수 있다. 공기가 적은 실질이 흉벽에 닿아 있고 기도가 열려 있으면 기관지성 호흡음과 진동 증가가 함께 나타날 수 있다. 흉수가 폐와 흉벽 사이에 있으면 둔탁음 위로 호흡음과 진동이 약해지는 양상이 흔하다. 겹쳐 있는 병변이나 크기가 작은 병변에서는 전형적인 조합이 선명하지 않을 수 있어 실제 관찰 범위를 기록한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "양측의 과공명과 팽창된 흉곽은 과팽창의 단서가 되고, 새로 생긴 한쪽 과공명에 호흡음 감소가 겹치면 기흉 가능성을 평가한다. 정상적인 간과 심장 위의 둔탁음, 왼쪽 위의 위장 공기 소리는 폐의 병적 소견과 구별한다. 타진 범위가 너무 낮거나 안쪽으로 이동하면 정상 장기의 소리를 흉부 병변으로 오인할 수 있다. 체표의 해부학적 위치를 먼저 정하는 것이 소리의 명칭을 고르는 것보다 앞선다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.019"
+    },
+    {
+      "type": "heading",
+      "text": "후면과 가쪽까지 확인하여 분포를 완성한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "후면의 아래쪽 폐야는 하엽의 많은 부분을 평가하며, 앞가슴만 검사하면 후방 기저부의 이상을 놓치기 쉽다. 후면 진찰에서는 팔을 앞으로 모아 견갑골을 가쪽으로 이동시키고 동일한 높이의 늑간을 비교한다. 중엽과 설상부는 앞가쪽에서 추가로 평가한다. 침상에 누운 환자는 안전하게 옆으로 돌아누울 수 있는지 확인하여 의존부를 살피고, 자세 변경이 어려우면 접근하지 못한 부위를 명시한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "횡격막의 움직임을 타진으로 추정할 때에는 평소 숨쉬기와 들숨·날숨에서 둔탁음으로 바뀌는 경계를 비교한다. 경계는 폐 용적과 흉수, 횡격막 위치 및 환자의 노력에 영향을 받는다. 타진으로 얻은 이동폭을 횡격막 근력이나 환기량의 직접 측정으로 사용하지 않으며, 움직임의 이상이 의심되면 적절한 영상 평가와 연결한다. 환자 간 숫자 비교보다 같은 환자에서 검사 조건과 좌우의 차이를 확인하는 의미가 크다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.022"
+    },
+    {
+      "type": "heading",
+      "text": "소견을 재현하고 다음 검사의 질문을 정한다",
+      "level": 2,
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "진찰 결과를 전달할 때에는 오른쪽 뒤아래 폐야에서 둔탁음과 팽창 감소가 있다는 식으로 위치와 방향을 구체적으로 기술한다. 소리의 범위가 자세에 따라 바뀌는지, 발성 강도를 바꾸어도 촉각진동 차이가 남는지 확인하면 검사 조건의 영향을 분리할 수 있다. 검자 간 작은 차이가 있을 때에는 같은 지점을 함께 재검사하고 각자가 어떤 신호를 근거로 판단했는지 대조한다. 재현성은 용어를 맞추는 것과 실제 관찰을 맞추는 것을 모두 포함한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.024"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "시진·촉진·타진이 모두 뚜렷하지 않은 경우에도 작은 흉수나 깊은 폐 병변, 폐혈관 질환 등이 남을 수 있다. 체표 검사는 병변의 크기와 위치, 소리의 전달 경로에 의해 민감도가 제한되기 때문이다. 진찰에서 제기된 질문을 흉부 영상이나 초음파로 확인하되, 급성 호흡곤란의 초기 평가와 연결하여 안정성 판단을 병행한다. 반복 진찰에서는 이전과 같은 체위와 위치를 비교하면서 새 소견이 생겼는지 추적한다.",
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.025"
+    },
+    {
+      "id": "physical-examination.cardiopulmonary.respiratory-inspection-percussion.b.026",
+      "type": "table",
+      "data": {
+        "columns": [
+          "흉벽 아래의 변화",
+          "촉각진동/음 전달의 전제",
+          "타진·호흡음과의 연결"
+        ],
+        "rows": [
+          [
+            "폐실질 경화",
+            "기관지가 열리고 흉벽과 연결될 때 전달 증가 가능",
+            "둔탁음과 기관지성 호흡음"
+          ],
+          [
+            "흉막강 액체",
+            "액체 부위와 위쪽 압박 폐를 구분",
+            "액체 위 둔탁음·약한 호흡음"
+          ],
+          [
+            "흉막강 공기",
+            "실질-흉벽 전달 경로의 변화",
+            "과공명·약한 호흡음 가능"
+          ],
+          [
+            "기도 폐쇄",
+            "소리 공급/환기 감소",
+            "팽창과 용적 변화까지 함께 평가"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 임상 전문의 검수 미실시",
+      "실제 호스트 앱 클릭·스크롤 및 임상 현장의 진찰 재현성 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

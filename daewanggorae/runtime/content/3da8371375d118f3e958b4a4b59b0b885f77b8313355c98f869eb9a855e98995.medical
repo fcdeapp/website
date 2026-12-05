@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.crystal-structures",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "고체의 결정 구조",
+  "en": "Crystal Structures of Solids"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.lo.01",
+   "text": "단순 입방, 체심 입방, 면심 입방 단위 세포의 원자 수와 배위수를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.lo.02",
+   "text": "원자 반지름과 단위 세포 한 변의 관계를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.lo.03",
+   "text": "결정의 종류(금속, 이온, 공유, 분자)를 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.b.cf5ba68333fc",
+   "type": "heading",
+   "level": 2,
+   "text": "단위 세포 세기"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.b.8a40ed2f8c44",
+   "type": "paragraph",
+   "markdown": "결정은 단위 세포가 3차원으로 반복된 구조이다. 꼭짓점의 원자는 8개의 단위 세포가, 모서리의 원자는 4개가, 면의 원자는 2개가 나누어 가진다. 그래서 단순 입방은 1개, 체심 입방은 꼭짓점 8 × 1/8 + 중심 1 = 2개, 면심 입방은 8 × 1/8 + 6 × 1/2 = 4개의 원자를 가진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.b.9b12ca17bdfb",
+   "type": "paragraph",
+   "markdown": "원자가 접하는 방향에서 한 변 a와 반지름 r의 관계가 정해진다. 단순 입방은 모서리 방향으로 a = 2r, 체심 입방은 몸 대각선 방향으로 √3a = 4r, 면심 입방은 면 대각선 방향으로 √2a = 4r이다. 배위수는 각각 6, 8, 12이며, 면심 입방은 같은 크기의 구를 가장 빽빽하게 쌓은 구조로 공간의 약 74%를 채운다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.b.91eff4598ba2",
+   "type": "heading",
+   "level": 2,
+   "text": "결정의 종류"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.b.1fb1f583311a",
+   "type": "paragraph",
+   "markdown": "금속 결정은 양이온과 자유 전자가, 이온 결정은 양이온과 음이온이 정전기적 인력으로, 공유 결정은 원자들이 공유 결합의 그물로, 분자 결정은 분자들이 분자 사이 힘으로 결합한다. 다이아몬드 같은 공유 결정은 녹는점이 매우 높고, 분자 결정은 대개 낮다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.crystal-structures.b.e8347d69275e",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 단위 세포 문제에서는 위치별 분배(1/8, 1/4, 1/2, 1)로 원자 수를 세고, 어느 방향으로 원자가 접하는지 그림에 표시한 뒤 a와 r의 관계를 쓴다."
+  }
+ ],
+ "keyFacts": [
+  "원자 수: 단순 1, 체심 2, 면심 4",
+  "a–r: 2r, 4r/√3, 4r/√2",
+  "배위수: 6, 8, 12"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.coordination-number",
+   "ko": "배위수",
+   "en": "coordination number",
+   "definition": "결정에서 한 원자에 가장 가까이 접한 원자의 수"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.unit-cells.001",
+  "question.mdeet.chem.general.rock-salt-density.001",
+  "question.mdeet.chem.general.fcc-atomic-radius.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.states-solutions.solid-types",
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.crystal-structures.json",
+ "prerequisites": []
+}

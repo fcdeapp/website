@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.respiration-gas.o2-transport",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "respiration-gas",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "산소 운반과 산소 해리 곡선",
+  "en": "Oxygen Transport and the Dissociation Curve"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.lo.01",
+   "text": "산소 해리 곡선이 S자 모양인 이유를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.lo.02",
+   "text": "pH, CO₂, 온도에 따른 곡선 이동을 예측한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.lo.03",
+   "text": "두 분압 사이에서 내놓는 산소량을 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.b.392af17359d1",
+   "type": "heading",
+   "level": 2,
+   "text": "S자 곡선"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.b.2c26db24a4d6",
+   "type": "paragraph",
+   "markdown": "헤모글로빈은 소단위 4개로 이루어지고 각 소단위가 산소 1분자와 결합한다. 산소 하나가 결합하면 나머지 소단위의 친화도가 높아지는 협동성 때문에 산소 포화도 곡선은 S자 모양이 된다. 폐포처럼 분압이 높은 곳에서는 곡선이 평평해 분압이 조금 떨어져도 포화도가 거의 유지되고, 조직처럼 분압이 낮은 곳에서는 곡선이 가팔라 작은 분압 차이로 많은 산소를 내놓는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.b.d2e2f15fe9f2",
+   "type": "heading",
+   "level": 2,
+   "text": "곡선의 이동"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.b.befb8f0e7ad7",
+   "type": "paragraph",
+   "markdown": "포화도가 50 %가 되는 분압(P50)으로 친화도를 나타낸다. 활동하는 조직처럼 CO₂ 분압이 높고, pH가 낮고, 온도가 높으면 헤모글로빈의 친화도가 떨어져 곡선이 오른쪽으로 이동한다(P50 증가). pH와 CO₂에 의한 이 효과를 보어 효과라 한다. 적혈구 속 2,3-BPG가 늘어도 곡선은 오른쪽으로 간다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.b.029849c76db5",
+   "type": "paragraph",
+   "markdown": "곡선이 오른쪽으로 가면 폐포에서의 포화도는 조금 줄지만 조직 분압에서의 포화도가 더 많이 줄기 때문에, 폐에서 조직으로 가는 동안 내놓는 산소량은 늘어난다. 태아 헤모글로빈과 마이오글로빈은 왼쪽에 있어서 어머니 혈액이나 혈액으로부터 산소를 받아 올 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.o2-transport.b.f577185a8c3e",
+   "type": "dataReading",
+   "styleCodes": [
+    "B3"
+   ],
+   "markdown": "**자료 해석 포인트.** 두 곡선과 기준 분압(예: 100, 40 mmHg)이 함께 나온다. 각 곡선의 P50 보조선으로 어느 쪽이 오른쪽인지 정하고, 두 분압에서 포화도를 읽어 차이를 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "협동성 때문에 곡선은 S자 모양이다.",
+  "pH↓, CO₂↑, 온도↑ → 곡선 오른쪽 이동",
+  "오른쪽 이동은 조직에 내놓는 산소를 늘린다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.p50",
+   "ko": "P50",
+   "en": "P50",
+   "definition": "헤모글로빈 산소 포화도가 50 %일 때의 산소 분압"
+  },
+  {
+   "conceptId": "concept.mdeet.bohr-effect",
+   "ko": "보어 효과",
+   "en": "Bohr effect",
+   "definition": "pH와 CO₂에 따라 헤모글로빈의 산소 친화도가 바뀌는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.o2-dissociation-ph.001",
+  "question.mdeet.bio.physiology.fetal-hemoglobin-myoglobin.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.respiration-gas.lung-volumes",
+  "mdeet-animal-physiology.respiration-gas.co2-transport",
+  "mdeet-animal-physiology.respiration-gas.ventilation-control",
+  "mdeet-animal-physiology.respiration-gas.dead-space",
+  "mdeet-animal-physiology.respiration-gas.oxygen-content",
+  "mdeet-animal-physiology.respiration-gas.lung-compliance"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/respiration-gas/sections/mdeet-animal-physiology.respiration-gas.o2-transport.json",
+ "prerequisites": []
+}

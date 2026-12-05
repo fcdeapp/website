@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.002",
+      "sourceSha256": "5e755f844c69c959898847444ac023dc9db888cbe48e629124bce4061a610d87",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.003",
+      "sourceSha256": "f6fba6ecbc821201a88905838a13f220eca4e91bb2d8a31d955fda085698b570",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.7b2a3e4e9f963821ea0c",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 63,
+            "end": 77,
+            "exact": "위·샘창자와 복강동맥 계통",
+            "prefix": "지고, 내려가는 부분에서 담즙과 췌액이 들어온다. ",
+            "suffix": "은 이 정상 구조와 혈관·인접 관계를 설명한다. 폐"
+          },
+          "conceptId": "reader.section.anatomy.abdomen.foregut",
+          "targetDocumentId": "anatomy.abdomen.foregut"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.004",
+      "sourceSha256": "47cd6f7effbc4ec20bf59eaa02dcaddffc524eb3e5bfc56296cadd652801db34",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.006",
+      "sourceSha256": "8bd1fff9ecd7fbda33961766737e55d4e3404ed4128e46dce48108cbbeb32e8e",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.e7a2f7c17c4f4c32433c",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 201,
+            "end": 238,
+            "exact": "발생학적 모형과 수술·영상에서 확인되는 실제 형태를 나누어 기술해야",
+            "prefix": " 원인이 하나의 단계 실패로 확인된 것은 아니다. ",
+            "suffix": " 병변의 다양성을 보존할 수 있다."
+          },
+          "level": "key",
+          "reason": "발생 가설과 관찰 형태의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.007",
+      "sourceSha256": "56bd78c74441198fd45818d2a41041f20da8347c07cc1c49b2ba03c810d42dbc",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.008",
+      "sourceSha256": "36df0898565229b04e01bf8f2d46649a86d1bf284c75032cc3c93eb564846ca7",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.009",
+      "sourceSha256": "b7233a6bbd6a55e67889c37a7f5ec5de8660e28129693cf38fad991b1abef2df",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.54a6119a414e45c4164a",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 111,
+            "end": 122,
+            "exact": "장회전이상과 중장염전",
+            "prefix": "이 정해졌더라도 동반 구조를 확인해야 한다. 특히 ",
+            "suffix": "은 급성 혈류 장애의 가능성이 있어 고정된 선천성 "
+          },
+          "conceptId": "reader.section.pediatric-surgery.neonatal-obstruction.malrotation-volvulus",
+          "targetDocumentId": "pediatric-surgery.neonatal-obstruction.malrotation-volvulus"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.011",
+      "sourceSha256": "6abfb9ba52d3e64b9ec22d7499a16d37c0c7a37a6ae24f84379c046d3b616386",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.012",
+      "sourceSha256": "4b6164d54cd1b446cbb5291480fea228bb8d1041a238cd46a22bf2d1350faaac",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.f87226fba0bfa8fdaee9",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 64,
+            "end": 103,
+            "exact": "그 아래쪽 가스가 거의 없으면 높은 위치의 완전 폐쇄를 강하게 시사하며",
+            "prefix": "소견은 위와 근위 십이지장 안의 공기를 반영한다. ",
+            "suffix": ", 원위부에도 공기가 보이면 불완전 폐쇄나 다른 기"
+          },
+          "level": "key",
+          "reason": "이중기포와 원위 가스 해석",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.013",
+      "sourceSha256": "6984b39d81bb1e3f3be7f3ec8e8d7ac33556872e1b63122b62336dcce57f3d09",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.014",
+      "sourceSha256": "85e554099173788e1d472bc9713bdd8a2a7ee998ea2de6010374c6c2c305f0e7",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.016",
+      "sourceSha256": "30fc8de6319946623f4266b3c84c6ae62a3c1a66cfbceff3d5faec61726e9cb4",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.017",
+      "sourceSha256": "ccd3fd5fc694b09a13c9e47a8da95475b8f96fac4a9b18ea8a5a736a881c5f22",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.019",
+      "sourceSha256": "0707c1e10358ed5d53da6cfd8f4045833bd4a58c63271590201143db693315c4",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.020",
+      "sourceSha256": "90d5896b62a6a0cf57fb2d7d88b866d22186c4bd6af2e8bc30864aaf353caec6",
+      "sourceLengthUtf16": 255,
+      "annotations": [
+        {
+          "id": "ann.0e6cf02c3f0feeadc391",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 18,
+            "end": 53,
+            "exact": "통로가 열린 뒤에도 운동 기능이 바로 정상화되지 않을 수 있다.",
+            "prefix": "오랫동안 늘어난 근위 십이지장은 ",
+            "suffix": " 수술 뒤 위관 배액과 수유 내성의 회복에는 시간이"
+          },
+          "level": "key",
+          "reason": "통로와 운동 회복의 시간 차이",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "pediatric-surgery.neonatal-obstruction.duodenal-obstruction.b.021",
+      "sourceSha256": "eb8eb375b5b90ce475591960f141494fe54bd777dc646f17f2e30340cd7e04bb",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    }
+  ]
+}

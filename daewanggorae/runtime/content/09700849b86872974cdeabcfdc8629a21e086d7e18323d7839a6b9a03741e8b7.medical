@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.prokaryotes.gene-transfer",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "prokaryotes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "세균의 유전자 이동",
+  "en": "Horizontal Gene Transfer in Bacteria"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.lo.01",
+   "text": "형질 전환, 형질 도입, 접합을 비교한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.lo.02",
+   "text": "여과막과 DNA 분해 효소 실험으로 유전자 이동 방식을 판단한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.lo.03",
+   "text": "F 인자와 Hfr 균주의 차이를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.b.6e3cbf7edb03",
+   "type": "heading",
+   "level": 2,
+   "text": "세 가지 길"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.b.dba68749ffa4",
+   "type": "paragraph",
+   "markdown": "세균은 분열로 자손에게 유전자를 물려줄 뿐 아니라 다른 세포로부터 유전자를 받아들이기도 한다. 형질 전환은 주변에 풀려 있는 DNA 조각을 세포가 받아들여 재조합하는 과정이고, 형질 도입은 파지가 한 숙주의 DNA 조각을 껍질에 담아 다른 숙주로 옮기는 과정이다. 접합은 두 세포가 맞닿아 DNA를 직접 전달하는 과정이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.b.f555e9e5a50c",
+   "type": "paragraph",
+   "markdown": "세 과정은 간단한 처리로 구별된다. 풀린 DNA는 DNA 분해 효소에 의해 분해되므로 형질 전환만 이 효소로 막힌다. 파지는 세균이 통과하지 못하는 여과막을 통과하므로 형질 도입은 여과막으로 막히지 않는다. 접합은 세포가 직접 닿아야 하므로 여과막으로 막히지만 DNA 분해 효소로는 막히지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.b.d53647797a60",
+   "type": "heading",
+   "level": 2,
+   "text": "F 인자"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.b.c5409c2b8311",
+   "type": "paragraph",
+   "markdown": "접합을 하려면 공여 세포에 F 인자가 있어야 한다. F 인자는 선모와 DNA 이동 장치를 만드는 유전자를 가진 플라스미드이며, 독립된 플라스미드로 있는 세포를 F⁺, 염색체에 끼어든 세포를 Hfr라 한다. F⁺ 세포는 주로 F 인자 자체를 옮기고, Hfr 세포는 끼어든 자리부터 염색체 유전자를 차례로 옮긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.gene-transfer.b.94f46b8d2c6b",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 조건별 결과표에서는 여과막 처리와 DNA 분해 효소 처리를 각각 어느 과정을 막는지에 대응시킨다. 두 처리 결과를 조합하면 세 과정 중 하나만 남는다."
+  }
+ ],
+ "keyFacts": [
+  "DNA 분해 효소로 막힘 → 형질 전환",
+  "여과막으로 막히지 않음 → 형질 도입 가능",
+  "세포 접촉 필요 + 효소 내성 → 접합"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.high-frequency-recombination-strain",
+   "ko": "Hfr 균주",
+   "en": "high-frequency recombination strain",
+   "definition": "F 인자가 염색체에 끼어들어 염색체 유전자를 높은 빈도로 옮기는 균주"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.gene-transfer.001",
+  "question.mdeet.bio.microbes.hfr-interrupted-mating.001",
+  "question.mdeet.bio.genetics.transforming-principle.001",
+  "question.mdeet.bio.microbes.cotransduction-frequency.001"
+ ],
+ "relatedLessons": [
+  "mdeet-microbiology.prokaryotes.bacterial-growth",
+  "mdeet-microbiology.prokaryotes.antibiotics",
+  "mdeet-microbiology.prokaryotes.cell-envelope",
+  "mdeet-microbiology.prokaryotes.catabolite-repression",
+  "mdeet-microbiology.prokaryotes.quorum-sensing"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/prokaryotes/sections/mdeet-microbiology.prokaryotes.gene-transfer.json",
+ "prerequisites": []
+}

@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction",
+  "subjectId": "transplant-surgery",
+  "chapterId": "kidney-transplantation",
+  "title": {
+    "ko": "초기 이식편 기능장애의 감별",
+    "en": "Differential Diagnosis of Early Graft Dysfunction"
+  },
+  "learningObjectives": [
+    {
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.lo.01",
+      "text": "시간·소변·기능 변화에서 긴급 관류/혈관·배출 문제를 구별한다."
+    },
+    {
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.lo.02",
+      "text": "허혈 재관류·면역 손상·독성·감염의 자료를 통합한다."
+    },
+    {
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.lo.03",
+      "text": "영상·항체·생검의 질문과 한계, 처치 후 재평가를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "수술 뒤 시간과 기능 변화의 형태",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "초기 이식편 기능장애의 해석은 재관류 직후부터의 경과를 복원하는 데서 시작한다. 처음부터 소변이 적었던 이식편과 한동안 기능하다가 갑자기 소변이 줄어든 이식편은 우선 확인할 원인이 다르다. 수술·혈역학과 허혈 시간, 소변량·크레아티닌의 연속 자료를 같은 시간축에 놓는다. 갑작스러운 무뇨에는 혈관 문제와 배출 경로의 폐쇄처럼 신속히 교정해야 할 원인이 포함된다. 기능 회복이 늦다는 표현만으로 이런 변화를 묶으면 시간에 민감한 문제를 뒤늦게 발견할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "지연성 이식편 기능(delayed graft function, DGF)은 흔히 이식 후 첫 주에 투석이 필요했던 상태로 정의되지만, 연구나 기관의 정의를 확인해야 한다. 투석 시행은 여과 기능 외에도 고칼륨혈증과 체액 과다, 임상 판단에 영향을 받는다. 따라서 DGF는 초기 회복이 충분하지 않았다는 임상적 결과이며 원인 진단은 아니다. 허혈성 세뇨관 손상이 흔한 배경이어도 거부반응이나 약물 독성이 동반될 수 있다. 투석을 시행했다는 사실만으로 이식편이 영구적으로 기능을 잃었다고 판단하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "크레아티닌의 감소 속도는 여과 기능 변화와 함께 수술 전 농도, 투석과 체액 분포의 영향을 받는다. 비정상 상태에서 추정 사구체여과율이 즉시 새로운 여과율을 정확히 나타내는 것으로 해석하면 회복 또는 악화의 속도를 잘못 읽을 수 있다. 소변량 역시 잔여 원래 콩팥의 배설과 이뇨제, 수액의 영향을 받는다. 소변이 나온다는 사실과 충분한 용질 배설은 다른 결과다. 일일 수치뿐 아니라 시간별 변화와 투약·투석·수액의 시점을 연결하면 검사 사이의 불일치를 설명할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.004"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "관류 이상과 긴급한 혈관 문제",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "저혈압·출혈·체액 부족은 이식편 관류를 줄일 수 있으며 심기능 저하와 정맥 울혈도 여과를 방해할 수 있다. 혈압과 맥박뿐 아니라 수술 중 출혈, 누적 수액과 배액, 체중 변화와 호흡 상태를 함께 평가한다. 소변이 적다는 이유만으로 수액을 반복하면 이미 울혈이 있는 환자에서 산소화와 신장 정맥 배출이 악화될 수 있다. 관류 문제의 방향을 구분한 뒤 혈역학을 조절해야 한다. 전신 상태의 개선에도 이식편 기능이 회복되지 않으면 국소 혈관·요로 및 실질 원인의 평가를 이어 간다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "이식 신동맥의 혈전이나 심한 유입 장애는 갑작스러운 기능 저하를 만들 수 있다. 정맥 혈전은 배출 장애와 울혈로 이식편을 위협한다. 이식편 부위의 통증·종창이나 혈뇨가 단서가 될 수 있으나 면역억제와 수술 후 상태에서 뚜렷하지 않을 수도 있다. 도플러 초음파는 동맥 유입과 정맥 흐름, 이식편 관류를 신속히 평가하는 데 사용된다. 관류 소실이 의심되면 감별 목록을 순서대로 모두 끝낼 때까지 기다리지 않고 수술팀과 즉시 정보를 공유하며 이식편 구제 가능성을 평가한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "도플러에서 관찰하는 저항 관련 지표는 이식편 실질과 혈관, 전신 혈역학의 영향을 함께 받는다. 지표 상승을 곧바로 급성 거부반응의 증거로 바꾸면 정맥 울혈·폐쇄와 세뇨관 손상 등을 놓칠 수 있다. 혈류의 존재와 방향, 혈관의 국소 변화 및 이전 영상과의 차이를 함께 읽는다. 영상은 접근 가능한 위치의 이식편을 반복 평가하는 장점이 있지만 모든 미세혈관 손상을 보여 주지는 않는다. 관류가 유지되는 초음파 소견도 지속되는 실질 기능장애의 원인을 완전히 설명하지 못할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.008"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "소변의 배출 경로와 주변 액체",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "요도 카테터의 꺾임·막힘이나 방광 문제는 실제 이식편 기능과 별개로 측정 소변량을 줄일 수 있다. 이식 요관의 부종·협착 또는 혈전 등에 의한 폐쇄는 신우 내 압력을 높여 여과를 방해한다. 탈신경된 이식편에서는 폐쇄가 있어도 전형적인 산통이 나타나지 않을 수 있다. 카테터와 방광, 요관·신우를 이어 확인하고 초음파 소견을 임상 경과와 대조한다. 초기 폐쇄나 소변 생성이 적은 상태에서는 확장이 뚜렷하지 않을 수 있어 영상의 한 시점보다 변화와 지속되는 의심을 함께 고려한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "요 누출은 요관과 방광 연결 부위 또는 허혈성 손상 등과 관련되어 이식편 주변 액체와 배액 증가로 나타날 수 있다. 주변 액체에는 혈종·림프액·농양도 포함되므로 위치와 시기만으로 성분을 확정하지 않는다. 배액 성상과 혈청·배액 크레아티닌의 관계, 영상으로 누출과 압박을 평가하면 감별에 도움이 된다. 요관이나 혈관을 압박하는 액체 저류는 그 자체로 기능 저하의 원인이 될 수 있다. 감염이 동반되었는지와 배출 경로를 복원할 방법을 함께 평가하여 이식편의 지속 손상을 줄인다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "림프액 저류는 수술 직후부터 생길 수 있지만 일정 시간이 지나 커지며 증상을 드러내기도 한다. 같은 크기라도 요관·정맥을 누르는 위치인지에 따라 기능에 미치는 영향이 다르다. 크레아티닌 상승과 하지 부종이 함께 있으면 전신 체액 과다뿐 아니라 국소 정맥 압박도 검토한다. 반대로 작은 무증상 액체 저류가 모든 기능 저하를 설명한다고 가정해서는 안 된다. 영상에서 발견한 이상과 기능 변화 사이에 해부학적·시간적 연결이 있는지 확인해야 불필요한 처치와 원인 누락을 함께 줄일 수 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.012"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "허혈 재관류 손상과 다른 실질 원인",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "허혈 재관류 손상에서는 에너지 부족과 산화·염증 반응이 세뇨관 및 내피 기능을 방해한다. 세뇨관의 재흡수와 농축 기능이 회복되는 속도는 여과 기능의 회복과 다를 수 있다. 따라서 소변량이 증가해도 전해질·수분 균형과 용질 제거가 충분한지 계속 확인한다. 회복을 기다리는 동안의 투석은 이식편 대신 체액·전해질과 요독 부담을 조절하는 지지 치료가 될 수 있다. 회복 예상은 공여 조건과 허혈 경과, 연속 기능 자료에 근거하며 일정한 날짜만으로 모든 이식편의 경과를 예측하지 않는다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "이식 초기 거부반응의 가능성은 이식 전 면역 위험과 이식 후 면역억제 노출에 따라 달라진다. 발열·압통·소변량 감소가 없더라도 기능 변화가 첫 단서일 수 있다. 초급성 혈관 손상과 이후 발생하는 세포·항체 관련 손상은 시간과 검사 자료가 다르지만, 이식 후 날짜만으로 병태를 고정하지 않는다. DSA 및 교차시험 자료와 약물 투여 경과를 확인하고 실질 손상이 의심되면 조직 평가를 연결한다. 허혈 손상이 이미 설명되는 경우에도 회복 양상이 예상과 다르면 동반 면역 손상을 검토한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "칼시뉴린 억제제 노출이 높으면 신혈관 수축 등으로 초기 여과가 감소할 수 있다. 최근 상호작용 약제가 추가되었거나 투약·채혈 시간이 달라졌는지 확인하면 농도 해석이 구체화된다. 높은 농도와 기능 저하가 함께 있다는 사실만으로 다른 원인이 배제되지는 않는다. 반대로 목표 범위 안의 농도도 약물 관련 위해를 완전히 없애지 못한다. 처방 조정 후 기능의 변화와 혈압·전해질, 신경 증상을 함께 관찰하며 필요하면 생검 자료로 거부반응과 약물 관련 손상, 다른 실질 질환의 가능성을 구분한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.016"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "감염·미세혈관 손상과 생검의 질문",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "수술 후 감염에는 요로와 혈관 접근로·창상 등 수술 및 의료 노출에 관련된 감염이 포함된다. 발열이 약하거나 백혈구 증가가 없더라도 면역억제 상태와 임상 변화를 함께 해석한다. 소변 검사·배양은 요로 감염 평가의 자료지만 증상, 전신 징후와 기구의 존재에 따라 의미가 달라진다. 감염 자체의 순환 변화와 치료제의 신독성·상호작용도 기능을 악화시킬 수 있다. 감염을 치료하는 동안 이식편 기능과 약물 노출을 병행 추적해야 치료 반응과 부작용을 구분할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "혈소판 감소와 용혈 소견, 기능 저하가 함께 있으면 혈전성 미세혈관병증을 감별에 포함한다. 원래 질환의 재발, 항체 관련 손상과 약물 노출 등 여러 원인이 가능하며 전신 용혈이 뚜렷하지 않은 이식편 국한 손상도 고려한다. 말초혈액과 용혈 검사, 면역 자료와 조직 소견이 서로 보완한다. 관찰된 미세혈관 혈전이 원인 질환의 이름을 자동으로 정해 주는 것은 아니다. 원인을 구분해야 면역억제를 강화할지, 원인 약제를 조절할지, 다른 표적 치료를 평가할지의 방향을 정할 수 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "이식편 생검은 지속되는 설명되지 않는 기능 저하에서 손상 부위와 활성도, 만성 변화를 구체화한다. 조직을 얻기 전에는 관류·폐쇄와 약물 노출 같은 교정 가능한 원인을 평가하고 출혈 위험과 검사 지연의 영향을 비교한다. 병리 의뢰에는 이식 시점, 공여 상태, DSA와 약물·감염 자료를 함께 제공한다. 같은 염증 소견도 이 문맥에 따라 감별이 달라진다. 생검이 급성 거부반응의 유형을 판단하는 데 중요하지만, 얻은 표본의 양과 위치 및 치료 전후 시점이 관찰 범위를 제한한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.020"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "검사들을 합친 결정과 재평가",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "조직 진단에서는 세뇨관·간질, 미세혈관과 큰 혈관의 손상이 어떤 조합으로 나타나는지 질문한다. 항체 관련 손상의 판단에는 조직 손상과 항체·상호작용의 증거를 연결하고, 감염과 다른 내피 손상의 가능성을 검토한다. 염증이라는 말만으로 모든 사례를 같은 거부반응 치료에 넣을 수는 없다. 분류명은 임상 정보를 조직적으로 전달하는 도구이며 치료 반응을 보증하지 않는다. 병리 보고와 임상 경과가 맞지 않으면 표본의 한계와 동반 질환, 치료가 이미 소견을 바꾸었는지를 다시 검토한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "공여자 유래 무세포 DNA와 같은 비침습 표지자는 이식편 손상이나 거부반응 가능성을 평가하는 보조 자료가 될 수 있다. 다만 사용 목적이 임상적 기능 저하의 진단인지 무증상 환자의 감시인지에 따라 성능과 해석이 다르다. 낮은 결과가 모든 T세포매개 손상을 배제하지 않으며, 상승이 곧 특정 거부반응의 확정 진단이 되지도 않는다. 검사 결과로 생검의 필요성을 판단할 때는 사전 위험과 다른 손상 원인을 함께 고려한다. 제품별 절단값을 근거 없이 서로 교환하거나 보편적 치료 기준으로 만들지 않는다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "원인에 대한 처치 뒤에는 처음 문제가 된 기능뿐 아니라 처치가 새로 바꿀 위험을 추적한다. 관류를 회복한 뒤에도 실질 손상이 남을 수 있고, 폐쇄를 풀었다면 소변과 전해질 변화가 이어질 수 있다. 거부반응 치료 뒤에는 신기능·단백뇨와 감염 및 약물 위해를 함께 평가한다. 예상한 회복이 없으면 최초 가설을 반복하기보다 동반 원인과 진단의 제한을 다시 살핀다. 초기 기능장애의 최종 평가는 검사 이름의 나열이 아니라 시간에 따른 관찰, 처치의 표적과 실제 반응이 서로 맞는지 확인하는 과정이다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.024"
+    },
+    {
+      "id": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.025",
+      "type": "table",
+      "data": {
+        "title": "초기 기능장애의 질문과 자료",
+        "columns": [
+          "질문",
+          "확인 자료",
+          "판단의 주의점"
+        ],
+        "rows": [
+          [
+            "관류·혈관이 유지되는가",
+            "혈역학·도플러·수술 정보",
+            "긴급 문제의 평가 지연 방지"
+          ],
+          [
+            "소변은 배출되는가",
+            "카테터·방광·요로 영상·배액",
+            "탈신경·저뇨에서 소견 제한"
+          ],
+          [
+            "실질 손상의 경로는 무엇인가",
+            "허혈·약물·항체·감염·생검",
+            "동반 원인과 표본 한계"
+          ],
+          [
+            "처치가 예상대로 작용했는가",
+            "시간별 기능·소변·부작용",
+            "회복 지연과 새 위해 재평가"
+          ]
+        ]
+      },
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 이식외과·이식신장 전문의의 문장별 검수 미실시",
+      "국내 기관별 임상 경로·제품별 허가 및 개별 환자 처방의 확정은 범위 밖"
+    ]
+  },
+  "path": "domains/06-surgery/subjects/transplant-surgery/chapters/kidney-transplantation/sections/transplant-surgery.kidney-transplantation.early-graft-dysfunction.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "nephrology.ckd.evaluation",
+    "transplant-surgery.immunology.rejection",
+    "immunology.transplant.allorecognition-pathways"
+  ]
+}

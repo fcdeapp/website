@@ -1,0 +1,185 @@
+{
+  "id": "breast-surgery.breast-cancer-local-care.extent-staging",
+  "subjectId": "breast-surgery",
+  "chapterId": "breast-cancer-local-care",
+  "path": "domains/06-surgery/subjects/breast-surgery/chapters/breast-cancer-local-care/sections/breast-surgery.breast-cancer-local-care.extent-staging.json",
+  "title": {
+    "ko": "유방 병변 범위와 임상 병기 평가",
+    "en": "Extent of Breast Disease and Clinical Staging"
+  },
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.lo.01",
+      "text": "확진 후 유방 내 분포·추가 영상·조직 확인의 목적을 설명한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.lo.02",
+      "text": "액와부와 원격 범위 평가를 치료 질문에 맞게 연결한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.lo.03",
+      "text": "임상·병리·선행치료 후 평가의 시간과 증거 범위를 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "암이 확인된 뒤 다시 그리는 병변의 지도"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.002",
+      "type": "paragraph",
+      "markdown": "유방암의 범위 평가는 이미 확진한 병변이 유방 안에서 어디까지 이어지고, 구역 림프절과 원격 장기에 어떤 소견이 있는지 확인하는 과정이다. 종괴의 악성 여부를 가리는 초기 평가와 달리, 이후의 질문은 음성 절제연을 확보할 국소치료가 가능한지와 치료를 먼저 시작해야 할 부담이 있는지에 놓인다. 진찰·유방촬영·초음파·조직 결과를 위치별로 연결하면 영상에서 본 이상과 생검한 암이 같은 병변인지, 아직 확인하지 않은 별도 병소가 있는지 정리할 수 있다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.003",
+      "type": "paragraph",
+      "markdown": "유방촬영은 석회화와 구조 왜곡을 포함한 분포 정보를 제공하고, 초음파는 종괴와 액와부의 구조를 살피며 필요한 표적 채취를 돕는다. 두 검사에서 측정한 범위가 다른 경우에는 검사 특성과 종양의 성장 양상을 검토한다. 관내 성분의 석회화가 침윤 종괴보다 넓게 퍼져 있을 수 있고, 치밀 유방에서는 종괴 경계를 유방촬영만으로 판단하기 어려울 수 있다. 가장 큰 수치를 임의로 골라 확정하기보다 어떤 성분과 위치를 측정한 값인지 구분하여 치료 계획에 반영한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.004",
+      "type": "paragraph",
+      "markdown": "피부의 부종·발적·함몰, 유두의 변화와 흉벽과의 관계는 크기 외의 국소 범위를 시사한다. 그러나 수술 흉터나 염증도 외형을 바꿀 수 있어 진찰의 시간 경과와 영상·조직을 대조해야 한다. 빠르게 진행한 광범위 피부 변화가 있는 경우에는 염증성 유방암 등 치료 순서를 바꿀 진단을 검토한다. 단순한 최대 직경만으로 이런 상태의 국소 부담을 표현하면 생물학적으로 다른 상황을 같은 작은 종괴로 취급하게 된다. 병기 평가는 치수를 재는 작업과 임상 양상을 해석하는 작업을 함께 포함한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.005",
+      "type": "paragraph",
+      "markdown": "다병소라는 표현을 사용할 때에는 병소 수와 위치, 각 병소 사이의 거리 및 전체 분포를 함께 기록한다. 다초점과 다중심이라는 용어는 문헌·기관에 따라 세부 정의가 다를 수 있어 그 이름만으로 수술 가능성을 정하지 않는다. 서로 가까운 여러 병소와 넓게 떨어진 병소는 필요한 절제량이 다르며, 병소별 조직 성격도 다를 수 있다. 전체 분포를 제거하면서 적절한 유방 형태와 방사선 계획을 유지할 수 있는지가 실제 선택의 질문이다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "추가 영상이 치료를 바꾸려면"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.007",
+      "type": "paragraph",
+      "markdown": "유방 MRI는 기존 평가에서 암의 범위가 명확하지 않거나 유방 밀도가 높아 평가가 제한된 경우, 유방보존을 고려하는 침윤성 소엽암 등에서 추가 정보를 줄 수 있다. NICE NG101은 확진된 침윤암이나 DCIS의 모든 수술 전 평가에 MRI를 일률적으로 사용하지 않도록 한다. 더 많은 조영증강 병소를 찾을 수 있다는 사실과 환자에게 더 좋은 치료 결과를 준다는 사실은 구별된다. 검사를 선택할 때에는 남은 질문과 결과에 따라 바뀔 결정을 먼저 정한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.008",
+      "type": "paragraph",
+      "markdown": "MRI에서 새 병소가 발견되어 유방보존을 포기하거나 반대쪽 수술을 확대하려는 상황에서는 그 병소의 악성 여부를 확인할 필요성이 커진다. 조영증강은 암에만 나타나는 현상이 아니므로 확인되지 않은 영상 소견을 곧바로 확정된 다발암의 지도로 사용할 수 없다. 추가 초음파나 영상 유도 생검 등으로 해당 위치와 조직을 연결한다. 조직 확인이 어려울 때에도 검사의 제약을 기록하고 다학제에서 가능한 확인 방법과 수술 범위가 늘어날 대가를 검토한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.009",
+      "type": "paragraph",
+      "markdown": "반대쪽 유방의 평가는 동시성 별도 원발암을 확인하려는 목적을 가진다. 반대쪽에 새로운 병변이 보인다고 해서 즉시 원래 암의 원격 전이로 분류하지 않으며 병변의 영상·병리적 특성을 확인한다. 추가 검사는 불확실한 소견을 발견해 치료 일정을 늘릴 수도 있어, 무엇을 확정해야 현재 암의 치료가 달라지는지 우선순위를 정한다. 위험 감소 목적의 반대쪽 수술과 이미 확인한 반대쪽 암의 치료는 이유와 기대 이득이 서로 다른 의사결정이다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "액와부와 전신 범위의 평가"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.011",
+      "type": "paragraph",
+      "markdown": "액와부에서는 촉진과 초음파로 림프절의 형태와 의심 소견을 평가한다. 피질과 지방문 같은 구조의 변화는 표적 채취를 고려할 근거가 되지만 영상만으로 모든 전이를 확정하거나 미세전이를 배제하지는 못한다. 의심 림프절의 바늘검사는 암이 실제로 확인된 임상 양성 상태를 구분하는 데 도움이 된다. 영상상 음성인 액와부에서 감시림프절 평가가 추가 정보를 줄 수 있는 이유와, 일부 저위험군에서 그 정보를 생략할 수 있는 이유를 각각 검토해야 한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.012",
+      "type": "paragraph",
+      "markdown": "선행치료를 고려한다면 치료 전에 의심 림프절과 원발 병소의 위치·크기 및 조직 결과를 확보한다. 치료 뒤에는 병소가 작아지거나 만져지지 않아 처음 양성이었던 위치를 확인하기 어려워질 수 있다. 필요한 경우 병변 위치를 표시하고 기록하는 것은 이후 수술에서 원래 병변과 잔존 부위를 대응시키기 위한 정보 보존이다. 표시물의 위치가 확인되었다는 사실과 그 부위의 모든 암세포가 제거되었다는 판단은 별개이므로, 최종 검체와 병리 결과를 다시 연결한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.013",
+      "type": "paragraph",
+      "markdown": "원격 전이 평가는 완치 목적의 국소·전신치료 경로가 적절한지 확인하는 질문이다. 증상이나 진찰 이상, 높은 종양 부담 등으로 전파 가능성이 커지면 흉복부 영상이나 뼈 평가 등의 가치가 달라진다. 임상적으로 조기이고 원격 질환을 의심할 단서가 적은 집단에 광범위 검사를 일률적으로 늘리면 우연한 이상과 불필요한 추가 검사가 생길 수 있다. 검사 선택은 현재 병기와 의심 장기, 결과가 치료 목적을 바꿀 가능성을 근거로 하며 모든 환자에게 같은 전신 영상 묶음을 적용하지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.014",
+      "type": "paragraph",
+      "markdown": "원격 영상에서 하나의 결절이나 뼈 이상이 발견되었을 때는 전이의 가능성과 다른 원인을 구분한다. 이 결과 하나가 치료 목표를 크게 바꾸는 경우에는 과거 영상과 비교하거나 적합한 추가 영상·조직 확인을 고려한다. 크기가 작아 성격을 결정하기 어려운 병변은 불확실성을 그대로 기록하고 확인 계획을 남긴다. 모든 이상을 전이로 올려 분류하면 잠재적으로 완치 가능한 치료를 포기할 수 있고, 반대로 중요한 단서를 무시하면 국소 수술만으로 질환을 해결할 수 있다고 잘못 판단하게 된다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "평가 시점이 포함된 병기 기록"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.016",
+      "type": "paragraph",
+      "markdown": "치료 전 임상 평가는 진찰·영상·생검에서 확보한 범위를 표현하고, 수술 검체의 병리 평가는 실제로 채취해 본 조직의 정보를 추가한다. 임상적으로 림프절이 음성이었는데 감시림프절에서 전이가 확인되는 것은 관찰 해상도와 표본이 달라졌기 때문일 수 있다. 두 결과를 모순으로 지우지 않고 각각의 시점과 방법을 남긴다. 유방암의 예후 병기에는 등급과 수용체 같은 생물학적 정보가 함께 쓰일 수 있지만, 병변의 해부학적 분포 자체가 검사 없이 바뀌는 것은 아니다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.017",
+      "type": "paragraph",
+      "markdown": "선행치료 뒤의 임상·병리 평가는 치료 반응이 개입된 상태를 기술한다. 치료 전 림프절 전이가 있었고 치료 뒤 잔존 암이 확인되지 않은 상태는 처음부터 같은 크기의 림프절 음성 암이었던 상태와 이력이 다르다. 치료 후 병리 정보에 붙는 y 표기는 이 시간적 맥락을 드러낸다. 원래의 범위와 남은 범위를 함께 보아야 이후 약물과 방사선의 근거를 해당 집단에 맞게 적용할 수 있다. 작은 잔존 크기만 남기면 치료가 줄인 부담과 초기 위험을 모두 놓치게 된다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.018",
+      "type": "paragraph",
+      "markdown": "병리병기는 절제한 검체가 제공한 정보에 의존하므로, 림프절 수술을 생략한 환자에게 확인하지 않은 병리 음성 상태를 만들어 적지 않는다. 마찬가지로 영상에서 원격 전이가 없었다는 관찰과 원격 장기의 모든 세포를 조직학적으로 확인한 상태는 다르다. 기록에는 실제 확인 방법과 범위를 적고 검사의 한계를 유지한다. 병기 표현을 정밀하게 보이게 만들기 위해 없는 정보를 보충하는 것보다, 치료 결정에 필요한 미확인 항목이 무엇인지 명확히 하는 것이 중요하다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.019",
+      "type": "heading",
+      "level": 2,
+      "text": "영상 반응과 병리 범위가 다를 때"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.020",
+      "type": "paragraph",
+      "markdown": "선행치료 중 영상의 종괴가 줄어드는 속도는 종양세포 감소뿐 아니라 섬유화·부종·괴사와 조영증강의 변화에 영향을 받는다. 일부 병변은 한 덩어리로 수축하고 다른 병변은 흩어진 작은 잔존 초점으로 남아 최종 절제 범위 판단을 어렵게 한다. 검사 전후 같은 위치와 방법을 비교하고, 치료 전 석회화 및 병소 표시와 연결해야 한다. 영상에서 거의 사라졌다는 결과는 병리학적 완전반응의 확정이 아니므로 통상적인 수술 생략의 근거로 사용하지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.021",
+      "type": "paragraph",
+      "markdown": "임상 반응이 불충분하거나 새 병소가 보이면 처음 진단과 치료의 일치성, 실제 진행과 검사 조건의 차이를 평가한다. 진행이 확인되면 같은 치료를 예정대로 끝내는 것과 국소치료 또는 전신치료 전략을 바꾸는 것의 이득·위해를 논의한다. 이런 판단에는 영상의 한 치수보다 증상·피부 소견·림프절 변화와 전신 상태가 함께 필요하다. 평가를 규칙적으로 반복하는 목적은 반응 수치를 수집하는 데 그치지 않고, 치료 경로를 바꿀 사건을 놓치지 않는 데 있다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.022",
+      "type": "paragraph",
+      "markdown": "범위 평가가 끝나면 유방 안의 확인된 병소와 미확인 소견, 액와부의 증거 수준, 원격 질환의 평가 결과를 하나의 치료 지도에 모은다. 병리·영상·외과가 서로 다른 병소를 같은 이름으로 부르거나 같은 병소를 별개로 세지 않도록 위치와 검체 표기를 맞춘다. 이렇게 연결된 자료가 유방보존의 가능성과 액와부 전략, 선행치료 여부를 결정하는 토대가 된다. 추가 검사는 이 지도에서 남은 의문을 해결할 때 가치가 크며, 검사 횟수 자체가 범위 평가의 완전성을 보장하지는 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.extent-staging.b.023",
+      "type": "table",
+      "data": {
+        "title": "범위 평가에서 보존할 서로 다른 자료",
+        "columns": [
+          "평가",
+          "관찰 내용",
+          "치료에 연결되는 질문"
+        ],
+        "rows": [
+          [
+            "유방 내 분포",
+            "침윤 종괴·석회화·추가 병소",
+            "확인된 범위를 보존수술로 제거할 수 있는가"
+          ],
+          [
+            "액와부",
+            "진찰·초음파·생검의 증거",
+            "어떤 림프절 정보를 더 얻어야 하는가"
+          ],
+          [
+            "원격 범위",
+            "증상·위험에 맞춘 영상·조직",
+            "치료 목적과 순서를 바꿀 질환이 있는가"
+          ],
+          [
+            "선행치료 전후",
+            "처음 부담과 남은 병변",
+            "반응이 국소·전신치료를 어떻게 바꾸는가"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 유방외과 전문의 검수 미실시",
+      "실제 호스트 UI의 이동·스크롤 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

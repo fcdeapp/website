@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.aromatic.phenol-acidity",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "aromatic",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "페놀의 산성도와 치환기 효과",
+  "en": "Acidity of Phenols and Substituent Effects"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.lo.01",
+   "text": "페놀이 알코올보다 강한 산인 이유를 공명으로 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.lo.02",
+   "text": "치환기의 전자 효과로 페놀류의 산성도를 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.lo.03",
+   "text": "pKa로 산-염기 반응의 방향을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.b.e08236712e6a",
+   "type": "heading",
+   "level": 2,
+   "text": "공명 안정화"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.b.c5fd93251f12",
+   "type": "paragraph",
+   "markdown": "페놀의 짝염기인 페녹사이드 이온은 음전하가 산소에서 고리의 오쏘·파라 탄소로 퍼진다. 알콕사이드 이온은 이런 비편재화가 없으므로 페놀(pKa 약 10)은 에탄올(pKa 약 16)보다 백만 배 정도 강한 산이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.b.5344c361e4a8",
+   "type": "paragraph",
+   "markdown": "나이트로기처럼 전자를 끄는 치환기가 오쏘나 파라 자리에 있으면 음전하를 공명으로 받아 짝염기를 더 안정하게 해 산성이 커진다. 메틸기처럼 전자를 주는 치환기는 산성을 조금 낮춘다. 메타 자리 치환기는 공명에 참여하지 못해 유발 효과만 준다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.b.5ff8df8617ed",
+   "type": "heading",
+   "level": 2,
+   "text": "반응 방향"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.b.6c9af284e084",
+   "type": "paragraph",
+   "markdown": "산-염기 반응은 더 약한 산과 더 약한 염기가 생기는 쪽으로 진행한다. 페놀은 NaOH와는 반응해 물에 녹지만, 탄산(pKa 6.4)보다 약하므로 NaHCO₃와는 반응하지 않는다. 카복실산은 NaHCO₃와 반응해 CO₂를 낸다. 이 차이로 혼합물에서 카복실산과 페놀을 분리할 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.phenol-acidity.b.27a40b9a1181",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 여러 화합물의 pKa 표가 나온다. 산-염기 반응 보기는 반응물 산과 생성물 산의 pKa를 비교해 큰 쪽(더 약한 산)이 생기는지 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "페놀 pKa ≈ 10, 에탄올 ≈ 16",
+  "오쏘·파라 전자 끄는 기 → 산성 증가",
+  "페놀은 NaOH와 반응, NaHCO₃와는 반응하지 않음"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.phenoxide-ion",
+   "ko": "페녹사이드 이온",
+   "en": "phenoxide ion",
+   "definition": "페놀이 양성자를 잃은 짝염기"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.phenol-acidity.001",
+  "question.mdeet.chem.organic.acid-base-extraction.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis",
+  "mdeet-organic-chemistry.carbonyl.carboxylic-acids",
+  "mdeet-organic-chemistry.aromatic.eas",
+  "mdeet-organic-chemistry.aromatic.huckel-rule",
+  "mdeet-organic-chemistry.aromatic.directing-effects",
+  "mdeet-organic-chemistry.aromatic.side-chain-reactions"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/aromatic/sections/mdeet-organic-chemistry.aromatic.phenol-acidity.json",
+ "prerequisites": []
+}

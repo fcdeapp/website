@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radiation-oncology.planning-toxicity.dose-distribution",
+  "subjectId": "radiation-oncology",
+  "chapterId": "planning-toxicity",
+  "title": {
+    "ko": "선량 분포와 계획 평가",
+    "en": "Dose Distribution and Plan Evaluation"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.dose-distribution.json",
+  "learningObjectives": [
+    {
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.lo.01",
+      "text": "등선량 분포와 표적 피복·고선량/저선량 영역을 삼차원적으로 해석한다."
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.lo.02",
+      "text": "미분/누적 DVH와 Vx·Dx·평균 지표의 단위와 공간 정보 한계를 설명한다."
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.lo.03",
+      "text": "장기 기능·분할·윤곽·계산/정합 오차를 포함하여 계획을 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "삼차원 분포와 처방의 관계",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "선량 분포는 환자의 공간 안에서 각 위치의 단위 질량에 흡수될 에너지를 계산한 결과이다. 치료계획 시스템은 영상에서 정한 구조와 조직의 물리적 성질, 장비와 조사 조건을 이용하여 이를 추정한다. 처방은 표적에 달성하려는 선량과 분할의 목표를 정하지만, 계산된 분포는 표적 안팎에서 연속적으로 변한다. 처방 숫자 하나가 모든 표적점과 주변 장기에 동일한 선량이 전달된다는 뜻은 아니다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "등선량선(isodose line)은 같은 선량을 갖는 위치를 단면에서 연결한 표시이며, 삼차원에서는 등선량면으로 생각할 수 있다. 절대 선량 표시와 처방 등에 대한 상대 비율 표시를 구분하면 색이나 선의 의미를 해석하기 쉽다. 서로 다른 계획을 비교할 때 색 범위와 정규화 기준이 다르면 같은 색이 다른 선량을 나타낼 수 있다. 먼저 척도를 맞춘 뒤 여러 단면에서 표적 경계와 장기 사이의 분포를 살핀다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "표적 안의 낮은 선량 영역은 피복이 부족할 가능성을, 높은 영역은 계획한 분포의 불균일성을 보여 준다. 어느 정도의 불균일성을 허용할지는 표적과 기법, 처방 및 정상 조직의 인접 관계에 따라 달라진다. 고선량 부위가 종양 중심에 있는 경우와 장기 경계에 걸친 경우는 같은 최대값이라도 의미가 다르다. 피복을 평가할 때에는 낮은 영역의 위치와 지속적인 위치 오차에서 그 영역이 어떻게 달라지는지를 확인한다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "방사선이 표적에 도달하고 통과하는 경로에는 정상 조직도 놓인다. 여러 방향을 사용하면 각 경로의 부담과 표적에서 겹쳐지는 선량의 관계를 조절할 수 있지만, 조사 경로에 포함되는 조직의 범위도 바뀐다. 높은 선량을 받는 체적이 작아지는 대신 낮은 선량을 받는 넓이가 늘어나는 교환이 생길 수 있다. 계획의 이득은 한 단면의 모양뿐 아니라 정상 조직 전반의 선량 분포와 연결하여 판단한다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.005"
+    },
+    {
+      "type": "heading",
+      "text": "선량체적히스토그램의 읽기",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "선량체적히스토그램(dose-volume histogram, DVH)은 한 구조를 구성하는 체적과 그 안의 선량을 요약한 그래프이다. 미분형 DVH는 일정한 선량 구간에 속하는 체적을 보여 주고, 누적형 DVH는 어떤 선량 이상을 받는 체적을 표시한다. 누적형에서 선량을 높여 가면 그 조건을 충족하는 체적은 늘어날 수 없다. 그래프의 축과 체적의 단위를 먼저 확인하면 곡선의 높이와 변화 방향을 올바르게 읽을 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "누적형 DVH의 세로축은 구조 전체에 대한 백분율 또는 절대 체적일 수 있다. 분모가 다른 두 구조의 백분율을 비교하면 실제 조사된 조직의 양과 다른 인상을 받을 수 있다. 같은 환자의 같은 장기라도 윤곽의 길이나 포함 범위를 바꾸면 비율이 달라진다. 계획을 비교할 때에는 구조의 정의와 체적, 단위가 같은지 확인하고, 전체 장기와 표적을 제외한 잔여 장기를 혼동하지 않는다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "Vx는 정해진 선량 x 이상을 받는 체적을 나타내는 방식으로 사용할 수 있으며, x와 체적에 각각 단위를 붙여 의미를 명확히 한다. 예를 들어 V20Gy[%]라는 표기는 20Gy 이상을 받는 구조의 체적 비율을 뜻한다. 이는 지표 표기를 설명한 것으로 어떤 장기의 안전 기준값을 제시한 것은 아니다. 상대 선량을 사용하는 표기는 기준 처방을 함께 적어야 다른 계획과 비교할 때 단위와 의미가 유지된다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "Dx는 구조에서 가장 높은 선량을 받는 x만큼의 부분 체적에서 최소 선량을 나타낸다. D95%는 구조 체적의 95%가 그 값 이상의 선량을 받는다는 의미로 읽을 수 있다. 작은 체적에 대한 지표는 높은 선량 꼬리 부분을, 큰 체적에 대한 지표는 피복의 낮은 쪽을 평가하는 데 사용될 수 있다. 백분율 체적과 절대 체적 표기는 구분해야 하며, D 뒤의 숫자를 선량의 백분율로 잘못 읽지 않도록 한다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "평균 선량은 구조 안의 체적별 선량을 가중 평균한 값이다. 넓은 기능 단위의 부담을 요약하는 데 유용할 수 있으나, 같은 평균을 만드는 공간 분포는 여러 가지이다. 점 최대·최소값은 계산 격자와 윤곽 경계, 잡음에 민감할 수 있어 작은 체적을 기준으로 한 근최대·근최소 지표를 함께 사용하기도 한다. 어떤 정의를 썼는지 기록해야 최대값이라는 단어가 서로 다른 계산을 섞지 않는다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.011"
+    },
+    {
+      "type": "heading",
+      "text": "요약하면서 사라지는 공간 정보",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "DVH는 선량이 어느 해부학적 위치에 놓였는지를 보존하지 않는다. 체적과 선량의 조합이 같아도 고선량 부위가 장기의 다른 구간에 놓이면 기능적 결과가 달라질 수 있다. 특히 중요한 하위 구조나 이어진 통로에 대한 영향은 전체 장기의 곡선에서 드러나지 않을 수 있다. 따라서 곡선에서 의심되는 고선량·저선량 영역을 실제 단면으로 돌아가 찾아야 요약 지표와 해부학적 의미가 연결된다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "두 계획의 DVH 곡선이 교차하면 어느 계획이 더 좋은지 한 숫자로 정하기 어려울 수 있다. 한 계획은 작은 체적의 높은 선량을 줄이고 다른 계획은 넓은 체적의 중간 선량을 줄일 수 있기 때문이다. 비교의 우선순위는 예상하는 손상 결과와 표적 피복, 환자의 장기 기능을 반영해 정한다. 임상적으로 중요한 구간을 선택한 이유를 남기면 최적화 과정에서 수치를 개선하는 방향과 치료 목적이 어긋나는 것을 줄일 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "조형성은 고선량 영역이 표적의 모양과 얼마나 맞는지를, 선량 구배는 표적 바깥에서 얼마나 빠르게 감소하는지를 평가하는 관점이다. 표적 피복이 부족하면 겉으로 날카로운 분포도 적절한 계획이 되기 어렵다. 조형지수와 균질도지수는 정의가 여러 가지이므로 이름이 같아도 분자·분모와 평가 선량을 확인한다. 지수의 개선이 어떤 조직의 노출을 바꾸었는지 공간 분포와 함께 설명해야 한다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.015"
+    },
+    {
+      "type": "heading",
+      "text": "기능·분할·기저 위험과 연결한 평가",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.016"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "정상 조직 합병증의 확률은 선량과 체적 외에도 분할, 치료 기간, 동반 약물 및 기저 기능의 영향을 받는다. 같은 선량체적 지표라도 수술로 기능이 감소한 장기나 기존 질환이 있는 장기에서 의미가 달라질 수 있다. 계획 제한을 참고할 때에는 연구의 대상군과 손상 결과, 추적 기간 및 조사 방법을 확인한다. 특정 상황에서 제시된 지표를 다른 분할 방식이나 장기 상태에 그대로 옮기지 않는다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기능적으로 연결된 짧은 구간의 고선량이 중요한 장기에서는 전체 평균만 낮추어도 위험 부위의 부담이 남을 수 있다. 기능 단위가 넓게 분포한 장기에서는 상대적으로 보존되는 조직의 양과 기능이 추가 정보를 줄 수 있다. 해부학적 체적이 곧 기능적 체적과 일치하는 것도 아니다. 계획 평가에서는 중요한 하위 구조와 남은 장기 기능을 알 수 있는 자료를 함께 고려하여 어떤 지표가 환자의 위험을 잘 나타내는지 판단한다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "선량 분포를 분할 방식이 다른 치료끼리 비교할 때에는 총 Gy의 크기만으로 생물학적 부담을 서열화하기 어렵다. 생물학적 등가 계산은 일정한 모형과 조직 특성, 회복에 관한 가정을 사용한다. 큰 분할선량이나 시간 간격이 다른 치료에서 계산의 불확실성이 커질 수 있어 가정과 적용 범위를 함께 제시한다. 모형으로 바꾼 수치를 실제 임상 결과가 검증된 안전 한계와 동일하게 취급하지 않는다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.019"
+    },
+    {
+      "type": "heading",
+      "text": "계산과 실제 전달 사이의 불확실성",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "계산 격자는 환자를 작은 공간 요소로 나누어 선량을 계산하는 간격이다. 급한 선량 경계나 작은 구조에서는 격자가 거칠면 최고점과 경계를 충분히 표현하지 못할 수 있다. 폐처럼 밀도가 다른 조직의 경계나 금속 인공물은 계산과 영상 입력에 추가 영향을 준다. 분포가 세밀하게 보인다는 이유만으로 정확성을 확정하지 않고 사용한 계산 방법이 해당 기하학과 조직 조건에서 검증되었는지 확인한다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "호흡이나 설정 변동을 고려하면 기준 위치의 한 계획 외에 여러 가능한 상태에서 피복과 장기 노출을 평가할 수 있다. 기준 상태에서 조금 더 좋은 지표를 보이는 계획이 위치 변화에는 더 취약할 수도 있다. 반대로 여유를 넓히면 변동에 견디는 범위는 커져도 정상 조직 노출이 증가할 수 있다. 계획의 강건성은 이런 변화에서 임상적으로 중요한 결과가 어느 정도 유지되는지로 해석한다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "여러 분할이나 재계획의 선량을 합치려면 서로 다른 영상의 어느 조직이 같은 조직인지 대응시켜야 한다. 변형 정합은 해부학 변화에 따른 대응을 추정하지만 새로 생긴 공간이나 소실된 조직까지 완벽히 추적하지는 못한다. 장기별 최대 지표를 단순히 더하면 서로 다른 위치의 최고점을 같은 곳에 놓는 오류가 생길 수 있다. 누적 선량에는 정합과 계산의 불확실성을 명시하고 중요한 부위는 따로 검토한다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "최종 계획은 표적과 위험장기 윤곽, 처방·분할, 공간 분포·DVH, 위치 관리 및 실제 전달 가능성을 함께 검토하여 승인한다. 선량 계산의 교차 확인과 장비 전달 검증은 서로 다른 종류의 오류를 찾아낸다. 측정에서 계획과 잘 맞는다는 결과도 표적 윤곽의 임상적 적합성까지 검증하지는 않는다. 기록된 계획의 목적과 검증 범위를 유지해야 치료 중 영상 변화나 이후 독성 평가에서 원래 판단을 재검토할 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.024"
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.dose-distribution.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "평가 자료",
+          "보여 주는 것",
+          "함께 확인할 한계"
+        ],
+        "rows": [
+          [
+            "등선량 단면",
+            "선량의 위치와 경계",
+            "여러 단면·동일 척도"
+          ],
+          [
+            "누적 DVH",
+            "선량 이상을 받는 체적",
+            "공간 위치 소실·구조 정의"
+          ],
+          [
+            "Vx / Dx",
+            "입력 선량/체적에 대한 지표",
+            "선량·체적 및 출력 단위"
+          ],
+          [
+            "누적 선량 추정",
+            "여러 전달의 조직별 노출",
+            "정합·해부학·분할 가정"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 방사선종양학 전문의·의학물리 전문가 검수 미실시",
+      "실제 호스트 앱 클릭·스크롤·임상 전달/계획 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

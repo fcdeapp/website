@@ -1,0 +1,103 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "수소화물 환원",
+  "en": "Hydride Reductions of Carbonyl Compounds"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.lo.01",
+   "text": "NaBH₄와 LiAlH₄의 반응성을 비교한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.lo.02",
+   "text": "카보닐 화합물의 종류에 따른 환원 생성물을 예측한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.lo.03",
+   "text": "환원과 산화를 이용한 작용기 변환 경로를 세운다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.b.6b817404b417",
+   "type": "heading",
+   "level": 2,
+   "text": "H⁻를 건네는 시약"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.b.7995a11b0cda",
+   "type": "paragraph",
+   "markdown": "NaBH₄와 LiAlH₄는 수소화 이온(H⁻)을 카보닐 탄소에 건네는 환원제이다. H⁻가 카보닐 탄소를 공격해 알콕사이드가 생기고, 이어서 양성자를 받아 알코올이 된다. 알데하이드는 1차 알코올, 케톤은 2차 알코올이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.b.a4610c7bb2b2",
+   "type": "paragraph",
+   "markdown": "LiAlH₄는 Al–H 결합이 B–H보다 더 극성이어서 훨씬 강한 환원제이다. 알데하이드와 케톤뿐 아니라 카복실산과 에스터도 1차 알코올로, 아마이드는 아민으로 환원한다. 물이나 알코올과 격렬하게 반응하므로 마른 에테르에서 쓰고 나중에 물로 처리한다. NaBH₄는 순한 시약이라 메탄올이나 물에서도 쓸 수 있고, 알데하이드와 케톤만 골라 환원한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.b.05e2b64f22b3",
+   "type": "heading",
+   "level": 2,
+   "text": "입체화학과 합성"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.b.c88f72a9d56a",
+   "type": "paragraph",
+   "markdown": "H⁻는 평면인 카보닐 탄소의 양쪽 면에서 공격할 수 있으므로, 비대칭 케톤을 환원하면 새 비대칭 탄소가 생기고 다른 비대칭 탄소가 없다면 라세미 혼합물이 된다. 환원은 산화의 반대 방향이므로, 1차 알코올을 산화해 알데하이드로 만들고 그리냐르 시약을 붙인 뒤 다시 산화하는 식으로 작용기를 오가며 탄소 골격을 늘릴 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.hydride-reduction.b.34f4ff482539",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 환원 문제는 시약의 세기와 기질의 종류를 짝지어 반응하는 작용기와 그대로 남는 작용기를 먼저 표시한다. 새 비대칭 탄소가 생기면 라세미인지 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "NaBH₄: 알데하이드·케톤만 → 알코올",
+  "LiAlH₄: 카복실산·에스터 → 1차 알코올, 아마이드 → 아민",
+  "비대칭 케톤 환원 → 새 비대칭 탄소, 라세미"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.hydride-ion",
+   "ko": "수소화 이온",
+   "en": "hydride ion",
+   "definition": "전자 두 개를 가진 수소 음이온(H⁻)으로, 환원제에서 카보닐 탄소로 전달된다"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.grignard-oxidation-sequence.001",
+  "question.mdeet.chem.organic.cyclohexanone-additions.001",
+  "question.mdeet.chem.organic.methyl-ketone-deduction.001",
+  "question.mdeet.chem.organic.selective-carbonyl-reduction.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.substitution-elimination.williamson-ether-synthesis",
+  "mdeet-organic-chemistry.carbonyl.amides",
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+  "mdeet-organic-chemistry.carbonyl.aldol-enolate",
+  "mdeet-organic-chemistry.carbonyl.nucleophilic-addition"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.hydride-reduction.json",
+ "prerequisites": []
+}

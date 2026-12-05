@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.002",
+      "sourceSha256": "d624c5bc30177113f3d2918f77780fe789c2a7d898e20c2602ded1b3e0e4c49b",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.003",
+      "sourceSha256": "34a8fb736ef41bfd5c71e860a5f101cf72b130ea30dbd485bd13f199909e8c8d",
+      "sourceLengthUtf16": 279,
+      "annotations": [
+        {
+          "id": "ann.bfadd9f10af1ce66fb54",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 146,
+            "end": 188,
+            "exact": "DGF는 초기 회복이 충분하지 않았다는 임상적 결과이며 원인 진단은 아니다.",
+            "prefix": " 체액 과다, 임상 판단에 영향을 받는다. 따라서 ",
+            "suffix": " 허혈성 세뇨관 손상이 흔한 배경이어도 거부반응이나"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.004",
+      "sourceSha256": "49bfd9d87d3f6213e1451f2e7159aa54993672dedda18af87d2e3192a1dcc499",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.006",
+      "sourceSha256": "7ba5fa2d45215123ae5e9b59d2468781223948998fb7d18b838fae5583ccd4d1",
+      "sourceLengthUtf16": 266,
+      "annotations": [
+        {
+          "id": "ann.355275c5d60a79809a81",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 115,
+            "end": 177,
+            "exact": "소변이 적다는 이유만으로 수액을 반복하면 이미 울혈이 있는 환자에서 산소화와 신장 정맥 배출이 악화될 수 있다.",
+            "prefix": " 배액, 체중 변화와 호흡 상태를 함께 평가한다. ",
+            "suffix": " 관류 문제의 방향을 구분한 뒤 혈역학을 조절해야 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.007",
+      "sourceSha256": "e19fc331881117cf8edc2a7805e23ed9f4d6c92b9536085eb21ac40635bc8a88",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.008",
+      "sourceSha256": "221ac88988395c6483c5199c3019bfb05b874c62798d709c1371207ee12c3ede",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.010",
+      "sourceSha256": "697977398227049cbb6eb72684781ae2060023f782308a958ec1b9887dfa4d6e",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.011",
+      "sourceSha256": "67fdeed4e8b9c6c99125e5a03cd649839ca159ef7f2f4408f03ae0c77fa48aa5",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.012",
+      "sourceSha256": "fba5d54aabbf8a141ff9e0304994ee399bd4baa81a9760f789cbe44f98dd49d0",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.014",
+      "sourceSha256": "b32faca3df6c041ec80ff2759cede06badbb9558905677417c52e5a2b84941f3",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.015",
+      "sourceSha256": "1acbe848947a81d1d5675733dcc163df2c2ee67ff238f23852c2a7aaf8fbfab0",
+      "sourceLengthUtf16": 269,
+      "annotations": [
+        {
+          "id": "ann.13c0cdf506b84c289934",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 22,
+            "end": 27,
+            "exact": "면역 위험",
+            "prefix": "이식 초기 거부반응의 가능성은 이식 전 ",
+            "suffix": "과 이식 후 면역억제 노출에 따라 달라진다. 발열·"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.transplant-surgery.kidney-transplantation.compatibility-risk",
+          "targetDocumentId": "transplant-surgery.kidney-transplantation.compatibility-risk"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.016",
+      "sourceSha256": "ade28f36406e5774a394a2751d5e5e69de515f1d00635b9cf3054aca5109f166",
+      "sourceLengthUtf16": 271,
+      "annotations": [
+        {
+          "id": "ann.012fca4113ec4bcc999d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 8,
+            "exact": "칼시뉴린 억제제",
+            "prefix": "",
+            "suffix": " 노출이 높으면 신혈관 수축 등으로 초기 여과가 감"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.transplant-surgery.kidney-transplantation.immunosuppression-balance",
+          "targetDocumentId": "transplant-surgery.kidney-transplantation.immunosuppression-balance"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.018",
+      "sourceSha256": "f029e27c4b590731e8190f70a5cfcafdf643a242801445848dec5722a935b29e",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.019",
+      "sourceSha256": "1124d4528df0445e373dd32e31c2ebda825186401c2b69474d6883c716c141b2",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.020",
+      "sourceSha256": "dfee3a7508a3b3fb152d94488fea0f296ee54158ac217d59f4f2114242d15e33",
+      "sourceLengthUtf16": 265,
+      "annotations": [
+        {
+          "id": "ann.c0b608afb90041e68197",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 168,
+            "end": 196,
+            "exact": "같은 염증 소견도 이 문맥에 따라 감별이 달라진다.",
+            "prefix": "상태, DSA와 약물·감염 자료를 함께 제공한다. ",
+            "suffix": " 생검이 급성 거부반응의 유형을 판단하는 데 중요하"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전·측정 대상·기능 판단의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.022",
+      "sourceSha256": "77718f57334ccfda0f5e7e31bf6a61d40ae38a05bf71d928cf89a678ced38947",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.023",
+      "sourceSha256": "281a6a2c06a23a2ee8d0acb268588e58fda2e3768953a6799511331ebc00569f",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "transplant-surgery.kidney-transplantation.early-graft-dysfunction.b.024",
+      "sourceSha256": "333812cb28c30ea480c66981e1975d120186d6517fca72f4d1363fd6d53e883d",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.939a717b11f7abaeac6f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 126,
+            "end": 129,
+            "exact": "단백뇨",
+            "prefix": "가 이어질 수 있다. 거부반응 치료 뒤에는 신기능·",
+            "suffix": "와 감염 및 약물 위해를 함께 평가한다. 예상한 회"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.transplant-surgery.kidney-transplantation.long-term-surveillance",
+          "targetDocumentId": "transplant-surgery.kidney-transplantation.long-term-surveillance"
+        }
+      ]
+    }
+  ]
+}

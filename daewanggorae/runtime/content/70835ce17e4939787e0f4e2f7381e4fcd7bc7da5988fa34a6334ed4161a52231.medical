@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment",
+  "subjectId": "transplant-surgery",
+  "chapterId": "kidney-transplantation",
+  "title": {
+    "ko": "신장이식 전 공여자·수혜자 평가",
+    "en": "Donor and Recipient Assessment Before Kidney Transplantation"
+  },
+  "learningObjectives": [
+    {
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.lo.01",
+      "text": "공여자·수혜자의 독립적 위험과 이식/대기 이득을 비교한다."
+    },
+    {
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.lo.02",
+      "text": "원질환·심혈관·감염·종양 평가를 이식 준비와 연결한다."
+    },
+    {
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.lo.03",
+      "text": "생체/뇌사 기증의 장기 조건·허혈 부담과 재평가를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "이식의 이익과 위험을 같은 시간축에서 비교하기",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "신장이식은 말기 콩팥병 환자에게 새로운 여과 기능과 내분비 기능을 제공하지만, 수술 직후의 위험과 장기간 면역억제의 부담을 함께 도입한다. 적합한 수혜자에서는 투석을 지속할 때보다 생존과 생활 기능의 개선을 기대할 수 있다. 평가의 비교 대상은 건강한 사람의 상태가 아니라 해당 환자가 투석을 계속하며 기다리는 경과다. 이식 직후 합병증을 견딜 생리적 여력, 이식편이 작동할 가능성, 이후 치료를 지속할 조건을 연결해야 기대 이익이 구체화된다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "선제적 이식은 유지 투석을 시작하기 전에 시행하는 이식으로, 공여자 평가와 수혜자의 준비에 필요한 시간을 확보해야 가능하다. 투석을 피하는 것 자체가 모든 위험을 상쇄하지는 않는다. 빠르게 진행하는 원질환의 조절 여부, 수술 일정과 감염 치료의 관계, 이식편을 사용할 준비가 되었는지가 함께 충족되어야 한다. 생체 공여자가 아직 확정되지 않은 단계에서도 신대체요법의 여러 경로를 준비하면 평가 지연 때문에 임시 혈관 접근이나 응급 투석이 필요한 상황을 줄일 수 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "수혜자 적합성은 여러 위험이 한 환자에게 누적되는 양상으로 판단한다. 같은 연령에서도 보행 능력, 근육량, 영양 상태와 인지 기능에 따라 수술 후 회복과 복약 수행 능력이 다르다. 당뇨병이나 고령이라는 이름만으로 이식의 이익이 사라지는 것은 아니며, 심부전·말초혈관질환·반복 감염이 함께 있을 때의 부담을 평가해야 한다. 교정 가능한 위험에는 개선 목표와 재평가 시점을 정하고, 지속되는 위험에는 예상되는 이식 후 경과와 비교 치료의 불이익을 함께 기록한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.004"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "원질환과 수술을 견딜 조건",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.005"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "콩팥 기능을 상실한 원인은 이식 후 다시 나타날 질환을 예측하는 자료다. 원래 콩팥의 생검, 단백뇨 발생 시점, 가족력과 이전 이식편의 손상 원인을 확인하면 재발 위험과 추적 항목이 달라진다. 예컨대 사구체 질환이 의심되는 환자에서 원질환을 당뇨병으로만 기록하면 이식 후 새 단백뇨를 해석할 출발점을 잃는다. 재발 가능성이 있는 질환의 존재와 이식 불가능은 같은 결론이 아니며, 질환별 활성도와 이용 가능한 치료를 근거로 준비 과정을 조정한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "심혈관 평가는 수술 중 허혈·부정맥·심부전 위험과 이후 생존에 영향을 줄 질환을 찾는 과정이다. 증상, 운동 수행, 진찰과 심전도를 출발점으로 추가 검사가 바꿀 결정을 정한다. 체액 과다로 생긴 호흡곤란과 구조적 심장질환의 증상은 겹칠 수 있어 투석 전후의 조건도 해석에 포함한다. 무증상 환자에서 관상동맥 협착을 찾았다는 이유만으로 예방적 재혈관화가 이식 성적을 개선한다고 일반화할 근거는 충분하지 않다. 의학적 치료와 검사·시술의 위해까지 비교해야 한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "장골동맥의 석회화와 협착은 전신 죽상경화의 표지이면서 이식편에 혈류를 공급할 혈관의 문제다. 하지 맥박과 과거 혈관 수술력, 필요한 영상으로 문합 가능성과 혈전 위험을 평가한다. 하부요로 질환이나 오래된 무뇨가 있으면 방광의 저장·배출 기능과 감염원을 별도로 검토한다. 여과 기능이 좋은 장기를 확보하더라도 유입 혈류와 요 배출 경로가 유지되지 않으면 기능을 활용할 수 없다. 이 평가는 세부 수술 술식을 정리하는 것보다 이식 성공에 필요한 조건을 확인하는 데 목적이 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.008"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "감염과 종양을 치료 계획에 포함하기",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "이식 전 감염 평가는 활동성 감염의 치료와 잠복 감염·과거 노출의 파악을 나눈다. 전자는 수술과 면역억제를 시작할 시기를 바꾸고, 후자는 재활성화 예방과 추적 계획을 바꾼다. 병력의 거주 지역·여행·직업 노출, 투석 접근로와 치과·피부의 감염원은 검사 목록의 선택에 영향을 준다. 발열이 없다는 이유만으로 만성 감염이 배제되지는 않으며, 양성 항체만으로 현재 병원체가 증식한다고 판단할 수도 없다. 혈청학·핵산 검사와 임상 소견이 답하는 질문을 구별한다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "공여자와 수혜자의 거대세포바이러스(cytomegalovirus, CMV) 혈청 상태는 이식 후 감염 예방을 설계하는 자료다. 항체 음성 수혜자가 양성 공여자의 장기를 받으면 일차 감염의 위험이 문제가 되고, 수혜자가 이미 양성이면 재활성화도 고려한다. 이식 전에는 가능한 예방접종을 정리하여 면역억제가 강화되기 전에 면역을 형성할 기회를 확보한다. 백신의 종류, 투여 시점과 면역억제의 정도에 따라 안전성과 면역 반응이 달라지므로, 검사 양성·음성 표만으로 예방 계획을 끝내지 않는다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.011"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "종양 평가는 이미 존재하는 암의 진행·재발 위험과 향후 면역억제 아래의 위험을 구분한다. 과거 암은 조직형, 병기, 치료 반응과 관해 이후 경과를 확인해야 하며 모든 암에 동일한 대기 기간을 적용하는 방식은 적절하지 않다. 활동성 악성종양에서는 대체로 이식을 미루지만 저위험 종양에는 질환별 예외가 있다. 일반 인구의 암 선별에 더하여 개인의 위험에 맞춘 평가를 시행하고, 이식을 지연하는 동안 투석에서 발생할 위해도 함께 비교한다. 종양 전문 분야와의 판단이 필요한 이유가 여기에 있다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.012"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "생체 공여자의 독립적인 안전성",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "생체 공여자 평가는 수혜자에게 좋은 장기를 찾는 평가와 공여자에게 허용 가능한 위험인지 판단하는 평가를 동시에 수행한다. 공여자는 신절제술에서 직접적인 의학적 이득을 얻지 않으므로 자발성과 이해 능력의 확인이 별도의 과제다. 가족 관계 안에서도 압박이 존재할 수 있어 의사 표현의 조건을 확인한다. 기증 의사를 철회할 가능성과 사생활 보호, 수혜자의 결과가 나쁠 수 있다는 사실까지 설명되어야 동의가 성립한다. 수혜자의 절박함으로 공여자의 위험 수용 기준을 대신 정할 수는 없다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "공여자의 혈압, 사구체여과율, 알부민뇨·혈뇨, 대사 위험과 영상 소견은 서로 연결해 평가한다. 현재 신기능이 좋아도 유전성 콩팥병의 가족력이나 앞으로 당뇨병이 생길 위험이 있으면 장기 전망이 달라진다. 젊은 공여자는 짧은 관찰 기간의 낮은 사건률만으로 평생 위험을 추정하기 어렵다. 수혜자와 혈연 관계인 경우에는 수혜자의 원질환이 공여자에게도 존재할 가능성을 확인해야 한다. 검사 하나의 정상 결과보다 위험 인자의 조합과 불확실성의 크기가 기증 결정에 영향을 준다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "신절제 후 남은 콩팥의 보상으로 전체 여과율의 감소가 완화될 수 있지만, 남아 있는 네프론의 부담과 장래 질환의 위험까지 사라지는 것은 아니다. 공여 전의 위험 추정에는 이미 선별된 건강한 공여자 집단의 자료가 사용되므로 일반 인구와의 단순 비교가 기증의 영향을 정확히 분리하지 못할 수 있다. 장기 추적에서는 혈압·여과율·알부민뇨와 생활·심리적 부담을 함께 살핀다. 수술이 끝난 뒤에도 공여자의 건강 관리가 지속되어야 평가 과정에서 설명한 위험 관리가 실제로 이어진다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.016"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "장기 특성과 허혈 부담의 해석",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "공여 장기의 특성은 공여자의 연령과 기저 콩팥병, 입원 중 순환 상태, 신기능 변화, 혈관과 요관의 해부학적 조건을 합쳐 해석한다. 사망 공여자에서 급성 크레아티닌 상승은 가역적 손상과 기존 만성 손상이 섞인 결과일 수 있다. 조달 당시의 생검도 제한된 부위의 표본이므로 콩팥 전체의 회복 가능성을 단독으로 대표하지 못한다. 위험 지수는 여러 특성을 요약하는 보조 자료다. 미국의 Kidney Donor Profile Index(KDPI)는 집단 내 상대적 위험을 나타내며 개별 장기의 실패 확률이나 국내 수혜자의 예후와 곧바로 같아지지 않는다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "생체 기증에서는 계획된 수술과 비교적 짧은 보존 과정을 통해 이식 시점을 조절할 수 있다. 뇌사 기증에서는 장기 확보 전의 혈역학 변화와 중환자 치료, 운송·배정 과정까지 허혈 부담에 영향을 준다. 어느 경로든 공여 유형의 이름만으로 장기 품질을 고정하지 않는다. 공여자의 기저 상태가 좋더라도 긴 저관류와 보존 지연이 더해질 수 있고, 불리한 공여 조건이 있어도 적절한 수혜자에게 이식을 시행하는 이익이 기다림의 위험보다 클 수 있다. 비교는 해당 시점의 실제 장기와 대기 전망 사이에서 이루어진다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "온허혈은 적절한 냉각이 이루어지지 않은 상태에서 혈류가 부족한 기간과 관련되고, 냉허혈은 저온 보존 아래 혈류가 중단된 기간과 관련된다. 냉각은 대사를 낮추지만 산소와 에너지 공급을 완전히 대체하지 못한다. 재관류 시에는 산화 스트레스와 내피·세뇨관 손상이 기능 회복을 늦출 수 있다. 이 부담은 공여자의 만성 혈관질환과 네프론 예비력에 따라 다르게 나타난다. 따라서 허혈 시간을 서로 더한 숫자 하나보다 각 구간의 시작·종료 정의와 장기의 취약성을 함께 남기는 기록이 유용하다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.020"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "수락 결정과 이식 직전 재평가",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.021"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "기계관류는 보존 환경을 조절하고 일부 장기에서 초기 기능 회복을 개선할 수 있는 방법이지만, 관류 장치의 수치 하나가 이식 후 생존을 보증하지는 않는다. 공여자 상태, 허혈 경과와 관찰한 장기 소견이 서로 맞는지 확인해야 한다. 장기 수락에서 예상 이식편 수명과 기다리는 동안의 사망·악화 위험은 경쟁 관계에 있다. 고위험 장기를 거절하는 선택의 결과는 더 좋은 장기를 즉시 받는 상태가 아니라, 다음 제안을 기다리는 상태이므로 배정 가능성과 수혜자의 현재 상태가 판단을 바꾼다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "대기 중인 수혜자의 상태는 처음 등록할 때와 달라질 수 있다. 새 감염, 심혈관 사건과 수혈, 암 진단 또는 복약 수행의 변화는 이식 직전 다시 확인할 정보다. 특히 최근 감작 사건이 발생했다면 이전 항체 검사에 근거한 적합성 판단을 그대로 사용할 수 있는지 검사실과 확인한다. 평가 자료는 날짜를 가진 관찰이며 영구적인 적합 판정서가 아니다. 공여 장기의 조건이 도착했을 때 수혜자의 최신 자료를 같은 시간축에 놓아야 수술 준비와 면역 위험 관리가 연결된다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "최종 결정에는 수혜자의 기대 이익, 공여자의 독립적 안전성, 장기 자체의 회복 가능성과 이식 후 관리의 실행 가능성이 각각 남아 있어야 한다. 의료 접근성이 낮거나 약을 구하기 어려운 상황은 치료 불이행이라는 성격 판단으로 대신 설명하지 않는다. 통원·검사·약제 공급과 돌봄을 구체적으로 조정하면 교정할 수 있는 위험이 있다. 수락 이후에도 새 정보가 생기면 계획을 바꿀 수 있도록 검사의 미결 항목과 책임 있는 전달 경로를 정리해야 한다. 이는 불확실성을 없애는 절차가 아니라 그 영향을 관리하는 절차다.",
+      "verificationStatus": "draft",
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.024"
+    },
+    {
+      "id": "transplant-surgery.kidney-transplantation.donor-recipient-assessment.b.025",
+      "type": "table",
+      "data": {
+        "title": "이식 전 평가에서 구별할 대상",
+        "columns": [
+          "대상",
+          "주요 질문",
+          "결정과 연결"
+        ],
+        "rows": [
+          [
+            "수혜자",
+            "수술·장기 치료의 이득과 부담",
+            "투석·대기와 비교·위험 교정"
+          ],
+          [
+            "생체 공여자",
+            "독립적 자발성과 장기 건강",
+            "수혜자 이익과 별도 판단"
+          ],
+          [
+            "공여 장기",
+            "기저 손상·관류·허혈·해부",
+            "회복 가능성과 수락"
+          ],
+          [
+            "최신 상태",
+            "새 감염·사건·감작·약제",
+            "이식 직전 재평가"
+          ]
+        ]
+      },
+      "verificationStatus": "draft"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 이식외과·이식신장 전문의의 문장별 검수 미실시",
+      "국내 기관별 임상 경로·제품별 허가 및 개별 환자 처방의 확정은 범위 밖"
+    ]
+  },
+  "path": "domains/06-surgery/subjects/transplant-surgery/chapters/kidney-transplantation/sections/transplant-surgery.kidney-transplantation.donor-recipient-assessment.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "nephrology.ckd.evaluation",
+    "transplant-surgery.immunology.rejection",
+    "immunology.transplant.allorecognition-pathways"
+  ]
+}

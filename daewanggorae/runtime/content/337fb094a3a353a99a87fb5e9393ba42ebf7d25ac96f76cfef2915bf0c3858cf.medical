@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "mycology.invasive-mycoses.cryptococcus",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.002",
+      "sourceSha256": "12c28fe8e18524f2125067f548a037a2d0a6cde3a2a2789c8b179e0dccdf49ec",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.003",
+      "sourceSha256": "b661da12da1f33e6b834ad6453a740b0dce63583e84b3fe1fbd673c9e1422d3a",
+      "sourceLengthUtf16": 236,
+      "annotations": [
+        {
+          "id": "ann.02031c82292ce8b616df",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 70,
+            "end": 74,
+            "exact": "항원검사",
+            "prefix": "숙주 반응에 영향을 준다. 이 피막 성분은 ",
+            "suffix": "의 표적이기도 하다. 따라서 피막은 병원성에"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.mycology.invasive-mycoses.diagnostic-susceptibility",
+          "targetDocumentId": "mycology.invasive-mycoses.diagnostic-susceptibility"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.004",
+      "sourceSha256": "fac05824ff693d80c1fbc8a1b4887f9f4fa85869a315a141546c07b1c3d4fef2",
+      "sourceLengthUtf16": 254,
+      "annotations": [
+        {
+          "id": "ann.b4b58e80e5d55875a9ea",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 84,
+            "end": 91,
+            "exact": "면역억제 약물",
+            "prefix": "가 있다. 진행된 HIV 감염, 장기이식, ",
+            "suffix": " 사용은 위험을 높이지만 명백한 면역저하가 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.deficiency.pattern-based-evaluation",
+          "targetDocumentId": "immunology.deficiency.pattern-based-evaluation"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.005",
+      "sourceSha256": "8cd3014dc63fc5418b35fa442474c63997d94220e29218d2f10f1ec3feacec90",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.007",
+      "sourceSha256": "693d1194dd514a1e1dfd5900a8ffe9726330d189880394e394cabfc8790f15f4",
+      "sourceLengthUtf16": 230,
+      "annotations": [
+        {
+          "id": "ann.2fcf4d3c275a585b2f80",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 10,
+            "exact": "크립토코쿠스 수막염",
+            "prefix": "",
+            "suffix": "은 아급성 두통, 발열과 전신 쇠약으로 나타"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.neurology.infection.meningitis-encephalitis",
+          "targetDocumentId": "neurology.infection.meningitis-encephalitis"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.008",
+      "sourceSha256": "54b92df5239b98178ba45092d2e80486574fe904021598eb044020b94983b690",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.989b890f02e86bde3134",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 122,
+            "end": 163,
+            "exact": "개방압을 측정하면 검체의 미생물학적 정보와 압력 정보를 함께 얻을 수 있다",
+            "prefix": " 평가해야 한다. 진단 목적의 요추천자에서 ",
+            "suffix": ". 뇌척수액의 배양과 세포 수만 확인하고 압"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "압력을 별도 치료 표적으로 평가",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.009",
+      "sourceSha256": "9e5e0560f243b6085346fb5792170691e7788adc6c3eca4c74e4489c9d4433ba",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.010",
+      "sourceSha256": "086181c9c13685000406c5ec60a88951689eb6907179da55960f4eff498a5f37",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.012",
+      "sourceSha256": "800940790f702567b54ef3356cac1f6bc523d0880b1adbf69bd8aa7ed37c1d96",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.013",
+      "sourceSha256": "ab6620a693a5bd9e09dc8c570df2ca3fdaf5efea4e13afba0009d254c5731a94",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.014",
+      "sourceSha256": "de9f095f2acbe94db568a2384354ae4ff65dc9ecdf86397d652fed3fdd6b9053",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.2587ff2d735284a36d27",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 31,
+            "end": 64,
+            "exact": "항원 역가가 남았다는 사실을 곧바로 치료 실패로 읽지 않는다",
+            "prefix": "이나 뇌척수액 항원이 계속 양성일 수 있어 ",
+            "suffix": ". 세포벽·피막 성분이 남는 시간과 배양에서"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "잔여 항원과 생존 균 차이",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.015",
+      "sourceSha256": "b869b43af13e0dbfa7194f3159f2ecda69cb24477a2a67b88aa4446c321c1b05",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.017",
+      "sourceSha256": "aeb11dd5889da884348162ae4bc8ffddb14f9ef904f6823d2c78f6ed817d51e3",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.88710ac8f8eeb156ad76",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 164,
+            "end": 203,
+            "exact": "치료 시작 직후의 문제와 균 부담이 줄어든 뒤의 문제가 다르기 때문이다",
+            "prefix": "계가 다른 기간과 약물 전략을 갖는 이유는 ",
+            "suffix": ". 증상이 호전되었다는 이유만으로 뒤의 단계"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "치료 단계의 목적",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.018",
+      "sourceSha256": "a148ea7d3e8584f767972542b30783e3370fb4edd1e58957d60ebfd80b880d10",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.019",
+      "sourceSha256": "8bb8c13b7ec236ec117dcfdcbda0353088e68ee904e427216e5750994f07c8e3",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.021",
+      "sourceSha256": "e96e3451fe09f02fbde8e86a0998fb7adfaf24dc7e1541311a8525fc9e8d3ae8",
+      "sourceLengthUtf16": 232,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.022",
+      "sourceSha256": "01d6d4723f0afddb6d012364cf6b43e29419c76ae38a5e3dac8d513b7a59357a",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "mycology.invasive-mycoses.cryptococcus.b.023",
+      "sourceSha256": "cb781501da2842cb78c87b04ba160d0ba84e65fc6101a6686699158f587c3bd2",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    }
+  ]
+}

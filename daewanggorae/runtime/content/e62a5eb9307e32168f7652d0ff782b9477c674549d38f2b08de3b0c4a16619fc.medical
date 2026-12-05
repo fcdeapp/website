@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "ophthalmology.glaucoma.open-angle",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.002",
+      "sourceSha256": "98bed4b5466a1e3f55600c6a9325382ef22e1d99dadbe2f2efc49bf5572f75a9",
+      "sourceLengthUtf16": 299,
+      "annotations": [
+        {
+          "id": "ann.ab560745dfd2b5abe19f",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 264,
+            "end": 268,
+            "exact": "고안압증",
+            "prefix": " 눈이 어느 정도의 위험에 놓여 있는지 정리한다. ",
+            "suffix": "과 확인된 녹내장은 현재 손상의 존재 여부부터 구분"
+          },
+          "conceptId": "reader.phase3.D06.ocular-hypertension",
+          "targetDocumentId": "ophthalmology.glaucoma.aqueous-neuropathy"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.003",
+      "sourceSha256": "ed8d3c3febfd6c1310ec3c82d9e5362719b594ec5a81f9a94b8e897ae76186a6",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.004",
+      "sourceSha256": "0e6e9766b4ce64768614396a785305308a41e0032743459a68f633d8095ed254",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.006",
+      "sourceSha256": "1f982f3378a0723b8bce6ec9950add5adead81e6fc9f27a18e59294da3145a71",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.007",
+      "sourceSha256": "64486ccf50af8c4e0a4639112aaceb69412ec8340a923cb2e97fb8a1b8aea6b3",
+      "sourceLengthUtf16": 291,
+      "annotations": [
+        {
+          "id": "ann.9fefbda85f57db7f2988",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 71,
+            "end": 116,
+            "exact": "백내장이 시야 결과에 미친 영향을 처리하는 방식에 따라 분석 결과가 달라졌다는 점",
+            "prefix": " 선택된 눈에서 압력 저하를 평가했다. 이 연구는 ",
+            "suffix": "도 중요하다. 백내장 영향을 제외한 분석은 안압 저"
+          },
+          "level": "key",
+          "reason": "CNTGS 근거의 해석 한계",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.008",
+      "sourceSha256": "5f3e49170bfbdf1a0eb575caa6958954d42d994d1c0ef1164cafafd215be02e7",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.010",
+      "sourceSha256": "f6d613b00496dc8641bbfe33676299e4cd11e8b39b0c89c783fba24e0d815e71",
+      "sourceLengthUtf16": 284,
+      "annotations": [
+        {
+          "id": "ann.f703686251d2f139168a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 110,
+            "end": 145,
+            "exact": "양쪽 눈의 상태가 다르면 같은 환자에게도 목표가 다를 수 있다.",
+            "prefix": "활에 필요한 기간에 비추어 정한 임상적 추정이다. ",
+            "suffix": " 이미 중심부를 위협하는 손상이 있거나 빠르게 진행"
+          },
+          "level": "key",
+          "reason": "눈별 목표 설정",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.011",
+      "sourceSha256": "5e0a5de5e75cb740e4e306c2b80e5c47caaef6ee35b0885446998a959524d799",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.012",
+      "sourceSha256": "2c94c2a7a190e42754ff2e610fe5eb96917f276ef89173cbea40eb76beec3b8e",
+      "sourceLengthUtf16": 276,
+      "annotations": [
+        {
+          "id": "ann.523b2505997a21a12315",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 25,
+            "end": 57,
+            "exact": "목표에 도달했는데도 신뢰할 만한 구조·기능 악화가 이어지면",
+            "prefix": "진행 속도가 확인되면 최초 목표를 갱신한다. ",
+            "suffix": " 실제 약물 노출과 압력 변동, 다른 원인 및 목표"
+          },
+          "level": "key",
+          "reason": "압력 목표 재평가의 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.189eff48cc073ec9d706",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 228,
+            "end": 246,
+            "exact": "시신경·망막신경섬유층과 시야 평가",
+            "prefix": "자의 장래 기능을 제대로 반영하지 못할 수 있다. ",
+            "suffix": "에서 확보한 반복 자료가 이러한 재조정의 근거가 된"
+          },
+          "conceptId": "reader.section.ophthalmology.glaucoma.structure-function",
+          "targetDocumentId": "ophthalmology.glaucoma.structure-function"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.014",
+      "sourceSha256": "fec36ac882adbe72c50f055524b9535f3339d0b6ed0a9a5848f6fa97bd8b389d",
+      "sourceLengthUtf16": 319,
+      "annotations": [
+        {
+          "id": "ann.0f6d0015e8b8cc66e355",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 5,
+            "exact": "점안 약물",
+            "prefix": "",
+            "suffix": "과 레이저섬유주성형술, 수술은 안압을 낮추는 서로 "
+          },
+          "conceptId": "reader.phase3.D06.glaucoma-drops",
+          "targetDocumentId": "ophthalmology.glaucoma.secondary-treatment"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.015",
+      "sourceSha256": "86c1a56923e4d563fe12cdb79a8317187eaebb96b9eff85836c5105a7809ec37",
+      "sourceLengthUtf16": 305,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.016",
+      "sourceSha256": "f6ae5eb58edcfdd0a7896103b4c92f6d6cc89a2ae44e2ace01076e8e772a6370",
+      "sourceLengthUtf16": 281,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.018",
+      "sourceSha256": "1631faee97cf9b331a816b4999743dc79c0b31f24864ce7049c726e428cc7ca2",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.019",
+      "sourceSha256": "b0b2ecab0cf74114c2ac2066d826600aba15b86ce7aa528796252b98407ec53e",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.open-angle.b.020",
+      "sourceSha256": "c2a0b231da9ec27595cb106f1f384ac3ed0da1ea20f8d8bce5acdb624e20d145",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    }
+  ]
+}

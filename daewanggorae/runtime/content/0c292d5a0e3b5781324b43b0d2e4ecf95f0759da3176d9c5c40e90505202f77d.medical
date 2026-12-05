@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "respiration",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "전자 전달과 산화적 인산화",
+  "en": "Electron Transport and Oxidative Phosphorylation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.lo.01",
+   "text": "전자 전달과 H⁺ 기울기 형성의 관계를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.lo.02",
+   "text": "ATP 합성 효소가 H⁺ 기울기를 이용하는 원리를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.lo.03",
+   "text": "억제제·짝풀림제가 O₂ 소비와 ATP 합성에 미치는 영향을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.b.0947192dcb5b",
+   "type": "heading",
+   "level": 2,
+   "text": "두 과정의 짝지음"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.b.b1a0416f61ef",
+   "type": "paragraph",
+   "markdown": "NADH와 FADH₂의 전자는 미토콘드리아 내막의 전자 전달 사슬을 따라 최종적으로 O₂에 전달되어 물을 만든다. 이 과정에서 방출된 에너지로 복합체들이 H⁺을 기질에서 막 사이 공간으로 퍼낸다. 쌓인 H⁺이 ATP 합성 효소를 통해 기질 쪽으로 돌아오면서 ADP와 무기 인산으로 ATP가 만들어진다. 전자 전달과 ATP 합성은 이렇게 H⁺ 기울기라는 공통 매개를 통해 짝지어져 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.b.c4078ba0e272",
+   "type": "paragraph",
+   "markdown": "짝지음 때문에 두 과정은 서로의 속도를 조절한다. ADP가 부족하면 ATP 합성 효소로 H⁺이 돌아오지 못해 기울기가 커지고, 커진 기울기가 H⁺ 펌핑을 어렵게 만들어 전자 전달과 O₂ 소비가 느려진다. ADP를 넣으면 H⁺이 다시 흐르고 O₂ 소비가 빨라진다. 이것을 호흡 조절이라고 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.b.9da8a0e13597",
+   "type": "heading",
+   "level": 2,
+   "text": "억제제와 짝풀림제"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.b.94bbbaaf42c8",
+   "type": "paragraph",
+   "markdown": "ATP 합성 효소 억제제는 H⁺의 귀환 경로를 막으므로 ADP가 있어도 O₂ 소비가 ADP가 없을 때 수준으로 떨어진다. 짝풀림제는 H⁺을 ATP 합성 효소를 거치지 않고 내막을 통과시킨다. 기울기가 계속 해소되므로 전자 전달은 최대 속도로 일어나지만 ATP는 만들어지지 않고 에너지는 열로 방출된다. 전자 전달 사슬 자체를 막는 물질은 O₂ 소비를 멈추며, 짝풀림제를 넣어도 회복되지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.respiration.oxidative-phosphorylation.b.5624254a9d0f",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 산소 농도 기록에는 물질을 넣은 시점이 화살표로, 비교할 구간이 Ⅰ~Ⅲ으로 표시된다. 그래프의 값이 아니라 기울기(소비 속도)를 비교한다. 첨가 후 기울기가 줄면 귀환 경로 차단, 늘면 짝풀림, 0이 되면 전자 전달 차단으로 읽는다."
+  }
+ ],
+ "keyFacts": [
+  "전자 전달과 ATP 합성은 H⁺ 기울기로 짝지어져 있다.",
+  "ATP 합성 효소 억제제는 O₂ 소비를 늦춘다.",
+  "짝풀림제는 O₂ 소비를 늘리지만 ATP 합성은 없앤다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.uncoupler",
+   "ko": "짝풀림제",
+   "en": "uncoupler",
+   "definition": "H⁺을 내막 너머로 새게 해 전자 전달과 ATP 합성의 짝지음을 끊는 물질"
+  },
+  {
+   "conceptId": "concept.mdeet.respiratory-control",
+   "ko": "호흡 조절",
+   "en": "respiratory control",
+   "definition": "ADP 공급에 따라 전자 전달 속도가 조절되는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.metabolism.mitochondria-oxygen-trace.001",
+  "question.mdeet.bio.metabolism.ucp1-thermogenin.001",
+  "question.mdeet.bio.metabolism.acid-bath-atp-synthesis.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.respiration.fermentation",
+  "mdeet-biochemistry.respiration.glycolysis-tca",
+  "mdeet-biochemistry.respiration.fuel-oxidation",
+  "mdeet-biochemistry.respiration.fatty-acid-oxidation",
+  "mdeet-biochemistry.respiration.ketone-bodies",
+  "mdeet-biochemistry.respiration.pentose-phosphate"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/respiration/sections/mdeet-biochemistry.respiration.oxidative-phosphorylation.json",
+ "prerequisites": []
+}

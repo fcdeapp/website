@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "endocrine-surgery.thyroid-surgical-care.nodule-risk",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.002",
+      "sourceSha256": "7c973077beb71b7d0fbbe630531ce5cb553329edb37bf4677a5ba11cc331cb3b",
+      "sourceLengthUtf16": 263,
+      "annotations": [
+        {
+          "id": "ann.786e1a4a73e76a6fe0b9",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 164,
+            "end": 234,
+            "exact": "영상에서 잘 보인다는 것은 검출의 성능에 관한 정보이고, 절제의 이득이 크다는 것은 질환의 경과와 치료 부담을 비교한 결과다.",
+            "prefix": " 생애에 어떤 부담을 줄 것인지를 각각 평가한다. ",
+            "suffix": " 두 판단 사이에는 위험을 분류하는 과정이 필요하다"
+          },
+          "level": "key",
+          "reason": "발견과 치료 이득의 구별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.003",
+      "sourceSha256": "150fe69e4f529dd4dcfc26ac110a4f843bb6716ba8b7923ed97b33a360d97ff0",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.5c52b3c918f5aaef12bb",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 149,
+            "end": 159,
+            "exact": "음성·부갑상샘 기능",
+            "prefix": " 문제를 만들지 않았을 병변의 진단과 치료가 늘면 ",
+            "suffix": " 손상이나 장기 약물 복용의 부담도 증가한다. 발견"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.calcium-voice-followup",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.calcium-voice-followup"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.004",
+      "sourceSha256": "5dea57fe9212f8ebda9a51a9a9e0b69861e7d85ea5f892518a63a0f91a0df5cd",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.006",
+      "sourceSha256": "2797db2c969284c2d498cb02bb52ae03e9fdf7fe0e78817a9c038921743b53b5",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.007",
+      "sourceSha256": "c6f95cc4360bb35d5d7ebf1650091ba133294328b97442f21e320db75f8cb44a",
+      "sourceLengthUtf16": 230,
+      "annotations": [
+        {
+          "id": "ann.8dbf0c2e829f3fef75d2",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 29,
+            "end": 38,
+            "exact": "의심스러운 림프절",
+            "prefix": "행하는 쉰목소리, 삼킴곤란과 숨참, 고정된 종괴와 ",
+            "suffix": "은 주변 구조의 문제를 확인할 단서다. 그러나 음성"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.nodes-local-invasion",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.nodes-local-invasion"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.008",
+      "sourceSha256": "030d20cda9e0d11c141c131c5d1fa4332125402205d7e4f0213514853a980efb",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.406c89c312e064769125",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 38,
+            "end": 41,
+            "exact": "TSH",
+            "prefix": "hyroid-stimulating hormone, ",
+            "suffix": ")은 기능 평가의 출발점이다. TSH가 낮으면 자유"
+          },
+          "conceptId": "reader.section.endocrinology.thyroid.hormone-synthesis",
+          "targetDocumentId": "endocrinology.thyroid.hormone-synthesis"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.009",
+      "sourceSha256": "c8db8a25dd1f36313f08ba0e54d4c8f72d2a4e2c3824a4c3425f5afd99754d58",
+      "sourceLengthUtf16": 261,
+      "annotations": [
+        {
+          "id": "ann.7b8a0de2369055370b40",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 19,
+            "exact": "혈액검사와 초음파는 질문이 다르다.",
+            "prefix": "",
+            "suffix": " TSH가 정상이어도 의심스러운 결절을 평가할 이유"
+          },
+          "level": "key",
+          "reason": "기능과 구조 평가의 독립 축",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.011",
+      "sourceSha256": "7cb1c2b453423fa5df08092160b86ed1884786fb048ffa6ed2717cd8ec2f42b6",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.012",
+      "sourceSha256": "1d95c2884d70fc4e4610661f61f22bdf34fa01577ea017faf40b64c4e5926129",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.013",
+      "sourceSha256": "b1113087704b26b4d5e522ab77d41bc891d9ec7c2e4a92985eb62335321ab60b",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.014",
+      "sourceSha256": "23cdd357d1eebc816d4322c5b6092867ac673636c125b64fe639d7a21b6159f4",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.015",
+      "sourceSha256": "dee171389a2cb991deb236a51f0a87df9f8b4dc29d873b6e88fb19f11081252f",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.017",
+      "sourceSha256": "d575512633fcccea3b2815e7a00b7b883b9ce6ac1bf9e00993e4d989eee58708",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.c5edb31e16994a02d260",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 230,
+            "end": 258,
+            "exact": "검사 여부는 결과 이후의 선택까지 포함한 판단이다.",
+            "prefix": "성이 적은 작은 결절에서는 관찰을 택할 수 있다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "검사의 임상적 유용성",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.275690f6436723625d8b",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 6,
+            "exact": "세침흡인검사",
+            "prefix": "",
+            "suffix": "(fine-needle aspiration, FNA"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.cytology-uncertainty",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.cytology-uncertainty"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.018",
+      "sourceSha256": "7d5b0f0d691232d11bf7ad810d279d69bf884d94e65a67e7dd19b269a7ef1dbd",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.019",
+      "sourceSha256": "786751934c89659f32fa3b8ffff1d6a78b0c44760bf8d8e00f638977dcda8ef0",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.020",
+      "sourceSha256": "e1f98bdf9143b5fba765c86c1aae16b96c2357581a0a7e98bd3d0316eaf52c39",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.ef252eef8e979d2caaa7",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 164,
+            "end": 169,
+            "exact": "절제 범위",
+            "prefix": "락을 살핀다. 섭취가 높다는 정보만으로 조직형이나 ",
+            "suffix": "를 확정하지 않는다. 이미 있는 영상 자료를 새로운"
+          },
+          "conceptId": "reader.section.endocrine-surgery.thyroid-surgical-care.extent-of-surgery",
+          "targetDocumentId": "endocrine-surgery.thyroid-surgical-care.extent-of-surgery"
+        }
+      ]
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.022",
+      "sourceSha256": "b0dcd0f9951cd9189464fd9db52e7d2451ee35b7f9a21c7404aabf7c453119b4",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.023",
+      "sourceSha256": "afd3a1b0aac8a85eaa5aa3f145c49e93fd42167de48033c5c8ebc8b57ab7da67",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "endocrine-surgery.thyroid-surgical-care.nodule-risk.b.024",
+      "sourceSha256": "8164cc53ee5240b1fe1d10d40451d09a4908f4b06c673a50374e6f813f862215",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    }
+  ]
+}

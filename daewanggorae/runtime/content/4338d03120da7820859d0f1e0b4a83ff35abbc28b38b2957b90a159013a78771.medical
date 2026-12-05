@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.aromatic.directing-effects",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "aromatic",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "치환기의 활성화와 지향 효과",
+  "en": "Activating and Directing Effects of Substituents"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.lo.01",
+   "text": "치환기를 활성화기와 비활성화기로 분류한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.lo.02",
+   "text": "오쏘·파라 지향과 메타 지향의 원인을 시그마 착물로 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.lo.03",
+   "text": "할로젠 치환기의 특이성을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.b.4e2d6b7edfcb",
+   "type": "heading",
+   "level": 2,
+   "text": "빠르게 하는 치환기, 느리게 하는 치환기"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.b.3124159bc848",
+   "type": "paragraph",
+   "markdown": "친전자성 방향족 치환에서는 친전자체가 고리의 π 전자를 공격해 양전하를 띤 시그마 착물이 생기는 단계가 가장 느리다. 고리에 전자를 주는 치환기는 이 중간체를 안정하게 하여 반응을 빠르게 하고(활성화기), 전자를 끌어가는 치환기는 느리게 한다(비활성화기). –OH, –OCH₃, –NH₂는 강한 활성화기, 알킬기는 약한 활성화기, –NO₂, –CN, –COOH, 카보닐기는 강한 비활성화기이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.b.42f732bd54c2",
+   "type": "heading",
+   "level": 2,
+   "text": "어디에 붙는가"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.b.8dc69ae3d87b",
+   "type": "paragraph",
+   "markdown": "오쏘나 파라 위치를 공격하면 양전하가 치환기가 붙은 탄소에도 놓이는 공명 구조가 생긴다. 전자를 주는 치환기는 바로 그 구조를 안정하게 하므로 오쏘·파라 지향이다. 전자를 끄는 치환기는 그 구조를 특히 불안정하게 하므로, 상대적으로 덜 불리한 메타 위치로 치환이 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.b.f0e67d7d529a",
+   "type": "paragraph",
+   "markdown": "할로젠은 전기 음성도가 커서 유발 효과로 고리의 전자를 끌어 반응을 느리게 하지만, 비공유 전자쌍이 공명으로 오쏘·파라 위치의 양전하를 안정하게 하므로 오쏘·파라 지향이다. 비활성화기 중 오쏘·파라 지향인 것은 할로젠뿐이라는 점이 자주 묻힌다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.aromatic.directing-effects.b.8dff0690adda",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 상대 속도와 치환 위치가 표로 주어지면 '벤젠보다 느린데 오쏘·파라'인 것을 할로젠으로 먼저 고정하고, 메타 지향은 강한 비활성화기, 나머지는 활성화 정도로 순서를 정한다."
+  }
+ ],
+ "keyFacts": [
+  "전자 주개 → 활성화, 오쏘·파라",
+  "전자 끌개 → 비활성화, 메타",
+  "할로젠: 비활성화하지만 오쏘·파라"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.sigma-complex",
+   "ko": "시그마 착물",
+   "en": "sigma complex",
+   "definition": "친전자성 방향족 치환에서 친전자체가 결합해 생긴 양전하 중간체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.directing-effects.001",
+  "question.mdeet.chem.organic.bromine-water-phenol.001",
+  "question.mdeet.chem.organic.halobenzene-nitration.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.aromatic.huckel-rule",
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-organic-chemistry.carbonyl.carboxylic-acids",
+  "mdeet-organic-chemistry.aromatic.eas",
+  "mdeet-organic-chemistry.aromatic.phenol-acidity",
+  "mdeet-organic-chemistry.aromatic.side-chain-reactions"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/aromatic/sections/mdeet-organic-chemistry.aromatic.directing-effects.json",
+ "prerequisites": []
+}

@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.002",
+      "sourceSha256": "1f0aea19a377b313c22c6c4922030868e1799510ce936387596e9f3f18f2201a",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.003",
+      "sourceSha256": "258667552a41c84603472fe815742f0681bbab200fcff12790078b3cffb2d2db",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.994b7ffbe047d886881a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 205,
+            "end": 244,
+            "exact": "관찰의 적절성은 가설의 시간 특성과 악화 시 대응 가능성에 달려 있다.",
+            "prefix": "을 알려 줄 것이라고 기대해서는 안 된다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "가설 비교·결정·안전 조건을 직접 설명하는 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.004",
+      "sourceSha256": "c2df96d8944fb0854ac8b355008e58d660452aed80973a3ad7fa774059c1f6a0",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.006",
+      "sourceSha256": "63f08849de32e124eb962afac4b8aef26f41672eaa5ebb1b391659a8ddde19d4",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.6bd26cd093a5b97c68a5",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 163,
+            "end": 223,
+            "exact": "진단을 갱신할 때에는 무엇이 언제 얼마나 달라졌는지와 그 변화가 비교 가설에서도 예상되는지를 대조해야 한다.",
+            "prefix": "지지해도 특정 질환을 구분하는 힘은 작다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "가설 비교·결정·안전 조건을 직접 설명하는 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.007",
+      "sourceSha256": "3d6d803c316a0c1a7fb4908e7d8fbe5ff8a378b86ab7cf375728384ca50f4cd6",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.008",
+      "sourceSha256": "42dfe9a61aff461fa933b0bedb5aeb74bb2e01dada7ab80a23bf9e38d636d824",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.81de2d0ced79f7c5a0f5",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 106,
+            "end": 123,
+            "exact": "생물학적 변이와 연속 검사 해석",
+            "prefix": "이나 측정 조건 차이도 포함하기 때문이다. ",
+            "suffix": "의 원리를 전제로, 치료 전후의 임상 상태와"
+          },
+          "conceptId": "reader.section.laboratory-medicine.analytical-interpretation.serial-variation",
+          "targetDocumentId": "laboratory-medicine.analytical-interpretation.serial-variation"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.009",
+      "sourceSha256": "151a1861005ba1b86b175d6704faada83f56bceacd349381e253a509a9835571",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.011",
+      "sourceSha256": "a43a292e312c03d9ae62470fa8fe59e24cbe8bc9a8f12478fd4bd80b4c602cac",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.61c8a5cf37f0137d5f7f",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 112,
+            "end": 129,
+            "exact": "병력청취의 구조와 정보의 신뢰성",
+            "prefix": "에 도달했는지 등이 기대와 다를 수 있다. ",
+            "suffix": "에 따라 비난 없는 방식으로 실제 사용을 확"
+          },
+          "conceptId": "reader.section.history-taking.interview.structure",
+          "targetDocumentId": "history-taking.interview.structure"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.012",
+      "sourceSha256": "53ab4a7b35099d077243db9071a2c93f9ba9fe46f9adadde58ae2fcffa5bd2e9",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.013",
+      "sourceSha256": "7369418d021f9de4c9ef3230ff02999ec982a15b583de3a685a4fa3d6fdabf57",
+      "sourceLengthUtf16": 234,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.015",
+      "sourceSha256": "831270bba59d00299223cf6b3aad8344547e7ba19b587ea10e5020214659cafc",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.016",
+      "sourceSha256": "b8f112540cc9547a5f65fb1b29fcc2bffbb02beb7ff80225fe0e885fe4c85112",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.017",
+      "sourceSha256": "ec4cd74e098ea75506276e685100117c5fd7ab07cebbab0af0fd316acf092c70",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.17f82fbd4e53e90eadfb",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 174,
+            "end": 191,
+            "exact": "연속 검사와 불일치 결과의 해석",
+            "prefix": " 변한 현재 상황에 그대로 옮길 수 없다. ",
+            "suffix": "을 적용하면, 과거 자료를 버리지 않으면서도"
+          },
+          "conceptId": "reader.section.clinical-reasoning.diagnostic-process.sequential-discordant-tests",
+          "targetDocumentId": "clinical-reasoning.diagnostic-process.sequential-discordant-tests"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.019",
+      "sourceSha256": "a91fee43b1a66d745c93467270215b14a9f9d0e78607adb666df4249472ef348",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.020",
+      "sourceSha256": "d0595db05ad7710b58c5aca1154c431db5e337ebe5bdeafe03e522d87e3337b0",
+      "sourceLengthUtf16": 253,
+      "annotations": [
+        {
+          "id": "ann.034336bf20a1023ce023",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 230,
+            "end": 253,
+            "exact": "이해와 접근성을 각각 확인할 필요가 있다.",
+            "prefix": "으로 모든 실행 장애가 해결되지는 않는다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "가설 비교·결정·안전 조건을 직접 설명하는 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.021",
+      "sourceSha256": "606f02d091ed0b00fbf50a4a588ee5a7e66514308b4b2fe9febdea3102c14ef8",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.023",
+      "sourceSha256": "b02a15aafad7bf5a1e7706cde9a5c3c5584530ce44c20dc2613c83081f00ed19",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.024",
+      "sourceSha256": "e57d318bc159cfe9c3d24fd3650b5e370faf7159a1d551d7fdc354178c4448f2",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.de42eb65eb09f38f6f13",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 167,
+            "end": 187,
+            "exact": "진단 오류의 인지·시스템 요인과 대응",
+            "prefix": "처럼 표현하면 이후의 재평가가 어려워진다. ",
+            "suffix": "에서 다루는 팀의 정보 흐름과 환자와의 소통"
+          },
+          "conceptId": "reader.section.clinical-reasoning.diagnostic-process.cognition-safeguards",
+          "targetDocumentId": "clinical-reasoning.diagnostic-process.cognition-safeguards"
+        }
+      ]
+    },
+    {
+      "blockId": "clinical-reasoning.diagnostic-process.longitudinal-reassessment.b.025",
+      "sourceSha256": "30475ac1b93acadbcc46294fa2e533471040294cb93d007a23f7e00c4a41d83a",
+      "sourceLengthUtf16": 250,
+      "annotations": []
+    }
+  ]
+}

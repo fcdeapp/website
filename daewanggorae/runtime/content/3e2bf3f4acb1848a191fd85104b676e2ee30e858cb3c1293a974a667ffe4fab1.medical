@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radiation-oncology.planning-toxicity.targets-motion",
+  "subjectId": "radiation-oncology",
+  "chapterId": "planning-toxicity",
+  "title": {
+    "ko": "표적 체적·위험장기와 위치 변동",
+    "en": "Target Volumes, Organs at Risk and Geometric Variation"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/sections/radiation-oncology.planning-toxicity.targets-motion.json",
+  "learningObjectives": [
+    {
+      "id": "radiation-oncology.planning-toxicity.targets-motion.lo.01",
+      "text": "GTV·CTV와 ITV·PTV가 다루는 임상 범위와 기하학적 불확실성을 구분한다."
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.targets-motion.lo.02",
+      "text": "위험장기·PRV의 정의와 표적 인접·중첩의 의미를 해석한다."
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.targets-motion.lo.03",
+      "text": "모의치료 영상·고정·움직임 관찰과 잔여 오차를 계획 및 재평가에 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "영상에서 확인한 범위와 치료해야 할 범위",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.001"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "방사선치료의 표적은 종양이 보이는 경계와 치료 목적을 함께 반영하여 정한다. 육안종양체적(gross tumour volume, GTV)은 진찰과 영상 등에서 확인되는 종양의 범위이다. 영상마다 연부조직 대비와 촬영 시점, 자세가 달라 같은 병변의 윤곽이 일치하지 않을 수 있다. 병리와 수술 기록, 치료 전 검사를 함께 검토하면 지금 보이는 종괴가 원래 침범 범위의 어느 부분을 나타내는지 판단할 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.002"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "임상표적체적(clinical target volume, CTV)은 확인된 종양과 치료할 필요가 있는 잠재적 미세 침범 영역을 임상적으로 정한 체적이다. 종양의 퍼지는 방향과 해부학적 장벽, 림프 배액 및 수술 소견이 그 범위를 결정하는 근거가 된다. 일정한 거리를 기계적으로 더하는 방식만으로 모든 암의 미세 침범을 표현하기 어렵다. 수술로 육안 병변이 제거되어도 수술자리나 위험 림프 영역에 치료할 CTV가 존재할 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.003"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료 전 전신요법으로 종괴가 줄었다면 현재 영상과 최초 침범 범위를 구분하여 보존한다. 축소된 윤곽만 남겨 두면 원래 위험했던 조직의 위치를 잃을 수 있고, 반대로 모든 변화 전 영역에 같은 선량을 주면 불필요한 정상 조직 노출이 커질 수 있다. 어떤 시점의 병변을 어떤 목적으로 포함하는지는 암종과 치료 순서에 따라 결정한다. 영상 융합은 이러한 임상 판단을 공간 좌표에 옮기는 수단이다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.004"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "조영 CT는 혈관과 종괴의 관계를, MRI는 일부 연부조직 경계를 구별하는 데 도움을 준다. 다른 검사의 정보를 모의치료 CT에 겹칠 때에는 촬영 자세와 장기 충만, 검사 사이의 시간 차이를 확인한다. 영상 정합이 잘된 영역과 어긋난 영역이 동시에 존재할 수 있으므로 뼈 한 곳이 맞는다는 이유로 주변 연부조직의 윤곽까지 그대로 옮기지 않는다. 서로 다른 영상의 근거를 조합하되 최종 윤곽은 치료 자세에서 검토한다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.005"
+    },
+    {
+      "type": "heading",
+      "text": "임상적 범위와 위치 불확실성의 여유",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.006"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "계획표적체적(planning target volume, PTV)은 CTV가 계획한 선량을 받을 수 있도록 위치와 움직임의 불확실성을 계획에 반영하는 기하학적 도구이다. CTV에 포함되는 미세 침범의 판단과 PTV를 만드는 위치 여유의 판단은 서로 다른 질문이다. 영상유도로 위치 재현성이 좋아지면 일부 기하학적 여유를 조정할 수 있지만, 그 사실이 종양의 잠재 침범 범위를 줄였다는 근거가 되지는 않는다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.007"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "내부표적체적(internal target volume, ITV)은 호흡이나 장기 충만 등 환자 안에서 일어나는 표적 위치·형태의 변화를 포함하기 위해 사용할 수 있다. 여러 호흡 상태에서 표적이 차지하는 범위를 반영하는 방식은 그 한 예이다. ITV가 모든 움직임 관리 전략에 똑같이 필요한 고정 단계인 것은 아니다. 숨참기나 추적을 사용하는 경우에는 그 전략에서 실제로 남는 변동과 기준 위치를 정의하여 계획에 반영한다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.008"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "위치 오차 중 여러 치료에 비슷한 방향으로 반복되는 성분은 누적 선량을 한쪽으로 치우치게 할 수 있다. 매회 방향과 크기가 달라지는 변동은 선량 경계를 흐리게 하는 효과를 낼 수 있다. 분할 횟수가 많다고 지속되는 편향까지 저절로 사라지지는 않는다. 초기 기준 영상과 고정 장치, 반복 영상의 이동 기록을 구분해 살펴야 어떤 오차를 교정하고 어떤 잔여 변동을 여유에 반영할지 정할 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.009"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료 사이의 변동(interfraction variation)에는 매일의 자세와 방광·직장 충만, 체중 및 종양 변화가 포함된다. 한 번의 조사 중 변동(intrafraction variation)에는 호흡과 삼킴, 근육 이완, 자세의 점진적 변화가 관여한다. 조사 직전에 얻은 영상은 그 시점의 위치를 보여 주므로 긴 치료 동안의 안정성을 완전히 대신하지 않는다. 영상 획득에서 조사까지 걸린 시간과 치료 중 감시 방법도 계획의 조건에 포함된다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.010"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "여유의 크기는 기관에서 측정한 위치 재현성, 표적 확인 방법과 치료 시간, 필요한 표적 피복에 근거하여 정한다. 모든 장기에서 같은 거리의 균일한 여유를 적용하면 방향별 움직임과 회전·변형의 차이를 놓칠 수 있다. 작은 여유는 정상 조직을 덜 포함할 가능성을 주지만 실제 표적을 놓칠 위험을 함께 검토해야 한다. 여유를 줄이는 결정에는 줄어든 불확실성의 종류와 남은 불확실성을 명시한다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.011"
+    },
+    {
+      "type": "heading",
+      "text": "위험장기의 윤곽과 기능을 계획에 남긴다",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.012"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "위험장기(organ at risk, OAR)는 방사선 노출로 기능 손상이 생겨 치료 선택이나 계획에 영향을 주는 정상 구조이다. 장기의 전체 외곽과 실제 평가할 부분을 일관되게 정의해야 선량 지표를 비교할 수 있다. 예를 들어 같은 이름의 장기도 어느 위아래 범위까지 윤곽을 그렸는지에 따라 평균 선량과 체적 비율이 달라진다. 윤곽의 정의는 계산 뒤 붙이는 이름이 아니라 계산 결과를 규정하는 입력이다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.013"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "일부 구조에서는 짧은 구간의 손상이 연결된 기능 전체에 큰 영향을 주고, 다른 구조에서는 남아 있는 기능 단위의 양과 분포가 중요하다. 이런 기능적 구조의 차이는 작은 고선량 부위를 강조할지 넓은 체적의 노출을 강조할지에 영향을 준다. 실제 장기는 여러 하위 구조와 보상 기능을 함께 가지므로 직렬·병렬이라는 분류를 절대적인 두 부류로 고정하기보다 손상 결과를 이해하는 모형으로 사용한다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.014"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "위험장기의 위치 불확실성을 계획에서 다루기 위해 계획위험장기체적(planning organ at risk volume, PRV)을 둘 수 있다. 이는 장기 주변의 안전성을 평가하는 기하학적 보조 구조로, 실제 장기 자체와 구분하여 기록한다. 표적의 PTV와 PRV가 겹치면 그 영역이 임상적으로 무엇을 의미하는지 검토한다. 보조 구조의 겹침만으로 실제 종양과 장기가 침범 관계라고 결론내리지는 않는다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.015"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "표적과 위험장기가 밀접하거나 실제로 겹치는 경우에는 윤곽의 정확성을 먼저 확인한 뒤 피복과 손상의 우선순위를 논의한다. 계획용 평가 체적을 별도로 만들더라도 원래 임상 표적과 장기 윤곽은 보존해야 한다. 겹친 부분을 계산에서 지우면 수치가 좋아 보일 수 있으나 환자에게 남는 위험이 사라진 것은 아니다. 무엇을 제외하여 지표를 계산했는지와 그 영역에 예상되는 노출을 함께 남긴다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.016"
+    },
+    {
+      "type": "heading",
+      "text": "모의치료와 움직임의 관찰",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.017"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "모의치료에서는 실제 조사 때 재현할 자세와 고정 장치로 영상을 얻는다. 지지대와 마스크, 팔의 위치 및 받침은 외부 기준과 몸의 관계를 일정하게 만드는 데 도움을 준다. 통증이나 관절 운동 제한 때문에 유지하기 어려운 자세는 영상에서는 가능해도 매일 반복하기 어렵다. 환자가 견딜 수 있는 자세를 선택하고 장치의 밀착과 안정성을 확인하면 기계 좌표와 환자 좌표 사이의 변동을 줄일 수 있다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.018"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "내부 장기의 위치는 피부 표시나 뼈 정렬과 다르게 변할 수 있다. 골반의 충만 상태나 위장관 내용, 흉곽의 호흡 상태를 모의치료와 치료일에 비교하는 이유는 이 차이를 관리하기 위해서이다. 일정한 준비 절차는 재현성을 돕지만 모든 환자에서 동일한 결과를 보장하지 않는다. 준비가 지켜졌는지와 실제 영상에서 표적·장기가 어떻게 놓였는지를 나누어 확인한다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.019"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "4차원 CT(4DCT)는 호흡 신호와 함께 얻은 자료를 호흡 상태별로 재구성하여 움직이는 해부학을 평가한다. 이는 한 번의 정지 영상에서 놓치는 표적의 이동 범위를 보여 줄 수 있다. 그러나 불규칙한 호흡과 기준 위치의 이동은 영상의 불연속이나 왜곡을 만들 수 있다. 여러 호흡 상태의 윤곽이 자연스럽게 이어지는지 확인하고, 스캔에서 관찰한 움직임이 긴 치료 동안의 전체 변동을 대표하는지 검토한다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.020"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "가슴 표면이나 복부의 움직임을 측정한 신호는 내부 종양의 위치를 추정하는 대리 신호일 수 있다. 표면이 같은 높이에 돌아왔다고 내부 표적이 언제나 같은 위치에 있다는 보장은 없으며, 들숨과 날숨에서 경로가 달라질 수도 있다. 대리 신호를 사용하는 계획에는 내부 해부학과의 관계를 확인하는 절차가 필요하다. 치료 중 그 관계가 달라지면 원래 설정한 허용 범위의 의미도 달라진다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.021"
+    },
+    {
+      "type": "heading",
+      "text": "계획 전에 해결할 질문과 치료 중의 갱신",
+      "level": 2,
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.022"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "윤곽을 확정할 때에는 병변을 정의한 검사와 날짜, 임상 표적을 포함한 근거, 위험장기의 범위, 움직임의 관찰 방법을 기록한다. 같은 영상에서도 검자마다 경계 판단이 다를 수 있어 전문 분야 사이의 검토가 도움이 된다. 위치 영상이 정밀해져도 처음부터 잘못 포함하거나 빠뜨린 조직을 자동으로 교정하지는 못한다. 임상 범위의 불확실성과 장비·위치의 불확실성을 따로 검토해야 누락의 원인을 찾기 쉽다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.023"
+    },
+    {
+      "type": "paragraph",
+      "markdown": "치료가 진행되면서 체중이 줄거나 종양이 축소되고 장기가 이동하면 최초의 고정과 선량 분포가 더 이상 같은 상태를 나타내지 않을 수 있다. 영상에서 변화가 보이면 표적 피복과 위험장기 노출에 미칠 영향을 평가하여 재계획 필요성을 판단한다. 실제 해부학 변화와 일시적인 자세 차이를 구분하는 것이 선행한다. 새로운 계획을 사용하더라도 최초 치료 목적과 남은 치료 범위, 이미 전달한 선량의 관계를 이어서 검토한다.",
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.024"
+    },
+    {
+      "id": "radiation-oncology.planning-toxicity.targets-motion.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "계획의 질문",
+          "주요 개념",
+          "혼동을 줄일 구분"
+        ],
+        "rows": [
+          [
+            "어떤 조직을 치료하는가",
+            "GTV·CTV",
+            "가시 병변과 미세 침범 위험"
+          ],
+          [
+            "어떤 변동을 포함하는가",
+            "ITV·PTV",
+            "임상 범위와 기하학적 여유"
+          ],
+          [
+            "무엇을 보호하는가",
+            "OAR·PRV",
+            "실제 장기와 계획 보조 체적"
+          ],
+          [
+            "계획 전제를 유지하는가",
+            "고정·영상·반복 관찰",
+            "분할 사이/조사 중 변동"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 방사선종양학 전문의·의학물리 전문가 검수 미실시",
+      "실제 호스트 앱 클릭·스크롤·임상 전달/계획 검증은 별도 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

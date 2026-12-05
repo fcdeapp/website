@@ -1,0 +1,51 @@
+{
+  "id": "toxicology.chapter.common-overdoses",
+  "subjectId": "toxicology",
+  "title": {
+    "ko": "주요 약물·대사성 중독의 시간축과 평가",
+    "en": "Time Course and Assessment of Major Drug and Metabolic Poisonings"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "toxicology.common-overdoses.acetaminophen",
+      "title": {
+        "ko": "아세트아미노펜 중독의 대사와 평가",
+        "en": "Metabolism and Assessment of Acetaminophen Poisoning"
+      },
+      "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.acetaminophen.json"
+    },
+    {
+      "id": "toxicology.common-overdoses.salicylates",
+      "title": {
+        "ko": "살리실산염 중독과 산염기·분포 변화",
+        "en": "Salicylate Poisoning and Acid-Base and Distribution Changes"
+      },
+      "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.salicylates.json"
+    },
+    {
+      "id": "toxicology.common-overdoses.opioids-sedatives",
+      "title": {
+        "ko": "오피오이드·진정제 중독의 호흡과 의식",
+        "en": "Respiration and Consciousness in Opioid and Sedative Poisoning"
+      },
+      "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.opioids-sedatives.json"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs",
+      "title": {
+        "ko": "심장독성 약물의 전도·수축·순환 변화",
+        "en": "Conduction, Contractility and Circulatory Effects of Cardiotoxic Drugs"
+      },
+      "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.cardiotoxic-drugs.json"
+    },
+    {
+      "id": "toxicology.common-overdoses.toxic-alcohols",
+      "title": {
+        "ko": "독성 알코올의 대사와 검사 간격",
+        "en": "Metabolism and Laboratory Gaps in Toxic Alcohol Poisoning"
+      },
+      "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.toxic-alcohols.json"
+    }
+  ]
+}

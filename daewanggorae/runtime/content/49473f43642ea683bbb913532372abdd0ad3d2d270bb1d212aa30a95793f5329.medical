@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mycology",
+  "title": {
+    "ko": "진균학"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "mycology.chapter.foundations",
+      "path": "domains/04-immunity-infection/subjects/mycology/chapters/foundations/chapter.json"
+    },
+    {
+      "id": "mycology.chapter.invasive-mycoses",
+      "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "mycology.plan.001",
+    "mycology.plan.002",
+    "mycology.plan.003",
+    "mycology.plan.004",
+    "mycology.plan.005",
+    "mycology.plan.006",
+    "mycology.foundations.host-and-fungus",
+    "mycology.invasive-mycoses.invasive-candidiasis",
+    "mycology.invasive-mycoses.invasive-aspergillosis",
+    "mycology.invasive-mycoses.cryptococcus",
+    "mycology.invasive-mycoses.mucorales-pneumocystis",
+    "mycology.invasive-mycoses.diagnostic-susceptibility"
+  ]
+}

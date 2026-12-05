@@ -1,0 +1,184 @@
+{
+  "id": "breast-surgery.breast-cancer-local-care.axillary-management",
+  "subjectId": "breast-surgery",
+  "chapterId": "breast-cancer-local-care",
+  "path": "domains/06-surgery/subjects/breast-surgery/chapters/breast-cancer-local-care/sections/breast-surgery.breast-cancer-local-care.axillary-management.json",
+  "title": {
+    "ko": "액와부 평가와 림프절 수술",
+    "en": "Axillary Assessment and Nodal Surgery"
+  },
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.lo.01",
+      "text": "임상 음성·양성 액와부와 SLNB·ALND의 목적을 구별한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.lo.02",
+      "text": "선행수술과 선행치료 후 축소 치료의 근거·대상을 비교한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.lo.03",
+      "text": "수술·방사선 범위와 림프부종·기능 위해를 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "림프절 정보의 목적과 수술의 부담"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.002",
+      "type": "paragraph",
+      "markdown": "액와부 평가는 림프절의 종양 부담을 파악하여 국소·구역 치료와 전신치료의 판단에 연결하는 과정이다. 림프절 수술은 조직을 얻어 병기 정보를 제공하고 일부 상황에서는 구역 질환을 제어하지만, 많이 제거할수록 모든 환자의 생존이 더 좋아지는 것은 아니다. 유방암의 생물학과 방사선·전신치료가 발전하면서 어떤 환자에게 어느 정도의 림프절 정보와 치료가 필요한지 세분화하고 있다. 수술 범위는 암세포의 존재 여부만이 아니라 그 정보를 얻은 시점과 남은 치료 계획에 따라 결정된다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.003",
+      "type": "paragraph",
+      "markdown": "감시림프절은 원발 병소에서 림프 흐름을 따라 먼저 연결되는 림프절을 기능적으로 확인한 것이다. 반드시 해부학적으로 가장 가까운 한 개를 뜻하지 않으며 여러 림프절이 확인될 수 있다. 감시림프절생검(sentinel lymph node biopsy, SLNB)은 제한된 검체로 액와부 상태를 추정하여 광범위한 절제의 위해를 줄이는 목적을 가진다. 이 추정이 유효하려면 림프 흐름의 확인과 병리 평가가 적절해야 하므로, 감시림프절을 찾지 못한 결과를 음성 병리 결과와 같은 것으로 취급하지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.004",
+      "type": "paragraph",
+      "markdown": "임상적 림프절 음성은 진찰과 영상 등 현재의 임상 평가에서 전이의 증거가 확인되지 않은 상태다. 이는 미세한 암세포까지 존재하지 않는다는 확정과 다르다. 반대로 초음파에서 의심되어 생검으로 전이가 증명된 림프절은 단순한 영상 의심과 다른 증거를 갖는다. 치료 전 기록에서 촉진·영상·바늘검사의 결과를 나누어 남겨야 이후 연구의 대상과 비교할 수 있다. 특히 수술 중 우연히 확인된 소수 감시림프절 전이와 처음부터 증명된 임상 양성 상태를 같은 집단으로 묶지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.005",
+      "type": "heading",
+      "level": 2,
+      "text": "먼저 수술하는 환자의 액와부 선택"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.006",
+      "type": "paragraph",
+      "markdown": "임상적으로 액와부 음성인 침윤암에서는 SLNB가 추가적인 병리 정보를 제공하는 전통적 평가 방법이다. 감시림프절이 음성이면 대개 추가 액와곽청의 이득이 적어 불필요한 광범위 절제를 피한다. 일부 저위험 환자에서는 SLNB 자체를 생략하는 선택도 가능해졌지만, 이것은 감시림프절을 검사한 뒤 음성이어서 곽청을 하지 않는 경로와 다르다. 두 전략은 얻는 정보의 양과 근거 집단이 다르므로 기록과 설명에서도 구별해야 한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.007",
+      "type": "paragraph",
+      "markdown": "ASCO 2025 갱신은 처음 수술을 받는 선택된 저위험 유방보존치료 환자에게 일률적 SLNB를 권하지 않는다. 공개 요약 권고의 주요 조건은 폐경 후 50세 이상, 수술 전 액와 초음파 음성, 2 cm 이하의 작은 암, 등급 1–2, 호르몬수용체 양성·HER2 음성이다. 실제 생략 결정에는 전체 권고의 세부 적합성과 후속 치료 계획, 림프절 정보를 얻었을 때 권고가 바뀔 가능성도 검토해야 한다. 이 조건을 임상 양성 액와부나 선행치료 후 평가에 그대로 적용하지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.008",
+      "type": "paragraph",
+      "markdown": "INSEMA는 임상적으로 림프절 음성이고 유방보존수술을 계획한 T1–T2 침윤암에서 액와부 수술 생략과 SLNB를 비교했다. 연구 대상의 대부분은 작은 T1 암이었으며, 전체 결과에서 생략 전략의 비열등성과 팔 관련 위해 감소가 보고되었다. 이 연구는 액와부의 모든 숨은 암세포를 검사할 필요가 항상 있는지 다시 묻게 한다. 그러나 등록된 넓은 T 범위만 읽고 큰 종양이나 서로 다른 생물학적 집단에도 결과가 똑같다고 확대하면 실제 구성과 치료 조건의 차이를 놓친다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.009",
+      "type": "paragraph",
+      "markdown": "감시림프절 전이가 발견되어도 모든 환자에게 액와림프절곽청(axillary lymph node dissection, ALND)이 필요한 것은 아니다. Z0011은 촉지되는 액와부 병변이 없는 T1–T2 침윤암에서 감시림프절 전이가 1–2개 확인되고 유방보존수술·전유방 방사선·전신치료를 계획한 여성을 대상으로 했다. 이런 조건에서 SLNB만 시행한 군의 장기 생존은 ALND 군에 비열등했다. 이 결과는 소수 전이가 확인된 맥락에서 추가 절제의 이득과 위해를 다시 평가하는 근거이지, 방사선과 전신치료까지 모두 생략해도 된다는 결과가 아니다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.010",
+      "type": "paragraph",
+      "markdown": "유방절제 환자에게 Z0011의 조건을 그대로 적용할 수는 없다. 다만 ASCO 2025 갱신은 별도의 조건에서 임상 음성, 5 cm 이하 침윤암으로 유방절제를 받고 감시림프절 전이가 1–2개인 경우, 유방절제 후 방사선과 구역 림프절 조사를 시행하면서 ALND를 생략할 수 있다고 제시한다. 이 경로에서는 방사선 계획이 생략 결정에 포함된다. 림프절 개수만 같은 다른 환자에게 방사선 없이 같은 선택을 자동 적용하지 않고 실제 국소·구역 치료 전체를 확인한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.011",
+      "type": "paragraph",
+      "markdown": "추가 액와부 치료가 필요한 집단에서는 방사선이 ALND의 대안이 될 수 있다. AMAROS는 임상 음성 T1–T2 암에서 감시림프절 양성이 확인된 환자의 액와부 방사선과 곽청을 비교하여 두 군의 낮은 액와 재발과 수술군의 더 많은 림프부종을 보고했다. 두 방법은 동일한 방식으로 작용하지 않으며 방사선에도 고유한 위해가 있다. 따라서 표본을 더 얻는 이득, 이미 확보한 병리 정보, 조사 범위와 전신치료를 고려하여 선택하며 모든 양성 액와부의 무치료를 지지하는 근거로 읽지 않는다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.012",
+      "type": "heading",
+      "level": 2,
+      "text": "선행치료 전후는 다른 평가 상황이다"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.013",
+      "type": "paragraph",
+      "markdown": "선행치료 전에 전이가 증명된 액와부는 치료 뒤 만져지지 않고 초음파가 호전되어도 처음부터 음성이었던 액와부와 다르다. 치료는 종양을 줄이고 림프절 구조와 흐름을 바꿀 수 있으므로, 음성으로 보이는 결과의 신뢰도와 잔존 병변의 분포를 별도로 평가한다. 처음 양성 부위의 조직 확인과 위치 기록은 이때 중요한 기준점이다. 영상상 반응이 좋다는 사실을 병리학적 완전반응으로 간주하면 남아 있는 전이를 놓칠 수 있다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.014",
+      "type": "paragraph",
+      "markdown": "Z1071은 처음 생검으로 확인된 임상 림프절 양성 유방암에서 선행 항암치료 뒤 SLNB의 위음성을 평가했다. 해당 분석에서 감시림프절이 2개 이상 확인된 집단의 위음성률은 12.6%로, 연구가 기대한 수준 이하임을 입증하지 못했다. 이는 치료 뒤 작은 검체의 음성이 액와부 전체의 음성을 항상 대표하지 못한다는 경고다. 연구 당시의 방법과 환자 구성을 고려해야 하지만, 선행수술에서의 SLNB 근거를 선행치료 후에 검증 없이 옮길 수 없다는 이유를 분명히 보여 준다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.015",
+      "type": "paragraph",
+      "markdown": "처음 양성이었던 림프절에 표시를 남기고 이후 그 부위가 실제 평가 검체에 포함되었는지 확인하는 전략은 이런 표본 문제를 줄이려는 접근이다. Z1071의 관련 분석에서도 표시된 림프절의 확인·절제가 위음성 감소와 관련되었다. 여기서 중요한 것은 표시 방법의 술기 자체보다 원래 양성 부위와 현재 병리 평가를 연결하는 원리다. 표시를 확인하지 못했거나 표본이 충분하지 않으면 같은 음성이라는 결론의 신뢰도가 달라져 추가 평가와 치료 범위를 다시 논의하게 된다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.016",
+      "type": "paragraph",
+      "markdown": "선행치료 뒤 잔존 림프절 전이가 확인된 경우에는 치료 전 부담과 잔존량, 현재의 유방 수술 및 방사선 계획을 함께 검토한다. 먼저 수술한 저위험 환자에서 소수 전이를 남겨도 추가 곽청을 생략할 수 있었다는 근거를 같은 방식으로 적용하지 않는다. 치료에 노출된 뒤에도 남은 세포는 다른 생물학적 정보를 줄 수 있기 때문이다. 감시 표본이 무엇을 대표하는지와 구역 질환을 어떻게 제어할 것인지의 질문을 나누어 다학제에서 결정한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.017",
+      "type": "paragraph",
+      "markdown": "NSABP B-51/RTOG 1304는 생검으로 확인된 cT1–T3N1M0 암이 선행 항암치료 뒤 ypN0가 된 환자에서 구역 림프절 조사 추가의 이득을 검토했다. 약 5년의 중앙 추적에서 침윤성 재발 또는 유방암 사망 위험 감소가 입증되지 않았다. 이는 치료 전 림프절 상태만으로 모든 환자의 조사 범위를 고정할 필요가 있는지 평가하는 근거다. 그러나 처음부터 더 높은 림프절 부담이 있거나 잔존 양성인 환자까지 포함한 결과가 아니며, 장기 추적과 아형 차이를 고려해 적용해야 한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "비침윤 병변과 치료 관련 위해"
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.019",
+      "type": "paragraph",
+      "markdown": "순수 DCIS는 통상적인 침윤암과 림프절 평가의 목적이 다르다. NICE는 유방보존수술을 받는 DCIS에서 침윤 가능성이 높은 예외를 제외하고 SLNB를 일률적으로 시행하지 않도록 하며, 유방절제를 받는 DCIS에서는 SLNB를 제안한다. 이는 최종 검체에서 침윤이 확인될 가능성과 유방절제 뒤 감시 흐름을 다시 평가하기 어려운 조건을 함께 고려한 선택이다. 생검에서 DCIS라는 사실 하나만으로 모든 림프절 검사를 생략하거나, 반대로 모든 DCIS에 곽청을 시행하는 접근은 피한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.020",
+      "type": "paragraph",
+      "markdown": "액와부 수술과 방사선의 위해에는 림프부종, 감각 변화와 통증, 어깨 운동 제한 및 상처 문제가 포함된다. 림프부종은 림프 배출이 충분하지 않아 조직액이 축적되는 문제이며, 절제와 조사 범위 및 개인의 조건이 위험에 영향을 준다. SLNB도 위해가 전혀 없는 검사는 아니므로 얻을 정보가 치료를 바꾸지 않는 환자에서 생략의 가치를 평가하게 된다. 수술과 방사선을 함께 넓게 시행할 경우에는 각각의 이득을 더하는 방식뿐 아니라 누적되는 기능 부담도 검토해야 한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.021",
+      "type": "paragraph",
+      "markdown": "치료 전 팔과 어깨의 기능을 기록하면 이후의 제한과 부종을 새로 발생한 변화로 파악하기 쉽다. 추적에서는 팔의 크기뿐 아니라 무거움과 조임, 피부 변화, 운동 범위와 생활 기능을 평가하고 필요한 재활·림프부종 관리를 연결한다. 갑자기 붓거나 아픈 팔에는 감염과 혈전 등 다른 원인도 고려해야 한다. 국소·구역 치료의 성공은 림프절을 얼마나 많이 제거했는지로 측정되지 않으며, 재발 억제와 함께 유지된 기능 및 장기 관리의 부담을 결과로 평가해야 한다."
+    },
+    {
+      "id": "breast-surgery.breast-cancer-local-care.axillary-management.b.022",
+      "type": "table",
+      "data": {
+        "title": "액와부 치료 축소 근거의 서로 다른 질문",
+        "columns": [
+          "근거",
+          "평가한 질문",
+          "적용 시 확인할 경계"
+        ],
+        "rows": [
+          [
+            "ASCO 2025·INSEMA",
+            "일부 저위험 임상 음성에서 SLNB 생략",
+            "환자 특성·선행수술·후속 치료"
+          ],
+          [
+            "Z0011",
+            "제한된 SLN 전이에서 ALND 추가 필요성",
+            "유방보존·방사선·전신치료 조건"
+          ],
+          [
+            "AMAROS",
+            "추가 구역 치료로 방사선과 ALND 비교",
+            "두 전략의 위해와 실제 조사 범위"
+          ],
+          [
+            "Z1071",
+            "선행치료 후 SLNB 음성의 신뢰도",
+            "처음 양성·표시 병소·충분한 표본"
+          ],
+          [
+            "B-51",
+            "선행치료 후 ypN0에서 구역 조사 추가",
+            "처음 N1과 실제 병리 반응의 연구 조건"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 유방외과 전문의 검수 미실시",
+      "실제 호스트 UI의 이동·스크롤 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

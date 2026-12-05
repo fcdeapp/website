@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "otolaryngology.rhinology.acute-rhinosinusitis",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.002",
+      "sourceSha256": "6e977bd6ecd3892f7864ab33bcb9266f3721d126c23281fe72822617629167db",
+      "sourceLengthUtf16": 300,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.003",
+      "sourceSha256": "2cdb39c1fae7f0f845d2580a491dbf8d40f60e8c78ca29fd7bb09491ec6de1b5",
+      "sourceLengthUtf16": 274,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.004",
+      "sourceSha256": "adb7ee1f51b359cf77ead4c8d63de8226819c3667b06de7802b0a572b2d9120f",
+      "sourceLengthUtf16": 289,
+      "annotations": [
+        {
+          "id": "ann.0a46bd56533c430b31a8",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 78,
+            "end": 116,
+            "exact": "상기도 증상 발생 뒤 적어도 10일 동안 호전 없이 지속되는 경우다.",
+            "prefix": "코막힘 또는 안면 통증·압박감이 동반되고, ",
+            "suffix": " 또 다른 양상은 처음 호전하던 증상이 발병"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "성인 지침의 경과 조건",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.005",
+      "sourceSha256": "a1989b102b0930b63fb76ae805a188659722bc5540952886572b90b3ba466fb1",
+      "sourceLengthUtf16": 285,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.007",
+      "sourceSha256": "f3f1510fe83eca0069c030ce902cd064ed8a76fff73ae00bee205ab821220183",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.008",
+      "sourceSha256": "105ae25820b363032b408421c6789decbda58be9da79c5fcc26ac7f557f49330",
+      "sourceLengthUtf16": 270,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.009",
+      "sourceSha256": "78062b018ed32fc7211492429966b73b73b4c4fe43350073887e14d2f5e4e016",
+      "sourceLengthUtf16": 278,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.010",
+      "sourceSha256": "45a514f038b574fcbd3f7530bbb3d35bf4c27602a0751d0b4b748cb61a2e9417",
+      "sourceLengthUtf16": 285,
+      "annotations": [
+        {
+          "id": "ann.450a0414b0bba4b22c4c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 10,
+            "exact": "알레르기 비염에서는",
+            "prefix": "",
+            "suffix": " 특정 노출 뒤 반복되는 재채기와 가려움, "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D07.rhinitis-mechanisms",
+          "targetDocumentId": "otolaryngology.rhinology.rhinitis-patterns"
+        },
+        {
+          "id": "ann.25cb6dc74d3ba12cc754",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 123,
+            "end": 131,
+            "exact": "만성 비부비동염",
+            "prefix": "상을 한 원인으로 묶을 필요는 없다. 기존 ",
+            "suffix": "의 악화에서는 발병 전에도 코막힘이나 후각 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.otolaryngology.rhinology.chronic-rhinosinusitis",
+          "targetDocumentId": "otolaryngology.rhinology.chronic-rhinosinusitis"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.012",
+      "sourceSha256": "5f0d9fd09d8ee5b4c93ee9e944888e225ae63e2c9ffcd0a36b910d926833fbb6",
+      "sourceLengthUtf16": 279,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.013",
+      "sourceSha256": "e1c8e4486d938534c4e3231096057eee1d3e60c4b85ddba36d86156482122e29",
+      "sourceLengthUtf16": 301,
+      "annotations": [
+        {
+          "id": "ann.11afe4bdb4c616558900",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 50,
+            "end": 62,
+            "exact": "안와 또는 두개내 전파",
+            "prefix": " 두통·의식 변화가 동반되면 영상의 목적은 ",
+            "suffix": " 확인으로 바뀐다. 조영증강 CT는 뼈와 부"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D07.extrasinus-warning",
+          "targetDocumentId": "otolaryngology.rhinology.complications-unilateral"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.015",
+      "sourceSha256": "65fd99d72b7875139187cf900354bdf5c1c17d8a480adcd27681a0ecc4c18c29",
+      "sourceLengthUtf16": 288,
+      "annotations": [
+        {
+          "id": "ann.f8b68a7580213e0f97b1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 165,
+            "end": 190,
+            "exact": "재평가 방법과 악화 시 대응이 확보되어야 하며",
+            "prefix": "증상 변화에 따라 다시 판단하는 계획이다. ",
+            "suffix": ", 합병증·면역저하나 중대한 동반 질환이 있"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "관찰의 필수 조건",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.016",
+      "sourceSha256": "089978a30bd723346efb66fac2740779fe674621eb57aab7545034660a79c283",
+      "sourceLengthUtf16": 296,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.017",
+      "sourceSha256": "4f31a6b9fe198db7787fd0b6ed8832797a4446d300842da8b4bb3198f4825f33",
+      "sourceLengthUtf16": 276,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.019",
+      "sourceSha256": "61c0c558be9a5b3a1ced09245af3a52980ba9a52975bdb3e285f13a7bc71139b",
+      "sourceLengthUtf16": 271,
+      "annotations": []
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.020",
+      "sourceSha256": "417d3363f9aae1faf49ed3c9652765604b0c6cb29a220b5becec0e933ecebe19",
+      "sourceLengthUtf16": 268,
+      "annotations": [
+        {
+          "id": "ann.bf49f46b59b582e3e28c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 52,
+            "end": 77,
+            "exact": "이 시간은 항균제 시작 뒤의 반응을 보는 기간",
+            "prefix": "없거나 악화하면 진단과 치료를 재평가한다. ",
+            "suffix": "으로, 앞서 설명한 진단 후 관찰 기간과 기"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "시간 기준점의 혼동 방지",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "otolaryngology.rhinology.acute-rhinosinusitis.b.021",
+      "sourceSha256": "6b04dcd86391dcc0e6938e305ed3ff85ef039e330af91012b623fbe7f28c711e",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    }
+  ]
+}

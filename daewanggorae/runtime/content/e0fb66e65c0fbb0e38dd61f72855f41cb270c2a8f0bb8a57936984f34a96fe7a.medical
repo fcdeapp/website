@@ -1,0 +1,191 @@
+{
+  "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve",
+  "subjectId": "reproductive-medicine",
+  "chapterId": "infertility-assessment",
+  "title": {
+    "ko": "난소 예비력·난관·자궁 평가",
+    "en": "Assessment of Ovarian Reserve, Tubal and Uterine Factors"
+  },
+  "path": "domains/07-obgyn-pediatrics/subjects/reproductive-medicine/chapters/infertility-assessment/sections/reproductive-medicine.infertility-assessment.female-anatomic-reserve.json",
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.lo.01",
+      "text": "난소 예비력과 자극 반응·자연 임신 가능성을 구별한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.lo.02",
+      "text": "난관 통과·복막·자궁강/자궁벽 검사의 질문과 한계를 설명한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.lo.03",
+      "text": "구조 교정과 우회 치료의 이득·위해·시간을 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "난자 수와 임신 가능성의 다른 질문"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.002",
+      "type": "paragraph",
+      "markdown": "난소 예비력은 난소 안에 남아 있는 난자의 양적 측면을 가리키며, 임상 검사는 이를 직접 모두 세는 대신 난포군과 관련된 지표로 추정한다. 항뮐러관호르몬(anti-Müllerian hormone, AMH)과 초음파의 동난포 수(antral follicle count, AFC)는 난소 자극에서 얻을 반응을 예측하는 데 사용된다. 난자의 수정 이후 발달 능력과 같은 질적 측면은 이 지표와 동일하지 않다. 같은 나이에서도 지표가 다를 수 있지만 낮은 수치를 곧바로 자연 임신 불가능으로 바꾸면 검사의 목적을 넘어선다. 생식 예후는 연령과 배란·정자·난관 등 전체 경로에 걸친 조건에서 평가한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.003",
+      "type": "paragraph",
+      "markdown": "AMH는 작은 성장 난포의 과립막세포에서 분비되므로 관련 난포군의 정보를 제공한다. 월경 주기에 따른 변동이 상대적으로 작아 특정 주기 날짜에만 측정해야 하는 검사는 아니지만, 항상 고정된 개인의 상수도 아니다. 호르몬 피임제 사용과 검사법 등은 결과 해석에 영향을 줄 수 있어 실제 약물과 채혈 조건을 기록한다. AFC는 초음파에서 관찰한 양측 난소의 작은 동난포를 평가하며 시점·기기·검사자와 관찰 가능성이 결과를 바꾼다. 두 검사가 불일치하면 어느 숫자가 진짜 나이인지 선택하기보다 측정 조건과 임상 질문을 다시 확인한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.004",
+      "type": "paragraph",
+      "markdown": "월경 초기의 FSH와 에스트라디올은 되먹임을 통해 난소 반응을 간접적으로 해석하는 자료다. FSH는 주기 사이 변동이 있어 한 번 정상이라고 난소 예비력 감소가 배제되지 않는다. 초기 에스트라디올 상승으로 FSH가 낮아져 겉으로 정상처럼 보이는 상황도 있다. 무월경에서 측정한 높은 FSH를 해석하는 질문과 규칙적인 주기의 기초 예비력 검사는 맥락이 다르다. 최근 ESHRE 난소 자극 지침은 저반응·고반응 예측에 AMH 또는 AFC를 권고하며, 임신과 생아출산 예측에 이들 지표를 그대로 사용하지 않도록 구별한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.005",
+      "type": "paragraph",
+      "markdown": "예비력 감소는 얻을 수 있는 난자 수와 치료 반복 가능성, 시간 계획에 영향을 주지만 특정 환자의 성공과 실패를 확정하지 않는다. 매우 낮은 AMH만으로 난임 치료 접근을 배제해서는 안 된다는 ASRM의 권고도 이 한계를 반영한다. 반대로 높은 AMH나 많은 난포가 모든 생식 결과에 유리한 것은 아니며 과도한 자극 반응과 과자극 위험을 예측하는 정보가 될 수 있다. 결과를 설명할 때에는 예상 채취량과 생아출산이라는 서로 다른 결과를 분리한다. 환자에게 검사를 남은 가임 기간을 정확히 세는 시계처럼 제시하면 의사결정의 불확실성을 숨기게 된다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "난관 통과와 운반 기능"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.007",
+      "type": "paragraph",
+      "markdown": "난관은 정자와 난자가 만나는 통로이면서 수정란이 자궁 쪽으로 이동하는 환경이다. 점막 섬모와 근육운동, 난관채의 난자 포획 및 주변 골반 구조가 이 기능에 관여한다. 검사에서 액체가 지나간다는 소견은 내강의 통과를 보여주지만 정상적인 난자 포획과 배아 수송을 모두 증명하지는 않는다. 골반 감염과 수술, 자궁외임신이나 자궁내막증은 내강과 주변 유착에 서로 다른 정도의 영향을 줄 수 있다. 따라서 난관이 열려 있다는 결론을 해당 장기의 모든 기능이 정상이라는 결론으로 확대하지 않는다. 병력과 검사로 확인할 수 있는 범위를 구분한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.008",
+      "type": "paragraph",
+      "markdown": "자궁난관조영술(hysterosalpingography, HSG)은 자궁경부를 통해 넣은 조영제의 흐름으로 자궁강 윤곽과 난관 통과를 평가한다. 어느 쪽의 어떤 부위가 보이지 않는지, 조영제가 복강으로 퍼지는지를 확인한다. 양측 근위부 폐쇄처럼 보이는 결과에는 일시적 난관·자궁근 수축이나 카테터 위치와 관련된 인공적 소견이 섞일 수 있어 추가 확인이 필요하다. 한 장의 영상에서 조영이 멈춘 지점을 곧바로 영구 폐쇄로 확정하지 않는 이유다. 실제 폐쇄의 가능성과 검사 조건을 함께 검토해야 불필요한 우회 치료나 침습 처치를 줄일 수 있다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.009",
+      "type": "paragraph",
+      "markdown": "초음파 기반 난관조영검사(HyCoSy)는 자궁경부로 투여한 조영 물질을 초음파로 관찰하여 난관 통과를 평가한다. 일반적인 식염수 자궁강 초음파에서 골반강 액체가 증가했다면 적어도 일부 통과를 시사할 수 있지만 어느 쪽이 열렸는지는 분명하지 않을 수 있다. 각 방법의 시술자 경험과 이용 가능성, 임신·감염 가능성 및 조영제 관련 위험을 검토하여 검사 방식을 선택한다. 비침습이라는 표현만으로 자궁경부를 통한 기구 삽입과 통증·감염 관련 고려를 생략하지 않는다. 검사 전 동의에는 얻을 정보와 불확실한 결과 뒤의 확인 방법을 포함한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.010",
+      "type": "paragraph",
+      "markdown": "복강경과 색소 통과검사는 복막 표면과 골반 유착, 난관의 외부 관계를 직접 볼 수 있지만 마취와 수술의 부담이 따른다. 모든 난임 환자에게 다른 검사보다 먼저 시행하는 일상 검사로 쓰지 않는다. 심한 골반통이나 수술이 필요한 병변 등 별도 적응증이 있을 때 평가와 치료를 함께 계획할 수 있다. 통과검사에서 색소가 보이는 사실과 난관 점막의 정상 기능은 여전히 다른 정보다. 수술로 유착을 확인했다면 병변의 범위, 교정 가능성, 재유착과 자궁외임신 위험, 임신까지의 시간을 고려하여 치료 효과를 판단한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "복막 질환과 수종의 의미"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.012",
+      "type": "paragraph",
+      "markdown": "자궁내막증과 골반 유착은 난자 포획과 정자·난자의 만남에 영향을 주고, 염증성 환경도 생식 기능에 관여할 수 있다. 통증의 강도와 난임의 기여도가 같은 비율로 움직이지 않아 증상만으로 생식 예후를 추정하기 어렵다. 초음파에서 병변이 보이지 않아도 표면 병변은 남을 수 있지만, 이를 이유로 모든 환자에게 확인 수술을 요구하지 않는다. 기존 자궁내막증의 염증·통증과 생식 기능 본문에서 다룬 질환 평가를 바탕으로 수술의 이득과 난소 조직 손실, 보조생식술로 이동할 시간의 균형을 판단한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.013",
+      "type": "paragraph",
+      "markdown": "난관수종은 막힌 난관에 액체가 고여 확장된 상태로, 단순히 난자가 지나가지 못하는 문제를 넘어 자궁강으로 유입되는 액체가 착상 환경에 영향을 줄 수 있다. 체외수정이 난관에서의 수정 단계를 우회하더라도 난관수종이 모든 경우 무관해지는 것은 아니다. 임신 목표와 병변의 상태에 따라 난관 절제나 근위부 폐쇄 등 수술적 처치를 검토하는 이유다. 선택에는 이전 수술과 유착, 난소 혈류에 대한 우려와 수술 위험, 시간의 부담을 함께 반영한다. 수종의 발견과 특정 수술의 필요성을 한 단계의 자동 판단으로 연결하지 않는다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.014",
+      "type": "paragraph",
+      "markdown": "난관 재건과 체외수정의 비교에는 병변의 위치·중증도, 연령과 정액의 조건, 원하는 자녀 수와 수술 숙련도 등이 관여한다. 난관 기능 회복은 이후 자연 임신 기회를 제공할 수 있지만 회복 가능성이 낮거나 시간 손실이 큰 경우에는 체외수정의 상대적 가치가 커진다. 수술 후 개통률과 생아출산율은 다른 결과이고 자궁외임신이라는 위해도 비교해야 한다. 연구를 읽을 때 수술 후 오랜 누적 임신과 체외수정 한 주기의 임신을 같은 분모로 놓지 않는다. 치료가 제공하는 기회와 그 기회를 사용하는 기간을 명확히 맞추어 비교한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.015",
+      "type": "heading",
+      "level": 2,
+      "text": "자궁강과 자궁벽의 구분"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.016",
+      "type": "paragraph",
+      "markdown": "질식 초음파는 자궁내막과 근층, 난소와 부속기 구조를 평가하는 초기 영상으로 유용하다. 자궁강을 변형하는 점막하 병변과 근층 안의 병변, 자궁 바깥쪽 병변은 수정란의 착상 환경과 관련되는 방식이 다르다. 작은 종괴가 보였다는 사실만으로 모든 난임의 원인으로 지정하지 않는다. 자궁강의 형태와 증상·연령, 기존 수술과 임신 경과를 연결하여 추가 영상이나 자궁경의 필요성을 정한다. 임신을 위한 평가와 비정상 출혈 또는 악성 위험을 위한 조직평가는 같은 검사 이름을 사용해도 목적과 적용 조건이 다를 수 있다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.017",
+      "type": "paragraph",
+      "markdown": "식염수 주입 자궁강 초음파는 액체로 자궁강을 벌려 폴립과 점막하 근종, 유착 등의 윤곽을 더 뚜렷하게 한다. 자궁경은 자궁강을 직접 관찰하고 필요한 병변을 치료할 수 있지만 침습성과 비용, 시술 관련 위험을 고려한다. HSG의 자궁강 윤곽만으로 병변을 정밀 분류하기 어렵거나 선천성 자궁 형태가 의심되면 삼차원 초음파·MRI 등으로 바깥 윤곽과 근층을 보완한다. 자궁강을 보는 검사와 자궁 전체의 외형을 보는 검사는 서로 다른 질문에 답한다. 한 검사에서 정상인 공간을 다른 공간까지 정상이라고 확대하지 않는다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.018",
+      "type": "paragraph",
+      "markdown": "폴립·유착·근종을 제거하여 자궁강의 모양이 개선되었다는 기술적 결과와 실제 생아출산 증가 사이에는 추가 근거가 필요하다. 병변의 크기와 위치, 증상과 다른 난임 요인, 자연 임신 또는 보조생식술의 단계에 따라 이득이 다를 수 있다. 자궁내막폴립과 자궁강 병변 본문에 제시된 평가를 활용하되 모든 작은 병변의 예방적 제거를 보편적인 임신 치료로 제시하지 않는다. 자궁내막 손상과 유착, 시술 지연의 위해도 함께 비교한다. 자궁강 검사에 이상이 없다는 이유만으로 근거가 부족한 착상 부가 검사를 일괄적으로 추가하는 접근도 피한다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.019",
+      "type": "heading",
+      "level": 2,
+      "text": "결과를 치료 계획으로 전환하기"
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.020",
+      "type": "paragraph",
+      "markdown": "검사 결과는 시도하려는 경로와 연결될 때 의미가 분명해진다. 자연 임신과 인공수정에는 난자와 정자가 만날 수 있는 난관 조건이 필요하고, 체외수정은 그 만남을 체외로 옮긴다. 그러나 체외수정도 배아가 자리 잡는 자궁강과 임신을 유지할 건강 상태를 우회하지는 못한다. 난소 반응 예측과 난관 통과, 자궁강 검사를 한 가지 점수로 합치기보다 각 단계의 제한과 교정 가능성을 기록한다. 필요한 처치를 먼저 하는 선택과 배아 확보를 우선하는 선택은 연령·예비력·병변과 시간의 부담에 따라 달라질 수 있다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.021",
+      "type": "paragraph",
+      "markdown": "추적에서는 처음 이상을 확인한 검사가 무엇을 측정했는지 유지하여 결과를 해석한다. 자극 후 얻은 난자 수는 예비력 검사의 예측을 보완하고, 치료 후 영상은 구조 변화를 확인하지만 이후 임신 결과를 대신하지 않는다. 난관 질환이나 수술력이 있는 경우에는 임신이 성립한 뒤에도 위치 평가가 중요하다. 치료 결과가 기대와 다르면 새로운 검사를 늘리기 전에 진단의 전제와 시술 상태, 정액과 배아·자궁의 다른 조건을 재검토한다. 해부학적 통로와 난소의 양적 반응을 구분해 기록하면 원인 교정과 우회 치료의 이유를 구체적으로 설명할 수 있다."
+    },
+    {
+      "id": "reproductive-medicine.infertility-assessment.female-anatomic-reserve.b.022",
+      "type": "table",
+      "data": {
+        "title": "예비력과 구조 검사가 답하는 범위",
+        "columns": [
+          "검사",
+          "주된 질문",
+          "직접 확인하지 못하는 것"
+        ],
+        "rows": [
+          [
+            "AMH/AFC",
+            "자극 반응과 관련 난포군",
+            "개인의 자연 임신·생아출산 확정"
+          ],
+          [
+            "HSG/HyCoSy",
+            "난관 내강 통과",
+            "난관의 모든 운반 기능"
+          ],
+          [
+            "자궁강 초음파/자궁경",
+            "강내 형태와 병변",
+            "모든 착상 실패의 원인"
+          ],
+          [
+            "골반 영상/선별 수술 평가",
+            "벽·부속기·복막의 상태",
+            "병변 제거의 보편적 생아출산 이득"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의 검수 미실시",
+      "전체 문장별 다중 원전 대조와 출판 승인 미완료",
+      "국내 개별 약제 허가·용량·급여 상세표는 작성 범위 밖"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "prerequisites": [
+    "gynecology.endometriosis.pain-fertility",
+    "gynecology.benign-pelvic-masses.cavity-polyps"
+  ],
+  "relatedLessons": [
+    "reproductive-medicine.infertility-assessment.couple-assessment",
+    "reproductive-medicine.infertility-assessment.ovulatory-disorders",
+    "reproductive-medicine.infertility-assessment.male-infertility",
+    "reproductive-medicine.infertility-assessment.assisted-reproduction"
+  ]
+}

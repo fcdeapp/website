@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "virology.dna-virus-disease.cmv-ebv",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.002",
+      "sourceSha256": "46382ab4c456a66a4b4f16eb2e65fee76ff902e2426669ec52083c9668e12499",
+      "sourceLengthUtf16": 272,
+      "annotations": [
+        {
+          "id": "ann.945b51ec9793c72d2aba",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 223,
+            "end": 226,
+            "exact": "HSV",
+            "prefix": "조절과 상호작용한다. 신경절 잠복을 보이는 ",
+            "suffix": "의 모형을 이들 바이러스에 그대로 적용하면 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.virology.dna-virus-disease.hsv-vzv",
+          "targetDocumentId": "virology.dna-virus-disease.hsv-vzv"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.003",
+      "sourceSha256": "0dc838ed80617a882449454bb060aa8781a0e67e4488eb0332b2bf4049b1497e",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.004",
+      "sourceSha256": "9f493c3958806229b2993d131c86f741d0964526884e83d80b6b58644f50d72a",
+      "sourceLengthUtf16": 240,
+      "annotations": [
+        {
+          "id": "ann.0800b1fb796bee229477",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 34,
+            "end": 40,
+            "exact": "T세포 반응",
+            "prefix": "세포의 증식과 생존에 영향을 줄 때 숙주의 ",
+            "suffix": "은 감염 세포 집단의 팽창을 제한한다. 전염"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.immunology.cytotoxicity.cd8-nk-effector",
+          "targetDocumentId": "immunology.cytotoxicity.cd8-nk-effector"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.005",
+      "sourceSha256": "e0801dd6547de0366d8681dcee1bed251190410ca7f601d44cd3786e03f44b3d",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.007",
+      "sourceSha256": "c4150e9704af37a1bc324d2bfd8a44e01f758c2df969f8d8f1f7d4f3bf03fd82",
+      "sourceLengthUtf16": 266,
+      "annotations": [
+        {
+          "id": "ann.977e3c785aad779fa001",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 246,
+            "end": 265,
+            "exact": "증상 시작일과 채혈일을 함께 적는다",
+            "prefix": "서로 다른 시간 상태를 시사한다. 해석에는 ",
+            "suffix": "."
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "항체 시간축",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.008",
+      "sourceSha256": "0e65ff56e983f4e41fb4d850cd06d88adb2eca1fdbf0ca9149b1baecdfc3d0e4",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.009",
+      "sourceSha256": "584c338d02ddb06eb5ba3cb3bf8cd884b2fc656ad751a9e6e98199719b6ddf41",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.011",
+      "sourceSha256": "6597cccecd17090a1eda9c44ef10f5a90bbfb013c445ebfc709542400e590e87",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.012",
+      "sourceSha256": "e77ae67bcde7d3eec4a0e5f27a6c2eba4670bc14603aea131638daa5d3fb1e0f",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.013",
+      "sourceSha256": "d8edfd6b3ec38fa2ef29beb903d32ce6e667bbb0401e1e9926a486130f119d4a",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.014",
+      "sourceSha256": "36a9f369603fdbb0ebee27dac560f2d072a704062e8223a0d7b24b3bd5065937",
+      "sourceLengthUtf16": 274,
+      "annotations": [
+        {
+          "id": "ann.de42ac3d71ef81818cc3",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 49,
+            "end": 132,
+            "exact": "혈액 DNA 양성이 곧 이식후림프증식질환(post-transplant lymphoproliferative disorder, PTLD)의 확진은 아니다",
+            "prefix": "구 증식성 질환의 위험 평가에 활용되지만, ",
+            "suffix": ". 새로운 림프절 비대나 장기 병변이 동반되"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "검출과 PTLD 구분",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.015",
+      "sourceSha256": "5a8faa1b7c033bc31d4b1699679c93bd6324ba7bac0df1dcb63ffd0c1354e56f",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.017",
+      "sourceSha256": "a75e8df9860d2c84cae258fbda2b90c6f6f29b282d24ae26b9fa4c3075350234",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.018",
+      "sourceSha256": "4f744db452bf3935b4f5841de879feed7d65e1c0fd57f74d40c3ee4707bef738",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.df9aa9dbf37326877d6f",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 22,
+            "end": 32,
+            "exact": "출생 후 3주 이내",
+            "prefix": "선천성 감염을 확인하려는 신생아 검체는 ",
+            "suffix": "라는 시간 조건이 중요하다. 그 이후 검출은"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "선천성 CMV 검체 시간 조건",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.020",
+      "sourceSha256": "491be9e25389427ce3d5a2e3391a98ee509fd8b029ad86dbca58e5291cab208c",
+      "sourceLengthUtf16": 247,
+      "annotations": [
+        {
+          "id": "ann.b5fad5de56e73eeae58a",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 5,
+            "end": 22,
+            "exact": "일부 림프종과 비인두암 등 종양",
+            "prefix": "EBV는 ",
+            "suffix": "과 관련되지만 흔한 EBV 감염의 대부분이 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.virology.dna-virus-disease.papilloma-polyoma",
+          "targetDocumentId": "virology.dna-virus-disease.papilloma-polyoma"
+        }
+      ]
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.021",
+      "sourceSha256": "c696251bd506dd5baebe4d9d83fae3c5507be48e9134c283a716e7adf79b2713",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.022",
+      "sourceSha256": "7ee7a95282bd81ff55288a1fd471481b47059bec3edf2962b621db0096a83af6",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "virology.dna-virus-disease.cmv-ebv.b.023",
+      "sourceSha256": "b15feee8c95726c3aa94b47b1af42c969a5b22b929fb53d47cc236808578f4b3",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    }
+  ]
+}

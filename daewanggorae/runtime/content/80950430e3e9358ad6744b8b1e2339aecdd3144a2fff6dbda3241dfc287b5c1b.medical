@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "breast-surgery.breast-cancer-local-care.breast-operation",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.002",
+      "sourceSha256": "8b8bc349635af0b4304d2afb5035133870e0267afce05280621c1e3915bd26ef",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.003",
+      "sourceSha256": "d1cb681de11f27fc523c207d969a9c91d4a5945311e64753961646db99d8df57",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.2ae43ed96ad57ee46688",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 55,
+            "exact": "유방절제는 유방 안의 넓은 병변을 제거할 수 있지만 보이지 않는 전신 질환을 대신 치료하지 않는다.",
+            "prefix": "",
+            "suffix": " 수술 뒤 약물치료의 필요성은 종양의 생물학"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "수술 범위·전신 위험과 절제연 근거의 적용 조건을 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.004",
+      "sourceSha256": "edb25b8249e3d91166556572d29bd1aae0e2d93ce73f94ef26115cdb3924ef16",
+      "sourceLengthUtf16": 247,
+      "annotations": [
+        {
+          "id": "ann.da50a0f14d8b6a04f050",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 227,
+            "end": 232,
+            "exact": "관내 병변",
+            "prefix": "있고, 반대로 작은 침윤 초점 주위의 넓은 ",
+            "suffix": "이 보존을 제한할 수 있다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s3.l3",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.biology-pathology"
+        },
+        {
+          "id": "ann.ebad5cb5e44197b6b863",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 182,
+            "end": 186,
+            "exact": "선행치료",
+            "prefix": " 확인을 검토한다. 영상상 범위가 넓더라도 ",
+            "suffix": "에 반응하여 선택지가 바뀔 수 있고, 반대로"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s3.l4",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.multimodal-followup"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.005",
+      "sourceSha256": "01f39bd0050bf0fb53867195bd2a121f07f6859e4d12bb7b10872e9c453c4a4a",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.007",
+      "sourceSha256": "16daa99ad1c5650ea7077c593388fe35e17740f2f9e6b86c86ef9fd386f22b50",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.008",
+      "sourceSha256": "07cbdfd171801ed86decdef2d52d7ea24cb24c352d8f5cfd4f60444e9ea20b68",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.009",
+      "sourceSha256": "8025062f7d2d208f0aebae03689002564ffa54e1bc62a44c74316306e5f632a3",
+      "sourceLengthUtf16": 267,
+      "annotations": [
+        {
+          "id": "ann.e080c6004e0eb171a819",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 223,
+            "end": 267,
+            "exact": "방사선치료를 생략하는 상황까지 같은 기준의 효과가 검증되었다고 확대하지 않는다.",
+            "prefix": "병변 가능성과 다른 위험을 함께 검토한다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "수술 범위·전신 위험과 절제연 근거의 적용 조건을 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.010",
+      "sourceSha256": "022a024cbe7201164ec208f1da8b49d18164e0b673f626a3e8bf360bfceeab10",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.011",
+      "sourceSha256": "a447f8aa7fc0b9724618785a3679a06b440bbd0bb0b18d2cb4ac0f3f669d2f6e",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.013",
+      "sourceSha256": "4d16f5b45f62e0bd5e55eba9edb5822f423c60b5a1c67722a70308364cf717f5",
+      "sourceLengthUtf16": 259,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.014",
+      "sourceSha256": "0ea1e34cd1ec308406127554e932084b77c7140271bbae823d0fb0cb960d9c94",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.015",
+      "sourceSha256": "aef0e5d88eeb3c5e9d206ed410c13c12f7947a212c286bfe42d70b66daee88ae",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.017",
+      "sourceSha256": "63306cb8fa060d241998d454000922079cb2a9fb77c4802fb9d7d8cee46c0165",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.018",
+      "sourceSha256": "ae1cfc6265a9083e5e7dd07d2d85f56b162dbc9db0277e76e67decf5640e3626",
+      "sourceLengthUtf16": 233,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.019",
+      "sourceSha256": "213783f1f99ade164576d6d0bd0b6fe216a3816d995682bd4a06733c07c6c9bd",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.021",
+      "sourceSha256": "46b4517abddf182837b83e97df3f4aa33542131d8c555b1e6ee06c7f6477bd4a",
+      "sourceLengthUtf16": 248,
+      "annotations": []
+    },
+    {
+      "blockId": "breast-surgery.breast-cancer-local-care.breast-operation.b.022",
+      "sourceSha256": "b2ad585b8922cf14ab501c74b32806e7405e00c99c69732866e6f0e75a6ad554",
+      "sourceLengthUtf16": 238,
+      "annotations": [
+        {
+          "id": "ann.28dda85220cbef9c90e7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 96,
+            "end": 102,
+            "exact": "림프절 결과",
+            "prefix": "실제 검체의 침윤 크기와 관내 성분·절제연·",
+            "suffix": "를 처음 계획과 비교한다. 결과가 예상과 다"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E03.s3.l5",
+          "targetDocumentId": "breast-surgery.breast-cancer-local-care.axillary-management"
+        }
+      ]
+    }
+  ]
+}

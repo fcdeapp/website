@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.respiration-gas.co2-transport",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "respiration-gas",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "CO₂ 운반과 염소 이동",
+  "en": "Carbon Dioxide Transport and the Chloride Shift"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.lo.01",
+   "text": "혈액에서 CO₂가 운반되는 세 가지 형태를 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.lo.02",
+   "text": "탄산 무수화 효소와 염소 이동의 역할을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.lo.03",
+   "text": "CO₂ 운반과 헤모글로빈의 산소 친화도 변화를 관련짓는다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.b.99576afbf873",
+   "type": "heading",
+   "level": 2,
+   "text": "세 가지 형태"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.b.71c2e202caa4",
+   "type": "paragraph",
+   "markdown": "조직에서 나온 CO₂는 일부가 혈장에 녹고, 일부는 헤모글로빈의 아미노기와 결합한 카바미노 화합물이 되지만, 대부분은 HCO₃⁻ 형태로 운반된다. CO₂와 물이 탄산이 되는 반응은 효소 없이는 느리지만, 적혈구 안의 탄산 무수화 효소가 이를 매우 빠르게 만든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.b.b43b61ea4bf7",
+   "type": "paragraph",
+   "markdown": "적혈구 안에서 생긴 H₂CO₃는 H⁺와 HCO₃⁻로 나뉜다. H⁺는 헤모글로빈에 결합해 완충되며, 이때 헤모글로빈의 산소 친화도가 낮아져 조직에 산소를 더 많이 내준다. HCO₃⁻는 적혈구 막의 음이온 교환 단백질을 통해 혈장으로 나가고 그 대신 Cl⁻가 들어오는데, 이를 염소 이동이라 한다. 전하의 균형이 유지되므로 HCO₃⁻가 계속 빠져나갈 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.b.fe83bce59d02",
+   "type": "heading",
+   "level": 2,
+   "text": "폐에서는 반대로"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.b.bb1be5eae687",
+   "type": "paragraph",
+   "markdown": "폐 모세 혈관에서는 CO₂가 폐포로 빠져나가므로 모든 반응이 거꾸로 진행된다. 혈장의 HCO₃⁻가 Cl⁻와 바뀌어 적혈구로 들어오고, H⁺와 결합해 CO₂가 되어 확산된다. 헤모글로빈에서 H⁺가 떨어지면 산소 친화도가 다시 높아져 산소를 잘 받아들인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.respiration-gas.co2-transport.b.6ec7f6226627",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 억제제 실험에서는 적혈구 안 HCO₃⁻ 생성, 혈장으로의 이동, Cl⁻ 유입을 순서대로 놓는다. 생성부터 없으면 탄산 무수화 효소, 생성은 되는데 이동이 없으면 음이온 교환 단백질이 막힌 것이다."
+  }
+ ],
+ "keyFacts": [
+  "CO₂ 대부분은 HCO₃⁻로 운반",
+  "탄산 무수화 효소: CO₂ + H₂O ⇌ H₂CO₃ 촉진",
+  "염소 이동: HCO₃⁻ 유출 ↔ Cl⁻ 유입"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.chloride-shift",
+   "ko": "염소 이동",
+   "en": "chloride shift",
+   "definition": "적혈구 막을 통해 HCO₃⁻와 Cl⁻가 서로 맞바뀌는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.co2-transport.001",
+  "question.mdeet.bio.physiology.acid-base-compensation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.respiration-gas.o2-transport",
+  "mdeet-animal-physiology.respiration-gas.lung-volumes",
+  "mdeet-animal-physiology.respiration-gas.ventilation-control",
+  "mdeet-animal-physiology.respiration-gas.dead-space",
+  "mdeet-animal-physiology.respiration-gas.oxygen-content",
+  "mdeet-animal-physiology.respiration-gas.lung-compliance"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/respiration-gas/sections/mdeet-animal-physiology.respiration-gas.co2-transport.json",
+ "prerequisites": []
+}

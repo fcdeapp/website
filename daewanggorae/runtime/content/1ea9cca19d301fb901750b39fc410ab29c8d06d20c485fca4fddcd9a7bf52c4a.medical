@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "reproductive-medicine.infertility-assessment.ovulatory-disorders",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.002",
+      "sourceSha256": "1771877ca40b4fc8a863518c9f03db0ad40f16da60f53730663d2c86bbc97dc6",
+      "sourceLengthUtf16": 282,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.003",
+      "sourceSha256": "f7dc81f501fa4caaacdff83cc48604397c58c8f28e66570d6f99ed05e3214f42",
+      "sourceLengthUtf16": 284,
+      "annotations": [
+        {
+          "id": "ann.8b40d75d4e4cb88c349b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 63,
+            "end": 87,
+            "exact": "예상 다음 월경 약 1주 전에 측정하는 원칙",
+            "prefix": "정한다. 배란 여부를 확인할 필요가 있으면 ",
+            "suffix": "을 적용한다. 모든 주기의 제21일을 황체기"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "주기 길이에 맞춘 채혈 시점",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.004",
+      "sourceSha256": "12e723182f53eea2f904e662f41e46ea032819cbc7431ebba60dd86d16aef044",
+      "sourceLengthUtf16": 280,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.006",
+      "sourceSha256": "c68c130b241f66c7e602b5ffb4fb7e7db7b15ed9621c6afcb103680a9ce66e51",
+      "sourceLengthUtf16": 281,
+      "annotations": [
+        {
+          "id": "ann.a9cefc8e9f19659ee88d",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 16,
+            "end": 34,
+            "exact": "난소주기와 시상하부–뇌하수체 조절",
+            "prefix": "생식축의 기본 되먹임은 기존 ",
+            "suffix": " 본문에서 다룬다. 난임 평가에서는 그 회로"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.reproductive-medicine.ovarian-cycle.feedback",
+          "targetDocumentId": "reproductive-medicine.ovarian-cycle.feedback"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.007",
+      "sourceSha256": "2f8b5954f80552bb93cf51b670c27de031e7c293bcf2bae53b5da35bbf689632",
+      "sourceLengthUtf16": 298,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.008",
+      "sourceSha256": "43b875b64f888446fe002a67e7339c8bf002b3bbcb8809f937c8357537631765",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.010",
+      "sourceSha256": "f26edd9617160e42569f2f8d05993cc1599d8e0cc845623a23566be09d78d81c",
+      "sourceLengthUtf16": 274,
+      "annotations": [
+        {
+          "id": "ann.6046a0b4bc17f14298bb",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 118,
+            "end": 124,
+            "exact": "난소 예비력",
+            "prefix": "수술·항암 노출 및 다른 원인을 검토한다. ",
+            "suffix": "이 감소한 상태와 지속적인 난소기능 부전은 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.reproductive-medicine.infertility-assessment.female-anatomic-reserve",
+          "targetDocumentId": "reproductive-medicine.infertility-assessment.female-anatomic-reserve"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.011",
+      "sourceSha256": "6fee4ff1784b7dcc4a7dd84115362d61c29e662b69f7347c2494dd2fa3bce4c6",
+      "sourceLengthUtf16": 283,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.012",
+      "sourceSha256": "0f171efae6bf8f335e3f8ef69fd6be6445c068d370905875c16de124a0b19214",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.014",
+      "sourceSha256": "96fdb3ecc86e6ff5b585dfbd1094606da0ee00e4a2b2eb54189157c19d4f0f65",
+      "sourceLengthUtf16": 278,
+      "annotations": [
+        {
+          "id": "ann.5f471d5f960ec163ef7c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 18,
+            "end": 38,
+            "exact": "다른 난임 요인이 없는 무배란성 난임",
+            "prefix": "2023년 국제 PCOS 지침은 ",
+            "suffix": "에서 레트로졸을 1차 배란유도 약제로 권고한"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "2023 약제 권고의 대상 조건",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.015",
+      "sourceSha256": "1614b4e8593e83642adbe6860c193adc52ca044b1db90cdeac19ab31ff65d0ca",
+      "sourceLengthUtf16": 288,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.016",
+      "sourceSha256": "a9ea45852f4a177283649ce0c46173802bbb5c5686c8af49815712d815a14382",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.017",
+      "sourceSha256": "ce0c3e54d4d60698b0ffa6226a3a8cf1f015faa80c271e43d8dc63070d6dfe45",
+      "sourceLengthUtf16": 297,
+      "annotations": [
+        {
+          "id": "ann.3cdabfc25dea730970a5",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 190,
+            "end": 209,
+            "exact": "무월경의 생식축·유출로와 검사 해석",
+            "prefix": "사용과 임신 치료의 목적도 달라진다. 기존 ",
+            "suffix": " 본문은 이러한 원인 감별의 전제를 제공한다"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.gynecology.amenorrhea.axis-differential",
+          "targetDocumentId": "gynecology.amenorrhea.axis-differential"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.019",
+      "sourceSha256": "2e152614fc897ddb66d75a4d9c301e66d889cde221419031870551ad70451d51",
+      "sourceLengthUtf16": 284,
+      "annotations": [
+        {
+          "id": "ann.b0e680cee49786265f87",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 80,
+            "end": 120,
+            "exact": "단일 난포 발달을 지향하며, 체외수정을 위한 난소 자극과 목표가 다르다.",
+            "prefix": " 생리적인 수정 기회를 회복하려는 경우에는 ",
+            "suffix": " 성장 난포가 여럿이면 성관계나 인공수정으로"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "배란유도와 채취 목적 자극 구별",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.fd949e6e204698759329",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 249,
+            "end": 254,
+            "exact": "다태 임신",
+            "prefix": "신이 빨리 성립하기를 원하는 선호가 있어도 ",
+            "suffix": "의 위해를 충분히 설명한 안전 계획을 생략하"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase4.E07.treatment-multiplicity",
+          "targetDocumentId": "reproductive-medicine.infertility-assessment.assisted-reproduction"
+        }
+      ]
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.020",
+      "sourceSha256": "74254508d0f92dd502d4ef57562c4d17075c447c791317210338aea9a6fba1b3",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "reproductive-medicine.infertility-assessment.ovulatory-disorders.b.021",
+      "sourceSha256": "cc0b4e483cfa61f316ba01e70b30e122a9e4e6b0b66ce594f8e0b692864f4b2e",
+      "sourceLengthUtf16": 287,
+      "annotations": []
+    }
+  ]
+}

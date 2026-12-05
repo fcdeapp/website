@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space",
+  "subjectId": "thoracic-surgery",
+  "chapterId": "pulmonary-resection",
+  "title": {
+    "ko": "폐절제 후 공기누출과 흉막 공간",
+    "en": "Air Leaks and Pleural Space After Pulmonary Resection"
+  },
+  "learningObjectives": [
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.lo.01",
+      "text": "누출 통로와 압력차·남은 폐·흉막 공간의 시간 변화를 설명한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.lo.02",
+      "text": "실제 누출·배액 회로 문제·출혈·감염 및 기관지 누공을 구별한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.lo.03",
+      "text": "흡인·수봉·제거·지속 누출 중재의 선택 조건을 전폐절제 공간과 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "남은 폐와 새 흉막 공간의 평형"
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.002",
+      "type": "paragraph",
+      "markdown": "폐절제 후에는 흉곽의 크기와 남은 폐의 부피 사이에 새로운 관계가 생긴다. 남은 폐의 재팽창과 가로막 상승, 종격동 이동 및 흉막액이 공간을 조정하지만 그 속도는 같지 않다. 영상에 공기가 남아 있다는 사실만으로 계속 누출되고 있다고 판단할 수는 없다. 반대로 공기의 크기가 작더라도 누출이 계속되면서 배출이 불충분하면 호흡과 순환에 영향을 줄 수 있다. 공간의 크기, 폐팽창과 누출의 시간 변화를 구별하여 관찰한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.003",
+      "type": "paragraph",
+      "markdown": "폐엽절제나 구역절제에서는 남은 폐가 빈 공간 쪽으로 팽창하지만 유착과 기저 폐질환, 기도 폐쇄 및 통증이 이를 제한할 수 있다. 폐실질이 단단하거나 정상적인 탄성이 달라지면 폐가 흉벽에 충분히 접근하지 못한다. 이런 상황에서 단순히 음압을 더 크게 만드는 것이 항상 해결책은 아니다. 충분히 움직일 수 있는 폐가 있는지와 팽창을 방해하는 원인, 폐실질을 통한 공기 흐름이 어떻게 변하는지를 함께 평가해야 한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.004",
+      "type": "heading",
+      "level": 2,
+      "text": "누출이 시작되는 위치와 흐르는 압력차"
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.005",
+      "type": "paragraph",
+      "markdown": "폐포 또는 작은 말초 기도에서 장측흉막을 지나 흉막 공간으로 이어지는 통로는 폐포흉막 누공의 성격을 가진다. 절제면이나 박리 과정에서 손상된 폐 표면이 통로가 될 수 있다. 기관지 그루터기와 흉막 공간이 연결되는 기관지흉막 누공은 위치와 위험이 다르며 감염과 큰 누출을 동반할 수 있다. 두 경우 모두 흉관에서 공기가 보일 수 있어 기포의 존재만으로 통로의 해부학을 정할 수 없다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.006",
+      "type": "paragraph",
+      "markdown": "누출량은 통로의 크기뿐 아니라 기도·폐포와 흉막 공간 사이의 압력차에 따라 달라진다. 기침이나 양압환기에서는 일시적으로 압력차가 커져 공기 흐름이 증가할 수 있다. 외부 흡인은 흉막 공기의 제거와 폐팽창을 도울 수 있지만 열린 통로를 통한 흐름도 늘릴 수 있다. 따라서 누출량을 비교할 때에는 호흡 상태와 환기 설정, 흡인 조건이 같은지 확인한다. 장치의 숫자 변화가 곧 통로 자체의 호전이나 악화를 뜻하지는 않는다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.007",
+      "type": "paragraph",
+      "markdown": "폐가 잘 팽창하며 누출이 줄어드는 경우와, 누출은 비슷하지만 공간이 커지거나 피하기종이 늘어나는 경우는 다른 경과다. 후자는 배출 능력보다 들어오는 공기가 많거나 흉관의 기능에 문제가 있을 가능성을 검토하게 한다. 환자의 호흡 작업과 산소 요구, 순환 상태를 함께 확인한다. 지속 공기누출이라는 이름을 붙이기 위해 정해진 날수를 기다리는 동안 급격히 악화하는 생리를 놓쳐서는 안 된다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.008",
+      "type": "heading",
+      "level": 2,
+      "text": "회로에서 들어오는 공기와 실제 폐 누출"
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.009",
+      "type": "paragraph",
+      "markdown": "흉관과 배액 회로의 연결이 느슨하거나 관의 일부 구멍이 흉곽 밖으로 빠져 있으면 외부 공기가 들어와 폐에서 새는 것처럼 보일 수 있다. 반대로 관이 꺾이거나 막히면 기포가 줄어도 흉막 공기가 제대로 배출되지 않을 수 있다. 따라서 장치의 공기 표시가 변했을 때에는 관의 위치와 연결, 통과성을 실제 흉막 상태와 대조한다. 누출의 감소라는 해석은 회로가 적절히 작동하고 공간이 안정적이라는 확인과 함께 성립한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.010",
+      "type": "paragraph",
+      "markdown": "전통적인 수봉 배액에서는 관찰하는 기포가 어느 방에서 생기는지와 호흡·기침과의 관계가 중요하다. 디지털 배액 장치는 공기 흐름과 압력의 추세를 수치로 기록하여 관찰자 간 차이를 줄이는 데 도움을 준다. 그러나 장치마다 제어 방식이 다르고 낮은 설정에서도 능동 흡인이 작동할 수 있어 이를 전통적인 수봉 상태와 동일시하면 안 된다. 기록을 해석할 때에는 장치 종류와 설정을 함께 남겨야 한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.011",
+      "type": "paragraph",
+      "markdown": "누출의 기록은 한 시점의 흐름뿐 아니라 휴식·기침과 움직임에 따른 변동을 담아야 한다. 휴식 중에는 거의 보이지 않던 누출이 기침 때 나타나는 양상과, 같은 조건에서 계속 큰 흐름을 보이는 양상은 통로와 압력 변화의 관계를 다르게 보여 준다. 회로를 바꾸었거나 흡인 설정을 조정했다면 그 시점도 함께 기록한다. 그래야 시간에 따른 감소가 실제 치유와 일치하는지, 측정 조건이 달라진 결과인지를 다음 관찰자가 구별할 수 있다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.012",
+      "type": "heading",
+      "level": 2,
+      "text": "흡인·수봉과 흉관 제거의 판단"
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.013",
+      "type": "paragraph",
+      "markdown": "2024년 STS의 폐엽절제 후 흉관 합의문은 흡인과 수봉, 배액 장치 및 지속 누출을 구분하여 다룬다. 일률적인 외부 흡인이 모든 환자의 누출 기간을 줄이는 것은 아니며, 수봉으로 전환할 때에는 남은 폐의 팽창과 공기 배출이 유지되는지 평가해야 한다. 큰 잔여 공간이나 배출되지 않는 누출이 있으면 추가적인 압력 조절이 필요할 수 있다. 전통적인 장치에서 나온 결과를 다른 흡인 제어 방식의 장치에 그대로 적용하지 않는다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.014",
+      "type": "paragraph",
+      "markdown": "흉관 제거는 누출과 액체 배액, 흉막 상태 및 임상 경과를 함께 판단한다. 한 순간 기포가 보이지 않거나 하루 배액량이 적다는 사실만으로 모든 조건이 충족되지는 않는다. 혈성·유미성 또는 감염성 배액이 의심되면 단순한 장액성 배액과 다른 질문이 생긴다. 기구의 제거가 통증과 움직임의 제한을 줄일 수 있지만 너무 이른 제거는 공기나 액체의 재저류로 이어질 수 있어, 장치를 유지하는 부담과 재저류 위험을 비교한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.015",
+      "type": "paragraph",
+      "markdown": "공기가 계속 들어오는 상황에서 관을 막으면 배출이 차단되어 흉막 압력이 상승할 수 있다. 따라서 임의의 흉관 잠금으로 누출을 시험하는 방식은 위험하며, 필요한 관찰과 시험은 수술 종류와 회로 상태, 감시 조건이 마련된 절차에서 시행한다. 외부 연결을 확인하는 일과 실제 환자 쪽의 배출을 차단하는 행위를 구별해야 한다. 갑작스러운 호흡·순환 악화가 있으면 회로 문제와 긴장 생리를 포함한 평가를 지연하지 않는다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.016",
+      "type": "heading",
+      "level": 2,
+      "text": "오래가는 누출에서 치료 목표를 나누기"
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.017",
+      "type": "paragraph",
+      "markdown": "지속 공기누출은 흔히 수술 후 5일을 넘는 누출을 기준으로 연구하지만 정의와 퇴원 관행은 자료마다 다르다. 이 구분은 경과를 표준화하기 위한 것이며 그날부터 갑자기 위험이 시작된다는 의미는 아니다. 기간과 함께 실제 누출량의 추세, 남은 폐와 공간, 감염 및 전신 상태를 평가한다. 오래가도 경미하고 안정적인 누출과 새로 커진 누출을 같은 치료 경로에 넣지 않는다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.018",
+      "type": "paragraph",
+      "markdown": "누출을 줄이는 중재의 목적에는 흉막의 접촉과 유착 유도, 말초 통로의 봉합 또는 차단, 기관지 그루터기의 문제 해결이 있다. 충분한 폐팽창이 없어 두 흉막이 접하지 못하면 화학적 유착을 기대하는 조건이 다르다. 감염이 있거나 큰 기관지 누공이 의심되면 단순한 말초 절제면 누출의 중재와 구분해야 한다. 재수술을 고려하기 전에도 회로 누출과 기관지흉막 누공을 확인하여 무엇을 해결할지 정한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.019",
+      "type": "paragraph",
+      "markdown": "자가혈을 이용한 방법과 화학적 흉막유착, 기관지내 차단 등의 역할은 대상과 근거 수준이 같지 않다. 2024년 STS 합의와 이후 합의 자료도 모든 선택에 같은 강도의 근거를 부여하지 않는다. 특정 중재의 성공 사례를 모든 지속 누출의 표준 순서로 만들기보다, 통로의 위치와 폐팽창·감염·수술 위험에 맞추어 선택한다. 누출이 멎었다는 결과 외에도 폐의 기능과 재입원, 감염 위험을 함께 평가해야 한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.020",
+      "type": "paragraph",
+      "markdown": "상태가 안정된 일부 환자에서는 흉관과 일방향 밸브를 유지한 채 외래 관리가 가능할 수 있다. 그러나 이는 퇴원 자체로 해결된 누출이 아니라 감시 장소를 바꾸는 선택이다. 공기 배출의 안정성, 영상과 증상, 장치 관리 및 신속한 재평가 가능성을 확인해야 한다. 장치와 함께 지내는 동안의 막힘과 이탈, 감염 위험이 남으므로 추적 계획과 악화 시 대응 경로가 갖추어져야 한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.021",
+      "type": "heading",
+      "level": 2,
+      "text": "공기 이외의 원인과 전폐절제 공간"
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.022",
+      "type": "paragraph",
+      "markdown": "수술 후 흉막 공간의 확대나 호흡 악화는 출혈과 감염, 기관지 폐쇄로 인한 남은 폐의 허탈에서도 생길 수 있다. 배액량이 적더라도 흉곽 안에 혈액이 고이는 경우에는 빈맥과 혈압, 혈색소 변화 및 영상의 흐름이 단서가 된다. 발열과 염증 수치 상승, 탁하거나 악취 나는 배액과 흉막액의 변화는 감염 평가를 요구한다. 공간을 공기로만 설명하면 서로 다른 원인에 필요한 대응을 놓칠 수 있다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.023",
+      "type": "paragraph",
+      "markdown": "전폐절제 공간에는 재팽창할 같은 쪽 폐가 없어 폐엽절제와 같은 목표를 적용하지 않는다. 수술 후 공기가 차 있던 공간에 점차 액체가 차고 가로막과 종격동이 변하는 경과가 나타날 수 있다. 모든 공간을 비우거나 강한 흡인으로 폐를 펴겠다는 접근은 이 상태의 해부학과 맞지 않는다. 배액과 압력 관리는 종격동과 심장에 미치는 영향을 고려하여 별도로 계획하며, 기관지 그루터기의 누공과 감염을 감시한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.024",
+      "type": "paragraph",
+      "markdown": "전폐절제 뒤 공기·액체층이 예상과 달리 내려가거나 새로운 피하기종과 호흡곤란이 생기면 기관지와 공간의 연결 가능성을 검토한다. 반대로 급격한 액체 증가도 출혈이나 감염 등과의 구별이 필요하다. 이전 영상과 같은 조건에서 비교하고, 필요한 경우 CT와 기관지경으로 그루터기와 남은 폐의 상태를 평가한다. 일반적인 흉막액과 기흉의 관찰 원리를 이용하되 전폐절제 후의 새로운 공간과 시간 경과를 기준으로 해석한다."
+    },
+    {
+      "id": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.025",
+      "type": "table",
+      "data": {
+        "columns": [
+          "관찰 경과",
+          "가능한 설명",
+          "함께 확인할 정보"
+        ],
+        "rows": [
+          [
+            "누출 감소·공간 안정",
+            "치유와 일치 가능",
+            "같은 압력 조건·회로 통과성"
+          ],
+          [
+            "기포 감소·공간 확대",
+            "배출 장애 가능",
+            "관 위치/꺾임·호흡/순환"
+          ],
+          [
+            "새 큰 누출·감염 소견",
+            "기관지 누공 등",
+            "그루터기·영상과 배액"
+          ],
+          [
+            "전폐절제 공간 변화",
+            "같은 쪽 재팽창 폐 없음",
+            "종격동 영향·공기액체층 경과"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 흉부외과 전문의 검수 미실시. 임상 적용 전 기관 기준과 개별 상태 검토 필요."
+    ]
+  },
+  "prerequisites": [
+    "thoracic-surgery.pulmonary-resection.operability-reserve"
+  ],
+  "relatedLessons": [
+    "thoracic-surgery.pulmonary-resection.operability-reserve",
+    "thoracic-surgery.pulmonary-resection.anatomic-resection",
+    "thoracic-surgery.pulmonary-resection.oncologic-selection",
+    "thoracic-surgery.pulmonary-resection.recovery-complications",
+    "thoracic-surgery.pleura.pneumothorax",
+    "radiology.chest-reading.volume-loss-pleura"
+  ],
+  "path": "domains/06-surgery/subjects/thoracic-surgery/chapters/pulmonary-resection/sections/thoracic-surgery.pulmonary-resection.air-leak-pleural-space.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

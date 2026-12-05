@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.cell-structure.cell-fractionation",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "cell-structure",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "세포 분획법",
+  "en": "Cell Fractionation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.lo.01",
+   "text": "분획 원심분리로 세포 소기관을 나누는 원리를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.lo.02",
+   "text": "표지 효소로 각 분획의 구성 소기관을 판단한다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.lo.03",
+   "text": "밀도 기울기 원심분리의 원리를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.b.d4be40c8b4f1",
+   "type": "heading",
+   "level": 2,
+   "text": "크기와 무게로 나눈다"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.b.5cafc298a0f0",
+   "type": "paragraph",
+   "markdown": "세포 분획법은 세포를 부순 뒤 원심 분리로 소기관을 나누어 각각의 기능을 조사하는 방법이다. 소기관이 터지지 않도록 차갑고 등장인 용액에서 조직을 균질화한다. 균질액을 낮은 속도로 돌리면 가장 크고 무거운 핵과 부서지지 않은 세포가 먼저 가라앉는다. 상층액을 옮겨 더 빠르게 돌리면 미토콘드리아(식물에서는 엽록체), 리소좀, 퍼옥시좀이 가라앉고, 아주 빠르게 오래 돌리면 소포체와 골지체가 부서져 생긴 작은 소낭(마이크로솜)과 리보솜이 가라앉는다. 마지막 상층액이 세포질 기질이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.b.535ccfd244c4",
+   "type": "heading",
+   "level": 2,
+   "text": "표지로 확인한다"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.b.c644516342ed",
+   "type": "paragraph",
+   "markdown": "각 분획에 어떤 소기관이 들어 있는지는 그 소기관에만 있는 성분의 양으로 확인한다. DNA는 핵, 사이토크롬 c 산화 효소나 숙신산 탈수소 효소는 미토콘드리아, 포도당-6-인산 가수 분해 효소는 소포체, 산성 가수 분해 효소는 리소좀, 젖산 탈수소 효소처럼 해당 과정에 관여하는 효소는 세포질 기질의 표지가 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.b.efa2fddc4a23",
+   "type": "paragraph",
+   "markdown": "크기가 비슷해 분획 원심분리로 나누기 어려운 소기관은 설탕 농도가 아래로 갈수록 높아지는 용액 위에 얹어 돌린다. 각 소기관은 자신의 밀도와 같은 높이에 띠를 이루며 멈추므로 밀도 차이로 분리된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.cell-fractionation.b.cefc1ce8e97b",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 분획 표에서는 성분마다 어느 분획에 가장 많이 모였는지 찾고, 그 성분이 어느 소기관의 표지인지 연결한다. 분획 사이에 일부가 섞여 나오는 것은 소기관이 부서지거나 크기가 고르지 않아서이다."
+  }
+ ],
+ "keyFacts": [
+  "저속 → 핵 / 중속 → 미토콘드리아 / 고속 → 마이크로솜·리보솜 / 상층액 → 세포질",
+  "표지 효소로 분획의 소기관 확인",
+  "밀도 기울기 → 밀도가 같은 높이에서 멈춤"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.microsome",
+   "ko": "마이크로솜",
+   "en": "microsome",
+   "definition": "균질화 과정에서 소포체 막이 부서져 닫혀 생긴 작은 소낭"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.fractionation-markers.001",
+  "question.mdeet.bio.cell.peroxisome-zellweger.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.cell-structure.protein-targeting",
+  "mdeet-cell-biology.cell-structure.cytoskeleton",
+  "mdeet-cell-biology.cell-structure.cell-cycle",
+  "mdeet-cell-biology.cell-structure.cell-junctions",
+  "mdeet-cell-biology.cell-structure.secretory-pathway",
+  "mdeet-cell-biology.cell-structure.lysosomes"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/cell-structure/sections/mdeet-cell-biology.cell-structure.cell-fractionation.json",
+ "prerequisites": []
+}

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "neurosurgery.head-injury.contusion-axonal",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.002",
+      "sourceSha256": "3e557f2bed517c08ccf368aa4bcc4f1baf2d77fb377ad51fe5c7339713719500",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.003",
+      "sourceSha256": "b61181aa93ac23247317034d785bb0e639bb48f43747f51dd4f837bd07958076",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.004",
+      "sourceSha256": "4db5d00ca2186c90dbd7ba4be0337fc53c127378a04f2231e63fee96e37c8c3d",
+      "sourceLengthUtf16": 243,
+      "annotations": [
+        {
+          "id": "ann.da5ccb0351cbf79a624b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 190,
+            "end": 243,
+            "exact": "처음 영상의 출혈량을 손상의 최종 크기로 취급하지 않고 촬영 시각과 이후 임상 변화를 연결한다.",
+            "prefix": "차 조직 반응이 이어지기 때문이다. 따라서 ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 판단 조건의 연결을 보여 주는 짧은 구간을 수동 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.005",
+      "sourceSha256": "ee62aa16a8b341221f16918c3febec344d548294a98352fd9f8cc29ff62047dd",
+      "sourceLengthUtf16": 250,
+      "annotations": [
+        {
+          "id": "ann.ac8304c9ed5500af7df2",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 206,
+            "end": 214,
+            "exact": "공간 점유 효과",
+            "prefix": " CT에서 밝은 혈액 부분만 비교하면 전체 ",
+            "suffix": "를 과소평가한다. 뇌실·기저수조와 인접 구조"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s4.l5",
+          "targetDocumentId": "neurosurgery.head-injury.extra-axial-hematomas"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.007",
+      "sourceSha256": "1a360d5060aa2cc4f89e860a5ee6e91569b4834224d0e3dfed6eae3fb94eafeb",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.008",
+      "sourceSha256": "0818c7955726f33f5a64e8cf0d7d12493ab864c836e6b7f4c7178761e7dde56d",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.009",
+      "sourceSha256": "1a83aad70baa6c8978f57d6c31396efaec993285b52fdb83c9c434ba6608e20f",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.011",
+      "sourceSha256": "9fa3fb3fcb33174dd6d600d989145e3dc5be6a490af61281401d49c3f136f44c",
+      "sourceLengthUtf16": 271,
+      "annotations": [
+        {
+          "id": "ann.20b6621a9972007d7c44",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 184,
+            "end": 219,
+            "exact": "영상·임상·병리에서 사용하는 정의의 범위가 완전히 같지는 않다.",
+            "prefix": "l injury, DAI)이라고 부르지만, ",
+            "suffix": " 작은 출혈점의 존재를 기술하는 것과 조직학"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 판단 조건의 연결을 보여 주는 짧은 구간을 수동 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.012",
+      "sourceSha256": "87b1218294821291d0913e34aab1b4440612d546f3e2c73086b7e9fb7395ac55",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.0d2d53a14d79df2f6a93",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 167,
+            "end": 174,
+            "exact": "이차 축삭절단",
+            "prefix": "이 이후 부종과 구조 붕괴를 거쳐 분리되는 ",
+            "suffix": "도 관여한다. 따라서 축삭손상 전체를 충격 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s4.l3",
+          "targetDocumentId": "neurosurgery.head-injury.primary-secondary"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.013",
+      "sourceSha256": "16e4935fdb98ffb720c2f93ac55069d81595990df83cc0e617c0ec07a92e7ce0",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.014",
+      "sourceSha256": "7517c278f82f0bd37d95680e6636463165929222b1c395d5233e25ff4734368f",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.016",
+      "sourceSha256": "57e5a785548449adb0895d5fbdc8b695fc84050a8f66ccb398660300e2ffcf6b",
+      "sourceLengthUtf16": 261,
+      "annotations": [
+        {
+          "id": "ann.9818fde49441ebf27646",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 127,
+            "end": 135,
+            "exact": "약물·전신 요인",
+            "prefix": "지 못한 질문을 정리한다. 신경학적 검사와 ",
+            "suffix": "을 재검토한 뒤 MRI가 작은 출혈성 병변,"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s4.l4",
+          "targetDocumentId": "neurosurgery.head-injury.examination-imaging"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.017",
+      "sourceSha256": "3294160a90bf86414988d87776a25acbedb17f0cf33998908654bda2c28bfb35",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.018",
+      "sourceSha256": "fd268ea4ddf6216e5533d2e1e7f7e55cd31e5017f6a4bc6c49134a4f12124ad1",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.020",
+      "sourceSha256": "d04fc16b2e0d4f72193c759a7f8ec59a6804d858f0512838714d9fe56a170c6e",
+      "sourceLengthUtf16": 257,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.021",
+      "sourceSha256": "2d6e3b8836d9008808633f5f0bad2997c301efe83c2250992f2ed250b811933d",
+      "sourceLengthUtf16": 264,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.contusion-axonal.b.022",
+      "sourceSha256": "bb5d067849d9c58d50cbe2dc0ae2deeb0d72ce24bb7ab798ae4dc765492a2c68",
+      "sourceLengthUtf16": 263,
+      "annotations": []
+    }
+  ]
+}

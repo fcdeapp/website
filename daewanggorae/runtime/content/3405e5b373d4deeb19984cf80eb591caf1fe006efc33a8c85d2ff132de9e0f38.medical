@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "epidemiology.design-measures-causality.validity-causal-target",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.002",
+      "sourceSha256": "6ea28a09722e140fd31d9784fbca385d7ee8f8006c504541c8a0d97bfff4756e",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.003",
+      "sourceSha256": "135d82c8dad1c99fe19f63e2dc7555f6b955e4fb461f1833d479fe4182fc4a52",
+      "sourceLengthUtf16": 249,
+      "annotations": [
+        {
+          "id": "ann.8fa13d4b3a4863d099f4",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 173,
+            "end": 189,
+            "exact": "무작위시험의 배정·추적과 비교",
+            "prefix": "질문이 적절하게 정의되었다고 볼 수 없다. ",
+            "suffix": "에서 확인한 목표와 관찰의 연결은 관찰자료에"
+          },
+          "conceptId": "reader.section.epidemiology.design-measures-causality.trials-randomization",
+          "targetDocumentId": "epidemiology.design-measures-causality.trials-randomization"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.004",
+      "sourceSha256": "ca44a71fe91ee8f58df527c7152e092d2e3310e8061ddc81d8116201d55dbf4d",
+      "sourceLengthUtf16": 247,
+      "annotations": [
+        {
+          "id": "ann.1e8748d9fa1d885d6b55",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 191,
+            "end": 247,
+            "exact": "시작점과 추적을 정렬해도 치료 선택의 원인을 충분히 측정하지 못했다면 인과 해석의 불확실성은 남는다.",
+            "prefix": "수 없는 배정의 차이를 드러내는 방식이다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.006",
+      "sourceSha256": "df18f0095aea11a1328f833de8b2a413febfeb55e79294ee4dbd92c10172e8d1",
+      "sourceLengthUtf16": 262,
+      "annotations": [
+        {
+          "id": "ann.66d931feb9d41be87a6b",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 149,
+            "end": 159,
+            "exact": "편향·교란·효과수정",
+            "prefix": " 비교는 치료 영향과 원래 위험을 섞는다. ",
+            "suffix": "의 기초를 전제로, 어떤 변수의 어느 시점 "
+          },
+          "conceptId": "reader.section.epidemiology.causal-inference.bias-confounding",
+          "targetDocumentId": "epidemiology.causal-inference.bias-confounding"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.007",
+      "sourceSha256": "4a13a19f6cd7cdede15d7a0205c85ca356532eb4b233258a2baa1c5e652090cc",
+      "sourceLengthUtf16": 254,
+      "annotations": [
+        {
+          "id": "ann.77f2eb7feb1e5602b3bd",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 221,
+            "end": 254,
+            "exact": "제한 후 얻은 결과를 제외된 환자에게 자동 적용하지 않는다.",
+            "prefix": "에는 원래 전체 집단과 다른 질문이 된다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.008",
+      "sourceSha256": "3ead16fd8ab05f5327df9dce42bd7a3d92e2a5c8daff7fc88810ef3a76d0b483",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.009",
+      "sourceSha256": "e1ec15d580f6427013ed402539488547483fff722c6079def991e8ebf0e819a8",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.011",
+      "sourceSha256": "69fadea717d0b0f50bb6c6ce0e9bd2b8630980b87c72acd5595cc30236a3a1f7",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.012",
+      "sourceSha256": "4c01715ee8441e76ba268e2457b713fe7f967e56f7e69b391b538ae2355cdffa",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.013",
+      "sourceSha256": "742b2717984d817c00c2de017c930d83166726e88ce53568d69bc641474c16f9",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.015",
+      "sourceSha256": "36e20eadd273a33f0c95fba80be19a0de7e8d3700be8621eda41f53bb414de66",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.016",
+      "sourceSha256": "706ef11f8efc205f13bd7dacca2930ae39a1ff2fe2f4bf6dc45327afe8737696",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.017",
+      "sourceSha256": "4f544c680eaf485826dd99d8632e39918fe87f38cce6d619b609f4b459a563c7",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.018",
+      "sourceSha256": "cda7734b1c732c2d0be79c08011fa49f8a177bbea9e5a2d6bb1e78e1c09f5219",
+      "sourceLengthUtf16": 252,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.020",
+      "sourceSha256": "c4bb910db944a4ff28e8e75989392afb9e7ebb1911ccbc0366ee03ea1ca0d3fc",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.4481fb0dba73de339b10",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 51,
+            "exact": "연구 내부의 비교가 타당하더라도 다른 집단에 같은 평균 효과가 적용되는지는 별도의 질문이다.",
+            "prefix": "",
+            "suffix": " 연관성·절대위험과 인구집단 영향에서 보듯 "
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        },
+        {
+          "id": "ann.8eb2b33e8d2f3a24d624",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 52,
+            "end": 69,
+            "exact": "연관성·절대위험과 인구집단 영향",
+            "prefix": "평균 효과가 적용되는지는 별도의 질문이다. ",
+            "suffix": "에서 보듯 기준 위험과 효과수정 요인의 분포"
+          },
+          "conceptId": "reader.section.epidemiology.design-measures-causality.association-impact",
+          "targetDocumentId": "epidemiology.design-measures-causality.association-impact"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.021",
+      "sourceSha256": "c516c9ab1c2f0a705c4ba69321c07743c5790b17b6ef1622f7faa0084bad2c04",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.022",
+      "sourceSha256": "d4ebb9da8f74ba14e86975462733efdac08566ffeb82b855ef9a78cf7ce6a1f2",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.024",
+      "sourceSha256": "eabd0bc26bb688870204e2e332c8d088abb90488b1ce574c18ccca82e5d59a2e",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.validity-causal-target.b.025",
+      "sourceSha256": "48be6b346ce2eeded4270027b259ee3da454c8e67f88170dab810b2186a9a2e7",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    }
+  ]
+}

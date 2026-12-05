@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests",
+  "subjectId": "medical-ethics",
+  "chapterId": "clinical-ethical-decisions",
+  "title": {
+    "ko": "대리결정과 환자의 가치·최선의 이익",
+    "en": "Surrogate Decision-Making, Patient Values and Best Interests"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/medical-ethics/chapters/clinical-ethical-decisions/sections/medical-ethics.clinical-ethical-decisions.surrogate-best-interests.json",
+  "learningObjectives": [
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.lo.01",
+      "text": "알려진 이전 의사와 현재 표현, 가치의 추론 근거를 구별한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.lo.02",
+      "text": "추정 판단과 최선의 이익을 임상적 이익·부담에 연결한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.lo.03",
+      "text": "윤리적 대리 역할과 국내 법정대리·성년후견 동의 요건을 구별한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.lo.04",
+      "text": "가족·의료진의 이견과 권한 회복을 검토하는 절차를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.001",
+      "type": "heading",
+      "text": "환자의 결정을 이어 가는 역할",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.002",
+      "type": "paragraph",
+      "markdown": "대리결정(surrogate decision-making)은 환자가 특정 결정을 독립적으로 내리기 어려울 때 환자의 관점과 이익을 중심으로 판단을 이어 가는 과정이다. 대리인의 선호를 환자의 선택으로 바꾸어 넣는 절차로 이해하면 목적이 달라진다. 의사결정능력 평가와 의사결정 지원에서 확인한 참여 가능성을 먼저 검토하고, 지원을 제공한 뒤에도 남는 결정의 필요와 긴급성을 정한다. 어떤 결정에 대리가 필요한지 범위를 명시하는 것이 출발점이다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.003",
+      "type": "paragraph",
+      "markdown": "의사결정의 일부를 대신해야 하더라도 환자를 대화에서 제외할 이유가 되지는 않는다. 환자가 치료 방법의 복잡한 비교는 어려워도 불편감이나 두려움, 만나고 싶은 사람을 표현할 수 있다면 그 정보를 이용한다. 대리인은 이런 표현이 평소 가치와 어떻게 연결되는지 설명하는 데 도움을 줄 수 있다. 환자의 현재 반응이 이전 문서와 다를 때에는 어느 한쪽을 지우기보다 상황과 판단 능력, 반응의 원인을 함께 검토한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.004",
+      "type": "paragraph",
+      "markdown": "환자 곁에 있는 사람의 정서적 친밀성, 실제 돌봄에 대한 지식과 법률상 권한은 서로 다른 정보다. 오랜 친구가 환자의 가치에 관해 중요한 증언을 할 수 있어도 그 사실만으로 모든 의료행위의 법적 동의권을 얻는 것은 아니다. 반대로 적법한 대리권이 있는 사람도 환자의 생활과 선호를 충분히 알지 못할 수 있다. 권한을 확인하는 과정과 환자의 관점을 복원하는 과정을 병행해야 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.005",
+      "type": "heading",
+      "text": "이전 의사의 내용과 맥락 읽기",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.006",
+      "type": "paragraph",
+      "markdown": "이전에 환자가 남긴 진술이나 기록이 있다면 무엇을 원했는지뿐 아니라 어떤 상황을 상정했는지 확인한다. 한 번의 일상적인 말, 질환과 대안을 설명받고 숙고한 선택, 특정 제도에 따라 작성한 문서는 정보의 성격이 다르다. 표현의 구체성, 반복 여부와 작성 당시 이해, 현재 상황과의 관련성이 판단에 관여한다. 이전 말이 존재한다는 사실만으로 모든 새로운 처치의 결론이 정해지는 것은 아니다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.007",
+      "type": "paragraph",
+      "markdown": "교육용 가상 상황에서 환자가 평소 다른 사람에게 의존하는 삶은 피하고 싶다고 말했다고 하자. 이 진술만으로 일시적인 회복 보조와 영구적인 의존 상태를 동일하게 취급할 수는 없다. 환자가 어떤 종류의 의존을 염두에 두었으며 회복 가능성이나 기간을 어떻게 받아들였는지 알아야 한다. 관련 대화를 들은 사람과 기록을 대조하면 넓은 가치 진술을 현재 치료의 구체적인 목표와 연결할 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.008",
+      "type": "paragraph",
+      "markdown": "정보가 부족할 때는 추정의 정도를 드러내는 것이 중요하다. 환자가 분명히 말했다는 사실, 가족이 과거 행동에서 해석한 가치, 의료진이 일반적으로 바람직하다고 보는 결과를 같은 층위의 근거로 쓰지 않는다. 새로 얻은 정보에 따라 판단을 수정할 수 있도록 확인된 내용과 남은 불확실성을 나눈다. 환자의 종교나 직업처럼 집단에 속한다는 사실만으로 개인의 구체적인 치료 선호를 추론하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.009",
+      "type": "heading",
+      "text": "추정 판단과 최선의 이익",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.010",
+      "type": "paragraph",
+      "markdown": "추정 판단(substituted judgment)은 환자의 알려진 가치와 선호에 비추어 그 사람이 현재 상황을 이해했다면 무엇을 선택했을지 검토하는 윤리적 방식이다. 대리인에게 본인이 원하는 처치를 묻기보다 환자가 중요하게 여겼던 결과를 설명하도록 요청한다. 환자의 관점에 충실하려면 처치의 이익과 부담에 관한 정확한 임상 정보가 필요하다. 가족에게 모든 판단을 맡기고 의료진이 치료 목표와 가능성을 설명하지 않는 방식으로 운영하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.011",
+      "type": "paragraph",
+      "markdown": "환자의 가치가 알려져 있지 않거나 합리적으로 추론하기 어려우면 최선의 이익(best interests)을 검토한다. 여기에는 기대되는 이익, 고통과 치료 부담, 기능 및 환자가 경험할 삶의 조건이 포함된다. 생물학적 지표 하나를 개선하는 일과 환자가 얻을 전체적인 이익은 일치하지 않을 수 있다. 예상 결과에 관한 불확실성도 판단에 포함하여, 이익의 크기뿐 아니라 그것을 얻기 위해 감당해야 할 부담을 함께 설명한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.012",
+      "type": "paragraph",
+      "markdown": "두 방식은 환자의 삶을 제삼자의 선호로 평가하지 않도록 하기 위한 기준이다. 장애가 있거나 도움을 받는 삶을 의료진이 낮게 평가하면 환자 본인에게 가치 있는 결과를 과소평가할 수 있다. 반대로 환자가 중요하게 여긴 활동을 회복할 가능성이 거의 없는 처치를 생존 기간만으로 정당화할 수도 있다. 임상적 예후의 근거와 어떤 결과를 좋다고 보는 가치 판단을 분리해 놓아야 서로 다른 견해를 검토할 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.013",
+      "type": "heading",
+      "text": "부담과 목표를 시간에 따라 조정하기",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.014",
+      "type": "paragraph",
+      "markdown": "대리인에게 치료를 할지 말지라는 큰 질문만 제시하면 서로 다른 목표와 시간 범위가 하나로 묶인다. 현재의 급성 문제를 회복시키려는 처치와 그 이후 장기 계획을 나누고, 각 단계에서 기대하는 변화를 설명한다. 필요한 경우 일정한 목표를 두고 경과를 평가하는 계획을 논의할 수 있다. 이런 계획은 실패를 미리 정하는 절차가 아니라, 불확실한 효과를 확인할 관찰 지점과 다음 논의를 분명히 하는 방법이다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.015",
+      "type": "paragraph",
+      "markdown": "평가 시점과 지표는 임상적 근거와 환자의 목표에 맞아야 한다. 검사값 하나가 좋아졌다는 사실만으로 환자가 바라던 기능이 회복되었다고 보거나, 첫 반응이 느리다는 이유만으로 회복 가능성이 사라졌다고 판단하지 않는다. 무엇을 확인하면 계획을 계속할지, 바꿀지에 관한 논의는 의료진의 설명 책임을 구체화한다. 실제 중단이나 변경의 적법성은 해당 처치와 상황에 적용되는 법적 요건을 별도로 확인한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.016",
+      "type": "paragraph",
+      "markdown": "돌봄을 제공하는 가족의 부담도 현실적인 문제다. 이동과 비용, 가정에서의 돌봄 가능성을 듣고 지원 자원을 연결해야 실행 가능한 계획을 세울 수 있다. 그러나 가족이 감당하기 어렵다는 사실을 곧 환자에게 이익이 없다는 의학적 결론으로 바꾸어서는 안 된다. 환자에게 필요한 돌봄과 그것을 제공하는 제도의 부족을 구별하면, 특정 가족에게 불가능한 부담을 강요하지 않으면서도 환자의 이익을 논의할 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.017",
+      "type": "heading",
+      "text": "한국의 동의 권한을 따로 확인하기",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.018",
+      "type": "paragraph",
+      "markdown": "한국 의료법 제24조의2는 생명 또는 신체에 중대한 위해를 일으킬 우려가 있는 수술·수혈·전신마취의 설명과 서면 동의를 규정하며, 의사결정능력이 없는 환자에 대해서는 법정대리인을 명시한다. 여기서 가족, 보호자라는 병원의 호칭과 법정대리인을 동일하게 취급하지 않는다. 의료행위 설명과 동의의 법적 구조에서 다룬 대상과 예외를 확인하고, 윤리적으로 신뢰할 만한 사람이 있다는 이유만으로 법률상 권한까지 확인되었다고 기록하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.019",
+      "type": "paragraph",
+      "markdown": "민법 제947조의2 제3항은 피성년후견인이 신체를 침해하는 의료행위에 동의할 수 없을 때 성년후견인이 대신 동의할 수 있도록 규정한다. 이는 성년후견인이 모든 신상 문제에서 환자보다 먼저 결정한다는 규정이 아니다. 환자의 단독 결정이 가능한 범위와 실제 동의 가능성을 먼저 살핀다. 후견인의 존재와 권한의 근거를 확인하되, 병실의 연락 담당자라는 사정만으로 같은 권한을 가정하지 않는다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.020",
+      "type": "paragraph",
+      "markdown": "같은 조 제4항은 그 의료행위의 직접적인 결과로 사망하거나 상당한 장애를 입을 위험이 있는 경우 가정법원 허가를 규정하며, 허가 절차로 지연되어 생명 위험이나 심신의 중대한 장애를 초래하는 경우에는 사후 허가 청구의 예외를 둔다. 윤리적인 최선의 이익 판단이 이러한 절차를 대체하지는 않는다. 다른 제도의 대리인 범위나 순서를 일반 진료에 그대로 옮기지 않고 해당 사안의 법적 근거를 구분한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.021",
+      "type": "table",
+      "data": {
+        "columns": [
+          "판단의 근거",
+          "검토할 내용",
+          "권한/목표의 경계"
+        ],
+        "rows": [
+          [
+            "이전 의사",
+            "구체성·맥락·현재 관련성",
+            "일상 진술과 제도적 문서를 구별"
+          ],
+          [
+            "추정 판단",
+            "환자의 알려진 가치",
+            "대리인 자신의 선호로 대체하지 않음"
+          ],
+          [
+            "최선의 이익",
+            "예상 이익·고통·부담과 경험",
+            "외부의 삶의 가치 평가를 경계"
+          ],
+          [
+            "국내 법적 동의",
+            "적용 처치·실제 능력·적법한 권한",
+            "윤리적 친밀성과 법정대리를 구별"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.022",
+      "type": "heading",
+      "text": "가족과 의료진의 이견을 분해하기",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.023",
+      "type": "paragraph",
+      "markdown": "가족 사이의 의견 차이는 환자의 가치에 관한 증언의 차이, 예상 치료 효과에 대한 이해 차이, 서로 감당할 부담의 차이에서 생길 수 있다. 먼저 모두가 같은 진단과 예후 정보를 알고 있는지 확인한다. 이어 어떤 환자 진술을 근거로 삼는지와 그 진술이 현재 상황에 적용되는 이유를 듣는다. 다수결로 결정하거나 목소리가 큰 사람을 대표로 삼는 방식은 이 서로 다른 문제를 해결하지 못한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.024",
+      "type": "paragraph",
+      "markdown": "가상 사례에서 한 가족은 환자가 적극적인 회복을 원했다고 말하고 다른 가족은 부담을 늘리고 싶지 않았다고 말할 수 있다. 두 말이 서로 모순하는지 판단하려면 당시의 회복 가능성과 예상 부담이 무엇이었는지 알아야 한다. 어느 가족이 더 헌신적이었는지를 평가하기보다 진술의 맥락과 임상적 대안을 대조한다. 합의된 사실과 아직 다투는 가치가 드러나면 추가 설명이나 자문이 필요한 지점을 구체적으로 정할 수 있다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.025",
+      "type": "paragraph",
+      "markdown": "대리인의 선택이 알려진 환자의 의사와 현저히 어긋나거나 환자보다 제삼자의 이익을 주로 위한 것으로 의심되면 별도의 검토가 필요하다. 우선 의사소통과 사실 확인을 시도하고, 해결되지 않으면 기관의 윤리자문 및 필요한 법적 검토를 연결한다. 자문을 가족을 설득하기 위한 권위로 이용하지 않고 환자의 관점과 권한, 이익을 검토하는 절차로 사용한다. 결정 지연이 초래할 임상적 위해도 함께 관리한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.026",
+      "type": "heading",
+      "text": "대리결정의 기록과 권한 회복",
+      "level": 2
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.027",
+      "type": "paragraph",
+      "markdown": "기록에는 환자의 참여 가능성, 대리 판단이 필요한 이유와 범위, 권한을 확인한 근거, 환자의 알려진 의사와 확인 경로를 남긴다. 추정 판단을 사용했는지 최선의 이익을 중심으로 판단했는지, 임상적 대안과 이견을 어떻게 검토했는지도 기술한다. 단지 보호자가 동의했다는 문구로는 환자의 가치와 결정의 근거를 알기 어렵다. 후속 팀이 같은 질문을 불필요하게 반복하거나 서로 다른 가정을 적용하지 않도록 정보의 출처와 한계를 명확히 한다."
+    },
+    {
+      "id": "medical-ethics.clinical-ethical-decisions.surrogate-best-interests.b.028",
+      "type": "paragraph",
+      "markdown": "환자의 능력이 회복되면 이후 결정은 다시 환자와 논의한다. 대리인이 이전에 동의했다는 사실만으로 현재 환자의 의사를 건너뛸 수 없다. 회복이 부분적이면 지원을 통해 참여 가능한 범위를 다시 정하고, 상태가 변동하면 재평가 시점을 계획한다. 대리결정의 정당성은 대리인의 서명 하나가 아니라 환자의 관점을 보존하고 불필요한 대체를 줄이며, 가능한 때 결정권을 환자에게 되돌려 주는 과정에 달려 있다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "의료윤리·법률 전문가의 독립 검수 미실시.",
+      "법률은 확인한 조문과 적용 시점에 한정하며 개별 사건/하위 규정 전체를 검수한 것은 아님.",
+      "호스트 앱의 실제 클릭·뒤로 가기·스크롤 복원·접근성 검수 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.002",
+      "sourceSha256": "285ef76e9d675b5be437e6dbe612af76dfaeb22314ebfa8e7a4e1c9702a39f55",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.2c071f61717ca44ed297",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 199,
+            "end": 233,
+            "exact": "공간의 크기, 폐팽창과 누출의 시간 변화를 구별하여 관찰한다.",
+            "prefix": "이 불충분하면 호흡과 순환에 영향을 줄 수 있다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "공간과 누출의 시간축",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.b771bc9f09c7da5e639c",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 98,
+            "end": 100,
+            "exact": "영상",
+            "prefix": "흉막액이 공간을 조정하지만 그 속도는 같지 않다. ",
+            "suffix": "에 공기가 남아 있다는 사실만으로 계속 누출되고 있"
+          },
+          "conceptId": "reader.section.radiology.chest-reading.volume-loss-pleura",
+          "targetDocumentId": "radiology.chest-reading.volume-loss-pleura"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.003",
+      "sourceSha256": "7b8bbd73a81bfee9da6a14100c558a80eda6664bd7814b44e5b774062347181e",
+      "sourceLengthUtf16": 229,
+      "annotations": [
+        {
+          "id": "ann.84ec165d3028cdf04a77",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 55,
+            "end": 57,
+            "exact": "통증",
+            "prefix": "로 팽창하지만 유착과 기저 폐질환, 기도 폐쇄 및 ",
+            "suffix": "이 이를 제한할 수 있다. 폐실질이 단단하거나 정상"
+          },
+          "conceptId": "reader.section.thoracic-surgery.pulmonary-resection.recovery-complications",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.recovery-complications"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.005",
+      "sourceSha256": "ec871b72778cf9e7dc792a4a024f017df4c36d6c72630f94012de7f8c628575c",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.006",
+      "sourceSha256": "3a32c0416e5ea996c404575a185bb14144759c49f87b09fba5f2d40d44e7cd53",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.571d5d7776bd47d3bfad",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 151,
+            "end": 194,
+            "exact": "누출량을 비교할 때에는 호흡 상태와 환기 설정, 흡인 조건이 같은지 확인한다.",
+            "prefix": " 열린 통로를 통한 흐름도 늘릴 수 있다. 따라서 ",
+            "suffix": " 장치의 숫자 변화가 곧 통로 자체의 호전이나 악화"
+          },
+          "level": "key",
+          "reason": "흐름의 압력 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.007",
+      "sourceSha256": "c978a915567bba2b7ebbe245617aa52e8c3ee560fce54451fcb90edf9e0f9de6",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.009",
+      "sourceSha256": "4347641787f01b1f221802fcdbe23fcfb101824513637742a56353dc0d1359e6",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.010",
+      "sourceSha256": "6c56017ffdfade5435ad7e46525b6bd732363eaedc51399218954c8eb8420767",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.011",
+      "sourceSha256": "c1b7d8be8cc514653b5bb4662b46598333f143840aa6758e1713cb2bc5f7d722",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.013",
+      "sourceSha256": "36662d2b8f01b6e144df6ad47a4e88f54e74af4710202fbf2123314f037440a4",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.014",
+      "sourceSha256": "836d056adb34d9cb1922d1d45fb77b7516e6f77b9c904f3f24bd6050f3896875",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.015",
+      "sourceSha256": "7bec92876bf14538e73a5e5fe41ae8fbc4a85731c794493b6e5475db6db2da45",
+      "sourceLengthUtf16": 230,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.017",
+      "sourceSha256": "70562ef878f51111b4aec3f0153e444c883aa7ad59ef900197b4d4c0b05ed9a7",
+      "sourceLengthUtf16": 204,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.018",
+      "sourceSha256": "d71af73f5460799367ddec34795f270472ac434e5e7639d237943c0a6f784b46",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.019",
+      "sourceSha256": "997f1103489c9f71f44d3e0be71d949c724af3ebafd57aa95e7ea537641535cc",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.020",
+      "sourceSha256": "6de534d5c40e0bacaba488e45a6e85f8814b1aa30cbd392ee9198e85a7dc91ed",
+      "sourceLengthUtf16": 208,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.022",
+      "sourceSha256": "fa86bef5aa141ff1720a0cdf55a5ca42e5fc2dd797188d3a30650fa1aaa52669",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.023",
+      "sourceSha256": "7db5f229fa6677565a6e9dd67f24249debc3a4ea632d6a5ca1b492d065e05787",
+      "sourceLengthUtf16": 222,
+      "annotations": [
+        {
+          "id": "ann.fc5e5c1a62aadee6e57a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 48,
+            "exact": "전폐절제 공간에는 재팽창할 같은 쪽 폐가 없어 폐엽절제와 같은 목표를 적용하지 않는다.",
+            "prefix": "",
+            "suffix": " 수술 후 공기가 차 있던 공간에 점차 액체가 차고"
+          },
+          "level": "key",
+          "reason": "수술 종류별 공간 관리 목표",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.b3eecff95d7bcf0f2f15",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 4,
+            "exact": "전폐절제",
+            "prefix": "",
+            "suffix": " 공간에는 재팽창할 같은 쪽 폐가 없어 폐엽절제와 "
+          },
+          "conceptId": "reader.section.thoracic-surgery.pulmonary-resection.anatomic-resection",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.anatomic-resection"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.air-leak-pleural-space.b.024",
+      "sourceSha256": "141816449c526bca840851ba014b55f539fa9d732ed5d69d6451c43472c7580d",
+      "sourceLengthUtf16": 228,
+      "annotations": []
+    }
+  ]
+}

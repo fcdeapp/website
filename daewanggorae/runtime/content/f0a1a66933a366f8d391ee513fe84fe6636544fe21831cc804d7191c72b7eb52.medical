@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "toxicology.common-overdoses.toxic-alcohols",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.002",
+      "sourceSha256": "dbdc627be77269328ba121ad73499770882d449dd3919352d4fbb746e9caedc8",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.003",
+      "sourceSha256": "2ce87b70838f9b105bc341660cbd91f8d73b732bac924526bf406afd5a18c5a1",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.004",
+      "sourceSha256": "31cccfacbb58f37249dfd4819ea4d7b20cd4f0d6254b3a145423fe58cce91fe7",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.006",
+      "sourceSha256": "ba2af2649d838592801b56cc044f9f077b1c65eb7e9864d07ee56eb33ba34783",
+      "sourceLengthUtf16": 231,
+      "annotations": [
+        {
+          "id": "ann.24c358646bc560c3ff49",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 105,
+            "end": 109,
+            "exact": "음이온차",
+            "prefix": " 남아 있으면 차이가 커질 수 있다. 반면 ",
+            "suffix": "(anion gap)는 계산에 포함하지 않은"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.laboratory-medicine.acid-base.blood-gas-interpretation",
+          "targetDocumentId": "laboratory-medicine.acid-base.blood-gas-interpretation"
+        },
+        {
+          "id": "ann.23cd466f9cac0e2b61f9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 6,
+            "exact": "삼투질농도차",
+            "prefix": "",
+            "suffix": "(osmolal gap)는 측정한 혈청 삼투"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.toxicology.principles.exposure-and-toxidromes",
+          "targetDocumentId": "toxicology.principles.exposure-and-toxidromes"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.007",
+      "sourceSha256": "3c5d5ebd3c0fa1851335051ba7488b024d06231ae07954f660c973614edab0d6",
+      "sourceLengthUtf16": 204,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.008",
+      "sourceSha256": "021dbb1296a7908258db677e9fb0be41a149f9d09759cea02f04d6c7bc255c70",
+      "sourceLengthUtf16": 214,
+      "annotations": [
+        {
+          "id": "ann.0c1b4d4c211a4770ccb7",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 45,
+            "end": 66,
+            "exact": "중증 대사산물 독성을 배제하지 못한다.",
+            "prefix": "이 더 이상 많지 않다는 상황과 양립하므로 ",
+            "suffix": " 반대로 초기의 정상 음이온차는 아직 충분한"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "늦은 정상 삼투질농도차의 한계",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.010",
+      "sourceSha256": "2635613af28c639dcdeacce9dd5da35eb13a2ecd869f89b18971488d6ca6a108",
+      "sourceLengthUtf16": 222,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.011",
+      "sourceSha256": "2617c284ed33cb2ad23f7d2c020e9e709ad9006c1c64d3d29bf9dbfec6cd2f4e",
+      "sourceLengthUtf16": 209,
+      "annotations": [
+        {
+          "id": "ann.7ada7912b5d23e89406e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 49,
+            "end": 100,
+            "exact": "메탄올 요약에서는 칼륨을 제외한 식을, 에틸렌글리콜 요약에서는 칼륨을 포함한 식을 사용한다.",
+            "prefix": "검사실 범위가 영향을 준다. EXTRIP의 ",
+            "suffix": " 따라서 두 권고의 수치 경계를 같은 공식으"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "물질별 EXTRIP 계산식 보존",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.012",
+      "sourceSha256": "b102be98b24a2d576b09c17b9caede6a21e40541e9117c1047599113ed3f76be",
+      "sourceLengthUtf16": 214,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.014",
+      "sourceSha256": "662696598ee69103d3b69ff5a46813bcb81dfefaa77b7fddb44e2a647dbbfda5",
+      "sourceLengthUtf16": 207,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.015",
+      "sourceSha256": "35abc1ac363eb3a03e4c125376c7d05dd444f4309c6a54538ba7ec7662423886",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.017",
+      "sourceSha256": "08dffd2f99f9905d523d33186006af7bd502c3b1cdb373fe2396449e9c58c096",
+      "sourceLengthUtf16": 212,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.018",
+      "sourceSha256": "c40ad1f6c219543093a071992f1365e5a9063da8427f196778a17abe31653ad2",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.019",
+      "sourceSha256": "c368ada645431fd78dc93bcfe24c65e37cd6eab2f66823d250107b051c044e87",
+      "sourceLengthUtf16": 216,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.021",
+      "sourceSha256": "cbfa36894b95a5262a92fb007296fa019569d2f2cd1788bb2e609788fa822840",
+      "sourceLengthUtf16": 224,
+      "annotations": [
+        {
+          "id": "ann.f421bf68517299b9627c",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 70,
+            "end": 117,
+            "exact": "이미 만들어진 산성 물질과 이미 발생한 시각·신장 손상을 직접 없애는 약제는 아니다.",
+            "prefix": "독성 대사산물로 전환되는 과정을 제한한다. ",
+            "suffix": " 따라서 대사 차단을 시작한 뒤에도 산증과 "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "대사 차단과 제거/회복의 구별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.022",
+      "sourceSha256": "a45df02173d949e321e40b6e52e1cae72bc896e01a2e5d45afe299fd22f24a9b",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.023",
+      "sourceSha256": "aa921b419aa52ca0c6acfadab4770357879936811b2c1fe28b4dc437430e86c3",
+      "sourceLengthUtf16": 217,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.025",
+      "sourceSha256": "cb7d4c62b8efd76aea8a4b3dc6ae97b618933575b8f1951def94b0bda0e42aae",
+      "sourceLengthUtf16": 231,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.026",
+      "sourceSha256": "ac4ec6ae73cfc413a892731bf39d5f29d49b0cabe318eb206e61e0ee43cfdb8c",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.028",
+      "sourceSha256": "68ed307c70eda063306a16d60681426bf6cbf1ec3db3936cc27bbcfd1a86572e",
+      "sourceLengthUtf16": 215,
+      "annotations": []
+    },
+    {
+      "blockId": "toxicology.common-overdoses.toxic-alcohols.b.029",
+      "sourceSha256": "b4cfdd7690f702a069a69089e896ef4b1238d3e2ec25e9615f302fd0f6c6146d",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    }
+  ]
+}

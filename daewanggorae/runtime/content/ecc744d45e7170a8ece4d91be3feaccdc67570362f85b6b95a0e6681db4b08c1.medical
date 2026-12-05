@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "toxicology.common-overdoses.cardiotoxic-drugs",
+  "subjectId": "toxicology",
+  "chapterId": "common-overdoses",
+  "title": {
+    "ko": "심장독성 약물의 전도·수축·순환 변화",
+    "en": "Conduction, Contractility and Circulatory Effects of Cardiotoxic Drugs"
+  },
+  "learningObjectives": [
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.lo.01",
+      "text": "나트륨통로·칼슘통로·베타수용체 관련 독성을 전도·수축·혈관 긴장에 연결한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.lo.02",
+      "text": "심전도와 혈역학·대사 지표에서 경쟁 원인과 지연 악화를 평가한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.lo.03",
+      "text": "조건별 치료 표적과 대사/전해질 감시, 체외 제거와 순환 지지를 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.001",
+      "type": "heading",
+      "text": "전기적 지연과 기계적 실패의 구별",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.002",
+      "type": "paragraph",
+      "markdown": "심장독성 약물 중독은 전도와 자동능, 심근 수축력 및 혈관 긴장도를 서로 다른 비중으로 변화시킨다. 환자가 서맥과 저혈압을 보인다는 사실만으로 어느 기능이 주로 손상되었는지 정해지지는 않는다. 심전도는 전기적 활성의 시간과 형태를 보여주고 혈압·말초관류 및 심초음파는 순환의 기계적 결과를 평가한다. 리듬이 어느 정도 유지되어도 심박출량과 조직관류가 부족할 수 있어 두 종류의 자료를 결합해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.003",
+      "type": "paragraph",
+      "markdown": "나트륨통로 차단제, 칼슘통로 차단제와 베타차단제는 대표적인 비교 대상이지만 한 약물이 한 표적에만 작용하지는 않는다. 과량 노출에서는 치료 용량에서 보이던 선택성이 약해지거나 다른 통로의 영향이 드러날 수 있다. 약물군 이름과 함께 개별 약물, 제형과 동반 성분을 확인한다. 같은 저혈압이라도 전도 지연·수축 저하·혈관 확장 중 무엇을 우선 교정할지에 따라 치료 표적이 달라진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.004",
+      "type": "heading",
+      "text": "나트륨통로 차단과 심실 내 전도",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.005",
+      "type": "paragraph",
+      "markdown": "빠른 나트륨통로의 이용 가능성이 줄면 심실근의 빠른 탈분극과 흥분 전달이 늦어져 QRS가 넓어질 수 있다. 삼환계 항우울제 중독은 이러한 기전이 잘 알려진 경우다. 전도 지연은 부정맥과 심혈관 붕괴에 앞서 나타날 수 있으며, 심한 중독에서는 경련과 의식 저하가 함께 발생한다. 전기적 소견과 신경학적 변화를 하나의 노출과 연결하면 서서히 악화하는 혈압만 기다리는 평가를 피할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.006",
+      "type": "paragraph",
+      "markdown": "삼환계 항우울제는 나트륨통로 외에도 자율신경계와 수용체에 영향을 주어 빈맥과 혈관 확장, 장운동 저하 등을 동반할 수 있다. 장운동 저하는 흡수 경과를 불규칙하게 만들어 초기 상태만으로 뒤의 위험을 예측하기 어렵게 한다. 심전도와 혈역학의 연속 변화가 중요한 이유는 흡수·분포와 통로 차단이 진행 중일 수 있기 때문이다. 초기 혈중 약물농도 하나보다 실제 전도와 관류의 변화가 치료에 더 직접적인 자료가 된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.007",
+      "type": "paragraph",
+      "markdown": "QRS 연장만을 약물성 나트륨통로 차단의 확진으로 읽지는 않는다. 고칼륨혈증과 기저 각차단, 허혈 등도 전도 이상을 만들 수 있다. 가능하면 이전 심전도와 비교하고 전해질, 노출 시각과 동반 증상을 확인한다. 넓은 QRS로 QT도 길어질 수 있으므로 QT 연장을 모두 동일한 재분극 이상으로 해석하지 않는다. 기존 항부정맥제 단원의 전도와 재분극 구별은 중독에서도 유용하지만, 치료 용량의 효과와 중독 관리는 별개로 검토한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.008",
+      "type": "heading",
+      "text": "중탄산염의 표적과 감시",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.009",
+      "type": "paragraph",
+      "markdown": "생명을 위협하는 나트륨통로 차단 심장독성에서 중탄산나트륨은 나트륨 부하와 알칼리화를 통해 전도·순환의 회복을 돕는 치료다. 2025 AHA는 삼환계·사환계 항우울제 중독의 성인과 소아 권고를 구분하고 다른 나트륨통로 차단 약물에도 조건에 따른 사용을 제시한다. 단순히 산증 검사값을 정상화하는 처치로만 이해하면 심전도와 혈역학을 따라 효과를 평가해야 하는 이유를 놓친다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.010",
+      "type": "paragraph",
+      "markdown": "치료 반응에서는 QRS와 부정맥, 혈압과 관류 및 혈액가스를 함께 추적한다. 반복 투여가 필요하더라도 고나트륨혈증과 과도한 알칼리혈증, 전해질 변화를 감시해야 한다. 수치 목표와 실제 전도·순환 개선 사이의 관계를 확인하면서 조절하며, 한 번의 QRS 단축을 전체 약물 제거의 증거로 취급하지 않는다. 약물이 여전히 흡수·분포 중이면 치료 효과가 줄어든 뒤 전기적 이상이 돌아올 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.011",
+      "type": "paragraph",
+      "markdown": "살리실산염 중독에서도 중탄산염이 사용되지만 그때의 조직 분포와 소변 배설 목적을 심장통로 차단 치료와 동일시하지 않는다. 같은 약제가 사용된다는 사실은 같은 생리 표적과 감시 지표를 뜻하지 않는다. 나트륨통로 차단에서는 전도와 관류 회복이 직접적인 관심사이며, 살리실산염에서는 혈액·소변 pH와 약물 제거를 따로 확인한다. 중독 원인에 따라 효과와 위해의 평가 틀이 달라진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.012",
+      "type": "heading",
+      "text": "칼슘통로 차단의 심장·혈관·대사 효과",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.013",
+      "type": "paragraph",
+      "markdown": "L형 칼슘통로는 심근의 수축과 결절 조직의 활동, 혈관 평활근의 긴장에 관여한다. 비디히드로피리딘계인 베라파밀과 딜티아젬은 치료 용량에서 심박수와 방실전도에 더 뚜렷한 영향을 보이고, 디히드로피리딘계는 혈관 확장이 두드러진다. 그러나 과량 노출에서는 이러한 구분이 흐려져 심근 억제와 혈관 확장이 겹칠 수 있다. 심박수가 빠르다는 이유로 칼슘통로 차단제 중독을 배제하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.014",
+      "type": "paragraph",
+      "markdown": "저혈압 환자에서는 수축력이 떨어진 저박출 상태와 혈관저항이 낮은 상태를 구별하여 평가한다. 심초음파에서 수축 기능이 비교적 보존되어도 심한 혈관 확장 때문에 관류가 부족할 수 있다. 반대로 서맥과 수축력 저하가 함께 있으면 심박수만 올려도 충분한 혈류가 회복되지 않을 수 있다. 혈압, 말초관류와 소변량, 젖산 및 영상 자료를 묶어 어느 구성 요소가 남아 있는지 반복 확인한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.015",
+      "type": "paragraph",
+      "markdown": "칼슘통로 차단은 췌장 인슐린 분비와 대사에도 영향을 주어 고혈당을 동반할 수 있다. 혈당은 가능한 노출과 전신 대사 상태를 해석하는 단서이며, 단독으로 원인 약물을 확정하는 검사는 아니다. 기존 당뇨병과 스트레스 반응, 투여 중인 포도당도 값에 영향을 준다. 심한 쇼크에서 젖산이 오르면 관류 부족과 대사 변화가 함께 관여할 수 있어 수치 하나를 특정 약물의 효과 크기로 환산하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.016",
+      "type": "heading",
+      "text": "수축·혈관 긴장·대사를 나누는 치료",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.017",
+      "type": "paragraph",
+      "markdown": "칼슘통로 차단제의 생명 위협 저혈압에서는 승압제와 고용량 인슐린 치료가 사용되며 칼슘 투여도 고려된다. 인슐린 치료의 목적은 높은 혈당을 낮추는 일상적인 교정과 달리 심근 대사와 수축을 지원하는 데 있다. 혈관 확장이 큰 경우에는 이와 별개로 혈관 긴장도를 지지해야 할 수 있다. 각 치료를 같은 효과의 대체 약물로 나열하기보다 부족한 순환 기능에 맞추어 결합한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.018",
+      "type": "paragraph",
+      "markdown": "고용량 인슐린을 사용하면 포도당과 칼륨의 세포 내 이동이 변화하여 저혈당과 저칼륨혈증이 발생할 수 있다. 따라서 혈당과 칼륨, 공급되는 포도당·수분 및 혈역학을 연속 평가한다. 혈당이 좋아졌다는 사실과 쇼크가 회복되었다는 판단은 다른 목표다. 소생 과정의 약물 효과가 나타나는 시간과 감시·보충의 필요가 서로 다를 수 있어 치료를 줄이는 과정에서도 재발성 저혈압과 대사 변화를 확인한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.019",
+      "type": "heading",
+      "text": "베타수용체 차단과 약물별 추가 작용",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.020",
+      "type": "paragraph",
+      "markdown": "베타차단제는 교감신경 신호에 대한 심장의 반응을 억제하여 서맥과 수축력 저하, 방실전도 장애를 만들 수 있다. 저혈당이 동반될 수 있으며 특히 의식이 저하된 환자에서는 혈당을 직접 확인한다. 같은 약물군 안에서도 프로프라놀롤의 나트륨통로 차단, 소탈롤의 재분극 관련 작용처럼 추가적인 전기생리 효과가 다르다. 서맥이라는 공통 소견만으로 QRS와 QT의 이상을 같은 기전으로 처리하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.021",
+      "type": "paragraph",
+      "markdown": "심한 베타차단제 중독에서 승압제는 저혈압을 지지하며, 승압제에 불응하는 저혈압에는 고용량 인슐린·정상혈당 유지 치료가 고려된다. 글루카곤은 베타수용체와 다른 경로를 통해 심장의 신호를 보완하려는 치료이며 증상성 서맥이나 저혈압에서 사용할 수 있다. 이 기전적 목적이 모든 환자의 확실한 임상 회복을 보장하는 것은 아니다. 반응과 부작용, 사용할 수 있는 다른 지지를 함께 평가한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.022",
+      "type": "paragraph",
+      "markdown": "칼슘통로 차단제 중독에서의 글루카곤 유용성은 베타차단제와 동일한 수준으로 확정되어 있지 않다. 약물 이름에 ‘차단제’가 공통으로 들어간다고 동일한 해독제를 일괄 적용하지 않는다. 수용체 신호, 통로, 심근 대사 및 혈관 긴장이라는 서로 다른 표적을 확인하면 치료 선택의 이유를 설명할 수 있다. 심박수의 일시적 상승이 실제 박출량과 장기관류를 충분히 회복시켰는지도 따로 검토한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.023",
+      "type": "heading",
+      "text": "지연 악화와 불응성 쇼크의 재평가",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.024",
+      "type": "paragraph",
+      "markdown": "서방형 제제와 긴 반감기, 신장 기능 저하는 독성 작용의 지속 시간을 바꿀 수 있다. 처음 증상이 경미해도 제형에 맞는 관찰과 연속 심전도·순환 평가가 필요하다. 동시에 저혈당과 저산소증, 산혈증과 전해질 이상은 원인 약물과 무관하게 심장 기능을 더 악화시킬 수 있다. 원인에 대한 치료와 이러한 동반 조건의 교정을 함께 진행해야 약물 효과만으로 설명되지 않는 쇼크를 놓치지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.025",
+      "type": "paragraph",
+      "markdown": "서맥이나 전도 장애에서 전기적 조율이 가능해도 심한 수축 저하와 혈관 확장이 남으면 관류가 충분히 회복되지 않을 수 있다. 전기적 포획과 맥박·혈압의 기계적 반응을 구분하는 이유다. 지질유제도 모든 지용성 심장독성 약물에 일괄 적용하는 치료로 취급하지 않는다. 약물과 상황에 따라 근거와 유용성이 다르며, 2025 AHA에서 베타차단제·칼슘통로 차단제 불응성 쇼크의 유용성은 불확실하게 남아 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.026",
+      "type": "paragraph",
+      "markdown": "약물 치료에 불응하지만 가역적인 독성이 예상되는 심인성 쇼크에서는 정맥-동맥 체외막산소공급(VA-ECMO) 등 일시적 기계 순환 지지를 검토할 수 있다. 이 장치는 약물의 수용체 결합을 직접 역전하는 해독제가 아니라 제거와 회복에 필요한 시간을 지지한다. 적용에는 전문 시설과 위험 평가가 필요하고 모든 저혈압 환자의 공통 다음 단계는 아니다. 현재의 순환 실패와 회복 가능성을 함께 판단한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.027",
+      "type": "heading",
+      "text": "체외 제거와 순환 지지의 다른 역할",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.028",
+      "type": "paragraph",
+      "markdown": "혈액투석으로 약물을 제거할 수 있는 정도는 단백결합과 분포용적, 신장 배설 등 개별 약동학에 따라 다르다. EXTRIP은 신장 기능이 저하된 중증 아테놀롤·소탈롤 중독의 불응성 상태와 프로프라놀롤 중독을 구별한다. 같은 베타차단제라는 분류만으로 투석 적응을 동일하게 적용하지 않는다. QT가 길다는 소견만으로 소탈롤의 체외 제거를 결정하는 방식도 권고의 임상 조건을 충분히 반영하지 못한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.029",
+      "type": "paragraph",
+      "markdown": "회복 중에는 승압제나 대사 지원을 줄인 뒤에도 혈압과 말초관류, 전도 상태가 유지되는지 확인한다. 혈압 하나의 상승은 수축 기능 회복, 전도 안정과 약물 제거가 모두 완료되었다는 증거가 아니다. 초기에 관찰된 주요 실패가 무엇이었고 각 치료가 어느 부분을 바꾸었는지 기록하면 재악화의 원인을 좁힐 수 있다. 원인 약물의 지속성과 동반 장기 기능을 함께 평가하면서 치료 강도를 조절한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.cardiotoxic-drugs.b.030",
+      "type": "table",
+      "data": {
+        "title": "심장독성 약물의 우선 표적 비교",
+        "columns": [
+          "기전",
+          "주로 연결되는 관찰",
+          "관리에서 구별할 목적"
+        ],
+        "rows": [
+          [
+            "나트륨통로 차단",
+            "QRS·부정맥·저혈압",
+            "전도/관류 회복과 나트륨·pH 감시"
+          ],
+          [
+            "칼슘통로 차단",
+            "수축·결절·혈관과 혈당",
+            "심근 지원·혈관 긴장·대사 감시"
+          ],
+          [
+            "베타수용체 차단",
+            "서맥·수축/전도·약물별 추가 통로",
+            "승압·수축 지원·개별 제거 조건"
+          ],
+          [
+            "전기적 조율",
+            "포획과 리듬의 변화",
+            "기계적 박출/관류 반응 별도 확인"
+          ],
+          [
+            "체외 지지/제거",
+            "불응성 쇼크와 개별 약동학",
+            "혈류를 지지하는 일과 독물을 제거하는 일 구별"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 임상독성학·응급의학 전문가 검수 미실시",
+      "특수군·개별 처방 용량/속도·국내 허가와 기관별 절차의 완결 지침이 아님"
+    ]
+  },
+  "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.cardiotoxic-drugs.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

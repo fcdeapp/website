@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "plastic-surgery",
+  "title": {
+    "ko": "성형외과"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "plastic-surgery.chapter.reconstruction",
+      "path": "domains/06-surgery/subjects/plastic-surgery/chapters/reconstruction/chapter.json"
+    },
+    {
+      "id": "plastic-surgery.chapter.burn-injury",
+      "path": "domains/06-surgery/subjects/plastic-surgery/chapters/burn-injury/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "plastic-surgery.plan.001",
+    "plastic-surgery.plan.002",
+    "plastic-surgery.plan.003",
+    "plastic-surgery.plan.004",
+    "plastic-surgery.plan.005",
+    "plastic-surgery.plan.006",
+    "plastic-surgery.reconstruction.graft-and-flap",
+    "plastic-surgery.burn-injury.depth-extent",
+    "plastic-surgery.burn-injury.systemic-resuscitation",
+    "plastic-surgery.burn-injury.local-wound-management",
+    "plastic-surgery.burn-injury.special-injuries",
+    "plastic-surgery.burn-injury.scar-contracture"
+  ]
+}

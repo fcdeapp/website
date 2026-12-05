@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "alkene-reactions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "알켄의 수화와 수소화 붕소 첨가",
+  "en": "Hydration and Hydroboration of Alkenes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.lo.01",
+   "text": "산 촉매 수화의 위치 선택성과 재배열 가능성을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.lo.02",
+   "text": "수소화 붕소 첨가–산화의 위치·입체 선택성을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.lo.03",
+   "text": "두 반응의 생성물을 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.b.5ba7f0fe4767",
+   "type": "heading",
+   "level": 2,
+   "text": "마르코브니코프 방향"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.b.b1052de3d33f",
+   "type": "paragraph",
+   "markdown": "묽은 산 수용액에서 알켄에 물이 첨가되면 먼저 H⁺가 붙어 더 안정한 카보양이온이 생기고, 여기에 물이 결합한 뒤 H⁺가 떨어져 알코올이 된다. 그래서 OH는 치환기가 많은 탄소에 붙는다(마르코브니코프 규칙). 카보양이온을 거치므로 재배열이 일어날 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.b.14c128a8e6e1",
+   "type": "heading",
+   "level": 2,
+   "text": "반대 방향으로 OH 붙이기"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.b.9b5aa4ecacf2",
+   "type": "paragraph",
+   "markdown": "BH₃를 첨가하면 B가 치환기가 적은 탄소에, H가 치환기가 많은 탄소에 붙는다. 입체 장애가 작은 쪽으로 붕소가 가고, 전이 상태에서 부분 양전하가 더 안정한 탄소에 놓이기 때문이다. B와 H는 한 단계에서 이중 결합의 같은 쪽에 붙으며(syn 첨가), 카보양이온이 생기지 않아 재배열도 없다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.b.a6ee2d615c5d",
+   "type": "paragraph",
+   "markdown": "이어서 염기성 과산화 수소로 처리하면 B가 있던 자리가 같은 방향의 OH로 바뀐다. 결과적으로 H와 OH가 같은 쪽에서 반마르코브니코프 방향으로 첨가된 알코올이 생긴다. 고리 알켄에서는 이 때문에 새로 붙은 H와 OH가 cis가 되고, 원래 있던 치환기와 OH는 trans 관계가 될 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.b.8313db30d01c",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 같은 알켄에 두 수화 조건이 주어지면 OH의 위치(치환기 많은 쪽인지 적은 쪽인지)와 입체 관계를 각각 쓰고, 생성 알코올의 차수를 확인해 산화 보기를 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "산 촉매 수화: 마르코브니코프, 카보양이온, 재배열 가능",
+  "수소화 붕소 첨가–산화: 반마르코브니코프, syn, 재배열 없음",
+  "고리에서 H와 OH는 cis로 첨가"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.hydroboration",
+   "ko": "수소화 붕소 첨가",
+   "en": "hydroboration",
+   "definition": "B–H 결합이 알켄의 C=C에 같은 쪽으로 첨가되는 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.hydroboration.001",
+  "question.mdeet.chem.organic.oxymercuration-hydroboration.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.alkene-reactions.addition-reactions",
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-organic-chemistry.alkene-reactions.alkyne-reactions",
+  "mdeet-organic-chemistry.alkene-reactions.oxidative-cleavage",
+  "mdeet-organic-chemistry.alkene-reactions.conjugated-dienes",
+  "mdeet-organic-chemistry.alkene-reactions.halogen-addition"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/alkene-reactions/sections/mdeet-organic-chemistry.alkene-reactions.hydration-hydroboration.json",
+ "prerequisites": []
+}

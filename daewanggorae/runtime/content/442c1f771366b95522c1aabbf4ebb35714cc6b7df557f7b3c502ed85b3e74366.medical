@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "physical-examination.cardiopulmonary.respiratory-auscultation",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.002",
+      "sourceSha256": "0857d12d57c2c845878b827a7f6349dc30e9dbbe1458d6c35b7fc9b0eb3fa8c6",
+      "sourceLengthUtf16": 233,
+      "annotations": [
+        {
+          "id": "ann.61d0b37e5099da0758ae",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 193,
+            "end": 233,
+            "exact": "소리의 발생량과 전달 효율을 구분하면 크기가 다른 원인을 해석하기 쉽다.",
+            "prefix": " 높은 주파수 성분이 더 선명하게 들릴 수 있다. ",
+            "suffix": ""
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.003",
+      "sourceSha256": "257b40581fa617ac74efc30ad515a8b469af1d26d66374c3731b7ec0453fcbb4",
+      "sourceLengthUtf16": 221,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.004",
+      "sourceSha256": "4290790136d775cce06b0a2574d3cb04732a0da779306b05959e21f95d56ca66",
+      "sourceLengthUtf16": 241,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.006",
+      "sourceSha256": "9af12a91f85204d92e22fcf5855948ae7cde273e62a191d8a16d248c131c708f",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.007",
+      "sourceSha256": "faaf6e8a883df4b0215a3bd78a1dff1ee7084685abe88cb240f1f666f8573b66",
+      "sourceLengthUtf16": 235,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.008",
+      "sourceSha256": "06e30fb10337394b2d5591be6bbb13d0eb0a1a21b996300486a50416986e9591",
+      "sourceLengthUtf16": 223,
+      "annotations": [
+        {
+          "id": "ann.ea0b6f770392aa866040",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 185,
+            "end": 193,
+            "exact": "촉각진동과 타진",
+            "prefix": "밀해도 전형적인 기관지성 소리가 약해질 수 있다. ",
+            "suffix": "에서 얻은 위치 정보를 같은 지도 위에 놓아 해석한"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physical-examination.cardiopulmonary.respiratory-inspection-percussion",
+          "targetDocumentId": "physical-examination.cardiopulmonary.respiratory-inspection-percussion"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.010",
+      "sourceSha256": "175650ee0d9498e834205eebfa37912467fb5dda725e61582b0ae2531c4d9c23",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.011",
+      "sourceSha256": "590dd13712933c1a66c4ecdd2d76364beafc987b58ef0845e73df84347b191c2",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.012",
+      "sourceSha256": "09e7fc3efd2a8ec3a22d37057ad281a002d565f5327d75c1ab720883268bff1c",
+      "sourceLengthUtf16": 244,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.014",
+      "sourceSha256": "76eb911a14fc33fcf06d6f0bd17f2b04f526c99ad5e393e78534e3a58a7cf4ee",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.015",
+      "sourceSha256": "7c18f30dffaa914e8198bf20bc174f9025a4d545833688ccdca5a045ac57ecc0",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.016",
+      "sourceSha256": "2ca6571a72b1cd234cc015eea83b9bb056bc00da54eccc30aa9ed1ac1bebf0cd",
+      "sourceLengthUtf16": 212,
+      "annotations": [
+        {
+          "id": "ann.fca03b26cd220f60cf89",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 39,
+            "exact": "천명의 크기는 기도 협착 정도뿐 아니라 통과하는 공기량에도 달려 있다.",
+            "prefix": "",
+            "suffix": " 심한 폐쇄에서 공기 흐름이 매우 적어지면 이전보다"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.018",
+      "sourceSha256": "03c4517ef4ecb004a992630875a5085bfc6ea596ea78faa750d6a342b450eed8",
+      "sourceLengthUtf16": 226,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.019",
+      "sourceSha256": "cdb7821069522e380c16f414468481d3d4757c1e4fe797556343cb6684b4029d",
+      "sourceLengthUtf16": 227,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.020",
+      "sourceSha256": "00e7df6a63380cd80f4d80c6e75e4ac480294589914b889d663b2ff89fda08ae",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.4e8ff6b8932a1a5b3d50",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 153,
+            "end": 158,
+            "exact": "심낭마찰음",
+            "prefix": "는지 확인하면 호흡과의 연관성을 평가할 수 있다. ",
+            "suffix": "은 심장 운동에 맞춰 들릴 수 있어 발생 시기와 위"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physical-examination.cardiopulmonary.cardiac-auscultation",
+          "targetDocumentId": "physical-examination.cardiopulmonary.cardiac-auscultation"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.022",
+      "sourceSha256": "f75cad45441084efbd7d2a4be79eea878723165f4d52edec7a26217ccdd1c6f4",
+      "sourceLengthUtf16": 205,
+      "annotations": [
+        {
+          "id": "ann.02535d59d832a6b8b389",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 53,
+            "exact": "호흡음이 약하면 먼저 소리가 적게 발생했는지, 발생한 소리가 흉벽에 덜 전달되었는지를 생각한다.",
+            "prefix": "",
+            "suffix": " 얕은 호흡과 심한 기도 폐쇄는 공기 흐름을 줄이고"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "측정 대상·생리 관계·해석 조건을 담은 구간을 수동 선별",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.023",
+      "sourceSha256": "c6b5cd37f66b66089a2049212e83736a24cd825e3f5e6f35d6221cf1238149a0",
+      "sourceLengthUtf16": 218,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.025",
+      "sourceSha256": "48b841380a909d5e8f13cc973a993a73cc3a33ed7d818a2575e0ace57476a009",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "physical-examination.cardiopulmonary.respiratory-auscultation.b.026",
+      "sourceSha256": "9da2bc5b26fa1c00d666e626f8c32adc000fe605944ad5d9523e18fe6fd72122",
+      "sourceLengthUtf16": 225,
+      "annotations": [
+        {
+          "id": "ann.07dee9cfdd95d97d9eee",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 105,
+            "end": 109,
+            "exact": "활력징후",
+            "prefix": "청진 이상 없이도 증상을 만들 수 있다. 호흡음은 ",
+            "suffix": "와 호흡 노력, 촉진·타진 및 필요한 검사와 함께 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.section.physical-examination.cardiopulmonary.conditions-measurement",
+          "targetDocumentId": "physical-examination.cardiopulmonary.conditions-measurement"
+        }
+      ]
+    }
+  ]
+}

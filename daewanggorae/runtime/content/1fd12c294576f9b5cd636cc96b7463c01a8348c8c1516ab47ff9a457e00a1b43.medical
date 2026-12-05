@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.neuron.synaptic-integration",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "neuron",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "시냅스 전달과 통합",
+  "en": "Synaptic Transmission and Integration"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.neuron.synaptic-integration.lo.01",
+   "text": "화학적 시냅스의 전달 과정을 순서대로 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.synaptic-integration.lo.02",
+   "text": "EPSP와 IPSP를 구별한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.synaptic-integration.lo.03",
+   "text": "시간적·공간적 가중으로 활동 전위 발생을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.neuron.synaptic-integration.b.85eae2252b22",
+   "type": "heading",
+   "level": 2,
+   "text": "화학적 시냅스"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.synaptic-integration.b.d7c21baafff4",
+   "type": "paragraph",
+   "markdown": "활동 전위가 축삭 말단에 도착하면 전압 개폐성 Ca²⁺ 통로가 열리고, Ca²⁺ 유입이 시냅스 소포의 세포 밖 분비를 일으킨다. 신경 전달 물질은 시냅스 틈을 건너 시냅스 후 막의 리간드 개폐성 통로에 결합한다. Na⁺ 유입처럼 막을 탈분극시키는 통로가 열리면 흥분성 시냅스 후 전위(EPSP), Cl⁻ 유입이나 K⁺ 유출처럼 과분극시키는 통로가 열리면 억제성 시냅스 후 전위(IPSP)가 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.synaptic-integration.b.96d32ea661b5",
+   "type": "heading",
+   "level": 2,
+   "text": "통합"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.synaptic-integration.b.16206447c6c6",
+   "type": "paragraph",
+   "markdown": "시냅스 후 전위는 크기가 작고 거리에 따라 줄어드는 국소 전위이다. 축삭 둔덕의 막전위가 역치에 도달해야 활동 전위가 생긴다. 한 시냅스에서 짧은 간격으로 반복된 전위가 겹쳐 더해지는 것을 시간적 가중, 여러 시냅스의 전위가 동시에 더해지는 것을 공간적 가중이라 한다. EPSP와 IPSP가 함께 오면 서로 상쇄된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.synaptic-integration.b.448b137658b7",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 자극 조건별 시냅스 후 막전위 변화가 표나 그래프로 나온다. 휴지 전위에서 위로 가면 EPSP, 아래로 가면 IPSP로 표시하고, 조합 조건은 각 변화량의 합으로 예측한다."
+  }
+ ],
+ "keyFacts": [
+  "EPSP는 탈분극, IPSP는 과분극",
+  "축삭 둔덕에서 역치에 도달해야 활동 전위",
+  "시간적 가중과 공간적 가중"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.temporal-summation",
+   "ko": "시간적 가중",
+   "en": "temporal summation",
+   "definition": "같은 시냅스의 전위가 짧은 간격으로 겹쳐 더해지는 현상"
+  },
+  {
+   "conceptId": "concept.mdeet.axon-hillock",
+   "ko": "축삭 둔덕",
+   "en": "axon hillock",
+   "definition": "활동 전위가 처음 발생하는 축삭 시작 부위"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.synaptic-summation.001",
+  "question.mdeet.bio.physiology.stretch-reflex.001",
+  "question.mdeet.bio.physiology.cochlea-tonotopy.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-animal-physiology.neuron.resting-potential",
+  "mdeet-animal-physiology.neuron.myelin-conduction",
+  "mdeet-animal-physiology.neuron.autonomic",
+  "mdeet-animal-physiology.neuron.neuromuscular-junction",
+  "mdeet-animal-physiology.neuron.refractory-period"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/neuron/sections/mdeet-animal-physiology.neuron.synaptic-integration.json",
+ "prerequisites": []
+}

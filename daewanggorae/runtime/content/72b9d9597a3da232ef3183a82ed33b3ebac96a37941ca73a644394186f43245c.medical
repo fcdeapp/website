@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "ophthalmology.glaucoma.aqueous-neuropathy",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.002",
+      "sourceSha256": "89af258cebda489925127ff50556993f86a263fcd6ae593dc58573568642950d",
+      "sourceLengthUtf16": 294,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.003",
+      "sourceSha256": "0d30c6d42584f5ab8843120cd295691a573b8a22d81ca3f69ab22bbb9d9a2572",
+      "sourceLengthUtf16": 258,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.004",
+      "sourceSha256": "63a4b43de23f6d4c561ec6a2e0aa288cda8e3b950c0828f57ac55f82fca5940b",
+      "sourceLengthUtf16": 275,
+      "annotations": [
+        {
+          "id": "ann.d404af5cf7f840d14431",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 168,
+            "end": 211,
+            "exact": "생성 억제와 유출 촉진은 모두 안압을 낮출 수 있지만 작용하는 위치가 다르다.",
+            "prefix": "지보다 실제 압력을 측정하는 이유도 여기에 있다. ",
+            "suffix": " 약물이나 수술을 선택할 때에는 현재 제한되는 경로"
+          },
+          "level": "key",
+          "reason": "생성/유출 치료의 서로 다른 표적",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.005",
+      "sourceSha256": "a56b6f6880ab97bfc91048ca21b4490a94156a3981a10bc3e52de19e3d726862",
+      "sourceLengthUtf16": 251,
+      "annotations": [
+        {
+          "id": "ann.5600de669b242ab5278d",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 206,
+            "end": 222,
+            "exact": "폐쇄각의 해부학적 기전과 평가",
+            "prefix": "채의 접촉이나 유착이 반드시 풀리는 것은 아니다. ",
+            "suffix": "는 이런 공간적 차이를 진찰과 원인 치료로 연결한다"
+          },
+          "conceptId": "reader.section.ophthalmology.glaucoma.angle-closure",
+          "targetDocumentId": "ophthalmology.glaucoma.angle-closure"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.007",
+      "sourceSha256": "ec41b8a69f2de53b3e264ada6403b265f2ed4010ac8bc157afbc1d09c574120e",
+      "sourceLengthUtf16": 267,
+      "annotations": [
+        {
+          "id": "ann.0946d57afb5cc3b42f17",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 200,
+            "end": 214,
+            "exact": "안구 광학·망막과 시각경로",
+            "prefix": "와 혈액 공급, 주변 세포의 지지를 함께 받는다. ",
+            "suffix": "에서 설명한 정보 전달 경로 가운데, 녹내장은 특히"
+          },
+          "conceptId": "reader.section.ophthalmology.vision.optics-pathway",
+          "targetDocumentId": "ophthalmology.vision.optics-pathway"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.008",
+      "sourceSha256": "b9cc537fc26a8f93a4a8dd2e0b033c32a596eeba03a6f92065b4ab1868cad4c4",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.009",
+      "sourceSha256": "3b5ed4304bef21ec92a1c22b15d35a7fbe2b5ded5772fd4e19269ea1ce587f4f",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.010",
+      "sourceSha256": "e1e1501202d165e9927e80383c376630cc188c16b5a3cb00b1f9a790a877d334",
+      "sourceLengthUtf16": 262,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.012",
+      "sourceSha256": "10fafe7d04a0afa89714aa7d567c3a4f68caa2c1021cc6a1b6ac545568ecbcc9",
+      "sourceLengthUtf16": 270,
+      "annotations": [
+        {
+          "id": "ann.d885d8d09e7e246308f8",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 221,
+            "end": 270,
+            "exact": "측정한 압력과 확인된 손상, 향후 진행 위험을 구분하면 진단과 치료의 이유가 명확해진다.",
+            "prefix": "으로 분류하거나 정상안압 표현형을 놓칠 수 있다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "고안압과 손상·예후의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.013",
+      "sourceSha256": "5f87ef823a64031e955d8eaba542dcc9402eca6007330df393e29776a251c6cc",
+      "sourceLengthUtf16": 277,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.014",
+      "sourceSha256": "ada7c59e2c9649bb8b17b5e0d32ab6a69154b2f13b172c55324eb92f6e312ae8",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.015",
+      "sourceSha256": "a63e8136c9581814c870b555738169b52aecf568e62bb821adb06cfb51d6915c",
+      "sourceLengthUtf16": 261,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.017",
+      "sourceSha256": "143b798d3fde31670b94dc83ecaadc866cadd301c081efe2341cee3c7d1da1dc",
+      "sourceLengthUtf16": 272,
+      "annotations": []
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.018",
+      "sourceSha256": "5e7b7e75b610d85e5bbe5dc829a48900e9fbe3797ad94e24df2fc37fec6ca26d",
+      "sourceLengthUtf16": 266,
+      "annotations": [
+        {
+          "id": "ann.7c2dc58f426680920d6a",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 174,
+            "end": 218,
+            "exact": "치료의 생리적 반응과 질환의 장기 경과를 서로 다른 시간축에서 관찰하는 것이다.",
+            "prefix": "확인되면 그 목표의 적절성을 다시 판단해야 한다. ",
+            "suffix": " 시신경·망막신경섬유층과 시야 평가는 이 두 시간축"
+          },
+          "level": "key",
+          "reason": "안압 반응과 신경 경과의 구분",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        },
+        {
+          "id": "ann.4854959925f922e3a906",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 219,
+            "end": 237,
+            "exact": "시신경·망막신경섬유층과 시야 평가",
+            "prefix": "기 경과를 서로 다른 시간축에서 관찰하는 것이다. ",
+            "suffix": "는 이 두 시간축을 비교할 자료를 확보하는 과정이다"
+          },
+          "conceptId": "reader.section.ophthalmology.glaucoma.structure-function",
+          "targetDocumentId": "ophthalmology.glaucoma.structure-function"
+        }
+      ]
+    },
+    {
+      "blockId": "ophthalmology.glaucoma.aqueous-neuropathy.b.019",
+      "sourceSha256": "390c47031799bcd291f1021da2144be1c9430b074457454f5829eaf7289ac960",
+      "sourceLengthUtf16": 266,
+      "annotations": []
+    }
+  ]
+}

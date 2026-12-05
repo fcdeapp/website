@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mycology.invasive-mycoses.mucorales-pneumocystis",
+  "subjectId": "mycology",
+  "chapterId": "invasive-mycoses",
+  "path": "domains/04-immunity-infection/subjects/mycology/chapters/invasive-mycoses/sections/mycology.invasive-mycoses.mucorales-pneumocystis.json",
+  "title": {
+    "ko": "뮤코르진균증과 폐포자충 감염",
+    "en": "Mucormycosis and Pneumocystis Infection"
+  },
+  "learningObjectives": [
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.lo.01",
+      "text": "뮤코르목 혈관 침범과 대사·면역 숙주 조건을 연결한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.lo.02",
+      "text": "조직 형태·검체 처리·항원 한계와 신속 관리 표적을 설명한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.lo.03",
+      "text": "폐포자충의 폐포 손상·숙주별 표현과 호흡기 검사를 해석한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.lo.04",
+      "text": "두 질환의 약물·수술·면역/염증 관리 목표를 구분한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "괴사성 조직 침범을 만드는 뮤코르목 진균"
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.002",
+      "type": "paragraph",
+      "markdown": "뮤코르진균증(mucormycosis)은 뮤코르목(Mucorales)에 속하는 사상균이 일으키는 침습 감염이다. 포자의 흡입이나 손상된 피부로의 접종 등 진입 경로에 따라 비부비동·안와·뇌, 폐, 피부와 깊은 조직에 병변을 만들 수 있다. 이 병원체군의 중요한 손상 경로는 균사의 혈관 침범이다. 혈전과 관류 장애가 생기면 감염 부위에 허혈과 괴사가 겹치므로 병변의 확산과 약물의 조직 도달 문제가 함께 발생한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.003",
+      "type": "paragraph",
+      "markdown": "조절되지 않는 당뇨병, 산증, 호중구감소와 면역억제는 위험을 높이는 서로 다른 숙주 조건이다. 철의 이용 가능성과 대사 환경의 변화도 진균의 성장과 방어에 영향을 준다. 따라서 모든 환자를 동일한 면역결핍 모형으로 설명하지 않고 혈당·산염기 상태, 최근 항암치료, 스테로이드와 이식 관련 치료를 확인한다. 외상이나 화상에 따른 접종 감염은 전신적인 면역저하가 뚜렷하지 않아도 생길 수 있어 진입 경로 자체가 중요한 정보다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.004",
+      "type": "paragraph",
+      "markdown": "비부비동에서 시작한 감염이 안와와 뇌로 퍼지면 얼굴 통증과 부종, 안구운동 장애, 시력 변화와 신경학적 이상이 나타날 수 있다. 검은 가피나 괴사 병변은 중요한 소견이지만 초기부터 반드시 보이는 것은 아니다. 전형적인 검은 병변을 기다리는 동안 침범이 진행할 수 있으므로 숙주 위험과 빠른 국소 악화가 결합하면 조기에 평가한다. 발열이 없다는 이유도 괴사성 침습 감염을 낮게 평가할 충분한 근거가 되지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.005",
+      "type": "paragraph",
+      "markdown": "폐 뮤코르진균증은 결절이나 침윤, 공동과 출혈성 소견을 보일 수 있어 침습성 아스페르길루스증과 감별이 필요하다. 역달무리징후 같은 영상 단서는 가능성을 조절하지만 균종을 확정하지는 않는다. 비부비동에서는 CT와 MRI가 뼈와 연부조직, 안와·뇌 및 혈관 침범의 범위를 평가하는 데 서로 다른 정보를 준다. 영상은 병변의 넓이와 조직 채취 위치를 정하는 도구이며, 실제 병원체의 동정은 별도의 검체를 요구한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.006",
+      "type": "heading",
+      "level": 2,
+      "text": "조직을 확보하는 목적과 처리 조건"
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.007",
+      "type": "paragraph",
+      "markdown": "조직검사는 진균을 찾는 것과 함께 살아 있는 조직으로의 침범 및 혈관 손상을 평가한다. 넓고 불규칙하게 분지하며 격벽이 적은 균사는 뮤코르목을 시사하지만, 조직의 손상과 처리 과정에서 형태가 변할 수 있다. 격벽이나 분지각 한 가지로 속·종을 확정하는 것은 정확하지 않다. 병리 소견을 배양과 가능한 분자 동정에 연결하면 사상균 사이의 형태적 겹침과 혼합 감염의 가능성을 줄여 판단할 수 있다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.008",
+      "type": "paragraph",
+      "markdown": "검체를 보낼 때에는 병리용 고정 조직과 배양용 신선 조직을 구분한다. 모든 조직을 고정액에 넣으면 생존 균을 배양할 기회를 잃게 되며, 과도한 분쇄는 취약한 균사의 생존성을 떨어뜨릴 수 있다. 의심 병원체와 채취 부위를 검사실에 알려 적절한 처리가 이루어지게 한다. 조직에서 균사가 보이는데 배양이 음성인 경우에도 선행 치료와 운반·처리 조건을 확인해야 하며, 음성 배양을 조직 침범의 반증으로 사용하지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.009",
+      "type": "paragraph",
+      "markdown": "혈중 갈락토만난과 β-D-글루칸은 뮤코르진균증을 배제하는 선별 도구로 신뢰하기 어렵다. 이들 검사는 서로 다른 진균 성분을 표적으로 하므로 모든 사상균을 같은 정도로 포착하지 않는다. 관련 항원이 양성이라면 다른 진균 또는 동시감염을 검토할 정보가 될 수 있다. 검증된 조건에서 뮤코르목 핵산검사가 보조적으로 활용될 수 있지만, 검사 접근성과 성능의 차이가 있어 채취 가능한 조직과 임상 소견의 역할을 유지한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.010",
+      "type": "heading",
+      "level": 2,
+      "text": "약물만으로 남는 문제와 조기 관리"
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.011",
+      "type": "paragraph",
+      "markdown": "뮤코르진균증은 진행이 빠를 수 있어 의심이 큰 환자에서 진단 확보와 치료 준비를 병행한다. 배양의 최종 동정까지 기다리는 사이 혈관 침범이 넓어지면 되돌릴 수 없는 조직 손상이 증가한다. 감염 부위에 활성이 있는 항진균제와 가능한 괴사 조직 제거, 숙주 대사와 면역 조건의 교정은 서로 다른 단계에 작용한다. 검은 가피를 제거했다는 사실만으로 깊은 침범이 조절되었다고 판단하지 않고 잔여 병변과 기능의 변화를 확인한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.012",
+      "type": "paragraph",
+      "markdown": "치료에는 지질 제형 암포테리신 B 등 뮤코르목에 활성이 있는 약제가 사용되며, 이사부코나졸이나 포사코나졸은 대상과 상황에 맞추어 검토된다. 아스페르길루스에 쓰는 보리코나졸이 뮤코르목도 충분히 치료한다고 가정해서는 안 된다. 신기능, 제형과 흡수, 감염 범위와 약물 상호작용은 선택과 추적에 영향을 준다. 가능한 숙주 교정에는 고혈당과 산증의 조절, 불필요한 면역억제 감소 등이 포함되지만 기저 질환과 이식편의 위험을 함께 고려한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.013",
+      "type": "heading",
+      "level": 2,
+      "text": "폐포자충은 다른 생물학과 숙주 관계를 갖는다"
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.014",
+      "type": "paragraph",
+      "markdown": "폐포자충 폐렴(Pneumocystis pneumonia, PCP 또는 PJP)은 사람의 Pneumocystis jirovecii에 의해 발생한다. 과거 원충으로 분류되었으나 현재는 진균으로 분류되며, 사람의 원인체와 설치류의 P. carinii를 구별한다. 뮤코르목의 굵은 균사가 혈관을 침범하는 모형과 달리, 폐포자충에서는 폐포 내 병원체와 숙주 염증에 따른 가스교환 장애가 중심이다. 두 질환은 위험 숙주가 일부 겹치더라도 같은 손상 경로나 약물 반응으로 설명할 수 없다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.015",
+      "type": "paragraph",
+      "markdown": "진행된 HIV 감염의 T세포 기능 저하는 대표적인 위험이지만, 비HIV 환자의 장기이식, 혈액종양과 항암치료, 면역억제제 사용도 평가해야 한다. 스테로이드의 용량과 기간뿐 아니라 다른 면역억제의 병용이 위험을 바꾼다. HIV 환자에게 검증된 CD4 수 기준을 비HIV 환자의 유일한 선별 문턱으로 삼으면 다양한 기능 저하를 놓칠 수 있다. 예방약 복용 여부와 실제 지속성도 확인하여 예방 중 돌파 감염과 예방의 누락을 구분한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.016",
+      "type": "paragraph",
+      "markdown": "폐포자충 폐렴은 발열, 마른기침, 호흡곤란과 저산소혈증으로 나타날 수 있다. HIV 환자에서는 아급성 경과가 흔하지만 비HIV 면역저하 환자는 더 빠르게 호흡부전이 진행할 수 있다. 두 숙주군에서 병원체 부담과 염증 반응이 달라 같은 검사 방법의 민감도도 달라질 수 있다. 안정 시의 증상만 보지 않고 산소 요구량과 호흡 상태의 변화를 추적해야 하며, 심한 저산소혈증은 검체 채취 방법의 위험에도 영향을 준다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.017",
+      "type": "paragraph",
+      "markdown": "흉부 CT에서는 양측 간유리음영이 단서가 될 수 있지만 다른 폐렴, 약물성 폐손상과 폐부종도 비슷한 모습을 만든다. 단순촬영이 뚜렷하지 않은 초기에도 가스교환 장애가 있을 수 있어 영상과 생리적 중증도를 함께 평가한다. 일부 환자의 낭성 변화나 기흉은 새로운 호흡기 악화의 원인이 될 수 있다. 유전물질이 검출되었다고 영상의 모든 부분과 이후의 급격한 변화가 같은 병인이라고 가정하지 않는다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.018",
+      "type": "heading",
+      "level": 2,
+      "text": "호흡기 검체의 양성과 질병을 연결한다"
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.019",
+      "type": "paragraph",
+      "markdown": "폐포자충은 일반적인 진균 배양으로 쉽게 증식시켜 확인하는 병원체가 아니므로 호흡기 검체의 현미경·면역형광과 핵산검사가 중요하다. 유도객담과 BAL은 병원체를 확보하는 정도와 채취 위험이 다르다. 특히 비HIV 숙주에서는 균 부담이 낮아 염색이 음성이어도 질환이 남을 수 있다. 구강이나 상기도의 검체 음성을 하기도 병변의 배제로 사용하지 않고, 검체 부위와 검사 민감도를 해당 환자의 임상 가능성에 맞추어 해석한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.020",
+      "type": "paragraph",
+      "markdown": "PCR은 적은 병원체를 검출하는 데 유리하지만 낮은 수준의 집락화도 포착할 수 있어 양성만으로 폐렴을 확정하기 어렵다. 정량 또는 증폭 주기 값이 병원체 부담의 단서가 되더라도 장비와 검체, 분석법 사이에 동일한 경계를 설정할 수는 없다. 숙주 위험과 저산소혈증, 영상, 다른 병인 및 보조 항원을 결합한다. 진단이 불확실한 상태에서 채취한 검체가 어떤 불확실성을 줄였는지 기록하면 치료 반응의 해석에도 도움이 된다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.021",
+      "type": "paragraph",
+      "markdown": "β-D-글루칸은 폐포자충 폐렴을 지지하는 보조 검사지만 폐포자충에 특이적이지 않다. 다른 진균감염과 수혈 관련 제품 등 교란 요인이 양성을 만들 수 있으며, 수치만으로 폐 손상의 중증도를 평가하지 않는다. 음성의 의미도 검사 전 확률과 검사법에 따라 달라진다. 여러 자료가 일치하면 진단 가능성이 높아지지만, 양성 하나가 새로 생긴 폐결절이나 패혈증의 다른 원인까지 모두 설명하지는 못한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.022",
+      "type": "heading",
+      "level": 2,
+      "text": "가스교환 손상과 약물 표적에 맞춘 치료"
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.023",
+      "type": "paragraph",
+      "markdown": "폐포자충 치료에는 트리메토프림·설파메톡사졸(TMP-SMX)이 대표적으로 사용된다. 진균으로 분류된다는 사실만으로 칸디다나 사상균에 쓰는 약제를 같은 효과로 선택할 수 없는 사례다. 선택에는 산소화와 중증도, 흡수와 투여 경로, 신기능, 혈구 수 및 약물 과민반응이 관여한다. 치료 뒤 악화가 있으면 약제의 독성과 염증성 변화, 동시감염 및 처음 진단의 적절성을 나누어 평가한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.024",
+      "type": "paragraph",
+      "markdown": "중등도 이상 저산소혈증을 보이는 HIV 관련 폐포자충 폐렴에서는 보조 스테로이드의 이득이 입증된 조건이 있다. 이 대상군과 비HIV 면역저하 환자의 근거는 구분해야 한다. 이미 스테로이드로 위험이 높아진 환자에게 추가 스테로이드가 항상 같은 이득을 준다고 추론할 수 없으며, 비HIV 중증 환자의 시험 결과와 개별 위험을 따로 검토한다. 뮤코르진균증에서 가능한 면역억제를 줄이는 목표와도 치료 목적이 다르다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.025",
+      "type": "paragraph",
+      "markdown": "추적에서 뮤코르진균증은 괴사 범위와 잔여 침범, 수술 후 병변과 숙주 교정을 중심으로 보고, 폐포자충 폐렴은 산소화와 호흡 기능, 약물 독성 및 면역 회복을 중심으로 본다. 어느 경우에도 검사 양성이 사라지는 시점만을 회복의 정의로 삼지는 않는다. 폐포자충의 예방과 면역 회복 계획은 재발 위험을 낮추는 별도 목표이며, 뮤코르목에 대해서는 앞으로의 면역억제와 잔여 조직 병소를 함께 고려한다."
+    },
+    {
+      "id": "mycology.invasive-mycoses.mucorales-pneumocystis.b.026",
+      "type": "table",
+      "data": {
+        "title": "뮤코르목과 폐포자충의 차이",
+        "columns": [
+          "항목",
+          "뮤코르진균증",
+          "폐포자충 폐렴"
+        ],
+        "rows": [
+          [
+            "주요 손상",
+            "균사·혈관 침범과 괴사",
+            "폐포 병원체/염증·가스교환"
+          ],
+          [
+            "유용 검체",
+            "침범 조직·배양/분자",
+            "적절한 호흡기 검체·염색/PCR"
+          ],
+          [
+            "보조 항원",
+            "GM/BDG 음성 배제 곤란",
+            "BDG는 비특이적 보조"
+          ],
+          [
+            "관리 목표",
+            "활성 약물·괴사 제거·숙주 교정",
+            "TMP-SMX 등·산소화·숙주별 염증 관리"
+          ]
+        ]
+      }
+    }
+  ],
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "감염내과·해당 장기 전문의의 독립 검수 미실시",
+      "국내 검사법·감수성 판정 체계와 가용 약제 및 숙주별 상세 진료의 별도 검토 필요"
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "toxicology.common-overdoses.acetaminophen",
+  "subjectId": "toxicology",
+  "chapterId": "common-overdoses",
+  "title": {
+    "ko": "아세트아미노펜 중독의 대사와 평가",
+    "en": "Metabolism and Assessment of Acetaminophen Poisoning"
+  },
+  "learningObjectives": [
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.lo.01",
+      "text": "NAPQI·글루타티온과 간세포 손상의 시간차를 설명한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.lo.02",
+      "text": "급성·반복·시점 불명 노출과 제형에 따른 농도-시간 도구의 조건을 구별한다."
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.lo.03",
+      "text": "혈중 농도·손상/합성 기능·전신 상태와 해독 치료의 시작·종료 목적을 연결한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.001",
+      "type": "heading",
+      "text": "모약물과 반응성 대사산물의 다른 시간축",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.002",
+      "type": "paragraph",
+      "markdown": "아세트아미노펜(acetaminophen, paracetamol)은 간에서 대사되는 해열진통제다. 치료적 사용에서는 글루쿠론산 또는 황산과 결합한 산물이 배설되는 경로가 중요하며, 일부는 시토크롬 P450을 거쳐 반응성 중간체인 N-아세틸-p-벤조퀴논이민(NAPQI)으로 전환된다. NAPQI가 만들어진다는 사실 자체가 곧 간괴사를 뜻하지는 않는다. 정상적인 방어에서는 글루타티온이 이 중간체를 처리하여 단백질과의 반응을 제한한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.003",
+      "type": "paragraph",
+      "markdown": "과량 노출로 NAPQI 생성과 해독 능력 사이의 균형이 깨지면 글루타티온이 고갈되고 반응성 물질이 세포 단백질에 결합한다. 미토콘드리아 손상과 산화 스트레스가 증폭되면서 간세포의 에너지 유지가 어려워지고 괴사로 이어질 수 있다. 혈중에서 측정하는 아세트아미노펜은 주로 모약물이며, 검사 수치가 이미 일어난 단백질 결합과 미토콘드리아 손상의 양을 직접 보여주는 것은 아니다. 대사와 손상의 시간차가 평가의 출발점이다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.004",
+      "type": "paragraph",
+      "markdown": "이 기전의 세부 경로는 동물·세포 모형과 사람의 관찰에서 축적되었다. 실험에서 특정 신호전달 단백질이 활성화된다는 발견을 모든 환자에게 바로 적용할 수 있는 중증도 수치로 바꾸지는 않는다. 실제 진료에서는 모약물 농도, 간세포 손상과 합성 기능, 전신 상태를 각각 측정하고 서로 연결한다. 반응성 대사산물을 설명하는 기전과 임상에서 검증된 치료 판단 도구의 역할을 구별해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.005",
+      "type": "heading",
+      "text": "복용 병력에서 만들어야 하는 시간 기록",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.006",
+      "type": "paragraph",
+      "markdown": "복용 병력에는 제품명뿐 아니라 성분과 제형, 복용을 시작하고 마친 시점, 여러 차례 복용했는지 및 병용 약제가 포함된다. 감기약과 진통제의 상품명이 달라도 아세트아미노펜을 함께 포함할 수 있어 성분별 노출을 합쳐 확인한다. 환자가 한 번에 복용한 사건과 통증 때문에 여러 날 반복한 사건은 농도를 해석하는 전제가 다르다. 마지막으로 한 알을 복용한 시각만 기록하면 앞선 노출이 시간축에서 사라질 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.007",
+      "type": "paragraph",
+      "markdown": "속방형과 서방형은 흡수 경과가 같지 않다. 위장관 운동을 늦추는 동반 약물이 있거나 흡수가 지연되면 처음 채혈 뒤에도 농도가 상승할 수 있다. 오피오이드가 섞인 복합 진통제에서는 초기 의식·호흡 저하와 나중의 간독성을 별도로 평가해야 한다. 초기에 눈에 띄는 진정 효과가 치료되었다고 간손상 위험까지 해결된 것은 아니다. 노출의 여러 성분에 각각 맞는 관찰 시간이 필요하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.008",
+      "type": "paragraph",
+      "markdown": "노출 시각의 신뢰성은 날짜와 시각을 자세히 적는 것과 다른 문제다. 진술이 바뀌거나 복용 기간이 불분명하면 계산에 편한 한 시점을 임의로 확정하지 않는다. 가족의 관찰, 약 포장과 처방 기록 등 확인 가능한 자료를 함께 검토하고 불확실한 범위를 남긴다. 시점이 명확할 때만 유효한 도구에 추정 시각을 넣어 안전한 결과를 얻었다면, 그 수치는 자료의 불확실성을 해소한 것이 아니다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.009",
+      "type": "heading",
+      "text": "증상·농도·간기능이 어긋나는 이유",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.010",
+      "type": "paragraph",
+      "markdown": "초기에는 오심이나 구토, 식욕 저하만 있거나 뚜렷한 증상이 없을 수 있다. 간세포 손상이 임상적으로 드러나기 전에는 활력징후와 진찰이 비교적 안정적으로 보인다. 이후 우상복부 불편과 아미노전이효소 상승, 합성 기능의 악화가 나타날 수 있으나 모든 환자가 정해진 시각에 동일한 단계를 밟는 것은 아니다. 중독 후 병태의 전개는 이미 시작한 해독 치료와 흡수 지연, 기저 상태의 영향을 받는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.011",
+      "type": "paragraph",
+      "markdown": "AST와 ALT는 간세포 손상의 지표이고 국제정상화비율(INR)은 응고 관련 합성 기능 평가에 사용된다. 효소가 상승했다는 사실과 간부전이 발생했다는 판단을 같은 말로 쓰지 않는다. 의식 변화, 저혈당, 산염기 상태와 젖산, 신장 기능이 함께 나빠지면 장기 손상의 전신적 결과를 평가한다. 간손상 진단의 일반 원리는 기존 간질환 평가 단원과 연결되지만, 여기서는 노출과 검사 변화의 순서가 특히 중요하다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.012",
+      "type": "paragraph",
+      "markdown": "늦게 내원한 환자에서는 모약물이 이미 대사되어 혈중 농도가 낮거나 검출되지 않아도 간손상이 진행할 수 있다. 반대로 초기에 농도가 높고 ALT가 정상인 상황은 앞으로의 손상 가능성을 평가해야 하는 시점일 수 있다. 낮은 농도와 높은 효소가 모순되는 검사 조합이라고 생각하면 원인 평가가 늦어진다. 두 값이 관찰하는 대상과 변화 속도를 나누어 읽으면 이러한 조합이 시간경과에 부합할 수 있음을 이해할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.013",
+      "type": "heading",
+      "text": "농도-시간 도표의 적용 전제",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.014",
+      "type": "paragraph",
+      "markdown": "Rumack–Matthew 노모그램은 알려진 급성 노출 뒤의 혈중 농도를 경과 시간과 함께 해석하는 도구다. 그래프의 가로축은 채혈한 시계 시각이 아니라 복용 이후 경과 시간이며, 농도 단위는 검사 보고와 그래프에서 같아야 한다. 단회 급성 정제 노출에서는 통상 복용 후 4시간 이후 농도를 사용한다. 그보다 이른 한 번의 낮은 수치를 최종 최고 농도로 간주하면 아직 진행 중인 흡수를 놓칠 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.015",
+      "type": "paragraph",
+      "markdown": "이 도표는 반복된 과량 복용이나 시점이 불명확한 노출을 한 점으로 환산하여 평가하는 도구가 아니다. 서방형 제제도 단순히 적용 불가라고 일괄 제외하기보다 해당 제형에 맞는 반복 농도와 지침을 함께 사용한다. 지역 지침마다 평가·치료 경로의 세부 조건이 다르므로 한 지침의 치료선과 다른 지침의 채혈 조건을 임의로 결합하지 않는다. 도표 위의 위치를 결정하기 전에 그 환자가 도구의 적용 대상인지 먼저 확인한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.016",
+      "type": "paragraph",
+      "markdown": "노모그램의 치료선은 향후 간손상 위험을 줄이기 위한 개입 판단에 사용되며 현재 간세포 괴사의 양을 표시하지 않는다. 선 아래의 초기 수치라도 흡수 지연이나 불확실한 병력이 있으면 이후 자료가 필요할 수 있다. 도표의 결과와 간기능 검사가 답하는 질문을 구별하면 예방적 치료 판단과 이미 발생한 손상의 평가를 함께 유지할 수 있다. 수치의 해석은 검사 정확도뿐 아니라 사건을 분류한 방식에 의존한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.017",
+      "type": "heading",
+      "text": "반복 복용과 시점 불명의 별도 평가",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.018",
+      "type": "paragraph",
+      "markdown": "반복 노출에서는 각 복용의 흡수와 제거가 겹쳐 한 번의 급성 농도 감소 곡선으로 표현하기 어렵다. 진료 시점의 농도와 AST·ALT, 임상 상태를 함께 보고 누적 복용 경과를 재구성한다. 식사 감소와 동반 질환, 약물 사용은 대사와 회복의 배경 자료가 된다. 위험 요인이 있다는 사실만으로 간손상을 확정하거나, 보고된 복용량이 낮다는 이유만으로 관찰된 손상과의 관련성을 끝내지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.019",
+      "type": "paragraph",
+      "markdown": "시점 불명의 환자에서는 검출된 농도를 임의의 경과 시간에 맞춰 그래프에 올리는 대신 현재 잔존 약물과 간손상 여부에 맞춘 치료 경로를 선택한다. 병력이 충분하지 않아도 급성 간손상과 가능한 노출이 있으면 해독 치료 필요성을 신속히 평가한다. 확진을 위한 추가 정보 수집과 시간에 민감한 치료의 판단은 병행될 수 있다. 검사 결과가 나오기까지의 지연도 의사결정에 포함된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.020",
+      "type": "heading",
+      "text": "해독 치료가 바꾸는 과정",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.021",
+      "type": "paragraph",
+      "markdown": "아세틸시스테인(acetylcysteine)은 글루타티온 방어를 보완하여 NAPQI의 해독을 돕는 약제다. 초기 치료의 목적은 반응성 대사산물에 의한 손상을 줄이는 데 있으며, 간부전이 이미 발생한 환자에서도 이득이 보고되어 단순한 예방 약제로만 제한하지 않는다. 반면 투여를 시작했다고 이미 괴사한 간세포가 즉시 복구되는 것은 아니다. 해독 과정과 장기 지지, 이후 회복의 시간을 나누어 평가한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.022",
+      "type": "paragraph",
+      "markdown": "급성 중독에서는 치료 지연이 결과를 바꿀 수 있어 필요한 결과를 기다리는 동안의 위험도 고려한다. 경구·정맥 경로의 선택과 실제 요법은 임상 상태, 섭취 가능성 및 검증된 기관 절차에 맞춘다. 정맥 투여 중 과민반응이나 주입 관련 문제가 생기면 그 반응의 중증도를 평가하고 필요한 처치를 하면서 해독 치료의 지속 방법을 조정한다. 하나의 이상반응을 이유로 모든 후속 치료 필요가 사라졌다고 판단하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.023",
+      "type": "paragraph",
+      "markdown": "약물이 아직 위장관에 남아 있을 가능성과 기도 보호 상태가 적절한 경우 활성탄 등 흡수 감소 조치를 검토할 수 있다. 흡수 감소와 아세틸시스테인의 해독은 표적이 다르며 서로를 자동으로 대체하지 않는다. 의식이 저하된 환자에서 경구 물질을 투여하면 흡인 위험이 달라진다. 이미 흡수되어 손상이 진행한 시점에 위장관 처치를 뒤늦게 반복하는 것이 주된 장기 치료가 될 수는 없다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.024",
+      "type": "heading",
+      "text": "투여 종료와 장기 회복의 판단",
+      "level": 2
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.025",
+      "type": "paragraph",
+      "markdown": "해독제 종료는 예정된 주입 시간이 지났다는 사실만으로 결정하지 않는다. 2026년 ACMT 성명은 혈중 아세트아미노펜의 소실, 아미노전이효소의 호전, 응고와 예후 지표의 개선을 함께 확인하는 원칙을 제시한다. 잔존 약물이 있거나 간손상 및 기능 저하가 계속되면 치료 연장과 재평가가 필요하다. 노출 당시의 시작 기준과 투여 뒤의 종료 기준은 서로 다른 임상 질문에 답한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.026",
+      "type": "paragraph",
+      "markdown": "AST·ALT가 감소할 때에도 의식과 INR, 젖산 및 신기능이 함께 좋아지는지 확인한다. 손상 지표 하나의 하강은 합성 기능 회복이나 안전한 경과를 자동으로 보장하지 않는다. 중증 간부전에서는 집약적 장기 지지와 간이식 평가가 필요한지를 별도로 판단한다. 추적 기록에 농도·간세포 손상·기능·전신 상태를 같은 시간축으로 배열하면 해독 치료가 해결한 부분과 남아 있는 장기 문제를 구체적으로 구별할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "toxicology.common-overdoses.acetaminophen.b.027",
+      "type": "table",
+      "data": {
+        "title": "아세트아미노펜 평가의 서로 다른 질문",
+        "columns": [
+          "자료",
+          "확인하는 질문",
+          "해석 조건"
+        ],
+        "rows": [
+          [
+            "노출 기록",
+            "어떤 시간 모형인가",
+            "급성·반복·시점 신뢰성·제형"
+          ],
+          [
+            "혈중 모약물",
+            "현재 얼마나 남았는가",
+            "채혈 시점·흡수 지연·검사 단위"
+          ],
+          [
+            "AST·ALT",
+            "간세포 손상이 나타나는가",
+            "초기 정상과 지연 상승·추세"
+          ],
+          [
+            "INR·의식·젖산·신기능",
+            "기능 저하와 전신 영향은 어떤가",
+            "동반 원인·치료 전후 경과"
+          ],
+          [
+            "해독 치료 종료",
+            "예정 시간 외 조건도 충족했는가",
+            "잔존 약물·간손상·기능/예후의 호전"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 임상독성학·응급의학 전문가 검수 미실시",
+      "특수군·개별 처방 용량/속도·국내 허가와 기관별 절차의 완결 지침이 아님"
+    ]
+  },
+  "path": "domains/03-pathology-pharmacology/subjects/toxicology/chapters/common-overdoses/sections/toxicology.common-overdoses.acetaminophen.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

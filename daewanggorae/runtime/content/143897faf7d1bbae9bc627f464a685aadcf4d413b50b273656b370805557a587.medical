@@ -1,0 +1,174 @@
+{
+  "id": "neurosurgery.head-injury.examination-imaging",
+  "subjectId": "neurosurgery",
+  "chapterId": "head-injury",
+  "path": "domains/06-surgery/subjects/neurosurgery/chapters/head-injury/sections/neurosurgery.head-injury.examination-imaging.json",
+  "title": {
+    "ko": "두부외상의 신경학적 평가와 영상 선택",
+    "en": "Neurologic Assessment and Imaging Selection in Head Injury"
+  },
+  "schemaVersion": "1.0.0",
+  "learningObjectives": [
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.lo.01",
+      "text": "의식·동공·편측성의 반복 관찰과 검사 교란을 구분한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.lo.02",
+      "text": "성인·소아 및 항혈전제 복용자의 CT 선택 기준의 적용 범위를 설명한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.lo.03",
+      "text": "임상 경과에 따른 재촬영과 MRI의 역할 및 한계를 비교한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.001",
+      "type": "heading",
+      "level": 2,
+      "text": "진찰을 비교 가능한 관찰로 만들기"
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.002",
+      "type": "paragraph",
+      "markdown": "두부외상의 신경학적 평가는 손상 뒤 남아 있는 기능을 시간에 따라 비교하는 과정이다. 사고 현장의 반응, 소생 뒤의 반응, 약물 투여 뒤의 반응을 각각 기록하면 변화가 시작된 시점을 좁힐 수 있다. 평가 시각과 함께 산소화·혈압, 진정제와 근이완제의 투여 시각, 기관삽관 여부를 남긴다. 이 정보가 빠진 의식 점수는 같은 숫자라도 서로 다른 상태를 가리킬 수 있어, 이송 전후의 악화를 판정하거나 영상검사의 우선순위를 정하는 데 제약이 생긴다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.003",
+      "type": "paragraph",
+      "markdown": "글래스고혼수척도(Glasgow Coma Scale, GCS)는 눈뜨기·언어·운동 반응을 구조화한다. 총점과 함께 각 성분을 기록하면 대화 능력이 먼저 떨어졌는지, 자극에 대한 운동 반응이 달라졌는지 구별할 수 있다. 기관삽관으로 발성이 불가능한 상황은 언어 기능이 소실된 상황과 다르므로 검사 불가 사유를 표시한다. 가장 좋은 운동 반응을 점수에 반영하더라도 반대쪽의 약화를 별도로 적어야 편측성 변화가 총점 속에 묻히지 않는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.004",
+      "type": "paragraph",
+      "markdown": "반응을 유발하기 전에는 언어 이해, 청력, 안면 손상, 사지 골절처럼 반응을 방해하는 조건을 확인한다. 눈꺼풀 부종 때문에 눈을 뜨지 못하거나, 척수·말초신경 손상 때문에 사지를 움직이지 못할 수 있다. 자극에 대한 반응은 자극의 종류와 관찰 조건을 일관되게 유지해야 비교 가치가 높다. 평가자는 명령 수행과 자극 위치를 향한 움직임, 비정상 자세 반응을 구별해 기술하고, 외상 부위를 악화시킬 수 있는 불필요한 자극을 피한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.005",
+      "type": "paragraph",
+      "markdown": "동공은 좌우 크기와 대광반사, 이전과의 차이를 함께 관찰한다. 새로 생긴 동공 비대와 반응 저하가 의식 악화나 편마비와 동반되면 압박성 병변을 긴급히 평가할 이유가 된다. 반면 안구 자체의 외상, 기존 동공 이상, 점안약은 해석을 바꾼다. 동공이 대칭이라는 사실도 작은 혈종이나 초기 진행성 병변을 배제하지 못한다. 동공 소견의 의미는 이전 검사와 비교하고, 뇌간 기능을 위협할 만한 영상 소견과 연결할 때 분명해진다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.006",
+      "type": "paragraph",
+      "markdown": "운동 검사는 좌우의 명령 수행과 자발 운동, 자극에 대한 반응을 비교한다. 한쪽 반응 저하는 반대쪽 대뇌 손상을 시사할 수 있지만, 골절 통증이나 척수 손상이 같은 모습을 만들 수 있다. 얼굴과 상지·하지의 이상이 어떤 조합으로 나타나는지 살피면 병변 위치를 추정하는 데 도움이 된다. 의식이 악화하면서 새 편측성 이상이 발생했다면, 단순히 졸려서 반응하지 않는다는 설명보다 국소 압박이나 출혈 진행의 가능성을 먼저 검토하게 된다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.007",
+      "type": "heading",
+      "level": 2,
+      "text": "진찰을 교란하는 상태와 재평가"
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.008",
+      "type": "paragraph",
+      "markdown": "진정제는 각성과 운동 반응을 낮추며, 근이완제는 의식 수준과 관계없이 움직임을 차단한다. 약효가 지속되는 동안 낮은 운동 점수를 뇌손상의 깊이로 해석하면 손상 정도를 과대평가할 수 있다. 투여 전 진찰과 약물 종류·시간, 장기 기능에 따른 효과 지속 가능성을 함께 검토한다. 다만 진찰을 얻으려는 목적으로 진정을 갑자기 줄이면 통증·기침·흥분으로 생리 상태가 악화될 수 있어, 검사 가능성은 두개내 상태와 호흡·순환의 안정성을 전제로 판단한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.009",
+      "type": "paragraph",
+      "markdown": "알코올이나 다른 중추신경 억제 물질은 외상과 동시에 의식을 떨어뜨릴 수 있다. 그러나 중독이 의심된다는 이유만으로 저하된 의식을 설명하면 치료 가능한 혈종을 놓칠 수 있다. 저혈당, 저산소혈증, 쇼크, 발작 뒤 상태도 같은 감별 과정에 포함된다. 전신 원인을 교정한 뒤 반응이 회복되는 정도를 관찰하되, 국소 신경학적 이상이나 지속적 의식 저하가 있는 경우에는 교정 효과를 기다리는 동안 구조적 손상의 평가가 지연되지 않도록 한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.010",
+      "type": "paragraph",
+      "markdown": "반복 진찰은 같은 항목을 다시 적는 일을 넘어, 이전 상태에서 무엇이 달라졌는지 확인하는 작업이다. GCS 성분의 하락, 새 동공 변화, 진행하는 사지 약화, 심해지는 두통이나 반복 구토는 재평가의 방향을 바꾼다. 관찰자가 바뀌는 인계 시점에는 직전의 실제 반응과 검사 방해 요인을 함께 전달해야 한다. 변화가 의심되면 재검으로 관찰을 확인하면서 혈압·산소화·약물의 변화를 대조하고, 영상 및 신경외과적 판단으로 이어질 긴급성을 평가한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.011",
+      "type": "heading",
+      "level": 2,
+      "text": "CT가 답하는 질문과 선택 기준"
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.012",
+      "type": "paragraph",
+      "markdown": "급성 두부외상에서 비조영 뇌 CT는 수술적 판단에 영향을 줄 수 있는 출혈, 골절, 뇌실과 기저수조의 압박, 정중선 이동을 빠르게 평가한다. 따라서 촬영의 목적은 외상이 있었다는 사실을 확인하는 데 있지 않고, 현재의 신경학적 상태를 설명할 구조적 병변과 긴급한 공간 점유 효과를 찾는 데 있다. 기도·호흡·순환이 불안정하면 이동 자체가 위험해질 수 있으므로, 영상검사 준비와 전신 소생을 병행하고 안전한 검사 환경을 확보한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.013",
+      "type": "paragraph",
+      "markdown": "CT 선택 규칙은 특정 환자군에서 중요한 뇌손상을 놓칠 위험과 불필요한 방사선 노출을 조정하기 위해 개발되었다. Canadian CT Head Rule은 성인의 경미한 두부손상 집단을 대상으로 개발된 규칙으로, 모든 머리 충격이나 모든 의식 저하 상황에 그대로 적용하는 도구가 아니다. 개발 집단은 GCS 13–15에 의식 소실·기억상실·혼돈 중 해당 병력이 있는 16세 이상이었으며, 국소 신경학적 결손이나 경구 항응고제 복용 등은 제외되었다. 따라서 적용 전에는 손상 뒤 반응과 복약·동반 이상이 이 집단에 부합하는지 확인한다. 경미한 손상이라는 분류 역시 정상 CT를 뜻하지 않으며, 초기 각성이 유지된 사람에게도 치료가 필요한 병변이 존재할 수 있다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.014",
+      "type": "paragraph",
+      "markdown": "영국 NICE NG232는 16세 이상과 16세 미만을 구분한다. 16세 이상에서는 초기 GCS 12 이하, 손상 2시간 뒤에도 GCS 15 미만, 국소 신경학적 결손 등 즉각적인 위험 소견이 확인되면 1시간 이내 CT 대상이 된다. 한편 의식 소실이나 기억상실이 있었고 고령 등 추가 위험 요인이 있는 집단에는 별도의 촬영 시간 조건이 제시된다. 이처럼 위험 소견이 확인된 시점, 손상 뒤 경과 시간, 환자군을 함께 읽어야 하며, 일부 항목만 떼어 다른 규칙과 결합한 점수표로 바꾸지 않는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.015",
+      "type": "paragraph",
+      "markdown": "소아에서는 연령에 따른 반응과 방사선 위해를 함께 고려한다. 언어 표현이 어려운 영아는 보호자가 관찰한 행동 변화와 평소 반응이 평가 자료가 되고, 성인용 기억상실 질문은 충분한 정보를 주지 못한다. PECARN은 경미한 소아 두부외상에서 임상적으로 중요한 손상의 저위험군을 찾도록 개발되었으며 2세 미만과 그 이상을 구분한다. NICE의 16세 경계와 PECARN의 세부 연령 구분은 서로 다른 규칙의 구성이다. 비우발 손상이 의심되는 경우도 일반 저위험 분류만으로 평가를 끝내지 않는다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.016",
+      "type": "paragraph",
+      "markdown": "항혈전제 복용 여부는 약 이름과 마지막 복용 시각, 복용 이유를 확인해 기록한다. NICE NG232는 다른 CT 적응증이 없더라도 항응고제 또는 아스피린 단독을 제외한 항혈소판제 복용 시 CT를 고려하도록 한다. 이때 손상 뒤 8시간 이내라는 조건과 8시간을 넘겨 방문한 경우의 1시간 이내 조건을 구분한다. 아스피린 단독이 이 특별 항목에서 제외된다는 사실은 다른 위험 소견까지 무시해도 된다는 뜻이 아니다. 고령의 기저 인지 저하와 불확실한 사고 경위도 위험 평가의 신뢰도를 낮출 수 있다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.017",
+      "type": "heading",
+      "level": 2,
+      "text": "처음 촬영한 뒤 남는 판단"
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.018",
+      "type": "paragraph",
+      "markdown": "CT에서 큰 출혈이 보이지 않아도 지속되는 의식 장애를 설명해야 한다. 비출혈성 축삭손상, 작은 뇌간 병변이나 검사 시점의 한계가 진찰과 영상의 불일치를 만들 수 있어, 전신·약물 원인을 검토한 뒤 MRI의 추가 정보를 평가한다. MRI는 작은 병변과 조직 특성을 보여 주지만 촬영 시간, 장비 적합성, 이송 중 감시의 제약이 있다. 불안정한 환자에게 긴급 CT와 치료를 대신하는 검사가 아니며, 추가 결과가 어떤 임상 질문에 답할지 정한 뒤 선택한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.019",
+      "type": "paragraph",
+      "markdown": "재촬영의 필요성은 처음의 정상 여부만으로 정해지지 않는다. 새 신경학적 악화는 진행성 혈종, 좌상의 확대, 부종 또는 다른 원인을 다시 확인해야 하는 사건이다. 이미 출혈이 있거나 진정 때문에 진찰이 제한된 사람은 임상 변화만으로 병변 진행을 발견하기 어려워 영상 추적의 역할이 커진다. 이전 CT와는 혈종의 크기뿐 아니라 기저수조·뇌실, 새로운 병변과 정중선의 변화를 비교한다. 촬영 간격은 손상 양상과 진찰 가능성, 치료 경과에 따라 결정한다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.020",
+      "type": "paragraph",
+      "markdown": "미국 ACEP 2023 정책은 항응고제·항혈소판제를 복용하는 성인 경미 두부손상 환자 중, 신경학적 상태가 평소 수준이고 첫 CT에 출혈이 없는 경우에 일률적인 재촬영이나 입원 관찰을 권하지 않는다. 다른 입원 사유가 없다는 조건도 필요하다. 이는 출혈이 이미 확인되었거나 새 증상이 생긴 사람에게 적용하는 규정이 아니다. 귀가 뒤 악화 징후를 이해하고 다시 진료받을 수 있는지, 도움을 줄 사람이 있는지는 퇴원 판단에 영향을 주며 지연 출혈 가능성을 설명하는 과정에 포함된다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.021",
+      "type": "paragraph",
+      "markdown": "외상 직후 평가가 끝난 뒤에도 인지·정서·균형·수면의 변화가 남을 수 있다. CT는 급성 구조적 위험을 찾는 데 유용하지만 이러한 기능을 모두 측정하지 않는다. 퇴원 시의 신경학적 상태와 잔여 증상을 기록하면 이후 발생한 변화와 지속 증상을 구분하는 기준이 된다. 추적에서는 증상의 경과, 일상 활동의 제한과 복귀 과정, 추가 평가가 필요한 소견을 연결한다. 응급실에서의 구조적 안전성 판단과 이후 기능 회복의 평가는 서로 이어지는 별개의 임상 과제다."
+    },
+    {
+      "id": "neurosurgery.head-injury.examination-imaging.b.022",
+      "type": "table",
+      "data": {
+        "title": "영상검사 뒤 남는 질문",
+        "columns": [
+          "상황",
+          "추가 판단",
+          "적용 한계"
+        ],
+        "rows": [
+          [
+            "새 국소 이상·의식 악화",
+            "진행성 출혈·부종과 전신 원인 재평가",
+            "이전 정상 CT만으로 새 악화를 설명하지 않음"
+          ],
+          [
+            "지속 의식 장애와 CT 불일치",
+            "약물·대사·발작 평가 및 MRI의 추가 가치",
+            "불안정 환자에서 긴급 CT·소생을 대체하지 않음"
+          ],
+          [
+            "성인 경미 손상·기준 신경 상태·첫 CT 무출혈",
+            "ACEP의 일률적 재촬영·입원 불필요 권고 검토",
+            "다른 입원 사유·새 증상·귀가 지원을 확인"
+          ]
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 신경외과 전문의 검수 미실시",
+      "실제 호스트 UI의 이동·스크롤 검증 미실시"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

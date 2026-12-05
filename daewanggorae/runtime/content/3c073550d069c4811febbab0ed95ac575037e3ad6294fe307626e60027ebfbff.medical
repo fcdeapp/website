@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "neurosurgery.head-injury.extra-axial-hematomas",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.002",
+      "sourceSha256": "4aaec4fa2667f8fb5c8ac8a0ba507c6bb0d387fbfea05f33687a538c13a8c08e",
+      "sourceLengthUtf16": 273,
+      "annotations": [
+        {
+          "id": "ann.b18ec2a42f3842e94c43",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 192,
+            "end": 194,
+            "exact": "좌상",
+            "prefix": "달라 영상에서 구분되지만, 실제 환자에서는 ",
+            "suffix": "·골절·뇌 부종이 동반되어 임상 상태를 함께"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s3.l3",
+          "targetDocumentId": "neurosurgery.head-injury.contusion-axonal"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.003",
+      "sourceSha256": "a46677c0e36c36c9cd5f003a895a8613da8399662be3bafb677ea8b24cbea9e2",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.004",
+      "sourceSha256": "7a054441e0812bc38e2e816a94545b3cdda650a103f84913f1342d09b521da97",
+      "sourceLengthUtf16": 259,
+      "annotations": [
+        {
+          "id": "ann.ee5d1e44e017657e0f78",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 180,
+            "end": 185,
+            "exact": "이후 졸림",
+            "prefix": " 수 있다. 반대로 초기 반응이 좋았더라도 ",
+            "suffix": ", 새 동공 변화나 운동 이상이 생기면 현재"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s3.l4",
+          "targetDocumentId": "neurosurgery.head-injury.examination-imaging"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.005",
+      "sourceSha256": "2a7fddedef266a784b25c375fa18b4293e3d9d799d642c253242a2675ac3181f",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.007",
+      "sourceSha256": "f2a32b23da2a1538cec94aca871699b5f72dd3bc4fd61b039e2af0bdf21298f9",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.008",
+      "sourceSha256": "a4aef80e03846ff02c7eb99f7d64f650d3e0c6acd2c5c761915bff8738851c76",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.009",
+      "sourceSha256": "91858c270bebfd9007a8735b86acfd687188045b7ad0ea6eaf5c2d865fb6d824",
+      "sourceLengthUtf16": 243,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.010",
+      "sourceSha256": "2aef4d1bc621ce8ea74934082616fc7f8be71e120baf9da17d31456af9fa1976",
+      "sourceLengthUtf16": 247,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.012",
+      "sourceSha256": "13f21723dd78bb4df08b8e264d91c095bee0d2cba15b5c8d6cde24f9296968e2",
+      "sourceLengthUtf16": 281,
+      "annotations": [
+        {
+          "id": "ann.18f40ab06d9e18b3b994",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 203,
+            "end": 245,
+            "exact": "작은 부피라는 한 조건만 골라 관찰 기준으로 쓰면 다른 위험을 놓치게 된다.",
+            "prefix": "에서 면밀한 관찰과 반복 CT가 전제된다. ",
+            "suffix": " 경계값에 정확히 걸친 병변도 임의로 저위험"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 판단 조건의 연결을 보여 주는 짧은 구간을 수동 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.013",
+      "sourceSha256": "bb67e37f89fa3fd7bc7b3c13d8223b1a4b821cc6ff66afb0cb279751d0d1ed2c",
+      "sourceLengthUtf16": 243,
+      "annotations": [
+        {
+          "id": "ann.e88b4a5671473989a67e",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 73,
+            "end": 122,
+            "exact": "두 조건은 동시에 충족해야 하는 조합이 아니라 어느 하나라도 해당할 때 적용되는 구조다.",
+            "prefix": "초과하면 GCS와 관계없이 제거 대상이다. ",
+            "suffix": " 이 수치는 경막외혈종 관찰 기준과 병변 종"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 판단 조건의 연결을 보여 주는 짧은 구간을 수동 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.014",
+      "sourceSha256": "5395c9eeaa33e3afe2b776014fbe0906b93cbbdd0464df8ef5c7f1eae11a5356",
+      "sourceLengthUtf16": 248,
+      "annotations": [
+        {
+          "id": "ann.4eab4b1fc2bc6fb467e9",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 126,
+            "end": 134,
+            "exact": "중증 외상 감시",
+            "prefix": "다. 급성 혈종 제거 기준에 제시된 수치를 ",
+            "suffix": "의 ICP 치료 역치로 대체해서는 안 된다."
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s3.l5",
+          "targetDocumentId": "neurosurgery.head-injury.monitoring-reassessment"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.015",
+      "sourceSha256": "ef5daa04e855588bba1dcd195c75ae7ad3000e0b67f4653395cbf34ab9469019",
+      "sourceLengthUtf16": 253,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.017",
+      "sourceSha256": "030651835727a46721b3b93513c5a9081460c614d552950f9a8881efc287c357",
+      "sourceLengthUtf16": 251,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.018",
+      "sourceSha256": "27244ea710ce4ec795b716733736ae90ea394a87ca368af57496c07f2b7deed0",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.019",
+      "sourceSha256": "b00dfb8ac3b6933e62219551f756da48a0f8ac645c79c7c654c83bee3a8cf266",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.020",
+      "sourceSha256": "da27982dfcefe6315984fc4481a0badf084925e1bfaecbe956f006bfb74480f7",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.extra-axial-hematomas.b.021",
+      "sourceSha256": "70c112df0c7ff1e2c7fbec072d8827a5a2062e0a2f5082be90c2c405efe936ab",
+      "sourceLengthUtf16": 260,
+      "annotations": []
+    }
+  ]
+}

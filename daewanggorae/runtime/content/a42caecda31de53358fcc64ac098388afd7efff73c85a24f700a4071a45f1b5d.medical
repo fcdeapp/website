@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radiation-oncology",
+  "title": {
+    "ko": "방사선종양학"
+  },
+  "status": "partial",
+  "chapters": [
+    {
+      "id": "radiation-oncology.chapter.principles",
+      "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/principles/chapter.json"
+    },
+    {
+      "id": "radiation-oncology.chapter.planning-toxicity",
+      "path": "domains/09-clinical-diagnostics/subjects/radiation-oncology/chapters/planning-toxicity/chapter.json"
+    }
+  ],
+  "plannedUnits": [
+    "radiation-oncology.plan.001",
+    "radiation-oncology.plan.002",
+    "radiation-oncology.plan.003",
+    "radiation-oncology.plan.004",
+    "radiation-oncology.plan.005",
+    "radiation-oncology.plan.006",
+    "radiation-oncology.principles.radiobiology",
+    "radiation-oncology.planning-toxicity.targets-motion",
+    "radiation-oncology.planning-toxicity.dose-distribution",
+    "radiation-oncology.planning-toxicity.external-techniques",
+    "radiation-oncology.planning-toxicity.brachy-stereotactic",
+    "radiation-oncology.planning-toxicity.toxicity-followup"
+  ]
+}

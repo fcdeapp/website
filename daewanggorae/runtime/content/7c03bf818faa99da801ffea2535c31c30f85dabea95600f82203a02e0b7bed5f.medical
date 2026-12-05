@@ -1,0 +1,904 @@
+{
+  "references": [
+    {
+      "id": "who-safety",
+      "title": "WHO Patient Safety Solutions",
+      "url": "https://www.who.int/teams/integrated-health-services/patient-safety/research/patient-safety-solutions",
+      "accessStatus": "opened",
+      "checkedAt": "2026-11-26",
+      "supportScope": "환자확인·투약조정·인계의 주제 확인; 원본 도구 복제하지 않음",
+      "reuseLicense": "Not licensed for redistribution; factual consultation only",
+      "sourceTextRedistributed": false,
+      "applicationYear": 2007
+    },
+    {
+      "id": "oxygen-transport",
+      "title": "Physiology, Oxygen Transport",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK538336/",
+      "accessStatus": "opened_selected_content",
+      "checkedAt": "2026-11-26",
+      "supportScope": "산소분압·함량·운반량 구별; 예제는 독립 계산",
+      "reuseLicense": "원문·도판 재배포 허가 미확인. 사실 대조와 범위 조사만 사용하며 원문·번역문·도판은 수록하지 않음.",
+      "sourceTextRedistributed": false,
+      "applicationYear": 2022,
+      "fullLessonVerified": false
+    },
+    {
+      "id": "inference-education",
+      "title": "Hypothesis Testing, P Values, Confidence Intervals, and Significance",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK557421/",
+      "accessStatus": "search_excerpt_only",
+      "checkedAt": "2026-11-26",
+      "supportScope": "가설검정·P값·신뢰구간과 임상적 중요성의 교육범위 후보",
+      "reuseLicense": "원문·도판 재배포 허가 미확인. 사실 대조와 범위 조사만 사용하며 원문·번역문·도판은 수록하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "cdc-epi-analysis",
+      "title": "Analyzing and Interpreting Data — The CDC Field Epidemiology Manual",
+      "url": "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html",
+      "accessStatus": "opened_selected_content",
+      "checkedAt": "2026-11-26",
+      "supportScope": "편향·교란·효과수정의 기본 구별; 모든 인과모형 설명의 대조는 아님",
+      "reuseLicense": "원문·도판 재배포 허가 미확인. 사실 대조와 범위 조사만 사용하며 원문·번역문·도판은 수록하지 않음.",
+      "sourceTextRedistributed": false,
+      "applicationYear": 2025,
+      "fullLessonVerified": false
+    },
+    {
+      "id": "cochrane-interpretation",
+      "title": "Cochrane Handbook Chapter 15: Interpreting results and drawing conclusions",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15",
+      "accessStatus": "opened_selected_content",
+      "checkedAt": "2026-11-26",
+      "supportScope": "효과의 절대·상대 표현과 NNT 및 적용 가능성의 기본 원칙",
+      "reuseLicense": "원문·도판 재배포 허가 미확인. 사실 대조와 범위 조사만 사용하며 원문·번역문·도판은 수록하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "cochrane-effect-measures",
+      "title": "Cochrane Handbook Chapter 6: Choosing effect measures and computing estimates of effect",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06",
+      "accessStatus": "opened_selected_content",
+      "checkedAt": "2026-11-26",
+      "supportScope": "위험비·오즈비·위험차와 분석 단위의 구별",
+      "reuseLicense": "원문·도판 재배포 허가 미확인. 사실 대조와 범위 조사만 사용하며 원문·번역문·도판은 수록하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "ohrp-consent-faq",
+      "title": "Informed Consent FAQs",
+      "url": "https://www.hhs.gov/ohrp/regulations-and-policy/guidance/faq/informed-consent/index.html",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "미국 OHRP: 설명·이해·자발성과 지속적 동의의 개념; 국내 법적 요건 대조는 아님",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false,
+      "fullLessonVerified": false
+    },
+    {
+      "id": "onc-cds-principles",
+      "title": "Clinical Decision Support",
+      "url": "https://healthit.gov/clinical-quality-and-safety/clinical-decision-support",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "사용자와 업무 흐름에 맞춘 의사결정지원의 기본 목적",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false,
+      "fullLessonVerified": false
+    },
+    {
+      "id": "jvp-clinical-methods",
+      "title": "The Jugular Venous Pressure and Pulse Contour",
+      "url": "https://ncbi.nlm.nih.gov/books/NBK300/",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "정맥파의 a·v파와 자세·호흡 관찰; 오래된 자료의 고정 거리 가정을 그대로 채택하지 않음",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false,
+      "fullLessonVerified": false
+    },
+    {
+      "id": "nice-shared-decisions",
+      "title": "Shared decision making — NG197",
+      "url": "https://www.nice.org.uk/guidance/NG197/chapter/recommendations",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "영국 2021: 정보 분할·이해 확인·절대위험과 시간의 설명",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false,
+      "fullLessonVerified": false
+    },
+    {
+      "id": "cdc-injection-safety",
+      "title": "Preventing Unsafe Injection Practices",
+      "url": "https://www.cdc.gov/injection-safety/hcp/clinical-safety/",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "일회 기구와 단회용 제제 및 무균 준비의 핵심 원칙",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false,
+      "fullLessonVerified": false
+    },
+    {
+      "id": "who-environment-risk",
+      "title": "Health impact assessments",
+      "url": "https://www.who.int/tools/health-impact-assessments",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "노출과 용량-반응에 근거한 위험 평가의 개요",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "who-health-financing",
+      "title": "Health financing",
+      "url": "https://www.who.int/health-topics/health-financing/",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "재원 조달·위험분산·구매의 기본 기능",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "nice-economic-evaluation",
+      "title": "NICE Economic evaluation manual",
+      "url": "https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2/",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "증분 비용·QALY와 관점·시간 및 불확실성의 개요; 특정 기준값 미수록",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "postmortem-changes-education",
+      "title": "Postmortem Changes",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK539741/",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "시반·시강·체온과 환경의 영향; 정확한 시간표는 채택하지 않음",
+      "reuseLicense": "원문·번역문·도판 재배포 권한 미확인. 원문 미수록, 사실 대조와 범위 조사만 사용.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "niosh-noise",
+      "title": "Noise-Induced Hearing Loss",
+      "url": "https://www.cdc.gov/niosh/noise/about/noise.html",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "소음 노출과 예방 위계의 기본 범위",
+      "reuseLicense": "원문·번역문·도판 미수록. 자료별 원문 재배포 권한을 부여하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "gmc-performance-domains",
+      "title": "How will you be tested? — GMC PLAB 2",
+      "url": "https://www.gmc-uk.org/registration-and-licensing/join-our-registers/plab/plab-2-guide/how-will-you-be-tested",
+      "accessStatus": "opened_selected_content",
+      "checkedAt": "2026-11-26",
+      "supportScope": "영국 임상수행의 평가 영역 참고; 국내 CPX 공식 평가표로 사용하지 않음",
+      "reuseLicense": "원문·번역문·도판 미수록. 자료별 원문 재배포 권한을 부여하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "who-person-centred",
+      "title": "Integrated people-centred care",
+      "url": "https://www.who.int/health-topics/integrated-people-centered-care",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "사람의 요구와 선호, 참여를 진료와 연결하는 기본 개념",
+      "reuseLicense": "원문·번역문·도판 미수록. 자료별 원문 재배포 권한을 부여하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "korea-medical-law-consent-2026",
+      "title": "의료법 제24조의2 — 국가법령정보센터",
+      "url": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031170317",
+      "accessStatus": "opened_paragraph1_other_paragraphs_search_excerpt",
+      "checkedAt": "2026-11-26",
+      "supportScope": "2026-11-12 시행본 제1항 열람. 제2~4항은 국가법령정보센터의 별도 전체조문 검색 발췌와 대조; 하위법령·판례 전수 검증 미완료",
+      "reuseLicense": "원문·번역문·도판 미수록. 자료별 원문 재배포 권한을 부여하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "cdc-prevention-levels",
+      "title": "Prevention — CDC educational module",
+      "url": "https://stacks.cdc.gov/view/cdc/142637/cdc_142637_DS1.pdf",
+      "accessStatus": "search_selected_sections",
+      "checkedAt": "2026-11-26",
+      "supportScope": "일차·이차·삼차 예방의 자연경과별 정의",
+      "reuseLicense": "원문·도판 미수록. 사실 대조만 사용.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "nci-screening-pdq",
+      "title": "NCI: Cancer Screening Overview (PDQ)",
+      "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+      "checkedAt": "2026-11-26",
+      "accessStatus": "search_selected_sections",
+      "supportScope": "선별의 선행시간편향·과진단 개념에 한정한 범위 확인. 구체적 검진 권고 연령·주기는 미수록",
+      "reuseLicense": "원문·번역·표·그림 미수록. 자산별 재배포 권한을 일괄 허용으로 간주하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "nci-screening-statistics",
+      "title": "NCI: What Cancer Screening Statistics Really Tell Us",
+      "url": "https://www.cancer.gov/about-cancer/screening/research/what-screening-statistics-mean",
+      "checkedAt": "2026-11-26",
+      "accessStatus": "search_selected_sections",
+      "supportScope": "길이편향과 과진단의 구분 범위. 전체 절 검증 아님",
+      "reuseLicense": "원문·번역·표·그림 미수록. 자산별 재배포 권한을 일괄 허용으로 간주하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "fda-e9r1-2021",
+      "title": "FDA: E9(R1) Statistical Principles for Clinical Trials: Addendum",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9r1-statistical-principles-clinical-trials-addendum-estimands-and-sensitivity-analysis-clinical",
+      "checkedAt": "2026-11-26",
+      "accessStatus": "search_selected_sections",
+      "supportScope": "2021 지침의 추정대상과 중간사건·민감도 분석 틀에 한정. 배정·비열등성 전체 대조 미완료",
+      "reuseLicense": "원문·번역·표·그림 미수록. 자산별 재배포 권한을 일괄 허용으로 간주하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "who-patient-safety",
+      "title": "WHO: Patient Safety",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/patient-safety",
+      "checkedAt": "2026-11-26",
+      "accessStatus": "search_selected_sections",
+      "supportScope": "시스템 관점의 환자안전 범위. 약물별 용량·제품 정보는 미수록",
+      "reuseLicense": "원문·번역·표·그림 미수록. 자산별 재배포 권한을 일괄 허용으로 간주하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "who-reporting-2020",
+      "title": "WHO: Patient safety incident reporting and learning systems",
+      "url": "https://www.who.int/publications/i/item/9789240010338",
+      "checkedAt": "2026-11-26",
+      "accessStatus": "search_selected_sections",
+      "supportScope": "2020 기술 지침의 보고자료 해석 한계·학습 체계에 대한 소개 확인. 전체 PDF 본문 대조 아님",
+      "reuseLicense": "원문·번역·표·그림 미수록. 자산별 재배포 권한을 일괄 허용으로 간주하지 않음.",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-001",
+      "title": "Evaluating Medical Decision-Making Capacity in Practice — Barstow, Shahan, Roberts, American Family Physician (2018)",
+      "url": "https://www.aafp.org/pubs/afp/issues/2018/0701/p40.html",
+      "supportScope": "실제 본문 Introduction/Evaluation/Initial steps/Directed clinical interview 선택 열람. 이해·인식·추론·표현, 결정별 능력, 언어·감각 장벽과 가역적 원인 및 가치 기반 거부를 확인했다. 미국의 competence·대리인 제도를 한국 법으로 옮기지 않았고 원문 표/설문·사례·유병률을 재사용하지 않았다.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-002",
+      "title": "Decision-making and mental capacity, NICE guideline NG108 — Recommendations (2018)",
+      "url": "https://www.nice.org.uk/guidance/ng108/chapter/recommendations",
+      "supportScope": "검색 도구의 본문 접근 실패 후 공식 HTML을 직접 받아 §1.1.5–7, §1.1.12–29, §1.1.62–77, Best interests 및 §1.1.78–85를 실제 열람했다. 개별화된 지원·강압 구분·인지검사의 한계·기록과 재평가, 가치 확인에 사용. 잉글랜드·웨일스 Mental Capacity Act/IMCA/LPA 등의 법적 제도·요건을 한국법으로 적용하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-003",
+      "title": "WMA International Code of Medical Ethics (2022 revision)",
+      "url": "https://www.wma.net/policies-post/wma-international-code-of-medical-ethics/",
+      "supportScope": "공식 본문의 General principles 및 Duties to the patient 중 자원 관리/독립 판단/정보 공유/환자 참여/대리 판단/응급과 능력 회복/비밀유지/경계/이해충돌/양심 관련 부분을 실제 읽었다. 국제 전문직 윤리이며 한국 법적 허용이나 의무의 대체 근거가 아니다.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-004",
+      "title": "Decisions for Adult Patients Who Lack Capacity — AMA Code of Medical Ethics, Opinion 2.1.2",
+      "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/decisions-adult-patients-who-lack-capacity",
+      "supportScope": "의견 본문을 실제 열람. 남은 환자 참여, 알려진 가치에 따른 추정 판단, 가치가 알려지지 않을 때 최선의 이익 및 이견/제삼자 이익 시 윤리자문 논거에 사용. 미국의 대리인 지정·우선순위를 국내 일반 규칙으로 서술하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-005",
+      "title": "민법 제947조의2 — 피성년후견인의 신상결정 등, 국가법령정보센터",
+      "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032403969",
+      "supportScope": "공식 조문정보의 시행 2026-03-17 표시와 제1·3·4항 실제 열람. 상태가 허락하는 신상 단독 결정, 동의 불가능한 피성년후견인의 신체 침해 의료행위 및 직접적인 사망/상당 장애 위험과 법원 허가·지연 위험 예외. 모든 가족의 일반 대리권/순위를 도출하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-006",
+      "title": "의료법 제24조의2 제1항 — 의료행위에 관한 설명, 국가법령정보센터",
+      "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032063929",
+      "supportScope": "시행 2026-11-12 표시 및 제1항 실제 열람. 중대한 위해 우려의 수술·수혈·전신마취, 환자/능력 없을 때 법정대리인, 서면·전자문서 및 지연에 따른 생명/중대한 장애 예외만 확인. 다른 항이나 모든 진료의 대리권을 이 조문 하나에서 추정하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-007",
+      "title": "Confidentiality — AMA Code of Medical Ethics, Opinion 3.2.1",
+      "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/confidentiality",
+      "supportScope": "공식 의견 본문 열람. 신뢰·최소 필요 정보·가능한 환자 고지, 진료 공유와 동의/법정 의무/중대한 위해 예외를 윤리적으로 구별. AMA의 공개 허용 조건을 한국의 자동 예외로 이식하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-008",
+      "title": "개인정보 보호법 제23조 — 민감정보의 처리 제한, 국가법령정보센터",
+      "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029331097",
+      "supportScope": "시행 2026-09-11 표시 및 제23조 실제 열람. 건강정보의 민감성, 별도 동의 또는 법령 요구·허용 등 근거, 안전성 확보를 확인. 개인정보보호법 전 조문·개별 사건의 제공/통지 적법성을 검수한 것은 아님.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-009",
+      "title": "의료법 제21조 — 기록 열람 등, 국가법령정보센터",
+      "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1007235937",
+      "supportScope": "시행 2026-11-12의 조문 본문 열람. 환자 본인과 제삼자의 기록 확인 구분, 제3항 제1–3호의 동의/관계/위임/동의 불가 등 조건 및 법정 제공의 구체적 범위를 확인. 하위 규정의 제출서류 전체나 모든 예외의 실무 적용을 새로 정리하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-010",
+      "title": "Confidentiality & Electronic Medical Records — AMA Code of Medical Ethics, Opinion 3.3.2",
+      "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/confidentiality-electronic-medical-records",
+      "supportScope": "공식 본문 열람. 전자 저장도 비밀유지, 권한 있는 접근·접속 감사·보안/무결성·자료 이동의 관리 원칙을 확인. 미국 HIPAA나 특정 기술/제품을 국내 의무로 제시하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-011",
+      "title": "의료법 제19조 — 정보 누설 금지, 국가법령정보센터",
+      "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1028647637",
+      "supportScope": "공식 조문을 실제 열람했고 직접 받은 HTML에서 시행 2026-11-12 및 제1항을 확인했다. 검색 캐시는 2026-10-02로 표기했으나 현행 본문 표시를 따름. 법령상 특별 규정 외 업무 중 알게 된 타인 정보 누설/발표 금지 범위만 사용.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-012",
+      "title": "감염병의 예방 및 관리에 관한 법률 제11조 — 의사 등의 신고, 국가법령정보센터",
+      "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029531131",
+      "supportScope": "시행 2026-10-08 및 제11조 실제 열람. 의료기관 내 보고·관계기관 신고, 표본감시의 구분과 하위 규정 연결을 확인. 본문에는 신고 기한/개별 질병 기준/신고서 전체를 만들지 않고 법정 보고와 일반 공개의 차이에만 적용.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-013",
+      "title": "의료법 제23조 — 전자의무기록, 국가법령정보센터",
+      "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031169089",
+      "supportScope": "시행 2026-11-12의 제1–4항 실제 열람. 안전한 관리·보존과 정당한 사유 없는 탐지/누출/변조/훼손 금지, 수정 접속기록 관련 범위를 확인. 장비·보존기간·암호 규격 등 하위 규정 수치를 추정하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-014",
+      "title": "Allocating Limited Health Care Resources — AMA Code of Medical Ethics, Opinion 11.1.3",
+      "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/allocating-limited-health-care-resources",
+      "supportScope": "공식 의견 본문 열람. 의료적 필요·긴급성과 예상 이익, 사회적 가치/질병 기여 비난의 배제, 객관적·유연하고 투명한 방식과 설명의 윤리 원칙. AMA 자체의 세부 순서를 한국의 보편적인 배분 정답이나 국가 지침으로 쓰지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-015",
+      "title": "Coronavirus disease (COVID-19): Ethics, resource allocation and priority setting — WHO (2020)",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-covid-19-ethics-resource-allocation-and-priority-setting",
+      "supportScope": "공식 Q&A의 자원/상황 차이·존중·필요/효과/기회·공정한 절차 부분 실제 열람. 페이지는 갱신 중단된 2020년 고수준 윤리 논의이며 현재의 국내 중환자실·백신 임상 배정 규정으로 제시하지 않음. 원문 표·사례·숫자·자원별 단계 순서를 재현하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-016",
+      "title": "WMA Declaration of Lisbon on the Rights of the Patient (reaffirmed 2015)",
+      "url": "https://www.wma.net/policies-post/wma-declaration-of-lisbon-on-the-rights-of-the-patient/",
+      "supportScope": "공식 본문 Preamble와 Principles 1–3 선택 열람. 차별 없는 적절한 진료, 부족한 자원의 공정한 의료적 선정 절차·진료 연속성과 자기결정의 윤리 원리. 국내 법정 권한이나 보장 범위로 전환하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-017",
+      "title": "Conflicts of Interest in Patient Care — AMA Code of Medical Ethics, Opinion 11.2.2",
+      "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/conflicts-interest-patient-care",
+      "supportScope": "공식 의견의 본문 열람. 개인/기관의 경제 이익보다 환자 이익 우선, 고의적 과잉/부족 치료와 낭비의 윤리 문제. 링크된 다른 의견의 세부 규정을 실제 열람한 것으로 기록하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-018",
+      "title": "Ethics Consultations — AMA Code of Medical Ethics, Opinion 10.7.1",
+      "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/ethics-consultations",
+      "supportScope": "공식 본문 열람. 사실/가치 정리와 논의 촉진, 자문과 최종 결정 책임의 구별, 참여·비밀유지·기록/접근성 확인. 한국의 법정 위원회와 동일한 권한이나 강제력을 갖는다고 서술하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-019",
+      "title": "Physician Exercise of Conscience — AMA Code of Medical Ethics, Opinion 1.1.7",
+      "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/physician-exercise-conscience",
+      "supportScope": "공식 본문 열람. 양심의 의미와 한계, 응급·차별 방지·기존 관계/위해·대체 접근·지속 진료 책임을 윤리적 논거로 확인. 미국의 연명의료/중절 등 제도 또는 거부 권한을 국내 법으로 옮기지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D08-src-020",
+      "title": "의료법 제15조 — 진료거부 금지 등, 국가법령정보센터",
+      "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031170499",
+      "supportScope": "시행 2026-11-12 표시와 제1·2항 실제 열람. 정당한 사유 없는 진료·조산 거부 금지 및 응급의료법에 따른 처치. 어떤 개별 양심 사유가 적법한지는 조문만으로 확정하지 않음.",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-001",
+      "title": "Hypertension in adults: diagnosis and management — NICE NG136",
+      "url": "https://www.nice.org.uk/guidance/ng136/chapter/recommendations",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Official HTML directly read after web-open failure: 1.1.1–1.1.6 and 1.2.1–1.2.3; trained observers, devices, irregular pulse, positioning/cuff, bilateral and repeat/postural measurement. No diagnostic threshold algorithm reproduced.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-002",
+      "title": "Pulse Oximeters — US FDA",
+      "url": "https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Principle and stated limitations: peripheral circulation, pigmentation, temperature, nail products; January 2025 guidance explicitly a draft. No demographic correction formula inferred.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-003",
+      "title": "Intimate examinations and chaperones — GMC",
+      "url": "https://www.gmc-uk.org/professional-standards/the-professional-standards/intimate-examinations-and-chaperones/intimate-examinations-and-chaperones",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Before/during examination and chaperone sections: explanation, consent, stop requests, dignity/privacy and support. UK professional guidance used as a practice reference, not asserted to be Korean law.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-004",
+      "title": "Respiratory Rate and Pattern — Clinical Methods, Chapter 43",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK365/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Definition/technique/basic science: spontaneous observation, rate/depth/rhythm/effort, minute versus alveolar ventilation. 1990 textbook physiology; no modern treatment threshold derived.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-005",
+      "title": "Chest Examination — Clinical Methods, Chapter 46",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK368/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Selected technique and clinical-significance sections: inspection, excursion, tracheal position, percussion and sound transmission. No source examples/table/image reused; outdated fixed airflow cutoffs not adopted.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-006",
+      "title": "Pulmonary Exam: Percussion & Inspection — Stanford Medicine 25",
+      "url": "https://stanfordmedicine25.stanford.edu/the25/pulmonary.html",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Written inspection/percussion teaching: accessory muscles, hyperinflation/Hoover mechanics, chest anatomy and dependent fields. Embedded videos/photos not reused or claimed reviewed.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-007",
+      "title": "An Overview of the Pulmonary System — Clinical Methods, Chapter 35",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK356/?report=classic",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Selected anterior/posterior examination, palpation/percussion and auscultation paragraphs. Printed whole-cycle I:E statement not adopted; acoustic inspiratory dominance distinguished from actual phase duration.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-008",
+      "title": "Auscultation of the respiratory system — Sarkar et al., Ann Thorac Med 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4518345/",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Actual full-text PDF retrieved via its public PMC storage URL; selected pp.159–164 sound generation/filtering, bronchial transmission, vocal sounds, continuous/discontinuous sounds, wheeze/quiet chest and crackles. Original artwork/table/prose not redistributed; no numerical sound thresholds used.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-009",
+      "title": "Lung Exam — StatPearls",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK459253/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Inspection/palpation/percussion/auscultation and special maneuvers: fremitus, sound classification, stridor localization, vesicular naming, exam limits. Simplified all-crackles-as-bubbles wording not used as a universal mechanism.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-010",
+      "title": "Wheezing and Asthma — Clinical Methods, Chapter 37",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK358/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Selected definition and technique: narrowed-airway wheeze, symptom/exam differences and respiratory context; historical nomenclature not treated as a new official Korean terminology standard.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-011",
+      "title": "The First Heart Sound — Clinical Methods, Chapter 22",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK333/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Definition and technique: S1, timing with carotid upstroke, listening areas and patient positioning; no source diagram reproduced.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-012",
+      "title": "The Second Heart Sound — Clinical Methods, Chapter 23",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK341/?report=reader",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "S2/A2/P2 generation and respiratory splitting, positioning and basic science; inconsistent printed 20-ms/0.20-s equivalence not adopted or reproduced.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-013",
+      "title": "The Third Heart Sound — Clinical Methods, Chapter 24",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK342/?report=reader",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Definition/technique and selected clinical interpretation: early filling, low frequency, physiological versus pathological context, limitations of absence. No age cutoff used.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-014",
+      "title": "The Fourth Heart Sound — Clinical Methods, Chapter 25",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK344/?report=reader",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Definition/technique/basic science: atrial contraction and reduced ventricular compliance, timing/low-frequency bell technique; carotid sinus massage advice not included.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-015",
+      "title": "Systolic Murmurs — Clinical Methods, Chapter 26",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK345/?report=reader",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Technique, intensity grading, flow/vibration and selected systolic patterns. Listening-area discrepancy in this chapter is not propagated; locations cross-checked with S1/cardiac examination sources. Original comparison table not reused.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-016",
+      "title": "Diastolic Murmurs — Clinical Methods, Chapter 27",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK346/?report=reader",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Timing and technique: early regurgitant versus filling rumbles, bell/diaphragm and posture. No provocation prescription or disease-management chapter reproduced.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-017",
+      "title": "Cardiac Examination — StatPearls",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553078/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Selected pulse and auscultation sections: timing, listening areas, positions, high/low frequency and dynamic interpretation. Unsupported diagnostic-yield percentage and questionable PMI measurement wording omitted.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-018",
+      "title": "Pulse — Clinical Methods, Chapter 17",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK278/?report=reader",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Definition/basic science/technique: pressure wave versus blood movement, peripheral distortion, pulse rate/rhythm/quality. No fixed pressure-by-palpation conversion.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-019",
+      "title": "The Carotid Pulse — Clinical Methods, Chapter 20",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK312/?report=reader",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Technique and pressure-wave mechanics: upstroke/downstroke, fingertip artifact, relation to cardiac timing and vascular impedance.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-020",
+      "title": "Examination of the Extremities: Pulses, Bruits, and Phlebitis — Clinical Methods, Chapter 30",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK350/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Selected arterial exam: bilateral pulse comparison, brachial/popliteal/tibial/pedal positions, edema/body habitus limits and no blood-pressure estimation from palpation alone. Old numerical prevalence and bruit stenosis thresholds not used.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-021",
+      "title": "2024 ACC/AHA multisociety Guideline for the Management of Lower Extremity Peripheral Artery Disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12728805/",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Actual guideline text sections 2.2 and 3.1: limb history/inspection/pulses, ABI and additional physiologic testing; diabetes/CKD noncompressibility. Selected assessment scope only, no intervention algorithm or source table reproduced.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-022",
+      "title": "Edema — Clinical Methods, Chapter 29",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK348/?report=reader",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Selected history/examination: local versus systemic distribution, dependent sites, pitting and interstitial/systemic mechanisms; no edema-to-volume conversion.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-023",
+      "title": "Cardiac Auscultation — MSD Manual Professional Edition",
+      "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Selected sound/murmur and dynamic maneuver text/table: respiratory change, Valsalva phase, handgrip, squat, click timing and echo confirmation. Source table not copied or translated; indiscriminate tests for every murmur not adopted over NICE.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-024",
+      "title": "Heart valve disease presenting in adults: investigation and management — NICE NG208",
+      "url": "https://www.nice.org.uk/guidance/ng208/chapter/recommendations",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Official HTML directly read: 1.1.1–1.1.3 murmur, symptoms and echo/referral; adult scope and urgency context. No procedural indications/treatment thresholds imported.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-025",
+      "title": "Shock — MSD Manual Professional Edition",
+      "url": "https://www.msdmanuals.com/professional/critical-care-medicine/shock-and-fluid-resuscitation/shock",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Pathophysiology, distributive mechanism and signs/evaluation: hypoperfusion with/without hypotension, cool versus warm extremities, consciousness/urine/skin integration. No resuscitation dose or protocol reproduced.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-026",
+      "title": "Oxygen Saturation: Monitoring and Interpretation — StatPearls",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK525974/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "June 2026 text, selected physiology/preparation/technique/limitations: saturation versus oxygen transport, signal waveform, low perfusion, motion/nail/dyshemoglobin interference. No universal SpO2 target or drug treatment threshold inferred.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-027",
+      "title": "Capillary Refill Time — StatPearls",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK557753/?report=printable",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Procedure and interfering factors: blanch/release/reperfusion timing, ambient temperature, age, pigmentation, lighting and observer variability. Conflicting protocol durations/normal cutoffs not combined; no volume or outcome inference from CRT alone.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-028",
+      "title": "Cardiovascular Examination — MSD Manual Professional Edition",
+      "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiovascular-examination",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Vital signs, pulse and combined cardiac/peripheral assessment: supported posture/arm at heart level, pulse deficit, skin and edema. Full review April 2025 with September 2026 update; numerical normal/abnormal thresholds not reproduced.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D09-src-029",
+      "title": "Evaluation of the Patient With Pulmonary Issues — MSD Manual Professional Edition",
+      "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/approach-to-the-pulmonary-patient/evaluation-of-the-patient-with-pulmonary-issues",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Selected physical exam/inspection/percussion/palpation/auscultation: one-minute irregular respiration observation, fremitus, all-field coverage and respiratory pattern context. No photos/audio or fixed JVP-angle rule reused.",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D10-src-001",
+      "title": "Improving Diagnosis in Health Care (2015), Chapter 2: The Diagnostic Process",
+      "url": "https://www.nationalacademies.org/read/21794/chapter/4",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "선택 본문: 진단 가설 생성·비교, 불확실성, 시간·치료 반응·확률 추론. NCBI는 CAPTCHA로 접근 실패하여 출판사 본문을 열람; 장 전체 정밀 검증 아님",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D10-src-002",
+      "title": "The threshold approach to clinical decision making (Pauker and Kassirer, 1980)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7366635/",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "PubMed 공개 초록만 열람: 검사·치료 문턱과 검사 성능·치료 이득/위해의 관계. 원저 전문·그 수식과 사례는 열람·사용하지 않음",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D10-src-003",
+      "title": "ATS/CDC/IDSA Clinical Practice Guidelines for the Diagnosis of Tuberculosis in Adults and Children",
+      "url": "https://www.idsociety.org/practice-guideline/diagnosis-of-tb-in-adults-and-children/",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "선택 본문: IGRA와 활동성/잠복 감염 구분의 한계, 폐결핵 의심·도말 음성에서 NAAT 음성의 한계; 실제 결핵 경로 전체를 재서술하지 않음",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D10-src-004",
+      "title": "Diagnostic Errors — AHRQ PSNet, reviewed June 2024",
+      "url": "https://psnet.ahrq.gov/primer/diagnostic-errors",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "Background·Preventing Diagnostic Errors·Current Context: 인지·시스템 기여, 전달·추적·피드백, 중재 효과 근거의 한계. 원문 사례·표·효과 수치 전재 없음",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D10-src-005",
+      "title": "2025 SAFER Guide: Test Results Reporting and Follow-Up",
+      "url": "https://healthit.gov/wp-content/uploads/2025/06/SAFER-Guide-8.-Test-Results-Reporting-Final.pdf",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "선택 본문: 서론, 권고 2.2·2.4·2.5(인쇄쪽13,15,16): 결과 확인 책임·인계 수락·미응답 대응. 법적 의무의 국내 적용 근거로 사용하지 않음",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-D10-src-006",
+      "title": "NICE NG158 — Venous thromboembolism: diagnosis and anticoagulation treatment, visual summary",
+      "url": "https://www.nice.org.uk/guidance/ng158/resources/visual-summary-pdf-11193380893",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "공식 PDF 실제 다운로드 후 텍스트로 열람: Suspected PE diagnosis and initial management(2쪽). 성인 폐색전증 가능성별 검사 순서의 원리만 활용; 상세 치료 권고 재구성 안 함. 웹 본문 접근 실패는 별도 기록",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-001",
+      "title": "CDC Principles of Epidemiology, Lesson 3 Section 2: Morbidity Frequency Measures",
+      "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "발생·누적발생·사람시간·유병의 정의와 분모 선택 본문. 원문 예제와 표는 사용하지 않음. 평균 발생률 산출과 이를 위험으로 옮길 때의 가정을 구별해 독립 설명",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-002",
+      "title": "CDC/NCHS Health, United States: Incidence",
+      "url": "https://www.cdc.gov/nchs/hus/sources-definitions/incidence.htm",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "정의 본문 전체: 발병 시점·출생/사망/이동에 따른 위험집단 변화",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-003",
+      "title": "CDC Principles of Epidemiology, Lesson 1 Section 7: Analytic Epidemiology",
+      "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section7.html",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "관찰·실험, 전향/후향 코호트, 대조군, 단면 유병과 생존의 선택 본문. CDC의 실제 유행 사례·연구 수치·문항을 사용하지 않음",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-004",
+      "title": "King G, Zeng L. Estimating risk and rate levels, ratios and differences in case-control studies (2002)",
+      "url": "https://gking.harvard.edu/files/1s.pdf",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "저자 공개 PDF의 서론 및 2~4절 선택 본문: 누적 표집/발생밀도·위험집합 표집, 같은 사람 재선택, 조건부 분석·비례위험 모형과 상대효과, 절대빈도의 보조 정보. 논문 제안의 베이지안 추정법·예제는 사용하지 않음",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-005",
+      "title": "Cochrane Handbook Chapter 8: Assessing risk of bias in a randomized trial",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "8.2.2, 8.3, 8.4, 8.5 선택 본문: 배정 효과/순응 효과, 순서 생성·은폐·눈가림, 분석 대상과 결측의 구분. RoB2 도구나 점검표를 번역·전재하지 않음",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-006",
+      "title": "ICH E9(R1): Addendum on Estimands and Sensitivity Analysis in Clinical Trials, final 2019",
+      "url": "https://www.pmda.go.jp/files/000269157.pdf",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "공식 최종 PDF A.3.1~A.3.3 선택 본문: 중간 사건과 결측, 치료정책 등 질문의 구분, 추정목표의 구성. 전문·척도·규제 요구의 한국 적용을 재현하지 않음",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-007",
+      "title": "CDC Principles of Epidemiology, Lesson 3 Section 5: Measures of Association",
+      "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "위험비·율비·오즈비의 정의와 분모 선택 본문. 실제 연구·원문 가상 수치는 사용하지 않음. 위험집합 표집의 별도 조건은 King/Zeng 근거로 구분",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-008",
+      "title": "CDC Principles of Epidemiology, Lesson 3 Section 6: Measures of Public Health Impact",
+      "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section6.html",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "기여분율과 원인 해석의 전제 선택 본문. 독립 인구 기여분율 모형은 위험의 가중평균으로 직접 계산",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    },
+    {
+      "id": "textbook-E10-src-009",
+      "title": "Hernán MA, Robins JM. Causal Inference: What If, online edition 19 August 2026",
+      "url": "https://miguelhernan.org/s/hernanrobins_WhatIf_19aug26.pdf",
+      "accessStatus": "opened",
+      "checkedAt": "2026-12-03",
+      "supportScope": "저자 공식 페이지에서 연결된 PDF를 다운로드하여 텍스트로 선택 열람: 3.2~3.4 교환가능성·양성확률·일관성, 4장 전달 가능성 논의, 17장 Fine Point 17.1 경쟁 사건, 22.4 time zero. 전체 책 통독 아님. 원문 수치·표·증례·그림 미사용",
+      "reuseLicense": "reference_only_no_source_text_or_art_redistributed",
+      "sourceTextRedistributed": false
+    }
+  ]
+}

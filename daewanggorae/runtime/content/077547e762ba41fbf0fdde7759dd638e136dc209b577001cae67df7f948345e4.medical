@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora",
+  "subjectId": "parasitology",
+  "chapterId": "intestinal-protozoa",
+  "title": {
+    "ko": "사이클로스포라와 시스토이소스포라 감염",
+    "en": "Cyclospora and Cystoisospora Infections"
+  },
+  "learningObjectives": [
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.lo.01",
+      "text": "두 원충의 체외 성숙·포자낭 구성과 물·식품 전파 조건을 비교한다."
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.lo.02",
+      "text": "숙주 상태와 상피 손상·임상 경과, 형태·염색·자가형광·핵산 검사를 연결한다."
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.lo.03",
+      "text": "종별 약제 적용과 면역저하자의 재발 평가·유지요법 목적을 구별한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.001",
+      "type": "heading",
+      "text": "이름이 비슷한 두 원충의 구별",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.002",
+      "type": "paragraph",
+      "markdown": "사이클로스포라 Cyclospora cayetanensis와 시스토이소스포라 Cystoisospora belli는 소장 상피를 감염시키는 서로 다른 원충이다. Cystoisospora belli는 과거 Isospora belli라는 이름으로도 불렸다. 두 원충은 이름과 난포낭을 통한 전파가 비슷하지만 같은 종의 다른 명칭은 아니다. 검사 의뢰와 결과를 해석할 때 전체 종명을 확인하면 약어로 생길 수 있는 혼동을 줄일 수 있다. 둘 다 크립토스포리디움과 구별하여 검사와 생활사를 이해해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.003",
+      "type": "paragraph",
+      "markdown": "공통적으로 대변에 배출된 난포낭은 미성숙 상태이며 환경에서 포자화 과정을 거친 뒤 감염성을 갖는다. 따라서 방금 배출된 분변이 곧바로 다른 사람을 감염시키는 방식은 생활사상 주된 전파 경로가 되기 어렵다. 오염된 물이나 식품이 환경에서 성숙한 난포낭을 포함할 때 경구 감염이 성립한다. 이는 환자 주변의 위생이 중요하지 않다는 뜻이 아니라 환경 오염과 식품·물의 연결을 함께 조사해야 한다는 뜻이다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.004",
+      "type": "heading",
+      "text": "포자화와 소장 상피 내 증식",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.005",
+      "type": "paragraph",
+      "markdown": "Cyclospora의 성숙 난포낭에는 두 개의 포자낭이 있고 각 포자낭에 두 개의 포자소체가 들어 있다. Cystoisospora는 두 포자낭에 각각 네 개의 포자소체를 형성한다. 이 수적 차이는 두 생활사의 발달 구성을 설명하며, 배출 직후의 미성숙 검체에서 모든 구조가 보인다고 전제하지 않는다. 탈낭 후 방출된 포자소체는 소장 상피를 침범하고 무성 증식과 유성 단계를 거쳐 다시 난포낭을 만들어 배출한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.006",
+      "type": "paragraph",
+      "markdown": "원충의 증식과 감염 세포의 손상은 소장의 흡수 표면과 기능에 영향을 준다. 장관으로 남는 용질과 수분의 흐름이 달라지고 지속 설사와 체중 감소가 나타날 수 있다. 상피 내 감염이라는 공통점이 있어도 분포와 숙주 반응, 감염 부담에 따라 임상 양상은 다르다. 무증상 감염이 있을 수 있으며, 면역 기능이 저하된 환자에서는 감염을 통제하기 어려워 증상이 더 오래가거나 심해질 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.007",
+      "type": "heading",
+      "text": "사이클로스포라와 식품·여행 노출",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.008",
+      "type": "paragraph",
+      "markdown": "사이클로스포라 감염은 수양성 설사와 복부 경련, 식욕 저하, 피로 및 체중 감소로 나타날 수 있다. 치료하지 않은 경우 증상이 한동안 줄었다가 다시 나타나는 경과도 가능하다. 여행 후 지속 설사에서 고려하지만 해외여행이 반드시 있어야 하는 질환은 아니다. 유통된 신선 채소와 과일 등에서 집단발생이 보고되어 여행력이 없는 사람도 공통 식품 노출을 통해 감염될 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.009",
+      "type": "paragraph",
+      "markdown": "노출력은 특정 음식을 먹었는지뿐 아니라 언제 어디에서 구입하거나 먹었는지, 동행자와 동거인에게 비슷한 증상이 있는지를 포함한다. 여러 지역에서 같은 유통 식품을 섭취한 환자가 나타나면 환자끼리 직접 만난 적이 없어도 연결될 수 있다. 환경에서 성숙하는 생활사는 이런 넓은 범위의 공통 노출과 잘 맞는다. 지역의 유행 시기나 알려진 식품 노출이 가능성을 높일 수 있지만 병원체 확인을 대신하지는 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.010",
+      "type": "paragraph",
+      "markdown": "신선 농산물의 표면 오염은 생산·세척·운송과 취급 단계에서 생길 수 있다. 환자가 마지막으로 방문한 음식점만을 오염의 시작점으로 정하면 상류 유통 경로를 놓칠 수 있다. 조사에서는 발병 시점과 음식 섭취 기록, 같은 식품을 공유한 사람들의 정보를 연결한다. 생활사는 공통 오염원을 추정하는 근거를 제공하지만 특정 농장이나 조리자를 지목하는 증거는 별도로 확보해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.011",
+      "type": "heading",
+      "text": "시스토이소스포라와 면역 상태",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.012",
+      "type": "paragraph",
+      "markdown": "시스토이소스포라 감염은 비혈성 설사와 복통, 흡수장애 및 체중 감소를 일으킬 수 있다. 특히 진행된 HIV 감염이나 다른 면역저하 상태에서 심하고 오래 지속되는 설사의 원인이 된다. 소아와 영유아에서도 손실의 영향이 커질 수 있다. 오래가는 설사를 평가할 때에는 숙주 상태와 함께 이 원충을 실제 검사 대상으로 포함했는지 확인해야 한다. 일반 대변검사 음성이라는 한 줄의 결과만으로 충분히 조사되었다고 볼 수는 없다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.013",
+      "type": "paragraph",
+      "markdown": "다른 장관 원충 감염과 달리 말초혈액 호산구 증가가 동반될 수 있다는 점이 진단의 단서가 된다. 그러나 호산구가 증가했다는 사실만으로 시스토이소스포라를 확정하거나, 증가하지 않았다는 이유로 배제하지 않는다. 약물과 다른 감염, 알레르기 질환 등 여러 원인이 있을 수 있다. 혈구검사는 숙주 반응을 보여주고 대변이나 조직의 검사는 병원체의 존재를 확인하므로 각각의 정보를 결합하여 해석한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.014",
+      "type": "paragraph",
+      "markdown": "면역저하 환자의 지속 설사는 복수 병원체와 약물, 비감염성 질환이 함께 관여할 수 있다. 탈수와 영양 손실을 교정하면서 적절한 표적 검사를 진행하고, 감염이 확인되면 면역 회복 가능성도 평가한다. HIV 감염에서는 ART의 지속과 최적화가 장기간의 통제에 중요하다. 증상이 줄어드는 것과 재발 위험이 충분히 낮아지는 것은 다른 시점일 수 있어 급성 치료와 이후 예방의 목적을 구별해야 한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.015",
+      "type": "heading",
+      "text": "검사실에 구체적인 표적을 전달하는 이유",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.016",
+      "type": "paragraph",
+      "markdown": "Cyclospora 검사는 일반적인 대변 기생충 검사에 자동으로 포함되지 않을 수 있다. 일부 다중 핵산 패널에도 표적이 없으므로 검사명이 넓어 보인다는 이유로 포함을 가정해서는 안 된다. 검사실에는 지속 설사와 여행·식품 노출, 면역 상태 및 의심 종을 전달한다. 표적이 정해져야 적절한 농축, 염색 또는 분자 검사를 선택할 수 있으며 이미 확보한 검체가 그 검사에 적합한지도 확인할 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.017",
+      "type": "paragraph",
+      "markdown": "Cyclospora 난포낭은 원형이며 크립토스포리디움의 난포낭보다 크다. 변형 항산성 염색에서는 같은 시야 안에서도 염색 강도가 달라지고 일부는 잘 염색되지 않을 수 있다. 자외선 아래의 자가형광은 발견을 돕는 성질이다. 반면 직접형광항체법에서 표지 항체가 내는 형광은 원충 자체의 자가형광과 다른 원리다. 형광이라는 표현만으로 두 방법의 표적과 해석을 같게 취급하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.018",
+      "type": "paragraph",
+      "markdown": "Cystoisospora의 난포낭은 상대적으로 크고 타원형이며 배출 당시 미성숙 구조를 가질 수 있다. 변형 항산성 염색과 적절한 현미경 관찰이 진단에 이용된다. 두 원충은 배출이 적거나 변동하여 여러 날의 검체가 필요할 수 있으며 검사실의 경험과 처리법도 검출에 영향을 준다. 형태가 불명확한 경우에는 해당 종을 포함하는 검증된 핵산검사나 전문 검사실의 확인을 검토한다. 크기 하나만으로 종을 확정하지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.019",
+      "type": "heading",
+      "text": "병원체별 치료를 구분하는 근거",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.020",
+      "type": "paragraph",
+      "markdown": "트리메토프림-설파메톡사졸(TMP-SMX)은 사이클로스포라와 시스토이소스포라 감염의 주요 치료 약제다. 이 약제 선택은 같은 설사를 일으키는 Giardia나 E. histolytica에서 사용하는 치료를 그대로 반복하는 것과 다르다. 사이클로스포라 감염에서 메트로니다졸을 편모충증과 같은 효과로 기대할 근거는 없다. 원충의 동정은 생활사 설명뿐 아니라 약제 선택에도 직접적인 의미를 가진다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.021",
+      "type": "paragraph",
+      "markdown": "TMP-SMX를 사용하기 어려운 경우 대체 약제가 동일한 효과를 보인다고 가정하지 않는다. 사이클로스포라 감염에서 신뢰할 만한 대안의 근거는 제한적이며 약물 과민반응의 종류와 중증도, 치료 필요성을 따져 접근한다. 시스토이소스포라 감염에서도 대체 요법의 근거와 부작용을 별도로 검토한다. 임신과 수유, 연령, 신기능 및 다른 약제와의 상호작용은 선택과 감시를 바꾸는 조건이므로 대상군이 다른 요법을 한 가지 규칙으로 합치지 않는다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.022",
+      "type": "paragraph",
+      "markdown": "시스토이소스포라 감염이 심한 면역저하 상태에서 지속되면 충분한 치료 기간과 약물 흡수 여부를 평가한다. NIH 성인·청소년 HIV 지침은 급성 감염 치료와 재발을 줄이기 위한 유지요법을 구별한다. 경구 흡수가 불충분할 때의 투여 경로와 치료 연장도 환자 조건에 따라 검토한다. 이러한 HIV 관련 예방 전략은 모든 건강한 감염자에게 장기 약제를 투여하는 근거가 아니며 면역 상태와 활동성 감염을 함께 추적한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.023",
+      "type": "heading",
+      "text": "증상의 재출현을 해석하는 순서",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.024",
+      "type": "paragraph",
+      "markdown": "치료 뒤 설사가 다시 나타나면 처음 원충 동정이 적절했는지, 약제를 실제로 복용했는지, 흡수에 문제가 없었는지를 확인한다. 새 식품이나 물 노출에 따른 재감염과 기존 감염의 지속도 구분한다. 특히 면역 기능이 회복되지 않은 시스토이소스포라 감염에서는 재발 방지의 필요가 남을 수 있다. 시간 간격만으로 내성이나 재감염을 확정하지 않고 병원체 확인과 노출·숙주 정보를 연결한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.025",
+      "type": "paragraph",
+      "markdown": "사이클로스포라에서는 치료하지 않은 감염 자체가 증상의 호전과 악화를 반복할 수 있다. 따라서 잠시 설사가 멎었다는 사실을 완치로 간주한 뒤 새 에피소드라고 계산하면 경과를 잘못 분류할 수 있다. 반대로 원충이 제거된 뒤에도 소장 기능의 회복이 지연되거나 다른 원인으로 설사가 남을 수 있다. 추적 평가는 증상, 체중과 섭취, 검체 결과 및 치료 이행을 같은 시간축에 놓아 실제로 달라진 부분을 확인한다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.026",
+      "type": "heading",
+      "text": "체외 성숙을 고려한 예방",
+      "level": 2
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.027",
+      "type": "paragraph",
+      "markdown": "배출된 난포낭이 환경에서 성숙해야 한다는 사실은 분변의 안전한 처리와 오염된 물의 식품 생산 유입을 줄이는 조치가 중요함을 설명한다. 손 위생과 안전한 식품 취급은 필요하지만 눈에 보이는 세척만으로 모든 난포낭 제거가 보장되지는 않는다. 일반적인 식품·물 처리에 대한 원충의 반응은 병원체별로 검토해야 한다. 특히 사이클로스포라 관련 식품 경보와 회수 조치는 세척 여부와 무관하게 노출 차단에 활용된다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.028",
+      "type": "paragraph",
+      "markdown": "공통 식품을 먹은 사람들에게 지속 설사가 나타나면 검사와 함께 노출 기록을 보존하는 것이 추가 환자 발견과 감염원 확인에 도움이 된다. 직접 접촉이 없었다는 이유로 집단발생 가능성을 배제하지 않는다. 반대로 같은 가정에서 발생했다는 사실만으로 환자 사이의 즉각적인 분변-경구 전파를 결론내리지 않는다. 체외 성숙이 필요한 생활사, 음식·물의 공유 및 발병 시점을 함께 해석하면 환자 관리와 전파 예방의 범위를 맞출 수 있다.",
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    },
+    {
+      "id": "parasitology.intestinal-protozoa.cyclospora-cystoisospora.b.029",
+      "type": "table",
+      "data": {
+        "title": "사이클로스포라와 시스토이소스포라의 비교",
+        "columns": [
+          "항목",
+          "Cyclospora cayetanensis",
+          "Cystoisospora belli"
+        ],
+        "rows": [
+          [
+            "배출과 성숙",
+            "미성숙 배출 후 체외 포자화",
+            "미성숙 배출 후 체외 포자화"
+          ],
+          [
+            "성숙 난포낭 구성",
+            "포자낭 2개·각 포자소체 2개",
+            "포자낭 2개·각 포자소체 4개"
+          ],
+          [
+            "형태 확인의 단서",
+            "원형·가변 항산성·자가형광",
+            "상대적으로 크고 타원형·미성숙 구조 가능"
+          ],
+          [
+            "노출/숙주 질문",
+            "신선 식품·물·여행·공통 유통 노출",
+            "물·식품·면역저하·지속/재발"
+          ],
+          [
+            "주요 치료와 추적",
+            "TMP-SMX; 대체 약제 근거 제한",
+            "TMP-SMX; HIV 등에서 유지요법 목적 별도 평가"
+          ]
+        ]
+      },
+      "verificationStatus": "editorial_source_checked_not_expert_reviewed"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 기생충학·감염내과 전문가 검수 미실시",
+      "특수군의 개별 처방 용량·지역 허가/공중보건 규정은 완결적으로 다루지 않음"
+    ]
+  },
+  "path": "domains/04-immunity-infection/subjects/parasitology/chapters/intestinal-protozoa/sections/parasitology.intestinal-protozoa.cyclospora-cystoisospora.json",
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

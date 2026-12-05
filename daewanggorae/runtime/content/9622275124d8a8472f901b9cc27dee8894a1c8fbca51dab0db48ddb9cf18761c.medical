@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "nuclear-medicine.pet-interpretation.targeted-tracers",
+  "subjectId": "nuclear-medicine",
+  "chapterId": "pet-interpretation",
+  "title": {
+    "ko": "표적 추적자와 분자영상·치료 연계",
+    "en": "Targeted Tracers and Links Between Molecular Imaging and Therapy"
+  },
+  "path": "domains/09-clinical-diagnostics/subjects/nuclear-medicine/chapters/pet-interpretation/sections/nuclear-medicine.pet-interpretation.targeted-tracers.json",
+  "learningObjectives": [
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.lo.01",
+      "text": "PSMA와 SSTR 영상의 표적 및 정상 분포를 설명한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.lo.02",
+      "text": "표적 영상의 양성·음성 함정과 병변 간 이질성을 해석한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.lo.03",
+      "text": "추적자 선택과 보완 검사를 임상 의사결정에 연결한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.lo.04",
+      "text": "병변 검출·치료 표적 적합성·선량 및 반응 예측의 차이를 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.001",
+      "type": "heading",
+      "text": "표적이 바뀌면 질문도 바뀐다",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.002",
+      "type": "paragraph",
+      "markdown": "표적 추적자는 특정 분자 구조에 결합하거나 그와 관련된 경로에 참여하는 성질을 이용한다. 영상에 남는 신호에는 표적의 발현뿐 아니라 혈류와 접근성, 결합 및 체내 제거가 함께 관여한다. 따라서 높은 섭취를 표적 단백질의 정확한 개수와 같은 양으로 해석하거나 낮은 섭취를 표적의 완전한 부재로 확정해서는 안 된다. 표적 생물학을 묻는 검사라도 검출·분해능과 배경의 제한을 벗어나는 것은 아니다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.003",
+      "type": "paragraph",
+      "markdown": "FDG의 정상 분포와 검사 조건에서 다룬 포도당 관련 분포와 수용체·막단백질 표적 영상은 서로 다른 관찰을 제공한다. FDG 양성·표적 음성이라는 조합이 가능하고 그 반대도 가능하다. 두 결과 중 한쪽이 반드시 틀렸다고 보는 대신 서로 어떤 경로를 보는지 확인해야 한다. 검사 선택은 더 밝은 영상이 나올 추적자를 찾는 일이 아니라 현재의 진단과 치료 질문에 필요한 분자 정보를 정하는 일이다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.004",
+      "type": "paragraph",
+      "markdown": "표지 핵종과 표적에 결합하는 분자는 구별해야 한다. 같은 핵종을 사용해도 결합 분자가 다르면 분포와 적응이 달라질 수 있고, 같은 계열의 표적을 보는 추적자도 친화도와 배설 경로가 같지 않을 수 있다. 예를 들어 갈륨이나 불소가 붙었다는 이름만으로 검사 목적을 결정할 수 없다. 의뢰와 판독에는 실제 사용한 방사성의약품을 기록하여 그 약제의 정상 분포와 측정 조건을 적용한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.005",
+      "type": "heading",
+      "text": "PSMA 영상의 표적과 함정",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.006",
+      "type": "paragraph",
+      "markdown": "PSMA(prostate-specific membrane antigen)는 세포막에 존재하는 단백질로 많은 전립샘 선암에서 발현이 높아 표적 영상에 이용된다. 그러나 명칭에 전립샘 특이적이라는 표현이 있어도 전립샘암에만 존재하는 표지는 아니다. 다른 종양의 신생혈관이나 일부 양성 과정에서도 섭취가 나타날 수 있다. 따라서 PSMA 추적자가 모인 위치라는 사실만으로 그 병변을 전립샘암 전이라고 확정하지 않고 임상 분포와 대응 구조를 함께 평가한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.007",
+      "type": "paragraph",
+      "markdown": "PSMA 추적자는 정상적으로 침샘과 눈물샘, 신장과 일부 복부 장기 등에 섭취를 보일 수 있다. 약제에 따라 요로 배설과 간담도 배설의 비중이 달라 방광 주변이나 간 병변의 관찰 조건도 달라진다. 같은 PSMA 계열이라는 이유로 서로 다른 약제의 배경이나 SUV를 직접 맞바꾸어 해석하지 않는다. 정상 장기에서 높은 신호는 종양의 존재와 별개이며 치료 표적의 선택성을 생각할 때도 고려해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.008",
+      "type": "paragraph",
+      "markdown": "교감신경절의 섭취는 림프절 전이와 혼동할 수 있는 대표적인 함정이다. 신경절이 놓이는 해부학적 위치와 길거나 쉼표 같은 모양, 주변 구조와의 관계를 확인하면 감별에 도움이 된다. 모양만으로 모든 신호의 원인을 확정하는 것은 아니며, 예상되는 전이 분포와 다른 영상도 함께 검토한다. 밝은 부위를 세기 전에 그것이 실제로 어떤 조직인지 확인하는 원칙은 표적 영상에서도 유지된다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.009",
+      "type": "paragraph",
+      "markdown": "일부 불소 표지 PSMA 추적자에서는 비특이적인 골 섭취가 판독의 어려움을 만들 수 있다. 골절이나 양성 뼈 변화가 섭취를 보일 수 있어 특히 단독 늑골 신호처럼 치료 방향을 바꿀 소견은 주의하여 평가한다. CT나 MRI의 형태와 이전 영상을 대조하며, 섭취 수치 하나로 양성·악성을 완전히 구별할 수 있다고 가정하지 않는다. 약제별 함정과 구조적 근거를 판독의 확실성에 반영한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.010",
+      "type": "paragraph",
+      "markdown": "PSMA 음성도 전립샘암이 없다는 보증은 아니다. 작은 전이는 검출 한계 아래에 있을 수 있고 일부 종양, 특히 신경내분비 성질을 갖는 경우 등에서는 발현이 낮을 수 있다. 간처럼 정상 배경이 높은 부위에서는 저발현 병변이 가려질 수 있어 단면영상이 중요하다. 진단된 암의 모든 병변이 동일하게 표적을 유지한다고 가정하지 않아야 전신 영상의 불일치를 의미 있게 해석할 수 있다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.011",
+      "type": "paragraph",
+      "markdown": "안드로겐 경로를 조절하는 치료는 종양 크기와 별개로 PSMA 발현 및 관찰 섭취에 영향을 줄 수 있다. 치료 시작 이후 신호가 달라졌다면 약물 종류와 검사까지의 시간을 확인한다. 섭취의 증가를 항상 종양량의 증가와 같은 뜻으로 읽거나, 감소를 전부 세포 사멸로 설명하지 않는다. 표적 발현의 변화와 실제 질병 부담의 변화를 구별하는 문제는 표적 영상의 치료반응 평가에서 특히 중요하다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.012",
+      "type": "heading",
+      "text": "소마토스타틴수용체 영상",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.013",
+      "type": "paragraph",
+      "markdown": "소마토스타틴수용체(somatostatin receptor, SSTR), 특히 SSTR2에 대한 친화도를 이용하는 추적자는 잘 분화된 신경내분비종양의 평가에 활용된다. 그러나 신경내분비라는 이름이 붙은 모든 종양이 같은 수용체 분포를 갖는 것은 아니다. 분화도와 증식 특성, 병변 간 이질성이 영상 선택에 영향을 준다. 조직의 등급과 분화, 영상의 표적 섭취는 관련 정보를 주지만 서로를 완전히 대신하는 동일한 지표는 아니다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.014",
+      "type": "paragraph",
+      "markdown": "SSTR PET에서는 비장과 신장, 간 및 뇌하수체·부신 등에 정상 섭취가 보일 수 있다. 이런 배경을 알아야 표적이 보인다는 사실 자체를 병변으로 오인하지 않는다. 추적자의 종류와 영상 시점이 정상 장기의 측정값에 영향을 주므로 모든 환자에게 고정된 정상 SUV를 배정하는 방식도 적절하지 않다. 판독은 예상 분포를 기준으로 국소 구조와 임상 맥락이 어떻게 달라졌는지 묻는 과정이다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.015",
+      "type": "paragraph",
+      "markdown": "췌장 갈고리돌기에는 생리적 SSTR 섭취가 국소적 또는 미만성으로 보일 수 있고 종양의 수치와 겹칠 수 있다. 이 부위의 섭취만으로 신경내분비종양을 확진하지 않는다. CT나 MRI에서 대응하는 구조가 있는지와 시간 경과를 확인해야 한다. 반대로 생리적 섭취가 흔하다는 사실이 해당 위치의 실제 병변 가능성을 없애지는 않으므로 분포와 구조의 일치 여부를 구체적으로 검토한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.016",
+      "type": "paragraph",
+      "markdown": "비장 조직의 높은 섭취는 부비장이나 수술 후 비장 조직이 다른 병변처럼 보이는 문제를 만들 수 있다. 해당 위치의 수술력과 형태, 비장과 유사한 영상 특성을 살피는 것이 도움이 된다. 수용체 발현은 종양만의 현상이 아니므로 염증이나 다른 종양의 가능성도 상황에 따라 고려한다. 하나의 정상 변이를 외워 결론을 고정하기보다 표적·조직·해부학이라는 세 가지 근거를 결합해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.017",
+      "type": "table",
+      "data": {
+        "columns": [
+          "질문",
+          "영상이 주는 정보",
+          "남는 판단"
+        ],
+        "rows": [
+          [
+            "PSMA/SSTR 병변 검출",
+            "표적 관련 분포와 위치",
+            "조직학·정상 변이·검출 한계"
+          ],
+          [
+            "전신 이질성",
+            "고발현·저발현 병변의 불일치",
+            "표본 대표성·추가 평가 필요성"
+          ],
+          [
+            "치료 표적 적합성",
+            "질병 전체의 표적 분포",
+            "환자 상태·치료별 선정 조건"
+          ],
+          [
+            "치료 전달/효과",
+            "진단 영상에서의 분포 단서",
+            "약동학·선량·독성과 임상 성과"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.018",
+      "type": "heading",
+      "text": "전신의 이질성과 보완 검사",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.019",
+      "type": "paragraph",
+      "markdown": "같은 환자의 병변들이 모두 같은 강도로 표적을 발현하지는 않는다. 한 부위의 조직검사에서 수용체나 단백질이 확인되어도 다른 전이 부위가 그 성질을 유지한다고 단정하기 어렵다. 전신 표적 영상은 이러한 공간적 차이를 드러낼 수 있지만 조직의 현미경적 등급을 직접 측정하지는 않는다. 영상에서 유난히 다른 병변이 보이면 기술적 원인과 실제 생물학적 이질성을 함께 검토해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.020",
+      "type": "paragraph",
+      "markdown": "신경내분비종양에서는 수용체 영상과 FDG 영상이 서로 다른 측면을 보여 줄 수 있다. 수용체 섭취가 낮으면서 FDG가 높은 병변은 다른 병변과 다른 성질을 가질 가능성을 제기하여 추가 평가나 표본 위치 선택에 도움이 될 수 있다. 이를 모든 환자에게 두 검사를 의무적으로 시행해야 한다는 규칙으로 바꾸지는 않는다. 추가 분자 정보가 현재의 진단·치료 결정을 실제로 바꿀 것인지가 검사 선택의 기준이다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.021",
+      "type": "paragraph",
+      "markdown": "PSMA 영상에서도 표적이 높은 병변만 눈에 띄면 저발현 병변의 부담을 놓칠 수 있다. 다른 단면영상에서 확인되는 큰 병변과 표적 영상의 불일치, 임상 진행에 비해 적은 신호는 재검토의 이유가 된다. 단순히 두 추적자의 SUV를 비교하여 더 높은 쪽을 더 공격적인 병변이라고 순위 매기지 않는다. 서로 다른 약제의 섭취는 서로 다른 배경과 생체 과정을 포함하기 때문이다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.022",
+      "type": "heading",
+      "text": "검출과 치료 표적 적합성",
+      "level": 2
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.023",
+      "type": "paragraph",
+      "markdown": "진단용 표적 영상에서 병변이 검출된다는 판단과 표적 방사성치료가 적절하다는 판단은 같지 않다. 치료 연결에서는 전신 병변의 표적 분포, 표적이 낮은 중요한 병변의 존재, 정상 장기의 노출 가능성과 환자 상태를 함께 평가한다. 한 병변이 매우 밝다는 사실만으로 모든 질병이 충분히 표적화된다고 보장할 수 없다. 적용 치료와 임상 근거에서 요구하는 선정 조건도 별도로 확인해야 한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.024",
+      "type": "paragraph",
+      "markdown": "테라노스틱스는 관련 표적을 이용한 진단 정보와 치료를 연결하는 접근이다. 진단에서는 양전자 방출 핵종 등을 이용해 분포를 관찰하고, 치료에서는 적절한 방사선 방출 성질을 가진 핵종과 표적 전달체를 활용한다. 같은 표적을 공유하더라도 표지 핵종과 결합 분자가 항상 완전히 같은 것은 아니다. 진단 영상의 분포가 치료 중 전달과 체류를 어느 정도 대표하는지는 별도의 약동학과 선량평가 문제를 포함한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.025",
+      "type": "paragraph",
+      "markdown": "진단 PET의 SUV는 치료 시 종양에 전달될 흡수선량이나 효과를 직접 읽어 주는 숫자가 아니다. 표적 결합 후 체류 시간과 제거, 투여한 치료제의 특성 및 정상 장기의 분포가 관여한다. 따라서 특정 SUV 하나로 치료 용량을 계산하거나 예상 반응을 확정해서는 안 된다. 영상은 환자 선정과 계획에 중요한 정보를 주지만 치료 처방과 안전성 평가는 해당 치료의 전문적 절차에 속한다."
+    },
+    {
+      "id": "nuclear-medicine.pet-interpretation.targeted-tracers.b.026",
+      "type": "paragraph",
+      "markdown": "연속 PET와 치료반응의 해석에서 설명한 FDG의 정량 기준을 PSMA나 SSTR 영상에 그대로 적용할 수는 없다. 추적자와 표적, 치료에 따른 발현 변화가 다르므로 적용 가능한 평가 체계와 검증 범위를 확인한다. 최종 보고에서는 사용한 약제, 임상 질문, 병변과 정상 장기의 분포, 중요한 불일치와 남는 제한을 전달한다. 이렇게 해야 분자영상이 제공한 정보와 그 정보로 정당화할 수 있는 치료 판단의 범위를 구별할 수 있다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "핵의학·의학물리 전문가의 독립 검수 미실시.",
+      "FDG 2025 v3.0 본문 접근 제한: 2015 v2.0에서 확인한 안정적 원리만 활용하고 준비 수치·약물 조정 처방을 제시하지 않음.",
+      "PERCIST 원문 전체 미열람: 공개 초록·측정 정의 및 열람한 공동 지침의 범위에 한정.",
+      "호스트 UI의 실제 클릭·뒤로 가기·스크롤 복원·접근성 검사 미실시."
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation"
+}

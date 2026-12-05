@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "thoracic-surgery.pulmonary-resection.oncologic-selection",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.002",
+      "sourceSha256": "75040bb40a53cc8fc5b2d5c735cefb3a2d09653d56084a201faa40b19a000060",
+      "sourceLengthUtf16": 237,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.003",
+      "sourceSha256": "b7c2854dfcd72426e9ce9dd7b85238a44ab1da0e6fb8b3e97ac268e7c56e9326",
+      "sourceLengthUtf16": 228,
+      "annotations": [
+        {
+          "id": "ann.197176182f33f9abebf8",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 70,
+            "end": 75,
+            "exact": "조직 진단",
+            "prefix": "발 폐종양, 감염·염증성 병변이 감별에 포함된다. ",
+            "suffix": "은 계통과 아형을 확인하고 후속 치료를 정하는 자료"
+          },
+          "conceptId": "reader.section.oncology.principles.staging-and-response",
+          "targetDocumentId": "oncology.principles.staging-and-response"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.005",
+      "sourceSha256": "a3fc807d0dc8f36da4eedb05b87f33c103f43574fbf9bc7dcd958fa011c8a2d3",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.ab13f3b6f8bf8392b33c",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 211,
+            "end": 244,
+            "exact": "연구 당시의 선정 조건을 현재 환자의 실제 범위와 대조한다.",
+            "prefix": "현재 기록의 단계를 이름만으로 일치시키지 않는다. ",
+            "suffix": ""
+          },
+          "level": "key",
+          "reason": "판본 변화 뒤의 연구 적용",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.006",
+      "sourceSha256": "09d9d2fe1b8a8b9f404c446c49a190c7d8d1018351e9d1eef216d51d0564e136",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.007",
+      "sourceSha256": "bf6164e5ad6baba6654197c0d0445fe06e7e31979f09741ed04862e1c43f36e1",
+      "sourceLengthUtf16": 224,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.009",
+      "sourceSha256": "b25236273d42826c7d91ca41993ba4e45df8bbd88b1394ab16b70fdb3729f8c7",
+      "sourceLengthUtf16": 242,
+      "annotations": [
+        {
+          "id": "ann.edacacdd912aa345eca5",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 83,
+            "end": 87,
+            "exact": "구역절제",
+            "prefix": "그러나 종양의 직경이 작다는 사실만으로 쐐기절제나 ",
+            "suffix": "가 적합해지는 것은 아니다. 충분한 폐실질 여유를 "
+          },
+          "conceptId": "reader.phase3.D04.segmentectomy",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.anatomic-resection"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.010",
+      "sourceSha256": "7051652a33ac6937244bf19a17c2e46b980b1e71cc430f7822f12ee5a8242611",
+      "sourceLengthUtf16": 234,
+      "annotations": [
+        {
+          "id": "ann.6e3c7f785e8d979df617",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 201,
+            "end": 226,
+            "exact": "생존, 국소 조절과 기능이 서로 다른 결과변수",
+            "prefix": "한 부피만큼 단순하게 커지지는 않았다. 이 결과는 ",
+            "suffix": "임을 보여준다."
+          },
+          "level": "key",
+          "reason": "시험 결과를 분리하여 해석",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.011",
+      "sourceSha256": "7e1617da66021bda2ab82b8c0b1ccea075376e865abe143df7fc265523ccade6",
+      "sourceLengthUtf16": 230,
+      "annotations": [
+        {
+          "id": "ann.7a0d13ae2afb65f1accd",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 194,
+            "end": 217,
+            "exact": "림프절 음성 확인이라는 무작위 배정의 전제",
+            "prefix": "의 동등성을 입증한 직접 비교로 읽을 수는 없다. ",
+            "suffix": "도 함께 적용해야 한다."
+          },
+          "level": "key",
+          "reason": "소절제 결과 적용의 조건",
+          "reviewStatus": "editorial_draft_not_medically_certified"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.012",
+      "sourceSha256": "de7b3f334092c39b34b44c6cffddd3a54dfb5838c02f926bd9e0fb2bb4713ca4",
+      "sourceLengthUtf16": 243,
+      "annotations": [
+        {
+          "id": "ann.2261e4ab882622769375",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 160,
+            "end": 168,
+            "exact": "심한 기능 저하",
+            "prefix": "가 가능했던 사람을 대상으로 한 계획된 소절제와, ",
+            "suffix": " 때문에 작은 수술만 가능한 사람의 절제는 임상 질"
+          },
+          "conceptId": "reader.section.thoracic-surgery.pulmonary-resection.operability-reserve",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.operability-reserve"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.014",
+      "sourceSha256": "edd11b9eb982301afdd09405706489141517912d8876f90a33222f9c4385f940",
+      "sourceLengthUtf16": 213,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.015",
+      "sourceSha256": "526f1e1f43d43256c8be883891da91a9d54714ba29dc82e976aed4fcbec9503c",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.016",
+      "sourceSha256": "75098f299d93fd2c2120191d42190c0ff855183ea180a3e6bd3356c9bc35d817",
+      "sourceLengthUtf16": 219,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.018",
+      "sourceSha256": "64b19e1d8d57b84149ab0a1f1298ef9796a6700695776d82af8e6c74b7aac537",
+      "sourceLengthUtf16": 220,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.019",
+      "sourceSha256": "b34fb6d72744ddea111983612ee2b98c5732a539e6b0da4e6165330236607376",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.020",
+      "sourceSha256": "d9ad93b143defb9a61b002c92ded0489aa1e929c2a0ec6d96e52ecf37128c708",
+      "sourceLengthUtf16": 215,
+      "annotations": [
+        {
+          "id": "ann.aa35a255fd3ae100efcd",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 80,
+            "end": 85,
+            "exact": "회복 정도",
+            "prefix": " 병리병기와 절제연, 조직형과 치료 관련 표지자, ",
+            "suffix": "가 후속 계획에 정보를 준다. 수술로 얻은 표본을 "
+          },
+          "conceptId": "reader.section.thoracic-surgery.pulmonary-resection.recovery-complications",
+          "targetDocumentId": "thoracic-surgery.pulmonary-resection.recovery-complications"
+        }
+      ]
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.021",
+      "sourceSha256": "95ef1476449c0e9870365cf266bf27aa9d27b0784ec9768f83d01ccd88c92428",
+      "sourceLengthUtf16": 229,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.022",
+      "sourceSha256": "283a788c8a53394958296cb9600751e6502da7d77ccc4af5630854ab3239bc04",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.024",
+      "sourceSha256": "44f4da19b0133228bfa15bf381bc65787957b9b9cfe4519506a65c9d0d05942e",
+      "sourceLengthUtf16": 238,
+      "annotations": []
+    },
+    {
+      "blockId": "thoracic-surgery.pulmonary-resection.oncologic-selection.b.025",
+      "sourceSha256": "4d3e0d825805d2d20a15fc1f3683a9bb6534cf1b1fb0bcdc1378eb9762720d24",
+      "sourceLengthUtf16": 225,
+      "annotations": []
+    }
+  ]
+}

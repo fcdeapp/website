@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "otolaryngology.chapter.rhinology",
+  "subjectId": "otolaryngology",
+  "title": {
+    "ko": "비염·부비동염의 염증과 배출 기능",
+    "en": "Inflammation and Drainage in Rhinitis and Rhinosinusitis"
+  },
+  "status": "partial",
+  "sections": [
+    {
+      "id": "otolaryngology.rhinology.mucosa-drainage",
+      "title": {
+        "ko": "비강·부비동 점막과 점액섬모 청소",
+        "en": "Sinonasal Mucosa and Mucociliary Clearance"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/otolaryngology/chapters/rhinology/sections/otolaryngology.rhinology.mucosa-drainage.json"
+    },
+    {
+      "id": "otolaryngology.rhinology.acute-rhinosinusitis",
+      "title": {
+        "ko": "급성 비부비동염의 경과와 감별",
+        "en": "Course and Differential Diagnosis of Acute Rhinosinusitis"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/otolaryngology/chapters/rhinology/sections/otolaryngology.rhinology.acute-rhinosinusitis.json"
+    },
+    {
+      "id": "otolaryngology.rhinology.chronic-rhinosinusitis",
+      "title": {
+        "ko": "만성 비부비동염의 표현형과 평가",
+        "en": "Phenotypes and Assessment of Chronic Rhinosinusitis"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/otolaryngology/chapters/rhinology/sections/otolaryngology.rhinology.chronic-rhinosinusitis.json"
+    },
+    {
+      "id": "otolaryngology.rhinology.rhinitis-patterns",
+      "title": {
+        "ko": "알레르기·비알레르기 비염의 기전",
+        "en": "Mechanisms of Allergic and Nonallergic Rhinitis"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/otolaryngology/chapters/rhinology/sections/otolaryngology.rhinology.rhinitis-patterns.json"
+    },
+    {
+      "id": "otolaryngology.rhinology.complications-unilateral",
+      "title": {
+        "ko": "합병증과 편측 비부비동 증상의 평가",
+        "en": "Complications and Assessment of Unilateral Sinonasal Symptoms"
+      },
+      "path": "domains/09-clinical-diagnostics/subjects/otolaryngology/chapters/rhinology/sections/otolaryngology.rhinology.complications-unilateral.json"
+    }
+  ]
+}

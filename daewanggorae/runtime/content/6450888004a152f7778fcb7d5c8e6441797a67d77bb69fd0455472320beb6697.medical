@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "neurosurgery.head-injury.primary-secondary",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.002",
+      "sourceSha256": "db09aa93a9a894e3108259c81102f5f2b7bea77053f446a2adc117ba88a446a4",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.003",
+      "sourceSha256": "f92d43c1038f9027f7bb6c749991d7753cc098a39d9bc01eef0f97dd823a301e",
+      "sourceLengthUtf16": 255,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.004",
+      "sourceSha256": "f5ac49b492d46c9646970266ef17190241288e528073a1e85d6fb4e587af8122",
+      "sourceLengthUtf16": 245,
+      "annotations": [
+        {
+          "id": "ann.478d842d09bcc27b4140",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 177,
+            "end": 179,
+            "exact": "좌상",
+            "prefix": " 안쪽의 불규칙한 면에 부딪힌 뇌표면에서는 ",
+            "suffix": "과 미세혈관 파열이 두드러질 수 있다. 한 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s1.l3",
+          "targetDocumentId": "neurosurgery.head-injury.contusion-axonal"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.005",
+      "sourceSha256": "e5b601e583ec5f69e55e31cc8a373025737c3e460c2ce6a250f135c9213feb23",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.007",
+      "sourceSha256": "78815b0226a9d67880955054ba321a894e82ec099cdb4e985a6f4fbeab123e05",
+      "sourceLengthUtf16": 260,
+      "annotations": [
+        {
+          "id": "ann.7e43c0e0af13c086c68b",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 33,
+            "exact": "기계적 변형은 세포막의 이온 투과성과 흥분성 전달을 바꾼다.",
+            "prefix": "",
+            "suffix": " 세포 밖의 글루탐산 증가와 수용체 자극, "
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 판단 조건의 연결을 보여 주는 짧은 구간을 수동 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.008",
+      "sourceSha256": "97befeef2a95b47c62304fd115274bef2f3ca9e69252380053d3c6294fbac303",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.009",
+      "sourceSha256": "516971b72f23f1017bd1f713d872a79780eb0311b4d73970a0b759226a93527e",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.4673bb4937d38b01ffe4",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 106,
+            "end": 114,
+            "exact": "이차 축삭 절단",
+            "prefix": " 변화가 지연되어 나타날 수 있다. 이러한 ",
+            "suffix": "은 충격이 끝난 뒤에도 연결 장애가 진행할 "
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s1.l4",
+          "targetDocumentId": "neurosurgery.head-injury.contusion-axonal"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.010",
+      "sourceSha256": "fe4bd78ac342f8a5e028a97bbcc56e8121858d15b18d1054b4af5c1eece8fdfe",
+      "sourceLengthUtf16": 256,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.011",
+      "sourceSha256": "dfb4268f375ce53ee0649ed85a2149324d4f076e58305fb06cb239072311e45e",
+      "sourceLengthUtf16": 238,
+      "annotations": [
+        {
+          "id": "ann.fc7102b0f7ceb6c75002",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 119,
+            "end": 123,
+            "exact": "두개내압",
+            "prefix": "겹쳐 이차 손상의 악순환을 만든다. 기존의 ",
+            "suffix": " 원리를 적용할 때는 압력 상승 자체뿐 아니"
+          },
+          "kind": "conceptLink",
+          "conceptId": "reader.phase3.D03.s1.l5",
+          "targetDocumentId": "neurosurgery.physiology.intracranial-pressure"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.013",
+      "sourceSha256": "6cafa12f9c0d81688aaa8960921c02732eea7369f0c095cd469c68e28717db25",
+      "sourceLengthUtf16": 244,
+      "annotations": [
+        {
+          "id": "ann.893c322626c82ba5d1f1",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 58,
+            "exact": "저산소혈증은 혈액이 공급할 산소를 줄이고, 저혈압은 손상된 뇌로 혈류를 밀어 넣는 압력의 여유를 줄인다.",
+            "prefix": "",
+            "suffix": " 두 변화가 겹치면 이미 에너지 균형이 흔들"
+          },
+          "kind": "highlight",
+          "level": "key",
+          "reason": "기전 또는 판단 조건의 연결을 보여 주는 짧은 구간을 수동 선택",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.014",
+      "sourceSha256": "216c7e14458ea27d0b43d145ac7659d9dd42541eeaafac45ed6ff6792f644754",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.015",
+      "sourceSha256": "7a86537d03a1809878b083dc728ebd2e9622ac106a860f8d7b26248889e979a3",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.016",
+      "sourceSha256": "1ff31c0a079e46b91038e575559c44120b7ea382ba0a34dc5cec17218c9f07dc",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.018",
+      "sourceSha256": "a9033241203f264eb56d34b9e9b58272a614862917c000e1596614850c0d7fd6",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.019",
+      "sourceSha256": "67176e9bace9f5637c02c40f568bc90a3960a9868996eced99c88e496eb6fcc6",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.020",
+      "sourceSha256": "f5ccc47997f951bb83d32557b19a73b271b33d9edd57a41068a836eab1e6329d",
+      "sourceLengthUtf16": 223,
+      "annotations": []
+    },
+    {
+      "blockId": "neurosurgery.head-injury.primary-secondary.b.021",
+      "sourceSha256": "907a0e6cf03effb0d21e4c71b5f484febc30468d3e4fae96a1f8c5750a43fb6d",
+      "sourceLengthUtf16": 236,
+      "annotations": []
+    }
+  ]
+}

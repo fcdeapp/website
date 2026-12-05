@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "epidemiology.design-measures-causality.trials-randomization",
+  "subjectId": "epidemiology",
+  "chapterId": "design-measures-causality",
+  "title": {
+    "ko": "무작위시험의 배정·추적과 비교",
+    "en": "Allocation, Follow-Up and Comparison in Randomized Trials"
+  },
+  "path": "domains/10-prevention-clerkships/subjects/epidemiology/chapters/design-measures-causality/sections/epidemiology.design-measures-causality.trials-randomization.json",
+  "learningObjectives": [
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.lo.01",
+      "text": "무작위 순서·배정은폐·눈가림을 구분한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.lo.02",
+      "text": "중단·교차·결측과 배정 효과·지속 순응 효과를 연결한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.lo.03",
+      "text": "추정목표·분석 대상·일반화와 위해 평가의 조건을 설명한다."
+    }
+  ],
+  "blocks": [
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.001",
+      "type": "heading",
+      "text": "배정의 효과를 정의하기",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.002",
+      "type": "paragraph",
+      "markdown": "무작위시험은 연구자가 비교할 중재를 정하고 무작위 절차로 배정한 뒤 결과를 추적하는 설계다. 인과적 해석의 장점은 실제로 어떤 사람이 치료를 선택했는지를 통계적으로 설명하는 대신, 배정 과정에서 예후와 중재 선택의 연결을 끊을 수 있다는 데 있다. 그러나 시험이 답하는 질문은 중재의 종류, 비교 조건, 대상자, 결과와 관찰 기간으로 제한된다. 무작위라는 이름만으로 어떤 상황에서도 같은 치료 효과가 존재하거나 모든 결과가 편향 없이 관찰되었다고 결론낼 수 없다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.003",
+      "type": "paragraph",
+      "markdown": "무작위배정과 무작위표집은 기능이 다르다. 전자는 등록된 사람들 사이에서 중재 비교의 근거를 만들고, 후자는 모집단에서 연구 표본이 선택되는 과정에 관련된다. 자발적으로 참여한 제한된 환자에게 무작위로 중재를 배정해도 그들이 모든 환자를 대표하게 되는 것은 아니다. 시험 내부의 비교 타당성과 다른 환자에게 결과를 적용하는 문제를 나누어 검토해야 한다. 일반화의 범위는 실제 참여 기준과 진료 조건, 표적 집단의 차이에 따라 달라진다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.004",
+      "type": "heading",
+      "text": "순서 생성과 배정은폐",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.005",
+      "type": "paragraph",
+      "markdown": "무작위 순서는 다음 배정이 예후나 모집자의 판단에 따라 결정되지 않도록 만들어야 한다. 번갈아 배정하거나 날짜에 따라 배정하는 규칙은 예측 가능하므로 진정한 무작위 절차와 다르다. 적절한 난수 순서를 만들었더라도 모집자가 다음 배정을 미리 알 수 있으면, 등록 시점을 바꾸거나 특정 환자의 참여를 선택해 비교 집단을 달리 만들 수 있다. 순서를 생성하는 일과 그 순서에 접근하지 못하게 하는 일은 서로 연결되지만 별도로 확인해야 하는 단계다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.006",
+      "type": "paragraph",
+      "markdown": "배정은폐는 참여자를 등록하여 배정이 확정될 때까지 다음 중재를 미리 알지 못하게 하는 절차다. 눈가림은 배정 이후 참여자나 진료자, 결과 평가자가 어떤 중재인지 알지 못하도록 하는 절차와 관련된다. 수술과 비수술 비교처럼 중재를 숨기기 어려운 경우에도 배정 전 예측을 막는 절차는 여전히 설계할 수 있다. 은폐가 필요한 시점과 눈가림의 대상을 구분하면, 시험이 공개형이라는 이유로 배정 과정의 선택 가능성을 간과하지 않게 된다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.007",
+      "type": "paragraph",
+      "markdown": "무작위화는 알려지거나 알려지지 않은 예후 요인이 배정과 독립적이도록 설계하지만, 한 번 얻은 작은 표본에서 모든 기초 특성이 같아지게 하지는 않는다. 우연한 차이와 배정 절차의 실패를 구분해야 하며, 기초 특성 표의 P값만으로 절차의 타당성을 인증할 수는 없다. 사전에 계획한 층화나 제한 무작위화는 중요한 변수의 균형을 도울 수 있으나, 제한 방식이 예측 가능성을 높이지 않도록 운영해야 한다. 실제 배정 기록과 절차가 함께 검토되어야 한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.008",
+      "type": "heading",
+      "text": "눈가림과 결과 관찰",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.009",
+      "type": "paragraph",
+      "markdown": "중재를 아는 것은 증상 보고, 동반 치료, 추적 방문과 결과 판정에 영향을 줄 수 있다. 주관적 증상처럼 판단이 개입하는 결과에서는 측정 절차의 차이가 특히 중요할 수 있다. 반면 눈가림이 가능하다는 이유로 모든 측정 문제가 해결되는 것은 아니다. 같은 정의와 관찰 창을 적용하고, 누가 어떤 정보를 이용해 결과를 판정하는지 정해야 한다. 눈가림 여부는 시험 전체를 한 단어로 분류하기보다 참여자·진료자·평가자 각각의 역할에서 확인한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.010",
+      "type": "paragraph",
+      "markdown": "공개형 시험에서는 모든 차이를 편향으로 간주해서도 안 된다. 특정 중재를 권유하거나 제공하는 전략의 효과를 묻는 경우, 그 전략에 따라 실제로 달라지는 행동이 관심 효과에 포함될 수 있다. 반면 배정 사실을 알고 연구 환경에서만 생긴 추가 처치나 차별적 평가가 결과를 바꾸면 다른 문제가 된다. 어느 효과를 목표로 했는지를 명시해야 중재 이후의 차이가 연구 질문의 일부인지, 그 질문에서 벗어난 왜곡인지 판단할 수 있다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.011",
+      "type": "paragraph",
+      "markdown": "복합 결과는 여러 사건을 묶어 사건 수를 늘릴 수 있지만 각 사건이 환자에게 갖는 의미와 발생 빈도가 다르다. 비교의 차이가 경미하고 흔한 사건에서 주로 생겼다면 이를 사망 감소와 같은 의미로 설명할 수 없다. 결과의 정의를 미리 정하고 구성 사건의 방향과 크기를 함께 읽어야 한다. 환자에게 중요한 결과와 측정이 쉬운 대리 지표도 구분한다. 대리 지표가 좋아졌다는 사실을 최종 임상 결과의 개선으로 확대하려면 별도의 타당한 근거가 필요하다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.012",
+      "type": "heading",
+      "text": "순응과 교차가 만드는 다른 질문",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.013",
+      "type": "paragraph",
+      "markdown": "배정된 중재를 중단하거나 다른 중재로 바꾸는 교차는 시험에서 흔히 생길 수 있다. 중재를 권유·배정한 전략의 효과와 정해진 중재를 지속해서 따른 효과는 이때 서로 달라질 수 있다. 치료의도 분석(intention-to-treat, ITT)은 원래 배정한 집단에 따라 비교한다는 원칙으로, 실제 복용이나 교차를 이유로 사람을 반대 집단으로 옮기지 않는다. 이 원칙은 배정 시점의 무작위 비교를 보존하려는 것이며, 중재의 모든 생물학적 효과를 자동으로 추정하는 방법은 아니다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.014",
+      "type": "paragraph",
+      "markdown": "실제로 받은 중재를 기준으로 다시 묶으면 처음의 무작위화가 보장하던 비교가 깨질 수 있다. 부작용이나 악화 때문에 중재를 바꾼 사람과 안정적으로 지속한 사람은 예후가 다를 수 있기 때문이다. 계획을 지킨 사람만 남기는 단순한 순응자 분석도 같은 선택 문제를 가진다. 중재를 지속한 전략의 효과가 중요한 질문이라면, 지속 여부를 결정하는 요인과 그 측정 시점을 고려한 별도의 설계·분석과 가정이 필요하다. 비순응자를 제외했다는 사실만으로 그 효과가 얻어지지는 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.015",
+      "type": "paragraph",
+      "markdown": "ICH E9(R1)의 추정목표(estimand)는 어떤 대상자에서 어떤 중재와 비교 중재, 어떤 결과와 요약 척도를 비교할지, 중단이나 추가 치료 등 중간 사건을 어떻게 다룰지를 명확히 하는 틀이다. 중단 이후의 결과까지 포함하는 질문과 중단하지 않았더라면의 결과를 묻는 질문은 다르다. 먼저 질문을 정하고 그에 맞는 자료를 수집해야 한다. 분석 가능한 자료에 맞춰 사후에 질문을 바꾸면 같은 효과 이름 아래 서로 다른 비교가 보고될 수 있다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.016",
+      "type": "paragraph",
+      "markdown": "중재 중단은 그 이후 결과의 의미를 바꿀 수 있지만, 추적 중단은 의미 있는 결과를 얻지 못하게 만드는 결측 문제다. 약제를 중단한 뒤에도 사전에 정한 결과를 계속 확인할 수 있으며, 그런 결과가 필요한 추정목표에서는 추적을 지속하는 것이 중요하다. 반대로 사망 이후 존재하지 않는 비치명적 기능 점수는 단순한 미측정값과 다르다. 결과가 있었는데 수집하지 못한 것인지, 선택한 질문에서 결과 자체가 존재하지 않는 것인지 구분해야 처리의 전제가 명확해진다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.017",
+      "type": "heading",
+      "text": "결측과 효과 확인",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.018",
+      "type": "paragraph",
+      "markdown": "모든 사람을 원래 배정 집단에 남긴다는 원칙만으로 빠진 결과가 채워지는 것은 아니다. ITT라고 부르는 보고도 결과가 없는 사람을 제외하거나 특정 모형으로 보완할 수 있으므로 실제 분석에 포함한 인원과 가정을 확인해야 한다. 누락된 사람의 예후가 관찰된 사람과 다르면 단순한 완결 사례 분석은 왜곡될 수 있다. 결측의 양 외에도 이유와 시점, 직전 상태를 기록해야 하며, 필요한 경우 다른 합리적 가정에서 결과가 얼마나 바뀌는지 검토한다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.019",
+      "type": "paragraph",
+      "markdown": "효과 확인에는 처음 정한 주요 결과와 시점이 유지되었는지도 포함된다. 많은 결과와 하위집단을 탐색한 뒤 유리한 것만 대표 효과로 보고하면 무작위배정이 그 선택을 정당화해 주지 않는다. 추정·신뢰구간·가설검정의 원리를 전제로 효과의 크기와 불확실성을 읽되, 분석 계획과 실제 보고의 차이도 확인한다. 통계적으로 유의하지 않은 차이가 효과 부재를 증명하지 않으며, 유의한 작은 차이가 환자에게 중요한 이득을 자동으로 뜻하지도 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.020",
+      "type": "paragraph",
+      "markdown": "독립 구성한 가정에서 두 군에 각각 500명을 배정하여 1년 첫 사건을 비교하고, 모든 사람의 결과를 확인했다고 하자. 중재군 40건과 비교군 60건이면 위험은 8%와 12%이고 위험차는 −4%포인트다. 이 계산은 실제 중재나 연구의 효과가 아니다. 원래 배정에 따른 비교인지, 중단과 교차가 얼마나 있었는지, 어떤 결과를 같은 방식으로 확인했는지를 알아야 이 수치가 나타내는 질문을 해석할 수 있다. 숫자만으로 지속 복용의 효과나 개인별 효과를 분리할 수는 없다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.021",
+      "type": "heading",
+      "text": "적용 조건을 보존하기",
+      "level": 2
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.022",
+      "type": "paragraph",
+      "markdown": "시험 결과를 다른 진료 환경에 적용할 때에는 중재의 제공 방식과 동반 치료를 함께 본다. 자주 연락하고 순응을 지원한 조건에서 얻은 효과가 그러한 지원이 없는 환경에서도 유지되는지, 비교군의 표준 진료가 현재 진료와 같은지를 확인한다. 대상자의 기초 위험과 효과를 바꾸는 특성도 다를 수 있다. 무작위화는 시험 안의 배정을 설명하지만, 시험 밖에서 중재가 어떻게 실행되고 어떤 환자에게 제공되는지까지 대신 정하지 않는다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.023",
+      "type": "paragraph",
+      "markdown": "시험의 위해 평가에서도 관찰 기간과 중단 이후 추적이 중요하다. 짧은 추적은 지연된 위해를 충분히 포착하지 못할 수 있고, 부작용 때문에 빠진 사람의 결과를 제외하면 안전성이 좋아 보일 수 있다. 유효성 결과와 위해 결과가 같은 분석 대상과 시간을 사용하는지도 확인해야 한다. 효과와 위해를 한 결론으로 묶기 전에 각각의 분모, 결과 정의와 누락을 정리하면, 무엇이 관찰되었고 무엇이 아직 불확실한지 구분할 수 있다."
+    },
+    {
+      "id": "epidemiology.design-measures-causality.trials-randomization.b.024",
+      "type": "paragraph",
+      "markdown": "무작위시험의 결론은 배정 절차에서 결과 적용까지 이어지는 비교의 연속성으로 평가한다. 참여 자격을 가진 사람이 배정되고, 계획한 질문에 필요한 결과가 추적되며, 그 질문에 맞는 분석이 이루어졌는지 확인한다. 타당도·인과 목표와 결과 적용은 이 내부 비교와 표적 집단의 차이를 연결한다. 설계가 제공한 강점을 유지하면서 실행과 관찰에서 추가된 가정을 밝히는 일이 시험을 근거로 사용하는 데 필요한 조건이다."
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "lastChecked": "2026-12-03",
+    "unresolvedIssues": [
+      "독립 전문의·교육학적 검수 및 실제 호스트 UI 검증 미실시",
+      "역학적 가정·개입 정의와 실제 자료 생성 과정의 적합성은 적용 시 재평가 필요"
+    ]
+  },
+  "copyrightStatus": "independent_editorial_draft_not_a_translation",
+  "relatedLessons": [
+    "biostatistics.inference.uncertainty",
+    "epidemiology.causal-inference.bias-confounding",
+    "clinical-reasoning.diagnostic-process.probability-thresholds"
+  ]
+}

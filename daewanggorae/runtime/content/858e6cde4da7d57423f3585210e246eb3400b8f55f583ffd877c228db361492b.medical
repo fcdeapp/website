@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "epidemiology.design-measures-causality.frequency-time",
+  "offsetBasis": "paragraph.markdown_exact_utf16",
+  "blocks": [
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.002",
+      "sourceSha256": "0d5748ca91a1ec6cbc9f736840ce8c501909d117df9c6eacc28ac6bfe9354935",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.003",
+      "sourceSha256": "287f7002063058b043ea3f2b71a64e6366153d43eb16718f72eee526db7855b5",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.004",
+      "sourceSha256": "a0dc018f2c170e84fd9137ec9d61b7a3ee8b21be6d7e801af0f771be38ada511",
+      "sourceLengthUtf16": 249,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.006",
+      "sourceSha256": "d77bc20bcca794be85f9b86754d1631db4ed5ce3ada131be9ab119dc3db972d0",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.007",
+      "sourceSha256": "46f4604b19b9b2a9fba1620541eb0f47843abd46820138a527c247d21af82cfe",
+      "sourceLengthUtf16": 240,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.008",
+      "sourceSha256": "ebb75c9f005275d8944a3784044209b72e1837dca0e7d54705da72a2c907caeb",
+      "sourceLengthUtf16": 265,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.009",
+      "sourceSha256": "7430221545df82814cbb8114aa42ee6dabd12769fb8df4fc58cb0ef1e193139d",
+      "sourceLengthUtf16": 258,
+      "annotations": [
+        {
+          "id": "ann.9ea96cca0bdd0c6a9208",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 0,
+            "end": 50,
+            "exact": "발생률의 단위에는 시간의 역수가 들어가며 그 자체가 개인의 일정 기간 발병 확률은 아니다.",
+            "prefix": "",
+            "suffix": " 시간에 따라 발생 강도가 변하거나 경쟁 사"
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.010",
+      "sourceSha256": "316fc654a51f075133b415f2cb11e674bca1e87fc689262a0f343150abf1bf8d",
+      "sourceLengthUtf16": 268,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.012",
+      "sourceSha256": "29cac8874deed736dc3a19bc0b1bda14bd30b9e6610fa03d7a1383815f2c54e8",
+      "sourceLengthUtf16": 246,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.013",
+      "sourceSha256": "d7669dcda90505f9c6d927a1dc47bdcfa7b5dde037c11ce05d5cb0e6f34715fa",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.014",
+      "sourceSha256": "ed1264ad42d70185798d85766f680bbe52fe8130e733d4b9e6055681e2c05947",
+      "sourceLengthUtf16": 254,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.016",
+      "sourceSha256": "28d8d2e578cc850afce0c1bdacb20201842195d5a2a0a49f65df6d2931748fb7",
+      "sourceLengthUtf16": 245,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.017",
+      "sourceSha256": "5f5b887dcbb3d8a79ff7da973ba9f8a19736ab8f9f71b83dfec6d37ec2562f87",
+      "sourceLengthUtf16": 239,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.018",
+      "sourceSha256": "2c3f635ad9eef1cde4fe9cf08e8dc702cad318fe54b288cd7aa5732f75ff99cc",
+      "sourceLengthUtf16": 237,
+      "annotations": [
+        {
+          "id": "ann.c1e8526928f4dda4a668",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 49,
+            "end": 116,
+            "exact": "같은 비율이라도 한쪽에서는 증상이 심해져 중단하고 다른 쪽에서는 회복하여 중단했다면 남은 집단의 비교가 달라질 수 있다.",
+            "prefix": "락에 따른 편향이 없다고 판단할 수 없다. ",
+            "suffix": " 탈락의 시점과 이유, 그 직전 상태를 살펴"
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.020",
+      "sourceSha256": "43eb80a79654cd7a3c5157b9cc4f9040011460e3c504078fa93ca89ada44ea50",
+      "sourceLengthUtf16": 257,
+      "annotations": [
+        {
+          "id": "ann.42d100b167eb6cf86ba0",
+          "kind": "highlight",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 101,
+            "end": 134,
+            "exact": "이 사망은 단순히 연락이 끊겨 상태를 모르는 경우와 다르다.",
+            "prefix": " 이후 그 질환의 발생을 경험할 수 없다. ",
+            "suffix": " 실제 환경에서 일정 기간 안에 관심 질환을"
+          },
+          "level": "key",
+          "reason": "분모·설계·비교·인과 가정의 중요한 관계를 수동 선별",
+          "reviewStatus": "editorial_draft"
+        }
+      ]
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.021",
+      "sourceSha256": "0899cc00bfe5395e8c69c18ff7331e334aa2cbd01f1f904404cde5330c07850c",
+      "sourceLengthUtf16": 242,
+      "annotations": []
+    },
+    {
+      "blockId": "epidemiology.design-measures-causality.frequency-time.b.022",
+      "sourceSha256": "eee8517fa55fb1522dab34150e4f4f03da5d14242aaea51885ed4c66a5a4e2d2",
+      "sourceLengthUtf16": 232,
+      "annotations": [
+        {
+          "id": "ann.60c7590a3327f41d6888",
+          "kind": "conceptLink",
+          "selector": {
+            "type": "TextPositionAndQuote",
+            "offsetUnit": "utf16",
+            "start": 117,
+            "end": 136,
+            "exact": "코호트·환자대조군 연구의 표본 구성",
+            "prefix": " 지표처럼 놓으면 비교의 의미가 흐려진다. ",
+            "suffix": "은 이러한 시간과 분모가 실제 연구 표집에 "
+          },
+          "conceptId": "reader.section.epidemiology.design-measures-causality.observational-designs",
+          "targetDocumentId": "epidemiology.design-measures-causality.observational-designs"
+        }
+      ]
+    }
+  ]
+}
