@@ -197,7 +197,7 @@ export default function Home() {
           </motion.div>
           </div>
           <div className={styles.howVideo}>
-            <VideoDemo name="discovery-fillet" title={copy("Collect a word from a photo")}
+            <VideoDemo name="discovery-waffle" title={copy("Collect a word from a photo")}
               description={copy("A dessert photo is analysed, an object is selected, and its cutout is saved to the vocabulary collection.")} />
           </div>
         </section>
@@ -211,7 +211,7 @@ export default function Home() {
             {SCREENS.map((screen) => (
               <motion.figure key={screen.src} variants={rise}>
                 {screen.src === SCREENS[2].src ? (
-                  <VideoDemo name="discovery-waffle" title={copy("Moments worth keeping")} compact clickToToggle
+                  <VideoDemo name="tactile-fillet" title={copy("Moments worth keeping")} compact clickToToggle
                     caption={copy("3D & word cards")}
                     description={copy("A cake turns in 3D, followed by a collection of photo word cards.")} />
                 ) : <button
