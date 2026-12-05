@@ -1,0 +1,1 @@
+A4 210 × 297 mm. 13 editable SVGs. Fonts: Lato and Noto Sans CJK KR (SIL OFL). Install fonts for matching rendering. Illustrations are symbolic, not diagnostic anatomy plates. Proposed palette. No raster assets.
