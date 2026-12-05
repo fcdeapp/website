@@ -145,6 +145,10 @@ export function Textbook() {
   const track =
     chosenTrack || courseOf(r.data?.domains.find((d) => d.id === domain));
   const domains = r.data?.domains.filter((d) => courseOf(d) === track) || [];
+  if(params.get('embed')==='app' && domain) return r.data
+    ? <TextbookDownload catalog={r.data} domainId={domain} initialOpen/>
+    : <State error={r.error} retry={r.retry}/>;
+
   return (
     <>
       <Heading title="교과서" />

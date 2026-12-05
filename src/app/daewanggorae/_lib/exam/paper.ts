@@ -1,4 +1,5 @@
-import { collectPaperNotices, PAPER_COPYRIGHT } from "./notices";
+import { PDF_COPYRIGHT_CSS, pdfCopyrightMarkup } from '../pdfCopyright';
+import { collectPaperNotices } from "./notices";
 import { safeNoteLink } from "../questions/presentation";
 import { medicalSectionOf, medicalSectionTitle, type MedicalSection } from "./medicalSections";
 import { matchesScience } from "./selection";
@@ -447,7 +448,7 @@ export function paperDocument(questions: PaperQuestion[], settings: PaperSetting
   const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
   if(settings.course === "medicine" && settings.medicalPurpose === "kmle" && settings.medicalSection && settings.medicalSection !== "all" && questions.some(q=>q.medicalSection!==settings.medicalSection))
     throw new Error("선택한 국시 과목과 문항 구성이 다릅니다.");
-  return `<!doctype html><html lang="ko" data-kind="${settings.kind || "questions"}" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${paperEvidenceCSS(extensionCSS)}${PAPER_CSS}${FORECAST_CSS}.forecast-page .forecast-report{font-size:calc(var(--u)*4.6)}.forecast-page .forecast-report h2{font-size:calc(var(--u)*6.5);margin-bottom:calc(var(--u)*4)}.forecast-page .forecast-report svg{width:100%;height:auto;max-height:none}.forecast-page .forecast-metrics dd{font-size:calc(var(--u)*7)}.forecast-page .forecast-metrics dt,.forecast-page .forecast-note,.forecast-page .forecast-comparison{font-size:calc(var(--u)*4)}.forecast-page .forecast-bands{font-size:calc(var(--u)*4.9)}.forecast-page .forecast-bands th,.forecast-page .forecast-bands td{padding:calc(var(--u)*3.2) calc(var(--u)*2)}.forecast-page .forecast-footnote{font-size:calc(var(--u)*3.6)}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
+  return `<!doctype html><html lang="ko" data-kind="${settings.kind || "questions"}" data-size="${settings.size}" style="--sheet:${sheet}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(title || "문제지")}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${paperEvidenceCSS(extensionCSS)}${PAPER_CSS}${FORECAST_CSS}${PDF_COPYRIGHT_CSS}.forecast-page .forecast-report{font-size:calc(var(--u)*4.6)}.forecast-page .forecast-report h2{font-size:calc(var(--u)*6.5);margin-bottom:calc(var(--u)*4)}.forecast-page .forecast-report svg{width:100%;height:auto;max-height:none}.forecast-page .forecast-metrics dd{font-size:calc(var(--u)*7)}.forecast-page .forecast-metrics dt,.forecast-page .forecast-note,.forecast-page .forecast-comparison{font-size:calc(var(--u)*4)}.forecast-page .forecast-bands{font-size:calc(var(--u)*4.9)}.forecast-page .forecast-bands th,.forecast-page .forecast-bands td{padding:calc(var(--u)*3.2) calc(var(--u)*2)}.forecast-page .forecast-footnote{font-size:calc(var(--u)*3.6)}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${questions.map((q) => q.html).join("")}</div><main class="pages" id="pages"></main></body></html>`;
 }
 
 // ── Laying the questions onto pages ──────────────────────────────────────────
@@ -607,14 +608,28 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
         append(entry);previous=note.number;
       }
       append(el(doc,'p','notice-rights','외부 자료의 저작권과 이용 조건은 위 출처·라이선스 표기를 따릅니다.'));
-      append(el(doc,'p','notice-copyright',PAPER_COPYRIGHT));
+      append(el(doc,'div','notice-copyright',pdfCopyrightMarkup('exam')));
       if(pages.querySelectorAll('.notice-entry').length!==notices.length)throw new Error('자료 안내 누락');
     } else if(last) {
-      const check=el(doc,'div','check',`<p>* 확인 사항</p><p>${reminder}</p><p>${PAPER_COPYRIGHT}</p>`);last.append(check);
+      const check=el(doc,'div','check',`<p>* 확인 사항</p><p>${reminder}</p>${pdfCopyrightMarkup('exam')}`);last.append(check);
       const room=last.getBoundingClientRect().bottom-check.getBoundingClientRect().height;
       const content=[...last.querySelectorAll<HTMLElement>('article.q')].reduce((bottom,q)=>Math.max(bottom,q.getBoundingClientRect().bottom),0);
       if(content>room-8){check.remove();const page=questionPage(doc,settings,++folio);page.querySelectorAll('.col')[1].append(check);pages.append(page);}
     }
+  }
+  // Use remaining space on the final sheet; reserve a new sheet only when it would overlap content.
+  if(!pages.querySelector('.pdf-copyright')) {
+  const finalPage=pages.lastElementChild as HTMLElement|null;
+  const rights=el(doc,'div','paper-copyright',pdfCopyrightMarkup('exam'));
+  rights.style.cssText='position:absolute;bottom:0;left:0;right:0;background:#fff;z-index:1';
+  finalPage?.querySelector('.inner')?.append(rights);
+  const occupied=finalPage ? [...finalPage.querySelectorAll<HTMLElement>('article.q,.check,.notice-body>*')]
+    .reduce((bottom,node)=>Math.max(bottom,node.getBoundingClientRect().bottom),0) : Infinity;
+  if(!finalPage || occupied+16>rights.getBoundingClientRect().top){
+    rights.remove();
+    const page=questionPage(doc,settings,++folio);page.classList.add('copyright-page');
+    page.querySelector('.cols')?.remove();page.querySelector('.inner')!.append(rights);pages.append(page);
+  }
   }
   auditPaper(doc, expected);
   if (fitStyle) fitStyle.textContent = previewFit;

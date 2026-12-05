@@ -204,3 +204,13 @@ test('automatic additions honor existing paper groups and exported groups match 
  const added=randomScoredSelection(pair.map(id=>({id,points:1})),10,10,Math.random,[pair[0]]);
  assert.equal(added.length,0);
 });
+test('PDF rights footer embeds a complete QR PNG and keeps support and external-license notices',()=>{
+ const {pdfCopyrightMarkup}=require('../_lib/pdfCopyright.ts');
+ for(const kind of ['textbook','exam']){
+  const html=pdfCopyrightMarkup(kind),encoded=html.match(/src="data:image\/png;base64,([^"]+)"/)[1];
+  assert.equal(Buffer.from(encoded,'base64').toString('base64'),encoded);
+  assert.equal(Buffer.from(encoded,'base64').subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.match(html,/https:\/\/website.fcde.app\/daewanggorae\/support/);
+  assert.match(html,/주식회사 파사드커넥트/);assert.match(html,/해당 라이선스/);
+ }
+});

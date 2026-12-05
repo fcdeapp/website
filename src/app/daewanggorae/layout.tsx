@@ -10,10 +10,8 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <Shell>
-      <Suspense fallback={<State />}>
-        {children}
-      </Suspense>
-    </Shell>
+    <Suspense fallback={<State />}><Shell>
+      <Suspense fallback={<State />}>{children}</Suspense>
+    </Shell></Suspense>
   );
 }

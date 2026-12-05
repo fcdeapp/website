@@ -6,7 +6,7 @@ const ts=require('typescript');
 const vm=require('node:vm');
 function fixture(blocks){
  const data={'references/references.json':{references:[]},'lesson.json':{id:'lesson',title:{ko:'실제 제목',en:'Title'},blocks,learningObjectives:[],keyFacts:['정리'],glossary:[],references:[]}};
- const mocks={'./content':{content:{read:async p=>{if(!data[p])throw Error('missing '+p);return data[p]}},fileURL:async p=>'/'+p},'./bookCovers':{bookCover:()=>undefined},'./diagrams/validate':{},'./diagrams/responsive':{},'./diagrams/svg':{},'./textbookPrintStyle':{textbookPrintCSS:''}};
+ const mocks={'./pdfCopyright':{PDF_COPYRIGHT_CSS:'',pdfCopyrightMarkup:()=>'<footer>저작권 보호 센터</footer>'},'./content':{content:{read:async p=>{if(!data[p])throw Error('missing '+p);return data[p]}},fileURL:async p=>'/'+p},'./bookCovers':{bookCover:()=>undefined},'./diagrams/validate':{},'./diagrams/responsive':{},'./diagrams/svg':{},'./textbookPrintStyle':{textbookPrintCSS:''}};
  const exports={};
  const code=ts.transpileModule(fs.readFileSync(path.join(__dirname,'../_lib/textbookPrint.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  vm.runInNewContext(code,{exports,require:p=>mocks[p],location:{origin:'https://example.com'},URL,Intl,Date,AbortController,DOMException,setTimeout,clearTimeout});

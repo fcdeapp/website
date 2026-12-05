@@ -17,4 +17,12 @@ aside,aside.objectives{background:transparent;border-left:0;border-top:1px solid
 table{border-top:1px solid #555;border-bottom:1px solid #888;font-size:9.5pt}th{background:white;font-weight:500;font-family:Arial,'Apple SD Gothic Neo',sans-serif}th,td{border-color:#d5d5d5;padding:7px 9px}.references{border-color:#aaa;font-size:8pt}dl>div{display:grid;grid-template-columns:minmax(44px,auto) 1fr;gap:14px;align-items:baseline;margin:5px 0}dd{margin:0}dt{font-size:9pt}.colophon{font-size:9pt}
 @media print{main{margin:0;padding:0}.lesson-title{padding-bottom:14px}body{color:#222}}
 @media screen and (max-width:700px){main{padding:24px 20px}.lesson-title h1{font-size:18pt}}
+
+/* Main text and a smaller study margin follow the same flow across printed pages. */
+.contents-columns{column-count:2;column-gap:10mm}.contents-columns h3{break-after:avoid}.contents-columns li{break-inside:avoid}.contents a{gap:10px}.contents li{font-size:9pt;line-height:1.6}
+.lesson-columns{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:7mm;align-items:start}.lesson-main,.lesson-margin{min-width:0}.lesson-margin{font-size:8.5pt;line-height:1.75;border-left:1px solid #ddd;padding-left:4mm}.lesson-margin h2{font-size:10pt;margin:24px 0 10px}.lesson-margin h4{font-size:9pt}.lesson-margin aside{margin:0 0 24px;padding:0 0 16px;border-top:0}.lesson-margin ol{padding-left:17px}.lesson-margin li{margin:7px 0}.lesson-margin p{margin-bottom:7px}.lesson-main table{font-size:8.5pt}.lesson-main th,.lesson-main td{padding:6px}.lesson-main .formula{font-size:9pt}.lesson-main .katex-display{overflow-wrap:anywhere}.lesson{margin-top:48px;padding-top:24px;border-top:1px solid #ddd}.lesson-main .block:has(>h2):not(:first-child){break-after:avoid}.lesson-main .block:has(>h1){break-before:page}
+.cover{margin:-18mm -22mm 0;height:auto;aspect-ratio:210/297;break-after:page}.cover img{display:block;width:100%;height:100%;object-fit:contain}.lesson-title{break-inside:avoid}
+@media print{.cover{margin:0;width:210mm;height:297mm;aspect-ratio:auto}.lesson{break-before:page;margin:0;padding:0;border:0}.lesson-columns{display:grid}.lesson-margin{font-size:8.5pt}.contents-columns{column-count:2}}
+@page:first{margin:0;@bottom-left{content:none;border:0}@bottom-right{content:none;border:0}}
+@media screen and (max-width:700px){main{padding:24px 14px}.cover{margin:-24px -14px 0}.lesson-columns{column-gap:14px}.lesson-margin{padding-left:10px}.lesson-main{font-size:10pt}.lesson-margin{font-size:8pt}.contents-columns{column-gap:18px}}
 `;

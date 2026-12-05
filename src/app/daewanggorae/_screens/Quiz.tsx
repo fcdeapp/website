@@ -164,7 +164,11 @@ function Question({
           <p>정답: {q.options.findIndex((o) => o.id === grading?.answer) + 1}번</p>
           <Text text={grading!.explanation} />
           <QuestionMedia media={grading?.media} stage="explanation" />
-          <div className={s.actions}>
+
+        </section>
+      ) : null}
+      <div className={paper.actionBar} aria-label="문제풀이 도구">
+        {submitted ? <>
             {position < total - 1 ? (
               <button className={s.primary} onClick={next}>
                 다음 문항
@@ -180,9 +184,7 @@ function Question({
             {!!q.lessonId && <Link className={s.button} href={url("lesson", q.lessonId)}>
               관련 교과서 읽기
             </Link>}
-          </div>
-        </section>
-      ) : (
+                  </> : (
         <button
           disabled={!selected || busy}
           className={s.primary}
@@ -190,8 +192,7 @@ function Question({
         >
           {busy ? "채점 중" : "답안 제출"}
         </button>
-      )}
-      <div className={s.actions}>
+        )}
         <button
           onClick={() => {
             const prev = records["bookmark:question:" + q.id];
@@ -208,13 +209,14 @@ function Question({
             ? "북마크 해제"
             : "문항 북마크"}
         </button>
+      {q.format === "v2" && <button onClick={() => {try {openQuestionPrint([q]);} catch(e) {setError(String(e));}}}>문항 인쇄</button>}
       </div>
       {error && (
         <p className={s.error} role="alert">
           {error}
         </p>
       )}
-      {q.format === "v2" && <button onClick={() => {try {openQuestionPrint([q]);} catch(e) {setError(String(e));}}}>문항 인쇄</button>}
+
     </div>
   );
 }

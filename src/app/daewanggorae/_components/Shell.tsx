@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import {
   BookOpen,
@@ -29,6 +29,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         .register("/daewanggorae/sw.js", { scope: "/daewanggorae/" })
         .catch(() => {});
   }, []);
+  const params = useSearchParams();
   const path = usePathname(),
     records = useRecords();
 
@@ -61,7 +62,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             path,
           ))
       : path === "/daewanggorae";
-  if(path.replace(/\/$/, '') === '/daewanggorae/practice')return <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko"><main id="whale-content" style={{padding:16}}>{children}</main></div>;
+  if(path.replace(/\/$/, '') === '/daewanggorae/practice' || (path.replace(/\/$/, '') === '/daewanggorae/textbook' && params.get('embed')==='app'))return <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko"><main id="whale-content" style={{padding:16}}>{children}</main></div>;
   return (
     <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko">
       <Suspense fallback={null}>
