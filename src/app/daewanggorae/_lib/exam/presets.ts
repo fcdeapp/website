@@ -2,7 +2,7 @@ import { getCatalog, getManifest } from '../content';
 import type { Catalog } from '../types';
 import audit from './eligibility.generated.json';
 import { matchesMedicalSection } from './medicalSections';
-import { randomScoredSelection } from './selection';
+import { randomScoredSelection, hasSimilarityConflict } from './selection';
 import { defaultSettings, type PaperSettings } from './paper';
 export type PracticePaper = 'medicine' | 'mdeet';
 export const practicePapers = {
@@ -23,17 +23,17 @@ export function createPracticePaper(catalog: Catalog, paper: PracticePaper, rand
   if(paper==='mdeet'){
     const points: Record<string,number>=audit.points;
     const ids=randomScoredSelection(pool.map(q=>({id:q.id,points:points[q.id]})),count,120,random);
-    if(ids.reduce((sum,id)=>sum+points[id],0)!==120)throw new Error('120점 시험지를 구성하지 못했습니다. 시험지 만들기에서 범위를 확인해 주세요.');
+    if(ids.length!==count || ids.reduce((sum,id)=>sum+points[id],0)!==120)throw new Error('120점 시험지를 구성하지 못했습니다. 시험지 만들기에서 범위를 확인해 주세요.');
     return ids;
   }
-  const ids=pool.map(q=>q.id);
-  for(let i=ids.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
-  return ids.slice(0,count);
+  const ids=randomScoredSelection(pool.map(q=>({id:q.id,points:1})),count,count,random);
+  if(ids.length!==count)throw new Error('유사 문항을 제외하면 문항이 부족합니다. 시험지 만들기에서 범위를 넓혀 주세요.');
+  return ids;
 }
 export function validPracticePaper(catalog: Catalog, paper: PracticePaper, ids: unknown): ids is string[] {
   if(!Array.isArray(ids)||ids.length!==practicePapers[paper].count||new Set(ids).size!==ids.length)return false;
   const allowed=new Set(practicePool(catalog,paper).map(q=>q.id));
-  if(!ids.every(id=>typeof id==='string'&&allowed.has(id)))return false;
+  if(!ids.every(id=>typeof id==='string'&&allowed.has(id)) || hasSimilarityConflict(ids))return false;
   const points: Record<string,number>=audit.points;
   return paper!=='mdeet'||ids.reduce((sum,id)=>sum+points[id],0)===120;
 }

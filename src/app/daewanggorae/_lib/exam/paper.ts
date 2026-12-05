@@ -380,6 +380,7 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 .notice-entry { display:grid; grid-template-columns:calc(var(--u)*17) 1fr; gap:calc(var(--u)*3); margin:calc(var(--u)*4) 0; break-inside:avoid }
 .notice-entry b { font-weight:700 }
 .notice-entry a { color:inherit; text-decoration:underline }
+.notice-url { font-size:.85em; overflow-wrap:anywhere }
 .notice-rights { padding-top:calc(var(--u)*5); border-top:calc(var(--u)*.2) solid #aaa }
 .notice-copyright { padding-top:calc(var(--u)*4); font-size:calc(var(--u)*3.5) }
 .check p { margin: 0 }

@@ -1,0 +1,302 @@
+{
+  "question.kmle.general.return01.mixed-acid-base.001": [
+    "r0944-acid-base"
+  ],
+  "question.kmle.general.return01.hypovolemic-hyponatremia.001": [
+    "r0944-hypovolemia"
+  ],
+  "question.kmle.general.return01.loading-maintenance.001": [
+    "r0944-pk-dose"
+  ],
+  "question.kmle.general.return01.resuscitation-reassessment.001": [
+    "r0944-shock"
+  ],
+  "question.kmle.general.return01.transfusion-dyspnea.001": [
+    "r0944-transfusion-taco"
+  ],
+  "question.kmle.general.return01.refeeding-electrolytes.001": [
+    "r0944-refeeding"
+  ],
+  "question.kmle.general.return01.positive-test-probability.001": [
+    "r0944-bayes"
+  ],
+  "question.kmle.general.return01.confounding-strata.001": [
+    "r0944-confounding"
+  ],
+  "question.kmle.general.return01.absolute-treatment-benefit.001": [
+    "r0944-nnt"
+  ],
+  "question.kmle.general.return01.decision-capacity.001": [
+    "r0944-capacity"
+  ],
+  "question.return02.general.loading-maintenance.001": [
+    "r0944-pk-half-life"
+  ],
+  "question.return02.general.mixed-acid-base.001": [
+    "r0944-acid-base-diarrhea"
+  ],
+  "question.return02.general.inflammatory-iron.001": [
+    "r0944-iron"
+  ],
+  "question.return02.general.immune-complex.001": [
+    "r0944-immune-complex"
+  ],
+  "question.return02.general.transfusion-overload.001": [
+    "r0944-transfusion-hemolysis"
+  ],
+  "question.return02.general.pseudohyperkalemia.001": [
+    "r0944-pseudo-k"
+  ],
+  "question.return02.general.negative-posttest.001": [
+    "r0944-bayes"
+  ],
+  "question.return02.general.partial-verification.001": [
+    "r0944-verification-bias"
+  ],
+  "question.return02.general.randomized-risk-ratio.001": [
+    "r0944-itt"
+  ],
+  "question.return02.general.oxygen-transport.001": [
+    "r0944-co"
+  ],
+  "question.medical-general.return03.mixed-acid-base.001": [
+    "r0944-acid-base-albumin"
+  ],
+  "question.medical-general.return03.fick-cardiac-output.001": [
+    "r0944-fick"
+  ],
+  "question.medical-general.return03.transfusion-pulmonary-edema.001": [
+    "r0944-transfusion-delayed"
+  ],
+  "question.medical-general.return03.loading-maintenance.001": [
+    "r0944-pk-oral-bioavailability"
+  ],
+  "question.medical-general.return03.positive-predictive-value.001": [
+    "r0944-diagnostic-specificity"
+  ],
+  "question.medical-general.return03.pseudohyperkalemia.001": [
+    "r0944-pseudo-k"
+  ],
+  "question.medical-general.return03.inflammatory-iron-restriction.001": [
+    "r0944-inflammation-coexisting-iron-test"
+  ],
+  "question.medical-general.return03.glucocorticoid-stress.001": [
+    "r0944-adrenal"
+  ],
+  "question.medical-general.return03.age-confounding.001": [
+    "r0944-effect-modification"
+  ],
+  "question.medical-general.return03.capacity-appreciation.001": [
+    "r0944-capacity"
+  ],
+  "question.medical-general.return04.mixed-acid-base.001": [
+    "r0944-acid-base-toxicology"
+  ],
+  "question.medical-general.return04.heparin-thrombocytopenia.001": [
+    "r0944-hit"
+  ],
+  "question.medical-general.return04.volume-clearance-dosing.001": [
+    "r0944-pk-dose"
+  ],
+  "question.medical-general.return04.transfusion-pulmonary-edema.001": [
+    "r0944-transfusion-citrate"
+  ],
+  "question.medical-general.return04.glove-contact-hypersensitivity.001": [
+    "r0944-contact"
+  ],
+  "question.medical-general.return04.warm-hemolysis-mechanism.001": [
+    "r0944-hemolysis"
+  ],
+  "question.medical-general.return04.screening-overdiagnosis.001": [
+    "r0944-overdiagnosis"
+  ],
+  "question.medical-general.return04.pseudohyponatremia-method.001": [
+    "r0944-pseudo-na"
+  ],
+  "question.medical-general.return04.severity-confounding.001": [
+    "r0944-confounding-standardization"
+  ],
+  "question.medical-general.return04.carbon-monoxide-oxygen.001": [
+    "r0944-oxygen-methemoglobin"
+  ],
+  "question.electrolytes.acid-base.mixed-alkalosis-hypercapnia.return05.001": [
+    "r0944-acid-base"
+  ],
+  "question.transfusion-medicine.reactions.nonhydrostatic-lung-injury.return05.001": [
+    "r0944-transfusion-trali"
+  ],
+  "question.electrolytes.potassium.ecg-directed-stabilization.return05.001": [
+    "r0944-hyper-k"
+  ],
+  "question.pharmacology.adverse-effects.heparin-thrombosis-response.return05.001": [
+    "r0944-hit-probability"
+  ],
+  "question.pharmacology.renal-handling.creatinine-secretion-discordance.return05.001": [
+    "r0944-creatinine"
+  ],
+  "question.preventive-medicine.occupational-exposure.hbv-documented-response.return05.001": [
+    "r0944-hbv"
+  ],
+  "question.evidence-based-medicine.effects.benefit-harm-absolute.return05.001": [
+    "r0944-nnt"
+  ],
+  "question.critical-care.shock.initial-vasopressor-selection.return05.001": [
+    "r0944-shock-vasopressin"
+  ],
+  "question.physiology.respiratory.hypoxemia-alveolar-gradient.return05.001": [
+    "r0944-aa-gradient"
+  ],
+  "question.laboratory-medicine.electrolytes.lipemia-sodium-discordance.return05.001": [
+    "r0944-hyperglycemic-sodium"
+  ],
+  "question.medical-law.return06.records.sibling-agent.001": [
+    "r0944-records"
+  ],
+  "question.medical-law.return06.consent.surgeon-change.001": [
+    "r0944-surgery-consent"
+  ],
+  "question.medical-law.return06.emergency.transfer-duty.001": [
+    "r0944-transfer"
+  ],
+  "question.medical-law.return06.infection.military-notification.001": [
+    "r0944-infection-report"
+  ],
+  "question.medical-law.return06.hiv.anonymous-confirmation.001": [
+    "r0944-hiv"
+  ],
+  "question.medical-law.return06.narcotics.broken-ampoule.001": [
+    "r0944-narcotics"
+  ],
+  "question.medical-law.return06.blood.fatal-reaction.001": [
+    "r0944-blood-report"
+  ],
+  "question.medical-law.return06.insurance.excess-payment-refund.001": [
+    "r0944-insurance-refund"
+  ],
+  "question.medical-law.return06.lifesustaining.prior-wishes.001": [
+    "r0944-family-wishes"
+  ],
+  "question.medical-law.return06.healthpromotion.smoking-room.001": [
+    "r0944-smoking"
+  ],
+  "question.medical-law.consent.intraoperative-change.return07.001": [
+    "r0944-consent-emergency-exception"
+  ],
+  "question.medical-law.emergency.safe-transfer.return07.001": [
+    "r0944-transfer-cost"
+  ],
+  "question.medical-law.infection.reporting-grade2.return07.001": [
+    "r0944-infection-report"
+  ],
+  "question.medical-law.hiv.result-notification.return07.001": [
+    "r0944-hiv"
+  ],
+  "question.medical-law.blood.fatal-transfusion-report.return07.001": [
+    "r0944-blood-monthly-report"
+  ],
+  "question.medical-law.end-of-life.dying-assessment.return07.001": [
+    "r0944-dying"
+  ],
+  "question.medical-law.insurance.third-party-recovery.return07.001": [
+    "r0944-insurance-recourse"
+  ],
+  "question.medical-law.narcotics.stolen-stock.return07.001": [
+    "r0944-narcotics"
+  ],
+  "question.medical-law.health-promotion.smoking-room-location.return07.001": [
+    "r0944-smoking-rooftop"
+  ],
+  "question.medical-law.regional-health.outreach-screening.return07.001": [
+    "r0944-outreach"
+  ],
+  "question.medical-law.certificates.substitute-physician.return08.001": [
+    "r0944-death-certificate"
+  ],
+  "question.medical-law.records.designated-proxy.return08.001": [
+    "r0944-records"
+  ],
+  "question.medical-law.emergency.unconscious-companion.return08.001": [
+    "r0944-emergency-consent"
+  ],
+  "question.medical-law.emergency.transfer-support.return08.001": [
+    "r0944-transfer-support-system"
+  ],
+  "question.medical-law.infection.measles-suspected-report.return08.001": [
+    "r0944-lab-confirmation-reporting-chain"
+  ],
+  "question.medical-law.hiv.notification-recipient.return08.001": [
+    "r0944-hiv"
+  ],
+  "question.medical-law.end-of-life.conflicting-family-statements.return08.001": [
+    "r0944-family-wishes"
+  ],
+  "question.medical-law.blood.adverse-event-reporting-deadline.return08.001": [
+    "r0944-blood-report"
+  ],
+  "question.medical-law.narcotics.loss-versus-breakage.return08.001": [
+    "r0944-narcotics"
+  ],
+  "question.medical-law.insurance.third-party-recourse.return08.001": [
+    "r0944-insurance-recourse"
+  ],
+  "question.medical-law.return09.records.001": [
+    "r0944-records"
+  ],
+  "question.medical-law.return09.surgeon-change.002": [
+    "r0944-consent-recipient"
+  ],
+  "question.medical-law.return09.death-certificate.003": [
+    "r0944-direct-doctor-death48h"
+  ],
+  "question.medical-law.return09.emergency.004": [
+    "r0944-emergency-consent"
+  ],
+  "question.medical-law.return09.mers-report.005": [
+    "r0944-infection-report"
+  ],
+  "question.medical-law.return09.hiv-confidentiality.006": [
+    "r0944-hiv"
+  ],
+  "question.medical-law.return09.narcotics-theft.007": [
+    "r0944-narcotics-expiry"
+  ],
+  "question.medical-law.return09.transfusion-death.008": [
+    "r0944-blood-investigation"
+  ],
+  "question.medical-law.return09.overpayment.009": [
+    "r0944-benefit-confirmation-request-body"
+  ],
+  "question.medical-law.return09.life-sustaining.010": [
+    "r0944-eol-refusal-doctor"
+  ],
+  "question.medical-law.return10.records-relative.001": [
+    "r0944-records"
+  ],
+  "question.medical-law.return10.surgeon-change.001": [
+    "r0944-consent-scope"
+  ],
+  "question.medical-law.return10.emergency-transfer.001": [
+    "r0944-transfer-record-package"
+  ],
+  "question.medical-law.return10.infection-suspect.001": [
+    "r0944-infection-report"
+  ],
+  "question.medical-law.return10.hiv-result.001": [
+    "r0944-hiv-employer-demand"
+  ],
+  "question.medical-law.return10.narcotic-accident.001": [
+    "r0944-narcotics"
+  ],
+  "question.medical-law.return10.insurance-recourse.001": [
+    "r0944-insurance-prior-damages"
+  ],
+  "question.medical-law.return10.hospital-smoking-room.001": [
+    "r0944-smoking"
+  ],
+  "question.medical-law.return10.family-testimony-conflict.001": [
+    "r0944-eol-sole-family"
+  ],
+  "question.medical-law.return10.basic-care-continuation.001": [
+    "r0944-basic-care"
+  ]
+}

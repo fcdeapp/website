@@ -10,7 +10,7 @@ export function collectPaperNotices(doc: Document, questions: HTMLElement[]): Pa
     const element=node as HTMLElement,children=[...element.childNodes].map(safe).join('');
     if(element.tagName==='A'){
       try {const href=new URL(element.getAttribute('href') || '', 'https://website.fcde.app');
-        if(href.protocol==='https:'||href.protocol==='http:')return `<a href="${escape(href.href)}">${children}</a>`;
+        if(href.protocol==='https:'||href.protocol==='http:')return `<a href="${escape(href.href)}">${children}</a> <span class="notice-url">(${escape(href.href)})</span>`;
       }catch{}
     }
     if(['I','EM','B','STRONG','SUP','SUB'].includes(element.tagName))return `<${element.tagName.toLowerCase()}>${children}</${element.tagName.toLowerCase()}>`;
@@ -18,7 +18,14 @@ export function collectPaperNotices(doc: Document, questions: HTMLElement[]): Pa
   };
   questions.forEach((q,i)=>{
     const stored: string[]=JSON.parse(q.dataset.paperNotices || '[]');
-    const found=[...q.querySelectorAll<HTMLElement>('.paper-source-notes > p, .evidence p, .evidence figcaption')].filter(e=>e.parentElement?.classList.contains('paper-source-notes') || [...e.classList].some(c=>/(?:^|-)(?:note|credit|attribution)$/.test(c)));
+    // Photo templates put their attribution in <small>, not a note paragraph.
+    // Keep ordinary image captions and small table/unit text beside the material.
+    const found=[...q.querySelectorAll<HTMLElement>('.paper-source-notes > p, .evidence p, .evidence figcaption, .evidence small, .evidence [data-attribution], .evidence .attribution, .evidence .source-credit')].filter(e=>
+      e.parentElement?.classList.contains('paper-source-notes') ||
+      e.hasAttribute('data-attribution') ||
+      [...e.classList].some(c=>/(?:^|-)(?:note|credit|attribution|copyright|license)$/.test(c)) ||
+      (e.tagName==='SMALL' && (!!e.querySelector('a[href^="https://"], a[href^="http://"]') || /(?:CC BY|저작권|이용\s*조건|출처|원본\s*변경)/i.test(e.textContent || '')))
+    ).filter((e,_,all)=>!all.some(parent=>parent!==e && parent.contains(e)));
     for(const e of found){const html=[...e.childNodes].map(safe).join('');if(e.textContent?.trim()&&!stored.includes(html))stored.push(html);e.remove();}
     q.querySelector('.paper-source-notes')?.remove();
     q.dataset.paperNotices=JSON.stringify(stored);

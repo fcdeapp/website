@@ -43,6 +43,7 @@ export default function ExamBuilder() {
   const r = useLoad(loadPracticeCatalog, "paper-catalog");
   const [ids, setIds] = useState<string[]>([]);
   const [settings, setSettings] = useState<PaperSettings>(defaultSettings);
+  const [randomNotice, setRandomNotice] = useState("");
   const [kind, setKind] = useState<PaperKind>("questions");
   const [restored, setRestored] = useState(false);
   const [track, setTrack] = useState<Track>(params.get("track") === "medicine" ? "medicine" : "mdeet");
@@ -114,12 +115,11 @@ export default function ExamBuilder() {
     if(track === "mdeet") {
       const points: Record<string,number> = audit.points;
       const currentTotal = chosen.reduce((sum,id)=>sum+points[id],0);
-      added = randomScoredSelection(pool.map(q=>({id:q.id,points:points[q.id]})), count, 4*(chosen.length+count)-currentTotal);
+      added = randomScoredSelection(pool.map(q=>({id:q.id,points:points[q.id]})), count, 4*(chosen.length+count)-currentTotal, Math.random, chosen);
     } else {
-      const shuffled = pool.map(q=>q.id);
-      for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
-      added=shuffled.slice(0,count);
+      added=randomScoredSelection(pool.map(q=>({id:q.id,points:1})),count,count,Math.random,chosen);
     }
+    setRandomNotice(added.length<count ? `유사 문항을 제외하고 ${added.length}문항을 담았습니다. 더 담으려면 범위를 넓혀 주세요.` : "");
     setIds(list=>[...new Set([...list,...added])]);
   };
   const paper = resolvePaperSettings({ ...settings, course: track, medicalPurpose: purpose, subject: settings.subject.trim() || (track === "medicine" ? purposeInfo(purpose).subject : "의학") });
@@ -175,6 +175,7 @@ export default function ExamBuilder() {
                 <Shuffle size={16} aria-hidden /> 무작위로 담기
               </button>
             </div>
+            {randomNotice && <p role="status">{randomNotice}</p>}
             <ul className={x.list}>
               {filtered.slice(0, shown).map((q) => {
                 const on = chosenSet.has(q.id);

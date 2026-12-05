@@ -177,3 +177,30 @@ test('home papers use sixty specific-medicine items and thirty natural-science-I
  }
  assert.throws(()=>createPracticePaper({...c,questions:[]},'medicine'));
 });
+
+test('automatic assembly reserves one slot per authored similarity group and preserves score choice',()=>{
+ const {randomScoredSelection}=require('../_lib/exam/selection.ts');
+ const pool=[{id:'a',points:3,similarityGroups:['objective-1']},{id:'b',points:5,similarityGroups:['objective-1']},{id:'c',points:4,similarityGroups:['objective-2']},{id:'d',points:4}];
+ for(let i=0;i<30;i++){
+  const ids=randomScoredSelection(pool,3,13);
+  assert.equal(ids.length,3);assert.ok(!(ids.includes('a')&&ids.includes('b')));
+  assert.equal(ids.reduce((sum,id)=>sum+pool.find(q=>q.id===id).points,0),13);
+ }
+ assert.equal(randomScoredSelection(pool.slice(0,2),2,8).length,1);
+ const overlap=[{id:'a',points:1,similarityGroups:['x']},{id:'bridge',points:1,similarityGroups:['x','y']},{id:'b',points:1,similarityGroups:['y']}];
+ assert.equal(randomScoredSelection(overlap,3,3).length,1);
+});
+test('automatic additions honor existing paper groups and exported groups match source metadata',()=>{
+ const {randomScoredSelection,hasSimilarityConflict}=require('../_lib/exam/selection.ts');
+ const groups=require('../_lib/exam/similarity.generated.json');
+ const medicine=require('path').resolve(__dirname,'../../../../../daewanggorae/medicine');
+ const version=JSON.parse(fs.readFileSync(medicine+'/manifest.json','utf8')).version;
+ const source=JSON.parse(fs.readFileSync(medicine+`/question-system-v2/metadata/daewanggorae-item-metadata-${version}.json`,'utf8'));
+ for(const item of source.items.filter(q=>q.assemblyConstraints?.similarityGroups?.length))assert.deepEqual(groups[item.questionId],[...new Set(item.assemblyConstraints.similarityGroups)].sort());
+ const byGroup=new Map();
+ for(const [id,values] of Object.entries(groups))for(const group of values){if(!byGroup.has(group))byGroup.set(group,[]);byGroup.get(group).push(id);}
+ const pair=[...byGroup.values()].find(ids=>ids.length>1);assert.ok(pair);
+ assert.equal(hasSimilarityConflict(pair),true);
+ const added=randomScoredSelection(pair.map(id=>({id,points:1})),10,10,Math.random,[pair[0]]);
+ assert.equal(added.length,0);
+});

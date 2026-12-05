@@ -1,3 +1,4 @@
+import authoredGroups from './similarity.generated.json';
 import { matchesMedicalSection, type MedicalSection } from "./medicalSections";
 import { matchesPurpose, type MedicalPurpose, type QuestionScope } from "./purpose";
 import type { Track } from "../types";
@@ -13,18 +14,47 @@ export function paperSelection(ids: string[], track: Track, catalog: QuestionSco
 
 export function matchesScience(q: QuestionScope, science: "1" | "2") { return q.profile === `mdeet-${science}`; }
 
-/** Randomized fixed-count selection, preferring the closest attainable total. */
-export function randomScoredSelection(pool: {id: string; points: number}[], count: number, target: number, random = Math.random): string[] {
-  const shuffled = [...new Map(pool.map(q => [q.id, q])).values()];
+export type AssemblyQuestion = { id: string; points: number; similarityGroups?: string[] };
+const groupsById: Record<string, string[]> = authoredGroups;
+const groupsOf = (q: Pick<AssemblyQuestion, 'id' | 'similarityGroups'>) => q.similarityGroups ?? groupsById[q.id] ?? [];
+export function hasSimilarityConflict(ids: string[]): boolean {
+  const seen = new Set<string>();
+  for (const id of ids) for (const group of groupsOf({ id })) {
+    if (seen.has(group)) return true;
+    seen.add(group);
+  }
+  return false;
+}
+
+/** Choose at most one item per authored objective group. Overlapping groups form
+ * one conservative bucket, so a bridge item can never introduce a duplicate.
+ * Missing metadata does not imply that a question has been semantically reviewed. */
+export function randomScoredSelection(pool: AssemblyQuestion[], count: number, target: number, random = Math.random, selected: string[] = []): string[] {
+  const blocked = new Set(selected.flatMap(id => groupsOf({ id })));
+  const existing = new Set(selected);
+  const shuffled = [...new Map(pool.map(q => [q.id, q])).values()].filter(q => !existing.has(q.id) && !groupsOf(q).some(g => blocked.has(g)));
   for (let i=shuffled.length-1;i>0;i--) {const j=Math.floor(random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
-  count=Math.min(Math.max(0,Math.floor(count)),shuffled.length);
+  const parents = shuffled.map((_, i) => i);
+  const root = (i: number): number => parents[i] === i ? i : (parents[i] = root(parents[i]));
+  const owners = new Map<string, number>();
+  shuffled.forEach((q, i) => {
+    if(!Number.isInteger(q.points) || q.points<1 || q.points>10) throw new Error('문항 배점을 확인할 수 없습니다.');
+    for(const group of groupsOf(q)) {
+      const owner=owners.get(group);
+      if(owner!==undefined) parents[root(i)]=root(owner);
+      owners.set(group,i);
+    }
+  });
+  const buckets = new Map<number, AssemblyQuestion[]>();
+  shuffled.forEach((q,i) => {const key=root(i);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key)!.push(q);});
+  count=Math.min(Math.max(0,Math.floor(count)),buckets.size);
   type Node = {id: string; previous?: Node};
   const reachable: Map<number,Node | undefined>[] = Array.from({length:count+1},()=>new Map());
   reachable[0].set(0,undefined);
   let seen=0;
-  for(const q of shuffled) {
-    if(!Number.isInteger(q.points) || q.points<1 || q.points>10) throw new Error('문항 배점을 확인할 수 없습니다.');
-    for(let n=Math.min(count,++seen);n>0;n--) for(const [sum,previous] of reachable[n-1]) {
+  for(const bucket of buckets.values()) {
+    // Descending counts keep every transition on the previous bucket's states.
+    for(let n=Math.min(count,++seen);n>0;n--) for(const q of bucket) for(const [sum,previous] of reachable[n-1]) {
       if(!reachable[n].has(sum+q.points)) reachable[n].set(sum+q.points,{id:q.id,previous});
     }
   }

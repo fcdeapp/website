@@ -4,6 +4,11 @@ import argparse, hashlib, json, pathlib, shutil
 WEB=pathlib.Path(__file__).resolve().parents[4]
 p=argparse.ArgumentParser();p.add_argument('--app',default=str(WEB.parent/'daewanggorae'));a=p.parse_args()
 APP=pathlib.Path(a.app).resolve();PUBLIC=WEB/'public/daewanggorae';OUT=PUBLIC/'runtime';manifest=json.loads((APP/'generated/manifest.json').read_text())
+import sys
+sys.path.insert(0,str(APP/'scripts'))
+from build_exam_similarity import build_exam_similarity
+groups=build_exam_similarity(APP)
+(pathlib.Path(__file__).resolve().parents[1]/'_lib/exam/similarity.generated.json').write_text(json.dumps(groups,ensure_ascii=False,indent=2)+'\n')
 # Validate the complete package before altering the public directory.
 for key, entry in manifest['files'].items():
  if any(s in key for s in ['.private','preview.html','exam.html']):raise ValueError('Private authoring file in manifest')
