@@ -3,6 +3,7 @@ import { content, fileURL } from './content';
 import { bookCover } from './bookCovers';
 import type { Catalog, Lesson, ContentBlock } from './types';
 import { parseDiagram } from './diagrams/validate';
+import { printDiagram } from './diagrams/print';
 import { responsiveDiagram } from './diagrams/responsive';
 import { diagramSvg } from './diagrams/svg';
 import { textbookPrintCSS } from './textbookPrintStyle';
@@ -51,8 +52,9 @@ export async function prepareTextbook(catalog:Catalog, domainId:string, subjectI
         const index=await (diagrams ||= content.read('diagrams/index.json'));
         const entry=index.diagrams.find(d=>d.id===b.diagramRef);
         if(!entry) throw new Error(`도표를 찾을 수 없습니다: ${b.diagramRef}`);
-        const d=responsiveDiagram(parseDiagram(await content.read(entry.path),b.diagramRef),440,1);
-        body=`<figure>${diagramSvg(d,{surface:'#ffffff',ink:'#222427',muted:'#555d64',border:'#dce3e8',primary:'#285e82',secondary:'#7a939d',tertiary:'#ad8064'})}<figcaption>${e(b.alt)}</figcaption></figure>`;break;
+        const original=parseDiagram(await content.read(entry.path),b.diagramRef);
+        const d=original.render.type==='graph'?printDiagram(original):responsiveDiagram(original,440,1);
+        body=`<figure>${diagramSvg(d,{surface:'#ffffff',ink:'#222427',muted:'#555d64',border:'#dce3e8',primary:d.render.type==='graph'?'#666967':'#285e82',secondary:'#7a939d',tertiary:'#ad8064'},{editorial:d.render.type==='graph'})}<figcaption>${e(b.alt)}</figcaption></figure>`;break;
       }
       case 'image': body=`<figure><img src="${e(new URL(await fileURL(b.path),location.origin).href)}" alt="${e(b.alt)}"><figcaption>${e(b.alt)} · ${e(b.license)} · ${source(b.sourceRef)}</figcaption></figure>`;break;
       case 'anatomy3d': body=`<aside><h4>입체 해부학</h4><p>연결된 3D 장면은 온라인 교과서에서 확인할 수 있습니다.</p><a href="${e(location.origin+'/daewanggorae/anatomy?scene='+encodeURIComponent(b.sceneRef))}">3D 장면 열기</a><p class="caption">BodyParts3D, © DBCLS · CC BY 4.0</p></aside>`;break;

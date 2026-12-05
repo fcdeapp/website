@@ -38,6 +38,7 @@ const path = (points: Point[]) =>
 export function diagramSvg(
   document: DiagramDocument,
   colors: DiagramPalette,
+  options: { editorial?: boolean } = {},
 ): string {
   const r = document.render;
   const color = (tone: Tone) => escape(colors[tone]);
@@ -60,7 +61,7 @@ export function diagramSvg(
     for (const e of document.edges!) {
       const points = edgePoints(document.nodes!, e);
       const end = e.relation === "inhibitory" ? "inhibition" : "arrow";
-      body += `<path id="${escape(e.id)}" d="${path(points)}" stroke="${color("primary")}" fill="none" stroke-width="2" marker-end="url(#${end})"${e.relation === "bidirectional" ? ' marker-start="url(#reverse)"' : ""}/>`;
+      body += `<path id="${escape(e.id)}" d="${path(points)}" stroke="${color("primary")}" fill="none" stroke-width="${options.editorial ? 1.1 : 2}" marker-end="url(#${end})"${e.relation === "bidirectional" ? ' marker-start="url(#reverse)"' : ""}/>`;
       if (e.label) {
         const width = e.label.length * edgeSize * 0.54 + 12;
         const p = e.labelPosition || edgeLabel(points);
@@ -93,7 +94,7 @@ export function diagramSvg(
         body += `<circle cx="${node.x}" cy="${node.y}" r="3" fill="${color("primary")}"/>`;
         continue;
       }
-      body += `<g id="${escape(node.id)}"><rect x="${n(node.x - node.width / 2)}" y="${n(node.y - node.height / 2)}" width="${node.width}" height="${node.height}" rx="3" fill="${escape(colors.surface)}" stroke="${color("primary")}" stroke-width="1.5"/>`;
+      body += `<g id="${escape(node.id)}"><rect x="${n(node.x - node.width / 2)}" y="${n(node.y - node.height / 2)}" width="${node.width}" height="${node.height}" rx="${options.editorial ? 8 : 3}" fill="${escape(options.editorial ? '#f8f8f6' : colors.surface)}" stroke="${options.editorial ? '#c4c5c2' : color("primary")}" stroke-width="${options.editorial ? 0.75 : 1.5}"/>`;
       const lines = wrapLabel(node.label, node.width - 20, fontSize);
       lines.forEach((text, i) => {
         body += label(
@@ -219,7 +220,7 @@ export function diagramSvg(
       });
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r.canvas.width} ${r.canvas.height}" role="img"><title>${escape(document.title)}</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="${color("primary")}"/></marker><marker id="reverse" markerWidth="7" markerHeight="7" refX="0" refY="3.5" orient="auto"><path d="M7,0 L0,3.5 L7,7 Z" fill="${color("primary")}"/></marker><marker id="inhibition" markerWidth="3" markerHeight="12" refX="1.5" refY="6" orient="auto"><path d="M1.5,0 L1.5,12" stroke="${color("primary")}" stroke-width="1.5"/></marker></defs><g font-family="sans-serif">${body}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r.canvas.width} ${r.canvas.height}" role="img"><title>${escape(document.title)}</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="${color("primary")}"/></marker><marker id="reverse" markerWidth="7" markerHeight="7" refX="0" refY="3.5" orient="auto"><path d="M7,0 L0,3.5 L7,7 Z" fill="${color("primary")}"/></marker><marker id="inhibition" markerWidth="3" markerHeight="12" refX="1.5" refY="6" orient="auto"><path d="M1.5,0 L1.5,12" stroke="${color("primary")}" stroke-width="1.5"/></marker></defs><g font-family="${options.editorial ? 'BookSerif, serif' : 'sans-serif'}">${body}</g></svg>`;
 }
 
 /** Text alternative uses the same sources as the drawing (also useful to screen readers). */
