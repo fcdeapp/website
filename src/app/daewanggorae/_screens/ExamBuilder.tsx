@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowDown, ArrowUp, Check, Plus, Shuffle, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Plus, Shuffle, X, SlidersHorizontal, ListPlus, ListOrdered, FileText } from "lucide-react";
 import audit from "../_lib/exam/eligibility.generated.json";
 import { loadPracticeCatalog } from "../_lib/exam/presets";
 import { useLoad } from "../_lib/hooks";
@@ -17,6 +17,7 @@ import PaperPreview from "./ExamPaperPreview";
 import { medicalPurposes, matchesPurpose, inferPurpose, isMedicalPurpose, purposeInfo, type MedicalPurpose } from "../_lib/exam/purpose";
 import { paperSelection, matchesScience, randomScoredSelection } from "../_lib/exam/selection";
 import { Heading, Select, State } from "../_components/UI";
+import { IslandGroups } from "../_components/Island";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
 import s from "../daewanggorae.module.css";
@@ -130,9 +131,12 @@ export default function ExamBuilder() {
       <Heading title="시험지 만들기" />
       <div className={x.layout}>
         <div className={x.controls}>
-          <section className={x.card} aria-labelledby="exam-pick">
-            <h2 id="exam-pick">문항 고르기</h2>
+          <IslandGroups label="시험지 만들기 도구" groups={[
+            { key: "scope", label: "범위", icon: SlidersHorizontal, content: (<>          <section className={x.card} aria-labelledby="exam-scope">
+            <h2 id="exam-scope">학습 범위</h2>
             <CourseSwitch className={x.courseSwitch} value={track} onChange={(v) => { setTrack(v); setKind("questions"); setDomain(""); setSubject(""); setLesson(""); setShown(PAGE); }} />
+            {track === "mdeet" && <Select label="시험 과목" value={settings.science || "1"} onChange={v => set("science", v === "2" ? "2" : "1")}
+              options={[{ id: "1", title: "자연과학Ⅰ" }, { id: "2", title: "자연과학Ⅱ" }]} />}
             {track === "medicine" && <>
               <div className={x.purposeSwitch} role="group" aria-label="시험 목적">
                 {medicalPurposes.map(p => <button key={p.id} type="button" aria-pressed={purpose === p.id} onClick={() => { setPurpose(p.id); setKind("questions"); setDomain(""); setSubject(""); setLesson(""); setSchoolProfile(""); setShown(PAGE); }}>{p.title}</button>)}
@@ -164,6 +168,9 @@ export default function ExamBuilder() {
                 <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setShown(PAGE); }} placeholder="문항 내용이나 단원" />
               </label>
             </div>
+          </section></>) },
+            { key: "pick", label: "문항 담기", icon: ListPlus, content: (<>          <section className={x.card} aria-labelledby="exam-pick">
+            <h2 id="exam-pick">문항 담기</h2>
             <div className={x.bulk}>
               <span className={x.count}>{filtered.length}문항</span>
               <label className={x.inlineSelect}>
@@ -200,7 +207,8 @@ export default function ExamBuilder() {
             )}
             {!filtered.length && <p className={x.quiet}>조건에 맞는 문항이 없습니다.</p>}
           </section>
-
+</>) },
+            { key: "chosen", label: "고른 문항", icon: ListOrdered, badge: chosen.length, content: (<>
           <section className={x.card} aria-labelledby="exam-chosen">
             <div className={x.cardHead}>
               <h2 id="exam-chosen">고른 문항 <small>{chosen.length}</small></h2>
@@ -225,13 +233,12 @@ export default function ExamBuilder() {
             )}
             {chosen.length >= LIMIT && <p className={x.quiet}>한 시험지에는 {LIMIT}문항까지 담을 수 있습니다.</p>}
           </section>
-
+</>) },
+            { key: "settings", label: "용지 설정", icon: FileText, content: (<>
           <section className={x.card} aria-labelledby="exam-settings">
             <h2 id="exam-settings">시험지 구성</h2>
             <div className={x.settings}>
               {track === "mdeet" ? <>
-                <Select label="시험 과목" value={settings.science || "1"} onChange={v => set("science", v === "2" ? "2" : "1")}
-                  options={[{ id: "1", title: "자연과학Ⅰ" }, { id: "2", title: "자연과학Ⅱ" }]} />
                 <div className={x.examIdentity}><strong>{paper.title}</strong><span>제{paper.period}교시 · {paper.science === "2" ? "10:45~12:00" : "09:00~10:15"} · 75분</span></div>
               </> : <>
                 <label className={s.field}><span>시험 이름</span><input value={settings.title === defaultSettings.title ? "" : settings.title} placeholder={`대왕고래 ${purposeInfo(purpose).title} 학습지`} maxLength={40} onChange={e => set("title", e.target.value)} /></label>
@@ -248,7 +255,8 @@ export default function ExamBuilder() {
               <input type="checkbox" checked={settings.cover} onChange={(e) => set("cover", e.target.checked)} />
               <span>표지 넣기</span>
             </label>
-          </section>
+          </section></>) },
+          ]} />
         </div>
 
         <div className={x.paperArea}>

@@ -1,12 +1,23 @@
-/* The paper builder: quiet cards on the left, the paper itself on a grey desk on the right. */
+/* Collapsible island tools above an uninterrupted paper preview. */
 .layout {
   display: grid;
   gap: 22px;
   align-items: start;
 }
-@media (min-width: 1080px) {
-  .layout { grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); }
-  .preview { position: sticky; top: 16px; }
+.layout { grid-template-columns: minmax(0, 1fr); }
+.controls { width: 100%; }
+.controls > div { margin: 0 0 12px; }
+.controls .card { max-width: 880px; margin-inline: auto; padding: 4px; border: 0; border-radius: 0; background: transparent; gap: 20px; }
+.controls .card h2 { font-size: 18px; font-weight: 600; }
+.controls .filters, .controls .settings { gap: 20px; }
+.controls .list { max-height: 480px; }
+.controls .chosen { max-height: 440px; }
+.controls .list .pick.pick { padding: 14px 12px; border-radius: 18px; }
+.controls .chosen li { padding-block: 10px; }
+@media (min-width: 760px) {
+  .controls .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .controls .filters > label:last-child { grid-column: 1 / -1; }
+  .controls .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .controls { display: grid; gap: 16px; min-width: 0; }
 .card {
