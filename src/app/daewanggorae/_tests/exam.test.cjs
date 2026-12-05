@@ -159,3 +159,21 @@ test('medical exam sections isolate selection, titles and PDF output',()=>{
  assert.deepEqual(ids,['g','s','l','unknown']);
  const custom=resolvePaperSettings({...defaultSettings,title:'내 시험',course:'medicine',medicalPurpose:'kmle',medicalSection:'law'});assert.equal(custom.title,'내 시험');
 });
+
+test('home papers use sixty specific-medicine items and thirty natural-science-II items at 120 points',()=>{
+ const {createPracticePaper,validPracticePaper}=require('../_lib/exam/presets.ts');
+ const m=JSON.parse(fs.readFileSync('public/daewanggorae/runtime/manifest.json'));
+ const c=JSON.parse(fs.readFileSync('public/daewanggorae/runtime/content/'+m.files['compiled/catalog.json'].file));
+ const audit=require('../_lib/exam/eligibility.generated.json');
+ c.questions=c.questions.filter(q=>!Object.hasOwn(audit.excluded,q.id));
+ for(const paper of ['medicine','mdeet']){
+  const ids=createPracticePaper(c,paper);
+  assert.equal(ids.length,paper==='medicine'?60:30);assert.equal(new Set(ids).size,ids.length);
+  assert.ok(validPracticePaper(c,paper,ids));
+  assert.ok(!validPracticePaper(c,paper,ids.slice(1)));
+  assert.ok(!validPracticePaper(c,paper,[...ids.slice(1),ids[1]]));
+  assert.ok(!validPracticePaper(c,paper,['missing',...ids.slice(1)]));
+  if(paper==='mdeet')assert.equal(ids.reduce((sum,id)=>sum+audit.points[id],0),120);
+ }
+ assert.throws(()=>createPracticePaper({...c,questions:[]},'medicine'));
+});

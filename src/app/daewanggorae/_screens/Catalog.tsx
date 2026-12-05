@@ -16,7 +16,7 @@ import { Heading, Row, Select, State, url } from "../_components/UI";
 import s from "../daewanggorae.module.css";
 import CourseSwitch, { courseOf } from "../_components/CourseSwitch";
 import type { Track } from "../_lib/types";
-import SceneViewer from "../_components/SceneViewer";
+import HomeExams from "./HomeExams";
 import { BookCover, BookShelf, TocRow } from "../_components/Book";
 export function Home() {
   const r = useLoad(getCatalog, "catalog");
@@ -26,63 +26,15 @@ export function Home() {
     (a, b) => b.updatedAt - a.updatedAt,
   )[0];
   const lesson = r.data?.lessons.find((l) => l.id === last?.data.lessonId);
-  const resumeScenes =
-    r.data?.scenes.filter((s) => s.lessonId === lesson?.id) || [];
-  const resumeScene =
-    resumeScenes.find((s) => s.triggerBlockId === last?.data.lastBlockId) ||
-    resumeScenes[0];
   const goals = recordsOf(records, "goal").filter((x) => !x.data.completed);
   const due = recordsOf(records, "review").filter(
     (x) => Number(x.data.due) <= Date.now(),
   );
   return (
     <>
+      <HomeExams />
       <div className={s.homeReading}>
-        <Heading title={lesson ? "이어서 학습하기" : "교과서에서 시작하기"} />
-        <section className={`${s.intro} ${s.homeIntro}`}>
-          {lesson ? (
-            <>
-              <p>마지막으로 읽은 단원</p>
-              <h2>{lesson.title}</h2>
-              <p>
-                {r.data?.subjects.find((x) => x.id === lesson.subjectId)?.title}
-              </p>
-              <Link
-                className={`${s.button} ${s.primary}`}
-                href={
-                  url("lesson", lesson.id) +
-                  (last.data.lastBlockId
-                    ? "#" + encodeURIComponent(String(last.data.lastBlockId))
-                    : "")
-                }
-              >
-                이어서 읽기
-              </Link>
-            </>
-          ) : (
-            <>
-              <h2>공부할 과목을 선택하세요.</h2>
-              <p>교과서에서 개념을 익히고, 해부학과 문제로 연결해 보세요.</p>
-              <div className={s.actions}>
-                <Link
-                  className={`${s.button} ${s.primary}`}
-                  href={url("textbook")}
-                >
-                  교과서 펼치기
-                </Link>
-                <Link className={s.button} href={url("anatomy")}>
-                  3D 해부학
-                </Link>
-              </div>
-            </>
-          )}
-        </section>
-        {resumeScene && (
-          <section className={s.section}>
-            <h2>{resumeScene.title}</h2>
-            <SceneViewer sceneId={resumeScene.id} />
-          </section>
-        )}
+        {lesson && <Row title="이어서 읽기" detail={lesson.title} href={url("lesson",lesson.id)+(last.data.lastBlockId ? '#'+encodeURIComponent(String(last.data.lastBlockId)) : '')} />}
         <IslandGroups
           groups={[
             {

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowDown, ArrowUp, Check, Plus, Shuffle, X } from "lucide-react";
 import audit from "../_lib/exam/eligibility.generated.json";
-import { getCatalog, getManifest } from "../_lib/content";
+import { loadPracticeCatalog } from "../_lib/exam/presets";
 import { useLoad } from "../_lib/hooks";
 import { profileLabel } from "../_lib/questions/model";
 import {
@@ -37,15 +37,10 @@ function writeDraft(draft: Draft) {
   try { localStorage.setItem(KEY, JSON.stringify({ ...draft, layoutVersion: 2 })); } catch {}
 }
 
-async function getPaperCatalog() {
-  const [catalog, manifest] = await Promise.all([getCatalog(), getManifest()]);
-  if (manifest.fingerprint !== audit.fingerprint) throw new Error("문항 자료를 확인하고 있습니다. 잠시 후 다시 시도해 주세요.");
-  return { ...catalog, questions: catalog.questions.filter(q => !Object.prototype.hasOwnProperty.call(audit.excluded, q.id)) };
-}
 
 export default function ExamBuilder() {
   const params = useSearchParams();
-  const r = useLoad(getPaperCatalog, "paper-catalog");
+  const r = useLoad(loadPracticeCatalog, "paper-catalog");
   const [ids, setIds] = useState<string[]>([]);
   const [settings, setSettings] = useState<PaperSettings>(defaultSettings);
   const [kind, setKind] = useState<PaperKind>("questions");
@@ -73,6 +68,8 @@ export default function ExamBuilder() {
     }
     else if (draft) { setPurpose(draft.purpose || inferPurpose(draft.ids, r.data.questions)); setIds(draft.ids.slice(0, LIMIT * 3)); if (!params.get("track")) setTrack(draft.track || "mdeet"); }
     if (draft) setSettings(draft.settings);
+    const requestedSection=params.get("medicalSection");
+    if(medicalSections.some(section=>section.id===requestedSection))setSettings(v=>({...v,medicalSection:requestedSection as NonNullable<PaperSettings["medicalSection"]>}));
     const requestedScience=params.get("science");
     if(requestedScience==='1'||requestedScience==='2') setSettings(v=>({...v,science:requestedScience}));
     else if(fromLink.length) {const profiles=new Set(r.data.questions.filter(q=>fromLink.includes(q.id)).map(q=>q.profile));if(profiles.size===1 && profiles.has('mdeet-2'))setSettings(v=>({...v,science:'2'}));}
