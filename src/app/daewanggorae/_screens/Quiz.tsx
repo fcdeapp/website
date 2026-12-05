@@ -15,6 +15,7 @@ import { Text } from "../_components/Text";
 import QuestionMedia from "../_components/QuestionMedia";
 import { State, url } from "../_components/UI";
 import s from "../daewanggorae.module.css";
+import paper from "./QuizPaper.module.css";
 export default function Quiz() {
   const params = useSearchParams();
   const ids = (params.get("ids") || "").split(",").filter(Boolean);
@@ -105,17 +106,17 @@ function Question({
     }
   }
   return (
-    <div className={s.question}>
-      <div className={s.questionHeader}>
-        <h1>{position + 1}번{q.presentation?.notes.length ? <sup><a className={s.noteMarker} href={"#" + noteId} aria-label="출처와 자료 안내 보기" onClick={() => {
+    <div className={`${s.question} ${paper.paper}`}>
+      <div className={paper.metadata}>
+        {!!profileLabel(q.profile) && <span>{profileLabel(q.profile)}</span>}
+        {total > 1 && <span>{position + 1} / {total}</span>}
+      </div>
+      <div className={`${s.questionPrompt} ${paper.stem}`}>
+        <span className={paper.number}>{position + 1}.{q.presentation?.notes.length ? <sup><a className={s.noteMarker} href={"#" + noteId} aria-label="출처와 자료 안내 보기" onClick={() => {
           const notes = document.getElementById(noteId);
           if (notes instanceof HTMLDetailsElement) notes.open = true;
-        }}>*</a></sup> : null}</h1>
-        {total > 1 && <span className={s.muted}>전체 {total}문항</span>}
-      </div>
-      {!!profileLabel(q.profile) && <p className={s.muted}>{profileLabel(q.profile)}</p>}
-      <div className={s.questionPrompt}>
-        <Text text={q.presentation?.displayStem ?? q.prompt} />
+        }}>*</a></sup> : null}</span>
+        <div className={paper.copy}><Text text={q.presentation?.displayStem ?? q.prompt} /></div>
       </div>
       <QuestionMedia media={q.media} stage="question" />
       <Evidence items={q.evidence} markup={q.presentation?.evidenceMarkup} />

@@ -1,0 +1,8 @@
+@font-face{font-family:"Daewanggorae Quiz Paper";src:url('/daewanggorae/fonts/NanumMyeongjo-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+.metadata{display:flex;justify-content:space-between;gap:16px;margin:0 0 24px;color:var(--muted);font-size:12px}
+.paper .stem{display:flex;align-items:baseline;gap:.65em;margin:0 0 24px;font-size:18px;line-height:1.9}
+.number{flex-shrink:0;font:inherit;white-space:nowrap;font-weight:400}
+.copy{flex:1;min-width:0}.copy>div>p:first-child{margin-top:0}
+.paper .stem,.paper [class*="questionPrompt"],.paper [class*="optionCopy"],.paper [class*="optionRationale"],.paper [class*="tableWrap"]{font-family:"Daewanggorae Quiz Paper","AppleMyungjo","Batang",serif;font-weight:400}
+.number sup{font-size:.65em;margin-left:.25em}
+@media(max-width:600px){.paper .stem{font-size:17px}}

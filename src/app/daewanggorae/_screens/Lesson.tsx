@@ -13,6 +13,7 @@ import SceneViewer from "../_components/SceneViewer";
 import { ReaderContext } from "../_components/ReaderContext";
 import { getReaderDocument } from "../_lib/reader";
 import s from "../daewanggorae.module.css";
+import actionStyles from "./LessonActions.module.css";
 export default function LessonScreen() {
   const id = useSearchParams().get("id") || "";
   return <Reader key={id} id={id} />;
@@ -496,9 +497,9 @@ function Reader({ id }: { id: string }) {
               ))}
             </details>
           )}
-          <div className={s.actions}>
+          <div className={actionStyles.actions}>
             <button
-              className={s.primary}
+              className={actionStyles.action}
               onClick={() =>
                 void saveRecord("progress", id, {
                   ...records["progress:" + id]?.data,
@@ -511,7 +512,7 @@ function Reader({ id }: { id: string }) {
               {completed ? "학습 완료 해제" : "학습 완료"}
             </button>
             <Link
-              className={s.button}
+              className={actionStyles.action}
               href={url("questions") + "?lesson=" + encodeURIComponent(id)}
             >
               관련 문항 풀기
