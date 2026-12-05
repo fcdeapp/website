@@ -1,3 +1,5 @@
+import textOnlyContracts from "./generated/question-text-only-contracts.json";
+import { presentationFingerprint } from "./presentation";
 import { compiledEvidenceIndex } from "./compiledEvidence";
 import type { Question } from "../types";
 import { parseQuestionMedia } from "../questionMedia";
@@ -266,7 +268,12 @@ export function V2QuestionAdapter(
     review.medicalExpertReviewed !== false
   )
     fail("후보 승인 상태 변경에는 별도 검토가 필요합니다");
-  if (!Array.isArray(q.evidence) || !q.evidence.length) fail("자료 누락");
+  if (!Array.isArray(q.evidence)) fail("자료 누락");
+  if (!q.evidence.length) {
+    const contracts: Record<string, {revision:string;fingerprint:string}> = textOnlyContracts;
+    const contract = contracts[String(q.id)];
+    if (!contract || contract.revision !== q.revision || contract.fingerprint !== presentationFingerprint(raw)) fail("자료 누락");
+  }
   const evidence = q.evidence.map(validateEvidence);
   if (new Set(evidence.map((e) => e.id)).size !== evidence.length)
     fail("중복 자료 ID");

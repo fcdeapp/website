@@ -32,7 +32,7 @@ export type Catalog = {
   subjects: Entry[];
   chapters: Entry[];
   lessons: LessonEntry[];
-  questions: (Entry & { lessonId: string; profile?: string })[];
+  questions: (Entry & { lessonId: string; profile?: string; medicalSection?: "general" | "specific" | "law" })[];
   scenes: (Entry & {
     lessonId: string;
     triggerBlockId: string;

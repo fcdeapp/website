@@ -277,7 +277,9 @@ const FONTS =
 export const PAPER_CSS = `
 :root { --u: 1mm; --body-size: 4.1; --table-size: 3.45; --ink: #000; color-scheme: light }
 :root[data-size="A4"] { --u: 0.70711mm }
-* { box-sizing: border-box }
+/* Paper dimensions already scale the text. Mobile WebKit must not independently
+   inflate a long explanation paragraph after pagination or preview zoom. */
+* { box-sizing: border-box; -webkit-text-size-adjust: none !important; text-size-adjust: none !important }
 html, body { margin: 0; background: #eceef0; color: #000 }
 body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-text-size-adjust: none }
 #src { position: absolute; left: -10000px; top: 0; visibility: hidden }
@@ -414,6 +416,7 @@ body { font-family: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif; -webkit-p
 .answer-line strong { font-size: 1.1em; font-weight: 700 }
 .answer-entry h3 { font-family: 'Nanum Gothic', sans-serif; font-size: .85em; font-weight: 700; margin: 0 0 calc(var(--u) * 2); color: #333 }
 .solution-summary { margin-bottom: calc(var(--u) * 5) }
+.answer-entry .solution-summary > p, .answer-entry .answer-option > div { font-size: inherit; line-height: inherit }
 .answer-options { border-top: calc(var(--u) * .2) solid #bbb; padding-top: calc(var(--u) * 3) }
 .answer-option { display: flex; align-items: baseline; gap: calc(var(--u) * 1.8); margin-top: calc(var(--u) * 3); break-inside: avoid }
 .answer-option .option-number { flex: 0 0 1.2em }

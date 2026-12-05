@@ -25,7 +25,7 @@ for folder in ['question-evidence','question-presentation']:
   add('compiled/'+folder+'/'+file.name,json.loads(file.read_text()))
 add('compiled/question-presentation-index.json',json.loads((APP/'generated/question-presentation-index.json').read_text()))
 add('compiled/materials.json',json.loads((APP/'generated/materials.json').read_text()))
-for name in ['question-evidence-contracts.json','question-evidence-css.json']:
+for name in ['question-evidence-contracts.json','question-evidence-css.json','question-text-only-contracts.json']:
  target=pathlib.Path(__file__).resolve().parents[1]/'_lib/questions/generated'/name
  target.parent.mkdir(parents=True,exist_ok=True)
  shutil.copy2(APP/'generated'/name,target)

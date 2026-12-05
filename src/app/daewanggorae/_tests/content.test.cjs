@@ -111,7 +111,9 @@ test("every authored lesson, question, scene and diagram resolves", () => {
     if (raw.schemaVersion === '2.0.0') {
       const revisions = read('compiled/question-revisions.json');
       const binding = revisions.candidates.find(q=>q.id===e.id);
-      assert.ok(binding && binding.path===e.path && !e.lessonId);
+      assert.ok(binding && binding.path===e.path);
+      assert.equal(e.lessonId,binding.lessonId);
+      if(e.lessonId)assert.ok(lessons.has(e.lessonId),e.id);
       assert.equal(raw.response.options.length,5);
       assert.equal(raw.answer,undefined);
       continue;
