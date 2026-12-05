@@ -179,3 +179,19 @@
 }
 .stack > .paper { margin-bottom: 0; }
 .stack > .paperOpen { grid-column: 1 / -1; }
+
+/* Use the app's exam typeface only for question text, including folded previews. */
+@font-face {
+  font-family: "Daewanggorae Exam";
+  src: url("/daewanggorae/fonts/NanumMyeongjo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.itemStem,
+.item > b,
+.preview span {
+  font-family: "Daewanggorae Exam", "AppleMyungjo", "Batang", serif;
+  font-weight: 400;
+}
+.preview b { font-weight: 400; }
