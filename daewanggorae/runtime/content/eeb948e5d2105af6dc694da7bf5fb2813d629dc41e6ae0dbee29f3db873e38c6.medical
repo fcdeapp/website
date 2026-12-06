@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.biomolecules.protein-folding",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "biomolecules",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "단백질 접힘과 변성",
+  "en": "Protein Folding and Denaturation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.lo.01",
+   "text": "단백질의 1차 구조가 3차 구조를 결정함을 실험으로 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.lo.02",
+   "text": "변성제와 환원제가 단백질 구조에 미치는 영향을 구별한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.lo.03",
+   "text": "이황화 결합이 잘못 짝지어진 경우를 해석한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.b.60f521626895",
+   "type": "heading",
+   "level": 2,
+   "text": "1차 구조가 입체 구조를 정한다"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.b.d124df97de3e",
+   "type": "paragraph",
+   "markdown": "리보핵산 분해 효소(RNase A)는 시스테인 8개가 이황화 결합 4개를 이루는 작은 효소이다. 고농도 요소와 β-머캅토에탄올을 함께 처리하면 수소 결합 등 비공유 결합이 끊기고 이황화 결합도 환원되어 효소가 활성을 잃는다. 두 물질을 투석으로 천천히 제거하고 공기 중에서 산화시키면 효소는 거의 모든 활성을 되찾는다. 다른 정보 없이 아미노산 서열만으로 본래의 구조가 다시 만들어진 것이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.b.76115f37500b",
+   "type": "paragraph",
+   "markdown": "순서를 바꾸어 요소가 남아 있는 상태에서 먼저 산화시키면 시스테인이 무작위로 짝지어져, 활성이 있는 분자는 일부에 불과하다. 이 상태에서 요소를 제거하고 소량의 환원제를 넣어 두면 잘못된 이황화 결합이 풀렸다 다시 맺어지며 점차 활성이 회복된다. 가장 안정한 구조가 본래의 구조라는 뜻이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.b.9c8405000b9a",
+   "type": "heading",
+   "level": 2,
+   "text": "세포 안에서의 접힘"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.b.867b2614a8ba",
+   "type": "paragraph",
+   "markdown": "세포 안은 단백질 농도가 높아 새로 합성된 사슬의 소수성 부분이 서로 엉겨 붙기 쉽다. 샤페론은 이런 엉김을 막아 접힘을 돕고, 단백질 이황화 이성질화 효소는 잘못된 이황화 결합을 바로잡는다. 이들은 접힘의 결과를 바꾸지 않고 속도와 수율을 높인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.protein-folding.b.ef10e7128ced",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 처리 순서가 다른 실험을 비교할 때는 각 단계에서 비공유 결합과 이황화 결합이 각각 끊겼는지, 다시 생겼는지 표로 정리한다."
+  }
+ ],
+ "keyFacts": [
+  "요소: 비공유 결합 파괴, β-머캅토에탄올: 이황화 결합 환원",
+  "변성제를 먼저 제거하고 산화 → 활성 회복",
+  "변성제 존재 중 산화 → 잘못된 이황화 결합",
+  "샤페론은 접힘 결과가 아니라 효율을 높임"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.denaturation",
+   "ko": "변성",
+   "en": "denaturation",
+   "definition": "공유 결합 서열은 그대로인 채 단백질의 입체 구조가 풀려 기능을 잃는 것"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.ribonuclease-refolding.001",
+  "question.mdeet.bio.cell.hsp70-refolding.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.biomolecules.protein-structure",
+  "mdeet-cell-biology.biomolecules.nucleic-acids",
+  "mdeet-cell-biology.biomolecules.carbohydrates",
+  "mdeet-cell-biology.biomolecules.lipids-membrane-fluidity",
+  "mdeet-cell-biology.biomolecules.dna-denaturation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/biomolecules/sections/mdeet-cell-biology.biomolecules.protein-folding.json",
+ "prerequisites": []
+}

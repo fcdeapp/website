@@ -1,0 +1,111 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.endocrine.feedback-axes",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "endocrine",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "내분비 축과 음성 피드백",
+  "en": "Endocrine Axes and Negative Feedback"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.lo.01",
+   "text": "시상하부-뇌하수체-표적샘 축의 구조를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.lo.02",
+   "text": "음성 피드백으로 호르몬 농도 조합을 예측한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.lo.03",
+   "text": "1차 결함과 2차 결함을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.b.9c93eb3887f4",
+   "type": "heading",
+   "level": 2,
+   "text": "세 단계의 축"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.b.c7788eb341f8",
+   "type": "paragraph",
+   "markdown": "시상하부는 방출 호르몬을 분비해 뇌하수체 전엽을 자극하고, 뇌하수체 전엽은 자극 호르몬을 분비해 표적샘을 자극한다. 코르티솔 축에서는 CRH → ACTH → 코르티솔, 갑상샘 축에서는 TRH → TSH → 티록신이 이 순서를 따른다. 최종 호르몬은 시상하부와 뇌하수체 전엽을 억제해 자신의 분비를 일정하게 유지한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.b.59d341562ace",
+   "type": "heading",
+   "level": 2,
+   "text": "농도 조합으로 결함 위치 찾기"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.b.149eb29f2b30",
+   "type": "paragraph",
+   "markdown": "표적샘 자체가 고장 나면(1차 결함) 최종 호르몬이 낮고, 피드백 억제가 풀려 상위 호르몬은 높다. 뇌하수체가 고장 나면(2차 결함) 자극 호르몬과 최종 호르몬이 함께 낮다. 표적샘이 스스로 과다 분비하면 최종 호르몬은 높고 상위 호르몬은 억제되어 낮다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.b.b66c1b832338",
+   "type": "paragraph",
+   "markdown": "결함 위치는 자극 검사로 확인한다. 뇌하수체 결함 환자에게 자극 호르몬(ACTH)을 주면 정상 표적샘이 반응하지만, 방출 호르몬(CRH)을 주면 뇌하수체가 반응하지 못해 회복되지 않는다. 외부에서 최종 호르몬과 같은 작용을 하는 약물을 주면 정상인에서도 상위 호르몬이 감소한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.feedback-axes.b.736fe4be77f2",
+   "type": "dataReading",
+   "styleCodes": [
+    "B11",
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 축의 흐름도(촉진 →, 억제 ⊣)와 환자별 호르몬 농도표가 함께 나온다. 두 호르몬이 같은 방향으로 변했는지, 반대 방향으로 변했는지를 먼저 본다. 반대 방향이면 아래쪽 결함, 같은 방향으로 낮으면 위쪽 결함이다."
+  }
+ ],
+ "keyFacts": [
+  "최종 호르몬은 상위 단계를 음성 피드백으로 억제한다.",
+  "1차 결함: 최종 호르몬↓, 상위 호르몬↑",
+  "2차 결함: 자극 호르몬↓, 최종 호르몬↓"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.negative-feedback",
+   "ko": "음성 피드백",
+   "en": "negative feedback",
+   "definition": "결과물이 그 생성 과정을 억제하는 조절"
+  },
+  {
+   "conceptId": "concept.mdeet.primary-deficiency",
+   "ko": "1차 결함",
+   "en": "primary deficiency",
+   "definition": "표적샘 자체의 기능 저하"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.hpa-axis-lesions.001",
+  "question.mdeet.bio.physiology.pituitary-stalk-section.001",
+  "question.mdeet.bio.physiology.cah-21-hydroxylase.001",
+  "question.mdeet.bio.physiology.secretin-cck.001",
+  "question.mdeet.bio.physiology.dexamethasone-suppression.001",
+  "question.mdeet.bio.physiology.lactation-prolactin-oxytocin.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.endocrine.glucose-homeostasis",
+  "mdeet-animal-physiology.endocrine.calcium-homeostasis",
+  "mdeet-animal-physiology.endocrine.thyroid-axis",
+  "mdeet-animal-physiology.endocrine.appetite-regulation",
+  "mdeet-animal-physiology.endocrine.growth-hormone"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/endocrine/sections/mdeet-animal-physiology.endocrine.feedback-axes.json",
+ "prerequisites": []
+}

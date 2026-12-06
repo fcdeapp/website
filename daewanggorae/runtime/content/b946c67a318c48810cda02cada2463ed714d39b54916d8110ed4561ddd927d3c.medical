@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "endocrine",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "칼슘 항상성",
+  "en": "Calcium Homeostasis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.lo.01",
+   "text": "PTH, 칼시토닌, 활성형 비타민 D의 작용을 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.lo.02",
+   "text": "혈장 Ca²⁺ 농도에 따른 PTH 분비 곡선을 해석한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.lo.03",
+   "text": "부갑상샘 기능 이상 때의 변화를 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.b.1290e56d24f0",
+   "type": "heading",
+   "level": 2,
+   "text": "PTH가 중심이다"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.b.6ed9fc6bf732",
+   "type": "paragraph",
+   "markdown": "혈장 Ca²⁺ 농도는 신경과 근육의 흥분성, 혈액 응고에 중요하므로 좁은 범위에서 유지된다. 부갑상샘 세포는 막의 Ca²⁺ 감지 수용체로 농도를 재며, 농도가 낮아지면 부갑상샘 호르몬(PTH)을 더 분비한다. 분비량은 정상 농도 부근에서 가파르게 변하므로 작은 변화에도 크게 반응한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.b.c959599ff6f3",
+   "type": "paragraph",
+   "markdown": "PTH는 뼈의 파골 세포 활동을 간접적으로 늘려 Ca²⁺를 혈액으로 내보내고, 콩팥의 원위 세뇨관에서 Ca²⁺ 재흡수를 늘리며 인산 재흡수는 줄인다. 또 콩팥에서 비타민 D를 활성형으로 바꾸는 효소를 늘린다. 활성형 비타민 D는 소장에서 Ca²⁺ 흡수를 늘린다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.b.ce03e813b34a",
+   "type": "heading",
+   "level": 2,
+   "text": "반대 방향의 조절"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.b.8417c5bb1016",
+   "type": "paragraph",
+   "markdown": "갑상샘의 C 세포가 분비하는 칼시토닌은 파골 세포를 억제해 혈장 Ca²⁺를 낮추지만, 사람에서는 그 역할이 작다. 부갑상샘이 손상되면 혈장 Ca²⁺가 떨어져 신경과 근육이 쉽게 흥분하고 근육 경련이 생길 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.endocrine.calcium-homeostasis.b.f8bafcc2c453",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4"
+   ],
+   "markdown": "**자료 해석 포인트.** 분비 곡선 위의 두 점을 비교할 때는 먼저 어느 쪽이 호르몬 분비가 많은지 정하고, 그 호르몬의 표적 기관(뼈, 콩팥, 소장)별 효과를 차례로 대입한다."
+  }
+ ],
+ "keyFacts": [
+  "Ca²⁺↓ → PTH↑",
+  "PTH: 뼈 Ca²⁺ 방출, 콩팥 Ca²⁺ 재흡수·비타민 D 활성화",
+  "활성형 비타민 D: 소장 Ca²⁺ 흡수↑"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.parathyroid-hormone",
+   "ko": "부갑상샘 호르몬",
+   "en": "parathyroid hormone",
+   "definition": "혈장 Ca²⁺ 농도가 낮을 때 분비되어 Ca²⁺ 농도를 높이는 호르몬"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.pth-calcium.001",
+  "question.mdeet.bio.physiology.vitamin-d-rickets.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.endocrine.feedback-axes",
+  "mdeet-animal-physiology.endocrine.glucose-homeostasis",
+  "mdeet-animal-physiology.endocrine.thyroid-axis",
+  "mdeet-animal-physiology.endocrine.appetite-regulation",
+  "mdeet-animal-physiology.endocrine.growth-hormone"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/endocrine/sections/mdeet-animal-physiology.endocrine.calcium-homeostasis.json",
+ "prerequisites": []
+}

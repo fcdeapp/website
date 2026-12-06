@@ -1,0 +1,105 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "염의 가수 분해와 짝산·짝염기",
+  "en": "Salt Hydrolysis and Conjugate Pairs"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.lo.01",
+   "text": "염 수용액이 산성, 중성, 염기성이 되는 까닭을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.lo.02",
+   "text": "Ka × Kb = Kw를 이용해 짝염기의 Kb를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.lo.03",
+   "text": "염 수용액의 pH와 가수 분해 정도를 계산한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.b.bebef0955626",
+   "type": "heading",
+   "level": 2,
+   "text": "어떤 염이 염기성인가"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.b.9dbe0ce08476",
+   "type": "paragraph",
+   "markdown": "강산과 강염기의 염인 NaCl은 물에 녹아도 pH를 바꾸지 않는다. 약산의 짝염기를 가진 CH₃COONa 같은 염은 음이온이 물에서 H⁺를 받아 OH⁻를 만들므로 염기성이고, 약염기의 짝산을 가진 NH₄Cl은 양이온이 H⁺를 내놓아 산성이다. 이렇게 이온이 물과 반응하는 것을 가수 분해라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.b.fd378a870fff",
+   "type": "equation",
+   "latex": "K_\\text{a} \\times K_\\text{b} = K_\\text{w} = 1.0 \\times 10^{-14} \\ (25^\\circ\\text{C})",
+   "caption": "짝산·짝염기 한 쌍의 이온화 상수 곱은 물의 이온곱 상수이다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.b.c668cc652c37",
+   "type": "heading",
+   "level": 2,
+   "text": "계산의 흐름"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.b.15fa6cb7b644",
+   "type": "paragraph",
+   "markdown": "농도 C인 짝염기 수용액에서 가수 분해가 적게 일어나면 [OH⁻] ≈ √(<i>K</i><sub>b</sub>C)이다. pH에서 [OH⁻]를 구하면 Kb를 얻고, Kw를 Kb로 나누면 원래 산의 Ka가 된다. 같은 농도에서 pH가 높은 염일수록 짝염기가 강하므로, 그 짝산은 약하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.salt-hydrolysis.b.4e315090e866",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 염 수용액의 pH 표가 나오면 pOH = 14 − pH로 [OH⁻]를 먼저 구한다. 가수 분해 비율은 [OH⁻]를 처음 농도로 나눈 값이다."
+  }
+ ],
+ "keyFacts": [
+  "약산의 염 → 염기성, 약염기의 염 → 산성",
+  "Ka × Kb = Kw",
+  "[OH⁻] ≈ √(Kb·C)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.hydrolysis",
+   "ko": "가수 분해",
+   "en": "hydrolysis",
+   "definition": "염의 이온이 물과 반응하여 H⁺나 OH⁻를 만드는 반응"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.salt-hydrolysis.001",
+  "question.mdeet.chem.general.ka-comparison.001",
+  "question.mdeet.chem.general.weak-acid-conjugate-ph.001",
+  "question.mdeet.chem.general.amphiprotic-bicarbonate-ph.001",
+  "question.mdeet.chem.general.hypochlorite-ph.001",
+  "question.mdeet.chem.general.ammonium-cyanide-ph.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-general-chemistry.acid-base.weak-acid-titration",
+  "mdeet-general-chemistry.acid-base.buffers",
+  "mdeet-general-chemistry.acid-base.polyprotic",
+  "mdeet-general-chemistry.acid-base.indicators",
+  "mdeet-general-chemistry.acid-base.acid-strength-structure"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.salt-hydrolysis.json",
+ "prerequisites": []
+}

@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.coordination.nomenclature-structure",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "coordination",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "배위 화합물의 조성과 구조",
+  "en": "Composition and Structure of Coordination Compounds"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.lo.01",
+   "text": "착이온과 짝이온을 구별한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.lo.02",
+   "text": "침전 실험과 전기 전도도로 착이온의 조성을 정한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.lo.03",
+   "text": "중심 금속의 산화수와 배위수를 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.b.c4b329fce394",
+   "type": "heading",
+   "level": 2,
+   "text": "안쪽과 바깥쪽"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.b.04e867fc773c",
+   "type": "paragraph",
+   "markdown": "배위 화합물은 중심 금속 이온과 이를 둘러싼 리간드로 이루어진 착이온, 그리고 전하를 맞추는 짝이온으로 이루어진다. 화학식에서 대괄호 안이 착이온이다. 리간드는 비공유 전자쌍을 금속에 내주어 배위 결합을 하며, 금속에 직접 결합한 원자의 수를 배위수라 한다. 배위수 6이면 대개 팔면체, 4이면 사면체나 평면 사각형이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.b.bd210ceb5ca6",
+   "type": "paragraph",
+   "markdown": "물에 녹이면 짝이온만 떨어져 나오고 착이온은 한 덩어리로 남는다. 그래서 착이온 밖의 Cl⁻만 Ag⁺와 AgCl 침전을 만들고, 리간드로 결합한 Cl는 침전하지 않는다. 녹아서 생기는 이온 수는 전기 전도도로도 확인할 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.b.12bdb4c89290",
+   "type": "heading",
+   "level": 2,
+   "text": "산화수 구하기"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.b.0b06db83cefb",
+   "type": "paragraph",
+   "markdown": "착이온의 전하는 금속의 산화수와 리간드 전하의 합이다. NH₃, H₂O, CO는 중성 리간드, Cl⁻, CN⁻, OH⁻는 −1 리간드이다. 팔면체 [MA₄B₂]형 착이온에는 두 B의 위치에 따라 cis와 trans 기하 이성질체가 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.coordination.nomenclature-structure.b.74dba412161f",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** AgCl 침전량 표에서는 침전한 Cl⁻ 수를 착이온 밖에 놓고, 나머지 Cl를 리간드로 넣어 배위수를 맞춘다. 착이온 전하 = 밖에 있는 음이온 전하의 합이다."
+  }
+ ],
+ "keyFacts": [
+  "대괄호 안 = 착이온, 밖 = 짝이온",
+  "밖의 Cl⁻만 AgCl 침전",
+  "착이온 전하 = 금속 산화수 + 리간드 전하"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.coordination-number",
+   "ko": "배위수",
+   "en": "coordination number",
+   "definition": "중심 금속에 직접 배위 결합한 원자의 수"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.cobalt-ammine-complexes.001",
+  "question.mdeet.chem.general.job-plot-stoichiometry.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-general-chemistry.coordination.isomerism",
+  "mdeet-general-chemistry.coordination.crystal-field",
+  "mdeet-general-chemistry.coordination.spectrochemical-series",
+  "mdeet-general-chemistry.coordination.chelate-effect",
+  "mdeet-general-chemistry.coordination.cfse-thermodynamics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/coordination/sections/mdeet-general-chemistry.coordination.nomenclature-structure.json",
+ "prerequisites": []
+}

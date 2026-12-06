@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.bonding.mo-theory",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "bonding",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "분자 궤도 이론",
+  "en": "Molecular Orbital Theory"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.lo.01",
+   "text": "2주기 동핵 이원자 분자의 분자 궤도 에너지 순서를 쓴다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.lo.02",
+   "text": "결합 차수를 계산하고 결합 세기와 연결한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.lo.03",
+   "text": "홀전자 수로 자기성을 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.b.1b8a4a9de441",
+   "type": "heading",
+   "level": 2,
+   "text": "원자 궤도가 섞이면"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.b.b51df3fa7bf7",
+   "type": "paragraph",
+   "markdown": "두 원자의 원자 궤도가 겹치면 에너지가 낮은 결합성 분자 궤도와 높은 반결합성 분자 궤도가 생긴다. 2주기 동핵 이원자 분자에서 2p 궤도는 축 방향으로 겹쳐 σ2p와 σ*2p를, 옆으로 겹쳐 두 쌍의 π2p와 π*2p를 만든다. O₂와 F₂에서는 σ2p가 π2p보다 낮고, B₂·C₂·N₂에서는 2s-2p 상호 작용 때문에 π2p가 σ2p보다 낮다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.b.da9d584e7c3b",
+   "type": "equation",
+   "latex": "\\text{결합 차수} = \\frac{(\\text{결합성 전자 수}) - (\\text{반결합성 전자 수})}{2}",
+   "caption": "결합 차수가 클수록 결합 길이는 짧고 결합 에너지는 크다."
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.b.5b2d9e73deb5",
+   "type": "paragraph",
+   "markdown": "전자는 에너지가 낮은 궤도부터 채우고, 에너지가 같은 궤도에는 훈트 규칙에 따라 홀전자로 먼저 들어간다. O₂의 π*2p에 전자 두 개가 홀전자로 있으므로 O₂는 상자기성이다. 이것은 루이스 구조로는 설명되지 않는 사실이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.b.7f0b5abf9bee",
+   "type": "paragraph",
+   "markdown": "이온을 다룰 때는 전자 수만 바꾼다. 전자를 떼면 가장 높은 채워진 궤도에서 빠지고, 더하면 가장 낮은 빈자리에 들어간다. O₂에서는 그 자리가 반결합성 π*2p이므로 전자를 빼면 결합 차수가 커지고 더하면 작아진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.bonding.mo-theory.b.510c0152e028",
+   "type": "dataReading",
+   "styleCodes": [
+    "C5"
+   ],
+   "markdown": "**자료 해석 포인트.** 준위도는 양쪽에 원자 궤도, 가운데에 분자 궤도, 사이를 점선으로 잇는 형태다. 전자가 그려져 있지 않으면 직접 채운다. ① 원자가 전자 수, ② 결합성·반결합성 전자 수, ③ 결합 차수와 홀전자 수를 표로 정리하고 보기를 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "O₂는 π*2p에 홀전자 2개가 있어 상자기성이다.",
+  "결합 차수는 O₂⁺ 2.5, O₂ 2, O₂⁻ 1.5, O₂²⁻ 1이다.",
+  "N₂ 이하에서는 π2p가 σ2p보다 낮다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.antibonding-orbital",
+   "ko": "반결합성 궤도",
+   "en": "antibonding orbital",
+   "definition": "두 핵 사이 전자 밀도가 줄어 분자를 불안정하게 하는 분자 궤도"
+  },
+  {
+   "conceptId": "concept.mdeet.paramagnetism",
+   "ko": "상자기성",
+   "en": "paramagnetism",
+   "definition": "홀전자 때문에 자기장에 끌리는 성질"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.mo-oxygen-species.001",
+  "question.mdeet.chem.general.no-molecular-orbital.001",
+  "question.mdeet.chem.general.isoelectronic-mo-comparison.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-general-chemistry.bonding.intermolecular-forces",
+  "mdeet-general-chemistry.bonding.resonance-formal-charge",
+  "mdeet-general-chemistry.bonding.hybridization",
+  "mdeet-general-chemistry.bonding.molecular-polarity"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/bonding/sections/mdeet-general-chemistry.bonding.mo-theory.json",
+ "prerequisites": []
+}

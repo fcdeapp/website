@@ -1,0 +1,112 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.excretion.renal-clearance",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "excretion",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "오줌 생성과 청소율",
+  "en": "Urine Formation and Renal Clearance"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.lo.01",
+   "text": "여과, 재흡수, 분비의 위치와 대상을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.lo.02",
+   "text": "청소율을 계산하고 사구체 여과율과 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.lo.03",
+   "text": "이눌린과 PAH 청소율의 의미를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.b.303073d93795",
+   "type": "heading",
+   "level": 2,
+   "text": "세 과정"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.b.18cb2a872f09",
+   "type": "paragraph",
+   "markdown": "사구체에서는 혈압에 의해 혈장이 보먼주머니로 여과된다. 혈구와 큰 단백질은 걸러지지 않고, 물과 포도당, 아미노산, 이온, 요소 같은 작은 물질은 혈장과 같은 농도로 여과된다. 세뇨관에서는 필요한 물질이 다시 혈액으로 돌아가고(재흡수), 일부 물질은 혈액에서 세뇨관으로 더 보내진다(분비).",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.b.173e37c50aa4",
+   "type": "paragraph",
+   "markdown": "포도당은 정상 혈당에서는 근위 세뇨관에서 운반체를 통해 모두 재흡수되어 오줌에 나오지 않는다. 혈당이 운반체의 최대 수송량을 넘으면 그때부터 오줌에 포도당이 나온다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.b.06f1c5a3660f",
+   "type": "heading",
+   "level": 2,
+   "text": "청소율로 판단하기"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.b.57ebab9b84f4",
+   "type": "equation",
+   "latex": "C_x = \\frac{U_x \\times V}{P_x}",
+   "caption": "U는 오줌 농도, V는 오줌 생성량, P는 혈장 농도이다. 단위 시간에 물질 x를 완전히 제거한 혈장의 부피를 뜻한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.b.7b86a4c954a5",
+   "type": "paragraph",
+   "markdown": "이눌린은 자유롭게 여과되고 재흡수도 분비도 되지 않으므로 그 청소율이 사구체 여과율과 같다. 자유롭게 여과되는 물질의 청소율이 사구체 여과율보다 작으면 순 재흡수, 크면 순 분비가 일어난 것이다. PAH는 여과되고 남은 것까지 거의 모두 분비되므로 그 청소율로 신장 혈장 흐름을 추정한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.renal-clearance.b.539928b971a0",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 물질별 혈장 농도·오줌 농도 표와 오줌 생성량이 주어진다. 모든 물질의 청소율을 한 줄로 계산한 뒤 이눌린 값과 크기를 비교한다. 여과량(GFR × P)과 배설량(U × V)을 함께 구하면 재흡수량이나 분비량을 바로 얻는다."
+  }
+ ],
+ "keyFacts": [
+  "이눌린 청소율 = 사구체 여과율",
+  "청소율 < GFR이면 순 재흡수, > GFR이면 순 분비",
+  "포도당은 여과되지만 정상에서는 모두 재흡수된다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.clearance",
+   "ko": "청소율",
+   "en": "clearance",
+   "definition": "단위 시간에 어떤 물질이 완전히 제거된 혈장의 부피"
+  },
+  {
+   "conceptId": "concept.mdeet.glomerular-filtration-rate",
+   "ko": "사구체 여과율",
+   "en": "glomerular filtration rate",
+   "definition": "단위 시간에 사구체에서 여과되는 혈장의 부피"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.renal-clearance.001",
+  "question.mdeet.bio.physiology.bilirubin-jaundice.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.excretion.glomerular-filtration",
+  "mdeet-animal-physiology.excretion.nephron-transport",
+  "mdeet-animal-physiology.excretion.adh-aldosterone",
+  "mdeet-animal-physiology.excretion.glucose-transport-maximum",
+  "mdeet-animal-physiology.excretion.diuretics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/excretion/sections/mdeet-animal-physiology.excretion.renal-clearance.json",
+ "prerequisites": []
+}

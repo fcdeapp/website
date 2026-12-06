@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.neuron.resting-potential",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "neuron",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "휴지 막전위의 형성",
+  "en": "Origin of the Resting Membrane Potential"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.lo.01",
+   "text": "네른스트 식으로 이온의 평형 전위를 구한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.lo.02",
+   "text": "휴지 막전위가 K⁺ 평형 전위에 가까운 이유를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.lo.03",
+   "text": "세포 밖 K⁺ 농도 변화의 효과를 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.b.fc647d90a078",
+   "type": "heading",
+   "level": 2,
+   "text": "평형 전위"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.b.9157d9110d0a",
+   "type": "paragraph",
+   "markdown": "막을 사이에 두고 농도가 다른 이온은 농도 기울기를 따라 이동하려 하고, 이동한 전하가 만든 전위차가 그 이동을 막는다. 두 힘이 맞서 순 이동이 없을 때의 막전위가 그 이온의 평형 전위이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.b.7d3609695b23",
+   "type": "equation",
+   "latex": "E_{\\text{ion}} = \\frac{61}{z}\\log\\frac{[\\text{ion}]_{\\text{out}}}{[\\text{ion}]_{\\text{in}}}\\ (\\text{mV, 37 ℃})",
+   "caption": "K⁺은 세포 안이 높아 평형 전위가 약 −90 mV, Na⁺은 바깥이 높아 약 +60 mV이다."
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.b.d699efe0308f",
+   "type": "heading",
+   "level": 2,
+   "text": "여러 이온이 함께 결정한다"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.b.b40bcc35b175",
+   "type": "paragraph",
+   "markdown": "휴지 상태의 막은 누출 통로 때문에 K⁺을 가장 잘 통과시키고 Na⁺도 조금 통과시킨다. 그래서 휴지 막전위(약 −70 mV)는 K⁺ 평형 전위에 가깝지만 그보다 조금 덜 음성이다. 각 이온의 기여는 투과도에 비례하며, 이를 정량화한 것이 골드만 식이다. Na⁺-K⁺ 펌프는 이 농도 차를 유지한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.b.a91417aca783",
+   "type": "paragraph",
+   "markdown": "세포 밖 K⁺ 농도가 높아지면 K⁺ 평형 전위가 덜 음성이 되어 막이 탈분극된다. 고칼륨혈증이 심장 리듬을 흐트러뜨리는 이유이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.neuron.resting-potential.b.915bb768058b",
+   "type": "dataReading",
+   "styleCodes": [
+    "B3"
+   ],
+   "markdown": "**자료 해석 포인트.** 세포 밖 이온 농도(로그 눈금)에 따른 막전위 그래프가 나온다. 로그 눈금에서 기울기가 약 61 mV/10배인 직선이 네른스트 계산값이고, 낮은 농도에서 직선에서 벗어난 곡선이 실측값이다."
+  }
+ ],
+ "keyFacts": [
+  "휴지 막전위는 K⁺ 평형 전위에 가깝다.",
+  "Na⁺ 누출 때문에 실제 값은 덜 음성이다.",
+  "세포 밖 K⁺ 증가 → 탈분극"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.equilibrium-potential",
+   "ko": "평형 전위",
+   "en": "equilibrium potential",
+   "definition": "어떤 이온의 순 이동이 0이 되는 막전위"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.resting-potential-k.001",
+  "question.mdeet.bio.physiology.photoreceptor-dark-current.001",
+  "question.mdeet.bio.physiology.hyperkalemia-excitability.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-animal-physiology.neuron.synaptic-integration",
+  "mdeet-animal-physiology.neuron.myelin-conduction",
+  "mdeet-animal-physiology.neuron.autonomic",
+  "mdeet-animal-physiology.neuron.neuromuscular-junction",
+  "mdeet-animal-physiology.neuron.refractory-period"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/neuron/sections/mdeet-animal-physiology.neuron.resting-potential.json",
+ "prerequisites": []
+}

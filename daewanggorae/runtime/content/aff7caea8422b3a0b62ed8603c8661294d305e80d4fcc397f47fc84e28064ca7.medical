@@ -1,0 +1,91 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.membrane-transport.membrane-asymmetry",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "membrane-transport",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "세포막 인지질의 비대칭",
+  "en": "Membrane Lipid Asymmetry"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.membrane-asymmetry.lo.01",
+   "text": "세포막 두 층의 인지질 조성이 다른 까닭과 이를 유지하는 효소를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.membrane-asymmetry.lo.02",
+   "text": "annexin V와 PI 염색으로 세포자멸 단계를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.membrane-transport.membrane-asymmetry.b.cf83f8ab8ae7",
+   "type": "heading",
+   "level": 2,
+   "text": "두 층이 다른 막"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.membrane-asymmetry.b.844b22f7c867",
+   "type": "paragraph",
+   "markdown": "세포막의 바깥층에는 포스파티딜콜린과 스핑고미엘린, 당지질이 많고, 세포질 쪽 층에는 포스파티딜세린과 포스파티딜에탄올아민이 많다. 인지질이 한 층에서 다른 층으로 저절로 넘어가는 일은 매우 느리므로, 이 비대칭은 ATP를 써서 포스파티딜세린을 안쪽으로 옮기는 플리페이스가 유지한다. 당지질의 당 부분은 언제나 세포 바깥을 향한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.membrane-asymmetry.b.e80139016682",
+   "type": "heading",
+   "level": 2,
+   "text": "세포자멸 신호로서의 포스파티딜세린"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.membrane-asymmetry.b.edd8b8a1a157",
+   "type": "paragraph",
+   "markdown": "세포자멸이 시작되면 카스페이스가 플리페이스를 비활성화하고 양방향으로 인지질을 섞는 스크램블레이스를 활성화한다. 그 결과 포스파티딜세린이 바깥층에 드러나고, 대식세포는 이를 '나를 먹어라' 신호로 인식하여 염증 없이 세포를 삼킨다. Ca²⁺ 의존성 단백질인 annexin V는 바깥에 드러난 포스파티딜세린에만 결합하므로 세포자멸 초기 세포를 표지하는 데 쓰인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.membrane-transport.membrane-asymmetry.b.585f01aef1ba",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** annexin V(+)·PI(−)는 막이 온전한 초기 세포자멸, annexin V(+)·PI(+)는 막이 손상된 후기 세포자멸 또는 괴사로 읽는다."
+  }
+ ],
+ "keyFacts": [
+  "포스파티딜세린: 정상 세포에서 세포질 쪽 층",
+  "플리페이스(ATP 사용)가 비대칭 유지",
+  "PI는 손상된 막만 통과"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.flippase",
+   "ko": "플리페이스",
+   "en": "flippase",
+   "definition": "특정 인지질을 세포막 바깥층에서 안쪽 층으로 옮기는 ATP 의존성 효소"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.annexin-phosphatidylserine.001",
+  "question.mdeet.bio.cell.membrane-protein-topology.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.membrane-transport.secondary-active",
+  "mdeet-cell-biology.membrane-transport.osmosis-tonicity",
+  "mdeet-cell-biology.membrane-transport.transport-kinetics",
+  "mdeet-cell-biology.membrane-transport.endocytosis",
+  "mdeet-cell-biology.membrane-transport.na-k-pump",
+  "mdeet-cell-biology.membrane-transport.water-channels"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/membrane-transport/sections/mdeet-cell-biology.membrane-transport.membrane-asymmetry.json",
+ "prerequisites": []
+}

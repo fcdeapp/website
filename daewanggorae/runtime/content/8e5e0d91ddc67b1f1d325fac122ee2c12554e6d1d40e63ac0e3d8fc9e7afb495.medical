@@ -1,0 +1,85 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.reproduction-development.left-right-asymmetry",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "reproduction-development",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "좌우 비대칭의 형성",
+  "en": "Establishing Left–Right Asymmetry"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.left-right-asymmetry.lo.01",
+   "text": "노드 섬모의 액체 흐름이 좌우 비대칭을 시작하는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.left-right-asymmetry.lo.02",
+   "text": "흐름을 바꾼 실험 결과로 좌우 결정을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.left-right-asymmetry.b.cbbf7f2df2b2",
+   "type": "heading",
+   "level": 2,
+   "text": "노드의 흐름"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.left-right-asymmetry.b.9e945db14651",
+   "type": "paragraph",
+   "markdown": "포유류 배아의 노드에 있는 섬모는 기울어진 채 회전하여 배아 바깥의 액체를 왼쪽으로 흐르게 한다. 이 흐름이 왼쪽에 신호를 모으면 왼쪽 측판 중배엽에서만 nodal과 Pitx2가 발현되고, 이 유전자들이 심장의 고리 방향, 폐엽의 수, 위와 간의 위치 같은 좌우 배치를 정한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.left-right-asymmetry.b.91d70297dfec",
+   "type": "paragraph",
+   "markdown": "섬모의 운동 단백질(다이네인)이 결손되어 흐름이 없으면 좌우가 무작위로 정해져 절반 정도의 개체에서 내장의 위치가 뒤바뀐다. 배양하면서 인공적으로 오른쪽 흐름을 만들어 주면 정상 배아에서도 좌우가 뒤바뀌고, 운동 결손 배아에 왼쪽 흐름을 만들어 주면 정상 배치가 된다. 사람의 섬모 질환인 원발성 섬모 운동 이상증에서 내장 역위가 흔한 것도 같은 원리이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.left-right-asymmetry.b.06319dd57292",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 흐름의 유무와 방향, nodal 발현 쪽, 기관 배치를 한 줄씩 맞추어 보면 원인과 결과의 순서가 드러난다."
+  }
+ ],
+ "keyFacts": [
+  "노드 섬모 → 왼쪽 흐름 → 왼쪽 nodal → 좌우 배치",
+  "흐름 없음 → 무작위"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.node",
+   "ko": "노드",
+   "en": "node",
+   "definition": "포유류 배아에서 원조의 앞 끝에 있는 오목한 구조로, 양서류의 형성체에 해당한다"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.development.left-right-nodal-flow.001",
+  "question.mdeet.bio.development.drosophila-torso-terminal.001",
+  "question.mdeet.bio.development.c-elegans-par-polarity.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.reproduction-development.menstrual-cycle",
+  "mdeet-animal-physiology.reproduction-development.induction-organizer",
+  "mdeet-animal-physiology.reproduction-development.male-hormones",
+  "mdeet-animal-physiology.reproduction-development.fertilization",
+  "mdeet-animal-physiology.reproduction-development.cell-fate-determinants",
+  "mdeet-animal-physiology.reproduction-development.pattern-formation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/reproduction-development/sections/mdeet-animal-physiology.reproduction-development.left-right-asymmetry.json",
+ "prerequisites": []
+}

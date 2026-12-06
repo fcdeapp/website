@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "kinetics",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "적분 속도식과 반감기",
+  "en": "Integrated Rate Laws and Half-Life"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws.lo.01",
+   "text": "0차·1차·2차 반응의 농도-시간 관계를 구별한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws.lo.02",
+   "text": "1차 반응의 반감기와 속도 상수를 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws.lo.03",
+   "text": "반응식 계수로 생성물 농도를 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws.b.339713f5f8bc",
+   "type": "heading",
+   "level": 2,
+   "text": "반감기로 차수 판단"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws.b.d2d87eaa87ff",
+   "type": "paragraph",
+   "markdown": "1차 반응에서는 ln[A]가 시간에 대해 직선으로 줄고, 반감기 t½ = ln 2 / k가 처음 농도와 무관하다. 그래서 같은 시간 간격마다 농도가 절반이 되면 1차 반응이다. 0차 반응의 반감기는 처음 농도에 비례하고, 2차 반응의 반감기는 처음 농도에 반비례한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws.b.dadce9729a85",
+   "type": "equation",
+   "latex": "\\ln[A]_t = \\ln[A]_0 - kt,\\quad t_{1/2} = \\frac{\\ln 2}{k}",
+   "caption": "방사성 붕괴도 1차 반응이다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws.b.adcb4b786e75",
+   "type": "paragraph",
+   "markdown": "생성물의 농도는 반응한 반응물의 양에 계수 비를 곱해 구한다. A → 2B에서 A가 x만큼 줄면 B는 2x만큼 늘어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.integrated-rate-laws.b.7e9b33d9b0e7",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 시간-농도 표에서 연속한 값의 비가 일정한지(1차), 차가 일정한지(0차) 먼저 본다. 반감기를 읽은 뒤 속도 상수로 바꿀 때 ln 2 ≈ 0.693을 빠뜨리지 않는다."
+  }
+ ],
+ "keyFacts": [
+  "1차 반응의 반감기는 처음 농도와 무관하다.",
+  "k = 0.693 / t½",
+  "생성물 농도는 계수 비로 계산한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.half-life",
+   "ko": "반감기",
+   "en": "half-life",
+   "definition": "반응물 농도가 처음의 절반이 되는 데 걸리는 시간"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.first-order-half-life.001",
+  "question.mdeet.chem.general.second-order-plots.001",
+  "question.mdeet.chem.general.zero-order-surface.001",
+  "question.mdeet.chem.general.n2o5-pressure-half-life.001",
+  "question.mdeet.chem.general.half-life-order-comparison.001",
+  "question.mdeet.chem.general.first-order-two-concentrations.001",
+  "question.mdeet.chem.general.reversible-first-order-approach.001",
+  "question.mdeet.chem.general.total-pressure-first-order.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.rate-law",
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.kinetics.reaction-mechanisms",
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-general-chemistry.kinetics.pseudo-first-order"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/kinetics/sections/mdeet-general-chemistry.kinetics.integrated-rate-laws.json",
+ "prerequisites": []
+}

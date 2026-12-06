@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.kinetics.rate-law",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "kinetics",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "속도 법칙과 초기 속도법",
+  "en": "Rate Laws and the Method of Initial Rates"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.lo.01",
+   "text": "초기 속도 자료로 각 반응물의 차수를 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.lo.02",
+   "text": "속도 상수의 단위를 반응 차수로부터 정한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.lo.03",
+   "text": "계수에 따른 반응물별 소모 속도를 환산한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.b.67b3b42efac1",
+   "type": "heading",
+   "level": 2,
+   "text": "속도 법칙"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.b.549d1e91ccfe",
+   "type": "paragraph",
+   "markdown": "반응 속도는 반응물 농도의 거듭제곱 곱으로 표현된다. v = k[A]<sup>m</sup>[B]<sup>n</sup>에서 m과 n은 실험으로 정하는 값이며, 화학 반응식의 계수와 같을 필요가 없다. 전체 반응 차수는 m + n이고, 속도 상수 k의 단위는 전체 차수에 따라 달라진다(3차 반응이면 M⁻²s⁻¹).",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.b.22c3807d8c1c",
+   "type": "heading",
+   "level": 2,
+   "text": "초기 속도법"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.b.3a63019d1686",
+   "type": "paragraph",
+   "markdown": "한 반응물의 초기 농도만 바꾸고 나머지는 고정한 두 실험을 비교하면 그 반응물의 차수를 얻는다. 농도를 2배로 했을 때 속도가 4배가 되면 2차, 2배가 되면 1차, 변하지 않으면 0차다. 차수를 모두 구한 뒤 한 실험의 값을 넣어 k를 계산하고, 미지의 농도나 속도를 구할 때 다시 이 식을 쓴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.b.6a1ed72852d6",
+   "type": "paragraph",
+   "markdown": "반응 속도를 어떤 물질 기준으로 정의했는지도 확인해야 한다. 2A + B → C에서 −Δ[B]/Δt를 반응 속도로 정의하면 A는 그 2배 속도로 소모되고, C는 같은 속도로 생성된다. 조건에 주어진 정의를 놓치면 계수만큼 틀린 답을 고르게 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.rate-law.b.9030fa2912c1",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 실험 번호(Ⅰ~Ⅳ)와 초기 농도, 초기 속도가 표로 주어진다. 한 변수만 바뀐 쌍을 찾아 차수를 정하고, 미지수 x는 차수를 정한 뒤 마지막에 푼다. 반응 속도의 정의가 (단, …) 조건에 있는지 먼저 본다."
+  }
+ ],
+ "keyFacts": [
+  "반응 차수는 실험으로 정하며 계수와 다를 수 있다.",
+  "3차 반응의 k 단위는 M⁻²s⁻¹이다.",
+  "물질별 속도는 계수 비로 환산한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.reaction-order",
+   "ko": "반응 차수",
+   "en": "reaction order",
+   "definition": "속도 법칙에서 농도 항의 지수"
+  },
+  {
+   "conceptId": "concept.mdeet.initial-rate",
+   "ko": "초기 속도",
+   "en": "initial rate",
+   "definition": "반응이 시작된 직후의 반응 속도"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.initial-rate-law.001",
+  "question.mdeet.chem.general.rate-stoichiometry-curves.001",
+  "question.mdeet.chem.general.iodine-clock-rate-law.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.integrated-rate-laws",
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.kinetics.reaction-mechanisms",
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-general-chemistry.kinetics.pseudo-first-order"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/kinetics/sections/mdeet-general-chemistry.kinetics.rate-law.json",
+ "prerequisites": []
+}

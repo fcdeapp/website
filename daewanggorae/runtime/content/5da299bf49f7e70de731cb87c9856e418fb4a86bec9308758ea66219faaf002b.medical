@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "카복실산 유도체와 친핵성 아실 치환",
+  "en": "Carboxylic Acid Derivatives and Nucleophilic Acyl Substitution"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.lo.01",
+   "text": "카복실산 유도체의 반응성 순서를 이탈기와 공명으로 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.lo.02",
+   "text": "가수 분해 조건에 따른 생성물을 구별한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.lo.03",
+   "text": "LiAlH₄ 환원 생성물을 예측한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.b.41e2f04b4e05",
+   "type": "heading",
+   "level": 2,
+   "text": "첨가-제거 메커니즘"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.b.424910e7588e",
+   "type": "paragraph",
+   "markdown": "카복실산 유도체(산 염화물, 산 무수물, 에스터, 아마이드)는 친핵체가 카보닐 탄소에 첨가해 사면체 중간체를 만든 뒤 이탈기가 떨어지는 두 단계로 반응한다. 결과적으로 이탈기가 친핵체로 바뀌므로 친핵성 아실 치환이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.b.7f7b3d1550c4",
+   "type": "paragraph",
+   "markdown": "반응성은 산 염화물 > 산 무수물 > 에스터 > 아마이드 순이다. 이탈기의 염기성이 약할수록(Cl⁻ < RCOO⁻ < RO⁻ < NH₂⁻) 잘 떨어지고, 질소처럼 비공유 전자쌍을 카보닐에 잘 내주는 치환기는 공명으로 카보닐 탄소의 친전자성을 낮춘다. 반응성이 큰 유도체는 반응성이 작은 유도체로 바꿀 수 있지만 그 반대는 어렵다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.b.762d4f72d614",
+   "type": "heading",
+   "level": 2,
+   "text": "가수 분해와 환원"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.b.8ed24a43aa16",
+   "type": "paragraph",
+   "markdown": "에스터를 산 촉매로 가수 분해하면 카복실산과 알코올이 평형을 이루며 생긴다. 염기(NaOH)로 가수 분해하면 카복실산 음이온이 생겨 되돌아가지 못하므로 반응이 완결되며(비누화), 산을 넣어야 카복실산이 된다. LiAlH₄는 에스터를 1차 알코올 두 개로, 아마이드는 C=O를 CH₂로 바꾸어 아민으로 환원한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.acyl-derivatives.b.03c451fbaee0",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 여러 유도체의 구조식이 표로 나온다. 이탈기를 표시해 반응성 순서를 정하고, 각 보기에서 산성·염기성 조건과 후처리 여부를 확인해 생성물이 중성 분자인지 이온인지 가린다."
+  }
+ ],
+ "keyFacts": [
+  "반응성: 산 염화물 > 산 무수물 > 에스터 > 아마이드",
+  "비누화 생성물은 카복실산 음이온이다.",
+  "LiAlH₄는 아마이드를 아민으로 환원한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.nucleophilic-acyl-substitution",
+   "ko": "친핵성 아실 치환",
+   "en": "nucleophilic acyl substitution",
+   "definition": "카보닐 탄소의 이탈기가 친핵체로 바뀌는 반응"
+  },
+  {
+   "conceptId": "concept.mdeet.saponification",
+   "ko": "비누화",
+   "en": "saponification",
+   "definition": "에스터의 염기성 가수 분해"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.acyl-derivatives.001",
+  "question.mdeet.chem.organic.sec-butyl-ester-deduction.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.carbonyl.amides",
+  "mdeet-organic-chemistry.substitution-elimination.sn1-sn2",
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.acyl-derivatives.json",
+ "prerequisites": []
+}

@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.lewis-acids",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "루이스 산과 염기",
+  "en": "Lewis Acids and Bases"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.lo.01",
+   "text": "루이스 산·염기의 정의를 브뢴스테드–로리 정의와 비교한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.lo.02",
+   "text": "전자쌍 이동으로 루이스 산과 염기를 판단한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.lo.03",
+   "text": "착이온 생성과 금속 이온의 산성을 루이스 산–염기 반응으로 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.b.d7febe33c956",
+   "type": "heading",
+   "level": 2,
+   "text": "전자쌍을 주고받는다"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.b.651d097c9476",
+   "type": "paragraph",
+   "markdown": "루이스는 산을 전자쌍을 받는 물질, 염기를 전자쌍을 내주는 물질로 정의했다. 루이스 염기는 비공유 전자쌍을 가진 NH₃, H₂O, OH⁻, Cl⁻ 같은 물질이다. 루이스 산은 전자쌍을 받을 빈 오비탈이 있는 물질로, 옥텟을 채우지 못한 BF₃와 AlCl₃, 금속 양이온, 그리고 CO₂처럼 전기 음성도가 큰 원자에 둘러싸여 부분 양전하를 띤 원자가 있는 분자가 여기에 속한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.b.ecd93889cab6",
+   "type": "paragraph",
+   "markdown": "브뢴스테드–로리 산·염기 반응도 루이스 정의로 설명된다. 염기가 H⁺에 전자쌍을 내주므로 H⁺는 루이스 산이다. 루이스 정의는 H⁺가 오가지 않는 반응까지 포함한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.b.3aa36675c0c1",
+   "type": "heading",
+   "level": 2,
+   "text": "착이온과 금속 이온"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.b.abf543dac24f",
+   "type": "paragraph",
+   "markdown": "Ag⁺에 NH₃ 두 분자가 배위 결합하여 [Ag(NH₃)₂]⁺가 생기는 착이온 형성은 금속 이온(루이스 산)과 리간드(루이스 염기)의 반응이다. 물속의 Al³⁺나 Fe³⁺처럼 전하가 크고 작은 금속 이온은 배위한 물 분자의 O–H 결합을 약하게 하여 H⁺를 내놓게 하므로, 이런 염의 수용액은 산성을 띤다. 프리델–크래프츠 반응의 AlCl₃도 루이스 산 촉매로 작용한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.lewis-acids.b.bc702acce7d9",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 반응식에서 루이스 산과 염기를 가를 때는 새로 생긴 결합의 두 전자가 어느 쪽에서 왔는지 화살표로 표시한다. 전자쌍을 내준 쪽이 염기이다."
+  }
+ ],
+ "keyFacts": [
+  "루이스 산: 전자쌍 받개 / 염기: 전자쌍 주개",
+  "BF₃, AlCl₃, 금속 양이온, CO₂(C)는 루이스 산",
+  "착이온 형성 = 금속 이온 + 리간드의 루이스 반응"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.lewis-acid",
+   "ko": "루이스 산",
+   "en": "Lewis acid",
+   "definition": "다른 화학종으로부터 전자쌍을 받아 배위 결합을 이루는 물질"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.lewis-acid-base.001",
+  "question.mdeet.chem.general.hydrated-metal-ion-acidity.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.bonding.vsepr",
+  "mdeet-organic-chemistry.aromatic.friedel-crafts",
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-general-chemistry.acid-base.weak-acid-titration",
+  "mdeet-general-chemistry.acid-base.buffers",
+  "mdeet-general-chemistry.acid-base.polyprotic"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.lewis-acids.json",
+ "prerequisites": []
+}

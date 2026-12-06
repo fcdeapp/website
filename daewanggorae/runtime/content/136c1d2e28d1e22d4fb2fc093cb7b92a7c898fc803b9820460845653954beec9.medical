@@ -1,0 +1,90 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.viruses.virus-entry",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "viruses",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "바이러스의 세포 침입",
+  "en": "Viral Entry into Cells"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.viruses.virus-entry.lo.01",
+   "text": "외피가 있는 바이러스와 없는 바이러스의 침입 방식을 비교한다."
+  },
+  {
+   "id": "mdeet-microbiology.viruses.virus-entry.lo.02",
+   "text": "엔도솜 산성화 억제 실험으로 침입 경로를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.viruses.virus-entry.b.c2b349464b9e",
+   "type": "heading",
+   "level": 2,
+   "text": "외피 바이러스의 막 융합"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.virus-entry.b.2f7643507a42",
+   "type": "paragraph",
+   "markdown": "외피 바이러스는 숙주 세포에서 얻은 지질막에 융합 단백질이 박혀 있다. 에테르나 계면 활성제는 이 지질막을 녹여 감염력을 없앤다. 어떤 바이러스(HIV 등)는 수용체에 결합한 뒤 세포 표면에서 바로 세포막과 융합하고, 어떤 바이러스(인플루엔자 바이러스 등)는 세포 내 섭취로 엔도솜에 들어간 다음 엔도솜 안의 낮은 pH에서 융합 단백질의 구조가 바뀌어 엔도솜 막과 융합한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.virus-entry.b.3b53748b76e4",
+   "type": "heading",
+   "level": 2,
+   "text": "외피가 없는 바이러스"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.virus-entry.b.44d03df4a2be",
+   "type": "paragraph",
+   "markdown": "외피가 없는 바이러스는 막 융합 대신 캡시드 단백질이 막에 구멍을 내거나 막을 파괴하여 유전체를 세포질로 내보낸다. 에테르에 영향을 받지 않으며, 표면이 단단하여 환경에서 오래 견딘다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.virus-entry.b.2eaf78b7ace9",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 에테르 감수성은 외피의 유무를, 바필로마이신 A나 염화 암모늄 같은 엔도솜 산성화 억제제의 효과는 낮은 pH 의존성을 알려 준다."
+  }
+ ],
+ "keyFacts": [
+  "에테르로 불활성화 → 외피 있음",
+  "산성화 억제로 감염 차단 → 엔도솜 경로·낮은 pH 의존"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.envelope",
+   "ko": "외피",
+   "en": "envelope",
+   "definition": "일부 바이러스의 캡시드를 둘러싼, 숙주 세포막에서 유래한 지질막"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.virus-entry-ph.001",
+  "question.mdeet.bio.microbes.hiv-coreceptor-tropism.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.respiration-gas.lung-compliance",
+  "mdeet-microbiology.viruses.virus-genomes",
+  "mdeet-microbiology.viruses.phage-replication",
+  "mdeet-microbiology.viruses.retroviruses",
+  "mdeet-microbiology.viruses.lysogeny",
+  "mdeet-microbiology.viruses.influenza-antigenic-change"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/viruses/sections/mdeet-microbiology.viruses.virus-entry.json",
+ "prerequisites": []
+}

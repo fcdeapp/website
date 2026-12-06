@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.mendelian.genomic-imprinting",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "mendelian",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "유전체 각인과 세포질 유전",
+  "en": "Genomic Imprinting and Cytoplasmic Inheritance"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.lo.01",
+   "text": "정역 교배 결과가 다른 유전 현상을 구별한다."
+  },
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.lo.02",
+   "text": "유전체 각인된 유전자에서 발현되는 대립유전자를 판단한다."
+  },
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.lo.03",
+   "text": "미토콘드리아 유전의 특징을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.b.6fabd3e80933",
+   "type": "heading",
+   "level": 2,
+   "text": "정역 교배의 결과가 다를 때"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.b.c73e4a3a5c4c",
+   "type": "paragraph",
+   "markdown": "멘델 유전에서는 암수를 바꾸어 교배해도(정역 교배) 자손의 표현형 비가 같다. 결과가 다르다면 X 연관 유전, 세포질 유전, 유전체 각인 가운데 하나를 의심한다. X 연관 유전은 아들과 딸의 표현형이 다르게 나타나고, 세포질 유전과 유전체 각인은 상염색체 유전자형이 같아도 어느 부모에게서 받았는지에 따라 표현형이 달라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.b.d92271948bc6",
+   "type": "heading",
+   "level": 2,
+   "text": "유전체 각인"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.b.858b645e030c",
+   "type": "paragraph",
+   "markdown": "일부 상염색체 유전자는 정자나 난자가 만들어질 때 DNA 메틸화 등으로 표지되어, 한쪽 부모에게서 온 대립유전자만 발현된다. 생쥐의 Igf2는 아버지에게서 온 대립유전자만 발현되므로, 기능을 잃은 대립유전자를 아버지에게서 받은 자손만 몸집이 작다. 각인은 생식 세포를 만들 때 지워지고 그 개체의 성에 맞게 다시 정해지므로, 같은 대립유전자라도 세대마다 발현 여부가 바뀔 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.b.bc2cda90bb2c",
+   "type": "heading",
+   "level": 2,
+   "text": "세포질 유전"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.b.102b52dc433d",
+   "type": "paragraph",
+   "markdown": "미토콘드리아와 엽록체의 유전체는 주로 난자의 세포질을 통해 전달된다. 따라서 미토콘드리아 유전자에 이상이 있는 어머니의 자녀는 성별과 관계없이 모두 이상을 물려받을 수 있고, 아버지의 이상은 자녀에게 전달되지 않는다. 한 세포에 미토콘드리아 유전체가 여러 개 있으므로 정상과 이상 유전체가 섞인 정도에 따라 증상의 정도가 달라진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.genomic-imprinting.b.ab50d581d992",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1",
+    "B12"
+   ],
+   "markdown": "**자료 해석 포인트.** 교배 표에서는 같은 유전자형의 자손을 부모 쪽 출처별로 나누어 비교한다. 출처에 따라 표현형이 갈리면 유전체 각인이나 세포질 유전이다."
+  }
+ ],
+ "keyFacts": [
+  "정역 교배 결과가 다르면 X 연관·세포질 유전·각인 의심",
+  "Igf2: 아버지 대립유전자만 발현",
+  "미토콘드리아: 어머니 → 모든 자녀"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.genomic-imprinting",
+   "ko": "유전체 각인",
+   "en": "genomic imprinting",
+   "definition": "부모 중 어느 쪽에서 왔는지에 따라 대립유전자의 발현 여부가 달라지는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.igf2-imprinting.001",
+  "question.mdeet.bio.genetics.maternal-effect-coiling.001",
+  "question.mdeet.bio.genetics.uniparental-disomy.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.mendelian.pedigree-analysis",
+  "mdeet-genetics.mendelian.epistasis",
+  "mdeet-genetics.mendelian.independent-assortment",
+  "mdeet-genetics.mendelian.lethal-alleles",
+  "mdeet-genetics.mendelian.polygenic-inheritance",
+  "mdeet-genetics.mendelian.population-genetics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/mendelian/sections/mdeet-genetics.mendelian.genomic-imprinting.json",
+ "prerequisites": []
+}

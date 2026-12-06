@@ -1,0 +1,110 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.atomic-structure.electron-configuration",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "atomic-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "전자 배치와 홀전자",
+  "en": "Electron Configuration and Unpaired Electrons"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.lo.01",
+   "text": "쌓음 원리, 파울리 배타 원리, 훈트 규칙으로 바닥상태 전자 배치를 쓴다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.lo.02",
+   "text": "홀전자 수와 s·p 전자 수로 원소를 찾는다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.lo.03",
+   "text": "전자 배치로 이온화 에너지의 예외를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.b.7a9b17fc51b2",
+   "type": "heading",
+   "level": 2,
+   "text": "바닥상태 전자 배치"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.b.6cdb8988638e",
+   "type": "paragraph",
+   "markdown": "전자는 에너지가 낮은 오비탈부터 채워지고(쌓음 원리), 한 오비탈에는 스핀이 반대인 전자가 최대 2개까지 들어가며(파울리 배타 원리), 에너지가 같은 오비탈에는 가능한 한 홀전자가 많도록 들어간다(훈트 규칙). 그래서 2p³인 N은 홀전자 3개, 2p⁴인 O는 2개를 가진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.b.f0b3fafab05d",
+   "type": "paragraph",
+   "markdown": "홀전자 수, s 전자 수, p 전자 수 같은 값은 원소마다 조합이 다르므로 원소 판별의 단서가 된다. 예를 들어 N과 P는 둘 다 홀전자가 3개이지만 p/s 전자 수 비가 3/4와 9/6으로 다르다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.b.6c02dbf2bd3a",
+   "type": "heading",
+   "level": 2,
+   "text": "주기적 성질의 예외"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.b.2f30fce7f99b",
+   "type": "paragraph",
+   "markdown": "같은 주기에서 제1 이온화 에너지는 대체로 원자 번호가 클수록 커지지만, 2족→13족과 15족→16족에서 감소한다. 13족은 에너지가 높은 p 오비탈 전자 하나를 떼고, 16족은 같은 오비탈에 짝지어진 전자 사이의 반발 때문에 전자를 떼기 쉽다. 원자 반지름은 같은 주기에서 유효 핵전하가 커질수록 작아진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-configuration.b.235eef46df66",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 원소를 가린 채 홀전자 수와 전자 수의 비가 표로 나온다. 후보 원소의 전자 배치를 모두 적고 표의 값과 하나씩 대조한다."
+  }
+ ],
+ "keyFacts": [
+  "훈트 규칙: 같은 에너지 오비탈에 홀전자를 최대로",
+  "15족 > 16족 제1 이온화 에너지",
+  "같은 주기에서 원자 반지름은 오른쪽으로 갈수록 작다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.hund-s-rule",
+   "ko": "훈트 규칙",
+   "en": "Hund's rule",
+   "definition": "에너지가 같은 오비탈에 전자가 홀전자 수가 최대가 되도록 배치되는 규칙"
+  },
+  {
+   "conceptId": "concept.mdeet.unpaired-electron",
+   "ko": "홀전자",
+   "en": "unpaired electron",
+   "definition": "오비탈에 짝 없이 혼자 있는 전자"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.electron-config-trends.001",
+  "question.mdeet.chem.general.unpaired-electron-identification.001",
+  "question.mdeet.chem.general.orbital-box-configurations.001",
+  "question.mdeet.chem.general.s-p-electron-counts.001",
+  "question.mdeet.chem.general.transition-metal-configurations.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.periodic-trends",
+  "mdeet-general-chemistry.atomic-structure.quantum-numbers",
+  "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum",
+  "mdeet-general-chemistry.atomic-structure.successive-ionization",
+  "mdeet-general-chemistry.atomic-structure.photoelectric",
+  "mdeet-general-chemistry.atomic-structure.wave-particle"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/atomic-structure/sections/mdeet-general-chemistry.atomic-structure.electron-configuration.json",
+ "prerequisites": []
+}

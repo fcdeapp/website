@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.viruses.lysogeny",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "viruses",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "용균 주기와 용원 주기",
+  "en": "Lytic and Lysogenic Cycles"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.lo.01",
+   "text": "파지의 용균 주기와 용원 주기를 비교한다."
+  },
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.lo.02",
+   "text": "프로파지와 억제 단백질의 역할을 설명한다."
+  },
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.lo.03",
+   "text": "용원균의 재감염 면역과 유도를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.b.d6f1124b2039",
+   "type": "heading",
+   "level": 2,
+   "text": "두 가지 생활 방식"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.b.2d15185ef273",
+   "type": "paragraph",
+   "markdown": "용균성 파지는 세균에 DNA를 주입한 뒤 곧바로 세균의 효소와 리보솜을 이용해 파지 성분을 만들고, 조립된 새 파지가 세균을 터뜨리며 나온다. 온건성 파지는 이 용균 주기 외에 용원 주기를 택할 수 있다. 용원 주기에서는 파지 DNA가 세균 염색체의 특정 자리에 끼어들어 프로파지가 되고, 세균이 분열할 때마다 함께 복제되어 딸세포로 전해진다. 프로파지를 가진 세균을 용원균이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.b.baaf6f23427a",
+   "type": "heading",
+   "level": 2,
+   "text": "억제 단백질이 지키는 균형"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.b.72357bcf5b8c",
+   "type": "paragraph",
+   "markdown": "용원균에서는 프로파지의 유전자 하나만 발현되어 억제 단백질을 만들고, 이 단백질이 용균에 필요한 나머지 유전자의 전사를 막는다. 같은 종류의 파지가 다시 감염해 DNA를 주입해도 세포질에 이미 있는 억제 단백질이 그 DNA에도 작용하므로 용균이 일어나지 않는다. 그러나 억제 단백질이 인식하지 못하는 다른 종류의 파지에는 감염된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.b.e1ad2821570f",
+   "type": "paragraph",
+   "markdown": "자외선 등으로 세균의 DNA가 손상되면 세균의 SOS 반응이 억제 단백질을 분해시킨다. 그러면 프로파지가 염색체에서 빠져나와 용균 주기로 들어가 새 파지를 만든다. 이를 유도라 한다. 이때 가끔 이웃한 세균 유전자를 함께 싸서 나가면 다른 세균에 옮기는 특수 형질 도입이 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.lysogeny.b.bd066aab6fb5",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 용원균 실험에서는 흡착·주입 단계와 유전자 발현 단계를 구별한다. 같은 파지에 대한 면역은 흡착이 아니라 발현 단계에서 일어난다."
+  }
+ ],
+ "keyFacts": [
+  "용균 주기: 즉시 증식 후 용균 / 용원 주기: 프로파지로 잠복",
+  "억제 단백질 → 용균 유전자 억제, 같은 파지 재감염 면역",
+  "DNA 손상 → 억제 단백질 분해 → 유도"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.prophage",
+   "ko": "프로파지",
+   "en": "prophage",
+   "definition": "세균 염색체에 삽입되어 세균과 함께 복제되는 파지 DNA"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.lysogen-immunity.001",
+  "question.mdeet.bio.microbes.acyclovir-thymidine-kinase.001"
+ ],
+ "relatedLessons": [
+  "mdeet-microbiology.viruses.virus-genomes",
+  "mdeet-microbiology.viruses.phage-replication",
+  "mdeet-microbiology.viruses.retroviruses",
+  "mdeet-microbiology.viruses.influenza-antigenic-change",
+  "mdeet-microbiology.viruses.virus-entry"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/viruses/sections/mdeet-microbiology.viruses.lysogeny.json",
+ "prerequisites": []
+}

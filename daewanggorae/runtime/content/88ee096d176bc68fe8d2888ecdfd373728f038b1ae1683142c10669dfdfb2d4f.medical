@@ -1,0 +1,143 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.reproduction-development.pattern-formation",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "reproduction-development",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "패턴 형성: 형태 형성 물질과 Hox 유전자",
+  "en": "Pattern Formation: Morphogens and Hox Genes"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.lo.01",
+   "text": "형태 형성 물질의 농도 기울기와 문턱 농도로 세포 운명의 경계를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.lo.02",
+   "text": "초파리 Bicoid, 날개싹 ZPA, 신경관 Shh의 작용을 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.lo.03",
+   "text": "Hox 유전자의 발현 경계와 몸마디의 정체성을 연결한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.dd07aebba5e3",
+   "type": "heading",
+   "level": 2,
+   "text": "농도가 위치 정보가 된다"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.b0e176b87237",
+   "type": "paragraph",
+   "markdown": "한쪽에서 만들어져 퍼지는 신호 물질은 거리에 따라 농도가 낮아진다. 세포는 받는 농도가 어떤 문턱보다 높은지 낮은지에 따라 다른 유전자를 켜므로, 농도 기울기가 곧 위치 정보가 된다. 이런 물질을 형태 형성 물질이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.8d88c7cfc9e0",
+   "type": "heading",
+   "level": 2,
+   "text": "Bicoid"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.72bb76278614",
+   "type": "paragraph",
+   "markdown": "초파리 난자의 앞쪽 끝에는 어미가 넣어 준 bicoid mRNA가 있다. 수정 후 번역된 Bicoid 단백질은 앞쪽에서 뒤쪽으로 기울기를 이루고, 문턱 이상인 곳에서 hunchback 같은 표적 유전자를 켠다. bicoid는 모계 효과 유전자이므로 배아의 표현형은 어미의 유전자형으로 정해진다. 어미가 가진 bicoid 사본 수가 늘면 기울기 전체가 높아져 발현 경계가 뒤쪽으로 옮겨 간다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.8052f309578e",
+   "type": "heading",
+   "level": 2,
+   "text": "ZPA와 신경관의 Shh"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.a6196b4645d9",
+   "type": "paragraph",
+   "markdown": "닭 날개싹의 뒤쪽 가장자리에 있는 극성화 활성대(ZPA)는 Shh를 분비한다. Shh 농도가 높은 뒤쪽에서 4번, 낮은 앞쪽에서 2번 손가락이 생긴다. ZPA를 앞쪽에 하나 더 이식하면 앞뒤가 거울상인 손가락 배열(4 3 2 2 3 4)이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.5793e40a735a",
+   "type": "paragraph",
+   "markdown": "척삭과 그 위 신경관의 바닥판도 Shh를 분비한다. 신경관의 배 쪽 세포는 Shh를 많이 받아 운동 신경세포가 되고, 등 쪽은 표피 외배엽에서 오는 BMP의 영향을 받는다. 척삭을 신경관 옆에 하나 더 붙이면 그쪽에도 바닥판과 운동 신경세포가 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.845cab61f4e6",
+   "type": "heading",
+   "level": 2,
+   "text": "Hox 유전자"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.bba5acf5c9ca",
+   "type": "paragraph",
+   "markdown": "Hox 유전자는 염색체 위에 몰려 있고, 놓인 순서대로 몸의 앞뒤 축을 따라 발현 범위가 정해진다(공선성). 뒤쪽 유전자일수록 더 뒤에서 발현되고, 겹치는 곳에서는 뒤쪽 유전자의 기능이 우세하다. 어떤 Hox 유전자가 없어지면 그 유전자가 맡던 몸마디가 더 앞쪽 몸마디의 모양을 띠며, 발현 범위가 앞으로 넓어지면 앞쪽 몸마디가 뒤쪽 모양으로 바뀐다. 한 몸마디가 다른 몸마디의 정체성을 갖게 되는 이런 변화를 상동 이질 형성이라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.pattern-formation.b.b0796830510a",
+   "type": "dataReading",
+   "styleCodes": [
+    "B4",
+    "B8"
+   ],
+   "markdown": "**자료 해석 포인트.** 농도 그래프에서는 문턱 농도 선과 곡선이 만나는 위치가 경계이다. 로그 눈금 그래프에서 사본 수가 2배가 되면 곡선이 위로 같은 간격만큼 평행 이동한다는 점을 이용한다."
+  }
+ ],
+ "keyFacts": [
+  "형태 형성 물질: 농도 기울기 + 문턱 → 경계",
+  "Bicoid 사본 수 증가 → 경계 뒤로 이동",
+  "ZPA 앞쪽 이식 → 거울상 손가락",
+  "Hox 결손 → 앞쪽 정체성, 발현 확장 → 뒤쪽 정체성"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.morphogen",
+   "ko": "형태 형성 물질",
+   "en": "morphogen",
+   "definition": "농도 기울기를 이루어 농도에 따라 세포의 운명을 다르게 정하는 신호 물질"
+  },
+  {
+   "conceptId": "concept.mdeet.homeosis",
+   "ko": "상동 이질 형성",
+   "en": "homeosis",
+   "definition": "한 몸마디나 부속지가 다른 몸마디의 구조로 바뀌는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.development.bicoid-dosage.001",
+  "question.mdeet.bio.development.zpa-shh-digits.001",
+  "question.mdeet.bio.development.notochord-shh-neural-tube.001",
+  "question.mdeet.bio.development.hox-vertebral-identity.001",
+  "question.mdeet.bio.development.segmentation-ftz.001",
+  "question.mdeet.bio.development.aer-limb-outgrowth.001",
+  "question.mdeet.bio.development.homeotic-ubx-antp.001",
+  "question.mdeet.bio.development.dorsal-gradient-toll.001",
+  "question.mdeet.bio.development.interdigital-apoptosis.001",
+  "question.mdeet.bio.development.drosophila-gap-genes.001",
+  "question.mdeet.bio.development.segmentation-clock.001",
+  "question.mdeet.bio.development.eve-stripe2-enhancer.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.reproduction-development.menstrual-cycle",
+  "mdeet-animal-physiology.reproduction-development.induction-organizer",
+  "mdeet-animal-physiology.reproduction-development.male-hormones",
+  "mdeet-animal-physiology.reproduction-development.fertilization",
+  "mdeet-animal-physiology.reproduction-development.cell-fate-determinants",
+  "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/reproduction-development/sections/mdeet-animal-physiology.reproduction-development.pattern-formation.json",
+ "prerequisites": []
+}
