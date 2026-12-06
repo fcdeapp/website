@@ -11,7 +11,15 @@ export const practicePapers = {
 };
 export async function loadPracticeCatalog(): Promise<Catalog> {
   const [catalog,manifest]=await Promise.all([getCatalog(),getManifest()]);
-  if(manifest.fingerprint!==audit.fingerprint)throw new Error('문항 자료를 확인하고 있습니다. 잠시 후 다시 시도해 주세요.');
+  if(manifest.fingerprint!==audit.fingerprint){
+    // This page's code predates the content on the server (it was opened before a release).
+    // Reload once to pick up the matching code; never loop if the two still disagree.
+    try{
+      const key='com.fcde.daewanggorae.web.v1:reloaded-for:'+manifest.fingerprint;
+      if(typeof location!=='undefined' && !sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');location.reload();return new Promise<Catalog>(()=>{});}
+    }catch{}
+    throw new Error('문항 자료를 확인하고 있습니다. 잠시 후 다시 시도해 주세요.');
+  }
   return {...catalog,questions:catalog.questions.filter(q=>!Object.hasOwn(audit.excluded,q.id))};
 }
 export function practicePool(catalog: Catalog, paper: PracticePaper) {

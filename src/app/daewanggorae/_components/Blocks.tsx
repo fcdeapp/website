@@ -184,12 +184,13 @@ export function Block({ block: b }: { block: ContentBlock }) {
       return (
         <>
           <Text text={b.latex} formula />
-          {Object.entries(b.variables).map(([k, v]) => (
+          {b.caption && <p className={s.muted}>{b.caption}</p>}
+          {Object.entries(b.variables ?? {}).map(([k, v]) => (
             <p key={k}>
               {k} — {v}
             </p>
           ))}
-          {b.assumptions.map((a, i) => (
+          {(b.assumptions ?? []).map((a, i) => (
             <p className={s.muted} key={i}>
               {a}
             </p>

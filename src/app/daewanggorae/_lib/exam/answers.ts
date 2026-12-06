@@ -37,3 +37,9 @@ export async function paperAnswer(id: string, kind: Exclude<PaperKind, "question
   const { question, grade } = await solution(id);
   return {...solutionMarkup(question, grade, kind), medicalSection: medicalSectionOf((await getCatalog()).questions.find(entry=>entry.id===id) || {})};
 }
+/** Index of the correct option for a printed answer key (textbook 확인 문제). */
+export async function correctOptionIndex(id: string): Promise<number> {
+  const { question, grade } = await solution(id);
+  if (grade.id !== question.id || grade.revision !== question.revision || grade.fingerprint !== question.fingerprint) throw new Error("문항과 해설의 버전이 다릅니다.");
+  return question.options.findIndex(o => o.id === grade.answer);
+}

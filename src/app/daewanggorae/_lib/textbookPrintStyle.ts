@@ -87,4 +87,40 @@ dl>div{gap:4mm}dt{color:#467d9e;font-weight:700;font-size:8.6pt}
 .glossary{margin:2mm 0 4mm}.glossary>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4mm;margin:0;padding:2.2mm 0;border-bottom:.25mm solid #e6ecf0}
 .glossary dt{font-size:9.2pt;font-weight:800;color:#142c43}.glossary dt small{display:block;margin-top:.4mm;font-size:7.8pt;font-weight:400;color:#7d8a95}.glossary dd{margin:0}.glossary dd p{margin:0}
 @media screen and (max-width:700px){.lesson-margin{padding:10mm 3mm 4mm}.lesson-title h1{font-size:14pt}}
+
+/* Textbook opener, emphasis and review questions (Daewanggorae blue). */
+.lesson-title{position:relative;margin:-20mm -22mm 10mm;padding:0;border:0;break-inside:avoid}
+.lesson-title .band{display:flex;align-items:stretch;gap:6mm;min-height:0;margin:0;padding:13mm 22mm 8mm;background:#1f4964;color:#fff;border:0;border-radius:0 0 16mm 0}
+.lesson-title::after{content:'';display:block;height:2.2mm;margin-right:38%;background:#a9c1d1;border-radius:0 0 2.2mm 0}
+.lesson-title .no{display:flex;flex-direction:column;justify-content:flex-end;flex:none;padding-right:6mm;border-right:.3mm solid rgb(255 255 255 / .35)}
+.lesson-title .no small{font:800 6.5pt/1 BookSans,sans-serif;letter-spacing:.28em;color:#a9c1d1;margin-bottom:2mm}
+.lesson-title .no b{font:800 30pt/1 BookSans,sans-serif;letter-spacing:-.02em;color:#fff}
+.lesson-title .titles{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.lesson-title .kicker{margin:0 0 2.2mm;font-size:7.5pt;color:#c4d5e0;letter-spacing:.03em}
+.lesson-title h1{margin:0;font:800 18pt/1.3 BookSans,'Apple SD Gothic Neo',sans-serif;color:#fff;letter-spacing:-.03em}
+.lesson-title .en{margin:1.8mm 0 0;font-size:8.5pt;color:#c4d5e0}
+
+/* Emphasis as a printed textbook marks it: the term in bold where it is introduced, its English
+   gloss in a quieter colour, and a soft highlighter under what matters most. */
+.lesson-main strong{font-weight:800;color:#142c43}
+.lesson-main .key-term{font-weight:800;color:#142c43}
+.lesson-main .technical-term{color:#467d9e;font-size:.9em}
+.lesson-main mark{background:linear-gradient(transparent 56%,#ffeaa3 56%,#ffeaa3 92%,transparent 92%);color:inherit;padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lesson-main mark.definition{background:linear-gradient(transparent 56%,#fff1bd 56%,#fff1bd 92%,transparent 92%)}
+.reading-point{margin:5mm 0;padding:3.6mm 5mm 1.4mm;border-left:1.2mm solid #467d9e;border-radius:0 3mm 3mm 0;background:#f3f6f8}
+.reading-point p:first-child>strong:first-child{display:inline-block;margin-right:1.6mm;padding:.1mm 2.2mm;border-radius:1.2mm;background:#467d9e;color:#fff;font-size:8pt;line-height:1.6}
+
+/* 확인 문제: questions set as on an exam paper, answers upside down at the page foot. */
+.review{--u:.74mm;--body-size:4.25;--table-size:3.6;margin-top:9mm;font-family:BookSerif,'Nanum Myeongjo',serif;color:#111}
+.lesson-main .review-head{display:flex;align-items:center;gap:3mm;margin:0 0 5mm;padding:0;border:0;font-family:BookSans,sans-serif}
+.lesson-main .review-head span{display:inline-block;padding:1.1mm 4mm;border-radius:5mm 5mm 5mm 0;background:#142c43;color:#fff;font-size:10pt;font-weight:800}
+.lesson-main .review-head::after{content:'';flex:1;height:.35mm;background:#142c43}
+.review-item{margin:0 0 6mm;padding:0 0 4mm;border-bottom:.25mm dashed #cbd8e1}
+.review-item:last-child{border-bottom:0}
+.review .q{padding-bottom:0;color:#111}
+.review table{border-collapse:collapse!important;border-radius:0!important;border:0!important;overflow:visible!important;margin:0 auto!important}
+.review th,.review td{background:none!important;color:#111!important;border:.25mm solid #111!important}
+.review aside{margin:2mm 0 0!important;padding:0!important;background:none!important;font-size:7.5pt;color:#666}
+.answer-key{position:absolute;right:22mm;bottom:15.5mm;display:flex;align-items:center;gap:2.6mm;padding:1mm 2.6mm;border:.25mm solid #cbd8e1;border-radius:1.6mm;background:#fff;transform:rotate(180deg);font:7.5pt/1.4 BookSans,sans-serif;color:#55606a;white-space:nowrap}
+.answer-key b{font-weight:800;color:#142c43}
 `;

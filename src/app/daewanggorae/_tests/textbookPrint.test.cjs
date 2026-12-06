@@ -38,3 +38,19 @@ test('print audit rejects removed blocks and horizontal clipping',async()=>{
  doc.querySelectorAll=s=>s==='.lesson'||s==='[data-block-id]'?[{}]:[{scrollWidth:700,clientWidth:500}];
  await assert.rejects(()=>f.exports.readyTextbook(doc,{lessons:1,blocks:1}),/인쇄 폭/);
 });
+test('textbook emphasis bolds a term once, never a discourse word, and never changes the text',()=>{
+ const f=fixture([]);const state={terms:new Set(),definitions:0,glossary:['기억 세포']};
+ const strip=h=>h.replace(/<[^>]+>/g,'');
+ const inputs=['<p>선천 면역은 태어날 때부터 갖춘 방어다. 뒤 문장.</p>','<p>이런 세포는 신호를 잃는다. 이를 MHC 결손 인식이라 한다.</p>','<p>일부는 기억 세포로 남고, 다시 기억 세포가 된다.</p>','<p>선천 면역은 빠르다.</p>'];
+ const out=inputs.map(h=>f.exports.emphasize(h,state));
+ out.forEach((h,i)=>assert.equal(strip(h),strip(inputs[i])));
+ assert.match(out[0],/<mark class="definition"><b class="key-term">선천 면역<\/b>/);
+ assert.match(out[1],/<b class="key-term">MHC 결손 인식<\/b>/);assert.ok(!out[1].includes('<b class="key-term">이런'));
+ assert.equal((out[2].match(/key-term/g)||[]).length,1);assert.ok(!out[2].includes('>일부<'));
+ assert.ok(!out[3].includes('key-term'));
+});
+test('exam question styles are scoped to the review section and skip page-level rules',()=>{
+ const f=fixture([]);
+ const css=f.exports.scopeQuestionCSS('html, body { margin: 0 }\n.page { width: 1px }\n.q { padding: 0 }\n.q .no, .bogi { left: 0 }\n@media print {\n.q { color: red }\n}');
+ assert.equal(css,'.review .q { padding: 0 }\n.review .q .no, .review .bogi { left: 0 }');
+});

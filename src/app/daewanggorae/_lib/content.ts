@@ -18,8 +18,14 @@ export type Manifest = {
   >;
 };
 let manifestTask: Promise<Manifest> | undefined;
-export function getManifest() {
-  return (manifestTask ||= fetch(BASE + "/manifest.json")
+/**
+ * Content files are named by their hash and each release removes the previous ones, so the
+ * manifest must never be older than the files on the server. It is revalidated on every page
+ * (an unchanged manifest costs a 304), instead of the host's ten-minute cache.
+ */
+export function getManifest(fresh = false) {
+  if (fresh) manifestTask = undefined;
+  return (manifestTask ||= fetch(BASE + "/manifest.json", { cache: fresh ? "reload" : "no-cache" })
     .then((r) => {
       if (!r.ok) throw new Error("콘텐츠 목록을 불러오지 못했습니다.");
       return r.json() as Promise<Manifest>;
@@ -35,15 +41,32 @@ export async function fileURL(path: string) {
   if (!file) throw new Error("아직 준비되지 않은 자료입니다.");
   return BASE + "/content/" + safePath(file.file);
 }
-export async function readText(path: string) {
-  const response = await fetch(await fileURL(path));
-  if (!response.ok)
-    throw new Error("자료를 불러오지 못했습니다. 다시 시도해 주세요.");
+type Read = { status: "ok"; text: string } | { status: "missing" | "failed" | "changed" };
+async function readOnce(path: string, manifest: Manifest): Promise<Read> {
+  const file = manifest.files[safePath(path)];
+  if (!file) return { status: "missing" };
+  const response = await fetch(BASE + "/content/" + safePath(file.file));
+  if (!response.ok) return { status: "failed" };
   const bytes = await response.arrayBuffer();
-  const file = (await getManifest()).files[path];
   const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).map(b=>b.toString(16).padStart(2,"0")).join("");
-  if (bytes.byteLength !== file.bytes || digest !== file.sha256) throw new Error("자료 파일이 변경되었거나 손상되었습니다. 다시 불러와 주세요.");
-  return new TextDecoder().decode(bytes);
+  if (bytes.byteLength !== file.bytes || digest !== file.sha256) return { status: "changed" };
+  return { status: "ok", text: new TextDecoder().decode(bytes) };
+}
+export async function readText(path: string) {
+  const manifest = await getManifest();
+  let result = await readOnce(path, manifest);
+  if (result.status === "ok") return result.text;
+  // A page opened before a content release still holds the old manifest, whose files are gone.
+  // Read the current one; if it changed, drop everything parsed from the old release and retry.
+  const latest = await getManifest(true);
+  if (latest.fingerprint !== manifest.fingerprint) {
+    content.clear();
+    result = await readOnce(path, latest);
+    if (result.status === "ok") return result.text;
+  }
+  if (result.status === "missing") throw new Error("아직 준비되지 않은 자료입니다.");
+  if (result.status === "changed") throw new Error("자료 파일이 변경되었거나 손상되었습니다. 다시 불러와 주세요.");
+  throw new Error("자료를 불러오지 못했습니다. 다시 시도해 주세요.");
 }
 export const content = new ContentRepository({ readText }, 32);
 export const getCatalog = () => content.read<Catalog>("compiled/catalog.json");

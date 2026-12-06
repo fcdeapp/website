@@ -27,8 +27,18 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     const controller=new AbortController();abort.current=controller;
     setError('');setBook(null);setReady(false);setProgress({done:0,total:count});
     try {
-      const [{prepareTextbook}]=await Promise.all([import('../_lib/textbookPrint'),loadTextRenderer()]);
-      const result=await prepareTextbook(catalog,domainId,subject,window.DGText!,controller.signal,(done,total)=>{if(abort.current===controller&&!controller.signal.aborted)setProgress({done,total});});
+      const [{prepareTextbook},{getReaderDocument},{paperQuestion,PAPER_CSS},{correctOptionIndex}]=await Promise.all([import('../_lib/textbookPrint'),import('../_lib/reader'),import('../_lib/exam/paper'),import('../_lib/exam/answers'),loadTextRenderer()]);
+      // The grading server allows 90 requests a minute; keep answer lookups under it and wait out
+      // a refusal instead of printing a book without its answer key.
+      let slot=Promise.resolve(),down=false;
+      const paced=(id:string)=>{if(down)return Promise.reject(new Error('채점 서버에 연결하지 못했습니다.'));const turn=slot.then(()=>new Promise<void>(r=>setTimeout(r,750)));slot=turn;return turn.then(async()=>{for(let attempt=0;;attempt++){try{return await correctOptionIndex(id);}catch(err){if(attempt>=3||controller.signal.aborted){down=true;throw err;}await new Promise(r=>setTimeout(r,20000));}}});};
+      const result=await prepareTextbook(catalog,domainId,subject,window.DGText!,controller.signal,(done,total)=>{if(abort.current===controller&&!controller.signal.aborted)setProgress({done,total});},{
+        reader:id=>getReaderDocument(id),
+        renderReader:(markdown,blockId,data)=>window.DGText!.reader(markdown,blockId,data as Parameters<NonNullable<typeof window.DGText>['reader']>[2],true),
+        question:async id=>(await paperQuestion(id)).html,
+        answer:paced,
+        questionCSS:PAPER_CSS,
+      });
       if(!controller.signal.aborted)setBook(result);
     } catch(err){
       if(abort.current!==controller||controller.signal.aborted)return;

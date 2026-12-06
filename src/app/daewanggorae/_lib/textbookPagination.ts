@@ -94,6 +94,13 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
       flow(Array.from(sourceMain.children) as HTMLElement[],()=>column!,()=>page!,next);
       let rail=firstMargin,railPage=firstPage;
       flow(Array.from(sourceMargin.children) as HTMLElement[],()=>rail,()=>railPage,()=>{next();rail=margin!;railPage=page!;});
+      // Answers to the lesson's 확인 문제, upside down at the foot of its last page, as in a textbook.
+      if(section.dataset.answers){
+        const key=doc.createElement('div');key.className='answer-key';
+        const label=doc.createElement('b');label.textContent='정답';key.append(label);
+        for(const entry of section.dataset.answers.split('|')){const item=doc.createElement('span');item.textContent=entry;key.append(item);}
+        (output.lastElementChild as HTMLElement).append(key);
+      }
     }else if(section.matches('.contents')){
       const entries=section.querySelector('.contents-columns')!;
       const rows=Array.from(entries.children).flatMap(x=>x.matches('ol')?Array.from(x.children):[x]) as HTMLElement[];
@@ -105,7 +112,8 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
   // The MEMO panel runs to the foot of every page, written on or not, like a workbook margin.
   for(const rail of Array.from(main.querySelectorAll<HTMLElement>('.book-sheet .lesson-margin'))){
     const page=rail.closest<HTMLElement>('.book-sheet')!;
-    const bottom=page.getBoundingClientRect().top+page.clientHeight-20*96/25.4;
+    // Leave the corner free for the upside-down answer key.
+    const bottom=page.getBoundingClientRect().top+page.clientHeight-(page.querySelector('.answer-key')?29:20)*96/25.4;
     rail.style.minHeight=Math.max(0,bottom-rail.getBoundingClientRect().top)+'px';
   }
   const actualBlocks=Array.from(main.querySelectorAll('[data-block-id]')).map(x=>x.getAttribute('data-block-id')).sort().join('\n');

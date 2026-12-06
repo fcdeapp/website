@@ -37,8 +37,9 @@ export type ContentBlock = Base &
     | {
         type: "equation";
         latex: string;
-        variables: Record<string, string>;
-        assumptions: string[];
+        variables?: Record<string, string>;
+        assumptions?: string[];
+        caption?: string;
       }
     | { type: StructuredKind; data: Record<string, unknown> }
     | { type: "anatomy3d"; sceneRef: ID }
