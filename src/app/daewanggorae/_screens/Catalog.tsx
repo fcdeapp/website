@@ -146,7 +146,7 @@ export function Textbook() {
     chosenTrack || courseOf(r.data?.domains.find((d) => d.id === domain));
   const domains = r.data?.domains.filter((d) => courseOf(d) === track) || [];
   if(params.get('embed')==='app' && domain) return r.data
-    ? <TextbookDownload catalog={r.data} domainId={domain} initialOpen/>
+    ? <TextbookDownload catalog={r.data} domainId={domain} initialOpen embedded/>
     : <State error={r.error} retry={r.retry}/>;
 
   return (

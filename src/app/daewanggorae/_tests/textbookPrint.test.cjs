@@ -19,7 +19,7 @@ test('all blocks, ordered table values including zero, cover scope and Korean fi
  assert.equal(book.blocks,4);assert.equal(book.lessons,1);
  for(const value of ['앞 본문','<p>0</p>','mV','x_0','뒤 본문','핵심 정리'])assert.ok(book.html.includes(value),value);
  assert.ok(book.html.indexOf('data-block-id="a"')<book.html.indexOf('data-block-id="d"'));
- assert.match(book.filename,/대왕고래_교재_교재_\d{6}/);
+ assert.match(book.filename,/^대왕고래_교재_교재_\d{6}\.pdf$/);
 });
 test('unknown blocks fail explicitly instead of disappearing',async()=>{
  const f=fixture([{id:'new',type:'future-block',data:{}}]);

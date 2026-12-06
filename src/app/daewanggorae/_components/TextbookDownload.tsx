@@ -1,14 +1,15 @@
 "use client";
-import { useEffect, useRef, useState } from 'react';
-import { Download, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Download, SlidersHorizontal, X } from 'lucide-react';
 import type { Catalog } from '../_lib/types';
 import type { PrintBook } from '../_lib/textbookPrint';
 import { loadTextRenderer } from './Text';
 import s from './TextbookDownload.module.css';
-export default function TextbookDownload({catalog,domainId,initialOpen=false}:{catalog:Catalog;domainId:string;initialOpen?:boolean}) {
+export default function TextbookDownload({catalog,domainId,initialOpen=false,embedded=false}:{catalog:Catalog;domainId:string;initialOpen?:boolean;embedded?:boolean}) {
   const [open,setOpen]=useState(initialOpen),[subject,setSubject]=useState(''),[progress,setProgress]=useState<{done:number;total:number}|null>(null),[error,setError]=useState('');
   const [book,setBook]=useState<PrintBook|null>(null),[ready,setReady]=useState(false),[saving,setSaving]=useState(false);
   const [previewScale,setPreviewScale]=useState(1);
+  const [toolsOpen,setToolsOpen]=useState(false);
   const preview=useRef<HTMLDivElement>(null);
   const frame=useRef<HTMLIFrameElement>(null),abort=useRef<AbortController|null>(null);
   useEffect(()=>()=>abort.current?.abort(),[]);
@@ -21,28 +22,32 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false}:{c
   },[open,book]);
   const subjects=catalog.subjects.filter(x=>x.domainId===domainId);
   const count=catalog.lessons.filter(x=>x.domainId===domainId && (!subject||x.subjectId===subject)).length;
-  const prepare=async()=>{
+  const prepare=useCallback(async()=>{
     abort.current?.abort();
     const controller=new AbortController();abort.current=controller;
     setError('');setBook(null);setReady(false);setProgress({done:0,total:count});
     try {
       const [{prepareTextbook}]=await Promise.all([import('../_lib/textbookPrint'),loadTextRenderer()]);
-      const result=await prepareTextbook(catalog,domainId,subject,window.DGText!,controller.signal,(done,total)=>setProgress({done,total}));
+      const result=await prepareTextbook(catalog,domainId,subject,window.DGText!,controller.signal,(done,total)=>{if(abort.current===controller&&!controller.signal.aborted)setProgress({done,total});});
       if(!controller.signal.aborted)setBook(result);
     } catch(err){
+      if(abort.current!==controller||controller.signal.aborted)return;
       controller.abort();
       if(!(err instanceof DOMException && err.name==='AbortError'))setError(err instanceof Error?err.message:'교재를 준비하지 못했습니다. 다시 시도해 주세요.');
       setProgress(null);
     }
-  };
+  },[catalog,domainId,subject,count]);
+  useEffect(()=>{if(embedded){void prepare();return()=>abort.current?.abort();}},[embedded,prepare]);
   const loaded=async()=>{
     const doc=frame.current?.contentDocument,controller=abort.current;
-    if(!doc||!book||controller?.signal.aborted)return;
+    if(!doc||!book||!controller||controller.signal.aborted||doc.title!==book.filename||!doc.querySelector("main"))return;
     try {
       const {readyTextbook}=await import('../_lib/textbookPrint');
       await readyTextbook(doc,book);
-      if(abort.current===controller&&!controller?.signal.aborted){setReady(true);setProgress(null);}
-    } catch(err){setError(err instanceof Error?err.message:'자료 확인에 실패했습니다.');setProgress(null);}
+      const {paginateTextbook}=await import('../_lib/textbookPagination');
+      paginateTextbook(doc);
+      if(abort.current===controller&&!controller.signal.aborted&&frame.current?.contentDocument===doc){setReady(true);setProgress(null);}
+    } catch(err){if(abort.current!==controller||controller.signal.aborted||frame.current?.contentDocument!==doc)return;setError(err instanceof Error?err.message:'자료 확인에 실패했습니다.');setProgress(null);}
   };
   const print=async()=>{
     const bridge=(window as unknown as {ReactNativeWebView?:{postMessage:(value:string)=>void}}).ReactNativeWebView;
@@ -74,15 +79,17 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false}:{c
     win.addEventListener('afterprint',()=>{document.title=title;},{once:true});
     try{win.focus();win.print();}catch{document.title=title;setError('인쇄 창을 열지 못했습니다. 다시 시도해 주세요.');}
   };
-  return <section className={s.wrap}>
-    <button className={s.trigger} aria-expanded={open} onClick={()=>setOpen(!open)}><Download size={17} strokeWidth={1.6}/>교재 PDF</button>
-    {open && <div className={s.panel}>
+  return <section className={`${s.wrap} ${embedded?s.embedded:''}`}>
+    {embedded&&<div className={s.toolbar}><button className={s.island} aria-label="교재 PDF 도구" aria-expanded={toolsOpen} aria-controls="textbook-pdf-tools" onClick={()=>setToolsOpen(!toolsOpen)}>{toolsOpen?<X size={20} strokeWidth={1.5}/>:<SlidersHorizontal size={20} strokeWidth={1.5}/>}</button></div>}
+    {!embedded&&<button className={s.trigger} aria-expanded={open} onClick={()=>setOpen(!open)}><Download size={17} strokeWidth={1.6}/>교재 PDF</button>}
+    {open && <div id={embedded?"textbook-pdf-tools":undefined} className={`${s.tools} ${!embedded||toolsOpen?s.toolsOpen:''}`} inert={embedded&&!toolsOpen}><div><div className={s.panel}>
       <label>출력 범위<select value={subject} disabled={!!progress} onChange={ev=>setSubject(ev.target.value)}><option value="">이 교재 전체</option>{subjects.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>
       <span className={s.hint}>{count}개 학습 단원 · A4</span>
       <div className={s.actions}><button disabled={!!progress||!count} onClick={()=>void prepare()}>{progress?`교재 준비 ${progress.done} / ${progress.total}`:book?'다시 구성':'미리 보기'}</button>{ready&&<button disabled={saving} onClick={()=>void print()}>{saving?"PDF 준비 중":"PDF 저장"}</button>}{progress&&<button onClick={()=>{abort.current?.abort();setProgress(null);setBook(null);}}><X size={16}/>취소</button>}</div>
-      {progress&&<progress aria-label="교재 준비 진행률" max={progress.total} value={progress.done}/>}
-      {error&&<p role="alert">{error}</p>}
-    </div>}
+      {!embedded&&progress&&<progress aria-label="교재 준비 진행률" max={progress.total} value={progress.done}/>}
+    </div></div></div>}
+    {error&&<div className={s.error} role="alert">{error}<button onClick={()=>void prepare()}>다시 시도</button></div>}
+    {embedded&&progress&&<div className={s.loading} role="status"><span>교재를 펼치고 있습니다</span><progress aria-label="교재 준비 진행률" max={progress.total||1} value={progress.done}/></div>}
     {open && book && <div ref={preview} className={s.preview} aria-busy={!ready}><iframe ref={frame} title="교재 인쇄 미리보기" srcDoc={book.html} onLoad={()=>void loaded()} style={{opacity:ready?1:0,width:'210mm',height:`${100/previewScale}%`,transform:`scale(${previewScale})`}} /></div>}
   </section>;
 }
