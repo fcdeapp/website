@@ -25,4 +25,9 @@ table{border-top:1px solid #555;border-bottom:1px solid #888;font-size:9.5pt}th{
 @media print{.cover{margin:0;width:210mm;height:297mm;aspect-ratio:auto}.lesson{break-before:page;margin:0;padding:0;border:0}.lesson-columns{display:grid}.lesson-margin{font-size:8.5pt}.contents-columns{column-count:2}}
 @page:first{margin:0;@bottom-left{content:none;border:0}@bottom-right{content:none;border:0}}
 @media screen and (max-width:700px){main{padding:24px 14px}.cover{margin:-24px -14px 0}.lesson-columns{column-gap:14px}.lesson-margin{padding-left:10px}.lesson-main{font-size:10.5pt}.lesson-margin{font-size:8.5pt}.contents-columns{column-gap:18px}}
+/* Keep long drug names, units and inline calculations inside their text column.
+   This applies to preview and print without clipping or reducing body type. */
+main{overflow-wrap:anywhere}
+.lesson-title>div,.running>span,dl>div>*,.contents a>*{min-width:0}
+dl>div{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 `;
