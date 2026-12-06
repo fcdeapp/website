@@ -1,0 +1,140 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "reproduction-development",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "세포 운명의 결정: 세포질 결정 인자와 세포 자멸사",
+  "en": "Cell Fate: Cytoplasmic Determinants and Apoptosis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.lo.01",
+   "text": "할구 분리 실험으로 세포질 결정 인자의 분포를 추론한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.lo.02",
+   "text": "모자이크 발생과 조절 발생을 구별한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.lo.03",
+   "text": "예쁜꼬마선충의 세포 자멸사 유전자의 작용 순서를 이중 돌연변이로 정한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.e43d92595873",
+   "type": "heading",
+   "level": 2,
+   "text": "난자 세포질은 고르지 않다"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.df1f464d3eb0",
+   "type": "paragraph",
+   "markdown": "수정란의 세포질에는 mRNA와 단백질이 고르게 퍼져 있지 않다. 이런 물질을 세포질 결정 인자라 하며, 난할 면이 이 물질을 어떻게 나누느냐에 따라 각 할구가 받는 몫이 달라진다. 개구리 수정란에서는 정자가 들어온 반대쪽에 회색 초승달이 생기고, 이 부위가 나중에 원구 등쪽 입술이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.9d7d65992db1",
+   "type": "paragraph",
+   "markdown": "첫 번째 난할 면이 회색 초승달을 둘로 나누면 분리한 두 할구는 각각 정상 올챙이가 된다. 난할 면이 회색 초승달을 한쪽에만 남기면 회색 초승달을 받은 할구만 정상으로 발생하고, 다른 할구는 등쪽 구조가 없는 세포 덩어리가 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.2bb882a01db5",
+   "type": "heading",
+   "level": 2,
+   "text": "모자이크 발생과 조절 발생"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.84f75b7855c8",
+   "type": "paragraph",
+   "markdown": "초기 할구 하나를 없앴을 때 그 할구가 만들 부분만 빠진 배아가 되면 모자이크 발생, 남은 할구들이 빈자리를 메워 완전한 배아가 되면 조절 발생이라 한다. 우렁쉥이와 예쁜꼬마선충은 모자이크 성격이 강하고, 성게와 척추동물의 초기 배아는 조절 능력이 크다. 두 방식은 한 배아 안에서도 시기에 따라 섞여 나타난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.8930c4fad7a5",
+   "type": "heading",
+   "level": 2,
+   "text": "예정된 세포 죽음"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.f833320f7c5a",
+   "type": "paragraph",
+   "markdown": "발생 중에는 정해진 세포가 정해진 시기에 스스로 죽는다. 손가락 사이의 물갈퀴 조직이 없어지는 것이 그 예이다. 예쁜꼬마선충에서 CED-3(카스페이스)와 CED-4는 세포 자멸사를 일으키고, CED-9은 CED-4를 붙잡아 이를 막는다. 죽을 세포에서는 EGL-1이 CED-9에 결합해 CED-4를 풀어 준다. 포유류에서는 각각 카스페이스-9, Apaf-1, Bcl-2가 같은 역할을 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.65e4358c0280",
+   "type": "paragraph",
+   "markdown": "두 유전자의 작용 순서는 이중 돌연변이체의 표현형으로 정한다. 표현형이 반대인 두 돌연변이를 함께 가진 개체가 한쪽 단일 돌연변이체와 같으면, 그쪽 유전자가 경로의 더 아래에서 작용한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.9bdd149ee24f",
+   "type": "diagram",
+   "diagramRef": "diagram.mdeet.cell-fate-cleavage-plane",
+   "path": "diagrams/diagram.mdeet.cell-fate-cleavage-plane.svg",
+   "title": "난할 면과 세포질 결정 인자의 분배",
+   "alt": "식물극 쪽에 결정 인자가 있는 수정란을 경할 면으로 나누면 두 할구가 모두 결정 인자를 받아 정상 발생하고, 위할 면으로 나누면 식물극 쪽 할구만 정상 발생한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.reproduction-development.cell-fate-determinants.b.5ceef512a733",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1",
+    "B8"
+   ],
+   "markdown": "**자료 해석 포인트.** 할구 분리 그림에서는 난할 면이 어떤 세포질 영역을 나누는지 먼저 표시한다. 유전자 순서 문항은 표에서 이중 돌연변이체와 같은 표현형을 보이는 단일 돌연변이체를 찾는다."
+  }
+ ],
+ "keyFacts": [
+  "회색 초승달을 받은 할구만 정상 발생",
+  "모자이크 발생 ↔ 조절 발생",
+  "EGL-1 ⊣ CED-9 ⊣ CED-4 → CED-3 → 세포 자멸사",
+  "이중 돌연변이 = 아래쪽 유전자의 표현형"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.cytoplasmic-determinant",
+   "ko": "세포질 결정 인자",
+   "en": "cytoplasmic determinant",
+   "definition": "난자 세포질에 고르지 않게 분포하여 할구의 발생 운명을 정하는 mRNA나 단백질"
+  },
+  {
+   "conceptId": "concept.mdeet.epistasis",
+   "ko": "상위성",
+   "en": "epistasis",
+   "definition": "한 유전자의 돌연변이 표현형이 다른 유전자의 돌연변이 표현형을 가리는 현상"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.development.gray-crescent-blastomeres.001",
+  "question.mdeet.bio.development.ced-apoptosis-epistasis.001",
+  "question.mdeet.bio.development.oskar-pole-plasm.001",
+  "question.mdeet.bio.development.ascidian-muscle-determinant.001",
+  "question.mdeet.bio.cell.cytochrome-c-release.001",
+  "question.mdeet.bio.development.germline-stem-cell-niche.001",
+  "question.mdeet.bio.development.myod-determination.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.reproduction-development.menstrual-cycle",
+  "mdeet-animal-physiology.reproduction-development.induction-organizer",
+  "mdeet-animal-physiology.reproduction-development.male-hormones",
+  "mdeet-animal-physiology.reproduction-development.fertilization",
+  "mdeet-animal-physiology.reproduction-development.pattern-formation",
+  "mdeet-animal-physiology.reproduction-development.nuclear-transfer-neural-crest"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/reproduction-development/sections/mdeet-animal-physiology.reproduction-development.cell-fate-determinants.json",
+ "prerequisites": []
+}

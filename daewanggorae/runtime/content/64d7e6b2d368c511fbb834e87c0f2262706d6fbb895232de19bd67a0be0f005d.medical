@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.biotech-methods.dna-sequencing",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "biotech-methods",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "DNA 염기 서열 분석",
+  "en": "DNA Sequencing"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.lo.01",
+   "text": "다이디옥시 사슬 종결법의 원리를 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.lo.02",
+   "text": "전기 영동 결과에서 합성 가닥과 주형 가닥의 서열을 읽는다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.lo.03",
+   "text": "차세대 염기 서열 분석의 특징을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.b.d4872582390c",
+   "type": "heading",
+   "level": 2,
+   "text": "사슬 종결의 원리"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.b.c01c60208ec4",
+   "type": "paragraph",
+   "markdown": "DNA 중합 효소는 새 뉴클레오타이드를 사슬 끝의 3′ OH에 붙인다. 다이디옥시 뉴클레오타이드(ddNTP)는 3′ 탄소에 OH가 없어서 한 번 끼어들면 그 뒤로는 사슬이 더 자라지 못한다. 정상 dNTP에 특정 ddNTP를 조금 섞으면 그 염기 자리마다 우연히 합성이 멈춘 다양한 길이의 조각이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.b.5199c3b61f36",
+   "type": "paragraph",
+   "markdown": "네 가지 ddNTP를 따로 넣은 반응의 산물을 나란히 전기 영동하면 짧은 조각일수록 (+)극 쪽으로 멀리 간다. 가장 멀리 간 띠부터 거꾸로 읽으면 프라이머에 가까운 쪽부터, 곧 합성 가닥의 5′→3′ 순서로 염기를 읽게 된다. 주형 가닥의 서열은 이와 상보적이고 방향이 반대라는 점에 주의해야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.b.2a2f0f92b15b",
+   "type": "heading",
+   "level": 2,
+   "text": "자동화와 대량 분석"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.b.2f83cfcbe980",
+   "type": "paragraph",
+   "markdown": "오늘날에는 ddNTP마다 다른 형광 색소를 붙여 한 반응관에서 합성하고 가는 모세관에서 분리하여 색깔 순서로 서열을 읽는다. 차세대 분석법은 수백만 개의 짧은 조각을 동시에 읽은 뒤 컴퓨터로 겹치는 부분을 이어 붙인다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.b.9bdd149ee24f",
+   "type": "diagram",
+   "diagramRef": "diagram.mdeet.sanger-four-lanes",
+   "path": "diagrams/diagram.mdeet.sanger-four-lanes.svg",
+   "title": "다이디옥시 사슬 종결법의 네 줄 전기 영동",
+   "alt": "ddATP, ddCTP, ddGTP, ddTTP를 넣은 네 반응의 산물을 아래(짧은 조각)부터 위로 읽으면 새로 합성된 가닥의 5′→3′ 염기 서열이 된다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.dna-sequencing.b.169a773a959c",
+   "type": "dataReading",
+   "styleCodes": [
+    "B6"
+   ],
+   "markdown": "**자료 해석 포인트.** 네 줄 전기 영동 그림에서는 아래(가장 짧은 조각)부터 한 칸씩 올라가며 어느 줄에 띠가 있는지 적는다. 그렇게 얻은 서열이 합성 가닥이며, 주형 가닥을 묻는 보기는 상보 염기로 바꾼 뒤 방향을 뒤집어 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "ddNTP는 3′ OH가 없어 사슬 종결",
+  "짧은 조각부터 읽으면 합성 가닥 5′→3′",
+  "주형 가닥 = 상보 + 방향 반대"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.dideoxynucleotide",
+   "ko": "다이디옥시 뉴클레오타이드",
+   "en": "dideoxynucleotide",
+   "definition": "2′과 3′ 탄소 모두에 OH가 없어 DNA 사슬 연장을 멈추게 하는 뉴클레오타이드"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.sanger-sequencing.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.pcr-restriction",
+  "mdeet-genetics.biotech-methods.blotting",
+  "mdeet-genetics.biotech-methods.cloning-vectors",
+  "mdeet-genetics.biotech-methods.monoclonal-antibodies",
+  "mdeet-genetics.biotech-methods.genome-editing",
+  "mdeet-genetics.biotech-methods.quantitative-pcr"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/biotech-methods/sections/mdeet-genetics.biotech-methods.dna-sequencing.json",
+ "prerequisites": []
+}

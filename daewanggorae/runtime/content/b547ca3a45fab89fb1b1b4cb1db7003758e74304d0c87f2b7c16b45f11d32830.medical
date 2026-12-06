@@ -1,0 +1,99 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.biomolecules.nucleic-acids",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "biomolecules",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "핵산의 구조와 염기 조성",
+  "en": "Nucleic Acid Structure and Base Composition"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.lo.01",
+   "text": "뉴클레오타이드의 구성과 폴리뉴클레오타이드의 방향성을 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.lo.02",
+   "text": "염기 조성 자료에서 이중 가닥 여부를 판단한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.lo.03",
+   "text": "G–C 비율과 이중 가닥의 열 안정성을 관련짓는다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.b.7f40abe47d70",
+   "type": "heading",
+   "level": 2,
+   "text": "뉴클레오타이드에서 이중 나선까지"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.b.a93a01bf3734",
+   "type": "paragraph",
+   "markdown": "뉴클레오타이드는 5탄당, 염기, 인산으로 이루어진다. DNA의 당은 2′ 탄소에 OH가 없는 디옥시리보스이고, RNA의 당은 리보스이다. 한 뉴클레오타이드의 3′ OH와 다음 뉴클레오타이드의 5′ 인산이 인산다이에스터 결합으로 이어지므로 가닥에는 5′ 끝과 3′ 끝의 방향이 생긴다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.b.24e6b9e6c203",
+   "type": "paragraph",
+   "markdown": "DNA 이중 나선에서 두 가닥은 서로 반대 방향으로 놓이고, A는 T와 수소 결합 2개로, G는 C와 수소 결합 3개로 짝을 짓는다. 따라서 이중 가닥 DNA에서는 A와 T, G와 C의 비율이 각각 같고 퓨린의 비율과 피리미딘의 비율도 같다. 이 관계는 두 가닥을 합친 이중 나선 전체에서 성립하며, 한 가닥 안의 A와 T(또는 G와 C)의 비율은 서로 다를 수도 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.b.01bbda8bf91c",
+   "type": "heading",
+   "level": 2,
+   "text": "열 변성"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.b.4b523b7afd19",
+   "type": "paragraph",
+   "markdown": "DNA 용액을 가열하면 염기쌍 사이의 수소 결합과 쌓임 상호작용이 끊어져 두 가닥이 분리된다. 절반이 분리되는 온도(<i>T</i><sub>m</sub>)는 G–C 쌍의 비율이 높을수록, 길이가 길수록, 염 농도가 높을수록 높아진다. 단일 가닥이 되면 260 nm의 흡광도가 커지므로 이를 이용해 변성 정도를 측정한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.nucleic-acids.b.a48fefacabb3",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 염기 조성표가 나오면 먼저 A = T, G = C가 성립하는지 확인한다. 성립하지 않으면 단일 가닥(또는 RNA)이며, 성립하는 시료끼리는 G + C 비율로 열 안정성을 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "이중 가닥: A = T, G = C, 퓨린 = 피리미딘",
+  "G–C 쌍은 수소 결합 3개",
+  "G + C 비율↑ → Tm↑"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.melting-temperature",
+   "ko": "녹는점(Tm)",
+   "en": "melting temperature",
+   "definition": "이중 가닥 DNA의 절반이 단일 가닥으로 분리되는 온도"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.dna-base-composition.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.biomolecules.protein-structure",
+  "mdeet-cell-biology.biomolecules.carbohydrates",
+  "mdeet-cell-biology.biomolecules.lipids-membrane-fluidity",
+  "mdeet-cell-biology.biomolecules.dna-denaturation",
+  "mdeet-cell-biology.biomolecules.protein-folding"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/biomolecules/sections/mdeet-cell-biology.biomolecules.nucleic-acids.json",
+ "prerequisites": []
+}
