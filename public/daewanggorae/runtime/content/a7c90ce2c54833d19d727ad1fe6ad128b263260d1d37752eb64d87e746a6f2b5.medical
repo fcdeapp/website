@@ -1,0 +1,97 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "thermochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "자유 에너지와 자발성",
+  "en": "Gibbs Free Energy and Spontaneity"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy.lo.01",
+   "text": "ΔG = ΔH − TΔS로 온도에 따른 자발성을 판단한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy.lo.02",
+   "text": "ΔG°와 평형 상수의 관계를 적용한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy.lo.03",
+   "text": "두 온도의 ΔG로 ΔH와 ΔS를 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy.b.64e91080df10",
+   "type": "heading",
+   "level": 2,
+   "text": "자발성의 기준"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy.b.3b888c269685",
+   "type": "paragraph",
+   "markdown": "일정한 온도와 압력에서 ΔG < 0이면 정반응이 자발적이고, ΔG = 0이면 평형이다. ΔG = ΔH − TΔS이므로 ΔH와 ΔS의 부호에 따라 온도의 영향이 달라진다. ΔH > 0, ΔS > 0인 반응은 높은 온도에서만 자발적이고, 그 경계 온도는 T = ΔH/ΔS이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy.b.96464bb58a6c",
+   "type": "equation",
+   "latex": "\\Delta G^{\\circ} = \\Delta H^{\\circ} - T\\Delta S^{\\circ} = -RT\\ln K",
+   "caption": "ΔG° < 0이면 K > 1, ΔG° > 0이면 K < 1이다."
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy.b.2cfb4c377912",
+   "type": "paragraph",
+   "markdown": "ΔH°와 ΔS°가 온도에 따라 거의 변하지 않는다고 보면 ΔG°는 온도에 대한 직선이다. 두 온도의 값만 있으면 기울기(−ΔS°)와 절편(ΔH°)을 구할 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.thermochemistry.gibbs-free-energy.b.b2c7db2164c7",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 온도별 ΔG° 표가 나온다. 두 점으로 ΔS°와 ΔH°를 구하고, ΔG° = 0인 온도를 기준으로 그보다 높은지 낮은지에 따라 K와 1의 크기를 비교한다."
+  }
+ ],
+ "keyFacts": [
+  "ΔG < 0이면 자발적",
+  "ΔG° = −RT ln K",
+  "ΔH, ΔS가 모두 양수이면 고온에서 자발적"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.gibbs-free-energy",
+   "ko": "깁스 자유 에너지",
+   "en": "Gibbs free energy",
+   "definition": "일정 온도·압력에서 자발성을 판단하는 상태 함수"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.gibbs-temperature.001",
+  "question.mdeet.chem.general.ellingham-diagram.001",
+  "question.mdeet.chem.general.ammonium-nitrate-dissolution.001",
+  "question.mdeet.chem.general.vaporization-free-energy.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.thermochemistry.hess-law",
+  "mdeet-general-chemistry.thermochemistry.phase-change-heat",
+  "mdeet-general-chemistry.thermochemistry.calorimetry",
+  "mdeet-general-chemistry.thermochemistry.bond-enthalpy",
+  "mdeet-general-chemistry.thermochemistry.entropy",
+  "mdeet-general-chemistry.thermochemistry.formation-enthalpy"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/thermochemistry/sections/mdeet-general-chemistry.thermochemistry.gibbs-free-energy.json",
+ "prerequisites": []
+}

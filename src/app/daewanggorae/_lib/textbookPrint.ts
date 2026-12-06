@@ -32,16 +32,27 @@ export async function prepareTextbook(catalog:Catalog, domainId:string, subjectI
     if(Array.isArray(v)) return `<ol>${v.map(x=>`<li>${structured(x)}</li>`).join('')}</ol>`;
     return `<dl>${Object.entries(v).map(([k,x])=>`<div><dt>${e(labels[k]||k)}</dt><dd>${structured(x)}</dd></div>`).join('')}</dl>`;
   };
+  // Terms as a reader expects them: the Korean term, the English beside it, then its meaning.
+  // Internal concept IDs are for linking only and never printed.
+  const glossary=(items:unknown):string=>{
+    if(!Array.isArray(items)) return structured(items);
+    return `<dl class="glossary">${items.map(item=>{
+      if(!item||typeof item!=='object') return `<div><dd>${structured(item)}</dd></div>`;
+      const g=item as Record<string,unknown>;
+      const term=String(g.ko??g.term??g.name??''),en=String(g.en??''),meaning=g.definitionKo??g.definition??g.description??g.text;
+      return `<div><dt>${e(term)}${en&&en!==term?`<small>${e(en)}</small>`:''}</dt><dd>${meaning==null?'':md(meaning)}</dd></div>`;
+    }).join('')}</dl>`;
+  };
   const sourceIndex=await content.read<{references:{id:string;title:string;url?:string;reuseLicense?:string}[]}>('references/references.json');
   const source=(id:string)=>{const r=sourceIndex.references.find(x=>x.id===id);return r ? `<span>${e(r.title)}${r.url?` · <a href="${e(r.url)}">${e(r.url)}</a>`:''}${r.reuseLicense?` · ${e(r.reuseLicense)}`:''}</span>` : `<span>${e(id)}</span>`;};
   let diagrams:Promise<{diagrams:{id:string;path:string}[]}>|undefined;
-  const block=async (b:ContentBlock):Promise<string>=> {
+  const block=async (b:ContentBlock,count:{h2:number}={h2:0}):Promise<string>=> {
     check();
     const raw=b as unknown as Record<string,unknown>;
     let body='';
     if('markdown' in raw) body=b.type==='paragraph'||raw.type==='dataReading' ? md(raw.markdown) : `<aside><h4>${e(labels[b.type]||'자료 해석')}</h4>${md(raw.markdown)}</aside>`;
     else switch(b.type){
-      case 'heading': body=`<h${b.level<=2?2:3}>${e(b.text)}</h${b.level<=2?2:3}>`;break;
+      case 'heading': body=b.level<=2?`<h2><span class="no">${String(++count.h2).padStart(2,'0')}</span><span>${e(b.text)}</span></h2>`:`<h3>${e(b.text)}</h3>`;break;
       case 'equation': body=`<div class="formula">${text.formula(b.latex)}</div>${structured(b.variables)}${structured(b.assumptions)}`;break;
       case 'table': case 'comparison': {
         const d=b.data, cols=Array.isArray(d.columns)?d.columns:[], rows=Array.isArray(d.rows)?d.rows:[];
@@ -73,9 +84,10 @@ export async function prepareTextbook(catalog:Catalog, domainId:string, subjectI
       const lesson=await content.read<Lesson>(entry.path);
       if(!lesson.blocks?.length) throw new Error(`본문이 비어 있습니다: ${entry.title}`);
       const sections:string[]=[];
-      for(const b of lesson.blocks) sections.push(await block(b));
+      const count={h2:0};
+      for(const b of lesson.blocks) sections.push(await block(b,count));
       const subject=subjects.find(s=>s.id===entry.subjectId), chapter=catalog.chapters.find(c=>c.id===entry.chapterId && c.subjectId===entry.subjectId);
-      pages[i]=`<article class="lesson" id="lesson-${i}"><header class="running">${e(subject?.title||domain.title.ko)}<span>${e(chapter?.title||'')}</span></header><div class="lesson-title"><b>${String(i+1).padStart(2,'0')}</b><div><h1>${e(lesson.title.ko)}</h1><p>${e(lesson.title.en||'')}</p></div></div><div class="lesson-columns"><div class="lesson-main">${lesson.learningObjectives?.length?`<aside class="objectives"><h4>학습 목표</h4><ol>${lesson.learningObjectives.map(o=>`<li>${md(o.text)}</li>`).join('')}</ol></aside>`:''}${sections.join('')}${lesson.glossary?.length?`<h2>용어 정리</h2>${structured(lesson.glossary)}`:''}${lesson.references?.length?`<footer class="references"><h3>참고자료</h3><ol>${lesson.references.map(r=>`<li>${source(r.sourceRef)}${r.use?`<p>${e(r.use)}</p>`:''}</li>`).join('')}</ol></footer>`:''}</div><div class="lesson-margin">${lesson.keyFacts?.length?`<aside><h4>핵심 정리</h4><ol>${lesson.keyFacts.map(f=>`<li>${md(f)}</li>`).join('')}</ol></aside>`:''}${lesson.reviewQuestions?.length?`<h2>확인 문제</h2><ol>${lesson.reviewQuestions.map(id=>`<li><a href="${e(location.origin+'/daewanggorae/quiz?id='+encodeURIComponent(id))}">${e(catalog.questions.find(q=>q.id===id)?.title||'관련 문제')}</a></li>`).join('')}</ol>`:''}</div></div></article>`;
+      pages[i]=`<article class="lesson" id="lesson-${i}" data-title="${e(lesson.title.ko)}"><header class="running"><span>${e(subject?.title||domain.title.ko)}</span><span>${e(chapter?.title||'')}</span></header><div class="lesson-title"><p class="kicker">${e([subject?.title||domain.title.ko,chapter?.title].filter(Boolean).join(' · '))}</p><div class="band"><b>${String(i+1).padStart(2,'0')}</b><h1>${e(lesson.title.ko)}</h1></div>${lesson.title.en?`<p class="en">${e(lesson.title.en)}</p>`:''}</div><div class="lesson-columns"><div class="lesson-main">${lesson.learningObjectives?.length?`<aside class="objectives"><h4>학습 목표</h4><ol>${lesson.learningObjectives.map(o=>`<li>${md(o.text)}</li>`).join('')}</ol></aside>`:''}${sections.join('')}${lesson.glossary?.length?`<h2>용어 정리</h2>${glossary(lesson.glossary)}`:''}${lesson.references?.length?`<footer class="references"><h3>참고자료</h3><ol>${lesson.references.map(r=>`<li>${source(r.sourceRef)}${r.use?`<p>${e(r.use)}</p>`:''}</li>`).join('')}</ol></footer>`:''}</div><div class="lesson-margin">${lesson.keyFacts?.length?`<aside><h4>핵심 정리</h4><ol>${lesson.keyFacts.map(f=>`<li>${md(f)}</li>`).join('')}</ol></aside>`:''}${lesson.reviewQuestions?.length?`<h2>확인 문제</h2><ol>${lesson.reviewQuestions.map(id=>`<li><a href="${e(location.origin+'/daewanggorae/quiz?id='+encodeURIComponent(id))}">${e(catalog.questions.find(q=>q.id===id)?.title||'관련 문제')}</a></li>`).join('')}</ol>`:''}</div></div></article>`;
       totalBlocks+=lesson.blocks.length;progress(++done,entries.length);
     }
   }));
@@ -83,7 +95,7 @@ export async function prepareTextbook(catalog:Catalog, domainId:string, subjectI
   const title=subjectId?subjects[0].title:domain.title.ko;
   const filename=`대왕고래_교재_${title.replace(/[\\/:*?"<>|·\s]+/g,'_').slice(0,36)}_${new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'2-digit',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/\D/g,'')}.pdf`;
   const cover=bookCover(domainId);
-  const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${e(location.origin)}"><title>${e(filename)}</title><link rel="stylesheet" href="/daewanggorae/runtime/text.css"><style>${textbookPrintCSS}${PDF_COPYRIGHT_CSS}</style></head><body><nav><span>${e(title)} · ${entries.length}개 학습 단원</span><button id="save" disabled>자료 확인 중</button></nav><main>${cover?`<section class="cover"><img src="${e(cover)}" alt="${e(domain.title.ko)} 표지"></section>`:''}<section class="contents"><p class="brand">대왕고래</p><h1>${e(title)}</h1><p class="edition">교과서 · ${e(catalog.version)}</p><p class="notice">의학 교육 및 학습용 자료입니다. 작성된 본문에는 검토 중인 내용이 포함되어 있습니다. 실제 진료 판단을 대체하지 않습니다.</p><h2>목차</h2><div class="contents-columns">${subjects.map((s,i)=>`<h3><b>${String(i+1).padStart(2,'0')}</b> ${e(s.title)}</h3><ol>${entries.flatMap((l,j)=>l.subjectId===s.id?[`<li><a href="#lesson-${j}"><span>${String(j+1).padStart(2,'0')}</span>${e(l.title)}</a></li>`]:[]).join('')}</ol>`).join('')}</div></section>${pages.join('')}<section class="colophon"><h2>자료 안내</h2><p>대왕고래 · ${e(title)} · 콘텐츠 ${e(catalog.version)}</p><p>본문에 연결된 확인 문제와 입체 해부학 장면은 온라인 교과서에서 이용할 수 있습니다.</p><p>원본 자료의 출처와 이용 조건은 각 본문의 참고자료에 기재되어 있습니다.</p><p>BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International</p><p>Copyright © ${new Date().getFullYear()} FacadeConnect Co., Ltd. 개별 자료의 권리는 각 권리자에게 있습니다.</p>${pdfCopyrightMarkup('textbook')}</section></main></body></html>`;
+  const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${e(location.origin)}"><title>${e(filename)}</title><link rel="stylesheet" href="/daewanggorae/runtime/text.css"><style>${textbookPrintCSS}${PDF_COPYRIGHT_CSS}</style></head><body><nav><span>${e(title)} · ${entries.length}개 학습 단원</span><button id="save" disabled>자료 확인 중</button></nav><main>${cover?`<section class="cover"><img src="${e(cover)}" alt="${e(domain.title.ko)} 표지"></section>`:''}<section class="contents"><p class="brand">대왕고래</p><h1>${e(title)}</h1><p class="edition">교과서 · ${e(catalog.version)}</p><p class="notice">의학 교육 및 학습용 자료입니다. 실제 진료 판단을 대체하지 않습니다.</p><h2>목차</h2><div class="contents-columns">${subjects.map((s,i)=>`<h3><b>${String(i+1).padStart(2,'0')}</b> ${e(s.title)}</h3><ol>${entries.flatMap((l,j)=>l.subjectId===s.id?[`<li><a href="#lesson-${j}"><span>${String(j+1).padStart(2,'0')}</span>${e(l.title)}</a></li>`]:[]).join('')}</ol>`).join('')}</div></section>${pages.join('')}<section class="colophon"><h2>자료 안내</h2><p>대왕고래 · ${e(title)} · 콘텐츠 ${e(catalog.version)}</p><p>본문에 연결된 확인 문제와 입체 해부학 장면은 온라인 교과서에서 이용할 수 있습니다.</p><p>원본 자료의 출처와 이용 조건은 각 본문의 참고자료에 기재되어 있습니다.</p><p>BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International</p><p>Copyright © ${new Date().getFullYear()} FacadeConnect Co., Ltd. 개별 자료의 권리는 각 권리자에게 있습니다.</p>${pdfCopyrightMarkup('textbook')}</section></main></body></html>`;
   return {html,lessons:entries.length,blocks:totalBlocks,filename};
 }
 

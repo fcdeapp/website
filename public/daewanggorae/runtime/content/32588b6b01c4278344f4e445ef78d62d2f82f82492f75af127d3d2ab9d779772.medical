@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.viruses.influenza-antigenic-change",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "viruses",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "인플루엔자 바이러스의 항원 변화",
+  "en": "Antigenic Change in Influenza Viruses"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.lo.01",
+   "text": "인플루엔자 바이러스 유전체의 특징을 설명한다."
+  },
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.lo.02",
+   "text": "항원 소변이와 항원 대변이를 구별한다."
+  },
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.lo.03",
+   "text": "재편성 실험 결과로 유전체 분절의 출처를 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.b.b374a2e2a8f3",
+   "type": "heading",
+   "level": 2,
+   "text": "분절된 음성 가닥 RNA 유전체"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.b.123ae47c7fec",
+   "type": "paragraph",
+   "markdown": "인플루엔자 A 바이러스는 외피를 가진 바이러스로, 유전체가 8개의 음성 가닥 RNA 분절로 나뉘어 있다. 음성 가닥은 그대로 mRNA가 될 수 없으므로 바이러스 입자 안에 RNA 의존 RNA 중합 효소가 함께 들어 있다. 외피 표면의 헤마글루티닌(HA)은 숙주 세포의 시알산에 붙어 감염을 시작하고, 뉴라미니데이스(NA)는 새로 만들어진 입자가 세포에서 떨어져 나가게 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.b.5b3a9e738846",
+   "type": "heading",
+   "level": 2,
+   "text": "소변이와 대변이"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.b.80ccb0ecb651",
+   "type": "paragraph",
+   "markdown": "RNA 중합 효소는 교정 기능이 없어 복제할 때마다 돌연변이가 생긴다. HA와 NA 유전자에 점 돌연변이가 쌓여 항체가 잘 결합하지 못하게 되는 것을 항원 소변이라 하며, 해마다 백신 조성을 바꾸는 까닭이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.b.2b01bc9ef6d0",
+   "type": "paragraph",
+   "markdown": "서로 다른 두 바이러스가 한 세포에 동시에 감염하면, 새 입자에 두 바이러스의 분절이 섞여 담기기도 한다. 이 재편성으로 이전에 사람 집단에 없던 HA나 NA를 가진 바이러스가 갑자기 나타나는 것을 항원 대변이라 하며, 대유행의 원인이 된다. 돼지는 사람형과 조류형 바이러스의 수용체를 모두 가져 재편성이 일어나는 장소가 되기도 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.viruses.influenza-antigenic-change.b.c3f4c184a2f9",
+   "type": "dataReading",
+   "styleCodes": [
+    "B6",
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 재편성 자손의 분절 출처 표에서는 HA와 NA 분절을 먼저 찾고, 각 분절이 어느 부모에서 왔는지로 항원형과 증식 특성을 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "8개 음성 가닥 RNA 분절 + RNA 의존 RNA 중합 효소",
+  "HA: 시알산 결합, NA: 방출",
+  "소변이 = 점 돌연변이 누적",
+  "대변이 = 분절 재편성"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.reassortment",
+   "ko": "재편성",
+   "en": "reassortment",
+   "definition": "분절 유전체를 가진 두 바이러스가 한 세포에 감염하여 분절이 섞인 자손이 생기는 것"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.influenza-reassortment.001",
+  "question.mdeet.bio.microbes.hemagglutination-inhibition.001"
+ ],
+ "relatedLessons": [
+  "mdeet-microbiology.viruses.virus-entry",
+  "mdeet-microbiology.viruses.virus-genomes",
+  "mdeet-microbiology.viruses.phage-replication",
+  "mdeet-microbiology.viruses.retroviruses",
+  "mdeet-microbiology.viruses.lysogeny"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/viruses/sections/mdeet-microbiology.viruses.influenza-antigenic-change.json",
+ "prerequisites": []
+}

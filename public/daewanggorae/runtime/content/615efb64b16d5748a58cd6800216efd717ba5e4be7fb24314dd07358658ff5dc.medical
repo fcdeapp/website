@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "kinetics",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "반응 메커니즘과 속도 결정 단계",
+  "en": "Reaction Mechanisms and the Rate-Determining Step"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.lo.01",
+   "text": "단일 단계 반응의 분자도와 속도 법칙을 관련짓는다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.lo.02",
+   "text": "속도 결정 단계로부터 전체 속도 법칙을 유도한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.lo.03",
+   "text": "반응 중간체와 촉매를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.b.9f5af3de95c1",
+   "type": "heading",
+   "level": 2,
+   "text": "단일 단계 반응"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.b.cd5c989fcb8c",
+   "type": "paragraph",
+   "markdown": "실제 반응은 여러 단일 단계 반응으로 이루어진다. 단일 단계 반응의 속도 법칙은 반응식의 계수로부터 바로 쓸 수 있으며, 한 분자가 쪼개지는 단분자 단계는 1차, 두 입자가 충돌하는 이분자 단계는 2차이다. 그러나 전체 반응식의 계수로는 속도 법칙을 알 수 없고 반드시 실험으로 정해야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.b.1da0198e8fb7",
+   "type": "heading",
+   "level": 2,
+   "text": "가장 느린 단계"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.b.c189dade5cc0",
+   "type": "paragraph",
+   "markdown": "여러 단계 중 가장 느린 단계가 전체 속도를 정하며 이를 속도 결정 단계라 한다. 첫 단계가 느리면 그 단계의 속도 법칙이 곧 전체의 속도 법칙이다. 빠른 평형 뒤에 느린 단계가 오면 느린 단계의 속도 법칙에 나타난 중간체 농도를 평형 관계로 바꾸어 반응물 농도로 표현한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.b.6dc5f869eace",
+   "type": "paragraph",
+   "markdown": "한 단계에서 생겼다가 다음 단계에서 소모되는 물질을 반응 중간체라 하고, 처음에 소모되었다가 나중에 다시 생기는 물질을 촉매라 한다. 둘 다 전체 반응식에는 나타나지 않는다. 메커니즘은 실험 속도 법칙과 맞아야 하지만, 맞는다고 해서 그것이 유일한 메커니즘임이 증명되지는 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.reaction-mechanisms.b.aec7b22b3b4b",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 메커니즘과 초기 속도 표가 함께 나오면 표로 차수를 먼저 구하고, 그 차수와 같은 속도 법칙을 주는 단계를 속도 결정 단계로 놓는다."
+  }
+ ],
+ "keyFacts": [
+  "단일 단계: 계수 = 차수",
+  "전체 속도 = 속도 결정 단계의 속도",
+  "중간체: 생성 후 소모, 촉매: 소모 후 재생성"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.reaction-intermediate",
+   "ko": "반응 중간체",
+   "en": "reaction intermediate",
+   "definition": "메커니즘의 한 단계에서 생성되어 다음 단계에서 소모되는 화학종"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.reaction-mechanism.001",
+  "question.mdeet.chem.general.pre-equilibrium-mechanism.001",
+  "question.mdeet.chem.general.no-oxidation-mechanism.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-general-chemistry.kinetics.rate-law",
+  "mdeet-general-chemistry.kinetics.integrated-rate-laws",
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.kinetics.pseudo-first-order"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/kinetics/sections/mdeet-general-chemistry.kinetics.reaction-mechanisms.json",
+ "prerequisites": []
+}

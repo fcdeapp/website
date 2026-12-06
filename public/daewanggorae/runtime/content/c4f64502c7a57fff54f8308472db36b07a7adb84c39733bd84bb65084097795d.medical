@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-microbiology.prokaryotes.cell-envelope",
+ "subjectId": "mdeet-microbiology",
+ "chapterId": "prokaryotes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "세균의 세포 외피와 그람 염색",
+  "en": "Bacterial Cell Envelope and Gram Staining"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.lo.01",
+   "text": "그람 염색의 과정과 원리를 설명한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.lo.02",
+   "text": "그람 양성균과 그람 음성균의 세포 외피 구조를 비교한다."
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.lo.03",
+   "text": "세포 외피 구조와 항균 물질 감수성의 관계를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.b.db0f333d8ef2",
+   "type": "heading",
+   "level": 2,
+   "text": "그람 염색"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.b.06d61703f1b6",
+   "type": "paragraph",
+   "markdown": "세균을 크리스탈 바이올렛으로 염색하고 아이오딘 용액으로 고정한 뒤 알코올로 탈색하고, 마지막에 붉은 사프라닌으로 다시 염색한다. 펩티도글리칸 층이 두꺼운 세균은 알코올 탈색 중에도 염색약–아이오딘 복합체를 붙잡아 보라색으로 보이고(그람 양성), 층이 얇은 세균은 탈색되었다가 사프라닌에 물들어 붉게 보인다(그람 음성).",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.b.3aa8b460b639",
+   "type": "heading",
+   "level": 2,
+   "text": "두 가지 외피"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.b.5bde4b2b8b8a",
+   "type": "paragraph",
+   "markdown": "그람 양성균의 세포막 바깥에는 여러 겹의 두꺼운 펩티도글리칸이 바로 드러나 있다. 그람 음성균은 얇은 펩티도글리칸 바깥에 또 하나의 막인 외막이 있고, 외막의 바깥층에는 지질 다당류가 있다. 지질 다당류의 지질 부분은 몸에 들어가면 열과 염증을 일으키는 내독소로 작용한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.b.cc57f33be9e8",
+   "type": "paragraph",
+   "markdown": "외막은 많은 물질이 들어오는 것을 막는 장벽이다. 그래서 눈물 속의 라이소자임이나 페니실린처럼 펩티도글리칸에 작용하는 물질은 그람 양성균에 잘 듣고, 그람 음성균에는 잘 듣지 않는 경우가 많다. 라이소자임으로 세포벽을 없앤 세균은 등장액에서는 둥근 원형질체로 살아남지만 저장액에서는 터진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-microbiology.prokaryotes.cell-envelope.b.af71c174641b",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 세균 비교 자료에서는 염색 색깔 → 펩티도글리칸 두께 → 외막 유무 → 항균 물질 접근성의 순서로 연결해 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "그람 양성: 두꺼운 펩티도글리칸, 보라색",
+  "그람 음성: 얇은 펩티도글리칸 + 외막(지질 다당류), 붉은색",
+  "외막 → 라이소자임·페니실린 접근 차단"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.lipopolysaccharide",
+   "ko": "지질 다당류",
+   "en": "lipopolysaccharide",
+   "definition": "그람 음성균 외막의 바깥층을 이루며 내독소로 작용하는 분자"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.microbes.gram-envelope.001",
+  "question.mdeet.bio.microbes.three-domains.001",
+  "question.mdeet.bio.microbes.endotoxin-exotoxin.001"
+ ],
+ "relatedLessons": [
+  "mdeet-microbiology.prokaryotes.bacterial-growth",
+  "mdeet-microbiology.prokaryotes.gene-transfer",
+  "mdeet-microbiology.prokaryotes.antibiotics",
+  "mdeet-microbiology.prokaryotes.catabolite-repression",
+  "mdeet-microbiology.prokaryotes.quorum-sensing"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/06-microbes-viruses/subjects/mdeet-microbiology/chapters/prokaryotes/sections/mdeet-microbiology.prokaryotes.cell-envelope.json",
+ "prerequisites": []
+}

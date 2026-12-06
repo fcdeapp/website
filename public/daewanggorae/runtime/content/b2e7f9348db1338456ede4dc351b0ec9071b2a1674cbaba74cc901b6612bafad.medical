@@ -1,0 +1,107 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.excretion.glomerular-filtration",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "excretion",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "사구체 여과",
+  "en": "Glomerular Filtration"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.lo.01",
+   "text": "사구체 여과에 작용하는 압력을 설명하고 순 여과압을 구한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.lo.02",
+   "text": "들세동맥과 날세동맥의 수축이 여과에 주는 영향을 비교한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.lo.03",
+   "text": "여과되는 물질과 여과되지 않는 물질을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.b.2376d58bc080",
+   "type": "heading",
+   "level": 2,
+   "text": "압력으로 거른다"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.b.eaa5bbc75e7f",
+   "type": "paragraph",
+   "markdown": "사구체는 들세동맥과 날세동맥 사이에 있는 모세 혈관 덩어리이다. 사구체 모세 혈관의 높은 혈압이 혈장을 보먼주머니로 밀어내고, 보먼주머니 안의 압력과 혈장 단백질이 만드는 교질 삼투압이 이를 거스른다. 세 압력의 합이 순 여과압이며, 여과율은 이에 비례한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.b.aea783488703",
+   "type": "equation",
+   "latex": "P_{\\text{순}} = P_{\\text{사구체}} - P_{\\text{보먼}} - \\pi_{\\text{혈장}}",
+   "caption": "순 여과압"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.b.56a1acf2ff6d",
+   "type": "paragraph",
+   "markdown": "여과막은 물, 포도당, 아미노산, 요소, 이온처럼 작은 물질은 통과시키고 혈구와 대부분의 혈장 단백질은 통과시키지 않는다. 그래서 여과액은 단백질이 거의 없는 점을 빼면 혈장과 조성이 비슷하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.b.e7f793efd423",
+   "type": "heading",
+   "level": 2,
+   "text": "세동맥으로 조절한다"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.b.c7620f92c46f",
+   "type": "paragraph",
+   "markdown": "들세동맥이 수축하면 사구체로 들어오는 혈액이 줄어 사구체 혈압과 여과율이 함께 낮아진다. 날세동맥이 수축하면 혈액이 빠져나가기 어려워 사구체 혈압이 올라가 여과율이 증가하지만, 콩팥을 지나는 혈장의 양은 줄어든다. 혈장 단백질이 줄어 교질 삼투압이 낮아지면 순 여과압이 커져 여과율이 증가한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.excretion.glomerular-filtration.b.86b8a61ff323",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 여과 문제는 세 압력을 부호와 함께 적어 순 여과압을 먼저 구한다. 세동맥 수축은 위치(들·날)에 따라 사구체 혈압의 변화 방향이 반대라는 점에 주의한다."
+  }
+ ],
+ "keyFacts": [
+  "순 여과압 = 사구체 혈압 − 보먼주머니 압력 − 교질 삼투압",
+  "들세동맥 수축 → 여과율↓ / 날세동맥 수축 → 여과율↑, 혈류↓",
+  "혈구·단백질은 여과되지 않음"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.glomerular-filtration-rate",
+   "ko": "사구체 여과율",
+   "en": "glomerular filtration rate",
+   "definition": "단위 시간 동안 양쪽 콩팥의 사구체에서 보먼주머니로 여과되는 혈장의 부피"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.glomerular-arterioles.001",
+  "question.mdeet.bio.physiology.glomerular-charge-size.001",
+  "question.mdeet.bio.physiology.renal-autoregulation-tgf.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.excretion.renal-clearance",
+  "mdeet-animal-physiology.excretion.nephron-transport",
+  "mdeet-animal-physiology.excretion.adh-aldosterone",
+  "mdeet-animal-physiology.excretion.glucose-transport-maximum",
+  "mdeet-animal-physiology.excretion.diuretics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/excretion/sections/mdeet-animal-physiology.excretion.glomerular-filtration.json",
+ "prerequisites": []
+}

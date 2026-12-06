@@ -1,0 +1,111 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "chemical-equilibrium",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "르샤틀리에 원리",
+  "en": "Le Chatelier's Principle"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.lo.01",
+   "text": "농도, 압력(부피), 온도 변화에 따른 평형 이동을 예측한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.lo.02",
+   "text": "평형 이동과 평형 상수 변화를 구별한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.lo.03",
+   "text": "비활성 기체 첨가의 효과를 조건에 따라 판단한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.b.536d4a77ddbc",
+   "type": "heading",
+   "level": 2,
+   "text": "변화를 줄이는 쪽으로"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.b.b134f6aea63a",
+   "type": "paragraph",
+   "markdown": "평형 상태에 있는 계에 농도, 압력, 온도 변화를 주면 계는 그 변화를 줄이는 방향으로 평형을 옮겨 새로운 평형에 이른다. 반응물을 더 넣거나 생성물을 빼내면 정반응 쪽으로 이동한다. 일정한 온도에서 부피를 줄이면 압력이 커지므로 기체 분자 수가 적은 쪽으로 이동한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.b.4f32b93153ad",
+   "type": "paragraph",
+   "markdown": "이동은 변화를 일부만 상쇄한다. 예를 들어 N₂O₄ ⇌ 2NO₂의 부피를 절반으로 줄이면 역반응 쪽으로 이동해 NO₂의 몰수는 줄지만, NO₂의 농도는 처음보다 여전히 크다. 농도, 압력, 부피 변화는 Q만 바꿀 뿐 평형 상수 K는 바꾸지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.b.683c78611060",
+   "type": "heading",
+   "level": 2,
+   "text": "온도와 비활성 기체"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.b.a6afe16c9043",
+   "type": "paragraph",
+   "markdown": "온도는 K 자체를 바꾼다. 흡열 반응은 온도를 높이면 K가 커져 정반응 쪽으로, 발열 반응은 온도를 높이면 K가 작아져 역반응 쪽으로 이동한다. 촉매는 정반응과 역반응을 같이 빠르게 하므로 평형에 빨리 이르게 할 뿐 평형의 위치는 바꾸지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.b.a9fd72f0c7d3",
+   "type": "paragraph",
+   "markdown": "부피가 일정한 용기에 Ar 같은 비활성 기체를 넣으면 전체 압력은 커지지만 반응 기체 각각의 농도와 부분 압력은 그대로이므로 평형은 이동하지 않는다. 반면 전체 압력을 일정하게 유지하면서 넣으면 부피가 커져 반응 기체의 부분 압력이 줄어들므로 기체 분자 수가 많은 쪽으로 이동한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.chemical-equilibrium.le-chatelier.b.2d4f6d6a4047",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 평형 이동 문제에서는 무엇이 일정하게 유지되는지(온도, 부피, 전체 압력)를 먼저 표시하고, 바뀌는 것이 Q인지 K인지 구별한 뒤 이동 방향을 정한다. 몰수와 농도를 묻는 진술은 따로 따진다."
+  }
+ ],
+ "keyFacts": [
+  "부피↓ → 기체 몰수 적은 쪽, 변화는 일부만 상쇄",
+  "온도 변화만 K를 바꿈(흡열: T↑ → K↑)",
+  "비활성 기체: 부피 일정 → 이동 없음 / 압력 일정 → 몰수 많은 쪽"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.le-chatelier-s-principle",
+   "ko": "르샤틀리에 원리",
+   "en": "Le Chatelier's principle",
+   "definition": "평형에 있는 계에 변화를 주면 그 변화를 줄이는 방향으로 평형이 이동한다는 원리"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.le-chatelier-n2o4.001",
+  "question.mdeet.chem.general.equilibrium-concentration-time.001",
+  "question.mdeet.chem.general.constant-pressure-inert-gas.001",
+  "question.mdeet.chem.general.haber-temperature-pressure.001",
+  "question.mdeet.chem.general.so3-equilibrium-disturbance.001",
+  "question.mdeet.chem.general.dissociation-constant-volume-pressure.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-general-chemistry.chemical-equilibrium.gas-phase",
+  "mdeet-general-chemistry.chemical-equilibrium.solubility",
+  "mdeet-general-chemistry.chemical-equilibrium.reaction-quotient",
+  "mdeet-general-chemistry.chemical-equilibrium.temperature-dependence",
+  "mdeet-general-chemistry.chemical-equilibrium.complex-ion"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/chemical-equilibrium/sections/mdeet-general-chemistry.chemical-equilibrium.le-chatelier.json",
+ "prerequisites": []
+}

@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.gene-regulation.x-inactivation",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "gene-regulation",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "X 염색체 불활성화",
+  "en": "X-Chromosome Inactivation"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.lo.01",
+   "text": "포유류 암컷에서 X 염색체 하나가 불활성화되는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.lo.02",
+   "text": "불활성화의 무작위성과 유지로 모자이크 형질을 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.lo.03",
+   "text": "X 염색체 수 이상 개체의 바소체 수를 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.b.c35b1299e865",
+   "type": "heading",
+   "level": 2,
+   "text": "선량 보정"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.b.f59cfbadb5e7",
+   "type": "paragraph",
+   "markdown": "포유류 암컷은 X 염색체가 2개이지만 수컷과 같은 양의 X 연관 유전자 산물을 만든다. 발생 초기에 각 체세포는 두 X 중 하나를 골라 거의 모든 유전자의 전사를 멈춘다. 불활성화된 X는 응축되어 핵막 가까이 바소체로 보인다. 세포 하나당 활성 X는 하나만 남으므로 바소체 수는 X 염색체 수보다 1개 적다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.b.5b4ce2c43a1a",
+   "type": "paragraph",
+   "markdown": "불활성화될 X에서는 XIST 유전자가 전사되고, 그 RNA가 단백질로 번역되지 않은 채 자기 염색체를 덮는다. 이어서 히스톤 변형과 DNA 메틸화가 더해져 불활성 상태가 굳어진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.b.be876f884002",
+   "type": "heading",
+   "level": 2,
+   "text": "무작위 선택과 모자이크"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.b.63a4c9f76292",
+   "type": "paragraph",
+   "markdown": "어느 X가 불활성화될지는 세포마다 무작위로 정해지지만, 한번 정해지면 그 세포에서 생긴 딸세포에 그대로 이어진다. 그래서 X 연관 유전자가 이형 접합인 암컷의 몸은 아버지 쪽 X가 활성인 세포 무리와 어머니 쪽 X가 활성인 세포 무리가 섞인 모자이크가 된다. 삼색 고양이의 털 무늬가 대표적인 예이다. 생식세포를 만들 때에는 불활성화가 풀려 두 X가 다시 모두 활성이 된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.gene-regulation.x-inactivation.b.fe591ac4c86c",
+   "type": "dataReading",
+   "styleCodes": [
+    "B6"
+   ],
+   "markdown": "**자료 해석 포인트.** 단일 세포 클론의 단백질 분석 자료에서는 한 클론이 두 대립유전자 중 하나만 발현하는지, 여러 세포를 섞은 시료에서만 두 가지가 함께 나타나는지 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "바소체 수 = X 염색체 수 − 1",
+  "XIST RNA가 불활성 X를 덮음",
+  "선택은 무작위, 체세포 분열 동안 유지",
+  "이형 접합 암컷 → 모자이크"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.barr-body",
+   "ko": "바소체",
+   "en": "Barr body",
+   "definition": "불활성화되어 응축된 X 염색체가 핵 안에 진하게 보이는 것"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.x-inactivation.001",
+  "question.mdeet.bio.genetics.position-effect-variegation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.gene-regulation.lac-operon",
+  "mdeet-genetics.gene-regulation.rna-interference",
+  "mdeet-genetics.gene-regulation.eukaryotic-transcription",
+  "mdeet-genetics.gene-regulation.trp-operon",
+  "mdeet-genetics.gene-regulation.epigenetics",
+  "mdeet-genetics.gene-regulation.transcription-factor-domains"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/gene-regulation/sections/mdeet-genetics.gene-regulation.x-inactivation.json",
+ "prerequisites": []
+}

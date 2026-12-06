@@ -1,0 +1,111 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.cell-structure.protein-targeting",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "cell-structure",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "단백질 표적화와 내막계",
+  "en": "Protein Targeting and the Endomembrane System"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.lo.01",
+   "text": "신호 서열에 따른 단백질의 목적지를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.lo.02",
+   "text": "분비 경로(소포체→골지체→세포 밖)를 순서대로 쓴다."
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.lo.03",
+   "text": "핵 수송과 소포체 수송의 차이를 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.b.8dcf39b3c698",
+   "type": "heading",
+   "level": 2,
+   "text": "목적지는 서열에 적혀 있다"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.b.0161ec01083b",
+   "type": "paragraph",
+   "markdown": "모든 단백질의 번역은 세포질의 리보솜에서 시작된다. 새로 나온 N-말단에 소수성 신호 서열이 있으면 신호 인식 입자가 이를 붙잡아 리보솜을 거친면 소포체로 데려가고, 단백질은 번역되면서 소포체 내강으로 들어간다. 신호 서열이 없는 단백질은 세포질에서 번역을 마치며, 다른 표지가 없으면 세포질에 남는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.b.64dedcddbf8d",
+   "type": "paragraph",
+   "markdown": "소포체로 들어간 단백질은 수송 소낭에 실려 골지체로 가고, 골지체에서 당 사슬이 다듬어진 뒤 분비 소낭, 리소좀, 세포막 등으로 분류된다. 특별한 표지가 없으면 기본 경로인 분비로 간다. 소포체에 머물러야 하는 단백질은 C-말단의 보류 서열 때문에 골지체에서 소포체로 되돌려 보내진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.b.9dca9202b8fe",
+   "type": "heading",
+   "level": 2,
+   "text": "핵으로 가는 길"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.b.e9b9d221297a",
+   "type": "paragraph",
+   "markdown": "핵 위치 신호를 가진 단백질은 세포질에서 완성된 뒤 운반 단백질과 결합해 핵공 복합체를 통과한다. 이 과정에서는 단백질이 접힌 상태 그대로 이동한다. 반면 소포체와 미토콘드리아로 들어가는 단백질은 막의 통로를 지나기 위해 펼쳐진 상태로 이동한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.cell-structure.protein-targeting.b.439e853f489c",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1",
+    "B8"
+   ],
+   "markdown": "**자료 해석 포인트.** 서열을 하나씩 바꾼 변이체와 발견 위치가 표로 주어진다. 신호를 제거했을 때 어디에 남는지, 신호를 추가했을 때 어디로 가는지를 짝지어 각 신호의 역할을 정한다. 세포 모식도가 함께 나오면 소기관 이름을 지시선 라벨로 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "N-말단 신호 서열은 리보솜을 거친면 소포체로 데려간다.",
+  "표지가 없는 소포체 단백질은 분비 경로로 간다.",
+  "핵 수송은 접힌 단백질을 핵공으로 운반한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.signal-recognition-particle",
+   "ko": "신호 인식 입자",
+   "en": "signal recognition particle",
+   "definition": "신호 서열을 인식해 리보솜을 소포체로 안내하는 복합체"
+  },
+  {
+   "conceptId": "concept.mdeet.nuclear-localization-signal",
+   "ko": "핵 위치 신호",
+   "en": "nuclear localization signal",
+   "definition": "단백질을 핵으로 수송하게 하는 아미노산 서열"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.protein-targeting-signals.001",
+  "question.mdeet.bio.cell.nuclear-import-nls.001",
+  "question.mdeet.bio.cell.mitochondrial-import.001",
+  "question.mdeet.bio.cell.srp-cotranslational.001",
+  "question.mdeet.bio.cell.nuclear-pore-size-nls.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.cell-structure.cytoskeleton",
+  "mdeet-cell-biology.cell-structure.cell-cycle",
+  "mdeet-cell-biology.cell-structure.cell-junctions",
+  "mdeet-cell-biology.cell-structure.secretory-pathway",
+  "mdeet-cell-biology.cell-structure.cell-fractionation",
+  "mdeet-cell-biology.cell-structure.lysosomes"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/cell-structure/sections/mdeet-cell-biology.cell-structure.protein-targeting.json",
+ "prerequisites": []
+}

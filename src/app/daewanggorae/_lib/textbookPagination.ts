@@ -12,11 +12,11 @@ html,body{width:210mm!important;min-width:210mm!important;-webkit-text-size-adju
 main{width:210mm!important;max-width:none!important;padding:0!important;margin:0!important}
 .book-sheet{width:210mm;height:297mm;padding:20mm 22mm;box-sizing:border-box;background:#fff;position:relative;break-after:page;page-break-after:always;overflow:visible}
 .book-sheet *{break-before:auto!important;break-after:auto!important;page-break-before:auto!important;page-break-after:auto!important;break-inside:auto!important}.book-sheet:last-child{break-after:auto;page-break-after:auto}.book-sheet .lesson,.book-sheet .contents,.book-sheet .colophon{break-before:auto!important;margin:0!important;padding:0!important;border:0!important}
-.book-sheet .lesson-columns{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:7mm!important}.book-sheet .lesson-margin{padding-left:4mm!important}
-.book-sheet .lesson-main{font-size:10.5pt!important}.book-sheet .lesson-margin{font-size:8.5pt!important}
+.book-sheet .lesson-columns{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:7mm!important;align-items:start!important}
+.book-sheet .lesson-main{font-size:9.8pt!important}.book-sheet .lesson-margin{font-size:8.2pt!important}
 .book-sheet .contents-columns{column-count:1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10mm;align-items:start}
 .book-sheet .contents li{list-style:none}.book-sheet .contents a>span{flex:0 0 2ch;white-space:nowrap}.book-sheet .cover{margin:0!important;width:210mm!important;height:297mm!important;break-after:auto!important}.book-sheet-cover{padding:0}
-.book-page-number{position:absolute;bottom:7mm;left:22mm;right:22mm;border-top:1px solid #aaa;padding-top:3mm;font:8pt Arial,sans-serif;color:#666;display:flex;justify-content:space-between}
+.book-page-number{position:absolute;bottom:9mm;left:22mm;right:22mm;display:flex;justify-content:space-between;align-items:center;gap:8mm;font:7.5pt/1.4 BookSans,'Apple SD Gothic Neo',sans-serif;color:#7d8a95}.book-page-number span{display:flex;align-items:center;gap:2.2mm;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.book-page-number span::before{content:'';flex:none;width:1.6mm;height:1.6mm;border-radius:50%;background:#a9c1d1}.book-page-number b{flex:none;font-weight:800;font-size:8.5pt;color:#142c43}
 @page{size:A4;margin:0!important;@bottom-left{content:none!important;border:0!important}@bottom-right{content:none!important;border:0!important}}
 @media print{html,body{margin:0!important;padding:0!important}.book-sheet{margin:0!important}}
 `;
@@ -28,9 +28,11 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
   const expectedBlocks=Array.from(main.querySelectorAll('[data-block-id]')).map(x=>x.getAttribute('data-block-id')).sort().join('\n');
   const output = doc.createElement('div');output.dataset.textbookSheets = 'true';
   main.replaceChildren(output);
-  const sheet = (cover = false) => {
+  // The foot of each page names what is on it: the lesson (세부단원) for body pages.
+  const bookTitle=(sections.find(x=>x.matches('.contents'))?.querySelector('h1')?.textContent||'').trim();
+  const sheet = (cover = false, label = '') => {
     const page=doc.createElement('div');page.className='book-sheet'+(cover?' book-sheet-cover':'');output.append(page);
-    if(!cover){const footer=doc.createElement('div');footer.className='book-page-number';footer.innerHTML='<span>대왕고래 · 교과서</span><span>'+output.children.length+'</span>';page.append(footer);}
+    if(!cover){const footer=doc.createElement('div');footer.className='book-page-number';const name=doc.createElement('span');name.textContent=label;const number=doc.createElement('b');number.textContent=String(output.children.length);footer.append(name,number);page.append(footer);}
     return page;
   };
   const fits=(column:HTMLElement,page:HTMLElement)=>column.getBoundingClientRect().bottom<=page.getBoundingClientRect().top+page.clientHeight-20*96/25.4+1;
@@ -84,7 +86,10 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
       const head=Array.from(section.children).filter(x=>!x.matches('.lesson-columns'));
       const sourceMain=section.querySelector<HTMLElement>('.lesson-main')!,sourceMargin=section.querySelector<HTMLElement>('.lesson-margin')!;
       let page:HTMLElement,column:HTMLElement,margin:HTMLElement;
-      const next=()=>{page=sheet();const article=section.cloneNode(false) as HTMLElement;page.append(article);for(const h of head)article.append(h.cloneNode(true));const cols=doc.createElement('div');cols.className='lesson-columns';column=doc.createElement('div');column.className='lesson-main';margin=doc.createElement('div');margin.className='lesson-margin';cols.append(column,margin);article.append(cols);};
+      // The lesson opener (number and large title) stands only on its first page; the pages that
+      // continue it carry just the slim running head.
+      let opened=false;
+      const next=()=>{page=sheet(false,section.dataset.title||'');const article=section.cloneNode(false) as HTMLElement;page.append(article);for(const h of head)if(opened?h.matches('.running'):!h.matches('.running'))article.append(h.cloneNode(true));opened=true;const cols=doc.createElement('div');cols.className='lesson-columns';column=doc.createElement('div');column.className='lesson-main';margin=doc.createElement('div');margin.className='lesson-margin';cols.append(column,margin);article.append(cols);};
       next();const firstMargin=margin!;const firstPage=page!;
       flow(Array.from(sourceMain.children) as HTMLElement[],()=>column!,()=>page!,next);
       let rail=firstMargin,railPage=firstPage;
@@ -93,9 +98,15 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
       const entries=section.querySelector('.contents-columns')!;
       const rows=Array.from(entries.children).flatMap(x=>x.matches('ol')?Array.from(x.children):[x]) as HTMLElement[];
       let page:HTMLElement,col:HTMLElement,columns:HTMLElement,index=0;
-      const nextPage=()=>{page=sheet();const container=section.cloneNode(false) as HTMLElement;page.append(container);for(const h of Array.from(section.children).filter(x=>x!==entries))container.append(h.cloneNode(true));columns=doc.createElement('div');columns.className='contents-columns';container.append(columns);col=doc.createElement('div');columns.append(col);index=0;};
+      const nextPage=()=>{page=sheet(false,'목차');const container=section.cloneNode(false) as HTMLElement;page.append(container);for(const h of Array.from(section.children).filter(x=>x!==entries))container.append(h.cloneNode(true));columns=doc.createElement('div');columns.className='contents-columns';container.append(columns);col=doc.createElement('div');columns.append(col);index=0;};
       nextPage();flow(rows,()=>col!,()=>page!,()=>{if(index===0){col=doc.createElement('div');columns.append(col);index=1;}else nextPage();});
-    }else{let page=sheet(),column=section.cloneNode(false) as HTMLElement;page.append(column);flow(Array.from(section.children) as HTMLElement[],()=>column,()=>page,()=>{page=sheet();column=section.cloneNode(false) as HTMLElement;page.append(column);});}
+    }else{const label=section.matches('.colophon')?'자료 안내':bookTitle;let page=sheet(false,label),column=section.cloneNode(false) as HTMLElement;page.append(column);flow(Array.from(section.children) as HTMLElement[],()=>column,()=>page,()=>{page=sheet(false,label);column=section.cloneNode(false) as HTMLElement;page.append(column);});}
+  }
+  // The MEMO panel runs to the foot of every page, written on or not, like a workbook margin.
+  for(const rail of Array.from(main.querySelectorAll<HTMLElement>('.book-sheet .lesson-margin'))){
+    const page=rail.closest<HTMLElement>('.book-sheet')!;
+    const bottom=page.getBoundingClientRect().top+page.clientHeight-20*96/25.4;
+    rail.style.minHeight=Math.max(0,bottom-rail.getBoundingClientRect().top)+'px';
   }
   const actualBlocks=Array.from(main.querySelectorAll('[data-block-id]')).map(x=>x.getAttribute('data-block-id')).sort().join('\n');
   if(actualBlocks!==expectedBlocks||originalText('.lesson-main')!==expectedMain||originalText('.lesson-margin')!==expectedMargin)throw new Error('교재 본문 일부를 배치하지 못했습니다. 다시 불러와 주세요.');

@@ -1,0 +1,104 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "states-solutions",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "화학 반응의 양적 관계",
+  "en": "Reaction Stoichiometry"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.lo.01",
+   "text": "화학 반응식의 계수비로 반응물과 생성물의 양을 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.lo.02",
+   "text": "한계 반응물과 수득률을 구한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.lo.03",
+   "text": "원자 보존을 이용해 혼합물의 조성을 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.b.c69b79337629",
+   "type": "heading",
+   "level": 2,
+   "text": "계수비는 몰수비"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.b.30fc14ff72ad",
+   "type": "paragraph",
+   "markdown": "균형 맞춘 화학 반응식의 계수는 반응하는 입자 수의 비이며, 기체라면 같은 온도와 압력에서 부피비이기도 하다. 질량은 몰수에 몰 질량을 곱해 구한다. 반응물 중 계수비에 비해 먼저 다 떨어지는 물질을 한계 반응물이라 하며, 생성물의 양은 한계 반응물로 정해진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.b.9bc20ec689f9",
+   "type": "paragraph",
+   "markdown": "실제로 얻은 생성물의 양을 한계 반응물로 계산한 이론적 양으로 나눈 값이 수득률이다. 부반응이 있거나 생성물을 분리할 때 손실이 생기면 수득률이 100%보다 작다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.b.cb2fcbb47d8b",
+   "type": "heading",
+   "level": 2,
+   "text": "원자 수로 푸는 혼합물 문제"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.b.098252c5d87d",
+   "type": "paragraph",
+   "markdown": "두 물질의 혼합물이 함께 반응하는 경우, 각 원소의 원자 수가 반응 전후에 보존된다는 사실을 쓰면 식을 간단히 세울 수 있다. 예를 들어 탄화수소 혼합물을 완전 연소시키면 생성된 CO₂의 몰수는 혼합물 속 C 원자의 몰수와, 생성된 H₂O의 몰수는 H 원자 몰수의 절반과 같다. 필요한 O₂는 생성물의 O 원자 수에서 거꾸로 구할 수 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.states-solutions.reaction-stoichiometry.b.76ffe12e4b4d",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 혼합물 문제는 미지수를 하나로 줄이는 것이 핵심이다. 전체 몰수 식과 원소 하나의 보존 식을 세운 뒤, 나머지 원소의 보존으로 다른 생성물과 소모량을 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "계수비 = 몰수비(= 기체 부피비)",
+  "생성물 양은 한계 반응물로 결정",
+  "혼합물: 원자 보존 식으로 조성 계산"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.limiting-reactant",
+   "ko": "한계 반응물",
+   "en": "limiting reactant",
+   "definition": "반응에서 가장 먼저 모두 소모되어 생성물의 양을 정하는 반응물"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.mixture-combustion.001",
+  "question.mdeet.chem.general.concentrated-acid-dilution.001",
+  "question.mdeet.chem.general.limiting-reactant-yield.001",
+  "question.mdeet.chem.general.mg-al-alloy-hydrogen.001",
+  "question.mdeet.chem.general.carbonate-mixture-decomposition.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.states-solutions.colligative",
+  "mdeet-general-chemistry.states-solutions.gas-stoichiometry",
+  "mdeet-general-chemistry.states-solutions.raoult",
+  "mdeet-general-chemistry.states-solutions.phase-diagrams",
+  "mdeet-general-chemistry.states-solutions.kinetic-theory",
+  "mdeet-general-chemistry.states-solutions.crystal-structures"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/states-solutions/sections/mdeet-general-chemistry.states-solutions.reaction-stoichiometry.json",
+ "prerequisites": []
+}

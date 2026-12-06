@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.enzymes.allosteric-regulation",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "enzymes",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "다른자리 조절과 되먹임 억제",
+  "en": "Allosteric Regulation and Feedback Inhibition"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.lo.01",
+   "text": "다른자리 효소의 S자형 포화 곡선을 해석한다."
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.lo.02",
+   "text": "다른자리 활성제와 억제제가 곡선에 주는 효과를 구별한다."
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.lo.03",
+   "text": "대사 경로의 되먹임 억제를 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.b.e318db560851",
+   "type": "heading",
+   "level": 2,
+   "text": "협동성과 S자형 곡선"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.b.db5d2735473e",
+   "type": "paragraph",
+   "markdown": "여러 소단위로 이루어진 효소 중에는 한 소단위에 기질이 결합하면 다른 소단위의 기질 친화도가 커지는 것이 있다. 이런 효소는 기질 농도에 따른 반응 속도가 쌍곡선이 아니라 S자형으로 나타나며, 특정 농도 범위에서 기질 농도가 조금만 변해도 반응 속도가 크게 변한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.b.2d96ac4dc4d3",
+   "type": "paragraph",
+   "markdown": "다른자리 조절 물질은 활성 부위가 아닌 조절 부위에 결합해 효소의 구조를 바꾼다. 활성제는 곡선을 왼쪽으로, 억제제는 오른쪽으로 옮긴다. 기질 농도가 충분히 높으면 조절 물질이 있어도 같은 최대 반응 속도에 다가갈 수 있는 경우가 많으므로, 곡선이 옮겨 간 것과 최대 반응 속도가 줄어든 것을 구별해야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.b.525ce4709cc1",
+   "type": "heading",
+   "level": 2,
+   "text": "되먹임 억제"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.b.c71aac3311c3",
+   "type": "paragraph",
+   "markdown": "여러 단계로 이루어진 합성 경로에서는 최종 산물이 첫 단계 효소를 다른자리 억제하는 경우가 많다. 산물이 충분히 쌓이면 경로의 입구가 닫혀 중간 산물이 낭비되지 않고, 산물이 소비되면 억제가 풀려 다시 합성된다. 아스파트산 카바모일기 전달 효소가 CTP에 의해 억제되는 것이 대표적인 예이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.enzymes.allosteric-regulation.b.574d5b6324cc",
+   "type": "dataReading",
+   "styleCodes": [
+    "B3"
+   ],
+   "markdown": "**자료 해석 포인트.** 곡선 여러 개가 한 그래프에 나오면 높은 기질 농도에서 같은 값으로 모이는지, 최대의 절반이 되는 기질 농도가 어디인지를 각각 읽는다. 같은 기질 농도에서 세로선을 그어 곡선끼리 비교하면 계산 보기를 빠르게 풀 수 있다."
+  }
+ ],
+ "keyFacts": [
+  "S자형 곡선 = 협동적 결합",
+  "활성제: 왼쪽 이동, 억제제: 오른쪽 이동",
+  "최종 산물이 첫 단계 효소를 억제 = 되먹임 억제"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.allosteric-regulation",
+   "ko": "다른자리 조절",
+   "en": "allosteric regulation",
+   "definition": "활성 부위가 아닌 자리에 결합한 물질이 효소의 구조와 활성을 바꾸는 조절"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.biochem.allosteric-enzyme.001",
+  "question.mdeet.bio.metabolism.zymogen-cascade.001",
+  "question.mdeet.bio.metabolism.glycogen-phosphorylase-regulation.001",
+  "question.mdeet.bio.metabolism.urea-cycle-orotic-acid.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.enzymes.kinetics-inhibition",
+  "mdeet-biochemistry.enzymes.temperature-ph",
+  "mdeet-biochemistry.enzymes.cofactors",
+  "mdeet-biochemistry.enzymes.catalytic-efficiency"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/enzymes/sections/mdeet-biochemistry.enzymes.allosteric-regulation.json",
+ "prerequisites": []
+}

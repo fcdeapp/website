@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-cell-biology.biomolecules.carbohydrates",
+ "subjectId": "mdeet-cell-biology",
+ "chapterId": "biomolecules",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "탄수화물",
+  "en": "Carbohydrates"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.lo.01",
+   "text": "단당류의 고리 구조와 α·β 아노머를 설명한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.lo.02",
+   "text": "이당류의 구성과 환원성을 비교한다."
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.lo.03",
+   "text": "녹말, 글리코젠, 셀룰로스의 구조와 기능을 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.b.fb45cf23b598",
+   "type": "heading",
+   "level": 2,
+   "text": "단당류와 글리코시드 결합"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.b.129aeac44a8e",
+   "type": "paragraph",
+   "markdown": "포도당, 과당, 갈락토스는 분자식이 C₆H₁₂O₆으로 같은 육탄당이다. 물에서 포도당은 대부분 고리 모양으로 있으며, 고리가 닫힐 때 새로 생기는 비대칭 탄소(아노머 탄소)의 OH 방향에 따라 α형과 β형이 생긴다. 두 단당류의 OH 사이에서 물이 빠지며 생기는 결합이 글리코시드 결합이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.b.dcdee9d311a6",
+   "type": "paragraph",
+   "markdown": "아노머 탄소가 결합에 쓰이지 않고 남아 있으면 고리가 열려 알데하이드기를 드러낼 수 있으므로 베네딕트 용액을 환원한다. 엿당(포도당 + 포도당)과 젖당(포도당 + 갈락토스)은 환원당이지만, 포도당과 과당의 아노머 탄소끼리 결합한 설탕은 환원성이 없다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.b.fb4895bb2fea",
+   "type": "heading",
+   "level": 2,
+   "text": "다당류"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.b.46065153563d",
+   "type": "paragraph",
+   "markdown": "녹말과 글리코젠은 α-포도당이 주로 α-1,4 결합으로 이어지고 α-1,6 결합으로 가지를 친 저장 다당류이다. 글리코젠이 가지가 더 많아 분해 효소가 동시에 작용할 수 있는 끝이 많다. 셀룰로스는 β-포도당이 β-1,4 결합으로 곧게 이어진 사슬이 수소 결합으로 다발을 이루며, 사람에게는 이 결합을 끊는 효소가 없다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-cell-biology.biomolecules.carbohydrates.b.1f67b45ba3fc",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 탄수화물 판별표는 소화 여부로 셀룰로스를 먼저 고정하고, 환원성으로 설탕을, 가수 분해 산물의 종류 수로 엿당과 젖당을 가른다."
+  }
+ ],
+ "keyFacts": [
+  "설탕만 비환원당",
+  "엿당 = 포도당 2, 젖당 = 포도당 + 갈락토스, 설탕 = 포도당 + 과당",
+  "셀룰로스: β-1,4, 사람은 소화 불가"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.anomeric-carbon",
+   "ko": "아노머 탄소",
+   "en": "anomeric carbon",
+   "definition": "단당류가 고리를 만들 때 새로 비대칭 탄소가 되는 카보닐 탄소"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.cell.disaccharides.001",
+  "question.mdeet.bio.physiology.lactose-intolerance-breath.001"
+ ],
+ "relatedLessons": [
+  "mdeet-cell-biology.biomolecules.protein-structure",
+  "mdeet-cell-biology.biomolecules.nucleic-acids",
+  "mdeet-cell-biology.biomolecules.lipids-membrane-fluidity",
+  "mdeet-cell-biology.biomolecules.dna-denaturation",
+  "mdeet-cell-biology.biomolecules.protein-folding"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/01-cell/subjects/mdeet-cell-biology/chapters/biomolecules/sections/mdeet-cell-biology.biomolecules.carbohydrates.json",
+ "prerequisites": []
+}

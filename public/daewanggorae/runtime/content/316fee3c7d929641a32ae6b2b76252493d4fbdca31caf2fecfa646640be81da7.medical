@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-organic-chemistry.carbonyl.imines-acetals",
+ "subjectId": "mdeet-organic-chemistry",
+ "chapterId": "carbonyl",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "이민과 아세탈",
+  "en": "Imines and Acetals"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.lo.01",
+   "text": "알데하이드·케톤과 1차 아민의 반응으로 이민이 생기는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.lo.02",
+   "text": "아세탈의 생성과 가수 분해 조건을 설명한다."
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.lo.03",
+   "text": "아세탈을 보호기로 이용하는 합성 전략을 세운다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.b.15f491b686ab",
+   "type": "heading",
+   "level": 2,
+   "text": "질소 친핵체: 이민"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.b.5c7836c84769",
+   "type": "paragraph",
+   "markdown": "1차 아민은 알데하이드나 케톤의 카보닐 탄소에 첨가하여 카비놀아민 중간체를 만들고, 이어서 물이 빠져나가 C=N 결합을 가진 이민이 된다. 반응은 약한 산성에서 가장 빠르다. 산이 너무 세면 아민이 양성자화되어 친핵성을 잃고, 너무 약하면 OH가 물로 떨어져 나가지 못한다. 2차 아민은 N에 H가 하나뿐이라 이민 대신 C=C–N 구조의 엔아민을 만든다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.b.7ed368141cd1",
+   "type": "heading",
+   "level": 2,
+   "text": "산소 친핵체: 아세탈"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.b.2b1a5b258465",
+   "type": "paragraph",
+   "markdown": "알코올이 산 촉매에서 카보닐 탄소에 한 번 첨가하면 헤미아세탈이, 물이 빠진 뒤 한 번 더 첨가하면 한 탄소에 OR이 두 개 붙은 아세탈이 생긴다. 모든 단계가 가역적이므로 알코올을 과량 쓰거나 물을 제거해야 아세탈 쪽으로 평형이 이동한다. 에틸렌 글라이콜 같은 다이올을 쓰면 고리 아세탈이 생겨 더 유리하다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.b.63ed86490f6b",
+   "type": "paragraph",
+   "markdown": "아세탈은 염기, 친핵체, 환원제에 안정하고 묽은 산 수용액에서만 원래의 카보닐 화합물로 가수 분해된다. 그래서 분자의 다른 자리에서 그리냐르 시약이나 LiAlH₄ 반응을 해야 할 때 카보닐기를 잠시 아세탈로 바꾸어 보호했다가 마지막에 산으로 풀어 준다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-organic-chemistry.carbonyl.imines-acetals.b.995097738896",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 카보닐 첨가 반응에서는 친핵체가 N인지 O인지, H가 몇 개 남는지로 생성물(이민, 엔아민, 헤미아세탈, 아세탈)을 정하고, 반응 조건(산·염기, 물 제거)이 평형을 어느 쪽으로 미는지 확인한다."
+  }
+ ],
+ "keyFacts": [
+  "1차 아민 + C=O → 이민(C=N), 약산성에서 최적",
+  "알코올(산 촉매, 물 제거) → 아세탈",
+  "아세탈: 염기에 안정, 산 수용액에서 가수 분해 → 보호기"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.acetal",
+   "ko": "아세탈",
+   "en": "acetal",
+   "definition": "한 탄소에 두 개의 OR기가 결합한 작용기로, 카보닐 화합물과 알코올로부터 생긴다"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.organic.imine-acetal.001",
+  "question.mdeet.chem.organic.reductive-amination.001",
+  "question.mdeet.chem.organic.acetal-protecting-group-route.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.catalysis",
+  "mdeet-organic-chemistry.carbonyl.grignard-oxidation",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-organic-chemistry.carbonyl.acyl-derivatives",
+  "mdeet-organic-chemistry.carbonyl.aldol-enolate",
+  "mdeet-organic-chemistry.carbonyl.nucleophilic-addition"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/12-organic-chemistry/subjects/mdeet-organic-chemistry/chapters/carbonyl/sections/mdeet-organic-chemistry.carbonyl.imines-acetals.json",
+ "prerequisites": []
+}

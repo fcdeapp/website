@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "atomic-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "수소 원자의 선 스펙트럼",
+  "en": "The Line Spectrum of Hydrogen"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.lo.01",
+   "text": "보어 모형으로 수소 원자의 에너지 준위를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.lo.02",
+   "text": "전자 전이에서 방출되는 빛의 에너지, 진동수, 파장을 계산한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.lo.03",
+   "text": "라이먼 계열과 발머 계열을 구별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.b.97ac2ee8ff20",
+   "type": "heading",
+   "level": 2,
+   "text": "불연속적인 에너지"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.b.488f02f646fe",
+   "type": "paragraph",
+   "markdown": "수소 원자의 전자는 정해진 에너지 준위에만 있을 수 있으며, 주 양자수 n인 준위의 에너지는 −1312/n² kJ/mol이다. 0은 전자가 핵에서 완전히 떨어진 상태이므로, 바닥상태 수소 원자의 이온화 에너지는 1312 kJ/mol이다. n이 커질수록 준위 사이 간격이 좁아진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.b.18d646699273",
+   "type": "paragraph",
+   "markdown": "전자가 높은 준위에서 낮은 준위로 떨어지면 두 준위의 에너지 차만큼의 빛을 내놓는다. 빛 에너지는 진동수에 비례하고 파장에 반비례하므로(E = hν = hc/λ), 에너지 차가 큰 전이일수록 파장이 짧은 빛이 나온다. 그래서 수소의 스펙트럼은 연속된 띠가 아니라 몇 개의 선으로 나타난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.b.e5066a3a8bac",
+   "type": "heading",
+   "level": 2,
+   "text": "계열"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.b.4f7550e80991",
+   "type": "paragraph",
+   "markdown": "n = 1로 떨어지는 전이를 라이먼 계열이라 하며 모두 자외선이다. n = 2로 떨어지는 발머 계열은 n = 3, 4, 5, 6에서 오는 네 선이 가시광선 영역에 있고, 3 → 2 전이가 가장 긴 파장의 붉은 선이다. n = 3으로 떨어지는 파셴 계열은 적외선이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.b.499247a774e9",
+   "type": "dataReading",
+   "styleCodes": [
+    "C3"
+   ],
+   "markdown": "**자료 해석 포인트.** 에너지 준위 그림에서는 화살표마다 1/n² 차이를 적어 두고 비교한다. 공통 인수 1312는 비를 구할 때 지워진다."
+  }
+ ],
+ "keyFacts": [
+  "E_n = −1312/n² kJ/mol",
+  "에너지 차↑ → 진동수↑, 파장↓",
+  "라이먼(→1) 자외선, 발머(→2) 가시광선"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.balmer-series",
+   "ko": "발머 계열",
+   "en": "Balmer series",
+   "definition": "수소 원자에서 n = 2 준위로 떨어지는 전이로 나타나는 선들"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.hydrogen-spectrum.001",
+  "question.mdeet.chem.general.energy-level-transitions.001",
+  "question.mdeet.chem.general.hydrogen-like-ion-scaling.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.periodic-trends",
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.atomic-structure.quantum-numbers",
+  "mdeet-general-chemistry.atomic-structure.successive-ionization",
+  "mdeet-general-chemistry.atomic-structure.photoelectric",
+  "mdeet-general-chemistry.atomic-structure.wave-particle"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/atomic-structure/sections/mdeet-general-chemistry.atomic-structure.hydrogen-spectrum.json",
+ "prerequisites": []
+}

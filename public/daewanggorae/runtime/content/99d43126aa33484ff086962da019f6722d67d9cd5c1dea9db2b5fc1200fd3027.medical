@@ -1,0 +1,108 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.atomic-structure.electron-affinity",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "atomic-structure",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "전자 친화도",
+  "en": "Electron Affinity"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.lo.01",
+   "text": "전자 친화도의 정의와 부호를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.lo.02",
+   "text": "주기와 족에 따른 전자 친화도의 경향과 예외를 전자 배치로 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.lo.03",
+   "text": "이온화 에너지와 전자 친화도로 기체 이온 쌍의 생성 에너지를 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.b.df4c71ad904c",
+   "type": "heading",
+   "level": 2,
+   "text": "정의"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.b.531db63887bf",
+   "type": "paragraph",
+   "markdown": "기체 상태의 원자가 전자 하나를 얻어 기체 음이온이 될 때 방출하는 에너지를 전자 친화도라 한다. 이 책에서는 방출되는 에너지를 양의 값으로 나타낸다. 값이 클수록 음이온이 원자보다 더 안정하다는 뜻이다. 이미 음전하를 띤 이온에 전자를 하나 더 붙일 때에는 반발이 커서 에너지를 흡수하므로, O²⁻나 S²⁻ 같은 이온은 기체 상태에서 홀로 안정하지 않고 결정 속에서 격자 에너지로 안정해진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.b.3aeda33f4475",
+   "type": "heading",
+   "level": 2,
+   "text": "경향과 예외"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.b.12398e3a61a9",
+   "type": "paragraph",
+   "markdown": "같은 주기에서는 오른쪽으로 갈수록 유효 핵전하가 커져 전자 친화도가 대체로 커지고, 17족에서 가장 크다. 2족(ns² 채워짐)과 18족(껍질 채워짐)은 새 전자가 에너지가 높은 오비탈로 들어가야 하므로 안정한 음이온을 만들지 못한다. 15족은 p 오비탈이 반쯤 채워진 상태여서 전자를 하나 더 넣으면 짝을 지어야 하므로 14족보다 작다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.b.a859cfe437e2",
+   "type": "paragraph",
+   "markdown": "같은 족에서는 아래로 갈수록 작아지는 경향이 있지만 2주기는 예외이다. F, O, N은 원자가 작아 들어온 전자와 기존 전자 사이 반발이 커서, 같은 족의 3주기 원소보다 전자 친화도가 작다. 그래서 전자 친화도가 가장 큰 원소는 F가 아니라 Cl이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.b.5ceb80f09ece",
+   "type": "equation",
+   "latex": "\\mathrm{Na}(g) + \\mathrm{Cl}(g) \\rightarrow \\mathrm{Na^+}(g) + \\mathrm{Cl^-}(g) \\quad \\Delta E = IE_1(\\mathrm{Na}) - EA(\\mathrm{Cl})",
+   "caption": "기체 이온 쌍의 생성 에너지"
+  },
+  {
+   "id": "mdeet-general-chemistry.atomic-structure.electron-affinity.b.5add7dc092d6",
+   "type": "dataReading",
+   "styleCodes": [
+    "C1"
+   ],
+   "markdown": "**자료 해석 포인트.** 족별 그래프에서는 2, 15, 18족의 꺾임과 2주기·3주기의 순서가 바뀌는 곳을 먼저 표시한다."
+  }
+ ],
+ "keyFacts": [
+  "17족 최대, 2·18족은 안정한 음이온 없음",
+  "15족 < 14족(반채움 배치)",
+  "2주기 F·O < 3주기 Cl·S(전자 간 반발)",
+  "두 번째 전자 친화도는 흡열"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.electron-affinity",
+   "ko": "전자 친화도",
+   "en": "electron affinity",
+   "definition": "기체 원자가 전자 하나를 얻어 기체 음이온이 될 때 방출하는 에너지"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.electron-affinity-trend.001",
+  "question.mdeet.chem.general.mulliken-electronegativity.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.atomic-structure.periodic-trends",
+  "mdeet-general-chemistry.atomic-structure.electron-configuration",
+  "mdeet-general-chemistry.atomic-structure.quantum-numbers",
+  "mdeet-general-chemistry.atomic-structure.hydrogen-spectrum",
+  "mdeet-general-chemistry.atomic-structure.successive-ionization",
+  "mdeet-general-chemistry.atomic-structure.photoelectric"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/atomic-structure/sections/mdeet-general-chemistry.atomic-structure.electron-affinity.json",
+ "prerequisites": []
+}

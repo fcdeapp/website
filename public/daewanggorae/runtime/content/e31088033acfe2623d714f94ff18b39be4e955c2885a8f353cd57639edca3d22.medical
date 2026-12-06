@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.acid-base.indicators",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "acid-base",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "산·염기 지시약과 적정 곡선",
+  "en": "Acid–Base Indicators and Titration Curves"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.lo.01",
+   "text": "지시약의 변색 원리와 변색 범위를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.lo.02",
+   "text": "적정 종류별 당량점 pH를 예측한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.lo.03",
+   "text": "적정에 알맞은 지시약을 고른다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.b.0f374e70d9bc",
+   "type": "heading",
+   "level": 2,
+   "text": "지시약도 약산이다"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.b.97bbb898a6ef",
+   "type": "paragraph",
+   "markdown": "산·염기 지시약은 산형(HIn)과 염기형(In⁻)의 색이 다른 약산이다. pH가 pKa(HIn)보다 충분히 낮으면 산형의 색이, 충분히 높으면 염기형의 색이 보인다. 두 형태의 농도 비가 대략 10배 안쪽일 때 색이 섞여 보이므로 변색 범위는 대략 pKa(HIn) ± 1이다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.b.c2e2f10262f3",
+   "type": "heading",
+   "level": 2,
+   "text": "당량점의 pH"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.b.257752886caf",
+   "type": "paragraph",
+   "markdown": "강산을 강염기로 적정하면 당량점 용액에는 중성 염만 있어 pH가 7이다. 약산을 강염기로 적정하면 당량점에 남는 짝염기가 물과 반응해 OH⁻를 만들므로 pH가 7보다 높다. 약염기를 강산으로 적정하면 짝산 때문에 당량점 pH가 7보다 낮다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.b.f714541c57a3",
+   "type": "paragraph",
+   "markdown": "지시약은 변색 범위가 당량점 부근의 pH가 급하게 변하는 구간 안에 들어가야 한다. 강산–강염기 적정은 급변 구간이 넓어 여러 지시약이 쓰이지만, 약산–강염기 적정에는 염기성 범위에서 변하는 페놀프탈레인이, 약염기–강산 적정에는 산성 범위에서 변하는 메틸 오렌지가 알맞다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.acid-base.indicators.b.46c69692d04e",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 적정 문제에서는 먼저 당량점 용액에 무엇이 남는지 적고 그 염의 가수 분해로 pH가 7보다 높은지 낮은지 정한 다음, 그 pH를 변색 범위에 포함하는 지시약을 고른다."
+  }
+ ],
+ "keyFacts": [
+  "변색 범위 ≈ pKa(HIn) ± 1",
+  "당량점 pH: 강–강 7, 약산–강염기 > 7, 약염기–강산 < 7",
+  "급변 구간 안에서 변하는 지시약 선택"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.equivalence-point",
+   "ko": "당량점",
+   "en": "equivalence point",
+   "definition": "가한 적정액의 양이 시료와 화학량론적으로 정확히 반응한 지점"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.indicator-choice.001",
+  "question.mdeet.chem.general.indicator-absorbance-pka.001"
+ ],
+ "relatedLessons": [
+  "mdeet-organic-chemistry.nomenclature-structure.amine-basicity",
+  "mdeet-general-chemistry.acid-base.weak-acid-titration",
+  "mdeet-general-chemistry.acid-base.buffers",
+  "mdeet-general-chemistry.acid-base.polyprotic",
+  "mdeet-general-chemistry.acid-base.salt-hydrolysis",
+  "mdeet-general-chemistry.acid-base.acid-strength-structure"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/acid-base/sections/mdeet-general-chemistry.acid-base.indicators.json",
+ "prerequisites": []
+}

@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-biochemistry.signal-transduction.insulin-signaling",
+ "subjectId": "mdeet-biochemistry",
+ "chapterId": "signal-transduction",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "인슐린 신호와 포도당 흡수",
+  "en": "Insulin Signaling and Glucose Uptake"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.lo.01",
+   "text": "인슐린 수용체에서 GLUT4 이동까지의 신호 경로를 설명한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.lo.02",
+   "text": "억제제 실험으로 신호 경로의 단계를 판단한다."
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.lo.03",
+   "text": "간과 근육에서 포도당 흡수가 다른 까닭을 운반체로 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.b.bc3e09ef84a8",
+   "type": "heading",
+   "level": 2,
+   "text": "수용체에서 GLUT4까지"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.b.56c72372a026",
+   "type": "paragraph",
+   "markdown": "인슐린 수용체는 세포막을 관통하는 티로신 인산화 효소이다. 인슐린이 결합하면 수용체가 자기 인산화되고, 인산화된 수용체에 IRS 단백질이 붙어 인산화된다. IRS는 PI3K를 활성화하고, PI3K가 만든 막 지질 PIP₃가 Akt를 막으로 불러 활성화한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.b.0b02570f1890",
+   "type": "paragraph",
+   "markdown": "근육과 지방세포에서 Akt 경로는 GLUT4가 든 소낭을 세포막으로 보내 융합시킨다. 이미 만들어져 있던 운반체가 자리를 옮기는 것이므로 반응이 몇 분 안에 나타나고, 단백질 합성을 막아도 효과가 유지된다. 인슐린이 사라지면 GLUT4는 세포내 섭취로 다시 소낭으로 돌아간다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.b.6f0a53de53bb",
+   "type": "heading",
+   "level": 2,
+   "text": "조직에 따른 차이"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.b.e48297fbab4b",
+   "type": "paragraph",
+   "markdown": "간세포의 포도당 운반체 GLUT2는 인슐린과 관계없이 늘 세포막에 있으며 운반 용량이 크다. 간에서 인슐린은 운반체 대신 글리코젠 합성과 해당 과정 효소의 활성을 높여 포도당을 붙잡아 둔다. 제2형 당뇨병에서는 수용체 이후 신호가 약해져 같은 인슐린 농도에서도 GLUT4 이동이 적다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-biochemistry.signal-transduction.insulin-signaling.b.438182637724",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 억제제 표에서는 막의 GLUT4 비율과 포도당 흡수를 함께 보고, 둘 다 줄었으면 이동 단계, 이동은 그대로인데 흡수만 줄었으면 운반 단계의 문제로 판단한다."
+  }
+ ],
+ "keyFacts": [
+  "인슐린 수용체 = 티로신 인산화 효소",
+  "IRS → PI3K → PIP₃ → Akt",
+  "GLUT4: 소낭 → 세포막 이동(새 합성 불필요)",
+  "간 GLUT2는 인슐린 비의존적"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.glucose-transporter-4",
+   "ko": "GLUT4",
+   "en": "glucose transporter 4",
+   "definition": "근육과 지방세포에서 인슐린 신호에 따라 세포막으로 옮겨 가는 포도당 운반체"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.metabolism.insulin-glut4.001",
+  "question.mdeet.bio.signaling.pten-pi3k-akt.001"
+ ],
+ "relatedLessons": [
+  "mdeet-biochemistry.signal-transduction.ip3-calcium",
+  "mdeet-biochemistry.signal-transduction.gpcr-camp",
+  "mdeet-biochemistry.signal-transduction.intracellular-receptors",
+  "mdeet-biochemistry.signal-transduction.rtk-ras",
+  "mdeet-biochemistry.signal-transduction.no-cgmp",
+  "mdeet-biochemistry.signal-transduction.wnt-pathway"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/02-metabolism-signaling/subjects/mdeet-biochemistry/chapters/signal-transduction/sections/mdeet-biochemistry.signal-transduction.insulin-signaling.json",
+ "prerequisites": []
+}

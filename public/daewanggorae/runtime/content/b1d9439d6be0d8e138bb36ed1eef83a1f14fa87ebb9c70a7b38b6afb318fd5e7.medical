@@ -1,0 +1,105 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection",
+ "subjectId": "mdeet-immunology",
+ "chapterId": "lymphocytes-antibodies",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "항체 다양성과 클론 선택",
+  "en": "Antibody Diversity and Clonal Selection"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.lo.01",
+   "text": "V(D)J 재조합으로 항체 다양성이 생기는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.lo.02",
+   "text": "클론 선택설을 설명한다."
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.lo.03",
+   "text": "1차 면역 반응과 2차 면역 반응의 차이를 클론으로 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.b.ea4bd8170f17",
+   "type": "heading",
+   "level": 2,
+   "text": "유전자 조각을 이어 붙인다"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.b.231af7536149",
+   "type": "paragraph",
+   "markdown": "사람이 만들 수 있는 항체의 종류는 유전자 수보다 훨씬 많다. B 림프구가 골수에서 성숙할 때 중쇄 유전자의 V, D, J 조각 가운데 하나씩, 경쇄 유전자의 V와 J 조각 가운데 하나씩을 골라 이어 붙이고 그 사이 DNA를 잘라 낸다. 조각의 조합, 이음 부위에서 생기는 염기의 첨가와 손실, 중쇄와 경쇄의 짝짓기가 더해져 수많은 항원 결합 부위가 만들어진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.b.a381774c4d80",
+   "type": "paragraph",
+   "markdown": "재조합은 B 림프구와 T 림프구에서만 일어나는 체세포의 변화이다. 간세포나 생식세포의 항체 유전자는 조각이 떨어져 있는 생식 계열 배열 그대로 남아 있으므로, 재조합 결과는 자손에게 전해지지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.b.23db45ca9bef",
+   "type": "heading",
+   "level": 2,
+   "text": "항원이 클론을 고른다"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.b.2f252b29222b",
+   "type": "paragraph",
+   "markdown": "B 림프구 하나는 한 가지 항원 결합 부위를 가진 수용체만 만들며, 이 다양한 클론들은 항원을 만나기 전에 이미 존재한다. 항원이 들어오면 그 항원과 결합하는 수용체를 가진 클론만 선택되어 증식하고, 형질 세포와 기억 세포로 분화한다. 기억 세포가 많이 남아 있으므로 같은 항원을 다시 만나면 더 빠르고 강한 2차 면역 반응이 일어난다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-immunology.lymphocytes-antibodies.clonal-selection.b.a2e14ff31c58",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 클론 자료에서는 항원을 만나기 전에 얻은 세포인지부터 확인한다. 항원 노출 전에도 특이성이 정해져 있으면 다양성은 유전자 재조합으로, 증식은 항원 선택으로 설명한다."
+  }
+ ],
+ "keyFacts": [
+  "V(D)J 재조합: 조각 사이 DNA 제거, 체세포에서만",
+  "클론은 항원 노출 전에 이미 존재",
+  "항원 → 해당 클론 증식 → 형질 세포·기억 세포"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.clonal-selection",
+   "ko": "클론 선택",
+   "en": "clonal selection",
+   "definition": "항원이 그것과 결합하는 수용체를 가진 림프구 클론만 골라 증식시키는 과정"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.immunity.clonal-selection.001",
+  "question.mdeet.bio.immunity.aire-foxp3-tolerance.001",
+  "question.mdeet.bio.immunity.vdj-combinatorial.001",
+  "question.mdeet.bio.immunity.btk-agammaglobulinemia.001",
+  "question.mdeet.bio.immunity.common-gamma-scid.001",
+  "question.mdeet.bio.immunity.heavy-chain-allelic-exclusion.001"
+ ],
+ "relatedLessons": [
+  "mdeet-immunology.lymphocytes-antibodies.humoral-cellular",
+  "mdeet-immunology.innate-adaptive.primary-secondary-response",
+  "mdeet-immunology.lymphocytes-antibodies.antibody-structure",
+  "mdeet-immunology.lymphocytes-antibodies.mhc-restriction",
+  "mdeet-immunology.lymphocytes-antibodies.blood-groups",
+  "mdeet-immunology.lymphocytes-antibodies.t-cell-subsets"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/04-immunity/subjects/mdeet-immunology/chapters/lymphocytes-antibodies/sections/mdeet-immunology.lymphocytes-antibodies.clonal-selection.json",
+ "prerequisites": []
+}

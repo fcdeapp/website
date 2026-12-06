@@ -1,0 +1,101 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-animal-physiology.muscle.summation-tetanus",
+ "subjectId": "mdeet-animal-physiology",
+ "chapterId": "muscle",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "연축, 가중, 강축",
+  "en": "Twitch, Summation, and Tetanus"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.lo.01",
+   "text": "단일 연축의 잠복기, 수축기, 이완기를 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.lo.02",
+   "text": "자극 빈도에 따른 가중과 강축을 설명한다."
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.lo.03",
+   "text": "운동 단위 동원으로 근육의 힘이 조절되는 방식을 설명한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.b.104762088326",
+   "type": "heading",
+   "level": 2,
+   "text": "한 번의 자극"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.b.19ec33232ed3",
+   "type": "paragraph",
+   "markdown": "골격근에 역치 이상의 자극을 한 번 주면 짧은 잠복기 뒤에 장력이 올라갔다가 내려오는 단일 연축이 일어난다. 근섬유의 활동 전위는 몇 ms 만에 끝나지만, 근소포체에서 나온 Ca²⁺가 다시 거두어들여지기까지 시간이 걸리므로 수축과 이완은 수십 ms 동안 이어진다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.b.ff736b9c476b",
+   "type": "heading",
+   "level": 2,
+   "text": "자극이 겹치면"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.b.94b0d89ccd59",
+   "type": "paragraph",
+   "markdown": "이완이 끝나기 전에 다음 자극이 오면 두 번째 수축이 첫 번째 위에 더해져 장력이 커지는데, 이를 가중이라 한다. 자극 빈도를 더 높이면 장력이 오르내리면서 높게 유지되는 불완전 강축이, 충분히 높으면 장력이 매끄럽게 유지되는 완전 강축이 나타난다. 이때 세포질 Ca²⁺ 농도는 자극 사이에도 높게 남아 있다. 활동 전위 자체는 실무율을 따르므로 빈도가 높아져도 크기는 변하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.b.900de0935f1d",
+   "type": "paragraph",
+   "markdown": "몸 안에서는 하나의 운동 뉴런과 그것이 지배하는 근섬유들(운동 단위)이 함께 수축한다. 근육 전체의 힘은 활성화되는 운동 단위의 수와 각 운동 단위의 흥분 빈도로 조절된다. 섬세한 움직임을 하는 근육일수록 운동 단위가 작다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-animal-physiology.muscle.summation-tetanus.b.530e5e827b59",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 빈도별 장력 자료에서는 자극 간격이 단일 연축의 지속 시간보다 짧은지 길어서 겹치는지를 판단한다. 활동 전위의 크기와 장력의 크기를 혼동하지 않는다."
+  }
+ ],
+ "keyFacts": [
+  "단일 연축: 활동 전위보다 수축이 훨씬 김",
+  "빈도↑ → 가중 → 불완전 강축 → 완전 강축",
+  "힘 조절 = 운동 단위 수 + 흥분 빈도"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.tetanus",
+   "ko": "강축",
+   "en": "tetanus",
+   "definition": "높은 빈도의 자극으로 수축이 겹쳐 장력이 지속적으로 유지되는 상태"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.physiology.twitch-tetanus.001",
+  "question.mdeet.bio.physiology.muscle-fiber-types.001",
+  "question.mdeet.bio.physiology.motor-unit-recruitment.001"
+ ],
+ "relatedLessons": [
+  "mdeet-animal-physiology.neuron.action-potential",
+  "mdeet-animal-physiology.muscle.sliding-filament",
+  "mdeet-animal-physiology.muscle.excitation-contraction",
+  "mdeet-animal-physiology.muscle.smooth-muscle",
+  "mdeet-animal-physiology.muscle.cardiac-muscle"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/05-animal-physiology/subjects/mdeet-animal-physiology/chapters/muscle/sections/mdeet-animal-physiology.muscle.summation-tetanus.json",
+ "prerequisites": []
+}

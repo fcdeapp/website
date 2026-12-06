@@ -1,0 +1,113 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.mendelian.pedigree-analysis",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "mendelian",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "가계도 분석",
+  "en": "Pedigree Analysis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.lo.01",
+   "text": "가계도에서 우성·열성을 판정한다."
+  },
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.lo.02",
+   "text": "상염색체 유전과 X 염색체 유전을 구별한다."
+  },
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.lo.03",
+   "text": "구성원의 유전자형과 자손의 확률을 구한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.b.0a06887bf71f",
+   "type": "heading",
+   "level": 2,
+   "text": "우성인가 열성인가"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.b.789f61267965",
+   "type": "paragraph",
+   "markdown": "형질이 없는 부모 사이에서 형질이 있는 자녀가 태어나면 그 형질은 열성이다. 반대로 형질이 있는 부모 사이에서 형질이 없는 자녀가 태어나면 그 형질은 우성이다. 가계도 문제는 이 두 가지 '결정적 가족'을 먼저 찾는 것에서 시작한다. 결정적 가족이 없으면 추가 조건(어떤 구성원이 특정 대립유전자를 갖지 않는다는 정보 등)을 이용해야 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.b.1d77af3a5ef4",
+   "type": "heading",
+   "level": 2,
+   "text": "상염색체인가 X 염색체인가"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.b.822aa5193670",
+   "type": "paragraph",
+   "markdown": "남자는 X 염색체를 어머니에게서만 받고 딸에게만 물려준다. 그래서 X 염색체 열성 형질은 아버지에게서 아들로 직접 전달되지 않으며, 형질이 있는 아들의 열성 대립유전자는 반드시 어머니에게서 온 것이다. 열성 형질인 아들의 아버지가 열성 대립유전자를 갖지 않는다는 정보가 있으면, 상염색체 유전은 불가능해지고 X 염색체 유전으로 결정된다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.b.63799d057e84",
+   "type": "paragraph",
+   "markdown": "확률을 구할 때는 조건을 먼저 반영한다. 예를 들어 '정상인 자녀가 보인자일 확률'은 정상인 경우만 분모로 삼으므로 상염색체 열성에서 보인자 부모의 정상 자녀가 보인자일 확률은 1/2이 아니라 2/3이다. X 염색체 유전에서는 아들과 딸을 나누어 계산한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.mendelian.pedigree-analysis.b.0dbb94e83082",
+   "type": "dataReading",
+   "styleCodes": [
+    "B12"
+   ],
+   "markdown": "**자료 해석 포인트.** 가계도는 □(남자)와 ○(여자), 세대 Ⅰ~Ⅲ, 구성원 번호로 그려진다. ① 결정적 가족으로 우열을 정하고, ② 아버지→아들 전달과 추가 조건으로 염색체 위치를 정한 뒤, ③ 필요한 구성원만 유전자형을 적어 확률을 구한다."
+  }
+ ],
+ "keyFacts": [
+  "형질이 없는 부모에게서 형질이 있는 자녀가 나오면 열성이다.",
+  "X 염색체 형질은 아버지에서 아들로 전달되지 않는다.",
+  "조건부 확률은 조건을 만족하는 경우만 분모로 한다."
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.carrier",
+   "ko": "보인자",
+   "en": "carrier",
+   "definition": "열성 대립유전자를 가지고 있으나 형질은 나타나지 않는 이형 접합자"
+  },
+  {
+   "conceptId": "concept.mdeet.hemizygous",
+   "ko": "반접합",
+   "en": "hemizygous",
+   "definition": "남자의 X 염색체 유전자처럼 대립유전자를 하나만 가지는 상태"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.pedigree-x-linked.001",
+  "question.mdeet.bio.genetics.pcr-rflp-family.001",
+  "question.mdeet.bio.genetics.pedigree-autosomal-recessive.001",
+  "question.mdeet.bio.genetics.abo-colorblind-probability.001",
+  "question.mdeet.bio.genetics.mitochondrial-pedigree.001",
+  "question.mdeet.bio.genetics.two-trait-pedigree.001",
+  "question.mdeet.bio.genetics.autosomal-dominant-pedigree.001",
+  "question.mdeet.bio.genetics.pedigree-incomplete-penetrance.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.mendelian.epistasis",
+  "mdeet-genetics.mendelian.independent-assortment",
+  "mdeet-genetics.mendelian.lethal-alleles",
+  "mdeet-genetics.mendelian.genomic-imprinting",
+  "mdeet-genetics.mendelian.polygenic-inheritance",
+  "mdeet-genetics.mendelian.population-genetics"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/mendelian/sections/mdeet-genetics.mendelian.pedigree-analysis.json",
+ "prerequisites": []
+}
