@@ -28,6 +28,7 @@ table{border-top:1px solid #555;border-bottom:1px solid #888;font-size:9.5pt}th{
 /* Keep long drug names, units and inline calculations inside their text column.
    This applies to preview and print without clipping or reducing body type. */
 main{overflow-wrap:anywhere}
+.contents a>span{flex:0 0 2ch;white-space:nowrap}
 .lesson-title>div,.running>span,dl>div>*,.contents a>*{min-width:0}
 dl>div{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 `;

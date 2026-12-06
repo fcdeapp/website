@@ -8,8 +8,17 @@ import s from './TextbookDownload.module.css';
 export default function TextbookDownload({catalog,domainId,initialOpen=false}:{catalog:Catalog;domainId:string;initialOpen?:boolean}) {
   const [open,setOpen]=useState(initialOpen),[subject,setSubject]=useState(''),[progress,setProgress]=useState<{done:number;total:number}|null>(null),[error,setError]=useState('');
   const [book,setBook]=useState<PrintBook|null>(null),[ready,setReady]=useState(false),[saving,setSaving]=useState(false);
+  const [previewScale,setPreviewScale]=useState(1);
+  const preview=useRef<HTMLDivElement>(null);
   const frame=useRef<HTMLIFrameElement>(null),abort=useRef<AbortController|null>(null);
   useEffect(()=>()=>abort.current?.abort(),[]);
+  useEffect(()=>{
+    const element=preview.current;if(!element)return;
+    // A4 layout stays fixed; only its display scale follows the available space.
+    const resize=()=>setPreviewScale(Math.min(1,element.clientWidth/(210*96/25.4)));
+    resize();const observer=new ResizeObserver(resize);observer.observe(element);
+    return()=>observer.disconnect();
+  },[open,book]);
   const subjects=catalog.subjects.filter(x=>x.domainId===domainId);
   const count=catalog.lessons.filter(x=>x.domainId===domainId && (!subject||x.subjectId===subject)).length;
   const prepare=async()=>{
@@ -74,6 +83,6 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false}:{c
       {progress&&<progress aria-label="교재 준비 진행률" max={progress.total} value={progress.done}/>}
       {error&&<p role="alert">{error}</p>}
     </div>}
-    {open && book && <div className={s.preview} aria-busy={!ready}><iframe ref={frame} title="교재 인쇄 미리보기" srcDoc={book.html} onLoad={()=>void loaded()} style={{opacity:ready?1:0}} /></div>}
+    {open && book && <div ref={preview} className={s.preview} aria-busy={!ready}><iframe ref={frame} title="교재 인쇄 미리보기" srcDoc={book.html} onLoad={()=>void loaded()} style={{opacity:ready?1:0,width:'210mm',height:`${100/previewScale}%`,transform:`scale(${previewScale})`}} /></div>}
   </section>;
 }
