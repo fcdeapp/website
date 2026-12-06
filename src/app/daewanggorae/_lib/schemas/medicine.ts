@@ -43,7 +43,7 @@ export type ContentBlock = Base &
       }
     | { type: StructuredKind; data: Record<string, unknown> }
     | { type: "anatomy3d"; sceneRef: ID }
-    | { type: "diagram"; diagramRef: ID; path: string; alt: string }
+    | { type: "diagram"; diagramRef: ID; path: string; alt: string; title?: string }
     | {
         type: "image";
         path: string;

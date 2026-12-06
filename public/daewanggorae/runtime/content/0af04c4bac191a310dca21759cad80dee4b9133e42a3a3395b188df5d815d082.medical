@@ -1,0 +1,100 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.kinetics.catalysis",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "kinetics",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "촉매",
+  "en": "Catalysis"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.lo.01",
+   "text": "촉매가 반응 속도를 높이는 원리를 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.lo.02",
+   "text": "촉매 유무에 따른 에너지 도표를 해석한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.lo.03",
+   "text": "균일 촉매, 불균일 촉매, 효소를 비교한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.b.ebe321edf904",
+   "type": "heading",
+   "level": 2,
+   "text": "다른 길을 연다"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.b.42c5eecde653",
+   "type": "paragraph",
+   "markdown": "촉매는 반응에 참여하지만 반응이 끝나면 다시 처음 상태로 돌아오는 물질로, 활성화 에너지가 더 낮은 새 반응 경로를 제공한다. 활성화 에너지 이상의 에너지를 가진 분자의 비율이 커지므로 속도가 빨라진다. 반응물과 생성물의 에너지는 그대로이므로 ΔH는 변하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.b.4b7381ef2bd9",
+   "type": "paragraph",
+   "markdown": "역반응의 활성화 에너지는 정반응의 활성화 에너지에서 ΔH를 뺀 값이다. 촉매는 정반응과 역반응의 활성화 에너지를 같은 만큼 낮추므로 두 방향 모두 빨라진다. 그래서 평형에 더 빨리 도달할 뿐 평형 상수와 평형 조성은 변하지 않는다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.b.c9f4a963cad6",
+   "type": "heading",
+   "level": 2,
+   "text": "촉매의 종류"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.b.5357048297b3",
+   "type": "paragraph",
+   "markdown": "반응물과 같은 상에 섞여 있는 촉매를 균일 촉매, 고체 표면에서 기체나 액체 반응물을 흡착시켜 반응시키는 촉매를 불균일 촉매라 한다. 자동차 배기가스 정화 장치의 백금, 암모니아 합성의 철 촉매가 불균일 촉매의 예이다. 효소는 생물이 만드는 단백질 촉매로 기질 특이성이 매우 높다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.kinetics.catalysis.b.84ae716f74dd",
+   "type": "dataReading",
+   "styleCodes": [
+    "C10"
+   ],
+   "markdown": "**자료 해석 포인트.** 촉매 유무에 따른 활성화 에너지 표가 나오면 ΔH를 이용해 역반응의 활성화 에너지를 함께 구해 둔다. 촉매가 바꾸는 것은 활성화 에너지와 평형에 이르는 시간이며, 평형 상수·ΔH·평형에서의 생성물 양은 그대로이다."
+  }
+ ],
+ "keyFacts": [
+  "촉매: 새 경로, Ea↓, ΔH 불변",
+  "Ea(역) = Ea(정) − ΔH, 두 방향 같은 만큼 감소",
+  "K 불변, 평형 도달만 빨라짐"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.heterogeneous-catalyst",
+   "ko": "불균일 촉매",
+   "en": "heterogeneous catalyst",
+   "definition": "반응물과 다른 상으로 존재하며 표면에서 반응을 촉진하는 촉매"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.catalyst-activation-energy.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.kinetics.arrhenius",
+  "mdeet-general-chemistry.kinetics.rate-law",
+  "mdeet-general-chemistry.kinetics.integrated-rate-laws",
+  "mdeet-general-chemistry.kinetics.energy-profiles",
+  "mdeet-general-chemistry.kinetics.reaction-mechanisms",
+  "mdeet-general-chemistry.kinetics.pseudo-first-order"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/kinetics/sections/mdeet-general-chemistry.kinetics.catalysis.json",
+ "prerequisites": []
+}

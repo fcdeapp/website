@@ -99,7 +99,8 @@ test("every authored lesson, question, scene and diagram resolves", () => {
     assert.equal(l.id, e.id);
     for (const b of l.blocks) {
       assert.ok(supported.has(b.type), b.type);
-      if (b.type === "diagram") assert.ok(diagrams.has(b.diagramRef));
+      // A figure is a diagram document, or (MDEET) its own packaged SVG file.
+      if (b.type === "diagram") assert.ok(diagrams.has(b.diagramRef) || (b.path?.endsWith(".svg") && manifest.files[b.path]), b.id);
       if (b.type === "anatomy3d") assert.ok(scenes.has(b.sceneRef));
       if (b.type === "question") assert.ok(questions.has(b.questionRef));
     }

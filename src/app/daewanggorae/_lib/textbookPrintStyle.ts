@@ -123,4 +123,10 @@ dl>div{gap:4mm}dt{color:#467d9e;font-weight:700;font-size:8.6pt}
 .review aside{margin:2mm 0 0!important;padding:0!important;background:none!important;font-size:7.5pt;color:#666}
 .answer-key{position:absolute;right:22mm;bottom:15.5mm;display:flex;align-items:center;gap:2.6mm;padding:1mm 2.6mm;border:.25mm solid #cbd8e1;border-radius:1.6mm;background:#fff;transform:rotate(180deg);font:7.5pt/1.4 BookSans,sans-serif;color:#55606a;white-space:nowrap}
 .answer-key b{font-weight:800;color:#142c43}
+
+/* Figures shipped as SVG files: centred on a white plate, title as the caption. */
+.book-figure{margin:6mm 0;text-align:center;break-inside:avoid}
+.book-figure>svg{display:block;width:100%;max-width:150mm;height:auto;max-height:150mm;margin:0 auto}
+.book-figure figcaption{margin-top:2.6mm;font-size:8pt;color:#55606a}
+.book-figure figcaption b{font-weight:700;color:#142c43}
 `;

@@ -1,0 +1,97 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-general-chemistry.electrochemistry.fuel-cells",
+ "subjectId": "mdeet-general-chemistry",
+ "chapterId": "electrochemistry",
+ "profile": "mdeet-2",
+ "title": {
+  "ko": "연료 전지",
+  "en": "Fuel Cells"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.fuel-cells.lo.01",
+   "text": "수소 연료 전지의 전극 반응과 이온의 이동을 설명한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.fuel-cells.lo.02",
+   "text": "전자의 양과 생성물의 양을 연결한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.fuel-cells.b.061e01a84bf3",
+   "type": "heading",
+   "level": 2,
+   "text": "연소를 전기로 바꾸는 장치"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.fuel-cells.b.6b7dfcd36e88",
+   "type": "paragraph",
+   "markdown": "연료 전지는 연료와 산화제를 계속 공급하면서 그 산화–환원 반응의 에너지를 전기 에너지로 바꾼다. 고분자 전해질 막을 쓰는 수소 연료 전지에서 (−)극은 H₂를 산화하여 H⁺와 전자를 내놓고, H⁺는 막을 지나 (+)극으로 가서 O₂, 전자와 반응하여 물이 된다. 전자는 바깥 도선을 따라 (−)극에서 (+)극으로 흐른다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.fuel-cells.b.39e6644f0c07",
+   "type": "equation",
+   "latex": "\\text{(−)극: } H_2 \\rightarrow 2H^+ + 2e^- \\qquad \\text{(+)극: } O_2 + 4H^+ + 4e^- \\rightarrow 2H_2O",
+   "caption": "전체: 2H₂ + O₂ → 2H₂O, E° = 1.23 V"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.fuel-cells.b.ebe22845c03a",
+   "type": "paragraph",
+   "markdown": "연료 전지는 열기관을 거치지 않아 효율이 높고 생성물이 물뿐이다. 염기성 전해질을 쓰면 (+)극에서 OH⁻가 생겨 전해질을 지나 (−)극으로 이동한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.fuel-cells.b.9bdd149ee24f",
+   "type": "diagram",
+   "diagramRef": "diagram.mdeet.hydrogen-fuel-cell",
+   "path": "diagrams/diagram.mdeet.hydrogen-fuel-cell.svg",
+   "title": "수소–산소 연료 전지",
+   "alt": "H₂가 공급되는 전극에서 산화가 일어나 (−)극이 되고, O₂가 공급되는 전극에서 H⁺와 전자가 O₂를 물로 환원한다."
+  },
+  {
+   "id": "mdeet-general-chemistry.electrochemistry.fuel-cells.b.a3fd77d1e276",
+   "type": "dataReading",
+   "styleCodes": [
+    "C8"
+   ],
+   "markdown": "**자료 해석 포인트.** 그림에서 어느 전극에 무엇이 공급되는지를 먼저 보고, 산화가 일어나는 쪽을 (−)극으로 정한다."
+  }
+ ],
+ "keyFacts": [
+  "H₂ 전극 = (−)극(산화), O₂ 전극 = (+)극(환원)",
+  "전자 4 mol당 H₂O 2 mol"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.fuel-cell",
+   "ko": "연료 전지",
+   "en": "fuel cell",
+   "definition": "외부에서 연료와 산화제를 계속 공급받아 전기를 만드는 화학 전지"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.chem.general.hydrogen-fuel-cell.001"
+ ],
+ "relatedLessons": [
+  "mdeet-general-chemistry.electrochemistry.galvanic-cell",
+  "mdeet-general-chemistry.electrochemistry.electrolysis",
+  "mdeet-general-chemistry.electrochemistry.concentration-cells",
+  "mdeet-general-chemistry.electrochemistry.standard-potentials",
+  "mdeet-general-chemistry.electrochemistry.nernst-equation",
+  "mdeet-general-chemistry.electrochemistry.combining-potentials"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/11-general-chemistry/subjects/mdeet-general-chemistry/chapters/electrochemistry/sections/mdeet-general-chemistry.electrochemistry.fuel-cells.json",
+ "prerequisites": []
+}

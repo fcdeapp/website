@@ -208,7 +208,7 @@ export function Block({ block: b }: { block: ContentBlock }) {
     case "treatmentAlgorithm":
       return <Structured data={b.data} />;
     case "diagram":
-      return <Diagram id={b.diagramRef} alt={b.alt} />;
+      return <Diagram id={b.diagramRef} alt={b.alt} path={b.path} title={b.title} />;
     case "image":
       return (
         <>

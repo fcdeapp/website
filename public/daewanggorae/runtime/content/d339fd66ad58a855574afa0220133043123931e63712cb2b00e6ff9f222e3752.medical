@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="900" height="230" style="font-family:'NanumMyeongjo','Nanum Myeongjo',serif;font-size:13px">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<defs><pattern id="dt" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#000"/></pattern></defs>
+<text x="30" y="26" text-anchor="start" font-size="15.9" font-weight="normal" style="">(가) 경할 면으로 분리</text>
+<path d="M53.5,121.0 A42,42 0 0 0 126.5,121.0 Z" fill="url(#dt)" stroke="none"/>
+<circle cx="90" cy="100" r="42" fill="none" stroke="#000" stroke-width="1.4"/>
+<line x1="90.0" y1="50.0" x2="90.0" y2="150.0" stroke="#000" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="150" y1="100" x2="200" y2="100" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<clipPath id="cL240"><rect x="198" y="58" width="42" height="84"/></clipPath>
+<g clip-path="url(#cL240)"><path d="M203.5,121.0 A42,42 0 0 0 276.5,121.0 Z" fill="url(#dt)"/></g>
+<path d="M240,58 A42,42 0 0 0 240,142 Z" fill="none" stroke="#000" stroke-width="1.4"/>
+<clipPath id="cR270"><rect x="270" y="58" width="42" height="84"/></clipPath>
+<g clip-path="url(#cR270)"><path d="M233.5,121.0 A42,42 0 0 0 306.5,121.0 Z" fill="url(#dt)"/></g>
+<path d="M270,58 A42,42 0 0 1 270,142 Z" fill="none" stroke="#000" stroke-width="1.4"/>
+<text x="255" y="170" text-anchor="middle" font-size="14.5" font-weight="normal" style="">두 할구 모두 정상 발생</text>
+<text x="380" y="26" text-anchor="start" font-size="15.9" font-weight="normal" style="">(나) 위할 면으로 분리</text>
+<path d="M403.5,121.0 A42,42 0 0 0 476.5,121.0 Z" fill="url(#dt)" stroke="none"/>
+<circle cx="440" cy="100" r="42" fill="none" stroke="#000" stroke-width="1.4"/>
+<line x1="390.0" y1="100.0" x2="490.0" y2="100.0" stroke="#000" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="500" y1="100" x2="550" y2="100" stroke="#000" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M568,78 A42,42 0 0 1 652,78 Z" fill="none" stroke="#000" stroke-width="1.4"/>
+<path d="M573.5,143.0 A42,42 0 0 0 646.5,143.0 Z" fill="url(#dt)"/>
+<path d="M568,122 A42,42 0 0 0 652,122 Z" fill="none" stroke="#000" stroke-width="1.4"/>
+<text x="680" y="74" text-anchor="start" font-size="14.5" font-weight="normal" style="">결정 인자 없음 → 발생 이상</text>
+<text x="680" y="132" text-anchor="start" font-size="14.5" font-weight="normal" style="">결정 인자 있음 → 정상 발생</text>
+<rect x="30" y="196" width="16" height="12" fill="url(#dt)" stroke="#000" stroke-width="0.8"/>
+<text x="54" y="207" text-anchor="start" font-size="14.5" font-weight="normal" style="">식물극 쪽 세포질 결정 인자</text>
+<line x1="300.0" y1="202.0" x2="330.0" y2="202.0" stroke="#000" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="338" y="207" text-anchor="start" font-size="14.5" font-weight="normal" style="">난할 면</text>
+</svg>

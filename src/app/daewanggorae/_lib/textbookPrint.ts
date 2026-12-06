@@ -1,5 +1,5 @@
 import { PDF_COPYRIGHT_CSS, pdfCopyrightMarkup } from './pdfCopyright';
-import { content, fileURL } from './content';
+import { content, fileURL, readText } from './content';
 import { bookCover } from './bookCovers';
 import type { Catalog, Lesson, ContentBlock } from './types';
 import { parseDiagram } from './diagrams/validate';
@@ -26,6 +26,15 @@ export type BookExtras = {
   questionCSS?: string;
 };
 const MARKS=['①','②','③','④','⑤','⑥','⑦'];
+let figureSerial=0;
+/** An authored SVG inlined into the book: scripts and handlers removed, ids made unique, and its
+ * fixed size dropped so it scales with the column. */
+export function inlineSvg(svg:string, prefix:string):string {
+  let out=svg.replace(/<\?xml[^>]*>/g,'').replace(/<!DOCTYPE[^>]*>/gi,'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi,'').replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi,'');
+  for(const id of new Set([...out.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])))
+    out=out.split(`id="${id}"`).join(`id="${prefix}-${id}"`).split(`#${id})`).join(`#${prefix}-${id})`).split(`"#${id}"`).join(`"#${prefix}-${id}"`);
+  return out.replace(/<svg\b([^>]*)>/,(_,attrs:string)=>`<svg${attrs.replace(/\s(width|height)="[^"]*"/g,'')} role="img">`);
+}
 // Openers that are discourse words, not concepts.
 const NOT_TERMS=/^(?:(?:이런|그런|저런|이러한|그러한|이|그|저|어떤|모든|각|일부|대부분|많은|여러|두|세|네|같은|다른|이번|다음|처음|하나|둘|여기|이곳|이 둘)(?: .*)?|이것|그것|이는|그는|이때|반대로|따라서|그러나|그리고|한편|또한|즉|결과|차이|핵심|문제|원리|방법|목적|예|예를 들어|모두|다만|특히|이후|이전|여기서|실험|자료|표|그림|그래프|정상|보통|일반적으로)$/;
 // Words that end in a particle or verb ending are not part of the term before a gloss.
@@ -142,6 +151,11 @@ export async function prepareTextbook(catalog:Catalog, domainId:string, subjectI
       case 'diagram': {
         const index=await (diagrams ||= content.read('diagrams/index.json'));
         const entry=index.diagrams.find(d=>d.id===b.diagramRef);
+        // Figures shipped as their own SVG file (MDEET) are not in the diagram index.
+        if(!entry && b.path?.endsWith('.svg')){
+          const svg=inlineSvg(await readText(b.path),'f'+(++figureSerial));
+          body=`<figure class="book-figure">${svg}<figcaption>${b.title?`<b>${e(b.title)}</b>`:e(b.alt)}</figcaption></figure>`;break;
+        }
         if(!entry) throw new Error(`도표를 찾을 수 없습니다: ${b.diagramRef}`);
         const original=parseDiagram(await content.read(entry.path),b.diagramRef);
         const d=original.render.type==='graph'?printDiagram(original):responsiveDiagram(original,440,1);

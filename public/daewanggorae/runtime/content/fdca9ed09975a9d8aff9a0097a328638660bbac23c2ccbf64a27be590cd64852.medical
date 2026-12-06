@@ -1,0 +1,102 @@
+{
+ "schemaVersion": "1.0.0",
+ "id": "mdeet-genetics.biotech-methods.cloning-vectors",
+ "subjectId": "mdeet-genetics",
+ "chapterId": "biotech-methods",
+ "profile": "mdeet-1",
+ "title": {
+  "ko": "유전자 클로닝과 선별",
+  "en": "Gene Cloning and Selection"
+ },
+ "learningObjectives": [
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.lo.01",
+   "text": "플라스미드 벡터의 구성 요소를 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.lo.02",
+   "text": "재조합 DNA를 만드는 과정을 설명한다."
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.lo.03",
+   "text": "항생제 저항성과 lacZ로 형질 전환체를 선별한다."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.b.f03d72460ba1",
+   "type": "heading",
+   "level": 2,
+   "text": "벡터에 필요한 것"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.b.96b7516d8e5a",
+   "type": "paragraph",
+   "markdown": "클로닝용 플라스미드에는 숙주 안에서 스스로 복제되게 하는 복제 원점, 형질 전환된 세포를 고르기 위한 항생제 저항성 유전자, 그리고 원하는 DNA를 끼워 넣을 제한 효소 인식 자리가 있다. 인식 자리는 흔히 lacZ 유전자 안에 모여 있다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.b.b74fdf9e10db",
+   "type": "paragraph",
+   "markdown": "벡터와 끼워 넣을 DNA를 같은 제한 효소로 자르면 서로 상보적인 끈끈한 말단이 생긴다. 둘을 섞으면 말단끼리 짝을 짓고, DNA 연결 효소가 당–인산 골격을 이어 재조합 플라스미드가 된다. 이것을 대장균에 넣는 과정을 형질 전환이라 하는데, 효율이 낮아 대부분의 세포는 플라스미드를 받지 못한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.b.9889232d56c0",
+   "type": "heading",
+   "level": 2,
+   "text": "두 단계 선별"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.b.674675395ed8",
+   "type": "paragraph",
+   "markdown": "항생제가 든 배지에서는 플라스미드를 받은 세포만 군체를 만든다. 그중 재조합 플라스미드를 가진 군체는 lacZ로 고른다. X-gal이 든 배지에서 lacZ가 온전한 세포는 X-gal을 분해해 푸른색 군체가 되고, DNA 조각이 lacZ 안에 끼어들어 유전자가 끊긴 세포는 흰색 군체가 된다. 이를 삽입 불활성화라 한다.",
+   "verificationStatus": "editorial_draft_claim_check_pending"
+  },
+  {
+   "id": "mdeet-genetics.biotech-methods.cloning-vectors.b.6881973e2a45",
+   "type": "dataReading",
+   "styleCodes": [
+    "B1"
+   ],
+   "markdown": "**자료 해석 포인트.** 선별 실험에서는 먼저 항생제로 플라스미드 유무를, 다음으로 색으로 삽입 유무를 판단한다. 플라스미드가 없는 세포, 빈 플라스미드를 가진 세포, 재조합 플라스미드를 가진 세포의 세 경우를 표로 정리해 두면 배지별 생장 여부가 바로 읽힌다."
+  }
+ ],
+ "keyFacts": [
+  "벡터: 복제 원점 + 항생제 저항성 + 제한 효소 자리(lacZ 안)",
+  "같은 제한 효소로 자르고 연결 효소로 이음",
+  "항생제로 1차 선별, 흰색 군체 = 재조합(삽입 불활성화)"
+ ],
+ "glossary": [
+  {
+   "conceptId": "concept.mdeet.insertional-inactivation",
+   "ko": "삽입 불활성화",
+   "en": "insertional inactivation",
+   "definition": "유전자 안에 DNA 조각이 삽입되어 그 유전자가 기능을 잃는 것"
+  }
+ ],
+ "reviewQuestions": [
+  "question.mdeet.bio.genetics.blue-white-screening.001",
+  "question.mdeet.bio.genetics.plasmid-topology-gel.001",
+  "question.mdeet.bio.genetics.cloning-insert-orientation.001"
+ ],
+ "relatedLessons": [
+  "mdeet-genetics.biotech-methods.pcr-restriction",
+  "mdeet-genetics.biotech-methods.dna-sequencing",
+  "mdeet-genetics.biotech-methods.blotting",
+  "mdeet-genetics.biotech-methods.monoclonal-antibodies",
+  "mdeet-genetics.biotech-methods.genome-editing",
+  "mdeet-genetics.biotech-methods.quantitative-pcr"
+ ],
+ "copyrightStatus": "original_authored_no_external_text",
+ "verification": {
+  "status": "draft",
+  "lastChecked": null,
+  "unresolvedIssues": [
+   "전문가 독립 검수 미실시",
+   "문장별 과학적 사실 확인 대기"
+  ]
+ },
+ "path": "domains/03-genetics-molecular/subjects/mdeet-genetics/chapters/biotech-methods/sections/mdeet-genetics.biotech-methods.cloning-vectors.json",
+ "prerequisites": []
+}
