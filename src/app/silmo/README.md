@@ -6,10 +6,11 @@
 
 | 주소 | 기능 |
 | --- | --- |
-| `/silmo` | 이어서 읽기, 과목, 학습 도구, 오늘의 학습 |
+| `/silmo` | 모의고사(과목별 회차, 문제지·해설지·웹 풀이), 이어서 읽기, 교과서, 학습 기록 |
 | `/silmo/books` · `subject?course=` · `chapter?id=` | 교과서, 과목 목차, 단원 목차 |
 | `/silmo/lesson?id=&block=` | 본문, 도표, 핵심·오개념, 예제·연습, 하이라이트·책갈피·메모, 글자 크기, 읽던 위치 |
-| `/silmo/questions` | 문제 검색·과목·풀이 상태·회차 선택, 풀기·시험처럼 풀기·무작위 10문항 |
+| `/silmo/questions` | 회차 카드, 문항 검색·과목·풀이 상태, 시험처럼 풀기·무작위 10문항·틀린 문제 |
+| `/silmo/exam?form=&kind=questions|solutions&size=A4|A3` | 수능 탐구 문제지 형식의 문제지·정답과 해설 미리보기, 인쇄 창으로 PDF 저장 |
 | `/silmo/quiz?ids=&index=&exam=1` | 채점·해설, 학습 마치기, 문항 책갈피·메모, 관련 교과서 |
 | `/silmo/history` | 당시의 문제·해설 사본과 풀이 기록 |
 | `/silmo/study` · `review` · `saved` · `notes` · `plan` | 나의 학습, 복습(오답·간격 반복), 책갈피, 메모, 학습 계획 |
@@ -19,16 +20,23 @@
 
 ## 데이터
 
-앱이 번들하는 콘텐츠를 그대로 씁니다. 앱에서 `npm run content:build`를 한 뒤 웹에서 실행합니다.
+릴리스 데이터셋(`탐구 데이터셋` 폴더, silmo.item 2.0.0)을 직접 읽거나, 앱이 생성한 패키지를 씁니다.
 
 ```sh
-node src/app/silmo/_scripts/build_content.cjs        # 기본: ../silmo
+node src/app/silmo/_scripts/build_content.cjs --dataset "<압축을 푼 릴리스>/탐구 데이터셋"   # 릴리스에서
+node src/app/silmo/_scripts/build_content.cjs                                              # ../silmo 앱 패키지에서
 node --test src/app/silmo/_tests/*.test.cjs
 ```
 
-- `public/silmo/runtime/manifest.json`이 콘텐츠 ID → 해시 파일명·크기·SHA-256을 가리킵니다. 파일명은 해시이므로 배포 후에도 이전 파일이 섞이지 않고, 페이지는 목록을 매번 재확인합니다.
-- 정답·해설(`*.answer`)은 앱과 같이 콘텐츠에 포함되며, 답안을 제출할 때만 불러옵니다.
-- 아이콘(`_lib/icons.generated.json`)과 기본 약관(`_lib/policies.ko.json`)도 앱에서 생성합니다.
+- `--dataset`이면 `_scripts/export_dataset.py`가 임시 폴더로 내보낸 뒤 그 결과를 씁니다. `history/` 아래의 이전 판은 건너뛰고, 본문 하이라이트·개념 연결(reader/annotations)은 문단 SHA-256이 맞을 때만 붙입니다. 출제 메모(`pitfall`, `notes`)는 내보내지 않습니다.
+- `public/silmo/runtime/manifest.json`이 콘텐츠 ID → 해시 파일명·크기·SHA-256을 가리킵니다. 이전 판의 그림은 남겨 두어 예전 풀이 기록이 그대로 보입니다.
+- 정답·해설(`*.answer`)은 앱과 같이 콘텐츠에 포함되며, 웹 풀이에서는 채점할 때만 불러옵니다. 해설지 PDF는 이를 사용합니다.
+- 시험지 글꼴(나눔명조·나눔고딕, OFL)은 `public/silmo/fonts`에 복사됩니다. 아이콘·기본 약관은 앱에서 가져옵니다.
+- 홈·문제 카드의 시험지 썸네일은 `public/silmo/exam-previews/<회차>-1.png`, `-2.png`입니다. 문항이 바뀌면 `/silmo/exam` 미리보기의 첫 두 쪽을 300px 폭으로 다시 캡처해 교체합니다.
+
+## 시험지
+
+`_lib/paper.ts`가 회차를 A3 mm 단위(`--u`)의 쪽으로 배치합니다. A4는 같은 쪽을 1/√2로 줄인 것입니다. 1쪽은 교시·영역 제목·성명/수험 번호 칸과 과목 탭, 이후 쪽은 쪽 번호·과목·영역 머리말, 2단 본문, 아래 쪽수(n/N), 마지막 단의 확인 사항 상자로 구성합니다. 미리보기 iframe을 그대로 인쇄하며, iPhone·iPad는 새 탭에서 인쇄합니다.
 
 ## 기록과 계정
 

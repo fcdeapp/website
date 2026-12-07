@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { searchContent } from "../_lib/content";
 import type { SearchResult } from "../_lib/types";
-import { Empty, ErrorNotice, Field, Page, Row, Skeleton, url, styles as s } from "../_components/UI";
+import { Empty, ErrorNotice, Field, PageHeading, Rich, Row, Skeleton, url, styles as s } from "../_components/UI";
 
 export default function Search() {
   const [query, setQuery] = useState("");
@@ -23,22 +23,20 @@ export default function Search() {
   }, [query]);
   const excerpt = (text: string) => {
     const at = Math.max(0, text.toLocaleLowerCase().indexOf(query.toLocaleLowerCase().trim().split(/\s+/)[0] || "") - 35);
-    return text.slice(at, at + 120);
+    return (at ? "…" : "") + text.slice(at, at + 120);
   };
   return (
-    <Page>
-      <Field label="교과서와 문제 검색" autoFocus placeholder="궁금한 개념을 입력해 보세요" value={query} onChange={(v) => { setQuery(v); setError(undefined); }} />
+    <div className={s.reader}>
+      <PageHeading title="검색" lead="교과서 본문과 모의고사 문항에서 찾습니다." />
+      <Field label="검색어" autoFocus placeholder="예: 판 구조론, 기회비용" value={query} onChange={(v) => { setQuery(v); setError(undefined); }} />
       {busy && <Skeleton lines={3} />}
       {!!error && <ErrorNotice error={error} />}
-      {results.length > 0 && <p className={`${s.p} ${s.muted} ${s.tiny}`} style={{ marginBottom: 12 }}>{results.length}개 결과{results.length === 120 ? " · 상위 120개" : ""}</p>}
+      {results.length > 0 && <p className={s.muted} style={{ margin: "20px 0 4px" }}>{results.length}건{results.length === 120 ? " (앞의 120건)" : ""}</p>}
       {results.map((item) => (
-        <Row key={item.id} title={item.title} subtitle={`${item.course} · ${excerpt(item.text)}`}
+        <Row key={item.id} title={<Rich text={item.title} />} subtitle={<>{item.type === "question" ? "문항" : "교과서"} · {item.course} · <Rich text={excerpt(item.text)} /></>}
           href={item.type === "question" ? url("quiz", { ids: item.target }) : url("lesson", { id: item.target, block: item.id })} />
       ))}
-      {!busy && !results.length && (
-        <Empty title={query ? "검색 결과가 없습니다." : "어떤 개념이 궁금한가요?"}
-          detail={query ? "짧은 단어나 다른 표현으로 찾아보세요." : "교과서 본문과 문제를 함께 찾아드려요."} />
-      )}
-    </Page>
+      {!busy && query.trim() && !results.length && <Empty title="결과가 없습니다." detail="더 짧은 단어로 찾아보세요." />}
+    </div>
   );
 }

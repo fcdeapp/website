@@ -1,0 +1,308 @@
+import { loadContent, loadQuestion, loadSolution } from "./content";
+import type { Question, Solution } from "./types";
+import { html as h, runsHTML as t, tidy } from "./text";
+
+/**
+ * 실모 모의고사 as a printed 수능 탐구 booklet: the first page carries the title block (교시 oval,
+ * 영역 title, 성명·수험 번호 boxes) and the subject tab on its edge; later pages carry the running
+ * head (folio and subject on the outer side, the 영역 in the middle); two columns with a rule
+ * between them; the folio n/N at the foot; the reminder box at the end.
+ *
+ * Measured in A3 millimetres through --u; A4 is the same page reduced by 1/√2.
+ */
+export type PaperSize = "A4" | "A3";
+export type PaperKind = "questions" | "solutions";
+export type PaperSettings = { kind: PaperKind; size: PaperSize; subject: string; formTitle: string; formNumber: number };
+
+const area = (subject: string) => (subject === "통합사회" ? "사회탐구 영역" : "과학탐구 영역");
+const MARKS = "①②③④⑤⑥⑦⑧⑨";
+const points = (p: number | null) => (p && p !== 2 ? `<span class="pts">[${p}점]</span>` : "");
+
+let serial = 0;
+/** An authored SVG inlined at its printed size (its mm/pt width), with ids made unique. */
+function inlineSvg(svg: string, scale = 1) {
+  const prefix = "f" + ++serial;
+  let out = svg
+    .replace(/<\?xml[^>]*>/g, "").replace(/<!DOCTYPE[^>]*>/gi, "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi, "").replace(/<title>[\s\S]*?<\/title>/g, "");
+  for (const id of new Set([...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])))
+    out = out.split(`id="${id}"`).join(`id="${prefix}-${id}"`).split(`#${id})`).join(`#${prefix}-${id})`).split(`"#${id}"`).join(`"#${prefix}-${id}"`);
+  const open = /<svg\b[^>]*>/.exec(out)?.[0] || "<svg>";
+  const width = /\swidth="([\d.]+)(mm|pt|px)?"/.exec(open);
+  const box = /viewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)/.exec(open);
+  const mm = width ? Number(width[1]) * (width[2] === "mm" ? 1 : width[2] === "pt" ? 0.3528 : 0.2646) : box ? Number(box[1]) * 0.19 : 110;
+  return out.replace(/<svg\b([^>]*)>/, (_, attrs: string) =>
+    `<svg${attrs.replace(/\s(width|height|style)="[^"]*"/g, "")} style="width:min(100%, calc(var(--u) * ${(mm * scale).toFixed(1)}));height:auto" aria-hidden="true">`);
+}
+const svgOf = async (assetKey?: string, svg?: string) => svg || (await loadContent<{ svg: string }>(assetKey || "")).svg;
+
+function optionsHTML(options: Question["options"]) {
+  const width = (s: string) => [...s.replace(/<[^>]+>/g, "")].reduce((n, c) => n + (/[\x00-\x7F]/.test(c) ? 0.55 : 1), 0);
+  const longest = Math.max(...options.map((o) => width(o.text)));
+  const layout = longest <= 6 ? "row" : longest <= 11 ? "three" : "list";
+  return `<div class="opts ${layout}">${options.map((o, i) => `<p><span class="mk">${MARKS[i]}</span><span>${t(o.text)}</span></p>`).join("")}</div>`;
+}
+
+export async function questionHTML(q: Question, number: number) {
+  let body = "";
+  for (const b of q.blocks) {
+    if (b.type === "figure") body += `<figure class="fig">${inlineSvg(await svgOf(b.assetKey, b.svg))}</figure>`;
+    else body += `<p class="${b.kind === "condition" ? "cond" : "mat"}">${t(b.text)}</p>`;
+  }
+  if (q.statements.length && q.format === "student_selection")
+    body += `<div class="talk">${q.statements.map((s) => `<p><span class="who">학생 ${h(s.label)}</span><span>${t(s.text)}</span></p>`).join("")}</div>`;
+  else if (q.statements.length)
+    body += `<div class="bogi"><span class="bogi-title">&lt;보 기&gt;</span>${q.statements.map((s) => `<p><span class="mk">${h(s.label)}.</span><span>${t(s.text)}</span></p>`).join("")}</div>`;
+  return `<article class="q" data-id="${h(q.meta.id)}"><p class="stem"><b class="no">${number}.</b><span>${t(q.stem)}${points(q.meta.points)}</span></p>${body}${optionsHTML(q.options)}</article>`;
+}
+
+export async function solutionHTML(q: Question, a: Solution, number: number, sections: Map<string, string>) {
+  const answer = q.options.findIndex((o) => o.id === a.answer);
+  let body = "";
+  if (a.statements?.length) {
+    body += `<div class="truth">${a.statements.map((s) => {
+      const yes = s.truth === true || s.truth === "true" || s.truth === "참";
+      const label = q.format === "student_selection" ? `학생 ${s.label || ""}` : `${s.label || ""}.`;
+      return `<p><b>${h(label)}</b><span><i>${yes ? "옳다" : "옳지 않다"}</i> ${t(s.reason)}</span></p>`;
+    }).join("")}</div>`;
+  } else if (a.explanation) body += `<p class="exp">${t(a.explanation)}</p>`;
+  const reasons = (a.options || []).filter((o) => o.reason?.trim());
+  if (!a.statements?.length && reasons.length)
+    body += `<div class="why">${reasons.map((o) => {
+      const i = q.options.findIndex((x) => x.id === o.option_id);
+      return `<p><span class="mk">${MARKS[i] || ""}</span><span>${t(tidy(o.reason))}</span></p>`;
+    }).join("")}</div>`;
+  for (const step of a.steps || []) {
+    if (step.type === "figure") body += `<div class="math">${inlineSvg(await svgOf(step.assetKey, step.svg), 1.45)}</div>`;
+    else if (step.text && !body.includes(h(step.text))) body += `<p class="exp lead">${t(step.text)}</p>`;
+  }
+  const refs = (a.textbook || []).map((id) => sections.get(id)).filter(Boolean);
+  if (refs.length) body += `<p class="refs">교과서 ${refs.map((r) => h(r!)).join(" · ")}</p>`;
+  return `<article class="q sol"><p class="shead"><b class="no">${number}.</b><span>정답 <b>${MARKS[answer] || h(a.answer)}</b></span></p>${body}</article>`;
+}
+
+/** Loads one 회차 and returns its questions (and answers) as paper markup. */
+export async function buildForm(ids: string[], kind: PaperKind, sections: Map<string, string>) {
+  const questions = await Promise.all(ids.map(loadQuestion));
+  if (kind === "questions") return (await Promise.all(questions.map((q, i) => questionHTML(q, i + 1)))).join("");
+  const answers = await Promise.all(ids.map(loadSolution));
+  const key = `<div class="q key"><table><tbody>${Array.from({ length: Math.ceil(ids.length / 5) }, (_, r) =>
+    `<tr>${questions.slice(r * 5, r * 5 + 5).map((q, j) => {
+      const n = r * 5 + j + 1;
+      const i = q.options.findIndex((o) => o.id === answers[n - 1].answer);
+      return `<th>${n}</th><td>${MARKS[i] || ""}</td>`;
+    }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return key + (await Promise.all(questions.map((q, i) => solutionHTML(q, answers[i], i + 1, sections)))).join("");
+}
+
+export const PAPER_CSS = `
+@font-face { font-family: "SM"; src: url("/silmo/fonts/NanumMyeongjo-Regular.ttf"); font-weight: 400 }
+@font-face { font-family: "SM"; src: url("/silmo/fonts/NanumMyeongjo-Bold.ttf"); font-weight: 700 }
+@font-face { font-family: "SG"; src: url("/silmo/fonts/NanumGothic-Regular.ttf"); font-weight: 400 }
+@font-face { font-family: "SG"; src: url("/silmo/fonts/NanumGothic-Bold.ttf"); font-weight: 700 }
+@font-face { font-family: "SG"; src: url("/silmo/fonts/NanumGothic-ExtraBold.ttf"); font-weight: 800 }
+:root { --u: 1mm; color-scheme: light }
+:root[data-size="A4"] { --u: 0.70711mm }
+* { box-sizing: border-box; -webkit-text-size-adjust: none !important; text-size-adjust: none !important }
+html, body { margin: 0; background: #e9e8ee; color: #000 }
+body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+#src { position: absolute; left: -10000px; top: 0; visibility: hidden }
+.pages { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0 32px }
+.page { position: relative; width: calc(var(--u) * 297); height: calc(var(--u) * 420); background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / .08), 0 8px 28px rgb(0 0 0 / .08); flex: none }
+.inner { position: absolute; left: calc(var(--u) * 22); right: calc(var(--u) * 22); top: calc(var(--u) * 18); bottom: calc(var(--u) * 26); display: flex; flex-direction: column }
+.g { font-family: "SG", "Nanum Gothic", sans-serif }
+
+/* First page: title block. */
+.fh { flex: none; border-bottom: calc(var(--u) * 1.1) double #000; padding-bottom: calc(var(--u) * 2.2) }
+.fh-top { position: relative; text-align: center; font-family: "SG", sans-serif; font-weight: 700; font-size: calc(var(--u) * 4.6); letter-spacing: .04em; height: calc(var(--u) * 9); line-height: calc(var(--u) * 9) }
+.fh-folio { position: absolute; right: 0; top: 0; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 15); line-height: 1; letter-spacing: -.04em }
+.fh-title { position: relative; height: calc(var(--u) * 20); display: flex; align-items: center; justify-content: center; margin-top: calc(var(--u) * 2) }
+.fh-period { position: absolute; left: 0; top: 50%; transform: translateY(-50%); border: calc(var(--u) * .45) solid #000; border-radius: 50%; padding: calc(var(--u) * 1.8) calc(var(--u) * 5.2); font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 5) ; letter-spacing: .06em }
+.fh-title h1 { margin: 0; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 11.5); letter-spacing: -.02em; line-height: 1 }
+.fh-title h1 span { font-size: .86em }
+.fh-boxes { display: flex; justify-content: flex-end; margin-top: calc(var(--u) * 3); font-family: "SG", sans-serif; font-weight: 700; font-size: calc(var(--u) * 3.7) }
+.fh-boxes > span { display: flex; align-items: center; height: calc(var(--u) * 10); border: calc(var(--u) * .35) solid #000; padding: 0 calc(var(--u) * 2.4) }
+.fh-boxes > span + span { border-left: 0 }
+.fh-boxes .blank { width: calc(var(--u) * 34) }
+.fh-boxes .digits { padding: 0; gap: 0 }
+.fh-boxes .digits i { width: calc(var(--u) * 6.4); height: 100%; border-left: calc(var(--u) * .2) solid #000 }
+.fh-boxes .digits i:first-child { border-left: 0 }
+.fh-boxes .digits b { width: calc(var(--u) * 4); text-align: center; border-left: calc(var(--u) * .2) solid #000; height: 100%; line-height: calc(var(--u) * 10) }
+.fh-boxes .sel { gap: calc(var(--u) * 1.6) }
+.fh-boxes .sel i { display: inline-block; width: calc(var(--u) * 6.4); height: calc(var(--u) * 6.4); border: calc(var(--u) * .3) solid #000 }
+.tab { position: absolute; right: 0; top: calc(var(--u) * 92); width: calc(var(--u) * 9.5); padding: calc(var(--u) * 5) 0; background: #8d8d8d; color: #fff; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 4.4); writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; display: flex; align-items: center; justify-content: center }
+.copy { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -11); text-align: center; font-family: "SG", sans-serif; font-size: calc(var(--u) * 3.1); color: #222 }
+
+/* Later pages: the running head. */
+.head { position: relative; flex: none; height: calc(var(--u) * 17); border-bottom: calc(var(--u) * 1.1) double #000; display: flex; align-items: flex-end; padding-bottom: calc(var(--u) * 2.4); font-family: "SG", sans-serif }
+.head .area { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 2.4); text-align: center; font-weight: 800; font-size: calc(var(--u) * 7.2); line-height: 1; letter-spacing: .02em }
+.head .side { display: flex; align-items: flex-end; gap: calc(var(--u) * 3); position: relative; z-index: 1 }
+.odd .head .side { margin-left: auto }
+.head .folio { font-weight: 800; font-size: calc(var(--u) * 13); line-height: .82; letter-spacing: -.04em }
+.head .subj { font-weight: 700; font-size: calc(var(--u) * 4.6); line-height: 1 }
+.odd .head .subj { background: #8d8d8d; color: #fff; padding: calc(var(--u) * 1.6) calc(var(--u) * 3.2) }
+.foot { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -14); text-align: center; font-family: "SG", sans-serif; font-weight: 700; font-size: calc(var(--u) * 4); letter-spacing: .04em }
+.first .foot { bottom: calc(var(--u) * -18) }
+
+/* Two columns with a rule between them. */
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; border-bottom: calc(var(--u) * .35) solid #000 }
+.col { position: relative; min-width: 0; min-height: 0; padding: calc(var(--u) * 6) calc(var(--u) * 5.5) calc(var(--u) * 4) 0; overflow: hidden; display: flex; flex-direction: column; gap: calc(var(--u) * 10) }
+.col + .col { padding: calc(var(--u) * 6) 0 calc(var(--u) * 4) calc(var(--u) * 5.5); border-left: calc(var(--u) * .3) solid #000 }
+.col.spread { justify-content: space-between }
+
+.q { position: relative; flex: none; font-size: calc(var(--u) * 4.05); line-height: 1.68; letter-spacing: -.04em; word-break: keep-all; overflow-wrap: anywhere; text-align: justify }
+.q p { margin: 0 }
+.q u { text-underline-offset: .18em; text-decoration-thickness: .06em }
+.q sup, .q sub { position: relative; font-size: .66em; line-height: 0; vertical-align: baseline; letter-spacing: 0 }
+.q sup { top: -.5em } .q sub { bottom: -.22em }
+.stem { display: flex; gap: .45em }
+.stem .no { flex: none; font-family: "SG", sans-serif; font-weight: 800 }
+.pts { white-space: nowrap; margin-left: .3em; font-family: "SG", sans-serif; font-weight: 700; font-size: .92em }
+.fig { margin: calc(var(--u) * 3.4) 0; text-align: center }
+.fig svg { display: inline-block; max-width: 100%; color: #000; font-family: inherit }
+.cond { margin: calc(var(--u) * 2) 0 0; font-size: .92em; padding-left: .6em }
+.mat { margin: calc(var(--u) * 2.4) 0 0 }
+.bogi { position: relative; border: calc(var(--u) * .3) solid #000; padding: calc(var(--u) * 4) calc(var(--u) * 3.6) calc(var(--u) * 2.6); margin: calc(var(--u) * 5.6) 0 0 }
+.bogi-title { position: absolute; top: 0; left: 50%; transform: translate(-50%, -54%); background: #fff; padding: 0 calc(var(--u) * 1.6); line-height: 1; letter-spacing: .08em; white-space: nowrap }
+.bogi p, .opts p, .talk p, .why p, .truth p { display: flex; gap: calc(var(--u) * 1.4) }
+.bogi p + p { margin-top: calc(var(--u) * .8) }
+.mk { flex: none }
+.talk { border: calc(var(--u) * .3) solid #000; border-radius: calc(var(--u) * 3); padding: calc(var(--u) * 3) calc(var(--u) * 3.6); margin-top: calc(var(--u) * 3.4) }
+.talk p + p { margin-top: calc(var(--u) * 1.4) }
+.talk .who { flex: none; font-family: "SG", sans-serif; font-weight: 700; font-size: .9em; padding-top: .08em }
+.opts { margin-top: calc(var(--u) * 4) }
+.opts.row { display: grid; grid-template-columns: repeat(5, 1fr) }
+.opts.three { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: calc(var(--u) * 1.2) }
+.opts.row p, .opts.three p { white-space: nowrap; letter-spacing: -.03em }
+.opts.list p + p { margin-top: calc(var(--u) * .9) }
+
+/* The reminder at the end of the paper. */
+.check { flex: none; margin-top: auto; align-self: flex-end; width: 86%; border: calc(var(--u) * .35) solid #000; padding: calc(var(--u) * 3) calc(var(--u) * 4); font-family: "SG", sans-serif; font-size: calc(var(--u) * 3.5); line-height: 1.6 }
+.check b { font-weight: 800; display: block; margin-bottom: calc(var(--u) * 1) }
+
+/* 정답과 해설. */
+:root[data-kind="solutions"] .col { gap: calc(var(--u) * 7) }
+.sol { font-size: calc(var(--u) * 3.7); line-height: 1.72; text-align: left }
+.shead { display: flex; align-items: baseline; gap: calc(var(--u) * 3); border-bottom: calc(var(--u) * .25) solid #000; padding-bottom: calc(var(--u) * 1.4); margin-bottom: calc(var(--u) * 2.6) !important; font-family: "SG", sans-serif }
+.shead .no { font-weight: 800; font-size: 1.2em }
+.shead b:not(.no) { font-weight: 800; font-family: "SM", serif; font-size: 1.12em }
+.exp + .exp, .truth + .exp, .why + .exp { margin-top: calc(var(--u) * 2) }
+.truth p + p, .why p + p { margin-top: calc(var(--u) * 1.4) }
+.truth b { flex: none; font-family: "SG", sans-serif; font-weight: 700; font-size: .92em; min-width: 1.6em }
+.truth i { font-style: normal; font-family: "SG", sans-serif; font-weight: 700; font-size: .86em; margin-right: .4em }
+.math { margin: calc(var(--u) * 2.4) 0; text-align: center }
+.math svg { display: inline-block; max-width: 100% }
+.refs { margin-top: calc(var(--u) * 2.4) !important; font-family: "SG", sans-serif; font-size: .82em; color: #333 }
+.key table { width: 100%; border-collapse: collapse; font-family: "SG", sans-serif; font-size: calc(var(--u) * 3.9); text-align: center }
+.key th, .key td { border: calc(var(--u) * .3) solid #000; padding: calc(var(--u) * 1.6) 0 }
+.key th { background: #e6e6e6; font-weight: 700; width: 8% }
+.key td { font-family: "SM", serif; font-weight: 700; width: 12% }
+@media print {
+  html, body { background: #fff }
+  .pages { display: block; padding: 0; gap: 0 }
+  .page { box-shadow: none; break-after: page; page-break-after: always }
+  .page:last-child { break-after: auto; page-break-after: auto }
+}`;
+
+export function paperDocument(body: string, settings: PaperSettings) {
+  const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
+  const title = `실모 ${settings.formTitle} ${settings.kind === "solutions" ? "정답과 해설" : "문제지"}`;
+  return `<!doctype html><html lang="ko" data-kind="${settings.kind}" data-size="${settings.size}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${typeof location === "undefined" ? "" : h(location.origin)}/"><title>${h(title)}</title><style>${PAPER_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${body}</div><main class="pages" id="pages"></main></body></html>`;
+}
+
+function el(doc: Document, tag: string, className: string, markup = "") {
+  const node = doc.createElement(tag);
+  node.className = className;
+  node.innerHTML = markup;
+  return node;
+}
+
+function page(doc: Document, settings: PaperSettings, folio: number) {
+  const subject = h(settings.subject);
+  const node = el(doc, "section", `page ${folio === 1 ? "first odd" : folio % 2 ? "odd" : "even"}`);
+  const label = settings.kind === "solutions" ? "정답과 해설" : "문제지";
+  const head = folio === 1
+    ? `<header class="fh">
+        <div class="fh-top">실모 실전 모의고사 ${label}<span class="fh-folio">1</span></div>
+        <div class="fh-title"><span class="fh-period">제 4 교시</span><h1>${area(settings.subject)}<span>(${subject})</span></h1></div>
+        ${settings.kind === "questions" ? `<div class="fh-boxes"><span>성명</span><span class="blank"></span><span>수험 번호</span><span class="digits">${"<i></i>".repeat(5)}<b>-</b>${"<i></i>".repeat(6)}</span><span class="sel">제 <i></i> 선택</span></div>` : `<div class="fh-boxes"><span>${h(settings.formTitle)}</span></div>`}
+      </header>`
+    : `<header class="head"><span class="area">${area(settings.subject)}</span><span class="side">${folio % 2
+        ? `<span class="subj">${subject}</span><span class="folio">${folio}</span>`
+        : `<span class="folio">${folio}</span><span class="subj">(${subject})</span>`}</span></header>`;
+  node.innerHTML = `<div class="inner">${head}<div class="cols"><div class="col"></div><div class="col"></div></div><span class="foot"></span>${folio === 1 ? `<span class="copy">이 ${label}의 저작권은 실모에 있습니다. 무단 복제·배포를 금합니다.</span>` : ""}</div>${folio === 1 ? `<span class="tab">${subject}</span>` : ""}`;
+  return node;
+}
+
+/** Moves the items from the hidden source onto pages, in reading order. Run after the fonts load. */
+export function layoutPaper(doc: Document, settings: PaperSettings) {
+  const fit = doc.getElementById("fit");
+  const zoom = fit?.textContent || "";
+  if (fit) fit.textContent = "";
+  const src = doc.getElementById("src")!;
+  const pages = doc.getElementById("pages")!;
+  const items = [...src.children, ...pages.querySelectorAll(".q")] as HTMLElement[];
+  pages.innerHTML = "";
+  const capacity = (folio: number) => {
+    const probe = page(doc, settings, folio);
+    pages.append(probe);
+    const col = probe.querySelector<HTMLElement>(".col")!;
+    const style = doc.defaultView!.getComputedStyle(col);
+    const result = { height: col.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom), gap: parseFloat(style.rowGap) || 0, col };
+    return result;
+  };
+  const first = capacity(1), rest = capacity(2);
+  const heights = items.map((item) => {
+    item.style.zoom = "";
+    rest.col.append(item);
+    const size = item.getBoundingClientRect().height;
+    if (size > rest.height) { item.style.zoom = String(Math.floor((rest.height / size) * 1000) / 1000); return rest.height; }
+    return size;
+  });
+  pages.innerHTML = "";
+
+  let folio = 0, side = 1, used = 0, room = 0;
+  let current: HTMLElement[] = [];
+  const columns: HTMLElement[][] = [];
+  const next = () => {
+    if (++side === 2) {
+      folio++;
+      const node = page(doc, settings, folio);
+      pages.append(node);
+      current = [...node.querySelectorAll<HTMLElement>(".col")];
+      side = 0;
+    }
+    columns.push([]);
+    used = 0;
+    room = (folio === 1 ? first : rest).height;
+  };
+  next();
+  items.forEach((item, i) => {
+    const gap = used ? rest.gap : 0;
+    if (used && used + gap + heights[i] > room) next();
+    if (heights[i] > room) next();
+    current[side].append(item);
+    columns[columns.length - 1].push(item);
+    used += (used ? rest.gap : 0) + heights[i];
+  });
+  // Questions spread down their column to leave room to work, as on the exam.
+  if (settings.kind === "questions") {
+    pages.querySelectorAll<HTMLElement>(".col").forEach((col) => { if (col.children.length > 1) col.classList.add("spread"); });
+    const check = el(doc, "div", "check", "<b>* 확인 사항</b>◦ 답안지의 해당란에 필요한 내용을 정확히 기입(표기)했는지 확인하시오.");
+    const last = current[side];
+    last.classList.remove("spread");
+    last.append(check);
+    if (last.scrollHeight > last.clientHeight + 1) {
+      check.remove();
+      if (side === 0) current[1].append(check);
+      else { const node = page(doc, settings, ++folio); pages.append(node); node.querySelectorAll(".col")[1].append(check); }
+    }
+  }
+  const total = pages.children.length;
+  pages.querySelectorAll(".foot").forEach((foot, i) => { foot.textContent = `${i + 1}/${total}`; });
+  if (fit) fit.textContent = zoom;
+  return { pages: total };
+}
+
+export const filename = (settings: PaperSettings) => `실모_${settings.formTitle.replace(/\s+/g, "")}_${settings.kind === "solutions" ? "해설지" : "문제지"}_${settings.size}`;

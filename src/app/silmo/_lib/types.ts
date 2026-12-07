@@ -5,7 +5,9 @@ export type Figure = {
   assetKey?: string;
   caption: string;
 };
-export type Paragraph = { id: string; text: string; source_refs?: string[] };
+/** Reader marks from the release, as code-point offsets into the paragraph text. */
+export type Mark = { kind: "highlight"; start: number; end: number; level: "key" | "critical" } | { kind: "link"; start: number; end: number; target: string; label: string };
+export type Paragraph = { id: string; text: string; source_refs?: string[]; marks?: Mark[] };
 export type Section = {
   id: string;
   number: number;
@@ -67,7 +69,9 @@ export type QuestionMeta = {
 export type Question = {
   meta: QuestionMeta;
   stem: string;
-  blocks: ({ type: "text"; text: string } | ({ type: "figure" } & Figure))[];
+  blocks: ({ type: "text"; kind?: "condition"; text: string } | ({ type: "figure" } & Figure))[];
+  /** statement_combination | single_choice | student_selection | blank_fill */
+  format?: string;
   statements: { id: string; label: string; text: string }[];
   options: { id: string; text: string }[];
   issues: unknown[];
@@ -80,8 +84,10 @@ export type Solution = {
   answer: string;
   explanation: string;
   options: { option_id: string; correct: boolean; reason: string }[];
-  statements: { id: string; text: string; truth: string; reason: string }[];
+  statements: { id: string; label?: string; text: string; truth: boolean | string; reason: string }[];
   note: string;
+  /** Textbook sections this question draws on. */
+  textbook?: string[];
 };
 export type SearchResult = {
   id: string;

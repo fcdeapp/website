@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { BookOpen, FileText, House, NotebookPen, Search, Settings, SquarePen } from "lucide-react";
 import { getCatalog, type Catalog } from "../_lib/content";
 import { restoreAuth } from "../_lib/auth";
 import { useLoad } from "../_lib/hooks";
-import { ErrorNotice, Icon, Page, Skeleton } from "./UI";
+import { ErrorNotice, Skeleton } from "./UI";
 import s from "../silmo.module.css";
 
 type Mode = "system" | "light" | "dark";
@@ -16,13 +17,13 @@ const CatalogContext = createContext<Catalog | null>(null);
 /** The catalog is loaded once by the shell; screens render only after it is ready. */
 export const useCatalog = () => useContext(CatalogContext)!;
 
-const tabs = [
-  { href: "/silmo", title: "홈", icon: "home_mono", match: (p: string) => p === "/silmo" },
-  { href: "/silmo/books", title: "교과서", icon: "textbook", match: (p: string) => /^\/silmo\/(books|subject|chapter|lesson)/.test(p) },
-  { href: "/silmo/questions", title: "문제풀이", icon: "question-bank", match: (p: string) => /^\/silmo\/(questions|quiz|history)/.test(p) },
-  { href: "/silmo/study", title: "나의 학습", icon: "profile", match: (p: string) => /^\/silmo\/(study|review|saved|notes|plan|account|settings|policy)/.test(p) },
+const places = [
+  { href: "/silmo", title: "홈", icon: House, match: (p: string) => p === "/silmo" },
+  { href: "/silmo/books", title: "교과서", icon: BookOpen, match: (p: string) => /^\/silmo\/(books|subject|chapter|lesson)/.test(p) },
+  { href: "/silmo/questions", title: "문제", icon: SquarePen, match: (p: string) => /^\/silmo\/(questions|quiz|history)/.test(p) },
+  { href: "/silmo/exam", title: "모의고사", icon: FileText, match: (p: string) => p.startsWith("/silmo/exam") },
+  { href: "/silmo/study", title: "나의 학습", icon: NotebookPen, match: (p: string) => /^\/silmo\/(study|review|saved|notes|plan|account)/.test(p) },
 ];
-const roots = ["/silmo", "/silmo/books", "/silmo/questions", "/silmo/study"];
 
 export default function Shell({ children }: { children: ReactNode }) {
   const path = (usePathname() || "/silmo").replace(/\/$/, "") || "/silmo";
@@ -48,46 +49,43 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, []);
   const dark = mode === "dark" || (mode === "system" && system);
   const catalog = useLoad(getCatalog, "catalog");
-  const root = roots.includes(path);
-  const searching = path === "/silmo/search";
   return (
     <ThemeContext.Provider value={{ mode, setMode }}>
       <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko">
-        <div className={s.frame}>
-          <header className={s.header}>
-            {!root && (
-              <button type="button" className={s.round} aria-label="이전 화면" onClick={() => (history.length > 1 ? history.back() : (location.href = "/silmo"))}>
-                <Icon name="chevron-left" />
-              </button>
-            )}
-            <Link href="/silmo" className={`${s.brand} ${root ? s.root : ""}`} aria-label="실모 홈">실모<i>.</i></Link>
-            <Link className={s.round} href={searching ? "/silmo/settings" : "/silmo/search"} aria-label={searching ? "설정" : "검색"}>
-              <Icon name={searching ? "settings" : "search"} />
-            </Link>
-          </header>
-          <main className={s.main}>
-            {storageError && <Page><ErrorNotice error={new Error(storageError)} /></Page>}
-            {catalog.error ? (
-              <Page><ErrorNotice error={catalog.error} retry={catalog.retry} /></Page>
-            ) : !catalog.value || !ready ? (
-              <Page><Skeleton lines={8} /></Page>
-            ) : (
-              <CatalogContext.Provider value={catalog.value}>{children}</CatalogContext.Provider>
-            )}
-          </main>
-          <nav className={s.tabbar} aria-label="주 메뉴">
-            <span className={s.railBrand}>실모<i>.</i></span>
-            {tabs.map((t) => {
-              const on = t.match(path);
-              return (
-                <Link key={t.href} className={s.tab} href={t.href} aria-current={on ? "page" : undefined}>
-                  <span className={s.tabIcon}><Icon name={t.icon} size={23} color={on ? "var(--accent)" : "var(--secondary)"} /></span>
-                  <span>{t.title}</span>
-                </Link>
-              );
-            })}
+        <a className={s.skip} href="#silmo-main">본문 바로가기</a>
+        <header className={s.header}>
+          <Link href="/silmo" className={s.brand} aria-label="실모 홈">실모<span>.</span></Link>
+          <nav className={s.desktopNav} aria-label="주 메뉴">
+            {places.map((p) => <Link key={p.href} href={p.href} aria-current={p.match(path) ? "page" : undefined}>{p.title}</Link>)}
           </nav>
-        </div>
+          <div className={s.headerTools}>
+            <Link href="/silmo/search" aria-label="검색"><Search size={19} strokeWidth={1.8} /></Link>
+            <Link href="/silmo/settings" aria-label="설정"><Settings size={19} strokeWidth={1.8} /></Link>
+          </div>
+        </header>
+        <main className={s.main} id="silmo-main">
+          {storageError && <ErrorNotice error={new Error(storageError)} />}
+          {catalog.error ? <ErrorNotice error={catalog.error} retry={catalog.retry} />
+            : !catalog.value || !ready ? <Skeleton lines={8} />
+            : <CatalogContext.Provider value={catalog.value}>{children}</CatalogContext.Provider>}
+        </main>
+        <footer className={s.footer}>
+          <span>실모 · 통합사회 · 통합과학</span>
+          <div>
+            <Link href="/silmo/policy?kind=terms">이용약관</Link>
+            <Link href="/silmo/policy?kind=privacy">개인정보 처리방침</Link>
+            <Link href="/silmo/policy?kind=sources">자료 출처</Link>
+            <Link href="/silmo/account">계정</Link>
+          </div>
+        </footer>
+        <nav className={s.mobileNav} aria-label="주 메뉴">
+          {places.map((p) => (
+            <Link key={p.href} href={p.href} aria-current={p.match(path) ? "page" : undefined}>
+              <p.icon size={21} strokeWidth={1.7} aria-hidden="true" />
+              <span>{p.title}</span>
+            </Link>
+          ))}
+        </nav>
       </div>
     </ThemeContext.Provider>
   );

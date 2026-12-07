@@ -1,26 +1,42 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Bookmark, Type } from "lucide-react";
 import { loadChapter } from "../_lib/content";
 import { useLoad } from "../_lib/hooks";
 import { saveRecord, study, useRecords } from "../_lib/store";
+import type { Paragraph } from "../_lib/types";
 import { useCatalog } from "../_components/Shell";
 import { Figure } from "../_components/Figure";
-import { Button, Chips, ErrorNotice, Field, Heading, Island, Page, Sheet, Skeleton, SoftReveal, url, styles as s } from "../_components/UI";
+import { Button, Dialog, Empty, ErrorNotice, Field, Rich, Segmented, Skeleton, url, styles as s } from "../_components/UI";
+
+/** A paragraph with the release's marks: key sentences underlaid, concepts linked to their section. */
+function Marked({ paragraph }: { paragraph: Paragraph }) {
+  const chars = Array.from(paragraph.text);
+  const marks = [...(paragraph.marks || [])].sort((a, b) => a.start - b.start);
+  const out: ReactNode[] = [];
+  let at = 0;
+  marks.forEach((m, i) => {
+    if (m.start < at || m.end > chars.length || m.end <= m.start) return;
+    if (m.start > at) out.push(<Rich key={"t" + i} text={chars.slice(at, m.start).join("")} />);
+    const text = <Rich text={chars.slice(m.start, m.end).join("")} />;
+    if (m.kind === "link") out.push(<Link key={i} className={s.conceptLink} href={url("lesson", { id: m.target })} title={m.label}>{text}</Link>);
+    else out.push(<mark key={i}>{m.level === "critical" ? <strong>{text}</strong> : text}</mark>);
+    at = m.end;
+  });
+  if (at < chars.length) out.push(<Rich key="end" text={chars.slice(at).join("")} />);
+  return <>{out}</>;
+}
 
 function Exercise({ title, prompt, answer, detail }: { title: string; prompt: string; answer: string; detail?: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div style={{ margin: "20px 0" }}>
-      <p className={`${s.p} ${s.muted} ${s.small}`}>{title}</p>
-      <p className={s.p} style={{ marginTop: 10, whiteSpace: "pre-wrap" }}>{prompt}</p>
-      <Button secondary onClick={() => setOpen((v) => !v)}>{open ? "접기" : "풀이 확인"}</Button>
-      <SoftReveal open={open}>
-        <div style={{ paddingTop: 14, display: "grid", gap: 10 }}>
-          <p className={s.p} style={{ whiteSpace: "pre-wrap" }}>{answer}</p>
-          {detail && <p className={`${s.p} ${s.muted}`} style={{ whiteSpace: "pre-wrap" }}>{detail}</p>}
-        </div>
-      </SoftReveal>
+    <div className={s.exercise}>
+      <small>{title}</small>
+      <p><Rich text={prompt} /></p>
+      <Button quiet onClick={() => setOpen((v) => !v)}>{open ? "풀이 닫기" : "풀이 보기"}</Button>
+      {open && <div className={s.answerReveal}><p><Rich text={answer} /></p>{detail && <p><Rich text={detail} /></p>}</div>}
     </div>
   );
 }
@@ -84,9 +100,9 @@ function Reader({ id }: { id: string }) {
   }, [section, block, id]);
 
   const act = (fn: () => Promise<unknown>) => void fn().catch((e) => setMessage(e.message));
-  if (!meta) return <Page><ErrorNotice error={new Error("이 학습 절을 찾을 수 없습니다.")} /></Page>;
-  if (error) return <Page><ErrorNotice error={error} retry={retry} /></Page>;
-  if (!section || !chapter) return <Page reader><Skeleton lines={10} /></Page>;
+  if (!meta) return <Empty title="이 절을 찾을 수 없습니다." action={<Button href={url("books")}>교과서 목록</Button>} />;
+  if (error) return <ErrorNotice error={error} retry={retry} />;
+  if (!section || !chapter) return <div className={s.reader}><Skeleton lines={10} /></div>;
   const index = chapter.sections.indexOf(section);
   const previous = chapter.sections[index - 1];
   const next = chapter.sections[index + 1];
@@ -95,90 +111,80 @@ function Reader({ id }: { id: string }) {
   const openNote = (pid: string) => { setNoteId(pid); setNote(String(records["note:" + pid]?.data.text || "")); };
   const related = catalog.questions.filter((q) => q.chapterIds.includes(chapter.id));
   const sources = Array.from(new Set(section.paragraphs.flatMap((p) => p.source_refs || [])))
-    .map((rid) => catalog.references.find((r) => r.id === rid)?.title || "자료 안내에서 확인");
+    .map((rid) => catalog.references.find((r) => r.id === rid)?.title).filter(Boolean);
+  const sectionMarked = live("bookmark:" + section.id);
   return (
-    <Page reader>
-      <div className={s.readerMeta}>
-        <div>
-          <p className={`${s.p} ${s.muted} ${s.tiny}`}>{chapter.meta.course} · {chapter.title}</p>
-          <p className={`${s.p} ${s.muted} ${s.tiny}`}>{String(section.number).padStart(2, "0")} / {chapter.sections.length}</p>
-        </div>
-        <Island icon="control" label="읽기 도구" onClick={() => setTools(true)} />
+    <div className={s.reader}>
+      <nav className={s.breadcrumb} aria-label="위치">
+        <Link href={url("subject", { course: chapter.meta.course })}>{chapter.meta.course}</Link><span>/</span>
+        <Link href={url("chapter", { id: chapter.id })}>{chapter.title}</Link>
+      </nav>
+      <div className={s.runningHeader}>
+        <span><span>{chapter.meta.unit}</span><span>{index + 1} / {chapter.sections.length}</span></span>
+        <span style={{ display: "flex", gap: 4 }}>
+          <button type="button" className={s.quiet} aria-pressed={sectionMarked} aria-label="이 절 책갈피"
+            onClick={() => act(() => saveRecord("bookmark", section.id, { sectionId: section.id, title: section.title }, sectionMarked))}>
+            <Bookmark size={16} fill={sectionMarked ? "currentColor" : "none"} aria-hidden="true" />
+          </button>
+          <button type="button" className={s.quiet} aria-label="글자 크기" onClick={() => setTools(true)}><Type size={16} aria-hidden="true" /></button>
+        </span>
       </div>
-      <Heading>{section.title}</Heading>
-      <div className={s.hr} />
-      {section.paragraphs.map((p) => {
-        const highlighted = live("highlight:" + p.id);
-        const bookmarked = live("bookmark:" + p.id);
-        const noted = !!records["note:" + p.id]?.data.text && !records["note:" + p.id]?.deleted;
-        return (
-          <div key={p.id} className={s.paraWrap} style={{ marginBottom: 22 }}>
-            <p id={"p-" + p.id} className={s.paragraph} data-highlight={highlighted} data-target={block === p.id}
-              style={{ fontSize: font, lineHeight: 1.85, marginBottom: 0 }}>{p.text}</p>
-            {(bookmarked || noted) && <p className={s.paraNote}>{[bookmarked && "책갈피", noted && "메모 있음"].filter(Boolean).join(" · ")}</p>}
-            <div className={s.paraTools}>
-              <button type="button" className={s.paraTool} aria-pressed={highlighted}
-                onClick={() => act(() => saveRecord("highlight", p.id, { sectionId: section.id }, highlighted))}>하이라이트</button>
-              <button type="button" className={s.paraTool} aria-pressed={bookmarked}
-                onClick={() => act(() => saveRecord("bookmark", p.id, { sectionId: section.id, title: section.title }, bookmarked))}>책갈피</button>
-              <button type="button" className={s.paraTool} aria-pressed={noted} onClick={() => openNote(p.id)}>메모</button>
+      <article className={s.article} style={{ "--reader-scale": font / 17 } as CSSProperties}>
+        <h1>{section.title}</h1>
+        {section.paragraphs.map((p) => {
+          const highlighted = live("highlight:" + p.id);
+          const bookmarked = live("bookmark:" + p.id);
+          const noted = !!records["note:" + p.id]?.data.text && !records["note:" + p.id]?.deleted;
+          return (
+            <div key={p.id} id={"p-" + p.id} className={s.block} data-highlight={highlighted} data-target={block === p.id}>
+              <p><Marked paragraph={p} /></p>
+              {(bookmarked || noted) && <p className={s.blockNote}>{[bookmarked && "책갈피", noted && `메모: ${records["note:" + p.id].data.text}`].filter(Boolean).join(" · ")}</p>}
+              <div className={s.blockTools}>
+                <button type="button" aria-pressed={highlighted} onClick={() => act(() => saveRecord("highlight", p.id, { sectionId: section.id, title: section.title }, highlighted))}>형광펜</button>
+                <button type="button" aria-pressed={bookmarked} onClick={() => act(() => saveRecord("bookmark", p.id, { sectionId: section.id, title: section.title }, bookmarked))}>책갈피</button>
+                <button type="button" aria-pressed={noted} onClick={() => openNote(p.id)}>메모</button>
+              </div>
             </div>
-          </div>
-        );
-      })}
-      {section.figures.map((f) => <Figure key={f.id} figure={f} />)}
-      <div className={s.card} style={{ margin: "24px 0", display: "grid", gap: 12 }}>
-        <p className={`${s.p} ${s.muted} ${s.small}`}>이 절의 핵심</p>
-        <p className={s.p} style={{ whiteSpace: "pre-wrap" }}>{section.summary}</p>
-      </div>
-      <div style={{ margin: "20px 0" }}>
-        <p className={`${s.p} ${s.muted} ${s.small}`}>헷갈리기 쉬운 부분</p>
-        <p className={s.p} style={{ marginTop: 10, whiteSpace: "pre-wrap" }}>{section.misconception}</p>
-      </div>
-      {index === chapter.sections.length - 1 && (
-        <div className={s.section}>
-          <Heading small>예제와 연습</Heading>
-          {chapter.examples.map((e) => (
-            <Exercise key={e.id} title={e.title} prompt={e.prompt} answer={e.answer} detail={[...(e.steps || []), e.trap].filter(Boolean).join("\n")} />
-          ))}
-          {chapter.exercises.map((e, i) => <Exercise key={e.id} title={`연습 ${i + 1}`} prompt={e.prompt} answer={e.answer} detail={e.explanation} />)}
-        </div>
-      )}
-      <div style={{ marginTop: 30, display: "grid", gap: 2 }}>
-        <Button block secondary={done} onClick={() => act(() => saveRecord("progress", section.id, { completed: !done, offset: Math.round(window.scrollY) }))}>
-          {done ? "학습 완료 ✓" : "이 절 학습 완료"}
+          );
+        })}
+        {section.figures.map((f) => <Figure key={f.id} figure={f} />)}
+        {section.summary && <div className={s.callout}><small>정리</small><p><Rich text={section.summary} /></p></div>}
+        {section.misconception && <div className={s.callout}><small>헷갈리기 쉬운 점</small><p><Rich text={section.misconception} /></p></div>}
+        {index === chapter.sections.length - 1 && (chapter.examples.length > 0 || chapter.exercises.length > 0) && (
+          <section className={s.section}>
+            <h2>예제와 연습</h2>
+            {chapter.examples.map((e) => (
+              <Exercise key={e.id} title={e.title} prompt={e.prompt} answer={e.answer} detail={[...(e.steps || []), e.trap].filter(Boolean).join("\n")} />
+            ))}
+            {chapter.exercises.map((e, i) => <Exercise key={e.id} title={`연습 ${i + 1}`} prompt={e.prompt} answer={e.answer} detail={e.explanation} />)}
+          </section>
+        )}
+      </article>
+      {message && <p className={s.error} role="status">{message}</p>}
+      <div className={s.actions} style={{ marginTop: 32 }}>
+        <Button primary={!done} onClick={() => act(() => saveRecord("progress", section.id, { completed: !done, offset: Math.round(window.scrollY) }))}>
+          {done ? "완료 표시 취소" : "이 절 완료"}
         </Button>
-        {next && <Button block onClick={() => router.replace(url("lesson", { id: next.id }))}>다음 절 · {next.title}</Button>}
-        {previous && <Button block secondary onClick={() => router.replace(url("lesson", { id: previous.id }))}>이전 절</Button>}
+        {related.length > 0 && <Button quiet href={url("quiz", { ids: related.map((q) => q.id).join(",") })}>이 단원 문항 {related.length}개</Button>}
       </div>
-      {message && <p className={s.note} role="status">{message}</p>}
-      <div style={{ marginTop: 30 }}>
-        <p className={`${s.p} ${s.muted} ${s.tiny}`}>참고자료</p>
-        <p className={`${s.p} ${s.muted} ${s.tiny}`}>{sources.join(" · ")}</p>
-        <p className={`${s.p} ${s.muted} ${s.tiny}`} style={{ marginTop: 8 }}>자료 안내와 출처는 설정에서 확인할 수 있습니다.</p>
-      </div>
+      <nav className={s.endLinks} aria-label="절 이동">
+        {previous ? <a href={url("lesson", { id: previous.id })} onClick={(e) => { e.preventDefault(); router.replace(url("lesson", { id: previous.id })); }}><small>이전 절</small>{previous.title}</a> : <span />}
+        {next ? <a href={url("lesson", { id: next.id })} onClick={(e) => { e.preventDefault(); router.replace(url("lesson", { id: next.id })); }}><small>다음 절</small>{next.title}</a>
+          : <Link href={url("chapter", { id: chapter.id })}><small>단원 끝</small>단원 목차로</Link>}
+      </nav>
+      {sources.length > 0 && <p className={s.sources}>참고 자료 · {sources.join(" · ")}</p>}
 
-      <Sheet title="읽기 도구" open={tools} onClose={() => setTools(false)}>
-        <p className={`${s.p} ${s.muted} ${s.small}`}>글자 크기</p>
-        <Chips items={["15", "17", "19", "21"]} value={String(font)} label="글자 크기"
+      <Dialog title="글자 크기" open={tools} onClose={() => setTools(false)}>
+        <Segmented label="글자 크기" value={String(font)} items={["15", "17", "19", "21"].map((v) => ({ value: v, label: v }))}
           onChange={(v) => act(() => saveRecord("preference", "reader", { fontSize: Number(v) }))} />
-        <div style={{ display: "grid", gap: 2 }}>
-          <Button block secondary href={url("chapter", { id: chapter.id })}>단원 목차</Button>
-          <Button block secondary onClick={() => { setTools(false); openNote(section.id); }}>이 절에 메모</Button>
-          <Button block secondary onClick={() => act(() => saveRecord("bookmark", section.id, { sectionId: section.id, title: section.title }, live("bookmark:" + section.id)))}>
-            책갈피{live("bookmark:" + section.id) ? "해제" : "추가"}
-          </Button>
-          {related.length > 0 && <Button block secondary href={url("quiz", { ids: related.map((q) => q.id).join(",") })}>관련 문제 풀기</Button>}
-          <Button block secondary href={url("search")}>본문 검색</Button>
-        </div>
-      </Sheet>
-      <Sheet title="메모" open={!!noteId} onClose={() => setNoteId(null)}>
-        <Field label="개인 메모" multiline value={note} onChange={setNote} autoFocus />
-        <Button block onClick={() => {
+      </Dialog>
+      <Dialog title="메모" open={!!noteId} onClose={() => setNoteId(null)}>
+        <Field label="메모" multiline value={note} onChange={setNote} autoFocus />
+        <Button primary block onClick={() => {
           if (noteId) act(() => saveRecord("note", noteId, { text: note, sectionId: section.id, title: section.title }));
           setNoteId(null);
-        }}>메모 저장</Button>
-      </Sheet>
-    </Page>
+        }}>저장</Button>
+      </Dialog>
+    </div>
   );
 }
