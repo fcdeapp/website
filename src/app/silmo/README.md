@@ -44,7 +44,7 @@ node --test src/app/silmo/_tests/*.test.cjs
 
 대왕고래 웹의 교재 PDF를 그대로 옮기고 색만 실모 색으로 바꿨습니다(`_components/TextbookDownload.tsx`, `_lib/textbookPrint.ts`, `textbookPrintStyle.ts`, `textbookPagination.ts`, `textbookCache.ts`). 출력 범위는 과목 전체 또는 대단원, 미리 보기 후 인쇄 창으로 저장하며 만든 문서는 IndexedDB(`com.fcde.silmo.web.v1:textbook-pdf`)에 콘텐츠·레이아웃 지문으로 보관합니다.
 
-- 구성: 표지(SVG) → 목차(대단원별) → 단원마다 머리 띠(LESSON NN·성취기준), 절별 본문·도표·흔한 오해, MEMO 여백의 핵심 정리, 예제와 연습, 확인 문제(시험지와 같은 문항 모양, 정답은 거꾸로), 참고자료 → 자료 안내와 저작권 문구·QR.
+- 구성: 표지(SVG) → 목차(대단원별) → 단원마다 머리 띠(LESSON NN·성취기준), 절별 본문·도표·흔한 오해, 예제(문제집 형식의 번호 띠와 점선 아래 풀이), MEMO 여백의 핵심 정리와 연습 문제(답 포함, 여백이 넘치면 같은 단원의 다음 쪽 여백으로 이어짐), 확인 문제(시험지와 같은 문항 모양, 정답은 거꾸로), 참고자료 → 자료 안내와 저작권 문구·QR.
 - 본문 그림 SVG의 `<style>`은 문서 전체에 적용되므로 표지 글자는 `style` 속성으로 색·글꼴을 지정합니다.
 - 저작권 문구·QR은 `_lib/pdfCopyright.ts`에 있고 시험지와 교재가 함께 씁니다.
 

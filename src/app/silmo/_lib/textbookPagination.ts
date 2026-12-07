@@ -89,11 +89,13 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
       // The lesson opener (number and large title) stands only on its first page; the pages that
       // continue it carry just the slim running head.
       let opened=false;
-      const next=()=>{page=sheet(false,section.dataset.title||'');const article=section.cloneNode(false) as HTMLElement;page.append(article);for(const h of head)if(opened?h.matches('.running'):!h.matches('.running'))article.append(h.cloneNode(true));opened=true;const cols=doc.createElement('div');cols.className='lesson-columns';column=doc.createElement('div');column.className='lesson-main';margin=doc.createElement('div');margin.className='lesson-margin';cols.append(column,margin);article.append(cols);};
+      const rails:{page:HTMLElement,margin:HTMLElement}[]=[];
+      const next=()=>{page=sheet(false,section.dataset.title||'');const article=section.cloneNode(false) as HTMLElement;page.append(article);for(const h of head)if(opened?h.matches('.running'):!h.matches('.running'))article.append(h.cloneNode(true));opened=true;const cols=doc.createElement('div');cols.className='lesson-columns';column=doc.createElement('div');column.className='lesson-main';margin=doc.createElement('div');margin.className='lesson-margin';cols.append(column,margin);article.append(cols);rails.push({page,margin});};
       next();const firstMargin=margin!;const firstPage=page!;
       flow(Array.from(sourceMain.children) as HTMLElement[],()=>column!,()=>page!,next);
-      let rail=firstMargin,railPage=firstPage;
-      flow(Array.from(sourceMargin.children) as HTMLElement[],()=>rail,()=>railPage,()=>{next();rail=margin!;railPage=page!;});
+      // The margin continues on the lesson's following pages; a page is added only when the margin outruns the text.
+      let rail=firstMargin,railPage=firstPage,railIndex=0;
+      flow(Array.from(sourceMargin.children) as HTMLElement[],()=>rail,()=>railPage,()=>{if(++railIndex>=rails.length)next();({margin:rail,page:railPage}=rails[railIndex]);});
       // Answers to the lesson's 확인 문제, upside down at the foot of its last page, as in a textbook.
       if(section.dataset.answers){
         const key=doc.createElement('div');key.className='answer-key';
