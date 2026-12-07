@@ -95,7 +95,8 @@ export function scopeQuestionCSS(css:string, scope='.review'):string {
     return [list.map(x=>`${scope} ${x}`).join(', ')+' '+body];
   }).join('\n');
 }
-export type PrintBook = { html:string; lessons:number; blocks:number; filename:string };
+/** complete: every lesson with review questions got its answer key (only complete books are cached). */
+export type PrintBook = { html:string; lessons:number; blocks:number; filename:string; complete?:boolean; cached?:boolean };
 
 /** Uses original lesson order and stable IDs. No source data or learner records are written. */
 export async function prepareTextbook(catalog:Catalog, domainId:string, subjectId:string, text:BookTextRenderer, signal:AbortSignal, progress:(done:number,total:number)=>void, extras:BookExtras={}):Promise<PrintBook> {
@@ -170,7 +171,7 @@ export async function prepareTextbook(catalog:Catalog, domainId:string, subjectI
     if(!body.trim()) throw new Error(`내용이 비어 있습니다: ${b.id}`);
     return `<section class="block" data-block-id="${e(b.id)}">${body}</section>`;
   };
-  let next=0,done=0,totalBlocks=0;
+  let next=0,done=0,totalBlocks=0,complete=true;
   const pages=new Array<string>(entries.length);
   await Promise.all(Array.from({length:Math.min(3,entries.length)},async()=>{
     while(next<entries.length){
@@ -196,7 +197,7 @@ export async function prepareTextbook(catalog:Catalog, domainId:string, subjectI
           if(extras.answer){
             const keys:string[]=[];
             for(const [n,q] of set.entries()){check();const index=await extras.answer(q.id).catch(()=>-1);if(!MARKS[index]){keys.length=0;break;}keys.push(`${n+1} ${MARKS[index]}`);}
-            if(keys.length===set.length)answers=keys.join('|');
+            if(keys.length===set.length)answers=keys.join('|');else complete=false;
           }
         }
       }
@@ -210,7 +211,7 @@ export async function prepareTextbook(catalog:Catalog, domainId:string, subjectI
   const filename=`대왕고래_교재_${title.replace(/[\\/:*?"<>|·\s]+/g,'_').slice(0,36)}_${new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'2-digit',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/\D/g,'')}.pdf`;
   const cover=bookCover(domainId);
   const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${e(location.origin)}"><title>${e(filename)}</title><link rel="stylesheet" href="/daewanggorae/runtime/text.css"><style>${textbookPrintCSS}${PDF_COPYRIGHT_CSS}${extras.questionCSS?scopeQuestionCSS(extras.questionCSS):''}</style></head><body><nav><span>${e(title)} · ${entries.length}개 학습 단원</span><button id="save" disabled>자료 확인 중</button></nav><main>${cover?`<section class="cover"><img src="${e(cover)}" alt="${e(domain.title.ko)} 표지"></section>`:''}<section class="contents"><p class="brand">대왕고래</p><h1>${e(title)}</h1><p class="edition">교과서 · ${e(catalog.version)}</p><p class="notice">의학 교육 및 학습용 자료입니다. 실제 진료 판단을 대체하지 않습니다.</p><h2>목차</h2><div class="contents-columns">${subjects.map((s,i)=>`<h3><b>${String(i+1).padStart(2,'0')}</b> ${e(s.title)}</h3><ol>${entries.flatMap((l,j)=>l.subjectId===s.id?[`<li><a href="#lesson-${j}"><span>${String(j+1).padStart(2,'0')}</span>${e(l.title)}</a></li>`]:[]).join('')}</ol>`).join('')}</div></section>${pages.join('')}<section class="colophon"><h2>자료 안내</h2><p>대왕고래 · ${e(title)} · 콘텐츠 ${e(catalog.version)}</p><p>본문에 연결된 확인 문제와 입체 해부학 장면은 온라인 교과서에서 이용할 수 있습니다.</p><p>원본 자료의 출처와 이용 조건은 각 본문의 참고자료에 기재되어 있습니다.</p><p>BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International</p><p>Copyright © ${new Date().getFullYear()} FacadeConnect Co., Ltd. 개별 자료의 권리는 각 권리자에게 있습니다.</p>${pdfCopyrightMarkup('textbook')}</section></main></body></html>`;
-  return {html,lessons:entries.length,blocks:totalBlocks,filename};
+  return {html,lessons:entries.length,blocks:totalBlocks,filename,complete};
 }
 
 /** Waits for layout dependencies, then rejects missing blocks or broken assets before printing. */

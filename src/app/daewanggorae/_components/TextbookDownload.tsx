@@ -12,6 +12,8 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
   const [toolsOpen,setToolsOpen]=useState(false);
   const preview=useRef<HTMLDivElement>(null);
   const frame=useRef<HTMLIFrameElement>(null),abort=useRef<AbortController|null>(null);
+  // Cache key of the book on screen, kept until it is paginated and can be stored.
+  const cacheKey=useRef('');
   useEffect(()=>()=>abort.current?.abort(),[]);
   useEffect(()=>{
     const element=preview.current;if(!element)return;
@@ -22,12 +24,20 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
   },[open,book]);
   const subjects=catalog.subjects.filter(x=>x.domainId===domainId);
   const count=catalog.lessons.filter(x=>x.domainId===domainId && (!subject||x.subjectId===subject)).length;
-  const prepare=useCallback(async()=>{
+  const prepare=useCallback(async(rebuild=false)=>{
     abort.current?.abort();
     const controller=new AbortController();abort.current=controller;
-    setError('');setBook(null);setReady(false);setProgress({done:0,total:count});
+    setError('');setBook(null);setReady(false);setProgress({done:0,total:count});cacheKey.current='';
     try {
-      const [{prepareTextbook},{getReaderDocument},{paperQuestion,PAPER_CSS},{correctOptionIndex}]=await Promise.all([import('../_lib/textbookPrint'),import('../_lib/reader'),import('../_lib/exam/paper'),import('../_lib/exam/answers'),loadTextRenderer()]);
+      const [{prepareTextbook},{getReaderDocument},{paperQuestion,PAPER_CSS},{correctOptionIndex},{getManifest},{textbookPrintCSS},{paginateTextbook},cache]=await Promise.all([import('../_lib/textbookPrint'),import('../_lib/reader'),import('../_lib/exam/paper'),import('../_lib/exam/answers'),import('../_lib/content'),import('../_lib/textbookPrintStyle'),import('../_lib/textbookPagination'),import('../_lib/textbookCache'),loadTextRenderer()]);
+      // The same book of the same release, made by the same layout code, opens from this browser.
+      const key=cache.bookKey((await getManifest()).fingerprint,domainId,subject,cache.layoutFingerprint(textbookPrintCSS,PAPER_CSS,String(paginateTextbook),String(prepareTextbook)));
+      if(!rebuild){
+        const saved=await cache.readBook(key);
+        if(controller.signal.aborted)return;
+        if(saved){setBook({html:saved.html,filename:saved.filename,lessons:saved.lessons,blocks:saved.blocks,complete:true,cached:true});return;}
+      }
+      cacheKey.current=key;
       // The grading server allows 90 requests a minute; keep answer lookups under it and wait out
       // a refusal instead of printing a book without its answer key.
       let slot=Promise.resolve(),down=false;
@@ -52,10 +62,20 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     const doc=frame.current?.contentDocument,controller=abort.current;
     if(!doc||!book||!controller||controller.signal.aborted||doc.title!==book.filename||!doc.querySelector("main"))return;
     try {
-      const {readyTextbook}=await import('../_lib/textbookPrint');
-      await readyTextbook(doc,book);
-      const {paginateTextbook}=await import('../_lib/textbookPagination');
-      paginateTextbook(doc);
+      if(book.cached){
+        // Already laid out: only wait for its fonts and pictures.
+        await Promise.all([doc.fonts.ready,...Array.from(doc.images).map(img=>img.decode().catch(()=>{}))]);
+      } else {
+        const {readyTextbook}=await import('../_lib/textbookPrint');
+        await readyTextbook(doc,book);
+        const {paginateTextbook}=await import('../_lib/textbookPagination');
+        paginateTextbook(doc);
+        const key=cacheKey.current;
+        if(key&&book.complete!==false&&!controller.signal.aborted){
+          const {saveBook}=await import('../_lib/textbookCache');
+          void saveBook({key,html:'<!doctype html>'+doc.documentElement.outerHTML,filename:book.filename,lessons:book.lessons,blocks:book.blocks});
+        }
+      }
       if(abort.current===controller&&!controller.signal.aborted&&frame.current?.contentDocument===doc){setReady(true);setProgress(null);}
     } catch(err){if(abort.current!==controller||controller.signal.aborted||frame.current?.contentDocument!==doc)return;setError(err instanceof Error?err.message:'자료 확인에 실패했습니다.');setProgress(null);}
   };
@@ -95,7 +115,7 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     {open && <div id={embedded?"textbook-pdf-tools":undefined} className={`${s.tools} ${!embedded||toolsOpen?s.toolsOpen:''}`} inert={embedded&&!toolsOpen}><div><div className={s.panel}>
       <label>출력 범위<select value={subject} disabled={!!progress} onChange={ev=>setSubject(ev.target.value)}><option value="">이 교재 전체</option>{subjects.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>
       <span className={s.hint}>{count}개 학습 단원 · A4</span>
-      <div className={s.actions}><button disabled={!!progress||!count} onClick={()=>void prepare()}>{progress?`교재 준비 ${progress.done} / ${progress.total}`:book?'다시 구성':'미리 보기'}</button>{ready&&<button disabled={saving} onClick={()=>void print()}>{saving?"PDF 준비 중":"PDF 저장"}</button>}{progress&&<button onClick={()=>{abort.current?.abort();setProgress(null);setBook(null);}}><X size={16}/>취소</button>}</div>
+      <div className={s.actions}><button disabled={!!progress||!count} onClick={()=>void prepare(!!book)}>{progress?`교재 준비 ${progress.done} / ${progress.total}`:book?'다시 구성':'미리 보기'}</button>{ready&&<button disabled={saving} onClick={()=>void print()}>{saving?"PDF 준비 중":"PDF 저장"}</button>}{progress&&<button onClick={()=>{abort.current?.abort();setProgress(null);setBook(null);}}><X size={16}/>취소</button>}</div>
       {!embedded&&progress&&<progress aria-label="교재 준비 진행률" max={progress.total} value={progress.done}/>}
     </div></div></div>}
     {error&&<div className={s.error} role="alert">{error}<button onClick={()=>void prepare()}>다시 시도</button></div>}
