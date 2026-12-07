@@ -1,6 +1,9 @@
 import { loadContent, loadQuestion, loadSolution } from "./content";
 import type { Question, Solution } from "./types";
 import { html as h, runsHTML as t, tidy } from "./text";
+import { PDF_COPYRIGHT_CSS, pdfCopyrightMarkup } from "./pdfCopyright";
+
+const FONTS = "https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@800&family=Tinos:wght@700&display=block";
 
 /**
  * 실모 모의고사 as a printed 수능 탐구 booklet: the first page carries the title block (교시 oval,
@@ -114,36 +117,37 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 .g { font-family: "SG", "Nanum Gothic", sans-serif }
 
 /* First page: title block. */
-.fh { flex: none; border-bottom: calc(var(--u) * 1.1) double #000; padding-bottom: calc(var(--u) * 2.2) }
-.fh-top { position: relative; text-align: center; font-family: "SG", sans-serif; font-weight: 700; font-size: calc(var(--u) * 4.6); letter-spacing: .04em; height: calc(var(--u) * 9); line-height: calc(var(--u) * 9) }
-.fh-folio { position: absolute; right: 0; top: 0; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 15); line-height: 1; letter-spacing: -.04em }
-.fh-title { position: relative; height: calc(var(--u) * 20); display: flex; align-items: center; justify-content: center; margin-top: calc(var(--u) * 2) }
-.fh-period { position: absolute; left: 0; top: 50%; transform: translateY(-50%); border: calc(var(--u) * .45) solid #000; border-radius: 50%; padding: calc(var(--u) * 1.8) calc(var(--u) * 5.2); font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 5) ; letter-spacing: .06em }
-.fh-title h1 { margin: 0; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 11.5); letter-spacing: -.02em; line-height: 1 }
-.fh-title h1 span { font-size: .86em }
-.fh-boxes { display: flex; justify-content: flex-end; margin-top: calc(var(--u) * 3); font-family: "SG", sans-serif; font-weight: 700; font-size: calc(var(--u) * 3.7) }
-.fh-boxes > span { display: flex; align-items: center; height: calc(var(--u) * 10); border: calc(var(--u) * .35) solid #000; padding: 0 calc(var(--u) * 2.4) }
-.fh-boxes > span + span { border-left: 0 }
-.fh-boxes .blank { width: calc(var(--u) * 34) }
-.fh-boxes .digits { padding: 0; gap: 0 }
-.fh-boxes .digits i { width: calc(var(--u) * 6.4); height: 100%; border-left: calc(var(--u) * .2) solid #000 }
-.fh-boxes .digits i:first-child { border-left: 0 }
-.fh-boxes .digits b { width: calc(var(--u) * 4); text-align: center; border-left: calc(var(--u) * .2) solid #000; height: 100%; line-height: calc(var(--u) * 10) }
-.fh-boxes .sel { gap: calc(var(--u) * 1.6) }
-.fh-boxes .sel i { display: inline-block; width: calc(var(--u) * 6.4); height: calc(var(--u) * 6.4); border: calc(var(--u) * .3) solid #000 }
-.tab { position: absolute; right: 0; top: calc(var(--u) * 92); width: calc(var(--u) * 9.5); padding: calc(var(--u) * 5) 0; background: #8d8d8d; color: #fff; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 4.4); writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; display: flex; align-items: center; justify-content: center }
-.copy { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -11); text-align: center; font-family: "SG", sans-serif; font-size: calc(var(--u) * 3.1); color: #222 }
+.fh { flex: none; position: relative; height: calc(var(--u) * 49); border-bottom: calc(var(--u) * .4) solid #000 }
+.fh-top { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "SG", sans-serif; font-weight: 400; font-size: calc(var(--u) * 6.9); line-height: 1; letter-spacing: -.01em; word-spacing: .18em }
+.fh-folio { position: absolute; right: calc(var(--u) * 1.5); top: calc(var(--u) * -3.2); font-family: Tinos, "Times New Roman", serif; font-weight: 700; font-size: calc(var(--u) * 13.5); line-height: 1 }
+.fh-title { position: absolute; left: 0; right: 0; top: calc(var(--u) * 12.6); height: calc(var(--u) * 16); display: flex; align-items: center; justify-content: center }
+.fh-period { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: calc(var(--u) * 34.5); height: calc(var(--u) * 12); border: calc(var(--u) * .25) solid #000; border-radius: calc(var(--u) * 6); display: flex; align-items: center; justify-content: center; gap: .32em; font-family: "SM", "Nanum Myeongjo", serif; font-weight: 700; font-size: calc(var(--u) * 7.2); line-height: 1; letter-spacing: -.02em }
+.fh-title h1 { margin: 0; display: flex; align-items: baseline; font-family: "Black Han Sans", "SG", sans-serif; font-weight: 400; font-size: calc(var(--u) * 15.6); line-height: 1; letter-spacing: .02em; word-spacing: .12em }
+.fh-title h1 span { font-family: "SG", sans-serif; font-weight: 400; font-size: .74em; letter-spacing: 0; margin-left: .06em }
+.fh-boxes { position: absolute; left: 0; right: 0; top: calc(var(--u) * 35.2); display: flex; justify-content: center; gap: calc(var(--u) * 6); font-family: "SG", sans-serif; font-weight: 400; font-size: calc(var(--u) * 5.6); line-height: 1 }
+.fh-box { display: flex; height: calc(var(--u) * 10.1); border: calc(var(--u) * .22) solid #000 }
+.fh-box > * { display: flex; align-items: center; justify-content: center; flex: none; height: 100% }
+.fh-box .label { padding: 0 calc(var(--u) * 2) }
+.fh-box .label + * { border-left: calc(var(--u) * .22) solid #000 }
+.fh-box .blank { width: calc(var(--u) * 56) }
+.fh-box .digit { width: calc(var(--u) * 7.8) }
+.fh-box .digit + .digit { border-left: calc(var(--u) * .15) dashed #000 }
+.fh-box .dash { width: calc(var(--u) * 7.9); border-left: calc(var(--u) * .22) solid #000; border-right: calc(var(--u) * .22) solid #000 }
+.fh-box .dash::before { content: ""; width: calc(var(--u) * 3.6); border-top: calc(var(--u) * .2) solid #000 }
+.fh-form .label { padding: 0 calc(var(--u) * 4) }
+.tab { position: absolute; left: calc(var(--u) * 280.4); top: calc(var(--u) * 16.4); width: calc(var(--u) * 10.6); height: calc(var(--u) * 47); border-radius: calc(var(--u) * 1.4); background: linear-gradient(#e4e4e4 0 calc(var(--u) * 2.4), #b5b5b5 calc(var(--u) * 2.4)); display: flex; align-items: center; justify-content: center; padding-top: calc(var(--u) * 2.4) }
+.tab span { writing-mode: vertical-rl; text-orientation: upright; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 4.6); letter-spacing: .12em; color: #000 }
+.first .inner { top: calc(var(--u) * 26) }
 
 /* Later pages: the running head. */
-.head { position: relative; flex: none; height: calc(var(--u) * 17); border-bottom: calc(var(--u) * 1.1) double #000; display: flex; align-items: flex-end; padding-bottom: calc(var(--u) * 2.4); font-family: "SG", sans-serif }
-.head .area { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 2.4); text-align: center; font-weight: 800; font-size: calc(var(--u) * 7.2); line-height: 1; letter-spacing: .02em }
-.head .side { display: flex; align-items: flex-end; gap: calc(var(--u) * 3); position: relative; z-index: 1 }
+.head { position: relative; flex: none; height: calc(var(--u) * 19); border-bottom: calc(var(--u) * .4) solid #000; display: flex; align-items: flex-end; padding-bottom: calc(var(--u) * 2.6) }
+.head .area { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 2.6); text-align: center; font-family: "Black Han Sans", "SG", sans-serif; font-size: calc(var(--u) * 8.4); line-height: 1; letter-spacing: .03em; word-spacing: .1em }
+.head .side { display: flex; align-items: flex-end; gap: calc(var(--u) * 2.4); position: relative; z-index: 1 }
 .odd .head .side { margin-left: auto }
-.head .folio { font-weight: 800; font-size: calc(var(--u) * 13); line-height: .82; letter-spacing: -.04em }
-.head .subj { font-weight: 700; font-size: calc(var(--u) * 4.6); line-height: 1 }
-.odd .head .subj { background: #8d8d8d; color: #fff; padding: calc(var(--u) * 1.6) calc(var(--u) * 3.2) }
-.foot { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -14); text-align: center; font-family: "SG", sans-serif; font-weight: 700; font-size: calc(var(--u) * 4); letter-spacing: .04em }
-.first .foot { bottom: calc(var(--u) * -18) }
+.head .folio { font-family: Tinos, "Times New Roman", serif; font-weight: 700; font-size: calc(var(--u) * 13.5); line-height: .76 }
+.head .subj { font-family: "SG", sans-serif; font-size: calc(var(--u) * 5.2); line-height: 1 }
+.odd .head .subj { background: #b5b5b5; padding: calc(var(--u) * 1.4) calc(var(--u) * 3); font-weight: 700 }
+.foot { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -14); text-align: center; font-family: Tinos, "Times New Roman", serif; font-weight: 700; font-size: calc(var(--u) * 4.4); letter-spacing: .02em }
 
 /* Two columns with a rule between them. */
 .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; border-bottom: calc(var(--u) * .35) solid #000 }
@@ -180,6 +184,12 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 /* The reminder at the end of the paper. */
 .check { flex: none; margin-top: auto; align-self: flex-end; width: 86%; border: calc(var(--u) * .35) solid #000; padding: calc(var(--u) * 3) calc(var(--u) * 4); font-family: "SG", sans-serif; font-size: calc(var(--u) * 3.5); line-height: 1.6 }
 .check b { font-weight: 800; display: block; margin-bottom: calc(var(--u) * 1) }
+.check .pdf-copyright, .col > .pdf-copyright { font-size: calc(var(--u) * 2.9); line-height: 1.7; margin-top: calc(var(--u) * 4); padding-top: calc(var(--u) * 3.5); gap: calc(var(--u) * 4) }
+.check .pdf-copyright small, .check .pdf-copyright .copyright-contact, .col > .pdf-copyright small, .col > .pdf-copyright .copyright-contact { font-size: calc(var(--u) * 2.6) }
+.check .pdf-copyright .copyright-address, .col > .pdf-copyright .copyright-address { font-size: calc(var(--u) * 2.5) }
+.check .pdf-copyright img, .col > .pdf-copyright img { width: calc(var(--u) * 19); height: calc(var(--u) * 19) }
+.check .pdf-copyright figure, .col > .pdf-copyright figure { flex-basis: calc(var(--u) * 19) }
+.col > .pdf-copyright { flex: none; margin-top: auto; font-weight: 400 }
 
 /* 정답과 해설. */
 :root[data-kind="solutions"] .col { gap: calc(var(--u) * 7) }
@@ -208,7 +218,7 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 export function paperDocument(body: string, settings: PaperSettings) {
   const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
   const title = `실모 ${settings.formTitle} ${settings.kind === "solutions" ? "정답과 해설" : "문제지"}`;
-  return `<!doctype html><html lang="ko" data-kind="${settings.kind}" data-size="${settings.size}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${typeof location === "undefined" ? "" : h(location.origin)}/"><title>${h(title)}</title><style>${PAPER_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${body}</div><main class="pages" id="pages"></main></body></html>`;
+  return `<!doctype html><html lang="ko" data-kind="${settings.kind}" data-size="${settings.size}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${typeof location === "undefined" ? "" : h(location.origin)}/"><title>${h(title)}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${PAPER_CSS}${PDF_COPYRIGHT_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${body}</div><main class="pages" id="pages"></main></body></html>`;
 }
 
 function el(doc: Document, tag: string, className: string, markup = "") {
@@ -224,14 +234,16 @@ function page(doc: Document, settings: PaperSettings, folio: number) {
   const label = settings.kind === "solutions" ? "정답과 해설" : "문제지";
   const head = folio === 1
     ? `<header class="fh">
-        <div class="fh-top">실모 실전 모의고사 ${label}<span class="fh-folio">1</span></div>
-        <div class="fh-title"><span class="fh-period">제 4 교시</span><h1>${area(settings.subject)}<span>(${subject})</span></h1></div>
-        ${settings.kind === "questions" ? `<div class="fh-boxes"><span>성명</span><span class="blank"></span><span>수험 번호</span><span class="digits">${"<i></i>".repeat(5)}<b>-</b>${"<i></i>".repeat(6)}</span><span class="sel">제 <i></i> 선택</span></div>` : `<div class="fh-boxes"><span>${h(settings.formTitle)}</span></div>`}
+        <div class="fh-top">실모 실전 모의고사 ${label}</div><span class="fh-folio">1</span>
+        <div class="fh-title"><span class="fh-period"><span>제</span><span>4</span><span>교시</span></span><h1>${area(settings.subject)}<span>(${subject})</span></h1></div>
+        <div class="fh-boxes">${settings.kind === "questions"
+          ? `<span class="fh-box"><span class="label">성명</span><span class="blank"></span></span><span class="fh-box"><span class="label">수험 번호</span>${'<span class="digit"></span>'.repeat(4)}<span class="dash"></span>${'<span class="digit"></span>'.repeat(4)}</span>`
+          : `<span class="fh-box fh-form"><span class="label">${h(settings.formTitle)}</span></span>`}</div>
       </header>`
     : `<header class="head"><span class="area">${area(settings.subject)}</span><span class="side">${folio % 2
         ? `<span class="subj">${subject}</span><span class="folio">${folio}</span>`
         : `<span class="folio">${folio}</span><span class="subj">(${subject})</span>`}</span></header>`;
-  node.innerHTML = `<div class="inner">${head}<div class="cols"><div class="col"></div><div class="col"></div></div><span class="foot"></span>${folio === 1 ? `<span class="copy">이 ${label}의 저작권은 실모에 있습니다. 무단 복제·배포를 금합니다.</span>` : ""}</div>${folio === 1 ? `<span class="tab">${subject}</span>` : ""}`;
+  node.innerHTML = `<div class="inner">${head}<div class="cols"><div class="col"></div><div class="col"></div></div><span class="foot"></span></div>${folio === 1 ? `<span class="tab"><span>${subject}</span></span>` : ""}`;
   return node;
 }
 
@@ -289,7 +301,7 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
   // Questions spread down their column to leave room to work, as on the exam.
   if (settings.kind === "questions") {
     pages.querySelectorAll<HTMLElement>(".col").forEach((col) => { if (col.children.length > 1) col.classList.add("spread"); });
-    const check = el(doc, "div", "check", "<b>* 확인 사항</b>◦ 답안지의 해당란에 필요한 내용을 정확히 기입(표기)했는지 확인하시오.");
+    const check = el(doc, "div", "check", `<b>* 확인 사항</b>◦ 답안지의 해당란에 필요한 내용을 정확히 기입(표기)했는지 확인하시오.${pdfCopyrightMarkup("exam")}`);
     const last = current[side];
     last.classList.remove("spread");
     last.append(check);
@@ -297,6 +309,16 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
       check.remove();
       if (side === 0) current[1].append(check);
       else { const node = page(doc, settings, ++folio); pages.append(node); node.querySelectorAll(".col")[1].append(check); }
+    }
+  } else {
+    // The 해설지 closes with the same copyright notice, below its last entry.
+    const rights = el(doc, "div", "", pdfCopyrightMarkup("exam")).firstElementChild as HTMLElement;
+    const last = current[side];
+    last.append(rights);
+    if (last.scrollHeight > last.clientHeight + 1) {
+      rights.remove();
+      if (side === 0) current[1].append(rights);
+      else { const node = page(doc, settings, ++folio); pages.append(node); node.querySelectorAll(".col")[0].append(rights); }
     }
   }
   const total = pages.children.length;

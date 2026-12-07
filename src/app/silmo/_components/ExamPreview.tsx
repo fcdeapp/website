@@ -49,7 +49,7 @@ export function ExamPreview({ formId, settings }: { formId: string; settings: Pa
     const d = frame.current?.contentDocument;
     if (!d?.getElementById("pages")) return;
     try {
-      await Promise.all(["16px SM", "bold 16px SM", "16px SG", "bold 16px SG", "800 16px SG"].map((f) => d.fonts.load(f, "가1")));
+      await Promise.all(["16px SM", "bold 16px SM", "16px SG", "bold 16px SG", "800 16px SG", '16px "Black Han Sans"', '800 16px "Nanum Myeongjo"', "bold 16px Tinos"].map((f) => d.fonts.load(f, "가1")));
       await d.fonts.ready;
     } catch {}
     try {
