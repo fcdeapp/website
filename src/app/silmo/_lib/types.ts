@@ -1,0 +1,93 @@
+export type Figure = {
+  kind?: "formula";
+  id: string;
+  svg?: string;
+  assetKey?: string;
+  caption: string;
+};
+export type Paragraph = { id: string; text: string; source_refs?: string[] };
+export type Section = {
+  id: string;
+  number: number;
+  title: string;
+  paragraphs: Paragraph[];
+  summary: string;
+  misconception: string;
+  figures: Figure[];
+};
+export type ChapterMeta = {
+  id: string;
+  title: string;
+  course: string;
+  unit: string;
+  standard: string;
+  revision: string;
+  sections: string[];
+};
+export type SectionMeta = {
+  id: string;
+  title: string;
+  chapterId: string;
+  course: string;
+  unit: string;
+  number: number;
+};
+export type Chapter = {
+  id: string;
+  revision: string;
+  title: string;
+  meta: ChapterMeta;
+  sections: Section[];
+  examples: {
+    id: string;
+    title: string;
+    prompt: string;
+    answer: string;
+    steps: string[];
+    trap: string;
+  }[];
+  exercises: {
+    id: string;
+    prompt: string;
+    answer: string;
+    explanation: string;
+  }[];
+  related_item_refs: string[];
+};
+export type QuestionMeta = {
+  id: string;
+  revision: string;
+  subject: string;
+  formId: string;
+  number: number;
+  title: string;
+  chapterIds: string[];
+  points: number | null;
+};
+export type Question = {
+  meta: QuestionMeta;
+  stem: string;
+  blocks: ({ type: "text"; text: string } | ({ type: "figure" } & Figure))[];
+  statements: { id: string; label: string; text: string }[];
+  options: { id: string; text: string }[];
+  issues: unknown[];
+};
+export type Solution = {
+  id: string;
+  revision: string;
+  sourceRevision: string;
+  steps?: ({ type: "text"; text: string } | ({ type: "figure" } & Figure))[];
+  answer: string;
+  explanation: string;
+  options: { option_id: string; correct: boolean; reason: string }[];
+  statements: { id: string; text: string; truth: string; reason: string }[];
+  note: string;
+};
+export type SearchResult = {
+  id: string;
+  type: "paragraph" | "question";
+  title: string;
+  text: string;
+  target: string;
+  course: string;
+};
