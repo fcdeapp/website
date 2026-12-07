@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { BookOpen, FileText, House, NotebookPen, Search, Settings, SquarePen } from "lucide-react";
 import { getCatalog, type Catalog } from "../_lib/content";
@@ -27,6 +27,7 @@ const places = [
 
 export default function Shell({ children }: { children: ReactNode }) {
   const path = (usePathname() || "/silmo").replace(/\/$/, "") || "/silmo";
+  const params = useSearchParams();
   const [mode, setModeState] = useState<Mode>("system");
   const [system, setSystem] = useState(false);
   const [ready, setReady] = useState(false);
@@ -49,6 +50,19 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, []);
   const dark = mode === "dark" || (mode === "system" && system);
   const catalog = useLoad(getCatalog, "catalog");
+  // The app opens 교재 PDF in a web view: the tools alone, without the site's header and footer.
+  if (path === "/silmo/books" && params.get("embed") === "app")
+    return (
+      <ThemeContext.Provider value={{ mode, setMode }}>
+        <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko">
+          <main id="silmo-main" style={{ padding: 16 }}>
+            {catalog.error ? <ErrorNotice error={catalog.error} retry={catalog.retry} />
+              : !catalog.value || !ready ? <Skeleton lines={8} />
+              : <CatalogContext.Provider value={catalog.value}>{children}</CatalogContext.Provider>}
+          </main>
+        </div>
+      </ThemeContext.Provider>
+    );
   return (
     <ThemeContext.Provider value={{ mode, setMode }}>
       <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko">
@@ -75,6 +89,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             <Link href="/silmo/policy?kind=terms">이용약관</Link>
             <Link href="/silmo/policy?kind=privacy">개인정보 처리방침</Link>
             <Link href="/silmo/policy?kind=sources">자료 출처</Link>
+            <Link href="/silmo/support">고객지원</Link>
             <Link href="/silmo/account">계정</Link>
           </div>
         </footer>

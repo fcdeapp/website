@@ -244,6 +244,28 @@ a.row:hover .rowText > strong, button.row:hover .rowText > strong { color: var(-
 .bookProgress { display: block; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.22); margin-top: 10px; overflow: hidden; }
 .bookProgress > i { display: block; height: 100%; background: rgb(255 255 255 / 0.85); }
 
+/* The shelf: an opened book lays its contents page out under its row (as on 대왕고래). */
+.shelf { display: grid; gap: 28px; }
+.shelf .bookShelf { max-width: none; }
+.shell button.book { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; width: 100%; min-height: 0; text-align: left; border: 0; font: inherit; line-height: inherit; }
+.shell button.book:hover:not(:disabled) { border: 0; }
+.shell button.book[data-tone="1"] { background: #5d5785; } .shell button.book[data-tone="2"] { background: #4f6a80; }
+.shell button.book[data-tone="3"] { background: #7a6175; } .shell button.book[data-tone="4"] { background: #5c7468; }
+.shell button.book[aria-expanded="true"] { transform: translateY(-4px); box-shadow: inset 4px 0 0 rgb(0 0 0 / 0.08), 0 12px 28px rgb(46 38 71 / 0.16); }
+.openPage { display: flex; margin-top: 22px; border: 1px solid var(--border); border-radius: 4px; background: var(--paper); box-shadow: 0 2px 12px rgb(46 38 71 / .06); }
+.gutter { flex: none; width: 14px; background: var(--bg); border-right: 1px solid var(--border); }
+.openBody { flex: 1; min-width: 0; padding: 12px 22px; }
+.turn { transform-origin: top center; animation: turnDown .5s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes turnDown { from { opacity: 0; transform: perspective(900px) rotateX(-22deg); } to { opacity: 1; transform: none; } }
+.toc { display: flex; align-items: flex-end; gap: 12px; padding: 13px 6px; border-radius: 8px; transition: background .2s ease; }
+.toc:hover { background: var(--bg); }
+.tocNumber { min-width: 24px; color: var(--muted); font-size: 14px; }
+.tocTitle { display: grid; flex-shrink: 1; min-width: 0; font-size: 15.5px; line-height: 1.5; }
+.tocTitle small { color: var(--muted); font-size: 12.5px; }
+.leader { flex: 1; min-width: 20px; margin-bottom: 7px; border-bottom: 1px dotted var(--muted); opacity: .7; }
+.tocMeta { color: var(--muted); font-size: 13px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .turn { animation: none; } }
+
 /* Subject and chapter. */
 .chapterHead { display: flex; gap: 24px; border-bottom: 1px solid var(--border); padding: 8px 0 32px; margin: 8px 0 16px; }
 .chapterNumber { font-size: 48px; line-height: 1.1; color: var(--accent); letter-spacing: -2px; font-weight: 400; }

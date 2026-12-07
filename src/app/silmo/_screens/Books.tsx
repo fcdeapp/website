@@ -1,36 +1,110 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRecords } from "../_lib/store";
 import { useCatalog } from "../_components/Shell";
+import TextbookDownload from "../_components/TextbookDownload";
 import { Empty, PageHeading, Row, Segmented, url, styles as s } from "../_components/UI";
+
+function useWidth<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, width] as const;
+}
+
+/** Books on a shelf; opening one lays its contents page out under its row (as on 대왕고래). */
+function BookShelf<T>({ items, keyOf, cover, contents, initial }: {
+  items: T[]; keyOf: (item: T) => string; cover: (item: T, open: boolean, toggle: () => void) => ReactNode; contents: (item: T) => ReactNode; initial?: string;
+}) {
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const [openKey, setOpenKey] = useState<string | undefined>(initial);
+  const columns = width >= 900 ? 4 : width >= 600 ? 3 : 2;
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += columns) rows.push(items.slice(i, i + columns));
+  return (
+    <div ref={ref} className={s.shelf}>
+      {rows.map((row, r) => {
+        const shown = row.find((item) => keyOf(item) === openKey);
+        return (
+          <div key={r}>
+            <div className={s.bookShelf} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+              {row.map((item) => {
+                const key = keyOf(item);
+                return <div key={key}>{cover(item, openKey === key, () => setOpenKey(openKey === key ? undefined : key))}</div>;
+              })}
+            </div>
+            {shown && (
+              <div key={keyOf(shown)} className={`${s.openPage} ${s.turn}`}>
+                <span className={s.gutter} aria-hidden />
+                <div className={s.openBody}>{contents(shown)}</div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A contents-page line: number, title, dotted leader, and the extent at the right. */
+function TocRow({ number, title, detail, meta, href }: { number?: string; title: string; detail?: string; meta?: string; href: string }) {
+  return (
+    <Link className={s.toc} href={href}>
+      {number && <span className={s.tocNumber}>{number}</span>}
+      <span className={s.tocTitle}><span>{title}</span>{detail && <small>{detail}</small>}</span>
+      <span className={s.leader} aria-hidden />
+      {meta && <span className={s.tocMeta}>{meta}</span>}
+    </Link>
+  );
+}
 
 export function Books() {
   const catalog = useCatalog();
   const records = useRecords();
+  const params = useSearchParams();
   const [filter, setFilter] = useState("전체");
+  const embedded = params.get("embed") === "app" && catalog.courses.some((c) => c.id === params.get("course"));
+  if (embedded) return <TextbookDownload catalog={catalog} domainId={params.get("course")!} initialOpen embedded />;
   return (
     <div>
-      <PageHeading title="교과서" lead="2022 개정 교육과정의 통합사회·통합과학 내용을 단원과 절로 나누어 정리했습니다.">
+      <PageHeading title="교과서" lead="2022 개정 교육과정의 통합사회·통합과학 내용을 단원과 절로 나누어 정리했습니다. 교재를 펼치면 목차와 교재 PDF를 볼 수 있습니다.">
         <Segmented label="과목" value={filter} onChange={setFilter} items={["전체", "통합사회", "통합과학"].map((v) => ({ value: v, label: v }))} />
       </PageHeading>
-      <div className={s.bookShelf}>
-        {catalog.courses.filter((c) => filter === "전체" || c.subject === filter).map((course) => {
+      <BookShelf key={filter}
+        items={catalog.courses.filter((c) => filter === "전체" || c.subject === filter)}
+        keyOf={(c) => c.id}
+        initial={params.get("course") || undefined}
+        cover={(course, open, toggle) => {
           const ids = catalog.sections.filter((x) => x.course === course.id).map((x) => x.id);
           const done = ids.filter((id) => records["progress:" + id]?.data.completed).length;
-          const tone = String(catalog.courses.indexOf(course) + 1);
           return (
-            <Link key={course.id} className={s.book} data-tone={tone} href={url("subject", { course: course.id })}>
+            <button type="button" className={s.book} data-tone={String(catalog.courses.indexOf(course) + 1)} aria-expanded={open} onClick={toggle}>
               <span className={s.bookLetter}>{course.subject === "통합사회" ? "사" : "과"}</span>
               <span className={s.bookEnglish}>{course.subject === "통합사회" ? "Integrated Social Studies" : "Integrated Science"} {course.title.slice(-1)}</span>
               <span className={s.bookTitle}>{course.title.replace(/(\d)$/, " $1")}</span>
               <span className={s.bookFoot}><span>{course.chapters.length}개 단원 · {course.sectionCount}절</span><b>실모<i>.</i></b></span>
               <span className={s.bookProgress} aria-label={`${done}/${ids.length}절 완료`}><i style={{ width: `${ids.length ? (100 * done) / ids.length : 0}%` }} /></span>
-            </Link>
+            </button>
           );
-        })}
-      </div>
+        }}
+        contents={(course) => (
+          <>
+            <TextbookDownload catalog={catalog} domainId={course.id} />
+            {course.chapters.map((id, i) => {
+              const c = catalog.chapters.find((x) => x.id === id)!;
+              return <TocRow key={id} number={String(i + 1).padStart(2, "0")} title={c.title} detail={c.unit} meta={`${c.sections.length}절`} href={url("chapter", { id })} />;
+            })}
+          </>
+        )}
+      />
     </div>
   );
 }

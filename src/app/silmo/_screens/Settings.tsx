@@ -25,7 +25,7 @@ export function Settings() {
         <Row title="이용약관" href={url("policy", { kind: "terms" })} />
         <Row title="개인정보 처리방침" href={url("policy", { kind: "privacy" })} />
         <Row title="자료 출처" href={url("policy", { kind: "sources" })} />
-        <Row title="문의" subtitle="support@fcde.app" href="mailto:support@fcde.app" />
+        <Row title="고객지원" subtitle="이용 문의, 오류 제보, 저작권 문의" href={url("support")} />
       </section>
       <p className={s.sources}>실모 웹 · 자료 {catalog.version}</p>
       <Dialog title="완료" open={!!message} onClose={() => setMessage("")}><p>{message}</p></Dialog>

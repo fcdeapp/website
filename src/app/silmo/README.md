@@ -7,7 +7,8 @@
 | 주소 | 기능 |
 | --- | --- |
 | `/silmo` | 모의고사(과목별 회차, 문제지·해설지·웹 풀이), 이어서 읽기, 교과서, 학습 기록 |
-| `/silmo/books` · `subject?course=` · `chapter?id=` | 교과서, 과목 목차, 단원 목차 |
+| `/silmo/books?course=` · `subject?course=` · `chapter?id=` | 교과서 책장(펼치면 목차와 교재 PDF), 과목 목차, 단원 목차 |
+| `/silmo/books?embed=app&course=` | 앱 웹뷰용 교재 PDF 도구만 표시(머리말·바닥글 없음) |
 | `/silmo/lesson?id=&block=` | 본문, 도표, 핵심·오개념, 예제·연습, 하이라이트·책갈피·메모, 글자 크기, 읽던 위치 |
 | `/silmo/questions` | 회차 카드, 문항 검색·과목·풀이 상태, 시험처럼 풀기·무작위 10문항·틀린 문제 |
 | `/silmo/exam?form=&kind=questions|solutions&size=A4|A3` | 수능 탐구 문제지 형식의 문제지·정답과 해설 미리보기, 인쇄 창으로 PDF 저장 |
@@ -16,6 +17,7 @@
 | `/silmo/study` · `review` · `saved` · `notes` · `plan` | 나의 학습, 복습(오답·간격 반복), 책갈피, 메모, 학습 계획 |
 | `/silmo/search` | 교과서·문제 통합 검색 |
 | `/silmo/settings` · `policy?kind=terms|privacy|sources` | 화면 모드, 캐시, 약관·개인정보·자료 출처 |
+| `/silmo/support` | 고객지원: 문의 메일, 오류 제보·저작권 침해 신고·개인정보 문의, 자주 묻는 질문. PDF의 저작권 QR이 이 주소를 가리킵니다 |
 | `/silmo/account` | 가입·인증·로그인(어브로디 연결 포함)·동기화·연결·탈퇴 |
 
 ## 데이터
@@ -37,6 +39,14 @@ node --test src/app/silmo/_tests/*.test.cjs
 ## 시험지
 
 `_lib/paper.ts`가 회차를 A3 mm 단위(`--u`)의 쪽으로 배치합니다. A4는 같은 쪽을 1/√2로 줄인 것입니다. 1쪽은 교시·영역 제목·성명/수험 번호 칸과 과목 탭, 이후 쪽은 쪽 번호·과목·영역 머리말, 2단 본문, 아래 쪽수(n/N), 마지막 단의 확인 사항 상자로 구성합니다. 미리보기 iframe을 그대로 인쇄하며, iPhone·iPad는 새 탭에서 인쇄합니다.
+
+## 교재 PDF
+
+대왕고래 웹의 교재 PDF를 그대로 옮기고 색만 실모 색으로 바꿨습니다(`_components/TextbookDownload.tsx`, `_lib/textbookPrint.ts`, `textbookPrintStyle.ts`, `textbookPagination.ts`, `textbookCache.ts`). 출력 범위는 과목 전체 또는 대단원, 미리 보기 후 인쇄 창으로 저장하며 만든 문서는 IndexedDB(`com.fcde.silmo.web.v1:textbook-pdf`)에 콘텐츠·레이아웃 지문으로 보관합니다.
+
+- 구성: 표지(SVG) → 목차(대단원별) → 단원마다 머리 띠(LESSON NN·성취기준), 절별 본문·도표·흔한 오해, MEMO 여백의 핵심 정리, 예제와 연습, 확인 문제(시험지와 같은 문항 모양, 정답은 거꾸로), 참고자료 → 자료 안내와 저작권 문구·QR.
+- 본문 그림 SVG의 `<style>`은 문서 전체에 적용되므로 표지 글자는 `style` 속성으로 색·글꼴을 지정합니다.
+- 저작권 문구·QR은 `_lib/pdfCopyright.ts`에 있고 시험지와 교재가 함께 씁니다.
 
 ## 기록과 계정
 
