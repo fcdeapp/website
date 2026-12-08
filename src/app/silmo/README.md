@@ -9,6 +9,7 @@
 | `/silmo` | 모의고사(과목별 회차, 문제지·해설지·웹 풀이), 이어서 읽기, 교과서, 학습 기록 |
 | `/silmo/books?course=` · `subject?course=` · `chapter?id=` | 교과서 책장(펼치면 목차와 교재 PDF), 과목 목차, 단원 목차 |
 | `/silmo/books?embed=app&course=` | 앱 웹뷰용 교재 PDF 도구만 표시(머리말·바닥글 없음) |
+| `/silmo/exam?embed=app&form=&kind=&size=` | 앱 웹뷰용 시험지 미리보기(종류·용지 선택만). 앱 안에서는 ‘PDF로 저장’이 문서를 `silmo:exam-pdf` 메시지로 앱에 넘깁니다 |
 | `/silmo/lesson?id=&block=` | 본문, 도표, 핵심·오개념, 예제·연습, 하이라이트·책갈피·메모, 글자 크기, 읽던 위치 |
 | `/silmo/questions` | 회차 카드, 문항 검색·과목·풀이 상태, 시험처럼 풀기·무작위 10문항·틀린 문제 |
 | `/silmo/exam?form=&kind=questions|solutions&size=A4|A3` | 수능 탐구 문제지 형식의 문제지·정답과 해설 미리보기, 인쇄 창으로 PDF 저장 |

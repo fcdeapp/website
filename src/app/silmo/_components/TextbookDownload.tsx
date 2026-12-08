@@ -4,16 +4,22 @@ import { Download, SlidersHorizontal, X } from 'lucide-react';
 import type { Catalog } from '../_lib/content';
 import type { PrintBook } from '../_lib/textbookPrint';
 import s from './TextbookDownload.module.css';
+import { lockPaperViewport, showPaperPages } from '../_lib/paperPreview';
 /** 교재 PDF, as on 대왕고래: choose the range, lay the book out in a frame, then save it through print. */
 export default function TextbookDownload({catalog,domainId,initialOpen=false,embedded=false}:{catalog:Catalog;domainId:string;initialOpen?:boolean;embedded?:boolean}) {
   const [open,setOpen]=useState(initialOpen),[subject,setSubject]=useState(''),[progress,setProgress]=useState<{done:number;total:number}|null>(null),[error,setError]=useState('');
   const [book,setBook]=useState<PrintBook|null>(null),[ready,setReady]=useState(false),[saving,setSaving]=useState(false);
   const [previewScale,setPreviewScale]=useState(1);
+  const pages=useRef<HTMLDivElement>(null);
   const [toolsOpen,setToolsOpen]=useState(false);
   const preview=useRef<HTMLDivElement>(null);
   const frame=useRef<HTMLIFrameElement>(null),abort=useRef<AbortController|null>(null);
   // Cache key of the book on screen, kept until it is paginated and can be stored.
   const cacheKey=useRef('');
+  useEffect(()=>{
+    const doc=frame.current?.contentDocument;
+    if(embedded&&ready&&pages.current&&doc)showPaperPages(pages.current,doc,previewScale);
+  },[embedded,ready,previewScale,book]);
   useEffect(()=>()=>abort.current?.abort(),[]);
   useEffect(()=>{
     const element=preview.current;if(!element)return;
@@ -55,7 +61,8 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     const doc=frame.current?.contentDocument,controller=abort.current;
     if(!doc||!book||!controller||controller.signal.aborted||doc.title!==book.filename||!doc.querySelector("main"))return;
     try {
-      if(book.cached){
+      lockPaperViewport(doc);
+      if(book.cached&&doc.querySelector('.book-sheet')){
         // Already laid out: only wait for its fonts and pictures.
         await Promise.all([doc.fonts.ready,...Array.from(doc.images).map(img=>img.decode().catch(()=>{}))]);
       } else {
@@ -102,7 +109,7 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     win.addEventListener('afterprint',()=>{document.title=title;},{once:true});
     try{win.focus();win.print();}catch{document.title=title;setError('인쇄 창을 열지 못했습니다. 다시 시도해 주세요.');}
   };
-  return <section className={`${s.wrap} ${embedded?s.embedded:''}`}>
+  return <section className={`${s.wrap} ${embedded?s.embedded:''}`} data-app-pdf-v2="true">
     {embedded&&<div className={s.toolbar}><button className={s.island} aria-label="교재 PDF 도구" aria-expanded={toolsOpen} aria-controls="textbook-pdf-tools" onClick={()=>setToolsOpen(!toolsOpen)}>{toolsOpen?<X size={20} strokeWidth={1.5}/>:<SlidersHorizontal size={20} strokeWidth={1.5}/>}</button></div>}
     {!embedded&&<button className={s.trigger} aria-expanded={open} onClick={()=>setOpen(!open)}><Download size={17} strokeWidth={1.6}/>교재 PDF</button>}
     {open && <div id={embedded?"textbook-pdf-tools":undefined} className={`${s.tools} ${!embedded||toolsOpen?s.toolsOpen:''}`} inert={embedded&&!toolsOpen}><div><div className={s.panel}>
@@ -113,6 +120,6 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     </div></div></div>}
     {error&&<div className={s.error} role="alert">{error}<button onClick={()=>void prepare()}>다시 시도</button></div>}
     {embedded&&progress&&<div className={s.loading} role="status"><span>교재를 펼치고 있습니다</span><progress aria-label="교재 준비 진행률" max={progress.total||1} value={progress.done}/></div>}
-    {open && book && <div ref={preview} className={s.preview} aria-busy={!ready}><iframe ref={frame} title="교재 인쇄 미리보기" srcDoc={book.html} onLoad={()=>void loaded()} style={{opacity:ready?1:0,width:'210mm',height:`${100/previewScale}%`,transform:`scale(${previewScale})`}} /></div>}
+    {open && book && <div ref={preview} className={s.preview} aria-busy={!ready}><div ref={pages} hidden={!embedded} aria-label="교재 페이지"/><iframe ref={frame} aria-hidden={embedded} tabIndex={embedded?-1:undefined} title="교재 인쇄 미리보기" srcDoc={book.html} onLoad={()=>void loaded()} style={{opacity:embedded?0:ready?1:0,width:'210mm',...(embedded?{position:'fixed',left:0,top:0,marginLeft:0,height:1123,transform:'none',pointerEvents:'none',zIndex:-1}:{height:`${100/previewScale}%`,transform:`scale(${previewScale})`})}} /></div>}
   </section>;
 }

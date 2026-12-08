@@ -28,11 +28,13 @@ const places = [
 export default function Shell({ children }: { children: ReactNode }) {
   const path = (usePathname() || "/silmo").replace(/\/$/, "") || "/silmo";
   const params = useSearchParams();
+  const [nativeReader, setNativeReader] = useState(false);
   const [mode, setModeState] = useState<Mode>("system");
   const [system, setSystem] = useState(false);
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState("");
   useEffect(() => {
+    setNativeReader(!!(window as unknown as {ReactNativeWebView?: unknown}).ReactNativeWebView);
     try {
       const saved = localStorage.getItem(THEME_KEY);
       if (saved === "light" || saved === "dark" || saved === "system") setModeState(saved);
@@ -50,8 +52,8 @@ export default function Shell({ children }: { children: ReactNode }) {
   }, []);
   const dark = mode === "dark" || (mode === "system" && system);
   const catalog = useLoad(getCatalog, "catalog");
-  // The app opens 교재 PDF in a web view: the tools alone, without the site's header and footer.
-  if (path === "/silmo/books" && params.get("embed") === "app")
+  // The app opens 교재 PDF and 시험지 PDF in a web view: the tools alone, without the site's header and footer.
+  if ((path === "/silmo/books" || path === "/silmo/exam") && (params.get("embed") === "app" || nativeReader))
     return (
       <ThemeContext.Provider value={{ mode, setMode }}>
         <div className={s.shell} data-theme={dark ? "dark" : "light"} lang="ko">

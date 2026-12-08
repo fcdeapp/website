@@ -509,3 +509,10 @@ a.row:hover .rowText > strong, button.row:hover .rowText > strong { color: var(-
 @media (prefers-reduced-motion: reduce) {
   .shell *, .shell *::before { animation: none !important; transition: none !important; }
 }
+
+.pdfToolbar{display:flex;justify-content:flex-end;position:sticky;top:8px;z-index:3;height:0;overflow:visible;pointer-events:none}
+.shell .pdfIsland{display:grid;place-items:center;width:48px;min-width:48px;height:48px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--paper);color:var(--muted);box-shadow:0 3px 16px rgb(0 0 0 / .08);pointer-events:auto}
+.pdfTools{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s var(--ease),opacity .24s ease,padding-top .32s ease}
+.pdfTools>div{min-height:0;overflow:hidden}.pdfToolsOpen{grid-template-rows:1fr;opacity:1;padding-top:56px}
+.embeddedExam{position:relative;padding-bottom:32px}
+@media(prefers-reduced-motion:reduce){.pdfTools{transition:none}}

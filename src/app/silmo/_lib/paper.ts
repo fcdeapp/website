@@ -218,7 +218,7 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 export function paperDocument(body: string, settings: PaperSettings) {
   const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
   const title = `실모 ${settings.formTitle} ${settings.kind === "solutions" ? "정답과 해설" : "문제지"}`;
-  return `<!doctype html><html lang="ko" data-kind="${settings.kind}" data-size="${settings.size}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${typeof location === "undefined" ? "" : h(location.origin)}/"><title>${h(title)}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${PAPER_CSS}${PDF_COPYRIGHT_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${body}</div><main class="pages" id="pages"></main></body></html>`;
+  return `<!doctype html><html lang="ko" data-kind="${settings.kind}" data-size="${settings.size}"><head><meta charset="utf-8"><meta name="viewport" content="width=${settings.size === "A3" ? 1123 : 794},initial-scale=1"><base href="${typeof location === "undefined" ? "" : h(location.origin)}/"><title>${h(title)}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${PAPER_CSS}${PDF_COPYRIGHT_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${body}</div><main class="pages" id="pages"></main></body></html>`;
 }
 
 function el(doc: Document, tag: string, className: string, markup = "") {
