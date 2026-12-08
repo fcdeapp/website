@@ -5,7 +5,8 @@ import { ArrowRight, Bookmark, CalendarCheck, NotebookPen, RotateCcw } from "luc
 import { latestAttempts, useRecords } from "../_lib/store";
 import { useCatalog } from "../_components/Shell";
 import { PaperThumbs } from "./Questions";
-import { Button, Islands, Row, formNumber, url, styles as s } from "../_components/UI";
+import { CourseCover } from "./Books";
+import { Button, Islands, formNumber, url, styles as s } from "../_components/UI";
 
 export default function Home() {
   const catalog = useCatalog();
@@ -73,9 +74,20 @@ export default function Home() {
       )}
 
       <h2>교과서</h2>
-      {catalog.courses.map((c) => (
-        <Row key={c.id} title={c.title} subtitle={`${c.chapters.length}개 단원 · ${c.sectionCount}개 절`} href={url("subject", { course: c.id })} />
-      ))}
+      <div className={s.bookShelf} style={{ marginTop: 18 }}>
+        {catalog.courses.map((c) => {
+          const ids = catalog.sections.filter((x) => x.course === c.id).map((x) => x.id);
+          const done = ids.filter((id) => records["progress:" + id]?.data.completed).length;
+          return (
+            <CourseCover
+              key={c.id}
+              course={c}
+              progress={ids.length ? done / ids.length : 0}
+              href={url("books", { course: c.id })}
+            />
+          );
+        })}
+      </div>
 
       <h2 style={{ marginTop: 48 }}>학습 기록</h2>
       <Islands label="학습 기록" items={[

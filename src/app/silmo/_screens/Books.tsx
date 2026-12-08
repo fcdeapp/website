@@ -1,11 +1,65 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
+import { bookCover } from "../_lib/bookCovers";
+import type { Catalog } from "../_lib/content";
 import { useRecords } from "../_lib/store";
 import { useCatalog } from "../_components/Shell";
 import TextbookDownload from "../_components/TextbookDownload";
 import { Empty, PageHeading, Row, Segmented, url, styles as s } from "../_components/UI";
+
+/** Supplied white A4 illustrated cover, usable as a shelf toggle button or a direct link. */
+export function CourseCover({
+  course,
+  progress = 0,
+  open = false,
+  onClick,
+  href,
+}: {
+  course: Catalog["courses"][number];
+  progress?: number;
+  open?: boolean;
+  onClick?: () => void;
+  href?: string;
+}) {
+  const cover = bookCover(course.id);
+  const label = `${course.title.replace(/(\d)$/, " $1")}, ${course.chapters.length}개 단원 ${course.sectionCount}절`;
+  const cls = `${s.book} ${cover ? s.illustratedBook : ""}`;
+  const body = cover ? (
+    <>
+      <span className={s.coverIllustration}>
+        <Image src={cover} alt="" fill sizes="(min-width: 1100px) 260px, (min-width: 600px) 30vw, 46vw" unoptimized />
+      </span>
+      {progress > 0 && (
+        <span className={s.coverRibbon} aria-label={`${Math.round(progress * 100)}% 완료`}>
+          <i style={{ width: `${Math.min(100, progress * 100)}%` }} />
+        </span>
+      )}
+    </>
+  ) : (
+    <>
+      <span className={s.bookTitle}>{course.title.replace(/(\d)$/, " $1")}</span>
+      <span className={s.bookFoot}>
+        <span>{course.chapters.length}개 단원 · {course.sectionCount}절</span>
+        <b>실모<i>.</i></b>
+      </span>
+    </>
+  );
+  if (href) {
+    return (
+      <Link className={cls} href={href} aria-label={label}>
+        {body}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" className={cls} aria-label={label} aria-expanded={open} onClick={onClick}>
+      {body}
+    </button>
+  );
+}
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -86,13 +140,12 @@ export function Books() {
           const ids = catalog.sections.filter((x) => x.course === course.id).map((x) => x.id);
           const done = ids.filter((id) => records["progress:" + id]?.data.completed).length;
           return (
-            <button type="button" className={s.book} data-tone={String(catalog.courses.indexOf(course) + 1)} aria-expanded={open} onClick={toggle}>
-              <span className={s.bookLetter}>{course.subject === "통합사회" ? "사" : "과"}</span>
-              <span className={s.bookEnglish}>{course.subject === "통합사회" ? "Integrated Social Studies" : "Integrated Science"} {course.title.slice(-1)}</span>
-              <span className={s.bookTitle}>{course.title.replace(/(\d)$/, " $1")}</span>
-              <span className={s.bookFoot}><span>{course.chapters.length}개 단원 · {course.sectionCount}절</span><b>실모<i>.</i></b></span>
-              <span className={s.bookProgress} aria-label={`${done}/${ids.length}절 완료`}><i style={{ width: `${ids.length ? (100 * done) / ids.length : 0}%` }} /></span>
-            </button>
+            <CourseCover
+              course={course}
+              progress={ids.length ? done / ids.length : 0}
+              open={open}
+              onClick={toggle}
+            />
           );
         }}
         contents={(course) => (
