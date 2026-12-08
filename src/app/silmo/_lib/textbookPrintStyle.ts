@@ -1,7 +1,7 @@
 export const textbookPrintCSS = `
 @font-face{font-family:BookSerif;src:url('/silmo/fonts/NanumMyeongjo-Regular.ttf') format('truetype');font-weight:400;font-display:block}
-*{box-sizing:border-box;-webkit-text-size-adjust:none!important;text-size-adjust:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#f4f3f6;color:#232129;font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}body{margin:0;font-size:10.5pt;line-height:1.8}nav{position:sticky;top:0;z-index:2;padding:16px 24px;background:#fff;border-bottom:1px solid #e6e3ec;display:flex;gap:20px;justify-content:space-between;align-items:center}button{background:#efedf5;border:0;border-radius:24px;padding:12px 24px;color:#3a3160;cursor:pointer;font:inherit}button:disabled{color:#8a8496}main{max-width:min(210mm,100%);margin:32px auto;background:white;padding:20mm 22mm}h1,h2,h3,h4{line-height:1.45;break-after:avoid;page-break-after:avoid}h1{font-size:25pt;font-weight:600;margin:0}h2{font-size:16pt;margin:28px 0 12px;color:#4f4380}h3{font-size:12pt;margin:22px 0 10px}h4{font-size:10pt;color:#4f4380;margin:0 0 8px}p{margin:0 0 12px;orphans:3;widows:3}a{color:inherit;text-decoration:none;overflow-wrap:anywhere}ol,ul{padding-left:22px}li{padding-left:4px;margin:5px 0}.cover{break-after:page;margin:-20mm -22mm 0;height:297mm;display:flex;align-items:center;justify-content:center}.cover img{width:100%;height:100%;object-fit:contain}.contents,.lesson,.colophon{break-before:page}.contents .brand{color:#4f4380;border-top:2px solid #4f4380;padding-top:16px}.contents h1{margin-top:48px}.edition,.notice,.caption,figcaption,.references{font-size:9pt;color:#5d5868}.notice{margin:24px 0 40px;max-width:430px}.contents h2{border-bottom:2px solid #4f4380;padding-bottom:12px}.contents ol{list-style:none;padding:0}.contents li{border-bottom:1px solid #e6e3ec;padding:10px 0}.contents a{display:flex;gap:22px}.contents b,.contents a span{color:#4f4380;font-variant-numeric:tabular-nums}.running{border-top:2px solid #4f4380;border-bottom:1px solid #bdb6d6;display:flex;justify-content:space-between;gap:24px;font-size:9pt;padding:8px 0;margin-bottom:32px;color:#5d5868}.lesson-title{display:flex;gap:24px;align-items:baseline;border-bottom:1px solid #bdb6d6;padding-bottom:24px;margin-bottom:28px}.lesson-title>b{color:#4f4380;font-size:36pt;font-weight:600;line-height:1}.lesson-title p{font-size:11pt;color:#8a8496;margin:8px 0 0}.block{margin:14px 0;min-width:0}.block>h2{border-bottom:1px solid #e6e3ec;padding-bottom:8px}aside{border-left:2px solid #bdb6d6;padding:12px 18px;margin:24px 0;background:#f8f7fa}aside.objectives{background:white}aside p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:9.5pt;line-height:1.65;border-top:2px solid #4f4380;border-bottom:1px solid #bdb6d6;margin:16px 0}th{text-align:left;background:#f1eff6;font-weight:600}th,td{padding:9px 10px;border-bottom:1px solid #e6e3ec;overflow-wrap:anywhere;vertical-align:top}td p{margin:0}thead{display:table-header-group}tr{break-inside:avoid}figure{margin:24px 0;break-inside:avoid;max-width:100%}figure>svg{display:block;width:100%;height:auto;max-height:220mm}figure>img{display:block;max-width:100%;max-height:220mm;height:auto;margin:auto;object-fit:contain}figcaption{margin-top:10px}.formula{text-align:center;margin:24px 0;overflow-wrap:anywhere}.katex-display{margin:16px 0;white-space:normal}.katex{font-size:1.1em}dl{margin:12px 0}dl>div{margin:10px 0}dt{font-size:9pt;color:#5d5868}dd{margin:3px 0 0 14px}.references{border-top:1px solid #bdb6d6;margin-top:32px;padding-top:12px}.references li{overflow-wrap:anywhere}.colophon{padding-top:32px}.block img{max-width:100%}sup,sub{font-size:.72em}
-@page{size:A4;margin:20mm 22mm 20mm;@bottom-left{content:none;font-family:sans-serif;font-size:8pt;color:#5d5868;border-top:1px solid #bdb6d6;padding-top:3mm}@bottom-right{content:counter(page);font-size:9pt;color:#4f4380;border-top:1px solid #bdb6d6;padding-top:3mm}}
+*{box-sizing:border-box;-webkit-text-size-adjust:none!important;text-size-adjust:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#f4f4f3;color:#27292a;font-family:Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}body{margin:0;font-size:10.5pt;line-height:1.8}nav{position:sticky;top:0;z-index:2;padding:16px 24px;background:#fff;border-bottom:1px solid #e5e6e5;display:flex;gap:20px;justify-content:space-between;align-items:center}button{background:#f3f4f3;border:0;border-radius:24px;padding:12px 24px;color:#1c1e1f;cursor:pointer;font:inherit}button:disabled{color:#858a89}main{max-width:min(210mm,100%);margin:32px auto;background:white;padding:20mm 22mm}h1,h2,h3,h4{line-height:1.45;break-after:avoid;page-break-after:avoid}h1{font-size:25pt;font-weight:600;margin:0}h2{font-size:16pt;margin:28px 0 12px;color:#1c1e1f}h3{font-size:12pt;margin:22px 0 10px}h4{font-size:10pt;color:#303334;margin:0 0 8px}p{margin:0 0 12px;orphans:3;widows:3}a{color:inherit;text-decoration:none;overflow-wrap:anywhere}ol,ul{padding-left:22px}li{padding-left:4px;margin:5px 0}.cover{break-after:page;margin:-20mm -22mm 0;height:297mm;display:flex;align-items:center;justify-content:center}.cover img{width:100%;height:100%;object-fit:contain}.contents,.lesson,.colophon{break-before:page}.contents .brand{color:#767b7a;border-top:1px solid #303334;padding-top:16px}.contents h1{margin-top:48px}.edition,.notice,.caption,figcaption,.references{font-size:9pt;color:#6e7271}.notice{margin:24px 0 40px;max-width:430px}.contents h2{border-bottom:1px solid #303334;padding-bottom:12px}.contents ol{list-style:none;padding:0}.contents li{border-bottom:1px solid #e8eae8;padding:10px 0}.contents a{display:flex;gap:22px}.contents b,.contents a span{color:#858a89;font-variant-numeric:tabular-nums}.running{border-top:0;border-bottom:1px solid #dfe2df;display:flex;justify-content:space-between;gap:24px;font-size:9pt;padding:8px 0;margin-bottom:32px;color:#767b7a}.lesson-title{display:flex;gap:24px;align-items:baseline;border-bottom:1px solid #dfe2df;padding-bottom:24px;margin-bottom:28px}.lesson-title>b{color:#303334;font-size:36pt;font-weight:600;line-height:1}.lesson-title p{font-size:11pt;color:#767b7a;margin:8px 0 0}.block{margin:14px 0;min-width:0}.block>h2{border-bottom:1px solid #e2e5e2;padding-bottom:8px}aside{border-left:1px solid #c9cdca;padding:12px 18px;margin:24px 0;background:transparent}aside.objectives{background:white}aside p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:9.5pt;line-height:1.65;border-top:1px solid #303334;border-bottom:1px solid #303334;margin:16px 0}th{text-align:left;background:#f8f9f8;font-weight:600}th,td{padding:9px 10px;border-bottom:1px solid #e6e8e6;overflow-wrap:anywhere;vertical-align:top}td p{margin:0}thead{display:table-header-group}tr{break-inside:avoid}figure{margin:24px 0;break-inside:avoid;max-width:100%}figure>svg{display:block;width:100%;height:auto;max-height:220mm}figure>img{display:block;max-width:100%;max-height:220mm;height:auto;margin:auto;object-fit:contain}figcaption{margin-top:10px}.formula{text-align:center;margin:24px 0;overflow-wrap:anywhere}.katex-display{margin:16px 0;white-space:normal}.katex{font-size:1.1em}dl{margin:12px 0}dl>div{margin:10px 0}dt{font-size:9pt;color:#6e7271}dd{margin:3px 0 0 14px}.references{border-top:1px solid #dfe2df;margin-top:32px;padding-top:12px}.references li{overflow-wrap:anywhere}.colophon{padding-top:32px}.block img{max-width:100%}sup,sub{font-size:.72em}
+@page{size:A4;margin:20mm 22mm 20mm;@bottom-left{content:none;font-family:sans-serif;font-size:8pt;color:#767b7a;border-top:1px solid #dfe2df;padding-top:3mm}@bottom-right{content:counter(page);font-size:8.5pt;color:#303334;border-top:1px solid #dfe2df;padding-top:3mm}}
 
 @media print{html,body{background:white}nav{display:none}main{padding:0;margin:0;max-width:none}.cover{margin:0}.lesson-title{padding-bottom:18px;margin-bottom:20px}a{color:inherit}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
@@ -29,100 +29,100 @@ main{overflow-wrap:anywhere}
 .lesson-title>div,.running>span,dl>div>*,.contents a>*{min-width:0}
 dl>div{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 
-/* Workbook pages (실모 colours): a band opener on a lesson's first page, numbered section
-   heads with a rule, highlighter tags, soft rounded boxes and tables, and a MEMO rail beside the
-   text. Gothic type throughout, as in a printed study book. */
+/* Editorial white textbook pages: pure white paper, thin charcoal rules, unboxed numerals,
+   restrained warm-ivory highlights, academic horizontal-rule tables, and an airy outer study margin
+   that harmonises with the white line-art covers. */
 @font-face{font-family:BookSans;src:url('/silmo/fonts/NanumGothic-Regular.ttf') format('truetype');font-weight:400;font-display:block}
 @font-face{font-family:BookSans;src:url('/silmo/fonts/NanumGothic-Bold.ttf') format('truetype');font-weight:700;font-display:block}
 @font-face{font-family:BookSans;src:url('/silmo/fonts/NanumGothic-ExtraBold.ttf') format('truetype');font-weight:800;font-display:block}
-body{font-family:BookSans,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:9.8pt;line-height:1.82;color:#2b2833;letter-spacing:-.01em}
+html{background:#f4f4f3;color:#27292a}
+body{font-family:BookSans,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:9.7pt;line-height:1.84;color:#27292a;letter-spacing:-.01em}
 h1,h2,h3,h4,.running,.brand,.edition,figcaption,.caption,.references,.lesson-title p,th{font-family:BookSans,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 p{margin:0 0 2.6mm}
 
-.running{display:flex;justify-content:space-between;gap:8mm;border:0;border-bottom:.3mm solid #e3e0ec;padding:0 0 2.2mm;margin:0 0 6mm;font-size:7.5pt;color:#857f92;letter-spacing:.02em}
+.running{display:flex;justify-content:space-between;gap:8mm;border:0;border-bottom:.2mm solid #dfe2df;padding:0 0 2mm;margin:0 0 6.5mm;font-size:7.4pt;color:#767b7a;letter-spacing:.01em}
 .running>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.lesson-title{display:block;border:0;padding:0;margin:0 0 8mm}
-.lesson-title .kicker{margin:0 0 2.4mm 1mm;font-size:7.5pt;color:#857f92;letter-spacing:.03em}
-.lesson-title .band{display:flex;align-items:center;gap:4.5mm;min-height:17mm;padding:3mm 6mm 3mm 3.5mm;background:#ece9f4;border-radius:5mm 5mm 0 0;border-bottom:.9mm solid #5d5785}
-.lesson-title .band>b{display:flex;align-items:center;justify-content:center;flex:none;width:12mm;height:12mm;border-radius:50%;background:#fff;border:.35mm solid #bdb6d6;color:#5d5785;font:800 12pt/1 BookSans,sans-serif;letter-spacing:-.02em}
-.lesson-title h1{margin:0;font:800 16pt/1.35 BookSans,'Apple SD Gothic Neo',sans-serif;color:#2e2647;letter-spacing:-.03em}
-.lesson-title .en{margin:2.4mm 0 0 1mm;font-size:8.5pt;color:#857f92}
+.lesson-title{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:5mm;align-items:baseline;position:relative;margin:0 0 8.2mm;padding:4.6mm 0 5mm;border:0;border-top:.32mm solid #303334;border-bottom:.2mm solid #dfe2df;break-inside:avoid}
+.lesson-title::after{content:none;display:none}
+.lesson-title .no{flex:none;min-width:7mm;padding:0;border:0}
+.lesson-title .no b{display:block;font:400 21pt/1 BookSerif,'Nanum Myeongjo',serif;letter-spacing:-.02em;color:#303334;font-variant-numeric:tabular-nums}
+.lesson-title .titles{display:flex;flex-direction:column;min-width:0}
+.lesson-title .kicker{margin:0 0 1.6mm;font-size:7.5pt;color:#767b7a;letter-spacing:.01em}
+.lesson-title h1{margin:0;font:700 16.5pt/1.34 BookSans,'Apple SD Gothic Neo',sans-serif;color:#1c1e1f;letter-spacing:-.03em}
+.lesson-title .en{margin:2mm 0 0;font-size:7.8pt;color:#767b7a;line-height:1.55}
 
-.lesson-main h2{display:flex;align-items:center;gap:2.6mm;margin:7mm 0 3.5mm;padding:0 0 2mm;border:0;border-bottom:.35mm solid #5d5785;font-size:12pt;font-weight:800;line-height:1.4;color:#2e2647;letter-spacing:-.02em}
-.lesson-main .block>h2{border-bottom:.35mm solid #5d5785;padding:0 0 2mm}
-.lesson-main h2 .no{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:7.5mm;height:6mm;padding:0 1.2mm;border-radius:1.2mm;background:#5d5785;color:#fff;font-size:9pt;font-weight:800;letter-spacing:0}
-.lesson-main .block h3{display:table;margin:5mm 0 2.4mm;padding:.5mm 2.6mm;border-radius:1.2mm;background:#fff2b8;color:#3a3420;font-size:10pt;font-weight:800;line-height:1.5}
+.lesson-columns{column-gap:8mm}
+.lesson-main h2{display:flex;align-items:baseline;gap:2.4mm;margin:7.2mm 0 3mm;padding:0 0 1.7mm;border:0;border-bottom:.2mm solid #e2e5e2;font-size:11pt;font-weight:700;line-height:1.44;color:#1c1e1f;letter-spacing:-.02em}
+.lesson-main .block>h2{border-bottom:.2mm solid #e2e5e2;padding:0 0 1.7mm}
+.lesson-main h2 .no{display:inline;flex:none;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:#858a89;font-size:9.2pt;font-weight:400;letter-spacing:0;font-variant-numeric:tabular-nums}
+.lesson-main .block h3{display:block;margin:4.8mm 0 2mm;padding:0;border-radius:0;background:none;color:#1c1e1f;font-size:9.8pt;font-weight:700;line-height:1.5}
 
-aside.objectives{position:relative;margin:3mm 0 6mm;padding:6mm 5mm 3mm;border:.3mm solid #d6d1e6;border-radius:3mm;background:#fff}
-aside.objectives h4{position:absolute;top:-2.7mm;left:4mm;margin:0;padding:.5mm 2.6mm;border-radius:1.2mm;background:#2e2647;color:#fff;font-size:8pt;font-weight:700;line-height:1.4}
-aside.objectives ol{margin:0;padding-left:5mm}
-.lesson-main aside:not(.objectives){margin:5mm 0;padding:4mm 5mm 3mm;border:0;border-radius:3mm;background:#f6f5f9}
-.lesson-main aside:not(.objectives) h4{display:table;margin:0 0 2mm;padding:.3mm 2.2mm;border-radius:1mm;background:#fff;border:.3mm solid #bdb6d6;color:#5d5785;font-size:8pt;font-weight:700}
+aside.objectives{position:relative;margin:3mm 0 6mm;padding:3.4mm 0;border:0;border-top:.25mm solid #303334;border-bottom:.2mm solid #dfe2df;border-radius:0;background:transparent}
+aside.objectives h4{position:static;margin:0 0 1.8mm;padding:0;border-radius:0;background:none;color:#767b7a;font-size:7.8pt;font-weight:700;line-height:1.4}
+aside.objectives ol{margin:0;padding-left:4.6mm}
+.lesson-main aside:not(.objectives){margin:4.4mm 0;padding:.3mm 0 .3mm 3.4mm;border:0;border-left:.32mm solid #c9cdca;border-radius:0;background:none}
+.lesson-main aside:not(.objectives) h4{display:block;margin:0 0 .8mm;padding:0;border-radius:0;background:none;border:0;color:#767b7a;font-size:7.6pt;font-weight:700}
 
-table{border-collapse:separate;border-spacing:0;border:.3mm solid #d6d1e6;border-radius:2.4mm;overflow:hidden;font-size:8.6pt;line-height:1.6;margin:4mm 0}
-th{background:#ece9f4;color:#2e2647;font-weight:700;text-align:center;vertical-align:middle}
-th,td{padding:1.8mm 2.4mm;border:0;border-bottom:.25mm solid #e6e3ee;border-right:.25mm solid #e6e3ee}
-th:last-child,td:last-child{border-right:0}tbody tr:last-child td{border-bottom:0}thead th{border-bottom:.3mm solid #d6d1e6}
+table{border-collapse:collapse;border-spacing:0;border:0;border-top:.3mm solid #303334;border-bottom:.25mm solid #303334;border-radius:0;overflow:visible;font-size:8.5pt;line-height:1.62;margin:4.4mm 0}
+th{background:#f8f9f8;color:#1c1e1f;font-weight:700;text-align:left;vertical-align:middle}
+th,td{padding:1.7mm 2.2mm;border:0;border-bottom:.18mm solid #e6e8e6}
+tbody tr:last-child td{border-bottom:0}thead th{border-bottom:.22mm solid #767b7a}
 th,td,h1,h2,h3,h4,.running,.book-page-number{word-break:keep-all}
-.lesson-main table{font-size:8.4pt}.lesson-main th,.lesson-main td{padding:1.6mm 2.2mm}
-figure{margin:5mm 0}figcaption{font-size:7.8pt;color:#857f92;text-align:center}
-dl>div{gap:4mm}dt{color:#5d5785;font-weight:700;font-size:8.6pt}
+.lesson-main table{font-size:8.4pt}.lesson-main th,.lesson-main td{padding:1.6mm 2.1mm}
+figure{margin:5.5mm 0}figcaption{font-size:7.8pt;color:#6e7271;text-align:center}
+dl>div{gap:4mm}dt{color:#1c1e1f;font-weight:700;font-size:8.6pt}
 
-.lesson-margin{position:relative;align-self:start;border:0;border-radius:5mm;background:#f4f3f7;padding:11mm 4mm 5mm;font-size:8.2pt;line-height:1.7;color:#3d3a46}
-.lesson-margin::before{content:'MEMO';position:absolute;top:4mm;left:0;right:0;text-align:center;font:800 7.5pt/1 BookSans,sans-serif;letter-spacing:.24em;color:#857f92}
+.lesson-margin{position:relative;align-self:start;border:0;border-radius:0;background:transparent;padding:.4mm 0 0;font-size:8.1pt;line-height:1.72;color:#4a4e4e}
+.lesson-margin::before{content:none;display:none}
 .lesson-margin aside{margin:0 0 5mm;padding:0;border:0;background:none}
-.lesson-margin h2,.lesson-margin h4{display:table;margin:0 auto 2.6mm;padding:.5mm 2.6mm;border:0;border-radius:1.2mm;background:#5d5785;color:#fff;font-size:7.5pt;font-weight:700;line-height:1.4}
-.lesson-margin ol{padding-left:4mm}.lesson-margin li{margin:1.6mm 0}
+.lesson-margin h2,.lesson-margin h4{display:block;margin:0 0 2.4mm;padding:2mm 0 0;border:0;border-top:.28mm solid #303334;border-radius:0;background:none;color:#1c1e1f;font-size:8pt;font-weight:700;line-height:1.4;letter-spacing:-.01em;text-align:left}
+.lesson-margin ol{padding-left:4mm;color:#4a4e4e}.lesson-margin li{margin:1.6mm 0}.lesson-margin li::marker{color:#858a89}
 
-.contents .brand{border-top:.9mm solid #5d5785;color:#5d5785;font-weight:800;letter-spacing:.04em}
-.contents h1{font-weight:800;color:#2e2647;letter-spacing:-.03em}
-.contents h2{border-bottom:.35mm solid #5d5785;color:#2e2647}
-.contents h3{color:#2e2647;font-weight:800}.contents h3 b{display:inline-flex;align-items:center;justify-content:center;min-width:7mm;height:5.6mm;margin-right:1.6mm;border-radius:1.2mm;background:#5d5785;color:#fff;font-size:8pt}
-.contents li{border-color:#ebe8f1}.contents a span{color:#5d5785;font-weight:700}
+.contents .brand{border-top:.32mm solid #303334;padding-top:3.5mm;color:#767b7a;font-size:8.5pt;font-weight:700;letter-spacing:.02em}
+.contents h1{margin-top:9mm;font-size:20pt;font-weight:700;color:#1c1e1f;letter-spacing:-.03em}
+.contents .edition{color:#767b7a;font-size:8.5pt}
+.contents .notice{color:#5a5e5e;font-size:8pt;margin:4mm 0 8mm}
+.contents h2{font-size:9.5pt;font-weight:700;border-bottom:.25mm solid #303334;padding-bottom:2mm;color:#1c1e1f;margin:0 0 3.5mm}
+.contents h3{display:flex;align-items:baseline;gap:2mm;margin:5mm 0 1.6mm;font-size:9.2pt;color:#1c1e1f;font-weight:700}
+.contents h3 b{display:inline;min-width:0;height:auto;margin:0;padding:0;border-radius:0;background:none;color:#858a89;font-size:8.4pt;font-weight:400;font-variant-numeric:tabular-nums}
+.contents li{border-color:#e8eae8;padding:1.4mm 0;font-size:8.6pt}.contents a span{color:#858a89;font-weight:400;font-variant-numeric:tabular-nums}
 
-.glossary{margin:2mm 0 4mm}.glossary>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4mm;margin:0;padding:2.2mm 0;border-bottom:.25mm solid #ebe8f1}
-.glossary dt{font-size:9.2pt;font-weight:800;color:#2e2647}.glossary dt small{display:block;margin-top:.4mm;font-size:7.8pt;font-weight:400;color:#857f92}.glossary dd{margin:0}.glossary dd p{margin:0}
+.glossary{margin:2mm 0 4mm}.glossary>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4mm;margin:0;padding:2.2mm 0;border-bottom:.18mm solid #e8eae8}
+.glossary dt{font-size:9pt;font-weight:700;color:#1c1e1f}.glossary dt small{display:block;margin-top:.4mm;font-size:7.8pt;font-weight:400;color:#767b7a}.glossary dd{margin:0}.glossary dd p{margin:0}
 
-/* Textbook opener, emphasis and review questions (실모 colour). */
-.lesson-title{position:relative;margin:-20mm -22mm 10mm;padding:0;border:0;break-inside:avoid}
-.lesson-title .band{display:flex;align-items:stretch;gap:6mm;min-height:0;margin:0;padding:13mm 22mm 8mm;background:#3a3160;color:#fff;border:0;border-radius:0 0 16mm 0}
-.lesson-title::after{content:'';display:block;height:2.2mm;margin-right:38%;background:#bdb6d6;border-radius:0 0 2.2mm 0}
-.lesson-title .no{display:flex;flex-direction:column;justify-content:flex-end;flex:none;padding-right:6mm;border-right:.3mm solid rgb(255 255 255 / .35)}
-.lesson-title .no small{font:800 6.5pt/1 BookSans,sans-serif;letter-spacing:.28em;color:#bdb6d6;margin-bottom:2mm}
-.lesson-title .no b{font:800 30pt/1 BookSans,sans-serif;letter-spacing:-.02em;color:#fff}
-.lesson-title .titles{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
-.lesson-title .kicker{margin:0 0 2.2mm;font-size:7.5pt;color:#d3cde6;letter-spacing:.03em}
-.lesson-title h1{margin:0;font:800 18pt/1.3 BookSans,'Apple SD Gothic Neo',sans-serif;color:#fff;letter-spacing:-.03em}
-.lesson-title .en{margin:1.8mm 0 0;font-size:8.5pt;color:#d3cde6}
-
-/* Emphasis as a printed textbook marks it: the term in bold where it is introduced, its English
-   gloss in a quieter colour, and a soft highlighter under what matters most. */
-.lesson-main strong{font-weight:800;color:#2e2647}
-.lesson-main .key-term{font-weight:800;color:#2e2647}
-.lesson-main .technical-term{color:#5d5785;font-size:.9em}
-.lesson-main mark{background:linear-gradient(transparent 56%,#ffeaa3 56%,#ffeaa3 92%,transparent 92%);color:inherit;padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lesson-main mark.definition{background:linear-gradient(transparent 56%,#fff1bd 56%,#fff1bd 92%,transparent 92%)}
-.reading-point{margin:5mm 0;padding:3.6mm 5mm 1.4mm;border-left:1.2mm solid #5d5785;border-radius:0 3mm 3mm 0;background:#f6f5f9}
-.reading-point p:first-child>strong:first-child{display:inline-block;margin-right:1.6mm;padding:.1mm 2.2mm;border-radius:1.2mm;background:#5d5785;color:#fff;font-size:8pt;line-height:1.6}
+/* Emphasis as a fine printed textbook marks it: key terms in crisp deep ink, English glosses in
+   quiet grey, and a subtle warm-paper highlight under essential definitions. */
+.lesson-main strong{font-weight:700;color:#191b1c}
+.lesson-main .key-term{font-weight:700;color:#191b1c}
+.lesson-main .technical-term{color:#767b7a;font-size:.88em;font-weight:400}
+.lesson-main mark{background:linear-gradient(transparent 60%,#f2eee0 60%,#f2eee0 92%,transparent 92%);color:inherit;padding:0 .03em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lesson-main mark.definition{background:linear-gradient(transparent 60%,#f5f2e6 60%,#f5f2e6 92%,transparent 92%)}
+.reading-point{margin:4.5mm 0;padding:.4mm 0 .4mm 3.4mm;border-left:.32mm solid #767b7a;border-radius:0;background:none}
+.reading-point p:first-child>strong:first-child{display:inline;margin-right:1.6mm;padding:0;border-radius:0;background:none;color:#1c1e1f;font-size:inherit;line-height:inherit}
 
 /* 확인 문제: questions set as on an exam paper, answers upside down at the page foot. */
 .review{--u:.74mm;--body-size:4.25;--table-size:3.6;margin-top:9mm;font-family:BookSerif,'Nanum Myeongjo',serif;color:#111}
-.lesson-main .review-head{display:flex;align-items:center;gap:3mm;margin:0 0 5mm;padding:0;border:0;font-family:BookSans,sans-serif}
-.lesson-main .review-head span{display:inline-block;padding:1.1mm 4mm;border-radius:5mm 5mm 5mm 0;background:#2e2647;color:#fff;font-size:10pt;font-weight:800}
-.lesson-main .review-head::after{content:'';flex:1;height:.35mm;background:#2e2647}
-.review-item{margin:0 0 6mm;padding:0 0 4mm;border-bottom:.25mm dashed #d6d1e6}
+.lesson-main .review-head{display:block;margin:0 0 4.5mm;padding:2.4mm 0 0;border:0;border-top:.3mm solid #303334;font-family:BookSans,sans-serif;font-size:10pt;font-weight:700;color:#1c1e1f;letter-spacing:-.01em}
+.lesson-main .review-head span{display:inline;padding:0;border-radius:0;background:none;color:inherit;font:inherit}
+.lesson-main .review-head::after{content:none;display:none}
+.review-item{margin:0 0 5.5mm;padding:0 0 4mm;border-bottom:.18mm solid #e6e8e6}
 .review-item:last-child{border-bottom:0}
 .review .q{padding-bottom:0;color:#111}
 .review table{border-collapse:collapse!important;border-radius:0!important;border:0!important;overflow:visible!important;margin:0 auto!important}
 .review th,.review td{background:none!important;color:#111!important;border:.25mm solid #111!important}
-.review aside{margin:2mm 0 0!important;padding:0!important;background:none!important;font-size:7.5pt;color:#666}
-.answer-key{position:absolute;right:22mm;bottom:15.5mm;display:flex;align-items:center;gap:2.6mm;padding:1mm 2.6mm;border:.25mm solid #d6d1e6;border-radius:1.6mm;background:#fff;transform:rotate(180deg);font:7.5pt/1.4 BookSans,sans-serif;color:#5f5a6b;white-space:nowrap}
-.answer-key b{font-weight:800;color:#2e2647}
+.review aside{margin:2mm 0 0!important;padding:0!important;border:0!important;background:none!important;font-size:7.5pt;color:#666}
+.answer-key{position:absolute;right:22mm;bottom:15.5mm;display:flex;align-items:center;gap:2.4mm;padding:.8mm 2mm;border:.18mm solid #dfe2df;border-radius:0;background:#fff;transform:rotate(180deg);font:7.3pt/1.4 BookSans,sans-serif;color:#6e7271;white-space:nowrap}
+.answer-key b{font-weight:700;color:#303334}
+
+.references{border-top:.2mm solid #dfe2df;margin-top:8mm;padding-top:3mm;color:#6e7271;font-size:7.8pt}
+.references h3{font-size:8pt;font-weight:700;color:#303334;margin:0 0 1.8mm}
+.colophon h2{font-size:11pt;font-weight:700;color:#1c1e1f;border-bottom:.25mm solid #303334;padding-bottom:2mm;margin:0 0 4mm}
+.colophon p{font-size:8.4pt;color:#5a5e5e;line-height:1.75}
 
 /* Figures shipped as SVG files: centred on a white plate, title as the caption. */
 .book-figure{margin:6mm 0;text-align:center;break-inside:avoid}
 .book-figure>svg{display:block;width:100%;max-width:150mm;height:auto;max-height:150mm;margin:0 auto}
-.book-figure figcaption{margin-top:2.6mm;font-size:8pt;color:#5f5a6b}
-.book-figure figcaption b{font-weight:700;color:#2e2647}
+.book-figure figcaption{margin-top:2.4mm;font-size:7.8pt;color:#6e7271}
+.book-figure figcaption b{font-weight:600;color:#303334}
 `;
