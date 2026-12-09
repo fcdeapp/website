@@ -83,7 +83,7 @@ export function ExamPreview({
     lockPaperViewport(d, settings.size === "A3" ? 1123 : 794);
     try {
       await Promise.all([
-        ...["16px SM", "bold 16px SM", "16px SG", "bold 16px SG", "800 16px SG", '16px "Black Han Sans"', '800 16px "Nanum Myeongjo"', "bold 16px Tinos"].map((f) => d.fonts.load(f, "가1")),
+        ...["16px SM", "bold 16px SM", "16px SG", "bold 16px SG", "800 16px SG", "bold 16px Tinos"].map((f) => d.fonts.load(f, "가1")),
         ...Array.from(d.images).map((img) => img.decode().catch(() => {})),
       ]);
       await d.fonts.ready;

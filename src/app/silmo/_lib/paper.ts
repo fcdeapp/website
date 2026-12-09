@@ -3,15 +3,19 @@ import type { Question, Solution } from "./types";
 import { html as h, runsHTML as t, tidy } from "./text";
 import { PDF_COPYRIGHT_CSS, pdfCopyrightMarkup } from "./pdfCopyright";
 
-const FONTS = "https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@800&family=Tinos:wght@700&display=block";
-
 /**
  * 실모 모의고사 as a printed 수능 탐구 booklet: the first page carries the title block (교시 oval,
  * 영역 title, 성명·수험 번호 boxes) and the subject tab on its edge; later pages carry the running
  * head (folio and subject on the outer side, the 영역 in the middle); two columns with a rule
  * between them; the folio n/N at the foot; the reminder box at the end.
  *
- * Measured in A3 millimetres through --u; A4 is the same page reduced by 1/√2.
+ * Measured in A3 millimetres through --u, from the 평가원's own 탐구 문제지 (A3 PDF): type area
+ * 31–266 mm across, rule under the head at 52 mm (87 mm on the first page), columns down to 376.5 mm,
+ * body 명조 at 11.2 pt with 17.1 pt leading, 영역 titles in a heavy 고딕, the folio n/N in a box.
+ * A4 is the same page reduced by 1/√2.
+ *
+ * Every face is served from /silmo/fonts and is one the app's offline PDF printer embeds too
+ * (SM, SG 400/700/800, Tinos 700), so the preview, the web PDF and the app PDF set the same type.
  */
 export type PaperSize = "A4" | "A3";
 export type PaperKind = "questions" | "solutions";
@@ -105,6 +109,7 @@ export const PAPER_CSS = `
 @font-face { font-family: "SG"; src: url("/silmo/fonts/NanumGothic-Regular.ttf"); font-weight: 400 }
 @font-face { font-family: "SG"; src: url("/silmo/fonts/NanumGothic-Bold.ttf"); font-weight: 700 }
 @font-face { font-family: "SG"; src: url("/silmo/fonts/NanumGothic-ExtraBold.ttf"); font-weight: 800 }
+@font-face { font-family: "Tinos"; src: url("/silmo/fonts/Tinos-Bold.ttf"); font-weight: 700 }
 :root { --u: 1mm; color-scheme: light }
 :root[data-size="A4"] { --u: 0.70711mm }
 * { box-sizing: border-box; -webkit-text-size-adjust: none !important; text-size-adjust: none !important }
@@ -113,19 +118,19 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 #src { position: absolute; left: -10000px; top: 0; visibility: hidden }
 .pages { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 0 32px }
 .page { position: relative; width: calc(var(--u) * 297); height: calc(var(--u) * 420); background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / .08), 0 8px 28px rgb(0 0 0 / .08); flex: none }
-.inner { position: absolute; left: calc(var(--u) * 22); right: calc(var(--u) * 22); top: calc(var(--u) * 18); bottom: calc(var(--u) * 26); display: flex; flex-direction: column }
+.inner { position: absolute; left: calc(var(--u) * 31); right: calc(var(--u) * 31); top: calc(var(--u) * 33); bottom: calc(var(--u) * 43.5); display: flex; flex-direction: column }
 .g { font-family: "SG", "Nanum Gothic", sans-serif }
 
 /* First page: title block. */
 .fh { flex: none; position: relative; height: calc(var(--u) * 49); border-bottom: calc(var(--u) * .4) solid #000 }
-.fh-top { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "SG", sans-serif; font-weight: 400; font-size: calc(var(--u) * 6.9); line-height: 1; letter-spacing: -.01em; word-spacing: .18em }
-.fh-folio { position: absolute; right: calc(var(--u) * 1.5); top: calc(var(--u) * -3.2); font-family: Tinos, "Times New Roman", serif; font-weight: 700; font-size: calc(var(--u) * 13.5); line-height: 1 }
-.fh-title { position: absolute; left: 0; right: 0; top: calc(var(--u) * 12.6); height: calc(var(--u) * 16); display: flex; align-items: center; justify-content: center }
-.fh-period { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: calc(var(--u) * 34.5); height: calc(var(--u) * 12); border: calc(var(--u) * .25) solid #000; border-radius: calc(var(--u) * 6); display: flex; align-items: center; justify-content: center; gap: .32em; font-family: "SM", "Nanum Myeongjo", serif; font-weight: 700; font-size: calc(var(--u) * 7.2); line-height: 1; letter-spacing: -.02em }
-.fh-title h1 { margin: 0; display: flex; align-items: baseline; font-family: "Black Han Sans", "SG", sans-serif; font-weight: 400; font-size: calc(var(--u) * 15.6); line-height: 1; letter-spacing: .02em; word-spacing: .12em }
-.fh-title h1 span { font-family: "SG", sans-serif; font-weight: 400; font-size: .74em; letter-spacing: 0; margin-left: .06em }
-.fh-boxes { position: absolute; left: 0; right: 0; top: calc(var(--u) * 35.2); display: flex; justify-content: center; gap: calc(var(--u) * 6); font-family: "SG", sans-serif; font-weight: 400; font-size: calc(var(--u) * 5.6); line-height: 1 }
-.fh-box { display: flex; height: calc(var(--u) * 10.1); border: calc(var(--u) * .22) solid #000 }
+.fh-top { position: absolute; left: 0; right: 0; top: calc(var(--u) * 3.8); text-align: center; font-family: "SG", sans-serif; font-weight: 400; font-size: calc(var(--u) * 6.83); line-height: 1; letter-spacing: -.01em; word-spacing: .18em }
+.fh-folio { position: absolute; right: 0; top: calc(var(--u) * -1.4); font-family: Tinos, "Times New Roman", serif; font-weight: 700; font-size: calc(var(--u) * 13.5); line-height: 1 }
+.fh-title { position: absolute; left: 0; right: 0; top: calc(var(--u) * 16.4); height: calc(var(--u) * 13.7); display: flex; align-items: center; justify-content: center }
+.fh-period { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: calc(var(--u) * 32.5); height: calc(var(--u) * 13); border: calc(var(--u) * .25) solid #000; border-radius: calc(var(--u) * 6.5); display: flex; align-items: center; justify-content: center; gap: .32em; font-family: "SM", "Nanum Myeongjo", serif; font-weight: 700; font-size: calc(var(--u) * 7); line-height: 1; letter-spacing: -.02em }
+.fh-title h1 { margin: 0; display: flex; align-items: baseline; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 13.7); line-height: 1; letter-spacing: -.01em }
+.fh-title h1 span { font-weight: 700; font-size: .77em; letter-spacing: 0; margin-left: .08em }
+.fh-boxes { position: absolute; left: 0; right: 0; top: calc(var(--u) * 36.3); display: flex; justify-content: center; gap: calc(var(--u) * 5.4); font-family: "SG", sans-serif; font-weight: 400; font-size: calc(var(--u) * 5.36); line-height: 1 }
+.fh-box { display: flex; height: calc(var(--u) * 9.4); border: calc(var(--u) * .22) solid #000 }
 .fh-box > * { display: flex; align-items: center; justify-content: center; flex: none; height: 100% }
 .fh-box .label { padding: 0 calc(var(--u) * 2) }
 .fh-box .label + * { border-left: calc(var(--u) * .22) solid #000 }
@@ -135,33 +140,38 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 .fh-box .dash { width: calc(var(--u) * 7.9); border-left: calc(var(--u) * .22) solid #000; border-right: calc(var(--u) * .22) solid #000 }
 .fh-box .dash::before { content: ""; width: calc(var(--u) * 3.6); border-top: calc(var(--u) * .2) solid #000 }
 .fh-form .label { padding: 0 calc(var(--u) * 4) }
-.tab { position: absolute; left: calc(var(--u) * 280.4); top: calc(var(--u) * 16.4); width: calc(var(--u) * 10.6); height: calc(var(--u) * 47); border-radius: calc(var(--u) * 1.4); background: linear-gradient(#e4e4e4 0 calc(var(--u) * 2.4), #b5b5b5 calc(var(--u) * 2.4)); display: flex; align-items: center; justify-content: center; padding-top: calc(var(--u) * 2.4) }
-.tab span { writing-mode: vertical-rl; text-orientation: upright; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 4.6); letter-spacing: .12em; color: #000 }
-.first .inner { top: calc(var(--u) * 26) }
+.tab { position: absolute; left: calc(var(--u) * 271); top: calc(var(--u) * 38); width: calc(var(--u) * 10.1); height: calc(var(--u) * 43.6); border-radius: calc(var(--u) * 1.2); background: linear-gradient(#e5e5e5 0 calc(var(--u) * 2.1), #b2b2b2 calc(var(--u) * 2.1)); display: flex; align-items: center; justify-content: center; padding-top: calc(var(--u) * 2.1) }
+.tab span { writing-mode: vertical-rl; text-orientation: upright; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 4.93); letter-spacing: .2em; color: #fff }
+.first .inner { top: calc(var(--u) * 38) }
 
 /* Later pages: the running head. */
 .head { position: relative; flex: none; height: calc(var(--u) * 19); border-bottom: calc(var(--u) * .4) solid #000; display: flex; align-items: flex-end; padding-bottom: calc(var(--u) * 2.6) }
-.head .area { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 2.6); text-align: center; font-family: "Black Han Sans", "SG", sans-serif; font-size: calc(var(--u) * 8.4); line-height: 1; letter-spacing: .03em; word-spacing: .1em }
-.head .side { display: flex; align-items: flex-end; gap: calc(var(--u) * 2.4); position: relative; z-index: 1 }
+.head .area { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 2.6); text-align: center; font-family: "SG", sans-serif; font-weight: 800; font-size: calc(var(--u) * 9.1); line-height: 1; letter-spacing: -.01em }
+.head .side { display: flex; align-items: flex-end; gap: calc(var(--u) * 3.4); position: relative; z-index: 1 }
 .odd .head .side { margin-left: auto }
 .head .folio { font-family: Tinos, "Times New Roman", serif; font-weight: 700; font-size: calc(var(--u) * 13.5); line-height: .76 }
-.head .subj { font-family: "SG", sans-serif; font-size: calc(var(--u) * 5.2); line-height: 1 }
-.odd .head .subj { background: #b5b5b5; padding: calc(var(--u) * 1.4) calc(var(--u) * 3); font-weight: 700 }
-.foot { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -14); text-align: center; font-family: Tinos, "Times New Roman", serif; font-weight: 700; font-size: calc(var(--u) * 4.4); letter-spacing: .02em }
+.head .subj { font-family: "SG", sans-serif; font-weight: 700; font-size: calc(var(--u) * 7.6); line-height: 1; padding-bottom: calc(var(--u) * .3) }
+.odd .head .subj { background: #b2b2b2; border-right: calc(var(--u) * 1.6) solid #e5e5e5; color: #fff; font-weight: 800; font-size: calc(var(--u) * 6.85); padding: calc(var(--u) * 1.6) calc(var(--u) * 4.2); margin-bottom: calc(var(--u) * -.2) }
+.odd .head .side { gap: calc(var(--u) * 2.8) }
+/* The folio n/N in a box split by a diagonal, centred under the columns. */
+.foot { position: absolute; left: 50%; bottom: calc(var(--u) * -13); width: calc(var(--u) * 17.8); height: calc(var(--u) * 7.8); margin-left: calc(var(--u) * -8.9); border: calc(var(--u) * .15) solid #000; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cline x1='0' y1='100' x2='100' y2='0' stroke='black' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; font-family: Tinos, "Times New Roman", serif; font-weight: 700; font-size: calc(var(--u) * 5.07); line-height: 1 }
+.foot b { position: absolute; font-weight: 700 }
+.foot b:first-child { left: calc(var(--u) * 1.3); top: calc(var(--u) * .5) }
+.foot b:last-child { right: calc(var(--u) * 1.3); bottom: calc(var(--u) * .4) }
 
 /* Two columns with a rule between them. */
-.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; border-bottom: calc(var(--u) * .35) solid #000 }
-.col { position: relative; min-width: 0; min-height: 0; padding: calc(var(--u) * 6) calc(var(--u) * 5.5) calc(var(--u) * 4) 0; overflow: hidden; display: flex; flex-direction: column; gap: calc(var(--u) * 10) }
-.col + .col { padding: calc(var(--u) * 6) 0 calc(var(--u) * 4) calc(var(--u) * 5.5); border-left: calc(var(--u) * .3) solid #000 }
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr }
+.col { position: relative; min-width: 0; min-height: 0; padding: calc(var(--u) * 4.2) calc(var(--u) * 5.4) calc(var(--u) * 1) 0; overflow: hidden; display: flex; flex-direction: column; gap: calc(var(--u) * 10) }
+.col + .col { padding: calc(var(--u) * 4.2) 0 calc(var(--u) * 1) calc(var(--u) * 5.4); border-left: calc(var(--u) * .3) solid #000 }
 .col.spread { justify-content: space-between }
 
-.q { position: relative; flex: none; font-size: calc(var(--u) * 4.05); line-height: 1.68; letter-spacing: -.04em; word-break: keep-all; overflow-wrap: anywhere; text-align: justify }
+.q { position: relative; flex: none; font-size: calc(var(--u) * 4.05); line-height: 1.49; letter-spacing: -.05em; word-break: keep-all; overflow-wrap: anywhere; text-align: justify }
 .q p { margin: 0 }
 .q u { text-underline-offset: .18em; text-decoration-thickness: .06em }
 .q sup, .q sub { position: relative; font-size: .66em; line-height: 0; vertical-align: baseline; letter-spacing: 0 }
 .q sup { top: -.5em } .q sub { bottom: -.22em }
-.stem { display: flex; gap: .45em }
-.stem .no { flex: none; font-family: "SG", sans-serif; font-weight: 800 }
+.stem { display: flex; align-items: baseline; gap: .4em }
+.stem .no { flex: none; font-family: "SM", serif; font-weight: 700; font-size: 1.13em; letter-spacing: -.02em }
 .pts { white-space: nowrap; margin-left: .3em; font-family: "SG", sans-serif; font-weight: 700; font-size: .92em }
 .fig { margin: calc(var(--u) * 3.4) 0; text-align: center }
 .fig svg { display: inline-block; max-width: 100%; color: #000; font-family: inherit }
@@ -182,7 +192,7 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 .opts.list p + p { margin-top: calc(var(--u) * .9) }
 
 /* The reminder at the end of the paper. */
-.check { flex: none; margin-top: auto; align-self: flex-end; width: 86%; border: calc(var(--u) * .35) solid #000; padding: calc(var(--u) * 3) calc(var(--u) * 4); font-family: "SG", sans-serif; font-size: calc(var(--u) * 3.5); line-height: 1.6 }
+.check { flex: none; margin-top: auto; align-self: flex-end; width: 100%; border: calc(var(--u) * .35) solid #000; padding: calc(var(--u) * 3) calc(var(--u) * 4); font-family: "SG", sans-serif; font-size: calc(var(--u) * 3.78); line-height: 1.6 }
 .check b { font-weight: 800; display: block; margin-bottom: calc(var(--u) * 1) }
 .check .pdf-copyright, .col > .pdf-copyright { font-size: calc(var(--u) * 2.9); line-height: 1.7; margin-top: calc(var(--u) * 4); padding-top: calc(var(--u) * 3.5); gap: calc(var(--u) * 4) }
 .check .pdf-copyright small, .check .pdf-copyright .copyright-contact, .col > .pdf-copyright small, .col > .pdf-copyright .copyright-contact { font-size: calc(var(--u) * 2.6) }
@@ -218,7 +228,7 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 export function paperDocument(body: string, settings: PaperSettings) {
   const sheet = settings.size === "A3" ? "297mm 420mm" : "210mm 297mm";
   const title = `실모 ${settings.formTitle} ${settings.kind === "solutions" ? "정답과 해설" : "문제지"}`;
-  return `<!doctype html><html lang="ko" data-kind="${settings.kind}" data-size="${settings.size}"><head><meta charset="utf-8"><meta name="viewport" content="width=${settings.size === "A3" ? 1123 : 794},initial-scale=1"><base href="${typeof location === "undefined" ? "" : h(location.origin)}/"><title>${h(title)}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${PAPER_CSS}${PDF_COPYRIGHT_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${body}</div><main class="pages" id="pages"></main></body></html>`;
+  return `<!doctype html><html lang="ko" data-kind="${settings.kind}" data-size="${settings.size}"><head><meta charset="utf-8"><meta name="viewport" content="width=${settings.size === "A3" ? 1123 : 794},initial-scale=1"><base href="${typeof location === "undefined" ? "" : h(location.origin)}/"><title>${h(title)}</title><style>${PAPER_CSS}${PDF_COPYRIGHT_CSS}@page{size:${sheet};margin:0}</style><style id="fit"></style></head><body><div id="src">${body}</div><main class="pages" id="pages"></main></body></html>`;
 }
 
 function el(doc: Document, tag: string, className: string, markup = "") {
@@ -322,7 +332,7 @@ export function layoutPaper(doc: Document, settings: PaperSettings) {
     }
   }
   const total = pages.children.length;
-  pages.querySelectorAll(".foot").forEach((foot, i) => { foot.textContent = `${i + 1}/${total}`; });
+  pages.querySelectorAll(".foot").forEach((foot, i) => { foot.innerHTML = `<b>${i + 1}</b><b>${total}</b>`; foot.setAttribute("aria-label", `${i + 1}/${total}`); });
   if (fit) fit.textContent = zoom;
   return { pages: total };
 }

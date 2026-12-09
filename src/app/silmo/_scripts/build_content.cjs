@@ -73,8 +73,11 @@ if (font) fs.copyFileSync(font, path.join(out, "fonts/NanumMyeongjo-Regular.ttf"
 const fontDirs = [
   ...(datasetAt >= 0 ? ["통합과학 데이터셋 제작", "통합사회 데이터셋 제작"].map((d) => path.join(path.resolve(args[datasetAt + 1]), d, "문제/공통규격/fonts")) : []),
   path.join(site, "public/daewanggorae/fonts"),
+  path.join(app, "assets/fonts/source"),
+  path.join(app, "assets/fonts"),
 ];
-for (const name of ["NanumMyeongjo-Bold.ttf", "NanumGothic-Regular.ttf", "NanumGothic-Bold.ttf", "NanumGothic-ExtraBold.ttf", "OFL-NanumGothic.txt", "OFL-NanumMyeongjo.txt"]) {
+// Tinos sets the folios, as in the app's PDF printer; every face is served here so the paper needs no web-font service.
+for (const name of ["NanumMyeongjo-Bold.ttf", "NanumGothic-Regular.ttf", "NanumGothic-Bold.ttf", "NanumGothic-ExtraBold.ttf", "Tinos-Bold.ttf", "OFL-NanumGothic.txt", "OFL-NanumMyeongjo.txt", "OFL-Tinos.txt"]) {
   const from = fontDirs.map((d) => path.join(d, name)).find((p) => fs.existsSync(p));
   if (from) fs.copyFileSync(from, path.join(out, "fonts", name));
 }
