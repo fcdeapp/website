@@ -134,7 +134,13 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
       let page:HTMLElement,col:HTMLElement,columns:HTMLElement,index=0;
       const nextPage=()=>{page=sheet(false,'목차');const container=section.cloneNode(false) as HTMLElement;page.append(container);for(const h of Array.from(section.children).filter(x=>x!==entries))container.append(h.cloneNode(true));columns=doc.createElement('div');columns.className='contents-columns';container.append(columns);col=doc.createElement('div');columns.append(col);index=0;};
       nextPage();flow(rows,()=>col!,()=>page!,()=>{if(index===0){col=doc.createElement('div');columns.append(col);index=1;}else nextPage();});
-    }else{const label=section.matches('.colophon')?'자료 안내':section.matches('.book-references')?'참고자료':bookTitle;let page=sheet(false,label),column=section.cloneNode(false) as HTMLElement;page.append(column);flow(Array.from(section.children) as HTMLElement[],()=>column,()=>page,()=>{page=sheet(false,label);column=section.cloneNode(false) as HTMLElement;page.append(column);});}
+    }else if(section.matches('.book-references')){
+      // Sources flow down the left column, then the right, then onto the next page; the heading opens the first page only.
+      const items=Array.from(section.querySelectorAll<HTMLElement>('.ref-item'));
+      let page:HTMLElement,col:HTMLElement,columns:HTMLElement,index=0,first=true;
+      const nextPage=()=>{page=sheet(false,'참고자료');const container=section.cloneNode(false) as HTMLElement;page.append(container);if(first){const h=section.querySelector('h2');if(h)container.append(h.cloneNode(true));first=false;}columns=doc.createElement('div');columns.className='ref-columns';container.append(columns);col=doc.createElement('div');col.className='ref-col';columns.append(col);index=0;};
+      nextPage();flow(items,()=>col!,()=>page!,()=>{if(index===0){col=doc.createElement('div');col.className='ref-col';columns.append(col);index=1;}else nextPage();});
+    }else{const label=section.matches('.colophon')?'자료 안내':bookTitle;let page=sheet(false,label),column=section.cloneNode(false) as HTMLElement;page.append(column);flow(Array.from(section.children) as HTMLElement[],()=>column,()=>page,()=>{page=sheet(false,label);column=section.cloneNode(false) as HTMLElement;page.append(column);});}
   }
   const actualBlocks=Array.from(main.querySelectorAll('[data-block-id]')).map(x=>x.getAttribute('data-block-id')).sort().join('\n');
   if(actualBlocks!==expectedBlocks||originalText('.lesson-main')!==expectedMain||originalText('.lesson-margin>:not(.pub-notes)')!==expectedMargin)throw new Error('교재 본문 일부를 배치하지 못했습니다. 다시 불러와 주세요.');
