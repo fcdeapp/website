@@ -21,6 +21,42 @@ function adaptSheetCSS(css: string) {
     .replace(/:root\b/g, '.paper-root');
 }
 
+/** The sheets' styles and a root that stands in for their document, for a shadow tree in this page.
+ * Font faces go to this document, as browsers do not register faces inside a shadow tree. */
+export function paperShell(source: Document) {
+  const styles: Node[] = [];
+  for (const node of Array.from(source.querySelectorAll('style,link[rel="stylesheet"]'))) {
+    if (node.tagName === 'STYLE') {
+      if ((node as HTMLElement).id === 'fit') continue;
+      const copy = document.createElement('style');
+      copy.textContent = adaptSheetCSS(node.textContent || '');
+      styles.push(copy);
+    } else styles.push(node.cloneNode(true));
+  }
+  let fonts = document.querySelector<HTMLStyleElement>('style[data-paper-faces]');
+  if (!fonts) { fonts = document.createElement('style'); fonts.dataset.paperFaces = ''; document.head.append(fonts); }
+  const faces = Array.from(source.styleSheets).flatMap(sheet => {
+    try { return Array.from(sheet.cssRules).filter(rule => rule.type === CSSRule.FONT_FACE_RULE).map(rule => rule.cssText); }
+    catch { return []; }
+  });
+  for (const face of faces) if (!fonts.textContent?.includes(face)) fonts.textContent += face + '\n';
+  const root = document.createElement('div');
+  root.className = 'paper-root';
+  for (const attr of Array.from(source.documentElement.attributes)) if (attr.name.startsWith('data-')) root.setAttribute(attr.name, attr.value);
+  const body = document.createElement('div');
+  body.className = 'paper-body';
+  const computed = source.defaultView?.getComputedStyle(source.body);
+  if (computed) {
+    body.style.fontFamily = computed.fontFamily;
+    body.style.fontSize = computed.fontSize;
+    body.style.lineHeight = computed.lineHeight;
+    body.style.color = computed.color;
+    body.style.letterSpacing = computed.letterSpacing;
+  }
+  root.append(body);
+  return { styles, root, body };
+}
+
 /** Display measured sheets in the outer scroll view. A transformed, book-height iframe
  * leaves WebKit with two different scroll extents and can stop painting midway. */
 export function showPaperPages(host: HTMLElement, source: Document, scale: number) {

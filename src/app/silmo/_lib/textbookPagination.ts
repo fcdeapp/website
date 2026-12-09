@@ -17,6 +17,8 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
 .book-sheet .contents-columns{column-count:1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10mm;align-items:start}
 .book-sheet .contents li{list-style:none}.book-sheet .contents a>span{flex:0 0 2ch;white-space:nowrap}.book-sheet .cover{margin:0!important;width:210mm!important;height:297mm!important;break-after:auto!important}.book-sheet-cover{padding:0}
 .book-page-number{position:absolute;bottom:9mm;left:22mm;right:22mm;display:flex;justify-content:space-between;align-items:center;gap:8mm;font:7.5pt/1.4 BookSans,'Apple SD Gothic Neo',sans-serif;color:#857f92}.book-page-number span{display:flex;align-items:center;gap:2.2mm;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.book-page-number span::before{content:'';flex:none;width:1.6mm;height:1.6mm;border-radius:50%;background:#bdb6d6}.book-page-number b{flex:none;font-weight:800;font-size:8.5pt;color:#2e2647}
+/* Facing pages: even pages are left-hand pages, so the MEMO rail, the folio and the answer key sit on the outer edge. */
+.book-sheet.verso .lesson-columns{grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important}.book-sheet.verso .lesson-margin{order:-1}.book-sheet.verso .book-page-number{flex-direction:row-reverse}.book-sheet.verso .answer-key{right:auto;left:22mm}
 @page{size:A4;margin:0!important;@bottom-left{content:none!important;border:0!important}@bottom-right{content:none!important;border:0!important}}
 @media print{html,body{margin:0!important;padding:0!important}.book-sheet{margin:0!important}}
 `;
@@ -31,7 +33,7 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
   // The foot of each page names what is on it: the lesson (세부단원) for body pages.
   const bookTitle=(sections.find(x=>x.matches('.contents'))?.querySelector('h1')?.textContent||'').trim();
   const sheet = (cover = false, label = '') => {
-    const page=doc.createElement('div');page.className='book-sheet'+(cover?' book-sheet-cover':'');output.append(page);
+    const page=doc.createElement('div');page.className='book-sheet'+(cover?' book-sheet-cover':'')+((output.children.length+1)%2?' recto':' verso');output.append(page);
     if(!cover){const footer=doc.createElement('div');footer.className='book-page-number';const name=doc.createElement('span');name.textContent=label;const number=doc.createElement('b');number.textContent=String(output.children.length);footer.append(name,number);page.append(footer);}
     return page;
   };

@@ -1,15 +1,23 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Download, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, SlidersHorizontal, X } from 'lucide-react';
 import type { Catalog } from '../_lib/types';
 import type { PrintBook } from '../_lib/textbookPrint';
 import { loadTextRenderer } from './Text';
 import s from './TextbookDownload.module.css';
-import { lockPaperViewport, showPaperPages } from '../_lib/paperPreview';
+import { lockPaperViewport } from '../_lib/paperPreview';
+import type { BookState, BookView, PaperBook } from '../_lib/paperBook';
+// Room under a turned book for the page counter.
+const PAGER=64;
+const VIEW_KEY='daewanggorae:textbook-view';
+const savedView=():BookView=>{try{const v=JSON.parse(localStorage.getItem(VIEW_KEY)||'{}');return{spread:v.spread===true,flip:v.flip===true};}catch{return{spread:false,flip:false};}};
 export default function TextbookDownload({catalog,domainId,initialOpen=false,embedded=false}:{catalog:Catalog;domainId:string;initialOpen?:boolean;embedded?:boolean}) {
   const [open,setOpen]=useState(initialOpen),[subject,setSubject]=useState(''),[progress,setProgress]=useState<{done:number;total:number}|null>(null),[error,setError]=useState('');
   const [book,setBook]=useState<PrintBook|null>(null),[ready,setReady]=useState(false),[saving,setSaving]=useState(false);
-  const [previewScale,setPreviewScale]=useState(1);
+  // How the book is read on screen: one page or facing pages, scrolled or turned.
+  const [view,setView]=useState<BookView>({spread:false,flip:false}),[place,setPlace]=useState<BookState|null>(null);
+  const viewer=useRef<PaperBook|null>(null);
+  useEffect(()=>{setView(savedView());},[]);
   const pages=useRef<HTMLDivElement>(null);
   const [toolsOpen,setToolsOpen]=useState(false);
   const preview=useRef<HTMLDivElement>(null);
@@ -17,17 +25,26 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
   // Cache key of the book on screen, kept until it is paginated and can be stored.
   const cacheKey=useRef('');
   useEffect(()=>{
-    const doc=frame.current?.contentDocument;
-    if(embedded&&ready&&pages.current&&doc)showPaperPages(pages.current,doc,previewScale);
-  },[embedded,ready,previewScale,book]);
+    const doc=frame.current?.contentDocument,host=pages.current;
+    if(!ready||!host||!doc)return;
+    let alive=true;
+    void import('../_lib/paperBook').then(({PaperBook})=>{
+      if(!alive)return;
+      const book=new PaperBook(host,doc,savedView(),setPlace);viewer.current=book;
+      const box=preview.current;if(box)book.setSize(box.clientWidth-(embedded?0:24),box.clientHeight-(embedded?0:24)-(savedView().flip?PAGER:0));
+    });
+    return()=>{alive=false;viewer.current?.destroy();viewer.current=null;setPlace(null);};
+  },[ready,book,embedded]);
+  useEffect(()=>{viewer.current?.setView(view);},[view]);
+  const choose=(next:Partial<BookView>)=>setView(old=>{const v={...old,...next};try{localStorage.setItem(VIEW_KEY,JSON.stringify(v));}catch{}return v;});
   useEffect(()=>()=>abort.current?.abort(),[]);
   useEffect(()=>{
     const element=preview.current;if(!element)return;
     // A4 layout stays fixed; only its display scale follows the available space.
-    const resize=()=>setPreviewScale(Math.min(1,element.clientWidth/(210*96/25.4)));
+    const resize=()=>viewer.current?.setSize(element.clientWidth-(embedded?0:24),element.clientHeight-(embedded?0:24)-(view.flip?PAGER:0));
     resize();const observer=new ResizeObserver(resize);observer.observe(element);
     return()=>observer.disconnect();
-  },[open,book]);
+  },[open,book,embedded,view.flip,ready]);
   const subjects=catalog.subjects.filter(x=>x.domainId===domainId);
   const count=catalog.lessons.filter(x=>x.domainId===domainId && (!subject||x.subjectId===subject)).length;
   const prepare=useCallback(async(rebuild=false)=>{
@@ -112,6 +129,11 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
       return;
     }
     const win=frame.current?.contentWindow;if(!win||!ready||!book)return;
+    // iPhone and iPad print the whole tab rather than a frame, so the book gets a tab of its own.
+    if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+      const tab=window.open('','_blank');
+      if(tab&&frame.current?.contentDocument){const root=frame.current.contentDocument.documentElement.cloneNode(true) as HTMLElement;root.querySelector('nav')?.remove();tab.document.open();tab.document.write('<!doctype html>'+root.outerHTML);tab.document.close();void tab.document.fonts.ready.then(()=>tab.print());return;}
+    }
     const title=document.title;document.title=book.filename;
     win.addEventListener('afterprint',()=>{document.title=title;},{once:true});
     try{win.focus();win.print();}catch{document.title=title;setError('인쇄 창을 열지 못했습니다. 다시 시도해 주세요.');}
@@ -122,11 +144,20 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     {open && <div id={embedded?"textbook-pdf-tools":undefined} className={`${s.tools} ${!embedded||toolsOpen?s.toolsOpen:''}`} inert={embedded&&!toolsOpen}><div><div className={s.panel}>
       <label>출력 범위<select value={subject} disabled={!!progress} onChange={ev=>setSubject(ev.target.value)}><option value="">이 교재 전체</option>{subjects.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>
       <span className={s.hint}>{count}개 학습 단원 · A4</span>
+      <div className={s.views}>
+        <div role="group" aria-label="쪽 보기"><button type="button" aria-pressed={!view.spread} onClick={()=>choose({spread:false})}>한 쪽</button><button type="button" aria-pressed={view.spread} onClick={()=>choose({spread:true})}>두 쪽 펼침</button></div>
+        <div role="group" aria-label="넘기는 방식"><button type="button" aria-pressed={!view.flip} onClick={()=>choose({flip:false})}>스크롤</button><button type="button" aria-pressed={view.flip} onClick={()=>choose({flip:true})}>책장 넘기기</button></div>
+      </div>
       <div className={s.actions}><button disabled={!!progress||!count} onClick={()=>void prepare(!!book)}>{progress?`교재 준비 ${progress.done} / ${progress.total}`:book?'다시 구성':'미리 보기'}</button>{ready&&<button disabled={saving} onClick={()=>void print()}>{saving?"PDF 준비 중":"PDF 저장"}</button>}{progress&&<button onClick={()=>{abort.current?.abort();setProgress(null);setBook(null);}}><X size={16}/>취소</button>}</div>
       {!embedded&&progress&&<progress aria-label="교재 준비 진행률" max={progress.total} value={progress.done}/>}
     </div></div></div>}
     {error&&<div className={s.error} role="alert">{error}<button onClick={()=>void prepare()}>다시 시도</button></div>}
     {embedded&&progress&&<div className={s.loading} role="status"><span>교재를 펼치고 있습니다</span><progress aria-label="교재 준비 진행률" max={progress.total||1} value={progress.done}/></div>}
-    {open && book && <div ref={preview} className={s.preview} aria-busy={!ready}><div ref={pages} hidden={!embedded} aria-label="교재 페이지"/><iframe ref={frame} aria-hidden={embedded} tabIndex={embedded?-1:undefined} title="교재 인쇄 미리보기" srcDoc={book.html} onLoad={()=>void loaded()} style={{opacity:embedded?0:ready?1:0,width:'210mm',...(embedded?{position:'fixed',left:0,top:0,marginLeft:0,height:1123,transform:'none',pointerEvents:'none',zIndex:-1}:{height:`${100/previewScale}%`,transform:`scale(${previewScale})`})}} /></div>}
+    {open && book && <div ref={preview} className={`${s.preview} ${view.flip?s.flipView:s.scrollView}`} aria-busy={!ready}>
+      <div ref={pages} hidden={!ready} className={s.pages} aria-label="교재 페이지"/>
+      {/* The measured book prints from this frame; the reader sees copies of its sheets above. */}
+      <iframe ref={frame} aria-hidden="true" tabIndex={-1} title="교재 인쇄 미리보기" srcDoc={book.html} onLoad={()=>void loaded()} style={{opacity:0,width:'210mm',position:'fixed',left:0,top:0,marginLeft:0,height:1123,transform:'none',pointerEvents:'none',zIndex:-1}} />
+      {view.flip&&place&&<div className={s.pager}><button type="button" aria-label="앞 쪽" disabled={!place.canPrev} onClick={()=>viewer.current?.prev()}><ChevronLeft size={20} strokeWidth={1.6}/></button><span aria-live="polite">{place.first===place.last?place.first:`${place.first}–${place.last}`} / {place.total}</span><button type="button" aria-label="다음 쪽" disabled={!place.canNext} onClick={()=>viewer.current?.next()}><ChevronRight size={20} strokeWidth={1.6}/></button></div>}
+    </div>}
   </section>;
 }
