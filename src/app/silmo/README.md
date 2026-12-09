@@ -35,6 +35,7 @@ node --test src/app/silmo/_tests/*.test.cjs
 - `public/silmo/runtime/manifest.json`이 콘텐츠 ID → 해시 파일명·크기·SHA-256을 가리킵니다. 이전 판의 그림은 남겨 두어 예전 풀이 기록이 그대로 보입니다.
 - 정답·해설(`*.answer`)은 앱과 같이 콘텐츠에 포함되며, 웹 풀이에서는 채점할 때만 불러옵니다. 해설지 PDF는 이를 사용합니다.
 - 시험지 글꼴(나눔명조·나눔고딕·Tinos Bold, OFL)은 `public/silmo/fonts`에 복사됩니다. 시험지는 외부 웹 글꼴을 쓰지 않으며, 앱의 PDF 프린터도 같은 글꼴을 내장합니다. 아이콘·기본 약관은 앱에서 가져옵니다.
+- 홈의 “둘러보기” 영상은 `public/silmo/media/silmo-sketch.mp4`(원본 1920×1080을 1280px·H.264·faststart로 줄인 것)와 첫 화면 `silmo-sketch-poster.jpg`입니다. `_components/SketchFilm.tsx`가 화면에 절반 이상 보일 때만 소리 없이 반복 재생하고, 벗어나면 멈춥니다. 사용자가 멈추면 다시 자동 재생하지 않으며, 동작 줄이기 설정이면 자동 재생하지 않습니다.
 - 홈·문제 카드의 시험지 썸네일은 `public/silmo/exam-previews/<회차>-1.png`, `-2.png`입니다. 문항이 바뀌면 `/silmo/exam` 미리보기의 첫 두 쪽을 300px 폭으로 다시 캡처해 교체합니다.
 
 ## 시험지

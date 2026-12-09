@@ -6,6 +6,7 @@ import { latestAttempts, useRecords } from "../_lib/store";
 import { useCatalog } from "../_components/Shell";
 import { PaperThumbs } from "./Questions";
 import { CourseCover } from "./Books";
+import SketchFilm from "../_components/SketchFilm";
 import { Button, Islands, formNumber, url, styles as s } from "../_components/UI";
 
 export default function Home() {
@@ -72,6 +73,9 @@ export default function Home() {
           <ArrowRight size={20} aria-hidden="true" />
         </Link>
       )}
+
+      <h2>둘러보기</h2>
+      <SketchFilm />
 
       <h2>교과서</h2>
       <div className={s.bookShelf} style={{ marginTop: 18 }}>
