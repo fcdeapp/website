@@ -18,6 +18,10 @@ export function unitCover(id: string, n: number): string | undefined {
 export function lessonArt(id: string, n: number): string | undefined {
   return covers[id] && n > 0 ? `/silmo/covers/lessons/${covers[id]}-${String(n).padStart(2, "0")}.svg` : undefined;
 }
+/** The same picture in white lines, for the dark band that opens a 단원 in the textbook PDF. */
+export function lessonArtWhite(id: string, n: number): string | undefined {
+  return lessonArt(id, n)?.replace(/\.svg$/, "-white.svg");
+}
 export function unitBanner(id: string, n: number): string | undefined {
   return covers[id] && n > 0 ? `/silmo/covers/units/${covers[id]}-u${n}-banner.svg` : undefined;
 }

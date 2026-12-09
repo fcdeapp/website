@@ -34,6 +34,8 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
   // The foot of each page names what is on it: the lesson (세부단원) for body pages.
   const bookTitle=(sections.find(x=>x.matches('.contents'))?.querySelector('h1')?.textContent||'').trim();
   // A lesson's pages name it at the foot with its small picture; other pages keep the dot.
+  // Each MEMO rail keeps this much room while it is filled, for the answers gathered at its foot afterwards.
+  const ANSWER_ROOM=6;
   const sheet = (cover = false, label = '', art = '') => {
     const page=doc.createElement('div');page.className='book-sheet'+(cover?' book-sheet-cover':'')+((output.children.length+1)%2?' recto':' verso');output.append(page);
     if(!cover){const footer=doc.createElement('div');footer.className='book-page-number';const name=doc.createElement('span');if(art){const img=doc.createElement('img');img.className='book-page-art';img.src=art;img.alt='';name.classList.add('has-art');name.append(img);}name.append(label);const number=doc.createElement('b');number.textContent=String(output.children.length);footer.append(name,number);page.append(footer);}
@@ -103,7 +105,7 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
       // continue it carry just the slim running head.
       let opened=false;
       const rails:{page:HTMLElement,margin:HTMLElement}[]=[];
-      const next=()=>{page=sheet(false,section.dataset.title||'',section.dataset.art||'');const article=section.cloneNode(false) as HTMLElement;page.append(article);for(const h of head)if(opened?h.matches('.running'):!h.matches('.running'))article.append(h.cloneNode(true));opened=true;const cols=doc.createElement('div');cols.className='lesson-columns';column=doc.createElement('div');column.className='lesson-main';margin=doc.createElement('div');margin.className='lesson-margin';cols.append(column,margin);article.append(cols);rails.push({page,margin});};
+      const next=()=>{page=sheet(false,section.dataset.title||'',section.dataset.art||'');const article=section.cloneNode(false) as HTMLElement;page.append(article);for(const h of head)if(opened?h.matches('.running'):!h.matches('.running'))article.append(h.cloneNode(true));opened=true;const cols=doc.createElement('div');cols.className='lesson-columns';column=doc.createElement('div');column.className='lesson-main';margin=doc.createElement('div');margin.className='lesson-margin';margin.style.paddingBottom=`calc(5mm + ${ANSWER_ROOM}mm)`;cols.append(column,margin);article.append(cols);rails.push({page,margin});};
       next();const firstMargin=margin!;const firstPage=page!;
       flow(Array.from(sourceMain.children) as HTMLElement[],()=>column!,()=>page!,next);
       // Which textbooks the text on each page follows, at the foot of that page's MEMO rail, like footnotes.
@@ -134,13 +136,27 @@ main{width:210mm!important;max-width:none!important;padding:0!important;margin:0
       nextPage();flow(rows,()=>col!,()=>page!,()=>{if(index===0){col=doc.createElement('div');columns.append(col);index=1;}else nextPage();});
     }else{const label=section.matches('.colophon')?'자료 안내':section.matches('.book-references')?'참고자료':bookTitle;let page=sheet(false,label),column=section.cloneNode(false) as HTMLElement;page.append(column);flow(Array.from(section.children) as HTMLElement[],()=>column,()=>page,()=>{page=sheet(false,label);column=section.cloneNode(false) as HTMLElement;page.append(column);});}
   }
+  const actualBlocks=Array.from(main.querySelectorAll('[data-block-id]')).map(x=>x.getAttribute('data-block-id')).sort().join('\n');
+  if(actualBlocks!==expectedBlocks||originalText('.lesson-main')!==expectedMain||originalText('.lesson-margin>:not(.pub-notes)')!==expectedMargin)throw new Error('교재 본문 일부를 배치하지 못했습니다. 다시 불러와 주세요.');
+  const view=doc.defaultView!;
+  for(const rail of Array.from(main.querySelectorAll<HTMLElement>('.book-sheet .lesson-margin'))){
+    // The room kept for answers is given back, and the answers of the drills on this page gather in it,
+    // at the foot of the rail just above the textbook notes, instead of under each drill.
+    rail.style.paddingBottom=`${parseFloat(view.getComputedStyle(rail).paddingBottom)-ANSWER_ROOM*96/25.4}px`;
+    const answers=Array.from(rail.querySelectorAll<HTMLElement>('.wb-drill-a'));
+    if(!answers.length)continue;
+    const box=doc.createElement('div');box.className='drill-answers';
+    const head=doc.createElement('h4');head.textContent='정답';box.append(head);
+    for(const a of answers){const line=doc.createElement('p');const n=doc.createElement('b');n.textContent=a.dataset.n||'';const body=doc.createElement('span');body.append(...Array.from(a.childNodes));line.append(n,body);box.append(line);a.remove();}
+    rail.append(box);
+  }
   // The MEMO panel runs to the foot of every page, written on or not, like a workbook margin.
   for(const rail of Array.from(main.querySelectorAll<HTMLElement>('.book-sheet .lesson-margin'))){
     const page=rail.closest<HTMLElement>('.book-sheet')!;
     // Leave the corner free for the upside-down answer key.
     const bottom=page.getBoundingClientRect().top+page.clientHeight-(page.querySelector('.answer-key')?29:20)*96/25.4;
     rail.style.minHeight=Math.max(0,bottom-rail.getBoundingClientRect().top)+'px';
+    const box=rail.querySelector<HTMLElement>('.drill-answers');
+    if(box){const free=rail.getBoundingClientRect().bottom-parseFloat(view.getComputedStyle(rail).paddingBottom)-box.getBoundingClientRect().bottom;if(free>0)box.style.marginTop=`${parseFloat(view.getComputedStyle(box).marginTop)+free}px`;}
   }
-  const actualBlocks=Array.from(main.querySelectorAll('[data-block-id]')).map(x=>x.getAttribute('data-block-id')).sort().join('\n');
-  if(actualBlocks!==expectedBlocks||originalText('.lesson-main')!==expectedMain||originalText('.lesson-margin>:not(.pub-notes)')!==expectedMargin)throw new Error('교재 본문 일부를 배치하지 못했습니다. 다시 불러와 주세요.');
 }

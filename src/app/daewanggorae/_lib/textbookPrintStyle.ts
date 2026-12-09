@@ -51,7 +51,7 @@ p{margin:0 0 2.6mm}
 
 .lesson-main h2{display:flex;align-items:center;gap:2.6mm;margin:7mm 0 3.5mm;padding:0 0 2mm;border:0;border-bottom:.35mm solid #467d9e;font-size:12pt;font-weight:800;line-height:1.4;color:#142c43;letter-spacing:-.02em}
 .lesson-main .block>h2{border-bottom:.35mm solid #467d9e;padding:0 0 2mm}
-.lesson-main h2 .no{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:7.5mm;height:6mm;padding:0 1.2mm;border-radius:1.2mm;background:#467d9e;color:#fff;font-size:9pt;font-weight:800;letter-spacing:0}
+.lesson-main h2 .no{display:inline-block;flex:none;min-width:0;height:auto;padding:0 2.6mm 0 0;border:0;border-right:.3mm solid #cbd8e1;border-radius:0;background:none;color:#7d8a95;font-size:10.5pt;font-weight:400;line-height:1.15;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .lesson-main .block h3{display:table;margin:5mm 0 2.4mm;padding:.5mm 2.6mm;border-radius:1.2mm;background:#fff2b8;color:#3a3420;font-size:10pt;font-weight:800;line-height:1.5}
 
 aside.objectives{position:relative;margin:3mm 0 6mm;padding:6mm 5mm 3mm;border:.3mm solid #cbd8e1;border-radius:3mm;background:#fff}
