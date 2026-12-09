@@ -1,5 +1,5 @@
 import { PDF_COPYRIGHT_CSS, pdfCopyrightMarkup } from './pdfCopyright';
-import { bookCover, unitBanner, unitCover } from './bookCovers';
+import { bookCover, lessonArt, unitBanner, unitCover } from './bookCovers';
 import { loadChapter, loadContent, loadQuestion, loadSolution, type Catalog } from './content';
 import { questionHTML } from './paper';
 import { scrubStudyNotes } from './studyCopy';
@@ -191,7 +191,7 @@ export async function prepareTextbook(catalog:Catalog, courseId:string, unit:str
       sourcesOf[i]=sources;
       const facts=chapter.sections.filter(x=>x.summary);
       const number=all.indexOf(entry)+1;
-      pages[i]=`<article class="lesson" id="lesson-${i}" data-title="${e(entry.title)}"${answers?` data-answers="${e(answers)}"`:''}><header class="running"><span>${e(entry.unit)}</span><span>${e(entry.title)}</span></header><div class="lesson-title"><div class="band"><div class="no"><small>LESSON</small><b>${String(number).padStart(2,'0')}</b></div><div class="titles"><p class="kicker">${e([course.title,entry.unit].join(' · '))}</p><h1>${e(entry.title)}</h1><p class="en">성취기준 ${e(entry.standard)}</p></div></div></div><div class="lesson-columns"><div class="lesson-main">${blocks.join('')}${review}</div><div class="lesson-margin">${facts.length?`<aside><h4>핵심 정리</h4><ol>${facts.map(x=>scrubStudyNotes(runsHTML(x.summary))).filter(hasContent).map(x=>`<li>${x}</li>`).join('')}</ol></aside>`:''}${drills.length?`<h4 class="wb-drill-head">연습 문제</h4>${drills.join('')}`:''}</div></div></article>`;
+      pages[i]=`<article class="lesson" id="lesson-${i}" data-title="${e(entry.title)}"${lessonArt(course.id,number)?` data-art="${e(lessonArt(course.id,number)!)}"`:''}${answers?` data-answers="${e(answers)}"`:''}><header class="running"><span>${e(entry.unit)}</span><span>${e(entry.title)}</span></header><div class="lesson-title"><div class="band"><div class="no"><small>LESSON</small><b>${String(number).padStart(2,'0')}</b></div><div class="titles"><p class="kicker">${e([course.title,entry.unit].join(' · '))}</p><h1>${e(entry.title)}</h1><p class="en">성취기준 ${e(entry.standard)}</p></div></div></div><div class="lesson-columns"><div class="lesson-main">${blocks.join('')}${review}</div><div class="lesson-margin">${facts.length?`<aside><h4>핵심 정리</h4><ol>${facts.map(x=>scrubStudyNotes(runsHTML(x.summary))).filter(hasContent).map(x=>`<li>${x}</li>`).join('')}</ol></aside>`:''}${drills.length?`<h4 class="wb-drill-head">연습 문제</h4>${drills.join('')}`:''}</div></div></article>`;
       totalBlocks+=blocks.length+drills.length;progress(++done,entries.length);
     }
   }));

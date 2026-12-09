@@ -14,6 +14,10 @@ export function bookCover(id: string): string | undefined {
 export function unitCover(id: string, n: number): string | undefined {
   return covers[id] && n > 0 ? `/silmo/covers/units/${covers[id]}-u${n}.svg` : undefined;
 }
+/** The small picture of a 단원 (n counts the course's 단원 from 1), shown by its name at the page foot. */
+export function lessonArt(id: string, n: number): string | undefined {
+  return covers[id] && n > 0 ? `/silmo/covers/lessons/${covers[id]}-${String(n).padStart(2, "0")}.svg` : undefined;
+}
 export function unitBanner(id: string, n: number): string | undefined {
   return covers[id] && n > 0 ? `/silmo/covers/units/${covers[id]}-u${n}-banner.svg` : undefined;
 }

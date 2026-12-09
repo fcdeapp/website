@@ -43,7 +43,7 @@ node --test src/app/silmo/_tests/*.test.cjs
 
 ## 교재 PDF
 
-대단원 표지는 `public/silmo/covers/units/<과목 표지 이름>-u<n>.svg`이고, 웹의 대단원 제목(교과서 서가·과목 목차)과 PDF 목차에는 여기서 만든 `-banner.svg`를 씁니다. 표지를 바꾸면 `python3 src/app/silmo/_scripts/unit_covers.py <science1-01.svg … social2-05.svg가 있는 폴더>`로 다시 만듭니다.
+단원 그림은 `public/silmo/covers/lessons/<과목 표지 이름>-<단원 번호>.svg`이고, 교재 PDF 단원 쪽 아래의 단원명 왼쪽(다른 쪽은 점)에 작게 들어갑니다. 새 그림 묶음은 `python3 src/app/silmo/_scripts/lesson_art.py <압축을 푼 폴더>`로 넣으며, 제목이 교재의 단원 순서와 다르면 멈춥니다. 대단원 표지는 `public/silmo/covers/units/<과목 표지 이름>-u<n>.svg`이고, 웹의 대단원 제목(교과서 서가·과목 목차)과 PDF 목차에는 여기서 만든 `-banner.svg`를 씁니다. 표지를 바꾸면 `python3 src/app/silmo/_scripts/unit_covers.py <science1-01.svg … social2-05.svg가 있는 폴더>`로 다시 만듭니다.
 
 대왕고래 웹의 교재 PDF를 그대로 옮기고 색만 실모 색으로 바꿨습니다(`_components/TextbookDownload.tsx`, `_lib/textbookPrint.ts`, `textbookPrintStyle.ts`, `textbookPagination.ts`, `textbookCache.ts`). 출력 범위는 과목 전체 또는 대단원, 미리 보기 후 인쇄 창으로 저장하며 만든 문서는 IndexedDB(`com.fcde.silmo.web.v1:textbook-pdf`)에 콘텐츠·레이아웃 지문으로 보관합니다.
 

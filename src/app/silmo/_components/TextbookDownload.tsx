@@ -107,12 +107,12 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
         const css=Array.from(doc.styleSheets).map(sheet=>Array.from(sheet.cssRules).map(rule=>rule.cssText).join('\n')).join('\n');
         root.querySelectorAll('link[rel="stylesheet"],style').forEach(node=>node.remove());
         const style=doc.createElement('style');style.textContent=css;root.querySelector('head')!.append(style);
+        // Each picture is fetched once: a lesson's picture repeats at the foot of all its pages.
+        const inlined=new Map<string,Promise<string>>();
+        const dataURL=(src:string)=>{let p=inlined.get(src);if(!p){p=(async()=>{const response=await fetch(new URL(src,doc.baseURI));if(!response.ok)throw new Error('교재 이미지를 준비하지 못했습니다. 다시 시도해 주세요.');const blob=await response.blob();return new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob);});})();inlined.set(src,p);}return p;};
         for(const img of Array.from(root.querySelectorAll('img'))){
           if(img.src.startsWith('data:'))continue;
-          const response=await fetch(new URL(img.getAttribute('src')!,doc.baseURI));
-          if(!response.ok)throw new Error('교재 이미지를 준비하지 못했습니다. 다시 시도해 주세요.');
-          const blob=await response.blob();
-          img.src=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob);});
+          img.src=await dataURL(img.getAttribute('src')!);
         }
         const html='<!doctype html>'+root.outerHTML;
         if(html.length>31*1024*1024)throw new Error('교재가 큽니다. 과목별로 나누어 저장해 주세요.');
