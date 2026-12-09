@@ -1,4 +1,5 @@
 "use client";
+import MotionFilm from "../_components/MotionFilm";
 import Link from "next/link";
 import {
   CalendarDays,
@@ -35,6 +36,7 @@ export function Home() {
   return (
     <>
       <HomeExams />
+      <MotionFilm />
       <div className={s.homeReading}>
         {lesson && <Row title="이어서 읽기" detail={lesson.title} href={url("lesson",lesson.id)+(last.data.lastBlockId ? '#'+encodeURIComponent(String(last.data.lastBlockId)) : '')} />}
         <IslandGroups

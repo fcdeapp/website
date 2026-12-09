@@ -6,7 +6,7 @@
 
 | 주소 | 기능 |
 | --- | --- |
-| `/daewanggorae` | 이어서 읽기, 학습 계획, 분야 탐색 |
+| `/daewanggorae` | 모의고사, 둘러보기 영상, 이어서 읽기, 학습 계획, 분야 탐색 |
 | `/daewanggorae/textbook` | 분야별 교과서 |
 | `/daewanggorae/subject?id=anatomy` | 과목 목차, 미작성 범위 |
 | `/daewanggorae/chapter?id=anatomy.chapter.thorax` | 챕터 목차 |
@@ -25,6 +25,8 @@
 | `/daewanggorae/settings` | 글자 크기·다크모드·과목 자료 저장·캐시 관리 |
 | `/daewanggorae/terms` | 한국어 약관; `?kind=privacy` 개인정보 처리방침 |
 | `/daewanggorae/sources` | 출처·라이선스·국시 공개 자료 안내 |
+
+홈의 “둘러보기” 영상은 `public/daewanggorae/media/daewanggorae-motion.mp4`(원본 1920×1080을 1280px·H.264·faststart로 줄인 것)와 `daewanggorae-motion-poster.jpg`입니다. `_components/MotionFilm.tsx`가 화면에 절반 이상 보일 때만 소리 없이 반복 재생하고 벗어나면 멈춥니다. 사용자가 멈추면 다시 자동 재생하지 않고, 동작 줄이기 설정이면 자동 재생하지 않습니다. 서비스 워커는 `media/`를 가로채지 않습니다(영상의 범위 요청).
 
 기존 웹의 `output: export`를 유지하기 위해 가변 콘텐츠 ID는 쿼리로 전달합니다. 새로운 단원마다 라우트 파일을 추가하지 않아도 됩니다.
 
