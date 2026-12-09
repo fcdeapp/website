@@ -285,6 +285,23 @@ a.row:hover .rowText > strong, button.row:hover .rowText > strong { color: var(-
 .block[data-highlight="true"] mark { background: transparent; }
 .conceptLink { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); transition: text-decoration-color 0.2s ease; }
 .conceptLink:hover { text-decoration-color: var(--accent); }
+.shell .publisherBadge { display: inline; min-height: 0; padding: 0 0.22em; margin-left: 0.38em; border: 0; border-radius: 4px; background: transparent; color: var(--muted); font-family: var(--site-font, sans-serif); font-size: 0.72em; font-weight: 450; line-height: 1.5; letter-spacing: 0; vertical-align: baseline; white-space: normal; cursor: pointer; }
+.shell .publisherBadge:hover:not(:disabled), .shell .publisherBadge:focus-visible { background: transparent; border-color: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.toolGroup { display: grid; gap: 8px; }
+.toolGroup + .toolGroup { margin-top: 6px; }
+.toolLabel { font-size: 12px; color: var(--muted); }
+.filterChips { display: flex; flex-wrap: wrap; gap: 6px; }
+.shell .filterChips button { min-height: 34px; padding: 6px 13px; border-radius: 18px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 13px; }
+.shell .filterChips button:hover:not(:disabled) { background: var(--bg); color: var(--ink); border-color: var(--border); }
+.shell .filterChips button[aria-pressed="true"] { background: var(--bg); color: var(--navy); border-color: var(--navy); font-weight: 600; }
+.evidenceQuote { margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--bg); font-size: 14.5px; line-height: 1.75; color: var(--ink); }
+.evidenceSection { padding-top: 14px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
+.evidenceSection h3 { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.evidenceItem { display: grid; gap: 3px; font-size: 13.5px; line-height: 1.7; }
+.evidenceItem + .evidenceItem { margin-top: 6px; }
+.evidenceMeta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.evidenceExplicit { color: var(--accent); font-weight: 600; }
+.evidenceNote { font-size: 12px; color: var(--muted); margin: 0; }
 .blockTools { display: flex; justify-content: flex-end; gap: 4px; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.2s ease, max-height 0.3s var(--ease); }
 .block:hover .blockTools, .block:focus-within .blockTools { opacity: 1; max-height: 40px; }
 .shell .runningHeader button { width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 50%; color: var(--muted); }

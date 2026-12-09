@@ -6,26 +6,104 @@ import { Bookmark, Type } from "lucide-react";
 import { loadChapter } from "../_lib/content";
 import { useLoad } from "../_lib/hooks";
 import { saveRecord, study, useRecords } from "../_lib/store";
-import type { Paragraph } from "../_lib/types";
+import type { Paragraph, PublisherAlignment, PublisherId, PublisherReference, PublisherSource } from "../_lib/types";
 import { useCatalog } from "../_components/Shell";
 import { Figure } from "../_components/Figure";
 import { Button, Dialog, Empty, ErrorNotice, Field, Rich, Segmented, Skeleton, url, styles as s } from "../_components/UI";
 
-/** A paragraph with the release's marks: key sentences underlaid, concepts linked to their section. */
-function Marked({ paragraph }: { paragraph: Paragraph }) {
+const PUBLISHER_ORDER: PublisherId[] = ["donga", "miraen", "visang", "jihak", "chunjae"];
+const PUBLISHER_OPTIONS: { value: string; label: string }[] = [
+  { value: "", label: "5종 전체" },
+  { value: "donga", label: "동아" },
+  { value: "miraen", label: "미래엔" },
+  { value: "visang", label: "비상" },
+  { value: "jihak", label: "지학사" },
+  { value: "chunjae", label: "천재" },
+  { value: "off", label: "숨김" },
+];
+
+type ResolvedPublisherRef = PublisherReference & { source: PublisherSource };
+type ResolvedBadge = PublisherAlignment & { label: string; resolved: ResolvedPublisherRef[] };
+
+function resolveBadge(
+  alignment: PublisherAlignment,
+  sources: Map<string, PublisherSource>,
+  publisherFilter: string,
+  emphasisOnly: boolean,
+): ResolvedBadge | null {
+  if (publisherFilter === "off") return null;
+  const resolved: ResolvedPublisherRef[] = [];
+  for (const ref of alignment.references) {
+    const source = sources.get(ref.sourceId);
+    if (!source) continue;
+    if (publisherFilter && source.publisherId !== publisherFilter) continue;
+    const evidence = emphasisOnly ? ref.evidence.filter((e) => e.emphasis === "explicit") : ref.evidence;
+    if (!evidence.length) continue;
+    resolved.push({ sourceId: ref.sourceId, source, evidence });
+  }
+  if (!resolved.length) return null;
+  resolved.sort((a, b) => PUBLISHER_ORDER.indexOf(a.source.publisherId) - PUBLISHER_ORDER.indexOf(b.source.publisherId));
+  const label = !publisherFilter && resolved.length === 5 ? "5종 공통" : resolved.map((r) => r.source.shortLabel).join(" · ");
+  return { ...alignment, label, resolved };
+}
+
+/** A paragraph with the release's marks, concept links, and inline textbook publisher badges. */
+function Marked({
+  paragraph,
+  sources,
+  publisherFilter,
+  emphasisOnly,
+  onSelectBadge,
+}: {
+  paragraph: Paragraph;
+  sources: Map<string, PublisherSource>;
+  publisherFilter: string;
+  emphasisOnly: boolean;
+  onSelectBadge: (badge: ResolvedBadge) => void;
+}) {
   const chars = Array.from(paragraph.text);
-  const marks = [...(paragraph.marks || [])].sort((a, b) => a.start - b.start);
+  const len = chars.length;
+  const marks = (paragraph.marks || []).filter((m) => m.start >= 0 && m.end <= len && m.end > m.start);
+  const badges = (paragraph.publishers || [])
+    .map((a) => resolveBadge(a, sources, publisherFilter, emphasisOnly))
+    .filter((b): b is ResolvedBadge => !!b)
+    .map((b) => ({ ...b, end: Math.min(len, Math.max(0, b.end)) }));
+  const cuts = Array.from(new Set([0, len, ...marks.flatMap((m) => [m.start, m.end]), ...badges.map((b) => b.end)])).sort((a, b) => a - b);
   const out: ReactNode[] = [];
-  let at = 0;
-  marks.forEach((m, i) => {
-    if (m.start < at || m.end > chars.length || m.end <= m.start) return;
-    if (m.start > at) out.push(<Rich key={"t" + i} text={chars.slice(at, m.start).join("")} />);
-    const text = <Rich text={chars.slice(m.start, m.end).join("")} />;
-    if (m.kind === "link") out.push(<Link key={i} className={s.conceptLink} href={url("lesson", { id: m.target })} title={m.label}>{text}</Link>);
-    else out.push(<mark key={i}>{m.level === "critical" ? <strong>{text}</strong> : text}</mark>);
-    at = m.end;
-  });
-  if (at < chars.length) out.push(<Rich key="end" text={chars.slice(at).join("")} />);
+  const pushBadgesAt = (pos: number) => {
+    for (const badge of badges) {
+      if (badge.end === pos) {
+        out.push(
+          <button
+            key={badge.id}
+            type="button"
+            className={s.publisherBadge}
+            aria-label={`${badge.learningPoint} 교과서 근거 (${badge.label})`}
+            onClick={() => onSelectBadge(badge)}
+          >
+            {badge.label}
+          </button>,
+        );
+      }
+    }
+  };
+  pushBadgesAt(0);
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const start = cuts[i], end = cuts[i + 1];
+    if (end > start) {
+      let node: ReactNode = <Rich text={chars.slice(start, end).join("")} />;
+      const highlight = marks.find((m) => m.kind === "highlight" && m.start <= start && m.end >= end);
+      const link = marks.find((m) => m.kind === "link" && m.start <= start && m.end >= end);
+      if (highlight && highlight.kind === "highlight") {
+        node = <mark>{highlight.level === "critical" ? <strong>{node}</strong> : node}</mark>;
+      }
+      if (link && link.kind === "link") {
+        node = <Link className={s.conceptLink} href={url("lesson", { id: link.target })} title={link.label}>{node}</Link>;
+      }
+      out.push(<span key={`s-${start}`}>{node}</span>);
+    }
+    pushBadgesAt(end);
+  }
   return <>{out}</>;
 }
 
@@ -55,10 +133,21 @@ function Reader({ id }: { id: string }) {
   const { value: chapter, error, retry } = useLoad(() => loadChapter(meta?.chapterId || ""), meta?.chapterId || "");
   const section = chapter?.sections.find((x) => x.id === id);
   const [tools, setTools] = useState(false);
+  const [selectedBadge, setSelectedBadge] = useState<ResolvedBadge | null>(null);
   const [noteId, setNoteId] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [message, setMessage] = useState("");
-  const font = Number(records["preference:reader"]?.data.fontSize) || 17;
+  const readerPref = records["preference:reader"]?.data || {};
+  const font = Number(readerPref.fontSize) || 17;
+  const publisherFilter = typeof readerPref.publisher === "string" ? readerPref.publisher : "";
+  const emphasisOnly = Boolean(readerPref.emphasisOnly);
+  const updateReaderPref = (patch: Record<string, unknown>) =>
+    act(() => saveRecord("preference", "reader", { ...readerPref, fontSize: font, publisher: publisherFilter, emphasisOnly, ...patch }));
+  const publisherSources = new Map((catalog.publisherSources || []).map((src) => [src.sourceId, src]));
+  const activeFilterLabel = [
+    publisherFilter && publisherFilter !== "off" ? PUBLISHER_OPTIONS.find((o) => o.value === publisherFilter)?.label : null,
+    publisherFilter !== "off" && emphasisOnly ? "명시적 강조만" : null,
+  ].filter(Boolean).join(" · ");
   const restored = useRef(false);
 
   // Last-read place, reading time and the scroll position, kept as the app keeps them.
@@ -120,13 +209,17 @@ function Reader({ id }: { id: string }) {
         <Link href={url("chapter", { id: chapter.id })}>{chapter.title}</Link>
       </nav>
       <div className={s.runningHeader}>
-        <span><span>{chapter.meta.unit}</span><span>{index + 1} / {chapter.sections.length}</span></span>
+        <span>
+          <span>{chapter.meta.unit}</span>
+          <span>{index + 1} / {chapter.sections.length}</span>
+          {activeFilterLabel && <span>{activeFilterLabel}</span>}
+        </span>
         <span style={{ display: "flex", gap: 4 }}>
           <button type="button" className={s.quiet} aria-pressed={sectionMarked} aria-label="이 절 책갈피"
             onClick={() => act(() => saveRecord("bookmark", section.id, { sectionId: section.id, title: section.title }, sectionMarked))}>
             <Bookmark size={16} fill={sectionMarked ? "currentColor" : "none"} aria-hidden="true" />
           </button>
-          <button type="button" className={s.quiet} aria-label="글자 크기" onClick={() => setTools(true)}><Type size={16} aria-hidden="true" /></button>
+          <button type="button" className={s.quiet} aria-pressed={!!activeFilterLabel || publisherFilter === "off"} aria-label="읽기 도구" onClick={() => setTools(true)}><Type size={16} aria-hidden="true" /></button>
         </span>
       </div>
       <article className={s.article} style={{ "--reader-scale": font / 17 } as CSSProperties}>
@@ -137,7 +230,15 @@ function Reader({ id }: { id: string }) {
           const noted = !!records["note:" + p.id]?.data.text && !records["note:" + p.id]?.deleted;
           return (
             <div key={p.id} id={"p-" + p.id} className={s.block} data-highlight={highlighted} data-target={block === p.id}>
-              <p><Marked paragraph={p} /></p>
+              <p>
+                <Marked
+                  paragraph={p}
+                  sources={publisherSources}
+                  publisherFilter={publisherFilter}
+                  emphasisOnly={emphasisOnly}
+                  onSelectBadge={setSelectedBadge}
+                />
+              </p>
               {(bookmarked || noted) && <p className={s.blockNote}>{[bookmarked && "책갈피", noted && `메모: ${records["note:" + p.id].data.text}`].filter(Boolean).join(" · ")}</p>}
               <div className={s.blockTools}>
                 <button type="button" aria-pressed={highlighted} onClick={() => act(() => saveRecord("highlight", p.id, { sectionId: section.id, title: section.title }, highlighted))}>형광펜</button>
@@ -174,9 +275,72 @@ function Reader({ id }: { id: string }) {
       </nav>
       {sources.length > 0 && <p className={s.sources}>참고 자료 · {sources.join(" · ")}</p>}
 
-      <Dialog title="글자 크기" open={tools} onClose={() => setTools(false)}>
-        <Segmented label="글자 크기" value={String(font)} items={["15", "17", "19", "21"].map((v) => ({ value: v, label: v }))}
-          onChange={(v) => act(() => saveRecord("preference", "reader", { fontSize: Number(v) }))} />
+      <Dialog title="읽기 도구" open={tools} onClose={() => setTools(false)}>
+        <div className={s.toolGroup}>
+          <span className={s.toolLabel}>글자 크기</span>
+          <Segmented label="글자 크기" value={String(font)} items={["15", "17", "19", "21"].map((v) => ({ value: v, label: v }))}
+            onChange={(v) => updateReaderPref({ fontSize: Number(v) })} />
+        </div>
+        {(catalog.publisherSources?.length ?? 0) > 0 && (
+          <>
+            <div className={s.toolGroup}>
+              <span className={s.toolLabel}>교과서 출판사 표시</span>
+              <div className={s.filterChips} role="group" aria-label="교과서 출판사 표시">
+                {PUBLISHER_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.value || "all"}
+                    type="button"
+                    aria-pressed={publisherFilter === opt.value}
+                    onClick={() => updateReaderPref({ publisher: opt.value })}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {publisherFilter !== "off" && (
+              <div className={s.toolGroup}>
+                <span className={s.toolLabel}>강조 범위</span>
+                <Segmented
+                  label="강조 범위"
+                  value={emphasisOnly ? "explicit" : "all"}
+                  items={[
+                    { value: "all", label: "전체 서술" },
+                    { value: "explicit", label: "명시적 강조만" },
+                  ]}
+                  onChange={(v) => updateReaderPref({ emphasisOnly: v === "explicit" })}
+                />
+              </div>
+            )}
+          </>
+        )}
+      </Dialog>
+      <Dialog title={selectedBadge?.learningPoint || "교과서 근거"} open={!!selectedBadge} onClose={() => setSelectedBadge(null)}>
+        {selectedBadge && (
+          <>
+            <blockquote className={s.evidenceQuote}><Rich text={selectedBadge.exact} /></blockquote>
+            {selectedBadge.resolved.map((ref) => (
+              <section key={ref.sourceId} className={s.evidenceSection}>
+                <h3>{ref.source.publisherName} · {ref.source.title}{ref.source.leadAuthor ? ` (${ref.source.leadAuthor})` : ""}</h3>
+                {ref.evidence.map((ev, idx) => (
+                  <div key={idx} className={s.evidenceItem}>
+                    <div className={s.evidenceMeta}>
+                      <span>{ev.printedPage ? `교과서 ${ev.printedPage}쪽` : "인쇄 쪽 미확인"} · PDF {ev.pdfPage}쪽</span>
+                      <span>·</span>
+                      <span className={ev.emphasis === "explicit" ? s.evidenceExplicit : undefined}>
+                        {ev.emphasis === "explicit" ? "명시적 강조" : "일반 서술"}
+                      </span>
+                    </div>
+                    {ev.heading && <div><strong>{ev.heading}</strong></div>}
+                    {ev.location && <p className={s.evidenceNote}>{ev.location}</p>}
+                    <div><Rich text={ev.summary} /></div>
+                    {ev.emphasisReason && <p className={s.evidenceNote}>{ev.emphasisReason}</p>}
+                  </div>
+                ))}
+              </section>
+            ))}
+          </>
+        )}
       </Dialog>
       <Dialog title="메모" open={!!noteId} onClose={() => setNoteId(null)}>
         <Field label="메모" multiline value={note} onChange={setNote} autoFocus />

@@ -40,4 +40,22 @@ test("every chapter, question, answer and figure the site can open is shipped", 
   }
   for (const s of catalog.sections) assert.ok(catalog.chapters.some((c) => c.id === s.chapterId), s.id);
   assert.ok(Array.isArray(read("search")));
+  assert.equal(catalog.version, "0.8.2");
+  assert.equal((catalog.publisherSources || []).length, 20);
+  const sources = new Set(catalog.publisherSources.map((s) => s.sourceId));
+  let alignments = 0;
+  for (const chapter of catalog.chapters) {
+    const c = read(chapter.id);
+    for (const section of c.sections) {
+      for (const p of section.paragraphs) {
+        const chars = Array.from(p.text);
+        for (const a of p.publishers || []) {
+          alignments++;
+          assert.equal(chars.slice(a.start, a.end).join(""), a.exact, a.id);
+          for (const ref of a.references) assert.ok(sources.has(ref.sourceId), ref.sourceId);
+        }
+      }
+    }
+  }
+  assert.ok(alignments >= 1256);
 });

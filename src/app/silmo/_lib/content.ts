@@ -1,4 +1,4 @@
-import type { Chapter, Question, Solution, SearchResult } from "./types";
+import type { Chapter, Question, Solution, SearchResult, PublisherSource } from "./types";
 
 /**
  * 실모 content for the website: the same JSON files the app bundles, served from
@@ -16,6 +16,7 @@ export type Catalog = {
   forms: { id: string; subject: string; title: string; questions: string[] }[];
   references: { id: string; title: string; url?: string; locator?: string; usage?: string }[];
   licenses: { name: string; text: string }[];
+  publisherSources?: PublisherSource[];
 };
 
 let manifestTask: Promise<Manifest> | undefined;

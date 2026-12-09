@@ -7,7 +7,40 @@ export type Figure = {
 };
 /** Reader marks from the release, as code-point offsets into the paragraph text. */
 export type Mark = { kind: "highlight"; start: number; end: number; level: "key" | "critical" } | { kind: "link"; start: number; end: number; target: string; label: string };
-export type Paragraph = { id: string; text: string; source_refs?: string[]; marks?: Mark[] };
+export type PublisherId = "donga" | "miraen" | "visang" | "jihak" | "chunjae";
+export type PublisherSource = {
+  sourceId: string;
+  publisherId: PublisherId;
+  shortLabel: string;
+  publisherName: string;
+  title: string;
+  leadAuthor?: string;
+  availabilityNote?: string;
+};
+export type PublisherEvidence = {
+  pdfPage: number;
+  printedPage: string | null;
+  heading?: string;
+  location?: string;
+  evidenceType?: string;
+  relation: "direct" | "application";
+  emphasis: "explicit" | "ordinary";
+  emphasisReason?: string;
+  summary: string;
+};
+export type PublisherReference = {
+  sourceId: string;
+  evidence: PublisherEvidence[];
+};
+export type PublisherAlignment = {
+  id: string;
+  start: number;
+  end: number;
+  exact: string;
+  learningPoint: string;
+  references: PublisherReference[];
+};
+export type Paragraph = { id: string; text: string; source_refs?: string[]; marks?: Mark[]; publishers?: PublisherAlignment[] };
 export type Section = {
   id: string;
   number: number;

@@ -28,7 +28,14 @@ section_files={}
 for p in rg('section.json'):
  s=read(p)
  if s.get('id'):section_files[s['id']]=p
-catalog={'version':VERSION,'courses':[],'chapters':[],'sections':[],'questions':[],'forms':[],'sources':[]}; registry={};answers={};search=[];source_ids=set();chapter_items={}
+catalog={'version':VERSION,'courses':[],'chapters':[],'sections':[],'questions':[],'forms':[],'sources':[],'publisherSources':[]}; registry={};answers={};search=[];source_ids=set();chapter_items={}
+PUBLISHER_ORDER=('donga','miraen','visang','jihak','chunjae')
+pub_sources={}
+for p in sorted(rg('publisher-sources.json')):
+ reg=read(p)
+ for src in sorted(reg.get('sources',[]),key=lambda x:PUBLISHER_ORDER.index(x['publisherId']) if x.get('publisherId') in PUBLISHER_ORDER else 99):
+  sid=src['sourceId'];pub_sources[sid]=src
+  catalog['publisherSources'].append({k:src[k] for k in ['sourceId','publisherId','shortLabel','publisherName','title','leadAuthor','availabilityNote'] if src.get(k) is not None})
 def export(key,data,ext='silmo'):
 
  path=OUT/(key+'.'+ext);dump(path,data);registry[key]=f'../content/{key}.{ext}'
@@ -36,7 +43,41 @@ reader={}
 for p in sorted((DATA/'reader/annotations').glob('*.json')) if (DATA/'reader/annotations').is_dir() else []:
  d=read(p);reader[d['documentId']]={b['blockId']:b for b in d['blocks']}
 concepts={c['id']:c for c in read(DATA/'reader/concepts.json')['concepts']} if (DATA/'reader/concepts.json').is_file() else {}
-dropped=0
+dropped=0;pub_exported=0;pub_dropped=0
+def annotate_publishers(paragraph,block):
+ global pub_exported,pub_dropped
+ if not block or not block.get('annotations'):return
+ text=paragraph['text'];units=text.encode('utf-16-le');ulen=len(units)//2
+ if hashlib.sha256(text.encode()).hexdigest()!=block.get('sourceSha256') or block.get('sourceLengthUtf16')!=ulen:
+  pub_dropped+=len(block['annotations']);return
+ out=[]
+ for a in block['annotations']:
+  if a.get('kind')!='publisherAlignment' or a.get('reviewStatus')!='source_checked':continue
+  sel=a.get('selector') or {};start,end=sel.get('start'),sel.get('end')
+  if sel.get('type')!='TextPositionAndQuote' or sel.get('offsetUnit')!='utf16':pub_dropped+=1;continue
+  if not (isinstance(start,int) and isinstance(end,int) and 0<=start<end<=ulen):pub_dropped+=1;continue
+  if units[start*2:end*2].decode('utf-16-le')!=sel.get('exact'):pub_dropped+=1;continue
+  if not units[:start*2].decode('utf-16-le').endswith(sel.get('prefix','')) or not units[end*2:].decode('utf-16-le').startswith(sel.get('suffix','')):pub_dropped+=1;continue
+  refs=[]
+  for ref in a.get('references',[]):
+   src=pub_sources.get(ref.get('sourceId'))
+   if not src or ref.get('sourceFileSha256')!=src.get('fileSha256'):continue
+   pcount=src.get('pdfPageCount',0);evs=ref.get('evidence') or []
+   if not isinstance(pcount,int) or pcount<1 or not evs:continue
+   if any(not isinstance(ev.get('pdfPage'),int) or ev['pdfPage']<1 or ev['pdfPage']>pcount or ev.get('relation') not in ('direct','application') or ev.get('emphasis') not in ('ordinary','explicit') for ev in evs):continue
+   clean_evs=[]
+   for ev in evs:
+    item={'pdfPage':ev['pdfPage'],'printedPage':ev.get('printedPage'),'relation':ev['relation'],'emphasis':ev['emphasis'],'summary':ev.get('summary','')}
+    for opt in ('heading','location','evidenceType','emphasisReason'):
+     if ev.get(opt):item[opt]=ev[opt]
+    clean_evs.append(item)
+   refs.append({'sourceId':src['sourceId'],'evidence':clean_evs})
+  if not refs:pub_dropped+=1;continue
+  refs.sort(key=lambda r:PUBLISHER_ORDER.index(pub_sources[r['sourceId']]['publisherId']) if pub_sources[r['sourceId']].get('publisherId') in PUBLISHER_ORDER else 99)
+  cs=len(units[:start*2].decode('utf-16-le'));ce=cs+len(sel['exact'])
+  out.append({'id':a['id'],'start':cs,'end':ce,'exact':sel['exact'],'learningPoint':a.get('learningPoint',''),'references':refs})
+  pub_exported+=1
+ if out:paragraph['publishers']=sorted(out,key=lambda m:(m['end'],m['start']))
 def annotate(sid,paragraph):
  global dropped
  block=reader.get(sid,{}).get(paragraph['id'])
@@ -62,6 +103,14 @@ for p in sorted(rg('chapter.json'),key=lambda p:read(p)['id']):
  cm={'id':cid,'title':c['title'],'course':course,'unit':unit,'standard':c.get('standard',''),'revision':c.get('revision',''),'sections':[s['id'] for s in c['sections']]}
  catalog['chapters'].append(cm)
  chapter_items[cid]=c.get('related_item_refs',[])
+ pub_doc_blocks={}
+ pl_path=p.with_name('publisher-links.json')
+ if pl_path.is_file():
+  pl=read(pl_path)
+  if pl.get('chapterId')==cid and pl.get('chapterRevision')==c.get('revision',''):
+   pub_doc_blocks={d['documentId']:{b['blockId']:b for b in d.get('blocks',[])} for d in pl.get('documents',[])}
+  else:
+   warnings.append({'kind':'stale-publisher-links','id':cid})
  for index,s in enumerate(c['sections']):
   sid=s['id'];s['title']=title(s['title']);s['number']=index+1;s['figures']=[]
   sp=section_files.get(sid)
@@ -69,8 +118,10 @@ for p in sorted(rg('chapter.json'),key=lambda p:read(p)['id']):
    for svg in sorted(sp.parent.glob('*.svg')):s['figures'].append(figure_asset(svg,s['title']))
   if s.get('figure') and not s['figures']:warnings.append({'kind':'missing-section-svg','id':sid,'figure':s['figure']})
   sm={'id':sid,'title':s['title'],'chapterId':cid,'course':course,'unit':unit,'number':index+1};catalog['sections'].append(sm)
+  pblocks=pub_doc_blocks.get(sid,{})
   for paragraph in s.get('paragraphs',[]):
    annotate(sid,paragraph)
+   annotate_publishers(paragraph,pblocks.get(paragraph['id']))
    source_ids.update(paragraph.get('source_refs',[]));search.append({'id':paragraph['id'],'type':'paragraph','title':s['title'],'text':paragraph['text'],'target':sid,'course':course})
  c['meta']=cm
  export(cid,c)
@@ -155,6 +206,6 @@ catalog['sourceIds']=sorted(source_ids)
 export('search',search)
 dump(GEN/'catalog.json',catalog)
 (GEN/'assets.ts').write_text('/* Generated by scripts/build_content.py */\nexport const assets: Record<string, number> = {\n'+''.join(f'  {json.dumps(k)}: require({json.dumps(v)}),\n' for k,v in sorted(registry.items()))+'};\n')
-report={'datasetArchiveVersion':VERSION,'readerMarksDropped':dropped,'sourceManifest':read(DATA/'manifest.json'),'actual':{'chapters':len(catalog['chapters']),'sections':len(catalog['sections']),'questions':len(catalog['questions']),'forms':len(catalog['forms'])},'issues':warnings,'answerBoundary':'Separate on-demand .solution assets; offline packages cannot keep answers secret.'}
+report={'datasetArchiveVersion':VERSION,'readerMarksDropped':dropped,'publisherAlignmentsExported':pub_exported,'publisherAlignmentsDropped':pub_dropped,'sourceManifest':read(DATA/'manifest.json'),'actual':{'chapters':len(catalog['chapters']),'sections':len(catalog['sections']),'questions':len(catalog['questions']),'forms':len(catalog['forms']),'publisherSources':len(catalog['publisherSources']),'publisherAlignments':pub_exported},'issues':warnings,'answerBoundary':'Separate on-demand .solution assets; offline packages cannot keep answers secret.'}
 dump(GEN/'import-report.json',report)
 print(json.dumps(report['actual'],ensure_ascii=False)); print('Import diagnostics:',len(warnings))
