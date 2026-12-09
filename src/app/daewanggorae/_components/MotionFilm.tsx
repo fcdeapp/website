@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./MotionFilm.module.css";
 
-const SRC = "/daewanggorae/media/daewanggorae-motion.mp4";
-const POSTER = "/daewanggorae/media/daewanggorae-motion-poster.jpg";
+const SRC = "/daewanggorae/media/daewanggorae-motion-v2.mp4";
+const POSTER = "/daewanggorae/media/daewanggorae-motion-v2-poster.jpg";
 
 /** Thin-line icons drawn alike, so the two buttons read as one set. */
 const Icon = ({ d }: { d: string }) => (

@@ -5,6 +5,7 @@ import { motion, MotionConfig, useScroll, useSpring, useTransform, type Variants
 import styles from "../../styles/pages/AbrodyAbout.module.css";
 import WebFooter from "../WebFooter";
 import VideoDemo from "../VideoDemo";
+import BrandFilm from "./BrandFilm";
 
 /* The Abrody app's motion: long, soft ease-out with a small lift. */
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -142,6 +143,8 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
           </motion.div>
           <ScreenStack shots={c.shots} alts={c.shotAlt} />
         </section>
+
+        {lang === "ko" && <BrandFilm />}
 
         <div className={styles.demos}>
           {c.demos.map((demo) => (
