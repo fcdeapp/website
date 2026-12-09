@@ -56,7 +56,7 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     try {
       const [{prepareTextbook},{PAPER_CSS},{getManifest},{textbookPrintCSS},{paginateTextbook},cache,studyCopy]=await Promise.all([import('../_lib/textbookPrint'),import('../_lib/paper'),import('../_lib/content'),import('../_lib/textbookPrintStyle'),import('../_lib/textbookPagination'),import('../_lib/textbookCache'),import('../_lib/studyCopy')]);
       // The same book of the same release, made by the same layout code, opens from this browser.
-      const key=cache.bookKey((await getManifest()).fingerprint,domainId,subject,cache.layoutFingerprint(textbookPrintCSS,PAPER_CSS,String(paginateTextbook),String(prepareTextbook)+String(studyCopy.studyCopyMask)+String(studyCopy.scrubStudyNotes)));
+      const key=cache.bookKey((await getManifest()).fingerprint,domainId,subject,cache.layoutFingerprint(textbookPrintCSS,PAPER_CSS,String(paginateTextbook),String(prepareTextbook)+String(studyCopy.studyCopyMask)+String(studyCopy.scrubStudyNotes)+studyCopy.studyCopyRules));
       if(!rebuild){
         const saved=await cache.readBook(key);
         if(controller.signal.aborted)return;

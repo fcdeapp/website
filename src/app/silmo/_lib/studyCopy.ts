@@ -22,11 +22,16 @@ const RULES: RegExp[] = [
   /()(실제\s?(?:관측|측정)값?(?:이|가)?\s아닌\s)/g,
   new RegExp(START + String.raw`([^.,;\n]*(?:가상|학습용)[^.,;\n]*(?:아니며|아니고),\s*)`, "g"),
   /()(;\s*실제\s?(?:관측|측정)[^.\n]*?아님)/g,
+  // Credits for the book's own drawings: "출처: NOAA CPC … · 자체 제작 그래프", "(실모 자체 제작)".
+  /()(\s*[·,]\s*(?:실모\s)?자체\s?제작(?:\s?(?:그래프|그림|도판|도식|자료|모형|지도))?(?=\s*$|\s*[.)\n]))/g,
+  /()(\s*\((?:실모\s)?자체\s?제작\))/g,
   // The words themselves, where they only qualify the data.
   /()((?:학습용으로 구성한|학습을 위해 구성한|학습용|문항용)\s?)/g,
   /()(가상(?:의)?\s?)(?=측정|관찰|온도|모의|시험|자료|수치|값|데이터|조사|검체|별빛|상황|사례|모형)/g,
 ];
-const META = /가상|학습용|실제\s?(?:관측|측정)/;
+const META = /가상|학습용|자체\s?제작|실제\s?(?:관측|측정)/;
+/** Changes whenever a rule does, so books kept from an older filter are laid out again. */
+export const studyCopyRules = [...RULES, META].map(String).join("\n");
 // Sentences left saying only that the data are data.
 const DROP: RegExp[] = [
   /^(?:[가-힣]+\s){0,2}(?:자료|값|관찰값|측정값|모의실험|수치|데이터)(?:이다|임)?\.?$/,
