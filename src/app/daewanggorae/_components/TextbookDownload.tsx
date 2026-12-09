@@ -37,7 +37,7 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     try {
       const [{prepareTextbook},{getReaderDocument},{paperQuestion,PAPER_CSS},{correctOptionIndex},{getManifest},{textbookPrintCSS},{paginateTextbook},cache]=await Promise.all([import('../_lib/textbookPrint'),import('../_lib/reader'),import('../_lib/exam/paper'),import('../_lib/exam/answers'),import('../_lib/content'),import('../_lib/textbookPrintStyle'),import('../_lib/textbookPagination'),import('../_lib/textbookCache'),loadTextRenderer()]);
       // The same book of the same release, made by the same layout code, opens from this browser.
-      const key=cache.bookKey((await getManifest()).fingerprint,domainId,subject,cache.layoutFingerprint(textbookPrintCSS,PAPER_CSS,String(paginateTextbook),String(prepareTextbook)));
+      const key=cache.bookKey((await getManifest()).fingerprint,domainId,subject,cache.layoutFingerprint(textbookPrintCSS,PAPER_CSS,String(paginateTextbook),String(prepareTextbook),'white-covers-v2'));
       if(!rebuild){
         const saved=await cache.readBook(key);
         if(controller.signal.aborted)return;

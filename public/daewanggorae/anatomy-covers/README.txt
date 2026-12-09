@@ -1,1 +1,3 @@
-A4 210 × 297 mm. 13 editable SVGs. Fonts: Lato and Noto Sans CJK KR (SIL OFL). Install fonts for matching rendering. Illustrations are symbolic, not diagnostic anatomy plates. Proposed palette. No raster assets.
+대왕고래 A4 해부학 섹션 화이트 표지 13종 (01 ~ 13)
+A4 210 × 297 mm. 글자를 벡터 경로(path)로 고정한 SVG입니다.
+삽화는 해부학 계통 분류를 나타내는 상징이며 진단 도판이 아닙니다.

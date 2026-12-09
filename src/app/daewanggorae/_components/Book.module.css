@@ -187,7 +187,7 @@
 .preview b { font-weight: 400; }
 
 /* Supplied illustrated covers retain their exact A4 composition and outlined lettering. */
-.illustrated { aspect-ratio: 595 / 841.5; padding: 0; }
-.illustration { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2px 7px 7px 2px; box-shadow: 0 2px 10px rgb(20 44 67 / .06); }
+.illustrated { aspect-ratio: 210 / 297; padding: 0; }
+.illustration { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; background: #fff; border: 1px solid var(--border, #e5e6e8); border-radius: 2px 7px 7px 2px; box-shadow: 0 2px 10px rgb(20 44 67 / .06); transition: box-shadow .5s cubic-bezier(.22, 1, .36, 1), border-color .3s ease; }
 .illustration img { object-fit: contain; }
 .illustrated.bookOpen .illustration { box-shadow: 0 8px 24px rgb(20 44 67 / .12); }
