@@ -150,7 +150,19 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
       <div ref={pages} hidden={!ready} className={s.pages} aria-label="교재 페이지"/>
       {/* The measured book prints from this frame; the reader sees copies of its sheets above. */}
       <iframe ref={frame} aria-hidden="true" tabIndex={-1} title="교재 인쇄 미리보기" srcDoc={book.html} onLoad={()=>void loaded()} style={{opacity:0,width:'210mm',position:'fixed',left:0,top:0,marginLeft:0,height:1123,transform:'none',pointerEvents:'none',zIndex:-1}} />
-      {view.flip&&place&&<div className={s.pager}><button type="button" aria-label="앞 쪽" disabled={!place.canPrev} onClick={()=>viewer.current?.prev()}><ChevronLeft size={20} strokeWidth={1.6}/></button><span aria-live="polite">{place.first===place.last?place.first:`${place.first}–${place.last}`} / {place.total}</span><button type="button" aria-label="다음 쪽" disabled={!place.canNext} onClick={()=>viewer.current?.next()}><ChevronRight size={20} strokeWidth={1.6}/></button></div>}
+      {view.flip&&place&&<div className={s.pager}><button type="button" aria-label="앞 쪽" disabled={!place.canPrev} onClick={()=>viewer.current?.prev()}><ChevronLeft size={20} strokeWidth={1.6}/></button><PageJump place={place} go={page=>viewer.current?.goTo(page)}/><button type="button" aria-label="다음 쪽" disabled={!place.canNext} onClick={()=>viewer.current?.next()}><ChevronRight size={20} strokeWidth={1.6}/></button></div>}
     </div>}
   </section>;
+}
+
+/** The page counter of a turned book; type a page number into it to open that page. */
+function PageJump({place,go}:{place:BookState;go:(index:number)=>void}){
+  const shown=place.first===place.last?String(place.first):`${place.first}–${place.last}`;
+  const [draft,setDraft]=useState<string|null>(null);
+  // While typing, the field starts empty and shows the open page faintly.
+  const value=draft??shown,width=Math.max(2,value.length,draft===null?0:shown.length);
+  return <form className={s.jump} onSubmit={event=>{event.preventDefault();const page=parseInt(draft||'',10);if(page>=1)go(Math.min(page,place.total)-1);setDraft(null);(event.currentTarget.elements[0] as HTMLInputElement|undefined)?.blur();}}>
+    <input aria-label={`쪽 번호, 1–${place.total}`} inputMode="numeric" enterKeyHint="go" autoComplete="off" value={value} placeholder={shown} style={{width:`${width+1.2}ch`}} onFocus={()=>setDraft('')} onChange={event=>setDraft(event.target.value.replace(/\D/g,'').slice(0,4))} onBlur={()=>setDraft(null)} onKeyDown={event=>{if(event.key==='Escape'){setDraft(null);event.currentTarget.blur();}}}/>
+    <span aria-live="polite">/ {place.total}</span>
+  </form>;
 }

@@ -57,6 +57,8 @@ export class PaperBook {
   private startX = 0;
   private startY = 0;
   private mode = '';
+  /** Counts jumps, so a page turn still running when the reader jumps does not land afterwards. */
+  private jumps = 0;
 
   constructor(private host: HTMLElement, source: Document, private view: BookView, private onState?: (state: BookState) => void) {
     this.root = host.shadowRoot || host.attachShadow({ mode: 'open' });
@@ -115,6 +117,7 @@ export class PaperBook {
   prev() { this.turn(-1); }
 
   goTo(index: number) {
+    this.jumps++;
     this.at = Math.max(0, Math.min(this.total - 1, index));
     if (this.view.flip) this.render();
     else this.pages[this.at]?.scrollIntoView({ block: 'start', behavior: this.reduced ? 'auto' : 'smooth' });
@@ -241,6 +244,7 @@ export class PaperBook {
     const to = spread ? this.spreadOf(target) : [target];
     if (this.reduced || !this.stage) { this.at = target; this.lay(to); this.emit(); return; }
     this.turning = true;
+    const jump = this.jumps;
     const width = this.w * this.scale;
     // What lies under the turning leaf, the leaf's two faces, and the hinge it turns on.
     let under: number[], front: number, back: number, left: number, origin: string, end: number, start = 0;
@@ -274,6 +278,7 @@ export class PaperBook {
     shadow.animate(lifting ? [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }], timing);
     const finish = () => {
       this.turning = false;
+      if (jump !== this.jumps) return;
       this.at = target;
       if (this.stage) this.lay(to);
       this.emit();
