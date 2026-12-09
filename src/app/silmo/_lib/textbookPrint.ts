@@ -1,10 +1,10 @@
 import { PDF_COPYRIGHT_CSS, pdfCopyrightMarkup } from './pdfCopyright';
-import { bookCover } from './bookCovers';
+import { bookCover, unitBanner, unitCover } from './bookCovers';
 import { loadChapter, loadContent, loadQuestion, loadSolution, type Catalog } from './content';
 import { questionHTML } from './paper';
 import { scrubStudyNotes } from './studyCopy';
 import { runsHTML } from './text';
-import type { Mark, Paragraph } from './types';
+import type { Mark, Paragraph, PublisherId, PublisherSource } from './types';
 import { textbookPrintCSS } from './textbookPrintStyle';
 
 /**
@@ -76,7 +76,7 @@ export function emphasize(html:string, state:Emphasis):string {
 }
 /** Exam question styles, limited to the question markup inside the book's review section. */
 export function scopeQuestionCSS(css:string, scope='.review'):string {
-  const roots=/^\.(q|box|hang|mk|nb|label|gap|fig|tbl|evidence|lead|pts|bogi|bogi-title|opts|stem|paper-source-notes|cond|mat|talk|who)\b/;
+  const roots=/^\.(q|box|hang|mk|nb|label|gap|fig|tbl|evidence|lead|pts|bogi|bogi-title|opts|stem|paper-source-notes|cond|mat|talk|who|exp|exp-h|exp-step)\b/;
   let depth=0;
   // Only top-level one-line rules: anything nested in @media/@supports keeps its own conditions.
   const lines=css.split('\n').map(line=>line.trim()).filter(line=>{const top=depth===0;if(/^@[^{]*\{\s*$/.test(line)){depth++;return false;}if(line==='}'&&depth>0){depth--;return false;}return top;});
@@ -92,19 +92,42 @@ export type PrintBook = { html:string; lessons:number; blocks:number; filename:s
 
 let figureSerial=0;
 
-/** Paragraph text with the release's reader marks: key sentences highlighted, critical ones also bold. */
-function markedHTML(p: Paragraph) {
+const PUBLISHER_ORDER: PublisherId[] = ['donga', 'miraen', 'visang', 'jihak', 'chunjae'];
+/** Which textbooks a passage is aligned with, named as the lesson page names them ("5종 공통", "동아 · 비상"). */
+function publisherLabel(p: NonNullable<Paragraph['publishers']>[number], sources: Map<string, PublisherSource>) {
+  const found = p.references.map(r => sources.get(r.sourceId)).filter((x): x is PublisherSource => !!x);
+  const unique = [...new Map(found.map(x => [x.publisherId, x])).values()].sort((a, b) => PUBLISHER_ORDER.indexOf(a.publisherId) - PUBLISHER_ORDER.indexOf(b.publisherId));
+  return unique.length === 5 ? '5종 공통' : unique.map(x => x.shortLabel).join(' · ');
+}
+
+/** Paragraph text with the release's reader marks (key sentences highlighted, critical ones also bold) and,
+ * where a passage is aligned with publishers' textbooks, a small numbered reference at its end. */
+function markedHTML(p: Paragraph, sources: Map<string, PublisherSource>, refs: { n: number }) {
   const chars = Array.from(p.text);
-  const marks = [...(p.marks || [])].filter((m): m is Extract<Mark, { kind: 'highlight' }> => m.kind === 'highlight').sort((a, b) => a.start - b.start);
-  let out = '', at = 0;
-  for (const m of marks) {
-    if (m.start < at || m.end > chars.length || m.end <= m.start) continue;
-    out += runsHTML(chars.slice(at, m.start).join(''));
-    const inner = runsHTML(chars.slice(m.start, m.end).join(''));
-    out += `<mark>${m.level === 'critical' ? `<strong>${inner}</strong>` : inner}</mark>`;
-    at = m.end;
+  const marks = [...(p.marks || [])].filter((m): m is Extract<Mark, { kind: 'highlight' }> => m.kind === 'highlight' && m.start >= 0 && m.end <= chars.length && m.end > m.start).sort((a, b) => a.start - b.start);
+  const notes = (p.publishers || []).map(a => ({ at: Math.min(chars.length, Math.max(0, a.end)), label: publisherLabel(a, sources) })).filter(a => a.label).sort((a, b) => a.at - b.at);
+  const ref = (at: number) => notes.filter(x => x.at === at).map(x => `<sup class="pub-ref" data-pub="${e(x.label)}">${++refs.n}</sup>`).join('');
+  // Text runs between every mark edge and reference point, so a reference can fall inside a highlight.
+  const cuts = [...new Set([0, chars.length, ...marks.flatMap(m => [m.start, m.end]), ...notes.map(x => x.at)])].sort((a, b) => a - b);
+  let out = ref(0);
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const [from, to] = [cuts[i], cuts[i + 1]];
+    const inner = runsHTML(chars.slice(from, to).join(''));
+    const m = marks.find(x => x.start <= from && x.end >= to);
+    out += m ? `<mark>${m.level === 'critical' ? `<strong>${inner}</strong>` : inner}</mark>` : inner;
+    out += ref(to);
   }
-  return out + runsHTML(chars.slice(at).join(''));
+  return out;
+}
+
+/** The book's sources, each once, with the lessons (by number, runs joined: 01–04, 07) that draw on it. */
+function bookReferences(lessons:{number:number;sources:string[]}[]):string{
+  const uses=new Map<string,number[]>();
+  for(const l of lessons)for(const src of l.sources){const list=uses.get(src)||[];if(!list.includes(l.number))list.push(l.number);uses.set(src,list);}
+  if(!uses.size)return '';
+  const pad=(n:number)=>String(n).padStart(2,'0');
+  const runs=(ns:number[])=>ns.sort((a,b)=>a-b).reduce<number[][]>((r,n)=>{const last=r[r.length-1];if(last&&n===last[last.length-1]+1)last.push(n);else r.push([n]);return r;},[]).map(r=>r.length>1?`${pad(r[0])}–${pad(r[r.length-1])}`:pad(r[0])).join(', ');
+  return `<section class="book-references" data-title="참고자료"><h2>참고자료</h2><ol>${[...uses].map(([src,ns])=>`<li>${src}<small>단원 ${runs(ns)}</small></li>`).join('')}</ol></section>`;
 }
 
 /** Uses original chapter order and stable IDs. No source data or learner records are written. */
@@ -118,21 +141,24 @@ export async function prepareTextbook(catalog:Catalog, courseId:string, unit:str
   if (!entries.length) throw new Error('출력할 본문이 아직 없습니다.');
   const check=()=>{if(signal.aborted) throw new DOMException('취소했습니다.','AbortError');};
   const text=(v:unknown)=>`<p>${runsHTML(String(v??''))}</p>`;
+  const publishers=new Map((catalog.publisherSources||[]).map(x=>[x.sourceId,x]));
   const reference=(id:string)=>{const r=catalog.references.find(x=>x.id===id);return r?`<span>${e(r.title)}${r.url?` · <a href="${e(r.url)}">${e(r.url)}</a>`:''}</span>`:'';};
   let next=0,done=0,totalBlocks=0;
   const pages=new Array<string>(entries.length);
+  // Each lesson's sources, listed together near the end of the book rather than after every lesson.
+  const sourcesOf=new Array<string[]>(entries.length);
   await Promise.all(Array.from({length:Math.min(3,entries.length)},async()=>{
     while(next<entries.length){
       const i=next++, entry=entries[i];check();
       const chapter=await loadChapter(entry.id);
       if(!chapter.sections?.length) throw new Error(`본문이 비어 있습니다: ${entry.title}`);
-      const emphasis={terms:new Set<string>(),definitions:0};
+      const emphasis={terms:new Set<string>(),definitions:0},refs={n:0};
       const blocks:string[]=[];
       const section=(id:string,raw:string)=>{if(!raw.trim())throw new Error(`내용이 비어 있습니다: ${id}`);const body=scrubStudyNotes(raw);if(!hasContent(body.replace(/<h4\b[\s\S]*?<\/h4>/g,'')))return;blocks.push(`<section class="block" data-block-id="${e(id)}">${body}</section>`);};
       for(const [n,x] of chapter.sections.entries()){
         check();
         section(x.id,`<h2><span class="no">${String(n+1).padStart(2,'0')}</span><span>${e(x.title)}</span></h2>`);
-        for(const p of x.paragraphs) section(p.id,emphasize(`<p>${markedHTML(p)}</p>`,emphasis));
+        for(const p of x.paragraphs) section(p.id,emphasize(`<p>${markedHTML(p,publishers,refs)}</p>`,emphasis));
         for(const f of x.figures){
           const svg=f.svg||(await loadContent<{svg:string}>(f.assetKey||'')).svg;
           section(f.id,`<figure class="book-figure">${inlineSvg(svg,'f'+(++figureSerial))}${f.caption?`<figcaption><b>${e(f.caption)}</b></figcaption>`:''}</figure>`);
@@ -162,9 +188,10 @@ export async function prepareTextbook(catalog:Catalog, courseId:string, unit:str
         }
       }
       const sources=[...new Set(chapter.sections.flatMap(x=>x.paragraphs.flatMap(p=>p.source_refs||[])))].map(reference).filter(Boolean);
+      sourcesOf[i]=sources;
       const facts=chapter.sections.filter(x=>x.summary);
       const number=all.indexOf(entry)+1;
-      pages[i]=`<article class="lesson" id="lesson-${i}" data-title="${e(entry.title)}"${answers?` data-answers="${e(answers)}"`:''}><header class="running"><span>${e(entry.unit)}</span><span>${e(entry.title)}</span></header><div class="lesson-title"><div class="band"><div class="no"><small>LESSON</small><b>${String(number).padStart(2,'0')}</b></div><div class="titles"><p class="kicker">${e([course.title,entry.unit].join(' · '))}</p><h1>${e(entry.title)}</h1><p class="en">성취기준 ${e(entry.standard)}</p></div></div></div><div class="lesson-columns"><div class="lesson-main">${blocks.join('')}${review}${sources.length?`<footer class="references"><h3>참고자료</h3><ol>${sources.map(x=>`<li>${x}</li>`).join('')}</ol></footer>`:''}</div><div class="lesson-margin">${facts.length?`<aside><h4>핵심 정리</h4><ol>${facts.map(x=>scrubStudyNotes(runsHTML(x.summary))).filter(hasContent).map(x=>`<li>${x}</li>`).join('')}</ol></aside>`:''}${drills.length?`<h4 class="wb-drill-head">연습 문제</h4>${drills.join('')}`:''}</div></div></article>`;
+      pages[i]=`<article class="lesson" id="lesson-${i}" data-title="${e(entry.title)}"${answers?` data-answers="${e(answers)}"`:''}><header class="running"><span>${e(entry.unit)}</span><span>${e(entry.title)}</span></header><div class="lesson-title"><div class="band"><div class="no"><small>LESSON</small><b>${String(number).padStart(2,'0')}</b></div><div class="titles"><p class="kicker">${e([course.title,entry.unit].join(' · '))}</p><h1>${e(entry.title)}</h1><p class="en">성취기준 ${e(entry.standard)}</p></div></div></div><div class="lesson-columns"><div class="lesson-main">${blocks.join('')}${review}</div><div class="lesson-margin">${facts.length?`<aside><h4>핵심 정리</h4><ol>${facts.map(x=>scrubStudyNotes(runsHTML(x.summary))).filter(hasContent).map(x=>`<li>${x}</li>`).join('')}</ol></aside>`:''}${drills.length?`<h4 class="wb-drill-head">연습 문제</h4>${drills.join('')}`:''}</div></div></article>`;
       totalBlocks+=blocks.length+drills.length;progress(++done,entries.length);
     }
   }));
@@ -172,7 +199,7 @@ export async function prepareTextbook(catalog:Catalog, courseId:string, unit:str
   const title=unit?unit:course.title;
   const filename=`실모_교재_${title.replace(/[\\/:*?"<>|·\s]+/g,'_').slice(0,36)}_${new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'2-digit',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/\D/g,'')}.pdf`;
   const cover=bookCover(course.id);
-  const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=794,initial-scale=1"><base href="${e(location.origin)}"><title>${e(filename)}</title><style>${textbookPrintCSS}${PDF_COPYRIGHT_CSS}${scopeQuestionCSS(questionCSS)}.review .stem .no,.review .pts,.review .talk .who{font-family:BookSans,sans-serif}.lesson-main aside.wb-note{margin:5mm 0;padding:2.6mm 0 2.4mm;border:0;border-top:.5mm solid #2e2647;border-bottom:.2mm solid #2e2647;border-radius:0;background:none}.lesson-main aside.wb-note h4{float:left;width:4.4mm;height:4.4mm;margin:.15mm 2mm 0 0;padding:0;border:0;border-radius:0;background:none;color:#2e2647;line-height:0}.lesson-main aside.wb-note h4 svg{display:block;width:100%;height:100%}.lesson-main aside.wb-note p{margin:0}.lesson-main aside.wb-example{margin:5mm 0 6mm;padding:0;border:0;border-radius:0;background:none}.wb-example .wb-head{display:flex;align-items:baseline;gap:2.4mm;margin:0 0 2mm;padding-bottom:1.4mm;border-bottom:.2mm solid #2e2647}.wb-example .wb-tag{flex:none;padding:0 2.4mm 0 0;border-right:.3mm solid #d6d1e6;background:none;color:#5d5785;font:700 8.4pt/1.3 BookSans,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}.wb-example .wb-head b{font-size:9.6pt}.wb-example .wb-sol{margin-top:2.6mm;padding-top:2.4mm;border-top:.25mm dashed #8a8496;color:#3d3a46}.wb-example .wb-sol p{margin:0 0 1.6mm}.wb-label{display:inline;margin-right:2mm;padding:0;border:0;background:none;font:700 7.8pt/1.5 BookSans,sans-serif;color:#5d5785;letter-spacing:.06em}.wb-trap .wb-label{color:#a0524f}.lesson-margin .wb-drill-head{margin-top:1mm}.lesson-margin .block{margin:0}.wb-drill{margin:0 0 3.2mm;padding-bottom:2.6mm;border-bottom:.2mm dashed #bdb6d6}.wb-drill p{margin:0}.wb-drill-q{padding-left:5.2mm;text-indent:-5.2mm}.wb-drill-q b{display:inline-block;width:5.2mm;text-indent:0;font-family:BookSans,sans-serif;font-weight:800;color:#2e2647}.wb-drill-a{margin-top:1.2mm!important;padding-left:5.2mm;font-size:7.6pt;color:#5f5a6b}.wb-drill-a span{margin-right:1.4mm;padding:0 1mm;border:.2mm solid #8a8496;font-weight:700;font-size:7pt}.wb-drill-a i{display:block;margin-top:.6mm;font-style:normal}</style></head><body><nav><span>${e(title)} · ${entries.length}개 학습 단원</span><button id="save" disabled>자료 확인 중</button></nav><main>${cover?`<section class="cover"><img src="${e(cover)}" alt="${e(course.title)} 표지"></section>`:''}<section class="contents"><p class="brand">실모</p><h1>${e(title)}</h1><p class="edition">교과서 · ${e(catalog.version)}</p><p class="notice">2022 개정 교육과정 ${e(course.subject)}의 내용을 단원별로 정리한 학습 자료입니다.</p><h2>목차</h2><div class="contents-columns">${subjects.map((s)=>`<h3><b>${String(units.indexOf(s)+1).padStart(2,'0')}</b> ${e(s)}</h3><ol>${entries.flatMap((l,j)=>l.unit===s?[`<li><a href="#lesson-${j}"><span>${String(all.indexOf(l)+1).padStart(2,'0')}</span>${e(l.title)}</a></li>`]:[]).join('')}</ol>`).join('')}</div></section>${pages.join('')}<section class="colophon"><h2>자료 안내</h2><p>실모 · ${e(title)} · 콘텐츠 ${e(catalog.version)}</p><p>확인 문제의 해설과 모의고사는 온라인 교과서에서 이용할 수 있습니다.</p><p>원본 자료의 출처와 이용 조건은 각 본문의 참고자료에 기재되어 있습니다.</p><p>나눔고딕·나눔명조, © NAVER Corporation licensed under SIL Open Font License 1.1</p><p>Copyright © ${new Date().getFullYear()} FacadeConnect Co., Ltd. 개별 자료의 권리는 각 권리자에게 있습니다.</p>${pdfCopyrightMarkup('textbook')}</section></main></body></html>`;
+  const html=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=794,initial-scale=1"><base href="${e(location.origin)}"><title>${e(filename)}</title><style>${textbookPrintCSS}${PDF_COPYRIGHT_CSS}${scopeQuestionCSS(questionCSS)}.review .stem .no,.review .pts,.review .talk .who{font-family:BookSans,sans-serif}.contents h3.unit-banner{display:block;margin:5mm 0 2.4mm;padding:0;border:0;background:none;break-after:avoid}.contents h3.unit-banner img{display:block;width:100%;height:auto;border:.2mm solid #e6e3ec;border-radius:2mm}.unit-cover{break-before:page;break-after:page;width:100%;aspect-ratio:210/297}.unit-cover img{display:block;width:100%;height:100%;object-fit:contain}/* Every figure and table of a 확인 문제 at one width. */.review .fig>svg{width:min(100%,80mm)!important;height:auto!important}.pub-ref{margin-left:.15em;font:400 5.6pt/1 BookSans,sans-serif;color:#9a94a8;vertical-align:super;letter-spacing:0}.pub-ref+.pub-ref::before{content:',';margin-right:.1em}.lesson-margin .pub-notes{position:absolute;left:4mm;right:4mm;bottom:4mm;padding-top:1.8mm;border-top:.2mm solid #dcd8e5;font:400 6.4pt/1.55 BookSans,sans-serif;color:#8a8496}.pub-notes p{margin:0;display:flex;gap:1.4mm}.pub-notes b{flex:none;min-width:2.4mm;font-weight:700;color:#a7a1b4}.book-references{break-before:page;font-size:8pt;line-height:1.6;color:#5d5868}.book-references h2{margin:0 0 6mm}.book-references ol{margin:0;padding-left:5mm}.book-references li{margin:0 0 2.4mm;overflow-wrap:anywhere}.book-references li small{display:block;margin-top:.4mm;font-size:7pt;color:#8a8496;font-variant-numeric:tabular-nums}.book-references a{color:inherit}.lesson-main aside.wb-note{margin:5mm 0;padding:2.6mm 0 2.4mm;border:0;border-top:.5mm solid #2e2647;border-bottom:.2mm solid #2e2647;border-radius:0;background:none}.lesson-main aside.wb-note h4{float:left;width:4.4mm;height:4.4mm;margin:.15mm 2mm 0 0;padding:0;border:0;border-radius:0;background:none;color:#2e2647;line-height:0}.lesson-main aside.wb-note h4 svg{display:block;width:100%;height:100%}.lesson-main aside.wb-note p{margin:0}.lesson-main aside.wb-example{margin:5mm 0 6mm;padding:0;border:0;border-radius:0;background:none}.wb-example .wb-head{display:flex;align-items:baseline;gap:2.4mm;margin:0 0 2mm;padding-bottom:1.4mm;border-bottom:.2mm solid #2e2647}.wb-example .wb-tag{flex:none;padding:0 2.4mm 0 0;border-right:.3mm solid #d6d1e6;background:none;color:#5d5785;font:700 8.4pt/1.3 BookSans,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}.wb-example .wb-head b{font-size:9.6pt}.wb-example .wb-sol{margin-top:2.6mm;padding-top:2.4mm;border-top:.25mm dashed #8a8496;color:#3d3a46}.wb-example .wb-sol p{margin:0 0 1.6mm}.wb-label{display:inline;margin-right:2mm;padding:0;border:0;background:none;font:700 7.8pt/1.5 BookSans,sans-serif;color:#5d5785;letter-spacing:.06em}.wb-trap .wb-label{color:#a0524f}.lesson-margin .wb-drill-head{margin-top:1mm}.lesson-margin .block{margin:0}.wb-drill{margin:0 0 3.2mm;padding-bottom:2.6mm;border-bottom:.2mm dashed #bdb6d6}.wb-drill p{margin:0}.wb-drill-q{padding-left:5.2mm;text-indent:-5.2mm}.wb-drill-q b{display:inline-block;width:5.2mm;text-indent:0;font-family:BookSans,sans-serif;font-weight:800;color:#2e2647}.wb-drill-a{margin-top:1.2mm!important;padding-left:5.2mm;font-size:7.6pt;color:#5f5a6b}.wb-drill-a span{margin-right:1.4mm;padding:0 1mm;border:.2mm solid #8a8496;font-weight:700;font-size:7pt}.wb-drill-a i{display:block;margin-top:.6mm;font-style:normal}</style></head><body><nav><span>${e(title)} · ${entries.length}개 학습 단원</span><button id="save" disabled>자료 확인 중</button></nav><main>${cover?`<section class="cover"><img src="${e(cover)}" alt="${e(course.title)} 표지"></section>`:''}<section class="contents"><p class="brand">실모</p><h1>${e(title)}</h1><p class="edition">교과서 · ${e(catalog.version)}</p><p class="notice">2022 개정 교육과정 ${e(course.subject)}의 내용을 단원별로 정리한 학습 자료입니다.</p><h2>목차</h2><div class="contents-columns">${subjects.map((s)=>{const banner=unitBanner(course.id,units.indexOf(s)+1);return `<h3${banner?' class="unit-banner"':''}>${banner?`<img src="${e(banner)}" alt="${e(s)}">`:`<b>${String(units.indexOf(s)+1).padStart(2,'0')}</b> ${e(s)}`}</h3><ol>${entries.flatMap((l,j)=>l.unit===s?[`<li><a href="#lesson-${j}"><span>${String(all.indexOf(l)+1).padStart(2,'0')}</span>${e(l.title)}</a></li>`]:[]).join('')}</ol>`;}).join('')}</div></section>${pages.map((page,j)=>{const u=entries[j].unit,src=entries[j-1]?.unit!==u&&unitCover(course.id,units.indexOf(u)+1);return (src?`<section class="unit-cover" data-title="${e(u)}"><img src="${e(src)}" alt="${e(u)}"></section>`:'')+page;}).join('')}${bookReferences(entries.map((l,j)=>({number:all.indexOf(l)+1,sources:sourcesOf[j]||[]})))}<section class="colophon"><h2>자료 안내</h2><p>실모 · ${e(title)} · 콘텐츠 ${e(catalog.version)}</p><p>확인 문제의 해설과 모의고사는 온라인 교과서에서 이용할 수 있습니다.</p><p>원본 자료의 출처와 이용 조건은 각 본문의 참고자료에 기재되어 있습니다.</p><p>나눔고딕·나눔명조, © NAVER Corporation licensed under SIL Open Font License 1.1</p><p>Copyright © ${new Date().getFullYear()} FacadeConnect Co., Ltd. 개별 자료의 권리는 각 권리자에게 있습니다.</p>${pdfCopyrightMarkup('textbook')}</section></main></body></html>`;
   return {html,lessons:entries.length,blocks:totalBlocks,filename,complete:true};
 }
 

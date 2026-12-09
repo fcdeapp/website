@@ -85,7 +85,7 @@ export function showPaperPages(host: HTMLElement, source: Document, scale: numbe
 
   const computed = source.defaultView?.getComputedStyle(source.body);
   const rules = document.createElement('style');
-  rules.textContent = `:host{display:block;min-width:0;-webkit-text-size-adjust:none;text-size-adjust:none}
+  rules.textContent = `:host{all:initial;display:block;min-width:0;-webkit-text-size-adjust:none;text-size-adjust:none}
   .paper-root,.paper-body{display:block;min-width:0}
   *,*::before,*::after{box-sizing:border-box;-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
   .paper-page{position:relative;overflow:hidden;margin:0 auto 12px;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .08)}

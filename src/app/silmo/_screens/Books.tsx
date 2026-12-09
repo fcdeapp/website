@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { bookCover } from "../_lib/bookCovers";
+import { bookCover, unitBanner } from "../_lib/bookCovers";
 import type { Catalog } from "../_lib/content";
 import { useRecords } from "../_lib/store";
 import { useCatalog } from "../_components/Shell";
@@ -108,6 +108,17 @@ function BookShelf<T>({ items, keyOf, cover, contents, initial }: {
   );
 }
 
+/** A 대단원 heading: its cover's title and illustration as a banner, or its name where there is none. */
+function UnitHeading({ course, unit, units }: { course: string; unit: string; units: string[] }) {
+  const src = unitBanner(course, units.indexOf(unit) + 1);
+  if (!src) return <p className={s.unitTitle}>{unit}</p>;
+  // eslint-disable-next-line @next/next/no-img-element -- a static SVG banner, drawn at its own size
+  return <h3 className={s.unitBanner}><img src={src} alt={unit} width={900} height={250} /></h3>;
+}
+
+const unitsOf = (catalog: Catalog, course: Catalog["courses"][number]) =>
+  [...new Set(course.chapters.map((id) => catalog.chapters.find((x) => x.id === id)?.unit).filter((u): u is string => !!u))];
+
 /** A contents-page line: number, title, dotted leader, and the extent at the right. */
 function TocRow({ number, title, detail, meta, href }: { number?: string; title: string; detail?: string; meta?: string; href: string }) {
   return (
@@ -153,7 +164,14 @@ export function Books() {
             <TextbookDownload catalog={catalog} domainId={course.id} />
             {course.chapters.map((id, i) => {
               const c = catalog.chapters.find((x) => x.id === id)!;
-              return <TocRow key={id} number={String(i + 1).padStart(2, "0")} title={c.title} detail={c.unit} meta={`${c.sections.length}절`} href={url("chapter", { id })} />;
+              const units = unitsOf(catalog, course);
+              const first = catalog.chapters.find((x) => x.id === course.chapters[i - 1])?.unit !== c.unit;
+              return (
+                <div key={id}>
+                  {first && <UnitHeading course={course.id} unit={c.unit} units={units} />}
+                  <TocRow number={String(i + 1).padStart(2, "0")} title={c.title} meta={`${c.sections.length}절`} href={url("chapter", { id })} />
+                </div>
+              );
             })}
           </>
         )}
@@ -180,7 +198,7 @@ export function Subject() {
         const count = c.sections.filter((x) => records["progress:" + x]?.data.completed).length;
         return (
           <div key={id}>
-            {show && <p className={s.unitTitle}>{c.unit}</p>}
+            {show && <UnitHeading course={course.id} unit={c.unit} units={unitsOf(catalog, course)} />}
             <Row number={String(index + 1).padStart(2, "0")} title={c.title} subtitle={`${c.sections.length}개 절`}
               meta={count ? `${count}/${c.sections.length} 완료` : undefined} href={url("chapter", { id })} />
           </div>

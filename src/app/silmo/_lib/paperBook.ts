@@ -12,7 +12,7 @@ export type BookState = { first: number; last: number; total: number; canPrev: b
 
 const TURN_MS = 620;
 const CSS = `
-:host{display:block;min-width:0;-webkit-text-size-adjust:none;text-size-adjust:none}
+:host{all:initial;display:block;min-width:0;-webkit-text-size-adjust:none;text-size-adjust:none}
 *,*::before,*::after{box-sizing:border-box;-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
 .paper-root,.paper-body{display:block;min-width:0}
 .pb-page{position:relative;flex:none;overflow:hidden;background:#fff}

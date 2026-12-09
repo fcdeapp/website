@@ -270,6 +270,9 @@ a.row:hover .rowText > strong, button.row:hover .rowText > strong { color: var(-
 .breadcrumb a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .unitTitle { color: var(--muted); font-size: 13px; font-weight: 500; margin: 40px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--navy); }
 .shell[data-theme="dark"] .unitTitle { border-bottom-color: var(--border); }
+.unitBanner { margin: 36px 0 6px; max-width: 520px; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--border); }
+.unitBanner:first-child { margin-top: 20px; }
+.unitBanner img { display: block; width: 100%; height: auto; }
 
 /* The reading surface. */
 .reader { max-width: 760px; margin: 0 auto; }

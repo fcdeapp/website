@@ -9,3 +9,11 @@ const covers: Record<string, string> = {
 export function bookCover(id: string): string | undefined {
   return covers[id] ? `/silmo/covers/${covers[id]}.svg` : undefined;
 }
+
+/** A 대단원's A4 cover (n counts the course's 대단원 from 1), and the wide banner made from it. */
+export function unitCover(id: string, n: number): string | undefined {
+  return covers[id] && n > 0 ? `/silmo/covers/units/${covers[id]}-u${n}.svg` : undefined;
+}
+export function unitBanner(id: string, n: number): string | undefined {
+  return covers[id] && n > 0 ? `/silmo/covers/units/${covers[id]}-u${n}-banner.svg` : undefined;
+}

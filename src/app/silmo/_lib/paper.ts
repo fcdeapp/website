@@ -51,12 +51,39 @@ function optionsHTML(options: Question["options"]) {
   return `<div class="opts ${layout}">${options.map((o, i) => `<p><span class="mk">${MARKS[i]}</span><span>${t(o.text)}</span></p>`).join("")}</div>`;
 }
 
+/** A heading of an experiment or inquiry: [실험 과정], [실험 결과], [탐구 과정], [가설] … */
+const EXP_HEAD = /^\s*\[([^\]\n]{0,16}(?:실험|탐구|가설)[^\]\n]{0,16})\]\s*(.*)$/;
+const startsExperiment = (text: string) => text.split("\n").some((line) => EXP_HEAD.test(line));
+
+/** An experiment's text as the 평가원 sets it: 〔실험 과정〕 headings, (가)·(나) steps with a hanging indent. */
+function experimentHTML(text: string) {
+  return text.split("\n").map((line) => {
+    const head = EXP_HEAD.exec(line);
+    if (head) return `<p class="exp-h">〔${h(head[1])}〕</p>${head[2].trim() ? `<p>${t(head[2])}</p>` : ""}`;
+    const step = /^\s*(\([가-하]\))\s*(.*)$/.exec(line);
+    if (step) return `<p class="exp-step"><span class="mk">${h(step[1])}</span><span>${t(step[2])}</span></p>`;
+    return line.trim() ? `<p>${t(line)}</p>` : "";
+  }).join("");
+}
+
 export async function questionHTML(q: Question, number: number) {
   let body = "";
+  // From its first heading on, an experiment's text, figures and tables share one box, like <보기>;
+  // the next plain text (the question itself) closes it.
+  let box: string | undefined;
+  const close = () => { if (box !== undefined) body += `<div class="exp">${box}</div>`; box = undefined; };
   for (const b of q.blocks) {
-    if (b.type === "figure") body += `<figure class="fig">${inlineSvg(await svgOf(b.assetKey, b.svg))}</figure>`;
-    else body += `<p class="${b.kind === "condition" ? "cond" : "mat"}">${t(b.text)}</p>`;
+    if (b.type === "figure") {
+      const fig = `<figure class="fig">${inlineSvg(await svgOf(b.assetKey, b.svg))}</figure>`;
+      if (box !== undefined) box += fig; else body += fig;
+    } else if (b.kind !== "condition" && startsExperiment(b.text)) {
+      box = (box || "") + experimentHTML(b.text);
+    } else {
+      close();
+      body += `<p class="${b.kind === "condition" ? "cond" : "mat"}">${t(b.text)}</p>`;
+    }
   }
+  close();
   if (q.statements.length && q.format === "student_selection")
     body += `<div class="talk">${q.statements.map((s) => `<p><span class="who">학생 ${h(s.label)}</span><span>${t(s.text)}</span></p>`).join("")}</div>`;
   else if (q.statements.length)
@@ -177,6 +204,15 @@ body { font-family: "SM", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; -we
 .fig svg { display: inline-block; max-width: 100%; color: #000; font-family: inherit }
 .cond { margin: calc(var(--u) * 2) 0 0; font-size: .92em; padding-left: .6em }
 .mat { margin: calc(var(--u) * 2.4) 0 0 }
+/* 〔실험 과정〕·〔실험 결과〕 in one box ruled as <보기>. */
+.exp { border: calc(var(--u) * .3) solid #000; padding: calc(var(--u) * 3) calc(var(--u) * 3.6) calc(var(--u) * 3.2); margin: calc(var(--u) * 3.4) 0 0 }
+.exp p { margin: 0 }
+.exp-h { font-family: "SG", sans-serif; letter-spacing: 0 }
+.exp > * + .exp-h { margin-top: calc(var(--u) * 2.4) }
+.exp-step { display: flex; gap: .3em }
+.exp-step .mk { flex: none }
+.exp .fig { margin: calc(var(--u) * 2.4) 0 calc(var(--u) * 1) }
+.exp + .mat, .exp + .cond { margin-top: calc(var(--u) * 3.4) }
 .bogi { position: relative; border: calc(var(--u) * .3) solid #000; padding: calc(var(--u) * 4) calc(var(--u) * 3.6) calc(var(--u) * 2.6); margin: calc(var(--u) * 5.6) 0 0 }
 .bogi-title { position: absolute; top: 0; left: 50%; transform: translate(-50%, -54%); background: #fff; padding: 0 calc(var(--u) * 1.6); line-height: 1; letter-spacing: .08em; white-space: nowrap }
 .bogi p, .opts p, .talk p, .why p, .truth p { display: flex; gap: calc(var(--u) * 1.4) }
