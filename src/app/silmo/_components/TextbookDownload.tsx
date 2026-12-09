@@ -37,9 +37,9 @@ export default function TextbookDownload({catalog,domainId,initialOpen=false,emb
     const controller=new AbortController();abort.current=controller;
     setError('');setBook(null);setReady(false);setProgress({done:0,total:count});cacheKey.current='';
     try {
-      const [{prepareTextbook},{PAPER_CSS},{getManifest},{textbookPrintCSS},{paginateTextbook},cache]=await Promise.all([import('../_lib/textbookPrint'),import('../_lib/paper'),import('../_lib/content'),import('../_lib/textbookPrintStyle'),import('../_lib/textbookPagination'),import('../_lib/textbookCache')]);
+      const [{prepareTextbook},{PAPER_CSS},{getManifest},{textbookPrintCSS},{paginateTextbook},cache,studyCopy]=await Promise.all([import('../_lib/textbookPrint'),import('../_lib/paper'),import('../_lib/content'),import('../_lib/textbookPrintStyle'),import('../_lib/textbookPagination'),import('../_lib/textbookCache'),import('../_lib/studyCopy')]);
       // The same book of the same release, made by the same layout code, opens from this browser.
-      const key=cache.bookKey((await getManifest()).fingerprint,domainId,subject,cache.layoutFingerprint(textbookPrintCSS,PAPER_CSS,String(paginateTextbook),String(prepareTextbook)));
+      const key=cache.bookKey((await getManifest()).fingerprint,domainId,subject,cache.layoutFingerprint(textbookPrintCSS,PAPER_CSS,String(paginateTextbook),String(prepareTextbook)+String(studyCopy.studyCopyMask)+String(studyCopy.scrubStudyNotes)));
       if(!rebuild){
         const saved=await cache.readBook(key);
         if(controller.signal.aborted)return;
