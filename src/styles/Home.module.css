@@ -866,3 +866,53 @@
   .downloadInner { padding: 40px 24px 0; }
   .downloadCards { margin: 0 -24px; }
 }
+
+/* Value hints under the "how" lead: faint round icons; the one hovered, tapped or focused explains itself below. */
+.hints { margin-top: 32px; }
+.hintIcons {
+  display: flex;
+  gap: 12px;
+}
+.hintIcons button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: #b8b0b6;
+  cursor: pointer;
+  transition: background-color 0.45s var(--ease), color 0.45s var(--ease), transform 0.45s var(--ease);
+}
+.hintIcons button:hover { color: var(--secondary); }
+.hintIcons .hintActive {
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.hintIcons button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hintPanel {
+  min-height: 92px;
+  margin-top: 18px;
+}
+.hintPanel h3 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.hintPanel p {
+  max-width: 28em;
+  margin-top: 4px !important;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hintIcons button { transition: none; }
+}

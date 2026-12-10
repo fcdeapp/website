@@ -5,7 +5,7 @@ import { useAbrodyLanguage } from "../i18n/AbrodyLanguage";
 import Head from "next/head";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
-import { motion, MotionConfig, type Variants } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig, type Variants } from "framer-motion";
 import styles from "../styles/Home.module.css";
 import VideoDemo from "../components/VideoDemo";
 import WebFooter from "../components/WebFooter";
@@ -52,6 +52,13 @@ const CARDS = [
   { src: "/company/card-pancake.webp", alt: "A word card made from a photo of pancakes" },
   { src: "/company/card-3.webp", alt: "A word card made from a photo of a roll cake" },
 ];
+/* What the reader gets; shown as faint icons, each explained on hover, tap or focus. */
+const VALUES = [
+  { icon: "photo", title: "Today’s moment, today’s word.", text: "No list to memorise. Whatever caught your eye today is today’s word." },
+  { icon: "heart", title: "Remembered with the moment.", text: "It’s your own photo, so the word brings the moment back." },
+  { icon: "learn", title: "A word album of your own.", text: "Each photo becomes a card. Flip back through them anytime." },
+] as const;
+
 const rise: Variants = {
   hidden: { opacity: 0, y: 16 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
@@ -176,6 +183,7 @@ export default function Home() {
             <motion.div className={styles.sectionIntro} {...inView} variants={group}>
               <motion.h2 id="how-title" variants={rise}>{copy("Snap it, and it’s your word.")}</motion.h2>
               <motion.p className={styles.howLead} variants={rise}>{copy("A coffee, a flower on your street. What’s in your photo becomes a word card in another language.")}</motion.p>
+              <motion.div variants={rise}><ValueHints copy={copy} /></motion.div>
             </motion.div>
           </div>
           <div className={styles.howVideo}>
@@ -287,5 +295,48 @@ export default function Home() {
         </dialog>
       )}
     </>
+  );
+}
+
+/** Three faint icons; hovering, tapping or focusing one shows what it means underneath. */
+function ValueHints({ copy }: { copy: (english: string) => string }) {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [pinned, setPinned] = useState<number | null>(null);
+  const shown = hovered ?? pinned;
+  const value = shown === null ? null : VALUES[shown];
+  return (
+    <div className={styles.hints}>
+      <div className={styles.hintIcons} role="group" aria-label={copy("What you get")}>
+        {VALUES.map((item, i) => (
+          <button
+            key={item.icon}
+            type="button"
+            className={shown === i ? styles.hintActive : undefined}
+            aria-label={copy(item.title)}
+            aria-expanded={shown === i}
+            aria-controls="value-hint"
+            onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(i); }}
+            onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(null); }}
+            onFocus={() => setHovered(i)}
+            onBlur={() => setHovered(null)}
+            onClick={() => setPinned(pinned === i ? null : i)}
+          >
+            <AbrodyIcon name={item.icon} size={22} />
+          </button>
+        ))}
+      </div>
+      <div id="value-hint" className={styles.hintPanel} aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          {value && (
+            <motion.div key={value.icon}
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.35, ease: EASE }}>
+              <h3>{copy(value.title)}</h3>
+              <p>{copy(value.text)}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
   );
 }

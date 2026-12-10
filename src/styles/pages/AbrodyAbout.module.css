@@ -457,3 +457,63 @@
 @media (prefers-reduced-motion: reduce) {
   .filmControls, .filmControls button { transition: none; }
 }
+
+/* End: copy on the left; one card lands, then the collection fans out behind it (EndCollection.tsx). */
+.endInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 400px;
+  padding: 64px 56px;
+  overflow: hidden;
+}
+.endCopy { position: relative; z-index: 1; }
+.endLead {
+  margin: 14px 0 0;
+  color: var(--secondary);
+  font-size: 17px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.endCopy .stores { margin-top: 28px; }
+.endCards {
+  position: relative;
+  align-self: stretch;
+  min-height: 300px;
+}
+.endCard {
+  position: absolute;
+  left: calc(50% - var(--end-card) / 2);
+  top: calc(50% - var(--end-card) * 0.625);
+  width: var(--end-card);
+  will-change: transform;
+}
+.endCards { --end-card: clamp(120px, 13vw, 176px); }
+.endFloat { animation: endDrift 6.5s ease-in-out infinite; }
+.endFloat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(39, 37, 41, 0.1));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@keyframes endDrift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@media (max-width: 860px) {
+  .endInner {
+    grid-template-columns: 1fr;
+    padding: 48px 32px 32px;
+  }
+  .endCards { min-height: 260px; --end-card: clamp(92px, 24vw, 150px); }
+}
+@media (max-width: 560px) {
+  .endInner { padding: 40px 24px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .endFloat { animation: none; }
+}

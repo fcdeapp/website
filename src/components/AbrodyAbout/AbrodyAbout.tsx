@@ -7,6 +7,7 @@ import WebFooter from "../WebFooter";
 import VideoDemo from "../VideoDemo";
 import BrandFilm from "./BrandFilm";
 import CardFan from "../CardFan";
+import EndCollection from "./EndCollection";
 
 /* The Abrody app's motion: long, soft ease-out with a small lift. */
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -37,6 +38,7 @@ const COPY = {
       { name: "tactile-fillet", title: "다시 꺼내 보고 싶은 순간들.", description: "손끝으로 돌려 보는 3D, 사진으로 남긴 단어 카드. 좋아했던 순간을 나만의 방식으로 간직해 보세요.", caption: "3D와 단어 카드" },
     ],
     endTitle: "오늘의 순간 하나부터 모아 보세요",
+    endLead: "사진 한 장이면 시작할 수 있어요.",
     appStore: "App Store에서 받기",
     googlePlay: "Google Play에서 받기",
   },
@@ -54,6 +56,7 @@ const COPY = {
       { name: "tactile-fillet", title: "Moments worth keeping.", description: "Turn an object in 3D. Keep a photo as a word card. A little of the moment stays with every word you collect.", caption: "3D & word cards" },
     ],
     endTitle: "Collect your first word.",
+    endLead: "All it takes is one photo.",
     appStore: "Download on the App Store",
     googlePlay: "Get it on Google Play",
   },
@@ -145,11 +148,7 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
         </div>
 
         <section className={styles.end}>
-          <motion.div className={styles.endInner} initial="hidden" whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }} variants={group}>
-            <motion.h2 className={styles.endTitle} variants={rise}>{c.endTitle}</motion.h2>
-            <motion.div variants={rise}><StoreButtons lang={lang} /></motion.div>
-          </motion.div>
+          <EndCollection title={c.endTitle} lead={c.endLead} actions={<StoreButtons lang={lang} />} />
         </section>
       </main>
 
