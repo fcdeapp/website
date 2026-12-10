@@ -85,6 +85,8 @@ function PlayMark() {
 
 export default function Home() {
   const { lang, copy } = useAbrodyLanguage();
+  const heroWords = useRef<HTMLDivElement>(null);
+  const [wordsAway, setWordsAway] = useState(false);
   const [preview, setPreview] = useState<Preview | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -152,8 +154,11 @@ export default function Home() {
       <div className={styles.page}>
         <section className={styles.hero} aria-labelledby="home-title">
           <motion.div className={styles.heroCopy} initial="hidden" animate="visible" variants={group}>
-            <motion.h1 id="home-title" variants={rise}>{copy("Your moments,")}<br />{copy("in another language.")}</motion.h1>
-            <motion.p className={styles.heroText} variants={rise}>{copy("A favourite dessert. A flower on your walk. Something new on a trip. Turn the things you notice into a collection of words that’s yours.")}</motion.p>
+            {/* Shrinks toward its corner while the word cards spread into the room it leaves. */}
+            <div ref={heroWords} className={`${styles.heroWords} ${wordsAway ? styles.heroWordsAway : ""}`}>
+              <motion.h1 id="home-title" variants={rise}>{copy("Your moments,")}<br />{copy("in another language.")}</motion.h1>
+              <motion.p className={styles.heroText} variants={rise}>{copy("A favourite dessert. A flower on your walk. Something new on a trip. Turn the things you notice into a collection of words that’s yours.")}</motion.p>
+            </div>
             <motion.div className={styles.heroActions} variants={rise}>
               <a className={styles.storeDark} href={IOS_LINKS[lang === "ko" ? 3 : 0].href} target="_blank" rel="noopener noreferrer">
                 <AppleMark /> App Store
@@ -166,7 +171,7 @@ export default function Home() {
           </motion.div>
 
           {/* Three Abrody word cards; on hover (or tap) the rest of the collection fans out and gathers back. */}
-          <CardFan cards={CARDS.map((card) => ({ src: card.src, alt: copy(card.alt) }))} label={copy("Abrody word cards")} />
+          <CardFan cards={CARDS.map((card) => ({ src: card.src, alt: copy(card.alt) }))} label={copy("Abrody word cards")} words={heroWords} onWordsAway={setWordsAway} />
         </section>
 
         <section className={styles.how} id="how" aria-labelledby="how-title">

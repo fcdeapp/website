@@ -132,6 +132,18 @@
   line-height: 1.7;
   color: var(--secondary);
 }
+/* While the word cards are out, the headline steps back into its corner (scale: WORDS_SCALE in CardFan.tsx). */
+.heroWords {
+  transform-origin: 0 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.heroWordsAway {
+  transform: scale(0.62);
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroWords { transition: none; }
+}
 .heroActions {
   display: flex;
   flex-wrap: wrap;
@@ -737,6 +749,7 @@
   top: calc(50% - var(--card) * 0.625);
   width: var(--card);
   will-change: transform;
+  pointer-events: none;
 }
 
 .fanFloat {
