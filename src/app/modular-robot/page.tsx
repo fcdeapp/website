@@ -9,6 +9,7 @@ import {
   Minus,
   Check,
 } from "lucide-react";
+import IslandArchive from "./_components/IslandArchive";
 import Apartments from "./_components/Apartments";
 import Latest from "./_components/Latest";
 import latest from "./_data/evolution.json";
@@ -95,7 +96,7 @@ export default function Page() {
         </a>
         <nav aria-label="주요 메뉴" className={menu ? s.navOpen : s.nav}>
           {sections.map(([id, label]) => (
-            <a key={id} href={"#" + id} onClick={() => { setMenu(false); const archive = document.querySelector<HTMLDetailsElement>("details." + s.archive); if (archive && ["system", "motion", "evidence", "development", "collaboration"].includes(id)) archive.open = true; }}>
+            <a key={id} href={"#" + id} onClick={() => { setMenu(false); setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); }}>
               {label}
             </a>
           ))}
@@ -161,16 +162,16 @@ export default function Page() {
             </span>
           </div>
         </section>
-        <nav className={s.overview} aria-label="프로젝트 둘러보기" onClick={(event) => { const link = (event.target as HTMLElement).closest("a"); if (link && link.hash !== "#latest") { const archive = document.querySelector<HTMLDetailsElement>("details." + s.archive); if (archive) archive.open = true; } }}>
+        <nav className={s.overview} aria-label="프로젝트 둘러보기" onClick={(event) => { const link = (event.target as HTMLElement).closest("a"); if (link && link.hash !== "#latest") { setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); } }}>
           <a href="#system"><span>구조</span><small>네 모듈의 역할</small><ArrowDown size={16} /></a>
           <a href="#motion"><span>3D 모델</span><small>자세와 움직임 살펴보기</small><ArrowDown size={16} /></a>
           <a href="#latest"><span>연구 결과</span><small>확인한 것과 남은 과제</small><ArrowDown size={16} /></a>
         </nav>
         <Evolution lang={lang} />
-        <details className={s.archive}><summary>{lang === "ko" ? "이전 1.0.4 시험 기록" : "Previous 1.0.4 results"}</summary><Scenarios104 lang={lang} /></details>
-        <details className={s.archive}><summary>{lang === "ko" ? "이전 1.0.3 운반 시험 기록" : "Previous 1.0.3 transport results"}</summary><Latest lang={lang} /></details>
-        <Apartments lang={lang} />
-        <details className={s.archive}><summary>{lang === "ko" ? "이전 설계와 연구 기록 · v1.0.2" : "Previous design and research · v1.0.2"}</summary>
+        <IslandArchive id="archive104" title={lang === "ko" ? "1.0.4 시험 기록" : "1.0.4 results"}><Scenarios104 lang={lang} /></IslandArchive>
+        <IslandArchive id="archive103" title={lang === "ko" ? "1.0.3 운반 시험 기록" : "1.0.3 transport results"}><Latest lang={lang} /></IslandArchive>
+        <IslandArchive id="site-records" targets={["apartments"]} title={lang === "ko" ? "아홉 단지의 시험 살펴보기" : "Explore nine apartment sites"}><Apartments lang={lang} /></IslandArchive>
+        <IslandArchive id="archive102" targets={["system","motion","evidence","development","collaboration"]} title={lang === "ko" ? "이전 설계와 연구 기록 · 1.0.2" : "Previous design and research · 1.0.2"}>
         <div className={s.introduction}>
           <p>
             하나의 큰 기계 대신,
@@ -465,7 +466,7 @@ export default function Page() {
           </aside>
         </section>
         <Details lang={lang} />
-        </details>
+        </IslandArchive>
         <section className={s.closing}>
           <p>
             더 작은 단위로.

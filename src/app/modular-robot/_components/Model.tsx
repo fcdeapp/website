@@ -151,8 +151,7 @@ export default function Model({ lang }: { lang: "ko" | "en" }) {
         <MoveUpRight size={14} />
       </div>
       <p className={s.modelNote}>
-        드래그로 회전 · 기록된 여섯 자세 사이를 부드럽게 전환합니다. 실시간
-        동역학 계산이 아닙니다.
+        드래그로 회전
       </p>
     </div>,
     lang,
