@@ -4,10 +4,10 @@ import { useAbrodyLanguage } from "../i18n/AbrodyLanguage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./VideoDemo.module.css";
 
-type Props = { name: string; title: string; description: string; caption?: string; compact?: boolean; edited?: boolean; lang?: "en" | "ko"; clickToToggle?: boolean };
+type Props = { name: string; title: string; description: string; caption?: string; compact?: boolean; edited?: boolean; lang?: "en" | "ko"; clickToToggle?: boolean; ratio?: number };
 
 /** Silent recordings and reels; load near the viewport and loop when visible. */
-export default function VideoDemo({ name, title, description, caption, compact, edited, lang: providedLanguage, clickToToggle = false }: Props) {
+export default function VideoDemo({ name, title, description, caption, compact, edited, lang: providedLanguage, clickToToggle = false, ratio }: Props) {
   const { lang: siteLanguage } = useAbrodyLanguage();
   const lang = providedLanguage ?? siteLanguage;
   const labels = lang === "ko"
@@ -94,7 +94,8 @@ export default function VideoDemo({ name, title, description, caption, compact, 
 
   return (
     <div ref={containerRef} className={`${styles.demo} ${compact ? styles.compact : ""}`}>
-      <div className={styles.frame}>
+      {/* `ratio` (width / height) sizes the frame to the recording instead of the fixed height. */}
+      <div className={`${styles.frame} ${ratio ? styles.fitted : ""}`} style={ratio ? { aspectRatio: String(ratio) } : undefined}>
         <video ref={videoRef} muted loop playsInline preload="none"
           poster={`/videos/abrody/${name}.webp`} aria-label={`${title}. ${description}`}
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}

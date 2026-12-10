@@ -10,7 +10,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 type Shown = { src: string; alt: string };
 
 /** More of the collection; they only come out from behind the three cards on hover or tap. */
-const MORE = ["coffee", "sushi", "television", "pizza", "rice", "wallet", "pancake", "plate"].map((name) => `/company/card-${name}.webp`);
+const MORE = ["coffee", "sushi", "television", "pizza", "rice", "wallet", "plate"].map((name) => `/company/card-${name}.webp`);
 
 type Card = { src: string; alt: string; z: number; rest: Pose; gathered?: Pose; from?: number; delay: number; drift: number };
 type Pose = { x: number; y: number; rotate: number; scale: number; opacity: number };
@@ -78,7 +78,7 @@ export default function CardFan({ cards, label }: { cards: readonly Shown[]; lab
 
   // The three always lie on top, the middle one highest.
   const shown: Card[] = cards.map((card, i) => ({ src: card.src, alt: card.alt, z: 20 - Math.abs(i - 1), rest: REST[i], gathered: GATHERED[i], delay: 0.25 + i * 0.14, drift: i * -2.2 }));
-  const more: Card[] = MORE.map((src, i) => ({ src, alt: "", z: 10, rest: HIDDEN, from: i * 45 + 22.5, delay: 0, drift: i * -0.9 }));
+  const more: Card[] = MORE.map((src, i) => ({ src, alt: "", z: 10, rest: HIDDEN, from: (i * 360) / MORE.length, delay: 0, drift: i * -0.9 }));
 
   return (
     <div

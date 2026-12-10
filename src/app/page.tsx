@@ -48,8 +48,14 @@ const SCREENS = [
 const EASE = [0.22, 1, 0.36, 1] as const;
 const CARDS = [
   { src: "/company/card-1.webp", alt: "A word card made from a photo of a grapefruit tart" },
-  { src: "/company/card-2.webp", alt: "A word card made from a photo of pancakes" },
+  { src: "/company/card-pancake.webp", alt: "A word card made from a photo of pancakes" },
   { src: "/company/card-3.webp", alt: "A word card made from a photo of a roll cake" },
+];
+/* What each step gives the reader, not only what to do. */
+const VALUES = [
+  { title: "Your day is the lesson.", text: "No textbook needed. Snap your morning coffee or something at the market, and that’s today’s word." },
+  { title: "Words you chose are easier to recall.", text: "Pick an object in your photo to see its name in another language, with a meaning and an example. The scene comes back with the word." },
+  { title: "Your collection grows with every photo.", text: "Each photo and its word become a card. Flip back through them anytime, like an album of your own words." },
 ];
 const rise: Variants = {
   hidden: { opacity: 0, y: 16 },
@@ -165,27 +171,25 @@ export default function Home() {
 
         <section className={styles.how} id="how" aria-labelledby="how-title">
           <div className={styles.howCopy}>
-          <motion.div className={styles.sectionIntro} {...inView} variants={rise}>
-            <h2 id="how-title">{copy("Start with something")}<br />{copy("worth keeping.")}</h2>
-          </motion.div>
-          <motion.div className={styles.steps} {...inView} variants={group}>
-            <motion.article variants={rise}>
-              <h3>{copy("Capture a moment.")}</h3>
-              <p>{copy("Your morning coffee, a market find, a familiar corner. Take a photo of something you want to keep.")}</p>
-            </motion.article>
-            <motion.article variants={rise}>
-              <h3>{copy("Find its words.")}</h3>
-              <p>{copy("Choose an object in your photo and discover its name in another language, with a meaning and an example to go with it.")}</p>
-            </motion.article>
-            <motion.article variants={rise}>
-              <h3>{copy("Add it to your collection.")}</h3>
-              <p>{copy("Keep the photo and its words together. Come back whenever you want to remember what caught your eye.")}</p>
-            </motion.article>
-          </motion.div>
+            <motion.div className={styles.sectionIntro} {...inView} variants={group}>
+              <motion.h2 id="how-title" variants={rise}>{copy("One photo,")}<br />{copy("a word you’ll remember.")}</motion.h2>
+              <motion.p className={styles.howLead} variants={rise}>{copy("No word lists to write. What catches your eye each day becomes what you learn.")}</motion.p>
+            </motion.div>
+            <motion.div className={`${styles.steps} ${styles.values}`} {...inView} variants={group}>
+              {VALUES.map((value, i) => (
+                <motion.article key={value.title} variants={rise}>
+                  <span className={styles.valueNumber} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{copy(value.title)}</h3>
+                    <p>{copy(value.text)}</p>
+                  </div>
+                </motion.article>
+              ))}
+            </motion.div>
           </div>
           <div className={styles.howVideo}>
-            <VideoDemo name="discovery-waffle" title={copy("Collect a word from a photo")}
-              description={copy("A dessert photo is analysed, an object is selected, and its cutout is saved to the vocabulary collection.")} />
+            <VideoDemo name="start-worth-keeping" ratio={720 / 1496} title={copy("Collect a word from a photo")}
+              description={copy("A waffle is picked out of a photo, becomes a word card, and joins a growing collection.")} />
           </div>
         </section>
 

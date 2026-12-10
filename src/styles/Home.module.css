@@ -770,6 +770,19 @@
 .howCopy { min-width: 0; }
 .howCopy .steps { margin-top: 28px; }
 .howCopy .steps article { grid-template-columns: 1fr; gap: 8px; }
-.howVideo { width: 100%; max-width: 360px; justify-self: center; }
+.howVideo { width: 100%; max-width: 340px; justify-self: center; }
+.howVideo video { border-radius: inherit; }
+.sectionIntro .howLead { max-width: 30em; margin-top: 20px; text-wrap: pretty; color: var(--secondary); font-size: 17px; line-height: 1.75; word-break: keep-all; }
+
+/* Each row says what the reader gets; the number is the one rose accent. */
+.howCopy .values { margin-top: 36px; }
+.howCopy .values article { grid-template-columns: 2.6em minmax(0, 1fr); gap: 14px; align-items: baseline; }
+.valueNumber { color: var(--accent, #a44765); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.values h3 { word-break: keep-all; }
+.values p { margin-top: 6px; word-break: keep-all; }
+@media (max-width: 560px) {
+  .sectionIntro .howLead { font-size: 16px; margin-top: 16px; }
+  .howCopy .values article { grid-template-columns: 2.2em minmax(0, 1fr); gap: 8px; }
+}
 @media (max-width: 1000px) { .how { grid-template-columns: 1fr 1fr; gap: 40px; } }
 @media (max-width: 700px) { .how { grid-template-columns: 1fr; gap: 32px; } }
