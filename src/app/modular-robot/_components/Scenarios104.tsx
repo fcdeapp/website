@@ -14,7 +14,7 @@ export default function Scenarios104({lang}:{lang:"ko"|"en"}){
  const pick=(value:string)=>{setPlaying(false);setTime(0);setId(value);setZoom(1);setOverview(false)};
  useEffect(()=>{if(!playing)return;let last=0,handle=0,elapsed=0;const tick=(now:number)=>{if(last){elapsed+=Math.min(.2,(now-last)/1000)*speed;if(elapsed>=.1){const dt=elapsed;elapsed=0;setTime(t=>{if(t+dt>=current.duration){setPlaying(false);return current.duration}return t+dt})}}last=now;handle=requestAnimationFrame(tick)};handle=requestAnimationFrame(tick);return()=>cancelAnimationFrame(handle)},[playing,speed,current.duration]);
  const title=(c:typeof current)=>c.kind==="pickup"?`${en?c.site.replaceAll('_',' '):names[c.site]} · ${en?'floor pickup':'침실 인양'}`:c.prepared?(en?'Prepared window · full route':'창호 준비 · 지상까지 연속 운반'):(en?'Closed window · collision control':'창호 미분리 · 충돌 대조');
- return <section id="latest" className={s.section}>
+ return <section id="scenarios-104" className={s.section}>
  <div className={s.sectionHeading}><span>1.0.4</span><h2>{en?'From the bedroom floor to the ground.':'침실 바닥에서, 창문 너머 지상까지.'}</h2><p>{data.date}</p></div>
  <div className={s.resultIntro}><h3>{en?'Lift. Tilt. Transfer. Lower.':'들어 올리고, 기울이고,\n옮겨 내려놓습니다.'}</h3><p>{en?'A recorded bed transport through a prepared window in the Bangbae research model. Nine separate bedroom tests cover floor pickup and an 85° tilt; they do not demonstrate a full exit route.':'방배그랑자이 연구 모델에서 침대를 바닥에서 들어 창문과 사다리차를 거쳐 지상까지 운반했습니다. 아홉 단지의 별도 침실 시험은 인양과 85° 기울임까지 검증한 기록이며, 전체 반출 성공을 뜻하지 않습니다.'}</p></div>
  <div className={s.filter} aria-label={en?'Recorded scenarios':'시나리오 선택'}>{data.cases.map(c=><button key={c.id} aria-pressed={id===c.id} onClick={()=>pick(c.id)}>{title(c)}</button>)}</div>

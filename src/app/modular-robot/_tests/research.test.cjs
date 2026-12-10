@@ -48,7 +48,7 @@ test("camera chart has actual matching configurations, not inferred optimum", ()
 });
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
-  assert.ok(files.every((x) => /\.(webp|js|json|txt|svg)$/.test(x)));
+  assert.ok(files.every((x) => /\.(webp|js|json|txt|svg|bin)$/.test(x)));
   for (const file of files.filter((x) => /\.(json|js|txt)$/.test(x))) {
     const text = fs.readFileSync(path.join(assets, file), "utf8");
     assert.doesNotMatch(
@@ -128,4 +128,24 @@ test('v104 scenarios retain every recorded frame and explicit validation scopes'
  const v=require('../_data/v104.json');assert.equal(v.version,'1.0.4');assert.equal(v.cases.filter(c=>c.kind==='pickup').length,9);assert.equal(v.cases.filter(c=>c.result.status==='END_TO_END_PASS').length,1);
  for(const c of v.cases){const replay=JSON.parse(fs.readFileSync(path.join(assets,'v104',c.id+'.json')));assert.equal(replay.frames.length,c.frameCount);const moving=replay.geoms.filter(g=>g.moving);assert.equal(moving[replay.targetIndex].name,'bed_frame');assert.equal(replay.units,'m');assert.equal(replay.up,'Z');let t=-Infinity;for(const f of replay.frames){assert.ok(f.t>t);t=f.t;assert.equal(f.poses.length,moving.length);for(const p of f.poses){assert.equal(p.length,7);assert.ok(p.every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...p.slice(3))-1)<.000001)}}assert.equal(t,c.duration);assert.match(replay.sourceSha256,/^[a-f0-9]{64}$/);assert.ok(!JSON.stringify(replay).includes('/Users/'));}
  const failed=v.cases.find(c=>c.id==='window_closed');assert.equal(failed.frameCount,1);assert.equal(failed.result.failure,'ENVIRONMENT_COLLISION');assert.equal(v.audit.status,'PASS');assert.equal(v.audit.forbidden_contacts.length,0);
+});
+
+test('evolution exposes all final conditions with complete binary pose records',()=>{
+ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../_data/evolution.json'),'utf8'));
+ assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,6);
+ assert.equal(new Set(data.cases.map(c=>c.id)).size,data.cases.length);
+ for(const c of data.cases){
+  const root=path.join(assets,'evolution');
+  const d=JSON.parse(fs.readFileSync(path.join(root,c.id+'.json'),'utf8'));
+  const b=fs.readFileSync(path.join(root,d.posesFile));
+  assert.equal(b.length,d.frames.length*d.poseCount*7*4);
+  assert.equal(d.geoms.filter(g=>g.moving).length,d.poseCount);
+  assert.equal(d.geoms.filter(g=>g.moving)[d.targetIndex].name,'bed_frame');
+  assert.equal(d.units,'m');assert.equal(d.up,'Z');assert.equal(c.recorded,d.recorded);
+  assert.equal(c.frameCount,c.recorded?d.frames.length:0);
+  assert.equal(c.duration,d.frames.at(-1).t);
+  for(let i=0;i<b.length;i+=28){for(let j=0;j<7;j++)assert.ok(Number.isFinite(b.readFloatLE(i+j*4)));assert.ok(Math.abs(Math.hypot(...[3,4,5,6].map(j=>b.readFloatLE(i+j*4)))-1)<1e-5)}
+  d.frames.forEach((f,i)=>{if(i)assert.ok(f.t>d.frames[i-1].t)});
+  assert.ok(!JSON.stringify(d).includes('/Users/'));
+ }
 });
