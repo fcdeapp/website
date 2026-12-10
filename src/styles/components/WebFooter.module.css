@@ -1,133 +1,29 @@
+/* Abrody footer: a quiet rounded surface. Brand and folded link groups on the left, business details on the right. */
 .footer {
-  background: var(--site-paper);
-  color: var(--site-ink);
-  border-top: 1px solid var(--site-rule);
-  padding: 48px max(24px, calc((100vw - 1200px) / 2)) 24px;
+  margin: 0 max(16px, calc((100vw - 1160px) / 2 - 24px)) 24px;
+  padding: 48px 40px 28px;
+  border-radius: 40px;
+  background: #f7f5f6;
+  color: #272529;
   font-family: var(--site-font);
 }
 .footerShell {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 64px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: 48px 64px;
+  align-items: start;
 }
-.brandPanel {
-  min-width: 0;
-}
+.footerStart { min-width: 0; }
+
 .brandMark {
   display: inline-flex;
   align-items: center;
-  width: 56px;
-  height: 52px;
+  gap: 10px;
   text-decoration: none;
   border-radius: 8px;
 }
-.brandMark img { display: block; width: 56px; height: auto; }
-.brandMark:focus-visible { outline: 2px solid var(--site-ink); outline-offset: 5px; }
-
-.brandText {
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--site-muted);
-  margin: 16px 0 0;
-}
-.footerColumns {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr 1fr;
-  gap: 32px;
-}
-.footerTitle {
-  font-size: 12px;
-  font-weight: 700;
-  margin: 0 0 16px;
-  color: var(--site-muted);
-}
-.footerLinks {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 10px;
-}
-.footerLinks a {
-  font-size: 13px;
-  text-decoration: none;
-  color: var(--site-ink);
-}
-.footerLinks a:hover {
-  text-decoration: underline;
-}
-.footerBottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  border-top: 1px solid var(--site-rule);
-  padding-top: 20px;
-  margin-top: 40px;
-  color: var(--site-muted);
-  font-size: 12px;
-}
-.footerBottom p {
-  margin: 0;
-}
-@media (max-width: 768px) {
-  .footerShell {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .footerColumns {
-    gap: 20px;
-  }
-  .footer {
-    padding-top: 32px;
-  }
-}
-@media (max-width: 440px) {
-  .footerColumns {
-    grid-template-columns: 1fr 1.4fr;
-  }
-}
-
-/* Soft, rounded Abrody look: the footer is a quiet rounded surface instead of a ruled band. */
-.footer {
-  margin: 0 max(16px, calc((100vw - 1160px) / 2 - 24px)) 24px;
-  padding: 48px 40px 28px;
-  border-top: 0;
-  border-radius: 40px;
-  background: #f7f5f6;
-}
-.footerLinks a {
-  display: inline-flex;
-  margin: -4px -10px;
-  padding: 4px 10px;
-  border-radius: 14px;
-  color: #686168;
-  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.footerLinks a:hover {
-  text-decoration: none;
-  background: #ffffff;
-  color: #272529;
-}
-.footerBottom {
-  border-top: 0;
-  margin-top: 36px;
-  padding-top: 0;
-}
-@media (max-width: 768px) {
-  .footer {
-    margin: 0 12px 12px;
-    padding: 36px 24px 24px;
-    border-radius: 32px;
-  }
-}
-
-/* Wordmark beside the mark, as in the site header. */
-.brandMark {
-  width: auto;
-  height: auto;
-  gap: 10px;
-}
-.brandMark img { width: 34px; }
+.brandMark img { display: block; width: 34px; height: auto; }
+.brandMark:focus-visible { outline: 2px solid #272529; outline-offset: 5px; }
 .wordmark {
   color: #272529;
   font-size: 22px;
@@ -135,49 +31,131 @@
   letter-spacing: -0.03em;
 }
 .wordmark span { color: #e84b60; }
-.brandText { margin-top: 14px; }
+.brandText {
+  margin: 14px 0 0;
+  color: #8a8389;
+  font-size: 14px;
+  line-height: 1.75;
+}
 
-/* Business details (required by the E-Commerce Act): quiet, wrapped label–value pairs under the links. */
-.business {
+/* Folded link groups: titles in a row; a group opens on hover (mouse) or tap. */
+.groups {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  margin: 36px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid #ece6e9;
+  align-items: flex-start;
+  gap: 8px 28px;
+  margin-top: 32px;
+}
+.group { min-width: 0; }
+.groupTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin: 0 -10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #272529;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.groupTitle svg {
+  color: #a39ca2;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.groupOpen .groupTitle { background: #ffffff; }
+.groupOpen .groupTitle svg { transform: rotate(180deg); }
+.groupTitle:focus-visible { outline: 2px solid #272529; outline-offset: 2px; }
+.groupBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.groupOpen .groupBody {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.groupBody ul {
+  min-height: 0;
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.groupBody li:first-child { margin-top: 8px; }
+.groupBody a {
+  display: inline-flex;
+  margin: 0 -10px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  color: #686168;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.groupBody a:hover { background: #ffffff; color: #272529; }
+
+/* Business details (E-Commerce Act): a quiet label–value list on the right. */
+.business {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 0 0 32px;
+  border-left: 1px solid #ece6e9;
   color: #8a8389;
   font-size: 12px;
   line-height: 1.6;
 }
 .business > div {
-  display: flex;
-  gap: 6px;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 12px;
 }
-.business dt {
-  flex: none;
-  color: #a39ca2;
-}
+.business dt { color: #a39ca2; }
 .business dd {
   margin: 0;
   color: #686168;
   overflow-wrap: anywhere;
 }
-.business a {
-  color: inherit;
-  text-decoration: none;
-}
+.business a { color: inherit; text-decoration: none; }
 .business a:hover { color: #272529; text-decoration: underline; text-underline-offset: 3px; }
 .business .verify {
   margin-left: 8px;
   padding: 1px 8px;
   border-radius: 10px;
   background: #ffffff;
-  color: #686168;
   font-size: 11px;
+  white-space: nowrap;
 }
-.business .verify:hover { text-decoration: none; color: #272529; }
-.footerBottom { margin-top: 20px; }
+.business .verify:hover { text-decoration: none; }
+
+.footerBottom {
+  margin: 36px 0 0;
+  color: #8a8389;
+  font-size: 12px;
+}
+
+@media (max-width: 860px) {
+  .footerShell { grid-template-columns: 1fr; gap: 32px; }
+  .business { padding: 24px 0 0; border-left: 0; border-top: 1px solid #ece6e9; }
+}
 @media (max-width: 768px) {
-  .business { flex-direction: column; gap: 4px; margin-top: 28px; }
+  .footer {
+    margin: 0 12px 12px;
+    padding: 36px 24px 24px;
+    border-radius: 32px;
+  }
+  .groups { flex-direction: column; gap: 4px; }
+  .business > div { grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .groupBody, .groupTitle, .groupTitle svg, .groupBody a { transition: none; }
 }

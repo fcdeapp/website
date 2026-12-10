@@ -1,7 +1,7 @@
 "use client";
 import { useAbrodyLanguage } from "../i18n/AbrodyLanguage";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "../styles/components/WebFooter.module.css";
@@ -101,10 +101,30 @@ export default function WebFooter({ lang: providedLanguage }: { lang?: "en" | "k
     { label: isKorean ? "호스팅 서비스 제공자" : "Hosting", value: BUSINESS.hosting },
   ];
 
+  const groups: Array<{ id: string; title: string; items: React.ReactNode[] }> = [
+    {
+      id: "explore",
+      title: isKorean ? "둘러보기" : "Explore",
+      items: quickLinks.map((item) => <Link key={item.href} href={item.href}>{isKorean ? item.labelKo : item.label}</Link>),
+    },
+    {
+      id: "legal",
+      title: isKorean ? "약관 및 정책" : "Legal",
+      items: legalLinks.map((item) => (
+        <Link key={item.type} href="/terms" onClick={() => handleTermsClick(item.type)}>{isKorean ? item.labelKo : item.label}</Link>
+      )),
+    },
+    {
+      id: "follow",
+      title: isKorean ? "소셜 미디어" : "Follow",
+      items: socialLinks.map((item) => <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>),
+    },
+  ];
+
   return (
     <footer className={styles.footer} lang={lang}>
       <div className={styles.footerShell}>
-        <div className={styles.brandPanel}>
+        <div className={styles.footerStart}>
           <Link href="/" className={styles.brandMark} aria-label={isKorean ? "어브로디 홈" : "Abrody home"}>
             <Image src="/brand/abrody-coral-mark.svg" alt="" width={40} height={37} />
             <span className={styles.wordmark}>Abrody<span>.</span></span>
@@ -114,53 +134,44 @@ export default function WebFooter({ lang: providedLanguage }: { lang?: "en" | "k
             <br />
             {isKorean ? "나만의 외국어 컬렉션." : "Your own language collection."}
           </p>
+          <nav className={styles.groups} aria-label={isKorean ? "사이트 링크" : "Site links"}>
+            {groups.map((group) => <FooterGroup key={group.id} id={group.id} title={group.title} items={group.items} />)}
+          </nav>
         </div>
-        <div className={styles.footerColumns}>
-          <section>
-            <h2 className={styles.footerTitle}>{isKorean ? "둘러보기" : "Explore"}</h2>
-            <ul className={styles.footerLinks}>
-              {quickLinks.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{isKorean ? item.labelKo : item.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section>
-            <h2 className={styles.footerTitle}>{isKorean ? "약관 및 정책" : "Legal"}</h2>
-            <ul className={styles.footerLinks}>
-              {legalLinks.map((item) => (
-                <li key={item.type}>
-                  <Link href="/terms" onClick={() => handleTermsClick(item.type)}>
-                    {isKorean ? item.labelKo : item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section>
-            <h2 className={styles.footerTitle}>{isKorean ? "소셜 미디어" : "Follow"}</h2>
-            <ul className={styles.footerLinks}>
-              {socialLinks.map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
+        <dl className={styles.business} aria-label={isKorean ? "사업자 정보" : "Business information"}>
+          {details.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <dl className={styles.business} aria-label={isKorean ? "사업자 정보" : "Business information"}>
-        {details.map((item) => (
-          <div key={item.label}>
-            <dt>{item.label}</dt>
-            <dd>{item.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className={styles.footerBottom}>
-        <p>© {new Date().getFullYear()} {BUSINESS.company[lang]}{isKorean ? "" : " All rights reserved."}</p>
-      </div>
+      <p className={styles.footerBottom}>© {new Date().getFullYear()} {BUSINESS.company[lang]}{isKorean ? "" : " All rights reserved."}</p>
     </footer>
+  );
+}
+
+/** A link group that stays folded until it is hovered (with a mouse) or tapped. */
+function FooterGroup({ id, title, items }: { id: string; title: string; items: React.ReactNode[] }) {
+  const [pinned, setPinned] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const open = pinned || hovered;
+  return (
+    <div
+      className={`${styles.group} ${open ? styles.groupOpen : ""}`}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(false); }}
+    >
+      <button type="button" className={styles.groupTitle} aria-expanded={open} aria-controls={`footer-${id}`} onClick={() => setPinned(!pinned)}>
+        {title}
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" /></svg>
+      </button>
+      <div id={`footer-${id}`} className={styles.groupBody} inert={!open}>
+        <ul>
+          {items.map((item, i) => <li key={i}>{item}</li>)}
+        </ul>
+      </div>
+    </div>
   );
 }
