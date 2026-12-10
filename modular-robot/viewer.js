@@ -15,7 +15,7 @@ class RobotViewer extends HTMLElement {
     if (this.disposed) return;
     this.data = data;
     this.scene = new T.Scene();
-    this.scene.background = new T.Color("#e8e9e4");
+    this.scene.background = new T.Color("#f5f6f8");
     this.renderer = new T.WebGLRenderer({
       antialias: true,
       alpha: false,
