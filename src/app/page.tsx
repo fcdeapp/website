@@ -51,11 +51,11 @@ const CARDS = [
   { src: "/company/card-pancake.webp", alt: "A word card made from a photo of pancakes" },
   { src: "/company/card-3.webp", alt: "A word card made from a photo of a roll cake" },
 ];
-/* What each step gives the reader, not only what to do. */
+/* What the reader gets, in a line each. */
 const VALUES = [
-  { title: "Your day is the lesson.", text: "No textbook needed. Snap your morning coffee or something at the market, and that’s today’s word." },
-  { title: "Words you chose are easier to recall.", text: "Pick an object in your photo to see its name in another language, with a meaning and an example. The scene comes back with the word." },
-  { title: "Your collection grows with every photo.", text: "Each photo and its word become a card. Flip back through them anytime, like an album of your own words." },
+  { title: "Today’s moment, today’s word.", text: "A coffee, a flower on your street. Take a photo and see its name in another language." },
+  { title: "Remembered with the moment.", text: "It’s your own photo, so the word brings the moment back." },
+  { title: "A word album of your own.", text: "Each photo becomes a card. Flip back through them anytime." },
 ];
 const rise: Variants = {
   hidden: { opacity: 0, y: 16 },
@@ -177,17 +177,14 @@ export default function Home() {
         <section className={styles.how} id="how" aria-labelledby="how-title">
           <div className={styles.howCopy}>
             <motion.div className={styles.sectionIntro} {...inView} variants={group}>
-              <motion.h2 id="how-title" variants={rise}>{copy("One photo,")}<br />{copy("a word you’ll remember.")}</motion.h2>
-              <motion.p className={styles.howLead} variants={rise}>{copy("No word lists to write. What catches your eye each day becomes what you learn.")}</motion.p>
+              <motion.h2 id="how-title" variants={rise}>{copy("Just take a photo.")}<br />{copy("The word is yours.")}</motion.h2>
+              <motion.p className={styles.howLead} variants={rise}>{copy("No lists to make, nothing to look up.")}</motion.p>
             </motion.div>
             <motion.div className={`${styles.steps} ${styles.values}`} {...inView} variants={group}>
-              {VALUES.map((value, i) => (
+              {VALUES.map((value) => (
                 <motion.article key={value.title} variants={rise}>
-                  <span className={styles.valueNumber} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3>{copy(value.title)}</h3>
-                    <p>{copy(value.text)}</p>
-                  </div>
+                  <h3>{copy(value.title)}</h3>
+                  <p>{copy(value.text)}</p>
                 </motion.article>
               ))}
             </motion.div>

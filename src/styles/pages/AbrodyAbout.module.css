@@ -103,35 +103,33 @@
   outline-offset: 3px;
 }
 
-/* Screenshots: a soft rounded backdrop with three fanned phones */
+/* Word cards on a soft rounded backdrop; on hover they spread past it into the hero (components/CardFan.tsx). */
 .stack {
   position: relative;
+  display: flex;
+  align-items: center;
   height: clamp(460px, 52vw, 640px);
   border-radius: 44px;
   background: var(--surface);
-  overflow: hidden;
+}
+.stack > * { flex: 1; min-width: 0; }
+
+/* While the word cards are out, the headline steps back into its corner (scale: WORDS_SCALE in CardFan.tsx). */
+.heroWords {
+  transform-origin: 0 0;
+  transition: transform 0.9s var(--ease), opacity 0.9s var(--ease);
+}
+.heroWordsAway {
+  transform: scale(0.62);
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroWords { transition: none; }
 }
 
 /* Three word cards fanned across the backdrop, whole and unclipped; the outer two lean outwards. */
-.shot {
-  position: absolute;
-  top: 22%;
-  width: 34%;
-}
 
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 16px 28px rgba(39, 37, 41, 0.1));
-  transform-origin: 50% 90%;
-}
 
-.shot0 { left: 9%; top: 31%; z-index: 1; }
-.shot0 img { transform: rotate(-7deg); }
-.shot1 { left: 33%; top: 24%; z-index: 2; }
-.shot2 { left: 57%; top: 31%; z-index: 1; }
-.shot2 img { transform: rotate(7deg); }
 
 /* ───────── List ───────── */
 .listSection {
@@ -288,13 +286,7 @@
     height: 112vw;
     border-radius: 32px;
   }
-  .shot {
-    width: 37%;
-  }
-  .shot0 { left: 6%; top: 34%; }
-  .shot1 { left: 31.5%; top: 27%; }
-  .shot2 { left: 57%; top: 34%; }
-  .row {
+        .row {
     grid-template-columns: 1fr;
     gap: 6px;
     padding: 22px 20px;
@@ -371,6 +363,8 @@
   word-break: keep-all;
 }
 .demoMedia { min-width: 0; }
+/* A tall recording keeps a phone-like width instead of filling the column. */
+.demoMediaTall { width: 100%; max-width: 360px; justify-self: center; }
 @media (min-width: 761px) {
   .demoSection:nth-child(even) .demoMedia { grid-column: 1; grid-row: 1; }
   .demoSection:nth-child(even) .demoText { grid-column: 2; grid-row: 1; }

@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, MotionConfig, useScroll, useSpring, useTransform, type Variants } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { motion, MotionConfig, type Variants } from "framer-motion";
 import styles from "../../styles/pages/AbrodyAbout.module.css";
 import WebFooter from "../WebFooter";
 import VideoDemo from "../VideoDemo";
 import BrandFilm from "./BrandFilm";
+import CardFan from "../CardFan";
 
 /* The Abrody app's motion: long, soft ease-out with a small lift. */
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -28,10 +29,11 @@ const COPY = {
     heroTitle: ["나의 순간을,", "다른 언어로."],
     heroLead:
       "좋아하는 디저트, 산책길의 꽃, 여행에서 발견한 것들. 그냥 지나치기 아쉬운 순간을 사진으로 남기고, 다른 언어의 단어로 모아 보세요.",
-    shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
+    shots: ["/company/card-1.webp", "/company/card-pancake.webp", "/company/card-3.webp"],
+    shotLabel: "어브로디 사진 단어 카드",
     shotAlt: ["자몽 타르트 사진으로 만든 단어 카드", "팬케이크 사진으로 만든 단어 카드", "롤케이크 사진으로 만든 단어 카드"],
     demos: [
-      { name: "discovery-waffle", title: "사진 한 장에, 새로운 단어 하나.", description: "사진 속 사물을 오려 내고, 원하는 언어로 이름을 붙여요. 뜻과 예문을 함께 보며 나만의 단어장을 채워 보세요." },
+      { name: "start-worth-keeping", ratio: 720 / 1496, title: "사진 한 장에, 새로운 단어 하나.", description: "사진 속 사물을 오려 내고, 원하는 언어로 이름을 붙여요. 뜻과 예문을 함께 보며 나만의 단어장을 채워 보세요." },
       { name: "tactile-fillet", title: "다시 꺼내 보고 싶은 순간들.", description: "손끝으로 돌려 보는 3D, 사진으로 남긴 단어 카드. 좋아했던 순간을 나만의 방식으로 간직해 보세요.", caption: "3D와 단어 카드" },
     ],
     endTitle: "오늘의 순간 하나부터 모아 보세요",
@@ -44,10 +46,11 @@ const COPY = {
     heroTitle: ["Your moments,", "in another language."],
     heroLead:
       "A favourite dessert. A flower on your walk. Something new on a trip. Turn the things you notice into a collection of words that’s yours.",
-    shots: ["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"],
+    shots: ["/company/card-1.webp", "/company/card-pancake.webp", "/company/card-3.webp"],
+    shotLabel: "Abrody word cards",
     shotAlt: ["A word card made from a photo of a grapefruit tart", "A word card made from a photo of pancakes", "A word card made from a photo of a roll cake"],
     demos: [
-      { name: "discovery-waffle", title: "A new word in every photo.", description: "Cut out an object from your photo and give it a name in another language. Explore its meaning and examples as you build your own collection." },
+      { name: "start-worth-keeping", ratio: 720 / 1496, title: "A new word in every photo.", description: "Cut out an object from your photo and give it a name in another language. Explore its meaning and examples as you build your own collection." },
       { name: "tactile-fillet", title: "Moments worth keeping.", description: "Turn an object in 3D. Keep a photo as a word card. A little of the moment stays with every word you collect.", caption: "3D & word cards" },
     ],
     endTitle: "Collect your first word.",
@@ -89,34 +92,10 @@ function StoreButtons({ lang, dark = true }: { lang: Lang; dark?: boolean }) {
   );
 }
 
-/* Three store screenshots, slightly fanned; they drift apart a little as the page scrolls. */
-function ScreenStack({ shots, alts }: { shots: readonly string[]; alts: readonly string[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const p = useSpring(scrollYProgress, { stiffness: 60, damping: 20, mass: 0.6 });
-  const sideY = useTransform(p, [0, 1], [24, -24]);
-  const midY = useTransform(p, [0, 1], [-12, 12]);
-  const motionY = [sideY, midY, sideY];
-  return (
-    <div ref={ref} className={styles.stack}>
-      {shots.map((src, i) => (
-        <motion.div
-          key={src}
-          className={`${styles.shot} ${styles[`shot${i}`]}`}
-          style={{ y: motionY[i] }}
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: EASE, delay: 0.25 + [0.15, 0, 0.3][i] }}
-        >
-          <img src={src} alt={alts[i]} width={1026} height={1283} loading="eager" decoding="async" />
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
 export default function AbrodyAbout({ lang }: { lang: Lang }) {
   const c = COPY[lang];
+  const heroWords = useRef<HTMLDivElement>(null);
+  const [wordsAway, setWordsAway] = useState(false);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -126,12 +105,15 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
       <main className={styles.page} lang={lang}>
         <section className={styles.hero}>
           <motion.div className={styles.heroText} initial="hidden" animate="visible" variants={group}>
-            <motion.h1 className={styles.heroTitle} variants={rise}>
-              {c.heroTitle[0]}
-              <br />
-              {c.heroTitle[1]}
-            </motion.h1>
-            <motion.p className={styles.heroLead} variants={rise}>{c.heroLead}</motion.p>
+            {/* Shrinks toward its corner while the word cards spread into the room it leaves (components/CardFan.tsx). */}
+            <div ref={heroWords} className={`${styles.heroWords} ${wordsAway ? styles.heroWordsAway : ""}`}>
+              <motion.h1 className={styles.heroTitle} variants={rise}>
+                {c.heroTitle[0]}
+                <br />
+                {c.heroTitle[1]}
+              </motion.h1>
+              <motion.p className={styles.heroLead} variants={rise}>{c.heroLead}</motion.p>
+            </div>
             <motion.div variants={rise}><StoreButtons lang={lang} /></motion.div>
             {lang === "ko" && (
               <motion.div variants={rise}>
@@ -141,7 +123,9 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
               </motion.div>
             )}
           </motion.div>
-          <ScreenStack shots={c.shots} alts={c.shotAlt} />
+          <div className={styles.stack}>
+            <CardFan cards={c.shots.map((src, i) => ({ src, alt: c.shotAlt[i] }))} label={c.shotLabel} words={heroWords} onWordsAway={setWordsAway} />
+          </div>
         </section>
 
         {lang === "ko" && <BrandFilm />}
@@ -153,7 +137,7 @@ export default function AbrodyAbout({ lang }: { lang: Lang }) {
                 <h2 id={`demo-${demo.name}`}>{demo.title}</h2>
                 <p>{demo.description}</p>
               </div>
-              <div className={styles.demoMedia}>
+              <div className={`${styles.demoMedia} ${"ratio" in demo ? styles.demoMediaTall : ""}`}>
                 <VideoDemo {...demo} lang={lang} />
               </div>
             </section>
