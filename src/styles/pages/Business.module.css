@@ -1649,3 +1649,6 @@
 .robotBrand img { width: 40px; height: 25px; object-fit: contain; flex-shrink: 0; }
 .productLogo { width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
 .robotBrand .productLogo img { width:36px; height:36px; object-fit:contain; border-radius:9px; }
+
+/* The Silmo mark has generous built-in whitespace. Match the visible symbol size. */
+.robotBrand .productLogo[data-brand="Silmo"] img { width:60px; height:60px; max-width:none; border-radius:0; }
