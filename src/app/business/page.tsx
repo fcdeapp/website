@@ -36,11 +36,11 @@ const products = [
     links: [{ label: "Visit Silmo", href: "/silmo" }],
   },
   {
-    name: "Modular Robot",
+    name: "DEULSO ROBOTICS",
     kind: "Robotics research",
     body: "A robotics project developing modules that work together to lift, support and move heavy furniture during a move.",
     featured: false,
-    links: [{ label: "Visit Modular Robot", href: "/modular-robot" }],
+    links: [{ label: "Visit DEULSO ROBOTICS", href: "/modular-robot" }],
   },
   {
     name: "Daewanggorae",
@@ -96,7 +96,7 @@ export default function Company() {
               <motion.article key={copy(p.name)} className={`${styles.productCard} ${p.featured ? styles.featuredProduct : styles.secondaryProduct}`} variants={fadeUp} custom={i}
                 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
                 <span className={styles.productKind}>{copy(p.kind)}</span>
-                <h3>{copy(p.name)}</h3>
+                <h3 className={p.name === "DEULSO ROBOTICS" ? styles.robotBrand : undefined}>{p.name === "DEULSO ROBOTICS" && <img src="/modular-robot/deulso-logo.svg" width="40" height="25" alt="" />}{copy(p.name)}</h3>
                 <p>{copy(p.body)}</p>
                 <div className={styles.productLinks}>
                   {p.links.map((l) => (

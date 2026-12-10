@@ -48,7 +48,7 @@ test("camera chart has actual matching configurations, not inferred optimum", ()
 });
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets);
-  assert.ok(files.every((x) => /\.(webp|js|json|txt)$/.test(x)));
+  assert.ok(files.every((x) => /\.(webp|js|json|txt|svg)$/.test(x)));
   for (const file of files.filter((x) => /\.(json|js|txt)$/.test(x))) {
     const text = fs.readFileSync(path.join(assets, file), "utf8");
     assert.doesNotMatch(

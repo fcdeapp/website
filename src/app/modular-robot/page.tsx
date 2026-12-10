@@ -83,8 +83,9 @@ export default function Page() {
         본문으로 이동
       </a>
       <header className={s.header}>
-        <a href="/modular-robot/" className={s.wordmark}>
-          modular<span>—</span>robot<span className={s.brandDot}>.</span>
+        <a href="/modular-robot/" className={s.wordmark} aria-label="들소 · DEULSO ROBOTICS">
+          <img src="/modular-robot/deulso-logo.svg" width="48" height="30" alt="" />
+          <span className={s.brandName}>DEULSO<span>ROBOTICS</span></span>
         </a>
         <nav aria-label="주요 메뉴" className={menu ? s.navOpen : s.nav}>
           {sections.map(([id, label]) => (
@@ -122,19 +123,18 @@ export default function Page() {
       <main id="content">
         <section className={s.hero}>
           <div className={s.heroText}>
-            <p className={s.intro}>협력 인양 로봇 연구</p>
+            <p className={s.intro}>이사를 돕는 로봇 연구</p>
             <h1>
               네 개의 모듈,
               <br />
               하나의 움직임.
             </h1>
             <p className={s.heroDescription}>
-              물체의 크기와 무게에 맞춰 자리를 잡고,
-              <br className={s.desktopBreak} /> 함께 기울이고 지지하는 이동형
-              로봇.
+              무거운 가구를 함께 기울이고 지지하며,
+              <br className={s.desktopBreak} /> 이사 현장의 운반을 돕는 로봇을 연구합니다.
             </p>
             <a href="#motion" className={s.textLink}>
-              실제 모델 살펴보기 <ArrowDown size={17} />
+              로봇 움직임 살펴보기 <ArrowDown size={17} />
             </a>
             <div className={s.heroFoot}>
               <span>설계 · 제어 · 시뮬레이션</span>
@@ -459,8 +459,9 @@ export default function Page() {
         </section>
       </main>
       <footer className={s.footer}>
-        <a className={s.wordmark} href="/modular-robot/">
-          modular<span>—</span>robot.
+        <a className={s.wordmark} aria-label="들소 · DEULSO ROBOTICS" href="/modular-robot/">
+          <img src="/modular-robot/deulso-logo.svg" width="48" height="30" alt="" />
+          <span className={s.brandName}>DEULSO<span>ROBOTICS</span></span>
         </a>
         <p>
           주식회사 파사드커넥트
