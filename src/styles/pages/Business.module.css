@@ -1647,3 +1647,5 @@
 
 .robotBrand { display: flex; align-items: center; gap: 12px; }
 .robotBrand img { width: 40px; height: 25px; object-fit: contain; flex-shrink: 0; }
+.productLogo { width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.robotBrand .productLogo img { width:36px; height:36px; object-fit:contain; border-radius:9px; }

@@ -81,14 +81,16 @@ export default function Model({ lang }: { lang: "ko" | "en" }) {
         {lang === "ko" ? "MuJoCo 기록 자세" : "MuJoCo recorded pose"} ·{" "}
         {angles[pose]}°
       </div>
-      <div className={s.modelControls}>
+      <div className={s.modelControls} aria-label="3D 모델 조작">
         <button
+          disabled={!ready}
           aria-label={playing ? "자세 재생 정지" : "기록된 자세 순서대로 재생"}
           onClick={() => setPlaying(!playing)}
         >
           {playing ? <Pause size={16} /> : <Play size={16} />}
         </button>
         <input
+          disabled={!ready}
           aria-label="기록된 자세 선택"
           type="range"
           min="0"
@@ -103,14 +105,14 @@ export default function Model({ lang }: { lang: "ko" | "en" }) {
         <output>{angles[pose]}°</output>
         <button
           aria-label="축소"
-          disabled={zoom <= -2}
+          disabled={!ready || zoom <= -2}
           onClick={() => setZoom((z) => z - 1)}
         >
           <Minus size={16} />
         </button>
         <button
           aria-label="확대"
-          disabled={zoom >= 2}
+          disabled={!ready || zoom >= 2}
           onClick={() => setZoom((z) => z + 1)}
         >
           <Plus size={16} />
@@ -138,6 +140,8 @@ export default function Model({ lang }: { lang: "ko" | "en" }) {
         ].map(([id, label]) => (
           <button
             key={id}
+            disabled={!ready}
+            aria-label={id === "all" ? "전체 구조" : `모듈 ${label} 강조`}
             aria-pressed={module === id}
             onClick={() => setModule(id)}
           >

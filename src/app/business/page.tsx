@@ -20,6 +20,7 @@ const fadeUp: Variants = {
 const products = [
   {
     name: "Abrody",
+    logo: "/brand/abrody-coral-mark.svg",
     kind: "Language learning",
     body: "Turns everyday photos and moments into words, short exercises and conversation practice.",
     featured: true,
@@ -30,6 +31,7 @@ const products = [
   },
   {
     name: "Silmo",
+    logo: "/silmo/Silmo_Icon.png",
     kind: "Learning support",
     body: "A study service that brings textbooks, exercises and clear explanations into one learning space.",
     featured: false,
@@ -37,6 +39,7 @@ const products = [
   },
   {
     name: "DEULSO ROBOTICS",
+    logo: "/modular-robot/deulso-logo.svg",
     kind: "Robotics research",
     body: "A robotics project developing modules that work together to lift, support and move heavy furniture during a move.",
     featured: false,
@@ -44,6 +47,7 @@ const products = [
   },
   {
     name: "Daewanggorae",
+    logo: "/daewanggorae/runtime/Daewanggorae.png",
     kind: "Medical education",
     body: "A study service for medical students: textbooks across the basic and clinical sciences, interactive 3D anatomy, and an exam-style question bank.",
     featured: false,
@@ -96,7 +100,7 @@ export default function Company() {
               <motion.article key={copy(p.name)} className={`${styles.productCard} ${p.featured ? styles.featuredProduct : styles.secondaryProduct}`} variants={fadeUp} custom={i}
                 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
                 <span className={styles.productKind}>{copy(p.kind)}</span>
-                <h3 className={p.name === "DEULSO ROBOTICS" ? styles.robotBrand : undefined}>{p.name === "DEULSO ROBOTICS" && <img src="/modular-robot/deulso-logo.svg" width="40" height="25" alt="" />}{copy(p.name)}</h3>
+                <h3 className={styles.robotBrand}><span className={styles.productLogo}><img src={p.logo} width="40" height="40" alt="" /></span>{copy(p.name)}</h3>
                 <p>{copy(p.body)}</p>
                 <div className={styles.productLinks}>
                   {p.links.map((l) => (

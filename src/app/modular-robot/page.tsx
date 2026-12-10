@@ -8,7 +8,6 @@ import {
   Plus,
   Minus,
   Check,
-  MoveUpRight,
 } from "lucide-react";
 import Details from "./_components/Details";
 import { localize } from "./_data/localize";
@@ -63,7 +62,7 @@ export default function Page() {
   };
   const [menu, setMenu] = useState(false);
   const [phase, setPhase] = useState(2);
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
   const [filter, setFilter] = useState("all");
   const curves = evidence.curve;
   const path = curves
@@ -125,9 +124,9 @@ export default function Page() {
           <div className={s.heroText}>
             <p className={s.intro}>이사를 돕는 로봇 연구</p>
             <h1>
-              네 개의 모듈,
+              무거운 가구를,
               <br />
-              하나의 움직임.
+              함께 움직이도록.
             </h1>
             <p className={s.heroDescription}>
               무거운 가구를 함께 기울이고 지지하며,
@@ -155,6 +154,11 @@ export default function Page() {
             </span>
           </div>
         </section>
+        <nav className={s.overview} aria-label="프로젝트 둘러보기">
+          <a href="#system"><span>구조</span><small>네 모듈의 역할</small><ArrowDown size={16} /></a>
+          <a href="#motion"><span>3D 모델</span><small>자세와 움직임 살펴보기</small><ArrowDown size={16} /></a>
+          <a href="#evidence"><span>연구 결과</span><small>확인한 것과 남은 과제</small><ArrowDown size={16} /></a>
+        </nav>
         <div className={s.introduction}>
           <p>
             하나의 큰 기계 대신,
@@ -171,7 +175,7 @@ export default function Page() {
         <section id="system" className={s.section}>
           <div className={s.sectionHeading}>
             <span>01</span>
-            <h2>움직임을 나누는 구조</h2>
+            <h2>네 모듈은 어떻게 함께 일할까요?</h2>
             <p>각자의 역할, 하나의 시스템</p>
           </div>
           <div className={s.systemGrid}>
@@ -207,7 +211,7 @@ export default function Page() {
         <section id="motion" className={s.motionSection}>
           <div className={s.sectionHeading}>
             <span>02</span>
-            <h2>형태가 아닌, 움직임으로</h2>
+            <h2>직접 돌려보는 들소</h2>
             <p>실제 모델을 직접 살펴보세요</p>
           </div>
           <Model lang={lang} />
@@ -229,13 +233,13 @@ export default function Page() {
                     aria-pressed={phase === i}
                     onClick={() => setPhase(i)}
                   >
-                    {String(i + 1).padStart(2, "0")}
+                    <small>{String(i + 1).padStart(2, "0")}</small> {p[1]}
                   </button>
                 ))}
               </div>
               <div className={s.phaseDetail} key={phase}>
                 <strong>{phases[phase][1]}</strong>
-                <span>{phases[phase][0]}</span>
+
                 <p>{phases[phase][2]}</p>
               </div>
             </div>
@@ -244,7 +248,7 @@ export default function Page() {
         <section id="evidence" className={s.section}>
           <div className={s.sectionHeading}>
             <span>03</span>
-            <h2>결과는 기록으로</h2>
+            <h2>어디까지 확인했을까요?</h2>
             <p>
               {evidence.engine} · {evidence.validatedAt}
             </p>
@@ -356,7 +360,8 @@ export default function Page() {
                 {passed}
                 <span>/ {cases.length}건</span>
               </p>
-              <p>기존 screening 기준 통과</p>
+              <p>기본 시험 기준 통과</p>
+              <div className={s.resultLegend}><span>● 통과</span><span>／ 미달</span></div>
               <div
                 className={s.testDots}
                 role="img"
@@ -435,7 +440,7 @@ export default function Page() {
                   <h3>{title}</h3>
                   <p>{desc}</p>
                 </div>
-                <MoveUpRight size={18} />
+
               </article>
             ))}
           </div>
