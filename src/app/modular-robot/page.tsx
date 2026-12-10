@@ -9,6 +9,7 @@ import {
   Minus,
   Check,
 } from "lucide-react";
+import Apartments from "./_components/Apartments";
 import Latest from "./_components/Latest";
 import latest from "./_data/latest.json";
 import Details from "./_components/Details";
@@ -18,6 +19,7 @@ import evidence from "./_data/evidence.json";
 import s from "./robot.module.css";
 const sections = [
   ["latest", "최신 현황"],
+  ["apartments", "단지별 시험"],
   ["system", "이전 설계"],
   ["motion", "움직임"],
   ["evidence", "검증 기록"],
@@ -163,6 +165,7 @@ export default function Page() {
           <a href="#latest"><span>연구 결과</span><small>확인한 것과 남은 과제</small><ArrowDown size={16} /></a>
         </nav>
         <Latest lang={lang} />
+        <Apartments lang={lang} />
         <details className={s.archive}><summary>{lang === "ko" ? "이전 설계와 연구 기록 · v1.0.2" : "Previous design and research · v1.0.2"}</summary>
         <div className={s.introduction}>
           <p>

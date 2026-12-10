@@ -1321,3 +1321,22 @@
 .latestTable thead { background:#f7f8f9; }
 .latestNote { color:var(--muted); font-size:13px; margin:24px 0 40px !important; line-height:1.9; }
 .archive > summary { max-width:1296px; margin:0 auto 48px; padding:22px 28px; border-radius:24px; background:#f7f8f9; }
+.sitePicker { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0; }
+.sitePicker button { text-align:left;padding:18px 24px;background:#f7f8f9;border-radius:22px;display:flex;justify-content:space-between;gap:12px;transition:background .3s; }
+.sitePicker button[aria-pressed="true"] { background:#e7ecef; }
+.sitePicker small { color:var(--muted);white-space:nowrap; }
+.apartmentDetail { animation:appear .4s ease; }
+.apartmentDetail>h3 { font-size:26px;margin-bottom:20px; }
+.apartmentLayout { display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;margin:28px 0; }
+.replayStage { background:#f7f8f9;border-radius:28px;padding:24px;min-width:0; }
+.routeMap { width:100%;height:460px;display:block; }
+.replayControls { display:flex;gap:8px;align-items:center;background:white;border-radius:30px;padding:8px; }
+.replayControls button { width:38px;height:40px;flex-shrink:0;display:grid;place-items:center; }
+.replayControls button:disabled { opacity:.3; }
+.replayControls input { width:100%;min-width:20px;accent-color:#607b88; }
+.replayControls select { border:0;background:transparent;font:inherit;font-size:12px; }
+.runFacts { margin:18px 0; }
+.runFacts>div { display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--rule);padding:12px 0;font-size:13px; }
+.runFacts dt { color:var(--muted); }.runFacts dd { margin:0;font-variant-numeric:tabular-nums; }
+@media(max-width:900px) { .apartmentLayout { grid-template-columns:1fr;gap:24px; }.header { gap:16px; }.nav { gap:16px; } }
+@media(max-width:600px) { .sitePicker { grid-template-columns:repeat(2,1fr);gap:8px; }.sitePicker button { padding:15px;font-size:12px; }.replayStage { padding:16px; }.routeMap { height:360px; }.replayControls { gap:0;padding:5px; }.replayControls button { width:32px; } }

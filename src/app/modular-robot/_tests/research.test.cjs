@@ -47,7 +47,7 @@ test("camera chart has actual matching configurations, not inferred optimum", ()
   );
 });
 test("public assets contain no controller, CAD, archive or local paths", () => {
-  const files = fs.readdirSync(assets);
+  const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
   assert.ok(files.every((x) => /\.(webp|js|json|txt|svg)$/.test(x)));
   for (const file of files.filter((x) => /\.(json|js|txt)$/.test(x))) {
     const text = fs.readFileSync(path.join(assets, file), "utf8");
@@ -106,4 +106,13 @@ test("latest transport results remain separate from archived lifting trials", ()
   assert.equal(latest.bench.total, 12);
   assert.equal(latest.bench.passed, 8);
   assert.equal(latest.geometry.filter(r => r.design === "v103" && r.status === "GEOMETRIC_SCREEN_PASS").length, 3);
+});
+test("nine apartment environments preserve all 45 outcomes and only recorded replays", () => {
+ const dir=path.join(assets,"apartments");const index=JSON.parse(fs.readFileSync(path.join(dir,"index.json")));
+ assert.equal(index.sites.length,9);let total=0,runs=0;
+ for(const site of index.sites){const data=JSON.parse(fs.readFileSync(path.join(dir,site.id+".json")));assert.equal(data.cases.length,5);assert.ok(data.boxes.length>0);assert.ok(data.bounds.every(Number.isFinite));
+ for(const c of data.cases){total++;if(c.status==="PASS"){runs++;assert.ok(c.trajectory.length>1);assert.equal(c.result.contact_audit.status,"NO_FORBIDDEN_CONTACT_IN_SAVED_FRAMES");}else assert.equal(c.trajectory.length,0);
+ for(let i=0;i<c.trajectory.length;i++){assert.ok(c.trajectory[i].every(Number.isFinite));if(i)assert.ok(c.trajectory[i][0]>c.trajectory[i-1][0]);}
+ }assert.ok(!JSON.stringify(data).includes('/Users/'));}
+ assert.equal(total,45);assert.equal(runs,21);
 });
