@@ -3,7 +3,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://website.fcde.app"),
   title: "들소 · DEULSO ROBOTICS | 이사를 돕는 로봇",
   description:
-    "네 개의 이동 모듈이 함께 물체를 기울이고 지지하는 협력 로봇. 실제 시뮬레이션과 설계 검토 기록으로 살펴봅니다.",
+    "가구 아래에 배치한 저상형 4모듈 운반 로봇. v1.0.3 건물 주행 시뮬레이션 결과와 남은 개발 과제를 소개합니다.",
   alternates: { canonical: "https://website.fcde.app/modular-robot/" },
   openGraph: {
     title: "들소 · DEULSO ROBOTICS",

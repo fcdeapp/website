@@ -35,3 +35,7 @@ Next.js 정적 export를 사용합니다. `npm run prepare:pages`가 `modular-ro
 ## 검사
 
 `node --test src/app/modular-robot/_tests/research.test.cjs`로 집계, 유한한 좌표, 카메라 조건, 공개 자산 범위, 원본 해시 보존을 확인합니다. 웹사이트의 타입 검사, ESLint, 전체 빌드와 기존 Pages 검사도 함께 실행합니다. 최종 화면 검수 결과는 `VERIFICATION.md`에 기록합니다.
+
+## 2026-12-11 · v1.0.3
+
+최신 현황은 `Latest.tsx`와 `_data/latest.json`에서 제공합니다. 연구 원본의 README_v103, CHANGELOG_v103, validation_v103, 결과 summary 및 manifest를 대조했습니다. `update_v103.py`는 공개에 필요한 결과 필드만 추출하며 원본에 쓰지 않습니다. 3건의 건물 주행과 12건의 벤치, 5개 가구의 버전별 기하 검사 결과를 분리합니다. 기존 인양 3D·카메라·제어 기록은 v1.0.2 접힘 영역에 보존하며 최신 저상형 구조로 표시하지 않습니다. v1.0.3의 새 3D 모델/주행 재생은 이번 현황 업데이트에 포함하지 않았습니다.

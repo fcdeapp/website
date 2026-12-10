@@ -9,13 +9,16 @@ import {
   Minus,
   Check,
 } from "lucide-react";
+import Latest from "./_components/Latest";
+import latest from "./_data/latest.json";
 import Details from "./_components/Details";
 import { localize } from "./_data/localize";
 import Model from "./_components/Model";
 import evidence from "./_data/evidence.json";
 import s from "./robot.module.css";
 const sections = [
-  ["system", "시스템"],
+  ["latest", "최신 현황"],
+  ["system", "이전 설계"],
   ["motion", "움직임"],
   ["evidence", "검증 기록"],
   ["development", "개발 과제"],
@@ -88,7 +91,7 @@ export default function Page() {
         </a>
         <nav aria-label="주요 메뉴" className={menu ? s.navOpen : s.nav}>
           {sections.map(([id, label]) => (
-            <a key={id} href={"#" + id} onClick={() => setMenu(false)}>
+            <a key={id} href={"#" + id} onClick={() => { setMenu(false); const archive = document.querySelector<HTMLDetailsElement>("details." + s.archive); if (archive && ["system", "motion", "evidence", "development", "collaboration"].includes(id)) archive.open = true; }}>
               {label}
             </a>
           ))}
@@ -108,7 +111,7 @@ export default function Page() {
           </button>
         </div>
         <span className={s.revision}>
-          {lang === "ko" ? "연구 기록" : "Research"} / {evidence.version}
+          {lang === "ko" ? "연구 기록" : "Research"} / {latest.version}
         </span>
         <button
           className={s.menuButton}
@@ -129,11 +132,11 @@ export default function Page() {
               함께 움직이도록.
             </h1>
             <p className={s.heroDescription}>
-              무거운 가구를 함께 기울이고 지지하며,
+              가구 아래의 작은 모듈들이 함께 움직이며,
               <br className={s.desktopBreak} /> 이사 현장의 운반을 돕는 로봇을 연구합니다.
             </p>
-            <a href="#motion" className={s.textLink}>
-              로봇 움직임 살펴보기 <ArrowDown size={17} />
+            <a href="#latest" className={s.textLink}>
+              최신 연구 결과 살펴보기 <ArrowDown size={17} />
             </a>
             <div className={s.heroFoot}>
               <span>설계 · 제어 · 시뮬레이션</span>
@@ -148,17 +151,19 @@ export default function Page() {
               sizes="(max-width: 767px) 88vw, 55vw"
               fetchPriority="high"
             />
-            <span className={s.visualIndex}>01 / 협력 인양 구조</span>
+            <span className={s.visualIndex}>v1.0.2 / 이전 인양 설계</span>
             <span className={s.visualCaption}>
-              실제 시뮬레이션 형상 · 시각화 렌더
+              이전 설계의 시각화 · 최신 저상형 구조와 다릅니다
             </span>
           </div>
         </section>
-        <nav className={s.overview} aria-label="프로젝트 둘러보기">
+        <nav className={s.overview} aria-label="프로젝트 둘러보기" onClick={(event) => { const link = (event.target as HTMLElement).closest("a"); if (link && link.hash !== "#latest") { const archive = document.querySelector<HTMLDetailsElement>("details." + s.archive); if (archive) archive.open = true; } }}>
           <a href="#system"><span>구조</span><small>네 모듈의 역할</small><ArrowDown size={16} /></a>
           <a href="#motion"><span>3D 모델</span><small>자세와 움직임 살펴보기</small><ArrowDown size={16} /></a>
-          <a href="#evidence"><span>연구 결과</span><small>확인한 것과 남은 과제</small><ArrowDown size={16} /></a>
+          <a href="#latest"><span>연구 결과</span><small>확인한 것과 남은 과제</small><ArrowDown size={16} /></a>
         </nav>
+        <Latest lang={lang} />
+        <details className={s.archive}><summary>{lang === "ko" ? "이전 설계와 연구 기록 · v1.0.2" : "Previous design and research · v1.0.2"}</summary>
         <div className={s.introduction}>
           <p>
             하나의 큰 기계 대신,
@@ -453,6 +458,7 @@ export default function Page() {
           </aside>
         </section>
         <Details lang={lang} />
+        </details>
         <section className={s.closing}>
           <p>
             더 작은 단위로.
@@ -471,7 +477,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          협력 인양 로봇 연구 · {evidence.version}
+          가구 운반 로봇 연구 · {latest.version}
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계

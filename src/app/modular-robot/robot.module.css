@@ -1315,3 +1315,9 @@
  .matrixResult { padding:22px; }
  .accordion { padding:4px 20px; }
 }
+.latestTable { width:100%; min-width:680px; border-collapse:collapse; font-size:14px; text-align:left; }
+.latestTable caption { text-align:left; padding-bottom:20px; color:var(--muted); }
+.latestTable th,.latestTable td { padding:20px 16px; border-bottom:1px solid var(--rule); font-weight:400; }
+.latestTable thead { background:#f7f8f9; }
+.latestNote { color:var(--muted); font-size:13px; margin:24px 0 40px !important; line-height:1.9; }
+.archive > summary { max-width:1296px; margin:0 auto 48px; padding:22px 28px; border-radius:24px; background:#f7f8f9; }

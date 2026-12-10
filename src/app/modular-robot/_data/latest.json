@@ -1,0 +1,100 @@
+{
+  "version": "1.0.3",
+  "date": "2026-12-11",
+  "building": [
+    {
+      "furniture": "desk",
+      "status": "BUILDING_DYNAMICS_PASS",
+      "mass_kg": 55.0,
+      "elapsed_sim_s": 347.9900000009335,
+      "peak_load_tilt_deg": 2.478979473190033,
+      "max_load_slip_m": 0.0013315461125557749,
+      "start_stage": "source"
+    },
+    {
+      "furniture": "fridge",
+      "status": "BUILDING_DYNAMICS_PASS",
+      "mass_kg": 90.0,
+      "elapsed_sim_s": 219.5660000003203,
+      "peak_load_tilt_deg": 5.790502306119356,
+      "max_load_slip_m": 0.00724406853478681,
+      "start_stage": "entry"
+    },
+    {
+      "furniture": "table",
+      "status": "BUILDING_DYNAMICS_PASS",
+      "mass_kg": 55.0,
+      "elapsed_sim_s": 285.9600000006373,
+      "peak_load_tilt_deg": 1.7641114141925498,
+      "max_load_slip_m": 0.003407406374444533,
+      "start_stage": "source"
+    }
+  ],
+  "bench": {
+    "total": 12,
+    "passed": 8
+  },
+  "geometry": [
+    {
+      "furniture": "bed",
+      "design": "v102",
+      "status": "BLOCKED_OR_UNCERTIFIED",
+      "width_m": 2.01
+    },
+    {
+      "furniture": "bed",
+      "design": "v103",
+      "status": "BLOCKED_OR_UNCERTIFIED",
+      "width_m": 1.5999999999999999
+    },
+    {
+      "furniture": "sofa",
+      "design": "v102",
+      "status": "BLOCKED_OR_UNCERTIFIED",
+      "width_m": 1.2500000000000007
+    },
+    {
+      "furniture": "sofa",
+      "design": "v103",
+      "status": "BLOCKED_OR_UNCERTIFIED",
+      "width_m": 0.8400000000000007
+    },
+    {
+      "furniture": "table",
+      "design": "v102",
+      "status": "BLOCKED_OR_UNCERTIFIED",
+      "width_m": 1.2099999999999997
+    },
+    {
+      "furniture": "table",
+      "design": "v103",
+      "status": "GEOMETRIC_SCREEN_PASS",
+      "width_m": 0.7999999999999998
+    },
+    {
+      "furniture": "desk",
+      "design": "v102",
+      "status": "BLOCKED_OR_UNCERTIFIED",
+      "width_m": 1.0399999999999998
+    },
+    {
+      "furniture": "desk",
+      "design": "v103",
+      "status": "GEOMETRIC_SCREEN_PASS",
+      "width_m": 0.6299999999999999
+    },
+    {
+      "furniture": "fridge",
+      "design": "v102",
+      "status": "BLOCKED_OR_UNCERTIFIED",
+      "width_m": 1.16
+    },
+    {
+      "furniture": "fridge",
+      "design": "v103",
+      "status": "GEOMETRIC_SCREEN_PASS",
+      "width_m": 0.75
+    }
+  ],
+  "sourceSha256": "69a7ff68e233c0b912f82a8e37a0b90ec6596554245d71473233544d9d937db5"
+}

@@ -97,3 +97,13 @@ test("Pages preparation serves robot with and without a trailing slash", () => {
   }
 });
 test('React controls use data attributes to avoid custom element property collisions',()=>{const view=fs.readFileSync(path.join(assets,'viewer.js'),'utf8');const controls=fs.readFileSync(path.join(__dirname,'../_components/Model.tsx'),'utf8');for(const name of ['pose','module','zoom']){assert.ok(controls.includes(`"data-${name}"`));assert.ok(view.includes(`getAttribute("data-${name}")`))}});
+test("latest transport results remain separate from archived lifting trials", () => {
+  const latest = require("../_data/latest.json");
+  assert.equal(latest.version, "1.0.3");
+  assert.equal(data.version, "1.0.2");
+  assert.equal(latest.building.length, 3);
+  assert.equal(latest.building.find(r => r.furniture === "fridge").start_stage, "entry");
+  assert.equal(latest.bench.total, 12);
+  assert.equal(latest.bench.passed, 8);
+  assert.equal(latest.geometry.filter(r => r.design === "v103" && r.status === "GEOMETRIC_SCREEN_PASS").length, 3);
+});
