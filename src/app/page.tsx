@@ -10,6 +10,7 @@ import styles from "../styles/Home.module.css";
 import VideoDemo from "../components/VideoDemo";
 import WebFooter from "../components/WebFooter";
 import AbrodyIcon from "../components/AbrodyIcon";
+import CardFan from "../components/CardFan";
 
 type DownloadLink = { label: string; href: string };
 type Preview = { src: string; title: string };
@@ -158,22 +159,8 @@ export default function Home() {
             <motion.a className={styles.textLink} href="#how" variants={rise}>{copy("How it works")}</motion.a>
           </motion.div>
 
-          {/* Three Abrody word cards, fanned out with plenty of room around them. */}
-          <div className={styles.cardStage} aria-label={copy("Abrody word cards")}>
-            <div className={styles.cardFan}>
-              {CARDS.map((card, i) => (
-                <motion.div key={card.src} className={`${styles.fanCard} ${styles[`fanCard${i}`]}`}
-                  initial={{ opacity: 0, y: 40, rotate: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, rotate: [-7, 0, 7][i], scale: 1 }}
-                  transition={{ duration: 1.2, ease: EASE, delay: 0.25 + i * 0.14 }}>
-                  <div className={styles.fanFloat} style={{ animationDelay: `${i * -2.2}s` }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={card.src} alt={copy(card.alt)} width={1026} height={1283} loading="eager" decoding="async" />
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+          {/* Three Abrody word cards; on hover (or tap) the rest of the collection fans out and gathers back. */}
+          <CardFan cards={CARDS.map((card) => ({ src: card.src, alt: copy(card.alt) }))} label={copy("Abrody word cards")} />
         </section>
 
         <section className={styles.how} id="how" aria-labelledby="how-title">

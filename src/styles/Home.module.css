@@ -723,21 +723,21 @@
 }
 
 .cardFan {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  --card: clamp(104px, 14vw, 190px);
+  position: relative;
   width: 100%;
+  height: calc(var(--card) * 1.25 * 1.12);
+  cursor: default;
 }
 
+/* Every card sits on the stage's centre; framer-motion places it from there (see components/CardFan.tsx). */
 .fanCard {
-  flex: none;
-  width: clamp(104px, 14vw, 190px);
-  transform-origin: 50% 90%;
+  position: absolute;
+  left: calc(50% - var(--card) / 2);
+  top: calc(50% - var(--card) * 0.625);
+  width: var(--card);
+  will-change: transform;
 }
-
-.fanCard0 { margin-right: -7%; z-index: 1; }
-.fanCard1 { margin-top: -6%; z-index: 2; }
-.fanCard2 { margin-left: -7%; z-index: 1; }
 
 .fanFloat {
   animation: cardDrift 7s ease-in-out infinite;
@@ -758,7 +758,7 @@
 }
 
 @media (max-width: 760px) {
-  .fanCard { width: clamp(100px, 28vw, 200px); }
+  .cardFan { --card: clamp(100px, 28vw, 200px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
