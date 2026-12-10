@@ -24,18 +24,14 @@
 }
 .brandMark img { display: block; width: 34px; height: auto; }
 .brandMark:focus-visible { outline: 2px solid #272529; outline-offset: 5px; }
-.wordmark {
-  color: #272529;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-.wordmark span { color: #e84b60; }
+/* The header already says "Abrody."; here the mark stands alone over the brand line. */
 .brandText {
-  margin: 14px 0 0;
-  color: #8a8389;
-  font-size: 14px;
-  line-height: 1.75;
+  margin: 18px 0 0;
+  color: #272529;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
 }
 
 /* Folded link groups: titles in a row; a group opens on hover (mouse) or tap. */

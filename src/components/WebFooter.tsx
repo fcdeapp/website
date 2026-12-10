@@ -127,7 +127,6 @@ export default function WebFooter({ lang: providedLanguage }: { lang?: "en" | "k
         <div className={styles.footerStart}>
           <Link href="/" className={styles.brandMark} aria-label={isKorean ? "어브로디 홈" : "Abrody home"}>
             <Image src="/brand/abrody-coral-mark.svg" alt="" width={40} height={37} />
-            <span className={styles.wordmark}>Abrody<span>.</span></span>
           </Link>
           <p className={styles.brandText}>
             {isKorean ? "마주친 순간을 단어로," : "Turn everyday moments into words."}

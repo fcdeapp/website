@@ -787,11 +787,6 @@
 .howVideo video { border-radius: inherit; }
 .sectionIntro .howLead { max-width: 30em; margin-top: 20px; text-wrap: pretty; color: var(--secondary); font-size: 17px; line-height: 1.75; word-break: keep-all; }
 
-/* Each row: what the reader gets, then one plain line. */
-.howCopy .values { margin-top: 36px; }
-.howCopy .values article { grid-template-columns: 1fr; gap: 4px; }
-.values h3 { word-break: keep-all; }
-.values p { margin-top: 2px; word-break: keep-all; text-wrap: pretty; }
 @media (max-width: 560px) {
   .sectionIntro .howLead { font-size: 16px; margin-top: 16px; }
 }
@@ -815,12 +810,6 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-.downloadMark {
-  display: block;
-  width: 40px;
-  height: auto;
-  margin-bottom: 22px;
 }
 .downloadCopy .storeButtons {
   margin-top: 28px;

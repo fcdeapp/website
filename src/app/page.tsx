@@ -52,12 +52,6 @@ const CARDS = [
   { src: "/company/card-pancake.webp", alt: "A word card made from a photo of pancakes" },
   { src: "/company/card-3.webp", alt: "A word card made from a photo of a roll cake" },
 ];
-/* What the reader gets, in a line each. */
-const VALUES = [
-  { title: "Today’s moment, today’s word.", text: "A coffee, a flower on your street. Take a photo and see its name in another language." },
-  { title: "Remembered with the moment.", text: "It’s your own photo, so the word brings the moment back." },
-  { title: "A word album of your own.", text: "Each photo becomes a card. Flip back through them anytime." },
-];
 const rise: Variants = {
   hidden: { opacity: 0, y: 16 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
@@ -180,16 +174,8 @@ export default function Home() {
         <section className={styles.how} id="how" aria-labelledby="how-title">
           <div className={styles.howCopy}>
             <motion.div className={styles.sectionIntro} {...inView} variants={group}>
-              <motion.h2 id="how-title" variants={rise}>{copy("Just take a photo.")}<br />{copy("The word is yours.")}</motion.h2>
-              <motion.p className={styles.howLead} variants={rise}>{copy("No lists to make, nothing to look up.")}</motion.p>
-            </motion.div>
-            <motion.div className={`${styles.steps} ${styles.values}`} {...inView} variants={group}>
-              {VALUES.map((value) => (
-                <motion.article key={value.title} variants={rise}>
-                  <h3>{copy(value.title)}</h3>
-                  <p>{copy(value.text)}</p>
-                </motion.article>
-              ))}
+              <motion.h2 id="how-title" variants={rise}>{copy("Snap it, and it’s your word.")}</motion.h2>
+              <motion.p className={styles.howLead} variants={rise}>{copy("A coffee, a flower on your street. What’s in your photo becomes a word card in another language.")}</motion.p>
             </motion.div>
           </div>
           <div className={styles.howVideo}>
@@ -244,7 +230,6 @@ export default function Home() {
         >
           <motion.div className={styles.downloadInner} {...inView} variants={group}>
             <div className={styles.downloadCopy}>
-              <motion.img className={styles.downloadMark} variants={rise} src="/brand/abrody-coral-mark.svg" alt="" width={40} height={37} />
               <motion.h2 id="download-title" variants={rise}>{copy("Collect your first word.")}</motion.h2>
               <motion.p variants={rise}>{copy("Available on iPhone, iPad, and Android.")}</motion.p>
               <motion.div className={styles.storeButtons} variants={rise}>
