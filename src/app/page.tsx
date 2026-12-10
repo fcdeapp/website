@@ -197,37 +197,35 @@ export default function Home() {
             <motion.h2 id="app-title" variants={rise}>{copy("A collection only you could make.")}</motion.h2>
             <motion.p variants={rise}>{copy("Your photos, your discoveries. Words that bring you back to a moment.")}</motion.p>
           </motion.div>
-          <motion.div className={styles.screens} {...inView} variants={group}>
-            {SCREENS.map((screen) => (
-              <motion.figure key={screen.src} variants={rise}>
-                {screen.src === SCREENS[2].src ? (
-                  <VideoDemo name="tactile-fillet" title={copy("Moments worth keeping")} compact clickToToggle
-                    caption={copy("3D & word cards")}
-                    description={copy("A cake turns in 3D, followed by a collection of photo word cards.")} />
-                ) : <button
-                  type="button"
-                  className={styles.screenButton}
-                  onClick={() =>
-                    setPreview({ src: lang === "ko" ? screen.src.replace("iPhoneEN", "iPhoneKR") : screen.src, title: copy(screen.title) })
-                  }
-                  aria-label={`${lang === "ko" ? "앱 화면 확대" : "Enlarge app screenshot"}: ${copy(screen.title)}`}
-                >
-                  <Image
-                    src={lang === "ko" ? screen.src.replace("iPhoneEN", "iPhoneKR") : screen.src}
-                    alt={copy(screen.title)}
-                    width={1290}
-                    height={2796}
-                    unoptimized
-                    loading="lazy"
-                  />
-                  <span aria-hidden="true">{copy("View")}</span>
-                </button>}
-                <figcaption>
-                  <h3>{copy(screen.title)}</h3>
-                  <p>{copy(screen.caption)}</p>
-                </figcaption>
-              </motion.figure>
-            ))}
+          {/* The 3D recording leads; two app screens follow as smaller extras. */}
+          <motion.div className={styles.collection} {...inView} variants={group}>
+            <motion.div className={styles.collectionVideo} variants={rise}>
+              <VideoDemo name="moments-worth-keeping" ratio={720 / 1496} title={copy("Moments worth keeping")}
+                caption={copy("3D & word cards")}
+                description={copy("A word card for a cake opens, then the cake turns in 3D.")} />
+            </motion.div>
+            <div className={styles.collectionText}>
+              <motion.h3 variants={rise}>{copy(SCREENS[2].title)}</motion.h3>
+              <motion.p variants={rise}>{copy(SCREENS[2].caption)}</motion.p>
+              <motion.div className={styles.extras} variants={group}>
+                {SCREENS.slice(0, 2).map((screen) => {
+                  const src = lang === "ko" ? screen.src.replace("iPhoneEN", "iPhoneKR") : screen.src;
+                  return (
+                    <motion.figure key={screen.src} variants={rise}>
+                      <button type="button" className={styles.extraShot}
+                        onClick={() => setPreview({ src, title: copy(screen.title) })}
+                        aria-label={`${lang === "ko" ? "앱 화면 확대" : "Enlarge app screenshot"}: ${copy(screen.title)}`}>
+                        <Image src={src} alt={copy(screen.title)} width={1290} height={2796} unoptimized loading="lazy" />
+                      </button>
+                      <figcaption>
+                        <h4>{copy(screen.title)}</h4>
+                        <p>{copy(screen.caption)}</p>
+                      </figcaption>
+                    </motion.figure>
+                  );
+                })}
+              </motion.div>
+            </div>
           </motion.div>
         </section>
 

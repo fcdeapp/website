@@ -407,70 +407,6 @@
   color: var(--secondary);
   font-size: 17px;
 }
-.screens {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 40px;
-}
-.screenButton {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 420px;
-  padding: 28px 28px 0;
-  border: 0;
-  border-radius: 36px;
-  background: var(--surface);
-  overflow: hidden;
-  text-align: left;
-}
-.screenButton img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 22px 22px 0 0;
-  box-shadow: 0 24px 50px -32px rgba(39, 37, 41, 0.45);
-  transition: transform 0.8s var(--ease);
-}
-.screenButton:hover img {
-  transform: translateY(-8px);
-}
-.screenButton span {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  height: 36px;
-  padding: 0 14px;
-  display: inline-flex;
-  align-items: center;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-}
-.screenButton:hover span,
-.screenButton:focus-visible span {
-  opacity: 1;
-  transform: none;
-}
-.screens figcaption {
-  padding: 18px 8px 0;
-}
-.screens h3 {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.screens figcaption p {
-  margin-top: 4px !important;
-  color: var(--secondary);
-  font-size: 15px;
-}
-
 /* ───────── Download ───────── */
 .download {
   padding: 120px 0 96px;
@@ -656,10 +592,6 @@
   .download {
     padding-top: 88px;
   }
-  .screens {
-    grid-template-columns: 1fr;
-    max-width: 440px;
-  }
 }
 
 @media (max-width: 560px) {
@@ -691,9 +623,6 @@
     left: 20px;
     right: 20px;
   }
-  .screenButton {
-    height: 380px;
-  }
   .downloadInner {
     padding: 36px 24px;
     border-radius: 32px;
@@ -712,7 +641,6 @@
   .storeDark,
   .storeLight,
   .steps article,
-  .screenButton img,
   .wordPicker button,
   .modelButton {
     transition: none;
@@ -915,4 +843,106 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hintIcons button { transition: none; }
+}
+
+/* Collection: the 3D recording is the main piece; two app screens sit beside it as smaller extras. */
+.collection {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  margin-top: 40px;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: 44px;
+  background: var(--surface);
+}
+.collectionVideo {
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+}
+.collectionText h3 {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+}
+.collectionText > p {
+  max-width: 26em;
+  margin-top: 16px !important;
+  color: var(--secondary);
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.extras figure {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin: 0;
+}
+.extraShot {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 128px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper);
+  cursor: zoom-in;
+  box-shadow: 0 6px 18px rgba(39, 37, 41, 0.06);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+/* The screens start with a blank status area; show their middle instead. */
+.extraShot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.extraShot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(39, 37, 41, 0.1);
+}
+.extraShot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.extras h4 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.extras figcaption p {
+  margin-top: 4px !important;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+@media (max-width: 860px) {
+  .collection {
+    grid-template-columns: 1fr;
+    border-radius: 36px;
+  }
+}
+@media (max-width: 560px) {
+  .collection { padding: 24px 20px 28px; border-radius: 32px; }
+  .extras { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .extraShot { transition: none; }
 }
