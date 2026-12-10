@@ -1,0 +1,535 @@
+{
+  "version": "1.0.4",
+  "date": "2026-12-11",
+  "cases": [
+    {
+      "id": "window_prepared",
+      "site": "bangbae_grand_xi",
+      "kind": "complete",
+      "prepared": true,
+      "assumedPlacement": false,
+      "removedIds": [
+        "BG00096",
+        "BG00379"
+      ],
+      "duration": 177.504,
+      "frameCount": 1776,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.004,
+          "to_stage": "lift_from_floor"
+        },
+        {
+          "time_s": 14.104,
+          "to_stage": "tilt_to_85deg"
+        },
+        {
+          "time_s": 27.104,
+          "to_stage": "carry_to_window_station"
+        },
+        {
+          "time_s": 34.904,
+          "to_stage": "raise_for_handoff"
+        },
+        {
+          "time_s": 41.904,
+          "to_stage": "return_horizontal"
+        },
+        {
+          "time_s": 54.904,
+          "to_stage": "extend_roller_bridge"
+        },
+        {
+          "time_s": 62.904,
+          "to_stage": "lower_onto_rollers"
+        },
+        {
+          "time_s": 67.904,
+          "to_stage": "release_and_clear_cradle"
+        },
+        {
+          "time_s": 75.904,
+          "to_stage": "push_through_window"
+        },
+        {
+          "time_s": 120.904,
+          "to_stage": "secure_on_ladder_platform"
+        },
+        {
+          "time_s": 123.904,
+          "to_stage": "descend_ladder"
+        },
+        {
+          "time_s": 173.604,
+          "to_stage": "ground_arrival"
+        }
+      ],
+      "result": {
+        "status": "END_TO_END_PASS",
+        "failure": null,
+        "elapsed_sim_s": 177.55999999994899,
+        "base_tilt_peak_deg": 1.911208535663775,
+        "clamp_gap_peak_m": 0.00983982277057571,
+        "lift_force_peak_n": 1068.742919561568,
+        "roll_torque_peak_nm": 149.0193093664701,
+        "events": [
+          {
+            "from_stage": "settle",
+            "to_stage": "lift_from_floor",
+            "time_s": 3.000000000000002
+          },
+          {
+            "from_stage": "lift_from_floor",
+            "to_stage": "tilt_to_85deg",
+            "time_s": 14.003999999998902
+          },
+          {
+            "from_stage": "tilt_to_85deg",
+            "to_stage": "carry_to_window_station",
+            "time_s": 27.004000000002357
+          },
+          {
+            "from_stage": "carry_to_window_station",
+            "to_stage": "raise_for_handoff",
+            "time_s": 34.82000000000246
+          },
+          {
+            "from_stage": "raise_for_handoff",
+            "to_stage": "return_horizontal",
+            "time_s": 41.82399999999858
+          },
+          {
+            "from_stage": "return_horizontal",
+            "to_stage": "extend_roller_bridge",
+            "time_s": 54.82799999999137
+          },
+          {
+            "from_stage": "extend_roller_bridge",
+            "to_stage": "lower_onto_rollers",
+            "time_s": 62.831999999986934
+          },
+          {
+            "from_stage": "lower_onto_rollers",
+            "to_stage": "release_and_clear_cradle",
+            "time_s": 67.83199999999097
+          },
+          {
+            "from_stage": "release_and_clear_cradle",
+            "to_stage": "push_through_window",
+            "time_s": 75.83200000000075
+          },
+          {
+            "from_stage": "push_through_window",
+            "to_stage": "secure_on_ladder_platform",
+            "time_s": 120.83200000005574
+          },
+          {
+            "from_stage": "secure_on_ladder_platform",
+            "to_stage": "descend_ladder",
+            "time_s": 123.83200000005941
+          },
+          {
+            "from_stage": "descend_ladder",
+            "to_stage": "ground_arrival",
+            "time_s": 173.55599999995832
+          }
+        ],
+        "collisions": [],
+        "final_stage": "ground_arrival"
+      }
+    },
+    {
+      "id": "window_closed",
+      "site": "bangbae_grand_xi",
+      "kind": "complete",
+      "prepared": false,
+      "assumedPlacement": false,
+      "removedIds": [],
+      "duration": 0.004,
+      "frameCount": 1,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "settle"
+        }
+      ],
+      "result": {
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.004,
+        "base_tilt_peak_deg": 0.0,
+        "clamp_gap_peak_m": 0.0,
+        "lift_force_peak_n": 147.15,
+        "roll_torque_peak_nm": 0.0,
+        "events": [],
+        "collisions": [
+          {
+            "part": "transfer_extension_1",
+            "obstacle": "BG00096",
+            "time_s": 0.004,
+            "penetration_m": 0.4
+          }
+        ],
+        "final_stage": "settle"
+      }
+    },
+    {
+      "id": "bedroom-apgujeong",
+      "site": "apgujeong",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": true,
+      "removedIds": [],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.00392501663124,
+        "base_tilt_peak_deg": 1.7939527020009511,
+        "clamp_gap_peak_m": 0.009371414750983601,
+        "lift_force_peak_n": 1066.6073710695164,
+        "roll_torque_peak_nm": 137.70709282102544,
+        "collisions": []
+      }
+    },
+    {
+      "id": "bedroom-bangbae_grand_xi",
+      "site": "bangbae_grand_xi",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": true,
+      "removedIds": [],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.00392501663123,
+        "base_tilt_peak_deg": 1.7939527020023736,
+        "clamp_gap_peak_m": 0.009371414750980349,
+        "lift_force_peak_n": 1066.6073710693904,
+        "roll_torque_peak_nm": 137.70709282102104,
+        "collisions": []
+      }
+    },
+    {
+      "id": "bedroom-eunma",
+      "site": "eunma",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": false,
+      "removedIds": [
+        "E00280"
+      ],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.00392501663124,
+        "base_tilt_peak_deg": 1.7939527020050152,
+        "clamp_gap_peak_m": 0.009371414750985334,
+        "lift_force_peak_n": 1066.6073710693402,
+        "roll_torque_peak_nm": 137.7070928210362,
+        "collisions": []
+      }
+    },
+    {
+      "id": "bedroom-hannam",
+      "site": "hannam",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": false,
+      "removedIds": [
+        "H00454"
+      ],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.00391052030045,
+        "base_tilt_peak_deg": 1.9446711109354877,
+        "clamp_gap_peak_m": 0.00959126513158853,
+        "lift_force_peak_n": 1066.6073710695066,
+        "roll_torque_peak_nm": 147.04072931959053,
+        "collisions": []
+      }
+    },
+    {
+      "id": "bedroom-jamsil",
+      "site": "jamsil",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": true,
+      "removedIds": [],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.0039250166312,
+        "base_tilt_peak_deg": 1.7939527020025767,
+        "clamp_gap_peak_m": 0.009371414750984415,
+        "lift_force_peak_n": 1066.6073710692945,
+        "roll_torque_peak_nm": 137.70709282104713,
+        "collisions": []
+      }
+    },
+    {
+      "id": "bedroom-mokdong",
+      "site": "mokdong",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": true,
+      "removedIds": [],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.00392501663116,
+        "base_tilt_peak_deg": 1.7939527020054213,
+        "clamp_gap_peak_m": 0.00937141475098513,
+        "lift_force_peak_n": 1066.607371069444,
+        "roll_torque_peak_nm": 137.70709282106648,
+        "collisions": []
+      }
+    },
+    {
+      "id": "bedroom-olympic",
+      "site": "olympic",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": true,
+      "removedIds": [],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.00393494995961,
+        "base_tilt_peak_deg": 1.7828472964468078,
+        "clamp_gap_peak_m": 0.009372941467194492,
+        "lift_force_peak_n": 1066.7005397889386,
+        "roll_torque_peak_nm": 137.7117054077493,
+        "collisions": []
+      }
+    },
+    {
+      "id": "bedroom-onebailey",
+      "site": "onebailey",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": true,
+      "removedIds": [],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.00392501663126,
+        "base_tilt_peak_deg": 1.7939527020037958,
+        "clamp_gap_peak_m": 0.00937141475098401,
+        "lift_force_peak_n": 1066.6073710694484,
+        "roll_torque_peak_nm": 137.70709282102877,
+        "collisions": []
+      }
+    },
+    {
+      "id": "bedroom-towerpalace",
+      "site": "towerpalace",
+      "kind": "pickup",
+      "prepared": null,
+      "assumedPlacement": false,
+      "removedIds": [
+        "T00416"
+      ],
+      "duration": 51.904,
+      "frameCount": 520,
+      "stageEvents": [
+        {
+          "time_s": 0.004,
+          "to_stage": "bedroom_pickup_tilt"
+        }
+      ],
+      "result": {
+        "status": "PICKUP_TILT_PASS",
+        "failure": null,
+        "elapsed_sim_s": 51.99999999999294,
+        "actual_roll_deg": 85.00389488980149,
+        "base_tilt_peak_deg": 1.784365424684877,
+        "clamp_gap_peak_m": 0.009385252205779694,
+        "lift_force_peak_n": 1066.6073710674057,
+        "roll_torque_peak_nm": 133.09610771001994,
+        "collisions": []
+      }
+    }
+  ],
+  "windows": [
+    {
+      "site": "apgujeong",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_CLEAR",
+      "removedIds": [
+        "A00113"
+      ],
+      "minimumGap": 0.25
+    },
+    {
+      "site": "bangbae_grand_xi",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_CLEAR",
+      "removedIds": [
+        "BG00096",
+        "BG00379"
+      ],
+      "minimumGap": 0.25
+    },
+    {
+      "site": "eunma",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_BLOCKED",
+      "removedIds": [
+        "E00197",
+        "E00198",
+        "E00239",
+        "E00240"
+      ],
+      "minimumGap": -0.6910000000000014
+    },
+    {
+      "site": "hannam",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_BLOCKED",
+      "removedIds": [
+        "H00075"
+      ],
+      "minimumGap": -0.8200000000000003
+    },
+    {
+      "site": "jamsil",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_CLEAR",
+      "removedIds": [
+        "J00110",
+        "J00267"
+      ],
+      "minimumGap": 0.25
+    },
+    {
+      "site": "mokdong",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_BLOCKED",
+      "removedIds": [
+        "M00121",
+        "M00238"
+      ],
+      "minimumGap": -0.07499999999999962
+    },
+    {
+      "site": "olympic",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_BLOCKED",
+      "removedIds": [
+        "OV00103",
+        "OV00104"
+      ],
+      "minimumGap": -2.8
+    },
+    {
+      "site": "onebailey",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_BLOCKED",
+      "removedIds": [
+        "W00304",
+        "W00310",
+        "W00311"
+      ],
+      "minimumGap": -0.8500000000000001
+    },
+    {
+      "site": "towerpalace",
+      "original": "APERTURE_SWEEP_BLOCKED",
+      "prepared": "APERTURE_SWEEP_BLOCKED",
+      "removedIds": [
+        "T00349",
+        "T00350",
+        "T00375"
+      ],
+      "minimumGap": -0.6700000000000145
+    }
+  ],
+  "audit": {
+    "status": "PASS",
+    "frames": 1776,
+    "sample_interval_s": 0.09999999999998899,
+    "forbidden_contacts": []
+  },
+  "timestep": {
+    "final_payload_z_difference_mm": 0.0003644758186371888,
+    "final_roll_difference_deg": 1.8280874142647854e-07,
+    "both_completed": true
+  }
+}

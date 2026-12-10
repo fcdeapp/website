@@ -3,7 +3,7 @@ import s from "../robot.module.css";
 export default function Latest({lang}: {lang:"ko"|"en"}) {
  const en=lang==="en";
  const names:Record<string,string>=en?{desk:"Desk",table:"Dining table",fridge:"Refrigerator"}:{desk:"책상",table:"식탁",fridge:"냉장고"};
- return <section id="latest" className={s.section}>
+ return <section id="transport-103" className={s.section}>
   <div className={s.sectionHeading}><span>{data.version}</span><h2>{en?"Lower support. A narrower footprint.":"가구 아래로, 더 낮고 좁게."}</h2><p>{data.date}</p></div>
   <div className={s.resultIntro}><h3>{en?"From lifting to transport.":"들어 올리는 구조에서\n운반하는 구조로."}</h3><p>{en?"Four low-profile modules sit beneath the furniture. The loading height is reduced from 430 to 160 mm. Furniture stays horizontal during transport; loading and unloading require separate validation.":"가구 안쪽에 저상형 모듈 네 개를 배치하고 적재 높이를 430 mm에서 160 mm로 낮췄습니다. 운반 중에는 가구를 수평으로 유지합니다. 적재와 하역은 별도 작업이며 아직 검증하지 않았습니다."}</p></div>
   <div className={s.tableScroll}><table className={s.latestTable}><caption>{en?"Recorded building dynamics · MuJoCo":"건물 내 동역학 주행 기록 · MuJoCo"}</caption><thead><tr>{(en?["Furniture / assumed load","Starting condition","Completion","Peak tilt","Relative movement"]:["가구 / 가정 하중","출발 조건","완료 시간","최대 기울기","최대 상대 이동"]).map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{data.building.map(r=><tr key={r.furniture}><th>{names[r.furniture]} · {r.mass_kg} kg</th><td>{r.start_stage==="entry"?(en?"Prepared entrance location":"현관 앞 준비 지점"):(en?"Original location, already loaded":"원래 위치 · 적재 완료 상태")}</td><td>{r.elapsed_sim_s.toFixed(1)} s</td><td>{r.peak_load_tilt_deg.toFixed(3)}°</td><td>{(r.max_load_slip_m*1000).toFixed(2)} mm</td></tr>)}</tbody></table></div>

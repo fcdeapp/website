@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import Apartments from "./_components/Apartments";
 import Latest from "./_components/Latest";
-import latest from "./_data/latest.json";
+import latest from "./_data/v104.json";
+import Scenarios104 from "./_components/Scenarios104";
 import Details from "./_components/Details";
 import { localize } from "./_data/localize";
 import Model from "./_components/Model";
@@ -164,7 +165,8 @@ export default function Page() {
           <a href="#motion"><span>3D 모델</span><small>자세와 움직임 살펴보기</small><ArrowDown size={16} /></a>
           <a href="#latest"><span>연구 결과</span><small>확인한 것과 남은 과제</small><ArrowDown size={16} /></a>
         </nav>
-        <Latest lang={lang} />
+        <Scenarios104 lang={lang} />
+        <details className={s.archive}><summary>{lang === "ko" ? "이전 1.0.3 운반 시험 기록" : "Previous 1.0.3 transport results"}</summary><Latest lang={lang} /></details>
         <Apartments lang={lang} />
         <details className={s.archive}><summary>{lang === "ko" ? "이전 설계와 연구 기록 · v1.0.2" : "Previous design and research · v1.0.2"}</summary>
         <div className={s.introduction}>

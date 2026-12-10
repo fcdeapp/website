@@ -123,3 +123,9 @@ test("3D replays preserve actual world poses and contain no invented failed runs
  for(const g of d.geoms){assert.ok([2,3,5,6,7].includes(g.type));if(g.type===7){assert.ok(g.vertices.length%3===0);assert.ok(g.faces.every(i=>i>=0&&i<g.vertices.length/3));}}
  }
 });
+
+test('v104 scenarios retain every recorded frame and explicit validation scopes',()=>{
+ const v=require('../_data/v104.json');assert.equal(v.version,'1.0.4');assert.equal(v.cases.filter(c=>c.kind==='pickup').length,9);assert.equal(v.cases.filter(c=>c.result.status==='END_TO_END_PASS').length,1);
+ for(const c of v.cases){const replay=JSON.parse(fs.readFileSync(path.join(assets,'v104',c.id+'.json')));assert.equal(replay.frames.length,c.frameCount);const moving=replay.geoms.filter(g=>g.moving);assert.equal(moving[replay.targetIndex].name,'bed_frame');assert.equal(replay.units,'m');assert.equal(replay.up,'Z');let t=-Infinity;for(const f of replay.frames){assert.ok(f.t>t);t=f.t;assert.equal(f.poses.length,moving.length);for(const p of f.poses){assert.equal(p.length,7);assert.ok(p.every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...p.slice(3))-1)<.000001)}}assert.equal(t,c.duration);assert.match(replay.sourceSha256,/^[a-f0-9]{64}$/);assert.ok(!JSON.stringify(replay).includes('/Users/'));}
+ const failed=v.cases.find(c=>c.id==='window_closed');assert.equal(failed.frameCount,1);assert.equal(failed.result.failure,'ENVIRONMENT_COLLISION');assert.equal(v.audit.status,'PASS');assert.equal(v.audit.forbidden_contacts.length,0);
+});
