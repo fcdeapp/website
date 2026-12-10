@@ -116,3 +116,10 @@ test("nine apartment environments preserve all 45 outcomes and only recorded rep
  }assert.ok(!JSON.stringify(data).includes('/Users/'));}
  assert.equal(total,45);assert.equal(runs,21);
 });
+test("3D replays preserve actual world poses and contain no invented failed runs",()=>{
+ const dir=path.join(assets,'apartments/3d');const files=fs.readdirSync(dir);assert.equal(files.length,21);
+ for(const file of files){const d=JSON.parse(fs.readFileSync(path.join(dir,file)));assert.equal(d.units,'m');assert.equal(d.up,'Z');const moving=d.geoms.filter(g=>g.moving);assert.ok(moving.length>0);assert.equal(moving.at(-1).name,'cargo');assert.ok(d.frames.length>1&&d.frames.length<=300);
+ for(const frame of d.frames){assert.equal(frame.poses.length,moving.length);for(const p of frame.poses){assert.equal(p.length,7);assert.ok(p.every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...p.slice(3))-1)<.00001);}}
+ for(const g of d.geoms){assert.ok([2,3,5,6,7].includes(g.type));if(g.type===7){assert.ok(g.vertices.length%3===0);assert.ok(g.faces.every(i=>i>=0&&i<g.vertices.length/3));}}
+ }
+});

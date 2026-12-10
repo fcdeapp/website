@@ -1,11 +1,13 @@
 "use client";
 import {useEffect,useState} from "react";
+import Apartment3D from "./Apartment3D";
 import {Play,Pause,RotateCcw,Plus,Minus} from "lucide-react";
 import index from "../../../../public/modular-robot/apartments/index.json";
 import s from "../robot.module.css";
 type Case={furniture:string;status:string;planningStatus:string;failedWaypoint:number|null;size:number[]|null;poses:number[][];trajectory:number[][];result:{mass_kg:number|null;elapsed_sim_s:number|null;peak_load_tilt_deg:number|null;max_load_slip_m:number|null;peak_shared_drive_torque_nm:number|null;segments_completed:number|null;segments_total:number|null;bridge_count:number|null;contact_audit:{frames:number;sampling_s:number;status:string}|null};issues:{obstacle_id:string;obstacle:string;kind:string;gap_m:number}[]};
 type Site={name:string;bounds:number[];sliceHeight:number;boxes:{id:string;name:string;x:number;y:number;w:number;h:number;yaw:number}[];cases:Case[];screens:{route:string;furniture:string;status:string;sample_count:number;counts:Record<string,number>;min_clearance_lower_bound_m:number|null}[]};
 export default function Apartments({lang}:{lang:"ko"|"en"}) {
+ const [view,setView]=useState<"plan"|"3d">("plan");
  const en=lang==="en",[selected,setSelected]=useState("eunma"),[data,setData]=useState<Site|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0),[furniture,setFurniture]=useState("desk"),[frame,setFrame]=useState(0),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(3),[zoom,setZoom]=useState(1);
  const names:Record<string,string>=en?{desk:"Desk",table:"Dining table",fridge:"Refrigerator",bed:"Bed",sofa:"Sofa"}:{desk:"책상",table:"식탁",fridge:"냉장고",bed:"침대",sofa:"소파"};
  const status=(v:string)=>v==="PASS"?(en?"Completed":"완료"):v==="GEOMETRIC_SCREEN_PASS"?(en?"Geometry pass":"기하 검사 통과"):v.includes("START")?(en?"No valid start":"시작 자세 미확보"):v.includes("VERTICAL")?(en?"Vertical route unsupported":"수직·경사 경로 미지원"):(en?"Route not validated":"경로 미확보");
@@ -26,14 +28,15 @@ export default function Apartments({lang}:{lang:"ko"|"en"}) {
  {current&&<>
  <div className={s.apartmentLayout}>
  <div className={s.replayStage}>
- <div className={s.stageTop}><span>{row?(en?"Recorded dynamics · plan view":"저장된 동역학 궤적 · 평면 재생"):(en?"Partial route plan · not a dynamics run":"탐색 경로 · 동역학 미실행")}</span><span>{row?`${row[0].toFixed(1)} s`:status(current.status)}</span></div>
- <svg className={s.routeMap} viewBox={`${cx-width/zoom/2} ${-cy-height/zoom/2} ${width/zoom} ${height/zoom}`} role="img" aria-label={en?"Environment slice and recorded furniture trajectory":"환경 단면과 실제 기록된 가구 이동 궤적"}>
+ <div className={s.stageTop}><span>{row?(view==="3d"?(en?"Recorded dynamics · 3D playback":"저장된 동역학 자세 · 3D 재생"):(en?"Recorded dynamics · plan view":"저장된 동역학 궤적 · 평면 재생")):(en?"Partial route plan · not a dynamics run":"탐색 경로 · 동역학 미실행")}</span><span>{row?`${row[0].toFixed(1)} s`:status(current.status)}</span></div>
+ <div className={s.replayViewToggle}><button aria-pressed={view==="plan"} onClick={()=>setView("plan")}>{en?"Plan":"평면"}</button><button disabled={!frames.length} aria-pressed={view==="3d"} onClick={()=>setView("3d")}>3D</button></div>
+ {view==="3d"&&frames.length>0?<Apartment3D key={selected+furniture} site={selected} furniture={furniture} time={row?.[0]??0} zoom={zoom} en={en}/>:<svg className={s.routeMap} viewBox={`${cx-width/zoom/2} ${-cy-height/zoom/2} ${width/zoom} ${height/zoom}`} role="img" aria-label={en?"Environment slice and recorded furniture trajectory":"환경 단면과 실제 기록된 가구 이동 궤적"}>
  <g transform="scale(1,-1)">{data.boxes.map(o=><rect key={o.id} x={o.x-o.w/2} y={o.y-o.h/2} width={o.w} height={o.h} transform={`rotate(${o.yaw} ${o.x} ${o.y})`} fill="#d9dddf" stroke="#afb7bb" strokeWidth=".015"><title>{o.id} · {o.name}</title></rect>)}
  <polyline points={(frames.length?frames.map(r=>[r[1],r[2]]):current.poses).map(p=>`${p[0]},${p[1]}`).join(' ')} fill="none" stroke="#6e858e" strokeWidth=".05" strokeDasharray={frames.length?undefined:'.12 .08'}/>
  {row&&current.size&&<g transform={`translate(${row[1]} ${row[2]}) rotate(${row[4]})`}><rect x={-current.size[0]/2} y={-current.size[1]/2} width={current.size[0]} height={current.size[1]} fill="#8ca5b0" fillOpacity=".75" stroke="#263c47" strokeWidth=".04"/><path d="M0 0 L.4 0 M.25 -.1 L.4 0 .25 .1" fill="none" stroke="#263c47" strokeWidth=".04"/></g>}</g>
- </svg>
+ </svg>}
  <div className={s.replayControls}><button disabled={!frames.length} aria-label={playing?(en?"Pause":"일시정지"):(en?"Play":"재생")} onClick={()=>{if(frame===frames.length-1)setFrame(0);setPlaying(!playing)}}>{playing?<Pause size={18}/>:<Play size={18}/>}</button><input type="range" min="0" max={Math.max(0,frames.length-1)} value={frame} disabled={!frames.length} aria-label={en?"Replay position":"재생 위치"} onChange={e=>{setPlaying(false);setFrame(Number(e.target.value))}}/><select aria-label={en?"Replay speed":"재생 속도"} value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value="1">1×</option><option value="3">3×</option><option value="10">10×</option></select><button aria-label={en?"Zoom out":"축소"} disabled={zoom<=1} onClick={()=>setZoom(z=>Math.max(1,z-.5))}><Minus size={16}/></button><button aria-label={en?"Zoom in":"확대"} disabled={zoom>=3} onClick={()=>setZoom(z=>Math.min(3,z+.5))}><Plus size={16}/></button><button aria-label={en?"Reset":"처음으로"} onClick={()=>{setPlaying(false);setFrame(0);setZoom(1)}}><RotateCcw size={16}/></button></div>
- <p className={s.modelNote}>{en?"Blue: payload footprint; grey: horizontal obstacle slice. Actual samples at 0.2 s intervals; not live physics or a full 3D collision view.":"파란색은 가구 외곽, 회색은 장애물의 수평 단면입니다. 0.2초 간격의 실제 저장 기록을 재생하며 실시간 물리 계산이나 전체 3D 충돌 화면이 아닙니다."}</p>
+ <p className={s.modelNote}>{view==="3d"&&frames.length>0?(en?"Drag to orbit. The camera follows the load. Actual MuJoCo poses are sampled and interpolated; walls are translucent for visibility. This is recorded playback, not live physics.":"드래그로 회전하며 카메라는 가구를 따라갑니다. 실제 MuJoCo 저장 자세를 추출·보간해 재생합니다. 벽은 내부 확인을 위해 반투명하게 표시하며 실시간 물리 계산은 아닙니다."):en?"Blue: payload footprint; grey: horizontal obstacle slice. Actual samples at 0.2 s intervals; not live physics or a full 3D collision view.":"파란색은 가구 외곽, 회색은 장애물의 수평 단면입니다. 0.2초 간격의 실제 저장 기록을 재생하며 실시간 물리 계산이나 전체 3D 충돌 화면이 아닙니다."}</p>
  </div>
  <div><h3>{status(current.status)}</h3><dl className={s.runFacts}>{[
  [en?"Assumed load":"가정 하중",current.result.mass_kg==null?'—':`${current.result.mass_kg} kg`],
