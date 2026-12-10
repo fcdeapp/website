@@ -2,7 +2,7 @@
 
 import { useAbrodyLanguage } from "../../i18n/AbrodyLanguage";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion, MotionConfig, Variants } from "framer-motion";
 import styles from "../../styles/pages/Business.module.css";
@@ -21,16 +21,32 @@ const products = [
   {
     name: "Abrody",
     kind: "Language learning",
-    body: "Turns the photos, places and moments of a learner’s day into vocabulary, short quizzes and conversation practice.",
+    body: "Turns everyday photos and moments into words, short exercises and conversation practice.",
+    featured: true,
     links: [
       { label: "App Store", href: "https://apps.apple.com/app/id6743047157" },
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.fcdeapp.facade" },
     ],
   },
   {
+    name: "Silmo",
+    kind: "Learning support",
+    body: "A study service that brings textbooks, exercises and clear explanations into one learning space.",
+    featured: false,
+    links: [{ label: "Visit Silmo", href: "/silmo" }],
+  },
+  {
+    name: "Modular Robot",
+    kind: "Robotics research",
+    body: "A robotics project developing modules that work together to lift, support and move heavy furniture during a move.",
+    featured: false,
+    links: [{ label: "Visit Modular Robot", href: "/modular-robot" }],
+  },
+  {
     name: "Daewanggorae",
     kind: "Medical education",
     body: "A study service for medical students: textbooks across the basic and clinical sciences, interactive 3D anatomy, and an exam-style question bank.",
+    featured: false,
     links: [{ label: "Visit Daewanggorae", href: "/daewanggorae" }],
   },
 ];
@@ -57,6 +73,10 @@ const history = [
 
 export default function Company() {
   const { copy } = useAbrodyLanguage();
+  const [openSection, setOpenSection] = useState<"company" | "history" | "contact" | null>(null);
+  const toggleSection = (section: "company" | "history" | "contact") => {
+    setOpenSection((current) => (current === section ? null : section));
+  };
   return (
     <MotionConfig reducedMotion="user">
       <main className={styles.wrapper}>
@@ -69,11 +89,11 @@ export default function Company() {
           <motion.div className={styles.sectionHeader} variants={fadeUp} initial="hidden" whileInView="visible"
             viewport={{ once: true, amount: 0.5 }}>
             <span className={styles.sectionKicker}>{copy("Products")}</span>
-            <h2 className={styles.sectionTitle}>{copy("Two services, one team.")}</h2>
+            <h2 className={styles.sectionTitle}>{copy("한 팀이 걷는 여러 방향.")}</h2>
           </motion.div>
           <div className={styles.productGrid}>
             {products.map((p, i) => (
-              <motion.article key={copy(p.name)} className={styles.productCard} variants={fadeUp} custom={i}
+              <motion.article key={copy(p.name)} className={`${styles.productCard} ${p.featured ? styles.featuredProduct : styles.secondaryProduct}`} variants={fadeUp} custom={i}
                 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
                 <span className={styles.productKind}>{copy(p.kind)}</span>
                 <h3>{copy(p.name)}</h3>
@@ -91,49 +111,59 @@ export default function Company() {
           </div>
         </section>
 
-        <section className={styles.sectionAlt}>
-          <motion.div className={styles.sectionHeader} variants={fadeUp} initial="hidden" whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}>
-            <span className={styles.sectionKicker}>{copy("Company")}</span>
-            <h2 className={styles.sectionTitle}>{copy("At a glance")}</h2>
-          </motion.div>
-          <motion.dl className={styles.factList} variants={fadeUp} initial="hidden" whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}>
-            {facts.map((f) => (
-              <div key={copy(f.label)} className={styles.factRow}>
-                <dt>{copy(f.label)}</dt>
-                <dd>{f.href ? <a href={f.href}>{copy(f.value)}</a> : copy(f.value)}</dd>
-              </div>
-            ))}
-          </motion.dl>
-        </section>
+        <section className={styles.disclosureSection} aria-label={copy("Company information")}>
+          <div className={styles.disclosureNav}>
+            <button type="button" className={styles.disclosureToggle} aria-expanded={openSection === "company"}
+              aria-controls="company-details" onClick={() => toggleSection("company")}>
+              <span>{copy("Company information")}</span><span aria-hidden="true">{openSection === "company" ? "−" : "+"}</span>
+            </button>
+            <button type="button" className={styles.disclosureToggle} aria-expanded={openSection === "history"}
+              aria-controls="history-details" onClick={() => toggleSection("history")}>
+              <span>{copy("From the beginning")}</span><span aria-hidden="true">{openSection === "history" ? "−" : "+"}</span>
+            </button>
+            <button type="button" className={styles.disclosureToggle} aria-expanded={openSection === "contact"}
+              aria-controls="contact-details" onClick={() => toggleSection("contact")}>
+              <span>{copy("Let’s talk")}</span><span aria-hidden="true">{openSection === "contact" ? "−" : "+"}</span>
+            </button>
+          </div>
 
-        <section className={styles.section}>
-          <motion.div className={styles.sectionHeader} variants={fadeUp} initial="hidden" whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}>
-            <span className={styles.sectionKicker}>{copy("History")}</span>
-            <h2 className={styles.sectionTitle}>{copy("Where we started")}</h2>
-          </motion.div>
-          <ol className={styles.historyList}>
-            {history.map((h, i) => (
-              <motion.li key={h.date + h.text} variants={fadeUp} custom={i} initial="hidden" whileInView="visible"
-                viewport={{ once: true, amount: 0.6 }}>
-                <span className={styles.historyDate}>{copy(h.date)}</span>
-                <span>{copy(h.text)}</span>
-              </motion.li>
-            ))}
-          </ol>
-        </section>
-
-        <section className={styles.sectionAlt}>
-          <motion.div className={styles.sectionHeader} variants={fadeUp} initial="hidden" whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}>
-            <h2 className={styles.sectionTitle}>{copy("Get in touch")}</h2>
-            <p className={styles.sectionLead}>{copy("For partnerships, press or anything else, write to support@fcde.app or use the contact form.")}</p>
-            <div className={styles.heroCtas}>
-              <Link href="/contact" className={styles.primaryCta}>{copy("Contact us")}</Link>
+          <div id="company-details" className={`${styles.disclosurePanel} ${openSection === "company" ? styles.disclosureOpen : ""}`}>
+            <div className={styles.disclosureInner}>
+              <motion.dl className={styles.factList} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+                {facts.map((f) => (
+                  <div key={copy(f.label)} className={styles.factRow}>
+                    <dt>{copy(f.label)}</dt>
+                    <dd>{f.href ? <a href={f.href}>{copy(f.value)}</a> : copy(f.value)}</dd>
+                  </div>
+                ))}
+              </motion.dl>
             </div>
-          </motion.div>
+          </div>
+
+          <div id="history-details" className={`${styles.disclosurePanel} ${openSection === "history" ? styles.disclosureOpen : ""}`}>
+            <div className={styles.disclosureInner}>
+              <motion.ol className={styles.historyList}>
+                {history.map((h, i) => (
+                  <motion.li key={h.date + h.text} variants={fadeUp} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.6 }}>
+                    <span className={styles.historyDate}>{copy(h.date)}</span>
+                    <span>{copy(h.text)}</span>
+                  </motion.li>
+                ))}
+              </motion.ol>
+            </div>
+          </div>
+
+          <div id="contact-details" className={`${styles.disclosurePanel} ${openSection === "contact" ? styles.disclosureOpen : ""}`}>
+            <div className={styles.disclosureInner}>
+              <div className={styles.contactReveal}>
+                <h2 className={styles.sectionTitle}>{copy("Get in touch")}</h2>
+                <p className={styles.sectionLead}>{copy("For partnerships, press or anything else, write to support@fcde.app or use the contact form.")}</p>
+                <div className={styles.heroCtas}>
+                  <Link href="/contact" className={styles.primaryCta}>{copy("Contact us")}</Link>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </MotionConfig>

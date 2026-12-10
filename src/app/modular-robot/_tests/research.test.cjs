@@ -1,0 +1,99 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node test runner uses CommonJS. */
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "../../../..");
+const assets = path.join(root, "public/modular-robot");
+const data = require("../_data/evidence.json");
+const scene = JSON.parse(fs.readFileSync(path.join(assets, "scene.json")));
+test("published aggregates match every matrix row", () => {
+  assert.equal(data.cases.length, data.matrix.total);
+  assert.equal(
+    data.cases.filter((x) => x.screening).length,
+    data.matrix.screening,
+  );
+  assert.equal(
+    data.cases.filter((x) => x.research).length,
+    data.matrix.research,
+  );
+  assert.ok(data.matrix.screening < data.matrix.total);
+});
+test("all recorded transforms preserve finite metre-space coordinates", () => {
+  assert.equal(scene.poses.length, 6);
+  assert.equal(
+    new Set(scene.geoms.map((x) => x.name)).size,
+    scene.geoms.length,
+  );
+  assert.ok(scene.geoms.every((g) => [3, 5, 6].includes(g.type)));
+  for (const pose of scene.poses) {
+    assert.equal(pose.transforms.length, scene.geoms.length);
+    for (const t of pose.transforms) {
+      assert.equal(t.p.length, 3);
+      assert.equal(t.r.flat().length, 9);
+      assert.ok([...t.p, ...t.r.flat()].every(Number.isFinite));
+    }
+  }
+});
+test("camera chart has actual matching configurations, not inferred optimum", () => {
+  assert.deepEqual(
+    data.vision.map((x) => x.cameras),
+    [8, 12, 16, 20, 24],
+  );
+  assert.ok(
+    data.vision.every(
+      (x) => x.visible > 0 && x.visible < 100 && x.worstBlind > 0,
+    ),
+  );
+});
+test("public assets contain no controller, CAD, archive or local paths", () => {
+  const files = fs.readdirSync(assets);
+  assert.ok(files.every((x) => /\.(webp|js|json|txt)$/.test(x)));
+  for (const file of files.filter((x) => /\.(json|js|txt)$/.test(x))) {
+    const text = fs.readFileSync(path.join(assets, file), "utf8");
+    assert.doesNotMatch(
+      text,
+      /\/Users\/|model_xml|qpos|PRIVATE KEY|secret_access_key/,
+    );
+  }
+  assert.ok(fs.statSync(path.join(assets, "scene.json")).size < 500000);
+});
+test("source evidence is still identical to read-only extraction inputs", () => {
+  const crypto = require("node:crypto");
+  const provenance = require("../_data/provenance.json");
+  for (const src of provenance.sources) {
+    const file = path.join(path.resolve(root, "../../modular-robot"), src.path);
+    assert.equal(
+      crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
+      src.sha256,
+    );
+  }
+});
+test("Pages preparation serves robot with and without a trailing slash", () => {
+  const os = require("node:os");
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "robot-pages-"));
+  try {
+    const src = path.join(temp, "out");
+    fs.mkdirSync(src);
+    fs.writeFileSync(path.join(src, "index.html"), "home");
+    fs.writeFileSync(path.join(src, "modular-robot.html"), "robot");
+    require(path.join(root, "scripts/prepare-pages.cjs")).preparePages({
+      source: src,
+      destination: path.join(temp, "publish"),
+    });
+    assert.equal(
+      fs.readFileSync(
+        path.join(temp, "publish/modular-robot/index.html"),
+        "utf8",
+      ),
+      "robot",
+    );
+    assert.equal(
+      fs.readFileSync(path.join(temp, "publish/modular-robot.html"), "utf8"),
+      "robot",
+    );
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});
+test('React controls use data attributes to avoid custom element property collisions',()=>{const view=fs.readFileSync(path.join(assets,'viewer.js'),'utf8');const controls=fs.readFileSync(path.join(__dirname,'../_components/Model.tsx'),'utf8');for(const name of ['pose','module','zoom']){assert.ok(controls.includes(`"data-${name}"`));assert.ok(view.includes(`getAttribute("data-${name}")`))}});

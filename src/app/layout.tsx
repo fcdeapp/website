@@ -39,6 +39,7 @@ const pretendard = localFont({
 const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const router = useRouter();
   const pathname = usePathname();
+  const isRobot = pathname === "/modular-robot" || pathname.startsWith("/modular-robot/");
   const isMdeet = pathname === "/mdeet" || pathname.startsWith("/mdeet/");
   const [isLoading, setIsLoading] = useState(true);
   const [maintenanceVisible, setMaintenanceVisible] = useState(false);
@@ -147,6 +148,7 @@ const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   // 전역 에러 핸들러 설정 (브라우저 전역 에러 이벤트)
   useEffect(() => {
+    if (isRobot) return;
     const globalErrorHandler = (event: ErrorEvent) => {
       sendErrorLog({
         message: event.message,
@@ -164,6 +166,7 @@ const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   // axios 인터셉터: x-region 헤더 설정
   useEffect(() => {
+    if (isRobot) return;
     const setupAxiosInterceptors = async () => {
       let cachedRegion = localStorage.getItem("region");
       if (!cachedRegion) {
@@ -215,6 +218,7 @@ const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   // 앱 초기화: 서버 상태 및 앱 버전 체크
   useEffect(() => {
+    if (isRobot) return;
     const initializeApp = async () => {
       try {
         await Promise.all([checkServerHealth(), checkAppVersion()]);
@@ -229,6 +233,7 @@ const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   // 네트워크 상태 변화 감지
   useEffect(() => {
+    if (isRobot) return;
     const handleOnline = () => {
       if (healthDebounceRef.current) clearTimeout(healthDebounceRef.current);
       healthDebounceRef.current = setTimeout(() => {
@@ -243,6 +248,8 @@ const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       window.removeEventListener("offline", () => setMaintenanceVisible(true));
     };
   }, []);
+
+  if (isRobot) return <html lang="ko" className={`${pretendard.className} ${pretendard.variable}`}><body>{children}</body></html>;
 
   return (
     <html

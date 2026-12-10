@@ -59,11 +59,14 @@ function preparePages({ source, destination, maxFileBytes = MAX_FILE_BYTES, maxS
   scan();
   // Next exports support.html; a directory index also serves /support/ on Pages.
   const aliases = [];
-  const supportPage = 'daewanggorae/support.html';
-  const supportIndex = 'daewanggorae/support/index.html';
-  if (files.includes(supportPage) && !files.includes(supportIndex)) {
-    aliases.push([supportPage, supportIndex]);
-    totalBytes += fs.statSync(path.join(source, supportPage)).size;
+  for (const [page, index] of [
+    ['daewanggorae/support.html', 'daewanggorae/support/index.html'],
+    ['modular-robot.html', 'modular-robot/index.html'],
+  ]) {
+    if (files.includes(page) && !files.includes(index)) {
+      aliases.push([page, index]);
+      totalBytes += fs.statSync(path.join(source, page)).size;
+    }
   }
   if (totalBytes > maxSiteBytes) {
     throw new Error(`GitHub Pages site limit exceeded: ${(totalBytes / 1_000_000).toFixed(1)} MB (maximum 1 GB).`);
