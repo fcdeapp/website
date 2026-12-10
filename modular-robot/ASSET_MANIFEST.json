@@ -1,0 +1,45 @@
+{
+  "project": "Modular Robot",
+  "sourceVersion": "1.0.2",
+  "sourceRecordDate": "2026-12-08",
+  "purpose": "Public research presentation; simulation geometry and recorded poses, not certified physical performance.",
+  "rights": "Copyright 2026 FacadeConnect Co., Ltd. Three.js is separately licensed under MIT; see THREE-LICENSE.txt.",
+  "derivation": "Display primitives and world transforms extracted from six recorded MuJoCo snapshots. Environment walls and floor omitted. Render materials and lighting changed for presentation. No CAD, source controller or XML included.",
+  "assets": [
+    {
+      "file": "THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    {
+      "file": "assembly-1200.webp",
+      "bytes": 13700,
+      "sha256": "f2f4fb1f7b9342d61980e8fc74b6129875bb30a5073387b7121ba7de71da6389"
+    },
+    {
+      "file": "assembly-1600.webp",
+      "bytes": 19732,
+      "sha256": "58dea14ffc8a318cc7a9cbc206345e56ad24a2057ac07c6673c3ca22000980be"
+    },
+    {
+      "file": "assembly-640.webp",
+      "bytes": 6322,
+      "sha256": "1dc867a170552c564a9faf47e0e9a67d48590320ac52aaad4ef6ce279a3831c1"
+    },
+    {
+      "file": "scene.json",
+      "bytes": 163482,
+      "sha256": "89535c7036f7b424737291eb1eaa7a6183123e807fc78c4ac543e2fba70c4be3"
+    },
+    {
+      "file": "three.module.min.js",
+      "bytes": 682185,
+      "sha256": "54f21cfd2d0251ad8a406fb94f290c8c8086303f20ebdbf2f261edf5f55d5e96"
+    },
+    {
+      "file": "viewer.js",
+      "bytes": 8219,
+      "sha256": "97da76fc1c3de6daac417dff2b210423989a5b282b4560f1d8b38274a8d985af"
+    }
+  ]
+}
