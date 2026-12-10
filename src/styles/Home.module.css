@@ -797,3 +797,83 @@
 }
 @media (max-width: 1000px) { .how { grid-template-columns: 1fr 1fr; gap: 40px; } }
 @media (max-width: 700px) { .how { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Download: copy and store buttons on the left; a few word cards rise in and lean over the panel's edge. */
+.downloadInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 380px;
+  padding: 64px 56px;
+  overflow: hidden;
+}
+.downloadCopy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.downloadMark {
+  display: block;
+  width: 40px;
+  height: auto;
+  margin-bottom: 22px;
+}
+.downloadCopy .storeButtons {
+  margin-top: 28px;
+}
+.downloadCopy .countryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  margin-top: 16px !important;
+  color: var(--muted);
+  font-size: 13px;
+}
+.downloadCopy .countryLinks span {
+  margin-right: 6px;
+}
+.downloadCopy .countryLinks a {
+  height: 28px;
+  padding: 0 10px;
+  font-weight: 500;
+}
+.downloadCards {
+  position: relative;
+  align-self: stretch;
+  min-height: 260px;
+  margin: -64px -56px -64px 0;
+}
+.downloadCard {
+  position: absolute;
+  width: clamp(120px, 13vw, 172px);
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(39, 37, 41, 0.1));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.downloadCard0 { left: 8%; bottom: 16%; z-index: 1; }
+.downloadCard1 { left: 36%; bottom: 34%; z-index: 2; }
+.downloadCard2 { left: 62%; bottom: 8%; z-index: 1; }
+@media (max-width: 860px) {
+  .downloadInner {
+    grid-template-columns: 1fr;
+    padding: 48px 32px 0;
+  }
+  .downloadCards {
+    min-height: 220px;
+    margin: 0 -32px;
+  }
+  .downloadCard { width: clamp(108px, 30vw, 150px); }
+  .downloadCard0 { left: 10%; bottom: -18%; }
+  .downloadCard1 { left: 36%; bottom: 4%; }
+  .downloadCard2 { left: 62%; bottom: -26%; }
+}
+@media (max-width: 560px) {
+  .downloadInner { padding: 40px 24px 0; }
+  .downloadCards { margin: 0 -24px; }
+}

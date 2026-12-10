@@ -46,6 +46,23 @@ const COLLAGE = {
   ],
 };
 type Spot = { u: number; v: number; scale: number; rotate: number; band?: boolean };
+/* With no headline beside the cards (the company page, phones), the three stay in the middle and the others balance either side. */
+const CENTRED: { shown: Spot[]; more: Spot[] } = {
+  shown: [
+    { u: 0.37, v: 0.44, scale: 0.84, rotate: -7 },
+    { u: 0.5, v: 0.5, scale: 0.9, rotate: 2 },
+    { u: 0.63, v: 0.44, scale: 0.84, rotate: 8 },
+  ],
+  more: [
+    { u: 0.13, v: 0.22, scale: 0.56, rotate: -12 },
+    { u: 0.24, v: 0.74, scale: 0.6, rotate: -5 },
+    { u: 0.04, v: 0.58, scale: 0.5, rotate: 7 },
+    { u: 0.76, v: 0.76, scale: 0.58, rotate: 6 },
+    { u: 0.87, v: 0.2, scale: 0.52, rotate: -10 },
+    { u: 0.96, v: 0.58, scale: 0.52, rotate: -8 },
+    { u: 0.66, v: 0.08, scale: 0.48, rotate: 6 },
+  ],
+};
 export const WORDS_SCALE = 0.62; // the headline's size while the cards are out (Home.module.css .heroWordsAway)
 
 const pct = (n: number) => `${n.toFixed(2)}%`;
@@ -94,9 +111,11 @@ type Props = {
   /** The headline and its line; the collage spreads into the room they leave when they shrink. */
   words?: React.RefObject<HTMLElement | null>;
   onWordsAway?: (away: boolean) => void;
+  /** Card width (any CSS length); the default suits the home hero. */
+  size?: string;
 };
 
-export default function CardFan({ cards, label, words, onWordsAway }: Props) {
+export default function CardFan({ cards, label, words, onWordsAway, size }: Props) {
   const controls = useAnimationControls();
   const reduced = useReducedMotion();
   const running = useRef(false);
@@ -137,10 +156,12 @@ export default function CardFan({ cards, label, words, onWordsAway }: Props) {
       const scale = room ? Math.min(spot.scale, Math.max(0.3, (room.bottom - room.top) / h)) : spot.scale;
       return { x: ((x - centre.x) / w) * 100, y: ((y - centre.y) / h) * 100, rotate: spot.rotate, scale, opacity: 1, order: x };
     };
-    const more = COLLAGE.more.map(at);
-    // Dealing order: nearest the stage first, sweeping out toward the headline.
-    const byX = [...more].sort((a, b) => b.order - a.order);
-    return { shown: COLLAGE.shown.map(at), more: more.map((m) => ({ ...m, order: byX.indexOf(m) })) };
+    const layout = wide ? COLLAGE : CENTRED;
+    const more = layout.more.map(at);
+    // Dealing order: beside the headline, nearest the stage first, sweeping out toward it; otherwise from the middle out.
+    const centreX = centre.x;
+    const byX = [...more].sort((a, b) => (wide ? b.order - a.order : Math.abs(a.order - centreX) - Math.abs(b.order - centreX)));
+    return { shown: layout.shown.map(at), more: more.map((m) => ({ ...m, order: byX.indexOf(m) })), level: (i: number) => wide && !!COLLAGE.more[i].band };
   }, [words]);
 
   const play = useCallback(async () => {
@@ -152,7 +173,7 @@ export default function CardFan({ cards, label, words, onWordsAway }: Props) {
     const back = window.setTimeout(() => onWordsAway?.(false), WORDS_BACK * 1000);
     await controls.start((card: Card) => card.alt
       ? shownMove(card.rest, spots.shown[card.index], card.index)
-      : dealt(spots.more[card.index], card.index, spots.more[card.index].order, !!COLLAGE.more[card.index].band));
+      : dealt(spots.more[card.index], card.index, spots.more[card.index].order, spots.level(card.index)));
     window.clearTimeout(back);
     onWordsAway?.(false);
     running.current = false;
@@ -165,7 +186,7 @@ export default function CardFan({ cards, label, words, onWordsAway }: Props) {
       onPointerEnter={(e) => { if (e.pointerType === "mouse" || e.pointerType === "pen") void play(); }}
       onClick={() => void play()}
     >
-      <div ref={fan} className={styles.cardFan}>
+      <div ref={fan} className={styles.cardFan} style={size ? ({ "--card": size } as React.CSSProperties) : undefined}>
         {[...shown, ...more].map((card) => {
           const rest = { x: pct(card.rest.x), y: pct(card.rest.y), rotate: card.rest.rotate, scale: card.rest.scale, opacity: card.rest.opacity };
           return (

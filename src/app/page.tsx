@@ -46,6 +46,7 @@ const SCREENS = [
 
 /* The Abrody app's motion: long, soft ease-out with a small lift. */
 const EASE = [0.22, 1, 0.36, 1] as const;
+const DOWNLOAD_CARDS = ["/company/card-coffee.webp", "/company/card-sushi.webp", "/company/card-plate.webp"];
 const CARDS = [
   { src: "/company/card-1.webp", alt: "A word card made from a photo of a grapefruit tart" },
   { src: "/company/card-pancake.webp", alt: "A word card made from a photo of pancakes" },
@@ -86,6 +87,8 @@ function PlayMark() {
 export default function Home() {
   const { lang, copy } = useAbrodyLanguage();
   const heroWords = useRef<HTMLDivElement>(null);
+  // The App Store button opens the reader's own region; the others are offered underneath.
+  const mainRegion = lang === "ko" ? 3 : 0;
   const [wordsAway, setWordsAway] = useState(false);
   const [preview, setPreview] = useState<Preview | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -160,7 +163,7 @@ export default function Home() {
               <motion.p className={styles.heroText} variants={rise}>{copy("A favourite dessert. A flower on your walk. Something new on a trip. Turn the things you notice into a collection of words that’s yours.")}</motion.p>
             </div>
             <motion.div className={styles.heroActions} variants={rise}>
-              <a className={styles.storeDark} href={IOS_LINKS[lang === "ko" ? 3 : 0].href} target="_blank" rel="noopener noreferrer">
+              <a className={styles.storeDark} href={IOS_LINKS[mainRegion].href} target="_blank" rel="noopener noreferrer">
                 <AppleMark /> App Store
               </a>
               <a className={styles.storeLight} href={ANDROID_LINK} target="_blank" rel="noopener noreferrer">
@@ -240,27 +243,35 @@ export default function Home() {
           aria-labelledby="download-title"
         >
           <motion.div className={styles.downloadInner} {...inView} variants={group}>
-            <motion.div variants={rise}>
-              <h2 id="download-title">{copy("Collect your first word.")}</h2>
-              <p>{copy("Available on iPhone, iPad, and Android.")}</p>
-            </motion.div>
-            <motion.div className={styles.stores} variants={rise}>
-              <div className={styles.storeButtons}>
-                <a className={styles.storeDark} href={IOS_LINKS[lang === "ko" ? 3 : 0].href} target="_blank" rel="noopener noreferrer">
+            <div className={styles.downloadCopy}>
+              <motion.img className={styles.downloadMark} variants={rise} src="/brand/abrody-coral-mark.svg" alt="" width={40} height={37} />
+              <motion.h2 id="download-title" variants={rise}>{copy("Collect your first word.")}</motion.h2>
+              <motion.p variants={rise}>{copy("Available on iPhone, iPad, and Android.")}</motion.p>
+              <motion.div className={styles.storeButtons} variants={rise}>
+                <a className={styles.storeDark} href={IOS_LINKS[mainRegion].href} target="_blank" rel="noopener noreferrer">
                   <AppleMark /> App Store
                 </a>
                 <a className={styles.storeLight} href={ANDROID_LINK} target="_blank" rel="noopener noreferrer">
                   <PlayMark /> Google Play
                 </a>
-              </div>
-              <div className={styles.countryLinks} aria-label={copy("Other App Store regions")}>
-                {IOS_LINKS.map((link) => (
-                  <a key={copy(link.label)} href={link.href} target="_blank" rel="noopener noreferrer">
-                    {copy(link.label)}
-                  </a>
+              </motion.div>
+              <motion.p className={styles.countryLinks} variants={rise}>
+                <span>{copy("Other App Store regions")}</span>
+                {IOS_LINKS.filter((_, i) => i !== mainRegion).map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{copy(link.label)}</a>
                 ))}
-              </div>
-            </motion.div>
+              </motion.p>
+            </div>
+            {/* A few cards from the collection rise in and lean over the panel's edge. */}
+            <div className={styles.downloadCards} aria-hidden="true">
+              {DOWNLOAD_CARDS.map((src, i) => (
+                <motion.img key={src} className={`${styles.downloadCard} ${styles[`downloadCard${i}`]}`} src={src} alt="" width={1026} height={1283} loading="lazy" decoding="async" draggable={false}
+                  variants={{
+                    hidden: { opacity: 0, y: 80, rotate: 0 },
+                    visible: { opacity: 1, y: 0, rotate: [-10, 3, 12][i], transition: { duration: 1.2, ease: EASE, delay: 0.2 + i * 0.12 } },
+                  }} />
+              ))}
+            </div>
           </motion.div>
         </section>
       </div>

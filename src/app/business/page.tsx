@@ -6,6 +6,7 @@ import React from "react";
 import Link from "next/link";
 import { motion, MotionConfig, Variants } from "framer-motion";
 import styles from "../../styles/pages/Business.module.css";
+import CardFan from "../../components/CardFan";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -34,6 +35,12 @@ const products = [
   },
 ];
 
+const CARDS = [
+  { src: "/company/card-1.webp", alt: "A word card made from a photo of a grapefruit tart" },
+  { src: "/company/card-pancake.webp", alt: "A word card made from a photo of pancakes" },
+  { src: "/company/card-3.webp", alt: "A word card made from a photo of a roll cake" },
+];
+
 const facts = [
   { label: "Company", value: "FacadeConnect Co., Ltd." },
   { label: "Founded", value: "April 2025" },
@@ -53,20 +60,9 @@ export default function Company() {
   return (
     <MotionConfig reducedMotion="user">
       <main className={styles.wrapper}>
-        {/* Only the three word cards, fanned out with room to breathe; they settle in and drift gently. */}
-        <section className={styles.cardsHero} aria-label={copy("Abrody word cards")}>
-          <div className={styles.cardFan}>
-            {["/company/card-1.webp", "/company/card-2.webp", "/company/card-3.webp"].map((src, i) => (
-              <motion.div key={src} className={`${styles.fanCard} ${styles[`fanCard${i}`]}`}
-                initial={{ opacity: 0, y: 40, rotate: 0, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, rotate: [-7, 0, 7][i], scale: 1 }}
-                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.15 + i * 0.14 }}>
-                <div className={styles.fanFloat} style={{ animationDelay: `${i * -2.2}s` }}>
-                  <img src={src} alt="" loading="eager" decoding="async" />
-                </div>
-              </motion.div>
-            ))}
-          </div>
+        {/* The three word cards; on hover (or tap) the rest of the collection is dealt out around them and gathered back. */}
+        <section className={styles.cardsHero}>
+          <CardFan cards={CARDS.map((card) => ({ src: card.src, alt: copy(card.alt) }))} label={copy("Abrody word cards")} size="clamp(100px, 24vw, 230px)" />
         </section>
 
         <section id="products" className={styles.section}>
