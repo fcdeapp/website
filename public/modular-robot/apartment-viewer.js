@@ -3,7 +3,25 @@ class ApartmentViewer extends HTMLElement {
  static get observedAttributes(){return ['data-time','data-zoom','data-overview','data-environment'];}
  connectedCallback(){this.dead=false;this.abort=new AbortController();this.start().catch(()=>{if(!this.dead)this.dispatchEvent(new CustomEvent('replay-error',{bubbles:true}));});}
  async start(){const response=await fetch(this.getAttribute('data-src'),{signal:this.abort.signal});if(!response.ok)throw Error('Replay unavailable');const data=await response.json();
- if(data.posesFile){const url=new URL(data.posesFile,new URL(response.url));if(url.origin!==location.origin)throw Error('Invalid replay origin');const poseResponse=await fetch(url,{signal:this.abort.signal});if(!poseResponse.ok)throw Error('Pose data unavailable');const buffer=await poseResponse.arrayBuffer();const count=data.poseCount;if(!Number.isInteger(count)||count<1||buffer.byteLength!==data.frames.length*count*7*4)throw Error('Invalid pose data');const values=new Float32Array(buffer);if(!values.every(Number.isFinite))throw Error('Invalid pose coordinates');data.frames.forEach((frame,j)=>{frame.poses=Array.from({length:count},(_,i)=>values.subarray((j*count+i)*7,(j*count+i+1)*7));});}
+ if (data.posesFile) {
+  const url = new URL(data.posesFile, response.url);
+  if (url.origin !== location.origin) throw Error('Invalid replay origin');
+  const poseResponse = await fetch(url, { signal: this.abort.signal });
+  if (!poseResponse.ok) throw Error('Pose data unavailable');
+  let buffer = await poseResponse.arrayBuffer();
+  const header = new Uint8Array(buffer, 0, Math.min(2, buffer.byteLength));
+  if (url.pathname.endsWith('.gz') && header[0] === 0x1f && header[1] === 0x8b) {
+   const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'), { signal: this.abort.signal });
+   buffer = await new Response(stream).arrayBuffer();
+  }
+  const count = data.poseCount;
+  if (!Number.isInteger(count) || count < 1 || buffer.byteLength !== data.frames.length * count * 7 * 4) throw Error('Invalid pose data');
+  const values = new Float32Array(buffer);
+  if (!values.every(Number.isFinite)) throw Error('Invalid pose coordinates');
+  data.frames.forEach((frame, j) => {
+   frame.poses = Array.from({ length: count }, (_, i) => values.subarray((j * count + i) * 7, (j * count + i + 1) * 7));
+  });
+ }
  if(this.dead)return;this.data=data;
  this.scene=new T.Scene();this.scene.background=new T.Color('#f7f8f9');this.camera=new T.PerspectiveCamera(42,1,.02,180);this.camera.up.set(0,0,1);
  this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.2;this.appendChild(this.renderer.domElement);

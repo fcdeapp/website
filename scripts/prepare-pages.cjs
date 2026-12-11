@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 const fs = require('node:fs');
 const path = require('node:path');
+const { gzipSync } = require('node:zlib');
 
 // Authoring inputs remain in public/ and Git LFS. The web client reads runtime/.
 const SOURCE_ONLY = ['daewanggorae/bodyparts3d', 'daewanggorae/medicine'];
@@ -58,6 +59,29 @@ function preparePages({ source, destination, maxFileBytes = MAX_FILE_BYTES, maxS
     }
   }
   scan();
+  // Keep the raw replay files for local development and source verification.
+  const transformed = new Map();
+  const fileNames = new Set(files);
+  for (const name of files) {
+    if (!/^modular-robot\/evolution\/[^/]+\.json$/.test(name)) continue;
+    const metadataPath = path.join(source, name);
+    const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
+    if (typeof metadata.posesFile !== 'string' || !/^[\w.-]+\.bin$/.test(metadata.posesFile)) continue;
+    const binary = path.posix.join(path.posix.dirname(name), metadata.posesFile);
+    if (!fileNames.has(binary)) continue;
+    if (!transformed.has(binary)) {
+      const raw = fs.readFileSync(path.join(source, binary));
+      const packed = gzipSync(raw);
+      if (packed.length >= raw.length) continue;
+      const packedName = binary + '.gz';
+      if (fileNames.has(packedName)) throw new Error(`Duplicate publishing asset: ${packedName}`);
+      transformed.set(binary, { name: packedName, data: packed });
+      totalBytes += packed.length - raw.length;
+    }
+    const updatedMetadata = Buffer.from(JSON.stringify({ ...metadata, posesFile: metadata.posesFile + '.gz' }));
+    transformed.set(name, { name, data: updatedMetadata });
+    totalBytes += updatedMetadata.length - fs.statSync(metadataPath).size;
+  }
   // Next exports support.html; a directory index also serves /support/ on Pages.
   const aliases = [];
   for (const [page, index] of [
@@ -77,9 +101,14 @@ function preparePages({ source, destination, maxFileBytes = MAX_FILE_BYTES, maxS
   fs.rmSync(destination, { recursive: true, force: true });
   fs.mkdirSync(destination, { recursive: true });
   for (const name of files) {
-    const target = path.join(destination, name);
+    const replacement = transformed.get(name);
+    const target = path.join(destination, replacement?.name ?? name);
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.copyFileSync(path.join(source, name), target, fs.constants.COPYFILE_FICLONE);
+    if (replacement) {
+      fs.writeFileSync(target, replacement.data);
+    } else {
+      fs.copyFileSync(path.join(source, name), target, fs.constants.COPYFILE_FICLONE);
+    }
   }
   for (const [original, alias] of aliases) {
     const target = path.join(destination, alias);
