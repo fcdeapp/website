@@ -9,12 +9,20 @@ import {
   Plus,
   Minus,
   Check,
+  Boxes,
+  Rotate3d,
+  ChartSpline,
+  Building2,
+  Route,
+  Layers,
+  History,
 } from "lucide-react";
-import IslandArchive from "./_components/IslandArchive";
+import ArchiveIslands, { ArchiveItem } from "./_components/ArchiveIslands";
 import Apartments from "./_components/Apartments";
 import Latest from "./_components/Latest";
 import latest from "./_data/evolution.json";
 import Evolution from "./_components/Evolution";
+import Engineering from "./_components/Engineering";
 import Scenarios104 from "./_components/Scenarios104";
 import Details from "./_components/Details";
 import { localize } from "./_data/localize";
@@ -24,6 +32,7 @@ import s from "./robot.module.css";
 import { CountUp, HeroLayer, HeroVisual, ScrollProgress, heroContainer, heroItem, heroLine, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
   ["latest", "최신 현황"],
+  ["engineering", "하드웨어"],
   ["apartments", "단지별 시험"],
   ["system", "이전 설계"],
   ["motion", "움직임"],
@@ -157,29 +166,31 @@ export default function Page() {
           <HeroVisual>
             <HeroLayer>
               <img
-                src="/modular-robot/assembly-1200.webp"
-                alt="MuJoCo의 침대 인양 모델을 바탕으로 제작한 로봇 시각화"
-                srcSet="/modular-robot/assembly-640.webp 640w, /modular-robot/assembly-1200.webp 1200w, /modular-robot/assembly-1600.webp 1600w"
+                src="/modular-robot/lift-1.1.0-1200.webp"
+                alt={lang === "ko" ? "들소 1.1.0 저상형 로봇이 침대를 들어 올린 모습" : "DEULSO 1.1.0 low-profile robot lifting a bed"}
+                srcSet="/modular-robot/lift-1.1.0-640.webp 640w, /modular-robot/lift-1.1.0-1200.webp 1200w, /modular-robot/lift-1.1.0-1600.webp 1600w"
                 sizes="(max-width: 767px) 88vw, 55vw"
                 fetchPriority="high"
               />
             </HeroLayer>
-            <span className={s.visualIndex}>v1.0.2 / 이전 인양 설계</span>
+            <span className={s.visualIndex}>{lang === "ko" ? "v1.1.0 / 저상형 인양 설계" : "v1.1.0 / Low-profile lifting design"}</span>
             <span className={s.visualCaption}>
-              이전 설계의 시각화 · 최신 저상형 구조와 다릅니다
+              {lang === "ko" ? "150 kg 침대 인양 시험 · 시뮬레이션" : "150 kg bed lift · Simulation"}
             </span>
           </HeroVisual>
         </section>
         <nav className={s.overview} data-reveal-group aria-label="프로젝트 둘러보기" onClick={(event) => { const link = (event.target as HTMLElement).closest("a"); if (link && link.hash !== "#latest") { setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); } }}>
-          <a href="#system"><span>구조</span><small>네 모듈의 역할</small><ArrowDown size={16} /></a>
-          <a href="#motion"><span>3D 모델</span><small>자세와 움직임 살펴보기</small><ArrowDown size={16} /></a>
-          <a href="#latest"><span>연구 결과</span><small>확인한 것과 남은 과제</small><ArrowDown size={16} /></a>
+          <a href="#latest" className={s.roundTrigger}><span className={s.roundCircle} aria-hidden="true"><ChartSpline size={21} strokeWidth={1.4} /></span><span className={s.roundLabel}>연구 결과</span></a>
+          <a href="#system" className={s.roundTrigger}><span className={s.roundCircle} aria-hidden="true"><Boxes size={21} strokeWidth={1.4} /></span><span className={s.roundLabel}>구조</span></a>
+          <a href="#motion" className={s.roundTrigger}><span className={s.roundCircle} aria-hidden="true"><Rotate3d size={21} strokeWidth={1.4} /></span><span className={s.roundLabel}>3D 모델</span></a>
         </nav>
         <Evolution lang={lang} />
-        <IslandArchive id="archive104" title={lang === "ko" ? "1.0.4 시험 기록" : "1.0.4 results"}><Scenarios104 lang={lang} /></IslandArchive>
-        <IslandArchive id="archive103" title={lang === "ko" ? "1.0.3 운반 시험 기록" : "1.0.3 transport results"}><Latest lang={lang} /></IslandArchive>
-        <IslandArchive id="site-records" targets={["apartments"]} title={lang === "ko" ? "아홉 단지의 시험 살펴보기" : "Explore nine apartment sites"}><Apartments lang={lang} /></IslandArchive>
-        <IslandArchive id="archive102" targets={["system","motion","evidence","development","collaboration"]} title={lang === "ko" ? "이전 설계와 연구 기록 · 1.0.2" : "Previous design and research · 1.0.2"}>
+        <Engineering lang={lang} />
+        <ArchiveIslands title={lang === "ko" ? "지난 기록" : "Earlier records"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
+        <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
+        <ArchiveItem id="archive103" icon={<Layers size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.3 운반" : "1.0.3 transport"} caption={lang === "ko" ? "건물 주행" : "Building runs"}><Latest lang={lang} /></ArchiveItem>
+        <ArchiveItem id="site-records" targets={["apartments"]} icon={<Building2 size={21} strokeWidth={1.4} />} label={lang === "ko" ? "아홉 단지" : "Nine sites"} caption={lang === "ko" ? "단지별 시험" : "Site trials"}><Apartments lang={lang} /></ArchiveItem>
+        <ArchiveItem id="archive102" targets={["system","motion","evidence","development","collaboration"]} icon={<History size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.2 설계" : "1.0.2 design"} caption={lang === "ko" ? "인양 연구" : "Lift research"}>
         <div className={s.introduction} data-reveal-group>
           <p>
             하나의 큰 기계 대신,
@@ -475,7 +486,8 @@ export default function Page() {
           </aside>
         </section>
         <Details lang={lang} />
-        </IslandArchive>
+        </ArchiveItem>
+        </ArchiveIslands>
         <section className={s.closing} data-reveal-group>
           <p>
             더 작은 단위로.

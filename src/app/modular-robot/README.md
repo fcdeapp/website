@@ -115,3 +115,12 @@ Next.js 정적 export를 사용합니다. `npm run prepare:pages`가 `modular-ro
 Chrome 로컬 미리보기에서 최신 버전, 섬 메뉴, 단독 시험 선택, 침실 인양 및 센서 주행의 3D 표시와 재생을 확인했습니다. 모든 507조건을 각각 육안 검수하거나 모바일 실기기에서 확인한 것은 아닙니다. 전체 신규 조건은 수치 대조로 검증했습니다. 자동 검사는 실물 성능이나 안전 인증이 아닙니다.
 
 변경 범위는 src/app/modular-robot 및 public/modular-robot 내부입니다. Git commit/push 및 배포는 수행하지 않았습니다.
+
+
+## 2026-12-12 · 하드웨어 현황과 섬 메뉴
+
+`Engineering.tsx`가 PCB, 외피, 소재·강도, 견적·조달 현황을 섬 아이콘 아래에 보여 줍니다. `_scripts/update_engineering.py`가 연구 프로젝트의 KiCad 검증 결과(v1.1.1), Blender 외피 검토값(v1.0.2), 200 kg 강도 계산(v1.1.1), 조달 후보와 추정치(v1.0.11)를 읽어 `_data/engineering.json`을 만듭니다. 연구 원본에는 쓰지 않으며, 읽은 파일의 SHA-256을 함께 기록합니다.
+
+배송지 우편번호, 발송하지 않은 업체 문의 초안, 판매처 링크와 연락처는 공개 데이터에 넣지 않습니다. 공개 이미지는 KiCad 상면 렌더와 Blender 검토 장면 렌더 두 장(`public/modular-robot/engineering/`, 약 45KB)뿐이며 Gerber·KiCad·STEP·STL·blend 원본은 올리지 않습니다. 테스트가 이 범위를 확인합니다. PCB 작업은 별도 창에서 진행 중이므로, 수치를 갱신하려면 스크립트를 다시 실행합니다.
+
+지난 기록(1.0.4, 1.0.3, 아홉 단지, 1.0.2)은 `ArchiveIslands.tsx`의 원형 아이콘 한 줄로 접었습니다. 메뉴의 `#apartments`, `#evidence` 등은 해당 기록을 연 뒤 열림 애니메이션이 끝나면 이동합니다.

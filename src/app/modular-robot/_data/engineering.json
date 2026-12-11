@@ -1,0 +1,288 @@
+{
+ "checkedAt": "2026-12-12",
+ "requirements": {
+  "series": "1.1.1–1.1.5",
+  "payloadKg": 200,
+  "modules": 4,
+  "wardrobeMm": [
+   1800,
+   600,
+   2200
+  ],
+  "budgetKrw": 6000000,
+  "procurementDays": 30,
+  "status": "DESIGN_AND_TEST_IN_PROGRESS_NOT_FOR_ORDER"
+ },
+ "pcb": {
+  "version": "1.1.1",
+  "kicad": "10.0.8",
+  "boardMm": [
+   90,
+   96
+  ],
+  "layers": 2,
+  "stack": "FR4 1.6 mm · 1 oz",
+  "channels": 8,
+  "nets": 16,
+  "testPoints": 16,
+  "maxVoltage": 5,
+  "maxCurrentMa": 20,
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "parity": 0,
+  "countsAgree": true,
+  "drills": {
+   "PTH": 48,
+   "NPTH": 4
+  },
+  "loopAreaMm2": [
+   146.9441,
+   81.6
+  ],
+  "loopReductionPct": 44.47,
+  "fabrication": {
+   "gerber": 6,
+   "drill": 2,
+   "netlist": true
+  },
+  "connectors": [
+   {
+    "ref": "J1",
+    "part": "JST B16B-XH-A",
+    "qty": 1
+   },
+   {
+    "ref": "J2 through J9",
+    "part": "JST B2B-XH-A",
+    "qty": 8
+   }
+  ],
+  "status": "PROTOTYPE_SUBSYSTEM_NOT_ROBOT_CONTROLLER"
+ },
+ "electrical": {
+  "C1_C2": "D435i USB3 depth cameras, HD87x58deg mode used for ray geometry; host driver and extrinsic calibration required",
+  "C3_C6": "D405 USB3 grasp cameras, HD84x58deg datasheet basis; visualization/coverage only, automatic grasp recognition not implemented",
+  "L1_L2": "RPLIDAR A1 5V power,3.3V UART signals; never connect5V logic directly to UART",
+  "power": "Separately fused sensor supply and motor bus; no final battery, DC/DC, connector, cable gauge or EMI qualification in this revision",
+  "emergency_stop": "Independent hardware stop/holding circuit required; software SAFE_HOLD is not a safety-rated function"
+ },
+ "exterior": {
+  "version": "1.0.2",
+  "covers": 16,
+  "coverMm": [
+   198.8,
+   179.8,
+   113.2461
+  ],
+  "wallMm": 3,
+  "filletMm": [
+   8,
+   5
+  ],
+  "coverVolumeCm3": 3347.1,
+  "nonmanifold": 0,
+  "released": false,
+  "enclosure": [
+   {
+    "part": "electronics_cover_base",
+    "qty": 1,
+    "mm": [
+     110,
+     116,
+     46
+    ],
+    "note": "PETG prototype only"
+   },
+   {
+    "part": "electronics_cover_lid",
+    "qty": 1,
+    "mm": [
+     110,
+     116,
+     3
+    ],
+    "note": "PETG"
+   },
+   {
+    "part": "electronics_cover_insert_coupon",
+    "qty": 1,
+    "mm": [
+     60,
+     14,
+     9
+    ],
+    "note": "PETG: from notched end holes3.8/3.9/4.0/4.1/4.2mm, blind depth7mm"
+   }
+  ]
+ },
+ "materials": {
+  "parts": [
+   {
+    "part": "motor_mount_WGM58_BL5774B",
+    "qty": 4,
+    "material": "S355 steel"
+   },
+   {
+    "part": "scissor_link_640_pitch",
+    "qty": 8,
+    "material": "S355 steel"
+   },
+   {
+    "part": "joint_pin_16",
+    "qty": 12,
+    "material": "42CrMo4 QT"
+   }
+  ],
+  "yieldMpa": {
+   "S355": 345,
+   "42CrMo4": 650
+  },
+  "checks": [
+   {
+    "name": "link_net_section_eccentric_yield",
+    "factor": 2.04,
+    "target": 2,
+    "pass": true
+   },
+   {
+    "name": "link_pinned_Euler",
+    "factor": 7.92,
+    "target": 3,
+    "pass": true
+   },
+   {
+    "name": "20mm_pin_bending_plus_double_shear",
+    "factor": 1.32,
+    "target": 2,
+    "pass": false
+   },
+   {
+    "name": "pin_hole_bearing",
+    "factor": 5.62,
+    "target": 2,
+    "pass": true
+   },
+   {
+    "name": "shaft_Kt2_combined",
+    "factor": 3.09,
+    "target": 2,
+    "pass": true
+   },
+   {
+    "name": "four_M10_8_8_thread_shear",
+    "factor": 2.91,
+    "target": 2,
+    "pass": true
+   },
+   {
+    "name": "candidate_screw_static",
+    "factor": 2.09,
+    "target": 2,
+    "pass": true
+   },
+   {
+    "name": "ladder_RHS100x50x4_yield",
+    "factor": 4.4,
+    "target": 2,
+    "pass": true
+   }
+  ],
+  "peakForceN": 25894,
+  "designForceN": 45318,
+  "latestChange": "Measured200kg bench roll stalled45.28deg at350Nm. Raise trunnion160mm toward COM with outboard24mm steel drop plates and lower ties; same350Nm drive cap, horizontal support surface unchanged.",
+  "latestFailure": "ROLL_TARGET_NOT_REACHED",
+  "latestRollDeg": 45.3
+ },
+ "cost": {
+  "budgetKrw": 6000000,
+  "quoteKrw": null,
+  "budgetCompliance": "NOT_ESTABLISHED",
+  "deliveryCompliance": "NOT_CONFIRMED",
+  "rfqSent": false,
+  "items": [
+   {
+    "item": "lift_motor",
+    "part": "WGM58-BL5774B · 24V, ratio 1:232",
+    "qty": 4,
+    "listedKrw": 1034400,
+    "basis": "listed",
+    "open": 7
+   },
+   {
+    "item": "ball_screw",
+    "part": "HIWIN R32-5T6-FDI",
+    "qty": 4,
+    "listedKrw": null,
+    "basis": "catalog",
+    "open": 6
+   },
+   {
+    "item": "sensor_enclosure_print",
+    "part": "PETG",
+    "qty": 1,
+    "listedKrw": 160000,
+    "basis": "estimate",
+    "open": 3
+   }
+  ]
+ },
+ "sources": [
+  {
+   "path": "engineering/ACTIVE_DESIGN_REQUIREMENTS.json",
+   "sha256": "e63cdee0720b8ba397f0a3679ad1f3fcd0812ee887e4f51abb9c4ee7a18b70e5"
+  },
+  {
+   "path": "electronics/v1.1.1/verification.json",
+   "sha256": "14a774cf8d597b23e1a8cf5200c687103845a2b89e1484d1c80c70c6c33c7bb0"
+  },
+  {
+   "path": "electronics/v1.1.1/drc.json",
+   "sha256": "9d3d53b17a0c1ca973df867c91f6d73f43e7f00f54cc10ffe55e218a67791500"
+  },
+  {
+   "path": "electronics/v1.1.1/erc.json",
+   "sha256": "2b4939113d7ecd53d495ff004ead654222728203b4ad0b85d518e2bc1258859d"
+  },
+  {
+   "path": "electronics/v1.1.1/sensor_pinmap.json",
+   "sha256": "35fcf65c940ba144910611e37b6831513a992a0ec56350c32ec58d5f8515a577"
+  },
+  {
+   "path": "electronics/v1.1.1/bom_prototype.csv",
+   "sha256": "fbf7ecea54267bb2a56d6ee0a06451fcf067c16bf27f776f164e874b4fba7fe7"
+  },
+  {
+   "path": "engineering/v1.1.0/electrical_integration_requirements.json",
+   "sha256": "c0be4ca1a7571a69659f14daffdb23fdfb75d34b4394c84dc239b50163fba1fe"
+  },
+  {
+   "path": "engineering/v1.1.1/structure_200kg.json",
+   "sha256": "59fa907d9b1dfecf420512d462517bd9152ff2b9990fc0b218544d5afae5fc12"
+  },
+  {
+   "path": "engineering/v1.0.11/structure.json",
+   "sha256": "0ab2d73f139d7487ac27eb3997842ea582e9887c5ad93ffff711e4a3bdaa68d7"
+  },
+  {
+   "path": "mechanical/v1.0.11/cad_development/manifest.json",
+   "sha256": "9d39270a6b99234031aa69f3ed5ac92b10bf5b5fafaca0b4b0d370ba250fa328"
+  },
+  {
+   "path": "mechanical/v102_procurement/geometry_review.json",
+   "sha256": "18ba19ad65130bd5c46337255ca3bffddf9d02a49f85225effed7efe5a5ae5b4"
+  },
+  {
+   "path": "engineering/v1.0.11/procurement.json",
+   "sha256": "2a24e3db6ecdcca916e1a562a9acb42b70afd75372e4d3fd921ad04ec6b055fd"
+  },
+  {
+   "path": "engineering/v1.0.11/printing_estimate.json",
+   "sha256": "72472f9b78fe08a1c98f3875478ab3c7859b9662b185e3ef455e711ce7d63e30"
+  },
+  {
+   "path": "engineering/v1.1.2/iteration_decision.json",
+   "sha256": "fc22cc62e8b593e9d1101b88a1ff7346410a0dbca1daa0713d8bb71ecc4824b3"
+  }
+ ]
+}

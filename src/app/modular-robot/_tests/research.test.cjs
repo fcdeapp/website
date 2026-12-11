@@ -185,3 +185,15 @@ test('v1.1.0 keeps the three window preparations and retains failed trials', () 
  assert.equal(trials.filter(c => c.mode === 'pickup' && c.site !== 'bench' && c.result.status === 'PASS').length, 9);
  assert.equal(trials.filter(c => c.mode === 'power_loss' && c.result.status === 'FAIL').length, 10);
 });
+test("hardware status exposes no delivery address, supplier drafts or seller links", () => {
+ const raw = fs.readFileSync(path.join(__dirname, "../_data/engineering.json"), "utf8");
+ const eng = JSON.parse(raw);
+ for (const banned of ["06703", "postcode", "RFQ", "http://", "https://", "motorbank", "devicemart"]) assert.ok(!raw.includes(banned), banned);
+ assert.equal(eng.cost.quoteKrw, null);
+ assert.equal(eng.cost.rfqSent, false);
+ assert.equal(eng.pcb.erc + eng.pcb.drc + eng.pcb.unconnected, 0);
+ assert.ok(eng.materials.checks.some(c => !c.pass), "failed strength checks stay visible");
+ const files = fs.readdirSync(path.join(assets, "engineering")).sort();
+ assert.deepEqual(files, ["enclosure-module.webp", "sensor-board-v111.webp"]);
+ assert.ok(!fs.readdirSync(assets, { recursive: true }).some(f => /\.(kicad_\w+|gbr|g[tb][lso]|drl|step|stl|blend)$/i.test(String(f))), "no CAD or fabrication source in public assets");
+});

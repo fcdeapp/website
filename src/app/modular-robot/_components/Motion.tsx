@@ -36,7 +36,7 @@ export function useScrollReveal(root: React.RefObject<HTMLElement | null>, key?:
     };
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
     );
     const scan = () => {
       host.querySelectorAll("[data-reveal],[data-reveal-group]").forEach((el) => {
