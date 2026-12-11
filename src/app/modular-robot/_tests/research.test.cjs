@@ -132,7 +132,7 @@ test('v104 scenarios retain every recorded frame and explicit validation scopes'
 
 test('evolution exposes all final conditions with complete binary pose records',()=>{
  const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../_data/evolution.json'),'utf8'));
- assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,12);
+ assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,14);
  assert.equal(new Set(data.cases.map(c=>c.id)).size,data.cases.length);
  for(const c of data.cases){
   const root=path.join(assets,'evolution');
@@ -140,7 +140,8 @@ test('evolution exposes all final conditions with complete binary pose records',
   const b=fs.readFileSync(path.join(root,d.posesFile));
   assert.equal(b.length,d.frames.length*d.poseCount*7*4);
   assert.equal(d.geoms.filter(g=>g.moving).length,d.poseCount);
-  assert.equal(d.geoms.filter(g=>g.moving)[d.targetIndex].name,'bed_frame');
+  const target = {wardrobe:'wardrobe_solid',ladder_component:'wardrobe_ballast'}[c.mode] ?? 'bed_frame';
+  assert.equal(d.geoms.filter(g=>g.moving)[d.targetIndex].name,target);
   assert.equal(d.units,'m');assert.equal(d.up,'Z');assert.equal(c.recorded,d.recorded);
   assert.equal(c.frameCount,c.recorded?d.frames.length:0);
   assert.equal(c.duration,d.frames.at(-1).t);
@@ -151,7 +152,7 @@ test('evolution exposes all final conditions with complete binary pose records',
 });
 
 test('v111 keeps the final 150kg outcomes separate from earlier 85kg trials',()=>{
- const index=require('../_data/evolution.json');assert.equal(index.version,'1.1.0');
+ const index=require('../_data/evolution.json');assert.equal(index.version,'1.1.2');
  const rows=index.cases.filter(c=>c.version==='1.0.11');assert.equal(rows.length,37);
  for(const c of rows){assert.equal(c.result.mass_kg,150);assert.equal(c.recorded,!(c.mode==='window'&&['onebailey','towerpalace'].includes(c.site)));assert.ok(c.recorded?c.frameCount>=1:c.frameCount===0);}
  for(const mode of ['pickup','route','ground','window']){const selected=rows.filter(c=>c.mode===mode);assert.equal(selected.length,9);assert.equal(selected.filter(c=>c.result.status==='PASS'||c.result.status==='END_TO_END_PASS').length,mode==='pickup'?8:0);}
@@ -196,4 +197,19 @@ test("hardware status exposes no delivery address, supplier drafts or seller lin
  const files = fs.readdirSync(path.join(assets, "engineering")).sort();
  assert.deepEqual(files, ["enclosure-module.webp", "sensor-board-v111.webp"]);
  assert.ok(!fs.readdirSync(assets, { recursive: true }).some(f => /\.(kicad_\w+|gbr|g[tb][lso]|drl|step|stl|blend)$/i.test(String(f))), "no CAD or fabrication source in public assets");
+});
+
+test('200 kg retests distinguish motion, clearance diagnostics and unrun conditions', () => {
+ const {cases} = require('../_data/evolution.json');
+ for (const [version, count] of [['1.1.1', 110], ['1.1.2', 111]]) {
+  const rows = cases.filter(c => c.version === version);
+  assert.equal(rows.length, count);
+  assert.equal(rows.filter(c => !c.recorded).length, 6);
+  assert.equal(rows.filter(c => c.mode === 'wardrobe').length, 9);
+  assert.equal(rows.filter(c => c.mode === 'ladder_component').length, 9);
+  const lifts = rows.filter(c => c.mode === 'pickup');
+  assert.equal(lifts.length, 10);
+  assert.ok(lifts.every(c => c.result.mass_kg === 200 && c.result.status === 'FAIL' &&
+    c.result.failure === (version === '1.1.2' && c.site === 'olympic' ? 'ENVIRONMENT_COLLISION' : 'SELF_COLLISION') && c.frameCount === 1));
+ }
 });

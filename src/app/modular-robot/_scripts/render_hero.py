@@ -1,4 +1,4 @@
-"""Render a studio view of the 1.1.0 lifting trial in Blender."""
+"""Render a studio view of a recorded lifting trial in Blender."""
 import json
 import struct
 import sys
@@ -8,9 +8,11 @@ import bpy
 from mathutils import Vector
 
 public = Path(__file__).resolve().parents[4] / "public/modular-robot"
-replay = public / "evolution/1.1.0-bench-pickup"
+output, *options = sys.argv[sys.argv.index("--") + 1:]
+version = options[0] if options else "1.1.2"
+replay = public / f"evolution/{version}-bench-pickup"
 model = json.loads(Path(f"{replay}.json").read_text())
-frame = next(i for i, step in enumerate(model["frames"]) if step["stage"] == "rotate")
+frame = next((i for i, step in enumerate(model["frames"]) if step["stage"] == "rotate"), 0)
 geometry = [part for part in model["geoms"] if part["moving"]]
 with Path(f"{replay}.bin").open("rb") as poses:
     poses.seek(frame * model["poseCount"] * 28)
@@ -96,5 +98,5 @@ scene.render.resolution_x = 1600
 scene.render.resolution_y = 1400
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
-scene.render.filepath = sys.argv[sys.argv.index("--") + 1]
+scene.render.filepath = output
 bpy.ops.render.render(write_still=True)

@@ -13,7 +13,13 @@ for v in summary['versions']: rows.append(dict(version=v['version'],site='bangba
 index=base/'src/app/modular-robot/_data/evolution.json'
 existing=json.loads(index.read_text())
 if args.version:
- audit=json.loads((root/('v'+args.version)/'audit.json').read_text())
+ release=root/('v'+args.version)
+ if args.version in ('1.1.1','1.1.2'):
+  retest=json.loads((release/'STRICT_RETEST_COMPLETE.json').read_text())
+  assert retest['status']=='COMPLETE'
+  audit=dict(rated_payload_kg=200,rows=[dict(site=p.parent.parent.name,mode=p.parent.name,status=json.loads(p.read_text())['status']) for p in sorted(release.glob('*/*/result.json')) if p.parent.parent.name in {'apgujeong','bangbae_grand_xi','bench','development','eunma','hannam','jamsil','mokdong','olympic','onebailey','towerpalace'}])
+ else:
+  audit=json.loads((release/'audit.json').read_text())
  rows=[dict(version=args.version,site=r['site'],mode=r['mode']) for r in audit['rows']]
 cases=[]
 for row in rows:
@@ -22,9 +28,10 @@ for row in rows:
  result=json.loads((p/'result.json').read_text());scenario=json.loads((p/'scenario.json').read_text())
  model=p/'model.xml';m=mujoco.MjModel.from_xml_path(str(model));d=mujoco.MjData(m)
  audit_row=next((r for r in audit['rows'] if r['site']==site and r['mode']==mode),{}) if args.version else {}
- result.setdefault("mass_kg",float(m.body_mass[mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,"payload")]))
+ if "mass_kg" not in result:
+  result["mass_kg"]=float(m.body("payload").mass[0])
  dynamic=[i for i in range(m.ngeom) if m.body_rootid[m.geom_bodyid[i]]!=0]
- target=next(i for i in dynamic if mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_GEOM,i)=='bed_frame')
+ target=next(i for i in dynamic if mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_GEOM,i) in {'bed_frame','wardrobe_solid','wardrobe_ballast'})
  recorded=(p/'replay.npz').exists()
  z=np.load(p/'replay.npz') if recorded else None
  qposes=z['qpos'] if recorded else [m.qpos0.copy()]
@@ -54,7 +61,7 @@ for row in rows:
   assert typ in (0,2,3,5,6,7),typ
   if typ==0:size=np.array([max(abs(low[0]),abs(high[0]))+10,max(abs(low[1]),abs(high[1]))+10,0.0])
   quat=np.zeros(4);mujoco.mju_mat2Quat(quat,d.geom_xmat[i]);body=mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_BODY,int(m.geom_bodyid[i])) or ''
-  geom=dict(name=mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_GEOM,i),type=typ,size=size.tolist(),pose=[*pos.tolist(),*quat.tolist()],moving=moving,payload=body=='payload')
+  geom=dict(name=mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_GEOM,i),type=typ,size=size.tolist(),pose=[*pos.tolist(),*quat.tolist()],moving=moving,payload=body=='payload' or i==target)
   if typ==7:
    geom.update(vertices=vertices.ravel().tolist(),faces=faces.ravel().tolist())
   geoms.append(geom)
@@ -63,7 +70,7 @@ for row in rows:
  data=dict(version=version,units='m',up='Z',geoms=geoms,frames=frames,posesFile=key+'.bin',poseCount=len(dynamic),targetIndex=dynamic.index(target),bounds=[*low.tolist(),*high.tolist()],recorded=recorded,modelSha256=hashlib.sha256(model.read_bytes()).hexdigest(),sourceSha256=hashlib.sha256((p/'replay.npz').read_bytes()).hexdigest() if recorded else None)
  (out/(key+'.json')).write_text(json.dumps(data,separators=(',',':')))
  events=[dict(time_s=f['t'],to_stage=f['stage']) for j,f in enumerate(frames) if j==0 or f['stage']!=frames[j-1]['stage']]
- fields=['mass_kg','status','failure','elapsed_sim_s','base_tilt_peak_deg','lift_actuator_peak_n','lift_force_peak_n','roll_torque_peak_nm','actual_roll_deg','distance_traveled_m','power_loss_lift_deviation_m','power_loss_roll_deviation_deg','power_loss_base_translation_m','power_loss_base_yaw_deviation_deg','actual_goal_error_m','goal_tolerance_m','position_estimate_max_error_m','goal_position_error_m','final_yaw_deg','positive_actuator_work_j','travel_distance_m']
+ fields=['mass_kg','status','failure','elapsed_sim_s','base_tilt_peak_deg','lift_actuator_peak_n','lift_force_peak_n','roll_torque_peak_nm','actual_roll_deg','distance_traveled_m','power_loss_lift_deviation_m','power_loss_roll_deviation_deg','power_loss_base_translation_m','power_loss_base_yaw_deviation_deg','actual_goal_error_m','goal_tolerance_m','position_estimate_max_error_m','goal_position_error_m','final_yaw_deg','positive_actuator_work_j','travel_distance_m','self_penetration_peak_m','minimum_nonmating_clearance_m','dynamic_executed','selected_equipment_reach_feasible','minimum_rail_clearance_m','minimum_vehicle_clearance_m']
  cases.append(dict(id=key,version=version,site=site,mode=mode,recorded=recorded,frameCount=len(frames) if recorded else 0,duration=frames[-1]['t'],stageEvents=events,initialContactCount=len(audit_row.get('initial_mechanism_contacts',[])),assumedPlacement='assumed' in scenario.get('basis','').lower(),result={k:result[k] for k in fields if k in result}))
  print(key,len(frames),flush=True)
 if args.version:
@@ -74,7 +81,9 @@ if args.version:
  '1.0.13':('가변 폭과 센서 배치','가변 폭과 센서 외측 배치를 시험했습니다. 인양 동작은 완료했으나 센서 하우징 간섭으로 설계 보완이 필요합니다.'),
  '1.0.14':('간섭 개선과 이동 전략','단지별 인양 9/9 통과. 승강·회전 구동의 부분 정전 유지를 확인했으며, 실내 경로 완주는 아직 해결 과제입니다.'),
  '1.0.15':('센서 주행과 구동 안정화','단지별 인양 9/9 통과. 개방 공간 센서 주행은 세 조건에서 목표에 도달했습니다. 단지 경로 완주와 전체 정전 시 바닥 미끄러짐은 개선 중입니다.'),
- '1.1.0':('단지 모델 정밀화와 창문 반출 비교','9개 단지에서 인양에 성공했습니다. 창문은 원상태, 유리만 제거, 분해 후의 조건을 비교했습니다. 실내 경로 완주, 창문 반출 및 전체 정전 시 자세 유지는 추가 개선이 필요합니다.')}
+ '1.1.0':('단지 모델 정밀화와 창문 반출 비교','9개 단지에서 인양에 성공했습니다. 창문은 원상태, 유리만 제거, 분해 후의 조건을 비교했습니다. 실내 경로 완주, 창문 반출 및 전체 정전 시 자세 유지는 추가 개선이 필요합니다.'),
+ '1.1.1':('200 kg 하중 재시험','200 kg 침대 인양과 장롱 반출 조건을 시험했습니다. 단지 9곳과 단독 인양 시험은 초기 기구 간섭으로 중단됐습니다.'),
+ '1.1.2':('회전축 위치 조정과 200 kg 재시험','회전축을 높인 설계를 재시험했습니다. 9개 단지와 단독 인양 시험 모두 초기 자세에서 중단됐습니다. 올림픽 단지는 주변 환경과 충돌했고, 나머지 9건은 약 1 mm의 기구 간섭이 확인됐습니다. 장롱 반출과 사다리차 연계도 추가 검증이 필요합니다.')}
  title,description=titles[args.version]
  versions.append(dict(version=args.version,title=title,description=description,passCounts={mode:sum(r.get('simulation_status',r.get('status')) in ('PASS','END_TO_END_PASS') and not r.get('initial_mechanism_contacts') for r in audit['rows'] if r['mode']==mode and r['site']!='bench') for mode in ('pickup','route','ground','window')},payloadKg=audit.get('rated_payload_kg',150)))
  cases=[c for c in existing['cases'] if c['version']!=args.version]+cases

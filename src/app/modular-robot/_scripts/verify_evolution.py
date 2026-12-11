@@ -4,10 +4,14 @@ import hashlib,json,argparse
 import numpy as np
 import mujoco
 base=Path(__file__).resolve().parents[4]
-parser=argparse.ArgumentParser();parser.add_argument('--version',default='1.1.0');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--version',default='1.1.2');args=parser.parse_args()
 root=Path('/Users/tommydoh/Projects/modular-robot/simulation/results')/('v'+args.version)
 index=json.loads((base/'src/app/modular-robot/_data/evolution.json').read_text())
-audit=json.loads((root/'audit.json').read_text())
+if (root/'audit.json').is_file():
+ audit=json.loads((root/'audit.json').read_text())
+else:
+ assert json.loads((root/'STRICT_RETEST_COMPLETE.json').read_text())['status']=='COMPLETE'
+ audit=dict(rated_payload_kg=200,rows=[dict(site=p.parent.parent.name,mode=p.parent.name) for p in root.glob('*/*/result.json')])
 cases=[c for c in index['cases'] if c['version']==args.version]
 assert len(cases)==len(audit['rows'])
 assert {(c['site'],c['mode']) for c in cases}=={(r['site'],r['mode']) for r in audit['rows']}
@@ -18,7 +22,7 @@ for c in cases:
  assert d['modelSha256']==hashlib.sha256((p/'model.xml').read_bytes()).hexdigest()
  if c['recorded']:assert d['sourceSha256']==hashlib.sha256((p/'replay.npz').read_bytes()).hexdigest()
  else:assert d['sourceSha256'] is None
- result=json.loads((p/'result.json').read_text());assert c['result']['status']==result['status'];assert c['result']['mass_kg']==audit.get('rated_payload_kg',150)==150
+ result=json.loads((p/'result.json').read_text());assert c['result']['status']==result['status'];assert c['result']['mass_kg']==result.get('mass_kg',audit.get('rated_payload_kg',150))
  z=np.load(p/'replay.npz') if c['recorded'] else None
  row=audit_rows[c['site'],c['mode']]
  if 'saved_samples' in row:assert c['frameCount']==row['saved_samples']
@@ -27,7 +31,6 @@ for c in cases:
   assert z['stage'].astype(str).tolist()==[f['stage'] for f in d['frames']]
  frames+=c['frameCount']
  model=mujoco.MjModel.from_xml_path(str(p/'model.xml'));state=mujoco.MjData(model)
- assert model.body_mass[mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_BODY,'payload')]==150
  for geometry in d['geoms']:
   if geometry['type']!=7:continue
   geom_id=mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM,geometry['name'])

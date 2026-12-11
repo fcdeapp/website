@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.2",
   "versions": [
     {
       "version": "1.0.5",
@@ -138,6 +138,30 @@
         "window": 0
       },
       "payloadKg": 150
+    },
+    {
+      "version": "1.1.1",
+      "title": "200 kg 하중 재시험",
+      "description": "200 kg 침대 인양과 장롱 반출 조건을 시험했습니다. 단지 9곳과 단독 인양 시험은 초기 기구 간섭으로 중단됐습니다.",
+      "passCounts": {
+        "pickup": 0,
+        "route": 0,
+        "ground": 0,
+        "window": 0
+      },
+      "payloadKg": 200
+    },
+    {
+      "version": "1.1.2",
+      "title": "회전축 위치 조정과 200 kg 재시험",
+      "description": "회전축을 높인 설계를 재시험했습니다. 9개 단지와 단독 인양 시험 모두 초기 자세에서 중단됐습니다. 올림픽 단지는 주변 환경과 충돌했고, 나머지 9건은 약 1 mm의 기구 간섭이 확인됐습니다. 장롱 반출과 사다리차 연계도 추가 검증이 필요합니다.",
+      "passCounts": {
+        "pickup": 0,
+        "route": 0,
+        "ground": 0,
+        "window": 0
+      },
+      "payloadKg": 200
     }
   ],
   "cases": [
@@ -21237,7 +21261,6255 @@
         "failure": "LADDER_REACH_LIMIT",
         "elapsed_sim_s": 0
       }
+    },
+    {
+      "id": "1.1.1-apgujeong-ground",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": -0.014703730025121637,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-ladder_component",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.353014,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3099999973555618,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.1427774215420046,
+        "minimum_vehicle_clearance_m": -0.3099999973555618
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-pickup",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 0.00021306605095787871,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000778
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-power_loss",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 0.00021306605095787871,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000778
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-route",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 0.00021306605095787871,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000778
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-sensor_ground",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 9.640798722097667,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 7.757919228897728e-18
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-sensor_route",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 14.227174701956816,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 9.813077866773595e-18
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-wardrobe",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-window",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-window_glazing_only",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-apgujeong-window_original",
+      "version": "1.1.1",
+      "site": "apgujeong",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-ground",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.0028263357097373224,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-ladder_component",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 44.72136,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3100000026832822,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.1407182479299807,
+        "minimum_vehicle_clearance_m": -0.3100000026832822
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-pickup",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.00037613287630798695,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-power_loss",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.00037613287630798695,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-route",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.00037613287630798695,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-sensor_ground",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 26.14502820805516,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 4.645967608257106e-18
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-sensor_route",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 13.895008096435209,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.7755575615628914e-17
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-wardrobe",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-window",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-window_glazing_only",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-bangbae_grand_xi-window_original",
+      "version": "1.1.1",
+      "site": "bangbae_grand_xi",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-bench-clearance_only_ablation",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "clearance_only_ablation",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.16886046439219546,
+        "lift_actuator_peak_n": 23095.647423301343,
+        "roll_torque_peak_nm": 292.7561038816362,
+        "actual_roll_deg": 83.1865915582031,
+        "distance_traveled_m": 0.0011681671624511696,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-bench-pickup",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -2.4319914943007607e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-bench-power_loss",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -2.4319914943007607e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-bench-sensor_route",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 6.938893903907228e-18
+      }
+    },
+    {
+      "id": "1.1.1-bench-sensor_route_dropout",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "sensor_route_dropout",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 6.938893903907228e-18
+      }
+    },
+    {
+      "id": "1.1.1-bench-sensor_route_obstacle",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "sensor_route_obstacle",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.1188630228279524e-16
+      }
+    },
+    {
+      "id": "1.1.1-bench-sensor_route_seed321",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "sensor_route_seed321",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 6.938893903907228e-18
+      }
+    },
+    {
+      "id": "1.1.1-bench-sensor_route_seed42",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "sensor_route_seed42",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.5515838457795457e-17
+      }
+    },
+    {
+      "id": "1.1.1-bench-yaw_combined",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "yaw_combined",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "pickup"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "goal_position_error_m": 0.5656854249492379,
+        "final_yaw_deg": 0.0,
+        "positive_actuator_work_j": 0.0,
+        "travel_distance_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-bench-yaw_rotate_then_translate",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "yaw_rotate_then_translate",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "pickup"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "goal_position_error_m": 0.5656854249492379,
+        "final_yaw_deg": 0.0,
+        "positive_actuator_work_j": 0.0,
+        "travel_distance_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-bench-yaw_translate_then_rotate",
+      "version": "1.1.1",
+      "site": "bench",
+      "mode": "yaw_translate_then_rotate",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "pickup"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "goal_position_error_m": 0.5656854249492379,
+        "final_yaw_deg": 0.0,
+        "positive_actuator_work_j": 0.0,
+        "travel_distance_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-eunma-ground",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.03972051945280344,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-eunma-ladder_component",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.353014,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3099999973555617,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.1427774215420046,
+        "minimum_vehicle_clearance_m": -0.3099999973555617
+      }
+    },
+    {
+      "id": "1.1.1-eunma-pickup",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -1.1376735029234407e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-eunma-power_loss",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -1.1376735029234407e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-eunma-route",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -1.1376735029234407e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-eunma-sensor_ground",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 12.300914600142544,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.1568879185045702e-16
+      }
+    },
+    {
+      "id": "1.1.1-eunma-sensor_route",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 11.431644676073518,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 6.938893903907228e-17
+      }
+    },
+    {
+      "id": "1.1.1-eunma-wardrobe",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-eunma-window",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-eunma-window_glazing_only",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-eunma-window_original",
+      "version": "1.1.1",
+      "site": "eunma",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-hannam-ground",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.04532426561718295,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-hannam-ladder_component",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 22.666667,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.30999999894117686,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.14676470588235357,
+        "minimum_vehicle_clearance_m": -0.30999999894117686
+      }
+    },
+    {
+      "id": "1.1.1-hannam-pickup",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.1537597775764394e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-hannam-power_loss",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.1537597775764394e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-hannam-route",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.1537597775764394e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-hannam-sensor_ground",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 8.607700041242143,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.1102230246251565e-16
+      }
+    },
+    {
+      "id": "1.1.1-hannam-sensor_route",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 23.926240824667797,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-hannam-wardrobe",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-hannam-window",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-hannam-window_glazing_only",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-hannam-window_original",
+      "version": "1.1.1",
+      "site": "hannam",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-ground",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.024627409665552377,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-ladder_component",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.5,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.31000000105882347,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.14264705657352922,
+        "minimum_vehicle_clearance_m": -0.31000000105882347
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-pickup",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 1.0526099463015488e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-power_loss",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 1.0526099463015488e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-route",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 1.0526099463015488e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-sensor_ground",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 21.124704139940043,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.3183898417423734e-16
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-sensor_route",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 8.45354955033683,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.8609792490763984e-17
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-wardrobe",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-window",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-window_glazing_only",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-jamsil-window_original",
+      "version": "1.1.1",
+      "site": "jamsil",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-ground",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.029285324210761774,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-ladder_component",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.5,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.31000000105882347,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.14264705657352922,
+        "minimum_vehicle_clearance_m": -0.31000000105882347
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-pickup",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.61362065107502e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-power_loss",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.61362065107502e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-route",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.61362065107502e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-sensor_ground",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 16.59519885388542,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 3.433175098891678e-16
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-sensor_route",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 11.772000679578639,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.7769124835677133e-17
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-wardrobe",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-window",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-window_glazing_only",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-mokdong-window_original",
+      "version": "1.1.1",
+      "site": "mokdong",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-olympic-ground",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.0056880267692060935,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-olympic-ladder_component",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.353014,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3099999973555617,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.14277742154200432,
+        "minimum_vehicle_clearance_m": -0.3099999973555617
+      }
+    },
+    {
+      "id": "1.1.1-olympic-pickup",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": 0.00021439064949901686,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.1-olympic-power_loss",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": 0.00021439064949901686,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.1-olympic-route",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": 0.00021439064949901686,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.1-olympic-sensor_ground",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 24.07908843789565,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 5.721958498152797e-17
+      }
+    },
+    {
+      "id": "1.1.1-olympic-sensor_route",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 13.175166033109411,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 3.925231146709438e-17
+      }
+    },
+    {
+      "id": "1.1.1-olympic-wardrobe",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-olympic-window",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "1.1.1-olympic-window_glazing_only",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "1.1.1-olympic-window_original",
+      "version": "1.1.1",
+      "site": "olympic",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-ground",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.005452919840087042,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-ladder_component",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 45.019749,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3099999972900799,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.1404653848111718,
+        "minimum_vehicle_clearance_m": -0.3099999972900799
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-pickup",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": -9.137660167780893e-09,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-power_loss",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": -9.137660167780893e-09,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-route",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": -9.137660167780893e-09,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-sensor_ground",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 17.87659083830024,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 7.152448122690996e-18
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-sensor_route",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 10.28652030572049,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 4.654751537338637e-17
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-wardrobe",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-window",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "window",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "HANDOFF_STROKE_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-window_glazing_only",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "window_glazing_only",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "HANDOFF_STROKE_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.1-onebailey-window_original",
+      "version": "1.1.1",
+      "site": "onebailey",
+      "mode": "window_original",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "HANDOFF_STROKE_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-ground",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.00013026685446042093,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-ladder_component",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 216.260131,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.310000000094331,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": false,
+        "minimum_rail_clearance_m": 0.09915415798238053,
+        "minimum_vehicle_clearance_m": -0.310000000094331
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-pickup",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.5335799008251745e-06,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-power_loss",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.5335799008251745e-06,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-route",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 2.5335799008251745e-06,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-sensor_ground",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 30.960014534880308,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-sensor_route",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 16.18347923037565,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.7763568394002505e-15
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-wardrobe",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-window",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "window",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "LADDER_REACH_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-window_glazing_only",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "window_glazing_only",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "LADDER_REACH_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.1-towerpalace-window_original",
+      "version": "1.1.1",
+      "site": "towerpalace",
+      "mode": "window_original",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "LADDER_REACH_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-ground",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -0.01419071126392635,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-ladder_component",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.353014,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3099999973555618,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.1427774215420046,
+        "minimum_vehicle_clearance_m": -0.3099999973555618
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-pickup",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -5.382073077372358e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000778
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-power_loss",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -5.382073077372358e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000778
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-route",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -5.382073077372358e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000778
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-sensor_ground",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 9.640798722097667,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 6.071532165918825e-18
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-sensor_route",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 14.227174701956816,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 3.878959614448864e-18
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-wardrobe",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-window",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-window_glazing_only",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-apgujeong-window_original",
+      "version": "1.1.2",
+      "site": "apgujeong",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-ground",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.025362154108277267,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-ladder_component",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 44.72136,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3100000026832822,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.1407182479299807,
+        "minimum_vehicle_clearance_m": -0.3100000026832822
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-pickup",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -0.00039580914514900903,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-power_loss",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -0.00039580914514900903,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-route",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -0.00039580914514900903,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-sensor_ground",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 26.14502820805516,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 4.645967608257106e-18
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-sensor_route",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 13.895008096435209,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.7755575615628914e-17
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-wardrobe",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-window",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-window_glazing_only",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-bangbae_grand_xi-window_original",
+      "version": "1.1.2",
+      "site": "bangbae_grand_xi",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-bench-pickup",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -1.5013505122713658e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-bench-power_loss",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -1.5013505122713658e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-bench-sensor_route",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 3.878959614448864e-18
+      }
+    },
+    {
+      "id": "1.1.2-bench-sensor_route_dropout",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "sensor_route_dropout",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 3.878959614448864e-18
+      }
+    },
+    {
+      "id": "1.1.2-bench-sensor_route_obstacle",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "sensor_route_obstacle",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.2247786310271853e-16
+      }
+    },
+    {
+      "id": "1.1.2-bench-sensor_route_seed321",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "sensor_route_seed321",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 7.007167689862071e-18
+      }
+    },
+    {
+      "id": "1.1.2-bench-sensor_route_seed42",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "sensor_route_seed42",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 0.5656854249492379,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 7.757919228897728e-18
+      }
+    },
+    {
+      "id": "1.1.2-bench-yaw_combined",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "yaw_combined",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "pickup"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "goal_position_error_m": 0.5656854249492379,
+        "final_yaw_deg": 0.0,
+        "positive_actuator_work_j": 0.0,
+        "travel_distance_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-bench-yaw_rotate_then_translate",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "yaw_rotate_then_translate",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "pickup"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "goal_position_error_m": 0.5656854249492379,
+        "final_yaw_deg": 0.0,
+        "positive_actuator_work_j": 0.0,
+        "travel_distance_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-bench-yaw_translate_then_rotate",
+      "version": "1.1.2",
+      "site": "bench",
+      "mode": "yaw_translate_then_rotate",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "pickup"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "goal_position_error_m": 0.5656854249492379,
+        "final_yaw_deg": 0.0,
+        "positive_actuator_work_j": 0.0,
+        "travel_distance_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-development-brake_and_shaft_clearance_rejected",
+      "version": "1.1.2",
+      "site": "development",
+      "mode": "brake_and_shaft_clearance_rejected",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ROLL_TARGET_NOT_REACHED",
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.06236427570661235,
+        "lift_actuator_peak_n": 34000.0,
+        "roll_torque_peak_nm": 350.0,
+        "actual_roll_deg": 0.06088947532735245,
+        "distance_traveled_m": 0.008387182236983988,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-development-lower_tie_9mm_collision",
+      "version": "1.1.2",
+      "site": "development",
+      "mode": "lower_tie_9mm_collision",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -5.8937694864412864e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.009000000000001208
+      }
+    },
+    {
+      "id": "1.1.2-eunma-ground",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": 0.017135091017171297,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-eunma-ladder_component",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.353014,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3099999973555617,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.1427774215420046,
+        "minimum_vehicle_clearance_m": -0.3099999973555617
+      }
+    },
+    {
+      "id": "1.1.2-eunma-pickup",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -3.979849645737938e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-eunma-power_loss",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -3.979849645737938e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-eunma-route",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -3.979849645737938e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-eunma-sensor_ground",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 12.300914600142544,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.214306433183765e-17
+      }
+    },
+    {
+      "id": "1.1.2-eunma-sensor_route",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 11.431644676073518,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.2247786310271853e-16
+      }
+    },
+    {
+      "id": "1.1.2-eunma-wardrobe",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-eunma-window",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-eunma-window_glazing_only",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-eunma-window_original",
+      "version": "1.1.2",
+      "site": "eunma",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-hannam-ground",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 8.881784197001252e-16,
+        "actual_roll_deg": -0.18350562541470064,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-hannam-ladder_component",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 22.666667,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.30999999894117686,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.14676470588235357,
+        "minimum_vehicle_clearance_m": -0.30999999894117686
+      }
+    },
+    {
+      "id": "1.1.2-hannam-pickup",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 1.3076181382675755e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-hannam-power_loss",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 1.3076181382675755e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-hannam-route",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 1.3076181382675755e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-hannam-sensor_ground",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 8.607700041242143,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.7755575615628914e-17
+      }
+    },
+    {
+      "id": "1.1.2-hannam-sensor_route",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 23.926240824667797,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.2412670766236366e-16
+      }
+    },
+    {
+      "id": "1.1.2-hannam-wardrobe",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-hannam-window",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-hannam-window_glazing_only",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-hannam-window_original",
+      "version": "1.1.2",
+      "site": "hannam",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-ground",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.016171341646181787,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-ladder_component",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.5,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.31000000105882347,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.14264705657352922,
+        "minimum_vehicle_clearance_m": -0.31000000105882347
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-pickup",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -1.673708843727263e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-power_loss",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -1.673708843727263e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-route",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -1.673708843727263e-05,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-sensor_ground",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 21.124704139940043,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.3183898417423734e-16
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-sensor_route",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 8.45354955033683,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 5.594315114139762e-17
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-wardrobe",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-window",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-window_glazing_only",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-jamsil-window_original",
+      "version": "1.1.2",
+      "site": "jamsil",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-ground",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.0246279003155005,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-ladder_component",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.5,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.31000000105882347,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.14264705657352922,
+        "minimum_vehicle_clearance_m": -0.31000000105882347
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-pickup",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -1.769008487877313e-06,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-power_loss",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -1.769008487877313e-06,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-route",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": -1.769008487877313e-06,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.001000000000000112
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-sensor_ground",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 16.59519885388542,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 3.433175098891678e-16
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-sensor_route",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 11.772000679578639,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 2.7921100505985453e-17
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-wardrobe",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-window",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-window_glazing_only",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-mokdong-window_original",
+      "version": "1.1.2",
+      "site": "mokdong",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-olympic-ground",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.012757479172767828,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-olympic-ladder_component",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 42.353014,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3099999973555617,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.14277742154200432,
+        "minimum_vehicle_clearance_m": -0.3099999973555617
+      }
+    },
+    {
+      "id": "1.1.2-olympic-pickup",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": 0.005619679640263042,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-olympic-power_loss",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": 0.005619679640263042,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-olympic-route",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": 0.005619679640263042,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-olympic-sensor_ground",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 24.07908843789565,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 3.1031676915590914e-17
+      }
+    },
+    {
+      "id": "1.1.2-olympic-sensor_route",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 13.175166033109411,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 6.206335383118183e-17
+      }
+    },
+    {
+      "id": "1.1.2-olympic-wardrobe",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-olympic-window",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-olympic-window_glazing_only",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "window_glazing_only",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-olympic-window_original",
+      "version": "1.1.2",
+      "site": "olympic",
+      "mode": "window_original",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-ground",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.004213300529238348,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-ladder_component",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 45.019749,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.3099999972900799,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": true,
+        "minimum_rail_clearance_m": 0.1404653848111718,
+        "minimum_vehicle_clearance_m": -0.3099999972900799
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-pickup",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -4.546170316721226e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-power_loss",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -4.546170316721226e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-route",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -4.546170316721226e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0009999999999998899
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-sensor_ground",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 17.87659083830024,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 7.152448122690996e-18
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-sensor_route",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 10.28652030572049,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 3.273069708340169e-17
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-wardrobe",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-window",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "window",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "HANDOFF_STROKE_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-window_glazing_only",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "window_glazing_only",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "HANDOFF_STROKE_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.2-onebailey-window_original",
+      "version": "1.1.2",
+      "site": "onebailey",
+      "mode": "window_original",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "HANDOFF_STROKE_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-ground",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 8.881784197001252e-16,
+        "actual_roll_deg": -0.006978559513753576,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.0
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-ladder_component",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "ladder_component",
+      "recorded": true,
+      "frameCount": 401,
+      "duration": 216.260131,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "GEOMETRIC_SWEEP_NOT_DYNAMICS"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "minimum_nonmating_clearance_m": -0.310000000094331,
+        "dynamic_executed": false,
+        "selected_equipment_reach_feasible": false,
+        "minimum_rail_clearance_m": 0.09915415798238053,
+        "minimum_vehicle_clearance_m": -0.310000000094331
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-pickup",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": 4.457581832043322e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-power_loss",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": 4.457581832043322e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-route",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 0.0,
+        "roll_torque_peak_nm": 4.440892098500626e-16,
+        "actual_roll_deg": 4.457581832043322e-08,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0,
+        "power_loss_base_translation_m": 0.0,
+        "self_penetration_peak_m": 0.000999999999999815
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-sensor_ground",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "sensor_ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "INITIAL_VOLUME_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 30.960014534880308,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.1443916996305594e-16
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-sensor_route",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "sensor_route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "SELF_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "distance_traveled_m": 0.0,
+        "actual_goal_error_m": 16.18347923037565,
+        "goal_tolerance_m": 0.025,
+        "position_estimate_max_error_m": 1.8075252578203454e-15
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-wardrobe",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "wardrobe",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.0,
+      "stageEvents": [
+        {
+          "time_s": 0.0,
+          "to_stage": "INVALID_INSERTION_POSE_NOT_DYNAMIC"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200,
+        "status": "FAIL",
+        "failure": "WARDROBE_ACQUISITION_UNRESOLVED"
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-window",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "window",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "LADDER_REACH_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-window_glazing_only",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "window_glazing_only",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "LADDER_REACH_LIMIT",
+        "elapsed_sim_s": 0
+      }
+    },
+    {
+      "id": "1.1.2-towerpalace-window_original",
+      "version": "1.1.2",
+      "site": "towerpalace",
+      "mode": "window_original",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "initialContactCount": 0,
+      "assumedPlacement": false,
+      "result": {
+        "mass_kg": 200.0,
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "LADDER_REACH_LIMIT",
+        "elapsed_sim_s": 0
+      }
     }
   ],
-  "requiredCases": 601
+  "requiredCases": 822
 }
