@@ -28,24 +28,36 @@ for row in rows:
  recorded=(p/'replay.npz').exists()
  z=np.load(p/'replay.npz') if recorded else None
  qposes=z['qpos'] if recorded else [m.qpos0.copy()]
+ times=z['time'] if recorded else None;stages=z['stage'] if recorded else None
  frames=[];allposes=[];positions=[]
  for j,q in enumerate(qposes):
   d.qpos[:]=q;mujoco.mj_forward(m,d);poses=[]
   for i in dynamic:
    quat=np.zeros(4);mujoco.mju_mat2Quat(quat,d.geom_xmat[i]);poses.append([*d.geom_xpos[i],*quat])
   allposes.append(poses);positions.append(d.geom_xpos[target].copy())
-  stage=z['stage'][j].item() if recorded else 'not_started'
+  stage=stages[j].item() if recorded else 'not_started'
   if isinstance(stage,bytes):stage=stage.decode()
-  frames.append(dict(t=round(float(z['time'][j]),6) if recorded else 0,stage=str(stage)))
+  frames.append(dict(t=round(float(times[j]),6) if recorded else 0,stage=str(stage)))
  positions=np.array(positions);low=positions.min(axis=0)-[4,4,2];high=positions.max(axis=0)+[4,4,3]
  d.qpos[:]=qposes[0];mujoco.mj_forward(m,d);geoms=[]
  for i in range(m.ngeom):
-  moving=i in dynamic;size=m.geom_size[i];pos=d.geom_xpos[i];extent=np.abs(d.geom_xmat[i].reshape(3,3))@size
+  moving=i in dynamic;size=m.geom_size[i];pos=d.geom_xpos[i];typ=int(m.geom_type[i])
+  rotation=d.geom_xmat[i].reshape(3,3)
+  if typ==7:
+   mesh=int(m.geom_dataid[i]);vertex_start=int(m.mesh_vertadr[mesh]);face_start=int(m.mesh_faceadr[mesh])
+   vertices=m.mesh_vert[vertex_start:vertex_start+int(m.mesh_vertnum[mesh])]
+   faces=m.mesh_face[face_start:face_start+int(m.mesh_facenum[mesh])]
+   extent=np.abs(vertices@rotation.T).max(axis=0)
+  else:
+   extent=np.abs(rotation)@size
   if not moving and (np.any(pos+extent<low) or np.any(pos-extent>high)):continue
-  typ=int(m.geom_type[i]);assert typ in (0,2,3,5,6),typ
+  assert typ in (0,2,3,5,6,7),typ
   if typ==0:size=np.array([max(abs(low[0]),abs(high[0]))+10,max(abs(low[1]),abs(high[1]))+10,0.0])
   quat=np.zeros(4);mujoco.mju_mat2Quat(quat,d.geom_xmat[i]);body=mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_BODY,int(m.geom_bodyid[i])) or ''
-  geoms.append(dict(name=mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_GEOM,i),type=typ,size=size.tolist(),pose=[*pos.tolist(),*quat.tolist()],moving=moving,payload=body=='payload'))
+  geom=dict(name=mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_GEOM,i),type=typ,size=size.tolist(),pose=[*pos.tolist(),*quat.tolist()],moving=moving,payload=body=='payload')
+  if typ==7:
+   geom.update(vertices=vertices.ravel().tolist(),faces=faces.ravel().tolist())
+  geoms.append(geom)
  key=version+'-'+site+'-'+mode
  binary=np.array(allposes,dtype='<f4');binary.tofile(out/(key+'.bin'))
  data=dict(version=version,units='m',up='Z',geoms=geoms,frames=frames,posesFile=key+'.bin',poseCount=len(dynamic),targetIndex=dynamic.index(target),bounds=[*low.tolist(),*high.tolist()],recorded=recorded,modelSha256=hashlib.sha256(model.read_bytes()).hexdigest(),sourceSha256=hashlib.sha256((p/'replay.npz').read_bytes()).hexdigest() if recorded else None)
@@ -61,7 +73,8 @@ if args.version:
  '1.0.12':('지지 구조와 차동 조향','지지 구조를 줄이고 차동 조향과 센서 배치를 시험했습니다. 가구와 기구 사이 간섭이 확인되었습니다.'),
  '1.0.13':('가변 폭과 센서 배치','가변 폭과 센서 외측 배치를 시험했습니다. 인양 동작은 완료했으나 센서 하우징 간섭으로 설계 보완이 필요합니다.'),
  '1.0.14':('간섭 개선과 이동 전략','단지별 인양 9/9 통과. 승강·회전 구동의 부분 정전 유지를 확인했으며, 실내 경로 완주는 아직 해결 과제입니다.'),
- '1.0.15':('센서 주행과 구동 안정화','단지별 인양 9/9 통과. 개방 공간 센서 주행은 세 조건에서 목표에 도달했습니다. 단지 경로 완주와 전체 정전 시 바닥 미끄러짐은 개선 중입니다.')}
+ '1.0.15':('센서 주행과 구동 안정화','단지별 인양 9/9 통과. 개방 공간 센서 주행은 세 조건에서 목표에 도달했습니다. 단지 경로 완주와 전체 정전 시 바닥 미끄러짐은 개선 중입니다.'),
+ '1.1.0':('단지 모델 정밀화와 창문 반출 비교','9개 단지에서 인양에 성공했습니다. 창문은 원상태, 유리만 제거, 분해 후의 조건을 비교했습니다. 실내 경로 완주, 창문 반출 및 전체 정전 시 자세 유지는 추가 개선이 필요합니다.')}
  title,description=titles[args.version]
  versions.append(dict(version=args.version,title=title,description=description,passCounts={mode:sum(r.get('simulation_status',r.get('status')) in ('PASS','END_TO_END_PASS') and not r.get('initial_mechanism_contacts') for r in audit['rows'] if r['mode']==mode and r['site']!='bench') for mode in ('pickup','route','ground','window')},payloadKg=audit.get('rated_payload_kg',150)))
  cases=[c for c in existing['cases'] if c['version']!=args.version]+cases

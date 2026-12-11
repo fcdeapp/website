@@ -132,7 +132,7 @@ test('v104 scenarios retain every recorded frame and explicit validation scopes'
 
 test('evolution exposes all final conditions with complete binary pose records',()=>{
  const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../_data/evolution.json'),'utf8'));
- assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,11);
+ assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,12);
  assert.equal(new Set(data.cases.map(c=>c.id)).size,data.cases.length);
  for(const c of data.cases){
   const root=path.join(assets,'evolution');
@@ -151,7 +151,7 @@ test('evolution exposes all final conditions with complete binary pose records',
 });
 
 test('v111 keeps the final 150kg outcomes separate from earlier 85kg trials',()=>{
- const index=require('../_data/evolution.json');assert.equal(index.version,'1.0.15');
+ const index=require('../_data/evolution.json');assert.equal(index.version,'1.1.0');
  const rows=index.cases.filter(c=>c.version==='1.0.11');assert.equal(rows.length,37);
  for(const c of rows){assert.equal(c.result.mass_kg,150);assert.equal(c.recorded,!(c.mode==='window'&&['onebailey','towerpalace'].includes(c.site)));assert.ok(c.recorded?c.frameCount>=1:c.frameCount===0);}
  for(const mode of ['pickup','route','ground','window']){const selected=rows.filter(c=>c.mode===mode);assert.equal(selected.length,9);assert.equal(selected.filter(c=>c.result.status==='PASS'||c.result.status==='END_TO_END_PASS').length,mode==='pickup'?8:0);}
@@ -169,4 +169,19 @@ test('v112–115 final catalogs retain interference reviews and separate sensor 
  assert.ok(v15.find(c=>c.mode==='power_loss').result.power_loss_base_translation_m>.03);
  for(const mode of ['sensor_route','sensor_route_seed42','sensor_route_seed321']){const c=v15.find(c=>c.site==='bench'&&c.mode===mode);assert.equal(c.result.status,'PASS');assert.ok(c.result.actual_goal_error_m<=c.result.goal_tolerance_m);}
  assert.equal(v15.filter(c=>c.site!=='bench'&&c.mode==='route'&&c.result.status==='PASS').length,0);
+});
+
+
+test('v1.1.0 keeps the three window preparations and retains failed trials', () => {
+ const index = require('../_data/evolution.json');
+ const trials = index.cases.filter(c => c.version === '1.1.0');
+ assert.equal(trials.length, 94);
+ for (const mode of ['window', 'window_original', 'window_glazing_only']) {
+  const rows = trials.filter(c => c.mode === mode);
+  assert.equal(rows.length, 9);
+  assert.equal(rows.filter(c => c.recorded).length, 7);
+  assert.ok(rows.every(c => c.result.status !== 'PASS'));
+ }
+ assert.equal(trials.filter(c => c.mode === 'pickup' && c.site !== 'bench' && c.result.status === 'PASS').length, 9);
+ assert.equal(trials.filter(c => c.mode === 'power_loss' && c.result.status === 'FAIL').length, 10);
 });
