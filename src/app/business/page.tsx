@@ -6,7 +6,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion, MotionConfig, Variants } from "framer-motion";
 import styles from "../../styles/pages/Business.module.css";
-import CardFan from "../../components/CardFan";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -23,7 +22,6 @@ const products = [
     logo: "/brand/abrody-coral-mark.svg",
     kind: "Language learning",
     body: "Turns everyday photos and moments into words, short exercises and conversation practice.",
-    featured: true,
     links: [
       { label: "App Store", href: "https://apps.apple.com/app/id6743047157" },
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.fcdeapp.facade" },
@@ -34,7 +32,6 @@ const products = [
     logo: "/brand/silmo-mark.svg",
     kind: "Learning support",
     body: "Textbooks and mock exams for Integrated Social Studies and Integrated Science.",
-    featured: false,
     links: [{ label: "Visit Silmo", href: "/silmo" }],
   },
   {
@@ -42,7 +39,6 @@ const products = [
     logo: "/modular-robot/deulso-logo.svg",
     kind: "Robotics research",
     body: "A robotics project developing modules that work together to lift, support and move heavy furniture during a move.",
-    featured: false,
     links: [{ label: "Visit DEULSO ROBOTICS", href: "/modular-robot" }],
   },
   {
@@ -50,15 +46,8 @@ const products = [
     logo: "/brand/whale-sweep.svg",
     kind: "Medical education",
     body: "Textbooks and mock exams for medical school courses, the Korean Medical Licensing Examination, and MDEET.",
-    featured: false,
     links: [{ label: "Visit Daewanggorae", href: "/daewanggorae" }],
   },
-];
-
-const CARDS = [
-  { src: "/company/card-1.webp", alt: "A word card made from a photo of a grapefruit tart" },
-  { src: "/company/card-pancake.webp", alt: "A word card made from a photo of pancakes" },
-  { src: "/company/card-3.webp", alt: "A word card made from a photo of a roll cake" },
 ];
 
 const facts = [
@@ -84,20 +73,14 @@ export default function Company() {
   return (
     <MotionConfig reducedMotion="user">
       <main className={styles.wrapper}>
-        {/* The three word cards; on hover (or tap) the rest of the collection is dealt out around them and gathered back. */}
-        <section className={styles.cardsHero}>
-          <CardFan cards={CARDS.map((card) => ({ src: card.src, alt: copy(card.alt) }))} label={copy("Abrody word cards")} size="clamp(100px, 24vw, 230px)" />
-        </section>
-
-        <section id="products" className={styles.section}>
+        <section id="products" className={`${styles.section} ${styles.portfolioSection}`}>
           <motion.div className={styles.sectionHeader} variants={fadeUp} initial="hidden" whileInView="visible"
             viewport={{ once: true, amount: 0.5 }}>
-            <span className={styles.sectionKicker}>{copy("Products")}</span>
-            <h2 className={styles.sectionTitle}>{copy("한 팀이 걷는 여러 방향.")}</h2>
+            <h1 className={styles.sectionTitle}>{copy("Projects")}</h1>
           </motion.div>
           <div className={styles.productGrid}>
             {products.map((p, i) => (
-              <motion.article key={copy(p.name)} className={`${styles.productCard} ${p.featured ? styles.featuredProduct : styles.secondaryProduct}`} variants={fadeUp} custom={i}
+              <motion.article key={copy(p.name)} className={styles.productCard} variants={fadeUp} custom={i}
                 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
                 <span className={styles.productKind}>{copy(p.kind)}</span>
                 <h3 className={styles.robotBrand}><span className={styles.productLogo} data-brand={p.name}><img src={p.logo} width="40" height="40" alt="" /></span>{copy(p.name)}</h3>

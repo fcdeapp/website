@@ -1424,20 +1424,15 @@
   font-weight: 700;
 }
 
- .productGrid {
+.portfolioSection {
+  padding-top: clamp(3rem, 8vw, 7rem);
+}
+
+.productGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 1rem;
-}
-
-.featuredProduct {
-  grid-column: 1 / -1;
-  min-height: clamp(15rem, 25vw, 22rem);
-  background: var(--site-action);
-}
-
-.secondaryProduct {
-  min-height: 14rem;
 }
 
 .productCard {
@@ -1615,12 +1610,7 @@
 @media (max-width: 720px) {
   .productGrid {
     grid-template-columns: 1fr;
-  }
-
-  .featuredProduct,
-  .secondaryProduct {
-    grid-column: auto;
-    min-height: auto;
+    grid-auto-rows: auto;
   }
 
   .factRow,
@@ -1629,21 +1619,6 @@
     gap: 0.2rem;
   }
 }
-
-/* ───────── Company hero: three word cards ───────── */
-
-.cardsHero {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: min(92svh, 860px);
-  padding: clamp(7rem, 16vw, 12rem) 1.25rem clamp(6rem, 14vw, 11rem);
-  background: var(--site-paper);
-  overflow: hidden;
-}
-
-/* The cards themselves are laid out and moved by components/CardFan.tsx. */
-.cardsHero > * { flex: 1; min-width: 0; }
 
 .robotBrand { display: flex; align-items: center; gap: 12px; }
 .robotBrand img { width: 40px; height: 25px; object-fit: contain; flex-shrink: 0; }
