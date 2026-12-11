@@ -1,5 +1,5 @@
 {
-  "version": "1.0.10",
+  "version": "1.0.11",
   "versions": [
     {
       "version": "1.0.5",
@@ -66,6 +66,18 @@
         "ground": 0,
         "window": 2
       }
+    },
+    {
+      "version": "1.0.11",
+      "title": "150kg 하중과 넓어진 지지 구조",
+      "description": "바퀴 중심 간 폭을 720mm로 넓히고 회전축 하우징을 바깥쪽으로 이동했습니다. 단독 인양과 단지별 운반, 정전 시 자세 유지를 시험했습니다. 실내·지상 이동과 창문 인계는 추가 개선이 필요합니다.",
+      "passCounts": {
+        "pickup": 8,
+        "route": 0,
+        "ground": 0,
+        "window": 0
+      },
+      "payloadKg": 150
     }
   ],
   "cases": [
@@ -7388,7 +7400,1362 @@
         "power_loss_lift_deviation_m": 0.006806438511809176,
         "power_loss_roll_deviation_deg": 0.15359693519620088
       }
+    },
+    {
+      "id": "1.0.11-apgujeong-pickup",
+      "version": "1.0.11",
+      "site": "apgujeong",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.3724180467970918,
+        "lift_actuator_peak_n": 17736.678457288424,
+        "roll_torque_peak_nm": 221.2572464529825,
+        "actual_roll_deg": 84.99999999544855,
+        "distance_traveled_m": 0.0003777723979389194,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-apgujeong-route",
+      "version": "1.0.11",
+      "site": "apgujeong",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 271,
+      "duration": 27.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "PLANNED_ROUTE_BLOCKED",
+        "elapsed_sim_s": 27.08199999999587,
+        "base_tilt_peak_deg": 0.058122518070366835,
+        "lift_actuator_peak_n": 17983.563870014754,
+        "roll_torque_peak_nm": 12.538509850744425,
+        "actual_roll_deg": 9.806345661432614e-07,
+        "distance_traveled_m": 0.7053114753288517,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-apgujeong-ground",
+      "version": "1.0.11",
+      "site": "apgujeong",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.0017609005051824902,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-apgujeong-window",
+      "version": "1.0.11",
+      "site": "apgujeong",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 3512,
+      "duration": 351.102,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "lift_from_floor"
+        },
+        {
+          "time_s": 132.202,
+          "to_stage": "tilt_to_85deg"
+        },
+        {
+          "time_s": 145.202,
+          "to_stage": "carry_to_window_station"
+        },
+        {
+          "time_s": 150.202,
+          "to_stage": "raise_for_handoff"
+        },
+        {
+          "time_s": 304.002,
+          "to_stage": "return_horizontal"
+        },
+        {
+          "time_s": 317.002,
+          "to_stage": "extend_roller_bridge"
+        },
+        {
+          "time_s": 325.002,
+          "to_stage": "lower_onto_rollers"
+        },
+        {
+          "time_s": 336.202,
+          "to_stage": "release_and_clear_cradle"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "FAIL",
+        "failure": "CRADLE_NOT_CLEAR",
+        "elapsed_sim_s": 351.1280000009485,
+        "base_tilt_peak_deg": 0.510985960618853,
+        "lift_force_peak_n": 18187.011235448394,
+        "roll_torque_peak_nm": 350.0,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-bangbae_grand_xi-pickup",
+      "version": "1.0.11",
+      "site": "bangbae_grand_xi",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.37241804661702,
+        "lift_actuator_peak_n": 17736.7093036847,
+        "roll_torque_peak_nm": 221.25724647199877,
+        "actual_roll_deg": 84.99999999775876,
+        "distance_traveled_m": 0.0003524688227721813,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-bangbae_grand_xi-route",
+      "version": "1.0.11",
+      "site": "bangbae_grand_xi",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1501,
+      "duration": 150.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        },
+        {
+          "time_s": 15.302,
+          "to_stage": "posture_change"
+        },
+        {
+          "time_s": 143.802,
+          "to_stage": "posture_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "PLANNED_ROUTE_BLOCKED",
+        "elapsed_sim_s": 150.08599999998853,
+        "base_tilt_peak_deg": 0.5598483424732046,
+        "lift_actuator_peak_n": 17983.56481305475,
+        "roll_torque_peak_nm": 238.8437951885705,
+        "actual_roll_deg": 84.99100380795517,
+        "distance_traveled_m": 0.2277702820961658,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-bangbae_grand_xi-ground",
+      "version": "1.0.11",
+      "site": "bangbae_grand_xi",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.0017137021358302584,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-bangbae_grand_xi-window",
+      "version": "1.0.11",
+      "site": "bangbae_grand_xi",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 3503,
+      "duration": 350.202,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "lift_from_floor"
+        },
+        {
+          "time_s": 128.002,
+          "to_stage": "tilt_to_85deg"
+        },
+        {
+          "time_s": 141.002,
+          "to_stage": "carry_to_window_station"
+        },
+        {
+          "time_s": 149.402,
+          "to_stage": "raise_for_handoff"
+        },
+        {
+          "time_s": 303.102,
+          "to_stage": "return_horizontal"
+        },
+        {
+          "time_s": 316.102,
+          "to_stage": "extend_roller_bridge"
+        },
+        {
+          "time_s": 324.102,
+          "to_stage": "lower_onto_rollers"
+        },
+        {
+          "time_s": 335.302,
+          "to_stage": "release_and_clear_cradle"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "FAIL",
+        "failure": "CRADLE_NOT_CLEAR",
+        "elapsed_sim_s": 350.2980000009445,
+        "base_tilt_peak_deg": 0.5109867469147923,
+        "lift_force_peak_n": 18186.99690527679,
+        "roll_torque_peak_nm": 245.8209014287507,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-eunma-pickup",
+      "version": "1.0.11",
+      "site": "eunma",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.3724180463968235,
+        "lift_actuator_peak_n": 17736.706290478312,
+        "roll_torque_peak_nm": 221.2572465067082,
+        "actual_roll_deg": 84.9999999995324,
+        "distance_traveled_m": 0.00045422675629410363,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-eunma-route",
+      "version": "1.0.11",
+      "site": "eunma",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 501,
+      "duration": 50.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "DRIVE_STALLED",
+        "elapsed_sim_s": 50.002000000015144,
+        "base_tilt_peak_deg": 0.05608271725351173,
+        "lift_actuator_peak_n": 17983.564747327284,
+        "roll_torque_peak_nm": 12.571240139706862,
+        "actual_roll_deg": 0.028641676499699904,
+        "distance_traveled_m": 0.9714310486313654,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-eunma-ground",
+      "version": "1.0.11",
+      "site": "eunma",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": -0.0005605624877267906,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-eunma-window",
+      "version": "1.0.11",
+      "site": "eunma",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-hannam-pickup",
+      "version": "1.0.11",
+      "site": "hannam",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.4527162161358423,
+        "lift_actuator_peak_n": 17737.419243606404,
+        "roll_torque_peak_nm": 235.58775364840633,
+        "actual_roll_deg": 84.9999999977474,
+        "distance_traveled_m": 0.00038294065500809,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-hannam-route",
+      "version": "1.0.11",
+      "site": "hannam",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 2991,
+      "duration": 299.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        },
+        {
+          "time_s": 49.302,
+          "to_stage": "posture_change"
+        },
+        {
+          "time_s": 268.702,
+          "to_stage": "posture_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "PLANNED_ROUTE_BLOCKED",
+        "elapsed_sim_s": 299.08200000069996,
+        "base_tilt_peak_deg": 0.6204591494037912,
+        "lift_actuator_peak_n": 17983.724221024404,
+        "roll_torque_peak_nm": 255.0229354213806,
+        "actual_roll_deg": 84.99978512421916,
+        "distance_traveled_m": 2.462788154130805,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-hannam-ground",
+      "version": "1.0.11",
+      "site": "hannam",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "actual_roll_deg": 0.00015916657684076388,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-hannam-window",
+      "version": "1.0.11",
+      "site": "hannam",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 2.220446049250313e-16,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-jamsil-pickup",
+      "version": "1.0.11",
+      "site": "jamsil",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.37241804656613015,
+        "lift_actuator_peak_n": 17736.678457649243,
+        "roll_torque_peak_nm": 221.2572464828434,
+        "actual_roll_deg": 84.99999999994148,
+        "distance_traveled_m": 0.00037778738452309986,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-jamsil-route",
+      "version": "1.0.11",
+      "site": "jamsil",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 178,
+      "duration": 17.702,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "PLANNED_ROUTE_BLOCKED",
+        "elapsed_sim_s": 17.776000000001027,
+        "base_tilt_peak_deg": 0.058122518070366835,
+        "lift_actuator_peak_n": 17983.563870009762,
+        "roll_torque_peak_nm": 12.538509838988864,
+        "actual_roll_deg": -0.007232009825838147,
+        "distance_traveled_m": 0.2918834457896895,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-jamsil-ground",
+      "version": "1.0.11",
+      "site": "jamsil",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.0031523506442632672,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-jamsil-window",
+      "version": "1.0.11",
+      "site": "jamsil",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 2310,
+      "duration": 230.902,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "lift_from_floor"
+        },
+        {
+          "time_s": 128.002,
+          "to_stage": "tilt_to_85deg"
+        },
+        {
+          "time_s": 141.002,
+          "to_stage": "carry_to_window_station"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "FAIL",
+        "failure": "WINDOW_APPROACH_STALLED",
+        "elapsed_sim_s": 230.9640000003747,
+        "base_tilt_peak_deg": 0.49659525186383824,
+        "lift_force_peak_n": 18176.97222264806,
+        "roll_torque_peak_nm": 238.62796202359513,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-mokdong-pickup",
+      "version": "1.0.11",
+      "site": "mokdong",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.37241804722280497,
+        "lift_actuator_peak_n": 17736.678457014994,
+        "roll_torque_peak_nm": 221.25724642189866,
+        "actual_roll_deg": 84.99999999923034,
+        "distance_traveled_m": 0.0003777476828686295,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-mokdong-route",
+      "version": "1.0.11",
+      "site": "mokdong",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 801,
+      "duration": 80.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "DRIVE_STALLED",
+        "elapsed_sim_s": 80.00199999999495,
+        "base_tilt_peak_deg": 0.058122518070366835,
+        "lift_actuator_peak_n": 17983.56386999791,
+        "roll_torque_peak_nm": 17.05877896440638,
+        "actual_roll_deg": -0.03329908766690761,
+        "distance_traveled_m": 0.29852384255538816,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-mokdong-ground",
+      "version": "1.0.11",
+      "site": "mokdong",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.003152350644257971,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-mokdong-window",
+      "version": "1.0.11",
+      "site": "mokdong",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 2328,
+      "duration": 232.702,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "lift_from_floor"
+        },
+        {
+          "time_s": 129.802,
+          "to_stage": "tilt_to_85deg"
+        },
+        {
+          "time_s": 142.802,
+          "to_stage": "carry_to_window_station"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "FAIL",
+        "failure": "WINDOW_APPROACH_STALLED",
+        "elapsed_sim_s": 232.7400000003832,
+        "base_tilt_peak_deg": 0.8144528441880637,
+        "lift_force_peak_n": 18169.502544419483,
+        "roll_torque_peak_nm": 238.6301021607584,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-olympic-pickup",
+      "version": "1.0.11",
+      "site": "olympic",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 0.0017620672879913827,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-olympic-route",
+      "version": "1.0.11",
+      "site": "olympic",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": 0.0017620672879913827,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-olympic-ground",
+      "version": "1.0.11",
+      "site": "olympic",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.0015333748670895073,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-olympic-window",
+      "version": "1.0.11",
+      "site": "olympic",
+      "mode": "window",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0.0,
+        "lift_force_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-onebailey-pickup",
+      "version": "1.0.11",
+      "site": "onebailey",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.3724180471415769,
+        "lift_actuator_peak_n": 17736.67845715338,
+        "roll_torque_peak_nm": 221.25724643953416,
+        "actual_roll_deg": 84.99999999884751,
+        "distance_traveled_m": 0.00037781429286944286,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-onebailey-route",
+      "version": "1.0.11",
+      "site": "onebailey",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 301,
+      "duration": 30.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "DRIVE_STALLED",
+        "elapsed_sim_s": 30.00199999999425,
+        "base_tilt_peak_deg": 0.058122518070366835,
+        "lift_actuator_peak_n": 17983.563870002814,
+        "roll_torque_peak_nm": 24.306191576872386,
+        "actual_roll_deg": 0.07762076378446875,
+        "distance_traveled_m": 0.11529344435042889,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-onebailey-ground",
+      "version": "1.0.11",
+      "site": "onebailey",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 1,
+      "duration": 0.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "ENVIRONMENT_COLLISION",
+        "elapsed_sim_s": 0.002,
+        "base_tilt_peak_deg": 0,
+        "lift_actuator_peak_n": 4501.89508555192,
+        "roll_torque_peak_nm": 0.0,
+        "actual_roll_deg": -0.0021251357880664747,
+        "distance_traveled_m": 0.0,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-onebailey-window",
+      "version": "1.0.11",
+      "site": "onebailey",
+      "mode": "window",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "HANDOFF_STROKE_LIMIT",
+        "elapsed_sim_s": 0,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-towerpalace-pickup",
+      "version": "1.0.11",
+      "site": "towerpalace",
+      "mode": "pickup",
+      "recorded": true,
+      "frameCount": 6121,
+      "duration": 612.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "PASS",
+        "failure": null,
+        "elapsed_sim_s": 612.0019999993518,
+        "base_tilt_peak_deg": 0.3719588884558875,
+        "lift_actuator_peak_n": 17737.10745269954,
+        "roll_torque_peak_nm": 211.85582485700158,
+        "actual_roll_deg": 84.99999999900568,
+        "distance_traveled_m": 0.0003575979669367273,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-towerpalace-route",
+      "version": "1.0.11",
+      "site": "towerpalace",
+      "mode": "route",
+      "recorded": true,
+      "frameCount": 851,
+      "duration": 85.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "DRIVE_STALLED",
+        "elapsed_sim_s": 85.0019999999833,
+        "base_tilt_peak_deg": 0.05893864661071209,
+        "lift_actuator_peak_n": 17983.721786205075,
+        "roll_torque_peak_nm": 12.540314105038778,
+        "actual_roll_deg": 0.07142247680026087,
+        "distance_traveled_m": 0.5383823067942132,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-towerpalace-ground",
+      "version": "1.0.11",
+      "site": "towerpalace",
+      "mode": "ground",
+      "recorded": true,
+      "frameCount": 301,
+      "duration": 30.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 3.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 7.102,
+          "to_stage": "low_transport"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "DRIVE_STALLED",
+        "elapsed_sim_s": 30.00199999999425,
+        "base_tilt_peak_deg": 0.05893864661071209,
+        "lift_actuator_peak_n": 17983.72178623271,
+        "roll_torque_peak_nm": 12.540314128002915,
+        "actual_roll_deg": -0.0001147456509970079,
+        "distance_traveled_m": 0.09133102882750166,
+        "power_loss_lift_deviation_m": 0.0,
+        "power_loss_roll_deviation_deg": 0.0
+      }
+    },
+    {
+      "id": "1.0.11-towerpalace-window",
+      "version": "1.0.11",
+      "site": "towerpalace",
+      "mode": "window",
+      "recorded": false,
+      "frameCount": 0,
+      "duration": 0,
+      "stageEvents": [
+        {
+          "time_s": 0,
+          "to_stage": "not_started"
+        }
+      ],
+      "assumedPlacement": false,
+      "result": {
+        "status": "INFEASIBLE_SELECTED_EQUIPMENT",
+        "failure": "LADDER_REACH_LIMIT",
+        "elapsed_sim_s": 0,
+        "mass_kg": 150.0
+      }
+    },
+    {
+      "id": "1.0.11-bench-power_loss",
+      "version": "1.0.11",
+      "site": "bench",
+      "mode": "power_loss",
+      "recorded": true,
+      "frameCount": 8401,
+      "duration": 840.002,
+      "stageEvents": [
+        {
+          "time_s": 0.002,
+          "to_stage": "settle"
+        },
+        {
+          "time_s": 36.102,
+          "to_stage": "pickup"
+        },
+        {
+          "time_s": 84.102,
+          "to_stage": "raise"
+        },
+        {
+          "time_s": 324.002,
+          "to_stage": "rotate"
+        },
+        {
+          "time_s": 564.002,
+          "to_stage": "hold"
+        },
+        {
+          "time_s": 624.102,
+          "to_stage": "power_loss"
+        }
+      ],
+      "assumedPlacement": true,
+      "result": {
+        "mass_kg": 150.0,
+        "status": "FAIL",
+        "failure": "POWER_LOSS_POSE_NOT_HELD",
+        "elapsed_sim_s": 840.0019999939603,
+        "base_tilt_peak_deg": 0.38415112019668884,
+        "lift_actuator_peak_n": 17736.79597882875,
+        "roll_torque_peak_nm": 162.10226674711367,
+        "actual_roll_deg": 45.164346072357766,
+        "distance_traveled_m": 0.0010832020023222489,
+        "power_loss_lift_deviation_m": 0.011401538395029664,
+        "power_loss_roll_deviation_deg": 0.4099984301865707
+      }
     }
   ],
-  "requiredCases": 222
+  "requiredCases": 259
 }

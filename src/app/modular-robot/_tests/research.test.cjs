@@ -132,7 +132,7 @@ test('v104 scenarios retain every recorded frame and explicit validation scopes'
 
 test('evolution exposes all final conditions with complete binary pose records',()=>{
  const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../_data/evolution.json'),'utf8'));
- assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,6);
+ assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,7);
  assert.equal(new Set(data.cases.map(c=>c.id)).size,data.cases.length);
  for(const c of data.cases){
   const root=path.join(assets,'evolution');
@@ -148,4 +148,12 @@ test('evolution exposes all final conditions with complete binary pose records',
   d.frames.forEach((f,i)=>{if(i)assert.ok(f.t>d.frames[i-1].t)});
   assert.ok(!JSON.stringify(d).includes('/Users/'));
  }
+});
+
+test('v111 keeps the final 150kg outcomes separate from earlier 85kg trials',()=>{
+ const index=require('../_data/evolution.json');assert.equal(index.version,'1.0.11');
+ const rows=index.cases.filter(c=>c.version==='1.0.11');assert.equal(rows.length,37);
+ for(const c of rows){assert.equal(c.result.mass_kg,150);assert.equal(c.recorded,!(c.mode==='window'&&['onebailey','towerpalace'].includes(c.site)));assert.ok(c.recorded?c.frameCount>=1:c.frameCount===0);}
+ for(const mode of ['pickup','route','ground','window']){const selected=rows.filter(c=>c.mode===mode);assert.equal(selected.length,9);assert.equal(selected.filter(c=>c.result.status==='PASS'||c.result.status==='END_TO_END_PASS').length,mode==='pickup'?8:0);}
+ const power=rows.find(c=>c.mode==='power_loss');assert.equal(power.site,'bench');assert.equal(power.result.failure,'POWER_LOSS_POSE_NOT_HELD');assert.ok(power.result.power_loss_lift_deviation_m>.011);
 });
