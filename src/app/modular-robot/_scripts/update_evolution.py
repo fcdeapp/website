@@ -1,4 +1,4 @@
-"""Export final v1.0.5–10 records only; research inputs remain read-only."""
+"""Export audited final records; research inputs remain read-only."""
 from pathlib import Path
 import csv,json,hashlib,argparse
 import numpy as np
@@ -21,6 +21,7 @@ for row in rows:
  p=root/('v'+version)/(site+'/'+mode)
  result=json.loads((p/'result.json').read_text());scenario=json.loads((p/'scenario.json').read_text())
  model=p/'model.xml';m=mujoco.MjModel.from_xml_path(str(model));d=mujoco.MjData(m)
+ audit_row=next((r for r in audit['rows'] if r['site']==site and r['mode']==mode),{}) if args.version else {}
  result.setdefault("mass_kg",float(m.body_mass[mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,"payload")]))
  dynamic=[i for i in range(m.ngeom) if m.body_rootid[m.geom_bodyid[i]]!=0]
  target=next(i for i in dynamic if mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_GEOM,i)=='bed_frame')
@@ -50,12 +51,19 @@ for row in rows:
  data=dict(version=version,units='m',up='Z',geoms=geoms,frames=frames,posesFile=key+'.bin',poseCount=len(dynamic),targetIndex=dynamic.index(target),bounds=[*low.tolist(),*high.tolist()],recorded=recorded,modelSha256=hashlib.sha256(model.read_bytes()).hexdigest(),sourceSha256=hashlib.sha256((p/'replay.npz').read_bytes()).hexdigest() if recorded else None)
  (out/(key+'.json')).write_text(json.dumps(data,separators=(',',':')))
  events=[dict(time_s=f['t'],to_stage=f['stage']) for j,f in enumerate(frames) if j==0 or f['stage']!=frames[j-1]['stage']]
- fields=['mass_kg','status','failure','elapsed_sim_s','base_tilt_peak_deg','lift_actuator_peak_n','lift_force_peak_n','roll_torque_peak_nm','actual_roll_deg','distance_traveled_m','power_loss_lift_deviation_m','power_loss_roll_deviation_deg']
- cases.append(dict(id=key,version=version,site=site,mode=mode,recorded=recorded,frameCount=len(frames) if recorded else 0,duration=frames[-1]['t'],stageEvents=events,assumedPlacement='assumed' in scenario.get('basis','').lower(),result={k:result[k] for k in fields if k in result}))
+ fields=['mass_kg','status','failure','elapsed_sim_s','base_tilt_peak_deg','lift_actuator_peak_n','lift_force_peak_n','roll_torque_peak_nm','actual_roll_deg','distance_traveled_m','power_loss_lift_deviation_m','power_loss_roll_deviation_deg','power_loss_base_translation_m','power_loss_base_yaw_deviation_deg','actual_goal_error_m','goal_tolerance_m','position_estimate_max_error_m','goal_position_error_m','final_yaw_deg','positive_actuator_work_j','travel_distance_m']
+ cases.append(dict(id=key,version=version,site=site,mode=mode,recorded=recorded,frameCount=len(frames) if recorded else 0,duration=frames[-1]['t'],stageEvents=events,initialContactCount=len(audit_row.get('initial_mechanism_contacts',[])),assumedPlacement='assumed' in scenario.get('basis','').lower(),result={k:result[k] for k in fields if k in result}))
  print(key,len(frames),flush=True)
 if args.version:
  versions=[v for v in existing['versions'] if v['version']!=args.version]
- versions.append(dict(version=args.version,title='150kg 하중과 넓어진 지지 구조',description='바퀴 중심 간 폭을 720mm로 넓히고 회전축 하우징을 바깥쪽으로 이동했습니다. 단독 인양과 단지별 운반, 정전 시 자세 유지를 시험했습니다. 실내·지상 이동과 창문 인계는 추가 개선이 필요합니다.',passCounts={mode:sum(r['simulation_status'] in ('PASS','END_TO_END_PASS') for r in audit['rows'] if r['mode']==mode) for mode in ('pickup','route','ground','window')},payloadKg=audit['rated_payload_kg']))
+ titles={
+ '1.0.11':('150kg 하중과 넓어진 지지 구조','단지별 인양 8/9 통과. 실내·지상 이동과 창문 인계는 추가 개선이 필요합니다.'),
+ '1.0.12':('지지 구조와 차동 조향','지지 구조를 줄이고 차동 조향과 센서 배치를 시험했습니다. 가구와 기구 사이 간섭이 확인되었습니다.'),
+ '1.0.13':('가변 폭과 센서 배치','가변 폭과 센서 외측 배치를 시험했습니다. 인양 동작은 완료했으나 센서 하우징 간섭으로 설계 보완이 필요합니다.'),
+ '1.0.14':('간섭 개선과 이동 전략','단지별 인양 9/9 통과. 승강·회전 구동의 부분 정전 유지를 확인했으며, 실내 경로 완주는 아직 해결 과제입니다.'),
+ '1.0.15':('센서 주행과 구동 안정화','단지별 인양 9/9 통과. 개방 공간 센서 주행은 세 조건에서 목표에 도달했습니다. 단지 경로 완주와 전체 정전 시 바닥 미끄러짐은 개선 중입니다.')}
+ title,description=titles[args.version]
+ versions.append(dict(version=args.version,title=title,description=description,passCounts={mode:sum(r.get('simulation_status',r.get('status')) in ('PASS','END_TO_END_PASS') and not r.get('initial_mechanism_contacts') for r in audit['rows'] if r['mode']==mode and r['site']!='bench') for mode in ('pickup','route','ground','window')},payloadKg=audit.get('rated_payload_kg',150)))
  cases=[c for c in existing['cases'] if c['version']!=args.version]+cases
  public=dict(version=args.version,versions=versions,cases=cases,requiredCases=len(cases))
 else:

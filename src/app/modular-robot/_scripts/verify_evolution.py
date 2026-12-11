@@ -1,21 +1,23 @@
 """Compare published v1.0.11 poses with read-only MuJoCo source records."""
 from pathlib import Path
-import hashlib,json
+import hashlib,json,argparse
 import numpy as np
 import mujoco
 base=Path(__file__).resolve().parents[4]
-root=Path('/Users/tommydoh/Projects/modular-robot/simulation/results/v1.0.11')
+parser=argparse.ArgumentParser();parser.add_argument('--version',default='1.0.15');args=parser.parse_args()
+root=Path('/Users/tommydoh/Projects/modular-robot/simulation/results')/('v'+args.version)
 index=json.loads((base/'src/app/modular-robot/_data/evolution.json').read_text())
 audit=json.loads((root/'audit.json').read_text())
-cases=[c for c in index['cases'] if c['version']=='1.0.11']
-assert len(cases)==audit['required_cases']==37
+cases=[c for c in index['cases'] if c['version']==args.version]
+assert len(cases)==len(audit['rows'])
+assert {(c['site'],c['mode']) for c in cases}=={(r['site'],r['mode']) for r in audit['rows']}
 maximum=0.;count=0;frames=0
 for c in cases:
  p=root/c['site']/c['mode'];d=json.loads((base/'public/modular-robot/evolution'/f"{c['id']}.json").read_text())
  assert d['modelSha256']==hashlib.sha256((p/'model.xml').read_bytes()).hexdigest()
  if c['recorded']:assert d['sourceSha256']==hashlib.sha256((p/'replay.npz').read_bytes()).hexdigest()
  else:assert d['sourceSha256'] is None
- result=json.loads((p/'result.json').read_text());assert c['result']['status']==result['status'];assert c['result']['mass_kg']==audit['rated_payload_kg']==150
+ result=json.loads((p/'result.json').read_text());assert c['result']['status']==result['status'];assert c['result']['mass_kg']==audit.get('rated_payload_kg',150)==150
  z=np.load(p/'replay.npz') if c['recorded'] else None
  if c['recorded']:assert len(z['qpos'])==c['frameCount']
  frames+=c['frameCount']

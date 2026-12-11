@@ -132,7 +132,7 @@ test('v104 scenarios retain every recorded frame and explicit validation scopes'
 
 test('evolution exposes all final conditions with complete binary pose records',()=>{
  const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../_data/evolution.json'),'utf8'));
- assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,7);
+ assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,11);
  assert.equal(new Set(data.cases.map(c=>c.id)).size,data.cases.length);
  for(const c of data.cases){
   const root=path.join(assets,'evolution');
@@ -151,9 +151,22 @@ test('evolution exposes all final conditions with complete binary pose records',
 });
 
 test('v111 keeps the final 150kg outcomes separate from earlier 85kg trials',()=>{
- const index=require('../_data/evolution.json');assert.equal(index.version,'1.0.11');
+ const index=require('../_data/evolution.json');assert.equal(index.version,'1.0.15');
  const rows=index.cases.filter(c=>c.version==='1.0.11');assert.equal(rows.length,37);
  for(const c of rows){assert.equal(c.result.mass_kg,150);assert.equal(c.recorded,!(c.mode==='window'&&['onebailey','towerpalace'].includes(c.site)));assert.ok(c.recorded?c.frameCount>=1:c.frameCount===0);}
  for(const mode of ['pickup','route','ground','window']){const selected=rows.filter(c=>c.mode===mode);assert.equal(selected.length,9);assert.equal(selected.filter(c=>c.result.status==='PASS'||c.result.status==='END_TO_END_PASS').length,mode==='pickup'?8:0);}
  const power=rows.find(c=>c.mode==='power_loss');assert.equal(power.site,'bench');assert.equal(power.result.failure,'POWER_LOSS_POSE_NOT_HELD');assert.ok(power.result.power_loss_lift_deviation_m>.011);
+});
+
+
+test('v112–115 final catalogs retain interference reviews and separate sensor trials',()=>{
+ const data=require('../_data/evolution.json');
+ for(const [version,count] of [['1.0.12',59],['1.0.13',60],['1.0.14',62],['1.0.15',67]])assert.equal(data.cases.filter(c=>c.version===version).length,count);
+ const v13=data.cases.filter(c=>c.version==='1.0.13'&&c.mode==='pickup');assert.ok(v13.every(c=>c.result.status==='PASS'&&c.initialContactCount>0));
+ const v15=data.cases.filter(c=>c.version==='1.0.15');
+ assert.equal(v15.filter(c=>c.mode==='pickup'&&c.site!=='bench'&&c.result.status==='PASS').length,9);
+ assert.equal(v15.find(c=>c.mode==='power_loss').result.status,'FAIL');
+ assert.ok(v15.find(c=>c.mode==='power_loss').result.power_loss_base_translation_m>.03);
+ for(const mode of ['sensor_route','sensor_route_seed42','sensor_route_seed321']){const c=v15.find(c=>c.site==='bench'&&c.mode===mode);assert.equal(c.result.status,'PASS');assert.ok(c.result.actual_goal_error_m<=c.result.goal_tolerance_m);}
+ assert.equal(v15.filter(c=>c.site!=='bench'&&c.mode==='route'&&c.result.status==='PASS').length,0);
 });
