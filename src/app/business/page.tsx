@@ -4,7 +4,8 @@ import { useAbrodyLanguage } from "../../i18n/AbrodyLanguage";
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, MotionConfig, Variants } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig, useReducedMotion, Variants } from "framer-motion";
+import CardFan from "../../components/CardFan";
 import styles from "../../styles/pages/Business.module.css";
 
 const fadeUp: Variants = {
@@ -19,6 +20,7 @@ const fadeUp: Variants = {
 const products = [
   {
     name: "Abrody",
+    preview: "/videos/business/abrody.mp4",
     logo: "/brand/abrody-coral-mark.svg",
     kind: "Language learning",
     body: "Turns everyday photos and moments into words, short exercises and conversation practice.",
@@ -29,6 +31,7 @@ const products = [
   },
   {
     name: "Silmo",
+    preview: "/videos/business/silmo.mp4",
     logo: "/brand/silmo-mark.svg",
     kind: "Learning support",
     body: "Textbooks and mock exams for Integrated Social Studies and Integrated Science.",
@@ -43,11 +46,18 @@ const products = [
   },
   {
     name: "Daewanggorae",
-    logo: "/brand/whale-sweep.svg",
+    preview: "/videos/business/daewanggorae.mp4",
+    logo: "/brand/whale-sweep-white.svg",
     kind: "Medical education",
     body: "Textbooks and mock exams for medical school courses, the Korean Medical Licensing Examination, and MDEET.",
     links: [{ label: "Visit Daewanggorae", href: "/daewanggorae" }],
   },
+];
+
+const abrodyCards = [
+  { src: "/company/card-1.webp", alt: "A word card made from a photo of a grapefruit tart" },
+  { src: "/company/card-pancake.webp", alt: "A word card made from a photo of pancakes" },
+  { src: "/company/card-3.webp", alt: "A word card made from a photo of a roll cake" },
 ];
 
 const facts = [
@@ -66,6 +76,9 @@ const history = [
 
 export default function Company() {
   const { copy } = useAbrodyLanguage();
+  const reducedMotion = useReducedMotion();
+  const [preview, setPreview] = useState<{ name: string; shift: number } | null>(null);
+  const [cardTrigger, setCardTrigger] = useState(0);
   const [openSection, setOpenSection] = useState<"company" | "history" | "contact" | null>(null);
   const toggleSection = (section: "company" | "history" | "contact") => {
     setOpenSection((current) => (current === section ? null : section));
@@ -80,11 +93,47 @@ export default function Company() {
           </motion.div>
           <div className={styles.productGrid}>
             {products.map((p, i) => (
-              <motion.article key={copy(p.name)} className={styles.productCard} variants={fadeUp} custom={i}
-                initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
+              <motion.article key={p.name} className={styles.productCard} variants={fadeUp} custom={i}
+                initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}
+                data-previewing={preview?.name === p.name}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse" && window.matchMedia("(any-hover: hover)").matches && p.preview && !reducedMotion) {
+                    const { top, width } = event.currentTarget.getBoundingClientRect();
+                    const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+                    const videoHeight = (width - 16) * 1646 / 3840;
+                    const shift = Math.max(0, headerBottom + 8 - (top + 12 - videoHeight));
+                    setPreview({ name: p.name, shift: Math.min(shift, videoHeight - 12) });
+                  }
+                }}
+                onPointerLeave={() => setPreview((current) => current?.name === p.name ? null : current)}>
+                <AnimatePresence>
+                  {p.preview && preview?.name === p.name && !reducedMotion && (
+                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.24 }}
+                      className={styles.productPreview} style={{ bottom: `calc(100% - ${12 + preview.shift}px)` }} aria-hidden="true">
+                      <video src={p.preview} autoPlay loop muted playsInline />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
                 <span className={styles.productKind}>{copy(p.kind)}</span>
-                <h3 className={styles.robotBrand}><span className={styles.productLogo} data-brand={p.name}><img src={p.logo} width="40" height="40" alt="" /></span>{copy(p.name)}</h3>
+                <h3 className={styles.robotBrand}>
+                  {p.name === "Abrody" ? (
+                    <button type="button" className={styles.productLogo} aria-label={copy("Abrody word cards")}
+                      onClick={() => { setPreview(null); setCardTrigger((current) => current + 1); }}>
+                      <img src={p.logo} width="40" height="40" alt="" />
+                    </button>
+                  ) : (
+                    <span className={styles.productLogo} data-brand={p.name}><img src={p.logo} width="40" height="40" alt="" /></span>
+                  )}
+                  {copy(p.name)}
+                </h3>
                 <p>{copy(p.body)}</p>
+                {p.name === "Abrody" && cardTrigger > 0 && (
+                  <motion.div className={styles.productCardFan} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                    <CardFan cards={abrodyCards.map((card) => ({ ...card, alt: copy(card.alt) }))}
+                      label={copy("Abrody word cards")} trigger={cardTrigger} size="clamp(54px, 8vw, 108px)" />
+                  </motion.div>
+                )}
                 <div className={styles.productLinks}>
                   {p.links.map((l) => (
                     <a key={l.href} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined}

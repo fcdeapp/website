@@ -113,9 +113,10 @@ type Props = {
   onWordsAway?: (away: boolean) => void;
   /** Card width (any CSS length); the default suits the home hero. */
   size?: string;
+  trigger?: number;
 };
 
-export default function CardFan({ cards, label, words, onWordsAway, size }: Props) {
+export default function CardFan({ cards, label, words, onWordsAway, size, trigger }: Props) {
   const controls = useAnimationControls();
   const reduced = useReducedMotion();
   const running = useRef(false);
@@ -179,12 +180,16 @@ export default function CardFan({ cards, label, words, onWordsAway, size }: Prop
     running.current = false;
   }, [controls, reduced, measure, onWordsAway]);
 
+  useEffect(() => {
+    if (trigger) void play();
+  }, [trigger, play]);
+
   return (
     <div
       className={styles.cardStage}
       aria-label={label}
-      onPointerEnter={(e) => { if (e.pointerType === "mouse" || e.pointerType === "pen") void play(); }}
-      onClick={() => void play()}
+      onPointerEnter={(e) => { if (trigger === undefined && (e.pointerType === "mouse" || e.pointerType === "pen")) void play(); }}
+      onClick={trigger === undefined ? () => void play() : undefined}
     >
       <div ref={fan} className={styles.cardFan} style={size ? ({ "--card": size } as React.CSSProperties) : undefined}>
         {[...shown, ...more].map((card) => {
