@@ -1406,7 +1406,6 @@
 .site .roundTrigger:focus-visible { outline: none !important; }
 .site .roundTrigger:focus-visible .roundCircle { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-.overview { max-width: 1600px; margin: 44px auto 0; padding: 0 5%; display: flex; gap: 26px; }
 
 .archiveShelf { width: 90%; max-width: 1296px; margin: 72px auto 24px; scroll-margin-top: 100px; }
 .archiveShelf .roundTrigger { scroll-margin-top: 110px; }
@@ -1416,7 +1415,6 @@
 .site .archivePanelHeading button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgb(23 29 30 / .06); cursor: pointer; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
 .site .archivePanelHeading button:hover { transform: rotate(90deg); }
 @media (max-width: 767px) {
-  .overview { margin-top: 28px; padding: 0 6%; gap: 18px; }
   .roundTriggers { gap: 18px 14px; }
   .site .roundTrigger { min-width: 60px; }
   .roundCircle { width: 52px; height: 52px; }
@@ -1426,18 +1424,12 @@
 }
 @media (prefers-reduced-motion: reduce) { .roundCircle, .roundLabel, .site .archivePanelHeading button { transition: none; } }
 /* Inside an open record, the panel heading already names it: drop the first section's top gap and rule. */
-.archivePanel > div > :first-child { padding-top: 8px; }
-.archivePanel > div > :first-child .sectionHeading:first-child { border-top: 0; padding-top: 0; }
+.archivePanel > :nth-child(2) { padding-top: 8px; }
+.archivePanel > :nth-child(2) .sectionHeading:first-child { border-top: 0; padding-top: 0; }
 .archiveShelf .archiveReveal > div { padding-top: 0; }
 @media (max-width: 767px) { .islandDock .roundTriggers { gap: 16px 8px; } .islandDock .roundTrigger { min-width: 58px; } }
 
 /* ── Hardware status ── */
-.engSummary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 32px; }
-.engSummary > div { padding: 20px 22px; border-radius: 24px; background: #f7f8f8; }
-.engSummary span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-.engSummary b { font-size: 30px; font-weight: 500; letter-spacing: -1px; }
-.engSummary small { font-size: 13px; font-weight: 400; margin-left: 3px; color: var(--muted); letter-spacing: 0; }
-.site .engPending { color: var(--accent); }
 .engPanel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
 .engPanelWide { min-width: 0; }
 .engFigure { margin: 0; }
@@ -1480,28 +1472,26 @@
   .engPanel, .engColumns { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 767px) {
-  .engSummary { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .engSummary > div { padding: 16px; border-radius: 18px; }
-  .engSummary b { font-size: 24px; }
   .engFacts > div { grid-template-columns: 92px 1fr; gap: 10px; font-size: 12px; }
   .engChecks li { grid-template-columns: 1fr 56px; }
   .engChecks .engBar { grid-column: 1 / -1; grid-row: 2; }
 }
 
-.archiveSummary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
-  border-top: 1px solid #e5e7eb;
-  cursor: pointer;
-  list-style: none;
-}
-.archiveSummary::-webkit-details-marker { display: none; }
-.archiveSummary svg { transition: transform .24s ease; }
-.archiveShelf[open] > .archiveSummary svg { transform: rotate(180deg); }
-.evolutionWorkspace { scroll-margin-top: 96px; }
-@media (prefers-reduced-motion: reduce) {
-  .archiveSummary svg { transition: none; }
+.archiveShelf .evolutionWorkspace { scroll-margin-top: 96px; }
+
+/* ── Calmer top level ── */
+.site .sectionLede { max-width: 640px; color: var(--muted); font-size: 15px; line-height: 1.8; margin: -28px 0 28px; }
+.archiveShelf { margin: 40px auto 24px; padding-top: 36px; border-top: 1px solid var(--rule); }
+.archiveOpener { display: flex; }
+.archiveTray { overflow: hidden; }
+.archiveTray > .roundTriggers { padding: 26px 0 6px 18px; margin-left: 28px; border-left: 1px dashed #d5d9d8; }
+.archiveTray .roundTrigger { transform-origin: 50% 30%; }
+/* A small spring when an island opens, so the press feels physical. */
+.site .roundTrigger[aria-expanded="true"] .roundCircle { animation: islandPop .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes islandPop { 0% { transform: scale(.9); } 60% { transform: scale(1.14); } 100% { transform: scale(1.08); } }
+.islandPanel, .archivePanel { will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .site .roundTrigger[aria-expanded="true"] .roundCircle { animation: none; } }
+@media (max-width: 767px) {
+  .site .sectionLede { margin-top: -16px; font-size: 14px; }
+  .archiveTray > .roundTriggers { margin-left: 24px; padding-left: 12px; }
 }

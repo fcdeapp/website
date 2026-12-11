@@ -148,3 +148,30 @@ export function CountUp({ value }: { value: string }) {
   }, [inView, reduce, target, digits, value]);
   return <span ref={ref}>{value}</span>;
 }
+
+/* Island pop-out presets, shared by the tool docks and the archive. */
+const spring = { type: "spring", stiffness: 420, damping: 32, mass: 0.8 } as const;
+const height = { duration: 0.42, ease } as const;
+const none = { duration: 0 } as const;
+/** Height wrapper for a panel: grows to fit, then the inner card springs in. */
+export const popPanel = (reduce: boolean | null) => ({
+  initial: { height: 0, opacity: 0 },
+  animate: { height: "auto", opacity: 1, transition: reduce ? none : { height, opacity: { duration: 0.2 } } },
+  exit: { height: 0, opacity: 0, transition: reduce ? none : { height: { duration: 0.3, ease }, opacity: { duration: 0.15 } } },
+});
+/** The card itself: rises out of the island with a slight scale, like it is being lifted out. */
+export const springIn = (reduce: boolean | null) => ({
+  initial: reduce ? false : ({ opacity: 0, y: -14, scale: 0.965 } as const),
+  animate: { opacity: 1, y: 0, scale: 1, transition: reduce ? none : spring },
+  style: { transformOrigin: "24px 0px" },
+});
+/** A row of islands that unfolds from its parent island. */
+export const popTray = (reduce: boolean | null) => ({
+  initial: { height: 0, opacity: 0 },
+  animate: { height: "auto", opacity: 1, transition: reduce ? none : { height: { duration: 0.36, ease }, opacity: { duration: 0.18 } } },
+  exit: { height: 0, opacity: 0, transition: reduce ? none : { height: { duration: 0.28, ease }, opacity: { duration: 0.12 } } },
+});
+export const popItem = (reduce: boolean | null) => ({
+  hidden: reduce ? { opacity: 1 } : { opacity: 0, scale: 0.55, y: -10 },
+  show: { opacity: 1, scale: 1, y: 0, transition: reduce ? none : { type: "spring", stiffness: 520, damping: 24, mass: 0.7 } },
+});

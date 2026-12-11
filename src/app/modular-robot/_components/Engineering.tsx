@@ -176,12 +176,9 @@ export default function Engineering({ lang }: { lang: "ko" | "en" }) {
   return (
     <section id="engineering" className={s.section}>
       <div className={s.sectionHeading} data-reveal><span>{t("하드웨어", "Hardware")}</span><h2>{t("설계에서 제작까지, 지금 어디쯤인지.", "From design to build: where things stand.")}</h2></div>
-      <div className={s.engSummary} data-reveal-group>
-        <div><span>{t("목표 하중", "Target load")}</span><b>{req.payloadKg}<small> kg</small></b></div>
-        <div><span>{t("모듈", "Modules")}</span><b>{req.modules}<small>{t("개", "")}</small></b></div>
-        <div><span>{t("예산 한도", "Budget cap")}</span><b>{en ? (req.budgetKrw / 1e6).toFixed(1) : (req.budgetKrw / 10000).toLocaleString()}<small>{t("만 원", "M KRW")}</small></b></div>
-        <div><span>{t("발주", "Ordering")}</span><b className={s.engPending}>{t("전", "Not yet")}</b></div>
-      </div>
+      <p className={s.sectionLede} data-reveal>{t(
+        `목표는 ${req.payloadKg} kg 가구를 네 모듈로 옮기는 것입니다. 설계와 계산을 진행 중이고, 아직 부품을 주문하지 않았습니다.`,
+        `The goal is to move ${req.payloadKg} kg of furniture with four modules. Design and calculations are under way; no parts have been ordered yet.`)}</p>
       <IslandDock label={t("하드웨어 현황", "Hardware status")} closeLabel={t("닫기", "Close")} items={[
         { id: "pcb", label: "PCB", icon: <CircuitBoard size={20} strokeWidth={1.4} />, content: board },
         { id: "shell", label: t("외피", "Exterior"), icon: <Box size={20} strokeWidth={1.4} />, content: shell },
