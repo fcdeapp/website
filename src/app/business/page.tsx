@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, MotionConfig, useReducedMotion, Variants } from "framer-motion";
 import CardFan from "../../components/CardFan";
+import { ExamSheets, LiftModules } from "./_components/ProductMotion";
 import styles from "../../styles/pages/Business.module.css";
 
 const fadeUp: Variants = {
@@ -22,6 +23,7 @@ const products = [
     name: "Abrody",
     preview: "/videos/business/abrody.mp4",
     logo: "/brand/abrody-coral-mark.svg",
+    motionLabel: "Abrody word cards",
     kind: "Language learning",
     body: "Turns everyday photos and moments into words, short exercises and conversation practice.",
     links: [
@@ -33,6 +35,7 @@ const products = [
     name: "Silmo",
     preview: "/videos/business/silmo.mp4",
     logo: "/brand/silmo-mark.svg",
+    motionLabel: "Silmo mock exam papers",
     kind: "Learning support",
     body: "Textbooks and mock exams for Integrated Social Studies and Integrated Science.",
     links: [{ label: "Visit Silmo", href: "/silmo" }],
@@ -40,6 +43,7 @@ const products = [
   {
     name: "DEULSO ROBOTICS",
     logo: "/modular-robot/deulso-logo.svg",
+    motionLabel: "Four DEULSO modules lifting and carrying a cabinet",
     kind: "Robotics research",
     body: "A robotics project developing modules that work together to lift, support and move heavy furniture during a move.",
     links: [{ label: "Visit DEULSO ROBOTICS", href: "/modular-robot" }],
@@ -48,6 +52,7 @@ const products = [
     name: "Daewanggorae",
     preview: "/videos/business/daewanggorae.mp4",
     logo: "/brand/whale-sweep-white.svg",
+    motionLabel: "Daewanggorae mock exam papers",
     kind: "Medical education",
     body: "Textbooks and mock exams for medical school courses, the Korean Medical Licensing Examination, and MDEET.",
     links: [{ label: "Visit Daewanggorae", href: "/daewanggorae" }],
@@ -78,7 +83,12 @@ export default function Company() {
   const { copy } = useAbrodyLanguage();
   const reducedMotion = useReducedMotion();
   const [preview, setPreview] = useState<{ name: string; height: number } | null>(null);
-  const [cardTrigger, setCardTrigger] = useState(0);
+  // How many times each logo has been pressed; a change replays that card's motion.
+  const [motionTrigger, setMotionTrigger] = useState<Record<string, number>>({});
+  const playMotion = (name: string) => {
+    setPreview(null);
+    setMotionTrigger((current) => ({ ...current, [name]: (current[name] ?? 0) + 1 }));
+  };
   const [openSection, setOpenSection] = useState<"company" | "history" | "contact" | null>(null);
   const toggleSection = (section: "company" | "history" | "contact") => {
     setOpenSection((current) => (current === section ? null : section));
@@ -116,21 +126,22 @@ export default function Company() {
                 </AnimatePresence>
                 <span className={styles.productKind}>{copy(p.kind)}</span>
                 <h3 className={styles.robotBrand}>
-                  {p.name === "Abrody" ? (
-                    <button type="button" className={styles.productLogo} aria-label={copy("Abrody word cards")}
-                      onClick={() => { setPreview(null); setCardTrigger((current) => current + 1); }}>
-                      <img src={p.logo} width="40" height="40" alt="" />
-                    </button>
-                  ) : (
-                    <span className={styles.productLogo} data-brand={p.name}><img src={p.logo} width="40" height="40" alt="" /></span>
-                  )}
+                  <button type="button" className={styles.productLogo} data-brand={p.name} aria-label={copy(p.motionLabel)}
+                    onClick={() => playMotion(p.name)}>
+                    <img src={p.logo} width="40" height="40" alt="" />
+                  </button>
                   {copy(p.name)}
                 </h3>
                 <p>{copy(p.body)}</p>
-                {p.name === "Abrody" && cardTrigger > 0 && (
+                {(motionTrigger[p.name] ?? 0) > 0 && (
                   <motion.div className={styles.productCardFan} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                    <CardFan cards={abrodyCards.map((card) => ({ ...card, alt: copy(card.alt) }))}
-                      label={copy("Abrody word cards")} trigger={cardTrigger} size="clamp(54px, 8vw, 108px)" />
+                    {p.name === "Abrody" && (
+                      <CardFan cards={abrodyCards.map((card) => ({ ...card, alt: copy(card.alt) }))}
+                        label={copy(p.motionLabel)} trigger={motionTrigger[p.name]} size="clamp(54px, 8vw, 108px)" />
+                    )}
+                    {p.name === "Silmo" && <ExamSheets track="silmo" trigger={motionTrigger[p.name]} label={copy(p.motionLabel)} />}
+                    {p.name === "Daewanggorae" && <ExamSheets track="daewanggorae" trigger={motionTrigger[p.name]} label={copy(p.motionLabel)} />}
+                    {p.name === "DEULSO ROBOTICS" && <LiftModules trigger={motionTrigger[p.name]} label={copy(p.motionLabel)} />}
                   </motion.div>
                 )}
                 <div className={styles.productLinks}>

@@ -1673,3 +1673,53 @@ button.productLogo:focus-visible {
   padding: 22px 8px;
   overflow: hidden;
 }
+
+/* Logo-triggered motion for Silmo, Daewanggorae and DEULSO (src/app/business/_components/ProductMotion.tsx). */
+.motionStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheetPile {
+  --sheet: clamp(54px, 7.4vw, 96px);
+  position: relative;
+  width: 100%;
+  height: calc(var(--sheet) * var(--sheet-ratio) * 1.12);
+}
+
+.sheet {
+  position: absolute;
+  left: calc(50% - var(--sheet) / 2);
+  top: calc(50% - var(--sheet) * var(--sheet-ratio) / 2);
+  width: var(--sheet);
+  aspect-ratio: 1 / var(--sheet-ratio);
+  overflow: hidden;
+  border-radius: 3px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08), 0 8px 20px -10px rgba(17, 24, 39, 0.28);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.sheet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sheetMark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.liftScene {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  overflow: visible;
+}
