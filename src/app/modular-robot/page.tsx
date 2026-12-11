@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { motion, MotionConfig } from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -20,6 +21,7 @@ import { localize } from "./_data/localize";
 import Model from "./_components/Model";
 import evidence from "./_data/evidence.json";
 import s from "./robot.module.css";
+import { CountUp, HeroLayer, HeroVisual, ScrollProgress, heroContainer, heroItem, heroLine, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
   ["latest", "최신 현황"],
   ["apartments", "단지별 시험"],
@@ -84,12 +86,17 @@ export default function Page() {
       ? evidence.cases
       : evidence.cases.filter((c) => c.scene === filter);
   const passed = cases.filter((c) => c.screening).length;
+  const root = useRef<HTMLDivElement>(null);
+  useScrollReveal(root, lang);
+  const scrolled = useScrolled();
   return localize(
-    <div className={s.site}>
+    <MotionConfig reducedMotion="user">
+    <div className={s.site} ref={root}>
+      <ScrollProgress />
       <a href="#content" className={s.skip}>
         본문으로 이동
       </a>
-      <header className={s.header}>
+      <header className={s.header} data-scrolled={scrolled}>
         <a href="/modular-robot/" className={s.wordmark} aria-label="들소 · DEULSO ROBOTICS">
           <img src="/modular-robot/deulso-logo.svg" width="48" height="30" alt="" />
           <span className={s.brandName}>DEULSO<span>ROBOTICS</span></span>
@@ -129,40 +136,41 @@ export default function Page() {
       </header>
       <main id="content">
         <section className={s.hero}>
-          <div className={s.heroText}>
-            <p className={s.intro}>이사를 돕는 로봇 연구</p>
+          <motion.div className={s.heroText} variants={heroContainer} initial="hidden" animate="visible">
+            <motion.p className={s.intro} variants={heroItem}>이사를 돕는 로봇 연구</motion.p>
             <h1>
-              무거운 가구를,
-              <br />
-              함께 움직이도록.
+              <span className={s.lineMask}><motion.span variants={heroLine}>무거운 가구를,</motion.span></span>
+              <span className={s.lineMask}><motion.span variants={heroLine}>함께 움직이도록.</motion.span></span>
             </h1>
-            <p className={s.heroDescription}>
+            <motion.p className={s.heroDescription} variants={heroItem}>
               가구 아래의 작은 모듈들이 함께 움직이며,
               <br className={s.desktopBreak} /> 이사 현장의 운반을 돕는 로봇을 연구합니다.
-            </p>
-            <a href="#latest" className={s.textLink}>
+            </motion.p>
+            <motion.a href="#latest" className={s.textLink} variants={heroItem}>
               최신 연구 결과 살펴보기 <ArrowDown size={17} />
-            </a>
-            <div className={s.heroFoot}>
+            </motion.a>
+            <motion.div className={s.heroFoot} variants={heroItem}>
               <span>설계 · 제어 · 시뮬레이션</span>
               <span>2026 — 연구 진행 중</span>
-            </div>
-          </div>
-          <div className={s.heroVisual}>
-            <img
-              src="/modular-robot/assembly-1200.webp"
-              alt="MuJoCo의 침대 인양 모델을 바탕으로 제작한 로봇 시각화"
-              srcSet="/modular-robot/assembly-640.webp 640w, /modular-robot/assembly-1200.webp 1200w, /modular-robot/assembly-1600.webp 1600w"
-              sizes="(max-width: 767px) 88vw, 55vw"
-              fetchPriority="high"
-            />
+            </motion.div>
+          </motion.div>
+          <HeroVisual>
+            <HeroLayer>
+              <img
+                src="/modular-robot/assembly-1200.webp"
+                alt="MuJoCo의 침대 인양 모델을 바탕으로 제작한 로봇 시각화"
+                srcSet="/modular-robot/assembly-640.webp 640w, /modular-robot/assembly-1200.webp 1200w, /modular-robot/assembly-1600.webp 1600w"
+                sizes="(max-width: 767px) 88vw, 55vw"
+                fetchPriority="high"
+              />
+            </HeroLayer>
             <span className={s.visualIndex}>v1.0.2 / 이전 인양 설계</span>
             <span className={s.visualCaption}>
               이전 설계의 시각화 · 최신 저상형 구조와 다릅니다
             </span>
-          </div>
+          </HeroVisual>
         </section>
-        <nav className={s.overview} aria-label="프로젝트 둘러보기" onClick={(event) => { const link = (event.target as HTMLElement).closest("a"); if (link && link.hash !== "#latest") { setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); } }}>
+        <nav className={s.overview} data-reveal-group aria-label="프로젝트 둘러보기" onClick={(event) => { const link = (event.target as HTMLElement).closest("a"); if (link && link.hash !== "#latest") { setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); } }}>
           <a href="#system"><span>구조</span><small>네 모듈의 역할</small><ArrowDown size={16} /></a>
           <a href="#motion"><span>3D 모델</span><small>자세와 움직임 살펴보기</small><ArrowDown size={16} /></a>
           <a href="#latest"><span>연구 결과</span><small>확인한 것과 남은 과제</small><ArrowDown size={16} /></a>
@@ -172,7 +180,7 @@ export default function Page() {
         <IslandArchive id="archive103" title={lang === "ko" ? "1.0.3 운반 시험 기록" : "1.0.3 transport results"}><Latest lang={lang} /></IslandArchive>
         <IslandArchive id="site-records" targets={["apartments"]} title={lang === "ko" ? "아홉 단지의 시험 살펴보기" : "Explore nine apartment sites"}><Apartments lang={lang} /></IslandArchive>
         <IslandArchive id="archive102" targets={["system","motion","evidence","development","collaboration"]} title={lang === "ko" ? "이전 설계와 연구 기록 · 1.0.2" : "Previous design and research · 1.0.2"}>
-        <div className={s.introduction}>
+        <div className={s.introduction} data-reveal-group>
           <p>
             하나의 큰 기계 대신,
             <br />
@@ -186,12 +194,12 @@ export default function Page() {
           </p>
         </div>
         <section id="system" className={s.section}>
-          <div className={s.sectionHeading}>
+          <div className={s.sectionHeading} data-reveal>
             <span>01</span>
             <h2>네 모듈은 어떻게 함께 일할까요?</h2>
             <p>각자의 역할, 하나의 시스템</p>
           </div>
-          <div className={s.systemGrid}>
+          <div className={s.systemGrid} data-reveal-group>
             {[
               [
                 "01—02",
@@ -222,13 +230,13 @@ export default function Page() {
           </div>
         </section>
         <section id="motion" className={s.motionSection}>
-          <div className={s.sectionHeading}>
+          <div className={s.sectionHeading} data-reveal>
             <span>02</span>
             <h2>직접 돌려보는 들소</h2>
             <p>실제 모델을 직접 살펴보세요</p>
           </div>
           <Model lang={lang} />
-          <div className={s.motionBelow}>
+          <div className={s.motionBelow} data-reveal-group>
             <h3>
               천천히 장력을 만들고,
               <br />
@@ -259,14 +267,14 @@ export default function Page() {
           </div>
         </section>
         <section id="evidence" className={s.section}>
-          <div className={s.sectionHeading}>
+          <div className={s.sectionHeading} data-reveal>
             <span>03</span>
             <h2>어디까지 확인했을까요?</h2>
             <p>
               {evidence.engine} · {evidence.validatedAt}
             </p>
           </div>
-          <div className={s.resultIntro}>
+          <div className={s.resultIntro} data-reveal-group>
             <h3>
               65°를 향한
               <br />한 번의 인양.
@@ -277,7 +285,7 @@ export default function Page() {
               장치의 성능을 뜻하지 않습니다.
             </p>
           </div>
-          <div className={s.chart}>
+          <div className={s.chart} data-reveal>
             <div className={s.chartTitle}>
               <span>침대 모델의 시간별 각도</span>
               <span>실제 기록값</span>
@@ -312,7 +320,7 @@ export default function Page() {
                   {t} s
                 </text>
               ))}
-              <path d={path} fill="none" stroke="#b65a3b" strokeWidth="2.5" />
+              <path d={path} pathLength={1} className={s.chartPath} fill="none" stroke="#b65a3b" strokeWidth="2.5" />
               <line
                 x1={48 + (evidence.bed.lock / 95) * 650}
                 x2={48 + (evidence.bed.lock / 95) * 650}
@@ -326,7 +334,7 @@ export default function Page() {
               </text>
             </svg>
           </div>
-          <div className={s.metrics}>
+          <div className={s.metrics} data-reveal-group>
             {[
               ["30.700", "s", "잠금 시점"],
               ["60.002", "s", "잠금 후 관찰"],
@@ -336,13 +344,13 @@ export default function Page() {
               <div key={label}>
                 <span>{label}</span>
                 <p>
-                  {v}
+                  <CountUp value={v} />
                   <small>{unit}</small>
                 </p>
               </div>
             ))}
           </div>
-          <div className={s.matrix}>
+          <div className={s.matrix} data-reveal-group>
             <div>
               <h3>통과와 실패를 함께 봅니다.</h3>
               <p>
@@ -377,6 +385,7 @@ export default function Page() {
               <div className={s.resultLegend}><span>● 통과</span><span>／ 미달</span></div>
               <div
                 className={s.testDots}
+                data-reveal-group
                 role="img"
                 aria-label={
                   lang === "ko"
@@ -399,7 +408,7 @@ export default function Page() {
               </p>
             </div>
           </div>
-          <div className={s.accordion}>
+          <div className={s.accordion} data-reveal-group>
             {questions.map(([q, a], i) => (
               <article key={q}>
                 <button
@@ -423,12 +432,12 @@ export default function Page() {
           </div>
         </section>
         <section id="development" className={s.development}>
-          <div className={s.sectionHeading}>
+          <div className={s.sectionHeading} data-reveal>
             <span>04</span>
             <h2>다음 설계로 이어지는 질문</h2>
             <p>진행 중인 개발 과제</p>
           </div>
-          <div className={s.roadmap}>
+          <div className={s.roadmap} data-reveal-group>
             {[
               [
                 "초기 하중 지지",
@@ -457,7 +466,7 @@ export default function Page() {
               </article>
             ))}
           </div>
-          <aside className={s.designNote}>
+          <aside className={s.designNote} data-reveal>
             <Check size={18} />
             <p>
               외피 16개 파트의 메시 경계 검사는 완료했습니다. 조립·강도·열·공차
@@ -467,7 +476,7 @@ export default function Page() {
         </section>
         <Details lang={lang} />
         </IslandArchive>
-        <section className={s.closing}>
+        <section className={s.closing} data-reveal-group>
           <p>
             더 작은 단위로.
             <br />더 정교한 협력으로.
@@ -492,7 +501,8 @@ export default function Page() {
           <br />© {new Date().getFullYear()} FacadeConnect Co., Ltd.
         </small>
       </footer>
-    </div>,
+    </div>
+    </MotionConfig>,
     lang,
   );
 }
