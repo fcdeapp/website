@@ -1,7 +1,7 @@
 "use client";
 import { Children, isValidElement, useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import s from "../robot.module.css";
 
 export type ArchiveItemProps = { id: string; label: string; caption: string; icon: ReactNode; targets?: string[]; children: ReactNode };
@@ -12,6 +12,7 @@ export function ArchiveItem(props: ArchiveItemProps) { return <>{props.children}
 export default function ArchiveIslands({ children, title, closeLabel }: { children: ReactNode; title: string; closeLabel: string }) {
   const items = Children.toArray(children).filter(isValidElement).map((c) => (c as ReactElement<ArchiveItemProps>).props);
   const [active, setActive] = useState<string | null>(null);
+  const shelf = useRef<HTMLDetailsElement>(null);
   const reduce = useReducedMotion();
   const buttons = useRef(new Map<string, HTMLButtonElement>());
   const itemsRef = useRef(items);
@@ -27,6 +28,7 @@ export default function ArchiveIslands({ children, title, closeLabel }: { childr
       const target = location.hash.slice(1);
       const item = itemsRef.current.find((i) => i.id === target || i.targets?.includes(target));
       if (!item) return;
+      if (shelf.current) shelf.current.open = true;
       // Scroll once the panel has finished opening, so the anchor no longer moves.
       pending.current = target;
       setActive((current) => {
@@ -42,8 +44,8 @@ export default function ArchiveIslands({ children, title, closeLabel }: { childr
   const selected = items.find((i) => i.id === active);
   const close = () => { const previous = active; setActive(null); if (previous) buttons.current.get(previous)?.focus(); };
   return (
-    <section className={s.archiveShelf} aria-label={title} onKeyDown={(e) => { if (e.key === "Escape" && active) close(); }}>
-      <p className={s.archiveShelfTitle}>{title}</p>
+    <details ref={shelf} id="research-archive" className={s.archiveShelf} onToggle={(event) => { if (!event.currentTarget.open) setActive(null); }} aria-label={title} onKeyDown={(e) => { if (e.key === "Escape" && active) close(); }}>
+      <summary className={s.archiveSummary}>{title}<ChevronDown size={17} strokeWidth={1.5} aria-hidden="true" /></summary>
       <div className={s.roundTriggers} data-reveal-group>
         {items.map((item) => (
           <button
@@ -86,6 +88,6 @@ export default function ArchiveIslands({ children, title, closeLabel }: { childr
           </motion.div>
         )}
       </AnimatePresence>
-    </section>
+    </details>
   );
 }

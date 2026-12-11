@@ -31,14 +31,10 @@ import evidence from "./_data/evidence.json";
 import s from "./robot.module.css";
 import { CountUp, HeroLayer, HeroVisual, ScrollProgress, heroContainer, heroItem, heroLine, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
-  ["latest", "최신 현황"],
-  ["engineering", "하드웨어"],
-  ["apartments", "단지별 시험"],
-  ["system", "이전 설계"],
-  ["motion", "움직임"],
-  ["evidence", "검증 기록"],
-  ["development", "개발 과제"],
-  ["collaboration", "협력 문의"],
+  ["latest", "최신 현황", "Latest results"],
+  ["engineering", "하드웨어", "Hardware"],
+  ["motion", "3D 모델", "3D model"],
+  ["research-archive", "이전 연구 기록", "Research archive"],
 ];
 const phases = [
   ["PRECHECK", "준비", "모듈과 인양 조건을 확인합니다."],
@@ -111,9 +107,9 @@ export default function Page() {
           <span className={s.brandName}>DEULSO<span>ROBOTICS</span></span>
         </a>
         <nav aria-label="주요 메뉴" className={menu ? s.navOpen : s.nav}>
-          {sections.map(([id, label]) => (
+          {sections.map(([id, label, english]) => (
             <a key={id} href={"#" + id} onClick={() => { setMenu(false); setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); }}>
-              {label}
+              {lang === "ko" ? label : english}
             </a>
           ))}
         </nav>
@@ -181,16 +177,17 @@ export default function Page() {
         </section>
         <nav className={s.overview} data-reveal-group aria-label="프로젝트 둘러보기" onClick={(event) => { const link = (event.target as HTMLElement).closest("a"); if (link && link.hash !== "#latest") { setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); } }}>
           <a href="#latest" className={s.roundTrigger}><span className={s.roundCircle} aria-hidden="true"><ChartSpline size={21} strokeWidth={1.4} /></span><span className={s.roundLabel}>연구 결과</span></a>
-          <a href="#system" className={s.roundTrigger}><span className={s.roundCircle} aria-hidden="true"><Boxes size={21} strokeWidth={1.4} /></span><span className={s.roundLabel}>구조</span></a>
+          <a href="#engineering" className={s.roundTrigger}><span className={s.roundCircle} aria-hidden="true"><Boxes size={21} strokeWidth={1.4} /></span><span className={s.roundLabel}>구조</span></a>
           <a href="#motion" className={s.roundTrigger}><span className={s.roundCircle} aria-hidden="true"><Rotate3d size={21} strokeWidth={1.4} /></span><span className={s.roundLabel}>3D 모델</span></a>
         </nav>
         <Evolution lang={lang} />
         <Engineering lang={lang} />
-        <ArchiveIslands title={lang === "ko" ? "지난 기록" : "Earlier records"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
+        <ArchiveIslands title={lang === "ko" ? "이전 연구 기록" : "Research archive"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
+        <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.0.15" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
         <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
         <ArchiveItem id="archive103" icon={<Layers size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.3 운반" : "1.0.3 transport"} caption={lang === "ko" ? "건물 주행" : "Building runs"}><Latest lang={lang} /></ArchiveItem>
         <ArchiveItem id="site-records" targets={["apartments"]} icon={<Building2 size={21} strokeWidth={1.4} />} label={lang === "ko" ? "아홉 단지" : "Nine sites"} caption={lang === "ko" ? "단지별 시험" : "Site trials"}><Apartments lang={lang} /></ArchiveItem>
-        <ArchiveItem id="archive102" targets={["system","motion","evidence","development","collaboration"]} icon={<History size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.2 설계" : "1.0.2 design"} caption={lang === "ko" ? "인양 연구" : "Lift research"}>
+        <ArchiveItem id="archive102" targets={["system","motion-v102","evidence","development","collaboration"]} icon={<History size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.2 설계" : "1.0.2 design"} caption={lang === "ko" ? "인양 연구" : "Lift research"}>
         <div className={s.introduction} data-reveal-group>
           <p>
             하나의 큰 기계 대신,
@@ -240,7 +237,7 @@ export default function Page() {
             ))}
           </div>
         </section>
-        <section id="motion" className={s.motionSection}>
+        <section id="motion-v102" className={s.motionSection}>
           <div className={s.sectionHeading} data-reveal>
             <span>02</span>
             <h2>직접 돌려보는 들소</h2>
