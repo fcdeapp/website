@@ -193,9 +193,12 @@ test("hardware status exposes no delivery address, supplier drafts or seller lin
  assert.equal(eng.cost.quoteKrw, null);
  assert.equal(eng.cost.rfqSent, false);
  assert.equal(eng.pcb.erc + eng.pcb.drc + eng.pcb.unconnected, 0);
- assert.ok(eng.materials.checks.some(c => !c.pass), "failed strength checks stay visible");
+ assert.equal(eng.pcb.parity, 0);
+ assert.equal(eng.exterior.version, "1.1.5");
+ assert.equal(eng.exterior.fabricationQualified, false);
+ assert.ok(eng.materials.foldedHeadroomN < 0, "drive limitation stays visible");
  const files = fs.readdirSync(path.join(assets, "engineering")).sort();
- assert.deepEqual(files, ["enclosure-module.webp", "sensor-board-v111.webp"]);
+ assert.deepEqual(files, ["enclosure-module.webp", "enclosure-v115-folded.webp", "enclosure-v115-lifted.webp", "enclosure-v115-service.webp", "sensor-board-v111.webp", "sensor-schematic-v111.webp"]);
  assert.ok(!fs.readdirSync(assets, { recursive: true }).some(f => /\.(kicad_\w+|gbr|g[tb][lso]|drl|step|stl|blend)$/i.test(String(f))), "no CAD or fabrication source in public assets");
 });
 

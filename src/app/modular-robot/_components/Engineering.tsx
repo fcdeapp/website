@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { CircuitBoard, Box, Layers3, Receipt } from "lucide-react";
 import IslandDock from "./IslandDock";
 import e from "../_data/engineering.json";
@@ -7,20 +8,12 @@ import s from "../robot.module.css";
 const checkNames: Record<string, [string, string]> = {
   link_net_section_eccentric_yield: ["가위 링크 단면 항복", "Link section yield"],
   link_pinned_Euler: ["가위 링크 좌굴", "Link buckling"],
-  "20mm_pin_bending_plus_double_shear": ["20 mm 핀 굽힘·전단", "20 mm pin bending and shear"],
+  pin_bending_plus_double_shear: ["핀 굽힘·전단", "Pin bending and shear"],
   pin_hole_bearing: ["핀 구멍 지압", "Pin hole bearing"],
   shaft_Kt2_combined: ["회전축 복합 응력", "Rotation shaft stress"],
   four_M10_8_8_thread_shear: ["M10 볼트 4개 나사 전단", "Four M10 bolts, thread shear"],
   candidate_screw_static: ["볼스크루 정하중", "Ball screw static load"],
   ladder_RHS100x50x4_yield: ["사다리 각관 항복", "Ladder tube yield"],
-};
-const partNames: Record<string, [string, string]> = {
-  motor_mount_WGM58_BL5774B: ["모터 브래킷", "Motor bracket"],
-  scissor_link_640_pitch: ["가위 링크 640 mm", "Scissor link, 640 mm"],
-  joint_pin_16: ["관절 핀 16 mm", "Joint pin, 16 mm"],
-  electronics_cover_base: ["전장 커버 본체", "Electronics cover base"],
-  electronics_cover_lid: ["전장 커버 뚜껑", "Electronics cover lid"],
-  electronics_cover_insert_coupon: ["인서트 시험편", "Insert test coupon"],
 };
 const costNames: Record<string, [string, string]> = {
   lift_motor: ["승강 모터", "Lift motors"],
@@ -44,13 +37,20 @@ export default function Engineering({ lang }: { lang: "ko" | "en" }) {
   const t = (ko: string, eng: string) => (en ? eng : ko);
   const won = (v: number) => (en ? `KRW ${v.toLocaleString("en-US")}` : `${v.toLocaleString("ko-KR")}원`);
   const { pcb, exterior, materials, cost, requirements: req } = e;
-  const failed = materials.checks.filter((c) => !c.pass);
+  const [exteriorView, setExteriorView] = useState("folded");
+  const exteriorViews = [
+    { id: "folded", name: t("접힘", "Folded") },
+    { id: "lifted", name: t("상승", "Lifted") },
+    { id: "service", name: t("정비", "Service") },
+  ];
+  const viewName = exteriorViews.find((view) => view.id === exteriorView)?.name;
+  const passed = materials.checks.filter((check) => check.pass).length;
 
   const board = (
     <div className={s.engPanel}>
       <figure className={s.engFigure}>
         <img src="/modular-robot/engineering/sensor-board-v111.webp" width={880} height={880} loading="lazy" alt={t("센서 분배 PCB v1.1.1 상면. 왼쪽 16핀 커넥터에서 오른쪽 2핀 커넥터 8개로 배선이 이어집니다.", "Top of the v1.1.1 sensor distribution board. Traces run from a 16-pin connector on the left to eight 2-pin connectors on the right.")} />
-        <figcaption>{t("KiCad 상면 렌더 · 실물 사진이 아닙니다", "KiCad top render, not a photo")}</figcaption>
+        <figcaption>{t("KiCad 기판 상면", "KiCad board top view")} · <a href="/modular-robot/engineering/sensor-schematic-v111.webp">{t("회로도 보기", "View schematic")}</a></figcaption>
       </figure>
       <div>
         <p className={s.engLead}>{t(
@@ -61,7 +61,7 @@ export default function Engineering({ lang }: { lang: "ko" | "en" }) {
           [t("버전", "Revision"), `v${pcb.version} · KiCad ${pcb.kicad}`],
           [t("기판", "Board"), `${pcb.boardMm.join(" × ")} mm · ${pcb.layers}${t("층", " layers")} · ${pcb.stack}`],
           [t("신호 한도", "Signal limit"), `${pcb.maxVoltage} V · ${pcb.maxCurrentMa} mA`],
-          [t("검사 결과", "Checks"), t(`ERC ${pcb.erc}건 · DRC ${pcb.drc}건 · 미연결 ${pcb.unconnected}건`, `ERC ${pcb.erc} · DRC ${pcb.drc} · unconnected ${pcb.unconnected}`)],
+          [t("검사 결과", "Checks"), t(`ERC ${pcb.erc}건 · DRC ${pcb.drc}건 · 미연결 ${pcb.unconnected}건 · 회로도 불일치 ${pcb.parity}건`, `ERC ${pcb.erc} · DRC ${pcb.drc} · unconnected ${pcb.unconnected} · schematic mismatches ${pcb.parity}`)],
           [t("구멍", "Drills"), t(`도금 ${pcb.drills.PTH} · 비도금 ${pcb.drills.NPTH}`, `${pcb.drills.PTH} plated · ${pcb.drills.NPTH} non-plated`)],
           [t("배선 개선", "Routing change"), t(`채널당 신호 루프 면적 ${pcb.loopAreaMm2[0].toFixed(1)} → ${pcb.loopAreaMm2[1].toFixed(1)} mm² (${pcb.loopReductionPct.toFixed(0)}% 감소)`, `Loop area per channel ${pcb.loopAreaMm2[0].toFixed(1)} → ${pcb.loopAreaMm2[1].toFixed(1)} mm² (−${pcb.loopReductionPct.toFixed(0)}%)`)],
           [t("커넥터", "Connectors"), pcb.connectors.map((c) => `${c.part} ×${c.qty}`).join(" · ")],
@@ -76,24 +76,27 @@ export default function Engineering({ lang }: { lang: "ko" | "en" }) {
   const shell = (
     <div className={s.engPanel}>
       <figure className={s.engFigure}>
-        <img src="/modular-robot/engineering/enclosure-module.webp" width={960} height={686} loading="lazy" alt={t("모듈 하나를 네 조각 커버로 덮은 외피 검토안 렌더", "Render of one module covered by the four-piece exterior")} />
-        <figcaption>{t(`Blender 검토 장면 · v${exterior.version} 모듈 기준`, `Blender review scene · v${exterior.version} module`)}</figcaption>
+        <div className={s.engViews} role="group" aria-label={t("외피 보기", "Enclosure views")}>
+          {exteriorViews.map((view) => (
+            <button key={view.id} type="button" aria-pressed={view.id === exteriorView} onClick={() => setExteriorView(view.id)}>{view.name}</button>
+          ))}
+        </div>
+        <img src={`/modular-robot/engineering/enclosure-v115-${exteriorView}.webp`} width={1376} height={900} loading="lazy" alt={t(`들소 외피 · ${viewName}`, `Deulso enclosure · ${viewName}`)} />
+        <figcaption>Blender · v{exterior.version}</figcaption>
       </figure>
       <div>
         <p className={s.engLead}>{t(
-          `모듈 하나를 커버 네 조각으로 덮는 외피를 Blender에서 1:1로 만들었습니다. 네 모듈을 합치면 커버는 ${exterior.covers}개입니다. 형태 검토용이며 제작 도면으로 확정하지 않았습니다.`,
-          `The exterior covers each module with four pieces, modelled 1:1 in Blender. Four modules need ${exterior.covers} covers. It is a form study, not a released drawing.`)}</p>
-        <Stage en={en} steps={[["형상 모델링", "Form modelling", true], ["메시 검사", "Mesh check", exterior.nonmanifold === 0], ["최신 구조에 맞춤", "Fit to current frame", false], ["출력·조립 확인", "Print and fit check", false]]} />
+          "분리형 레일 패널과 조향부·카메라·라이다 보호 커버를 적용했습니다. 정비 장면에서는 상판 아래 센서 PCB와 케이블 통로를 볼 수 있습니다.",
+          "Removable rail panels protect the steering, cameras and lidar. The service view exposes the sensor board and cable passages beneath the lid.")}</p>
         <Facts rows={[
-          [t("커버 한 조각", "One cover"), `${exterior.coverMm.map((v) => v.toFixed(1)).join(" × ")} mm`],
-          [t("두께·모서리", "Wall and radius"), t(`두께 ${exterior.wallMm} mm · 바깥 R${exterior.filletMm[0]} / 안쪽 R${exterior.filletMm[1]}`, `${exterior.wallMm} mm wall · R${exterior.filletMm[0]} outside / R${exterior.filletMm[1]} inside`)],
-          [t("전체 부피", "Total volume"), `${exterior.coverVolumeCm3.toLocaleString()} cm³ (${exterior.covers}${t("개", " covers")})`],
-          [t("메시 검사", "Mesh check"), t(`열린 모서리 ${exterior.nonmanifold}개`, `${exterior.nonmanifold} non-manifold edges`)],
-          [t("전장 커버", "Electronics cover"), exterior.enclosure.slice(0, 2).map((p) => `${t(...(partNames[p.part] ?? [p.part, p.part]))} ${p.mm.join("×")} mm`).join(" · ") + " · PETG"],
+          [t("외피 패널", "Enclosure panels"), String(exterior.panels)],
+          [t("간섭 검사", "Clearance checks"), t(`기록 자세 ${exterior.recordedPoses.toLocaleString()}개 · 추가 정적 자세 ${exterior.staticPoses.toLocaleString()}개`, `${exterior.recordedPoses.toLocaleString()} recorded poses · ${exterior.staticPoses.toLocaleString()} additional static poses`)],
+          [t("모델 간격", "Model clearance"), t(`최소 ${exterior.minimumProxyMm.toFixed(1)} mm · 겹침 패널 ${exterior.panelsWithOverlap}개`, `${exterior.minimumProxyMm.toFixed(1)} mm minimum · ${exterior.panelsWithOverlap} overlapping panels`)],
+          [t("PCB 장착", "Board mounting"), `v${pcb.version} · ${pcb.boardMm.join(" × ")} mm · ${t(`고정 구멍 ${exterior.pcbMountingHoles}개`, `${exterior.pcbMountingHoles} mounting holes`)}`],
         ]} />
         <p className={s.latestNote}>{t(
-          "외피는 이전 인양 구조(1.0.2)에 맞춰 만든 것이라, 지금의 가위식 저상 구조에는 다시 맞춰야 합니다. 볼트 자리, 카메라 창, 케이블 출구도 아직 정하지 않았습니다.",
-          "The exterior was drawn around the earlier lift frame (1.0.2) and has to be refitted to the current low scissor frame. Bolt bosses, camera windows and cable exits are still open.")}</p>
+          "간격은 검사한 자세에서 단순화한 형상으로 계산했습니다. 제작 적합성, 냉각과 센서 시야는 추가 검증이 필요합니다.",
+          "Clearance was measured with simplified geometry at sampled poses. Fabrication fit, cooling and sensor coverage need further validation.")}</p>
       </div>
     </div>
   );
@@ -105,14 +108,13 @@ export default function Engineering({ lang }: { lang: "ko" | "en" }) {
         `With the target raised to ${req.payloadKg} kg, the steel parts are being recalculated. These are first-pass hand calculations; no finite element analysis or physical load test yet.`)}</p>
       <div className={s.engColumns}>
         <div>
-          <h4>{t("부품과 소재", "Parts and materials")}</h4>
-          <ul className={s.engList}>
-            {materials.parts.map((p) => <li key={p.part}><span>{t(...(partNames[p.part] ?? [p.part, p.part]))}</span><span>{p.material} · {p.qty}{t("개", " pcs")}</span></li>)}
-            <li><span>{t("전장 커버", "Electronics cover")}</span><span>PETG · 3D {t("출력", "print")}</span></li>
-          </ul>
-          <p className={s.latestNote}>{t(
-            `강도 기준값은 S355 ${materials.yieldMpa.S355} MPa, 42CrMo4 ${materials.yieldMpa["42CrMo4"]} MPa입니다. 실제 소재 성적서로 확인하기 전까지는 가정값입니다.`,
-            `Yield values assumed: S355 ${materials.yieldMpa.S355} MPa, 42CrMo4 ${materials.yieldMpa["42CrMo4"]} MPa, until confirmed by mill certificates.`)}</p>
+          <h4>{t("주요 치수", "Key dimensions")} · v{materials.version}</h4>
+          <Facts rows={[
+            [t("가위 링크 단면", "Scissor link section"), `${materials.linkMm.join(" × ")} mm`],
+            [t("관절 핀 지름", "Joint pin diameter"), `${materials.pinMm} mm`],
+            [t("회전축 지름", "Shaft diameter"), `${materials.shaftMm} mm`],
+            [t("승강 구동력 한도", "Lift drive limit"), `${materials.liftDriveCapN.toLocaleString()} N`],
+          ]} />
         </div>
         <div>
           <h4>{t(`${req.payloadKg} kg 강도 계산`, `${req.payloadKg} kg strength checks`)}</h4>
@@ -126,15 +128,15 @@ export default function Engineering({ lang }: { lang: "ko" | "en" }) {
             ))}
           </ul>
           <p className={s.latestNote}>{t(
-            `막대 가운데 선이 목표 안전율입니다. ${failed.length}개 항목이 목표에 못 미칩니다${failed.length ? ` (${failed.map((c) => checkNames[c.name]?.[0] ?? c.name).join(", ")})` : ""}.`,
-            `The centre line marks the target safety factor. ${failed.length} check${failed.length === 1 ? "" : "s"} fall short${failed.length ? ` (${failed.map((c) => checkNames[c.name]?.[1] ?? c.name).join(", ")})` : ""}.`)}</p>
+            `가운데 선은 목표 안전율입니다. 계산 기준 충족 ${passed}/${materials.checks.length}개.`,
+            `The centre line marks the target safety factor. ${passed} of ${materials.checks.length} checks meet the target.`)}</p>
         </div>
       </div>
       <aside className={s.engNext}>
-        <strong>{t("다음 수정", "Next change")}</strong>
+        <strong>{t("접힌 자세의 승강 여유", "Lift margin when folded")}</strong>
         <p>{t(
-          `${req.payloadKg} kg 시험에서 침대를 ${materials.latestRollDeg}°까지만 기울이고 멈췄습니다. 다음 버전은 회전축을 무게중심 쪽으로 160 mm 올리고, 24 mm 강판 브래킷을 바깥에 덧댑니다. 구동 토크 한도는 그대로 둡니다.`,
-          `In the ${req.payloadKg} kg test the bed stopped tilting at ${materials.latestRollDeg}°. The next revision raises the rotation axis 160 mm toward the centre of mass and adds 24 mm outboard steel plates, keeping the same drive torque limit.`)}</p>
+          `하중이 전부 매달린 접힘 자세에서 계산상 필요한 힘이 구동 한도를 ${Math.abs(materials.foldedHeadroomN)} N 초과합니다.`,
+          `With the full load suspended in the folded position, the calculated force exceeds the drive limit by ${Math.abs(materials.foldedHeadroomN)} N.`)}</p>
       </aside>
     </div>
   );
@@ -143,8 +145,8 @@ export default function Engineering({ lang }: { lang: "ko" | "en" }) {
   const budget = (
     <div className={s.engPanelWide}>
       <p className={s.engLead}>{t(
-        `예산 한도는 네 모듈 한 세트, 배송 포함 ${won(cost.budgetKrw)}입니다. 아직 업체에 견적을 요청하지 않았고, 전체 견적도 없습니다. 아래 금액은 공개 판매가와 자체 추정치입니다.`,
-        `The budget cap is ${won(cost.budgetKrw)} for one four-module set, delivered. No supplier has been asked for a quote yet, so there is no full quote. The figures below are public list prices and our own estimates.`)}</p>
+        `예산 한도는 네 모듈 한 세트, 배송 포함 ${won(cost.budgetKrw)}입니다. 아직 업체에 견적을 요청하지 않았고, 전체 견적도 없습니다. 아래 금액은 v1.0.11 당시의 공개 판매가와 자체 추정치입니다.`,
+        `The budget cap is ${won(cost.budgetKrw)} for one four-module set, delivered. No supplier has been asked for a quote yet, so there is no full quote. The figures below are list prices and estimates from v1.0.11.`)}</p>
       <div className={s.engBudget}>
         <div className={s.engBudgetBar} role="img" aria-label={t(`예산 ${won(cost.budgetKrw)} 중 가격을 확인한 항목 ${won(known)}`, `${won(known)} priced of a ${won(cost.budgetKrw)} budget`)}>
           <span style={{ width: `${(known / cost.budgetKrw) * 100}%` }} />

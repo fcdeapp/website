@@ -68,131 +68,75 @@
   "emergency_stop": "Independent hardware stop/holding circuit required; software SAFE_HOLD is not a safety-rated function"
  },
  "exterior": {
-  "version": "1.0.2",
-  "covers": 16,
-  "coverMm": [
-   198.8,
-   179.8,
-   113.2461
-  ],
-  "wallMm": 3,
-  "filletMm": [
-   8,
-   5
-  ],
-  "coverVolumeCm3": 3347.1,
-  "nonmanifold": 0,
-  "released": false,
-  "enclosure": [
-   {
-    "part": "electronics_cover_base",
-    "qty": 1,
-    "mm": [
-     110,
-     116,
-     46
-    ],
-    "note": "PETG prototype only"
-   },
-   {
-    "part": "electronics_cover_lid",
-    "qty": 1,
-    "mm": [
-     110,
-     116,
-     3
-    ],
-    "note": "PETG"
-   },
-   {
-    "part": "electronics_cover_insert_coupon",
-    "qty": 1,
-    "mm": [
-     60,
-     14,
-     9
-    ],
-    "note": "PETG: from notched end holes3.8/3.9/4.0/4.1/4.2mm, blind depth7mm"
-   }
-  ]
+  "version": "1.1.5",
+  "panels": 72,
+  "recordedPoses": 6121,
+  "staticPoses": 864,
+  "minimumProxyMm": 2.0,
+  "panelsWithOverlap": 0,
+  "pcbMountingHoles": 4,
+  "fabricationQualified": false
  },
  "materials": {
-  "parts": [
-   {
-    "part": "motor_mount_WGM58_BL5774B",
-    "qty": 4,
-    "material": "S355 steel"
-   },
-   {
-    "part": "scissor_link_640_pitch",
-    "qty": 8,
-    "material": "S355 steel"
-   },
-   {
-    "part": "joint_pin_16",
-    "qty": 12,
-    "material": "42CrMo4 QT"
-   }
+  "version": "1.1.5",
+  "linkMm": [
+   28,
+   60
   ],
-  "yieldMpa": {
-   "S355": 345,
-   "42CrMo4": 650
-  },
+  "pinMm": 26,
+  "shaftMm": 50,
+  "liftDriveCapN": 31000,
+  "foldedHeadroomN": -301,
   "checks": [
    {
     "name": "link_net_section_eccentric_yield",
-    "factor": 2.04,
+    "factor": 2.43,
     "target": 2,
     "pass": true
    },
    {
     "name": "link_pinned_Euler",
-    "factor": 7.92,
+    "factor": 10.31,
     "target": 3,
     "pass": true
    },
    {
-    "name": "20mm_pin_bending_plus_double_shear",
-    "factor": 1.32,
+    "name": "pin_bending_plus_double_shear",
+    "factor": 2.41,
     "target": 2,
-    "pass": false
+    "pass": true
    },
    {
     "name": "pin_hole_bearing",
-    "factor": 5.62,
+    "factor": 8.23,
     "target": 2,
     "pass": true
    },
    {
     "name": "shaft_Kt2_combined",
-    "factor": 3.09,
+    "factor": 4.23,
     "target": 2,
     "pass": true
    },
    {
     "name": "four_M10_8_8_thread_shear",
-    "factor": 2.91,
+    "factor": 2.81,
     "target": 2,
     "pass": true
    },
    {
     "name": "candidate_screw_static",
-    "factor": 2.09,
+    "factor": 2.02,
     "target": 2,
     "pass": true
    },
    {
     "name": "ladder_RHS100x50x4_yield",
-    "factor": 4.4,
+    "factor": 4.64,
     "target": 2,
     "pass": true
    }
-  ],
-  "peakForceN": 25894,
-  "designForceN": 45318,
-  "latestChange": "Measured200kg bench roll stalled45.28deg at350Nm. Raise trunnion160mm toward COM with outboard24mm steel drop plates and lower ties; same350Nm drive cap, horizontal support surface unchanged.",
-  "latestFailure": "ROLL_TARGET_NOT_REACHED",
-  "latestRollDeg": 45.3
+  ]
  },
  "cost": {
   "budgetKrw": 6000000,
@@ -257,20 +201,20 @@
    "sha256": "c0be4ca1a7571a69659f14daffdb23fdfb75d34b4394c84dc239b50163fba1fe"
   },
   {
-   "path": "engineering/v1.1.1/structure_200kg.json",
-   "sha256": "59fa907d9b1dfecf420512d462517bd9152ff2b9990fc0b218544d5afae5fc12"
+   "path": "engineering/v1.1.5/structure_200kg.json",
+   "sha256": "3ff051acf6a7296a7b07aa8b6b22c50f8deaa43f67ba2cff46ee4e627b69b3d3"
   },
   {
-   "path": "engineering/v1.0.11/structure.json",
-   "sha256": "0ab2d73f139d7487ac27eb3997842ea582e9887c5ad93ffff711e4a3bdaa68d7"
+   "path": "mechanical/v1.1.5/design_parameters.json",
+   "sha256": "b4091ac24f33703e6eebaefa11b724de770459bd2cdce1a3131d05e4e6437247"
   },
   {
-   "path": "mechanical/v1.0.11/cad_development/manifest.json",
-   "sha256": "9d39270a6b99234031aa69f3ed5ac92b10bf5b5fafaca0b4b0d370ba250fa328"
+   "path": "electronics/prototype-integration/blender-v1.1.5/blender_verification.json",
+   "sha256": "eca34588aec2e83081789cf3dc3231e1cd8e271ec2e01ce405fe5b1e3f947e21"
   },
   {
-   "path": "mechanical/v102_procurement/geometry_review.json",
-   "sha256": "18ba19ad65130bd5c46337255ca3bffddf9d02a49f85225effed7efe5a5ae5b4"
+   "path": "electronics/prototype-integration/blender-v1.1.5/panel_clearance.json",
+   "sha256": "f5016e08be8d000772480ca8625950f7ac080e3c6a88b1854fb82b3615f6c885"
   },
   {
    "path": "engineering/v1.0.11/procurement.json",
@@ -279,10 +223,6 @@
   {
    "path": "engineering/v1.0.11/printing_estimate.json",
    "sha256": "72472f9b78fe08a1c98f3875478ab3c7859b9662b185e3ef455e711ce7d63e30"
-  },
-  {
-   "path": "engineering/v1.1.2/iteration_decision.json",
-   "sha256": "fc22cc62e8b593e9d1101b88a1ff7346410a0dbca1daa0713d8bb71ecc4824b3"
   }
  ]
 }

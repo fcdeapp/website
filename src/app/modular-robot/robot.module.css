@@ -1495,3 +1495,8 @@
   .site .sectionLede { margin-top: -16px; font-size: 14px; }
   .archiveTray > .roundTriggers { margin-left: 24px; padding-left: 12px; }
 }
+
+.engViews { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.engViews button { padding: 8px 14px; min-height: 44px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.engViews button[aria-pressed="true"] { background: #f2f3f3; color: #202421; }
+.engViews button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

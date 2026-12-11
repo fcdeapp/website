@@ -24,13 +24,13 @@ erc = load(src('electronics/v1.1.1/erc.json'))
 pins = load(src('electronics/v1.1.1/sensor_pinmap.json'))
 bom = list(csv.DictReader((R / src('electronics/v1.1.1/bom_prototype.csv')).open()))
 elec = load(src('engineering/v1.1.0/electrical_integration_requirements.json'))
-st = load(src('engineering/v1.1.1/structure_200kg.json'))
-st_prev = load(src('engineering/v1.0.11/structure.json'))
-parts = load(src('mechanical/v1.0.11/cad_development/manifest.json'))
-covers = load(src('mechanical/v102_procurement/geometry_review.json'))
+st = load(src('engineering/v1.1.5/structure_200kg.json'))
+design = load(src('mechanical/v1.1.5/design_parameters.json'))
+blender_dir = 'electronics/prototype-integration/blender-v1.1.5'
+exterior = load(src(f'{blender_dir}/blender_verification.json'))
+clearance = load(src(f'{blender_dir}/panel_clearance.json'))
 proc = load(src('engineering/v1.0.11/procurement.json'))
 printing = load(src('engineering/v1.0.11/printing_estimate.json'))
-decision = load(src('engineering/v1.1.2/iteration_decision.json'))
 fab = sorted(p.suffix for p in (R / 'electronics/v1.1.1/fabrication_prototype').iterdir())
 
 motor = next(c for c in proc['candidates'] if c['part'].startswith('WGM58'))
@@ -57,19 +57,23 @@ data = {
     },
     'electrical': {k: elec[k] for k in ('C1_C2', 'C3_C6', 'L1_L2', 'power', 'emergency_stop')},
     'exterior': {
-        'version': '1.0.2', 'covers': len(covers), 'coverMm': covers[0]['dimensions_mm'], 'wallMm': covers[0]['wall_nominal_mm'],
-        'filletMm': [covers[0]['outer_fillet_nominal_mm'], covers[0]['inner_fillet_nominal_mm']],
-        'coverVolumeCm3': round(sum(c['volume_mm3'] for c in covers) / 1000, 1), 'nonmanifold': sum(c['nonmanifold_edges'] for c in covers),
-        'released': any(c['release_status'] != 'NOT_RELEASED' for c in covers),
-        'enclosure': [{'part': p['part'], 'qty': p['quantity'], 'mm': [round(v) for v in p['bounding_box_mm']], 'note': p['note'].split(';')[0]} for p in parts if p['part'].startswith('electronics_cover')],
+        'version': exterior['version'],
+        'panels': exterior['panels'],
+        'recordedPoses': exterior['recorded_poses'],
+        'staticPoses': exterior['extra_static_poses'],
+        'minimumProxyMm': exterior['minimum_proxy_separation_mm'],
+        'panelsWithOverlap': sum(panel['overlapping_poses'] > 0 for panel in clearance['tested']),
+        'pcbMountingHoles': exterior['pcb_mounting_holes_modelled'],
+        'fabricationQualified': exterior['qualified_for_fabrication'],
     },
     'materials': {
-        'parts': [{'part': p['part'], 'qty': p['quantity'], 'material': p['note'].split(',')[0].split(';')[0]} for p in parts if not p['part'].startswith('electronics_cover')],
-        'yieldMpa': {'S355': round(st_prev['link_yield_strength_pa'] / 1e6), '42CrMo4': 650},
+        'version': st['version'],
+        'linkMm': [round(2000 * design[key]) for key in ('arm_half_thickness_m', 'arm_half_depth_m')],
+        'pinMm': round(1000 * design['pin_diameter_m']),
+        'shaftMm': round(1000 * design['shaft_diameter_m']),
+        'liftDriveCapN': design['lift_drive_cap_n'],
+        'foldedHeadroomN': round(st['assumptions']['full_suspended_folded_drive_headroom_n']),
         'checks': [{'name': c['name'], 'factor': round(c['safety_factor'], 2), 'target': c['target'], 'pass': c['status'] == 'SCREEN_PASS'} for c in st['checks']],
-        'peakForceN': round(st['measured_nonimpact_peak_force_n']), 'designForceN': round(st['stage_design_n']),
-        'latestChange': decision['change'], 'latestFailure': decision['measured_predecessor']['failure'],
-        'latestRollDeg': round(decision['measured_predecessor']['actual_roll_deg'], 1),
     },
     'cost': {
         'budgetKrw': req['budget_cap_delivered_krw'], 'quoteKrw': proc['complete_landed_quote_krw'],
