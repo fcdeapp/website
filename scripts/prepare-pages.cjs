@@ -5,7 +5,8 @@ const path = require('node:path');
 // Authoring inputs remain in public/ and Git LFS. The web client reads runtime/.
 const SOURCE_ONLY = ['daewanggorae/bodyparts3d', 'daewanggorae/medicine'];
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
-const MAX_SITE_BYTES = 1_000_000_000;
+// Temporary project-side publishing limit; does not change hosting limits.
+const MAX_SITE_BYTES = 3 * 1024 * 1024 * 1024;
 
 function excluded(relative) {
   return relative.split('/').some(part => part === '.DS_Store' || part === '.git') ||
@@ -69,7 +70,7 @@ function preparePages({ source, destination, maxFileBytes = MAX_FILE_BYTES, maxS
     }
   }
   if (totalBytes > maxSiteBytes) {
-    throw new Error(`GitHub Pages site limit exceeded: ${(totalBytes / 1_000_000).toFixed(1)} MB (maximum 1 GB).`);
+    throw new Error(`Publishing site limit exceeded: ${(totalBytes / 1024 ** 3).toFixed(2)} GiB (maximum ${(maxSiteBytes / 1024 ** 3).toFixed(2)} GiB).`);
   }
 
   // Only the disposable publishing directory is rebuilt; source/out are untouched.
