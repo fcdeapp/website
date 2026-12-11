@@ -48,7 +48,7 @@ test("camera chart has actual matching configurations, not inferred optimum", ()
 });
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
-  assert.ok(files.every((x) => /\.(webp|js|json|txt|svg|bin)$/.test(x)));
+  assert.ok(files.every((x) => /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
   for (const file of files.filter((x) => /\.(json|js|txt)$/.test(x))) {
     const text = fs.readFileSync(path.join(assets, file), "utf8");
     assert.doesNotMatch(
@@ -132,12 +132,13 @@ test('v104 scenarios retain every recorded frame and explicit validation scopes'
 
 test('evolution exposes all final conditions with complete binary pose records',()=>{
  const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../_data/evolution.json'),'utf8'));
- assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,14);
+ assert.equal(data.cases.length,data.requiredCases);assert.equal(data.versions.length,17);
  assert.equal(new Set(data.cases.map(c=>c.id)).size,data.cases.length);
  for(const c of data.cases){
   const root=path.join(assets,'evolution');
   const d=JSON.parse(fs.readFileSync(path.join(root,c.id+'.json'),'utf8'));
-  const b=fs.readFileSync(path.join(root,d.posesFile));
+  const raw=fs.readFileSync(path.join(root,d.posesFile));
+  const b=d.posesFile.endsWith('.gz')?require('node:zlib').gunzipSync(raw):raw;
   assert.equal(b.length,d.frames.length*d.poseCount*7*4);
   assert.equal(d.geoms.filter(g=>g.moving).length,d.poseCount);
   const target = {wardrobe:'wardrobe_solid',ladder_component:'wardrobe_ballast'}[c.mode] ?? 'bed_frame';
@@ -152,7 +153,7 @@ test('evolution exposes all final conditions with complete binary pose records',
 });
 
 test('v111 keeps the final 150kg outcomes separate from earlier 85kg trials',()=>{
- const index=require('../_data/evolution.json');assert.equal(index.version,'1.1.2');
+ const index=require('../_data/evolution.json');assert.equal(index.version,'1.1.5');
  const rows=index.cases.filter(c=>c.version==='1.0.11');assert.equal(rows.length,37);
  for(const c of rows){assert.equal(c.result.mass_kg,150);assert.equal(c.recorded,!(c.mode==='window'&&['onebailey','towerpalace'].includes(c.site)));assert.ok(c.recorded?c.frameCount>=1:c.frameCount===0);}
  for(const mode of ['pickup','route','ground','window']){const selected=rows.filter(c=>c.mode===mode);assert.equal(selected.length,9);assert.equal(selected.filter(c=>c.result.status==='PASS'||c.result.status==='END_TO_END_PASS').length,mode==='pickup'?8:0);}
@@ -215,4 +216,20 @@ test('200 kg retests distinguish motion, clearance diagnostics and unrun conditi
   assert.ok(lifts.every(c => c.result.mass_kg === 200 && c.result.status === 'FAIL' &&
     c.result.failure === (version === '1.1.2' && c.site === 'olympic' ? 'ENVIRONMENT_COLLISION' : 'SELF_COLLISION') && c.frameCount === 1));
  }
+});
+
+test('200 kg v1.1.3–1.1.5 retain diagnostic trials and separate ladder motion from equipment reach', () => {
+ const { cases, versions } = require('../_data/evolution.json');
+ const summary = require('../_data/hardware-trials.json');
+ for (const [version, exported] of [['1.1.3', 110], ['1.1.4', 109], ['1.1.5', 114]]) {
+  const rows = cases.filter(c => c.version === version);
+  assert.equal(rows.length, exported);
+  assert.equal(versions.find(v => v.version === version).passCounts.pickup, summary[version].bed_pickup_pass);
+  assert.equal(rows.filter(c => c.mode === 'ladder_component').length, 9);
+ }
+ const tower = cases.find(c => c.id === '1.1.5-towerpalace-ladder_component');
+ assert.equal(tower.result.status, 'COMPONENT_PASS');
+ assert.equal(tower.result.selected_equipment_reach_feasible, false);
+ assert.ok(tower.frameCount > 1);
+ assert.equal(summary['1.1.5'].full_route_pass, 0);
 });

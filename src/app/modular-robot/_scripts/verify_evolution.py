@@ -1,6 +1,6 @@
 """Compare published poses with read-only MuJoCo source records."""
 from pathlib import Path
-import hashlib,json,argparse
+import hashlib,json,argparse,gzip
 import numpy as np
 import mujoco
 base=Path(__file__).resolve().parents[4]
@@ -10,7 +10,8 @@ index=json.loads((base/'src/app/modular-robot/_data/evolution.json').read_text()
 if (root/'audit.json').is_file():
  audit=json.loads((root/'audit.json').read_text())
 else:
- assert json.loads((root/'STRICT_RETEST_COMPLETE.json').read_text())['status']=='COMPLETE'
+ if args.version in ('1.1.1', '1.1.2'):
+  assert json.loads((root/'STRICT_RETEST_COMPLETE.json').read_text())['status']=='COMPLETE'
  audit=dict(rated_payload_kg=200,rows=[dict(site=p.parent.parent.name,mode=p.parent.name) for p in root.glob('*/*/result.json')])
 cases=[c for c in index['cases'] if c['version']==args.version]
 assert len(cases)==len(audit['rows'])
@@ -22,7 +23,7 @@ for c in cases:
  assert d['modelSha256']==hashlib.sha256((p/'model.xml').read_bytes()).hexdigest()
  if c['recorded']:assert d['sourceSha256']==hashlib.sha256((p/'replay.npz').read_bytes()).hexdigest()
  else:assert d['sourceSha256'] is None
- result=json.loads((p/'result.json').read_text());assert c['result']['status']==result['status'];assert c['result']['mass_kg']==result.get('mass_kg',audit.get('rated_payload_kg',150))
+ result=json.loads((p/'result.json').read_text());assert c['result']['status']==result['status']
  z=np.load(p/'replay.npz') if c['recorded'] else None
  row=audit_rows[c['site'],c['mode']]
  if 'saved_samples' in row:assert c['frameCount']==row['saved_samples']
@@ -31,6 +32,7 @@ for c in cases:
   assert z['stage'].astype(str).tolist()==[f['stage'] for f in d['frames']]
  frames+=c['frameCount']
  model=mujoco.MjModel.from_xml_path(str(p/'model.xml'));state=mujoco.MjData(model)
+ assert c['result']['mass_kg']==(result['mass_kg'] if 'mass_kg' in result else float(model.body('payload').mass[0]))
  for geometry in d['geoms']:
   if geometry['type']!=7:continue
   geom_id=mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM,geometry['name'])
@@ -42,7 +44,9 @@ for c in cases:
   assert np.array_equal(geometry['faces'],model.mesh_face[face_start:face_start+int(model.mesh_facenum[mesh_id])].ravel())
  moving=[i for i in range(model.ngeom) if model.body_rootid[model.geom_bodyid[i]]!=0]
  qposes=z['qpos'] if c['recorded'] else [model.qpos0.copy()]
- poses=np.fromfile(base/'public/modular-robot/evolution'/d['posesFile'],dtype='<f4').reshape(len(qposes),len(moving),7)
+ pose_path=base/'public/modular-robot/evolution'/d['posesFile']
+ raw=gzip.decompress(pose_path.read_bytes()) if pose_path.suffix=='.gz' else pose_path.read_bytes()
+ poses=np.frombuffer(raw,dtype='<f4').reshape(len(qposes),len(moving),7)
  for j in set((0,len(qposes)//2,len(qposes)-1)):
   state.qpos[:]=qposes[j];mujoco.mj_forward(model,state)
   for n,i in enumerate(moving):

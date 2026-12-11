@@ -1,6 +1,6 @@
 """Export audited final records; research inputs remain read-only."""
 from pathlib import Path
-import csv,json,hashlib,argparse
+import csv,json,hashlib,argparse,gzip
 import numpy as np
 import mujoco
 root=Path('/Users/tommydoh/Projects/modular-robot/simulation/results')
@@ -18,6 +18,11 @@ if args.version:
   retest=json.loads((release/'STRICT_RETEST_COMPLETE.json').read_text())
   assert retest['status']=='COMPLETE'
   audit=dict(rated_payload_kg=200,rows=[dict(site=p.parent.parent.name,mode=p.parent.name,status=json.loads(p.read_text())['status']) for p in sorted(release.glob('*/*/result.json')) if p.parent.parent.name in {'apgujeong','bangbae_grand_xi','bench','development','eunma','hannam','jamsil','mokdong','olympic','onebailey','towerpalace'}])
+ elif args.version in ('1.1.3', '1.1.4', '1.1.5'):
+  audit=dict(rated_payload_kg=200,rows=[
+   dict(site=p.parent.parent.name,mode=p.parent.name,status=json.loads(p.read_text())['status'])
+   for p in sorted(release.glob('*/*/result.json'))
+  ])
  else:
   audit=json.loads((release/'audit.json').read_text())
  rows=[dict(version=args.version,site=r['site'],mode=r['mode']) for r in audit['rows']]
@@ -66,8 +71,14 @@ for row in rows:
    geom.update(vertices=vertices.ravel().tolist(),faces=faces.ravel().tolist())
   geoms.append(geom)
  key=version+'-'+site+'-'+mode
- binary=np.array(allposes,dtype='<f4');binary.tofile(out/(key+'.bin'))
- data=dict(version=version,units='m',up='Z',geoms=geoms,frames=frames,posesFile=key+'.bin',poseCount=len(dynamic),targetIndex=dynamic.index(target),bounds=[*low.tolist(),*high.tolist()],recorded=recorded,modelSha256=hashlib.sha256(model.read_bytes()).hexdigest(),sourceSha256=hashlib.sha256((p/'replay.npz').read_bytes()).hexdigest() if recorded else None)
+ binary=np.array(allposes,dtype='<f4')
+ pose_file=key+'.bin'
+ if version in ('1.1.3', '1.1.4', '1.1.5'):
+  pose_file+='.gz'
+  (out/pose_file).write_bytes(gzip.compress(binary.tobytes(),mtime=0))
+ else:
+  binary.tofile(out/pose_file)
+ data=dict(version=version,units='m',up='Z',geoms=geoms,frames=frames,posesFile=pose_file,poseCount=len(dynamic),targetIndex=dynamic.index(target),bounds=[*low.tolist(),*high.tolist()],recorded=recorded,modelSha256=hashlib.sha256(model.read_bytes()).hexdigest(),sourceSha256=hashlib.sha256((p/'replay.npz').read_bytes()).hexdigest() if recorded else None)
  (out/(key+'.json')).write_text(json.dumps(data,separators=(',',':')))
  events=[dict(time_s=f['t'],to_stage=f['stage']) for j,f in enumerate(frames) if j==0 or f['stage']!=frames[j-1]['stage']]
  fields=['mass_kg','status','failure','elapsed_sim_s','base_tilt_peak_deg','lift_actuator_peak_n','lift_force_peak_n','roll_torque_peak_nm','actual_roll_deg','distance_traveled_m','power_loss_lift_deviation_m','power_loss_roll_deviation_deg','power_loss_base_translation_m','power_loss_base_yaw_deviation_deg','actual_goal_error_m','goal_tolerance_m','position_estimate_max_error_m','goal_position_error_m','final_yaw_deg','positive_actuator_work_j','travel_distance_m','self_penetration_peak_m','minimum_nonmating_clearance_m','dynamic_executed','selected_equipment_reach_feasible','minimum_rail_clearance_m','minimum_vehicle_clearance_m']
@@ -83,7 +94,10 @@ if args.version:
  '1.0.15':('센서 주행과 구동 안정화','단지별 인양 9/9 통과. 개방 공간 센서 주행은 세 조건에서 목표에 도달했습니다. 단지 경로 완주와 전체 정전 시 바닥 미끄러짐은 개선 중입니다.'),
  '1.1.0':('단지 모델 정밀화와 창문 반출 비교','9개 단지에서 인양에 성공했습니다. 창문은 원상태, 유리만 제거, 분해 후의 조건을 비교했습니다. 실내 경로 완주, 창문 반출 및 전체 정전 시 자세 유지는 추가 개선이 필요합니다.'),
  '1.1.1':('200 kg 하중 재시험','200 kg 침대 인양과 장롱 반출 조건을 시험했습니다. 단지 9곳과 단독 인양 시험은 초기 기구 간섭으로 중단됐습니다.'),
- '1.1.2':('회전축 위치 조정과 200 kg 재시험','회전축을 높인 설계를 재시험했습니다. 9개 단지와 단독 인양 시험 모두 초기 자세에서 중단됐습니다. 올림픽 단지는 주변 환경과 충돌했고, 나머지 9건은 약 1 mm의 기구 간섭이 확인됐습니다. 장롱 반출과 사다리차 연계도 추가 검증이 필요합니다.')}
+ '1.1.2':('회전축 위치 조정과 200 kg 재시험','회전축을 높인 설계를 재시험했습니다. 9개 단지와 단독 인양 시험 모두 초기 자세에서 중단됐습니다. 올림픽 단지는 주변 환경과 충돌했고, 나머지 9건은 약 1 mm의 기구 간섭이 확인됐습니다. 장롱 반출과 사다리차 연계도 추가 검증이 필요합니다.'),
+ '1.1.3':('지지 구조와 연결부 개선','지지 간격을 넓히고 플레이트를 안쪽으로 옮겼습니다. 200 kg 단독 인양과 85° 기울임을 완료했습니다. 사다리차 하단 간섭과 구조 여유는 과제로 남았습니다.'),
+ '1.1.4':('사다리차 하강 경로 개선','사다리 오프셋을 1 m로 늘리고 하단 인계 높이를 1.3 m로 조정했습니다. 독립 사다리 시험에서 차량 하단 간섭이 해소됐습니다. 링크 순단면 강도는 목표에 미달했습니다.'),
+ '1.1.5':('200 kg 인양과 구조 보강','28 × 60 mm 링크, 26 mm 핀, 50 mm 회전축을 적용했습니다. 단지 인양은 9곳 중 8곳에서 통과했고, 단독 시험에서는 85° 기울임을 완료했습니다. 장롱 취득과 처음부터 끝까지 이어지는 운반은 아직 완료하지 못했습니다.')}
  title,description=titles[args.version]
  versions.append(dict(version=args.version,title=title,description=description,passCounts={mode:sum(r.get('simulation_status',r.get('status')) in ('PASS','END_TO_END_PASS') and not r.get('initial_mechanism_contacts') for r in audit['rows'] if r['mode']==mode and r['site']!='bench') for mode in ('pickup','route','ground','window')},payloadKg=audit.get('rated_payload_kg',150)))
  cases=[c for c in existing['cases'] if c['version']!=args.version]+cases

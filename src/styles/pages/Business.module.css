@@ -1638,11 +1638,13 @@
 
 .productPreview {
   position: absolute;
+  top: 8px;
   inset-inline: 8px;
   z-index: 2;
-  aspect-ratio: 3840 / 1646;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  transform-origin: 50% 40%;
   pointer-events: none;
 }
 

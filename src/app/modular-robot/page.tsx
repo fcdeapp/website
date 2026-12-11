@@ -158,23 +158,21 @@ export default function Page() {
           <HeroVisual>
             <HeroLayer>
               <img
-                src="/modular-robot/lift-1.1.2-1200.webp"
-                alt={lang === "ko" ? "들소 1.1.2 로봇과 200 kg 침대 모델의 시험 시작 자세" : "DEULSO 1.1.2 robot and 200 kg bed model at the start of the trial"}
-                srcSet="/modular-robot/lift-1.1.2-640.webp 640w, /modular-robot/lift-1.1.2-1200.webp 1200w, /modular-robot/lift-1.1.2-1600.webp 1600w"
-                sizes="(max-width: 767px) 88vw, 55vw"
+                src="/modular-robot/engineering/enclosure-v115-lifted.webp"
+                alt={lang === "ko" ? "들소 1.1.5 외피를 장착한 승강 모델" : "DEULSO 1.1.5 lift model with the enclosure fitted"}
                 fetchPriority="high"
               />
             </HeroLayer>
-            <span className={s.visualIndex}>{lang === "ko" ? "v1.1.2 / 저상형 인양 설계" : "v1.1.2 / Low-profile lifting design"}</span>
+            <span className={s.visualIndex}>{lang === "ko" ? "v1.1.5 / 저상형 인양 설계" : "v1.1.5 / Low-profile lifting design"}</span>
             <span className={s.visualCaption}>
-              {lang === "ko" ? "200 kg 침대 인양 시험 · 초기 자세" : "200 kg bed lift trial · Initial position"}
+              {lang === "ko" ? "Blender 외피 · 상승 자세" : "Blender enclosure · Lifted position"}
             </span>
           </HeroVisual>
         </section>
         <Evolution lang={lang} />
         <Engineering lang={lang} />
         <ArchiveIslands title={lang === "ko" ? "이전 기록" : "Archive"} caption={lang === "ko" ? "1.0.2–1.0.15" : "1.0.2–1.0.15"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
-        <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.1" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
+        <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.4" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
         <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
         <ArchiveItem id="archive103" icon={<Layers size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.3 운반" : "1.0.3 transport"} caption={lang === "ko" ? "건물 주행" : "Building runs"}><Latest lang={lang} /></ArchiveItem>
         <ArchiveItem id="site-records" targets={["apartments"]} icon={<Building2 size={21} strokeWidth={1.4} />} label={lang === "ko" ? "아홉 단지" : "Nine sites"} caption={lang === "ko" ? "단지별 시험" : "Site trials"}><Apartments lang={lang} /></ArchiveItem>

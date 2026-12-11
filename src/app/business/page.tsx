@@ -77,7 +77,7 @@ const history = [
 export default function Company() {
   const { copy } = useAbrodyLanguage();
   const reducedMotion = useReducedMotion();
-  const [preview, setPreview] = useState<{ name: string; shift: number } | null>(null);
+  const [preview, setPreview] = useState<{ name: string; height: number } | null>(null);
   const [cardTrigger, setCardTrigger] = useState(0);
   const [openSection, setOpenSection] = useState<"company" | "history" | "contact" | null>(null);
   const toggleSection = (section: "company" | "history" | "contact") => {
@@ -98,19 +98,18 @@ export default function Company() {
                 data-previewing={preview?.name === p.name}
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse" && window.matchMedia("(any-hover: hover)").matches && p.preview && !reducedMotion) {
-                    const { top, width } = event.currentTarget.getBoundingClientRect();
-                    const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-                    const videoHeight = (width - 16) * 1646 / 3840;
-                    const shift = Math.max(0, headerBottom + 8 - (top + 12 - videoHeight));
-                    setPreview({ name: p.name, shift: Math.min(shift, videoHeight - 12) });
+                    // Cover the card down to its link row so the links stay visible and clickable.
+                    const links = event.currentTarget.querySelector<HTMLElement>(`.${styles.productLinks}`);
+                    const height = (links?.offsetTop ?? event.currentTarget.clientHeight) + 4;
+                    setPreview({ name: p.name, height });
                   }
                 }}
                 onPointerLeave={() => setPreview((current) => current?.name === p.name ? null : current)}>
                 <AnimatePresence>
                   {p.preview && preview?.name === p.name && !reducedMotion && (
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.24 }}
-                      className={styles.productPreview} style={{ bottom: `calc(100% - ${12 + preview.shift}px)` }} aria-hidden="true">
+                    <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.985 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className={styles.productPreview} style={{ height: preview.height - 8 }} aria-hidden="true">
                       <video src={p.preview} autoPlay loop muted playsInline />
                     </motion.div>
                   )}
