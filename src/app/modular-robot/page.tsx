@@ -125,7 +125,7 @@ export default function Page() {
           </button>
         </div>
         <span className={s.revision}>
-          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.0
+          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.1
         </span>
         <button
           className={s.menuButton}
@@ -148,7 +148,7 @@ export default function Page() {
               가구 아래의 작은 모듈들이 함께 움직이며,
               <br className={s.desktopBreak} /> 이사 현장의 운반을 돕는 로봇을 연구합니다.
             </motion.p>
-            <motion.a href="#latest" className={s.textLink} variants={heroItem}>
+            <motion.a href="#moving-journey" className={s.textLink} variants={heroItem}>
               최신 연구 결과 살펴보기 <ArrowDown size={17} />
             </motion.a>
             <motion.div className={s.heroFoot} variants={heroItem}>
@@ -494,7 +494,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          가구 운반 로봇 연구 · 1.2.0
+          가구 운반 로봇 연구 · 1.2.1
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계

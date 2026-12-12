@@ -1,7 +1,7 @@
 "use client";
 
 import {createElement, useEffect, useRef, useState} from "react";
-import {Pause, Play, RotateCcw} from "lucide-react";
+import {Minus, Pause, Play, Plus, RotateCcw} from "lucide-react";
 import bench from "../../../../public/modular-robot/journey/bench-summary.json";
 import sites from "../../../../public/modular-robot/apartments/index.json";
 import s from "../robot.module.css";
@@ -9,16 +9,20 @@ import Apartment3D from "./Apartment3D";
 
 type Item = {id:number; name:string; sku:string; category:string; mesh_size_m:[number,number,number]; mass_kg:number|null};
 type Trial = {yaw_deg:number; samples:number; first_block:{segment:number;geom:string;position_m:number[]}|null};
-type SiteResult = {trials: Record<number, Trial[]>[]};
-type Mode = "journey" | "origin" | "destination";
+type Mode = "room" | "elevator" | "reference";
+type Showcase = "through" | "replay" | "catalog";
+type Leg = "origin" | "road" | "destination";
+type Record121 = {
+  passed:boolean; frames:number; shifted:boolean; width:number|null; gap:number;
+  rear:number|null; obstruction:string|null;
+};
+type Plan = {
+  duration:number; status?:"clear"|"blocked"|"start"|"road"; obstruction?:string; trials?:Trial[];
+  chapters?:{action:string;time:number}[]; record?:Record121; frames:number;
+  exits:number; total:number; bench:{passed:number;count:number};
+};
+type Pose = {action:string; tilt:number; width?:number; height?:string; source?:"record"|"model"|"reverse"};
 const base = "/modular-robot/journey/";
-const stops = [0, 6, 12, 18];
-
-async function read<T>(file:string, signal:AbortSignal):Promise<T> {
-  const response = await fetch(base + file, {signal});
-  if (!response.ok) throw new Error("Journey data unavailable");
-  return response.json();
-}
 
 export default function Journey({lang}:{lang:"ko"|"en"}) {
   const en = lang === "en";
@@ -26,51 +30,67 @@ export default function Journey({lang}:{lang:"ko"|"en"}) {
   const [benchOpen,setBenchOpen] = useState(false);
   const [benchTime,setBenchTime] = useState(0);
   const [items,setItems] = useState<Item[]>([]);
-  const [item,setItem] = useState<Item>();
-  const [origin,setOrigin] = useState("eunma");
+  const [itemId,setItemId] = useState(3);
+  const item = items.find(entry=>entry.id===itemId);
+  const [origin,setOrigin] = useState("bangbae_grand_xi");
   const [destination,setDestination] = useState("onebailey");
-  const [door,setDoor] = useState(0);
+  const [door,setDoor] = useState(1);
   const [direction,setDirection] = useState(0);
-  const [mode,setMode] = useState<Mode>("journey");
+  const [mode,setMode] = useState<Mode>("room");
+  const [showcase,setShowcase] = useState<Showcase>("through");
+  const [recordSite,setRecordSite] = useState("bangbae_grand_xi");
+  const [speed,setSpeed] = useState(1);
+  const catalog = showcase==="catalog";
+  const [leg,setLeg] = useState<Leg>("origin");
   const [elapsed,setElapsed] = useState(0);
   const [playing,setPlaying] = useState(false);
-  const [ready,setReady] = useState(false);
+  const [plan,setPlan] = useState<Plan>();
+  const [pose,setPose] = useState<Pose>();
+  const [overhead,setOverhead] = useState(false);
+  const [zoom,setZoom] = useState(1);
   const [error,setError] = useState(false);
-  const [resultError,setResultError] = useState(false);
   const [retry,setRetry] = useState(0);
-  const [records,setRecords] = useState<[SiteResult,SiteResult]>();
   const host = useRef<HTMLDivElement>(null);
-  const journey = mode === "journey";
-  const duration = journey ? 18 : 6;
-  const phase = Math.min(2, Math.floor(elapsed / 6));
-  const stage = journey ? phase : mode === "origin" ? 3 : 4;
-  const time = journey ? (elapsed-stops[phase])/6 : elapsed/6;
+  const site = catalog ? (leg==="destination" ? destination : origin) : recordSite;
+  const road = catalog && leg==="road";
+  const reference = !road && mode==="reference";
+  const inbound = leg==="destination" && !reference;
+  const duration = plan?.duration ?? 0;
   const name = (id:string) => en ? id.replaceAll("_"," ") : sites.sites.find(site=>site.id===id)?.name ?? id;
-  const labels = [t("출발지 인양","Pickup"),t("차량 이동","Road transport"),t("도착지 배치","Placement")];
+  const actions:Record<string,string> = {
+    window:t("창호 통과","Window transfer"),table:t("창턱 높이 맞춤","Sill lift"),ladder:t("사다리차 하강","Ladder descent"),
+    loading:t("트럭 적재","Truck loading"),gate:t("리프트 게이트","Tail lift"),unload:t("하차","Unloading"),
+    lobby:t("1층 로비","Ground lobby"),boarding:t("승강기 탑승","Boarding"),doors:t("승강기 문","Elevator doors"),
+    elevator:t("승강기 상승","Elevator ascent"),exit:t("승강기 하차","Leaving elevator"),entrance:t("현관 통과","Apartment entry"),
+    align:t("위치 정렬","Alignment"),arrival:t("침실 반입","Bedroom entry"),placed:t("배치 완료","Placed"),
+    steer:t("조향","Steering"),park:t("정렬","Settling"),align_door:t("방문 정렬","Door alignment"),
+    align_depth:t("회전 공간 확보","Positioning"),through_door:t("방문 통과","Bedroom doorway"),
+    lift:t("인양","Lift"), tilt:t("기울이기","Tilting"), move:t("이동","Moving"), turn:t("방향 전환","Turning"),
+    passage:t("문 통과 중","In doorway"),
+    restore:t("수평 복원","Returning to level"), lower:t("내리기","Lowering"),
+    clear:t("경로 도달","Route complete"), blocked:t("간섭 전 정지","Stopped before contact"),
+    start:t("출발 공간 부족","Insufficient starting space"), road:t("차량 이동","Road transport"),
+  };
 
   useEffect(() => {
     const controller = new AbortController();
-    read<Item[]>("catalog.json",controller.signal).then(setItems).catch(() => {
-      if (!controller.signal.aborted) setError(true);
-    });
+    fetch(base+"catalog.json",{signal:controller.signal})
+      .then(response=>{
+        if (!response.ok) throw new Error("Catalog unavailable");
+        return response.json();
+      })
+      .then(data=>{if (!controller.signal.aborted) setItems(data);})
+      .catch(()=>{if (!controller.signal.aborted) setError(true);});
     return () => controller.abort();
   },[retry]);
 
   useEffect(() => {
-    if (!item) return;
-    const controller = new AbortController();
-    Promise.all([read<SiteResult>(origin+".json",controller.signal),read<SiteResult>(destination+".json",controller.signal)])
-      .then(setRecords).catch(() => {
-        if (!controller.signal.aborted) setResultError(true);
-      });
-    return () => controller.abort();
-  },[item,origin,destination,retry]);
-
-  useEffect(() => {
     const el = host.current;
-    const loaded = () => setReady(true);
-    const failed = () => {setPlaying(false);setError(true);};
+    const loaded = (e:Event) => setPlan((e as CustomEvent<Plan>).detail);
+    const moved = (e:Event) => setPose((e as CustomEvent<Pose>).detail);
+    const failed = () => {setPlaying(false);setPlan(undefined);setError(true);};
     el?.addEventListener("journey-ready",loaded);
+    el?.addEventListener("journey-pose",moved);
     el?.addEventListener("journey-error",failed);
     let script = document.querySelector<HTMLScriptElement>("script[data-journey-viewer]");
     if (!script) {
@@ -78,23 +98,23 @@ export default function Journey({lang}:{lang:"ko"|"en"}) {
       script.type = "module";
       script.src = "/modular-robot/journey-viewer.js";
       script.dataset.journeyViewer = "true";
+      script.onerror = () => {script?.remove();failed();};
       document.body.append(script);
     }
-    script.addEventListener("error",failed);
     return () => {
       el?.removeEventListener("journey-ready",loaded);
+      el?.removeEventListener("journey-pose",moved);
       el?.removeEventListener("journey-error",failed);
-      script?.removeEventListener("error",failed);
     };
   },[retry]);
 
   useEffect(() => {
-    if (!ready || !playing) return;
+    if (!playing || !duration) return;
     let frame:number;
     let prev:number|undefined;
     let last = elapsed;
     const tick = (now:number) => {
-      if (prev !== undefined) last = Math.min(duration,last+Math.min(.05,(now-prev)/1000));
+      if (prev !== undefined) last = Math.min(duration,last+speed*Math.min(.1,(now-prev)/1000));
       prev = now;
       setElapsed(last);
       if (last < duration) frame = requestAnimationFrame(tick);
@@ -102,35 +122,54 @@ export default function Journey({lang}:{lang:"ko"|"en"}) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-    // Elapsed is the starting position captured on play, not a clock dependency.
+    // Capture the position at play/resume, without restarting the clock on each frame.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[ready,playing,duration]);
+  },[playing,duration,speed]);
 
   function reset(autoplay = false) {
     setElapsed(0);
     setPlaying(autoplay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
-
-  const selectedTrial = records?.[mode === "destination" ? 1 : 0].trials[door][item?.id ?? 0]?.[direction];
-  const dimension = item ? item.mesh_size_m.map(value=>Math.round(value*1000)).join(" × ") : "";
-  const fade = journey ? Math.min(1,time*9,(1-time)*9 + (phase===2 ? 1 : 0)) : 1;
+  function reload(autoplay = false) {
+    setPlan(undefined);
+    setPose(undefined);
+    setError(false);
+    reset(autoplay);
+  }
+  const trial = plan?.trials?.[direction];
+  const record = plan?.record;
+  const dimension = item?.mesh_size_m.map(value=>Math.round(value*1000)).join(" × ");
+  const bedroom = t("침실","Bedroom");
+  const outside = mode==="room" ? t("거실","Living room") : t("승강기","Elevator");
+  const route = inbound ? outside+" → "+bedroom : bedroom+" → "+outside;
   return <section id="moving-journey" className={s.section}>
     <div className={s.sectionHeading}>
-      <h2>{t("가구 운반 시나리오","Furniture transport")}</h2>
-      <p>v1.2.0 · {t("아파트 9곳 · 가구 100종","9 sites · 100 items")}</p>
+      <h2>{t("가구 운반 시뮬레이션","Furniture transport")}</h2>
+      <p>{catalog ? t("아파트 9곳 · 가구 100종","9 sites · 100 items") : t("v1.2.1 · 침실 반출 시험 9곳","v1.2.1 · 9 bedroom exit trials")}</p>
     </div>
-    <div className={s.journeySelectors}>
-      {([["출발지","Origin",origin,setOrigin],["도착지","Destination",destination,setDestination]] as const).map(([ko,enLabel,value,set]) =>
-        <label key={ko}>{t(ko,enLabel)}
-          <select value={value} onChange={e=>{set(e.target.value);setRecords(undefined);setReady(false);reset();}}>
-            {sites.sites.map(site=><option key={site.id} value={site.id}>{name(site.id)}</option>)}
-          </select>
-        </label>)}
+    <div className={s.filter} aria-label={t("시뮬레이션 선택","Simulation")}>
+      {(["through","replay","catalog"] as const).map((value,i)=>
+        <button key={value} aria-pressed={showcase===value} onClick={()=>{
+          if (showcase!==value) {setShowcase(value);setOverhead(false);setZoom(1);reload();}
+        }}>
+          {[t("이사 전 과정","Full move"),t("9개 단지 시험","Nine site trials"),t("가구 100종 경로 검사","100-item route test")][i]}
+        </button>)}
     </div>
-    <div className={s.journeyShelf} aria-label={t("가구 선택","Choose furniture")}>
+    {showcase==="through"&&<div className={s.journeySummary}>
+      <h3>{t("방배그랑자이 → 한남더힐","Bangbae Grand Xi → Hannam The Hill")}</h3>
+      <p>{t("침대와 매트리스 68.96 kg · 12 m 높이에서 사다리차로 내려와 승강기로 3.2 m 올라갑니다.","Bed and mattress, 68.96 kg · Descend from 12 m by ladder truck and rise 3.2 m by elevator.")}</p>
+    </div>}
+    {showcase==="replay"&&<div className={s.journeySelectors}>
+      <label>{t("침실 반출 시험","Bedroom exit trial")}
+        <select value={recordSite} onChange={e=>{setRecordSite(e.target.value);reload();}}>
+          {sites.sites.map(entry=><option key={entry.id} value={entry.id}>{name(entry.id)}</option>)}
+        </select>
+      </label>
+    </div>}
+    {catalog&&<><div className={s.journeyShelf} aria-label={t("가구 선택","Choose furniture")}>
       {items.map(entry=><button key={entry.id} aria-pressed={entry.id===item?.id} onClick={()=>{
-        if (entry.id!==item?.id) setReady(false);
-        setItem(entry);setMode("journey");reset(true);
+        if (entry.id===itemId) reset(true);
+        else {setItemId(entry.id);reload(true);}
       }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={base+`furniture-${entry.id}.webp`} alt="" width="180" height="180" loading="lazy" />
@@ -138,62 +177,115 @@ export default function Journey({lang}:{lang:"ko"|"en"}) {
         <small>{entry.category}</small>
       </button>)}
     </div>
-    <div className={s.filter} aria-label={t("보기 선택","Choose view")}>
-      {(["journey","origin","destination"] as const).map((value,i)=>
-        <button key={value} aria-pressed={mode===value} onClick={()=>{setMode(value);reset();}}>
-          {[t("운반 연출","Transport animation"),t("출발지 경로 검사","Origin route test"),t("도착지 경로 검사","Destination route test")][i]}
+    <div className={s.filter} aria-label={t("구간 선택","Choose leg")}>
+      {(["origin","road","destination"] as const).map((value,i)=>
+        <button key={value} aria-pressed={leg===value} onClick={()=>{
+          if (leg!==value) {setLeg(value);reload();}
+        }}>
+          {[t("출발지","Origin"),t("차량 이동 예시","Road illustration"),t("도착지","Destination")][i]}
         </button>)}
     </div>
-    <div className={s.journeySelectors}>
+    {!road&&<div className={s.journeySelectors}>
+      <label>{t("단지","Site")}
+        <select value={site} onChange={e=>{(leg==="origin"?setOrigin:setDestination)(e.target.value);reload();}}>
+          {sites.sites.map(site=><option key={site.id} value={site.id}>{name(site.id)}</option>)}
+        </select>
+      </label>
+      <label>{t("경로","Route")}
+        <select value={mode} onChange={e=>{setMode(e.target.value as Mode);reload();}}>
+          <option value="room">{leg==="origin"?t("침실 → 거실","Bedroom → Living room"):t("거실 → 침실","Living room → Bedroom")}</option>
+          <option value="elevator">{leg==="origin"?t("침실 → 승강기","Bedroom → Elevator"):t("승강기 → 침실","Elevator → Bedroom")}</option>
+          <option value="reference">{t("수평 운반 시험 기록","Recorded level trial")}</option>
+        </select>
+      </label>
       <label>{t("문 배치","Door position")}
-        <select value={door} onChange={e=>{setDoor(Number(e.target.value));setReady(false);reset();}}>
+        <select value={door} onChange={e=>{setDoor(Number(e.target.value));reload();}}>
           <option value="0">{t("원본 배치","As shipped")}</option>
           <option value="1">{t("90° 열림","Open 90°")}</option>
           <option value="2">{t("0° 닫힘","Closed 0°")}</option>
         </select>
       </label>
-      {!journey&&<label>{t("가구 방향","Furniture orientation")}
-        <select value={direction} onChange={e=>{setDirection(Number(e.target.value));reset();}}>
+      {reference&&<label>{t("가구 방향","Furniture orientation")}
+        <select value={direction} onChange={e=>{setDirection(Number(e.target.value));reload();}}>
           <option value="0">{t("기준 방향","Original orientation")}</option>
           <option value="1">{t("직각 방향","+90° orientation")}</option>
         </select>
       </label>}
-    </div>
+    </div>}</>}
     <div ref={host} className={s.journeyStage}>
-      {item&&!error&&createElement("journey-viewer", {
-        key:`${item.id}-${origin}-${destination}-${door}-${retry}`,
-        "data-item":item.id,"data-origin":origin,"data-destination":destination,"data-door":door,
-        "data-stage":stage,"data-time":time,"data-trial":journey?undefined:direction,
-        "data-width":item.mesh_size_m[0],"data-depth":item.mesh_size_m[1],"data-height":item.mesh_size_m[2],
-        style:{opacity:playing&&journey?fade:1},
+      {(!catalog||item)&&!error&&createElement("journey-viewer", {
+        key:[showcase,itemId,site,leg,door,mode,direction,retry].join("-"),
+        "data-item":itemId,"data-site":site,"data-door":door,"data-mode":catalog?(road?"road":mode):showcase,
+        "data-time":elapsed,"data-direction":direction,"data-inbound":String(inbound),
+        "data-dimensions":JSON.stringify(item?.mesh_size_m),"data-view":overhead?"plan":"follow","data-zoom":zoom,
         "aria-hidden":true,
       })}
-      {!ready&&!error&&<p role="status">{item?t("3D 장면을 불러오는 중","Loading 3D scene"):t("가구를 선택하면 3D 운반을 볼 수 있습니다.","Choose furniture to view the 3D journey.")}</p>}
-      {(error||resultError)&&<p role="alert">{t("자료를 불러오지 못했습니다.","Unable to load the data.")} <button onClick={()=>{setReady(false);setError(false);setResultError(false);setRetry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>}
-      {ready&&!error&&<div className={s.journeyStageLabel}>{journey?labels[phase]:name(mode==="origin"?origin:destination)}</div>}
+      {!plan&&!error&&<p role="status">{t("3D 장면을 불러오는 중","Loading 3D scene")}</p>}
+      {error&&<p role="alert">{t("3D 장면을 열지 못했습니다.","Unable to open the 3D scene.")} <button onClick={()=>{reload();setRetry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>}
+      {plan&&pose&&<>
+        <div className={s.journeyStageLabel} data-stop={pose.action==="blocked"||pose.action==="start"}>
+          {actions[pose.action]}{!catalog ? ` · ${pose.tilt}°` : !road&&!reference&&pose.width ? ` · ${pose.tilt}° · ${pose.width} mm` : ""}
+          {pose.height && ` · ${pose.height} m`}
+        </div>
+        {pose.source&&<div className={s.journeySource}>{pose.source==="record"?t("시험 기록","Recorded trial"):pose.source==="reverse"?t("시험 기록 역재생","Reversed trial"):t("가정 경로","Illustrative path")}</div>}
+        <div className={s.journeyCamera}>
+          {!road&&<button onClick={()=>{setOverhead(!overhead);setZoom(1);}}>{overhead?t("가구 추적","Follow"):t("위에서 보기","Top view")}</button>}
+          <button aria-label={t("축소","Zoom out")} disabled={zoom<=.65} onClick={()=>setZoom(v=>Math.max(.65,v-.15))}><Minus size={16}/></button>
+          <button aria-label={t("확대","Zoom in")} disabled={zoom>=1.8} onClick={()=>setZoom(v=>Math.min(1.8,v+.15))}><Plus size={16}/></button>
+        </div>
+      </>}
     </div>
     <div className={s.replayControls}>
-      <button disabled={!ready} aria-label={playing?t("일시정지","Pause"):t("재생","Play")} onClick={()=>{if(elapsed===duration)setElapsed(0);setPlaying(!playing);}}>{playing?<Pause size={18}/>:<Play size={18}/>}</button>
-      <input type="range" min="0" max={duration} step=".05" value={elapsed} disabled={!ready} onChange={e=>{setPlaying(false);setElapsed(Number(e.target.value));}} aria-label={t("재생 위치","Playback position")} />
-      <button disabled={!ready} aria-label={t("처음으로","Reset")} onClick={()=>reset()}><RotateCcw size={16}/></button>
+      <button disabled={!duration} aria-label={playing&&duration?t("일시정지","Pause"):t("재생","Play")} onClick={()=>{
+        if (elapsed>=duration) setElapsed(0);
+        setPlaying(!playing);
+      }}>{playing&&duration?<Pause size={18}/>:<Play size={18}/>}</button>
+      <input type="range" min="0" max={duration||1} step="any" value={elapsed} disabled={!duration} onChange={e=>{setPlaying(false);setElapsed(Number(e.target.value));}} aria-label={t("재생 위치","Playback position")} />
+      <span className={s.journeyTime}>{elapsed.toFixed(1)} / {duration.toFixed(1)} s</span>
+      <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>
+        {[.5,1,2,4].map(v=><option value={v} key={v}>{v}×</option>)}
+      </select>
+      <button disabled={!duration} aria-label={t("처음으로","Reset")} onClick={()=>reset()}><RotateCcw size={16}/></button>
     </div>
-    <p className={s.latestNote}>{journey
-      ?t("인양부터 배치까지 운반 과정을 보여주는 3D 연출입니다. 차량 경로는 개략도입니다.","This animation illustrates the moving process. The vehicle route is schematic.")
-      :selectedTrial?.first_block
-        ?t(`기록된 첫 충돌 · ${selectedTrial.first_block.segment+1}구간 · ${selectedTrial.first_block.geom}`,`First recorded collision · leg ${selectedTrial.first_block.segment+1} · ${selectedTrial.first_block.geom}`)
-        :t("가구 외곽의 수평 경로를 검사합니다.","The test checks a horizontal sweep of the furniture envelope.")}</p>
-    {item&&<div className={s.journeyResults}>
-      <div><h3>{item.name}</h3><p>{dimension} mm{item.mass_kg!=null?` · ${item.mass_kg} kg`:""}</p></div>
-      {records&&[origin,destination].map((id,i)=>{
-        const trials=records[i].trials[door][item.id];
-        return <div key={i}><h3>{i===0?t("출발지","Origin"):t("도착지","Destination")} · {name(id)}</h3>
-          {trials?.map(trial=><p key={trial.yaw_deg}>{trial.yaw_deg}° · {trial.first_block?t(`충돌 · ${trial.first_block.segment+1}구간`,`Collision · leg ${trial.first_block.segment+1}`):t("지정 경로 통과","Preset route clear")}</p>)}
-        </div>;
-      })}
+    {plan?.chapters&&plan.chapters.length>0&&<div className={s.journeyChapters}>
+      {plan.chapters.map(c=><button key={c.action} onClick={()=>{setPlaying(false);setElapsed(c.time);}}>{actions[c.action]}</button>)}
     </div>}
+    {showcase==="through"&&<p className={s.latestNote}>
+      {t("방배 침실 반출은 v1.2.1 시뮬레이션 기록입니다. 한남 침실 반입은 해당 단지의 반출 기록을 거꾸로 재생합니다. 사이 구간은 창짝을 빼고 승강대와 문턱 경사판을 설치한 것으로 가정했습니다. 차량과 도로, 하층 외관은 개략 모델입니다.","Bangbae bedroom exit uses the recorded v1.2.1 simulation. Hannam entry reverses its exit run. The connecting route assumes a removed sash, lifting table and threshold ramps. Vehicles, road and lower façade are schematic.")}
+    </p>}
+    {showcase==="replay"&&plan&&record&&<div className={s.journeyResults}>
+      <div><h3>{name(site)} · {record.passed?t("방문 통과","Door cleared"):t("간섭 전 정지","Stopped before contact")}</h3>
+        <p>{record.width!=null&&t(`공칭 문 폭 ${Math.round(record.width*1000)} mm · `,`Nominal opening ${Math.round(record.width*1000)} mm · `)}
+          {t("이격 하한","Clearance bound")} {(record.gap*1000).toFixed(1)} mm</p>
+        {record.rear!=null&&<p>{t("후단 통과 시각","Rear cleared at")} {record.rear.toFixed(2)} s</p>}
+        {record.obstruction&&<p>{t("예상 간섭","Predicted obstruction")} · {record.obstruction}</p>}
+        {record.shifted&&<p>{t("시작 위치 X·Y 각 −120 mm 조정","Start shifted −120 mm on both axes")}</p>}
+      </div>
+      <div><h3>v1.2.1 · {t("침실 반출","Bedroom exits")} {plan.exits}/{plan.total}</h3>
+        <p>{t("시험 기록","Trial replay")} {record.frames.toLocaleString()} / {plan.frames.toLocaleString()} {t("프레임 · 기본 5배속","frames · 5× base speed")}</p>
+        <p>{t("별도 벤치 시험 통과","Separate bench trials passed")} {plan.bench.passed}/{plan.bench.count}</p>
+      </div>
+    </div>}
+    {catalog&&item&&<div className={s.journeyResults}>
+      <div><h3>{item.name}</h3><p>{dimension} mm{item.mass_kg!=null?` · ${item.mass_kg} kg`:""}</p></div>
+      {plan&&!road&&<div role="status">
+        <h3>{name(site)} · {reference?t("수평 반출 기록","Level outbound trial"):route}</h3>
+        {reference&&trial?.first_block&&<p>{t(`기록상 첫 간섭 · ${trial.first_block.segment+1}구간`,`First recorded obstruction · Leg ${trial.first_block.segment+1}`)} · {trial.first_block.geom}</p>}
+        {plan.status==="clear"&&<p>{t("가구와 받침이 통과할 경로를 찾았습니다.","Found a clear path for the load and carrier.")}</p>}
+        {plan.status==="start"&&<p>{t("출발 자세를 확보할 공간이 부족합니다.","No clear starting pose found.")}</p>}
+        {plan.status==="blocked"&&<p>{t("통과 경로를 찾지 못해 간섭 전에 멈춥니다.","No clear path found. Playback stops before contact.")}</p>}
+        {plan.obstruction&&plan.obstruction!==trial?.first_block?.geom&&reference&&<p>{t("모델 간섭 부재","Model obstruction")} · {plan.obstruction}</p>}
+        {plan.obstruction&&!reference&&<p>{t("간섭 부재","Obstruction")} · {plan.obstruction}</p>}
+      </div>}
+    </div>}
+    {catalog&&<p className={s.latestNote}>{road
+      ?t("차량 구간은 별도의 이동 예시입니다. 건물에서 차량까지의 상하차는 연구 중입니다.","The drive is a separate illustration. Building-to-truck transfers remain under study.")
+      :reference
+        ?t("선택한 단지의 침실에서 승강기로 향하는 기존 시험입니다. 가구 외곽만 수평으로 이동하며, 저장된 첫 간섭 지점 이전까지 표시합니다.","The original trial moves the level furniture envelope from bedroom to elevator. Playback stops before the first obstruction.")
+        :t("기울임 받침과 제자리 회전을 가정해 가구와 모듈이 지나갈 공간을 계산합니다. 왼쪽 위에는 기울기와 받침을 포함한 운반 폭이 표시됩니다. 화면을 드래그해 문틀과의 간격을 살펴보세요.","The clearance model assumes a tilting cradle and in-place turns. The readout shows tilt and overall width. Drag to inspect the gap at the doorway.")}</p>}
     <details className={s.journeyBench} onToggle={e=>setBenchOpen(e.currentTarget.open)}>
-      <summary>{t("독립 모듈 인양 시험","Independent-module lift trial")}</summary>
-      <p>{t("독립 모듈 4대가 35 mm 받침을 사용해 52.54 kg 소파를 인양하고 평지에서 운반했습니다. 단지별 경로 검사는 위에서 확인할 수 있습니다.","Four independent modules lifted and moved a 52.54 kg sofa on level ground using 35 mm risers. Site route tests are shown above.")}</p>
+      <summary>v1.2.0 · {t("독립 모듈 인양 시험","Independent-module lift trial")}</summary>
+      <p>{t("v1.2.0 동역학 시험에서 독립 모듈 4대가 35 mm 받침을 사용해 52.54 kg 소파를 인양하고 평지에서 운반했습니다.","In the v1.2.0 dynamics trial, four independent modules lifted and moved a 52.54 kg sofa on level ground using 35 mm risers.")}</p>
       {benchOpen&&<>
         <div className={s.tableScroll}>
           <table className={s.latestTable}>
