@@ -1,0 +1,153 @@
+{
+  "version": "1.2.1",
+  "boards": {
+    "pod": {
+      "kicad": "10.0.8",
+      "nets": 24,
+      "netlist_matches_pinmap_and_ipc": true,
+      "erc": 0,
+      "drc": 0,
+      "parity": 0,
+      "unconnected": 0,
+      "boards": 4,
+      "size": [
+        52,
+        68
+      ],
+      "layers": 2,
+      "thickness": 1.6,
+      "components": [
+        {
+          "ref": "J1 J2 J3 J4 J5 J6 J7 J8 J9 J10 J11 J12",
+          "value": "B4B-PH-K-S",
+          "count": 12
+        }
+      ]
+    },
+    "encoder": {
+      "kicad": "10.0.8",
+      "nets": 12,
+      "netlist_matches_pinmap_and_ipc": true,
+      "erc": 0,
+      "drc": 0,
+      "parity": 0,
+      "unconnected": 0,
+      "boards": 4,
+      "size": [
+        52,
+        32
+      ],
+      "layers": 2,
+      "thickness": 1.6,
+      "components": [
+        {
+          "ref": "C1",
+          "value": "100n",
+          "count": 1
+        },
+        {
+          "ref": "C2",
+          "value": "1u",
+          "count": 1
+        },
+        {
+          "ref": "J1 J2",
+          "value": "B4B-PH-K-S",
+          "count": 2
+        },
+        {
+          "ref": "J3",
+          "value": "B8B-PH-K-S",
+          "count": 1
+        },
+        {
+          "ref": "R1",
+          "value": "10k",
+          "count": 1
+        },
+        {
+          "ref": "R2 R3 R4 R5",
+          "value": "47k",
+          "count": 4
+        },
+        {
+          "ref": "U1",
+          "value": "SN74LVC125AD",
+          "count": 1
+        }
+      ]
+    },
+    "carrier": {
+      "kicad": "10.0.8",
+      "nets": 16,
+      "netlist_matches_pinmap_and_ipc": true,
+      "erc": 0,
+      "drc": 0,
+      "parity": 0,
+      "unconnected": 0,
+      "boards": 2,
+      "size": [
+        52,
+        46
+      ],
+      "layers": 2,
+      "thickness": 1.6,
+      "components": [
+        {
+          "ref": "J1 J2 J3 J4 J5 J6 J7 J8",
+          "value": "B4B-PH-K-S",
+          "count": 8
+        }
+      ]
+    }
+  },
+  "contacts": 320,
+  "optics": 18,
+  "sites": 9,
+  "samples": 73855,
+  "validated": false,
+  "vectors": 32,
+  "peakCounts": 7467,
+  "blender": {
+    "blender": "3.3.0",
+    "scenes": 3,
+    "C_frames": 1784,
+    "channels": 21,
+    "C_geometry_references": 123
+  },
+  "stroke": 20,
+  "pod": {
+    "envelope_mm": [
+      320,
+      184,
+      60
+    ],
+    "cover_solids": 23,
+    "board_solids": 25,
+    "lids": [
+      "Rear service grille",
+      "pod vent hatch",
+      "encoder vent hatch"
+    ],
+    "narrow_phase_pairs": 58,
+    "positive_volume_cover_intersections": 0,
+    "inside_reference_box": true,
+    "upper_clearance_mm": 26.405
+  },
+  "column": {
+    "envelope_mm": [
+      78,
+      1008,
+      62
+    ],
+    "cover_solids": 7,
+    "board_solids": 9,
+    "lids": [
+      "carrier vent hatch"
+    ],
+    "narrow_phase_pairs": 14,
+    "positive_volume_cover_intersections": 0,
+    "inside_reference_box": true,
+    "upper_clearance_mm": 27.405
+  }
+}

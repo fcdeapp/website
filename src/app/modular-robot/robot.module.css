@@ -1360,6 +1360,9 @@
 .lineMask > span { display: inline-block; will-change: transform; }
 .heroImageLayer { position: absolute; inset: 0; transform-origin: 50% 60%; will-change: transform; }
 .heroImageLayer > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.heroVisual:has(.heroImageLayer) { background:#ced4db; }
+.heroVisual .heroImageLayer { display:grid; place-items:center; }
+.heroVisual .heroImageLayer > img { height:auto; mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent); }
 .heroVisual .visualIndex, .heroVisual .visualCaption { z-index: 1; }
 .textLink { box-shadow: 0 0 0 0 rgb(168 68 39 / 0); }
 .textLink:hover { box-shadow: 0 10px 30px -14px rgb(23 29 30 / .35); }

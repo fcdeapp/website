@@ -1,5 +1,6 @@
 import * as T from './three.module.min.js';
 import {bounds} from './journey-motion.js';
+import {loadHousings} from './enclosure-v121.js';
 import {bangbae, bridge, hannam, isCabin, mix, ramp, sash, speed, toRad, transferPath} from './route-v121.js';
 
 const stride = 108; // time, stage, roll, then 15 world poses (xyz, wxyz)
@@ -11,11 +12,16 @@ function readRotation(q, data, i) {
   return q.set(data[i+1],data[i+2],data[i+3],data[i]).normalize();
 }
 
-function createRig(view, parts) {
+function createRig(view, parts, mount) {
   const bodies = Array.from({length:16},()=>new T.Group());
   const cylinder = new T.CylinderGeometry(1,1,2,24).rotateX(Math.PI/2);
   const sphere = new T.SphereGeometry(1,12,8);
-  for (const [body,type,rgb,center,size,quat] of parts) {
+  for (const [index,[body,type,rgb,center,size,quat]] of parts.entries()) {
+    const shell = mount?.(index,center);
+    if (shell) {
+      bodies[body].add(shell);
+      continue;
+    }
     const color = '#'+new T.Color().setRGB(...rgb,T.SRGBColorSpace).getHexString();
     const mesh = new T.Mesh(type===6 ? view.box : type===5 ? cylinder : sphere,view.material(color));
     mesh.position.fromArray(center);
@@ -316,8 +322,13 @@ function camera(view,p,followAngle,distance,offset) {
 
 export async function prepareTransport(read,signal,site,through) {
   const names = through ? ['bangbae_grand_xi','hannam'] : [site];
-  const [meta,ground,...files] = await Promise.all([
+  const [meta,ground,mount,...files] = await Promise.all([
     read('v121/replay.json',signal),through ? read('v121/ground.json',signal) : null,
+    // The recorded solid envelopes remain a fallback if display assets fail.
+    loadHousings(signal).catch(error=>{
+      if (signal.aborted) throw error;
+      return null;
+    }),
     ...names.map(id=>Promise.all([read(id+'.json',signal),read('v121/'+id+'.bin',signal,true)])),
   ]);
   const records = files.map(([location,data],i)=>recording(data,location,meta.cases[names[i]],
@@ -332,7 +343,7 @@ export async function prepareTransport(read,signal,site,through) {
   }) : [];
   if (through) chapters.push({action:'arrival',time:arrival});
   return view=>{
-    const bodies = createRig(view,meta.parts);
+    const bodies = createRig(view,meta.parts,mount);
     building(view,first,through);
     const update = through ? equipment(view,last,ground,building(view,last,through)) : null;
     const info = {duration,chapters,record:first.info,frames:meta.frames,bench:meta.bench,

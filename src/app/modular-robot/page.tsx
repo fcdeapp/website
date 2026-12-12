@@ -159,14 +159,14 @@ export default function Page() {
           <HeroVisual>
             <HeroLayer>
               <img
-                src="/modular-robot/engineering/enclosure-v115-lifted.webp"
-                alt={lang === "ko" ? "들소 1.1.5 외피를 장착한 승강 모델" : "DEULSO 1.1.5 lift model with the enclosure fitted"}
+                src="/modular-robot/electronics/v121/view-pod.webp"
+                alt={lang === "ko" ? "들소 v1.2.1 독립 모듈의 받침과 기판 점검 덮개" : "DEULSO v1.2.1 independent pod with its load pad and board access covers"}
                 fetchPriority="high"
               />
             </HeroLayer>
-            <span className={s.visualIndex}>{lang === "ko" ? "v1.1.5 / 저상형 인양 설계" : "v1.1.5 / Low-profile lifting design"}</span>
+            <span className={s.visualIndex}>{lang === "ko" ? "v1.2.1 / 독립 모듈 A" : "v1.2.1 / Independent pod A"}</span>
             <span className={s.visualCaption}>
-              {lang === "ko" ? "Blender 외피 · 상승 자세" : "Blender enclosure · Lifted position"}
+              {lang === "ko" ? "Blender 외피 · 조립 상태" : "Blender enclosure · Assembled"}
             </span>
           </HeroVisual>
         </section>
@@ -494,7 +494,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          가구 운반 로봇 연구 · 1.2.1
+          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.1" : "Furniture transport robotics · 1.2.1"}
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계
