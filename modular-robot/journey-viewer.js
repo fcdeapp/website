@@ -1,4 +1,5 @@
 import * as T from './three.module.min.js';
+import {bounds, cargoSize, envelope, planJourney, poseAt, rail, post} from './journey-motion.js';
 
 const base = '/modular-robot/journey/';
 const smooth = t => t * t * (3 - 2 * t);
@@ -8,109 +9,209 @@ const read = async (path, signal, binary = false) => {
   return binary ? response.arrayBuffer() : response.json();
 };
 
+const clamp = T.MathUtils.clamp;
+
 class JourneyViewer extends HTMLElement {
-  static observedAttributes = ['data-time', 'data-stage', 'data-trial'];
+  static observedAttributes = ['data-time', 'data-view', 'data-zoom'];
+
   connectedCallback() {
     this.abort = new AbortController();
     this.load(this.abort.signal).catch(error => {
-      if (error.name !== 'AbortError') this.dispatchEvent(new Event('journey-error', {bubbles:true}));
+      if (error.name !== 'AbortError') this.fail();
     });
   }
 
+  fail() {
+    this.dispatchEvent(new Event('journey-error', {bubbles:true}));
+  }
+
   async load(signal) {
-    const [mesh, source, destination] = await Promise.all([
-      read('furniture-' + this.dataset.item + '.bin', signal, true),
-      read(this.dataset.origin + '.json', signal),
-      read(this.dataset.destination + '.json', signal),
+    const {item, site, door, mode, direction, inbound} = this.dataset;
+    if (mode==='replay' || mode==='through') {
+      const {prepareTransport} = await import('./journey-v121.js');
+      const scene = await prepareTransport(read,signal,site,mode==='through');
+      if (signal.aborted) return;
+      this.setup();
+      this.azimuth = 0;
+      this.elevation = .66;
+      this.transport = scene(this);
+      this.observe(signal);
+      this.dispatchEvent(new CustomEvent('journey-ready',{bubbles:true,detail:this.transport.info}));
+      this.draw();
+      return;
+    }
+    const road = mode === 'road';
+    const [mesh, location] = await Promise.all([
+      read('furniture-' + item + '.bin',signal,true),
+      road ? null : read(site+'.json',signal),
     ]);
     if (signal.aborted) return;
-    const counts = new Uint32Array(mesh, 0, 2);
+    const dimensions = JSON.parse(this.dataset.dimensions);
+    const size = cargoSize(dimensions);
+    const trials = location?.trials[door][item];
+    const rows = location ? location.walls.concat(location.doors[door]) : [];
+    const boxes = rows.map(bounds);
+    this.plan = road ? {size, duration:7, status:'road'} :
+      planJourney(location,boxes,{mesh_size_m:dimensions},site,mode,inbound==='true',trials[direction]);
+    this.location = location;
+    this.azimuth = road ? -.98 : this.plan.doorAxis ? 1.14 : -.43;
+    this.elevation = .66;
+    this.setup();
+    const [vertices,indices] = new Uint32Array(mesh,0,2);
     const geometry = new T.BufferGeometry();
-    geometry.setAttribute('position', new T.BufferAttribute(new Float32Array(mesh, 8, counts[0] * 3), 3));
-    geometry.setIndex(new T.BufferAttribute(new Uint32Array(mesh, 8 + counts[0] * 12, counts[1]), 1));
+    geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(mesh,8,vertices*3),3));
+    geometry.setIndex(new T.BufferAttribute(new Uint32Array(mesh,8+vertices*12,indices),1));
+    geometry.translate(0,0,-size.height/2);
+    geometry.rotateZ(size.offset);
     geometry.computeVertexNormals();
-    this.geometry = geometry;
-    this.box = new T.BoxGeometry();
-    this.materials = {};
-    this.scene = new T.Scene();
-    this.scene.background = new T.Color('#f2f3f1');
-    this.camera = new T.PerspectiveCamera(42, 1, .05, 400);
-    this.camera.up.set(0, 0, 1);
-    this.renderer = new T.WebGLRenderer({antialias:true, powerPreference:'low-power'});
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-    this.append(this.renderer.domElement);
-    this.scene.add(new T.HemisphereLight('#fffaf0', '#9ca8a9', 2));
-    const light = new T.DirectionalLight('#fff8ee', 2);
-    light.position.set(7, -5, 11);
-    this.scene.add(light);
-    const condition = Number(this.dataset.door);
-    this.locations = [source, destination].map(site => {
-      const group = new T.Group();
-      const boxes = [...site.walls, ...site.doors[condition]].filter(([, center, half, axes]) => {
-        const verticalExtent = Math.abs(axes[6])*half[0] + Math.abs(axes[7])*half[1] + Math.abs(axes[8])*half[2];
-        return center[2] - verticalExtent < 1.15 && center[2] + verticalExtent > -.25;
-      });
-      const dimensions = (row, i) => row[2][i] * 2;
-      const structure = this.material('#b8c1bf');
-      structure.transparent = true;
-      structure.opacity = .43;
-      structure.depthWrite = false;
-      const masonry = new T.InstancedMesh(this.box, structure, boxes.length);
-      masonry.renderOrder = 1;
-      const transform = new T.Matrix4();
-      const offWhite = new T.Color('#eef0eb');
-      boxes.forEach((row, i) => {
-        const [, [x,y,z], , a] = row;
-        const height = dimensions(row, 2);
-        const cut = height > .9 && Math.abs(a[8]) > .99 && z > .4;
-        transform.set(
-          a[0]*dimensions(row,0),a[1]*dimensions(row,1),a[2]*(cut ? .85 : height),x,
-          a[3]*dimensions(row,0),a[4]*dimensions(row,1),a[5]*(cut ? .85 : height),y,
-          a[6]*dimensions(row,0),a[7]*dimensions(row,1),a[8]*(cut ? .85 : height),cut ? .425 : z,
-          0,0,0,1,
-        );
-        masonry.setMatrixAt(i,transform);
-        if (row[0].startsWith('D41')) masonry.setColorAt(i, new T.Color('#be9868'));
-        else if (height < .18) masonry.setColorAt(i, offWhite);
-        else masonry.setColorAt(i, new T.Color('#ffffff'));
-      });
-      group.add(masonry);
-      this.scene.add(group);
-      return {...site, group};
-    });
-    this.cargo = new T.Mesh(geometry, this.material('#34695f'));
-    this.scene.add(this.cargo);
-    this.collision = new T.Mesh(new T.SphereGeometry(.12, 16, 12),this.material('#a14430'));
-    this.scene.add(this.collision);
+    this.cargo = new T.Mesh(geometry,this.material('#1b7167'));
+    this.cargo.castShadow = this.cargo.receiveShadow = true;
+    this.loadGroup = new T.Group();
+    this.loadGroup.add(this.cargo);
+    this.scene.add(this.loadGroup);
+    if (road) this.buildRoad(size);
+    else {
+      this.buildRoom(rows,boxes);
+      if (!this.plan.survey) this.buildCarrier();
+    }
+    this.observe(signal);
+    const {status,obstruction,duration} = this.plan;
+    this.dispatchEvent(new CustomEvent('journey-ready',{bubbles:true,detail:{duration,status,obstruction,trials}}));
+    this.draw();
+  }
 
-    this.pods = [-1,1].flatMap(x => [-1,1].map(y => {
-      const body = new T.Group();
-      this.block(body,[.32,.184,.06],[0,0,.05],'#194f60');
-      const pad = this.block(body,[.23,.156,.012],[0,0,.114],'#c99444');
-      this.block(body,[.1,.234,.08],[0,0,.04],'#303c41');
-      this.scene.add(body);
-      return {body,pad,x,y};
+  buildRoom(rows,boxes,parent=this.scene) {
+    const {points,obstruction} = this.plan;
+    const [startX,startY] = this.plan.origin ?? this.location.route[0];
+    const path = points.length ? points : [{x:startX,y:startY}];
+    const x = path.map(p=>p.x), y = path.map(p=>p.y);
+    const minX = Math.min(...x), maxX = Math.max(...x), minY = Math.min(...y), maxY = Math.max(...y);
+    this.overview = {x:(minX+maxX)/2,y:(minY+maxY)/2,width:maxX-minX+4.5,height:maxY-minY+4.5};
+
+    // Keep the physical wall and lintel heights. Only cut the camera-facing
+    // foreground above the skirting board. Collision uses the complete scene.
+    this.cut ??= new T.Plane();
+    this.skirting ??= new T.Plane(new T.Vector3(0,0,-1),.21);
+    const building = new T.MeshStandardMaterial({roughness:.83,side:T.DoubleSide});
+    building.clippingPlanes = [this.cut,this.skirting];
+    building.clipIntersection = true;
+    const structure = new T.InstancedMesh(this.box,building,rows.length);
+    // Keep the door leaf legible even when it stands between the camera and
+    // the load. Only the portion removed by the foreground cut is translucent.
+    this.foreground ??= new T.Plane();
+    this.aboveSkirting ??= new T.Plane(new T.Vector3(0,0,1),-.21);
+    const doorSkin = new T.MeshBasicMaterial({
+      color:'#ad692e', transparent:true, opacity:.28, side:T.DoubleSide, depthWrite:false,
+      clippingPlanes:[this.foreground,this.aboveSkirting],
+    });
+    const leaves = new T.InstancedMesh(this.box,doorSkin,this.location.doors[0].length);
+    leaves.count = 0;
+    this.openings = [];
+    const matrix = new T.Matrix4();
+    let n = 0;
+    rows.forEach(([id,[x,y,z],[w,d,h],a],index)=>{
+      const b = boxes[index];
+      if (b.z1<-.012 || b.z0>2.65 || b.x0>maxX+6 || b.x1<minX-6 || b.y0>maxY+6 || b.y1<minY-6) return;
+      const door = id.startsWith('D41');
+      if (door && id.includes('_header_') && id.endsWith('_000')) this.openings.push(b);
+      const ceiling = b.z0>2.18 && (h<.09 || Math.min(w,d)>.24);
+      if (ceiling && !door && id!==obstruction) return;
+      const floor = b.z1<=1e-7;
+      const trim = b.z1<.14 || b.z0>1.96;
+      let color = trim ? '#91a39f' : '#c4ceca';
+      if (floor) color = id.startsWith('C41') ? '#e2d6c1' : '#d8d9d1';
+      if (door) color = /jamb|header|stop/.test(id) ? '#715541' : '#cd945b';
+      if (id===obstruction) color = '#de562d';
+      matrix.set(
+        a[0]*2*w,a[1]*2*d,a[2]*2*h,x,
+        a[3]*2*w,a[4]*2*d,a[5]*2*h,y,
+        a[6]*2*w,a[7]*2*d,a[8]*2*h,z,
+        0,0,0,1,
+      );
+      structure.setMatrixAt(n,matrix);
+      structure.setColorAt(n++,new T.Color(color));
+      if (door && id.includes('_skin_in_')) leaves.setMatrixAt(leaves.count++,matrix);
+      if (id===obstruction) {
+        const outline = new T.Box3Helper(new T.Box3(new T.Vector3(b.x0,b.y0,b.z0),new T.Vector3(b.x1,b.y1,b.z1)).expandByScalar(.012),0xc43e16);
+        outline.material.depthTest = false;
+        outline.renderOrder = 3;
+        parent.add(outline);
+      }
+    });
+    structure.count = n;
+    structure.receiveShadow = true;
+    parent.add(structure,leaves);
+    this.leaves = leaves;
+    if (parent!==this.scene || points.length<2) return {structure,leaves};
+    const line = new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(p.x,p.y,.009)));
+    const guide = new T.Line(line,new T.LineDashedMaterial({color:0x155c54,dashSize:.11,gapSize:.075}));
+    guide.computeLineDistances();
+    this.scene.add(guide);
+    const end = points.at(-1);
+    const marker = new T.Mesh(new T.RingGeometry(.1,.15,40),new T.MeshBasicMaterial({
+      color: this.plan.status==='clear' ? 0x247c68 : 0xdb5426,
     }));
+    marker.position.set(end.x,end.y,.011);
+    this.scene.add(marker);
+  }
+
+  buildCarrier() {
+    const {length,span,height} = this.plan.size;
+    // The cradle is rigid in the load frame. Its bottom rails support the
+    // feet while level and the side rail bears on the cross bars at 90°.
+    this.cradle = new T.Group();
+    this.loadGroup.add(this.cradle);
+    this.cradle.add(this.cargo);
+    this.cargo.position.z = rail/2;
+    for (const side of [-1,1]) {
+      this.block(this.cradle,[length,.075,rail],[0,side*(span/2-.0375),-height/2],'#495d65');
+      this.block(this.cradle,[length,rail,.06],[0,side*(span+rail)/2,-(height+rail)/2+.03],'#ac7027');
+      this.block(this.cradle,[.065,span-.15,rail],[side*(length/2-.0325),0,-height/2],'#495d65');
+    }
+    this.beams = [-1,1].map(sign=>{
+      const beam = this.block(this.loadGroup,[.19,1,.02],[0,0,0],'#db9942');
+      const support = this.block(this.loadGroup,[.06,post,1],[0,0,0],'#647780');
+      this.block(this.cradle,[.06,span-.15,rail],[sign*length*.3,0,-height/2],'#495d65');
+      const pods = [-1,1].map(side=>{
+        const body = new T.Group();
+        this.block(body,[.32,.184,.066],[0,0,.063],'#20475a');
+        const pad = this.block(body,[.23,.156,.018],[0,0,0],'#b87a31');
+        const stem = this.block(body,[.12,.125,.04],[0,0,.09],'#5b7075');
+        for (const y of [-.099,.099]) for (const x of [-.102,.102]) {
+          const wheel = new T.Mesh(new T.CylinderGeometry(.041,.041,.036,20),this.material('#213339'));
+          wheel.position.set(x,y,.041);
+          body.add(wheel);
+        }
+        this.loadGroup.add(body);
+        return {body,pad,stem,side};
+      });
+      return {beam,pods,sign,support};
+    });
+  }
+
+  buildRoad({length,span}) {
+    const bed = Math.max(2.65,length+.28);
+    const width = Math.max(1.65,span+.18);
     this.road = new T.Group();
     this.truck = new T.Group();
-    this.block(this.road,[23,2.7,.12],[0,0,-.12],'#aeb5b6');
-    for (let x=-10;x<=10;x++) this.block(this.road,[.45,.04,.01],[x,0,-.05],'#faf9ef');
+    this.block(this.road,[24,3,.1],[0,0,-.05],'#aeb5b6');
+    for (let x=-11;x<=11;x++) this.block(this.road,[.45,.04,.01],[x,-1.17,0],'#faf9ef');
     for (const side of [-1,1]) {
       for (let x=-10;x<=10;x+=2) {
-        const height = .35 + ((x + 10) % 6) * .15;
+        const height = .35 + ((x+10)%6)*.15;
         this.block(this.road,[1.2,.92,height],[x,side*2.2,height/2],'#dce2df');
       }
     }
-    this.block(this.truck,[2.6,1.48,.14],[0,0,.35],'#4e6267');
-    this.block(this.truck,[.65,1.48,.63],[1.25,0,.68],'#557b7c');
-    for (const x of [-.85,1.05]) for (const y of [-.64,.64]) this.block(this.truck,[.37,.22,.32],[x,y,.17],'#323b3f');
+    this.block(this.truck,[bed,width,.14],[0,0,.35],'#4e6267');
+    this.block(this.truck,[.8,width,1.15],[bed/2+.4,0,.87],'#557b7c');
+    this.block(this.truck,[.58,width+.01,.35],[bed/2+.42,0,1.18],'#283d49');
+    for (const x of [-bed*.31,bed/2+.3]) for (const y of [-width*.43,width*.43]) {
+      const wheel = new T.Mesh(new T.CylinderGeometry(.22,.22,.22,24),this.material('#323b3f'));
+      wheel.position.set(x,y,.22);
+      this.truck.add(wheel);
+    }
     this.road.add(this.truck);
     this.scene.add(this.road);
-    this.options = {width:Number(this.dataset.width), depth:Number(this.dataset.depth), height:Number(this.dataset.height)};
-    this.resize = new ResizeObserver(() => this.draw());
-    this.resize.observe(this);
-    this.draw();
-    this.dispatchEvent(new Event('journey-ready', {bubbles:true}));
   }
 
   material(color) {
@@ -121,73 +222,127 @@ class JourneyViewer extends HTMLElement {
     const mesh = new T.Mesh(this.box,this.material(color));
     mesh.position.fromArray(position);
     mesh.scale.fromArray(size);
+    mesh.castShadow = true;
     parent.add(mesh);
     return mesh;
   }
 
-  attributeChangedCallback() { this.draw(); }
+  controls(signal) {
+    const canvas = this.renderer.domElement;
+    let drag;
+    canvas.addEventListener('pointerdown',e=>{
+      drag = {x:e.clientX,y:e.clientY};
+      canvas.setPointerCapture(e.pointerId);
+    },{signal});
+    canvas.addEventListener('pointermove',e=>{
+      if (!drag || this.dataset.view==='plan') return;
+      this.azimuth -= (e.clientX-drag.x)*.009;
+      this.elevation = clamp(this.elevation+(e.clientY-drag.y)*.008,.18,1.5);
+      drag = {x:e.clientX,y:e.clientY};
+      this.draw();
+    },{signal});
+    canvas.addEventListener('lostpointercapture',()=>{drag=null;},{signal});
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.fail();},{signal});
+  }
+
+  attributeChangedCallback() {
+    this.draw();
+  }
+
+  positionLoad(pose) {
+    const {size,survey} = this.plan;
+    const shape = envelope(size,pose.tilt,pose.lift);
+    this.loadGroup.position.set(pose.x,pose.y,0);
+    this.loadGroup.rotation.z = pose.yaw;
+    if (survey) {
+      this.cargo.position.z = .016+size.height/2;
+      return shape;
+    }
+    this.cradle.rotation.x = pose.tilt;
+    this.cradle.position.z = shape.center;
+    for (const {beam,pods,sign,support} of this.beams) {
+      const x = sign * Math.min(shape.length*.34,shape.length/2-.16);
+      beam.position.set(x,0,shape.bottom-.01);
+      beam.scale.y = shape.width;
+      const rise = (size.span+2*rail)*Math.sin(pose.tilt);
+      support.visible = rise>.001;
+      support.position.set(x,shape.edge+post/2,shape.bottom+rise/2);
+      support.scale.z = rise;
+      for (const {body,pad,stem,side} of pods) {
+        body.position.set(x,side * Math.min(shape.width*.32,shape.width/2-.117),0);
+        pad.position.z = shape.bottom-.029;
+        stem.scale.z = shape.bottom-.11;
+        stem.position.z = .072+stem.scale.z/2;
+      }
+    }
+    return shape;
+  }
 
   draw() {
-    if (!this.road || !this.clientWidth || !this.clientHeight) return;
-    const stage = Number(this.dataset.stage);
-    const time = Math.max(0, Math.min(1, Number(this.dataset.time)));
-    const survey = this.dataset.trial !== undefined;
-    const from = this.locations[0];
-    const to = this.locations[1];
-    const r = stage === 2 || stage === 4 ? to : from;
-    const road = stage === 1;
-    const catalog = stage < 0;
-    const {width, depth, height} = this.options;
-    const radius = Math.max(width, depth, height, 1);
-    from.group.visible = r === from && !road && !catalog;
-    to.group.visible = r === to && !road && !catalog;
-    this.road.visible = road;
-    const position = new T.Vector3();
-    let yaw = 0;
-    let lift = 0;
-    this.collision.visible = false;
+    if (!this.resize || !this.clientWidth || !this.clientHeight) return;
+    if (this.transport) {
+      this.transport.draw(Number(this.dataset.time));
+      return;
+    }
+    const {size,duration,status} = this.plan;
+    const time = clamp(Number(this.dataset.time),0,duration);
+    const road = Boolean(this.road);
+    const pose = road ? null : poseAt(this.plan,time);
+    this.loadGroup.visible = road || Boolean(pose);
+    let x,y,action,tilt=0,width;
     if (road) {
-      this.truck.position.x = -9 + smooth(time) * 18;
-      position.set(this.truck.position.x-.23,0,.42);
-    } else if (!catalog) {
-      const points = r.route.map(p => new T.Vector3(...p));
-      const records = r.trials[Number(this.dataset.door)][this.dataset.item];
-      const trial = records[Number(this.dataset.trial ?? 0)];
-      yaw = T.MathUtils.degToRad(trial.yaw_deg);
-      if (survey && trial.first_block) {
-        const [x,y,z] = trial.first_block.position_m;
-        const contact = new T.Vector3(x,y,z-r.floor);
-        points.splice(trial.first_block.segment + 1, points.length, contact);
-        this.collision.visible = time >= .98;
-        this.collision.position.copy(contact).z += height + .14;
+      x = -8+16*smooth(time/duration);
+      y = 0;
+      this.truck.position.x = x;
+      this.loadGroup.position.set(x,0,.42+size.height/2);
+      action = 'road';
+    } else if (pose) {
+      ({x,y,action,tilt} = pose);
+      const shape = this.positionLoad(pose);
+      width = this.plan.survey ? size.span : shape.width;
+      if (!this.plan.survey && action==='move') {
+        const rx = (pose.yaw ? shape.width : shape.length)/2;
+        const ry = (pose.yaw ? shape.length : shape.width)/2;
+        const crossing = this.openings.some(b=>x+rx>b.x0 && x-rx<b.x1 && y+ry>b.y0 && y-ry<b.y1);
+        if (crossing) action = 'passage';
       }
-      const forward = stage === 0 || survey;
-      const travel = survey ? time : smooth(Math.max(0, Math.min(1, (time-.25)/.62)));
-      const parts = (forward ? travel : 1-travel) * (points.length-1);
-      const edge = Math.min(points.length-2, Math.floor(parts));
-      if (edge >= 0) position.copy(points[edge]).lerp(points[edge+1], parts-edge);
-      else position.copy(points[0]);
-      lift = survey ? .016 : .02 * smooth(Math.min(time/.25,1)) * smooth(Math.min((1-time)/.13,1));
+    } else {
+      [x,y] = this.plan.origin ?? this.location.route[0];
+      action = status;
     }
-    this.cargo.position.copy(position);
-    this.cargo.position.z += lift;
-    this.cargo.rotation.z = catalog ? -.27 : yaw;
-    for (const {body,pad,x,y} of this.pods) {
-      body.visible = !catalog && !road && !survey;
-      const approach = 1 - smooth(Math.min(1,time/.23));
-      body.position.set(
-        x * (Math.max(.12,width*.25) + .7*approach),
-        y * (Math.max(.1,depth*.26) + .32*approach),0,
-      ).applyAxisAngle(new T.Vector3(0,0,1),yaw).add(position);
-      body.rotation.z=yaw;
-      pad.position.z=.114+lift;
+    const detail = {action,tilt:Math.round(tilt*180/Math.PI),width:width && Math.round(width*1000)};
+    if (action!==this.last?.action || detail.tilt!==this.last?.tilt || detail.width!==this.last?.width) {
+      this.last = detail;
+      this.dispatchEvent(new CustomEvent('journey-pose',{bubbles:true,detail}));
     }
-    const target = position.clone().add(new T.Vector3(0,0,height*.42));
-    const aspect = this.clientWidth / this.clientHeight;
-    const cameraDistance = (catalog ? radius*1.86 : radius*2.9+2.2) / Math.min(aspect,1);
-    this.camera.position.copy(target).add(new T.Vector3(cameraDistance*.67,-cameraDistance*.83,cameraDistance*(road ? .66 : .96)));
+    const aspect = this.clientWidth/this.clientHeight;
+    const overhead = this.dataset.view==='plan' && !road;
+    if (this.leaves) this.leaves.visible = !overhead;
+    const target = new T.Vector3(x,y,road ? 1 : clamp(size.height*.48,.65,.95));
+    const direction = new T.Vector3(Math.cos(this.azimuth),Math.sin(this.azimuth),0);
+    const zoom = Number(this.dataset.zoom) || 1;
+    if (overhead) {
+      const overview = this.overview;
+      target.set(overview.x,overview.y,0);
+      const altitude = Math.max(overview.width/aspect,overview.height)*1.53/zoom+1;
+      this.camera.position.copy(target).add(new T.Vector3(0,-.001,altitude));
+      this.cut.set(new T.Vector3(0,0,-1),.65);
+    } else {
+      const distance = (road ? 7.6 : Math.max(4.65,size.length*2.95,size.height*2.8)) / Math.min(aspect,1.07) / zoom;
+      this.camera.position.copy(target).addScaledVector(direction,distance*Math.cos(this.elevation));
+      this.camera.position.z += distance*Math.sin(this.elevation);
+      this.cut?.set(direction.clone().negate(),direction.dot(target)+.52);
+      this.foreground?.copy(this.cut).negate();
+    }
+    this.sun.target.position.set(x,y,0);
+    this.sun.position.set(x+3,y-4,10);
+    this.renderFrame(target);
+  }
+
+  renderFrame(target) {
+    const aspect = this.clientWidth/this.clientHeight;
     this.camera.lookAt(target);
-    if (this.width !== this.clientWidth || this.height !== this.clientHeight) {
+    if (this.width!==this.clientWidth || this.height!==this.clientHeight) {
       this.width = this.clientWidth;
       this.height = this.clientHeight;
       this.camera.aspect = aspect;
@@ -197,18 +352,52 @@ class JourneyViewer extends HTMLElement {
     this.renderer.render(this.scene,this.camera);
   }
 
+  setup() {
+    this.scene = new T.Scene();
+    this.scene.background = new T.Color('#e9eeec');
+    this.camera = new T.PerspectiveCamera(38,1,.04,150);
+    this.camera.up.set(0,0,1);
+    this.renderer = new T.WebGLRenderer({antialias:true, powerPreference:'low-power'});
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+    this.renderer.localClippingEnabled = true;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = T.PCFSoftShadowMap;
+    this.append(this.renderer.domElement);
+    this.scene.add(new T.HemisphereLight('#fffdfa','#dae7ec',1.85));
+    this.sun = new T.DirectionalLight('#fff4dc',2.15);
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(1024,1024);
+    Object.assign(this.sun.shadow.camera,{left:-4,right:4,bottom:-4,top:4,near:.5,far:30});
+    this.sun.shadow.camera.updateProjectionMatrix();
+    this.sun.shadow.normalBias = .008;
+    this.scene.add(this.sun,this.sun.target);
+    this.box = new T.BoxGeometry();
+    this.materials = {};
+  }
+
+  observe(signal) {
+    this.controls(signal);
+    this.resize = new ResizeObserver(()=>this.draw());
+    this.resize.observe(this);
+  }
+
   disconnectedCallback() {
     this.abort.abort();
     this.resize?.disconnect();
-    this.locations?.forEach(({group})=>group.children[0].dispose());
-    this.geometry?.dispose();
-    this.collision?.geometry.dispose();
-    this.box?.dispose();
-    Object.values(this.materials ?? {}).forEach(material=>material.dispose());
+    this.resize = null;
+    this.transport = null;
+    const geometries = new Set(), materials = new Set();
+    this.scene?.traverse(object=>{
+      if (object.isInstancedMesh) object.dispose();
+      if (object.geometry) geometries.add(object.geometry);
+      if (object.material) materials.add(object.material);
+    });
+    geometries.forEach(g=>g.dispose());
+    materials.forEach(m=>m.dispose());
+    this.sun?.shadow.dispose();
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
     this.replaceChildren();
-    this.road = null;
   }
 }
-customElements.define('journey-viewer', JourneyViewer);
+customElements.define('journey-viewer',JourneyViewer);
