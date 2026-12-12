@@ -1500,3 +1500,29 @@
 .engViews button { padding: 8px 14px; min-height: 44px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
 .engViews button[aria-pressed="true"] { background: #f2f3f3; color: #202421; }
 .engViews button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.journeySelectors { display:flex; flex-wrap:wrap; gap:12px 20px; margin:16px 0; }
+.journeySelectors label { display:grid; gap:6px; font-size:.88rem; min-width: min(180px, 100%); }
+.journeySelectors select { border:1px solid #dce1dd; border-radius:12px; background:#f8f9f7; color:inherit; padding:10px 12px; font:inherit; }
+.journeyShelf { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x proximity; padding:5px 3px 14px; margin-bottom:16px; }
+.journeyShelf button { flex:0 0 142px; scroll-snap-align:start; display:grid; align-content:start; gap:4px; text-align:left; color:inherit; background:#f8f9f7; border:1px solid transparent; border-radius:18px; padding:10px; font:inherit; cursor:pointer; transition:background .2s,border-color .2s; }
+.journeyShelf button[aria-pressed=true] { background:#edf2ee; border-color:#9eaead; }
+.journeyShelf img { width:100%; height:112px; object-fit:contain; }
+.journeyShelf span { font-size:.84rem; line-height:1.4; }
+.journeyShelf small { color:#57635f; font-size:.75rem; }
+.journeyStage { display:grid; place-items:center; position:relative; min-height:240px; aspect-ratio:16/8; background:#f2f3f1; border-radius:20px; isolation:isolate; overflow:hidden; }
+.journeyStage :global(journey-viewer) { display:block; position:absolute; inset:0; }
+.journeyStage :global(canvas) { display:block; }
+.journeyStage p { z-index:1; padding:12px; text-align:center; }
+.journeyStageLabel { position:absolute; inset:16px auto auto 16px; padding:8px 13px; border-radius:999px; font-size:.88rem; background:#ffffffed; }
+.journeyResults { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); gap:16px 24px; border-block:1px solid #dce1dd; margin-top:24px; padding:18px 0; }
+.journeyResults h3 { font-size:.95rem; margin:0 0 8px; }
+.journeyResults p { margin:3px 0; font-size:.88rem; color:#505e5a; }
+.journeyBench { margin-top:20px; }
+.journeyBench summary { cursor:pointer; }
+.journeyBench video { width:min(100%,720px); display:block; }
+.journeyStage { width:100%; min-width:0; }
+@media (max-width:600px) {
+  .journeyStage { height:260px; aspect-ratio:auto; }
+}
+.journeyBenchScrubber { display:grid; max-width:480px; gap:8px; padding-block:12px; }

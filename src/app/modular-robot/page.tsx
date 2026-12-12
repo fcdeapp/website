@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 import ArchiveIslands, { ArchiveItem } from "./_components/ArchiveIslands";
 import Apartments from "./_components/Apartments";
+import Journey from "./_components/Journey";
 import Latest from "./_components/Latest";
-import latest from "./_data/evolution.json";
 import Evolution from "./_components/Evolution";
 import Engineering from "./_components/Engineering";
 import Scenarios104 from "./_components/Scenarios104";
@@ -28,7 +28,8 @@ import evidence from "./_data/evidence.json";
 import s from "./robot.module.css";
 import { CountUp, HeroLayer, HeroVisual, ScrollProgress, heroContainer, heroItem, heroLine, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
-  ["latest", "최신 시험", "Latest trial"],
+  ["moving-journey", "가구 운반", "Furniture transport"],
+  ["latest", "1.1.5 시험", "1.1.5 trials"],
   ["engineering", "하드웨어", "Hardware"],
   ["research-archive", "이전 기록", "Archive"],
 ];
@@ -124,7 +125,7 @@ export default function Page() {
           </button>
         </div>
         <span className={s.revision}>
-          {lang === "ko" ? "연구 기록" : "Research"} / {latest.version}
+          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.0
         </span>
         <button
           className={s.menuButton}
@@ -169,6 +170,7 @@ export default function Page() {
             </span>
           </HeroVisual>
         </section>
+        <Journey lang={lang} />
         <Evolution lang={lang} />
         <Engineering lang={lang} />
         <ArchiveIslands title={lang === "ko" ? "이전 기록" : "Archive"} caption={lang === "ko" ? "1.0.2–1.0.15" : "1.0.2–1.0.15"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
@@ -492,7 +494,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          가구 운반 로봇 연구 · {latest.version}
+          가구 운반 로봇 연구 · 1.2.0
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계

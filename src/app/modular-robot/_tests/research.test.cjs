@@ -48,7 +48,7 @@ test("camera chart has actual matching configurations, not inferred optimum", ()
 });
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
-  assert.ok(files.every((x) => /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
+  assert.ok(files.every((x) => x === path.join("journey", "sofa-35mm.mp4") || /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
   for (const file of files.filter((x) => /\.(json|js|txt)$/.test(x))) {
     const text = fs.readFileSync(path.join(assets, file), "utf8");
     assert.doesNotMatch(
@@ -232,4 +232,39 @@ test('200 kg v1.1.3–1.1.5 retain diagnostic trials and separate ladder motion 
  assert.equal(tower.result.selected_equipment_reach_feasible, false);
  assert.ok(tower.frameCount > 1);
  assert.equal(summary['1.1.5'].full_route_pass, 0);
+});
+
+test("v1.2.0 journey keeps all recorded conditions and compact model assets", () => {
+  const dir = path.join(assets, "journey");
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+  const catalog = read("catalog.json");
+  assert.equal(new Set(catalog.map(item => item.id)).size, 100);
+  const { sites } = JSON.parse(fs.readFileSync(path.join(assets, "apartments/index.json"), "utf8"));
+  assert.equal(sites.length, 9);
+  for (const item of catalog) {
+    const mesh = fs.readFileSync(path.join(dir, `furniture-${item.id}.bin`));
+    const vertices = mesh.readUInt32LE(0);
+    const indices = mesh.readUInt32LE(4);
+    assert.ok(vertices >= 3 && indices >= 3 && indices % 3 === 0);
+    assert.equal(mesh.length, 8 + vertices * 12 + indices * 4);
+    assert.ok(fs.existsSync(path.join(dir, `furniture-${item.id}.webp`)));
+  }
+  for (const {id} of sites) {
+    const site = read(id + ".json");
+    assert.equal(site.doors.length, 3);
+    assert.equal(site.trials.length, 3);
+    for (const condition of site.trials) for (const item of catalog) {
+      assert.equal(condition[item.id].length, 2);
+      for (const {first_block} of condition[item.id]) {
+        assert.ok(first_block.segment >= 0 && first_block.segment < site.route.length - 1);
+        assert.equal(first_block.position_m.length, 3);
+        assert.ok(first_block.position_m.every(Number.isFinite));
+      }
+    }
+  }
+  const replay = read("sofa-bench.json");
+  const moving = replay.geoms.filter(geom => geom.moving).length;
+  assert.ok(replay.frames.length > 1 && moving > 10);
+  assert.ok(replay.frames.every(frame => frame.poses.length === moving));
+  assert.equal(replay.frames.at(-1).t, read("bench-summary.json").duration);
 });
