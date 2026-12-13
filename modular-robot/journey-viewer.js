@@ -27,9 +27,18 @@ class JourneyViewer extends HTMLElement {
 
   async load(signal) {
     const {item, site, door, mode, direction, inbound} = this.dataset;
-    if (mode==='replay' || mode==='through') {
-      const {prepareTransport} = await import('./journey-v121.js');
-      const scene = await prepareTransport(read,signal,site,mode==='through');
+    if (['replay','through','move','product'].includes(mode)) {
+      let scene;
+      if (mode==='move') {
+        const {prepareMove} = await import('./move-v123.js');
+        scene = await prepareMove(read,signal,site,this.dataset.destination);
+      } else if (mode==='product') {
+        const {prepareProduct} = await import('./catalog-v123.js');
+        scene = await prepareProduct(read,signal,this.dataset);
+      } else {
+        const {prepareTransport} = await import('./journey-v121.js');
+        scene = await prepareTransport(read,signal,site,mode==='through',this.dataset.release);
+      }
       if (signal.aborted) return;
       this.setup();
       this.azimuth = 0;

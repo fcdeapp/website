@@ -12,7 +12,7 @@ function readRotation(q, data, i) {
   return q.set(data[i+1],data[i+2],data[i+3],data[i]).normalize();
 }
 
-function createRig(view, parts, mount) {
+export function createRig(view, parts, mount) {
   const bodies = Array.from({length:16},()=>new T.Group());
   const cylinder = new T.CylinderGeometry(1,1,2,24).rotateX(Math.PI/2);
   const sphere = new T.SphereGeometry(1,12,8);
@@ -295,7 +295,7 @@ function equipment(view,to,ground,revealFloor) {
   };
 }
 
-function camera(view,p,followAngle,distance,offset) {
+export function camera(view,p,followAngle,distance,offset) {
   const target = new T.Vector3(p.x,p.y,p.z+.86);
   const overhead = view.dataset.view==='plan';
   const angle = followAngle+view.azimuth;
@@ -320,11 +320,11 @@ function camera(view,p,followAngle,distance,offset) {
   view.renderFrame(target);
 }
 
-export async function prepareTransport(read,signal,site,through) {
+export async function prepareTransport(read,signal,site,through,release="v122") {
   const names = through ? ['bangbae_grand_xi','hannam'] : [site];
   // The continuous illustration retains its original room and endpoint pair.
-  // Standalone bedroom trials use the complete 0.4.4 collision scenes.
-  const folder = through ? 'v121/' : 'v122/';
+  // Standalone bedroom trials use the selected release's collision scenes.
+  const folder = through ? 'v121/' : release+'/';
   const [meta,ground,mount,...files] = await Promise.all([
     read(folder+'replay.json',signal),through ? read('v121/ground.json',signal) : null,
     // The recorded solid envelopes remain a fallback if display assets fail.
