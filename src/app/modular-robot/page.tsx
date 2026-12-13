@@ -1,8 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { motion, MotionConfig } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import {
-  ArrowDown,
   ArrowUpRight,
   Menu,
   X,
@@ -18,16 +17,15 @@ import ArchiveIslands, { ArchiveItem } from "./_components/ArchiveIslands";
 import Apartments from "./_components/Apartments";
 import Journey from "./_components/Journey";
 import Latest from "./_components/Latest";
-import Simulation from "./_components/Simulation";
+import Intro from "./_components/Intro";
 import Evolution from "./_components/Evolution";
-import Engineering from "./_components/Engineering";
 import Scenarios104 from "./_components/Scenarios104";
 import Details from "./_components/Details";
 import { localize } from "./_data/localize";
 import Model from "./_components/Model";
 import evidence from "./_data/evidence.json";
 import s from "./robot.module.css";
-import { CountUp, HeroLayer, HeroVisual, ScrollProgress, heroContainer, heroItem, heroLine, useScrollReveal, useScrolled } from "./_components/Motion";
+import { CountUp, ScrollProgress, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
   ["moving-journey", "가구 운반", "Furniture transport"],
   ["latest", "최신 시험", "Latest trials"],
@@ -127,7 +125,7 @@ export default function Page() {
           </button>
         </div>
         <span className={s.revision}>
-          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.4
+          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.5
         </span>
         <button
           className={s.menuButton}
@@ -139,42 +137,8 @@ export default function Page() {
         </button>
       </header>
       <main id="content">
-        <section className={s.hero}>
-          <motion.div className={s.heroText} variants={heroContainer} initial="hidden" animate="visible">
-            <motion.p className={s.intro} variants={heroItem}>이사를 돕는 로봇 연구</motion.p>
-            <h1>
-              <span className={s.lineMask}><motion.span variants={heroLine}>무거운 가구를,</motion.span></span>
-              <span className={s.lineMask}><motion.span variants={heroLine}>함께 움직이도록.</motion.span></span>
-            </h1>
-            <motion.p className={s.heroDescription} variants={heroItem}>
-              가구 아래의 작은 모듈들이 함께 움직이며,
-              <br className={s.desktopBreak} /> 이사 현장의 운반을 돕는 로봇을 연구합니다.
-            </motion.p>
-            <motion.a href="#moving-journey" className={s.textLink} variants={heroItem}>
-              서울 지도에서 이사 시작하기 <ArrowDown size={17} />
-            </motion.a>
-            <motion.div className={s.heroFoot} variants={heroItem}>
-              <span>설계 · 제어 · 시뮬레이션</span>
-              <span>2026 — 연구 진행 중</span>
-            </motion.div>
-          </motion.div>
-          <HeroVisual>
-            <HeroLayer>
-              <img
-                src="/modular-robot/electronics/v122/view-pod.webp"
-                alt={lang === "ko" ? "들소 v1.2.2 독립 모듈의 받침과 기판 점검 덮개" : "DEULSO v1.2.2 independent pod with its load pad and board access covers"}
-                fetchPriority="high"
-              />
-            </HeroLayer>
-            <span className={s.visualIndex}>{lang === "ko" ? "v1.2.4 · 독립 모듈 A" : "v1.2.4 · Independent pod A"}</span>
-            <span className={s.visualCaption}>
-              {lang === "ko" ? "Blender 외피 · 조립 상태" : "Blender enclosure · Assembled"}
-            </span>
-          </HeroVisual>
-        </section>
-        <Journey lang={lang} key={scene?.revision ?? 0} scene={scene}/>
-        <Simulation lang={lang} />
-        <Engineering lang={lang} onScene={(site,frame)=>setScene(prev=>({site,frame,revision:(prev?.revision??0)+1}))}/>
+        <Intro en={lang==="en"}/>
+        <Journey lang={lang} key={scene?.revision ?? 0} scene={scene} onScene={(site,frame)=>setScene(prev=>({site,frame,revision:(prev?.revision??0)+1}))}/>
         <ArchiveIslands title={lang === "ko" ? "이전 기록" : "Archive"} caption={lang === "ko" ? "1.0.2–1.1.5" : "1.0.2–1.1.5"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
         <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.5" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
         <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
@@ -479,10 +443,7 @@ export default function Page() {
         </ArchiveItem>
         </ArchiveIslands>
         <section className={s.closing} data-reveal-group>
-          <p>
-            더 작은 단위로.
-            <br />더 정교한 협력으로.
-          </p>
+
           <a href="#content" aria-label="페이지 맨 위로">
             <ArrowUpRight size={32} />
           </a>
@@ -496,7 +457,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.4" : "Furniture transport robotics · 1.2.4"}
+          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.5" : "Furniture transport robotics · 1.2.5"}
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계

@@ -1,0 +1,64 @@
+"use client";
+import {useEffect,useRef,useState} from "react";
+import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
+import {BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3,X} from "lucide-react";
+import {BedroomRenders} from "./FullMove";
+import Simulation from "./Simulation";
+import Engineering from "./Engineering";
+import c from "./experience.module.css";
+
+const keys=["bed-lift","latest","engineering","previous-design"];
+export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{from:string;to:string};onScene:(id:string,frame:number)=>void}){
+  const en=lang==="en",reduce=useReducedMotion();
+  const labels=en?["Bed lift","Trial results","Electronics","Past designs"]:["침대 기립","시험 결과","전장·외피","이전 설계"];
+  const titles=en?["Raising the bed","Latest trial results","Electronics and enclosure","Earlier designs and build reviews"]:
+    ["침대가 일어서는 순간","최신 시험 결과","전장과 외피 설계","이전 설계와 제작 검토"];
+  const [active,open]=useState(-1);
+  const target=useRef(""),buttons=useRef<(HTMLButtonElement|null)[]>([]);
+  const scroll=()=>{
+    if(!target.current)return;
+    const node=document.getElementById(target.current);
+    if(node){node.scrollIntoView({block:"start"});target.current=""}
+  };
+  useEffect(()=>{
+    const reveal=()=>{
+      const hash=location.hash.slice(1),idx=keys.indexOf(hash==="motion"?"latest":hash);
+      if(idx<0)return;
+      target.current=hash==="motion"?"motion":"research-panel";
+      open(idx);
+      if(active===idx)requestAnimationFrame(scroll);
+    };
+    addEventListener("hashchange",reveal);
+    addEventListener("robot-reveal",reveal);
+    return ()=>{removeEventListener("hashchange",reveal);removeEventListener("robot-reveal",reveal)};
+  },[active]);
+  useEffect(()=>{window.dispatchEvent(new Event("robot-reveal"))},[]);
+  const close=()=>{
+    buttons.current[active]?.focus({preventScroll:true});
+    open(-1);target.current="";
+    if([...keys,"motion"].includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);
+  };
+  return <div className={c.dock} onKeyDown={e=>{if(e.key==="Escape"&&active!==-1&&!e.defaultPrevented)close()}}>
+    <div className={c.icons} role="group" aria-label={en?"Research":"연구 자료"}>
+      {[BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3].map((Icon,i)=>
+        <button type="button" key={keys[i]} ref={el=>{buttons.current[i]=el}} title={titles[i]} aria-label={titles[i]}
+          aria-expanded={active===i} aria-controls="research-panel"
+          onClick={()=>{
+            if(active===i){close();return}
+            history.replaceState(null,"","#"+keys[i]);
+            target.current="research-panel";open(i);
+          }}><i><Icon size={23} strokeWidth={1.6}/></i>{labels[i]}</button>)}
+    </div>
+    <AnimatePresence mode="wait" initial={false}>
+      {active>=0&&<motion.div id="research-panel" key={active} className={c.paper} role="region" aria-label={titles[active]}
+        initial={{height:0,opacity:0,y:14}} animate={{height:"auto",opacity:1,y:0}} exit={{height:0,opacity:0,y:8}}
+        transition={{duration:reduce?0:.42,ease:[.22,1,.36,1]}} onAnimationComplete={state=>{if(typeof state==="object"&&"opacity" in state&&state.opacity===1)scroll()}}>
+        <div>
+          <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
+          {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
+            active===1?<Simulation lang={lang}/>:<Engineering lang={lang} earlier={active===3} onScene={onScene}/>}
+        </div>
+      </motion.div>}
+    </AnimatePresence>
+  </div>;
+}

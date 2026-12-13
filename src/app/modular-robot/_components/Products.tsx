@@ -3,7 +3,8 @@
 import {createElement,useEffect,useRef,useState} from "react";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
 import catalog from "../../../../public/modular-robot/journey/v124/catalog/index.json";
-import release from "../_data/v124.json";
+import Help from "./Help";
+import release from "../_data/current";
 import s from "../robot.module.css";
 
 type Item=typeof catalog.items[number];
@@ -107,11 +108,12 @@ export default function Products({en}:{en:boolean}) {
   const linked=catalog.linked;
   const matches=item?.matches.replaceAll("0","").length??0;
   return <>
-    <div className={s.truckStats}>
+    <Help label={t("가구 시험 요약","Product trial overview")}><div className={s.truckStats}>
       <span>{t("제품 부품","Product parts")} <strong>{release.catalog.summary.part_count.toLocaleString("en-US")}</strong></span>
       <span>{t("침실 문 통과","Doorway")} <strong>{release.catalog.summary.door_clear}/900</strong></span>
       <span>{t("추가 검토 조합","For review")} <strong>{linked.review_by_mass.net+linked.review_by_mass.overseas}/{linked.count}</strong></span>
     </div>
+    </Help>
     <div className={s.journeySelectors}>
       <label>{t("제품 검색","Search products")}<input className={s.productSearch} type="search" value={query} placeholder={t("모델명 또는 SKU","Name or SKU")} onChange={e=>search(e.target.value)}/></label>
       <label>{t("가구·가전","Furniture and appliances")} ({items.length})
@@ -132,7 +134,7 @@ export default function Products({en}:{en:boolean}) {
       </label>}
     </div>
     {item?<Model key={[item.id,key,mode].join("-")} {...{item,en,profile}} target={key}/>:<p role="status">{t("일치하는 제품이 없습니다.","No matching products.")}</p>}
-    <p className={s.latestNote}>{t("운반체를 제외한 제품만 직선 이동시킨 시험입니다. 요구 여유 10 mm에서 제품을 적재함 바닥보다 20 mm 높이면 0/500건, 30 mm 높이면 434/500건이 통과했습니다. 차량 진입과 양쪽 통과 자세, 순중량을 함께 고려한 검토 대상은 39품목입니다.","These straight sweeps exclude the carrier. With a 10 mm reserve, 0/500 passed at 20 mm above the deck and 434/500 at 30 mm. Access, shared orientation and mass checks identified 39 products for further review.")}</p>
+    <Help label={t("제품 통과 조건","Product clearance criteria")}><p className={s.latestNote}>{t("운반체를 제외한 제품만 직선 이동시킨 시험입니다. 요구 여유 10 mm에서 제품을 적재함 바닥보다 20 mm 높이면 0/500건, 30 mm 높이면 434/500건이 통과했습니다. 차량 진입과 양쪽 통과 자세, 순중량을 함께 고려한 검토 대상은 39품목입니다.","These straight sweeps exclude the carrier. With a 10 mm reserve, 0/500 passed at 20 mm above the deck and 434/500 at 30 mm. Access, shared orientation and mass checks identified 39 products for further review.")}</p></Help>
     {item&&<details className={s.journeyBench}>
       <summary>{t("선택한 제품의 단지·차량 조합","Site and vehicle pairs for this item")} · {matches}/45 {t("형상 일치","geometry matches")}</summary>
       <p className={s.latestNote}>{t("기준 진입·전개를 통과한 트럭 중 방문과 적재함을 같은 자세로 통과하는 조합입니다. 방문에서 120 mm, 적재함에서 30 mm를 띄우고 여유 10 mm를 적용했습니다.","Shared orientations for doorway and cargo tests with reference truck access. Elevations are 120 mm and 30 mm, respectively, with a 10 mm reserve.")}</p>

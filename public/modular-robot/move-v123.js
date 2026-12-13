@@ -332,9 +332,9 @@ function equipment(view,data,runs) {
 
 export async function prepareMove(read,signal,origin,destination) {
   const [meta,mount,truck,runs,...files]=await Promise.all([
-    read('v124/replay.json',signal),loadHousings(signal,'v122'),loadModel(truckId,signal,'v124'),
+    read('v125/replay.json',signal),loadHousings(signal,'v122'),loadModel(truckId,signal,'v124'),
     Promise.all([origin,destination].map(id=>approach(read,signal,id))),
-    ...[origin,destination].map(id=>Promise.all([read('v124/'+id+'.bin',signal,true),read('v124/'+id+'.json',signal)])),
+    ...[origin,destination].map(id=>Promise.all([read('v125/'+id+'.bin',signal,true),read('v125/'+id+'.json',signal)])),
   ]);
   const [first,last]=files.map(([frames,location],i)=>roomRecord(frames,location,meta.cases[i?destination:origin],i));
   const seconds=runs.map(({trial},i)=>i===0&&trial.status!=='clear'?0:clamp(trial.travel/6,7,20));
@@ -344,7 +344,7 @@ export async function prepareMove(read,signal,origin,destination) {
   const chapters=[{action:'bedroom',time:0},...path.segments.map(({action,time})=>({action,time:first.duration+time})),
     {action:'arrival',time:arrival}];
   return view=>{
-    const bodies=createRig(view,meta.parts,mount);
+    const bodies=createRig(view,meta.parts,mount,meta.names);
     const from=room(view,first),to=room(view,last),update=equipment(view,truck,runs);
     function draw(time) {
       const t=time-first.duration;

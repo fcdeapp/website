@@ -1588,3 +1588,14 @@
   .truckControls select { font-size:13px; padding-inline:7px; }
   .truckTable th, .truckTable td { padding:6px 4px; }
 }
+
+.site {--bar:68px}
+.site .header,.site .header[data-scrolled="true"] {height:var(--bar)}
+.site .closing {min-height:0;margin:auto;display:flex;justify-content:flex-end;padding:20px 5%}
+.site .closing>a {width:48px;height:48px}
+.site .archiveShelf {margin:36px auto 0}
+@media(max-width:767px) {
+  .site {--bar:60px}
+  .site .revision {display:none}
+  .site .navOpen {top:var(--bar)}
+}

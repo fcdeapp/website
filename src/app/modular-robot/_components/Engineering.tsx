@@ -33,7 +33,7 @@ function Stage({ steps, en }: { steps: [string, string, boolean][]; en: boolean 
   );
 }
 
-export default function Engineering({ lang, onScene }: { lang: "ko" | "en"; onScene:(site:string,frame:number)=>void }) {
+export default function Engineering({ lang, onScene, earlier=false }: { earlier?:boolean;lang: "ko" | "en"; onScene:(site:string,frame:number)=>void }) {
   const en = lang === "en";
   const t = (ko: string, eng: string) => (en ? eng : ko);
   const won = (v: number) => (en ? `KRW ${v.toLocaleString("en-US")}` : `${v.toLocaleString("ko-KR")}원`);
@@ -176,11 +176,13 @@ export default function Engineering({ lang, onScene }: { lang: "ko" | "en"; onSc
     </div>
   );
 
+  if(!earlier) return <section id="engineering" className={s.section}>
+    <div className={s.sectionHeading}><h2>{t("전장과 외피 설계","Electronics and enclosure")}</h2></div>
+    <Electronics122 en={en} onScene={onScene}/>
+  </section>;
   return (
-    <section id="engineering" className={s.section}>
-      <div className={s.sectionHeading} data-reveal><span>{t("하드웨어", "Hardware")} · v1.2.2 {t("설계 유지","design retained")} (v1.2.4)</span><h2>{t("전장과 외피 설계", "Electronics and enclosure")}</h2></div>
-      <Electronics122 en={en} onScene={onScene} />
-      <h3>{t("이전 설계와 제작 검토", "Earlier designs and build reviews")}</h3>
+    <section id="previous-design" className={s.section}>
+      <div className={s.sectionHeading}><h2>{t("이전 설계와 제작 검토","Earlier designs and build reviews")}</h2></div>
       <IslandDock label={t("하드웨어 현황", "Hardware status")} closeLabel={t("닫기", "Close")} items={[
         { id: "pcb", label: "PCB 1.1.1", icon: <CircuitBoard size={20} strokeWidth={1.4} />, content: board },
         { id: "shell", label: t("외피 1.1.5", "Exterior 1.1.5"), icon: <Box size={20} strokeWidth={1.4} />, content: shell },

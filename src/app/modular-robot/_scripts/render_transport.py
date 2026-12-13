@@ -19,14 +19,19 @@ parser.add_argument("--width",type=int,default=1440)
 parser.add_argument("--samples",type=int,default=12)
 parser.add_argument("--clip",action="store_true",help="Render 7.5 s at 24 fps (first 37.5 s at 5x)")
 parser.add_argument("--degrees",type=float,default=51)
+parser.add_argument("--version",choices=["v124","v125"],default="v125")
 args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
 args.output.mkdir(exist_ok=True,parents=True)
 public=Path(__file__).resolve().parents[4]/"public/modular-robot"
 assets=public/"journey/materials"
-path=public/"journey/v124"
+path=public/"journey"/args.version
 housing=public/"electronics/v122"
 meta=json.loads((path/"replay.json").read_text())
 mounts=json.loads((housing/"mounts.json").read_text())
+if args.version=="v125":
+    mounts={str(i):"column" if name.startswith("column") else "pod"
+            for i,name in enumerate(meta["names"]) if name.startswith(("column","housing"))}
+mattress=meta["names"].index("mattress") if "names" in meta else 114
 scene=bpy.context.scene
 scene.render.engine="CYCLES"
 scene.cycles.samples=args.samples
@@ -190,11 +195,11 @@ def bed(bodies):
                     s=1 if c[0]>0 else -1
                     o.rotation_quaternion=Matrix(((0,0,s),(s,0,0),(0,1,0))).to_quaternion()
             continue
-        mat=(strap if rgb[0]>.95 else linen if i==114 else slat if rgb[0]>.8 and rgb[1]<.8
+        mat=(strap if rgb[0]>.95 else linen if i==mattress else slat if rgb[0]>.8 and rgb[1]<.8
              else paint if body==15 else nickel if rgb[0]>.6 else tire if rgb[0]<.06 and rgb[1]<.1
              else blue if rgb[1]>.25 else graphite)
         if kind==6:
-            o=cuboid(c,h,mat,parent,.031 if i==114 else min(.003,min(h)*.3))
+            o=cuboid(c,h,mat,parent,.031 if i==mattress else min(.003,min(h)*.3))
         else:
             if kind==5:bpy.ops.mesh.primitive_cylinder_add(vertices=36,radius=h[0],depth=h[1]*2)
             else:bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=h[0])

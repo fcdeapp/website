@@ -1,9 +1,10 @@
 "use client";
 
 import {createElement, useEffect, useMemo, useRef, useState} from "react";
+import Help from "./Help";
 import Image from "next/image";
 import {ArrowLeftRight, ArrowRight, ChevronLeft, Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
-import data from "../_data/v124.json";
+import data from "../_data/current";
 import s from "../robot.module.css";
 import m from "./move.module.css";
 
@@ -67,15 +68,22 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
       draw(progress??1);
       return;
     }
-    const start=performance.now();
-    let frame:number;
+    let start=0,frame=0;
     const tick=(now:number)=>{
       const f=clamp((now-start)/1600);
       draw(ease(f));
       if(f<1) frame=requestAnimationFrame(tick);
     };
-    frame=requestAnimationFrame(tick);
-    return ()=>cancelAnimationFrame(frame);
+    // Wait until the route is visible below the lifting pod.
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      observer.disconnect();
+      start=performance.now();
+      frame=requestAnimationFrame(tick);
+    },{threshold:.5});
+    const map=ref.current?.ownerSVGElement;
+    if(map)observer.observe(map);
+    return ()=>{observer.disconnect();cancelAnimationFrame(frame)};
   },[d,progress,route,lengths]);
   return <><svg className={m.line} viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true">
     <g fill="none" strokeLinejoin="round" strokeLinecap="round">
@@ -132,7 +140,7 @@ const actions:Record<string,string[]> = {
 const jumps=["bedroom","window","ladder","load","road","approach","unload","elevator","arrival"];
 const site=(id:string)=>data.sites.find(row=>row.site===id)!;
 
-const renderPath="/modular-robot/journey/v124/renders/";
+const renderPath="/modular-robot/journey/v125/renders/";
 
 export function RenderPreview({en,id,thumbnail=false,pause,seek}:{
   en:boolean;id:string;thumbnail?:boolean;pause?:()=>void;seek?:()=>void;
@@ -165,10 +173,10 @@ export function RenderPreview({en,id,thumbnail=false,pause,seek}:{
   </>;
 }
 
-function BedroomRenders({en,from,to}:{en:boolean}&Pair) {
+export function BedroomRenders({en,from,to}:{en:boolean}&Pair) {
   const t=text(en);
   const [video,showVideo]=useState(false);
-  return <div className={m.renders}>
+  return <div className={m.move+" "+m.renders}>
     <div className={m.heading}>
       <h3>{t("침대가 일어서는 순간","Raising the bed")}</h3>
       <span>Blender Cycles · 27.81 s · 50.82°</span>
@@ -309,16 +317,17 @@ function Player({en,from,to,map,back}:{en:boolean;map:Seoul;back:()=>void}&Pair)
   </>;
 }
 
-export default function FullMove({en}:{en:boolean}) {
+export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;onRoute:(pair:Pair)=>void}) {
   const t=text(en);
   const [map,setMap]=useState<Seoul>();
   const [attempt,retry]=useState(0);
   const [error,setError]=useState(false);
-  const [from,setFrom]=useState("onebailey");
-  const [to,setTo]=useState("hannam");
+  const [from,setFrom]=useState(initial.from);
+  const [to,setTo]=useState(initial.to);
   const [next,setNext]=useState<keyof Pair>("from");
   const [started,setStarted]=useState(false);
   const panel=useRef<HTMLDivElement>(null);
+  useEffect(()=>{if(to)onRoute({from,to})},[from,to,onRoute]);
   useEffect(()=>{
     const ctrl=new AbortController();
     fetch("/modular-robot/journey/v124/seoul.json",{signal:ctrl.signal})
@@ -341,15 +350,11 @@ export default function FullMove({en}:{en:boolean}) {
   const outside=[from,to].filter(id=>id&&site(id).inbound[2]!=="clear");
   return <div className={m.move} ref={panel}>
     {started&&map?<Player {...{en,map,from,to}} back={()=>change(false)}/>:<>
-      <div className={m.heading}>
-        <h3>{t("서울에서 어디로 이사하나요?","Where in Seoul are you moving?")}</h3>
-        <span>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</span>
-      </div>
       <div className={m.planner}>
         {map?<MapView {...{en,map,from,to,pick}}/>:<div className={m.loading} role="status">
           {error?<button onClick={()=>{setError(false);retry(i=>i+1);}}>{t("지도를 다시 불러오기","Retry map")}</button>:t("서울 지도 불러오는 중","Loading Seoul map")}
         </div>}
-        {map&&<div className={m.tip} role="status">{next==="from"?t("지도에서 출발지와 도착지를 차례로 선택하세요","Choose a start, then a destination"):t("도착할 다른 단지를 선택하세요","Pick a different destination")}</div>}
+        {map&&next==="to"&&<div className={m.tip} role="status">{t("도착지를 선택하세요","Choose your destination")}</div>}
       </div>
       <div className={m.form}>
         {(["from","to"] as const).map((field,i)=><div key={field} className={m.field} data-side={field}>
@@ -370,13 +375,21 @@ export default function FullMove({en}:{en:boolean}) {
         </div>
       </div>
     </>}
-    {route&&<div className={m.notes}>
+    {route&&<div className={m.explainer}>
+      {(blocked.length>0||outside.length>0)&&<span>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
+      <Help floating label={t("이사 경로와 인계 조건","Route and transfer notes")}>
+        <div className={m.notes}>
+          <strong>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</strong>
+
       {blocked.length>0&&<p className={m.warning}>{blocked.map(id=>label(id,en)).join(" · ")} {t("침실 시험은 간섭 전에 멈췄습니다. 해당 구간은 마지막 허용 자세에서 별도 인계를 가정합니다.","The bedroom trial stopped before contact. A separate handoff at the last permitted pose is assumed.")}</p>}
       {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("마이티 2.5톤의 기준 진입이 막혀 단지 밖에서 인계하는 것으로 가정합니다.","The 2.5-tonne Mighty was blocked on the reference route. Transfer outside the complex is assumed.")}</p>}
       {condition.length>0&&<p>{condition.map(id=>label(id,en)).join(" · ")} {t("침실은 시작 위치를 조정한 기록입니다.","Bedroom trials use adjusted starting positions.")}</p>}
       <p>{t("출발지 반출과 도착지 차량 진입은 시험 기록입니다. 출차와 침실 반입은 해당 기록을 거꾸로 재생하고, 창호·사다리차·상하차·승강기는 예시로 연결했습니다. 전 구간 연속 운반은 검증 전입니다.","Pickup and truck entry use recorded trials. Exit and bedroom placement use reversed trials. Equipment transfers are illustrative. Continuous transport is unverified.")}</p>
       <p>{t("도시 경로는 단지 주소 기준입니다. 점선은 도로와 주소 사이의 미검증 구간입니다.","Road traces use address references. Dotted links to the addresses are unverified.")} {route.alternate&&t("은마는 대체 도로 접속점을 사용합니다.","Eunma uses an alternate road connection.")}</p>
+
+          <p>{t("사다리차 06·07의 창 정렬 시험은 48건 모두 기준을 충족하지 못했습니다. 별도 하강 기록은 사다리차 탭에서 볼 수 있습니다.","None of the 48 window alignment trials met the target. See Ladder trucks for recorded descents.")}</p>
+        </div>
+      </Help>
     </div>}
-    {route&&<BedroomRenders key={from+"__"+to} {...{en,from,to}}/>}
   </div>;
 }

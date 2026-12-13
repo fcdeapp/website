@@ -62,7 +62,7 @@ export async function loadHousings(signal,version='v122') {
 }
 
 // Blender scenes 01 and 02. Dimensions in the source script are millimetres.
-export function assembledPods(data,optics,fleet) {
+export function assembledPods(data,optics,fleet,driveWheel) {
   const group = new T.Group(), pads=[], necks=[];
   const shell=housing(data);
   const metal=new T.MeshStandardMaterial({color:0x9baebc,metalness:.35,roughness:.54});
@@ -83,9 +83,17 @@ export function assembledPods(data,optics,fleet) {
     };
     const cylinder=(diameter,height)=>new T.CylinderGeometry(diameter/2000,diameter/2000,height/1000,48);
     for(const sign of [-1,1]) {
+      if (driveWheel) {
+        const wheel=driveWheel.clone();
+        wheel.position.y=sign*.115;
+        wheel.rotation.x=-sign*Math.PI/2;
+        wheel.name='drive-'+sign;
+        pod.add(wheel);
+      } else {
       add(pod,cylinder(100,23),dark,0,sign*.105,0);
       for (const [d,h,mat] of [[67,1.2,dark],[42,1.45,metal],[17,1.7,orange]]) {
         add(pod,cylinder(d,h/4),mat,0,sign*(116.5+h/8-d*.0004)/1000,0);
+      }
       }
       add(pod,new T.SphereGeometry(.018,24,16),dark,sign*.138,0,-.032);
     }

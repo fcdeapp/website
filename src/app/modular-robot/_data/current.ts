@@ -1,0 +1,17 @@
+import access from "./v124.json";
+import update from "./v125.json";
+import dry from "../../../../public/modular-robot/journey/v125/replay.json";
+
+// Vehicle access, catalog geometry and roads are retained by the 1.2.5 release.
+const sites=access.sites.map(row=>{
+  const record=dry.cases[row.site as keyof typeof dry.cases];
+  return {...row,prior_indoor:row.indoor,indoor:record.passed?"BEDROOM_EXIT":"STOPPED",
+    block:record.obstruction,clearance_mm:+(record.gap*1000).toFixed(2),
+    repositioned:record.shift.some(Boolean),bed_screen:record.passed?row.bed_screen:[]};
+});
+const current={...access,version:dry.version,sites,bench:dry.bench,loading:update.loading,
+  bench_200kg:{...access.bench_200kg,passed:update.bench200},prior_totals:access.totals,
+  totals:{...access.totals,bedroom_exit:update.conditions.dry,frames:dry.frames,physics_steps:dry.steps,
+    unsupported_steps:Object.values(dry.cases).reduce((sum,c)=>sum+c.unsupportedMs,0)}};
+
+export default current;

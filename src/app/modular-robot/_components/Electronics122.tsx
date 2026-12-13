@@ -1,5 +1,6 @@
 "use client";
 
+import Help from "./Help";
 import {createElement, useEffect, useRef, useState, type ReactNode} from "react";
 import {ArrowUpRight, Box, Cable, ChevronLeft, ChevronRight, CircuitBoard, Layers3, Minus, Plus, Search} from "lucide-react";
 import data from "../_data/electronics-v122.json";
@@ -340,14 +341,16 @@ export default function Electronics122({en,onScene}:{en:boolean;onScene:OpenScen
     {id:"wiring",icon:Cable,label:t("배선표","Wiring")},
   ];
   return <div className={s.design}>
+    <Help label={t("모듈 구성과 기판 수","Modules and board counts")}>
     <p className={s.lead}>{t(
-      "v1.2.2 전용 저전압 벤치 시제품 설계입니다. 네 모듈이 독립적으로 움직이는 A와 침대 양끝에 기둥을 더한 C의 배선과 장착 공간을 비교할 수 있습니다.",
-      "These v1.2.2 low-voltage bench designs cover the independent pods in A and the two additional bed columns in C.")}</p>
+      "v1.2.5에서 유지한 v1.2.2 저전압 벤치 설계입니다. 새 휠·축의 조립과 좁은 차체의 전장 재배치는 검증 전입니다. 네 모듈이 독립적으로 움직이는 A와 침대 양끝에 기둥을 더한 C의 배선과 장착 공간을 비교할 수 있습니다.",
+      "Wheel and axle installation and compact wiring remain unverified. The v1.2.2 low-voltage bench designs retained for v1.2.5 cover the independent pods in A and the two additional bed columns in C.")}</p>
     <div className={s.configs}>{(["A","C"] as const).map(mode=>{
       const p=data.plugs[mode], count=mode==="A"?podCount:groupCount;
       return <div key={mode}><strong>{mode} · {mode==="A"?t("독립 모듈","Independent pods"):t("침대 운반","Bed carrier")}</strong>
         <span>{t(`기판 ${count}장 · 플러그 ${p.plugs}개 · ${p.populated_contacts}접점`,`${count} boards · ${p.plugs} plugs · ${p.populated_contacts} contacts`)}</span></div>;
     })}</div>
+    </Help>
     <div className={s.tabs} ref={menu} role="group" aria-label={t("설계 자료","Design views")}>
       {tabs.map(({id,label,icon:Icon})=><button key={id} aria-pressed={tab===id} onClick={()=>{if(tab!==id){setBoard("");setConnector("");setKind("pod");setRoute("all");setTab(id);}}}><Icon size={17} strokeWidth={1.65}/>{label}</button>)}
     </div>
@@ -363,11 +366,11 @@ export default function Electronics122({en,onScene}:{en:boolean;onScene:OpenScen
         openTab("inspect");
       }}/>}
     </div>
-    <div className={s.summary}>
+    <Help label={t("검사 범위","Review scope")}><div className={s.summary}>
       <strong>{t("검사 범위","Review scope")}</strong>
       <p>{t(
         `기판 3종의 넷 ${netCount}개를 핀맵과 대조했습니다. 배선표의 ${data.contacts}개 접점은 모든 선택 사양을 합한 수입니다. ${data.sites}개 단지의 기존 100 Hz 기록 ${format(data.samples)}행으로 신호 대응을 확인했습니다. 새 기판의 실물 통전과 주행 시험은 아직 진행하지 않았습니다.`,
         `The ${netCount} nets across three board designs were checked against pin maps. The ${data.contacts} contacts include all options. Signal mappings were checked against ${format(data.samples)} existing 100 Hz samples from ${data.sites} sites. Power-on and driving tests with the new hardware are pending.`)}</p>
-    </div>
+    </div></Help>
   </div>;
 }

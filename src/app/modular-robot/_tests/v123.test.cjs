@@ -6,11 +6,13 @@ const {readFileSync}=require("node:fs");
 const {resolve}=require("node:path");
 const {inflateSync,gunzipSync}=require("node:zlib");
 // Run each archived release against its original expectations and the shared player.
-for (const tag of ["v123","v124"]) describe(tag,()=>{
-const current=tag==="v124";
-const report=require("../_data/"+tag+".json");
+for (const tag of ["v123","v124","v125"]) describe(tag,()=>{
+const latest=tag==="v125",current=tag!=="v123";
+const access=latest?"v124":tag;
+const report=require("../_data/"+access+".json");
 const assets="../../../../public/modular-robot/";
-const file=name=>readFileSync(resolve(__dirname,assets,"journey",tag,name));
+const file=name=>readFileSync(resolve(__dirname,assets,"journey",
+  name.includes("-routes")||name.startsWith("seoul")||name.startsWith("catalog/")||/^0[1-5]_/.test(name)?access:tag,name));
 const json=name=>JSON.parse(file(name+".json"));
 const binary=bytes=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length);
 const sites=report.sites.map(s=>s.site);
@@ -18,16 +20,34 @@ const meta=json("replay");
 
 test("the current room, truck and cargo releases agree with the release report",()=>{
   assert.equal(report.version,current?"1.2.4":"1.2.3");
-  assert.equal(meta.version,report.version);
+  assert.equal(meta.version,latest?"1.2.5":report.version);
   assert.deepEqual([report.apartment_dataset,report.truck_dataset,report.furniture_dataset],current?["0.5.0","0.6.0","0.17"]:["0.4.6","0.3.0","0.13"]);
   assert.equal(report.end_to_end_tested,false);
-  assert.equal(meta.cases.jamsil.passed,current);
-  assert.equal(meta.cases.jamsil.obstruction,current?null:"D41_02_stop_R_000");
-  assert.equal(report.totals.physics_steps,current?761590:740920);
+  if(!latest){
+    assert.equal(meta.cases.jamsil.passed,current);
+    assert.equal(meta.cases.jamsil.obstruction,current?null:"D41_02_stop_R_000");
+    assert.equal(report.totals.physics_steps,current?761590:740920);
+  }else{
+    assert.equal(meta.steps,736440);
+    assert.equal(meta.names.length,131);
+    assert.deepEqual(Object.keys(meta.cases).filter(id=>meta.cases[id].passed),["apgujeong","bangbae_grand_xi","hannam"]);
+    const compact=json("compact/replay");
+    assert.equal(compact.steps,176500);
+    assert.equal(compact.frames,3531);
+    assert.ok(compact.cases.jamsil.passed&&compact.cases.onebailey.passed);
+    for(const [name,c] of [...Object.entries(meta.cases),...Object.entries(compact.cases).map(([k,v])=>["compact/"+k,v])]){
+      const force=new Float32Array(binary(file(name+"-wheels.bin")));
+      assert.equal(force.length,c.frames*8);
+      assert.ok(force.every(Number.isFinite));
+    }
+  }
   assert.equal(report.fleet[2].parts,current?2187:1591);
   const old=require(assets+"journey/v122/replay.json").parts;
   assert.notDeepEqual(meta.parts,old);
-  for (const i of Object.keys(require(assets+"electronics/v122/mounts.json"))) assert.deepEqual(meta.parts[i],old[i]);
+  const anchors=[3,7,9,17,25,33];
+  Object.keys(require(assets+"electronics/v122/mounts.json")).forEach((i,k)=>{
+    assert.deepEqual(meta.parts[latest?anchors[k]:i],old[i]);
+  });
   let frames=0,passes=0;
   const tally={};
   for (const site of sites) {
@@ -56,7 +76,7 @@ test("the current room, truck and cargo releases agree with the release report",
     assert.equal(poses.length,table.worldCount*20+offset*5);
     assert.ok(poses.every(Number.isFinite));
   }
-  assert.deepEqual([frames,passes],current?[15236,5]:[14823,4]);
+  assert.deepEqual([frames,passes],latest?[14734,3]:current?[15236,5]:[14823,4]);
   assert.deepEqual(tally.local,[540,94,87]);
   assert.equal(tally.inbound[0],45);
   assert.equal(tally.inbound[2],current?29:30);
@@ -117,7 +137,7 @@ test("all 72 ordered journeys have projected roads and match every body at both 
   }
 });
 
-test("vehicle deployment displays only instances present in each recorded configuration",async()=>{
+if(!latest) test("vehicle deployment displays only instances present in each recorded configuration",async()=>{
   const {buildTruck}=await import(assets+"truck-v122.js");
   for (const vehicle of report.fleet) {
     const bytes=gunzipSync(file(vehicle.id+".bin"));
@@ -135,7 +155,7 @@ test("vehicle deployment displays only instances present in each recorded config
   }
 });
 
-test("Mighty 03 rear motion reproduces the measured open and closed poses",async()=>{
+if(!latest) test("Mighty 03 rear motion reproduces the measured open and closed poses",async()=>{
   const {buildTruck}=await import(assets+"truck-v122.js");
   const {rearMotion}=await import(assets+"move-v123.js");
   const truck=buildTruck(binary(gunzipSync(file(report.fleet[2].id+".bin"))));
@@ -154,7 +174,7 @@ test("Mighty 03 rear motion reproduces the measured open and closed poses",async
   snapshot().forEach((rows,i)=>rows.forEach((v,k)=>assert.ok(Math.abs(v-closed[i][k])<.00001)));
 });
 
-test("100 original GLBs, 900 doorway trials and three profiles for each truck",()=>{
+if(!latest) test("100 original GLBs, 900 doorway trials and three profiles for each truck",()=>{
   const {items,targets,linked}=json("catalog/index");
   assert.equal(items.length,100);
   assert.equal(items.reduce((n,item)=>n+item.count,0),26147);

@@ -2,7 +2,8 @@
 
 import {useEffect, useRef, useState} from "react";
 import {Minus, Pause, Play, Plus, RotateCcw} from "lucide-react";
-import data from "../_data/v124.json";
+import Help from "./Help";
+import data from "../_data/current";
 import s from "../robot.module.css";
 
 type Site = typeof data.sites[number];
@@ -231,12 +232,14 @@ export default function Truck122({en,selected,setSelected,onIndoor}:{
   const candidates=(key:"bed_screen"|"wardrobe_truck_screen")=>sites.filter(row=>row[key].length)
     .map(row=>siteName(row,en)+(row.crosses_portal?"":t(" 지상"," ground"))+" "+row[key].map(numberOf).join("·")).join(", ");
   return <>
+    <Help label={t("차량 시험 요약","Vehicle trial overview")}>
     <div className={s.truckStats}>
       <span>{t("침실 반출","Bedroom exits")} <strong>{totals.bedroom_exit}/{totals.indoors}</strong></span>
       <span>{t("기준 진입·전개","Reference access")} <strong>{totals.inbound_clear}/{totals.inbound}</strong></span>
       <span>{t("하역장 별도 시험","Local approaches")} <strong>{totals.local_dock}/{totals.local}</strong></span>
     </div>
     <p className={s.latestNote}>{t("방배와 한남의 차종별 경로는 10건 중 7건이 통과했습니다. 목동은 배수구 덮개가 타이어를 지지한다고 가정했습니다.","Seven of ten vehicle-specific routes passed in Bangbae and Hannam. Mokdong assumes load-bearing drain covers.")}</p>
+    </Help>
     <div ref={controls} className={s.truckControls}>
       <label>{t("단지","Site")}
         <select value={site.site} onChange={e=>setSelected(e.target.value)}>
@@ -264,6 +267,7 @@ export default function Truck122({en,selected,setSelected,onIndoor}:{
         </tr>)}</tbody>
       </table>
     </div>
+    <Help label={t("차량 진입 조건과 검토 후보","Access criteria and candidates")}>
     <p className={s.latestNote}>{t("진입 경로 49,630개 자세를 검사했습니다. 주황색은 예상 간섭 부재이며, ‘여유 부족’은 20 mm 기준에서 정지한 경우입니다. 하역장 시험은 단지별 4방향과 후진 경로 3종을 따로 검사해 540건 중 94건이 접근했고 87건이 전개까지 통과했습니다.","49,630 reference poses checked. Orange marks predicted obstructions. Margin stops use a 20 mm reserve. Local trials tested four headings and three reversing paths. Of 540 trials, 94 reached the target and 87 also cleared deployment.")}</p>
     <div className={s.journeySummary}>
       <h3>{t("후속 실측 후보","Candidates for field measurements")}</h3>
@@ -272,6 +276,7 @@ export default function Truck122({en,selected,setSelected,onIndoor}:{
       <p>{t("각 구간을 독립적으로 검사했습니다. 침실에서 트럭까지의 연속 운반과 고정·출차는 검증 전입니다.","Each segment was checked independently. Continuous transfer, securing the load and departure remain unverified.")}</p>
     </div>
     <p className={s.latestNote}>{t("원베일리 05는 수관 앞에서 정지했습니다. 시험 경로에서 정차 위치를 앞당긴 대안을 볼 수 있습니다. 방배는 0.4.9 단지에 0.5.0 지형·경사로·승강기를 보완했습니다.","Truck 05 stopped at a tree crown in One Bailey. An earlier stop is available under trial routes. Bangbae combines the 0.4.9 model with 0.5.0 terrain, ramp and elevator data.")}</p>
+    </Help>
     <Loading en={en}/>
     <details className={s.journeyBench}>
       <summary>{t("문주 통과와 방배 우회 시험","Gate and Bangbae detour checks")}</summary>

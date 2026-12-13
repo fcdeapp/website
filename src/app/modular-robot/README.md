@@ -2,7 +2,29 @@
 
 `/modular-robot/`는 파사드커넥트의 협력 인양 로봇 연구를 소개하는 독립 페이지입니다. 한국어와 영어, 기록 자세 기반 3D 탐색, 검증 결과 및 미해결 과제를 제공합니다.
 
-## v1.2.4 운반 시뮬레이션과 최신 시험
+## v1.2.5 구동 휠과 사다리차
+
+첫 화면에서는 Blender 외피의 받침과 v1.2.5의 휠을 스크롤 위치에 맞춰 움직입니다. `mechanics-v125.js`의 `intro`에서 같은 시점으로 렌더한 `renders/pod.webp`를 WebGL 초기화 전과 사용할 수 없는 환경에 표시합니다. 동작 줄이기 설정에서는 고정된 화면을 사용합니다.
+
+- `#moving-journey`의 기본 화면은 서울 지도입니다. 지도 아래의 아이콘은 침대 기립(`#bed-lift`), 시험 결과(`#latest`), 전장·외피(`#engineering`), 제작 검토(`#previous-design`)를 엽니다. `#motion`은 최신 시험 재생 화면으로 이동합니다. 물음표를 누르면 해당 구간의 가정과 측정값이 열립니다.
+- `export_v125.py`는 `SHA256SUMS_v125.txt`와 원본을 대조합니다. 접촉 계산 수정 후 `replay`에 저장한 9건 14,734프레임과 `replay/compact`의 건조 대조 2건 3,531프레임을 사용합니다. 각 자세에는 강체 15개가 포함됩니다. 휠 수직력은 50 ms 구간 평균입니다. 압구정·방배·한남이 기본형으로 통과했고 잠실·원베일리는 별도 대조에서 통과했습니다.
+- `_data/current.ts`는 v1.2.4의 서울 도로 72개, 트럭 진입 시험과 가구 카탈로그에 v1.2.5 침실 반출과 적재함 간섭 검사를 결합합니다. 전장 참조는 v1.2.2입니다. 좁은 차체는 전장 배치가 확인되지 않아 단차형 시험 형상으로 표시합니다.
+- 축 24부품과 휠은 검토용 모델입니다. 사다리차 06·07은 v0.8.0 전개 애니메이션을 사용합니다. 25 Hz의 관절 자세와 하강 시험 6건의 적재물 자세를 보간합니다. 07의 침대 하강은 가상 수평판을 쓴 별도 실험입니다. 48건 중 창 정렬 통과는 0건입니다. 이사 전 과정의 창호·상하차·사다리차·승강기 연결은 시각화 예시입니다.
+
+웹사이트 루트에서 재생성과 검사를 실행합니다. Blender 명령은 아래 v1.2.4 기록과 같은 방식으로 실행하며 출력 디렉터리와 버전은 v125로 지정합니다. 각 버전의 영상은 서로 다른 빈 프레임 디렉터리를 사용합니다.
+
+```sh
+app=src/app/modular-robot
+renders=public/modular-robot/journey/v125/renders
+frames=$(mktemp -d)
+../../modular-robot/.venv/bin/python -B "$app/_scripts/export_v125.py" ../../modular-robot
+blender -b --factory-startup -P "$app/_scripts/render_transport.py" -- "$renders" --version v125 --width 1320 --samples 7
+blender -b --factory-startup -P "$app/_scripts/render_transport.py" -- "$frames" --version v125 --sites onebailey --clip --width 960 --samples 2
+ffmpeg -framerate 24 -i "$frames/onebailey-%03d.webp" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart -an "$renders/onebailey.mp4"
+node --test "$app"/_tests/*.test.cjs
+```
+
+## v1.2.4 운반 시뮬레이션과 시험 (이전 버전)
 
 `#moving-journey`와 `#latest`는 단지 0.5.0, 트럭 0.6.0, 가구 0.17을 참조합니다. 방배의 기반은 0.4.9입니다. 서울 9곳의 72개 도로 경로에 기존 지도 배경을 재사용합니다. 전장과 외피는 v1.2.2 설계를 유지합니다. v1.1.5 시뮬레이션은 이전 기록에 있습니다.
 
@@ -18,8 +40,8 @@ renders=public/modular-robot/journey/v124/renders
 frames=$(mktemp -d)
 ../../modular-robot/.venv/bin/python -B "$app/_scripts/export_v122.py" ../../modular-robot --version 1.2.4
 python3 "$app/_scripts/export_seoul.py" ../../modular-robot --version 1.2.4
-blender -b --factory-startup -P "$app/_scripts/render_transport.py" -- "$renders" --width 1320 --samples 9
-blender -b --factory-startup -P "$app/_scripts/render_transport.py" -- "$frames" --sites onebailey --clip --width 960 --samples 3
+blender -b --factory-startup -P "$app/_scripts/render_transport.py" -- "$renders" --version v124 --width 1320 --samples 9
+blender -b --factory-startup -P "$app/_scripts/render_transport.py" -- "$frames" --version v124 --sites onebailey --clip --width 960 --samples 3
 ffmpeg -framerate 24 -i "$frames/onebailey-%03d.webp" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart -an "$renders/onebailey.mp4"
 node --test "$app"/_tests/*.test.cjs
 ```

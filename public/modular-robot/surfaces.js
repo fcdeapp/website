@@ -144,7 +144,15 @@ export function batches(parent,source,kinds) {
   source.dispose();
 }
 
-export function rigMaterial(index,body,color) {
+export function rigMaterial(index,body,color,name) {
+  if (name) {
+    if (name==='mattress') return surface('fabric');
+    if (name.startsWith('webbing_')) return surface('belt','#ef8029');
+    if (name.includes('curved_slat')) return surface('oak');
+    if (name.startsWith('tyre')) return surface('enamel','#d18739');
+    if (name.startsWith('cap')) return surface('metal','#9baebc');
+    return surface('enamel',color);
+  }
   if(index===114) return surface('fabric');
   if([116,117,118,120,121,122].includes(index)) return surface('belt','#ef8029');
   if (body===15 && index>=62 && index<=99) return surface('oak');

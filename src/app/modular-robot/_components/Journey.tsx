@@ -7,7 +7,11 @@ import sites from "../../../../public/modular-robot/apartments/index.json";
 import s from "../robot.module.css";
 import Truck122 from "./Truck122";
 import FullMove, {RenderPreview} from "./FullMove";
-import release from "../_data/v124.json";
+import release from "../_data/current";
+import c from "./experience.module.css";
+import Help from "./Help";
+import ResearchDock from "./ResearchDock";
+import Mechanics from "./Mechanics";
 import Products from "./Products";
 import Apartment3D from "./Apartment3D";
 
@@ -28,27 +32,37 @@ type Plan = {
 type Pose = {action:string; tilt:number; width?:number; height?:string; source?:"record"|"model"|"reverse"};
 const base = "/modular-robot/journey/";
 
-export default function Journey({lang,scene}:{lang:"ko"|"en";scene?:{site:string;frame:number}}) {
+export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:number)=>void;lang:"ko"|"en";scene?:{site:string;frame:number}}) {
   const en = lang === "en";
   const t = (ko:string, english:string) => en ? english : ko;
-  const [showcase,setShowcase] = useState<Showcase|"truck"|"move"|"products">(scene?"replay":"move");
+  const [showcase,setShowcase] = useState<Showcase|"truck"|"move"|"products"|"ladder"|"wheel">(scene?"replay":"move");
   const [hardware,setHardware] = useState(!!scene);
   const [recordSite,setRecordSite] = useState(scene?.site??"apgujeong");
   const [initialFrame,setInitialFrame] = useState(scene?.frame??1);
+  const [pair,setPair]=useState({from:"onebailey",to:"hannam"});
   const menu = useRef<HTMLDivElement>(null);
   useEffect(()=>{if (scene) menu.current?.scrollIntoView();},[scene]);
-  return <section id="moving-journey" className={s.section}>
-    <div className={s.sectionHeading}>
+  return <><section id="moving-journey" className={c.journey} tabIndex={-1}>
+    <div className={c.stageTitle}>
       <h2>{t("가구 운반 시뮬레이션","Furniture transport")}</h2>
-      <p>v{release.version} · {t("가구","Furniture")} {release.furniture_dataset} · {t("단지","Sites")} {release.apartment_dataset} · {t("트럭","Trucks")} {release.truck_dataset}</p>
+      <div className={c.tabs} style={{scrollMarginTop:96}} ref={menu} role="group" aria-label={t("시뮬레이션 선택","Simulation")}>
+        {(["move","truck","ladder","replay","wheel","products"] as const).map((value,i)=>
+          <button key={value} aria-pressed={showcase===value} onClick={event=>{
+            setHardware(false);setInitialFrame(1);setShowcase(value);
+            event.currentTarget.scrollIntoView({block:"nearest",inline:"nearest"});
+          }}>
+            {[t("이사 전 과정","Full move"),t("트럭 진입·하역","Truck access"),t("사다리차","Ladder trucks"),
+              t("침실 반출 9곳","Nine bedroom trials"),t("구동 휠","Drive wheel"),t("가구 100종 경로 검사","100-item route test")][i]}
+          </button>)}
+      </div>
+      <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
+        <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
+        <p>{t("각 구간은 별도 시험입니다. 전 구간 운반은 검증되지 않았습니다. 지도와 차량 진입, 가구 검사는 v1.2.4 자료를 이어 씁니다.","Each segment is a separate study. End-to-end transport is unverified. Roads, truck access and product clearances use the retained v1.2.4 records.")}</p>
+        <p>v{release.version} · {t("가구","Furniture")} {release.furniture_dataset} · {t("단지","Sites")} {release.apartment_dataset} · {t("트럭","Trucks")} {release.truck_dataset} · {t("사다리차","Ladders")} 0.8.0</p>
+      </Help>
     </div>
-    <div className={s.filter} style={{scrollMarginTop:96}} ref={menu} role="group" aria-label={t("시뮬레이션 선택","Simulation")}>
-      {(["move","truck","replay","products"] as const).map((value,i)=>
-        <button key={value} aria-pressed={showcase===value} onClick={()=>{setHardware(false);setInitialFrame(1);setShowcase(value);}}>
-          {[t("이사 전 과정","Full move"),t("트럭 진입·하역","Truck access"),t("침실 반출 9곳","Nine bedroom trials"),t("가구 100종 경로 검사","100-item route test")][i]}
-        </button>)}
-    </div>
-    {showcase==="move" ? <FullMove en={en}/> : showcase==="products" ? <Products en={en}/> : showcase==="truck" ? <Truck122 en={en} selected={recordSite} setSelected={setRecordSite} onIndoor={()=>{
+    {showcase==="move" ? <FullMove en={en} onRoute={setPair} initial={pair}/> :
+      showcase==="ladder"||showcase==="wheel"?<Mechanics key={showcase} en={en} wheel={showcase==="wheel"}/> : showcase==="products" ? <Products en={en}/> : showcase==="truck" ? <Truck122 en={en} selected={recordSite} setSelected={setRecordSite} onIndoor={()=>{
       setShowcase("replay");menu.current?.scrollIntoView();
     }}/> : <ReplayPanel key={showcase+String(hardware)} {...{lang,showcase,recordSite,setRecordSite,initialFrame,hardware}}/>}
     {showcase!=="move"&&<details className={s.journeyBench}>
@@ -58,7 +72,9 @@ export default function Journey({lang,scene}:{lang:"ko"|"en";scene?:{site:string
         <button onClick={()=>{setShowcase("through");menu.current?.scrollIntoView();}}>v1.2.1 · {t("방배에서 한남까지","Bangbae to Hannam")}</button>
       </div>
     </details>}
-  </section>;
+  </section>
+    <ResearchDock lang={lang} pair={pair} onScene={onScene}/>
+  </>;
 }
 
 export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardware,study=false}:{
@@ -76,6 +92,9 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
   const [door,setDoor] = useState(1);
   const [direction,setDirection] = useState(0);
   const [mode,setMode] = useState<Mode>("room");
+  const [compact,setCompact]=useState(false);
+  const narrow=compact&&!hardware&&["onebailey","jamsil"].includes(recordSite);
+  const folder=hardware?"v122":narrow?"v125/compact":"v125";
   const [speed,setSpeed] = useState(1);
   const catalog = showcase==="catalog";
   const [leg,setLeg] = useState<Leg>("origin");
@@ -198,11 +217,17 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
     {showcase==="replay"&&hardware&&<p className={s.latestNote}>{t("외피 설계와 연결된 v1.2.2 기록입니다. 위의 침실 반출 탭에서 최신 기록을 엽니다.","Hardware-linked v1.2.2 recording. Choose the bedroom tab above for the latest trials.")}</p>}
     {showcase==="replay"&&<div className={s.journeySelectors}>
       <label>{t("침실 반출 시험","Bedroom exit trial")}
-        <select value={recordSite} onChange={e=>{startFrame.current=1;setRecordSite(e.target.value);reload();}}>
+        <select value={recordSite} onChange={e=>{startFrame.current=1;setCompact(false);setRecordSite(e.target.value);reload();}}>
           {release.sites.map(entry=><option key={entry.site} value={entry.site}>{name(entry.site)}</option>)}
         </select>
       </label>
-      {!hardware&&<RenderPreview en={en} id={site} pause={()=>setPlaying(false)}
+      {!hardware&&["onebailey","jamsil"].includes(site)&&<label>{t("차체","Chassis")}
+        <select value={narrow?"compact":"dry"} onChange={e=>{startFrame.current=frame+1;setCompact(e.target.value==="compact");reload()}}>
+          <option value="dry">{t("기본형 · 380 mm 열 간격","Standard · 380 mm spacing")}</option>
+          <option value="compact">{t("좁은 차체 · 338 mm 열 간격","Compact · 338 mm spacing")}</option>
+        </select>
+      </label>}
+      {!hardware&&!narrow&&<RenderPreview en={en} id={site} pause={()=>setPlaying(false)}
         seek={times?.[556]!=null?()=>setElapsed(times[556]):undefined}/>}
     </div>}
     {catalog&&<><div className={s.journeyShelf} aria-label={t("가구 선택","Choose furniture")}>
@@ -253,8 +278,8 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
     </div>}</>}
     <div ref={host} className={s.journeyStage}>
       {(!catalog||item)&&!error&&createElement("journey-viewer", {
-        key:[showcase,itemId,site,leg,door,mode,direction,retry].join("-"),
-        "data-release":hardware?"v122":"v124","data-item":itemId,"data-site":site,"data-door":door,"data-mode":catalog?(road?"road":mode):showcase,
+        key:[folder,showcase,itemId,site,leg,door,mode,direction,retry].join("-"),
+        "data-release":folder,"data-item":itemId,"data-site":site,"data-door":door,"data-mode":catalog?(road?"road":mode):showcase,
         "data-time":elapsed,"data-direction":direction,"data-inbound":String(inbound),
         "data-dimensions":JSON.stringify(item?.mesh_size_m),"data-view":overhead?"plan":"follow","data-zoom":zoom,
         "aria-hidden":true,
@@ -297,7 +322,11 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
     {showcase==="through"&&<p className={s.latestNote}>
       {t("방배 침실 반출은 v1.2.1 시뮬레이션 기록입니다. 한남 침실 반입은 해당 단지의 반출 기록을 거꾸로 재생합니다. 사이 구간은 창짝을 빼고 승강대와 문턱 경사판을 설치한 것으로 가정했습니다. 차량과 도로, 하층 외관은 개략 모델입니다.","Bangbae bedroom exit uses the recorded v1.2.1 simulation. Hannam entry reverses its exit run. The connecting route assumes a removed sash, lifting table and threshold ramps. Vehicles, road and lower façade are schematic.")}
     </p>}
-    {showcase==="replay"&&plan&&record&&<><div className={s.journeyResults}>
+    {showcase==="replay"&&plan&&record&&<>
+      <h3>{name(site)} · {narrow?t("좁은 차체 대조 · ","Compact control · "):""}{record.passed?t("방문 통과","Door cleared"):t("간섭 전 정지","Stopped before contact")}</h3>
+      <Help label={t("침실 반출 측정값과 시험 조건","Bedroom readings and conditions")}>
+      {!hardware&&<WheelLoads key={folder+site} en={en} frame={frame} path={folder+"/"+site}/>}
+      <div className={s.journeyResults}>
       <div><h3>{name(site)} · {record.passed?t("방문 통과","Door cleared"):t("간섭 전 정지","Stopped before contact")}</h3>
         <p>{record.width!=null&&t(`공칭 문 폭 ${Math.round(record.width*1000)} mm · `,`Nominal opening ${Math.round(record.width*1000)} mm · `)}
           {t("이격 하한","Clearance bound")} {(record.gap*1000).toFixed(1)} mm</p>
@@ -312,8 +341,8 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
         <p>{t("저중심 200 kg 하중 통과","Low-centre 200 kg trials passed")} {release.bench_200kg.passed}/{release.bench_200kg.count}</p>
       </div>
     </div>
-    {!hardware&&<p className={s.latestNote}>{t("가구 0.17의 침대 프레임과 매트리스 1,682개 부품을 반영해 물리 시험 761,590스텝을 재현했습니다.","The 761,590 simulation steps use the 1,682 bed and mattress parts from furniture release 0.17.")}</p>}
-    <p className={s.latestNote}>{t("68.96 kg 침대와 매트리스 양끝에 고정구를 체결한 상태에서 인양과 기울임, 회전, 방문 통과를 시험했습니다. 물리 스텝을 재실행한 결과 저장 자세의 재현 오차와 바닥 외 접촉은 모두 0이었습니다.","The 68.96 kg bed and mattress started secured at both ends. The trial covered lifting, tilting, turning and passing through the door. Replaying the physics steps yielded zero saved-pose error and no contact with non-floor surfaces.")}</p></>}
+    {!hardware&&<p>{narrow?t("좁은 차체의 건조 조건 대조 시험입니다. 전장 재배치는 확인 전입니다.","Dry compact control. Electrical packaging remains unverified."):t("건조 조건 9곳, 736,440스텝을 재현했습니다. 바닥 접촉 중단 시간은 초기 99 ms 이후의 누계입니다.","Nine dry trials cover 736,440 steps. Support loss is cumulative after the first 99 ms.")}</p>}
+    <p className={s.latestNote}>{t("68.96 kg 침대와 매트리스 양끝에 고정구를 체결한 상태에서 인양과 기울임, 회전, 방문 통과를 시험했습니다. 물리 스텝을 재실행한 결과 저장 자세의 재현 오차와 바닥 외 접촉은 모두 0이었습니다.","The 68.96 kg bed and mattress started secured at both ends. The trial covered lifting, tilting, turning and passing through the door. Replaying the physics steps yielded zero saved-pose error and no contact with non-floor surfaces.")}</p></Help></>}
     {catalog&&item&&<div className={s.journeyResults}>
       <div><h3>{item.name}</h3><p>{dimension} mm{item.mass_kg!=null?` · ${item.mass_kg} kg`:""}</p></div>
       {plan&&!road&&<div role="status">
@@ -353,4 +382,21 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
       </>}
     </details>}
   </>;
+}
+
+function WheelLoads({path,frame,en}:{path:string;frame:number;en:boolean}){
+  const [data,setData]=useState<Float32Array>();
+  const [failed,fail]=useState(false);
+  useEffect(()=>{
+    const ctrl=new AbortController();
+    fetch(base+path+"-wheels.bin",{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()})
+      .then(raw=>setData(new Float32Array(raw))).catch(()=>{if(!ctrl.signal.aborted)fail(true)});
+    return ()=>ctrl.abort();
+  },[path]);
+  if(!data)return <p>{failed?(en?"Load trace unavailable":"휠 하중을 불러오지 못했습니다"):"…"}</p>;
+  return <div className={c.loads}>
+    <strong>{en?"Wheel force · 50 ms mean":"구동 휠 수직력 · 50 ms 평균"}</strong>
+    {Array.from(data.subarray(8*frame,8*frame+8),(value,i)=>
+      <span key={i}>{Math.floor(i/2)}{i%2?"R":"L"}<meter min={0} max={900} value={value}/>{value.toFixed(1)} N</span>)}
+  </div>;
 }
