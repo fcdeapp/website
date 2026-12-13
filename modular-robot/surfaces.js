@@ -1,0 +1,174 @@
+import * as T from './three.module.min.js';
+
+// All images are local. The dimensional mapping follows each solid, so
+// neither the grain nor the upholstery slides when the carrier rolls.
+const directory='/modular-robot/journey/materials/';
+const profiles={
+  oak:['wooden_floor_02',3.8,.63,.16],
+  walnut:['wood_table_001',1.7,.64,.21],
+  wall:['painted_plaster_wall',2.75,.89,.23],
+  fabric:['rough_linen',.38,.88,.42],
+  asphalt:['asphalt_02',4.75,.93,.46],
+  paving:['concrete_floor_02',4.1,.86,.28],
+  plate:['metal_plate',1.55,.63,.35],
+  ground:['grass_path_2',3,.99,0],
+  metal:['metal_plate',1.4,.4,.06],
+  enamel:['painted_plaster_wall',1.2,.46,.04],
+  belt:['rough_linen',.16,.7,.28],
+};
+const textures=new Map();
+let ready;
+
+export function loadSurfaces() {
+  if (ready) return ready;
+  const loader=new T.TextureLoader();
+  const files=new Set(['studio']);
+  for (const [file] of Object.values(profiles)) {
+    files.add(file);
+    if (file!=='grass_path_2') {
+      files.add(file+'_nor_gl');
+      files.add(file+'_rough');
+    }
+  }
+  ready=Promise.all([...files].map(async file=>{
+    const texture=await loader.loadAsync(directory+file+'.webp');
+    if (!file.endsWith('_nor_gl')&&!file.endsWith('_rough')) texture.colorSpace=T.SRGBColorSpace;
+    if (file==='studio') texture.mapping=T.EquirectangularReflectionMapping;
+    else {
+      texture.wrapS=texture.wrapT=T.RepeatWrapping;
+      texture.anisotropy=4;
+    }
+    textures.set(file,texture);
+  })).catch(err=>{ready=null;throw err;});
+  return ready;
+}
+
+export function illuminate(scene,renderer) {
+  scene.environment=textures.get('studio')??null;
+  scene.environmentIntensity=.62;
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.06;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+}
+
+export function surface(kind,color='#ffffff',units=1) {
+  const [file,span,roughness,strength]=profiles[kind];
+  const metal=kind==='plate'||kind==='metal';
+  const tint={oak:'#ffffff',walnut:'#ffffff',wall:'#fffbf3',paving:'#dfd9d0',fabric:'#fff8ec',
+    plate:'#c8ced2',asphalt:'#afb2b3',ground:'#768a49'}[kind];
+  const mat=new T.MeshStandardMaterial({
+    color:tint??color,roughness,metalness:metal?.58:kind==='enamel'?.24:0,side:T.DoubleSide,
+    map:textures.get(file)??null,normalMap:textures.get(file+'_nor_gl')??null,
+    roughnessMap:textures.get(file+'_rough')??null,
+    normalScale:new T.Vector2(strength,strength),
+  });
+  const muted=['fabric','belt','metal','plate','enamel','ground','asphalt','paving','walnut','wall'].includes(kind);
+  const weight={fabric:.33,belt:.2,metal:.15,plate:.87,enamel:.1,ground:.66,asphalt:.86,paving:.65,walnut:.8,wall:.36}[kind]??.94;
+  mat.name=kind;
+  mat.customProgramCacheKey=()=>kind+units;
+  mat.onBeforeCompile=shader=>{
+    shader.uniforms.scaleMeters={value:units/span};
+    shader.vertexShader='uniform float scaleMeters;\n'+shader.vertexShader.replace('#include <uv_vertex>',`
+      #include <uv_vertex>
+      #ifdef USE_MAP
+        #ifdef USE_INSTANCING
+          vec3 p=(instanceMatrix * vec4(position,1.0)).xyz;
+          vec3 n=abs(mat3(instanceMatrix)*normal);
+        #else
+          vec3 p=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));
+          vec3 n=abs(normal);
+        #endif
+        vec2 coord=n.z>=max(n.x,n.y) ? p.xy : (n.y>=n.x ? p.xz : p.yz);
+        vMapUv=coord*scaleMeters;
+        #ifdef USE_NORMALMAP
+          vNormalMapUv=vMapUv;
+        #endif
+        #ifdef USE_ROUGHNESSMAP
+          vRoughnessMapUv=vMapUv;
+        #endif
+      #endif
+    `);
+    const detail=kind==='fabric'?`
+      vec2 uv=vMapUv*0.38;
+      vec2 fold=abs(sin(vec2(uv.x+uv.y,uv.x-uv.y)*19.635));
+      float stitch=pow(min(fold.x,fold.y),.4);
+      diffuseColor.rgb*=.76+.24*stitch;
+      float band=abs(uv.y);
+      if (band<.073 || abs(band-.089)<.0025) diffuseColor.rgb*=vec3(.48,.61,.65);
+    `:'';
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+      #ifdef USE_MAP
+        vec3 sampleColor=texture2D(map,vMapUv).rgb;
+        ${muted?'sampleColor=mix(vec3(dot(sampleColor,vec3(.299,.587,.114))),sampleColor,.52);':''}
+        diffuseColor.rgb*=mix(vec3(1.0),sampleColor,${weight.toFixed(2)});
+        ${detail}
+      #endif
+    `).replace('#include <roughnessmap_fragment>',`
+      #include <roughnessmap_fragment>
+      roughnessFactor=clamp(mix(roughness,roughnessFactor,.48),.22,1.);
+    `);
+  };
+  return mat;
+}
+
+// Preserve all transforms, instance colours and clipping planes. Split by
+// finish to batch thousands of building solids into a few draw calls.
+export function batches(parent,source,kinds) {
+  const groups=new Map(),matrix=new T.Matrix4(),color=new T.Color();
+  kinds.forEach((kind,i)=>{
+    if(!groups.has(kind)) groups.set(kind,[]);
+    groups.get(kind).push(i);
+  });
+  for (const [kind,indices] of groups) {
+    const mat=surface(kind);
+    if (kind==='ground') {
+      mat.polygonOffset=true;
+      mat.polygonOffsetFactor=1;
+      mat.polygonOffsetUnits=3;
+    }
+    mat.clippingPlanes=source.material.clippingPlanes;
+    mat.clipIntersection=source.material.clipIntersection;
+    const batch=new T.InstancedMesh(source.geometry,mat,indices.length);
+    indices.forEach((i,j)=>{
+      source.getMatrixAt(i,matrix);
+      batch.setMatrixAt(j,matrix);
+      source.getColorAt(i,color);
+      if (kind==='enamel'||kind==='metal') batch.setColorAt(j,color);
+    });
+    batch.receiveShadow=true;
+    batch.castShadow=kind!=='oak'&&kind!=='ground'&&kind!=='asphalt'&&kind!=='paving';
+    if (mat.clippingPlanes) mat.clipShadows=true;
+    parent.add(batch);
+  }
+  source.dispose();
+}
+
+export function rigMaterial(index,body,color) {
+  if(index===114) return surface('fabric');
+  if([116,117,118,120,121,122].includes(index)) return surface('belt','#ef8029');
+  if (body===15 && index>=62 && index<=99) return surface('oak');
+  if (body===15) return surface('enamel',color);
+  if (body>=3 && body<=13 && ![4,5,8,9,12,13].includes(body)) return surface('metal',color);
+  return surface('enamel',color);
+}
+
+export function roomMaterial(id,box,obstruction) {
+  if (id===obstruction) return 'enamel';
+  if (box.z1<.0001 || /floor_oak|_F4_/.test(id)&&box.z1<.016) return 'oak';
+  if (/lever|hinge|spindle|handle/.test(id)) return 'metal';
+  if (/D4[124]_|door|casing|wardrobe|wood|cabinet/.test(id)) return 'walnut';
+  return 'wall';
+}
+
+export function equipmentMaterial(color) {
+  switch(color) {
+    case '#e1d9c9': return surface('oak');
+    case '#bac7c6': return surface('paving');
+    case '#8e9a9d': return surface('asphalt');
+    case '#d0dad7': return surface('wall');
+    case '#344956': return surface('plate');
+    case '#a6bab7':case '#879eaa':return surface('metal',color);
+    default:return surface('enamel',color);
+  }
+}

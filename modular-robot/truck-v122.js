@@ -1,5 +1,7 @@
 import * as T from './three.module.min.js';
 
+import {batches,illuminate,loadSurfaces,surface} from './surfaces.js';
+
 const base = '/modular-robot/journey/';
 const rad = Math.PI / 180;
 const {clamp,lerp} = T.MathUtils;
@@ -102,7 +104,10 @@ export function buildTruck(data,material) {
     g.setIndex(index);
     g.setDrawRange(first,count);
     first+=count;
-    const mesh=new T.InstancedMesh(g,material,modes.closed[i]);
+    // The 0.6.0 bridge leaves only exist in deployed poses. Allocate
+    // capacity for the largest state and draw only the current instances.
+    const mesh=new T.InstancedMesh(g,material,Math.max(...Object.values(modes).map(m=>m[i])));
+    mesh.receiveShadow=true;
     // Shared vertex/index buffers cover all the parts, not an individual part.
     mesh.frustumCulled=false;
     mesh.boundingSphere=new T.Sphere(new T.Vector3(),12);
@@ -113,7 +118,8 @@ export function buildTruck(data,material) {
     if (active===name) return;
     const rows=frames[name];
     let at=0;
-    for (const mesh of truck.children) {
+    for (const [part,mesh] of truck.children.entries()) {
+      mesh.count=modes[name][part];
       for (let i=0;i<mesh.count;i++,at+=15) {
         place(mesh,i,rows,at,null,rows.subarray(at+12,at+15));
       }
@@ -142,7 +148,15 @@ export function buildSite(scene,rows,highlight,material,track,clear) {
     const batch=new T.InstancedMesh(shapes[k],k===3 ? grass : material,group.length);
     group.forEach((i,j)=>place(batch,j,rows,i+5,rows.subarray(i+8,i+11),
       rows[i]===highlight ? [1,.26,.08] : rows.subarray(i+2,i+5)));
-    scene.add(batch);
+    const finishes=group.map(i=>{
+      if(rows[i]===highlight) return 'enamel';
+      if (k===3 || rows[i+3]>.51 && rows[i+3]>rows[i+2]+.08) return 'ground';
+      if(Math.abs(rows[i+2]-.32)<.01 && Math.abs(rows[i+3]-.38)<.01) return 'asphalt';
+      if(k===0&&rows[i+10]<.19&&rows[i+8]*rows[i+9]>.45) return 'paving';
+      if(k===0&&rows[i+10]>1.7&&rows[i+8]*rows[i+9]>4) return 'wall';
+      return 'enamel';
+    });
+    batches(scene,batch,finishes);
   });
   let last=-1;
   const marks=new T.InstancedMesh(shapes[2],new T.MeshBasicMaterial(),track.points.length);
@@ -160,14 +174,14 @@ export function buildSite(scene,rows,highlight,material,track,clear) {
 }
 
 export async function mountTruck(host,site,spec,index,trial,signal,release='v122') {
-  const [world,model]=await Promise.all([read(site+'-routes',signal,release),trial.count && loadModel(spec.id,signal,release)]);
+  const [world,model]=await Promise.all([read(site+'-routes',signal,release),trial.count && loadModel(spec.id,signal,release),loadSurfaces()]);
   signal.throwIfAborted();
   const start=index.worldCount*20;
   const poses=new Float32Array(world,4*(start+trial.offset*5),trial.count*5);
   const track=makeTrack(poses,spec,index.gate);
   const scene=new T.Scene();
   scene.background=new T.Color(0xe9f0f2);
-  const material=new T.MeshLambertMaterial();
+  const material=surface('enamel');
   const vehicle=model ? buildTruck(model,material) : null;
   if (vehicle) scene.add(vehicle.truck);
   buildSite(scene,new Float32Array(world,0,start),trial.highlight,material,track,trial.count===trial.samples);
@@ -177,6 +191,7 @@ export async function mountTruck(host,site,spec,index,trial,signal,release='v122
   const camera=new T.PerspectiveCamera(43,1,.06,800);
   camera.up.set(0,0,1);
   const renderer=new T.WebGLRenderer({antialias:true});
+  illuminate(scene,renderer);
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
   const canvas=renderer.domElement;
   host.append(canvas);

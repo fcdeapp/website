@@ -1,4 +1,5 @@
 import * as T from './three.module.min.js';
+import {equipmentMaterial,surface} from './surfaces.js';
 import {camera,createRig,positionRig,recording} from './journey-v121.js';
 import {loadHousings} from './enclosure-v122.js';
 import {bounds} from './journey-motion.js';
@@ -122,11 +123,17 @@ function room(view,record) {
 }
 
 // Pivot only the moving instances of the 03 rear leaves. Their measured
-// hinge coordinates and 112 degree travel come from truck release 0.3.0.
+// hinge coordinates and 112 degree travel are shared by releases 0.3.0 and 0.6.0.
 export function rearMotion(model) {
-  const closed=new T.Matrix4(), open=new T.Matrix4(), changes=[];
+  const closed=new T.Matrix4(), open=new T.Matrix4(), changes=[],bridges=[];
+  model.setMode('closed');
+  const stowed=model.truck.children.map(m=>m.count);
   model.setMode('rear_only');
-  for (const mesh of model.truck.children) {
+  for (const [j,mesh] of model.truck.children.entries()) {
+    if (!stowed[j] && mesh.count) {
+      bridges.push({mesh,count:mesh.count});
+      continue;
+    }
     for (let i=0;i<mesh.count;i++) {
       mesh.getMatrixAt(i,open);
       if (open.elements[12]>6.48) changes.push({mesh,i,open:open.clone()});
@@ -136,12 +143,22 @@ export function rearMotion(model) {
   const leaves=[];
   for (const {mesh,i,open} of changes) {
     mesh.getMatrixAt(i,closed);
-    if (!closed.equals(open)) leaves.push({mesh,i,side:Math.sign(closed.elements[13]),matrix:closed.clone()});
+    // Some 0.6.0 meshes use the vehicle origin. Recover hinge direction
+    // from the signed rotation between measured poses, independent of origin.
+    if (closed.equals(open)) continue;
+    const rotation=open.clone().multiply(closed.clone().invert());
+    leaves.push({mesh,i,side:Math.sign(rotation.elements[1]),matrix:closed.clone()});
   }
   let last=0;
   return fraction=>{
     if (fraction===last) return;
     last=fraction;
+    for (const {mesh,count} of bridges) {
+      const deployment=smooth(clamp((fraction-.78)/.22));
+      mesh.count=deployment>0?count:0;
+      mesh.scale.x=deployment;
+      mesh.position.x=6.469*(1-deployment);
+    }
     for (const {mesh,i,side,matrix} of leaves) {
       open.makeTranslation(-6.547,-side*.981,0).multiply(matrix);
       open.premultiply(closed.makeRotationZ(side*fraction*112*Math.PI/180));
@@ -153,7 +170,7 @@ export function rearMotion(model) {
 }
 
 async function approach(read,signal,id) {
-  const [index,world]=await Promise.all([read('v123/'+id+'-routes.json',signal),read('v123/'+id+'-routes.bin',signal,true)]);
+  const [index,world]=await Promise.all([read('v124/'+id+'-routes.json',signal),read('v124/'+id+'-routes.bin',signal,true)]);
   const trial=index.trials.find(t=>t.approach==='inbound'&&t.truck===truckId);
   const start=index.worldCount*20;
   const poses=new Float32Array(world,4*(start+trial.offset*5),trial.count*5);
@@ -184,10 +201,11 @@ function equipment(view,data,runs) {
   const colors=new Map();
   const steel='#344956', honey='#d68437', trim='#a6bab7', wall='#d0dad7', floor='#e1d9c9';
   function block(parent,size,p,color) {
-    if (!colors.has(color)) colors.set(color,new T.MeshStandardMaterial({color,roughness:.82}));
+    if (!colors.has(color)) colors.set(color,equipmentMaterial(color));
     const mesh=new T.Mesh(view.box,colors.get(color));
     mesh.scale.fromArray(size);
     mesh.position.fromArray(p);
+    mesh.castShadow=true;
     mesh.receiveShadow=true;
     parent.add(mesh);
     return mesh;
@@ -244,7 +262,7 @@ function equipment(view,data,runs) {
     group.add(tire);
   }
   const ramps=[berth,apron].map(y=>block(group,[1.66,1,.024],[xBay,y,deck-.012],honey));
-  const model=buildTruck(data,new T.MeshStandardMaterial({roughness:.65,side:T.DoubleSide}));
+  const model=buildTruck(data,surface('enamel'));
   const rear=rearMotion(model);
   const truck=model.truck;
   truck.rotation.z=Math.PI/2;
@@ -314,9 +332,9 @@ function equipment(view,data,runs) {
 
 export async function prepareMove(read,signal,origin,destination) {
   const [meta,mount,truck,runs,...files]=await Promise.all([
-    read('v123/replay.json',signal),loadHousings(signal,'v122'),loadModel(truckId,signal,'v123'),
+    read('v124/replay.json',signal),loadHousings(signal,'v122'),loadModel(truckId,signal,'v124'),
     Promise.all([origin,destination].map(id=>approach(read,signal,id))),
-    ...[origin,destination].map(id=>Promise.all([read('v123/'+id+'.bin',signal,true),read('v123/'+id+'.json',signal)])),
+    ...[origin,destination].map(id=>Promise.all([read('v124/'+id+'.bin',signal,true),read('v124/'+id+'.json',signal)])),
   ]);
   const [first,last]=files.map(([frames,location],i)=>roomRecord(frames,location,meta.cases[i?destination:origin],i));
   const seconds=runs.map(({trial},i)=>i===0&&trial.status!=='clear'?0:clamp(trial.travel/6,7,20));

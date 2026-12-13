@@ -1,4 +1,5 @@
 import * as T from './three.module.min.js';
+import {rigMaterial} from './surfaces.js';
 import {bounds} from './journey-motion.js';
 import {loadHousings} from './enclosure-v122.js';
 import {bangbae, bridge, hannam, isCabin, mix, ramp, sash, speed, toRad, transferPath} from './route-v121.js';
@@ -23,7 +24,7 @@ export function createRig(view, parts, mount) {
       continue;
     }
     const color = '#'+new T.Color().setRGB(...rgb,T.SRGBColorSpace).getHexString();
-    const mesh = new T.Mesh(type===6 ? view.box : type===5 ? cylinder : sphere,view.material(color));
+    const mesh = new T.Mesh(type===6 ? view.box : type===5 ? cylinder : sphere,rigMaterial(index,body,color));
     mesh.position.fromArray(center);
     if (type===6) mesh.scale.fromArray(size).multiplyScalar(2);
     else if (type===5) mesh.scale.set(size[0],size[0],size[1]);
