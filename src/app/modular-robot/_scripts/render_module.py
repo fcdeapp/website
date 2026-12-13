@@ -13,6 +13,7 @@ from mathutils import Vector
 
 parser = argparse.ArgumentParser()
 parser.add_argument("output", type=Path)
+parser.add_argument("--player", action="store_true", help="Export the exterior meshes and finishes for the WebGL player")
 parser.add_argument("--width", type=int, default=1152)
 parser.add_argument("--samples", type=int, default=8)
 parser.add_argument("--first", type=int, default=0)
@@ -46,6 +47,8 @@ world.nodes["Background"].inputs[1].default_value = .75
 def finish(name, tone, metal, roughness, grain=0, ribs=False):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
+    mat["grain"] = grain
+    mat["ribs"] = ribs
     nodes, link = mat.node_tree.nodes, mat.node_tree.links.new
     bsdf = nodes["Principled BSDF"]
     bsdf.inputs["Base Color"].default_value = (*tone, 1)
@@ -105,22 +108,28 @@ def mesh(name, vertices, faces, materials, parent):
 def radius(o, width):
     mod = o.modifiers.new("Edge radius", "BEVEL")
     mod.width, mod.segments = width, 4
+    if hasattr(o.data, "use_auto_smooth"):
+        o.data.use_auto_smooth = True
     o.modifiers.new("Weighted face normals", "WEIGHTED_NORMAL")
 
 
 rig = add("Pod")
 # Same external layers as enclosure-v122.js. Do not render the internal board.
-raw = (public / "electronics/v122/pod.bin").read_bytes()
-offset = 0
-for name in ["Body", "Cover"]:
-    n, count = struct.unpack_from("<II", raw, offset)
-    v = np.frombuffer(raw, "<f4", n*4, offset+8).reshape(-1,4)
-    offset += 8+16*n
-    f = np.frombuffer(raw, "<u2", count, offset).reshape(-1,3)
-    offset += (count+count%2)*2
-    part = mesh(name, v[:,:3], f, palette, rig)
-    part.data.polygons.foreach_set("material_index", v[f[:,0],3].astype(np.int32))
-    radius(part, .00048)
+def enclosure(key, parent):
+    raw = (public / f"electronics/v122/{key}.bin").read_bytes()
+    offset = 0
+    for name in ["Body", "Cover"]:
+        n, count = struct.unpack_from("<II", raw, offset)
+        v = np.frombuffer(raw, "<f4", n*4, offset+8).reshape(-1,4)
+        offset += 8+16*n
+        f = np.frombuffer(raw, "<u2", count, offset).reshape(-1,3)
+        offset += (count+count%2)*2
+        part = mesh(name, v[:,:3], f, palette, parent)
+        part.data.polygons.foreach_set("material_index", v[f[:,0],3].astype(np.int32))
+        radius(part, .00048)
+
+
+enclosure("pod", rig)
 
 # The graphic on the side follows deulso-logo.svg.
 path = np.array([[14,66],[79,36],[151,13],[226,12],[184,57],[105,111],[14,144],
@@ -195,6 +204,23 @@ solid(lift,"Bearing",(0,0,.045),trim,(.097,.010))
 solid(lift,"Flange",(0,0,.051),nickel,(.126,.002))
 solid(lift,"Tray",(0,0,.056),shell,(.230,.156,.008),.0018)
 solid(lift,"Grip",(0,0,.062),pad,(.230,.156,.004),.00145)
+
+if args.player:
+    # The transport carrier is attached to a circular swivel, not the
+    # rectangular free-standing tray in the opening product shot.
+    column = add("Column")
+    enclosure("column", column)
+    solid(lift, "Turntable", (0,0,.0595), shell, (.136,.015))
+    solid(lift, "Rubber face", (0,0,.069), pad, (.136,.004))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from export_player import export_player
+    export_player(args.output / "studio-rig.bin", {
+        "pod": [rig, {"Body", "Cover", "Insignia"}],
+        "swivel": [rig, {"Collar", "Ram", "Bearing", "Flange", "Turntable", "Rubber face"}],
+        "column": [column, None],
+        "wheel": [wheels[0], None],
+    })
+    sys.exit(0)
 
 # Broad studio lights and a seamless white sweep with contact occlusion.
 for xyz, power, width, height in [((-.21,-.45,.68),5,.66,.46),((.17,.48,.37),9,.65,.18),

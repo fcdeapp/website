@@ -4,7 +4,6 @@ import {
   animate,
   motion,
   type MotionValue,
-  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -15,6 +14,25 @@ import s from "../robot.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const revealSelector = "[data-reveal],[data-reveal-group]";
+
+// Numbers share the group's entrance. Returning or focusing restores the exact printed value.
+function startCounters(group: Element) {
+  const stops: (() => void)[] = [];
+  group.querySelectorAll<HTMLElement>("[data-count-up]").forEach((el) => {
+    const value = el.dataset.countUp!, target = Number(value);
+    const text = el.firstChild;
+    if (!text || !Number.isFinite(target)) return;
+    const digits = value.split(".")[1]?.length ?? 0;
+    const controls = animate(0, target, {
+      duration: 1.1, ease,
+      onUpdate: (v) => { text.nodeValue = v.toFixed(digits); },
+      onComplete: () => { text.nodeValue = value; },
+    });
+    stops.push(() => { controls.stop(); text.nodeValue = value; });
+  });
+  return () => stops.forEach((stop) => stop());
+}
 
 /**
  * Scroll reveal for markup marked with data-reveal / data-reveal-group.
@@ -24,38 +42,86 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 export function useScrollReveal(root: React.RefObject<HTMLElement | null>, key?: unknown) {
   useIsoLayoutEffect(() => {
     const host = root.current;
-    if (!host || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    if (!host || !("IntersectionObserver" in window)) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const html = document.documentElement, previous = html.style.scrollBehavior;
     const seen = new WeakSet<Element>();
-    const timers = new Set<number>();
-    const show = (el: Element) => {
+    const active = new Map<Element, () => void>();
+    const settle = (el: Element) => {
+      io.unobserve(el);
       el.setAttribute("data-shown", "true");
-      // Hand transitions back to the element's own hover styles once the entrance has finished.
-      const n = el.hasAttribute("data-reveal-group") ? Math.min(el.children.length, 80) : 1;
-      const id = window.setTimeout(() => { el.setAttribute("data-settled", "true"); timers.delete(id); }, 1300 + n * 80 + 2400 * Number(el.querySelector("[class*=chartPath]") !== null));
-      timers.add(id);
+      el.setAttribute("data-settled", "true");
+      active.get(el)?.();
+      active.delete(el);
     };
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
-    );
+    const finish = () => active.forEach((_, el) => settle(el));
+    let lastY = window.scrollY, returning = false;
+    const scroll = () => {
+      const y = window.scrollY;
+      if (y === lastY) return;
+      returning = y < lastY;
+      lastY = y;
+      if (returning && active.size) finish();
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const { target: el, isIntersecting, boundingClientRect } of entries) {
+        if (!isIntersecting || el.hasAttribute("data-shown")) continue;
+        // A jump can skip whole sections. Never animate those back into view from above.
+        if (returning || reduce.matches || boundingClientRect.top <= 0) {
+          settle(el);
+          continue;
+        }
+        io.unobserve(el);
+        el.setAttribute("data-shown", "true");
+        const stop = startCounters(el);
+        const timer = window.setTimeout(() => settle(el), el.classList.contains(s.chart) ? 2600 : 1300);
+        active.set(el, () => { clearTimeout(timer); stop(); });
+      }
+    });
     const scan = () => {
-      host.querySelectorAll("[data-reveal],[data-reveal-group]").forEach((el) => {
-        if (seen.has(el)) return;
+      host.querySelectorAll(revealSelector).forEach((el) => {
+        if (seen.has(el) || el.hasAttribute("data-shown")) return;
         seen.add(el);
         if (el.hasAttribute("data-reveal-group"))
-          Array.from(el.children).forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(Math.min(i, 80))));
-        const r = el.getBoundingClientRect();
-        if (r.top < innerHeight * 0.92 && r.bottom > 0) requestAnimationFrame(() => show(el));
+          Array.from(el.children).forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(i)));
+        if (reduce.matches || el.matches(":focus-within") || el.getBoundingClientRect().top < innerHeight) settle(el);
         else io.observe(el);
       });
     };
-    host.setAttribute("data-motion", "on");
-    scan();
+    const focus = (event: FocusEvent) => {
+      let node = event.target instanceof Element ? event.target : null;
+      while (node && node !== host) {
+        if (node.matches(revealSelector)) settle(node);
+        node = node.parentElement;
+      }
+    };
+    const preference = () => {
+      if (reduce.matches) {
+        host.removeAttribute("data-motion");
+        html.style.scrollBehavior = previous;
+        host.querySelectorAll(revealSelector).forEach(settle);
+      } else {
+        scan();
+        host.setAttribute("data-motion", "on");
+        html.style.scrollBehavior = "smooth";
+      }
+    };
+    preference();
+    window.addEventListener("scroll", scroll, { passive: true });
+    host.addEventListener("focusin", focus);
+    reduce.addEventListener("change", preference);
     const mo = new MutationObserver(scan);
     mo.observe(host, { childList: true, subtree: true });
-    const html = document.documentElement, previous = html.style.scrollBehavior;
-    html.style.scrollBehavior = "smooth";
-    return () => { timers.forEach(clearTimeout); io.disconnect(); mo.disconnect(); host.removeAttribute("data-motion"); html.style.scrollBehavior = previous; };
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      host.removeEventListener("focusin", focus);
+      reduce.removeEventListener("change", preference);
+      finish();
+      io.disconnect();
+      mo.disconnect();
+      host.removeAttribute("data-motion");
+      html.style.scrollBehavior = previous;
+    };
     // Rescan after a language change because translated text can shift the layout.
   }, [root, key]);
 }
@@ -123,24 +189,9 @@ export function HeroLayer({ children }: { children: ReactNode }) {
   return <motion.div className={s.heroImageLayer} style={layer ?? undefined}>{children}</motion.div>;
 }
 
-/** Counts up to a recorded value once visible, keeping its printed precision. */
+/** Render the actual value even if the containing group skips its entrance. */
 export function CountUp({ value }: { value: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const reduce = useReducedMotion();
-  const target = Number(value), digits = value.split(".")[1]?.length ?? 0;
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !inView || reduce || !Number.isFinite(target)) return;
-    const controls = animate(0, target, {
-      duration: 1.4,
-      ease,
-      onUpdate: (v) => { el.textContent = v.toFixed(digits); },
-      onComplete: () => { el.textContent = value; },
-    });
-    return () => controls.stop();
-  }, [inView, reduce, target, digits, value]);
-  return <span ref={ref}>{value}</span>;
+  return <span data-count-up={value}>{value}</span>;
 }
 
 /* Island pop-out presets, shared by the tool docks and the archive. */

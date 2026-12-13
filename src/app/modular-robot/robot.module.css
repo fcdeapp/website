@@ -31,6 +31,9 @@
   outline: 2px solid var(--accent) !important;
   outline-offset: 5px;
 }
+.site :where(a, button, input, select, summary, [tabindex]) {
+  scroll-margin-top: var(--bar);
+}
 .site section {
   scroll-margin-top: 90px;
 }
@@ -1212,7 +1215,7 @@
     font-size: 11px;
   }
   .site section {
-    scroll-margin-top: 25px;
+    scroll-margin-top: calc(var(--bar) + 12px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1348,17 +1351,19 @@
 /* Reveal states only apply once JavaScript has enabled motion. */
 .site[data-motion="on"] [data-reveal]:not([data-shown]),
 .site[data-motion="on"] [data-reveal-group]:not([data-shown]) > * { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(4px); }
-.site[data-motion="on"] [data-reveal]:not([data-settled]),
-.site[data-motion="on"] [data-reveal-group]:not([data-settled]) > * {
+.site[data-motion="on"] [data-reveal][data-shown]:not([data-settled]),
+.site[data-motion="on"] [data-reveal-group][data-shown]:not([data-settled]) > * {
   transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1), filter .9s ease;
-  transition-delay: calc(var(--i, 0) * 80ms);
+  transition-delay: min(240ms, calc(var(--i, 0) * 60ms));
 }
-.site[data-motion="on"] .testDots[data-reveal-group]:not([data-settled]) > * { transition-duration: .5s; transition-delay: calc(var(--i, 0) * 12ms); }
+.site[data-motion="on"] .testDots[data-reveal-group][data-shown]:not([data-settled]) > * { transition-duration: .5s; transition-delay: min(240ms, calc(var(--i, 0) * 12ms)); }
 .site[data-motion="on"] .testDots[data-reveal-group]:not([data-shown]) > * { transform: scale(.2); filter: none; }
+.site[data-motion="on"] [data-reveal]:focus-within,
+.site[data-motion="on"] [data-reveal-group]:focus-within > * { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
 
 .chartPath { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .site[data-motion="on"] .chart:not([data-shown]) .chartPath { stroke-dashoffset: 1; }
-.site[data-motion="on"] .chart .chartPath { transition: stroke-dashoffset 2.2s cubic-bezier(.45, 0, .2, 1) .35s; }
+.site[data-motion="on"] .chart[data-shown]:not([data-settled]) .chartPath { transition: stroke-dashoffset 2.2s cubic-bezier(.45, 0, .2, 1) .35s; }
 
 .closing > a svg { animation: drift 3.6s ease-in-out infinite; }
 @keyframes drift { 50% { transform: translateY(-6px); } }

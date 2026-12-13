@@ -267,8 +267,15 @@ class JourneyViewer extends HTMLElement {
     },{signal});
     canvas.addEventListener('pointermove',e=>{
       if (!drag || this.dataset.view==='plan') return;
-      this.azimuth -= (e.clientX-drag.x)*.009;
-      this.elevation = clamp(this.elevation+(e.clientY-drag.y)*.008,.18,1.5);
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(this.dataset.view==='module') {
+        // Stay out from under the yoke and preserve the wide camera orbit.
+        this.moduleYaw=clamp((this.moduleYaw??-.86)-dx*.005,-1.65,-.28);
+        this.moduleHeight=clamp((this.moduleHeight??.117)+dy*.00075,.015,.188);
+      } else {
+        this.azimuth -= dx*.009;
+        this.elevation = clamp(this.elevation+dy*.008,.18,1.5);
+      }
       drag = {x:e.clientX,y:e.clientY};
       this.draw();
     },{signal});

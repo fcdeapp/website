@@ -1,10 +1,14 @@
 import * as T from './three.module.min.js';
 import {equipmentMaterial,surface} from './surfaces.js';
 import {camera,createRig,positionRig,recording,readRoom} from './journey-v121.js';
-import {loadHousings} from './enclosure-v122.js';
+import {studioRig,groundWheels} from './studio-rig.js';
+import {dressBed} from './bed-finish.js';
+import {finishTruck,finishLadder} from './vehicle-finish.js';
 import {bounds} from './journey-motion.js';
-import {buildTruck,loadModel,makeTrack,buildSite} from './truck-v122.js';
+import {buildTruck,loadModel,buildSite} from './truck-v122.js';
 
+import {accessTrack,truckDrive} from './truck-drive.js';
+import {planBedroomEntry} from './bedroom-entry.js';
 import {districtData,districtPass} from './district-v125.js';
 import {ladder,unpack} from './mechanics-v125.js';
 
@@ -36,7 +40,7 @@ export function roomRecord(frames,room,info,index) {
 }
 
 // A single seekable clock drives the bed, wheels, door leaves, platforms,
-// truck, camera and map. Only the endpoints are recorded physical trials.
+// truck, camera and map. Source recordings and planned segments are labeled separately.
 export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],station) {
   const {deck,sill,cargo}=spec;
   const berth=station?.y??-7.3;
@@ -131,14 +135,20 @@ function fade(group) {
   group.traverse(o=>{
     if (!o.material || materials.has(o.material)) return;
     const m=o.material;
-    materials.set(m,{opacity:m.opacity,transparent:m.transparent});
+    materials.set(m,{opacity:m.opacity,transparent:m.transparent,depthWrite:m.depthWrite});
   });
   let last;
   return fraction=>{
+    // Rounding a chapter seek to 10 ms can leave a nearly invisible apron
+    // writing depth over the next road. Snap both ends and release depth
+    // before a departing floor becomes the fainter of the two layers.
+    if(fraction<.001)fraction=0;
+    if(fraction>.999)fraction=1;
     if (last===fraction && group.parent?.isScene) return;
     last=fraction;
     group.visible=fraction>0;
-    for (const [m,{opacity,transparent}] of materials) {
+    for (const [m,{opacity,transparent,depthWrite}] of materials) {
+      m.depthWrite=depthWrite&&fraction>=.5;
       m.opacity=fraction*opacity;
       const blend=transparent||fraction<1;
       if(m.transparent!==blend){m.transparent=blend;m.needsUpdate=true;}
@@ -146,7 +156,7 @@ function fade(group) {
   };
 }
 
-function room(view,record) {
+function room(view,record,bodies) {
   const group=new T.Group();
   view.scene.add(group);
   group.position.fromArray(record.offset);
@@ -155,6 +165,7 @@ function room(view,record) {
   view.location=location;
   view.plan={points:location.route.map(([x,y])=>({x,y})),obstruction:record.info.obstruction};
   view.buildRoom(rows,rows.map(bounds),group);
+  groundWheels(group,bodies);
   return fade(group);
 }
 
@@ -230,28 +241,44 @@ export function ladderStation(data) {
   const y=-2.52;
   group.rotation.z=Math.PI/2;
   group.position.set(xBay+anchor.y-1.62,y-anchor.x,0);
+  // Solve the joint pose for each commanded deck height. The descent
+  // gets its own eased travel law instead of the deployment clip's timing.
+  const levels=[{frame:high,z:anchor.z}];
+  for(let frame=Math.ceil(high)-1;frame>=low;frame--) {
+    const z=drive(frame).z;
+    if(z>=levels.at(-1).z)throw Error('Ladder deck heights must be monotone');
+    levels.push({frame,z});
+  }
   function sample(f) {
-    const p=drive(lerp(high,low,f));
+    const target=lerp(anchor.z,levels.at(-1).z,clamp(f));
+    let lo=0,hi=levels.length-1;
+    while(hi-lo>1){
+      const mid=(lo+hi)>>1;
+      if(levels[mid].z>target)lo=mid;else hi=mid;
+    }
+    const a=levels[lo],b=levels[hi];
+    const p=drive(lerp(a.frame,b.frame,(target-a.z)/(b.z-a.z)));
     return {x:xBay+anchor.y-p.y,y,z:p.z+extension};
   }
   const bottom=sample(1);
   return {group,sample,bottom,y,high,low,loadX:bottom.x+2.82};
 }
 
-async function approach(read,signal,id,truckId) {
-  const [index,world,info,district]=await Promise.all([
+async function approach(read,signal,id,truckId,outgoing) {
+  const [index,world,info,district,paths,data]=await Promise.all([
     read('v124/'+id+'-routes.json',signal),read('v124/'+id+'-routes.bin',signal,true),
-    read('v125/'+id+'-site.json',signal),districtData(read,id,signal)
+    read('v125/'+id+'-site.json',signal),districtData(read,id,signal),
+    outgoing&&read('v125/departures.json',signal),outgoing&&read('v125/departures.bin',signal,true),
   ]);
   const trial=index.trials.find(t=>t.approach==='inbound'&&t.truck===truckId);
-  const start=index.worldCount*20;
-  const poses=new Float32Array(world,4*(start+trial.offset*5),trial.count*5);
-  const track=makeTrack(poses,fleet[truckId],index.gate);
-  return {track,trial,info,district,rows:new Float32Array(world,0,start)};
+  const track=accessTrack(index,world,fleet[truckId],truckId,outgoing?{index:paths,site:id,data}:null);
+  return {track,trial,info,district,wheels:paths?.wheels?.[truckId],rows:new Float32Array(world,0,index.worldCount*20)};
 }
 
-function surroundings(view,{rows,trial,track,info}) {
+function surroundings(view,{rows,trial,track,info},name) {
+  if(!track)return ()=>{};
   const group=new T.Group();
+  group.name=name+"-road";
   view.scene.add(group);
   buildSite(group,rows,trial.highlight,new T.MeshLambertMaterial(),track,trial.status==='clear',info,false);
   // Nearby buildings can enclose the tracking camera while the truck
@@ -330,6 +357,7 @@ function equipment(view,data,runs,station,spec) {
   block(table,[2.82,2.96,.08],[xBay,1.58,-.04],steel);
   block(table,[2.5,2.6,.44],[xBay,1.58,-.30],honey);
   block(group,[2.76,.2,.04],[xBay,0,top-.02],honey);
+  finishLadder(station.group);
   group.add(station.group);
   // A removable bridge joins the sill and the side of the extension.
   block(group,[2.8,-berth-1.52,.055],[xBay,(berth+1.32)/2,top-.0275],steel);
@@ -350,9 +378,12 @@ function equipment(view,data,runs,station,spec) {
   const model=buildTruck(data,surface('enamel'));
   const rear=rearMotion(model,sill);
   const truck=model.truck;
+  finishTruck(truck);
+  const drive=truckDrive(truck,runs,runs[0].wheels,spec.axle);
+  truck.name="moving-truck";
   truck.rotation.z=Math.PI/2;
   view.scene.add(truck);
-  const [outgoing,incoming]=runs.map(run=>surroundings(view,run));
+  const [outgoing,incoming]=runs.map((run,i)=>surroundings(view,run,i?'approach':'departure'));
   // The two landing openings face the apron. A cutaway shows the bed
   // rotating inside the car before the two door panels close.
   const leaves=[];
@@ -382,9 +413,22 @@ function equipment(view,data,runs,station,spec) {
     block(hall,[.17,1.39,.21],[liftX+gap,apron,upper+2.32],trim);
   }
   // Independently fade the floor and landing screens in front of the car.
-  for (const part of [hall,front]) part.traverse(o=>{
-    if (o.material) {o.material=o.material.clone();o.material.depthWrite=false;}
-  });
+  for (const part of [hall,front]) {
+    const finishes=new Map();
+    part.traverse(o=>{
+      const source=o.material;
+      if(!source)return;
+      if(!finishes.has(source)) {
+        // Material.clone drops the metre-based texture projection hooks.
+        const mat=source.clone();
+        mat.onBeforeCompile=source.onBeforeCompile;
+        mat.customProgramCacheKey=source.customProgramCacheKey;
+        mat.depthWrite=false;
+        finishes.set(source,mat);
+      }
+      o.material=finishes.get(source);
+    });
+  }
   const show=fade(group),floorCut=fade(hall),doorCut=fade(front);
   return p=>{
     const opacity=clamp(1-p.source-p.destination-p.outbound-p.inbound);
@@ -392,7 +436,8 @@ function equipment(view,data,runs,station,spec) {
     truck.visible=p.source+p.destination<1;
     truck.position.set(p.bay,p.truck,0);
     rear(p.rear);
-    outgoing(p.outbound,1-p.departure,truck);
+    drive(p);
+    outgoing(p.outbound,p.departure,truck);
     incoming(p.inbound,p.approach,truck);
     if (!group.visible) return;
     const landing=smooth(clamp((p.cabin-upper+.6)/.6));
@@ -423,27 +468,50 @@ function equipment(view,data,runs,station,spec) {
   };
 }
 
+// Stabilise the inspection camera on the carrier. The drive module can
+// rotate under its yoke without spinning the observer with the wheels.
+export function moduleCamera(view,bodies) {
+  const center=bodies[2].position,yaw=view.moduleYaw??-.86;
+  const outward=new T.Vector3(Math.cos(yaw),Math.sin(yaw),0).applyQuaternion(bodies[1].quaternion);
+  outward.z=0;
+  outward.normalize();
+  const aspect=view.clientWidth/view.clientHeight,zoom=Number(view.dataset.zoom)||1;
+  const distance=.53/Math.min(1,aspect/1.22)/zoom;
+  view.camera.position.copy(center).addScaledVector(outward,distance);
+  view.camera.position.z+=view.moduleHeight??.117;
+  view.cut.set(outward.clone().negate(),outward.dot(center)+.205);
+  view.foreground.copy(view.cut).negate();
+  view.sun.target.position.copy(center);
+  view.sun.position.copy(center).add(new T.Vector3(3,-4,10));
+  view.renderFrame(center);
+}
+
 export async function prepareMove(read,signal,origin,destination,truckId=defaultTruck,ladderId='07') {
   if(!Object.hasOwn(fleet,truckId)||!['06','07'].includes(ladderId))throw Error('Unknown vehicle');
-  const [meta,mount,truck,boom,runs,...files]=await Promise.all([
-    read('v125/replay.json',signal),loadHousings(signal,'v122'),loadModel(truckId,signal,'v124'),
+  const [meta,studio,truck,boom,runs,...files]=await Promise.all([
+    read('v125/replay.json',signal),unpack('studio-rig',signal),loadModel(truckId,signal,'v124'),
     unpack('ladder-'+ladderId,signal),
-    Promise.all([origin,destination].map(id=>approach(read,signal,id,truckId))),
+    Promise.all([origin,destination].map((id,i)=>approach(read,signal,id,truckId,i===0))),
     ...[origin,destination].map(id=>Promise.all([read('v125/'+id+'.bin',signal,true),readRoom(read,signal,'v125/',id)])),
   ]);
   signal.throwIfAborted();
   const spec=fleet[truckId],station=ladderStation(boom);
   const [first,last]=files.map(([frames,location],i)=>roomRecord(frames,location,meta.cases[i?destination:origin],i));
-  const seconds=runs.map(({trial},i)=>i===0&&trial.status!=='clear'?0:clamp(trial.travel/6,7,20));
+  const seconds=runs.map(({track})=>track?clamp(track.length/6,7,20):0);
+  const entry=planBedroomEntry(last,files[1][0]);
   const path=transfer(first.endpoint,last.endpoint,seconds,spec,station);
   const road=path.segments.find(s=>s.action==='road');
   const arrival=first.duration+path.duration;
-  const duration=arrival+last.duration;
+  const duration=arrival+entry.duration;
   const chapters=[{action:'bedroom',time:0},...path.segments.map(({action,time})=>({action,time:first.duration+time})),
-    {action:'arrival',time:arrival}];
+    ...entry.chapters.map(({action,time})=>({action,time:arrival+time}))];
   return view=>{
-    const bodies=createRig(view,meta.parts,mount,meta.names);
-    const from=room(view,first),to=room(view,last),update=equipment(view,truck,runs,station,spec);
+    const bodies=createRig(view,meta.parts,null,meta.names);
+    studioRig(studio)(bodies,meta);
+    dressBed(bodies[15],meta);
+    view.scene.environmentRotation.x=Math.PI/2;
+    view.scene.environmentIntensity=.85;
+    const from=room(view,first,bodies),to=room(view,last,bodies),update=equipment(view,truck,runs,station,spec);
     const relief=districtPass(view,runs,signal);
     const cargo=new T.Group();
     view.scene.add(cargo);
@@ -456,21 +524,25 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const left=r<road.seconds/2;
       const distance=left?-r:end;
       const opacity=distance>=-1.38?smooth(clamp((4.5-distance)/1.35)):0;
-      relief(left?0:1,(4.5-distance)/5.88,opacity);
+      relief(left?0:1,(left?4.5+r:1.38+end)/5.88,opacity);
       if(opacity===1||(r>=1.35&&end<=-1.35))return;
       showLoad(p.showLoad);
       from(p.source);
       to(p.destination);
       update(p);
       if (t<=0) first.sample(bodies,time);
-      else if (time>=arrival) last.sample(bodies,duration-time);
+      else if (time>=arrival) entry.sample(bodies,time-arrival);
       else positionRig(bodies,first,last,p,t/path.duration);
       const incoming=p.inbound>0,track=runs[Number(incoming)].track;
-      const f=incoming?p.approach:1-p.departure;
-      const near=Math.hypot(track.gateDistance,(f-track.gateFraction)*track.length);
+      const f=incoming?p.approach:p.departure;
+      const near=track?Math.hypot(track.gateDistance,(f-track.gateFraction)*track.length):Infinity;
       const weight=(p.outbound+p.inbound)*(1-smooth(clamp(near/17)));
-      const pitch=(p.outbound+p.inbound)*track.sample(f)[4]*Math.PI/180;
+      const pitch=track?(p.outbound+p.inbound)*track.sample(f)[4]*Math.PI/180:0;
       view.camera.up.set(0,-Math.sin(pitch),Math.cos(pitch));
+      if(view.dataset.view==='module'&&(t<=0||time>=arrival)) {
+        moduleCamera(view,bodies);
+        return;
+      }
       const range=p.range+weight*(1.7+Math.max(0,spec.length-6.57));
       const aim=bodies[1].position.clone();
       if(p.action==='ladder') {
@@ -478,8 +550,11 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         aim.z-=span*2.45;
         aim.y-=span*1.4;
       }
-      camera(view,aim,p.angle+(incoming?1.28:-.26)*weight,range,p.elevation-.23*weight);
+      // The tree row alongside the One Bailey surface bay hides the cab
+      // from the standard side. Follow the open side through the bend.
+      const openSide=origin==='onebailey'?1.32*p.outbound:0;
+      camera(view,aim,p.angle+openSide+(incoming?1.28:-.26)*weight,range,p.elevation-.23*weight);
     }
-    return {info:{duration,chapters,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
+    return {info:{duration,chapters,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
   };
 }

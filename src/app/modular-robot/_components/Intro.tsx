@@ -2,38 +2,33 @@
 
 import {useEffect,useRef,type MouseEvent} from "react";
 import Help from "./Help";
+import {introMotion} from "./introMotion";
 import c from "./experience.module.css";
 
 const studio="/modular-robot/journey/v125/studio/";
 const last=60;
 
 // All views are Cycles renders of the same rig. Prefetch a sparse set first
-// so either scroll direction works while the in-between frames arrive.
+// so the departure can start before the in-between frames arrive.
 function sequence(canvas:HTMLCanvasElement,signal:AbortSignal) {
   const ctx=canvas.getContext("2d");
   const frames:HTMLImageElement[]=[];
   const order=Array.from({length:last},(_,i)=>i+1);
   const priority=(n:number)=>n<=3?0:n%5===0?1:2;
   order.sort((a,b)=>priority(a)-priority(b));
-  let shown=0,requested=0,started=false;
+  let shown=0,requested=0,loading=false,active=false;
   function paint(){
-    if(signal.aborted||!ctx||shown===requested)return;
-    if(!requested) {
-      canvas.hidden=true;
-      shown=0;
-      return;
-    }
-    let best=shown;
-    frames.forEach((_,i)=>{
-      if(Math.abs(i-requested)<Math.abs(best-requested)) best=i;
-    });
+    if(signal.aborted||!active||!ctx||shown>=requested)return;
+    // Never overshoot a missing pose. A late decode can only move forward.
+    let best=requested;
+    while(best>shown&&!frames[best])best--;
     if(best===shown)return;
     ctx.drawImage(frames[best],0,0,canvas.width,canvas.height);
     shown=best;
     canvas.hidden=false;
   }
   async function next(){
-    while(order.length&&!signal.aborted){
+    while(active&&order.length&&!signal.aborted){
       const i=order.shift()!;
       const frame=new Image();
       frame.decoding="async";
@@ -41,17 +36,28 @@ function sequence(canvas:HTMLCanvasElement,signal:AbortSignal) {
       frame.src=studio+String(i).padStart(2,"0")+".webp";
       try {
         await frame.decode();
+        if(signal.aborted)return;
         frames[i]=frame;
         paint();
       } catch { /* Keep the last available pose. */ }
     }
   }
-  return (t:number)=>{
-    if(!started&&ctx){
-      started=true;
-      for(let i=0;i<4;i++)void next();
+  return (travel:number,returning:boolean,film:number)=>{
+    // Hold the last real render through a mid-scroll turn, then expose the
+    // high-resolution parked shot. No image may repaint during the return.
+    active=!returning&&travel>0;
+    canvas.style.opacity=String(film);
+    if(film===0||(!returning&&!travel)){
+      shown=requested=0;
+      canvas.hidden=true;
+      return;
     }
-    requested=Math.round(last*t);
+    if(!active||!ctx)return;
+    requested=Math.round(last*travel);
+    if(!loading&&order.length){
+      loading=true;
+      void Promise.all(Array.from({length:4},next)).finally(()=>{loading=false});
+    }
     paint();
   };
 }
@@ -64,40 +70,45 @@ export default function Intro({en}:{en:boolean}) {
   useEffect(()=>{
     const root=wrap.current!,canvas=model.current!;
     const copy=root.querySelector<HTMLElement>("h1")!.parentElement!;
+    const stage=copy.parentElement!;
     const reduce=matchMedia("(prefers-reduced-motion: reduce)");
     const ctrl=new AbortController(),options={signal:ctrl.signal};
     const draw=sequence(canvas,ctrl.signal);
-    let frame=0;
-    function update(){
+    let sample=introMotion(),frame=0,offscreen=false;
+    const cancel=()=>{cancelAnimationFrame(flight.current);flight.current=0};
+    function update(now:number){
       frame=0;
-      const rect=root.getBoundingClientRect();
       if(reduce.matches){
-        root.style.removeProperty("--rest");
+        cancel();
+        sample=introMotion();
+        offscreen=false;
+        for(const prop of ["--travel","--drift","--settle","--rest","--inset"])root.style.removeProperty(prop);
         copy.removeAttribute("data-away");
-        draw(0);
+        draw(0,true,0);
         return;
       }
-      if(rect.bottom<=0)return;
+      const rect=root.getBoundingClientRect();
       const top=parseFloat(getComputedStyle(root).getPropertyValue("--bar"));
-      const p=Math.max(0,Math.min(1,(top-rect.top)/rect.height));
-      const u=Math.min(1,p/.7);
-      const travel=u*u*(3-2*u);
-      root.style.setProperty("--travel",String(travel));
-      // The text clears first. The module stays in view while the map
-      // enters from below, then follows the page at its normal scroll speed.
-      const fade=Math.max(0,Math.min(1,(p-.11)/.31));
-      const drift=Math.max(0,Math.min(1,(p-.23)/.26));
-      root.style.setProperty("--rest",String(1-fade*fade*(3-2*fade)));
-      root.style.setProperty("--drift",String(drift*drift*(3-2*drift)));
-      copy.dataset.away=String(fade===1);
-      draw(travel);
+      if(offscreen&&rect.bottom<=top+1)return;
+      offscreen=rect.bottom<=top+1;
+      const clearance=top+28-stage.getBoundingClientRect().top-copy.offsetTop;
+      const view=sample(top-rect.top,rect.height,now,clearance);
+      root.style.setProperty("--inset",view.inset+"px");
+      root.style.setProperty("--travel",String(view.travel));
+      root.style.setProperty("--drift",String(view.drift));
+      root.style.setProperty("--settle",String(view.settle));
+      root.style.setProperty("--rest",String(view.rest));
+      copy.dataset.away=String(view.rest===0);
+      draw(view.travel,view.returning,view.film);
+      if(view.blending)frame=requestAnimationFrame(update);
     }
     const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
-    const cancel=()=>cancelAnimationFrame(flight.current);
     for(const event of ["touchstart","wheel","keydown","pointerdown"])window.addEventListener(event,cancel,options);
     window.addEventListener("scroll",onScroll,{passive:true,...options});
     window.addEventListener("resize",onScroll,options);
-    reduce.addEventListener("change",onScroll,options);
+    reduce.addEventListener("change",()=>{cancel();onScroll()},options);
+    window.addEventListener("pageshow",onScroll,options);
+    window.addEventListener("popstate",cancel,options);
     onScroll();
     return ()=>{ctrl.abort();cancel();cancelAnimationFrame(frame)};
   },[]);
@@ -109,13 +120,15 @@ export default function Intro({en}:{en:boolean}) {
     event.currentTarget.blur();
     cancelAnimationFrame(flight.current);
     const y=window.scrollY,startTime=performance.now();
-    const distance=target.getBoundingClientRect().top-parseFloat(getComputedStyle(target).scrollMarginTop);
+    const margin=parseFloat(getComputedStyle(target).scrollMarginTop);
     function tick(now:number){
       const t=Math.max(0,Math.min(1,(now-startTime)/1540));
+      const distance=target!.getBoundingClientRect().top+window.scrollY-y-margin;
       window.scrollTo({top:y+distance*(.5-.5*Math.cos(t*Math.PI)),behavior:"instant"});
       if(t<1)flight.current=requestAnimationFrame(tick);
       else {
-        history.pushState(null,"","#moving-journey");
+        flight.current=0;
+        if(location.hash!=="#moving-journey")history.pushState(null,"","#moving-journey");
         window.dispatchEvent(new Event("robot-reveal"));
         target?.focus({preventScroll:true});
       }

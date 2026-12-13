@@ -3,6 +3,7 @@
 import {createElement, useEffect, useMemo, useRef, useState} from "react";
 import {englishNames,koreanNames} from "./Truck122";
 import Help from "./Help";
+import {roadMarker} from "./roadMarker";
 import Image from "next/image";
 import {Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
 import data from "../_data/current";
@@ -13,7 +14,7 @@ type Point = [number,number];
 type Route = {points:Point[];m:number;alternate:boolean};
 type Seoul = {points:Record<string,Point>;routes:Record<string,Route>};
 type Chapter = {action:string;time:number};
-type Plan = {duration:number;chapters:Chapter[];contours:number[]};
+type Plan = {duration:number;chapters:Chapter[];entryBlocked:boolean;contours:number[]};
 type Vehicles = {truck:number;ladder:string};
 type Pair = {from:string;to:string};
 const names:Record<string,string[]> = {
@@ -38,55 +39,75 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
   const ref=useRef<SVGPathElement>(null);
   const marker=useRef<HTMLSpanElement>(null);
   const d=useMemo(()=>"M"+route.points.join(" "),[route]);
-  // Draw to the same arc length as the marker. A non-scaling SVG stroke
-  // has a different dash length on the wide and compact map layouts.
-  const lengths=useMemo(()=>{
-    const distances=[0];
-    for (let i=1;i<route.points.length;i++) {
-      const [x,y]=route.points[i],prev=route.points[i-1];
-      distances.push(distances[i-1]+Math.hypot(x-prev[0],y-prev[1]));
-    }
-    return distances;
-  },[route]);
+  const vehicle=useRef<SVGGElement>(null);
+  const sample=useMemo(()=>roadMarker(route.points),[route]);
+  const moving=progress!==undefined;
+  const [aspect,setAspect]=useState(2);
+  useEffect(()=>{
+    const map=ref.current?.ownerSVGElement;
+    if(!moving||!map)return;
+    const measure=()=>{
+      if(map.clientWidth&&map.clientHeight)setAspect(map.clientWidth/map.clientHeight);
+    };
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(map);
+    return ()=>observer.disconnect();
+  },[moving]);
   useEffect(()=>{
     const draw=(fraction:number)=>{
-      const distance=lengths[lengths.length-1]*fraction;
-      let lo=0,hi=lengths.length-1;
-      while(hi-lo>1) {
-        const mid=(lo+hi)>>1;
-        if(lengths[mid]<=distance) lo=mid;
-        else hi=mid;
-      }
-      const f=(distance-lengths[lo])/(lengths[hi]-lengths[lo]||1);
-      const start=route.points[lo],end=route.points[hi];
-      const x=start[0]+(end[0]-start[0])*f,y=start[1]+(end[1]-start[1])*f;
+      const {x,y,hi,angle}=sample(fraction,aspect);
+      vehicle.current?.setAttribute("transform","rotate("+angle+" 12 12)");
       if (marker.current) {
         marker.current.style.left=x/14+"%";
         marker.current.style.top=y/7+"%";
       }
       ref.current?.setAttribute("d",fraction===1?d:"M"+route.points.slice(0,hi).join(" ")+" "+x+","+y);
     };
-    if (progress!==undefined || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      draw(progress??1);
+    // Player time (including manual seeking) is independent of page motion.
+    if (progress!==undefined) {
+      draw(progress);
       return;
     }
-    let start=0,frame=0;
+    const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const map=ref.current?.ownerSVGElement;
+    if (!map || reduce.matches || !("IntersectionObserver" in window) || map.getBoundingClientRect().top<=0) {
+      draw(1);
+      return;
+    }
+    let start=0,frame=0,furthest=window.scrollY;
+    const stop=()=>{
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      reduce.removeEventListener("change",finish);
+      window.removeEventListener("scroll",onScroll);
+    };
+    const finish=()=>{stop();draw(1)};
+    const onScroll=()=>{
+      furthest=Math.max(furthest,window.scrollY);
+      if (window.scrollY<furthest-8 && (frame || map.getBoundingClientRect().top<innerHeight)) finish();
+    };
     const tick=(now:number)=>{
       const f=clamp((now-start)/1600);
+      if(f===1){finish();return}
       draw(ease(f));
-      if(f<1) frame=requestAnimationFrame(tick);
+      frame=requestAnimationFrame(tick);
     };
-    // Wait until the route is visible below the lifting pod.
+    // A partial line has no meaning on return. Keep the entire route visible
+    // when scrolling back or following a deep link past the planner.
     const observer=new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting||entry.intersectionRatio<.48)return;
+      if(entry.boundingClientRect.top<=0){finish();return}
+      if(!entry.isIntersecting||entry.intersectionRatio<.35)return;
       observer.disconnect();
       start=performance.now();
       frame=requestAnimationFrame(tick);
-    },{threshold:.5});
-    const map=ref.current?.ownerSVGElement;
-    if(map)observer.observe(map);
-    return ()=>{observer.disconnect();cancelAnimationFrame(frame)};
-  },[d,progress,route,lengths]);
+    },{threshold:[0,.35]});
+    draw(0);
+    observer.observe(map);
+    window.addEventListener("scroll",onScroll,{passive:true});
+    reduce.addEventListener("change",finish);
+    return stop;
+  },[d,progress,route,sample,aspect]);
   return <><svg className={m.line} viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true">
     <g fill="none" strokeLinejoin="round" strokeLinecap="round">
       <path d={d} stroke="#fff" strokeWidth="8" vectorEffect="non-scaling-stroke"/>
@@ -97,7 +118,16 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
         strokeWidth="3.5" vectorEffect="non-scaling-stroke"/>
     </g>
   </svg>
-    <span className={m.marker} ref={marker} aria-hidden="true">{progress!==undefined&&<Truck size={17} strokeWidth={2.1}/>}</span>
+    <span className={m.marker} ref={marker} aria-hidden="true">
+      {moving&&<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        {/* Top view. The cab and arrow face +x in unrotated map space. */}
+        <g ref={vehicle}>
+          <rect x="1" y="6.5" width="11" height="11" rx="1.5"/>
+          <path fillRule="evenodd" d="M13.5 7H17L19 9V15L17 17H13.5Z M15.5 9H16.5L17.5 10V14L16.5 15H15.5Z"/>
+          <path d="m20.5 9 2.5 3-2.5 3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>
+        </g>
+      </svg>}
+    </span>
   </>;
 }
 
@@ -140,7 +170,8 @@ const actions:Record<string,string[]> = {
   open:["후문 열기","Opening the truck"],unload:["트럭 하차","Unloading"],platform:["승강대 하강","Lowering the platform"],
   lobby:["로비 진입","Lobby"],board:["승강기 탑승","Boarding"],doors:["승강기 문","Lift doors"],elevator:["승강기 상승","Lift ascent"],
   exit:["승강기 하차","Leaving the lift"],corridor:["복도 이동","Hallway"],receive:["침실 인계","Handoff"],
-  arrival:["침실 반입","Bedroom entry"],end:["배치 예시 완료","Placement example complete"],
+  arrival:["침실 반입","Bedroom entry"],roomAlign:["실내 위치 정렬","Positioning in the room"],roomTurn:["침대 방향 맞춤","Turning the bed"],
+  roomLevel:["침대 수평 복원","Levelling the bed"],roomSettle:["침대 내려놓기","Setting down the bed"],end:["배치 예시 완료","Placement example complete"],
 };
 const stops=["bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","elevator","arrival"];
 const site=(id:string)=>data.sites.find(row=>row.site===id)!;
@@ -263,6 +294,8 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const [failed,setFailed]=useState(false);
   const [speed,setSpeed]=useState(1);
   const [zoom,setZoom]=useState(1);
+  const [detail,setDetail]=useState(false);
+  const [detailZoom,setDetailZoom]=useState(1);
   const [time,setTime]=useState(0);
   const [attempt,retry]=useState(0);
   const host=useRef<HTMLDivElement>(null);
@@ -315,12 +348,20 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const opacity=road?ease(clamp(Math.min(time-roadStart,roadEnd-time)/1.35)):0;
   const end=!!plan&&time>=duration;
   const gateStop=chapter==="arrive"&&site(to).inbound[truck]!=="clear";
-  const stop=chapter==="handoff"&&site(from).block || chapter==="receive"&&site(to).block;
+  const entryStop=chapter==="arrival"&&plan?.entryBlocked;
+  const stop=(chapter==="handoff"&&site(from).indoor==="STOPPED")||(chapter==="receive"&&plan?.entryBlocked);
+  const placing=chapter==="arrival"||chapter.startsWith("room");
+  const inRoom=chapter==="bedroom"||placing;
+  const closeUp=detail&&inRoom;
+  const magnification=closeUp?detailZoom:zoom;
+  const adjust=closeUp?setDetailZoom:setZoom;
   const terrain=chapter==="originTerrain"?0:chapter==="destinationTerrain"?1:null;
   const caption=terrain!==null?label(terrain?to:from,en,true)+" · "+t("등고선 ","Contours ")+plan?.contours[terrain]+" m":
     chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
-    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):chapter==="arrival"?t("반출 기록 역재생","Reversed trial"):
-    chapter==="departure"?t("진입 기록 역재생","Reversed access trial"):chapter==="approach"?t("차량 진입 기록","Truck trial"):
+    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
+    placing?t("반입 경로 예시","Planned placement"):
+    chapter==="dispatch"?t("출구 방향 정차 가정","Staged facing exit"):
+    chapter==="departure"?t("전진 출차 경로","Forward exit path"):chapter==="approach"?t("차량 진입 기록","Truck trial"):
     road?km(route)+" · "+t("도로 경로","Road trace"):t("인계 가정","Illustration");
   return <>
     <div className={m.playHeader}>
@@ -329,7 +370,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     </div>
     <div className={s.journeyStage+" "+m.stage} ref={host}>
       {!failed&&createElement("journey-viewer",{
-        key:attempt,"data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":zoom,"aria-hidden":true,
+        key:attempt,"data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":magnification,"data-view":closeUp?"module":undefined,"aria-hidden":true,
       })}
       {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}
         <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
@@ -341,14 +382,17 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
             <MapView {...{from,to,map,en}} progress={ease(f)}/>
             <div className={m.mileage}>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>
           </div>}
-          <div className={s.journeyStageLabel} data-stop={!!stop||gateStop} role="status">
-            {gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[end?"end":chapter][Number(en)]}
+          <div className={s.journeyStageLabel} data-stop={!!stop||gateStop||!!entryStop} role="status">
+            {entryStop?t("침실 반입 중단 · 별도 인계","Bedroom entry blocked · Separate handoff"):gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[end?"end":chapter][Number(en)]}
           </div>
           <div className={s.journeySource}>{caption}</div>
           {!road&&<div className={s.journeyCamera}>
-            <button aria-label={t("축소","Zoom out")} disabled={zoom<=.6} onClick={()=>setZoom(z=>Math.max(.6,z-.2))}><Minus size={16}/></button>
-            <button onClick={()=>setZoom(1)}>{Math.round(zoom*100)}%</button>
-            <button aria-label={t("확대","Zoom in")} disabled={zoom>=2} onClick={()=>setZoom(z=>Math.min(2,z+.2))}><Plus size={16}/></button>
+            {inRoom&&<button onClick={()=>setDetail(!detail)} title={detail?t("이사 장면 전체 보기","Show the whole room"):t("구동 모듈 가까이 보기","Inspect the drive module")}>
+              {detail?t("전체 보기","Wide view"):t("모듈 보기","Close-up")}
+            </button>}
+            <button aria-label={t("축소","Zoom out")} disabled={magnification<=.6} onClick={()=>adjust(z=>Math.max(.6,z-.2))}><Minus size={16}/></button>
+            <button onClick={()=>adjust(1)}>{Math.round(magnification*100)}%</button>
+            <button aria-label={t("확대","Zoom in")} disabled={magnification>=2} onClick={()=>adjust(z=>Math.min(2,z+.2))}><Plus size={16}/></button>
           </div>}
         </>}
     </div>
@@ -400,7 +444,7 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
     setStarted(on);
     panel.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
   }
-  const blocked=[from,to].filter(id=>id&&site(id).block);
+  const blocked=[from,to].filter(id=>id&&site(id).indoor==="STOPPED");
   const condition=[from,to].filter(id=>id&&site(id).repositioned);
   const outside=[from,to].filter(id=>id&&site(id).inbound[vehicles.truck]!=="clear");
   return <div className={m.move} ref={panel}>
@@ -443,7 +487,7 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
       <p>{t("서울 지도 앞뒤로 각 단지의 지형과 등고선을 보여줍니다. 지형과 진입 시험의 좌표를 연결할 측량 기준점이 없어 두 장면을 분리했습니다. 문주 간판과 경비실 마감은 예시입니다.","The route map sits between two terrain views. Survey control is missing, so the contour surfaces and gate trials use separate coordinates. Gate signage and finishes are illustrative.")}</p>
       {[from,to].includes("onebailey")&&<p>{t("원베일리의 지상 작업 경로는 지하 문주를 지나지 않습니다. 트럭 진입·하역 탭에서 문주를 따로 볼 수 있습니다.","The One Bailey ground route bypasses the underground gate. See Gate view under Truck access.")}</p>}
       {condition.length>0&&<p>{condition.map(id=>label(id,en)).join(" · ")} {t("침실은 시작 위치를 조정한 기록입니다.","Bedroom trials use adjusted starting positions.")}</p>}
-      <p>{t("출발지 반출과 도착지 차량 진입은 시험 기록입니다. 출차와 침실 반입은 해당 기록을 거꾸로 재생하고, 창호·사다리차·상하차·승강기는 예시로 연결했습니다. 전 구간 연속 운반은 검증 전입니다.","Pickup and truck entry use recorded trials. Exit and bedroom placement use reversed trials. Equipment transfers are illustrative. Continuous transport is unverified.")}</p>
+      <p>{t("출차는 출구 쪽을 향해 정차한 트럭이 전진하는 경로입니다. 회차와 공도 연결은 검증 전입니다. 출발지 침실 반출과 도착지 트럭 진입은 시험 기록입니다. 침실 반입은 문 통과를 확인한 곳에서만 배치 예시를 보여 줍니다. 창호·사다리차·상하차·승강기 인계를 포함한 전 구간 연속 운반은 검증 전입니다.","The truck starts facing the exit and drives forward. Turning around and joining the public road are unverified. Bedroom pickup and truck entry use recorded trials. Placement is illustrated only where the doorway trial passed. Equipment transfers and continuous transport remain unverified.")}</p>
       <p>{t("도시 경로는 단지 주소 기준입니다. 점선은 도로와 주소 사이의 미검증 구간입니다.","Road traces use address references. Dotted links to the addresses are unverified.")} {route.alternate&&t("은마는 대체 도로 접속점을 사용합니다.","Eunma uses an alternate road connection.")}</p>
 
           <p>{t("사다리차 하강은 원본 관절 기록에 가상 받침판과 승강대를 더한 예시입니다. 06·07의 창 정렬 시험은 48건 모두 기준을 충족하지 못했습니다. 별도 하강 기록은 사다리차 탭에서 볼 수 있습니다.","The ladder uses recorded joints with an illustrative deck and lift. None of the 48 window alignment trials met the target. See Ladder trucks for recorded descents.")}</p>

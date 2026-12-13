@@ -17,6 +17,15 @@ const profiles={
   belt:['rough_linen',.16,.7,.28],
 };
 const textures=new Map();
+export function surfaceTexture(file) {return textures.get(file)??null;}
+// The image has a horizontal equator. The replay uses +Z as up, while
+// three.js samples equirectangular maps with +Y as up by default.
+export function studioReflection(mat,strength) {
+  mat.envMap=surfaceTexture('studio');
+  mat.envMapRotation.x=Math.PI/2;
+  mat.envMapIntensity=strength;
+  return mat;
+}
 let ready;
 
 export function loadSurfaces() {
@@ -230,8 +239,11 @@ export function equipmentMaterial(color) {
     case '#bac7c6': return surface('paving');
     case '#8e9a9d': return surface('asphalt');
     case '#d0dad7': return surface('wall');
-    case '#344956': return surface('plate');
-    case '#a6bab7':case '#879eaa':return surface('metal',color);
+    case '#658998': return studioReflection(new T.MeshPhysicalMaterial({
+      name:'facade-glass',color:'#638294',metalness:.33,roughness:.16,clearcoat:.94,clearcoatRoughness:.08,
+    }),1.9);
+    case '#344956': return studioReflection(surface('plate'),1.65);
+    case '#a6bab7':case '#879eaa':return studioReflection(surface('metal',color),1.65);
     default:return surface('enamel',color);
   }
 }
