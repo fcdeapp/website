@@ -2,7 +2,6 @@
 import { useState, useEffect, useRef } from "react";
 import { MotionConfig } from "framer-motion";
 import {
-  ArrowUpRight,
   Menu,
   X,
   Plus,
@@ -25,7 +24,7 @@ import { localize } from "./_data/localize";
 import Model from "./_components/Model";
 import evidence from "./_data/evidence.json";
 import s from "./robot.module.css";
-import { CountUp, ScrollProgress, useScrollReveal, useScrolled } from "./_components/Motion";
+import { CountUp, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
   ["moving-journey", "가구 운반", "Furniture transport"],
   ["latest", "최신 시험", "Latest trials"],
@@ -94,7 +93,6 @@ export default function Page() {
   return localize(
     <MotionConfig reducedMotion="user">
     <div className={s.site} ref={root}>
-      <ScrollProgress />
       <a href="#content" className={s.skip}>
         본문으로 이동
       </a>
@@ -124,9 +122,6 @@ export default function Page() {
             EN
           </button>
         </div>
-        <span className={s.revision}>
-          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.5
-        </span>
         <button
           className={s.menuButton}
           aria-label="메뉴"
@@ -179,7 +174,7 @@ export default function Page() {
                 "두 인양 모듈 사이의 높이 차이를 피드백으로 보정합니다. 유한한 모터 토크와 출력 한계를 모델에 반영했습니다.",
               ],
               [
-                "↗",
+                "",
                 "연결과 보호",
                 "프레임 · 백업 스트랩",
                 "가변 프레임과 유한 장력 스트랩을 함께 검토합니다. 실제 기구 강도와 독립 낙하 방지 성능은 추가 검증이 필요합니다.",
@@ -445,7 +440,7 @@ export default function Page() {
         <section className={s.closing} data-reveal-group>
 
           <a href="#content" aria-label="페이지 맨 위로">
-            <ArrowUpRight size={32} />
+            {lang === "ko" ? "맨 위로" : "Back to top"}
           </a>
         </section>
       </main>

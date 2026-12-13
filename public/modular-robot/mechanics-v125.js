@@ -1,5 +1,4 @@
 import * as T from './three.module.min.js';
-import {assembledPods} from './enclosure-v122.js';
 
 const base='/modular-robot/journey/v125/';
 const unit=new T.Vector3(1,1,1);
@@ -88,61 +87,6 @@ export function setup(host,signal,scene,render,shadow=false) {
   },{once:true});
   resize();
   return renderer;
-}
-
-export async function intro(host,signal) {
-  const [raw,wheel]=await Promise.all([
-    fetch('/modular-robot/electronics/v122/pod.bin',{signal}).then(r=>r.arrayBuffer()),
-    unpack('wheel',signal)
-  ]);
-  signal.throwIfAborted();
-  const drive=assembly(wheel);
-  const cap=new T.Mesh(new T.CylinderGeometry(.015,.015,.004,48).rotateX(Math.PI/2),
-    new T.MeshStandardMaterial({color:0x617481,roughness:.43,metalness:.32}));
-  cap.position.z=.022;
-  drive.add(cap);
-  const rig=assembledPods(raw,[],false,drive),scene=new T.Scene();
-  const wheels=rig.group.children[1].children.filter(o=>o.name.startsWith('drive-'));
-  scene.add(rig.group);
-  // Soft contact at the caster and drive wheel footprints, tied to the pod.
-  const plane=new T.PlaneGeometry(.51,.40);
-  const contact=new T.Mesh(plane,new T.ShaderMaterial({
-    transparent:true,depthWrite:false,
-    vertexShader:'varying vec2 point;void main(){point=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec2 point;
-    void main(){vec2 p=abs(point);vec2 d=(p-vec2(0.,.115))/vec2(.036,.032);
-    float a=exp(-dot(d,d))*.56+.26*exp(-dot(p/vec2(.16,.1),p/vec2(.16,.1)));
-    gl_FragColor=vec4(.06,.12,.16,a*(1.-smoothstep(.17,.25,max(p.x,p.y*1.24))));}`
-  }));
-  contact.position.z=-.05;
-  rig.group.add(contact);
-  const camera=new T.OrthographicCamera(-1,1,1,-1,.01,4);
-  camera.up.set(0,0,1);
-  const step=(v,a,b)=>T.MathUtils.smootherstep(v,a,b);
-  let progress=0,aspect=1;
-  function draw(renderer,ratio) {
-    if(signal.aborted)return;
-    aspect=ratio;
-    const p=progress,raise=step(p,0,.43),move=step(p,.18,.91);
-    const turn=move*.66,travel=.072*move;
-    rig.setFrame(1+40*raise*(1-step(p,.62,.97)));
-    rig.group.rotation.z=turn;
-    rig.group.position.set(travel*Math.cos(turn/2),travel*Math.sin(turn/2),0);
-    for(const o of wheels) {
-      const sign=Math.sign(o.position.y);
-      o.rotation.z=sign*(travel-turn*o.position.y)/.05;
-    }
-    const elev=.425+1.08*step(p,.11,.85),az=-.93+.94*move;
-    const span=Math.max(.338,.442/ratio);
-    Object.assign(camera,{left:-span*ratio/2,right:span*ratio/2,top:span/2,bottom:-span/2});
-    camera.updateProjectionMatrix();
-    const target=new T.Vector3(rig.group.position.x*.76,rig.group.position.y,.008);
-    camera.position.set(Math.cos(az)*Math.cos(elev),Math.sin(az)*Math.cos(elev),Math.sin(elev)).add(target);
-    camera.lookAt(target);
-    renderer.render(scene,camera);
-  }
-  const renderer=setup(host,signal,scene,draw,true);
-  return p=>{if(p!==progress){progress=p;draw(renderer,aspect)}};
 }
 
 export function ladder(data,scene) {

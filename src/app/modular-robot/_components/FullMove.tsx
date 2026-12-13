@@ -1,9 +1,10 @@
 "use client";
 
 import {createElement, useEffect, useMemo, useRef, useState} from "react";
+import {englishNames,koreanNames} from "./Truck122";
 import Help from "./Help";
 import Image from "next/image";
-import {ArrowLeftRight, ArrowRight, ChevronLeft, Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
+import {Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
 import data from "../_data/current";
 import s from "../robot.module.css";
 import m from "./move.module.css";
@@ -12,7 +13,8 @@ type Point = [number,number];
 type Route = {points:Point[];m:number;alternate:boolean};
 type Seoul = {points:Record<string,Point>;routes:Record<string,Route>};
 type Chapter = {action:string;time:number};
-type Plan = {duration:number;chapters:Chapter[]};
+type Plan = {duration:number;chapters:Chapter[];contours:number[]};
+type Vehicles = {truck:number;ladder:string};
 type Pair = {from:string;to:string};
 const names:Record<string,string[]> = {
   onebailey:["래미안 원베일리","One Bailey","원베일리","Bailey"],
@@ -76,7 +78,7 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
     };
     // Wait until the route is visible below the lifting pod.
     const observer=new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting)return;
+      if(!entry.isIntersecting||entry.intersectionRatio<.48)return;
       observer.disconnect();
       start=performance.now();
       frame=requestAnimationFrame(tick);
@@ -88,11 +90,11 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
   return <><svg className={m.line} viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true">
     <g fill="none" strokeLinejoin="round" strokeLinecap="round">
       <path d={d} stroke="#fff" strokeWidth="8" vectorEffect="non-scaling-stroke"/>
-      <path d={d} stroke="#9cb9b4" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+      <path d={d} stroke="#97b0bb" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
       <path d={"M"+a+"L"+route.points[0]+"M"+route.points[route.points.length-1]+"L"+b}
-        stroke="#374e45" strokeWidth="2" strokeDasharray="2 4" vectorEffect="non-scaling-stroke"/>
-      <path ref={ref} stroke="#08755e"
-        strokeWidth="4.5" vectorEffect="non-scaling-stroke"/>
+        stroke="#444" strokeWidth="2" strokeDasharray="2 4" vectorEffect="non-scaling-stroke"/>
+      <path ref={ref} stroke="#285971"
+        strokeWidth="3.5" vectorEffect="non-scaling-stroke"/>
     </g>
   </svg>
     <span className={m.marker} ref={marker} aria-hidden="true">{progress!==undefined&&<Truck size={17} strokeWidth={2.1}/>}</span>
@@ -131,13 +133,16 @@ const actions:Record<string,string[]> = {
   level:["수평 복원","Levelling"],sill:["창턱 높이 맞춤","Raising the platform"],window:["창호 통과","Window transfer"],
   ladder:["사다리차 하강","Ladder descent"],stand:["침대 세우기","Tilting upright"],turn:["방향 전환","Turning"],
   load:["트럭 적재","Loading"],secure:["후문 닫기","Closing the truck"],road:["서울 도로 이동","In transit"],
+  originTerrain:["출발지 지형","Origin terrain"],destinationTerrain:["도착지 지형","Destination terrain"],
+  sideLift:["승강대로 이동","Transfer to lift"],lower:["승강대 하강","Lift descent"],
+  separate:["별도 인계","Separate handoff"],
   dispatch:["출차 준비","Departure"],departure:["단지 출차","Leaving the complex"],approach:["도착 단지 진입","Entering the complex"],arrive:["하역 위치 인계","Transfer to unloading area"],
   open:["후문 열기","Opening the truck"],unload:["트럭 하차","Unloading"],platform:["승강대 하강","Lowering the platform"],
   lobby:["로비 진입","Lobby"],board:["승강기 탑승","Boarding"],doors:["승강기 문","Lift doors"],elevator:["승강기 상승","Lift ascent"],
   exit:["승강기 하차","Leaving the lift"],corridor:["복도 이동","Hallway"],receive:["침실 인계","Handoff"],
   arrival:["침실 반입","Bedroom entry"],end:["배치 예시 완료","Placement example complete"],
 };
-const jumps=["bedroom","window","ladder","load","road","approach","unload","elevator","arrival"];
+const stops=["bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","elevator","arrival"];
 const site=(id:string)=>data.sites.find(row=>row.site===id)!;
 
 const renderPath="/modular-robot/journey/v125/renders/";
@@ -166,7 +171,7 @@ export function RenderPreview({en,id,thumbnail=false,pause,seek}:{
       {opened&&photo}
       <div><span>Blender Cycles · 27.81 s · 50.82°</span>
         {seek&&<button type="button" onClick={()=>{dialog.current?.close();seek();}}>
-          {t("같은 자세로 3D 보기","Match pose in 3D")} <ArrowRight size={16}/>
+          {t("같은 자세로 3D 보기","Match pose in 3D")}
         </button>}
       </div>
     </dialog>
@@ -206,7 +211,52 @@ export function BedroomRenders({en,from,to}:{en:boolean}&Pair) {
   </div>;
 }
 
-function Player({en,from,to,map,back}:{en:boolean;map:Seoul;back:()=>void}&Pair) {
+function VehiclePicker({en,vehicles,change}:{en:boolean;vehicles:Vehicles;change:(value:Vehicles)=>void}) {
+  const t=text(en);
+  const [open,setOpen]=useState(false);
+  const island=useRef<HTMLDivElement>(null);
+  const trigger=useRef<HTMLButtonElement>(null);
+  const title=t("차량 선택","Choose vehicles");
+  const {truck,ladder}=vehicles;
+  useEffect(()=>{
+    if(!open)return;
+    const outside=(e:Event)=>{if(!island.current?.contains(e.target as Node))setOpen(false)};
+    const escape=(e:KeyboardEvent)=>{
+      if(e.key==="Escape"){setOpen(false);trigger.current?.focus()}
+    };
+    document.addEventListener("pointerdown",outside);
+    document.addEventListener("focusin",outside);
+    document.addEventListener("keydown",escape);
+    return ()=>{
+      document.removeEventListener("pointerdown",outside);
+      document.removeEventListener("focusin",outside);
+      document.removeEventListener("keydown",escape);
+    };
+  },[open]);
+  return <div className={m.vehicles} data-open={open} ref={island}>
+    <button type="button" ref={trigger} aria-label={title} title={title} aria-expanded={open}
+      aria-controls="move-vehicles" onClick={()=>setOpen(!open)}>
+      {open?<X size={19}/>:<Truck size={21} strokeWidth={1.65}/>}
+    </button>
+    <div role="group" id="move-vehicles" aria-label={title} inert={!open}>
+      <fieldset><legend>{t("사다리차","Ladder truck")}</legend>
+        {["06","07"].map((id,i)=><button type="button" key={id} aria-pressed={id===ladder}
+          onClick={()=>change({...vehicles,ladder:id})}>{i?"PE-450":"HR250N-P25P0"}</button>)}
+      </fieldset>
+      <fieldset><legend>{t("이삿짐 트럭","Moving truck")}</legend>
+        {data.fleet.map(({id},i)=><button type="button" key={id} aria-pressed={i===truck}
+          onClick={()=>change({...vehicles,truck:i})}>{(en?englishNames:koreanNames)[i]}</button>)}
+      </fieldset>
+      <p aria-live="polite">
+        {ladder==="06"?t("침대가 적재판보다 넓어 가상 확장판을 씁니다.","The bed exceeds the tray width. A virtual extension is shown."):
+          t("힌지 간섭을 피하려고 가상 수평판을 씁니다.","A virtual level deck clears the hinge.")}
+        {truck<2&&t(" 이 트럭은 세운 침대가 후문에 걸려 별도 인계로 표시합니다."," An upright bed cannot clear this truck’s rear door. A separate handoff is shown.")}
+      </p>
+    </div>
+  </div>;
+}
+
+function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()=>void}&Pair&Vehicles) {
   const t=text(en);
   const [plan,setPlan]=useState<Plan>();
   const [playing,setPlaying]=useState(true);
@@ -258,24 +308,28 @@ function Player({en,from,to,map,back}:{en:boolean;map:Seoul;back:()=>void}&Pair)
   const chapters=plan?.chapters??[];
   const at=(action:string)=>chapters.find(c=>c.action===action)?.time??0;
   const chapter=chapters.reduce((v,c)=>c.time<=time?c.action:v,"bedroom");
-  const roadStart=at("road"),roadEnd=at("approach");
+  const jumps=stops.filter(id=>chapters.some(c=>c.action===id));
+  const roadStart=at("road"),roadEnd=at("destinationTerrain");
   const road=chapter==="road";
   const f=plan?clamp((time-roadStart-1.35)/(roadEnd-roadStart-2.7)):0;
   const opacity=road?ease(clamp(Math.min(time-roadStart,roadEnd-time)/1.35)):0;
   const end=!!plan&&time>=duration;
-  const gateStop=chapter==="arrive"&&site(to).inbound[2]!=="clear";
+  const gateStop=chapter==="arrive"&&site(to).inbound[truck]!=="clear";
   const stop=chapter==="handoff"&&site(from).block || chapter==="receive"&&site(to).block;
-  const caption=chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):chapter==="arrival"?t("반출 기록 역재생","Reversed trial"):
+  const terrain=chapter==="originTerrain"?0:chapter==="destinationTerrain"?1:null;
+  const caption=terrain!==null?label(terrain?to:from,en,true)+" · "+t("등고선 ","Contours ")+plan?.contours[terrain]+" m":
+    chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
+    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):chapter==="arrival"?t("반출 기록 역재생","Reversed trial"):
     chapter==="departure"?t("진입 기록 역재생","Reversed access trial"):chapter==="approach"?t("차량 진입 기록","Truck trial"):
     road?km(route)+" · "+t("도로 경로","Road trace"):t("인계 가정","Illustration");
   return <>
     <div className={m.playHeader}>
-      <button onClick={back}><ChevronLeft size={17}/>{t("경로 변경","Edit route")}</button>
-      <strong>{label(from,en)} → {label(to,en)}</strong>
+      <button onClick={back}>{t("경로 변경","Edit route")}</button>
+      <strong>{label(from,en)} – {label(to,en)}</strong>
     </div>
     <div className={s.journeyStage+" "+m.stage} ref={host}>
       {!failed&&createElement("journey-viewer",{
-        key:attempt,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":zoom,"aria-hidden":true,
+        key:attempt,"data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":zoom,"aria-hidden":true,
       })}
       {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}
         <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
@@ -312,7 +366,7 @@ function Player({en,from,to,map,back}:{en:boolean;map:Seoul;back:()=>void}&Pair)
     </div>
     {plan&&<div className={s.journeyChapters}>
       {jumps.map((id,i)=><button key={id} aria-current={time>=at(id)&&(!jumps[i+1]||time<at(jumps[i+1]))?"step":undefined}
-        onClick={()=>seek(at(id)+(id==='road'?1.4:0))}>{actions[id][Number(en)]}</button>)}
+        onClick={()=>seek(at(id)+(id==='road'||id.endsWith("Terrain")?1.4:0))}>{actions[id][Number(en)]}</button>)}
     </div>}
   </>;
 }
@@ -325,6 +379,7 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
   const [from,setFrom]=useState(initial.from);
   const [to,setTo]=useState(initial.to);
   const [next,setNext]=useState<keyof Pair>("from");
+  const [vehicles,setVehicles]=useState<Vehicles>({truck:2,ladder:"07"});
   const [started,setStarted]=useState(false);
   const panel=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(to)onRoute({from,to})},[from,to,onRoute]);
@@ -347,18 +402,19 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
   }
   const blocked=[from,to].filter(id=>id&&site(id).block);
   const condition=[from,to].filter(id=>id&&site(id).repositioned);
-  const outside=[from,to].filter(id=>id&&site(id).inbound[2]!=="clear");
+  const outside=[from,to].filter(id=>id&&site(id).inbound[vehicles.truck]!=="clear");
   return <div className={m.move} ref={panel}>
-    {started&&map?<Player {...{en,map,from,to}} back={()=>change(false)}/>:<>
+    {started&&map?<Player {...{en,map,from,to}} {...vehicles} back={()=>change(false)}/>:<>
       <div className={m.planner}>
         {map?<MapView {...{en,map,from,to,pick}}/>:<div className={m.loading} role="status">
           {error?<button onClick={()=>{setError(false);retry(i=>i+1);}}>{t("지도를 다시 불러오기","Retry map")}</button>:t("서울 지도 불러오는 중","Loading Seoul map")}
         </div>}
+        {map&&<VehiclePicker en={en} vehicles={vehicles} change={setVehicles}/>}
         {map&&next==="to"&&<div className={m.tip} role="status">{t("도착지를 선택하세요","Choose your destination")}</div>}
       </div>
       <div className={m.form}>
         {(["from","to"] as const).map((field,i)=><div key={field} className={m.field} data-side={field}>
-          {i===1&&<button className={m.swap} disabled={!to} aria-label={t("출발지와 도착지 바꾸기","Swap sites")} onClick={()=>{setFrom(to);setTo(from);setNext("from");}}><ArrowLeftRight size={18}/></button>}
+          {i===1&&<button className={m.swap} disabled={!to} aria-label={t("출발지와 도착지 바꾸기","Swap sites")} onClick={()=>{setFrom(to);setTo(from);setNext("from");}}>{t("바꾸기","Swap")}</button>}
           <label><span>{i?t("도착지","To"):t("출발지","From")}</span>
             <select value={i?to:from} onChange={e=>{
               if(i) setTo(e.target.value);else setFrom(e.target.value);
@@ -371,23 +427,26 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
         </div>)}
         <div className={m.depart}>
           <strong aria-live="polite">{route?km(route):"—"}</strong>
-          <button disabled={!route} onClick={()=>change(true)}>{t("출발하기","Start move")} <ArrowRight size={18}/></button>
+          <button disabled={!route} onClick={()=>change(true)}>{t("출발하기","Start move")}</button>
         </div>
       </div>
     </>}
     {route&&<div className={m.explainer}>
-      {(blocked.length>0||outside.length>0)&&<span>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
+      {(blocked.length>0||outside.length>0||vehicles.truck<2)&&<span>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
       <Help floating label={t("이사 경로와 인계 조건","Route and transfer notes")}>
         <div className={m.notes}>
           <strong>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</strong>
 
       {blocked.length>0&&<p className={m.warning}>{blocked.map(id=>label(id,en)).join(" · ")} {t("침실 시험은 간섭 전에 멈췄습니다. 해당 구간은 마지막 허용 자세에서 별도 인계를 가정합니다.","The bedroom trial stopped before contact. A separate handoff at the last permitted pose is assumed.")}</p>}
-      {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("마이티 2.5톤의 기준 진입이 막혀 단지 밖에서 인계하는 것으로 가정합니다.","The 2.5-tonne Mighty was blocked on the reference route. Transfer outside the complex is assumed.")}</p>}
+      {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("선택한 트럭의 기준 진입이 막혀 단지 밖에서 인계하는 것으로 가정합니다.","The selected truck was blocked on the reference route. Transfer outside the complex is assumed.")}</p>}
+      <p>{vehicles.ladder==="06"?"HR250N-P25P0":"PE-450"} · {(en?englishNames:koreanNames)[vehicles.truck]}{vehicles.truck<2&&t(" · 세운 침대는 후문에 걸려 적재와 하차를 별도 인계로 처리합니다."," · Separate handoffs replace loading and unloading because the bed cannot clear the rear door.")}</p>
+      <p>{t("서울 지도 앞뒤로 각 단지의 지형과 등고선을 보여줍니다. 지형과 진입 시험의 좌표를 연결할 측량 기준점이 없어 두 장면을 분리했습니다. 문주 간판과 경비실 마감은 예시입니다.","The route map sits between two terrain views. Survey control is missing, so the contour surfaces and gate trials use separate coordinates. Gate signage and finishes are illustrative.")}</p>
+      {[from,to].includes("onebailey")&&<p>{t("원베일리의 지상 작업 경로는 지하 문주를 지나지 않습니다. 트럭 진입·하역 탭에서 문주를 따로 볼 수 있습니다.","The One Bailey ground route bypasses the underground gate. See Gate view under Truck access.")}</p>}
       {condition.length>0&&<p>{condition.map(id=>label(id,en)).join(" · ")} {t("침실은 시작 위치를 조정한 기록입니다.","Bedroom trials use adjusted starting positions.")}</p>}
       <p>{t("출발지 반출과 도착지 차량 진입은 시험 기록입니다. 출차와 침실 반입은 해당 기록을 거꾸로 재생하고, 창호·사다리차·상하차·승강기는 예시로 연결했습니다. 전 구간 연속 운반은 검증 전입니다.","Pickup and truck entry use recorded trials. Exit and bedroom placement use reversed trials. Equipment transfers are illustrative. Continuous transport is unverified.")}</p>
       <p>{t("도시 경로는 단지 주소 기준입니다. 점선은 도로와 주소 사이의 미검증 구간입니다.","Road traces use address references. Dotted links to the addresses are unverified.")} {route.alternate&&t("은마는 대체 도로 접속점을 사용합니다.","Eunma uses an alternate road connection.")}</p>
 
-          <p>{t("사다리차 06·07의 창 정렬 시험은 48건 모두 기준을 충족하지 못했습니다. 별도 하강 기록은 사다리차 탭에서 볼 수 있습니다.","None of the 48 window alignment trials met the target. See Ladder trucks for recorded descents.")}</p>
+          <p>{t("사다리차 하강은 원본 관절 기록에 가상 받침판과 승강대를 더한 예시입니다. 06·07의 창 정렬 시험은 48건 모두 기준을 충족하지 못했습니다. 별도 하강 기록은 사다리차 탭에서 볼 수 있습니다.","The ladder uses recorded joints with an illustrative deck and lift. None of the 48 window alignment trials met the target. See Ladder trucks for recorded descents.")}</p>
         </div>
       </Help>
     </div>}

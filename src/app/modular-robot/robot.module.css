@@ -1,9 +1,9 @@
 .site {
   --paper: #ffffff;
-  --ink: #171d1e;
-  --muted: #626a68;
-  --rule: #e5e7eb;
-  --accent: #a84427;
+  --ink: #1b1b1b;
+  --muted: #676767;
+  --rule: #e9e9e9;
+  --accent: #2a2a2a;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-pretendard), Arial, sans-serif;
@@ -54,7 +54,7 @@
   display: flex;
   align-items: center;
   gap: 40px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid transparent;
 }
 .wordmark {
   display: inline-flex;
@@ -75,25 +75,8 @@
 .nav a {
   position: relative;
 }
-.nav a:after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--ink);
-  transition: width 0.4s;
-}
-.nav a:hover:after {
-  width: 100%;
-}
-.revision {
-  font-size: 11px;
-  color: var(--muted);
-  border-left: 1px solid var(--rule);
-  padding-left: 25px;
-}
+.nav a {transition:color .3s}
+.nav a:hover {color:var(--muted)}
 .menuButton {
   display: none;
 }
@@ -708,7 +691,7 @@
     transform 0.5s;
 }
 .closing > a:hover {
-  background: #e2e6dd;
+  background: #efefef;
   transform: translateY(-5px);
 }
 .footer {
@@ -821,7 +804,6 @@
   display: inline-flex;
   align-items: center;
   gap: 24px;
-  border-bottom: 1px solid var(--ink);
   margin-top: 25px;
   padding: 10px 0;
 }
@@ -888,9 +870,6 @@
 @media (max-width: 1100px) {
   .header {
     gap: 20px;
-  }
-  .revision {
-    display: none;
   }
   .nav {
     gap: 20px;
@@ -1344,16 +1323,15 @@
 .archiveIsland{width:90%;max-width:1296px;margin:24px auto;scroll-margin-top:110px}.site .archiveTrigger{display:flex;align-items:center;gap:14px;max-width:100%;padding:18px 24px;border:0;border-radius:32px;background:#f5f6f6;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:background .25s,transform .25s}.site .archiveTrigger:hover{background:#eef0ef;transform:translateY(-1px)}.archiveTrigger span{flex:1;text-align:left}.archiveTrigger svg{flex-shrink:0;transition:transform .3s}.archiveReveal{overflow:hidden}.archiveReveal>div{padding-top:32px}.archiveTrigger:focus-visible,.islandTrigger:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
 /* ── Motion layer (scroll reveal, sticky header, hero parallax) ── */
-.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--accent); transform-origin: 0 50%; pointer-events: none; }
 .header {
   position: sticky; top: 0; z-index: 50; max-width: none;
   padding-inline: max(5%, calc((100% - 1600px) / 2 + 80px));
   background: rgb(255 255 255 / .82);
-  -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   transition: height .45s cubic-bezier(.22, 1, .36, 1), background .3s, border-color .3s;
 }
 .header[data-scrolled="true"] { height: 68px; background: rgb(255 255 255 / .9); }
-.header[data-scrolled="true"] .wordmark img { transform: scale(.9); }
+.header[data-scrolled="true"] { border-bottom-color:var(--rule); }
 .wordmark img { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .hero h1 { display: flex; flex-direction: column; }
 .lineMask { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
@@ -1508,14 +1486,14 @@
 .journeySelectors :is(select,label) {max-width:100%}
 .productSearch {font:inherit;border:1px solid #dce1dd;border-radius:12px;padding:10px 12px;min-width:0;width:100%}
 .journeySelectors label { display:grid; gap:6px; font-size:.88rem; min-width: min(180px, 100%); }
-.journeySelectors select { border:1px solid #dce1dd; border-radius:12px; background:#f8f9f7; color:inherit; padding:10px 12px; font:inherit; }
+.journeySelectors select { border:1px solid #dce1dd; border-radius:12px; background:#fafafa; color:inherit; padding:10px 12px; font:inherit; }
 .journeyShelf { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x proximity; padding:5px 3px 14px; margin-bottom:16px; }
-.journeyShelf button { flex:0 0 142px; scroll-snap-align:start; display:grid; align-content:start; gap:4px; text-align:left; color:inherit; background:#f8f9f7; border:1px solid transparent; border-radius:18px; padding:10px; font:inherit; cursor:pointer; transition:background .2s,border-color .2s; }
-.journeyShelf button[aria-pressed=true] { background:#edf2ee; border-color:#9eaead; }
+.journeyShelf button { flex:0 0 142px; scroll-snap-align:start; display:grid; align-content:start; gap:4px; text-align:left; color:inherit; background:#fafafa; border:1px solid transparent; border-radius:18px; padding:10px; font:inherit; cursor:pointer; transition:background .2s,border-color .2s; }
+.journeyShelf button[aria-pressed=true] { background:#ededed; border-color:#9eaead; }
 .journeyShelf img { width:100%; height:112px; object-fit:contain; }
 .journeyShelf span { font-size:.84rem; line-height:1.4; }
 .journeyShelf small { color:#57635f; font-size:.75rem; }
-.journeyStage { display:grid; place-items:center; position:relative; min-height:240px; aspect-ratio:16/8; background:#f2f3f1; border-radius:20px; isolation:isolate; overflow:hidden; }
+.journeyStage { display:grid; place-items:center; position:relative; min-height:240px; aspect-ratio:16/8; background:#f2f3f1; border-radius:8px; isolation:isolate; overflow:hidden; }
 .journeyStage :global(journey-viewer) { display:block; position:absolute; inset:0; }
 .journeyStage :global(canvas) { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
 .journeyStage :global(canvas):active { cursor:grabbing; }
@@ -1536,10 +1514,10 @@
 .journeySummary { margin:22px 0 18px; }
 .journeySummary h3 { margin:0 0 6px; font-weight:550; font-size:1.08rem; }
 .journeySummary p { margin:0; color:var(--muted); font-size:.89rem; line-height:1.6; }
-.journeySource { position:absolute; right:14px; top:14px; background:#143832e6; color:white; font-size:.78rem; padding:9px 13px; border-radius:30px; pointer-events:none; }
+.journeySource { position:absolute; right:14px; top:14px; background:#202223d9; color:white; font-size:.78rem; padding:9px 13px; border-radius:30px; pointer-events:none; }
 .journeyChapters { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
-.journeyChapters button { padding:8px 12px; border-radius:18px; background:#eff3f1; color:#30564d; font-size:.8rem; }
-.journeyChapters button:hover { background:#dbe6e1; }
+.journeyChapters button { padding:8px 12px; border-radius:18px; background:#f5f5f5; color:#383838; font-size:.8rem; }
+.journeyChapters button:hover { background:#eaeaea; }
 @media (max-width:560px) {
   .journeySource { top:56px; right:auto; left:14px; padding:6px 10px; }
   .journeyTime { font-size:.66rem; }
@@ -1563,7 +1541,7 @@
 .truckStats strong { font-size:22px; color:var(--ink); font-weight:500; font-variant-numeric:tabular-nums; }
 .truckControls { display:grid; grid-template-columns:1fr 1.2fr 1.6fr; gap:16px; scroll-margin-top:96px; }
 .truckControls > label { display:grid; gap:6px; font-size:.88rem; min-width:0; }
-.truckControls select, .journeyChapters select { min-width:0; max-width:100%; border:1px solid #dce1dd; border-radius:12px; padding:10px 12px; font:inherit; color:inherit; background:#f8f9f7; }
+.truckControls select, .journeyChapters select { min-width:0; max-width:100%; border:1px solid #dce1dd; border-radius:12px; padding:10px 12px; font:inherit; color:inherit; background:#fafafa; }
 .truckTrial { grid-column:1/-1; min-width:0; }
 .truckTrial > p { margin:0 0 12px; font-size:14px; color:var(--muted); }
 .truckTrial .replayControls select { padding:6px; border:0; font-size:12px; }
@@ -1589,13 +1567,12 @@
   .truckTable th, .truckTable td { padding:6px 4px; }
 }
 
-.site {--bar:68px}
+.site {--bar:68px;-webkit-font-smoothing:antialiased}
 .site .header,.site .header[data-scrolled="true"] {height:var(--bar)}
 .site .closing {min-height:0;margin:auto;display:flex;justify-content:flex-end;padding:20px 5%}
-.site .closing>a {width:48px;height:48px}
+.site .closing>a {width:auto;height:44px;padding:0 20px;border-radius:22px;font-size:14px}
 .site .archiveShelf {margin:36px auto 0}
 @media(max-width:767px) {
   .site {--bar:60px}
-  .site .revision {display:none}
   .site .navOpen {top:var(--bar)}
 }

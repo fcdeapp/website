@@ -1,5 +1,4 @@
 "use client";
-import { ArrowUpRight } from "lucide-react";
 import data from "../_data/evidence.json";
 import s from "../robot.module.css";
 import { localize } from "../_data/localize";
@@ -233,7 +232,7 @@ export default function Details({ lang }: { lang: "ko" | "en" }) {
           이사업체, 기계·제어 연구자, 부품·제조 협력사와의 논의를 기다립니다.
         </p>
         <a href="/contact">
-          협력 문의 <ArrowUpRight size={18} />
+          협력 문의
         </a>
         <p className={s.subtle}>기존 파사드커넥트 문의 페이지로 연결됩니다.</p>
       </section>

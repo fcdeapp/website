@@ -2,7 +2,7 @@
 
 import Help from "./Help";
 import {createElement, useEffect, useRef, useState, type ReactNode} from "react";
-import {ArrowUpRight, Box, Cable, ChevronLeft, ChevronRight, CircuitBoard, Layers3, Minus, Plus, Search} from "lucide-react";
+import {Box, Cable, CircuitBoard, Layers3, Minus, Plus, Search} from "lucide-react";
 import data from "../_data/electronics-v122.json";
 import s from "./electronics.module.css";
 
@@ -36,7 +36,7 @@ function ImageView({file,label,t}:{file:string;label:string;t:Text}) {
         <button aria-label={t("회로도 원래 크기","Reset schematic zoom")} onClick={()=>setScale(1)}>{scale}×</button>
         <button aria-label={t("회로도 확대","Zoom in schematic")} disabled={scale>=8} onClick={()=>setScale(scale*2)}><Plus size={15}/></button>
       </>}
-      <a href={base+file} target="_blank" rel="noopener noreferrer">{t("새 창에서 보기","Open full size")} <ArrowUpRight size={15} /></a>
+      <a href={base+file} target="_blank" rel="noopener noreferrer">{t("새 창에서 보기","Open full size")}</a>
     </div>
   </div>;
 }
@@ -79,7 +79,7 @@ function Gallery({t,onScene,inspect}:{t:Text;onScene:OpenScene;inspect:(kind:Kin
         ]}/>
         <p className={s.note}>{t("형상 검사에서 외피·기판·배선 출구의 부피 겹침은 0건입니다. 실제 커넥터와 전체 가동 범위는 검증 전입니다.","No volume overlaps were detected between shells, boards and proposed exits. Physical connectors and the full range of motion remain unverified.")}</p>
         {trial?<button className={s.link} onClick={()=>onScene(trial.site,frame)}>{t("건물에서 이 자세 보기","View this pose in the building")} ↑</button>:
-          <button className={s.link} onClick={()=>inspect(view===0?"assembly":view===1?"pod":"fleet")}>{t("이 장면을 3D로 보기","Inspect this scene in 3D")} →</button>}
+          <button className={s.link} onClick={()=>inspect(view===0?"assembly":view===1?"pod":"fleet")}>{t("이 장면을 3D로 보기","Inspect this scene in 3D")}</button>}
       </div>
     </div>
     <details className={s.index}>
@@ -170,7 +170,7 @@ function Inspection({t,initial,initialRoute,wire}:{t:Text;initial:Kind;initialRo
           [t("종료 좌표","End"),exit.end.join(", ")+" mm"],
           [t("묶음 외경","Bundle diameter"),exit.diameter+" mm"],[t("굽힘 반경","Bend radius"),exit.radius+" mm"],
           [t("모델 경로","Model path"),exit.path+" mm"],
-        ]}/><button className={s.link} onClick={()=>wire(exit)}>{t("이 출구의 배선 보기","See wiring for this exit")} →</button></>:
+        ]}/><button className={s.link} onClick={()=>wire(exit)}>{t("이 출구의 배선 보기","See wiring for this exit")}</button></>:
         <Facts rows={[
           [t("외곽 크기","Envelope"),fit.envelope_mm.join(" × ")+" mm"],
           [t("장착 기판","Boards"),kind==="pod"?t("모듈 I/O · 엔코더 변환","Pod I/O · Encoder buffer"):t("기둥 I/O","Column I/O")],
@@ -205,7 +205,7 @@ function Circuit({t,inspect}:{t:Text;inspect:(board:Board)=>void}) {
         <div className={s.choices}>
           <button aria-pressed={!schematic} onClick={()=>show(false)}>{t("기판 상면","Board top")}</button>
           <button aria-pressed={schematic} onClick={()=>show(true)}>{t("회로도","Schematic")}</button>
-          <button onClick={()=>inspect(id)}>{t("이 기판의 배선","Board wiring")} →</button>
+          <button onClick={()=>inspect(id)}>{t("이 기판의 배선","Board wiring")}</button>
         </div>
       </div>
       <div className={s.copy}>
@@ -308,15 +308,15 @@ function Wiring({t,initial,connector,inspect}:{t:Text;initial:Board|"";connector
         <thead><tr>{titles[table].slice(1).map(title=><th key={title}>{title}</th>)}</tr></thead>
         <tbody>{filtered.slice(start,start+pageSize).map((row,i)=>
           <tr key={start+i}>{row.map((cell,j)=><td key={j}>{table==="exits"&&j===1?
-            <button className={s.link} onClick={()=>inspect(data.exits.find(r=>r.board===row[0]&&r.connector===cell)!)}>{cell} ↗</button>
+            <button className={s.link} onClick={()=>inspect(data.exits.find(r=>r.board===row[0]&&r.connector===cell)!)}>{cell}</button>
             :cell==="UNTESTED"?t("미실시","Untested"):cell}</td>)}</tr>)}</tbody>
       </table>
       {!filtered.length&&<p>{t("조건에 맞는 항목이 없습니다.","No matching entries.")}</p>}
     </div>
     <div className={s.pager}>
       <span role="status">{filtered.length?start+1:0}–{Math.min(filtered.length,start+pageSize)} / {filtered.length}</span>
-      <button aria-label={t("이전 페이지","Previous page")} disabled={!page} onClick={()=>setPage(page-1)}><ChevronLeft size={18}/></button>
-      <button aria-label={t("다음 페이지","Next page")} disabled={page+1>=pages} onClick={()=>setPage(page+1)}><ChevronRight size={18}/></button>
+      <button aria-label={t("이전 페이지","Previous page")} disabled={!page} onClick={()=>setPage(page-1)}>{t("이전","Prev")}</button>
+      <button aria-label={t("다음 페이지","Next page")} disabled={page+1>=pages} onClick={()=>setPage(page+1)}>{t("다음","Next")}</button>
     </div>
     <p className={s.note}>{notes[table]}</p>
   </>;

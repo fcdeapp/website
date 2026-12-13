@@ -60,12 +60,6 @@ export function useScrollReveal(root: React.RefObject<HTMLElement | null>, key?:
   }, [root, key]);
 }
 
-export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
-  return <motion.div aria-hidden className={s.progress} style={{ scaleX }} />;
-}
-
 export function useScrolled(offset = 12) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {

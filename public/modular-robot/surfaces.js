@@ -56,7 +56,7 @@ export function surface(kind,color='#ffffff',units=1) {
   const [file,span,roughness,strength]=profiles[kind];
   const metal=kind==='plate'||kind==='metal';
   const tint={oak:'#ffffff',walnut:'#ffffff',wall:'#fffbf3',paving:'#dfd9d0',fabric:'#fff8ec',
-    plate:'#c8ced2',asphalt:'#afb2b3',ground:'#768a49'}[kind];
+    plate:'#c8ced2',asphalt:'#afb2b3',ground:'#849068'}[kind];
   const mat=new T.MeshStandardMaterial({
     color:tint??color,roughness,metalness:metal?.58:kind==='enamel'?.24:0,side:T.DoubleSide,
     map:textures.get(file)??null,normalMap:textures.get(file+'_nor_gl')??null,
@@ -167,6 +167,61 @@ export function roomMaterial(id,box,obstruction) {
   if (/lever|hinge|spindle|handle/.test(id)) return 'metal';
   if (/D4[124]_|door|casing|wardrobe|wood|cabinet/.test(id)) return 'walnut';
   return 'wall';
+}
+
+// Packed local vertices are expressed as signed fractions of the measured
+// half-extents. The body transform is applied once, in the apartment frame.
+export function roomPositions([,c,h,a],vertices,indices,output,offset=0) {
+  for(const i of indices) {
+    const x=vertices[3*i]*h[0]/32767;
+    const y=vertices[3*i+1]*h[1]/32767;
+    const z=vertices[3*i+2]*h[2]/32767;
+    output[offset++]=c[0]+a[0]*x+a[1]*y+a[2]*z;
+    output[offset++]=c[1]+a[3]*x+a[4]*y+a[5]*z;
+    output[offset++]=c[2]+a[6]*x+a[7]*y+a[8]*z;
+  }
+  return offset;
+}
+
+function primitive(geometry) {
+  const vertices=geometry.attributes.position.array.map(x=>x*32767);
+  const indices=geometry.index.array;
+  geometry.dispose();
+  return [vertices,indices];
+}
+
+const cube=primitive(new T.BoxGeometry(2,2,2));
+const cylinder=primitive(new T.CylinderGeometry(1,1,2,24).rotateX(Math.PI/2));
+
+export function apartmentSurfaces(parent,parts,{shapes,meshes},cut) {
+  const groups=new Map();
+  for(const {row,kind} of parts) {
+    const shape=shapes[row[0]]??0;
+    const [v,f]=shape===0?cube:shape===-1?cylinder:meshes[shape-1];
+    if(!groups.has(kind))groups.set(kind,{size:0,items:[]});
+    const group=groups.get(kind);
+    group.size+=3*f.length;
+    group.items.push({row,v,f});
+  }
+  for(const [kind,{size,items}] of groups) {
+    const data=new Float32Array(size);
+    let offset=0;
+    for(const {row,v,f} of items)offset=roomPositions(row,v,f,data,offset);
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.BufferAttribute(data,3));
+    geometry.computeVertexNormals();
+    const mat=surface(kind,kind==='enamel'?'#c45330':'#fff');
+    // Keep the entire floor. Cut the foreground wall, trim and door together
+    // so neither detached skirting nor a second set of door faces is drawn.
+    if(kind!=='oak') {
+      mat.clippingPlanes=[cut];
+      mat.clipShadows=true;
+    }
+    const mesh=new T.Mesh(geometry,mat);
+    mesh.castShadow=kind!=='oak';
+    mesh.receiveShadow=true;
+    parent.add(mesh);
+  }
 }
 
 export function equipmentMaterial(color) {

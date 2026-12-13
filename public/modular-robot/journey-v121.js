@@ -321,9 +321,25 @@ export function camera(view,p,followAngle,distance,offset) {
     view.cut.set(direction.clone().negate(),direction.dot(target)+.38);
   }
   view.foreground.copy(view.cut).negate();
+  if(view.approachCut) {
+    view.treeCut.copy(view.cut);
+    view.treeCut.constant+=1.9;
+    view.approachCut.copy(view.cut);
+    view.approachCut.constant+=Math.min(5,d*.65);
+  }
   view.sun.target.position.set(p.x,p.y,p.z);
   view.sun.position.set(p.x+3,p.y-4,p.z+10);
   view.renderFrame(target);
+}
+
+// Both carrier widths use the same installed apartment. The collision rows
+// and the measured body transforms stay independent of the display surfaces.
+export async function readRoom(read,signal,folder,id) {
+  if(!folder.startsWith('v125/')) return read(folder+id+'.json',signal);
+  const [room,surfaces]=await Promise.all([
+    read(folder+id+'.json',signal),read('v125/'+id+'-surfaces.json',signal)
+  ]);
+  return {...room,surfaces};
 }
 
 export async function prepareTransport(read,signal,site,through,release="v122") {
@@ -338,7 +354,7 @@ export async function prepareTransport(read,signal,site,through,release="v122") 
       if (signal.aborted) throw error;
       return null;
     }),
-    ...names.map(id=>Promise.all([read((through?'':folder)+id+'.json',signal),read(folder+id+'.bin',signal,true)])),
+    ...names.map(id=>Promise.all([readRoom(read,signal,through?'':folder,id),read(folder+id+'.bin',signal,true)])),
   ]);
   const records = files.map(([location,data],i)=>recording(data,location,meta.cases[names[i]],
     through ? [bangbae,hannam][i] : [0,0,0]));

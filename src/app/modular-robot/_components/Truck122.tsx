@@ -16,12 +16,13 @@ type Routes = {gate:number[]; worldCount:number; trials:Trial[]};
 type Viewer = {
   render:(fraction:number,mode:string)=>void;
   gateFraction:number;
+  gate:()=>void;
   view:(overview:boolean)=>void;
   zoom:(factor:number)=>void;
 };
 const {sites,fleet,totals}=data;
-const englishNames=["Porter II 1 t","Bongo III 1 t","Mighty 2.5 t","Mighty 3.5 t","Mega Truck 5 t"];
-const koreanNames=["포터Ⅱ 1톤","봉고Ⅲ 1톤","마이티 2.5톤","마이티 3.5톤","메가트럭 5톤"];
+export const englishNames=["Porter II 1 t","Bongo III 1 t","Mighty 2.5 t","Mighty 3.5 t","Mega Truck 5 t"];
+export const koreanNames=["포터Ⅱ 1톤","봉고Ⅲ 1톤","마이티 2.5톤","마이티 3.5톤","메가트럭 5톤"];
 const numberOf=(id:string)=>id.slice(0,2);
 const siteName=(site:Site,en:boolean)=>en ? site.site.replaceAll("_"," ") : site.name;
 const label=(en:boolean)=>(ko:string,english:string)=>en ? english : ko;
@@ -134,8 +135,9 @@ function Stage({site,spec,routes,trial,en,retry}:{
       <button disabled={!ready} aria-label={t("처음으로","Reset")} onClick={()=>seek(0)}><RotateCcw size={16}/></button>
     </div>
     <div className={s.journeyChapters}>
-      {inbound&&site.crosses_portal&&<button disabled={!ready} onClick={()=>viewer&&seek(viewer.gateFraction)}>{t("문주 근접 지점","Nearest to gate")}</button>}
-      <button disabled={!ready} onClick={()=>seek(1)}>{t("판정 지점","Last allowed pose")}</button>
+      {inbound&&<button disabled={!ready} onClick={()=>{setPlaying(false);viewer?.gate()}}>{t("문주 보기","Gate view")}</button>}
+      {inbound&&site.crosses_portal&&<button disabled={!ready} onClick={()=>{viewer?.view(false);if(viewer)seek(viewer.gateFraction)}}>{t("문주 근접 지점","Nearest to gate")}</button>}
+      <button disabled={!ready} onClick={()=>{viewer?.view(false);seek(1)}}>{t("판정 지점","Last allowed pose")}</button>
       <select aria-label={t("도착 후 전개","Vehicle configuration")} disabled={!viewer||!complete||!allowed}
         value={mode} onChange={e=>setMode(e.target.value)}>
         {spec.modes.map(key=><option value={key} key={key}>{modes[key]}</option>)}
