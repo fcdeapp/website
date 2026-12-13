@@ -1,0 +1,311 @@
+"use client";
+
+import {createElement, useEffect, useMemo, useRef, useState} from "react";
+import {ArrowLeftRight, ArrowRight, ChevronLeft, Minus, Pause, Play, Plus, RotateCcw, Truck} from "lucide-react";
+import data from "../_data/v123.json";
+import s from "../robot.module.css";
+import m from "./move.module.css";
+
+type Point = [number,number];
+type Route = {points:Point[];m:number;alternate:boolean};
+type Seoul = {points:Record<string,Point>;routes:Record<string,Route>};
+type Chapter = {action:string;time:number};
+type Plan = {duration:number;chapters:Chapter[]};
+type Pair = {from:string;to:string};
+const names:Record<string,string[]> = {
+  onebailey:["래미안 원베일리","One Bailey","원베일리","Bailey"],
+  hannam:["한남더힐","Hannam The Hill","한남","Hannam"],
+  apgujeong:["압구정 현대","Apgujeong Hyundai","압구정","Apgujeong"],
+  mokdong:["목동신시가지 7단지","Mokdong 7","목동","Mokdong"],
+  eunma:["은마아파트","Eunma","은마","Eunma"],
+  towerpalace:["타워팰리스","Tower Palace","타워팰리스","Tower"],
+  jamsil:["잠실주공5단지","Jamsil 5","잠실","Jamsil"],
+  olympic:["올림픽선수기자촌","Olympic Village","올림픽","Olympic"],
+  bangbae_grand_xi:["방배그랑자이","Bangbae Grand Xi","방배","Bangbae"],
+};
+const text=(en:boolean)=>(ko:string,english:string)=>en?english:ko;
+const label=(id:string,en:boolean,short=false)=>names[id]?.[(en?1:0)+(short?2:0)];
+const km=(route:Route)=>(route.m/1000).toFixed(1)+" km";
+const clamp=(v:number)=>Math.min(1,Math.max(0,v));
+const ease=(v:number)=>v*v*(3-2*v);
+const timeLabel=(v:number)=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
+
+function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number}) {
+  const ref=useRef<SVGPathElement>(null);
+  const marker=useRef<HTMLSpanElement>(null);
+  const d=useMemo(()=>"M"+route.points.join(" "),[route]);
+  // Draw to the same arc length as the marker. A non-scaling SVG stroke
+  // has a different dash length on the wide and compact map layouts.
+  const lengths=useMemo(()=>{
+    const distances=[0];
+    for (let i=1;i<route.points.length;i++) {
+      const [x,y]=route.points[i],prev=route.points[i-1];
+      distances.push(distances[i-1]+Math.hypot(x-prev[0],y-prev[1]));
+    }
+    return distances;
+  },[route]);
+  useEffect(()=>{
+    const draw=(fraction:number)=>{
+      const distance=lengths[lengths.length-1]*fraction;
+      let lo=0,hi=lengths.length-1;
+      while(hi-lo>1) {
+        const mid=(lo+hi)>>1;
+        if(lengths[mid]<=distance) lo=mid;
+        else hi=mid;
+      }
+      const f=(distance-lengths[lo])/(lengths[hi]-lengths[lo]||1);
+      const start=route.points[lo],end=route.points[hi];
+      const x=start[0]+(end[0]-start[0])*f,y=start[1]+(end[1]-start[1])*f;
+      if (marker.current) {
+        marker.current.style.left=x/14+"%";
+        marker.current.style.top=y/7+"%";
+      }
+      ref.current?.setAttribute("d",fraction===1?d:"M"+route.points.slice(0,hi).join(" ")+" "+x+","+y);
+    };
+    if (progress!==undefined || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      draw(progress??1);
+      return;
+    }
+    const start=performance.now();
+    let frame:number;
+    const tick=(now:number)=>{
+      const f=clamp((now-start)/1600);
+      draw(ease(f));
+      if(f<1) frame=requestAnimationFrame(tick);
+    };
+    frame=requestAnimationFrame(tick);
+    return ()=>cancelAnimationFrame(frame);
+  },[d,progress,route,lengths]);
+  return <><svg className={m.line} viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+      <path d={d} stroke="#fff" strokeWidth="8" vectorEffect="non-scaling-stroke"/>
+      <path d={d} stroke="#9cb9b4" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+      <path d={"M"+a+"L"+route.points[0]+"M"+route.points[route.points.length-1]+"L"+b}
+        stroke="#374e45" strokeWidth="2" strokeDasharray="2 4" vectorEffect="non-scaling-stroke"/>
+      <path ref={ref} stroke="#08755e"
+        strokeWidth="4.5" vectorEffect="non-scaling-stroke"/>
+    </g>
+  </svg>
+    <span className={m.marker} ref={marker} aria-hidden="true">{progress!==undefined&&<Truck size={17} strokeWidth={2.1}/>}</span>
+  </>;
+}
+
+function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:string)=>void;progress?:number}&Pair) {
+  const t=text(en),route=map.routes[from+"__"+to];
+  const zoom=useMemo(()=>{
+    if (!route || pick) return {};
+    const xs=route.points.map(p=>p[0]),ys=route.points.map(p=>p[1]);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+    const scale=Math.min(2.8,1070/(right-left),440/(bottom-top));
+    const shift=(v:number)=>Math.min(0,Math.max(1-scale,.5-v*scale))*100+"%";
+    return {"--inverse":1/scale,transform:"translate("+shift((left+right)/2800)+","+shift((top+bottom)/1400)+") scale("+scale+")"};
+  },[pick,route]);
+  return <div className={m.map} data-road={!pick} role="group" aria-label={t("서울 이사 경로","Moving route in Seoul")}>
+    <div className={m.tiles} style={zoom}>
+      {route&&<Line key={from+to} route={route} a={map.points[from]} b={map.points[to]} progress={progress}/>}
+      {Object.entries(map.points).map(([id,[x,y]])=>{
+        const side=id===from?"from":id===to?"to":"";
+        const style={left:x/14+"%",top:y/7+"%"};
+        if(!pick) return side?<i key={id} className={m.endpoint} data-side={side} style={style}/>:null;
+        return <button type="button" key={id} className={m.pin} style={style} data-site={id} data-side={side}
+          aria-pressed={!!side} aria-label={label(id,en)} onClick={()=>pick(id)}>
+          <span><b>{label(id,en)}</b><small>{label(id,en,true)}</small></span>
+        </button>;
+      })}
+    </div>
+    <div className={m.credits}><a href="https://openfreemap.org/quick_start/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+  </div>;
+}
+
+const actions:Record<string,string[]> = {
+  bedroom:["침실 반출","Bedroom exit"],handoff:["장비 인계","Handoff"],align:["위치 정렬","Aligning"],
+  level:["수평 복원","Levelling"],sill:["창턱 높이 맞춤","Raising the platform"],window:["창호 통과","Window transfer"],
+  ladder:["사다리차 하강","Ladder descent"],stand:["침대 세우기","Tilting upright"],turn:["방향 전환","Turning"],
+  load:["트럭 적재","Loading"],secure:["후문 닫기","Closing the truck"],road:["서울 도로 이동","In transit"],
+  dispatch:["출차 준비","Departure"],departure:["단지 출차","Leaving the complex"],approach:["도착 단지 진입","Entering the complex"],arrive:["하역 위치 인계","Transfer to unloading area"],
+  open:["후문 열기","Opening the truck"],unload:["트럭 하차","Unloading"],platform:["승강대 하강","Lowering the platform"],
+  lobby:["로비 진입","Lobby"],board:["승강기 탑승","Boarding"],doors:["승강기 문","Lift doors"],elevator:["승강기 상승","Lift ascent"],
+  exit:["승강기 하차","Leaving the lift"],corridor:["복도 이동","Hallway"],receive:["침실 인계","Handoff"],
+  arrival:["침실 반입","Bedroom entry"],end:["배치 예시 완료","Placement example complete"],
+};
+const jumps=["bedroom","window","ladder","load","road","approach","unload","elevator","arrival"];
+const site=(id:string)=>data.sites.find(row=>row.site===id)!;
+
+function Player({en,from,to,map,back}:{en:boolean;map:Seoul;back:()=>void}&Pair) {
+  const t=text(en);
+  const [plan,setPlan]=useState<Plan>();
+  const [playing,setPlaying]=useState(true);
+  const [failed,setFailed]=useState(false);
+  const [speed,setSpeed]=useState(1);
+  const [zoom,setZoom]=useState(1);
+  const [time,setTime]=useState(0);
+  const [attempt,retry]=useState(0);
+  const host=useRef<HTMLDivElement>(null);
+  const current=useRef(0);
+  const duration=plan?.duration??0;
+  const route=map.routes[from+"__"+to];
+  useEffect(()=>{
+    const node=host.current!;
+    const controller=new AbortController();
+    const options={signal:controller.signal};
+    const error=()=>{setFailed(true);setPlaying(false);};
+    node.addEventListener("journey-ready",e=>setPlan((e as CustomEvent<Plan>).detail),options);
+    node.addEventListener("journey-error",error,options);
+    let script=document.querySelector<HTMLScriptElement>("script[data-journey-viewer]");
+    if (!script) {
+      script=document.createElement("script");
+      script.type="module";
+      script.dataset.journeyViewer="true";
+      script.src="/modular-robot/journey-viewer.js";
+      script.onerror=()=>script?.remove();
+      document.body.append(script);
+    }
+    script.addEventListener("error",error,options);
+    return ()=>controller.abort();
+  },[attempt]);
+  function seek(next:number) {
+    current.current=next;
+    setTime(next);
+  }
+  useEffect(()=>{
+    if (!duration || !playing) return;
+    let frame:number,prev=performance.now();
+    const tick=(now:number)=>{
+      const next=Math.min(duration,current.current+speed*Math.max(0,Math.min(.1,(now-prev)/1000)));
+      prev=now;
+      seek(next);
+      if (next<duration) frame=requestAnimationFrame(tick);
+      else setPlaying(false);
+    };
+    frame=requestAnimationFrame(tick);
+    return ()=>cancelAnimationFrame(frame);
+  },[duration,playing,speed]);
+  const chapters=plan?.chapters??[];
+  const at=(action:string)=>chapters.find(c=>c.action===action)?.time??0;
+  const chapter=chapters.reduce((v,c)=>c.time<=time?c.action:v,"bedroom");
+  const roadStart=at("road"),roadEnd=at("approach");
+  const road=chapter==="road";
+  const f=plan?clamp((time-roadStart-1.35)/(roadEnd-roadStart-2.7)):0;
+  const opacity=road?ease(clamp(Math.min(time-roadStart,roadEnd-time)/1.35)):0;
+  const end=!!plan&&time>=duration;
+  const gateStop=chapter==="arrive"&&site(to).inbound[2]!=="clear";
+  const stop=chapter==="handoff"&&site(from).block || chapter==="receive"&&site(to).block;
+  const caption=chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):chapter==="arrival"?t("반출 기록 역재생","Reversed trial"):
+    chapter==="departure"?t("진입 기록 역재생","Reversed access trial"):chapter==="approach"?t("차량 진입 기록","Truck trial"):
+    road?km(route)+" · "+t("도로 경로","Road trace"):t("인계 가정","Illustration");
+  return <>
+    <div className={m.playHeader}>
+      <button onClick={back}><ChevronLeft size={17}/>{t("경로 변경","Edit route")}</button>
+      <strong>{label(from,en)} → {label(to,en)}</strong>
+    </div>
+    <div className={s.journeyStage+" "+m.stage} ref={host}>
+      {!failed&&createElement("journey-viewer",{
+        key:attempt,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":zoom,"aria-hidden":true,
+      })}
+      {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}
+        <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
+        !plan?<p role="status">{t("침실과 트럭을 불러오는 중","Loading bedrooms and truck")}</p>:<>
+          {road&&<div className={m.road} style={{opacity}}>
+            <MapView {...{from,to,map,en}} progress={ease(f)}/>
+            <div className={m.mileage}>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>
+          </div>}
+          <div className={s.journeyStageLabel} data-stop={!!stop||gateStop} role="status">
+            {gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[end?"end":chapter][Number(en)]}
+          </div>
+          <div className={s.journeySource}>{caption}</div>
+          {!road&&<div className={s.journeyCamera}>
+            <button aria-label={t("축소","Zoom out")} disabled={zoom<=.6} onClick={()=>setZoom(z=>Math.max(.6,z-.2))}><Minus size={16}/></button>
+            <button onClick={()=>setZoom(1)}>{Math.round(zoom*100)}%</button>
+            <button aria-label={t("확대","Zoom in")} disabled={zoom>=2} onClick={()=>setZoom(z=>Math.min(2,z+.2))}><Plus size={16}/></button>
+          </div>}
+        </>}
+    </div>
+    <div className={s.replayControls}>
+      <button disabled={!plan} aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(end) seek(0);setPlaying(!playing);}}>
+        {playing?<Pause size={17}/>:<Play size={17}/>}
+      </button>
+      <button disabled={!plan} aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true);}}><RotateCcw size={16}/></button>
+      <input type="range" aria-label={t("이사 재생 위치","Move position")} min={0} max={duration} step=".01" value={time}
+        disabled={!plan} onChange={e=>{setPlaying(false);seek(Number(e.target.value));}}/>
+      <span className={s.journeyTime}>{timeLabel(time)} / {timeLabel(duration)}</span>
+      <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>
+        {[.5,1,2,4].map(v=><option value={v} key={v}>{v}×</option>)}
+      </select>
+    </div>
+    {plan&&<div className={s.journeyChapters}>
+      {jumps.map((id,i)=><button key={id} aria-current={time>=at(id)&&(!jumps[i+1]||time<at(jumps[i+1]))?"step":undefined}
+        onClick={()=>seek(at(id)+(id==='road'?1.4:0))}>{actions[id][Number(en)]}</button>)}
+    </div>}
+  </>;
+}
+
+export default function FullMove({en}:{en:boolean}) {
+  const t=text(en);
+  const [map,setMap]=useState<Seoul>();
+  const [attempt,retry]=useState(0);
+  const [error,setError]=useState(false);
+  const [from,setFrom]=useState("onebailey");
+  const [to,setTo]=useState("hannam");
+  const [next,setNext]=useState<keyof Pair>("from");
+  const [started,setStarted]=useState(false);
+  const panel=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const ctrl=new AbortController();
+    fetch("/modular-robot/journey/v123/seoul.json",{signal:ctrl.signal})
+      .then(response=>{if(!response.ok) throw new Error();return response.json();})
+      .then(value=>{if (!ctrl.signal.aborted) setMap(value);})
+      .catch(()=>{if (!ctrl.signal.aborted) setError(true);});
+    return ()=>ctrl.abort();
+  },[attempt]);
+  const route=map?.routes[from+"__"+to];
+  function pick(id:string) {
+    if (next==="from") {setFrom(id);setTo("");setNext("to");}
+    else if (id!==from) {setTo(id);setNext("from");}
+  }
+  function change(on:boolean) {
+    setStarted(on);
+    panel.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  }
+  const blocked=[from,to].filter(id=>id&&site(id).block);
+  const condition=[from,to].filter(id=>id&&site(id).repositioned);
+  const outside=[from,to].filter(id=>id&&site(id).inbound[2]!=="clear");
+  return <div className={m.move} ref={panel}>
+    {started&&map?<Player {...{en,map,from,to}} back={()=>change(false)}/>:<>
+      <div className={m.heading}>
+        <h3>{t("서울에서 어디로 이사하나요?","Where in Seoul are you moving?")}</h3>
+        <span>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</span>
+      </div>
+      <div className={m.planner}>
+        {map?<MapView {...{en,map,from,to,pick}}/>:<div className={m.loading} role="status">
+          {error?<button onClick={()=>{setError(false);retry(i=>i+1);}}>{t("지도를 다시 불러오기","Retry map")}</button>:t("서울 지도 불러오는 중","Loading Seoul map")}
+        </div>}
+        {map&&<div className={m.tip} role="status">{next==="from"?t("지도에서 출발지와 도착지를 차례로 선택하세요","Choose a start, then a destination"):t("도착할 다른 단지를 선택하세요","Pick a different destination")}</div>}
+      </div>
+      <div className={m.form}>
+        {(["from","to"] as const).map((field,i)=><div key={field} className={m.field} data-side={field}>
+          {i===1&&<button className={m.swap} disabled={!to} aria-label={t("출발지와 도착지 바꾸기","Swap sites")} onClick={()=>{setFrom(to);setTo(from);setNext("from");}}><ArrowLeftRight size={18}/></button>}
+          <label><span>{i?t("도착지","To"):t("출발지","From")}</span>
+            <select value={i?to:from} onChange={e=>{
+              if(i) setTo(e.target.value);else setFrom(e.target.value);
+              setNext(!i&&!to?"to":"from");
+            }}>
+              {i===1&&!to&&<option disabled value="">{t("단지 선택","Select site")}</option>}
+              {Object.keys(names).map(id=><option key={id} value={id} disabled={id===(i?from:to)}>{label(id,en)}</option>)}
+            </select>
+          </label>
+        </div>)}
+        <div className={m.depart}>
+          <strong aria-live="polite">{route?km(route):"—"}</strong>
+          <button disabled={!route} onClick={()=>change(true)}>{t("출발하기","Start move")} <ArrowRight size={18}/></button>
+        </div>
+      </div>
+    </>}
+    {route&&<div className={m.notes}>
+      {blocked.length>0&&<p className={m.warning}>{blocked.map(id=>label(id,en)).join(" · ")} {t("침실 시험은 간섭 전에 멈췄습니다. 해당 구간은 마지막 허용 자세에서 별도 인계를 가정합니다.","The bedroom trial stopped before contact. A separate handoff at the last permitted pose is assumed.")}</p>}
+      {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("마이티 2.5톤의 기준 진입이 막혀 단지 밖에서 인계하는 것으로 가정합니다.","The 2.5-tonne Mighty was blocked on the reference route. Transfer outside the complex is assumed.")}</p>}
+      {condition.length>0&&<p>{condition.map(id=>label(id,en)).join(" · ")} {t("침실은 시작 위치를 조정한 기록입니다.","Bedroom trials use adjusted starting positions.")}</p>}
+      <p>{t("출발지 반출과 도착지 차량 진입은 시험 기록입니다. 출차와 침실 반입은 해당 기록을 거꾸로 재생하고, 창호·사다리차·상하차·승강기는 예시로 연결했습니다. 전 구간 연속 운반은 검증 전입니다.","Pickup and truck entry use recorded trials. Exit and bedroom placement use reversed trials. Equipment transfers are illustrative. Continuous transport is unverified.")}</p>
+      <p>{t("도시 경로는 단지 주소 기준입니다. 점선은 도로와 주소 사이의 미검증 구간입니다.","Road traces use address references. Dotted links to the addresses are unverified.")} {route.alternate&&t("은마는 대체 도로 접속점을 사용합니다.","Eunma uses an alternate road connection.")}</p>
+    </div>}
+  </div>;
+}

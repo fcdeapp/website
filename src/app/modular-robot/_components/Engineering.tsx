@@ -178,7 +178,7 @@ export default function Engineering({ lang, onScene }: { lang: "ko" | "en"; onSc
 
   return (
     <section id="engineering" className={s.section}>
-      <div className={s.sectionHeading} data-reveal><span>{t("하드웨어", "Hardware")} · v1.2.2</span><h2>{t("전장과 외피 설계", "Electronics and enclosure")}</h2></div>
+      <div className={s.sectionHeading} data-reveal><span>{t("하드웨어", "Hardware")} · v1.2.2 {t("설계 유지","design retained")} (v1.2.3)</span><h2>{t("전장과 외피 설계", "Electronics and enclosure")}</h2></div>
       <Electronics122 en={en} onScene={onScene} />
       <h3>{t("이전 설계와 제작 검토", "Earlier designs and build reviews")}</h3>
       <IslandDock label={t("하드웨어 현황", "Hardware status")} closeLabel={t("닫기", "Close")} items={[

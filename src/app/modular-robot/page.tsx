@@ -126,7 +126,7 @@ export default function Page() {
           </button>
         </div>
         <span className={s.revision}>
-          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.2
+          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.3
         </span>
         <button
           className={s.menuButton}
@@ -150,7 +150,7 @@ export default function Page() {
               <br className={s.desktopBreak} /> 이사 현장의 운반을 돕는 로봇을 연구합니다.
             </motion.p>
             <motion.a href="#moving-journey" className={s.textLink} variants={heroItem}>
-              최신 연구 결과 살펴보기 <ArrowDown size={17} />
+              서울 지도에서 이사 시작하기 <ArrowDown size={17} />
             </motion.a>
             <motion.div className={s.heroFoot} variants={heroItem}>
               <span>설계 · 제어 · 시뮬레이션</span>
@@ -165,7 +165,7 @@ export default function Page() {
                 fetchPriority="high"
               />
             </HeroLayer>
-            <span className={s.visualIndex}>{lang === "ko" ? "v1.2.2 / 독립 모듈 A" : "v1.2.2 / Independent pod A"}</span>
+            <span className={s.visualIndex}>{lang === "ko" ? "v1.2.3 · 독립 모듈 A" : "v1.2.3 · Independent pod A"}</span>
             <span className={s.visualCaption}>
               {lang === "ko" ? "Blender 외피 · 조립 상태" : "Blender enclosure · Assembled"}
             </span>
@@ -495,7 +495,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.2" : "Furniture transport robotics · 1.2.2"}
+          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.3" : "Furniture transport robotics · 1.2.3"}
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계

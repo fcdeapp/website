@@ -1505,6 +1505,8 @@
 .engViews button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .journeySelectors { display:flex; flex-wrap:wrap; gap:12px 20px; margin:16px 0; }
+.journeySelectors :is(select,label) {max-width:100%}
+.productSearch {font:inherit;border:1px solid #dce1dd;border-radius:12px;padding:10px 12px;min-width:0;width:100%}
 .journeySelectors label { display:grid; gap:6px; font-size:.88rem; min-width: min(180px, 100%); }
 .journeySelectors select { border:1px solid #dce1dd; border-radius:12px; background:#f8f9f7; color:inherit; padding:10px 12px; font:inherit; }
 .journeyShelf { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x proximity; padding:5px 3px 14px; margin-bottom:16px; }

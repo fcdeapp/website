@@ -1,6 +1,7 @@
-"""Read the v1.2.2 research release. Export only web display data."""
+"""Read the v1.2.2 or v1.2.3 research release. Export only web display data."""
 import argparse
 import base64
+import csv
 import gzip
 import hashlib
 import json
@@ -14,12 +15,16 @@ import numpy as np
 
 parser = argparse.ArgumentParser()
 parser.add_argument("research", type=Path)
-root = parser.parse_args().research.resolve()
+parser.add_argument("--version", choices=["1.2.2","1.2.3"], default="1.2.2")
+args = parser.parse_args()
+root = args.research.resolve()
+release = "v"+args.version
+tag = release.replace(".", "")
 app = Path(__file__).resolve().parents[1]
-out = app.parents[2] / "public/modular-robot/journey/v122"
+out = app.parents[2] / "public/modular-robot/journey"/tag
 out.mkdir(parents=True, exist_ok=True)
-results = root / "simulation/results/v1.2.2"
-checksums = dict(line.split("  ", 1)[::-1] for line in (root/"SHA256SUMS_v122.txt").read_text().splitlines() if "  " in line)
+results = root / "simulation/results"/release
+checksums = dict(line.split("  ", 1)[::-1] for line in (root/f"SHA256SUMS_{tag}.txt").read_text().splitlines() if "  " in line)
 
 
 def verified(path):
@@ -37,8 +42,8 @@ def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n")
 
 
-summary = read(root/"engineering/v1.2.2/validation.json")
-assert summary["version"] == "1.2.2" and not summary["end_to_end_tested"]
+summary = read(root/"engineering"/release/"validation.json")
+assert summary["version"] == args.version and not summary["end_to_end_tested"]
 totals = summary["totals"]
 stages = ["lift", "tilt", "turn", "align_depth", "align_door", "steer", "through_door", "park"]
 previous = json.loads((out.parent/"v121/replay.json").read_text())
@@ -80,7 +85,10 @@ def bedroom(row):
         target = doors if re.search(r"(^|:)D4[14]_", name) else walls
         target.append([name,model.geom_pos[i].round(6).tolist(),model.geom_size[i].round(6).tolist(),axes.round(7).tolist()])
     # The mechanical reference and the six housing mounts are unchanged.
-    assert parts == previous["parts"]
+    assert all(parts[i]==previous["parts"][i] for i in (3,7,9,15,21,27))
+    if not rig:
+        rig.extend(parts)
+    assert parts == rig
     assert len(walls)+len(doors)==audit["building_solids"]
     assert not row["block"] or any(o[0]==row["block"] for o in walls+doors)
     route = [p[:2] for p in plan["waypoints"]]+[plan["door"]]
@@ -93,14 +101,15 @@ def bedroom(row):
                 unsupportedMs=round(repro["max_unsupported_s"]*1000),sha256=digest)
 
 
+rig = []
 cases = {r["site"]: bedroom(r) for r in summary["sites"]}
 assert sum(c["frames"] for c in cases.values()) == totals["frames"]
-save(out/"replay.json", dict(version=summary["version"], cases=cases, parts=previous["parts"], stages=stages,
+save(out/"replay.json", dict(version=summary["version"], cases=cases, parts=rig, stages=stages,
                              frames=totals["frames"], bench=summary["bench"]))
 
-# Reuse only the display geometry exported by modular122.review. No embedded
+# Reuse only the display geometry exported by the release viewer. No embedded
 # HTML, shader source, editable assets, raw archives or post-stop trajectories.
-report = root/"REPORT_v122.html"
+report = root/f"REPORT_{tag}.html"
 digest = verified(report)
 text = report.read_text()
 payload = json.JSONDecoder().raw_decode(text, text.index('{"fleet":'))[0]
@@ -138,6 +147,10 @@ def outdoor(site, row):
     key = row["site"]
     assert key == site["site"] and row["landscape"]==site["active_landscape"]
     original = read(results/"outdoor"/key/"trials.json")
+    if tag=="v123" and key=="bangbae_grand_xi":
+        extra=read(results/"outdoor"/key/"detour.json")
+        for field in ("trials","poses"):
+            original[field].extend(extra[field])
     world = base64.b64decode(site["world"])
     assert len(world)==site["display_count"]*80
     # Keep obstacles identifiable even when deployment alone was blocked.
@@ -184,7 +197,7 @@ def outdoor(site, row):
         if trial["approach"]=="inbound":
             inbound.append(kind)
     assert [v["id"] for v,k in zip(fleet,inbound,strict=True) if k=="clear"] == row["inbound_trucks"]
-    assert sum(t["status"]=="clear" for t in trials if t["approach"]!="inbound")==row["local_dock"]
+    assert sum(t["status"]=="clear" for t in trials if t["approach"] not in ("inbound","native","detour"))==row["local_dock"]
     row["inbound"] = inbound
     row["overhead"] = [p["overhead_mm"] for p in site["portals"]]
     assert [p["truck"] for p in site["portals"]]==[v["id"] for v in fleet]
@@ -201,5 +214,51 @@ for test in interface["trials"]:
     assert not test["actual_loading_verified"]
     loading.append(dict(truck=test["truck"],cargo=test["case"],height=test["base_above_deck_mm"],
                         clear=rear["clear_of_overlap"],gap=rear["least_gap_mm"],pair=rear.get("first_interference")))
-save(app/"_data/v122.json",dict(**summary, fleet=fleet, loading=loading, reportSha256=digest))
-print("v1.2.2",totals["frames"],"indoor frames,",totals["inbound"]+totals["local"],"routes")
+save(app/f"_data/{tag}.json",dict(**summary, fleet=fleet, loading=loading, reportSha256=digest))
+print(release,totals["frames"],"indoor frames,",totals["inbound"]+totals["local"]+totals.get("native",0),"routes")
+
+if tag=="v123":
+    folder=results/"catalog"
+    products=read(folder/"products.json")
+    matrix=read(folder/"matrix.json")
+    assert matrix["summary"]["version"]==args.version and products["version"]==summary["furniture_dataset"]
+    verified(folder/"objects.npz")
+    obstacles=np.load(folder/"objects.npz")
+    catalog=out/"catalog"
+    catalog.mkdir(exist_ok=True)
+    for item in products["items"]:
+        index=item["id"]
+        path=folder/"meshes"/f"{index:03d}.js"
+        verified(path)
+        # Read just the compressed GLB payload, never execute a release script.
+        encoded=re.fullmatch(r'loadProduct\((\d+),"([A-Za-z0-9+/=]+)"\);?',path.read_text().strip())
+        assert int(encoded[1])==index
+        blob=base64.b64decode(encoded[2],validate=True)
+        glb=zlib.decompress(blob)
+        assert glb[:4]==b"glTF" and len(glb)==struct.unpack_from("<I",glb,8)[0]
+        (catalog/f"{index}.bin").write_bytes(blob)
+    targets=matrix["summary"]["targets"]
+    for target in targets:
+        key=target["key"]
+        boxes=obstacles[key+"_main"].reshape(-1,6).round(7).tolist()
+        trials=[t for t in matrix["trials"]+matrix["controls"] if t["target"]==key]
+        save(catalog/(key+".json"),dict(boxes=boxes,trials=trials))
+    # One row per item, in site-major, then fleet order. Each code points to
+    # the exact set of shared orientations in the linked review matrix.
+    linked_path=folder/"linked_screens.csv"
+    verified(linked_path)
+    with linked_path.open(encoding="utf-8-sig") as stream:
+        linked={(int(row["id"]),row["site"],row["truck"]):row for row in csv.DictReader(stream)}
+    assert len(linked)==4500
+    options=["", "upright", "yaw90", "yaw90_roll90", "upright,yaw90"]
+    for item in products["items"]:
+        codes=[]
+        for site in summary["sites"]:
+            for vehicle in fleet:
+                row=linked[item["id"],site["site"],vehicle["id"]]
+                shared=row["common_orientations"] if row["geometry_candidate"]=="True" else ""
+                assert (row["eligible_for_review"]=="True")==bool(shared and item["payload"]=="within_200")
+                codes.append(str(options.index(shared)))
+        item["matches"]="".join(codes)
+    save(catalog/"index.json",dict(items=products["items"],targets=targets,options=options,
+                                   linked=read(folder/"linked_summary.json")))

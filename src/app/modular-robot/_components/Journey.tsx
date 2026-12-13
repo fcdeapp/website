@@ -6,7 +6,9 @@ import bench from "../../../../public/modular-robot/journey/bench-summary.json";
 import sites from "../../../../public/modular-robot/apartments/index.json";
 import s from "../robot.module.css";
 import Truck122 from "./Truck122";
-import v122 from "../_data/v122.json";
+import FullMove from "./FullMove";
+import release from "../_data/v123.json";
+import Products from "./Products";
 import Apartment3D from "./Apartment3D";
 
 type Item = {id:number; name:string; sku:string; category:string; mesh_size_m:[number,number,number]; mass_kg:number|null};
@@ -29,7 +31,8 @@ const base = "/modular-robot/journey/";
 export default function Journey({lang,scene}:{lang:"ko"|"en";scene?:{site:string;frame:number}}) {
   const en = lang === "en";
   const t = (ko:string, english:string) => en ? english : ko;
-  const [showcase,setShowcase] = useState<Showcase|"truck">(scene?"replay":"truck");
+  const [showcase,setShowcase] = useState<Showcase|"truck"|"move"|"products">(scene?"replay":"move");
+  const [hardware,setHardware] = useState(!!scene);
   const [recordSite,setRecordSite] = useState(scene?.site??"apgujeong");
   const [initialFrame,setInitialFrame] = useState(scene?.frame??1);
   const menu = useRef<HTMLDivElement>(null);
@@ -37,22 +40,29 @@ export default function Journey({lang,scene}:{lang:"ko"|"en";scene?:{site:string
   return <section id="moving-journey" className={s.section}>
     <div className={s.sectionHeading}>
       <h2>{t("가구 운반 시뮬레이션","Furniture transport")}</h2>
-      <p>v{v122.version} · {t("단지","Sites")} {v122.apartment_dataset} · {t("트럭","Trucks")} {v122.truck_dataset}</p>
+      <p>v{release.version} · {t("가구","Furniture")} {release.furniture_dataset} · {t("단지","Sites")} {release.apartment_dataset} · {t("트럭","Trucks")} {release.truck_dataset}</p>
     </div>
     <div className={s.filter} style={{scrollMarginTop:96}} ref={menu} role="group" aria-label={t("시뮬레이션 선택","Simulation")}>
-      {(["truck","replay","through","catalog"] as const).map((value,i)=>
-        <button key={value} aria-pressed={showcase===value} onClick={()=>{setInitialFrame(1);setShowcase(value);}}>
-          {[t("트럭 진입·하역","Truck access"),t("침실 반출 9곳","Nine bedroom trials"),t("이사 전 과정 예시","Full move example"),t("가구 100종 경로 검사","100-item route test")][i]}
+      {(["move","truck","replay","products"] as const).map((value,i)=>
+        <button key={value} aria-pressed={showcase===value} onClick={()=>{setHardware(false);setInitialFrame(1);setShowcase(value);}}>
+          {[t("이사 전 과정","Full move"),t("트럭 진입·하역","Truck access"),t("침실 반출 9곳","Nine bedroom trials"),t("가구 100종 경로 검사","100-item route test")][i]}
         </button>)}
     </div>
-    {showcase==="truck" ? <Truck122 en={en} selected={recordSite} setSelected={setRecordSite} onIndoor={()=>{
+    {showcase==="move" ? <FullMove en={en}/> : showcase==="products" ? <Products en={en}/> : showcase==="truck" ? <Truck122 en={en} selected={recordSite} setSelected={setRecordSite} onIndoor={()=>{
       setShowcase("replay");menu.current?.scrollIntoView();
-    }}/> : <ReplayPanel key={showcase} {...{lang,showcase,recordSite,setRecordSite,initialFrame}}/>}
+    }}/> : <ReplayPanel key={showcase+String(hardware)} {...{lang,showcase,recordSite,setRecordSite,initialFrame,hardware}}/>}
+    {showcase!=="move"&&<details className={s.journeyBench}>
+      <summary>{t("이전 버전 비교","Previous versions")}</summary>
+      <div className={s.journeyChapters}>
+        <button onClick={()=>{setShowcase("catalog");menu.current?.scrollIntoView();}}>v1.2.0 · {t("가구별 경로","Furniture routes")}</button>
+        <button onClick={()=>{setShowcase("through");menu.current?.scrollIntoView();}}>v1.2.1 · {t("방배에서 한남까지","Bangbae to Hannam")}</button>
+      </div>
+    </details>}
   </section>;
 }
 
-function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame}:{
-  lang:"ko"|"en";showcase:Showcase;recordSite:string;setRecordSite:(id:string)=>void;initialFrame:number;
+function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardware}:{
+  lang:"ko"|"en";showcase:Showcase;recordSite:string;setRecordSite:(id:string)=>void;initialFrame:number;hardware:boolean;
 }) {
   const en = lang==="en";
   const t = (ko:string, english:string) => en ? english : ko;
@@ -185,10 +195,11 @@ function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame}:{
     </div>}
     {showcase==="through"&&<p className={s.latestNote}>{t("기존 연결 예시입니다. v1.2.2에서는 방배 기준 경로의 트럭 5종이 모두 정지했고, 침실부터 트럭까지 연속 운반은 시험하지 않았습니다.","Earlier illustration. All five reference approaches stopped at Bangbae in v1.2.2. Bedroom-to-truck transport was not tested end to end.")}</p>}
     {catalog&&<p className={s.latestNote}>{t("v1.2.0 비교 자료 · 단지 0.4.2","v1.2.0 comparison · Sites 0.4.2")}</p>}
+    {showcase==="replay"&&hardware&&<p className={s.latestNote}>{t("외피 설계와 연결된 v1.2.2 기록입니다. 위의 침실 반출 탭에서 최신 기록을 엽니다.","Hardware-linked v1.2.2 recording. Choose the bedroom tab above for the latest trials.")}</p>}
     {showcase==="replay"&&<div className={s.journeySelectors}>
       <label>{t("침실 반출 시험","Bedroom exit trial")}
         <select value={recordSite} onChange={e=>{startFrame.current=1;setRecordSite(e.target.value);reload();}}>
-          {v122.sites.map(entry=><option key={entry.site} value={entry.site}>{name(entry.site)}</option>)}
+          {release.sites.map(entry=><option key={entry.site} value={entry.site}>{name(entry.site)}</option>)}
         </select>
       </label>
     </div>}
@@ -241,7 +252,7 @@ function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame}:{
     <div ref={host} className={s.journeyStage}>
       {(!catalog||item)&&!error&&createElement("journey-viewer", {
         key:[showcase,itemId,site,leg,door,mode,direction,retry].join("-"),
-        "data-item":itemId,"data-site":site,"data-door":door,"data-mode":catalog?(road?"road":mode):showcase,
+        "data-release":hardware?"v122":"v123","data-item":itemId,"data-site":site,"data-door":door,"data-mode":catalog?(road?"road":mode):showcase,
         "data-time":elapsed,"data-direction":direction,"data-inbound":String(inbound),
         "data-dimensions":JSON.stringify(item?.mesh_size_m),"data-view":overhead?"plan":"follow","data-zoom":zoom,
         "aria-hidden":true,
@@ -293,13 +304,14 @@ function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame}:{
         {record.shift.some(Boolean)&&<p>{t("시작 위치 조정","Start offset")} · X {record.shift[0]} mm · Y {record.shift[1]} mm</p>}
         {record.unsupportedMs>0&&<p>{t("바닥 접촉 일시 중단","Loss of floor contact")} · {record.unsupportedMs} ms</p>}
       </div>
-      <div><h3>v1.2.2 · {t("침실 반출","Bedroom exits")} {plan.exits}/{plan.total}</h3>
+      <div><h3>v{hardware?"1.2.2":release.version} · {t("침실 반출","Bedroom exits")} {plan.exits}/{plan.total}</h3>
         <p>{t("시험 기록","Trial replay")} {record.frames.toLocaleString()} / {plan.frames.toLocaleString()} {t("프레임 · 기본 5배속","frames · 5× base speed")}</p>
         <p>{t("별도 벤치 시험 통과","Separate bench trials passed")} {plan.bench.passed}/{plan.bench.count}</p>
-        <p>{t("저중심 200 kg 하중 통과","Low-centre 200 kg trials passed")} {v122.bench_200kg.passed}/{v122.bench_200kg.count}</p>
+        <p>{t("저중심 200 kg 하중 통과","Low-centre 200 kg trials passed")} {release.bench_200kg.passed}/{release.bench_200kg.count}</p>
       </div>
     </div>
-    <p className={s.latestNote}>{t("68.96 kg 침대와 매트리스 양끝에 고정구를 체결한 상태에서 인양과 기울임, 회전, 방문 통과를 시험했습니다. 762,850개 물리 스텝을 재실행한 결과 저장 자세의 재현 오차와 바닥 외 접촉은 모두 0이었습니다.","The 68.96 kg bed and mattress started secured at both ends. The trial covered lifting, tilting, turning and passing through the door. Replaying 762,850 physics steps yielded zero saved-pose error and no contact with non-floor surfaces.")}</p></>}
+    {!hardware&&<p className={s.latestNote}>{t("가구 0.13의 받침살과 고정띠를 반영해 장착 높이를 8 mm 올렸습니다. 물리 시험 740,920스텝을 재현했습니다.","The 0.13 bed mount was raised 8 mm and its restraints updated. All 740,920 physics steps were reproduced.")}</p>}
+    <p className={s.latestNote}>{t("68.96 kg 침대와 매트리스 양끝에 고정구를 체결한 상태에서 인양과 기울임, 회전, 방문 통과를 시험했습니다. 물리 스텝을 재실행한 결과 저장 자세의 재현 오차와 바닥 외 접촉은 모두 0이었습니다.","The 68.96 kg bed and mattress started secured at both ends. The trial covered lifting, tilting, turning and passing through the door. Replaying the physics steps yielded zero saved-pose error and no contact with non-floor surfaces.")}</p></>}
     {catalog&&item&&<div className={s.journeyResults}>
       <div><h3>{item.name}</h3><p>{dimension} mm{item.mass_kg!=null?` · ${item.mass_kg} kg`:""}</p></div>
       {plan&&!road&&<div role="status">

@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js';
 
-const base = '/modular-robot/journey/v122/';
+const base = '/modular-robot/journey/';
 const rad = Math.PI / 180;
 const {clamp,lerp} = T.MathUtils;
 const offset = ([x,y,z,yaw,pitch],d) => new T.Vector3(
@@ -46,23 +46,23 @@ export function makeTrack(poses,spec,gate) {
   return {points,distances,bounds,sample,gateFraction:distance ? atGate/distance : 0};
 }
 
-async function read(name,signal) {
-  const response=await fetch(base+name+'.bin',{signal});
+async function read(name,signal,release) {
+  const response=await fetch(base+release+'/'+name+'.bin',{signal});
   if (!response.ok) throw new Error('Truck replay data unavailable');
   return response.arrayBuffer();
 }
 
 // Only keep the current vehicle in memory when switching sites or approaches.
 let cached;
-async function loadModel(id,signal) {
-  if (cached?.id===id) return cached.data;
-  let data=await read(id,signal);
+export async function loadModel(id,signal,release='v122') {
+  if (cached?.id===id && cached.release===release) return cached.data;
+  let data=await read(id,signal,release);
   if (new DataView(data).getUint16(0)===0x1f8b) {
     const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
     data=await new Response(stream).arrayBuffer();
   }
   signal.throwIfAborted();
-  cached={id,data};
+  cached={id,data,release};
   return data;
 }
 
@@ -126,7 +126,7 @@ export function buildTruck(data,material) {
   return {truck,setMode};
 }
 
-function buildSite(scene,rows,highlight,material,track,clear) {
+export function buildSite(scene,rows,highlight,material,track,clear) {
   // The Hannam lawn and road share the same top plane at -1.60 m.
   // Bias the lawn's depth buffer only, keeping every surveyed transform intact.
   const grass=new T.MeshLambertMaterial({polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:3});
@@ -159,8 +159,8 @@ function buildSite(scene,rows,highlight,material,track,clear) {
   scene.add(marks);
 }
 
-export async function mountTruck(host,site,spec,index,trial,signal) {
-  const [world,model]=await Promise.all([read(site+'-routes',signal),trial.count && loadModel(spec.id,signal)]);
+export async function mountTruck(host,site,spec,index,trial,signal,release='v122') {
+  const [world,model]=await Promise.all([read(site+'-routes',signal,release),trial.count && loadModel(spec.id,signal,release)]);
   signal.throwIfAborted();
   const start=index.worldCount*20;
   const poses=new Float32Array(world,4*(start+trial.offset*5),trial.count*5);

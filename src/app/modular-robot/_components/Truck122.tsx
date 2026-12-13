@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from "react";
 import {Minus, Pause, Play, Plus, RotateCcw} from "lucide-react";
-import data from "../_data/v122.json";
+import data from "../_data/v123.json";
 import s from "../robot.module.css";
 
 type Site = typeof data.sites[number];
@@ -36,6 +36,8 @@ function statusText(key:string,en:boolean) {
 function approachName(trial:Trial,en:boolean) {
   const t=label(en);
   if (trial.approach==="inbound") return t("기준 진입 경로","Reference route");
+  if (trial.approach==="native") return t("차종별 전용 경로","Vehicle-specific route");
+  if (trial.approach==="detour") return t("최단 우회 경로","Shortest detour");
   const names:Record<string,string>={reverse4m:t("4 m 후진","Reverse 4 m"),
     arc_left:t("좌측 곡선 후진","Reverse left"),arc_right:t("우측 곡선 후진","Reverse right")};
   return trial.yaw+"° · "+names[trial.approach]+" · "+statusText(trial.status,en);
@@ -66,7 +68,7 @@ function Stage({site,spec,routes,trial,en,retry}:{
     const entry="/modular-robot/truck-v122.js";
     const element=host.current;
     import(/* webpackIgnore: true */ entry)
-      .then(module=>module.mountTruck(element,site.site,spec,routes,trial,ctrl.signal))
+      .then(module=>module.mountTruck(element,site.site,spec,routes,trial,ctrl.signal,'v123'))
       .then(view=>{if (!ctrl.signal.aborted) setViewer(view);})
       .catch(()=>{if (!ctrl.signal.aborted) setError(true);});
     return ()=>ctrl.abort();
@@ -74,7 +76,7 @@ function Stage({site,spec,routes,trial,en,retry}:{
   useEffect(()=>{ viewer?.render(progress,mode); },[viewer,progress,mode]);
 
   // Playback speed is illustrative. The trials contain positions, not driving times.
-  const seconds=Math.max(2,trial.travel/(inbound ? 4 : 1));
+  const seconds=Math.max(2,trial.travel/(trial.yaw===null ? 4 : 1));
   useEffect(()=>{
     if (!playing) return;
     let id:number,previous:number|undefined;
@@ -138,7 +140,7 @@ function Stage({site,spec,routes,trial,en,retry}:{
       </select>
     </div>
     <div className={s.journeyResults} aria-live="polite">
-      <div><h3>{inbound ? t("기준 진입·전개","Reference approach") : t("하역장 별도 시험","Local trial")} · {statusText(trial.status,en)}</h3>
+      <div><h3>{inbound ? t("기준 진입·전개","Reference approach") : trial.approach==="native"||trial.approach==="detour" ? approachName(trial,en) : t("하역장 별도 시험","Local trial")} · {statusText(trial.status,en)}</h3>
         <p>{t("허용 거리","Clear distance")} {trial.travel.toFixed(2)} / {trial.total.toFixed(2)} m</p>
         {allowed&&<p>{t("도착 후 후면·측면 개방과 하역 자세를 볼 수 있습니다.","At the end, inspect the rear, side and unloading configurations.")}</p>}
         {trial.status==="turn"&&<p>{t("최대 조향각 35° 가정 · 후륜축 최소 회전반경","At 35° steering · Minimum rear axle radius")} {spec.radius} m</p>}
@@ -165,7 +167,7 @@ function Access({site,en,vehicle,onVehicle}:{site:Site;en:boolean;vehicle:number
   const spec=fleet[vehicle];
   useEffect(()=>{
     const ctrl=new AbortController();
-    fetch("/modular-robot/journey/v122/"+site.site+"-routes.json",{signal:ctrl.signal})
+    fetch("/modular-robot/journey/v123/"+site.site+"-routes.json",{signal:ctrl.signal})
       .then(response=>{if (!response.ok) throw new Error();return response.json();})
       .then(data=>{if (!ctrl.signal.aborted) setRoutes(data);})
       .catch(()=>{if (!ctrl.signal.aborted) setFailed(true);});
@@ -189,7 +191,7 @@ function Access({site,en,vehicle,onVehicle}:{site:Site;en:boolean;vehicle:number
       {failed ? <p role="alert">{t("경로를 불러올 수 없습니다.","Unable to load trial.")} <button onClick={reload}>{t("다시 시도","Retry")}</button></p>
         : !routes||!trial ? <div className={s.journeyStage} role="status">{t("경로를 불러오고 있습니다.","Loading trial…")}</div>
         : <>
-          {path!==0&&<p>{t("하역장 근처에서 출발한 별도 시험입니다. 정문 진입 경로와 이어지지 않습니다.","This independent trial starts near the loading area. It has no connection to the gate route.")}</p>}
+          {["arc_left","arc_right","reverse4m"].includes(trial.approach)&&<p>{t("하역장 근처에서 출발한 별도 시험입니다. 정문 진입 경로와 이어지지 않습니다.","This independent trial starts near the loading area. It has no connection to the gate route.")}</p>}
           <Stage key={[vehicle,path,retry].join("-")} {...{site,spec,routes,trial,en}} retry={reload}/>
         </>}
     </div>
@@ -233,6 +235,7 @@ export default function Truck122({en,selected,setSelected,onIndoor}:{
       <span>{t("기준 진입·전개","Reference access")} <strong>{totals.inbound_clear}/{totals.inbound}</strong></span>
       <span>{t("하역장 별도 시험","Local approaches")} <strong>{totals.local_dock}/{totals.local}</strong></span>
     </div>
+    <p className={s.latestNote}>{t("방배와 한남의 차종별 경로는 10건 중 7건이 통과했습니다. 목동은 배수구 덮개가 타이어를 지지한다고 가정했습니다.","Seven of ten vehicle-specific routes passed in Bangbae and Hannam. Mokdong assumes load-bearing drain covers.")}</p>
     <div ref={controls} className={s.truckControls}>
       <label>{t("단지","Site")}
         <select value={site.site} onChange={e=>setSelected(e.target.value)}>
@@ -260,21 +263,22 @@ export default function Truck122({en,selected,setSelected,onIndoor}:{
         </tr>)}</tbody>
       </table>
     </div>
-    <p className={s.latestNote}>{t("진입 경로 49,630개 자세를 검사했습니다. 주황색은 예상 간섭 부재이며, ‘여유 부족’은 20 mm 기준에서 정지한 경우입니다. 하역장 시험은 단지별 4방향과 후진 경로 3종을 따로 검사해 540건 중 109건이 접근했고 107건이 전개까지 통과했습니다.","49,630 reference poses checked. Orange marks predicted obstructions. Margin stops use a 20 mm reserve. Local trials tested four headings and three reversing paths. Of 540 trials, 109 reached the target and 107 also cleared deployment.")}</p>
+    <p className={s.latestNote}>{t("진입 경로 49,630개 자세를 검사했습니다. 주황색은 예상 간섭 부재이며, ‘여유 부족’은 20 mm 기준에서 정지한 경우입니다. 하역장 시험은 단지별 4방향과 후진 경로 3종을 따로 검사해 540건 중 94건이 접근했고 87건이 전개까지 통과했습니다.","49,630 reference poses checked. Orange marks predicted obstructions. Margin stops use a 20 mm reserve. Local trials tested four headings and three reversing paths. Of 540 trials, 94 reached the target and 87 also cleared deployment.")}</p>
     <div className={s.journeySummary}>
       <h3>{t("후속 실측 후보","Candidates for field measurements")}</h3>
       <p>{t("침대 · 침실 반출, 기준 진입·전개, 적재함 높이","Bed · Bedroom exit, access and cargo clearance")} — {candidates("bed_screen")}</p>
       <p>{t("장롱 · 기준 진입·전개와 적재함 높이","Wardrobe · Access and cargo clearance")} — {candidates("wardrobe_truck_screen")}</p>
       <p>{t("각 구간을 독립적으로 검사했습니다. 침실에서 트럭까지의 연속 운반과 고정·출차는 검증 전입니다.","Each segment was checked independently. Continuous transfer, securing the load and departure remain unverified.")}</p>
     </div>
+    <p className={s.latestNote}>{t("단지 전체의 현장 적합성은 확인되지 않았습니다. 공급자 검증에서 방배·압구정·한남은 형상 검사에, 압구정·한남·잠실은 런타임 검사에 실패했습니다. 잠실의 형상 판정은 미정입니다.","Field suitability is unconfirmed. Publisher geometry checks failed in Bangbae, Apgujeong and Hannam. Runtime checks failed in Apgujeong, Hannam and Jamsil. Jamsil geometry status is unknown.")}</p>
     <Loading en={en}/>
     <details className={s.journeyBench}>
       <summary>{t("문주 통과와 방배 우회 시험","Gate and Bangbae detour checks")}</summary>
       <div className={s.journeyResults}>
         <div><h3>{t("문주 중앙 직진","Straight gate approach")} · {totals.clear_portals}/{totals.inbound}</h3>
           <p>{t("원베일리 지하 게이트를 포함해 문주만 따로 검사했습니다. 가상 차단봉을 내린 대조군은 45건 모두 정지했습니다.","Gate-only checks include the One Bailey underground gate. All 45 controls stopped with the simulated barrier lowered.")}</p></div>
-        <div><h3>{t("방배그랑자이 우회","Bangbae detours")} · 0/{data.detour_trials.toLocaleString("en-US")}</h3>
-          <p>{t("진입로를 가로지르는 높이 130 mm 연석을 그대로 두었습니다. 도로와 회전 조건을 만족한 774건 중 773건은 연석, 1건은 문주에서 멈췄습니다.","The 130 mm curb across the approach remained in place. Of 774 routes meeting road and turn constraints, 773 stopped at the curb and one at the gate.")}</p></div>
+        <div><h3>{t("방배그랑자이 우회","Bangbae detours")} · {data.detour_pass}/{data.detour_trials.toLocaleString("en-US")}</h3>
+          <p>{t("단지 0.4.6에서 연석 4개가 빠지면서 01~04가 우회 경로를 통과했습니다. 연석을 복원한 대조군은 5종 모두 정지했습니다.","Vehicles 01–04 cleared detours after four curbs were removed in 0.4.6. All five stopped with the curbs restored.")}</p></div>
       </div>
     </details>
   </>;
