@@ -66,7 +66,7 @@ function Model({item,target,profile,en}:{item:Item;target:string;profile:string;
       {failed?<p role="alert"><button onClick={()=>{setFailed(false);retry(n=>n+1);}}>{t("제품 다시 불러오기","Retry product")}</button></p>:
       !plan?<p role="status">{t("제품을 불러오는 중","Loading product")}</p>:<>
         <div className={s.journeyStageLabel} data-stop={trial&&!trial.clear}>
-          {!trial?t("제품 단독","Product"):trial.clear?t("통과","Clear"):!duration?t("출발 공간 부족 · 제품 숨김","Start blocked · Product hidden"):t("간섭 전 정지","Stopped before contact")}
+          {!trial?t("제품 단독","Product"):trial.clear?t("통과","Clear"):!duration?t("출발 공간 부족 · 제품 단독 보기","Start blocked · Product only"):t("간섭 전 정지","Stopped before contact")}
         </div>
         <div className={s.journeyCamera}>
           <button aria-label={t("축소","Zoom out")} onClick={()=>setZoom(z=>Math.max(.5,z-.25))}><Minus size={16}/></button>
@@ -134,7 +134,7 @@ export default function Products({en}:{en:boolean}) {
       </label>}
     </div>
     {item?<Model key={[item.id,key,mode].join("-")} {...{item,en,profile}} target={key}/>:<p role="status">{t("일치하는 제품이 없습니다.","No matching products.")}</p>}
-    <Help label={t("제품 통과 조건","Product clearance criteria")}><p className={s.latestNote}>{t("운반체를 제외한 제품만 직선 이동시킨 시험입니다. 요구 여유 10 mm에서 제품을 적재함 바닥보다 20 mm 높이면 0/500건, 30 mm 높이면 434/500건이 통과했습니다. 차량 진입과 양쪽 통과 자세, 순중량을 함께 고려한 검토 대상은 39품목입니다.","These straight sweeps exclude the carrier. With a 10 mm reserve, 0/500 passed at 20 mm above the deck and 434/500 at 30 mm. Access, shared orientation and mass checks identified 39 products for further review.")}</p></Help>
+    <Help label={t("제품 통과 조건","Product clearance criteria")}><p className={s.latestNote}>{t("제품을 직선 이동시킨 시험입니다. 표면은 데이터셋의 재질표에 따른 시각화 예시입니다. 가리는 벽이나 적재함은 잘라서 보여줍니다. 요구 여유 10 mm에서 제품을 적재함 바닥보다 20 mm 높이면 0/500건, 30 mm 높이면 434/500건이 통과했습니다. 차량 진입과 양쪽 통과 자세, 순중량을 함께 고려한 검토 대상은 39품목입니다.","Straight sweeps exclude the carrier. Finishes follow the dataset’s visual estimates. Walls and cargo bays use cutaways for visibility. With a 10 mm reserve, 0/500 passed at 20 mm above the deck and 434/500 at 30 mm. Access, shared orientation and mass checks identified 39 products for further review.")}</p></Help>
     {item&&<details className={s.journeyBench}>
       <summary>{t("선택한 제품의 단지·차량 조합","Site and vehicle pairs for this item")} · {matches}/45 {t("형상 일치","geometry matches")}</summary>
       <p className={s.latestNote}>{t("기준 진입·전개를 통과한 트럭 중 방문과 적재함을 같은 자세로 통과하는 조합입니다. 방문에서 120 mm, 적재함에서 30 mm를 띄우고 여유 10 mm를 적용했습니다.","Shared orientations for doorway and cargo tests with reference truck access. Elevations are 120 mm and 30 mm, respectively, with a 10 mm reserve.")}</p>
