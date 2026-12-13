@@ -18,6 +18,7 @@ import ArchiveIslands, { ArchiveItem } from "./_components/ArchiveIslands";
 import Apartments from "./_components/Apartments";
 import Journey from "./_components/Journey";
 import Latest from "./_components/Latest";
+import Simulation from "./_components/Simulation";
 import Evolution from "./_components/Evolution";
 import Engineering from "./_components/Engineering";
 import Scenarios104 from "./_components/Scenarios104";
@@ -29,7 +30,7 @@ import s from "./robot.module.css";
 import { CountUp, HeroLayer, HeroVisual, ScrollProgress, heroContainer, heroItem, heroLine, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
   ["moving-journey", "가구 운반", "Furniture transport"],
-  ["latest", "1.1.5 시험", "1.1.5 trials"],
+  ["latest", "최신 시험", "Latest trials"],
   ["engineering", "하드웨어", "Hardware"],
   ["research-archive", "이전 기록", "Archive"],
 ];
@@ -126,7 +127,7 @@ export default function Page() {
           </button>
         </div>
         <span className={s.revision}>
-          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.3
+          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.4
         </span>
         <button
           className={s.menuButton}
@@ -165,17 +166,17 @@ export default function Page() {
                 fetchPriority="high"
               />
             </HeroLayer>
-            <span className={s.visualIndex}>{lang === "ko" ? "v1.2.3 · 독립 모듈 A" : "v1.2.3 · Independent pod A"}</span>
+            <span className={s.visualIndex}>{lang === "ko" ? "v1.2.4 · 독립 모듈 A" : "v1.2.4 · Independent pod A"}</span>
             <span className={s.visualCaption}>
               {lang === "ko" ? "Blender 외피 · 조립 상태" : "Blender enclosure · Assembled"}
             </span>
           </HeroVisual>
         </section>
         <Journey lang={lang} key={scene?.revision ?? 0} scene={scene}/>
-        <Evolution lang={lang} />
+        <Simulation lang={lang} />
         <Engineering lang={lang} onScene={(site,frame)=>setScene(prev=>({site,frame,revision:(prev?.revision??0)+1}))}/>
-        <ArchiveIslands title={lang === "ko" ? "이전 기록" : "Archive"} caption={lang === "ko" ? "1.0.2–1.0.15" : "1.0.2–1.0.15"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
-        <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.4" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
+        <ArchiveIslands title={lang === "ko" ? "이전 기록" : "Archive"} caption={lang === "ko" ? "1.0.2–1.1.5" : "1.0.2–1.1.5"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
+        <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.5" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
         <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
         <ArchiveItem id="archive103" icon={<Layers size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.3 운반" : "1.0.3 transport"} caption={lang === "ko" ? "건물 주행" : "Building runs"}><Latest lang={lang} /></ArchiveItem>
         <ArchiveItem id="site-records" targets={["apartments"]} icon={<Building2 size={21} strokeWidth={1.4} />} label={lang === "ko" ? "아홉 단지" : "Nine sites"} caption={lang === "ko" ? "단지별 시험" : "Site trials"}><Apartments lang={lang} /></ArchiveItem>
@@ -495,7 +496,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.3" : "Furniture transport robotics · 1.2.3"}
+          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.4" : "Furniture transport robotics · 1.2.4"}
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계

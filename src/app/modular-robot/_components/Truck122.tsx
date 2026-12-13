@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from "react";
 import {Minus, Pause, Play, Plus, RotateCcw} from "lucide-react";
-import data from "../_data/v123.json";
+import data from "../_data/v124.json";
 import s from "../robot.module.css";
 
 type Site = typeof data.sites[number];
@@ -29,13 +29,14 @@ function statusText(key:string,en:boolean) {
   const options:Record<string,string>={
     clear:t("통과","Clear"),dock:t("전개 제한","Opening"),gate:t("문주","Gate"),
     reserve:t("여유 부족","Margin"),curb:t("연석","Curb"),canopy:t("캐노피","Canopy"),
-    turn:t("회전반경","Turn"),road:t("노면 이탈","Off road"),solid:t("부재 간섭","Obstacle")
+    tree:t("수관","Tree crown"),turn:t("회전반경","Turn"),road:t("노면 이탈","Off road"),solid:t("부재 간섭","Obstacle")
   };
   return options[key];
 }
 function approachName(trial:Trial,en:boolean) {
   const t=label(en);
   if (trial.approach==="inbound") return t("기준 진입 경로","Reference route");
+  if (trial.approach==="apron") return t("지상 정차 위치 조정","Alternative stop on apron");
   if (trial.approach==="native") return t("차종별 전용 경로","Vehicle-specific route");
   if (trial.approach==="detour") return t("최단 우회 경로","Shortest detour");
   const names:Record<string,string>={reverse4m:t("4 m 후진","Reverse 4 m"),
@@ -68,7 +69,7 @@ function Stage({site,spec,routes,trial,en,retry}:{
     const entry="/modular-robot/truck-v122.js";
     const element=host.current;
     import(/* webpackIgnore: true */ entry)
-      .then(module=>module.mountTruck(element,site.site,spec,routes,trial,ctrl.signal,'v123'))
+      .then(module=>module.mountTruck(element,site.site,spec,routes,trial,ctrl.signal,'v124'))
       .then(view=>{if (!ctrl.signal.aborted) setViewer(view);})
       .catch(()=>{if (!ctrl.signal.aborted) setError(true);});
     return ()=>ctrl.abort();
@@ -140,7 +141,7 @@ function Stage({site,spec,routes,trial,en,retry}:{
       </select>
     </div>
     <div className={s.journeyResults} aria-live="polite">
-      <div><h3>{inbound ? t("기준 진입·전개","Reference approach") : trial.approach==="native"||trial.approach==="detour" ? approachName(trial,en) : t("하역장 별도 시험","Local trial")} · {statusText(trial.status,en)}</h3>
+      <div><h3>{inbound ? t("기준 진입·전개","Reference approach") : ["native","detour","apron"].includes(trial.approach) ? approachName(trial,en) : t("하역장 별도 시험","Local trial")} · {statusText(trial.status,en)}</h3>
         <p>{t("허용 거리","Clear distance")} {trial.travel.toFixed(2)} / {trial.total.toFixed(2)} m</p>
         {allowed&&<p>{t("도착 후 후면·측면 개방과 하역 자세를 볼 수 있습니다.","At the end, inspect the rear, side and unloading configurations.")}</p>}
         {trial.status==="turn"&&<p>{t("최대 조향각 35° 가정 · 후륜축 최소 회전반경","At 35° steering · Minimum rear axle radius")} {spec.radius} m</p>}
@@ -167,7 +168,7 @@ function Access({site,en,vehicle,onVehicle}:{site:Site;en:boolean;vehicle:number
   const spec=fleet[vehicle];
   useEffect(()=>{
     const ctrl=new AbortController();
-    fetch("/modular-robot/journey/v123/"+site.site+"-routes.json",{signal:ctrl.signal})
+    fetch("/modular-robot/journey/v124/"+site.site+"-routes.json",{signal:ctrl.signal})
       .then(response=>{if (!response.ok) throw new Error();return response.json();})
       .then(data=>{if (!ctrl.signal.aborted) setRoutes(data);})
       .catch(()=>{if (!ctrl.signal.aborted) setFailed(true);});
@@ -204,7 +205,7 @@ function Loading({en}:{en:boolean}) {
     <summary>{t("트럭 적재함과 가구의 간섭 검사 20건","20 cargo clearance checks")}</summary>
     <div className={s.tableScroll}>
       <table className={s.latestTable}>
-        <caption>{t("후면을 열고 바퀴 최저점을 적재함 바닥과 같은 높이 또는 20 mm 위에 두었습니다. 통과한 경우 12 mm 문턱 위에 남은 간격을 표시합니다.","Rear open, wheels level with the deck or raised 20 mm. Values show remaining clearance above the 12 mm sill.")}</caption>
+        <caption>{t("후면을 열고 바퀴 최저점을 적재함 바닥과 같은 높이 또는 20 mm 위에 두었습니다. 통과한 경우 17 mm 경사판 위에 남은 간격을 표시합니다.","Rear open, wheels level with the deck or raised 20 mm. Values show remaining clearance above the 17 mm ramp.")}</caption>
         <thead><tr><th>{t("트럭","Truck")}</th>
           {[t("세운 침대","Upright bed"),t("장롱 200 kg","Wardrobe 200 kg")].map(cargo=>
             [0,20].map(h=><th key={cargo+h}>{cargo} · +{h} mm</th>))}</tr></thead>
@@ -270,7 +271,7 @@ export default function Truck122({en,selected,setSelected,onIndoor}:{
       <p>{t("장롱 · 기준 진입·전개와 적재함 높이","Wardrobe · Access and cargo clearance")} — {candidates("wardrobe_truck_screen")}</p>
       <p>{t("각 구간을 독립적으로 검사했습니다. 침실에서 트럭까지의 연속 운반과 고정·출차는 검증 전입니다.","Each segment was checked independently. Continuous transfer, securing the load and departure remain unverified.")}</p>
     </div>
-    <p className={s.latestNote}>{t("단지 전체의 현장 적합성은 확인되지 않았습니다. 공급자 검증에서 방배·압구정·한남은 형상 검사에, 압구정·한남·잠실은 런타임 검사에 실패했습니다. 잠실의 형상 판정은 미정입니다.","Field suitability is unconfirmed. Publisher geometry checks failed in Bangbae, Apgujeong and Hannam. Runtime checks failed in Apgujeong, Hannam and Jamsil. Jamsil geometry status is unknown.")}</p>
+    <p className={s.latestNote}>{t("원베일리 05는 수관 앞에서 정지했습니다. 시험 경로에서 정차 위치를 앞당긴 대안을 볼 수 있습니다. 방배는 0.4.9 단지에 0.5.0 지형·경사로·승강기를 보완했습니다.","Truck 05 stopped at a tree crown in One Bailey. An earlier stop is available under trial routes. Bangbae combines the 0.4.9 model with 0.5.0 terrain, ramp and elevator data.")}</p>
     <Loading en={en}/>
     <details className={s.journeyBench}>
       <summary>{t("문주 통과와 방배 우회 시험","Gate and Bangbae detour checks")}</summary>
@@ -278,7 +279,7 @@ export default function Truck122({en,selected,setSelected,onIndoor}:{
         <div><h3>{t("문주 중앙 직진","Straight gate approach")} · {totals.clear_portals}/{totals.inbound}</h3>
           <p>{t("원베일리 지하 게이트를 포함해 문주만 따로 검사했습니다. 가상 차단봉을 내린 대조군은 45건 모두 정지했습니다.","Gate-only checks include the One Bailey underground gate. All 45 controls stopped with the simulated barrier lowered.")}</p></div>
         <div><h3>{t("방배그랑자이 우회","Bangbae detours")} · {data.detour_pass}/{data.detour_trials.toLocaleString("en-US")}</h3>
-          <p>{t("단지 0.4.6에서 연석 4개가 빠지면서 01~04가 우회 경로를 통과했습니다. 연석을 복원한 대조군은 5종 모두 정지했습니다.","Vehicles 01–04 cleared detours after four curbs were removed in 0.4.6. All five stopped with the curbs restored.")}</p></div>
+          <p>{t("우회 경로에서는 01~04가 진입과 전개를 통과했습니다. 이전 연석 4개를 복원하면 기준 경로 통과 차량이 3종에서 0종으로 줄었습니다.","Vehicles 01–04 cleared the detour and deployment. Restoring four earlier curbs reduced passes on the reference route from three to zero.")}</p></div>
       </div>
     </details>
   </>;

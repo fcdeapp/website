@@ -1,27 +1,30 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Node test runner */
-const {test}=require("node:test");
+const {test,describe}=require("node:test");
 const assert=require("node:assert/strict");
 const {createHash}=require("node:crypto");
 const {readFileSync}=require("node:fs");
 const {resolve}=require("node:path");
 const {inflateSync,gunzipSync}=require("node:zlib");
-const report=require("../_data/v123.json");
+// Run each archived release against its original expectations and the shared player.
+for (const tag of ["v123","v124"]) describe(tag,()=>{
+const current=tag==="v124";
+const report=require("../_data/"+tag+".json");
 const assets="../../../../public/modular-robot/";
-const file=name=>readFileSync(resolve(__dirname,assets,"journey/v123",name));
+const file=name=>readFileSync(resolve(__dirname,assets,"journey",tag,name));
 const json=name=>JSON.parse(file(name+".json"));
 const binary=bytes=>bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length);
 const sites=report.sites.map(s=>s.site);
 const meta=json("replay");
 
-test("the current room, truck and cargo releases agree with the 1.2.3 report",()=>{
-  assert.equal(report.version,"1.2.3");
+test("the current room, truck and cargo releases agree with the release report",()=>{
+  assert.equal(report.version,current?"1.2.4":"1.2.3");
   assert.equal(meta.version,report.version);
-  assert.deepEqual([report.apartment_dataset,report.truck_dataset,report.furniture_dataset],["0.4.6","0.3.0","0.13"]);
+  assert.deepEqual([report.apartment_dataset,report.truck_dataset,report.furniture_dataset],current?["0.5.0","0.6.0","0.17"]:["0.4.6","0.3.0","0.13"]);
   assert.equal(report.end_to_end_tested,false);
-  assert.equal(meta.cases.jamsil.passed,false);
-  assert.equal(meta.cases.jamsil.obstruction,"D41_02_stop_R_000");
-  assert.equal(report.totals.physics_steps,740920);
-  assert.equal(report.fleet[2].parts,1591);
+  assert.equal(meta.cases.jamsil.passed,current);
+  assert.equal(meta.cases.jamsil.obstruction,current?null:"D41_02_stop_R_000");
+  assert.equal(report.totals.physics_steps,current?761590:740920);
+  assert.equal(report.fleet[2].parts,current?2187:1591);
   const old=require(assets+"journey/v122/replay.json").parts;
   assert.notDeepEqual(meta.parts,old);
   for (const i of Object.keys(require(assets+"electronics/v122/mounts.json"))) assert.deepEqual(meta.parts[i],old[i]);
@@ -39,7 +42,7 @@ test("the current room, truck and cargo releases agree with the 1.2.3 report",()
     const poses=new Float32Array(binary(file(site+"-routes.bin")));
     let offset=0;
     for(const trial of table.trials) {
-      const kind=["inbound","native","detour"].includes(trial.approach)?trial.approach:"local";
+      const kind=["inbound","native","detour","apron"].includes(trial.approach)?trial.approach:"local";
       const count=tally[kind]??=[0,0,0];
       count[0]++;
       if(trial.count===trial.samples) count[1]++;
@@ -53,13 +56,19 @@ test("the current room, truck and cargo releases agree with the 1.2.3 report",()
     assert.equal(poses.length,table.worldCount*20+offset*5);
     assert.ok(poses.every(Number.isFinite));
   }
-  assert.deepEqual([frames,passes],[14823,4]);
+  assert.deepEqual([frames,passes],current?[15236,5]:[14823,4]);
   assert.deepEqual(tally.local,[540,94,87]);
   assert.equal(tally.inbound[0],45);
-  assert.equal(tally.inbound[2],30);
+  assert.equal(tally.inbound[2],current?29:30);
   assert.equal(tally.native[2],7);
   assert.equal(tally.native[0],10);
   assert.equal(tally.detour[2],4);
+  if(current) {
+    assert.deepEqual(tally.apron,[1,1,1]);
+    assert.equal(Object.values(tally).reduce((n,group)=>n+group[0],0),600);
+    const {bridge,sill,flat}=report.bridge.stats;
+    assert.deepEqual([bridge.passes,sill.passes,flat.passes],[0,0,16]);
+  }
 });
 
 test("all 72 ordered journeys have projected roads and match every body at both transfers",async()=>{
@@ -108,11 +117,29 @@ test("all 72 ordered journeys have projected roads and match every body at both 
   }
 });
 
+test("vehicle deployment displays only instances present in each recorded configuration",async()=>{
+  const {buildTruck}=await import(assets+"truck-v122.js");
+  for (const vehicle of report.fleet) {
+    const bytes=gunzipSync(file(vehicle.id+".bin"));
+    const {modes}=JSON.parse(bytes.subarray(4,4+bytes.readUInt32LE(0)).toString());
+    const {truck,setMode}=buildTruck(binary(bytes));
+    for (const mode of [...vehicle.modes,"closed"]) {
+      setMode(mode);
+      const counts=truck.children.map(mesh=>mesh.count);
+      assert.deepEqual(counts,modes[mode]);
+      for (const mesh of truck.children) {
+        assert.ok(mesh.count<=mesh.instanceMatrix.count);
+        assert.ok(mesh.instanceMatrix.array.subarray(0,mesh.count*16).every(Number.isFinite));
+      }
+    }
+  }
+});
+
 test("Mighty 03 rear motion reproduces the measured open and closed poses",async()=>{
   const {buildTruck}=await import(assets+"truck-v122.js");
   const {rearMotion}=await import(assets+"move-v123.js");
   const truck=buildTruck(binary(gunzipSync(file(report.fleet[2].id+".bin"))));
-  const snapshot=()=>truck.truck.children.map(m=>m.instanceMatrix.array.slice());
+  const snapshot=()=>truck.truck.children.map(m=>m.instanceMatrix.array.slice(0,m.count*16));
   const closed=snapshot();
   truck.setMode("rear_only");
   const open=snapshot();
@@ -120,8 +147,10 @@ test("Mighty 03 rear motion reproduces the measured open and closed poses",async
   move(.5);
   assert.notDeepEqual(snapshot(),closed);
   move(1);
+  assert.deepEqual(snapshot().map(m=>m.length),open.map(m=>m.length));
   snapshot().forEach((rows,i)=>rows.forEach((v,k)=>assert.ok(Math.abs(v-open[i][k])<.00001)));
   move(0);
+  assert.deepEqual(snapshot().map(m=>m.length),closed.map(m=>m.length));
   snapshot().forEach((rows,i)=>rows.forEach((v,k)=>assert.ok(Math.abs(v-closed[i][k])<.00001)));
 });
 
@@ -152,7 +181,7 @@ test("100 original GLBs, 900 doorway trials and three profiles for each truck",(
   const candidates=items.filter(item=>item.payload==="within_200"&&/[1-4]/.test(item.matches));
   assert.ok(items.every(item=>/^[0-4]{45}$/.test(item.matches)));
   assert.equal(candidates.length,39);
-  assert.equal(candidates.reduce((n,item)=>n+item.matches.replaceAll("0","").length,0),899);
+  assert.equal(candidates.reduce((n,item)=>n+item.matches.replaceAll("0","").length,0),current?865:899);
   assert.equal(linked.products_for_review,39);
   assert.equal(linked.whole_transport_verified,false);
 });
@@ -200,4 +229,6 @@ test("sampled transfer envelopes clear the example sill, cabin handrail and corr
     }
   }
   assert.ok(Number.isFinite(nearRail)&&nearRail>.02);
+});
+
 });

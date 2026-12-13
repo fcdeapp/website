@@ -2,8 +2,8 @@
 
 import {createElement,useEffect,useRef,useState} from "react";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
-import catalog from "../../../../public/modular-robot/journey/v123/catalog/index.json";
-import release from "../_data/v123.json";
+import catalog from "../../../../public/modular-robot/journey/v124/catalog/index.json";
+import release from "../_data/v124.json";
 import s from "../robot.module.css";
 
 type Item=typeof catalog.items[number];

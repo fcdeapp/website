@@ -46,9 +46,28 @@ test("camera chart has actual matching configurations, not inferred optimum", ()
     ),
   );
 });
+test("Cycles stills match frame 557 of each trial and the lift film is a local MP4", () => {
+  const dir = path.join(assets, "journey/v124");
+  const { cases } = JSON.parse(fs.readFileSync(path.join(dir, "replay.json")));
+  assert.equal(Object.keys(cases).length, 9);
+  for (const site of Object.keys(cases)) {
+    const trace = fs.readFileSync(path.join(dir, site + ".bin"));
+    const at = 556 * 108 * 4;
+    assert.equal(trace.readFloatLE(at).toFixed(2), "27.81");
+    assert.equal(trace.readFloatLE(at + 8).toFixed(2), "50.82");
+    const picture = fs.readFileSync(path.join(dir, "renders", site + ".webp"));
+    assert.equal(picture.toString("ascii", 8, 12), "WEBP");
+    assert.equal(picture.readUInt32LE(4) + 8, picture.length);
+  }
+  const film = fs.readFileSync(path.join(dir, "renders/onebailey.mp4"));
+  assert.equal(film.toString("ascii", 4, 8), "ftyp");
+  assert.ok(film.indexOf("moov") > 0 && film.indexOf("moov") < film.indexOf("mdat"));
+});
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
-  assert.ok(files.every((x) => x === path.join("journey", "sofa-35mm.mp4") || /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
+  assert.ok(files.every((x) => x === path.join("journey", "sofa-35mm.mp4") ||
+    x === path.join("journey", "v124", "renders", "onebailey.mp4") ||
+    /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
   for (const file of files.filter((x) => /\.(json|js|txt)$/.test(x))) {
     const text = fs.readFileSync(path.join(assets, file), "utf8");
     assert.doesNotMatch(

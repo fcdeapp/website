@@ -1,8 +1,9 @@
 "use client";
 
 import {createElement, useEffect, useMemo, useRef, useState} from "react";
-import {ArrowLeftRight, ArrowRight, ChevronLeft, Minus, Pause, Play, Plus, RotateCcw, Truck} from "lucide-react";
-import data from "../_data/v123.json";
+import Image from "next/image";
+import {ArrowLeftRight, ArrowRight, ChevronLeft, Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
+import data from "../_data/v124.json";
 import s from "../robot.module.css";
 import m from "./move.module.css";
 
@@ -131,6 +132,72 @@ const actions:Record<string,string[]> = {
 const jumps=["bedroom","window","ladder","load","road","approach","unload","elevator","arrival"];
 const site=(id:string)=>data.sites.find(row=>row.site===id)!;
 
+const renderPath="/modular-robot/journey/v124/renders/";
+
+export function RenderPreview({en,id,thumbnail=false,pause,seek}:{
+  en:boolean;id:string;thumbnail?:boolean;pause?:()=>void;seek?:()=>void;
+}) {
+  const t=text(en);
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [opened,setOpened]=useState(false);
+  const name=label(id,en);
+  const photo=<Image unoptimized src={renderPath+id+".webp"} width={1320} height={742}
+    alt={name+t(" 침실에서 들소가 침대를 기울이는 모습"," bedroom with the robot tilting the bed")}/>;
+  const title=name+t(" 침실 렌더"," bedroom render");
+  return <>
+    <button type="button" className={thumbnail?m.thumb:m.previewButton} aria-haspopup="dialog"
+      aria-label={title+t(" 크게 보기"," preview")} onClick={()=>{
+        pause?.();setOpened(true);dialog.current?.showModal();
+      }}>
+      {thumbnail?photo:t("Blender 렌더 보기","View Blender render")}<Maximize2 size={16}/>
+    </button>
+    <dialog ref={dialog} className={m.lightbox} aria-label={title} onClose={()=>setOpened(false)}>
+      <div><strong>{title}</strong>
+        <button type="button" aria-label={t("닫기","Close")} onClick={()=>dialog.current?.close()}><X size={21}/></button>
+      </div>
+      {opened&&photo}
+      <div><span>Blender Cycles · 27.81 s · 50.82°</span>
+        {seek&&<button type="button" onClick={()=>{dialog.current?.close();seek();}}>
+          {t("같은 자세로 3D 보기","Match pose in 3D")} <ArrowRight size={16}/>
+        </button>}
+      </div>
+    </dialog>
+  </>;
+}
+
+function BedroomRenders({en,from,to}:{en:boolean}&Pair) {
+  const t=text(en);
+  const [video,showVideo]=useState(false);
+  return <div className={m.renders}>
+    <div className={m.heading}>
+      <h3>{t("침대가 일어서는 순간","Raising the bed")}</h3>
+      <span>Blender Cycles · 27.81 s · 50.82°</span>
+    </div>
+    <div className={m.pair}>
+      {[from,to].map((id,i)=>{
+        const name=label(id,en);
+        const movie=id==="onebailey";
+        return <figure key={id}>
+          <div className={m.frame}>
+            {movie&&video?
+              <video src={renderPath+id+".mp4"} controls autoPlay muted playsInline
+                aria-label={name+t(" 침대 인양·기립 영상, 5배속"," bed lift and tilt, 5× speed")}/>:
+              <RenderPreview {...{en,id}} thumbnail/>}
+            {movie&&!video&&<button className={m.movie} type="button" onClick={()=>showVideo(true)}>
+              <Play size={14} fill="currentColor"/>{t("인양·기립 재생","Play lift and tilt")} · 5×
+            </button>}
+          </div>
+          <figcaption data-side={i?"to":"from"}>
+            <span>{i?t("도착지","To"):t("출발지","From")}</span>{name}
+            {movie&&video&&<button type="button" onClick={()=>showVideo(false)}>{t("정지 이미지 보기","Show still")}</button>}
+          </figcaption>
+        </figure>;
+      })}
+    </div>
+    <p>{t("각 단지의 침실 반출 시험에서 같은 시점의 자세를 렌더링했습니다. 바닥·벽·침구의 재질은 시각화를 위해 선택했습니다.","Each rendering shows the same instant in that site's exit trial. Floor, wall and bedding finishes are illustrative.")}</p>
+  </div>;
+}
+
 function Player({en,from,to,map,back}:{en:boolean;map:Seoul;back:()=>void}&Pair) {
   const t=text(en);
   const [plan,setPlan]=useState<Plan>();
@@ -204,7 +271,10 @@ function Player({en,from,to,map,back}:{en:boolean;map:Seoul;back:()=>void}&Pair)
       })}
       {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}
         <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
-        !plan?<p role="status">{t("침실과 트럭을 불러오는 중","Loading bedrooms and truck")}</p>:<>
+        !plan?<div className={m.poster}>
+          <Image unoptimized src={renderPath+from+".webp"} fill alt=""/>
+          <p role="status">{t("침실과 트럭을 불러오는 중","Loading bedrooms and truck")}</p>
+        </div>:<>
           {road&&<div className={m.road} style={{opacity}}>
             <MapView {...{from,to,map,en}} progress={ease(f)}/>
             <div className={m.mileage}>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>
@@ -251,7 +321,7 @@ export default function FullMove({en}:{en:boolean}) {
   const panel=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const ctrl=new AbortController();
-    fetch("/modular-robot/journey/v123/seoul.json",{signal:ctrl.signal})
+    fetch("/modular-robot/journey/v124/seoul.json",{signal:ctrl.signal})
       .then(response=>{if(!response.ok) throw new Error();return response.json();})
       .then(value=>{if (!ctrl.signal.aborted) setMap(value);})
       .catch(()=>{if (!ctrl.signal.aborted) setError(true);});
@@ -307,5 +377,6 @@ export default function FullMove({en}:{en:boolean}) {
       <p>{t("출발지 반출과 도착지 차량 진입은 시험 기록입니다. 출차와 침실 반입은 해당 기록을 거꾸로 재생하고, 창호·사다리차·상하차·승강기는 예시로 연결했습니다. 전 구간 연속 운반은 검증 전입니다.","Pickup and truck entry use recorded trials. Exit and bedroom placement use reversed trials. Equipment transfers are illustrative. Continuous transport is unverified.")}</p>
       <p>{t("도시 경로는 단지 주소 기준입니다. 점선은 도로와 주소 사이의 미검증 구간입니다.","Road traces use address references. Dotted links to the addresses are unverified.")} {route.alternate&&t("은마는 대체 도로 접속점을 사용합니다.","Eunma uses an alternate road connection.")}</p>
     </div>}
+    {route&&<BedroomRenders key={from+"__"+to} {...{en,from,to}}/>}
   </div>;
 }

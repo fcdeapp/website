@@ -1,4 +1,4 @@
-"""Extract 72 directed road examples from the v0.4.6 archives.
+"""Extract 72 directed road examples from the v0.4.6 or v0.5.0 archives.
 Optional --tiles uses mapbox-vector-tile and Shapely on OpenFreeMap z12 PBFs.
 """
 import argparse
@@ -12,14 +12,17 @@ from zipfile import ZipFile
 parser = argparse.ArgumentParser()
 parser.add_argument("research", type=Path)
 parser.add_argument("--tiles", type=Path)
+parser.add_argument("--version",choices=["1.2.3","1.2.4"],default="1.2.3")
 args = parser.parse_args()
-verified = args.research / "simulation/environments/source_v123/verified"
-manifest = json.loads((args.research/"engineering/v1.2.3/sources.json").read_text())
+tag="v"+args.version.replace(".","")
+site_version="0.5.0" if tag=="v124" else "0.4.6"
+verified = args.research / f"simulation/environments/source_{tag}/verified"
+manifest = json.loads((args.research/f"engineering/v{args.version}/sources.json").read_text())
 for entry in manifest:
-    if entry["file"].endswith("_v0.4.6.zip"):
+    if entry["file"].endswith(("_v"+site_version+".zip","bangbae_v0.4.9.zip")):
         with (verified/entry["file"]).open("rb") as stream:
             assert hashlib.file_digest(stream, "sha256").hexdigest()==entry["sha256"],entry["file"]
-out = Path(__file__).resolve().parents[4] / "public/modular-robot/journey/v123"
+out = Path(__file__).resolve().parents[4] / "public/modular-robot/journey"/tag
 out.mkdir(parents=True, exist_ok=True)
 aliases = {"bangbae":"bangbae_grand_xi"}
 alts = dict(bangbae="reachable/computed/routes",eunma="connected/computed/routes",
@@ -35,7 +38,8 @@ def project(point):
 
 
 def archive(key):
-    return ZipFile(verified/("deulso_"+key+"_v0.4.6.zip"))
+    version="0.4.9" if key=="bangbae" and tag=="v124" else site_version
+    return ZipFile(verified/("deulso_"+key+"_v"+version+".zip"))
 
 
 with archive("onebailey") as z:
@@ -64,7 +68,7 @@ for origin in points:
                 routes[route]=dict(m=round(p.get("distance_m") or p["length_m"]),alternate="eunma" in [a,b],
                                    points=path, source=member)
 assert len(routes)==72
-data=dict(version="1.2.3",apartment="0.4.6",points={aliases.get(k,k):pt for k,pt in points.items()},routes=routes,
+data=dict(version=args.version,apartment=site_version,points={aliases.get(k,k):pt for k,pt in points.items()},routes=routes,
           attribution="© OpenStreetMap contributors · ODbL 1.0",coordinates="Web Mercator z12, tile 3491/1586 NW, 350 units per tile")
 (out/"seoul.json").write_text(json.dumps(data,separators=(",",":"))+"\n")
 print("Directed paths",len(routes),"distance range",min(r["m"] for r in routes.values()),max(r["m"] for r in routes.values()))

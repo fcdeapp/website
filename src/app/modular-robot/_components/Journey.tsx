@@ -6,8 +6,8 @@ import bench from "../../../../public/modular-robot/journey/bench-summary.json";
 import sites from "../../../../public/modular-robot/apartments/index.json";
 import s from "../robot.module.css";
 import Truck122 from "./Truck122";
-import FullMove from "./FullMove";
-import release from "../_data/v123.json";
+import FullMove, {RenderPreview} from "./FullMove";
+import release from "../_data/v124.json";
 import Products from "./Products";
 import Apartment3D from "./Apartment3D";
 
@@ -61,8 +61,8 @@ export default function Journey({lang,scene}:{lang:"ko"|"en";scene?:{site:string
   </section>;
 }
 
-function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardware}:{
-  lang:"ko"|"en";showcase:Showcase;recordSite:string;setRecordSite:(id:string)=>void;initialFrame:number;hardware:boolean;
+export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardware,study=false}:{
+  lang:"ko"|"en";showcase:Showcase;recordSite:string;setRecordSite:(id:string)=>void;initialFrame:number;hardware:boolean;study?:boolean;
 }) {
   const en = lang==="en";
   const t = (ko:string, english:string) => en ? english : ko;
@@ -202,6 +202,8 @@ function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardwa
           {release.sites.map(entry=><option key={entry.site} value={entry.site}>{name(entry.site)}</option>)}
         </select>
       </label>
+      {!hardware&&<RenderPreview en={en} id={site} pause={()=>setPlaying(false)}
+        seek={times?.[556]!=null?()=>setElapsed(times[556]):undefined}/>}
     </div>}
     {catalog&&<><div className={s.journeyShelf} aria-label={t("가구 선택","Choose furniture")}>
       {items.map(entry=><button key={entry.id} aria-pressed={entry.id===item?.id} onClick={()=>{
@@ -252,7 +254,7 @@ function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardwa
     <div ref={host} className={s.journeyStage}>
       {(!catalog||item)&&!error&&createElement("journey-viewer", {
         key:[showcase,itemId,site,leg,door,mode,direction,retry].join("-"),
-        "data-release":hardware?"v122":"v123","data-item":itemId,"data-site":site,"data-door":door,"data-mode":catalog?(road?"road":mode):showcase,
+        "data-release":hardware?"v122":"v124","data-item":itemId,"data-site":site,"data-door":door,"data-mode":catalog?(road?"road":mode):showcase,
         "data-time":elapsed,"data-direction":direction,"data-inbound":String(inbound),
         "data-dimensions":JSON.stringify(item?.mesh_size_m),"data-view":overhead?"plan":"follow","data-zoom":zoom,
         "aria-hidden":true,
@@ -310,7 +312,7 @@ function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardwa
         <p>{t("저중심 200 kg 하중 통과","Low-centre 200 kg trials passed")} {release.bench_200kg.passed}/{release.bench_200kg.count}</p>
       </div>
     </div>
-    {!hardware&&<p className={s.latestNote}>{t("가구 0.13의 받침살과 고정띠를 반영해 장착 높이를 8 mm 올렸습니다. 물리 시험 740,920스텝을 재현했습니다.","The 0.13 bed mount was raised 8 mm and its restraints updated. All 740,920 physics steps were reproduced.")}</p>}
+    {!hardware&&<p className={s.latestNote}>{t("가구 0.17의 침대 프레임과 매트리스 1,682개 부품을 반영해 물리 시험 761,590스텝을 재현했습니다.","The 761,590 simulation steps use the 1,682 bed and mattress parts from furniture release 0.17.")}</p>}
     <p className={s.latestNote}>{t("68.96 kg 침대와 매트리스 양끝에 고정구를 체결한 상태에서 인양과 기울임, 회전, 방문 통과를 시험했습니다. 물리 스텝을 재실행한 결과 저장 자세의 재현 오차와 바닥 외 접촉은 모두 0이었습니다.","The 68.96 kg bed and mattress started secured at both ends. The trial covered lifting, tilting, turning and passing through the door. Replaying the physics steps yielded zero saved-pose error and no contact with non-floor surfaces.")}</p></>}
     {catalog&&item&&<div className={s.journeyResults}>
       <div><h3>{item.name}</h3><p>{dimension} mm{item.mass_kg!=null?` · ${item.mass_kg} kg`:""}</p></div>
@@ -329,7 +331,7 @@ function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardwa
       :reference
         ?t("선택한 단지의 침실에서 승강기로 향하는 기존 시험입니다. 가구 외곽만 수평으로 이동하며, 저장된 첫 간섭 지점 이전까지 표시합니다.","The original trial moves the level furniture envelope from bedroom to elevator. Playback stops before the first obstruction.")
         :t("기울임 받침과 제자리 회전을 가정해 가구와 모듈이 지나갈 공간을 계산합니다. 왼쪽 위에는 기울기와 받침을 포함한 운반 폭이 표시됩니다. 화면을 드래그해 문틀과의 간격을 살펴보세요.","The clearance model assumes a tilting cradle and in-place turns. The readout shows tilt and overall width. Drag to inspect the gap at the doorway.")}</p>}
-    <details className={s.journeyBench} onToggle={e=>setBenchOpen(e.currentTarget.open)}>
+    {!study&&<details className={s.journeyBench} onToggle={e=>setBenchOpen(e.currentTarget.open)}>
       <summary>v1.2.0 · {t("독립 모듈 인양 시험","Independent-module lift trial")}</summary>
       <p>{t("v1.2.0 동역학 시험에서 독립 모듈 4대가 35 mm 받침을 사용해 52.54 kg 소파를 인양하고 평지에서 운반했습니다.","In the v1.2.0 dynamics trial, four independent modules lifted and moved a 52.54 kg sofa on level ground using 35 mm risers.")}</p>
       {benchOpen&&<>
@@ -349,6 +351,6 @@ function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardwa
         </label>
         <video controls playsInline preload="none" src={base+"sofa-35mm.mp4"} />
       </>}
-    </details>
+    </details>}
   </>;
 }

@@ -1,4 +1,4 @@
-"""Read the v1.2.2 or v1.2.3 research release. Export only web display data."""
+"""Read the v1.2.2 through v1.2.4 research release. Export only web display data."""
 import argparse
 import base64
 import csv
@@ -15,7 +15,7 @@ import numpy as np
 
 parser = argparse.ArgumentParser()
 parser.add_argument("research", type=Path)
-parser.add_argument("--version", choices=["1.2.2","1.2.3"], default="1.2.2")
+parser.add_argument("--version", choices=["1.2.2","1.2.3","1.2.4"], default="1.2.2")
 args = parser.parse_args()
 root = args.research.resolve()
 release = "v"+args.version
@@ -95,7 +95,15 @@ def bedroom(row):
     save(out/(site+".json"), dict(walls=walls, doors=doors, route=route))
     frames.tofile(out/(site+".bin"))
     shift = np.rint((np.array(route[0])-plan["original_start"])*1000).astype(int).tolist()
-    return dict(passed=audit["status"]=="BEDROOM_EXIT", frames=len(frames), width=plan["rough_width"],
+    measurements={}
+    if tag=="v124":
+        result=read(folder/"result.json")
+        measurements={key:result[key] for key in ("peak_lift_N","peak_roll_Nm","trailing_edge_past_door_m","physics_s","max_roll_deg")}
+        measurements["minSupport"]=repro["min_pods_touching_floor_after_settle"]
+        measurements["stages"]=[dict(stage=int(frames[i,1]),seconds=round(float(frames[i,0]),3),
+                                       roll=round(float(frames[i,2]),2),height=round(float(frames[i,103]),3))
+                                   for i in range(len(frames)) if i==0 or frames[i-1,1]!=frames[i,1]]
+    return dict(**measurements,passed=audit["status"]=="BEDROOM_EXIT", frames=len(frames), width=plan["rough_width"],
                 heading=plan["door_heading"], door=plan["door"], shift=shift, rear=audit["rear_cross_s"],
                 gap=audit["minimum_separation_bound_m_capped_at_0p1"], obstruction=row["block"],
                 unsupportedMs=round(repro["max_unsupported_s"]*1000),sha256=digest)
@@ -147,8 +155,8 @@ def outdoor(site, row):
     key = row["site"]
     assert key == site["site"] and row["landscape"]==site["active_landscape"]
     original = read(results/"outdoor"/key/"trials.json")
-    if tag=="v123" and key=="bangbae_grand_xi":
-        extra=read(results/"outdoor"/key/"detour.json")
+    if (tag=="v124" and key=="onebailey") or (tag!="v122" and key=="bangbae_grand_xi"):
+        extra=read(results/"outdoor"/key/("apron.json" if key=="onebailey" else "detour.json"))
         for field in ("trials","poses"):
             original[field].extend(extra[field])
     world = base64.b64decode(site["world"])
@@ -162,7 +170,13 @@ def outdoor(site, row):
     inbound = []
     trials = []
     for idx, (trial, encoded) in enumerate(zip(site["trials"],site["poses"],strict=True)):
-        assert original["trials"][idx] == {k:v for k,v in trial.items() if k!="highlight"}
+        before=original["trials"][idx]
+        if trial.get("detail_stop"):
+            assert trial["clear_samples"]<before["clear_samples"]
+            assert not before["route_and_dock"] and trial["truck"]==before["truck"]
+            assert trial["checks"]["solid"]["index"]==trial["clear_samples"]
+        else:
+            assert before == {k:v for k,v in trial.items() if k!="highlight"}
         poses = np.frombuffer(base64.b64decode(encoded),"<f4").reshape(-1,5)
         n = trial["clear_samples"]
         assert len(poses)==trial["samples"] and 0<=n<=len(poses)
@@ -178,6 +192,8 @@ def outdoor(site, row):
         elif kind=="solid":
             if trial["approach"]=="inbound" and key in ("hannam","olympic") and trial["truck"].startswith("04"):
                 kind = "reserve"
+            elif "crown" in obstacle.lower():
+                kind="tree"
             elif "canopy" in obstacle.lower():
                 kind = "canopy"
             elif obstacle.startswith("B20038"):
@@ -197,7 +213,7 @@ def outdoor(site, row):
         if trial["approach"]=="inbound":
             inbound.append(kind)
     assert [v["id"] for v,k in zip(fleet,inbound,strict=True) if k=="clear"] == row["inbound_trucks"]
-    assert sum(t["status"]=="clear" for t in trials if t["approach"] not in ("inbound","native","detour"))==row["local_dock"]
+    assert sum(t["status"]=="clear" for t in trials if t["approach"] not in ("inbound","native","detour","apron"))==row["local_dock"]
     row["inbound"] = inbound
     row["overhead"] = [p["overhead_mm"] for p in site["portals"]]
     assert [p["truck"] for p in site["portals"]]==[v["id"] for v in fleet]
@@ -215,9 +231,9 @@ for test in interface["trials"]:
     loading.append(dict(truck=test["truck"],cargo=test["case"],height=test["base_above_deck_mm"],
                         clear=rear["clear_of_overlap"],gap=rear["least_gap_mm"],pair=rear.get("first_interference")))
 save(app/f"_data/{tag}.json",dict(**summary, fleet=fleet, loading=loading, reportSha256=digest))
-print(release,totals["frames"],"indoor frames,",totals["inbound"]+totals["local"]+totals.get("native",0),"routes")
+print(release,totals["frames"],"indoor frames,",sum(len(site["trials"]) for site in payload["sites"]),"viewer routes")
 
-if tag=="v123":
+if tag!="v122":
     folder=results/"catalog"
     products=read(folder/"products.json")
     matrix=read(folder/"matrix.json")
@@ -228,6 +244,9 @@ if tag=="v123":
     catalog.mkdir(exist_ok=True)
     for item in products["items"]:
         index=item["id"]
+        if tag=="v124":
+            for field in ("groups","assembly_manual","layout_center","layout_size"):
+                item.pop(field,None)
         path=folder/"meshes"/f"{index:03d}.js"
         verified(path)
         # Read just the compressed GLB payload, never execute a release script.

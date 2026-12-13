@@ -2,7 +2,29 @@
 
 `/modular-robot/`는 파사드커넥트의 협력 인양 로봇 연구를 소개하는 독립 페이지입니다. 한국어와 영어, 기록 자세 기반 3D 탐색, 검증 결과 및 미해결 과제를 제공합니다.
 
-## v1.2.3 서울 이사 경로와 연구 기록
+## v1.2.4 운반 시뮬레이션과 최신 시험
+
+`#moving-journey`와 `#latest`는 단지 0.5.0, 트럭 0.6.0, 가구 0.17을 참조합니다. 방배의 기반은 0.4.9입니다. 서울 9곳의 72개 도로 경로에 기존 지도 배경을 재사용합니다. 전장과 외피는 v1.2.2 설계를 유지합니다. v1.1.5 시뮬레이션은 이전 기록에 있습니다.
+
+- 761,590스텝에서 추출한 15,236개 자세 중 단지별 557번째 자세(27.81초, 50.82°)를 Blender Cycles로 렌더링했습니다. ‘Blender 렌더 보기’에서 같은 자세로 3D 재생 위치를 맞출 수 있습니다. 원베일리 영상은 첫 37.5초의 기록을 5배속으로 재생합니다. 15개 강체의 위치를 선형 보간하고 방향을 구면 선형 보간합니다.
+- 이사 전 과정은 WebGL로 재생합니다. `surfaces.js`는 로컬 WebP의 색상·거칠기·노멀 맵을 사용합니다. 촬영된 재질과 조명, 매트리스 누빔은 표현용입니다. 원본은 [Poly Haven](https://polyhaven.com/license) 및 Blender 스튜디오 조명입니다. 공개 폴더의 `journey/materials/SOURCES.txt`에 출처가 있습니다.
+- 침실 반출 5/9, 차량 기준 진입·전개 29/45, 국소 접근·전개 87/540입니다. 전용 경로 10개, 방배 우회 4개와 원베일리 대안 1개를 합쳐 차량 기록은 600개입니다. 경사판 통과는 0/16입니다. 창호, 사다리차, 상하차, 승강기 및 구간 연결은 예시입니다. 전 구간 운반과 실제 설치는 검증되지 않았습니다.
+
+웹사이트 루트에서 연구 프로젝트의 `SHA256SUMS_v124.txt` 및 원본과 대조해 재생성합니다. Blender 실행 파일은 PATH에서 찾습니다. 영상 프레임 디렉터리는 새로 생성합니다.
+
+```sh
+app=src/app/modular-robot
+renders=public/modular-robot/journey/v124/renders
+frames=$(mktemp -d)
+../../modular-robot/.venv/bin/python -B "$app/_scripts/export_v122.py" ../../modular-robot --version 1.2.4
+python3 "$app/_scripts/export_seoul.py" ../../modular-robot --version 1.2.4
+blender -b --factory-startup -P "$app/_scripts/render_transport.py" -- "$renders" --width 1320 --samples 9
+blender -b --factory-startup -P "$app/_scripts/render_transport.py" -- "$frames" --sites onebailey --clip --width 960 --samples 3
+ffmpeg -framerate 24 -i "$frames/onebailey-%03d.webp" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart -an "$renders/onebailey.mp4"
+node --test "$app"/_tests/*.test.cjs
+```
+
+## v1.2.3 서울 이사 경로와 연구 기록 (이전 버전)
 
 `/modular-robot/#moving-journey`의 기본 탭은 이사 전 과정입니다. 처음에는 래미안 원베일리에서 한남더힐로 가는 예시를 표시합니다. 지도에서 출발지와 도착지를 차례로 선택하거나 목록에서 한쪽만 바꿀 수 있습니다. 경로를 바꾸면 새 도로선을 그립니다. ‘출발하기’ 이후에만 3D 장면을 불러와 재생합니다.
 

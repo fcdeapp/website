@@ -1,3 +1,4 @@
+import {surface,batches} from './surfaces.js';
 import * as T from './three.module.min.js';
 
 // The release's Z-up GLBs have millimetre positions and translation-only
@@ -19,9 +20,11 @@ export function productGeometry(bytes,origin) {
     geometry.setIndex(attribute(p.indices,Uint32Array,1));
     geometry.computeVertexNormals();
     const color=new T.Color().fromArray(doc.materials[p.material].pbrMetallicRoughness.baseColorFactor);
-    const material=new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.74});
+    const wood=color.r>color.b*1.4 && color.g>color.b*1.08;
+    const material=surface(wood?'oak':'enamel',color,.001);
     const mesh=new T.InstancedMesh(geometry,material,instances[index].length);
     instances[index].forEach((p,i)=>mesh.setMatrixAt(i,matrix.makeTranslation(p[0]-origin[0],p[1]-origin[1],p[2]-origin[2])));
+    mesh.castShadow=mesh.receiveShadow=true;
     group.add(mesh);
   });
   group.scale.setScalar(.001);
@@ -34,6 +37,7 @@ function surround(view,boxes,trial,truck) {
   const mesh=new T.InstancedMesh(view.box,view.material('#ffffff'),boxes.length);
   const matrix=new T.Matrix4(),color=new T.Color();
   let count=0;
+  const finishes=[];
   boxes.forEach(([x,y,z,w,d,h],i)=>{
     const highlight=trial.object_index===i&&trial.blocked_state==='passage';
     if (truck&&!highlight&&((y<-.4&&x>.12&&z>.04)||(z>1.5&&w>1))) return;
@@ -42,15 +46,22 @@ function surround(view,boxes,trial,truck) {
     const size=b.map((v,j)=>v-a[j]);
     if (Math.min(...size)<.00002) return;
     mesh.setMatrixAt(count,matrix.makeScale(...size).setPosition((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2));
+    finishes.push(highlight?'enamel':truck?'metal':h>.45?'walnut':'wall');
     mesh.setColorAt(count++,color.set(highlight?'#e95424':truck?'#879ea7':h>.45?'#7c9395':'#b7c6bf'));
   });
   mesh.count=count;
-  view.scene.add(mesh);
-  if (!truck) view.block(view.scene,[6.2,4.7,.05],[0,0,-.026],'#dcd4c1');
+  batches(view.scene,mesh,finishes);
+  if (!truck) {
+    const floor=new T.Mesh(view.box,surface('oak'));
+    floor.scale.set(6.2,4.7,.05);
+    floor.position.z=-.026;
+    floor.receiveShadow=true;
+    view.scene.add(floor);
+  }
 }
 
 export async function prepareProduct(read,signal,{item,site,dimensions,profile}) {
-  const path='v123/catalog/';
+  const path='v124/catalog/';
   const solo=site==='solo';
   const [world,bytes]=await Promise.all([
     solo?null:read(path+site+'.json',signal),

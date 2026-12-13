@@ -1,4 +1,5 @@
 import * as T from './three.module.min.js';
+import {batches,illuminate,loadSurfaces,roomMaterial} from './surfaces.js';
 import {bounds, cargoSize, envelope, planJourney, poseAt, rail, post} from './journey-motion.js';
 
 const base = '/modular-robot/journey/';
@@ -28,17 +29,19 @@ class JourneyViewer extends HTMLElement {
   async load(signal) {
     const {item, site, door, mode, direction, inbound} = this.dataset;
     if (['replay','through','move','product'].includes(mode)) {
-      let scene;
-      if (mode==='move') {
-        const {prepareMove} = await import('./move-v123.js');
-        scene = await prepareMove(read,signal,site,this.dataset.destination);
-      } else if (mode==='product') {
-        const {prepareProduct} = await import('./catalog-v123.js');
-        scene = await prepareProduct(read,signal,this.dataset);
-      } else {
+      const prepare=async()=>{
+        if (mode==='move') {
+          const {prepareMove} = await import('./move-v123.js');
+          return prepareMove(read,signal,site,this.dataset.destination);
+        }
+        if (mode==='product') {
+          const {prepareProduct} = await import('./catalog-v123.js');
+          return prepareProduct(read,signal,this.dataset);
+        }
         const {prepareTransport} = await import('./journey-v121.js');
-        scene = await prepareTransport(read,signal,site,mode==='through',this.dataset.release);
-      }
+        return prepareTransport(read,signal,site,mode==='through',this.dataset.release);
+      };
+      const [scene]=await Promise.all([prepare(),loadSurfaces()]);
       if (signal.aborted) return;
       this.setup();
       this.azimuth = 0;
@@ -116,12 +119,13 @@ class JourneyViewer extends HTMLElement {
     const leaves = new T.InstancedMesh(this.box,doorSkin,rows.filter(([id])=>id.includes('_skin_in')).length);
     leaves.count = 0;
     this.openings = [];
+    const finishes=[];
     const matrix = new T.Matrix4();
     let n = 0;
     rows.forEach(([id,[x,y,z],[w,d,h],a],index)=>{
       const b = boxes[index];
       if (b.z1<-.012 || b.z0>2.65 || b.x0>maxX+6 || b.x1<minX-6 || b.y0>maxY+6 || b.y1<minY-6) return;
-      const door = /(^|:)D4[14]_/.test(id);
+      const door = /(^|:)D4[124]_/.test(id);
       if (door && id.includes('_header_') && id.endsWith('_000')) this.openings.push(b);
       const ceiling = b.z0>2.18 && (h<.09 || Math.min(w,d)>.24);
       if (ceiling && !door && id!==obstruction) return;
@@ -137,6 +141,7 @@ class JourneyViewer extends HTMLElement {
         a[6]*2*w,a[7]*2*d,a[8]*2*h,z,
         0,0,0,1,
       );
+      finishes.push(roomMaterial(id,b,obstruction));
       structure.setMatrixAt(n,matrix);
       structure.setColorAt(n++,new T.Color(color));
       if (door && id.includes('_skin_in')) leaves.setMatrixAt(leaves.count++,matrix);
@@ -149,7 +154,11 @@ class JourneyViewer extends HTMLElement {
     });
     structure.count = n;
     structure.receiveShadow = true;
-    parent.add(structure,leaves);
+    if (['move','replay'].includes(this.dataset.mode)) {
+      batches(parent,structure,finishes);
+      building.dispose();
+    } else parent.add(structure);
+    parent.add(leaves);
     this.leaves = leaves;
     if (parent!==this.scene || points.length<2) return {structure,leaves};
     const line = new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(p.x,p.y,.009)));
@@ -369,16 +378,16 @@ class JourneyViewer extends HTMLElement {
     this.renderer = new T.WebGLRenderer({antialias:true, powerPreference:'low-power'});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
     this.renderer.localClippingEnabled = true;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = T.PCFSoftShadowMap;
+    illuminate(this.scene,this.renderer);
     this.append(this.renderer.domElement);
-    this.scene.add(new T.HemisphereLight('#fffdfa','#dae7ec',1.85));
-    this.sun = new T.DirectionalLight('#fff4dc',2.15);
+    this.scene.add(new T.HemisphereLight('#fffcf7','#cfc3b6',1.25));
+    this.sun = new T.DirectionalLight('#ffedd8',2.65);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(1024,1024);
     Object.assign(this.sun.shadow.camera,{left:-4,right:4,bottom:-4,top:4,near:.5,far:30});
     this.sun.shadow.camera.updateProjectionMatrix();
-    this.sun.shadow.normalBias = .008;
+    this.sun.shadow.normalBias = .005;
+    this.sun.shadow.bias=-.00016;
     this.scene.add(this.sun,this.sun.target);
     this.box = new T.BoxGeometry();
     this.materials = {};

@@ -1,0 +1,25 @@
+Deulso transport materials
+
+Poly Haven, CC0 1.0. https://polyhaven.com/license
+https://polyhaven.com/a/wooden_floor_02
+https://polyhaven.com/a/wood_table_001
+https://polyhaven.com/a/painted_plaster_wall
+https://polyhaven.com/a/rough_linen
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/concrete_floor_02
+https://polyhaven.com/a/metal_plate
+https://polyhaven.com/a/grass_path_2
+
+Original 1K JPEGs:
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{asset}/{asset}_{channel}_1k.jpg
+Locally resized and encoded as WebP. Base images use the diff channel.
+Suffixes _nor_gl and _rough indicate OpenGL normal and roughness data.
+Grass uses diffuse colour only. Tint, scale and quilting are for illustration.
+
+Lighting:
+Blender studio lights, studio.exr (WebP environment) and interior.exr
+(used in Cycles only). Greg Zaal / HDRI Haven, CC0.
+https://projects.blender.org/blender/blender/src/branch/main/release/datafiles/studiolights/world
+
+The material references describe the finishes only. Building, vehicle,
+furniture and robot models retain their own sources and terms.
