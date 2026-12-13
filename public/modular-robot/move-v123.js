@@ -286,6 +286,7 @@ function surroundings(view,{rows,trial,track,info},name) {
   view.approachCut??=new T.Plane();
   view.treeCut??=new T.Plane();
   group.traverse(o=>{
+    if(o.userData.gate)return;
     if(o.userData.foliage)o.material.clippingPlanes=[view.treeCut];
     else if(o.isInstancedMesh&&o.material.name!=='metal'&&!['asphalt','paving','ground'].includes(o.material.name)){
       o.material.clippingPlanes=[view.approachCut];
@@ -543,7 +544,10 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         moduleCamera(view,bodies);
         return;
       }
-      const range=p.range+weight*(1.7+Math.max(0,spec.length-6.57));
+      // Leave space for the raised arm and the booth at the near side of
+      // the road. Only widen the shot around a modeled gate crossing.
+      const width=runs[Number(incoming)].info.portal?.width??0;
+      const range=p.range+weight*(4.4+Math.max(0,spec.length-6.57,width-5));
       const aim=bodies[1].position.clone();
       if(p.action==='ladder') {
         const span=Math.sin(Math.PI*p.sled);
@@ -553,7 +557,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       // The tree row alongside the One Bailey surface bay hides the cab
       // from the standard side. Follow the open side through the bend.
       const openSide=origin==='onebailey'?1.32*p.outbound:0;
-      camera(view,aim,p.angle+openSide+(incoming?1.28:-.26)*weight,range,p.elevation-.23*weight);
+      camera(view,aim,p.angle+openSide+(incoming?1.28:-.26)*weight,range,p.elevation-.14*weight);
     }
     return {info:{duration,chapters,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
   };

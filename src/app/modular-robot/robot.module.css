@@ -1551,6 +1551,11 @@
 .truckTrial > p { margin:0 0 12px; font-size:14px; color:var(--muted); }
 .truckTrial .replayControls select { padding:6px; border:0; font-size:12px; }
 .truckHost { position:absolute; inset:0; }
+/* The same model dimensions appear below the viewer on narrow screens. */
+@media (max-width:700px) {
+  .truckTrial .journeySource { display:none; }
+  .truckTrial .journeyStageLabel { max-width:calc(100% - 28px); font-size:.77rem; }
+}
 .journeyChapters { align-items:center; font-size:.8rem; }
 .journeyChapters select { padding:7px 12px; }
 .journeyChapters :disabled { opacity:.55; }

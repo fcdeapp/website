@@ -16,6 +16,7 @@ type Routes = {gate:number[]; worldCount:number; trials:Trial[]};
 type Viewer = {
   render:(fraction:number,mode:string)=>void;
   gateFraction:number;
+  portal?:{width:number;height:number};
   gate:()=>void;
   view:(overview:boolean)=>void;
   zoom:(factor:number)=>void;
@@ -54,6 +55,7 @@ function Stage({site,spec,routes,trial,en,retry}:{
   const [viewer,setViewer]=useState<Viewer>();
   const [error,setError]=useState(false);
   const [progress,setProgress]=useState(0);
+  const [gateView,setGateView]=useState(false);
   const [playing,setPlaying]=useState(false);
   const [speed,setSpeed]=useState(1);
   const [mode,setMode]=useState("closed");
@@ -97,7 +99,12 @@ function Stage({site,spec,routes,trial,en,retry}:{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[playing,seconds,speed]);
 
-  function seek(value:number) {
+  function drivingView(overview=false) {
+    viewer?.view(overview);
+    setGateView(false);
+  }
+  function seek(value:number,follow=false) {
+    if(gateView||follow)drivingView();
     setMode("closed");
     setPlaying(false);
     setProgress(value);
@@ -106,16 +113,22 @@ function Stage({site,spec,routes,trial,en,retry}:{
     : !complete ? (inbound ? t("단지 진입","Site access") : t("하역장 접근","Loading area"))
     : allowed ? t("목표 도착","Target reached") : trial.status==="dock" ? t("도착 · 전개 제한","Opening blocked")
     : t("제한 직전 정지","Last allowed pose");
+  const title=gateView
+    ? siteName(site,en)+" · "+(site.crosses_portal?t("문주 · 가정 모델","Gate · Assumed model"):t("지하 문주 · 가정 모델","Underground gate · Assumed model"))
+    : stage+" · "+(progress*trial.travel).toFixed(1)+" m";
   return <>
     <div className={s.journeyStage}>
-      <div ref={host} className={s.truckHost} role="img" aria-label={siteName(site,en)+" · "+spec.id+" · "+stage}/>
+      <div ref={host} className={s.truckHost} role="img" aria-label={gateView?title:siteName(site,en)+" · "+spec.id+" · "+stage}/>
       {error ? <p role="alert">{t("3D 자료를 열 수 없습니다.","Unable to open 3D data.")} <button onClick={retry}>{t("다시 시도","Retry")}</button></p>
         : !viewer ? <p role="status">{t("단지와 차량을 불러오고 있습니다.","Loading site and vehicle…")}</p>
         : <>
-          <span className={s.journeyStageLabel} data-stop={complete&&!allowed}>{stage} · {(progress*trial.travel).toFixed(1)} m</span>
+          <span className={s.journeyStageLabel} data-stop={!gateView&&complete&&!allowed}>{title}</span>
+          {gateView&&viewer.portal&&<span className={s.journeySource}>
+            {t("안폭","Width")} {viewer.portal.width.toFixed(2)} m · {t("유효 높이","Height")} {viewer.portal.height.toFixed(2)} m
+          </span>}
           <div className={s.journeyCamera}>
-            <button disabled={!trial.count} onClick={()=>viewer.view(false)}>{t("차량 시점","Follow")}</button>
-            <button disabled={!trial.count} onClick={()=>viewer.view(true)}>{t("경로 전체","Overview")}</button>
+            <button disabled={!trial.count&&!gateView} onClick={()=>drivingView()}>{t("차량 시점","Follow")}</button>
+            <button disabled={!trial.count} onClick={()=>drivingView(true)}>{t("경로 전체","Overview")}</button>
             <button aria-label={t("축소","Zoom out")} onClick={()=>viewer.zoom(.8)}><Minus size={16}/></button>
             <button aria-label={t("확대","Zoom in")} onClick={()=>viewer.zoom(1.25)}><Plus size={16}/></button>
           </div>
@@ -124,6 +137,7 @@ function Stage({site,spec,routes,trial,en,retry}:{
     <div className={s.replayControls}>
       <button disabled={!ready} aria-label={playing?t("일시정지","Pause"):t("재생","Play")} onClick={()=>{
         if (complete) seek(0);
+        else if(gateView)drivingView();
         setPlaying(!playing);
       }}>{playing?<Pause size={18}/>:<Play size={18}/>}</button>
       <input type="range" min={0} max={1} step="any" value={progress} disabled={!ready}
@@ -135,10 +149,13 @@ function Stage({site,spec,routes,trial,en,retry}:{
       <button disabled={!ready} aria-label={t("처음으로","Reset")} onClick={()=>seek(0)}><RotateCcw size={16}/></button>
     </div>
     <div className={s.journeyChapters}>
-      {inbound&&<button disabled={!ready} onClick={()=>{setPlaying(false);viewer?.gate()}}>{t("문주 보기","Gate view")}</button>}
-      {inbound&&site.crosses_portal&&<button disabled={!ready} onClick={()=>{viewer?.view(false);if(viewer)seek(viewer.gateFraction)}}>{t("문주 근접 지점","Nearest to gate")}</button>}
-      <button disabled={!ready} onClick={()=>{viewer?.view(false);seek(1)}}>{t("판정 지점","Last allowed pose")}</button>
-      <select aria-label={t("도착 후 전개","Vehicle configuration")} disabled={!viewer||!complete||!allowed}
+      {inbound&&<button disabled={!viewer?.portal} aria-pressed={gateView} onClick={()=>{
+        if(gateView){drivingView();return;}
+        setPlaying(false);viewer?.gate();setGateView(true);
+      }}>{site.crosses_portal?t("문주 보기","Gate view"):t("지하 문주 보기","Underground gate view")}</button>}
+      {inbound&&site.crosses_portal&&<button disabled={!ready} onClick={()=>{if(viewer)seek(viewer.gateFraction,true)}}>{t("문주 근접 지점","Nearest to gate")}</button>}
+      <button disabled={!ready} onClick={()=>{seek(1,true)}}>{t("판정 지점","Last allowed pose")}</button>
+      <select aria-label={t("도착 후 전개","Vehicle configuration")} disabled={!viewer||gateView||!complete||!allowed}
         value={mode} onChange={e=>setMode(e.target.value)}>
         {spec.modes.map(key=><option value={key} key={key}>{modes[key]}</option>)}
       </select>
@@ -154,7 +171,13 @@ function Stage({site,spec,routes,trial,en,retry}:{
       </div>
       <div><h3>{numberOf(spec.id)} · {en ? englishNames[fleet.indexOf(spec)] : spec.name}</h3>
         <p>{t("차량 길이","Length")} {spec.length} m · {t("적재함 바닥","Deck")} {spec.deck} m</p>
-        {inbound&&<p>{site.crosses_portal ? t("문주 수직 여유","Gate headroom")+" "+site.overhead[fleet.indexOf(spec)]+" mm"
+        {inbound&&viewer?.portal&&<p>
+          {site.crosses_portal?t("가정 문주","Assumed gate"):t("가정 지하 문주","Assumed underground gate")}
+          {" · "}{t("안폭","Clear width")} {viewer.portal.width.toFixed(2)} m
+          {" · "}{t("유효 높이","Clear height")} {viewer.portal.height.toFixed(2)} m
+          <br/>{t("진입 시험에 사용한 치수입니다. 현장 실측은 확인되지 않았습니다.","These dimensions come from the access model. Site measurements are unverified.")}
+        </p>}
+        {inbound&&<p>{site.crosses_portal ? t("모델 기준 문주 수직 여유","Modeled gate clearance")+" "+site.overhead[fleet.indexOf(spec)]+" mm"
           : t("지상 사다리차 작업 구역 · 지하 게이트 미경유","Ground-level ladder truck area · Skips underground gate")}</p>}
         <p>{en ? site.trees+" trees · "+site.landscape+" landscape parts" : "수목 "+site.trees+"그루 · 조경 부재 "+site.landscape+"개"}</p>
       </div>
@@ -195,7 +218,7 @@ function Access({site,en,vehicle,onVehicle}:{site:Site;en:boolean;vehicle:number
       {failed ? <p role="alert">{t("경로를 불러올 수 없습니다.","Unable to load trial.")} <button onClick={reload}>{t("다시 시도","Retry")}</button></p>
         : !routes||!trial ? <div className={s.journeyStage} role="status">{t("경로를 불러오고 있습니다.","Loading trial…")}</div>
         : <>
-          {["arc_left","arc_right","reverse4m"].includes(trial.approach)&&<p>{t("하역장 근처에서 출발한 별도 시험입니다. 정문 진입 경로와 이어지지 않습니다.","This independent trial starts near the loading area. It has no connection to the gate route.")}</p>}
+          {["arc_left","arc_right","reverse4m"].includes(trial.approach)&&<p>{t("하역장 근처에서 출발한 별도 시험입니다. 기준 진입 경로와 이어지지 않습니다.","This independent trial starts near the loading area. It has no connection to the gate route.")}</p>}
           <Stage key={[vehicle,path,retry].join("-")} {...{site,spec,routes,trial,en}} retry={reload}/>
         </>}
     </div>

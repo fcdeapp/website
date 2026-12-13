@@ -1,5 +1,6 @@
 import * as T from './three.module.min.js';
 
+import {gateAssembly,gateFraming,entranceRamp} from './gate-v125.js';
 import {batches,illuminate,loadSurfaces,surface,surfaceTexture} from './surfaces.js';
 
 const base = '/modular-robot/journey/';
@@ -132,92 +133,6 @@ export function buildTruck(data,material) {
   return {truck,setMode};
 }
 
-// Illustrative name inlay on the measured beam. Keep each gantry's true
-// width and headroom, including the portals exported as separate flanges.
-function gateName(scene,info) {
-  if(!info?.lintel||typeof document==='undefined')return;
-  const names={onebailey:'래미안 원베일리',hannam:'한남더힐',eunma:'은마아파트',
-    apgujeong:'압구정 현대',bangbae_grand_xi:'방배그랑자이',jamsil:'잠실주공 5단지',
-    mokdong:'목동신시가지 7단지',towerpalace:'타워팰리스',olympic:'올림픽선수기자촌'};
-  const title=names[info.source.replace(/_\d+$/,'')];
-  if(!title)return;
-  const [x,y,z,w,d,h]=info.lintel;
-  const canvas=document.createElement('canvas');
-  canvas.height=128;
-  canvas.width=Math.round(canvas.height*Math.max(w,d)/h);
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  ctx.fillStyle='#554f48';
-  ctx.fillRect(0,0,canvas.width,128);
-  ctx.fillStyle='#eee9de';
-  ctx.fillRect(0,0,canvas.width,6);
-  ctx.font='600 76px sans-serif';
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(title,canvas.width/2,65);
-  const map=new T.CanvasTexture(canvas);
-  map.colorSpace=T.SRGBColorSpace;
-  map.anisotropy=4;
-  const mat=new T.MeshStandardMaterial({map,roughness:.54});
-  mat.addEventListener('dispose',()=>map.dispose());
-  for(const side of [-1,1]) {
-    const sign=new T.Mesh(new T.PlaneGeometry(Math.max(w,d),h*.91),mat);
-    sign.rotation.order='ZXY';
-    sign.rotation.x=Math.PI/2;
-    sign.rotation.z=(side<0?Math.PI:0)+(w>d?0:Math.PI/2);
-    sign.position.set(x+(w>d?0:side*(w/2+.003)),y-(w>d?side*(d/2+.003):0),z);
-    scene.add(sign);
-  }
-}
-
-// Finish the simplified gate solids inside their measured local envelopes.
-function gateDetails(scene,rows) {
-  const box=new T.BoxGeometry(1,1,1),finishes=new Map();
-  function add(parent,finish,w,d,h,x,y,z) {
-    if(!finishes.has(finish))finishes.set(finish,
-      finish==='glass'?new T.MeshStandardMaterial({color:'#405762',roughness:.19,metalness:.35}):
-      surface('metal',finish));
-    const mesh=new T.Mesh(box,finishes.get(finish));
-    mesh.position.set(x,y,z);
-    mesh.scale.set(w,d,h);
-    mesh.castShadow=mesh.receiveShadow=true;
-    parent.add(mesh);
-  }
-  return (i,kind)=>{
-    const [x,y,z]=rows.subarray(i+8,i+11);
-    const part=new T.Group(),m=i+11;
-    part.matrix.set(
-      rows[m],rows[m+1],rows[m+2],rows[i+5],
-      rows[m+3],rows[m+4],rows[m+5],rows[i+6],
-      rows[m+6],rows[m+7],rows[m+8],rows[i+7],0,0,0,1);
-    part.matrixAutoUpdate=false;
-    scene.add(part);
-    const trim='#404447',stone='#bbb8af';
-    if(kind==='booth') {
-      const a=-z*.28,b=z-.25;
-      add(part,stone,2*x-.08,2*y-.08,z+a,0,0,(a-z)/2);
-      add(part,'glass',2*x-.14,2*y-.14,b-a,0,0,(a+b)/2);
-      add(part,trim,2*x,2*y,.07,0,0,a);
-      add(part,trim,2*x-.06,2*y-.06,.065,0,0,b+.0325);
-      add(part,stone,2*x,2*y,.185,0,0,z-.0925);
-      for(const side of [-1,1])for(const t of [-1,0,1]) {
-        add(part,trim,.064,.064,b-a,side*(x-.058),t*(y-.058),(a+b)/2);
-        if(t===0)add(part,trim,.064,.064,b-a,0,side*(y-.058),(a+b)/2);
-      }
-    } else if(kind==='arm') {
-      const n=Math.ceil(z/.24);
-      for(let j=0;j<n;j++)add(part,j%2?'#b84c37':'#edece7',2*x,2*y,2*z/n,0,0,z*((2*j+1)/n-1));
-    } else if(kind==='glass')add(part,'glass',2*x,2*y,2*z,0,0,0);
-    else if(z>Math.max(x,y)){
-      add(part,trim,2*x-.012,2*y-.012,2*z,0,0,0);
-      const n=Math.ceil(2*z/.82);
-      for(let j=0;j<n;j++)add(part,stone,2*x,2*y,2*z/n-.012,0,0,z*((2*j+1)/n-1));
-    } else {
-      add(part,'#676763',2*x,2*y,2*z-.065,0,0,.0325);
-      add(part,trim,2*x-.035,2*y-.035,.065,0,0,.0325-z);
-    }
-  };
-}
-
 // The route scene moves around the truck. Project detail in the fixed site
 // frame so foliage never swims against the road while cornering.
 function planting(leaf) {
@@ -265,8 +180,9 @@ function branchMatrix(rows,i,stems) {
 }
 
 export function buildSite(scene,rows,highlight,material,track,clear,info,guide=true) {
-  gateName(scene,info);
-  const detail=gateDetails(scene,rows);
+  const gate=info?.portal?gateAssembly(info,highlight):null;
+  if(gate)scene.add(gate);
+  if(info?.portal?.ramp?.length)scene.add(entranceRamp(info,highlight));
   const tag=i=>info?.parts[rows[i]];
   // The Hannam lawn and road share the same top plane at -1.60 m.
   // Bias the lawn's depth buffer only, keeping every surveyed transform intact.
@@ -277,11 +193,9 @@ export function buildSite(scene,rows,highlight,material,track,clear,info,guide=t
   for (let i=0;i<rows.length;i+=20) {
     const type=rows[i+1];
     const kind=tag(i);
-    if(!type&&kind&&kind!=='road'&&rows[i]!==highlight&&
-        (kind!=='frame'||Math.min(rows[i+8],rows[i+9],rows[i+10])>.08)){
-      detail(i,kind);
-      continue;
-    }
+    // The dedicated gate group includes the recorded hardware omitted by
+    // the route LOD. Skip its older proxies exactly once, for every shape.
+    if(gate&&kind&&kind!=='road')continue;
     const [r,g,b]=rows.subarray(i+2,i+5);
     if(boxedTrees&&!type&&Math.abs(r-.46)<.001&&Math.abs(g-.31)<.001&&Math.abs(b-.19)<.001) {
       const stem=Math.max(rows[i+8],rows[i+9])<.3&&rows[i+10]>1;
@@ -305,7 +219,7 @@ export function buildSite(scene,rows,highlight,material,track,clear,info,guide=t
     if(!group.length)return;
     const batch=new T.InstancedMesh(shapes[k],k===3 ? grass : material,group.length);
     group.forEach((i,j)=>place(batch,j,rows,i+5,rows.subarray(i+8,i+11),
-      rows[i]===highlight ? [1,.26,.08] : tag(i)==='frame' ? [.52,.52,.49] : k===4 ? [.33,.43,.25] : k===5||k===6 ? [.31,.25,.19] : rows.subarray(i+2,i+5)));
+      rows[i]===highlight ? [1,.26,.08] : k===4 ? [.33,.43,.25] : k===5||k===6 ? [.31,.25,.19] : rows.subarray(i+2,i+5)));
     if(!guide&&k>=4) {
       for(const [j,i] of group.entries()) {
         if(rows[i]===highlight)continue;
@@ -357,6 +271,7 @@ export function buildSite(scene,rows,highlight,material,track,clear,info,guide=t
   });
   marks.count=n;
   scene.add(marks);
+  return {gate,marks};
 }
 
 export async function mountTruck(host,site,spec,index,trial,signal,release='v122') {
@@ -371,10 +286,19 @@ export async function mountTruck(host,site,spec,index,trial,signal,release='v122
   const material=surface('enamel');
   const vehicle=model ? buildTruck(model,material) : null;
   if (vehicle) scene.add(vehicle.truck);
-  buildSite(scene,new Float32Array(world,0,start),trial.highlight,material,track,trial.count===trial.samples,info);
+  const {gate,marks}=buildSite(scene,new Float32Array(world,0,start),trial.highlight,material,track,trial.count===trial.samples,info);
+  const framing=gate?gateFraming(gate,info.portal,site):null;
   const sun=new T.DirectionalLight(0xfffcf4,2);
   sun.position.set(-6,-4,10);
-  scene.add(new T.HemisphereLight(0xffffff,0xc6d4e0,2.14),sun);
+  scene.add(new T.HemisphereLight(0xffffff,0xc6d4e0,2.14),sun,sun.target);
+  if(framing) {
+    const edge=framing.span.length()*.75;
+    sun.shadow.mapSize.set(1024,1024);
+    Object.assign(sun.shadow.camera,{left:-edge,right:edge,bottom:-edge,top:edge,near:.25,far:60});
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias=.006;
+    sun.shadow.bias=-.0002;
+  }
   const camera=new T.PerspectiveCamera(43,1,.06,800);
   camera.up.set(0,0,1);
   const renderer=new T.WebGLRenderer({antialias:true});
@@ -396,9 +320,8 @@ export async function mountTruck(host,site,spec,index,trial,signal,release='v122
     let distance=Math.max(14,spec.length*1.94)*Math.max(1,1/camera.aspect);
     let aim=target;
     if(gateView) {
-      const [x,y,z,w,d]=info.lintel;
-      aim=new T.Vector3(x,y,z-1.35);
-      distance=Math.max(11,w*1.55,d*1.55)/Math.min(1,camera.aspect);
+      aim=framing.center;
+      distance=framing.distance(camera,az,elevation);
     } else if (overview) {
       aim=track.bounds.getCenter(new T.Vector3());
       const span=track.bounds.getSize(new T.Vector3());
@@ -409,7 +332,8 @@ export async function mountTruck(host,site,spec,index,trial,signal,release='v122
       .multiplyScalar(distance/zoom).add(aim);
     camera.lookAt(aim);
     foreground.normal.subVectors(aim,camera.position).normalize();
-    foreground.constant=(overview?distance/zoom:Math.min(6,.68*distance/zoom))-foreground.normal.dot(aim);
+    const cut=gateView?framing.depth(foreground.normal)+.25:overview?distance/zoom:Math.min(6,.68*distance/zoom);
+    foreground.constant=cut-foreground.normal.dot(aim);
     renderer.render(scene,camera);
   }
   function render(fraction,mode) {
@@ -453,24 +377,42 @@ export async function mountTruck(host,site,spec,index,trial,signal,release='v122
       if (obj.material && obj.material!==material) obj.material.dispose();
     });
     material.dispose();
+    sun.shadow.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
     canvas.remove();
   },{once:true});
   render(0,'closed');
   resize();
-  return {render,gateFraction:track.gateFraction,
+  function inspect(active) {
+    gateView=active;
+    // The local B1 cut has no soil side faces. Use a dark inspection
+    // backdrop for those gaps rather than introducing fictional walls.
+    scene.background.setHex(active&&info?.portal?.ramp?.length?0x42484a:0xe9f0f2);
+    if(vehicle)vehicle.truck.visible=!active;
+    marks.visible=!active;
+    sun.castShadow=active;
+    sun.target.position.set(0,0,0);
+    if(active)sun.target.position.copy(framing.center);
+    sun.position.set(-6,-4,10).add(sun.target.position);
+    if(active){
+      // Light the approach side and keep the shadow volume around the gate.
+      const angle=framing.az-.68;
+      sun.position.set(-10*Math.cos(angle),-10*Math.sin(angle),14).add(framing.center);
+    }
+  }
+  return {render,gateFraction:track.gateFraction,portal:info?.portal,
     gate(){
-      if(!info?.lintel)return;
-      gateView=true;
+      if(!framing)return;
+      inspect(true);
       overview=false;
-      az=info.lintel[3]>info.lintel[4]?1.22:.35;
+      az=framing.az;
       elevation=.26;
       zoom=1;
       draw();
     },
     view(all) {
-      gateView=false;
+      inspect(false);
       overview=all && !!trial.count;
       az=overview ? Math.PI/2 : initial;
       elevation=overview ? 1.51 : .51;
