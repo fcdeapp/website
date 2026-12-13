@@ -15,7 +15,8 @@ export function translate(text: string, lang: Language) {
 }
 /** Translate visible text and accessible labels through the same explicit catalogue. Numbers and IDs are untouched. */
 export function localize(node: ReactNode, lang: Language): ReactNode {
-  if (lang === "ko") return node;
+  // Use the same Children.map keys in both languages so the active trial,
+  // camera and playback survive a language change.
   if (typeof node === "string") return translate(node, lang);
   if (!isValidElement(node)) return node;
   const element = node as ReactElement<{

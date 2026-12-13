@@ -1556,3 +1556,33 @@
   .journeySelectors select { width:100%; }
 }
 .journeyBenchScrubber { display:grid; max-width:480px; gap:8px; padding-block:12px; }
+.truckStats { display:flex; gap:12px 40px; flex-wrap:wrap; margin:24px 0; padding:16px 0; border-block:1px solid var(--rule); }
+.truckStats span { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:14px; }
+.truckStats strong { font-size:22px; color:var(--ink); font-weight:500; font-variant-numeric:tabular-nums; }
+.truckControls { display:grid; grid-template-columns:1fr 1.2fr 1.6fr; gap:16px; scroll-margin-top:96px; }
+.truckControls > label { display:grid; gap:6px; font-size:.88rem; min-width:0; }
+.truckControls select, .journeyChapters select { min-width:0; max-width:100%; border:1px solid #dce1dd; border-radius:12px; padding:10px 12px; font:inherit; color:inherit; background:#f8f9f7; }
+.truckTrial { grid-column:1/-1; min-width:0; }
+.truckTrial > p { margin:0 0 12px; font-size:14px; color:var(--muted); }
+.truckTrial .replayControls select { padding:6px; border:0; font-size:12px; }
+.truckHost { position:absolute; inset:0; }
+.journeyChapters { align-items:center; font-size:.8rem; }
+.journeyChapters select { padding:7px 12px; }
+.journeyChapters :disabled { opacity:.55; }
+.truckTable { min-width:820px; white-space:nowrap; }
+.truckTable th, .truckTable td { padding:8px; text-align:center; }
+.truckTable th:first-child { position:sticky; left:0; text-align:left; background:var(--paper); }
+.truckTable thead th { padding-block:14px; font-size:13px; }
+.truckTable thead th:first-child { background:#f7f8f9; }
+.truckTable button { width:100%; min-height:38px; border-radius:12px; color:#933d22; background:#fff3ed; padding:6px 10px; font:inherit; cursor:pointer; }
+.truckTable button[data-clear=true] { background:#eff5f1; color:#255442; }
+.truckTable button:hover, .truckTable button[aria-pressed=true] { box-shadow:inset 0 0 0 1px currentColor; }
+@media(max-width:760px) {
+  .truckControls { grid-template-columns:1fr 1.4fr; gap:10px; }
+  .truckControls > label:nth-child(3) { grid-column:1/-1; }
+  .truckStats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .truckStats span { display:grid; gap:4px; font-size:12px; line-height:1.4; align-content:space-between; }
+  .truckStats strong { font-size:20px; }
+  .truckControls select { font-size:13px; padding-inline:7px; }
+  .truckTable th, .truckTable td { padding:6px 4px; }
+}

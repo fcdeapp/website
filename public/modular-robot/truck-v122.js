@@ -1,0 +1,258 @@
+import * as T from './three.module.min.js';
+
+const base = '/modular-robot/journey/v122/';
+const rad = Math.PI / 180;
+const {clamp,lerp} = T.MathUtils;
+const offset = ([x,y,z,yaw,pitch],d) => new T.Vector3(
+  x + d*Math.cos(yaw*rad)*Math.cos(pitch*rad),
+  y + d*Math.sin(yaw*rad)*Math.cos(pitch*rad),
+  z - d*Math.sin(pitch*rad)
+);
+
+// Each run is independent. The exported track ends at the last allowed sample.
+export function makeTrack(poses,spec,gate) {
+  const points = [], distances = [], bounds = new T.Box3();
+  let distance=0, nearest=Infinity, atGate=0;
+  for (let i=0;i<poses.length;i+=5) {
+    const pose=poses.subarray(i,i+5);
+    const rear=offset(pose,spec.axle), center=offset(pose,spec.length/2);
+    const gap=Math.hypot(center.x-gate[0],center.y-gate[1]);
+    if (points.length) {
+      const prev=points.at(-1);
+      distance+=Math.hypot(rear.x-prev.x,rear.y-prev.y);
+    }
+    if (gap<nearest) { nearest=gap; atGate=distance; }
+    bounds.expandByPoint(center);
+    points.push(rear);
+    distances.push(distance);
+  }
+  function sample(fraction) {
+    if (!points.length) return null;
+    let lo=0, hi=points.length-1;
+    if (fraction>=1) return poses.subarray(hi*5,hi*5+5);
+    if (fraction<=0 || !hi) return poses.subarray(0,5);
+    const target=distance*fraction;
+    while (hi-lo>1) {
+      const mid=(lo+hi)>>1;
+      if (distances[mid]<=target) lo=mid;
+      else hi=mid;
+    }
+    const alpha=(target-distances[lo])/(distances[hi]-distances[lo] || 1);
+    const a=lo*5,b=hi*5;
+    const yaw=T.MathUtils.euclideanModulo(poses[b+3]-poses[a+3]+180,360)-180;
+    return [lerp(poses[a],poses[b],alpha),lerp(poses[a+1],poses[b+1],alpha),
+      lerp(poses[a+2],poses[b+2],alpha),poses[a+3]+yaw*alpha,lerp(poses[a+4],poses[b+4],alpha)];
+  }
+  return {points,distances,bounds,sample,gateFraction:distance ? atGate/distance : 0};
+}
+
+async function read(name,signal) {
+  const response=await fetch(base+name+'.bin',{signal});
+  if (!response.ok) throw new Error('Truck replay data unavailable');
+  return response.arrayBuffer();
+}
+
+// Only keep the current vehicle in memory when switching sites or approaches.
+let cached;
+async function loadModel(id,signal) {
+  if (cached?.id===id) return cached.data;
+  let data=await read(id,signal);
+  if (new DataView(data).getUint16(0)===0x1f8b) {
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+    data=await new Response(stream).arrayBuffer();
+  }
+  signal.throwIfAborted();
+  cached={id,data};
+  return data;
+}
+
+const matrix=new T.Matrix4(), color=new T.Color();
+function place(mesh,index,data,at,scale,rgb) {
+  const x=scale?.[0]??1,y=scale?.[1]??1,z=scale?.[2]??1;
+  const m=scale ? at+6 : at+3;
+  mesh.setMatrixAt(index,matrix.set(
+    data[m]*x,data[m+1]*y,data[m+2]*z,data[at],
+    data[m+3]*x,data[m+4]*y,data[m+5]*z,data[at+1],
+    data[m+6]*x,data[m+7]*y,data[m+8]*z,data[at+2],
+    0,0,0,1
+  ));
+  mesh.setColorAt(index,color.setRGB(rgb[0],rgb[1],rgb[2],T.SRGBColorSpace));
+}
+
+export function buildTruck(data,material) {
+  const length=new DataView(data).getUint32(0,true);
+  const header=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,length)));
+  const {vertices,counts,modes}=header;
+  let start=4+length;
+  const vertex=new T.InterleavedBuffer(new Float32Array(data,start,6*vertices),6);
+  start+=vertices*24;
+  const index=new T.BufferAttribute(new Uint32Array(data,start,counts.reduce((a,b)=>a+b)),1);
+  start+=index.count*4;
+  const frames={};
+  for (const [mode,sizes] of Object.entries(modes)) {
+    frames[mode]=new Float32Array(data,start,sizes.reduce((a,b)=>a+b)*15);
+    start+=frames[mode].byteLength;
+  }
+  const truck=new T.Group();
+  let first=0;
+  counts.forEach((count,i)=>{
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.InterleavedBufferAttribute(vertex,3,0));
+    g.setAttribute('normal',new T.InterleavedBufferAttribute(vertex,3,3));
+    g.setIndex(index);
+    g.setDrawRange(first,count);
+    first+=count;
+    const mesh=new T.InstancedMesh(g,material,modes.closed[i]);
+    // Shared vertex/index buffers cover all the parts, not an individual part.
+    mesh.frustumCulled=false;
+    mesh.boundingSphere=new T.Sphere(new T.Vector3(),12);
+    truck.add(mesh);
+  });
+  let active;
+  function setMode(name) {
+    if (active===name) return;
+    const rows=frames[name];
+    let at=0;
+    for (const mesh of truck.children) {
+      for (let i=0;i<mesh.count;i++,at+=15) {
+        place(mesh,i,rows,at,null,rows.subarray(at+12,at+15));
+      }
+      mesh.instanceMatrix.needsUpdate=true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate=true;
+    }
+    active=name;
+  }
+  setMode('closed');
+  return {truck,setMode};
+}
+
+function buildSite(scene,rows,highlight,material,track,clear) {
+  // The Hannam lawn and road share the same top plane at -1.60 m.
+  // Bias the lawn's depth buffer only, keeping every surveyed transform intact.
+  const grass=new T.MeshLambertMaterial({polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:3});
+  const groups=[[],[],[],[]];
+  for (let i=0;i<rows.length;i+=20) {
+    const type=rows[i+1];
+    const lawn=type===0 && rows[i+10]<.5 && rows[i+3]>rows[i+2]+.05 && rows[i+3]>rows[i+4];
+    groups[lawn ? 3 : type].push(i);
+  }
+  const box=new T.BoxGeometry(2,2,2);
+  const shapes=[box,new T.CylinderGeometry(1,1,2,20).rotateX(Math.PI/2),new T.SphereGeometry(1,14,10),box];
+  groups.forEach((group,k)=>{
+    const batch=new T.InstancedMesh(shapes[k],k===3 ? grass : material,group.length);
+    group.forEach((i,j)=>place(batch,j,rows,i+5,rows.subarray(i+8,i+11),
+      rows[i]===highlight ? [1,.26,.08] : rows.subarray(i+2,i+5)));
+    scene.add(batch);
+  });
+  let last=-1;
+  const marks=new T.InstancedMesh(shapes[2],new T.MeshBasicMaterial(),track.points.length);
+  let n=0;
+  track.points.forEach((p,i)=>{
+    const end=i===track.points.length-1;
+    if (!end && track.distances[i]-last<.55) return;
+    last=track.distances[i];
+    const r=end ? .20 : .085;
+    marks.setMatrixAt(n,matrix.makeScale(r,r,r).setPosition(p.x,p.y,p.z+.09));
+    marks.setColorAt(n++,color.set(end&&!clear ? 0xfb5025 : 0x22eac0));
+  });
+  marks.count=n;
+  scene.add(marks);
+}
+
+export async function mountTruck(host,site,spec,index,trial,signal) {
+  const [world,model]=await Promise.all([read(site+'-routes',signal),trial.count && loadModel(spec.id,signal)]);
+  signal.throwIfAborted();
+  const start=index.worldCount*20;
+  const poses=new Float32Array(world,4*(start+trial.offset*5),trial.count*5);
+  const track=makeTrack(poses,spec,index.gate);
+  const scene=new T.Scene();
+  scene.background=new T.Color(0xe9f0f2);
+  const material=new T.MeshLambertMaterial();
+  const vehicle=model ? buildTruck(model,material) : null;
+  if (vehicle) scene.add(vehicle.truck);
+  buildSite(scene,new Float32Array(world,0,start),trial.highlight,material,track,trial.count===trial.samples);
+  const sun=new T.DirectionalLight(0xfffcf4,2);
+  sun.position.set(-6,-4,10);
+  scene.add(new T.HemisphereLight(0xffffff,0xc6d4e0,2.14),sun);
+  const camera=new T.PerspectiveCamera(43,1,.06,800);
+  camera.up.set(0,0,1);
+  const renderer=new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
+  const canvas=renderer.domElement;
+  host.append(canvas);
+  const target=new T.Vector3().fromArray(trial.focus || [0,0,0]);
+  // Tower Palace has a façade directly behind the usual left-hand camera.
+  const initial=site==='towerpalace' ? -2.2 : 2.2;
+  let heading=0,az=initial,elevation=.51,zoom=1,overview=false,drag;
+  function draw() {
+    let distance=Math.max(14,spec.length*1.94)*Math.max(1,1/camera.aspect);
+    let aim=target;
+    if (overview) {
+      aim=track.bounds.getCenter(new T.Vector3());
+      const span=track.bounds.getSize(new T.Vector3());
+      distance=1.5*Math.max(span.y+14,(span.x+14)/camera.aspect);
+    }
+    const angle=overview ? az : heading+az;
+    camera.position.set(-Math.cos(angle)*Math.cos(elevation),-Math.sin(angle)*Math.cos(elevation),Math.sin(elevation))
+      .multiplyScalar(distance/zoom).add(aim);
+    camera.lookAt(aim);
+    renderer.render(scene,camera);
+  }
+  function render(fraction,mode) {
+    const pose=track.sample(fraction);
+    if (pose) {
+      vehicle.setMode(fraction===1 && trial.status==='clear' ? mode : 'closed');
+      vehicle.truck.position.fromArray(pose);
+      heading=pose[3]*rad;
+      vehicle.truck.rotation.set(0,pose[4]*rad,heading,'ZYX');
+      target.copy(offset(pose,spec.length/2));
+      target.z+=1.3;
+    }
+    draw();
+  }
+  function resize() {
+    const w=host.clientWidth,h=host.clientHeight;
+    if (!w || !h) return;
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);
+    draw();
+  }
+  const observer=new ResizeObserver(resize);
+  observer.observe(host);
+  canvas.addEventListener('pointerdown',event=>{
+    canvas.setPointerCapture(event.pointerId);
+    drag={x:event.clientX,y:event.clientY,az,elevation};
+  },{signal});
+  canvas.addEventListener('pointermove',event=>{
+    if (!drag) return;
+    az=drag.az-(event.clientX-drag.x)*.008;
+    elevation=clamp(drag.elevation+(event.clientY-drag.y)*.007,.06,1.56);
+    draw();
+  },{signal});
+  canvas.addEventListener('lostpointercapture',()=>{drag=null;},{signal});
+  signal.addEventListener('abort',()=>{
+    observer.disconnect();
+    scene.traverse(obj=>{
+      if (obj.isInstancedMesh) obj.dispose();
+      obj.geometry?.dispose();
+      if (obj.material && obj.material!==material) obj.material.dispose();
+    });
+    material.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    canvas.remove();
+  },{once:true});
+  render(0,'closed');
+  resize();
+  return {render,gateFraction:track.gateFraction,
+    view(all) {
+      overview=all && !!trial.count;
+      az=overview ? Math.PI/2 : initial;
+      elevation=overview ? 1.51 : .51;
+      zoom=1;
+      draw();
+    },
+    zoom(factor) { zoom=clamp(zoom*factor,.45,3); draw(); }
+  };
+}

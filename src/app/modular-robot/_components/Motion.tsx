@@ -56,7 +56,7 @@ export function useScrollReveal(root: React.RefObject<HTMLElement | null>, key?:
     const html = document.documentElement, previous = html.style.scrollBehavior;
     html.style.scrollBehavior = "smooth";
     return () => { timers.forEach(clearTimeout); io.disconnect(); mo.disconnect(); host.removeAttribute("data-motion"); html.style.scrollBehavior = previous; };
-    // key: the language catalogue re-keys the tree, which remounts the host element.
+    // Rescan after a language change because translated text can shift the layout.
   }, [root, key]);
 }
 
@@ -106,9 +106,9 @@ export function HeroVisual({ children }: { children: ReactNode }) {
       <motion.div
         ref={ref}
         className={s.heroVisual}
-        initial={reduce ? false : { clipPath: "inset(14% 8% 14% 8% round 32px)", opacity: 0 }}
+        initial={{ clipPath: "inset(14% 8% 14% 8% round 32px)", opacity: 0 }}
         animate={{ clipPath: "inset(0% 0% 0% 0% round 32px)", opacity: 1 }}
-        transition={{ duration: 1.3, ease, delay: 0.15 }}
+        transition={reduce ? { duration: 0 } : { duration: 1.3, ease, delay: 0.15 }}
         onPointerMove={(e) => {
           if (reduce || e.pointerType !== "mouse") return;
           const r = e.currentTarget.getBoundingClientRect();

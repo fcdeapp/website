@@ -1,0 +1,827 @@
+{
+  "version": "1.2.2",
+  "boards": {
+    "pod": {
+      "kicad": "10.0.8",
+      "nets": 24,
+      "netlist_matches_pinmap_and_ipc": true,
+      "erc": 0,
+      "drc": 0,
+      "parity": 0,
+      "unconnected": 0,
+      "boards": 4,
+      "size": [
+        52,
+        68
+      ],
+      "layers": 2,
+      "thickness": 1.6,
+      "components": [
+        {
+          "ref": "J1 J2 J3 J4 J5 J6 J7 J8 J9 J10 J11 J12",
+          "value": "B4B-PH-K-S",
+          "count": 12,
+          "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+          "total": 48
+        }
+      ]
+    },
+    "encoder": {
+      "kicad": "10.0.8",
+      "nets": 12,
+      "netlist_matches_pinmap_and_ipc": true,
+      "erc": 0,
+      "drc": 0,
+      "parity": 0,
+      "unconnected": 0,
+      "boards": 4,
+      "size": [
+        52,
+        32
+      ],
+      "layers": 2,
+      "thickness": 1.6,
+      "components": [
+        {
+          "ref": "C1",
+          "value": "100n",
+          "count": 1,
+          "footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "total": 4
+        },
+        {
+          "ref": "C2",
+          "value": "1u",
+          "count": 1,
+          "footprint": "Capacitor_SMD:C_0805_2012Metric",
+          "total": 4
+        },
+        {
+          "ref": "J1 J2",
+          "value": "B4B-PH-K-S",
+          "count": 2,
+          "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+          "total": 8
+        },
+        {
+          "ref": "J3",
+          "value": "B8B-PH-K-S",
+          "count": 1,
+          "footprint": "Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical",
+          "total": 4
+        },
+        {
+          "ref": "R1",
+          "value": "10k",
+          "count": 1,
+          "footprint": "Resistor_SMD:R_0805_2012Metric",
+          "total": 4
+        },
+        {
+          "ref": "R2 R3 R4 R5",
+          "value": "47k",
+          "count": 4,
+          "footprint": "Resistor_SMD:R_0805_2012Metric",
+          "total": 16
+        },
+        {
+          "ref": "U1",
+          "value": "SN74LVC125AD",
+          "count": 1,
+          "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+          "total": 4
+        }
+      ]
+    },
+    "carrier": {
+      "kicad": "10.0.8",
+      "nets": 16,
+      "netlist_matches_pinmap_and_ipc": true,
+      "erc": 0,
+      "drc": 0,
+      "parity": 0,
+      "unconnected": 0,
+      "boards": 2,
+      "size": [
+        52,
+        46
+      ],
+      "layers": 2,
+      "thickness": 1.6,
+      "components": [
+        {
+          "ref": "J1 J2 J3 J4 J5 J6 J7 J8",
+          "value": "B4B-PH-K-S",
+          "count": 8,
+          "footprint": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+          "total": 16
+        }
+      ]
+    }
+  },
+  "contacts": 320,
+  "optics": 16,
+  "sites": 9,
+  "samples": 76285,
+  "validated": false,
+  "vectors": 32,
+  "peakCounts": 6402,
+  "blender": {
+    "blender": "3.3.0",
+    "scenes": 11,
+    "C_frames": 15261,
+    "channels": 21,
+    "C_geometry_references": 123
+  },
+  "stroke": 20,
+  "pod": {
+    "envelope_mm": [
+      320,
+      184,
+      60
+    ],
+    "cover_solids": 23,
+    "reserve_solids": 30,
+    "board_solids": 25,
+    "lids": [
+      "Rear service grille",
+      "pod vent hatch",
+      "encoder vent hatch"
+    ],
+    "narrow_phase_pairs": 88,
+    "positive_volume_cover_intersections": 0,
+    "inside_reference_box": true,
+    "upper_clearance_mm": 26.405,
+    "leads": {
+      "connector_count": 15,
+      "deck_gap_mm": 3.0,
+      "minimum_floor_mm": 1.6,
+      "checked_against_shell_boards_other_reserves": true
+    }
+  },
+  "column": {
+    "envelope_mm": [
+      78,
+      1008,
+      62
+    ],
+    "cover_solids": 7,
+    "reserve_solids": 16,
+    "board_solids": 9,
+    "lids": [
+      "carrier vent hatch"
+    ],
+    "narrow_phase_pairs": 30,
+    "positive_volume_cover_intersections": 0,
+    "inside_reference_box": true,
+    "upper_clearance_mm": 27.405,
+    "leads": {
+      "connector_count": 8,
+      "deck_gap_mm": 9.0,
+      "minimum_floor_mm": 1.6,
+      "checked_against_shell_boards_other_reserves": true
+    }
+  },
+  "scenes": [
+    {
+      "scene": 3,
+      "site": "bangbae_grand_xi",
+      "name": "방배그랑자이",
+      "frames": 1784,
+      "passed": true,
+      "shift": [
+        -120,
+        -120
+      ],
+      "block": null,
+      "clearance": 19.0,
+      "steering": 90.831,
+      "samples": 8918,
+      "events": [],
+      "peak": 6300
+    },
+    {
+      "scene": 4,
+      "site": "apgujeong",
+      "name": "압구정",
+      "frames": 2063,
+      "passed": true,
+      "shift": [
+        0,
+        0
+      ],
+      "block": null,
+      "clearance": 28.55,
+      "steering": 90.8753,
+      "samples": 10315,
+      "events": [],
+      "peak": 5687
+    },
+    {
+      "scene": 5,
+      "site": "eunma",
+      "name": "은마",
+      "frames": 1632,
+      "passed": false,
+      "shift": [
+        0,
+        0
+      ],
+      "block": "eunma:unit:door_casing:E2_00776@0",
+      "clearance": 31.78,
+      "steering": 90.9053,
+      "samples": 8156,
+      "events": [],
+      "peak": 6313
+    },
+    {
+      "scene": 6,
+      "site": "hannam",
+      "name": "한남",
+      "frames": 2246,
+      "passed": true,
+      "shift": [
+        0,
+        0
+      ],
+      "block": null,
+      "clearance": 86.61,
+      "steering": 90.8711,
+      "samples": 11227,
+      "events": [],
+      "peak": 5261
+    },
+    {
+      "scene": 7,
+      "site": "jamsil",
+      "name": "잠실",
+      "frames": 1775,
+      "passed": true,
+      "shift": [
+        0,
+        0
+      ],
+      "block": null,
+      "clearance": 17.77,
+      "steering": 90.8107,
+      "samples": 8875,
+      "events": [],
+      "peak": 5219
+    },
+    {
+      "scene": 8,
+      "site": "olympic",
+      "name": "올림픽",
+      "frames": 1709,
+      "passed": false,
+      "shift": [
+        -120,
+        0
+      ],
+      "block": "C41_F4_NEW00359_01_000",
+      "clearance": 24.52,
+      "steering": 90.9776,
+      "samples": 8543,
+      "events": [],
+      "peak": 5423
+    },
+    {
+      "scene": 9,
+      "site": "onebailey",
+      "name": "원베일리",
+      "frames": 1781,
+      "passed": true,
+      "shift": [
+        0,
+        0
+      ],
+      "block": null,
+      "clearance": 30.89,
+      "steering": 92.439,
+      "samples": 8901,
+      "events": [
+        {
+          "t": 55.151,
+          "nearest_frame": 1104
+        }
+      ],
+      "peak": 6402
+    },
+    {
+      "scene": 10,
+      "site": "towerpalace",
+      "name": "타워팰리스",
+      "frames": 1373,
+      "passed": false,
+      "shift": [
+        0,
+        0
+      ],
+      "block": "D41_06_lever_and_spindle_000",
+      "clearance": 53.29,
+      "steering": 90.8962,
+      "samples": 6861,
+      "events": [],
+      "peak": 5875
+    },
+    {
+      "scene": 11,
+      "site": "mokdong",
+      "name": "목동",
+      "frames": 898,
+      "passed": false,
+      "shift": [
+        -240,
+        0
+      ],
+      "block": "M2000639",
+      "clearance": 35.34,
+      "steering": 78.3577,
+      "samples": 4489,
+      "events": [],
+      "peak": 4417
+    }
+  ],
+  "exits": [
+    {
+      "id": "pod J1",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J1",
+      "contacts": 4,
+      "start": [
+        86.0,
+        -17.5,
+        8.0
+      ],
+      "end": [
+        71.0,
+        -17.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J2",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J2",
+      "contacts": 4,
+      "start": [
+        86.0,
+        -28.5,
+        8.0
+      ],
+      "end": [
+        71.0,
+        -28.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J3",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J3",
+      "contacts": 4,
+      "start": [
+        86.0,
+        -39.5,
+        8.0
+      ],
+      "end": [
+        71.0,
+        -39.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J4",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J4",
+      "contacts": 4,
+      "start": [
+        86.0,
+        -50.5,
+        8.0
+      ],
+      "end": [
+        71.0,
+        -50.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J5",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J5",
+      "contacts": 4,
+      "start": [
+        86.0,
+        -61.5,
+        8.0
+      ],
+      "end": [
+        71.0,
+        -61.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J6",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J6",
+      "contacts": 4,
+      "start": [
+        86.0,
+        -72.5,
+        8.0
+      ],
+      "end": [
+        71.0,
+        -72.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J7",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J7",
+      "contacts": 4,
+      "start": [
+        112.0,
+        -17.5,
+        8.0
+      ],
+      "end": [
+        127.0,
+        -17.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J8",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J8",
+      "contacts": 4,
+      "start": [
+        112.0,
+        -28.5,
+        8.0
+      ],
+      "end": [
+        127.0,
+        -28.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J9",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J9",
+      "contacts": 4,
+      "start": [
+        112.0,
+        -39.5,
+        8.0
+      ],
+      "end": [
+        127.0,
+        -39.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J10",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J10",
+      "contacts": 4,
+      "start": [
+        112.0,
+        -50.5,
+        8.0
+      ],
+      "end": [
+        127.0,
+        -50.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J11",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J11",
+      "contacts": 4,
+      "start": [
+        112.0,
+        -61.5,
+        8.0
+      ],
+      "end": [
+        127.0,
+        -61.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "pod J12",
+      "kind": "pod",
+      "board": "pod",
+      "connector": "J12",
+      "contacts": 4,
+      "start": [
+        112.0,
+        -72.5,
+        8.0
+      ],
+      "end": [
+        127.0,
+        -72.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "encoder J1",
+      "kind": "pod",
+      "board": "encoder",
+      "connector": "J1",
+      "contacts": 4,
+      "start": [
+        83.0,
+        46.0,
+        8.0
+      ],
+      "end": [
+        68.0,
+        46.0,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "encoder J2",
+      "kind": "pod",
+      "board": "encoder",
+      "connector": "J2",
+      "contacts": 4,
+      "start": [
+        117.0,
+        46.0,
+        8.0
+      ],
+      "end": [
+        132.0,
+        46.0,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "encoder J3",
+      "kind": "pod",
+      "board": "encoder",
+      "connector": "J3",
+      "contacts": 8,
+      "start": [
+        100.0,
+        34.0,
+        8.0
+      ],
+      "end": [
+        100.0,
+        14.0,
+        22.0
+      ],
+      "diameter": 6.0,
+      "radius": 12.0,
+      "path": 28.85
+    },
+    {
+      "id": "carrier J1",
+      "kind": "column",
+      "board": "carrier",
+      "connector": "J1",
+      "contacts": 4,
+      "start": [
+        -13.0,
+        431.5,
+        8.0
+      ],
+      "end": [
+        -28.0,
+        431.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "carrier J2",
+      "kind": "column",
+      "board": "carrier",
+      "connector": "J2",
+      "contacts": 4,
+      "start": [
+        -13.0,
+        420.5,
+        8.0
+      ],
+      "end": [
+        -28.0,
+        420.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "carrier J3",
+      "kind": "column",
+      "board": "carrier",
+      "connector": "J3",
+      "contacts": 4,
+      "start": [
+        -13.0,
+        409.5,
+        8.0
+      ],
+      "end": [
+        -28.0,
+        409.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "carrier J4",
+      "kind": "column",
+      "board": "carrier",
+      "connector": "J4",
+      "contacts": 4,
+      "start": [
+        -13.0,
+        398.5,
+        8.0
+      ],
+      "end": [
+        -28.0,
+        398.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "carrier J5",
+      "kind": "column",
+      "board": "carrier",
+      "connector": "J5",
+      "contacts": 4,
+      "start": [
+        13.0,
+        431.5,
+        8.0
+      ],
+      "end": [
+        28.0,
+        431.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "carrier J6",
+      "kind": "column",
+      "board": "carrier",
+      "connector": "J6",
+      "contacts": 4,
+      "start": [
+        13.0,
+        420.5,
+        8.0
+      ],
+      "end": [
+        28.0,
+        420.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "carrier J7",
+      "kind": "column",
+      "board": "carrier",
+      "connector": "J7",
+      "contacts": 4,
+      "start": [
+        13.0,
+        409.5,
+        8.0
+      ],
+      "end": [
+        28.0,
+        409.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    },
+    {
+      "id": "carrier J8",
+      "kind": "column",
+      "board": "carrier",
+      "connector": "J8",
+      "contacts": 4,
+      "start": [
+        13.0,
+        398.5,
+        8.0
+      ],
+      "end": [
+        28.0,
+        398.5,
+        18.0
+      ],
+      "diameter": 4.0,
+      "radius": 8.0,
+      "path": 21.566
+    }
+  ],
+  "plugs": {
+    "A": {
+      "plugs": 52,
+      "populated_contacts": 224
+    },
+    "C": {
+      "plugs": 60,
+      "populated_contacts": 240
+    }
+  },
+  "unresolved": [
+    "A/50_floor_friction",
+    "A/50_impact",
+    "A/50_pad_slip"
+  ],
+  "counts": 6533,
+  "pad": [
+    114,
+    134
+  ]
+}

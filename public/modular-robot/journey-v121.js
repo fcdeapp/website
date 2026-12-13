@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js';
 import {bounds} from './journey-motion.js';
-import {loadHousings} from './enclosure-v121.js';
+import {loadHousings} from './enclosure-v122.js';
 import {bangbae, bridge, hannam, isCabin, mix, ramp, sash, speed, toRad, transferPath} from './route-v121.js';
 
 const stride = 108; // time, stage, roll, then 15 world poses (xyz, wxyz)
@@ -44,7 +44,7 @@ export function recording(data, location, info, offset) {
   const origin = new T.Vector3(...offset);
   const q = new T.Quaternion(), position = new T.Vector3();
   function sample(bodies,seconds) {
-    const t = T.MathUtils.clamp(seconds*speed,0,frames[end]);
+    const t = T.MathUtils.clamp(seconds*speed,frames[0],frames[end]);
     let lo=0, hi=info.frames-1;
     while (hi-lo>1) {
       const mid = (lo+hi)>>1;
@@ -96,7 +96,7 @@ function building(view,record,through) {
   group.position.fromArray(offset);
   view.scene.add(group);
   const arrival = offset===hannam;
-  const rows = location.walls.concat(location.doors[1]).filter(([id])=>{
+  const rows = location.walls.concat(through ? location.doors[1] : location.doors).filter(([id])=>{
     if (!through) return true;
     return arrival ? !isCabin(id) && !isShaft(id) : !sash(id);
   });
@@ -322,14 +322,17 @@ function camera(view,p,followAngle,distance,offset) {
 
 export async function prepareTransport(read,signal,site,through) {
   const names = through ? ['bangbae_grand_xi','hannam'] : [site];
+  // The continuous illustration retains its original room and endpoint pair.
+  // Standalone bedroom trials use the complete 0.4.4 collision scenes.
+  const folder = through ? 'v121/' : 'v122/';
   const [meta,ground,mount,...files] = await Promise.all([
-    read('v121/replay.json',signal),through ? read('v121/ground.json',signal) : null,
+    read(folder+'replay.json',signal),through ? read('v121/ground.json',signal) : null,
     // The recorded solid envelopes remain a fallback if display assets fail.
-    loadHousings(signal).catch(error=>{
+    loadHousings(signal,through?'v121':'v122').catch(error=>{
       if (signal.aborted) throw error;
       return null;
     }),
-    ...names.map(id=>Promise.all([read(id+'.json',signal),read('v121/'+id+'.bin',signal,true)])),
+    ...names.map(id=>Promise.all([read((through?'':folder)+id+'.json',signal),read(folder+id+'.bin',signal,true)])),
   ]);
   const records = files.map(([location,data],i)=>recording(data,location,meta.cases[names[i]],
     through ? [bangbae,hannam][i] : [0,0,0]));
@@ -348,6 +351,16 @@ export async function prepareTransport(read,signal,site,through) {
     const update = through ? equipment(view,last,ground,building(view,last,through)) : null;
     const info = {duration,chapters,record:first.info,frames:meta.frames,bench:meta.bench,
       exits:Object.values(meta.cases).filter(c=>c.passed).length,total:Object.keys(meta.cases).length};
+    if (!through) {
+      const frames = new Float32Array(files[0][1]);
+      info.times = Array.from({length:first.info.frames},(_,i)=>frames[i*stride]/speed);
+      const seen = new Set();
+      info.times.forEach((time,i)=>{
+        const action = meta.stages[frames[i*stride+1]];
+        if (!seen.has(action) && action!=='park') chapters.push({action,time});
+        seen.add(action);
+      });
+    }
     function draw(time) {
       const middle = time-first.duration;
       const transfer = route?.at(middle);

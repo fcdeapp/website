@@ -56,6 +56,7 @@ const questions = [
   ],
 ];
 export default function Page() {
+  const [scene, setScene] = useState<{site:string; frame:number; revision:number}>();
   const [lang, setLang] = useState<"ko" | "en">("ko");
   useEffect(() => {
     const p = new URLSearchParams(location.search).get("lang");
@@ -125,7 +126,7 @@ export default function Page() {
           </button>
         </div>
         <span className={s.revision}>
-          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.1
+          {lang === "ko" ? "연구 기록" : "Research"} / 1.2.2
         </span>
         <button
           className={s.menuButton}
@@ -159,20 +160,20 @@ export default function Page() {
           <HeroVisual>
             <HeroLayer>
               <img
-                src="/modular-robot/electronics/v121/view-pod.webp"
-                alt={lang === "ko" ? "들소 v1.2.1 독립 모듈의 받침과 기판 점검 덮개" : "DEULSO v1.2.1 independent pod with its load pad and board access covers"}
+                src="/modular-robot/electronics/v122/view-pod.webp"
+                alt={lang === "ko" ? "들소 v1.2.2 독립 모듈의 받침과 기판 점검 덮개" : "DEULSO v1.2.2 independent pod with its load pad and board access covers"}
                 fetchPriority="high"
               />
             </HeroLayer>
-            <span className={s.visualIndex}>{lang === "ko" ? "v1.2.1 / 독립 모듈 A" : "v1.2.1 / Independent pod A"}</span>
+            <span className={s.visualIndex}>{lang === "ko" ? "v1.2.2 / 독립 모듈 A" : "v1.2.2 / Independent pod A"}</span>
             <span className={s.visualCaption}>
               {lang === "ko" ? "Blender 외피 · 조립 상태" : "Blender enclosure · Assembled"}
             </span>
           </HeroVisual>
         </section>
-        <Journey lang={lang} />
+        <Journey lang={lang} key={scene?.revision ?? 0} scene={scene}/>
         <Evolution lang={lang} />
-        <Engineering lang={lang} />
+        <Engineering lang={lang} onScene={(site,frame)=>setScene(prev=>({site,frame,revision:(prev?.revision??0)+1}))}/>
         <ArchiveIslands title={lang === "ko" ? "이전 기록" : "Archive"} caption={lang === "ko" ? "1.0.2–1.0.15" : "1.0.2–1.0.15"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
         <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.4" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
         <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
@@ -494,7 +495,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.1" : "Furniture transport robotics · 1.2.1"}
+          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.2" : "Furniture transport robotics · 1.2.2"}
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계
