@@ -1,5 +1,5 @@
 import * as T from './three.module.min.js';
-import {batches,illuminate,loadSurfaces,roomMaterial} from './surfaces.js';
+import {apartmentSurfaces,batches,illuminate,loadSurfaces,roomMaterial} from './surfaces.js';
 import {bounds, cargoSize, envelope, planJourney, poseAt, rail, post} from './journey-motion.js';
 
 const base = '/modular-robot/journey/';
@@ -32,7 +32,7 @@ class JourneyViewer extends HTMLElement {
       const prepare=async()=>{
         if (mode==='move') {
           const {prepareMove} = await import('./move-v123.js');
-          return prepareMove(read,signal,site,this.dataset.destination);
+          return prepareMove(read,signal,site,this.dataset.destination,this.dataset.truck,this.dataset.ladder);
         }
         if (mode==='product') {
           const {prepareProduct} = await import('./catalog-v123.js');
@@ -104,14 +104,27 @@ class JourneyViewer extends HTMLElement {
     // foreground above the skirting board. Collision uses the complete scene.
     this.cut ??= new T.Plane();
     this.skirting ??= new T.Plane(new T.Vector3(0,0,-1),.21);
+    this.foreground ??= new T.Plane();
+    this.aboveSkirting ??= new T.Plane(new T.Vector3(0,0,1),-.21);
+    if(this.location.surfaces) {
+      const parts=[];
+      rows.forEach((row,i)=>{
+        const [id,,half]=row,b=boxes[i];
+        if(b.z1<-.012||b.z0>2.65||b.x0>maxX+6||b.x1<minX-6||b.y0>maxY+6||b.y1<minY-6)return;
+        if(b.z0>2.18&&(half[2]<.09||Math.min(half[0],half[1])>.24)
+          && !/(^|:)D4[124]_/.test(id)&&id!==obstruction)return;
+        parts.push({row,kind:roomMaterial(id,b,obstruction)});
+      });
+      for(const row of this.location.surfaces.floors??[])parts.push({row,kind:'oak'});
+      apartmentSurfaces(parent,parts,this.location.surfaces,this.cut);
+      return {};
+    }
     const building = new T.MeshStandardMaterial({roughness:.83,side:T.DoubleSide});
     building.clippingPlanes = [this.cut,this.skirting];
     building.clipIntersection = true;
     const structure = new T.InstancedMesh(this.box,building,rows.length);
     // Keep the door leaf legible even when it stands between the camera and
     // the load. Only the portion removed by the foreground cut is translucent.
-    this.foreground ??= new T.Plane();
-    this.aboveSkirting ??= new T.Plane(new T.Vector3(0,0,1),-.21);
     const doorSkin = new T.MeshBasicMaterial({
       color:'#ad692e', transparent:true, opacity:.28, side:T.DoubleSide, depthWrite:false,
       clippingPlanes:[this.foreground,this.aboveSkirting],
@@ -372,7 +385,7 @@ class JourneyViewer extends HTMLElement {
 
   setup() {
     this.scene = new T.Scene();
-    this.scene.background = new T.Color('#e9eeec');
+    this.scene.background = new T.Color('#f6f6f5');
     this.camera = new T.PerspectiveCamera(38,1,.04,150);
     this.camera.up.set(0,0,1);
     this.renderer = new T.WebGLRenderer({antialias:true, powerPreference:'low-power'});
