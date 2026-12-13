@@ -104,7 +104,7 @@ class JourneyViewer extends HTMLElement {
       color:'#ad692e', transparent:true, opacity:.28, side:T.DoubleSide, depthWrite:false,
       clippingPlanes:[this.foreground,this.aboveSkirting],
     });
-    const leaves = new T.InstancedMesh(this.box,doorSkin,this.location.doors[0].length);
+    const leaves = new T.InstancedMesh(this.box,doorSkin,rows.filter(([id])=>id.includes('_skin_in')).length);
     leaves.count = 0;
     this.openings = [];
     const matrix = new T.Matrix4();
@@ -112,7 +112,7 @@ class JourneyViewer extends HTMLElement {
     rows.forEach(([id,[x,y,z],[w,d,h],a],index)=>{
       const b = boxes[index];
       if (b.z1<-.012 || b.z0>2.65 || b.x0>maxX+6 || b.x1<minX-6 || b.y0>maxY+6 || b.y1<minY-6) return;
-      const door = id.startsWith('D41');
+      const door = /(^|:)D4[14]_/.test(id);
       if (door && id.includes('_header_') && id.endsWith('_000')) this.openings.push(b);
       const ceiling = b.z0>2.18 && (h<.09 || Math.min(w,d)>.24);
       if (ceiling && !door && id!==obstruction) return;
@@ -130,7 +130,7 @@ class JourneyViewer extends HTMLElement {
       );
       structure.setMatrixAt(n,matrix);
       structure.setColorAt(n++,new T.Color(color));
-      if (door && id.includes('_skin_in_')) leaves.setMatrixAt(leaves.count++,matrix);
+      if (door && id.includes('_skin_in')) leaves.setMatrixAt(leaves.count++,matrix);
       if (id===obstruction) {
         const outline = new T.Box3Helper(new T.Box3(new T.Vector3(b.x0,b.y0,b.z0),new T.Vector3(b.x1,b.y1,b.z1)).expandByScalar(.012),0xc43e16);
         outline.material.depthTest = false;
