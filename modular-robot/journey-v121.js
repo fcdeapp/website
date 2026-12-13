@@ -13,18 +13,23 @@ function readRotation(q, data, i) {
   return q.set(data[i+1],data[i+2],data[i+3],data[i]).normalize();
 }
 
-export function createRig(view, parts, mount) {
+export function createRig(view, parts, mount, names) {
   const bodies = Array.from({length:16},()=>new T.Group());
   const cylinder = new T.CylinderGeometry(1,1,2,24).rotateX(Math.PI/2);
   const sphere = new T.SphereGeometry(1,12,8);
   for (const [index,[body,type,rgb,center,size,quat]] of parts.entries()) {
-    const shell = mount?.(index,center);
+    // Housing anchors moved when the additional wheel caps were introduced.
+    // The compact stepped pods have no matching production enclosure.
+    const name=names?.[index];
+    const anchor=names ? name.startsWith('column') ? 3 :
+      /^housing\d$/.test(name)&&size[0]===.16&&size[1]===.092&&names.length===131 ? 9 : null : index;
+    const shell = anchor==null?null:mount?.(anchor,center);
     if (shell) {
       bodies[body].add(shell);
       continue;
     }
     const color = '#'+new T.Color().setRGB(...rgb,T.SRGBColorSpace).getHexString();
-    const mesh = new T.Mesh(type===6 ? view.box : type===5 ? cylinder : sphere,rigMaterial(index,body,color));
+    const mesh = new T.Mesh(type===6 ? view.box : type===5 ? cylinder : sphere,rigMaterial(index,body,color,name));
     mesh.position.fromArray(center);
     if (type===6) mesh.scale.fromArray(size).multiplyScalar(2);
     else if (type===5) mesh.scale.set(size[0],size[0],size[1]);
@@ -347,7 +352,7 @@ export async function prepareTransport(read,signal,site,through,release="v122") 
   }) : [];
   if (through) chapters.push({action:'arrival',time:arrival});
   return view=>{
-    const bodies = createRig(view,meta.parts,mount);
+    const bodies = createRig(view,meta.parts,mount,meta.names);
     building(view,first,through);
     const update = through ? equipment(view,last,ground,building(view,last,through)) : null;
     const info = {duration,chapters,record:first.info,frames:meta.frames,bench:meta.bench,
