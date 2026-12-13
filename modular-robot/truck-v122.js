@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js';
 
-import {batches,illuminate,loadSurfaces,surface} from './surfaces.js';
+import {batches,illuminate,loadSurfaces,surface,surfaceTexture} from './surfaces.js';
 
 const base = '/modular-robot/journey/';
 const rad = Math.PI / 180;
@@ -218,6 +218,52 @@ function gateDetails(scene,rows) {
   };
 }
 
+// The route scene moves around the truck. Project detail in the fixed site
+// frame so foliage never swims against the road while cornering.
+function planting(leaf) {
+  const mat=new T.MeshStandardMaterial({roughness:leaf?.91:.98});
+  mat.name=leaf?'leaves':'bark';
+  mat.customProgramCacheKey=()=>mat.name;
+  mat.onBeforeCompile=shader=>{
+    shader.uniforms.gardenMap={value:surfaceTexture(leaf?'grass_path_2':'wood_table_001')};
+    shader.vertexShader='varying vec3 gardenPoint;varying float crownLight;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>',`
+      #include <begin_vertex>
+      gardenPoint=(instanceMatrix*vec4(position,1.)).xyz;
+      crownLight=.92+.20*position.z;
+      `);
+    shader.fragmentShader='varying vec3 gardenPoint;varying float crownLight;uniform sampler2D gardenMap;\n'+shader.fragmentShader.replace(
+      '#include <color_fragment>',`
+      #include <color_fragment>
+      vec2 gardenUV=vec2(gardenPoint.x+.49*gardenPoint.y,gardenPoint.z+.53*gardenPoint.y);
+      ${leaf?`
+        float leafLight=texture2D(gardenMap,gardenUV/2.1).g;
+        diffuseColor.rgb*=clamp(.52+leafLight*2.1,.6,1.65)*crownLight;
+      `:`
+        float bark=texture2D(gardenMap,gardenUV*vec2(1.7,.36)).r;
+        diffuseColor.rgb*=clamp(.56+bark*9.,.7,1.28);
+      `}
+      `);
+  };
+  return mat;
+}
+
+// One Bailey represents complete branches with axis-aligned bounds. Fit a
+// taper *inside* each bound, aimed away from its trunk. The collision boxes,
+// highlighted obstacles and the separate access trial stay untouched.
+function branchMatrix(rows,i,stems) {
+  const center=new T.Vector3().fromArray(rows,i+5);
+  const [w,d,h]=rows.subarray(i+8,i+11);
+  const origin=stems.reduce((best,j)=>Math.hypot(center.x-rows[j+5],center.y-rows[j+6])<
+    Math.hypot(center.x-rows[best+5],center.y-rows[best+6])?j:best);
+  const radius=Math.min(.083,w*.26,d*.26,h*.26);
+  const half=new T.Vector3(clamp(center.x-rows[origin+5],radius-w,w-radius),
+    clamp(center.y-rows[origin+6],radius-d,d-radius),Math.min(.49,h-radius));
+  const length=half.length();
+  const rotation=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),half.normalize());
+  return new T.Matrix4().compose(center,rotation,new T.Vector3(radius,radius,length));
+}
+
 export function buildSite(scene,rows,highlight,material,track,clear,info,guide=true) {
   gateName(scene,info);
   const detail=gateDetails(scene,rows);
@@ -225,7 +271,9 @@ export function buildSite(scene,rows,highlight,material,track,clear,info,guide=t
   // The Hannam lawn and road share the same top plane at -1.60 m.
   // Bias the lawn's depth buffer only, keeping every surveyed transform intact.
   const grass=new T.MeshLambertMaterial({polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:3});
-  const groups=[[],[],[],[],[],[],[]];
+  const groups=[[],[],[],[],[],[],[],[]];
+  const boxedTrees=!guide&&info?.source==='onebailey_1';
+  const stems=[];
   for (let i=0;i<rows.length;i+=20) {
     const type=rows[i+1];
     const kind=tag(i);
@@ -235,20 +283,47 @@ export function buildSite(scene,rows,highlight,material,track,clear,info,guide=t
       continue;
     }
     const [r,g,b]=rows.subarray(i+2,i+5);
+    if(boxedTrees&&!type&&Math.abs(r-.46)<.001&&Math.abs(g-.31)<.001&&Math.abs(b-.19)<.001) {
+      const stem=Math.max(rows[i+8],rows[i+9])<.3&&rows[i+10]>1;
+      if(stem)stems.push(i);
+      groups[rows[i]===highlight?0:stem?5:7].push(i);
+      continue;
+    }
     const green=g>r+.05&&g>b+.035;
     const crown=type===2||(!type&&green&&rows[i+7]>.65&&Math.max(rows[i+8],rows[i+9])<3);
-    const trunk=r>b+.09&&r>g+.05&&rows[i+7]>0&&rows[i+8]<.42&&rows[i+9]<.42;
+    const trunk=((r>b+.09&&r>g+.05)||(!guide&&type===1&&r+g+b===0&&info?.source?.startsWith('jamsil_')))&&
+      rows[i+7]>0&&rows[i+8]<.42&&rows[i+9]<.42;
     const lawn=!type&&green&&rows[i+10]<.5;
     groups[kind&&!type?0:crown?4:trunk?5+type:lawn?3:type].push(i);
   }
   const box=new T.BoxGeometry(2,2,2);
   const shapes=[box,new T.CylinderGeometry(1,1,2,20).rotateX(Math.PI/2),new T.SphereGeometry(1,14,10),box,
-    new T.IcosahedronGeometry(1,1),box,new T.CylinderGeometry(1,1,2,10).rotateX(Math.PI/2)];
+    new T.IcosahedronGeometry(1,!guide&&groups[4].length<512?2:1),
+    boxedTrees?new T.CylinderGeometry(.42,1,2,14).rotateX(Math.PI/2):box,
+    new T.CylinderGeometry(1,1,2,10).rotateX(Math.PI/2),new T.CylinderGeometry(.36,1,2,9).rotateX(Math.PI/2)];
   groups.forEach((group,k)=>{
     if(!group.length)return;
     const batch=new T.InstancedMesh(shapes[k],k===3 ? grass : material,group.length);
     group.forEach((i,j)=>place(batch,j,rows,i+5,rows.subarray(i+8,i+11),
       rows[i]===highlight ? [1,.26,.08] : tag(i)==='frame' ? [.52,.52,.49] : k===4 ? [.33,.43,.25] : k===5||k===6 ? [.31,.25,.19] : rows.subarray(i+2,i+5)));
+    if(!guide&&k>=4) {
+      for(const [j,i] of group.entries()) {
+        if(rows[i]===highlight)continue;
+        if(k===7&&stems.length)batch.setMatrixAt(j,branchMatrix(rows,i,stems));
+        // Vary the leaf tint per crown, deterministically across seeks.
+        const v=(rows[i]*.61803399)%1;
+        if(k===4)batch.setColorAt(j,color.setRGB(.27+.1*v,.39+.12*v,.23+.04*v,T.SRGBColorSpace));
+        else batch.setColorAt(j,color.setRGB(.34,.254,.181,T.SRGBColorSpace));
+      }
+      // Keep the original obstacle highlight in its own material batch.
+      if(!group.some(i=>rows[i]===highlight)) {
+        batch.material=planting(k===4);
+        batch.castShadow=batch.receiveShadow=true;
+        batch.userData.foliage=true;
+        scene.add(batch);
+        return;
+      }
+    }
     const finishes=group.map(i=>{
       if(rows[i]===highlight) return 'enamel';
       if(k>=4)return 'enamel';
