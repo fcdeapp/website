@@ -36,15 +36,30 @@ function material(name,{color,metal,rough,grain,ribs}) {
   return mat;
 }
 
-export function studioRig(bytes) {
-  const header=new DataView(bytes).getUint32(0,true);
-  const {finishes,pieces}=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,header)));
+function studioMaterials(finishes) {
   const materials={};
   for(const [key,value] of Object.entries(finishes)) {
     // A fill reflection keeps the shell visible in the shadow beneath
     // the bed, without overexposing the floor or changing the base colour.
     materials[key]=studioReflection(material(key,value),value.metal>.5?8.75:3.5);
   }
+  return materials;
+}
+
+function readStudio(bytes) {
+  const size=new DataView(bytes).getUint32(0,true);
+  const {finishes,pieces}=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,size)));
+  return {size,pieces,materials:studioMaterials(finishes)};
+}
+
+// The platform experiment stores one world pose per simplified solid.
+// Preserve those shapes and use the same finishes as the room carrier.
+export function platformMaterials(bytes) {
+  return readStudio(bytes).materials;
+}
+
+export function studioRig(bytes) {
+  const {size:header,pieces,materials}=readStudio(bytes);
   const templates={};
   let offset=4+header;
   for(const [name,parts] of Object.entries(pieces)) {
@@ -82,7 +97,7 @@ export function studioRig(bytes) {
       }
       const kind=name.startsWith('housing')?'pod':name.startsWith('tyre')?'wheel':
         name.startsWith('column')?'column':name.startsWith('swivel')?'swivel':null;
-      if(kind) {
+      if(kind&&!(kind==='pod'&&meta.names.length!==131)) {
         const part=templates[kind].clone();
         if(kind!=='swivel')part.position.fromArray(center);
         if(kind==='wheel')part.rotation.x=(name.endsWith('L')?-1:1)*Math.PI/2;
@@ -94,7 +109,7 @@ export function studioRig(bytes) {
         hidden.push(mesh);
       } else {
         mesh.name=name;
-        const finish=/^caster/.test(name)?'Moulded tread':/^(guide|trunnion)/.test(name)?'Machined hub':
+        const finish=/^housing/.test(name)?'Satin aluminium':/^caster/.test(name)?'Moulded tread':/^(guide|trunnion)/.test(name)?'Machined hub':
           /^(bearing|nose)/.test(name)?'Satin aluminium':'Bead blasted trim';
         mesh.material=materials[finish];
       }
@@ -110,9 +125,10 @@ export function groundWheels(group,bodies) {
   const axles=bodies.filter(body=>body.getObjectByName('wheel')).map(body=>body.position);
   if(axles.length!==8)throw Error('Missing transport wheels');
   group.traverse(({material:mat})=>{
-    if(mat?.name!=='oak')return;
+    if(!mat||!(mat.userData.floor??(mat.name==='oak')))return;
     const finish=mat.onBeforeCompile;
-    mat.customProgramCacheKey=()=>'floor-wheel-contact';
+    const baseKey=mat.customProgramCacheKey();
+    mat.customProgramCacheKey=()=>baseKey+'-wheel-contact';
     mat.onBeforeCompile=shader=>{
       finish(shader);
       shader.uniforms.axles={value:axles};

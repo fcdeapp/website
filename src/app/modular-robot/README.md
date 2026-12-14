@@ -14,7 +14,7 @@
 
 `#for-movers`는 정적 HTML에 기본형 설계 사양과 건조 조건의 9개 침실 기록을 담습니다. `journey/v125/replay.json`에서 통과한 기록의 `rear`는 전체 운반 장치의 후단이 문 중심선을 처음 지난 시점입니다. 시험 종료 시간인 `physics_s`와 구분합니다. 통과 판정에는 120 mm를 더 벗어나야 한다는 조건이 있습니다. 좁은 차체 대조 시험은 중앙값에 포함하지 않습니다.
 
-모듈 크기는 연구 프로젝트의 `electronics/v1.2.5/README.md`에 명시된 고정판 포함 외곽입니다. 전원과 배터리는 같은 버전의 `circuits.md`를 따릅니다. 6 mm 문턱 기록은 `README_v125.md`, 목동 복도식 조건은 `deulso_mokdong_v0.5.0.zip`의 설명을 따릅니다. 비교 입력은 현재 페이지에서만 처리합니다. 현장 작업량은 입력 시간(초)과 인원수를 곱해 60으로 나눈 값이며 로봇 사용 시 절감량을 추정하지 않습니다.
+모듈 크기는 연구 프로젝트의 `electronics/v1.2.5/README.md`에 명시된 고정판 포함 외곽입니다. 전원과 배터리는 같은 버전의 `circuits.md`를 따릅니다. 6 mm 문턱 기록은 `README_v125.md`, 목동 복도식 조건은 `deulso_mokdong_v0.5.0.zip`의 설명을 따릅니다. 비교 입력은 현재 페이지에서만 처리합니다. 현장 작업량은 입력 시간(초)과 인원수를 곱해 60으로 나눈 값이며 로봇 사용 시 절감량을 추정하지 않습니다. 하루 인건비 환산액은 이 작업량에 시급과 하루 횟수를 곱하고 60으로 나눈 값입니다. 참여 신청 버튼은 업체가 내용을 작성하고 직접 보낼 수 있도록 기존 문의 주소로 메일 작성 창을 엽니다.
 
 ### 가구 100종 경로 검사
 
@@ -33,6 +33,24 @@
 ```sh
 blender --background --factory-startup --python-exit-code 4 --python src/app/modular-robot/_scripts/render_module.py -- public/modular-robot/journey/v125 --player
 node --test src/app/modular-robot/_tests/{studioRig,bedFinish,vehicleFinish,presentation,forwardDrive}.test.cjs
+```
+
+### 침실 마감표와 첫 화면 재생성
+
+각 단지의 `*-finishes.json`은 원본 `objects.csv`, 시공 부재의 분할 전 ID, 문턱 명세와 마감표를 연결합니다. 시험 경로 바깥의 인접 창호는 같은 원본에서 복원해 표시용으로만 더합니다. 마감표의 색상에 질감과 반사 특성을 적용합니다. 마감표의 재료명은 시공 증빙과 구분합니다. 예를 들어 은마의 마루 제품은 리모델링 사례를 참고한 것이며 단지 전체의 시공 내역을 뜻하지 않습니다.
+
+`export_room_surfaces.py`와 운반 모듈을 갱신한 뒤 아래 순서로 실행합니다. 촬영에는 로컬 미리보기와 Playwright, Chrome이 필요합니다. 로딩 이미지는 0초의 WebGL 장면이며 별도의 Cycles 사진은 27.81초 시점입니다.
+
+```sh
+scripts=src/app/modular-robot/_scripts
+renders=public/modular-robot/journey/v125/renders
+../../modular-robot/.venv/bin/python "$scripts/export_room_finishes.py" ../../modular-robot
+blender -b --factory-startup --python-exit-code 4 -P "$scripts/render_transport.py" -- "$renders" --width 1320 --samples 12
+frames=$(mktemp -d)
+blender -b --factory-startup --python-exit-code 4 -P "$scripts/render_transport.py" -- "$frames" --width 960 --samples 6 --sites onebailey --clip
+ffmpeg -framerate 24 -i "$frames/onebailey-%03d.webp" -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart "$renders/onebailey.mp4"
+node "$scripts/capture_openings.cjs" http://127.0.0.1:3000
+node --test src/app/modular-robot/_tests/roomFinishes.test.cjs
 ```
 
 ### 기본 이사 경로와 차량

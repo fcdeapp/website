@@ -6,6 +6,7 @@ import Help from "./Help";
 import {roadMarker,routeFrame} from "./roadMarker";
 import Image from "next/image";
 import {Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
+import compact from "../../../../public/modular-robot/journey/v125/compact/replay.json";
 import data from "../_data/current";
 import {names} from "../_data/siteNames";
 import s from "../robot.module.css";
@@ -225,7 +226,7 @@ export function BedroomRenders({en,from,to}:{en:boolean}&Pair) {
         </figure>;
       })}
     </div>
-    <p>{t("각 단지의 침실 반출 시험에서 같은 시점의 자세를 렌더링했습니다. 바닥·벽·침구의 재질은 시각화를 위해 선택했습니다.","Each rendering shows the same instant in that site's exit trial. Floor, wall and bedding finishes are illustrative.")}</p>
+    <p>{t("단지별 모델의 마감표에 맞춰 같은 시점의 침실을 렌더링했습니다. 표면 무늬와 광택은 시각화를 위한 표현이며 실제 세대의 시공 제품과 다를 수 있습니다.","The renders use each model’s finish schedule at the same instant in the trial. Grain and gloss are illustrative and may differ from installed products.")}</p>
   </div>;
 }
 
@@ -362,10 +363,12 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       })}
       {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}
         <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
-        !plan?<div className={m.poster}>
-          <Image unoptimized src={renderPath+from+".webp"} fill alt=""/>
-          <p role="status">{t("침실과 트럭을 불러오는 중","Loading bedrooms and truck")}</p>
-        </div>:<>
+        <>
+        <div className={m.poster} data-ready={!!plan} aria-hidden={!!plan}>
+          <Image unoptimized src={renderPath+from+"-start.webp"} fill alt="" loading="eager" fetchPriority="high"/>
+          {!plan&&<p role="status">{t("침실과 트럭을 불러오는 중","Loading bedrooms and truck")}</p>}
+        </div>
+        {plan&&<>
           {road&&<div className={m.road} style={{opacity}}>
             <MapView {...{from,to,map,en}} progress={ease(f)}/>
             <div className={m.mileage}>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>
@@ -382,6 +385,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
             <button onClick={()=>adjust(1)}>{Math.round(magnification*100)}%</button>
             <button aria-label={t("확대","Zoom in")} disabled={magnification>=2} onClick={()=>adjust(z=>Math.min(2,z+.2))}><Plus size={16}/></button>
           </div>}
+        </>}
         </>}
     </div>
     <div className={s.replayControls}>
@@ -401,6 +405,27 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
         onClick={()=>seek(at(id)+(id==='road'||id.endsWith("Terrain")?1.4:0))}>{actions[id][Number(en)]}</button>)}
     </div>}
   </>;
+}
+
+function RouteBrief({from,to,en,vehicles}:Pair&{en:boolean;vehicles:Vehicles}) {
+  const t=text(en),origin=site(from);
+  const seconds=origin.crossingSeconds;
+  const alternative=compact.cases[from as keyof typeof compact.cases];
+  const truck=to?site(to).inbound[vehicles.truck]:null;
+  return <div className={m.brief} aria-live="polite" aria-atomic="true">
+    <p>{t("다음 작업 단지를 골라보세요.","Choose your next job site.")}</p>
+    <dl>
+      <div>
+        <dt>{t("출발지 침실 반출","Pickup simulation")} · {origin.doorWidthMm} mm</dt>
+        <dd>{seconds!==null?seconds.toFixed(2)+t("초"," s"):t("기본형 정지","Standard rig stopped")}
+          {seconds===null&&alternative?.passed&&<small>{t("좁은 차체 ","Compact ")}{alternative.rear.toFixed(2)}{t("초"," s")}</small>}
+        </dd>
+      </div>
+      <div><dt>{t("도착지 트럭 진입","Truck access at destination")}</dt>
+        <dd>{truck===null?t("도착지 선택","Choose destination"):truck==="clear"?t("모의시험 통과","Trial passed"):t("단지 밖 인계","Off-site handoff")}</dd></div>
+      <div><dt>{t("사다리차","Ladder truck")}</dt><dd>{t("사용 가정","Assumed")}<small>{t("필요 여부는 현장 확인","Verify on site")}</small></dd></div>
+    </dl>
+  </div>;
 }
 
 export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;onRoute:(pair:Pair)=>void}) {
@@ -437,6 +462,7 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
   const outside=[from,to].filter(id=>id&&site(id).inbound[vehicles.truck]!=="clear");
   return <div className={m.move} ref={panel}>
     {started&&map?<Player {...{en,map,from,to}} {...vehicles} back={()=>change(false)}/>:<>
+      <RouteBrief {...{from,to,en,vehicles}}/>
       <div className={m.planner}>
         {map?<MapView {...{en,map,from,to,pick}}/>:<div className={m.loading} role="status">
           {error?<button onClick={()=>{setError(false);retry(i=>i+1);}}>{t("지도를 다시 불러오기","Retry map")}</button>:t("서울 지도 불러오는 중","Loading Seoul map")}
@@ -468,6 +494,8 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
       <Help floating label={t("이사 경로와 인계 조건","Route and transfer notes")}>
         <div className={m.notes}>
           <strong>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</strong>
+          <p>{t("반출 시간은 건조 조건에서 시험 시작부터 운반 장치 후단이 방문 중심선을 넘을 때까지입니다. 본편은 기본형으로 재생합니다. 좁은 차체는 별도 시험이며 전체 이사 시간과 인원 절감은 현장에서 확인해야 합니다.","Pickup time runs from the start of the dry-floor trial until the rear crosses the bedroom doorway centreline. Playback uses the standard rig. The compact rig was tested separately. Total job time and staffing changes require field data.")}</p>
+          <p>{t("실내 마감은 단지별 모델의 재질표를 따릅니다. 은마의 마루는 구정 텍스처 125 스테디 오크를 사용한 리모델링 사례를 참고했습니다. 무늬와 광택은 예시이며 개별 세대의 실제 마감은 확인되지 않았습니다.","Interior finishes follow the individual model schedules. Eunma references a renovation using Gujung Texture 125 Steady Oak. Grain and gloss are illustrative. Actual finishes in individual homes are unverified.")}</p>
 
       {blocked.length>0&&<p className={m.warning}>{blocked.map(id=>label(id,en)).join(" · ")} {t("침실 시험은 간섭 전에 멈췄습니다. 해당 구간은 마지막 허용 자세에서 별도 인계를 가정합니다.","The bedroom trial stopped before contact. A separate handoff at the last permitted pose is assumed.")}</p>}
       {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("선택한 트럭의 기준 진입이 막혀 단지 밖에서 인계하는 것으로 가정합니다.","The selected truck was blocked on the reference route. Transfer outside the complex is assumed.")}</p>}

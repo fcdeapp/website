@@ -28,9 +28,6 @@ path=public/"journey"/args.version
 housing=public/"electronics/v122"
 meta=json.loads((path/"replay.json").read_text())
 mounts=json.loads((housing/"mounts.json").read_text())
-if args.version=="v125":
-    mounts={str(i):"column" if name.startswith("column") else "pod"
-            for i,name in enumerate(meta["names"]) if name.startswith(("column","housing"))}
 mattress=meta["names"].index("mattress") if "names" in meta else 114
 scene=bpy.context.scene
 scene.render.engine="CYCLES"
@@ -54,7 +51,7 @@ env.image=bpy.data.images.load(str(Path(bpy.utils.system_resource("DATAFILES"))/
 world.links.new(env.outputs[0],world.nodes["Background"].inputs[0])
 world.nodes["Background"].inputs[1].default_value=.46
 
-def material(name,color,rough=.48,metal=0,texture=None,span=1):
+def material(name,color,rough=.48,metal=0,texture=None,span=1,relief=None):
     mat=bpy.data.materials.new(name)
     mat.use_nodes=True
     nodes=mat.node_tree.nodes
@@ -78,11 +75,25 @@ def material(name,color,rough=.48,metal=0,texture=None,span=1):
         mix=nodes.new("ShaderNodeMixRGB")
         mix.inputs[0].default_value=.64 if name=="Linen" else .28
         mix.inputs[2].default_value=(*color,1)
-        link(surface(""),mix.inputs[1])
+        if relief is None:
+            link(surface(""),mix.inputs[1])
+        else:
+            # Modulate the schedule pigment with grain, preserving its hue.
+            gray=nodes.new("ShaderNodeRGBToBW")
+            link(surface(""),gray.inputs[0])
+            gain=nodes.new("ShaderNodeMath")
+            gain.operation="MULTIPLY_ADD"
+            woodgrain=texture=="wood_table_001"
+            gain.inputs[1].default_value=9 if woodgrain else .35
+            gain.inputs[2].default_value=.76 if woodgrain else .90
+            link(gray.outputs[0],gain.inputs[0])
+            mix.blend_type="MULTIPLY"
+            mix.inputs[0].default_value=1
+            link(gain.outputs[0],mix.inputs[1])
         link(mix.outputs[0],shader.inputs[0])
         bump=nodes.new("ShaderNodeBump")
         bump.inputs["Distance"].default_value=.004
-        bump.inputs["Strength"].default_value=.4
+        bump.inputs["Strength"].default_value=.4 if relief is None else relief
         link(surface("_rough"),bump.inputs["Height"])
         link(bump.outputs[0],shader.inputs["Normal"])
         if name=="Linen":
@@ -182,12 +193,136 @@ def enclosure(kind):
         layers.append(mesh)
     return layers
 
-shells={k:enclosure(k) for k in ["pod","column"]}
+def studio():
+    import zlib
+    data = zlib.decompress((path/"studio-rig.bin").read_bytes())
+    offset = 4+int.from_bytes(data[:4], "little")
+    header = json.loads(data[4:offset])
+    finishes = {}
+    for name, spec in header["finishes"].items():
+        mat = material(name, spec["color"], spec["rough"], spec["metal"])
+        nodes = mat.node_tree.nodes
+        link = mat.node_tree.links.new
+        shader = nodes["Principled BSDF"]
+        if name == "Sensor glass":
+            shader.inputs["Coat Weight" if "Coat Weight" in shader.inputs else "Clearcoat"].default_value = 1
+        if spec["grain"]:
+            coord = nodes.new("ShaderNodeTexCoord")
+            noise = nodes.new("ShaderNodeTexNoise")
+            noise.inputs["Scale"].default_value = spec["grain"]
+            link(coord.outputs["Object"], noise.inputs[0])
+            bump = nodes.new("ShaderNodeBump")
+            bump.inputs["Distance"].default_value = .00015
+            bump.inputs["Strength"].default_value = .15
+            link(noise.outputs[0], bump.inputs["Height"])
+            link(bump.outputs[0], shader.inputs["Normal"])
+        finishes[name] = mat
+    pieces = {}
+    for kind, layers in header["pieces"].items():
+        pieces[kind] = []
+        for name, count, length in layers:
+            v = np.frombuffer(data, "<f4", count*6, offset).reshape(-1, 6)
+            offset += v.nbytes
+            f = np.frombuffer(data, "<u4", length, offset).reshape(-1, 3)
+            offset += f.nbytes
+            mesh = geometry(name, v[:, :3].tolist(), f.tolist(), finishes[name])
+            mesh.polygons.foreach_set("use_smooth", np.ones(len(f), dtype=bool))
+            if hasattr(mesh,"use_auto_smooth"):mesh.use_auto_smooth=True
+            mesh.normals_split_custom_set_from_vertices(v[:, 3:].tolist())
+            pieces[kind].append(mesh)
+    assert offset == len(data)
+    return pieces, finishes
+
+
+def carrier(name, center, parent):
+    if name.startswith("cap"):
+        return  # included in wheel
+    for prefix, part in (("housing","pod"), ("tyre","wheel"), ("column","column"), ("swivel","swivel")):
+        if not name.startswith(prefix):
+            continue
+        for mesh in pieces[part]:
+            obj = add(mesh, part, (0,0,0) if part == "swivel" else center, parent)
+            if part == "wheel":
+                obj.rotation_quaternion = Quaternion((1,0,0), (-1 if name.endswith("L") else 1)*math.pi/2)
+            elif part == "column":
+                sign = np.sign(center[0])
+                obj.rotation_quaternion = Matrix(((0,0,sign),(sign,0,0),(0,1,0))).to_quaternion()
+        return
+    return studio_mats["Moulded tread" if name.startswith("caster") else
+                       "Machined hub" if name.startswith(("guide","trunnion")) else
+                       "Satin aluminium" if name.startswith(("bearing","nose")) else "Bead blasted trim"]
+
+
+def apartment(site, center, eye):
+    area, surfaces, schedule = [json.loads((path/f"{site}{suffix}.json").read_text())
+                                for suffix in ("", "-surfaces", "-finishes")]
+    windows = schedule["windows"]
+    look = np.array((eye-center).normalized()[:2])
+    batches = {}
+    groups = [(area["walls"]+area["doors"]+surfaces["floors"], surfaces), (windows["rows"], windows)]
+    for rows, shapes in groups:
+        for name, c, h, a in rows:
+            axis = np.array(a).reshape(3,3)
+            extent = abs(axis)@h
+            low, high = c[2]-extent[2], c[2]+extent[2]
+            delta = np.array(c[:2])-center[:2]
+            if abs(delta).max()>5 or high<-.012 or low>2.6:
+                continue
+            if high>.002:
+                if low>2.18 and (extent[2]<.09 or min(extent[:2])>.24):
+                    continue
+                if delta@look>.65 or delta@look+abs(axis[:2].T@look)@h>1.32:
+                    continue
+            key = schedule["byId"][name]
+            v, f = batches.setdefault(key, ([], []))
+            index = shapes["shapes"].get(name, 0)
+            if index > 0:
+                vertices, faces = shapes["meshes"][index-1]
+                points = np.reshape(vertices, (-1, 3))/32767
+                faces = np.reshape(faces, (-1, 3))
+            elif index == -1:
+                points = [(math.cos(i*math.pi/12),math.sin(i*math.pi/12),z)
+                          for z in [-1,1] for i in range(24)]
+                faces = [[i,(i+1)%24,(i+1)%24+24,i+24] for i in range(24)]
+                faces.extend([list(reversed(range(24))),list(range(24,48))])
+                for face in faces:
+                    f.append([len(v)+i for i in face])
+                v.extend(((np.array(points)*h)@axis.T+c).tolist())
+                continue
+            else:
+                points, faces = signs, quads
+            f.extend((faces+len(v)).tolist())
+            v.extend(((points*h)@axis.T+c).tolist())
+    for key, (v, f) in batches.items():
+        color, rough, metal, texture, span, strength, opacity = schedule["palette"][key]
+        srgb = np.array(list(bytes.fromhex(color[1:])))/255
+        rgb = np.where(srgb<=.04045, srgb/12.92, ((srgb+.055)/1.055)**2.4)
+        mat = material(key, rgb, rough, metal, texture, span, strength)
+        if opacity<1:
+            shader = mat.node_tree.nodes["Principled BSDF"]
+            shader.inputs["Alpha"].default_value = opacity
+            shader.inputs["IOR"].default_value = 1.52
+        add(geometry(key,v,f,mat),key)
+
+if args.version=="v125":
+    pieces,studio_mats=studio()
+    ribbon=material("Ribbon",(.26,.19,.13),.76)
+else:
+    shells={k:enclosure(k) for k in ["pod","column"]}
 
 def bed(bodies):
     for i,(body,kind,rgb,c,h,q) in enumerate(meta["parts"]):
         parent=bodies[body-1]
-        if str(i) in mounts:
+        if args.version=="v125":
+            name=meta["names"][i]
+            if body!=15:
+                mat=carrier(name,c,parent)
+                if mat is None:continue
+            else:
+                mat=(linen if name=="mattress" else strap if name.startswith(("webbing_","clamp"))
+                     else slat if "curved_slat" in name else ribbon if "webbing_ribbon" in name
+                     else tire if "foot_cap" in name else nickel if "socket_fastener" in name else paint)
+        elif str(i) in mounts:
             key=mounts[str(i)]
             for mesh in shells[key]:
                 o=add(mesh,key,c,parent)
@@ -195,7 +330,8 @@ def bed(bodies):
                     s=1 if c[0]>0 else -1
                     o.rotation_quaternion=Matrix(((0,0,s),(s,0,0),(0,1,0))).to_quaternion()
             continue
-        mat=(strap if rgb[0]>.95 else linen if i==mattress else slat if rgb[0]>.8 and rgb[1]<.8
+        else:
+            mat=(strap if rgb[0]>.95 else linen if i==mattress else slat if rgb[0]>.8 and rgb[1]<.8
              else paint if body==15 else nickel if rgb[0]>.6 else tire if rgb[0]<.06 and rgb[1]<.1
              else blue if rgb[1]>.25 else graphite)
         if kind==6:
@@ -256,7 +392,8 @@ def render(site):
     camera.data.lens=40 if site=="hannam" else 43
     camera.location=center+bodies[0].rotation_quaternion@Vector((1.85 if site=="hannam" else 2.66,-4.42,2.67))
     aim(camera,center+Vector((0,0,.84)))
-    room(site,center,camera.location)
+    if args.version=="v125":apartment(site,center,camera.location)
+    else:room(site,center,camera.location)
     for offset,power,size,color in [((-2.6,-3.7,3.5),480,2.6,(1,.90,.79)),((2,-1.9,3.1),180,2.8,(.82,.91,1))]:
         source=bpy.data.lights.new("Daylight","AREA")
         source.energy=power

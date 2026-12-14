@@ -10,9 +10,9 @@ import c from "./experience.module.css";
 const keys=["bed-lift","latest","engineering","previous-design"];
 export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{from:string;to:string};onScene:(id:string,frame:number)=>void}){
   const en=lang==="en",reduce=useReducedMotion();
-  const labels=en?["Bed lift","Trial results","Electronics","Past designs"]:["침대 기립","시험 결과","전장·외피","이전 설계"];
-  const titles=en?["Raising the bed","Latest trial results","Electronics and enclosure","Earlier designs and build reviews"]:
-    ["침대가 일어서는 순간","최신 시험 결과","전장과 외피 설계","이전 설계와 제작 검토"];
+  const labels=en?["Bed lift","Trial results","Field FAQ","Past designs"]:["침대 기립","시험 결과","현장 질문","이전 설계"];
+  const titles=en?["Raising the bed","Latest trial results","Field FAQ and hardware","Earlier designs and build reviews"]:
+    ["침대가 일어서는 순간","최신 시험 결과","현장 질문과 하드웨어 설계","이전 설계와 제작 검토"];
   const [active,open]=useState(-1);
   const target=useRef(""),buttons=useRef<(HTMLButtonElement|null)[]>([]);
   const scroll=()=>{

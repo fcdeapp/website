@@ -61,13 +61,36 @@ export function illuminate(scene,renderer) {
   renderer.shadowMap.type=T.PCFSoftShadowMap;
 }
 
+// Use the same nominal albedo and optical response as the Cycles render.
+// The swatch supplies relief and luminance only. Its original stain must
+// not replace the selected site's wood, tile or wall colour.
+export function architecturalMaterial(schedule,kind) {
+  const spec=schedule.palette[kind];
+  if(!spec)throw Error('Missing finish '+kind);
+  const [color,roughness,metalness,file,span,strength,opacity]=spec;
+  if(opacity<1) {
+    const glass=new T.MeshPhysicalMaterial({name:kind,color,roughness,metalness,opacity,
+      transparent:true,depthWrite:false,side:T.FrontSide,ior:1.52,clearcoat:.9,clearcoatRoughness:.09});
+    return studioReflection(glass,1.55);
+  }
+  if(!file) {
+    const mat=new T.MeshStandardMaterial({name:kind,color,roughness,metalness,side:T.DoubleSide});
+    return metalness>.5?studioReflection(mat,3.5):mat;
+  }
+  return mappedMaterial(kind,color,1,[file,span,roughness,strength]);
+}
+
 export function surface(kind,color='#ffffff',units=1) {
-  const [file,span,roughness,strength]=profiles[kind];
+  return mappedMaterial(kind,color,units);
+}
+
+function mappedMaterial(kind,color,units,recipe) {
+  const [file,span,roughness,strength]=recipe??profiles[kind];
   const metal=kind==='plate'||kind==='metal';
   const tint={oak:'#ffffff',walnut:'#ffffff',wall:'#fffbf3',paving:'#dfd9d0',fabric:'#fff8ec',
     plate:'#c8ced2',asphalt:'#afb2b3',ground:'#849068'}[kind];
   const mat=new T.MeshStandardMaterial({
-    color:tint??color,roughness,metalness:metal?.58:kind==='enamel'?.24:0,side:T.DoubleSide,
+    color:recipe?color:tint??color,roughness,metalness:metal?.58:kind==='enamel'?.24:0,side:T.DoubleSide,
     map:textures.get(file)??null,normalMap:textures.get(file+'_nor_gl')??null,
     roughnessMap:textures.get(file+'_rough')??null,
     normalScale:new T.Vector2(strength,strength),
@@ -75,7 +98,8 @@ export function surface(kind,color='#ffffff',units=1) {
   const muted=['fabric','belt','metal','plate','enamel','ground','asphalt','paving','walnut','wall'].includes(kind);
   const weight={fabric:.33,belt:.2,metal:.15,plate:.87,enamel:.1,ground:.66,asphalt:.86,paving:.65,walnut:.8,wall:.36}[kind]??.94;
   mat.name=kind;
-  mat.customProgramCacheKey=()=>kind+units;
+  const wood=recipe&&file==='wood_table_001';
+  mat.customProgramCacheKey=()=>recipe?'architectural-'+file+'-'+span:kind+units;
   mat.onBeforeCompile=shader=>{
     shader.uniforms.scaleMeters={value:units/span};
     shader.vertexShader='uniform float scaleMeters;\n'+shader.vertexShader.replace('#include <uv_vertex>',`
@@ -89,7 +113,7 @@ export function surface(kind,color='#ffffff',units=1) {
           vec3 n=abs(normal);
         #endif
         vec2 coord=n.z>=max(n.x,n.y) ? p.xy : (n.y>=n.x ? p.xz : p.yz);
-        vMapUv=coord*scaleMeters;
+        vMapUv=${wood?'coord.yx':'coord'}*scaleMeters;
         #ifdef USE_NORMALMAP
           vNormalMapUv=vMapUv;
         #endif
@@ -110,7 +134,9 @@ export function surface(kind,color='#ffffff',units=1) {
       #ifdef USE_MAP
         vec3 sampleColor=texture2D(map,vMapUv).rgb;
         ${muted?'sampleColor=mix(vec3(dot(sampleColor,vec3(.299,.587,.114))),sampleColor,.52);':''}
-        diffuseColor.rgb*=mix(vec3(1.0),sampleColor,${weight.toFixed(2)});
+        ${recipe?
+          'diffuseColor.rgb*=clamp(dot(sampleColor,vec3(.299,.587,.114))*'+(wood?'9.+.76':'.35+.90')+',.68,1.28);':
+          'diffuseColor.rgb*=mix(vec3(1.0),sampleColor,'+weight.toFixed(2)+');'}
         ${detail}
       #endif
     `).replace('#include <roughnessmap_fragment>',`
@@ -202,32 +228,35 @@ function primitive(geometry) {
 const cube=primitive(new T.BoxGeometry(2,2,2));
 const cylinder=primitive(new T.CylinderGeometry(1,1,2,24).rotateX(Math.PI/2));
 
-export function apartmentSurfaces(parent,parts,{shapes,meshes},cut) {
+export function apartmentSurfaces(parent,parts,{shapes,meshes,finishes},cut) {
   const groups=new Map();
-  for(const {row,kind} of parts) {
+  for(const {row,floor=false} of parts) {
+    const kind=finishes.byId[row[0]];
+    const token=kind+(floor?'/floor':'');
     const shape=shapes[row[0]]??0;
     const [v,f]=shape===0?cube:shape===-1?cylinder:meshes[shape-1];
-    if(!groups.has(kind))groups.set(kind,{size:0,items:[]});
-    const group=groups.get(kind);
+    if(!groups.has(token))groups.set(token,{kind,floor,size:0,items:[]});
+    const group=groups.get(token);
     group.size+=3*f.length;
     group.items.push({row,v,f});
   }
-  for(const [kind,{size,items}] of groups) {
+  for(const {kind,floor,size,items} of groups.values()) {
     const data=new Float32Array(size);
     let offset=0;
     for(const {row,v,f} of items)offset=roomPositions(row,v,f,data,offset);
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.BufferAttribute(data,3));
     geometry.computeVertexNormals();
-    const mat=surface(kind,kind==='enamel'?'#c45330':'#fff');
+    const mat=architecturalMaterial(finishes,kind);
+    mat.userData.floor=floor;
     // Keep the entire floor. Cut the foreground wall, trim and door together
     // so neither detached skirting nor a second set of door faces is drawn.
-    if(kind!=='oak') {
+    if(!floor) {
       mat.clippingPlanes=[cut];
       mat.clipShadows=true;
     }
     const mesh=new T.Mesh(geometry,mat);
-    mesh.castShadow=kind!=='oak';
+    mesh.castShadow=!floor&&!mat.transparent;
     mesh.receiveShadow=true;
     parent.add(mesh);
   }
@@ -243,7 +272,10 @@ export function equipmentMaterial(color) {
       name:'facade-glass',color:'#638294',metalness:.33,roughness:.16,clearcoat:.94,clearcoatRoughness:.08,
     }),1.9);
     case '#344956': return studioReflection(surface('plate'),1.65);
-    case '#a6bab7':case '#879eaa':return studioReflection(surface('metal',color),1.65);
+    case 'lift-trim':case '#a6bab7':case '#879eaa':return studioReflection(new T.MeshStandardMaterial({
+      name:'equipment-satin',color:color==='lift-trim'?'#85898e':color==='#879eaa'?'#b3b6b9':'#c6c8c9',
+      roughness:.32,metalness:.72,
+    }),3.5);
     default:return surface('enamel',color);
   }
 }

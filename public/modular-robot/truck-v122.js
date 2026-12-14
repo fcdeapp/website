@@ -1,3 +1,4 @@
+import {finishTruck} from './vehicle-finish.js';
 import * as T from './three.module.min.js';
 
 import {gateAssembly,gateFraming,entranceRamp} from './gate-v125.js';
@@ -285,7 +286,14 @@ export async function mountTruck(host,site,spec,index,trial,signal,release='v122
   scene.background=new T.Color(0xe9f0f2);
   const material=surface('enamel');
   const vehicle=model ? buildTruck(model,material) : null;
-  if (vehicle) scene.add(vehicle.truck);
+  if (vehicle) {
+    if(release==='v124') {
+      vehicle.setMode('rear_only');
+      finishTruck(vehicle.truck);
+      vehicle.setMode('closed');
+    }
+    scene.add(vehicle.truck);
+  }
   const {gate,marks}=buildSite(scene,new Float32Array(world,0,start),trial.highlight,material,track,trial.count===trial.samples,info);
   const framing=gate?gateFraming(gate,info.portal,site):null;
   const sun=new T.DirectionalLight(0xfffcf4,2);

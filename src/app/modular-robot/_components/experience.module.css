@@ -14,8 +14,10 @@ html:has(.intro) {scroll-padding-top:0}
   overflow:clip;
 }
 .copy {position:relative;margin-left:10%;z-index:1;transform:translateY(calc(var(--inset) - var(--travel) * 7svh - var(--settle) * 14px))}
-.copy h1 {font-size:clamp(54px,5.4vw,80px);font-weight:700;letter-spacing:-.045em;color:#171717;line-height:1.12}
-.copy p {font-size:clamp(18px,1.55vw,23px);font-weight:400;letter-spacing:-.024em;color:#626166;padding-top:18px;line-height:1.35;max-width:min(34vw,22em);word-break:keep-all;text-wrap:balance}
+.copy h1 {font-size:clamp(30px,3.15vw,53px);font-weight:700;letter-spacing:-.045em;color:#171717;line-height:1.24;word-break:keep-all;max-width:36vw}
+.copy>p {font-size:clamp(16px,1.3vw,21px);font-weight:400;letter-spacing:-.024em;color:#626166;padding-top:18px;line-height:1.35;max-width:min(34vw,22em);word-break:keep-all;text-wrap:balance}
+.copy>small {display:block;color:#69696c;font-size:13px;line-height:1.5;margin-top:12px;max-width:34vw;word-break:keep-all}
+.actions a.compare {background:transparent;padding-inline:10px}
 .actions {display:flex;align-items:center;gap:10px;margin-top:32px;width:fit-content;position:relative}
 .actions a {display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;min-height:50px;padding:0 24px;border-radius:26px;white-space:nowrap;background:#f5f5f6;transition:transform .6s cubic-bezier(.22,1,.36,1),background-color .45s}
 .actions a:hover {transform:translateY(-2px);background:#ececee}
@@ -73,8 +75,11 @@ html:has(.intro) {scroll-padding-top:0}
 @media(max-width:760px) {
   .stage {align-items:start;flex-direction:column;justify-content:center;gap:clamp(12px,4svh,52px)}
   .copy {margin:0 0 0 9%;transform:translateY(calc(var(--inset) - var(--travel) * 5svh - var(--settle) * 10px))}
-  .copy h1 {font-size:clamp(54px,min(16vw,9svh),78px)}
-  .copy p {font-size:clamp(17px,4.7vw,23px);padding-top:9px;max-width:84vw}
+  .copy h1 {font-size:clamp(26px,min(7.6vw,5.3svh),42px);max-width:84vw}
+  .copy>p {font-size:clamp(15px,4.15vw,19px);padding-top:13px;max-width:80vw}
+  .copy>small {max-width:80vw;font-size:12px;margin-top:6px}
+  .actions {gap:4px}
+  .actions a.compare {padding-inline:6px}
   .actions {margin-top:clamp(16px,3svh,32px)}
   .actions a {font-size:14px;min-height:46px;padding:0 21px}
   .actions .answer>div {max-height:36svh!important}
@@ -90,8 +95,9 @@ html:has(.intro) {scroll-padding-top:0}
 @media(max-height:605px) and (orientation:landscape){
   .stage {flex-direction:row;align-items:center;justify-content:flex-start}
   .copy {margin:0 0 0 7%}
-  .copy h1 {font-size:clamp(40px,8vw,58px)}
-  .copy p {font-size:18px;max-width:38vw}
+  .copy h1 {font-size:clamp(21px,3.5vw,36px);max-width:42vw}
+  .copy>p {font-size:14px;max-width:38vw;padding-top:8px}
+  .copy>small {font-size:11px;max-width:40vw}
   .actions {margin-top:12px}
   .pod {position:absolute;inset:0 0 0 40%;width:auto;margin:0;height:auto}
   .actions .help[data-float=true] .answer {top:auto;bottom:100%}

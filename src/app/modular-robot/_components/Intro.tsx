@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect,useRef,type MouseEvent} from "react";
+import {medianCrossing,crossingCount} from "../_data/current";
 import Help from "./Help";
 import {introMotion} from "./introMotion";
 import c from "./experience.module.css";
@@ -138,13 +139,18 @@ export default function Intro({en}:{en:boolean}) {
   return <section className={c.intro} ref={wrap} aria-label={t("들소 소개","Introducing Deulso")}>
     <div className={c.stage}>
       <div className={c.copy}>
-        <h1>{t("들소","Deulso")}</h1>
-        <p>{t("이사업체를 위한 가구 운반 로봇 연구","Robotics research for moving companies")}</p>
+        <h1>{t("침대 한 대를 꺼내는 데","How fast can your")}<br/>{t("얼마나 걸리나요?","crew move a bed?")}</h1>
+        <p>{t(`들소가 침대를 세워 방문을 통과한 모의시험 기록은 약 ${Math.floor(medianCrossing/60)}분 ${Math.round(medianCrossing%60)}초입니다.`,
+          `In simulation, Deulso tilted a bed upright and cleared the doorway in about ${Math.round(medianCrossing)} seconds.`)}</p>
+        <small>{t(`서울 9개 단지 중 통과한 ${crossingCount}곳의 중앙값`,`Median of the ${crossingCount} successful simulations across 9 Seoul sites`)}</small>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
-          <noscript><a href="#for-movers">{t("설계 사양과 시험 기록","Specifications and trials")}</a></noscript>
+          <a className={c.compare} href="#crew-comparison" onClick={()=>{
+            const form=document.querySelector<HTMLDetailsElement>("#crew-comparison");
+            if(form)form.open=true;
+          }}>{t("우리 팀과 비교","Compare crew time")}</a>
           <Help floating label={t("들소 소개","About Deulso")}>
-            <p>{t("네 개의 모듈, 하나의 움직임. 작업자가 좁은 방문 앞에서 침대를 세울 때, 네 모듈이 양쪽을 받쳐 함께 들어 올리는 방식을 연구합니다.","Four modules, one motion. We are studying how four modules can support a bed as a moving crew turns it upright to clear a narrow doorway.")}</p>
+            <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다. 포장과 배치에 쓸 시간이 얼마나 늘어나는지는 현장에서 비교할 예정입니다.","Deulso is a robot in development for moving crews. We want to test whether supporting a bed during a lift gives crews more time for packing and placement.")}</p>
             <p>{t("v1.2.2 외피와 v1.2.5 구동 휠을 조합한 렌더입니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","The render pairs the v1.2.2 housing with the v1.2.5 wheel. Finishes and movement are illustrative, pending assembly.")}</p>
           </Help>
         </div>

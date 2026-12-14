@@ -1,10 +1,11 @@
 "use client";
 import { useState } from "react";
-import { CircuitBoard, Box, Layers3, Receipt } from "lucide-react";
+import { CircuitBoard, Box, Layers3, Receipt, Plus } from "lucide-react";
 import IslandDock from "./IslandDock";
 import Electronics122 from "./Electronics122";
 import e from "../_data/engineering.json";
 import s from "../robot.module.css";
+import c from "./movers.module.css";
 
 const checkNames: Record<string, [string, string]> = {
   link_net_section_eccentric_yield: ["가위 링크 단면 항복", "Link section yield"],
@@ -177,8 +178,26 @@ export default function Engineering({ lang, onScene, earlier=false }: { earlier?
   );
 
   if(!earlier) return <section id="engineering" className={s.section}>
-    <div className={s.sectionHeading}><h2>{t("전장과 외피 설계","Electronics and enclosure")}</h2></div>
-    <Electronics122 en={en} onScene={onScene}/>
+    <div className={s.sectionHeading}><h2>{t("현장에서 자주 묻는 질문","Questions from moving crews")}</h2></div>
+    <div className={c.study+" "+c.faq}>
+      {[
+        [t("1톤 트럭에 실을 수 있나요?","Can we load it into a one-ton truck?"),
+         t("침대를 세운 채로는 포터Ⅱ와 봉고Ⅲ 모두 후문을 통과하지 못했습니다. 연결판 높이 20 mm 조건에서 통과한 모델은 마이티 2.5톤과 3.5톤, 메가트럭 5톤입니다. 모듈만 따로 싣는 경우는 이 결과로 판단할 수 없습니다.","The upright bed did not clear the rear opening of the Porter II or Bongo III. With the bridge set to 20 mm, it cleared the 2.5 and 3.5 tonne Mighty and the 5 tonne Mega Truck. These trials concern the loaded assembly.")],
+        [t("사다리차 없이 승강기만 써도 되나요?","Can we use the lift alone?"),
+         t("단지별로 판단할 자료가 아직 부족합니다. 이사 장면에서는 출발지에서 사다리차를 쓰고 도착지에서 승강기를 이용한다고 가정했습니다. 창 개방 폭, 승강기 출입구와 내부 깊이, 복도 회전 공간을 현장에서 확인해야 합니다.","The route assumes a ladder truck at pickup and a lift at delivery. We need measurements of window openings, lift doors, cabin depth and corridor turns before choosing equipment for a site.")],
+        [t("한 번 충전하면 몇 집까지 작업할 수 있나요?","How many jobs can we do on one charge?"),
+         t("주행 전원은 24 V로 설계 중입니다. 배터리 용량과 가구 무게에 따른 실제 사용 시간을 시험한 뒤에야 하루 작업량을 산정할 수 있습니다.","The design uses a 24 V supply. Battery capacity and runtime under load need testing before we can estimate jobs per charge.")],
+        [t("작업 중에 고장 나면 어떻게 하나요?","What happens if the equipment fails?"),
+         t("실물 시험 전이라 복구 시간과 대체 장비 제공 기준은 정해지지 않았습니다. 현장 테스트 전에 작업 중단 기준과 인계 방법을 참여 업체와 정할 예정입니다.","Recovery times and replacement equipment arrangements remain open. We plan to agree on stop conditions and handoff procedures with participating crews before field trials.")],
+        [t("바닥이나 벽에 자국이 남지 않나요?","Could it mark the floor or walls?"),
+         t("모의시험에서는 벽과의 간섭을 확인했습니다. 실제 마루의 눌림이나 벽지 오염은 아직 시험하지 않았습니다. 현장 테스트 전에는 기존 손상과 파손 시 확인 절차, 책임 범위를 함께 정해야 합니다.","The simulation checks for interference. Floor dents and scuffs on wallpaper still need physical testing. Existing damage, reporting procedures and responsibility should be documented with the crew before a trial.")],
+        [t("침대는 어떻게 들어 올리나요?","How is the bed raised?"),
+         t("네 개의 바퀴형 모듈이 무게를 나눠 받습니다. 침대 양쪽 끝의 기둥으로 침대를 세운 뒤 좁은 방문을 통과하도록 설계했습니다.","Four wheeled modules share the load. Columns at the ends turn the bed upright so the assembly can pass through a narrow doorway.")],
+      ].map(([q,a])=><details key={q}><summary>{q}<Plus aria-hidden size={18}/></summary><div><p>{a}</p></div></details>)}
+      <details><summary>{t("전장과 외피 설계 보기","View electronics and enclosure")}<Plus aria-hidden size={18}/></summary>
+        <div><Electronics122 en={en} onScene={onScene}/></div>
+      </details>
+    </div>
   </section>;
   return (
     <section id="previous-design" className={s.section}>

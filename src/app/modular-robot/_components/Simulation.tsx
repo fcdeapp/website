@@ -20,7 +20,6 @@ export default function Simulation({lang}:{lang:"ko"|"en"}) {
   const stage=useRef<HTMLDivElement>(null);
   const record=trials.cases[site];
   const stats=release.totals;
-  const previous=release.prior_totals;
   const name=(id:string)=>en?id.replaceAll("_"," "):release.sites.find(r=>r.site===id)?.name;
   useEffect(()=>{
     const watch=new IntersectionObserver(entries=>{
@@ -67,15 +66,19 @@ export default function Simulation({lang}:{lang:"ko"|"en"}) {
   </>;
   return <section id="latest" className={s.section} ref={root}>
     <div className={s.sectionHeading} data-reveal>
-      <span>{t("시뮬레이션 연구 버전","Simulation revision")} {release.version}</span><h2>{t("최신 시험 결과","Latest trial results")}</h2>
+      <h2>{t("침대를 세우면 좁은 방문을 지날 수 있을까요?","Can a bed fit through a narrow doorway upright?")}</h2>
+      <span>{t("침실 반출 시뮬레이션","Bedroom exit simulation")}</span>
     </div>
+    <p className={s.latestNote}>{t(`68.96 kg 침대와 매트리스를 세워 기본형으로 ${stats.indoors}곳 중 ${stats.bedroom_exit}곳에서 방문을 통과했습니다. 승강기 탑승은 이사 경로에 넣은 예시로, 실제 현장의 문 폭과 내부 깊이는 별도로 확인해야 합니다.`,
+      `With the 68.96 kg bed and mattress upright, the standard rig cleared ${stats.bedroom_exit} of ${stats.indoors} doorways. Lift boarding is illustrative. The lift doorway and cabin depth need separate checks on site.`)}</p>
     <Help label={t("버전별 차이와 시험 조건","What changed and trial conditions")}>
+      <p>{t("시뮬레이션 연구 버전","Simulation revision")} {release.version}</p>
       <p>{t("구동 휠 폭을 40 mm로 바꾸면서 차체 전체 폭이 614 mm에서 658 mm로 늘어 잠실과 원베일리에서 멈췄습니다. 두 단지 모두 338 mm 열 간격의 좁은 차체로는 통과했습니다.","40 mm wheels increased overall width from 614 to 658 mm. The standard rig stopped at Jamsil and One Bailey. Both passed with the 338 mm compact configuration.")}</p>
       <p>{t("젖음 3/9, 마모 0/9, 마모 보정 3/9입니다. 트럭 진입과 하역장 경로는 v1.2.4의 독립 시험입니다.","Wet 3/9, worn 0/9, compensated 3/9. Truck access and loading area paths are independent v1.2.4 tests.")}</p>
       <p>{t("사다리차는 48건 중 44건에서 창 높이에 도달했지만 수평 오차 20 mm 이내에 든 사례는 없었습니다.","Ladders reached window height in 44 of 48 tests. None met the 20 mm alignment tolerance.")}</p>
     </Help>
     <div className={s.truckStats}>
-      <span>{t("침실 반출 · 건조","Bedroom exit · dry")} <strong>{previous.bedroom_exit} → {stats.bedroom_exit}/{stats.indoors}</strong></span>
+      <span>{t("침실 반출 · 건조","Bedroom exit · dry")} <strong>{stats.bedroom_exit}/{stats.indoors}</strong></span>
       <span>{t("트럭 진입·전개","Access and deployment")} <strong>{stats.inbound_clear}/{stats.inbound}</strong></span>
       <span>{t("하역장 접근·전개","Local approach")} <strong>{stats.local_dock}/{stats.local}</strong></span>
       <span>{t("사다리차 창 정렬","Window alignment")} <strong>{facts.reach.aligned}/{facts.reach.placements}</strong></span>

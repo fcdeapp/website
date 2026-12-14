@@ -1,4 +1,7 @@
 import * as T from './three.module.min.js';
+import {studioRig,groundWheels} from './studio-rig.js';
+import {dressBed} from './bed-finish.js';
+import {unpack} from './mechanics-v125.js';
 import {rigMaterial} from './surfaces.js';
 import {bounds} from './journey-motion.js';
 import {loadHousings} from './enclosure-v122.js';
@@ -109,7 +112,7 @@ function building(view,record,through) {
   view.location = location;
   view.plan = {points:location.route.map(([x,y])=>({x,y})),obstruction:info.obstruction};
   const {structure,leaves} = view.buildRoom(rows,rows.map(bounds),group);
-  if (!arrival) return;
+  if (!arrival) return group;
   // Keep the cut through the upper walls fixed to their own floor as it
   // fades in. Otherwise the entire floor flashes into view at once.
   structure.material.clippingPlanes[1] = new T.Plane(new T.Vector3(0,0,-1),hannam[2]+.2);
@@ -336,10 +339,11 @@ export function camera(view,p,followAngle,distance,offset) {
 // and the measured body transforms stay independent of the display surfaces.
 export async function readRoom(read,signal,folder,id) {
   if(!folder.startsWith('v125/')) return read(folder+id+'.json',signal);
-  const [room,surfaces]=await Promise.all([
-    read(folder+id+'.json',signal),read('v125/'+id+'-surfaces.json',signal)
+  const [room,surfaces,finishes]=await Promise.all([
+    read(folder+id+'.json',signal),read('v125/'+id+'-surfaces.json',signal),
+    read('v125/'+id+'-finishes.json',signal)
   ]);
-  return {...room,surfaces};
+  return {...room,surfaces:{...surfaces,finishes}};
 }
 
 export async function prepareTransport(read,signal,site,through,release="v122") {
@@ -347,10 +351,11 @@ export async function prepareTransport(read,signal,site,through,release="v122") 
   // The continuous illustration retains its original room and endpoint pair.
   // Standalone bedroom trials use the selected release's collision scenes.
   const folder = through ? 'v121/' : release+'/';
+  const current=folder.startsWith('v125/');
   const [meta,ground,mount,...files] = await Promise.all([
     read(folder+'replay.json',signal),through ? read('v121/ground.json',signal) : null,
     // The recorded solid envelopes remain a fallback if display assets fail.
-    loadHousings(signal,through?'v121':'v122').catch(error=>{
+    current?unpack('studio-rig',signal):loadHousings(signal,through?'v121':'v122').catch(error=>{
       if (signal.aborted) throw error;
       return null;
     }),
@@ -368,8 +373,15 @@ export async function prepareTransport(read,signal,site,through,release="v122") 
   }) : [];
   if (through) chapters.push({action:'arrival',time:arrival});
   return view=>{
-    const bodies = createRig(view,meta.parts,mount,meta.names);
-    building(view,first,through);
+    const bodies = createRig(view,meta.parts,current?null:mount,meta.names);
+    const room=building(view,first,through);
+    if(current) {
+      studioRig(mount)(bodies,meta);
+      dressBed(bodies[15],meta);
+      groundWheels(room,bodies);
+      view.scene.environmentRotation.x=Math.PI/2;
+      view.scene.environmentIntensity=.85;
+    }
     const update = through ? equipment(view,last,ground,building(view,last,through)) : null;
     const info = {duration,chapters,record:first.info,frames:meta.frames,bench:meta.bench,
       exits:Object.values(meta.cases).filter(c=>c.passed).length,total:Object.keys(meta.cases).length};

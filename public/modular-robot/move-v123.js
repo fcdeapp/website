@@ -1,5 +1,5 @@
 import * as T from './three.module.min.js';
-import {equipmentMaterial,surface} from './surfaces.js';
+import {architecturalMaterial,equipmentMaterial,surface} from './surfaces.js';
 import {camera,createRig,positionRig,recording,readRoom} from './journey-v121.js';
 import {studioRig,groundWheels} from './studio-rig.js';
 import {dressBed} from './bed-finish.js';
@@ -305,13 +305,17 @@ function surroundings(view,{rows,trial,track,info},name) {
   };
 }
 
-function equipment(view,data,runs,station,spec) {
+function equipment(view,data,runs,station,spec,source,target) {
   const {deck,sill}=spec,{loadX,y:berth}=station;
   const startY=berth-sill-2.389239,endY=apron-sill-2.389239;
   const group=new T.Group();
   view.scene.add(group);
   const colors=new Map();
-  const steel='#344956', honey='#d68437', trim='#a6bab7', wall='#d0dad7', floor='#e1d9c9';
+  const steel='#344956', honey='#d68437', trim='#a6bab7', wall='#d0dad7', floor='bedroom';
+  colors.set(floor,architecturalMaterial(source,source.floor));
+  // This handoff has no surveyed lobby finish. Use the destination's
+  // mineral tile instead of repeating the bedroom floor inside the lift.
+  colors.set('landing',architecturalMaterial(target,'porcelain'));
   function block(parent,size,p,color) {
     if (!colors.has(color)) colors.set(color,equipmentMaterial(color));
     const mesh=new T.Mesh(view.box,colors.get(color));
@@ -346,9 +350,13 @@ function equipment(view,data,runs,station,spec) {
   facadeFinish.clipShadows=true;
   for(const part of facade.children)part.material=facadeFinish;
   // Complete the jamb of the removable window, flush with its inner edge.
+  const frame=architecturalMaterial(source,source.palette.pvc?'pvc':'aluminum');
+  frame.clippingPlanes=[view.cut];
+  frame.clipShadows=true;
   for(const side of [-1,1]){
-    block(facade,[.055,.22,1.888],[xBay+side*1.9725,0,13.303],trim).material=facadeFinish;
+    block(facade,[.055,.22,1.888],[xBay+side*1.9725,0,13.303],trim).material=frame;
   }
+  for(const z of [12.34,14.27])block(facade,[4,.22,.038],[xBay,0,z],trim).material=frame;
   for (let i=0;i<4;i++) {
     const z=3*i;
     block(group,[10,.24,1.05],[xBay,.04,z+.525],wall);
@@ -390,22 +398,22 @@ function equipment(view,data,runs,station,spec) {
   const leaves=[];
   for (const side of [-1,1]) {
     block(cabin,[.08,2.22,2.28],[side*1.04,0,1.14],trim);
-    block(cabin,[.07,2.26,.12],[side*1.04,0,2.33],steel);
+    block(cabin,[.07,2.26,.12],[side*1.04,0,2.33],'lift-trim');
     for (const h of [0,upper]) {
-      block(front,[.56,.14,2.48],[liftX+side*.93,liftY-1.32,h+1.24],steel);
+      block(front,[.56,.14,2.48],[liftX+side*.93,liftY-1.32,h+1.24],'lift-trim');
       const leaf=block(front,[.65,.06,2.15],[liftX,liftY-1.32,h+1.075],'#879eaa');
       leaves.push({side,h,leaf});
     }
-    block(group,[.11,2.72,5.95],[liftX+side*1.26,liftY,2.975],steel);
+    block(group,[.11,2.72,5.95],[liftX+side*1.26,liftY,2.975],'lift-trim');
   }
-  block(cabin,[2.16,2.28,.12],[0,0,-.06],honey);
-  block(cabin,[2,.08,2.28],[0,1.14,1.14],wall);
-  block(cabin,[1.88,.065,.08],[0,1.05,1],steel);
+  block(cabin,[2.16,2.28,.12],[0,0,-.06],'landing');
+  block(cabin,[2,.08,2.28],[0,1.14,1.14],trim);
+  block(cabin,[1.88,.065,.08],[0,1.05,1],'lift-trim');
   for (const h of [0,upper]) {
     block(front,[2.42,.16,.33],[liftX,liftY-1.32,h+2.315],trim);
-    block(group,[2.05,.29,.04],[liftX,liftY-1.245,h-.02],steel);
+    block(group,[2.05,.29,.04],[liftX,liftY-1.245,h-.02],'lift-trim');
   }
-  block(hall,[22.6,4.4,.18],[liftX-9.55,apron+.03,upper-.09],floor);
+  block(hall,[22.6,4.4,.18],[liftX-9.55,apron+.03,upper-.09],'landing');
   block(hall,[19.5,.16,2.6],[liftX-11.1,apron+2.2,upper+1.3],wall);
   block(hall,[22.6,.14,.22],[liftX-9.55,apron-2.1,upper+.11],trim);
   for (const gap of [-4,-13]) {
@@ -512,7 +520,8 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     dressBed(bodies[15],meta);
     view.scene.environmentRotation.x=Math.PI/2;
     view.scene.environmentIntensity=.85;
-    const from=room(view,first,bodies),to=room(view,last,bodies),update=equipment(view,truck,runs,station,spec);
+    const from=room(view,first,bodies),to=room(view,last,bodies),update=equipment(view,truck,runs,station,spec,
+      first.location.surfaces.finishes,last.location.surfaces.finishes);
     const relief=districtPass(view,runs,signal);
     const cargo=new T.Group();
     view.scene.add(cargo);

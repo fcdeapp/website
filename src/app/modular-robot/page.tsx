@@ -30,8 +30,8 @@ const sections = [
   ["moving-journey", "가구 운반", "Furniture transport"],
   ["for-movers", "이사업체 안내", "For movers"],
   ["latest", "최신 시험", "Latest trials"],
-  ["engineering", "하드웨어", "Hardware"],
-  ["research-archive", "이전 기록", "Archive"],
+  ["engineering", "현장 질문", "Field FAQ"],
+  ["research-archive", "개발 기록", "Development log"],
 ];
 const phases = [
   ["PRECHECK", "준비", "모듈과 인양 조건을 확인합니다."],
@@ -137,7 +137,7 @@ export default function Page() {
         <Intro en={lang==="en"}/>
         <Journey lang={lang} key={scene?.revision ?? 0} scene={scene} onScene={(site,frame)=>setScene(prev=>({site,frame,revision:(prev?.revision??0)+1}))}/>
         <ForMovers en={lang==="en"}/>
-        <ArchiveIslands title={lang === "ko" ? "이전 기록" : "Archive"} caption={lang === "ko" ? "1.0.2–1.1.5" : "1.0.2–1.1.5"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
+        <ArchiveIslands title={lang === "ko" ? "개발 기록" : "Development log"} caption={lang === "ko" ? "1.0.2–1.1.5" : "1.0.2–1.1.5"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
         <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.5" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
         <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
         <ArchiveItem id="archive103" icon={<Layers size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.3 운반" : "1.0.3 transport"} caption={lang === "ko" ? "건물 주행" : "Building runs"}><Latest lang={lang} /></ArchiveItem>
