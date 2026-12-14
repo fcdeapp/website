@@ -3,6 +3,8 @@ import {useEffect,useRef,useState} from "react";
 import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
 import {BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3,X} from "lucide-react";
 import {BedroomRenders} from "./FullMove";
+import Study126,{Results} from "./Study126";
+import z from "./study.module.css";
 import Simulation from "./Simulation";
 import Engineering from "./Engineering";
 import c from "./experience.module.css";
@@ -56,7 +58,13 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
         <div>
           <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
           {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
-            active===1?<Simulation lang={lang}/>:<Engineering lang={lang} earlier={active===3} onScene={onScene}/>}
+            active===1?<section id="latest">
+              <Results en={en}/>
+              <div id="motion" style={{scrollMarginTop:100}}><Study126 en={en} topic="runs"/></div>
+              <details className={z.archive}><summary>{en?"Bedroom exit trials · 1.2.5":"이전 침실 반출 시험 · 1.2.5"}</summary>
+                <Simulation lang={lang}/>
+              </details>
+            </section>:<Engineering lang={lang} earlier={active===3} onScene={onScene}/>}
         </div>
       </motion.div>}
     </AnimatePresence>

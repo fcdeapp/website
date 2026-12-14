@@ -1,0 +1,347 @@
+{
+  "route": 399,
+  "dry": "21/60",
+  "eligible": 414,
+  "window": "14/14",
+  "bench": "253/258",
+  "transfer": {
+    "dry": "36/50",
+    "wet": "36/50",
+    "worn": "36/50"
+  },
+  "truck": "85/90",
+  "steps": {
+    "false": "1/9",
+    "true": "9/9"
+  },
+  "H1": {
+    "press": "120/120",
+    "insert": "81/100",
+    "rail": "60/60",
+    "descend": "40/40",
+    "ramp": "40/40",
+    "climb": "8/8",
+    "clear": "50/60",
+    "push": "20/24"
+  },
+  "dry_controller": "60/60",
+  "car_end": "31/105",
+  "version": "1.2.6",
+  "sites": {
+    "apgujeong": {
+      "route": 30,
+      "dry": "6/22",
+      "windows": "2/2",
+      "shared": "6/30",
+      "indoor": "0.5.3",
+      "access": [
+        {
+          "total": 7,
+          "warnings": 3,
+          "grade": null
+        },
+        {
+          "total": 7,
+          "warnings": 3,
+          "grade": null
+        },
+        {
+          "total": 7,
+          "warnings": 3,
+          "grade": null
+        },
+        {
+          "total": 7,
+          "warnings": 3,
+          "grade": null
+        },
+        {
+          "total": 7,
+          "warnings": 3,
+          "grade": null
+        }
+      ]
+    },
+    "bangbae_grand_xi": {
+      "route": 65,
+      "dry": "4/7",
+      "windows": "3/3",
+      "shared": "21/71",
+      "indoor": "0.4.9",
+      "access": [
+        {
+          "total": 2,
+          "warnings": 0,
+          "grade": 7.47
+        },
+        {
+          "total": 2,
+          "warnings": 0,
+          "grade": 7.47
+        },
+        {
+          "total": 2,
+          "warnings": 1,
+          "grade": 7.47
+        },
+        {
+          "total": 2,
+          "warnings": 2,
+          "grade": 7.47
+        },
+        {
+          "total": 2,
+          "warnings": 2,
+          "grade": 7.47
+        }
+      ]
+    },
+    "eunma": {
+      "route": 21,
+      "dry": "1/3",
+      "windows": "0/0",
+      "shared": "2/21",
+      "indoor": "0.5.5",
+      "access": [
+        {
+          "total": 7,
+          "warnings": 1,
+          "grade": 3.29
+        },
+        {
+          "total": 7,
+          "warnings": 1,
+          "grade": 3.29
+        },
+        {
+          "total": 7,
+          "warnings": 1,
+          "grade": 3.28
+        },
+        {
+          "total": 7,
+          "warnings": 1,
+          "grade": 3.28
+        },
+        {
+          "total": 7,
+          "warnings": 1,
+          "grade": 3.26
+        }
+      ]
+    },
+    "hannam": {
+      "route": 80,
+      "dry": "2/7",
+      "windows": "3/3",
+      "shared": "4/80",
+      "indoor": "0.5.0",
+      "access": [
+        {
+          "total": 6,
+          "warnings": 3,
+          "grade": null
+        },
+        {
+          "total": 6,
+          "warnings": 3,
+          "grade": null
+        },
+        {
+          "total": 6,
+          "warnings": 3,
+          "grade": null
+        },
+        {
+          "total": 6,
+          "warnings": 3,
+          "grade": null
+        },
+        {
+          "total": 6,
+          "warnings": 3,
+          "grade": null
+        }
+      ]
+    },
+    "jamsil": {
+      "route": 21,
+      "dry": "0/3",
+      "windows": "3/3",
+      "shared": "0/23",
+      "indoor": "0.5.0",
+      "access": [
+        {
+          "total": 33,
+          "warnings": 8,
+          "grade": 22.99
+        },
+        {
+          "total": 33,
+          "warnings": 8,
+          "grade": 22.99
+        },
+        {
+          "total": 33,
+          "warnings": 8,
+          "grade": 22.99
+        },
+        {
+          "total": 33,
+          "warnings": 8,
+          "grade": 21.93
+        },
+        {
+          "total": 33,
+          "warnings": 8,
+          "grade": 18.27
+        }
+      ]
+    },
+    "olympic": {
+      "route": 35,
+      "dry": "0/3",
+      "windows": "0/0",
+      "shared": "3/35",
+      "indoor": "0.5.0",
+      "access": [
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": 94.2
+        },
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": 94.48
+        },
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": 85.67
+        },
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": 83.67
+        },
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": 71.39
+        }
+      ]
+    },
+    "onebailey": {
+      "route": 61,
+      "dry": "4/7",
+      "windows": "3/3",
+      "shared": "19/65",
+      "indoor": "0.5.5",
+      "access": [
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": null
+        },
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": null
+        },
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": null
+        },
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": null
+        },
+        {
+          "total": 5,
+          "warnings": 1,
+          "grade": null
+        }
+      ]
+    },
+    "towerpalace": {
+      "route": 55,
+      "dry": "3/5",
+      "windows": "0/0",
+      "shared": "28/55",
+      "indoor": "0.5.5",
+      "access": [
+        {
+          "total": 9,
+          "warnings": 2,
+          "grade": 6.0
+        },
+        {
+          "total": 9,
+          "warnings": 2,
+          "grade": 6.0
+        },
+        {
+          "total": 9,
+          "warnings": 2,
+          "grade": 5.1
+        },
+        {
+          "total": 9,
+          "warnings": 2,
+          "grade": 4.87
+        },
+        {
+          "total": 9,
+          "warnings": 2,
+          "grade": 4.76
+        }
+      ]
+    },
+    "mokdong": {
+      "route": 31,
+      "dry": "1/3",
+      "windows": "0/0",
+      "shared": "2/34",
+      "indoor": "0.5.3",
+      "access": [
+        {
+          "total": 4,
+          "warnings": 0,
+          "grade": 0.58
+        },
+        {
+          "total": 4,
+          "warnings": 0,
+          "grade": 0.58
+        },
+        {
+          "total": 4,
+          "warnings": 0,
+          "grade": 0.57
+        },
+        {
+          "total": 4,
+          "warnings": 0,
+          "grade": 0.56
+        },
+        {
+          "total": 4,
+          "warnings": 0,
+          "grade": 0.55
+        }
+      ]
+    }
+  },
+  "warnings": 100,
+  "deferred": {
+    "bench": 546,
+    "steps": 288,
+    "truck": 390,
+    "car": 354,
+    "conditions": 160
+  },
+  "reserved": 11
+}

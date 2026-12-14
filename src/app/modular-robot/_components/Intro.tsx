@@ -1,12 +1,12 @@
 "use client";
 
 import {useEffect,useRef,type MouseEvent} from "react";
-import {medianCrossing,crossingCount} from "../_data/current";
+import summary from "../_data/v126.json";
 import Help from "./Help";
 import {introMotion} from "./introMotion";
 import c from "./experience.module.css";
 
-const studio="/modular-robot/journey/v125/studio/";
+const studio="/modular-robot/journey/v126/studio/";
 const last=60;
 
 // All views are Cycles renders of the same rig. Prefetch a sparse set first
@@ -139,10 +139,9 @@ export default function Intro({en}:{en:boolean}) {
   return <section className={c.intro} ref={wrap} aria-label={t("들소 소개","Introducing Deulso")}>
     <div className={c.stage}>
       <div className={c.copy}>
-        <h1>{t("침대 한 대를 꺼내는 데","How fast can your")}<br/>{t("얼마나 걸리나요?","crew move a bed?")}</h1>
-        <p>{t(`들소가 침대를 세워 방문을 통과한 모의시험 기록은 약 ${Math.floor(medianCrossing/60)}분 ${Math.round(medianCrossing%60)}초입니다.`,
-          `In simulation, Deulso tilted a bed upright and cleared the doorway in about ${Math.round(medianCrossing)} seconds.`)}</p>
-        <small>{t(`서울 9개 단지 중 통과한 ${crossingCount}곳의 중앙값`,`Median of the ${crossingCount} successful simulations across 9 Seoul sites`)}</small>
+        <h1>{t("이 가구, 승강기에","Will it fit")}<br/>{t("들어갈까요?","in the lift?")}</h1>
+        <p>{t("이삿날 들고 나가기 전에, 우리 팀이 옮길 가구와 단지를 골라 경로를 확인해 보세요.","Check the route for your crew’s furniture and building before moving day.")}</p>
+        <small>{t("서울 9개 단지 · 가구 100종 · 경로 여유 15 mm 이상 ","9 sites · 100 items · Routes with 15 mm clearance ")}{summary.route}/900</small>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
           <a className={c.compare} href="#crew-comparison" onClick={()=>{
@@ -151,13 +150,13 @@ export default function Intro({en}:{en:boolean}) {
           }}>{t("우리 팀과 비교","Compare crew time")}</a>
           <Help floating label={t("들소 소개","About Deulso")}>
             <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다. 포장과 배치에 쓸 시간이 얼마나 늘어나는지는 현장에서 비교할 예정입니다.","Deulso is a robot in development for moving crews. We want to test whether supporting a bed during a lift gives crews more time for packing and placement.")}</p>
-            <p>{t("v1.2.2 외피와 v1.2.5 구동 휠을 조합한 렌더입니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","The render pairs the v1.2.2 housing with the v1.2.5 wheel. Finishes and movement are illustrative, pending assembly.")}</p>
+            <p>{t("1.2.6 벨트 구동 모듈의 외피를 렌더링했습니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","This render shows the 1.2.6 belt-driven pod. Finishes and movement are illustrative, pending assembly.")}</p>
           </Help>
         </div>
       </div>
       <div className={c.pod}>
         {/* eslint-disable-next-line @next/next/no-img-element -- Fixed studio sequence with an immediate, unanimated first frame. */}
-        <img src={studio+"00.webp"} alt={t("들소의 승강 받침과 구동 휠","Lift pad and drive wheels of a Deulso module")} width={2100} height={1400} fetchPriority="high"/>
+        <img src={studio+"00.webp"} alt={t("들소의 벨트 구동 모듈과 접촉 패드","Belt-driven Deulso module and contact pad")} width={2100} height={1400} fetchPriority="high"/>
         <canvas ref={model} width={1152} height={768} aria-hidden="true" hidden/>
       </div>
     </div>

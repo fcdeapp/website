@@ -2,6 +2,7 @@
 
 import {createElement, useEffect, useMemo, useRef, useState} from "react";
 import {englishNames,koreanNames} from "./Truck122";
+import {siteStats} from "./Study126";
 import Help from "./Help";
 import {roadMarker,routeFrame} from "./roadMarker";
 import Image from "next/image";
@@ -131,6 +132,7 @@ function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:
   },[road,ratio,route,map.points,from,to]);
   return <div ref={viewport} className={m.map} data-road={road} role="group" aria-label={t("서울 이사 경로","Moving route in Seoul")}>
     <div className={m.tiles} style={zoom}>
+      <div className={m.relief} aria-hidden="true"/>
       {route&&<Line key={from+to} route={route} a={map.points[from]} b={map.points[to]} progress={progress}/>}
       {Object.entries(map.points).map(([id,[x,y]])=>{
         const side=id===from?"from":id===to?"to":"";
@@ -142,7 +144,7 @@ function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:
         </button>;
       })}
     </div>
-    <div className={m.credits}><a href="https://openfreemap.org/quick_start/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+    <div className={m.credits}><a href="https://openfreemap.org/quick_start/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="/modular-robot/journey/v126/attribution.txt">Mapzen · USGS</a></div>
   </div>;
 }
 
@@ -230,7 +232,7 @@ export function BedroomRenders({en,from,to}:{en:boolean}&Pair) {
   </div>;
 }
 
-function VehiclePicker({en,vehicles,change}:{en:boolean;vehicles:Vehicles;change:(value:Vehicles)=>void}) {
+function VehiclePicker({en,vehicles,change,inspect}:{inspect:(id:number)=>void;en:boolean;vehicles:Vehicles;change:(value:Vehicles)=>void}) {
   const t=text(en);
   const [open,setOpen]=useState(false);
   const island=useRef<HTMLDivElement>(null);
@@ -265,6 +267,10 @@ function VehiclePicker({en,vehicles,change}:{en:boolean;vehicles:Vehicles;change
       <fieldset><legend>{t("이삿짐 트럭","Moving truck")}</legend>
         {data.fleet.map(({id},i)=><button type="button" key={id} aria-pressed={i===truck}
           onClick={()=>change({...vehicles,truck:i})}>{(en?englishNames:koreanNames)[i]}</button>)}
+      </fieldset>
+      <fieldset><legend>{t("최신 차량 형상","Current models")}</legend>
+        <button type="button" onClick={()=>inspect(truck+1)}>{t("트럭 3D","Truck 3D")}</button>
+        <button type="button" onClick={()=>inspect(+ladder)}>{t("사다리차 3D","Ladder 3D")}</button>
       </fieldset>
       <p aria-live="polite">
         {ladder==="06"?t("침대가 적재판보다 넓어 가상 확장판을 씁니다.","The bed exceeds the tray width. A virtual extension is shown."):
@@ -411,24 +417,26 @@ function RouteBrief({from,to,en,vehicles}:Pair&{en:boolean;vehicles:Vehicles}) {
   const t=text(en),origin=site(from);
   const seconds=origin.crossingSeconds;
   const alternative=compact.cases[from as keyof typeof compact.cases];
-  const truck=to?site(to).inbound[vehicles.truck]:null;
+  const access=to?siteStats(to).access[vehicles.truck]:null;
   return <div className={m.brief} aria-live="polite" aria-atomic="true">
     <p>{t("다음 작업 단지를 골라보세요.","Choose your next job site.")}</p>
     <dl>
       <div>
-        <dt>{t("출발지 침실 반출","Pickup simulation")} · {origin.doorWidthMm} mm</dt>
+        <dt>{t("침대 반출 예시","Bed example")} · {origin.doorWidthMm} mm</dt>
         <dd>{seconds!==null?seconds.toFixed(2)+t("초"," s"):t("기본형 정지","Standard rig stopped")}
           {seconds===null&&alternative?.passed&&<small>{t("좁은 차체 ","Compact ")}{alternative.rear.toFixed(2)}{t("초"," s")}</small>}
         </dd>
       </div>
-      <div><dt>{t("도착지 트럭 진입","Truck access at destination")}</dt>
-        <dd>{truck===null?t("도착지 선택","Choose destination"):truck==="clear"?t("모의시험 통과","Trial passed"):t("단지 밖 인계","Off-site handoff")}</dd></div>
+      <div><dt>{t("출발지 승강기 전체 진입","Pickup lift entry")}</dt>
+        <dd>{siteStats(from).dry}<small>{t("건조 주행","Dry trials")}</small></dd></div>
+      <div><dt>{t("도착지 트럭 접근","Delivery access")}</dt>
+        <dd>{access?t("경고 ","Warnings ")+access.warnings+"/"+access.total:t("도착지 선택","Choose destination")}</dd></div>
       <div><dt>{t("사다리차","Ladder truck")}</dt><dd>{t("사용 가정","Assumed")}<small>{t("필요 여부는 현장 확인","Verify on site")}</small></dd></div>
     </dl>
   </div>;
 }
 
-export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;onRoute:(pair:Pair)=>void}) {
+export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspect}:{vehicles:Vehicles;setVehicles:(v:Vehicles)=>void;inspect:(id:number)=>void;en:boolean;initial:Pair;onRoute:(pair:Pair)=>void}) {
   const t=text(en);
   const [map,setMap]=useState<Seoul>();
   const [attempt,retry]=useState(0);
@@ -436,7 +444,6 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
   const [from,setFrom]=useState(initial.from);
   const [to,setTo]=useState(initial.to);
   const [next,setNext]=useState<keyof Pair>("from");
-  const [vehicles,setVehicles]=useState<Vehicles>({truck:2,ladder:"07"});
   const [started,setStarted]=useState(false);
   const panel=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(to)onRoute({from,to})},[from,to,onRoute]);
@@ -467,7 +474,7 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
         {map?<MapView {...{en,map,from,to,pick}}/>:<div className={m.loading} role="status">
           {error?<button onClick={()=>{setError(false);retry(i=>i+1);}}>{t("지도를 다시 불러오기","Retry map")}</button>:t("서울 지도 불러오는 중","Loading Seoul map")}
         </div>}
-        {map&&<VehiclePicker en={en} vehicles={vehicles} change={setVehicles}/>}
+        {map&&<VehiclePicker inspect={inspect} en={en} vehicles={vehicles} change={setVehicles}/>}
         {map&&next==="to"&&<div className={m.tip} role="status">{t("도착지를 선택하세요","Choose your destination")}</div>}
       </div>
       <div className={m.form}>
@@ -491,8 +498,10 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
     </>}
     {route&&<div className={m.explainer}>
       {(blocked.length>0||outside.length>0||vehicles.truck<2)&&<span>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
+      <span>{t("침대 이사 예시 · 1.2.5","Bed move example · 1.2.5")}</span>
       <Help floating label={t("이사 경로와 인계 조건","Route and transfer notes")}>
         <div className={m.notes}>
+          <p>{t("승강기와 트럭 접근 수치는 1.2.6 독립 시험입니다. 트럭은 조향·폭·윤곽 중 하나라도 경고가 있는 접근로 수를 표시합니다. 경고가 없어도 현장 진입은 미확인입니다.","Lift and access figures are independent 1.2.6 studies. Approach warnings cover steering, width and overlap. Access remains unverified even without warnings.")}</p>
           <strong>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</strong>
           <p>{t("반출 시간은 건조 조건에서 시험 시작부터 운반 장치 후단이 방문 중심선을 넘을 때까지입니다. 본편은 기본형으로 재생합니다. 좁은 차체는 별도 시험이며 전체 이사 시간과 인원 절감은 현장에서 확인해야 합니다.","Pickup time runs from the start of the dry-floor trial until the rear crosses the bedroom doorway centreline. Playback uses the standard rig. The compact rig was tested separately. Total job time and staffing changes require field data.")}</p>
           <p>{t("실내 마감은 단지별 모델의 재질표를 따릅니다. 은마의 마루는 구정 텍스처 125 스테디 오크를 사용한 리모델링 사례를 참고했습니다. 무늬와 광택은 예시이며 개별 세대의 실제 마감은 확인되지 않았습니다.","Interior finishes follow the individual model schedules. Eunma references a renovation using Gujung Texture 125 Steady Oak. Grain and gloss are illustrative. Actual finishes in individual homes are unverified.")}</p>
@@ -500,8 +509,8 @@ export default function FullMove({en,onRoute,initial}:{en:boolean;initial:Pair;o
       {blocked.length>0&&<p className={m.warning}>{blocked.map(id=>label(id,en)).join(" · ")} {t("침실 시험은 간섭 전에 멈췄습니다. 해당 구간은 마지막 허용 자세에서 별도 인계를 가정합니다.","The bedroom trial stopped before contact. A separate handoff at the last permitted pose is assumed.")}</p>}
       {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("선택한 트럭의 기준 진입이 막혀 단지 밖에서 인계하는 것으로 가정합니다.","The selected truck was blocked on the reference route. Transfer outside the complex is assumed.")}</p>}
       <p>{vehicles.ladder==="06"?"HR250N-P25P0":"PE-450"} · {(en?englishNames:koreanNames)[vehicles.truck]}{vehicles.truck<2&&t(" · 세운 침대는 후문에 걸려 적재와 하차를 별도 인계로 처리합니다."," · Separate handoffs replace loading and unloading because the bed cannot clear the rear door.")}</p>
-      <p>{t("서울 지도 앞뒤로 각 단지의 지형과 등고선을 보여줍니다. 지형과 진입 시험의 좌표를 연결할 측량 기준점이 없어 두 장면을 분리했습니다. 문주와 차단기는 각 단지의 진입 시험 모델을 따릅니다. 실제 정문과의 일치 여부는 확인되지 않았습니다.","The route map sits between two terrain views. Survey control is missing, so the contour surfaces and gate trials use separate coordinates. Gates and barriers follow the local trial models. Their match to the real entrances is unverified.")}</p>
-      {[from,to].includes("onebailey")&&<p>{t("원베일리의 지상 작업 경로는 지하 문주를 지나지 않습니다. 트럭 진입·하역 탭에서 문주를 따로 볼 수 있습니다.","The One Bailey ground route bypasses the underground gate. See Underground gate view under Truck access.")}</p>}
+      <p>{t("서울 0.1.0 지형을 지도에 반영했고 지도 앞뒤로 단지 0.5.6의 입체 형상과 등고선을 보여줍니다. 지형과 진입 시험의 좌표를 연결할 측량 기준점이 없어 두 장면을 분리했습니다. 문주와 차단기는 각 단지의 진입 시험 모델을 따릅니다. 실제 정문과의 일치 여부는 확인되지 않았습니다.","The route map uses Seoul 0.1.0 terrain between two site 0.5.6 flyovers. Survey control is missing, so the contour surfaces and gate trials use separate coordinates. Gates and barriers follow the local trial models. Their match to the real entrances is unverified.")}</p>
+      {[from,to].includes("onebailey")&&<p>{t("원베일리의 지상 작업 경로는 지하 문주를 지나지 않습니다. 이전 버전 비교의 트럭 진입·하역에서 문주를 볼 수 있습니다.","The One Bailey ground route bypasses the underground gate. See Underground gate view under Truck access.")}</p>}
       {condition.length>0&&<p>{condition.map(id=>label(id,en)).join(" · ")} {t("침실은 시작 위치를 조정한 기록입니다.","Bedroom trials use adjusted starting positions.")}</p>}
       <p>{t("출차는 출구 쪽을 향해 정차한 트럭이 전진하는 경로입니다. 회차와 공도 연결은 검증 전입니다. 출발지 침실 반출과 도착지 트럭 진입은 시험 기록입니다. 침실 반입은 문 통과를 확인한 곳에서만 배치 예시를 보여 줍니다. 창호·사다리차·상하차·승강기 인계를 포함한 전 구간 연속 운반은 검증 전입니다.","The truck starts facing the exit and drives forward. Turning around and joining the public road are unverified. Bedroom pickup and truck entry use recorded trials. Placement is illustrated only where the doorway trial passed. Equipment transfers and continuous transport remain unverified.")}</p>
       <p>{t("도시 경로는 단지 주소 기준입니다. 점선은 도로와 주소 사이의 미검증 구간입니다.","Road traces use address references. Dotted links to the addresses are unverified.")} {route.alternate&&t("은마는 대체 도로 접속점을 사용합니다.","Eunma uses an alternate road connection.")}</p>

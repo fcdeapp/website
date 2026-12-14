@@ -238,3 +238,10 @@
   .vehicles fieldset button {padding:8px 9px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce) { .vehicles>div {transition:none} }
+
+.relief {
+  position:absolute;inset:-100% 0;pointer-events:none;
+  background:url("/modular-robot/journey/v126/relief.webp") center/100% 100% no-repeat;
+  mix-blend-mode:soft-light;opacity:.78;
+}
+@media(max-width:960px){.brief dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;width:100%}}

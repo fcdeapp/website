@@ -3,7 +3,7 @@ import {studioReflection} from './surfaces.js';
 
 // Colours in the Blender file are already linear. Keep their values, the
 // object-space grain scale, and the separately machined hub and tyre.
-function material(name,{color,metal,rough,grain,ribs}) {
+export function material(name,{color,metal,rough,grain,ribs}) {
   const options={name,color:new T.Color().fromArray(color),metalness:metal,roughness:rough};
   if(name==='Sensor glass')return new T.MeshPhysicalMaterial({...options,clearcoat:1,clearcoatRoughness:.08});
   const mat=new T.MeshStandardMaterial(options);

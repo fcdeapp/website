@@ -1,0 +1,149 @@
+"use client";
+
+import {useState} from "react";
+import catalog from "../../../../public/modular-robot/journey/v126/catalog.json";
+import trials from "../../../../public/modular-robot/journey/v126/trials.json";
+import summary from "../_data/v126.json";
+import {names} from "../_data/siteNames";
+import StudyView from "./StudyView";
+import Help from "./Help";
+import c from "./study.module.css";
+
+export type Topic="runs"|"fleet"|"sites"|"products"|"hardware";
+type Run=(typeof trials.runs)[number];
+type Product=(typeof catalog.products)[number];
+const vehicles=["Porter II","Bongo III","Mighty 2.5 t","Mighty 3.5 t","Mega Truck","HR250N","PE-450"];
+const stages:Record<string,string[]>={
+  car:["승강기 진입","Lift entry"],window:["창가 대기","Window approach"],lift:["인양과 이재","Lifting"],load:["트럭 상차","Loading"],unload:["트럭 하차","Unloading"],
+};
+const labels:Record<string,string[]>={
+  ROUTE:["경로 여유 15 mm 이상","Route clearance ≥ 15 mm"],TIGHT:["경로 여유 15 mm 미만","Route clearance < 15 mm"],
+  CONTACT:["경로상 접촉","Contact"],NO_ROUTE:["경로 미확보","No route found"],NO_CAR_FIT:["승강기 공간 부족","Cabin too small"],
+  NO_FRAME:["프레임 조건 미달","No compatible frame"],OVER_200KG:["목표 하중 초과","Above target load"],NO_STAGING:["준비 공간 부족","Insufficient staging space"],
+  ENVELOPE:["외곽 조건 충족","Envelope fits"],SIZE:["크기 초과","Too large"],OBSTRUCTION:["간섭","Obstruction"],
+  dry:["건조","Dry"],wet:["젖음","Wet"],worn:["마모","Worn"],
+};
+const hardware:Record<string,string[]>={
+  SET_S:["레일형 4대 구성","Four pods with rails"],SET_L:["인양기 결합형","Pods with lifters"],
+  POD:["구동 모듈","Drive pod"],DF1_S:["지상 인양기","Ground lifter"],DF1_L:["포드 결합 인양기","Pod lifter"],
+  DF2_520:["휴대 레일","Portable rail"],DF2_1000:["확장 레일","Extended rail"],DF3:["세움 받침","Upright cradle"],
+  DF4:["문턱 경사판","Threshold ramp"],H1:["보조 로봇","Helper robot"],
+};
+const items=catalog.products.filter(x=>x.primary);
+const runs=trials.runs.map((x,index)=>({...x,index}));
+const pad=(id:number)=>String(id).padStart(3,"0");
+const primary=(id:number)=>items.find(x=>x.id===id)!;
+const dry=(x:Run)=>!x.noise&&x.tyre==="dry";
+export const siteStats=(site:string)=>summary.sites[site as keyof typeof summary.sites];
+
+export function Results({en}:{en:boolean}){
+  const t=(ko:string,eng:string)=>en?eng:ko;
+  return <div className={c.results}>
+    <h2>{t("가구와 로봇이 승강기 안에 다 들어갈까요?","Does the whole load fit inside the lift?")}</h2>
+    <dl className={c.metrics}>
+      <div><dt>{t("경로 여유 15 mm 이상","Route clearance ≥ 15 mm")}</dt><dd>{summary.route} / 900</dd></div>
+      <div><dt>{t("건조 조건 목표점 정차","Dry runs stopped at target")}</dt><dd>{summary.dry_controller}</dd></div>
+      <div><dt>{t("승강기 전체 진입","Fully inside")}</dt><dd>{summary.dry}</dd></div>
+      <div><dt>{t("정차 후 사방·상부 여유 15 mm 이상","15 mm to each side and ceiling")}</dt><dd>{summary.reserved}/60</dd></div>
+    </dl>
+    <p>{t("서울 9개 단지와 가구 100종을 조합했습니다. 선별한 건조 주행 60건 중 39건은 정차 후에도 가구나 모듈이 승강기 문 밖으로 나와 있었습니다.","Among 60 selected dry runs from 900 site and furniture combinations, the load or pods still protruded past the lift door in 39 cases.")}</p>
+    <details><summary>{t("시험 범위와 미실행 항목","Coverage and outstanding trials")}</summary>
+      <p>{t("연구 1.2.6은 가구 0.18, 단지 0.5.5, 트럭 0.6.0, 사다리차 0.8.0을 사용했습니다. 6곳은 이전 실내 모델을 연결했습니다. 각 구간은 시작 자세를 따로 정했으며 작업자의 준비 동작은 생략했습니다.","Revision 1.2.6 used furniture 0.18, sites 0.5.5, trucks 0.6.0 and ladders 0.8.0. Six sites used earlier interiors. Each stage starts independently, without manual preparation.")}</p>
+      <p>{t("창가 대기","Window approach")} {summary.window} · {t("평지와 제동","Driving and braking")} {summary.bench} · {t("이재","Transfer")} 108/150 · {t("상하차","Truck loading and unloading")} {summary.truck} · H1 {t("발끝 삽입","Toe insertion")} {summary.H1.insert}</p>
+      <p>{t("미실행 1,738건","1,738 trials not run")} · {t("평지·제동","Bench")} {summary.deferred.bench} · {t("문턱","Thresholds")} {summary.deferred.steps} · {t("상하차","Truck")} {summary.deferred.truck} · {t("건조 주행","Dry runs")} {summary.deferred.car} · {t("조건 비교","Condition tests")} {summary.deferred.conditions}</p>
+      <table><thead><tr>{[t("단지","Site"),t("경로","Route"),t("전체 진입","Inside"),t("창가","Window"),"H1"].map(k=><th key={k}>{k}</th>)}</tr></thead>
+        <tbody>{Object.entries(summary.sites).map(([key,x])=><tr key={key}><th>{names[key][en?3:2]}</th><td>{x.route}/100</td><td>{x.dry}</td><td>{x.windows==="0/0"?"—":x.windows}</td><td>{x.shared}</td></tr>)}</tbody>
+      </table>
+      <p>{t("H1은 동시에 정차할 공간만 검토했습니다. 창가 대기 이후의 창 통과·인계·하강은 미검증입니다.","H1 figures cover parking space only. Window passage, handoff and descent were not verified.")}</p>
+    </details>
+  </div>;
+}
+
+export default function Study126({en,topic,initialSite="bangbae_grand_xi",initialVehicle=3}:{en:boolean;topic:Topic;initialSite?:string;initialVehicle?:number}){
+  const lang=en?1:0,t=(ko:string,eng:string)=>en?eng:ko;
+  const [site,setSite]=useState(initialSite),[vehicle,setVehicle]=useState(initialVehicle);
+  const [deploy,setDeploy]=useState(false),[part,setPart]=useState("SET_S");
+  const [goal,setGoal]=useState("car"),[query,search]=useState("");
+  const [id,pick]=useState(57),[state,configure]=useState(""),[chosen,choose]=useState(-1);
+  const [city,showCity]=useState(false);
+  const product=topic==="products",isRun=topic==="runs",fleet=topic==="fleet",sites=topic==="sites";
+  const truck=goal==="load"||goal==="unload",indoor=goal==="car"||goal==="window";
+  const options=runs.filter(x=>x.goal===goal&&(!indoor||site===x.site)&&(!truck||x.truck===vehicle));
+  const matches=items.filter(x=>(pad(x.id)+" "+x.name+" "+x.sku).toLowerCase().includes(query.trim().toLowerCase()));
+  const item=matches.find(x=>x.id===id)??matches[0];
+  const variants=catalog.products.filter(x=>x.id===item?.id);
+  const config=variants.find(x=>x.key===state)??item;
+  const itemRuns=runs.filter(x=>x.site===site&&x.number===item?.id&&x.goal==="car");
+  const records=product?itemRuns:options;
+  const selected=records.find(x=>x.index===chosen);
+  const run=selected??(isRun?(records.find(x=>x.number===id&&dry(x))??records.find(x=>dry(x)&&x.passed)??records[0]):undefined);
+  const stats=siteStats(site);
+  const access=stats.access[vehicle-1];
+  const matrix=trials.matrix[site as keyof typeof trials.matrix];
+  const entry=matrix[String(item?.id) as keyof typeof matrix];
+  const name=(p:Product)=>en?p.sku+" · "+p.name.split(" ")[0]:p.name;
+  const pose=deploy?"deployed":"transport";
+  const data=catalog.fleet[vehicle-1];
+  const label=(v:number)=>en?vehicles[v-1]:catalog.fleet[v-1].name;
+  const text=(key:string)=>labels[key]?.[lang]??key;
+  const outcome=(v:Run)=>v.passed?(v.end?t("전체 진입","Fully inside"):t("통과","Passed")):v.end&&v.end[0]<0?t("전면 돌출","Protruding"):t("미달","Failed");
+  const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?city?"seoul":"site-"+site:topic==="hardware"?part:"";
+  const title=run?stages[run.goal][lang]+" · "+pad(run.number):product&&item?name(item):fleet?label(vehicle):sites?city?t("서울 전역","Seoul"):names[site][lang]:hardware[part][lang];
+  const reset=()=>choose(-1);
+  const vehicleSelect=(limit:number)=><label>{t("차량","Vehicle")}<select value={vehicle} onChange={e=>{setVehicle(+e.target.value);reset()}}>{catalog.fleet.slice(0,limit).map((v,i)=><option key={i} value={i+1}>{label(i+1)}</option>)}</select></label>;
+  return <div className={c.study} data-study={topic}>
+    <div className={c.inputs}>
+      {isRun&&<label>{t("시험 구간","Trial")}<select value={goal} onChange={e=>{setGoal(e.target.value);reset()}}>{Object.entries(stages).map(([k,v])=><option key={k} value={k}>{v[lang]}</option>)}</select></label>}
+      {sites&&<label>{t("지도 범위","Extent")}<select value={city?"city":"site"} onChange={e=>showCity(e.target.value==="city")}><option value="site">{t("단지 입체도","Site model")}</option><option value="city">{t("서울 전역","All Seoul")}</option></select></label>}
+      {((sites&&!city)||product||(isRun&&indoor)||fleet&&vehicle<6)&&<label>{t("단지","Site")}<select value={site} onChange={e=>{setSite(e.target.value);reset()}}>
+        {Object.keys(names).map(k=><option key={k} value={k}>{names[k][lang]}</option>)}
+      </select></label>}
+      {fleet&&vehicleSelect(7)}{isRun&&truck&&vehicleSelect(5)}
+      {fleet&&<label>{t("자세","Configuration")}<select value={pose} onChange={e=>setDeploy(e.target.value==="deployed")}><option value="transport">{t("주행","Transport")}</option><option value="deployed">{t("작업","Deployed")}</option></select></label>}
+      {product&&<>
+        <label>{t("제품 검색","Search")}<input type="search" value={query} onChange={e=>{search(e.target.value);configure("");reset()}} placeholder={t("번호, 제품명, SKU","ID, product, SKU")}/></label>
+        <label className={c.grow}>{t("가구·가전","Furniture and appliances")} ({matches.length})<select disabled={!item} value={item?.id??""} onChange={e=>{pick(+e.target.value);configure("");reset()}}>
+          {matches.map(x=><option key={x.id} value={x.id}>{pad(x.id)} · {name(x)}</option>)}
+        </select></label>
+        {variants.length>1&&!run&&<label>{t("조립 상태","Configuration")}<select value={config.key} onChange={e=>{configure(e.target.value);reset()}}>{variants.map(x=><option key={x.key} value={x.key}>{en?x.state.replaceAll("_"," "):x.state_ko}</option>)}</select></label>}
+      </>}
+      {topic==="hardware"&&<label>{t("조립체","Assembly")}<select value={part} onChange={e=>setPart(e.target.value)}>{Object.entries(hardware).map(([key,v])=><option value={key} key={key}>{key.replaceAll("_"," ")} · {v[lang]}</option>)}</select></label>}
+      {product&&item&&records.length>0&&<label>{t("보기","View")}<select value={run?.index??-1} onChange={e=>choose(+e.target.value)}>
+        <option value={-1}>{t("최신 형상","Current model")} · 0.19</option>
+        {records.map(x=><option key={x.index} value={x.index}>{t("시험 재생","Replay")} · {text(x.tyre)}{x.noise?t(" + 위치 오차"," + error"):""}</option>)}
+      </select></label>}
+      {isRun&&run&&<label className={c.grow}>{t("기록","Recording")} ({options.length})<select value={run.index} onChange={e=>{choose(+e.target.value);pick(runs[+e.target.value].number)}}>
+        {options.map(x=><option key={x.index} value={x.index}>{pad(x.number)} · {name(primary(x.number))} · {text(x.tyre)}{x.noise?t(" + 위치 오차"," + position error"):""} · {outcome(x)}</option>)}
+      </select></label>}
+      <Help floating label={t("자료 범위","Data sources")}>
+        <p>{t("연구 1.2.6의 시험에는 가구 0.18, 단지 0.5.5, 트럭 0.6.0, 사다리차 0.8.0을 썼습니다. 현재 선택한 단지의 시험용 실내 모델은 ","Research 1.2.6 used furniture 0.18, sites 0.5.5, trucks 0.6.0 and ladders 0.8.0. This site's trial interior is ")}{stats.indoor}.</p>
+        <p>{t("최신 형상은 가구 0.19, 차량 0.9.0, 단지 0.5.6과 서울 0.1.0입니다. 이전 형상으로 얻은 수치를 최신 형상의 통과 판정으로 사용할 수 없습니다.","Display models use furniture 0.19, fleet 0.9.0, sites 0.5.6 and Seoul 0.1.0. Earlier measurements cannot establish clearance for these revisions.")}</p>
+        {product&&<p>{t("치수와 질량은 선택한 조립 상태의 값입니다. 경로와 주행 판정은 시험 당시의 가구와 준비 상태에만 해당합니다.","Dimensions and mass follow the displayed configuration. Route and drive results refer to the original trial configuration only.")}</p>}
+        <p>{t("재생은 저장된 위치와 회전을 보간한 단면도입니다. 세 축 치수가 맞는 가구에는 시험 원본의 외형을 입히고 나머지는 충돌 검사 형상으로 표시합니다. 벽 전체를 켜면 원래 높이를 볼 수 있습니다.","Playback interpolates recorded poses in cutaway. Original product meshes are shown only when all three dimensions match. Other cases show collision solids. Choose Full walls to restore their height.")}</p>
+      </Help>
+    </div>
+    <div className={c.info} aria-live="polite">
+      {run?<><strong>{outcome(run)}</strong>
+        {run.end&&<span>{run.end[0]<0?t("문 밖으로 ","Past the door "):t("전면 여유 ","Front gap ")}{Math.abs(run.end[0])} mm</span>}
+        <span>{run.mass} kg · {run.mode} · {t("준비 인원 ","Setup crew ")}{run.human}{t("명","")}</span>
+        {run.peak!==null&&<span>{t("최대 밀림","Peak slip")} {run.peak} mm</span>}
+        <span>{run.skin?t("시험 형상","Trial model"):t("시험용 외곽","Trial envelope")} · 1.2.6</span>
+      </>:isRun?<span>{t("이 단지에서 창가 대기 주행을 실행한 기록이 없습니다.","No window approach was run here.")}</span>:
+      product?(item?<><strong>{[config.width_mm,config.depth_mm,config.height_mm].join(" × ")} mm</strong><span>{config.mass_kg} kg{config.mass_is_estimate?t(" 추정"," estimated"):""}</span>
+        <span>{t("1.2.6 시험 경로","1.2.6 trial route")} · {text(entry.status)}{entry.gap!==null&&" · "+entry.gap+" mm"}</span>
+        {!records.length&&<span>{entry.deferred?t("주행 시험 보류","Drive deferred"):t("주행 미실행","No drive")}</span>}
+      </>:t("일치하는 제품이 없습니다.","No products found.")):
+      fleet?<><strong>{data[pose].join(" × ")} mm</strong><span>{t("차량 외곽","Vehicle envelope")} · 0.9.0</span>
+        {access?<span>{t("기존 접근 시험 경고","Trial approach warnings")} {access.warnings}/{access.total}{access.grade!==null&&" · "+t("최대 경사 추정","Peak grade estimate")+" "+access.grade+"%"}</span>:
+        <span>{t("기존 적재대 외곽 조건 충족","Trial platform envelope fits")} {Object.values(trials.ladder[vehicle===6?"06":"07"]).filter(x=>x==="ENVELOPE").length}/100</span>}
+        <span>{t("현장 확인 전","Unverified on site")}</span></>:
+      sites?city?<span>{t("서울 전역 0.1.0 · 지형과 건물 높이를 42 m 간격으로 요약했습니다.","Seoul 0.1.0 · Terrain and roof heights sampled at 42 m intervals.")}</span>:
+        <><strong>{names[site][lang]} · 0.5.6</strong><span>{t("단지 배치 검토용 · 실제 출입구와 동선은 현장 확인이 필요합니다.","Planning model · Entrances and routes require site verification.")}</span></>:
+      <><strong>{title}</strong><span>{t("기구 설계 1.2.6 · 실물 제작 전","Mechanical design 1.2.6 · Pre-prototype")}</span></>}
+    </div>
+    {asset&&<StudyView key={asset} asset={asset} en={en} category={run?primary(run.number).category:product?config.category:""} duration={run?.duration} label={title}/>}
+    {run?.end&&<p>{t("정차 시 후면","Rear gap at stop")} {run.end[1]} mm · {t("측면","Side")} {run.end[2]} mm · {t("상부","Top")} {run.end[3]} mm</p>}
+    {run?.goal==="window"&&<p>{t("창가 대기점까지의 기록입니다. 창 통과와 적재대 인계는 시험하지 않았습니다.","The recording ends at the staging point. Window passage and platform handoff were not tested.")}</p>}
+    {sites&&<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · Mapzen Terrain Tiles · USGS · S-Map · <a href="/modular-robot/journey/v126/attribution.txt">{t("지형 출처","Terrain credits")}</a></p>}
+  </div>;
+}

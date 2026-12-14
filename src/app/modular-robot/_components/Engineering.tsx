@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { CircuitBoard, Box, Layers3, Receipt, Plus } from "lucide-react";
 import IslandDock from "./IslandDock";
+import Hardware126 from "./Hardware126";
 import Electronics122 from "./Electronics122";
 import e from "../_data/engineering.json";
 import s from "../robot.module.css";
@@ -179,22 +180,23 @@ export default function Engineering({ lang, onScene, earlier=false }: { earlier?
 
   if(!earlier) return <section id="engineering" className={s.section}>
     <div className={s.sectionHeading}><h2>{t("현장에서 자주 묻는 질문","Questions from moving crews")}</h2></div>
+    <Hardware126 en={en}/>
     <div className={c.study+" "+c.faq}>
       {[
         [t("1톤 트럭에 실을 수 있나요?","Can we load it into a one-ton truck?"),
-         t("침대를 세운 채로는 포터Ⅱ와 봉고Ⅲ 모두 후문을 통과하지 못했습니다. 연결판 높이 20 mm 조건에서 통과한 모델은 마이티 2.5톤과 3.5톤, 메가트럭 5톤입니다. 모듈만 따로 싣는 경우는 이 결과로 판단할 수 없습니다.","The upright bed did not clear the rear opening of the Porter II or Bongo III. With the bridge set to 20 mm, it cleared the 2.5 and 3.5 tonne Mighty and the 5 tonne Mega Truck. These trials concern the loaded assembly.")],
+         t("상하차 시험은 트럭 5종에 가구 3종을 조합해 90건 중 85건이 통과했습니다. 봉고Ⅲ에 17번 소파를 실을 때는 5건에서 밀림 기준을 넘었습니다. 품목별로 확인해야 합니다.","85 of 90 loading and unloading runs passed across five trucks and three items. Item 17, a sofa, exceeded the slip limit in five Bongo III runs. Results depend on the load.")],
         [t("사다리차 없이 승강기만 써도 되나요?","Can we use the lift alone?"),
-         t("단지별로 판단할 자료가 아직 부족합니다. 이사 장면에서는 출발지에서 사다리차를 쓰고 도착지에서 승강기를 이용한다고 가정했습니다. 창 개방 폭, 승강기 출입구와 내부 깊이, 복도 회전 공간을 현장에서 확인해야 합니다.","The route assumes a ladder truck at pickup and a lift at delivery. We need measurements of window openings, lift doors, cabin depth and corridor turns before choosing equipment for a site.")],
+         t("선별한 건조 주행 60건 중 가구와 로봇이 승강기에 완전히 들어간 경우는 21건입니다. 이사 장면에서는 출발지에서 사다리차를 쓰고 도착지에서 승강기를 이용한다고 가정했습니다. 창 개방 폭, 승강기 출입구와 내부 깊이, 복도 회전 공간을 현장에서 확인해야 합니다.","The entire load entered the lift in 21 of 60 selected dry runs. The route assumes a ladder truck at pickup and a lift at delivery. We need measurements of window openings, lift doors, cabin depth and corridor turns before choosing equipment for a site.")],
         [t("한 번 충전하면 몇 집까지 작업할 수 있나요?","How many jobs can we do on one charge?"),
-         t("주행 전원은 24 V로 설계 중입니다. 배터리 용량과 가구 무게에 따른 실제 사용 시간을 시험한 뒤에야 하루 작업량을 산정할 수 있습니다.","The design uses a 24 V supply. Battery capacity and runtime under load need testing before we can estimate jobs per charge.")],
+         t("배터리 용량과 가구 무게에 따른 실제 사용 시간을 시험한 뒤에야 하루 작업량을 산정할 수 있습니다.","Battery capacity and runtime under load need testing before we can estimate jobs per charge.")],
         [t("작업 중에 고장 나면 어떻게 하나요?","What happens if the equipment fails?"),
          t("실물 시험 전이라 복구 시간과 대체 장비 제공 기준은 정해지지 않았습니다. 현장 테스트 전에 작업 중단 기준과 인계 방법을 참여 업체와 정할 예정입니다.","Recovery times and replacement equipment arrangements remain open. We plan to agree on stop conditions and handoff procedures with participating crews before field trials.")],
         [t("바닥이나 벽에 자국이 남지 않나요?","Could it mark the floor or walls?"),
          t("모의시험에서는 벽과의 간섭을 확인했습니다. 실제 마루의 눌림이나 벽지 오염은 아직 시험하지 않았습니다. 현장 테스트 전에는 기존 손상과 파손 시 확인 절차, 책임 범위를 함께 정해야 합니다.","The simulation checks for interference. Floor dents and scuffs on wallpaper still need physical testing. Existing damage, reporting procedures and responsibility should be documented with the crew before a trial.")],
-        [t("침대는 어떻게 들어 올리나요?","How is the bed raised?"),
-         t("네 개의 바퀴형 모듈이 무게를 나눠 받습니다. 침대 양쪽 끝의 기둥으로 침대를 세운 뒤 좁은 방문을 통과하도록 설계했습니다.","Four wheeled modules share the load. Columns at the ends turn the bed upright so the assembly can pass through a narrow doorway.")],
+        [t("가구를 옮기기 전에 사람이 할 일은 무엇인가요?","What does the crew need to prepare?"),
+         t("가구에 따라 미리 기울이거나 받침을 놓고 세우는 작업이 필요합니다. 시험에서 가정한 준비 인원은 0~2명이며 실제 작업 인원과 소요 시간은 확인 전입니다.","Some loads need manual tilting, blocking or standing upright. The trials assumed zero to two people for setup. Actual staffing and time remain unverified.")],
       ].map(([q,a])=><details key={q}><summary>{q}<Plus aria-hidden size={18}/></summary><div><p>{a}</p></div></details>)}
-      <details><summary>{t("전장과 외피 설계 보기","View electronics and enclosure")}<Plus aria-hidden size={18}/></summary>
+      <details><summary>{t("이전 전장과 외피 설계 · 1.2.2","Earlier electronics and enclosure · 1.2.2")}<Plus aria-hidden size={18}/></summary>
         <div><Electronics122 en={en} onScene={onScene}/></div>
       </details>
     </div>

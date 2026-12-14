@@ -1,3 +1,5 @@
+// Baseline for the continuous bed example and legacy panels only.
+// The 1.2.6 selected trials and the new display catalogue are independent.
 import access from "./v124.json";
 import update from "./v125.json";
 import dry from "../../../../public/modular-robot/journey/v125/replay.json";

@@ -64,7 +64,7 @@ export default function Simulation({lang}:{lang:"ko"|"en"}) {
     <p>{t("후단이 문 중심면을 120 mm 넘으면 통과입니다. 초기 99 ms를 제외하고 건조 조건에서 네 모듈이 모두 바닥을 떠난 시간은 총 14 ms, 마모 보정 시 25 ms였습니다.","The trailing edge must pass the doorway plane by 120 mm. After the initial 99 ms, all four pods lost support for 14 ms in dry trials and 25 ms with wear compensation.")}</p>
     <p className={s.latestNote}>{t("문 통과, 차량 진입, 적재는 독립 시험입니다. 200 kg은 목표 하중이며 저중심 200 kg 벤치 시험은 16건 중 9건이 통과했습니다.","Doorway, access and loading trials are independent. The 200 kg target passed nine of sixteen low-centre bench trials.")}</p>
   </>;
-  return <section id="latest" className={s.section} ref={root}>
+  return <section id="bed-trials-125" className={s.section} ref={root}>
     <div className={s.sectionHeading} data-reveal>
       <h2>{t("침대를 세우면 좁은 방문을 지날 수 있을까요?","Can a bed fit through a narrow doorway upright?")}</h2>
       <span>{t("침실 반출 시뮬레이션","Bedroom exit simulation")}</span>
@@ -90,7 +90,7 @@ export default function Simulation({lang}:{lang:"ko"|"en"}) {
       {id:"loading",label:t("경사판 시험","Ramp trials"),icon:<Truck size={19}/>,content:loading},
       {id:"scope",label:t("판정 기준","Criteria"),icon:<BookOpen size={19}/>,content:scope},
     ]}/>
-    <div ref={stage} id="motion" style={{scrollMarginTop:100,minHeight:380}}>
+    <div ref={stage} id="motion-125" style={{scrollMarginTop:100,minHeight:380}}>
       {ready&&<ReplayPanel key={site} lang={lang} showcase="replay" recordSite={site} setRecordSite={id=>select(id as Site)} hardware={false} initialFrame={557} study/>}
     </div>
   </section>;

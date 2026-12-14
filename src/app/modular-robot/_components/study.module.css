@@ -1,0 +1,59 @@
+.study,.results,.electrical{color:#252627;min-width:0;line-height:1.6;font-size:15px}
+.study{margin:18px auto 36px}
+.results{padding-top:20px}
+.results h2{font-size:clamp(24px,2.4vw,40px);font-weight:560;letter-spacing:-.045em;line-height:1.32;text-wrap:balance;max-width:90%}
+.results p,.study p,.electrical p,.footnote{color:#646666;font-size:14px;max-width:70ch;line-height:1.75;margin:12px 0}
+.results summary,.archive summary,.electrical summary{cursor:pointer;font-size:14px;color:#414243;list-style:revert;padding:12px 0}
+.archive{margin:22px auto;max-width:1450px}
+.results table,.electrical table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}
+.results :is(th,td),.electrical :is(th,td){font-weight:450;padding:8px;border-bottom:1px solid #e8e9e9}
+.metrics{display:flex;gap:32px 6vw;flex-wrap:wrap;margin:32px auto 18px}
+.metrics dt{font-size:14px;color:#595c5d}
+.metrics dd{font-size:clamp(23px,2.35vw,38px);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.inputs,.info,.switcher,.links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
+.inputs{align-items:flex-end;position:relative}
+.inputs label{display:grid;gap:7px;min-width:0;max-width:100%;font-size:13px;color:#5e6061}
+.inputs .grow{flex:1 1 260px;max-width:680px}
+.inputs :is(select,input){width:100%;min-width:0;text-overflow:ellipsis;color:#222;background:#fafafa;border:1px solid #e3e4e4;border-radius:12px;padding:10px 14px;font-size:14px;height:45px}
+.inputs select{cursor:pointer}
+.info{gap:6px 22px;color:#626364;font-size:14px;margin:20px 0 14px;font-variant-numeric:tabular-nums}
+.info strong{color:#232526;font-size:16px;font-weight:550}
+.stage{position:relative;background:#f6f6f5;display:grid;place-items:center;height:clamp(360px,59svh,740px);border-radius:18px;overflow:hidden;isolation:isolate}
+.stage>span,.retry{font-size:14px;color:#666}
+.canvas{position:absolute;inset:0;z-index:-1}
+.canvas canvas{width:100%;height:100%;cursor:grab;touch-action:none;animation:appear .35s ease-out}
+.canvas canvas:active{cursor:grabbing}
+.zoom,.camera,.phase{position:absolute;display:flex;align-items:center;bottom:16px;right:16px;background:rgba(255,255,255,.94);border-radius:24px;box-shadow:0 2px 14px #0000000b;font-size:13px}
+.camera{top:16px;bottom:auto;padding:3px}
+.stage .phase{left:16px;top:16px;right:auto;bottom:auto;padding:8px 15px;color:#242526}
+.zoom button,.camera button,.play button{min-height:38px;min-width:38px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.camera button,.switcher button,.links button,.links a,.retry{border-radius:22px;padding:8px 15px;cursor:pointer;font-size:14px;color:#606162}
+.camera button[aria-pressed=true],.switcher button[aria-pressed=true],.links button,.links a,.retry{background:#efefee;color:#191919}
+.links{margin:18px 0;gap:8px}
+.links :is(a,button):hover,.switcher button:hover{background:#e8e8e7}
+.switcher{margin:15px 0;gap:6px}
+.play{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.play input{flex:1;min-width:40px;accent-color:#505456}
+.play select{background:transparent;color:inherit;cursor:pointer}
+.electrical{margin:30px 0}
+.electrical img{display:block;width:100%;max-height:60svh;object-fit:contain;border-radius:12px;margin-top:12px}
+.scroll{max-height:375px;overflow:auto;font-size:13px;white-space:nowrap}
+.scroll thead{position:sticky;top:0;background:white}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.canvas canvas{animation:none}}
+@media(max-width:760px){
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .metrics dt,.info,.inputs label,.stage .phase,.camera button,.results table,.play{font-size:12px}
+  .inputs label{flex:1 1 124px}
+  .inputs .grow{max-width:none}
+  .play{gap:4px}
+  .play button{min-width:32px}
+  .zoom,.camera{right:8px}
+  .camera,.stage .phase{top:8px}
+  .stage .phase{left:8px;padding:8px 12px}
+  .camera button{min-height:30px;padding:5px 10px}
+  .stage{height:clamp(335px,50svh,500px)}
+  .results :is(th,td){padding:7px 4px}
+  .links{gap:6px}
+  .links button,.links a,.switcher button{font-size:13px;padding:8px 12px}
+}

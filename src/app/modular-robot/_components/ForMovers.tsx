@@ -2,7 +2,8 @@ import {useState} from "react";
 import {Plus} from "lucide-react";
 import trials from "../../../../public/modular-robot/journey/v125/replay.json";
 import {names} from "../_data/siteNames";
-import release,{crossingCount,medianCrossing as median} from "../_data/current";
+import summary from "../_data/v126.json";
+import {crossingCount,medianCrossing as median} from "../_data/current";
 import c from "./movers.module.css";
 
 const sites=(Object.keys(trials.cases) as (keyof typeof trials.cases)[])
@@ -56,12 +57,13 @@ function FieldComparison({en}:{en:boolean}) {
 export default function ForMovers({en}:{en:boolean}) {
   const t=(ko:string,english:string)=>en?english:ko;
   const specs=[
-    [t("운반 방식","Handling"),t("모듈 4대가 받치고 양쪽 기둥으로 침대를 약 90°까지 세웁니다.","Four modules support the bed. Two end columns turn it upright by about 90°.")],
-    [t("모듈 한 대","One module"),t("320 × 278 × 100 mm (고정판 포함)","320 × 278 × 100 mm including mounting plates")],
-    [t("기본형 차폭","Standard width"),t("658 mm (두 열의 중심 간격 380 mm)","658 mm with 380 mm between row centres")],
-    [t("목표 하중","Target load"),t("4대 합계 200 kg. 저중심 200 kg 모의시험 16건 중 "+release.bench_200kg.passed+"건 통과. 실물 정격은 미확정입니다.","200 kg across four modules. "+release.bench_200kg.passed+" of 16 low-centre 200 kg trials passed. The physical load rating is unverified.")],
-    [t("구동","Drive"),t("좌우 독립 구동, 모듈당 휠 2개 (지름 100 mm, 폭 40 mm)","Two independently driven wheels per module, 100 mm in diameter and 40 mm wide")],
-    [t("전원과 배터리","Power and battery"),t("주행 전원은 24 V로 설계 중입니다. 배터리 용량과 1회 충전 사용 시간은 미정입니다.","The drive design uses 24 V. Battery capacity and runtime per charge are undetermined.")],
+    [t("운반 방식","Handling"),t("구동 모듈 4대를 두 쌍으로 연결합니다. 짐에 따라 인양기나 레일, 세움 받침을 사용합니다.","Four drive pods work in pairs with lifters, rails or upright cradles selected for the load.")],
+    [t("모듈 한 대","One pod"),t("320 × 278 × 126 mm, 패드 높이 114 mm","320 × 278 × 126 mm, pad height 114 mm")],
+    [t("레일","Rails"),t("길이 520 mm 또는 1,000 mm","520 or 1,000 mm long")],
+    [t("목표 하중","Target load"),t("4대 합계 200 kg. 실물 정격은 미확정입니다.","200 kg across four pods. The physical load rating is unverified.")],
+    [t("구동","Drive"),t("벨트 구동, 모듈당 지름 100 mm, 폭 40 mm의 우레탄 휠 2개","Belt drive with two 100 × 40 mm polyurethane wheels per pod")],
+    [t("보조 로봇 H1","H1 helper"),t("차체 520 × 420 mm, 앞판 15 mm 별도","520 × 420 mm chassis plus a 15 mm front plate")],
+    [t("배터리","Battery"),t("배터리 용량과 1회 충전 사용 시간은 미정입니다.","Battery capacity and runtime are undetermined.")],
   ];
   return <section className={c.brief} id="for-movers" aria-labelledby="movers-title">
     <div className={c.lead}>
@@ -72,7 +74,13 @@ export default function ForMovers({en}:{en:boolean}) {
       <p className={c.contact}>{t("메일로 참여 의사를 남겨 주세요. 시험 일정은 미정입니다.","Email us to register interest. Trial dates are pending.")}<br/>support@fcde.app</p>
     </div>
     <div className={c.study}>
-      <h3>{t("침대 한 대의 침실 반출 시뮬레이션","Simulated bedroom exit with one bed")}</h3>
+      <h3>{t("가구와 로봇의 승강기 진입","Lift entry with furniture and pods")}</h3>
+      <dl className={c.metrics}>
+        <div><dt>{t("목표점 정차","Stopped at target")}</dt><dd>{summary.dry_controller}</dd></div>
+        <div><dt>{t("전체 진입","Fully inside")}</dt><dd>{summary.dry}</dd></div>
+      </dl>
+      <p>{t("선별한 건조 주행 중 정차 후 사방과 위쪽에 15 mm 이상 여유가 남은 경우는 11건입니다. 실제 현장에서는 승강기 문 폭과 내부 깊이를 함께 확인해야 합니다.","In 11 selected dry runs, the load stopped with at least 15 mm on each side and above. Check both lift door width and cabin depth on site.")}</p>
+      <h3>{t("침대 한 대의 침실 반출 · 1.2.5","One bed through a doorway · 1.2.5")}</h3>
       <dl className={c.metrics}>
         <div><dt>{t("문 통과 시간 중앙값","Median crossing time")}</dt><dd>{median.toFixed(2)}<small>{t("초"," s")}</small></dd></div>
         <div><dt>{t("기본형 통과 단지","Sites cleared by the standard rig")}</dt><dd>{crossingCount}<small> / {sites.length}{t("곳","")}</small></dd></div>
@@ -86,11 +94,11 @@ export default function ForMovers({en}:{en:boolean}) {
         <summary>{t("설계 사양","Design specifications")}<Plus aria-hidden size={18}/></summary>
         <div>
           <dl className={c.specs}>{specs.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
-          <p>{t("연구 버전 ","Research revision ")}{trials.version}{t("은 설계와 시뮬레이션 기록을 구분하는 번호입니다."," identifies the design and simulation records.")}</p>
+          <p>{t("연구 버전 ","Research revision ")}{summary.version}{t("은 설계와 시뮬레이션 기록을 구분하는 번호입니다."," identifies the design and simulation records.")}</p>
         </div>
       </details>
       <details>
-        <summary>{t("서울 9개 단지의 통과 기록","Results for nine sites in Seoul")}<Plus aria-hidden size={18}/></summary>
+        <summary>{t("서울 9개 단지의 침대 반출 · 1.2.5","Bedroom exits in Seoul · 1.2.5")}<Plus aria-hidden size={18}/></summary>
         <div>
           <p>{t("목동신시가지 7단지의 복도식 구축 사례를 포함해 모델의 문 폭이 좁은 순서로 정리했습니다. 장치 후단이 문 중심선을 120 mm 넘으면 통과로 판정합니다.","The sample includes an older corridor-access apartment in Mokdong 7. Widths come from the models. A pass requires the rear of the assembly to move 120 mm beyond the doorway centreline.")}</p>
           <table>

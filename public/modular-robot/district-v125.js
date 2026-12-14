@@ -136,7 +136,7 @@ export function districtShot(index,progress) {
   return {span:.75-.30*t,height:2.34-.38*t,az:-1.46+.37*t,el:.32-.35*t};
 }
 
-export function districtPass(view,runs,signal) {
+export function districtPass(view,runs,signal,build=districtModel) {
   const camera=new T.PerspectiveCamera(40,1,1,3500);
   camera.up.set(0,0,1);
   let renderer,active,lastW,lastH;
@@ -167,7 +167,7 @@ export function districtPass(view,runs,signal) {
       view.append(renderer.domElement);
     }
     const run=runs[index];
-    run.land??=districtModel(run.district,run.info);
+    run.land??=build(run.district,run.info);
     const {scene,width,center,rise}=run.land;
     if(active!==run){
       illuminate(scene,renderer);
