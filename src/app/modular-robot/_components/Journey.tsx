@@ -58,7 +58,7 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
       <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
         <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
         <p>{t("각 구간은 별도 시험입니다. 전 구간 운반은 검증되지 않았습니다. 지도와 차량 진입, 가구 검사는 v1.2.4 자료를 이어 씁니다.","Each segment is a separate study. End-to-end transport is unverified. Roads, truck access and product clearances use the retained v1.2.4 records.")}</p>
-        <p>v{release.version} · {t("가구","Furniture")} {release.furniture_dataset} · {t("단지","Sites")} {release.apartment_dataset} · {t("트럭","Trucks")} {release.truck_dataset} · {t("사다리차","Ladders")} 0.8.0</p>
+        <p>{t("연구 버전","Research revision")} {release.version} · {t("가구","Furniture")} {release.furniture_dataset} · {t("단지","Sites")} {release.apartment_dataset} · {t("트럭","Trucks")} {release.truck_dataset} · {t("사다리차","Ladders")} 0.8.0</p>
       </Help>
     </div>
     {showcase==="move" ? <FullMove en={en} onRoute={setPair} initial={pair}/> :

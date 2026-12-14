@@ -17,6 +17,7 @@ import Apartments from "./_components/Apartments";
 import Journey from "./_components/Journey";
 import Latest from "./_components/Latest";
 import Intro from "./_components/Intro";
+import ForMovers from "./_components/ForMovers";
 import Evolution from "./_components/Evolution";
 import Scenarios104 from "./_components/Scenarios104";
 import Details from "./_components/Details";
@@ -27,6 +28,7 @@ import s from "./robot.module.css";
 import { CountUp, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
   ["moving-journey", "가구 운반", "Furniture transport"],
+  ["for-movers", "이사업체 안내", "For movers"],
   ["latest", "최신 시험", "Latest trials"],
   ["engineering", "하드웨어", "Hardware"],
   ["research-archive", "이전 기록", "Archive"],
@@ -134,6 +136,7 @@ export default function Page() {
       <main id="content">
         <Intro en={lang==="en"}/>
         <Journey lang={lang} key={scene?.revision ?? 0} scene={scene} onScene={(site,frame)=>setScene(prev=>({site,frame,revision:(prev?.revision??0)+1}))}/>
+        <ForMovers en={lang==="en"}/>
         <ArchiveIslands title={lang === "ko" ? "이전 기록" : "Archive"} caption={lang === "ko" ? "1.0.2–1.1.5" : "1.0.2–1.1.5"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
         <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.5" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
         <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
@@ -452,7 +455,7 @@ export default function Page() {
         <p>
           주식회사 파사드커넥트
           <br />
-          {lang === "ko" ? "가구 운반 로봇 연구 · 1.2.5" : "Furniture transport robotics · 1.2.5"}
+          {lang === "ko" ? "가구 운반 로봇 연구" : "Furniture transport research"}
         </p>
         <small>
           시뮬레이션 및 설계 검토 단계

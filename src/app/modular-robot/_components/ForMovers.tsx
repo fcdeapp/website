@@ -1,0 +1,100 @@
+import {useState} from "react";
+import {Plus} from "lucide-react";
+import trials from "../../../../public/modular-robot/journey/v125/replay.json";
+import {names} from "../_data/siteNames";
+import release from "../_data/current";
+import c from "./movers.module.css";
+
+const sites=(Object.keys(trials.cases) as (keyof typeof trials.cases)[])
+  .sort((a,b)=>trials.cases[a].width-trials.cases[b].width);
+
+// rear_cross_s is the first crossing of the door plane by the trailing
+// edge of the full assembly, earlier than the end of the physics run.
+const times=Object.values(trials.cases)
+  .flatMap(r=>r.passed&&r.rear!=null?[r.rear]:[]).sort((a,b)=>a-b);
+const median=(times[Math.floor((times.length-1)/2)]+times[Math.floor(times.length/2)])/2;
+
+function FieldComparison({en}:{en:boolean}) {
+  const t=(ko:string,english:string)=>en?english:ko;
+  const [time,setTime]=useState("");
+  const [workers,setWorkers]=useState("");
+  const seconds=Number(time),people=Number(workers);
+  const measured=Number.isFinite(seconds)&&seconds>0;
+  const staffed=Number.isSafeInteger(people)&&people>0;
+  return <>
+    <p>{t("침대를 들기 시작한 순간부터 침대와 운반 장치가 모두 방문을 지날 때까지 잰 시간을 입력하세요. 준비와 해체 시간은 따로 기록합니다. 입력값은 이 화면에서만 계산합니다.","Enter the crew’s time from starting the lift until the bed and carrying equipment clear the door. Record setup and removal separately. Values stay on this page.")}</p>
+    <div className={c.inputs}>
+      <label>{t("현장 작업 시간 (초)","Crew time (seconds)")}
+        <input type="number" min="0" step="any" inputMode="decimal" value={time} onChange={e=>setTime(e.target.value)}/>
+      </label>
+      <label>{t("투입 인원 (명)","Crew size")}
+        <input type="number" min="1" step="1" inputMode="numeric" value={workers} onChange={e=>setWorkers(e.target.value)}/>
+      </label>
+    </div>
+    <output className={c.comparison} aria-live="polite">
+      <span>{t("현장 기록","Field record")} <b>{measured?seconds+t("초"," s"):"—"}</b></span>
+      <span>{t("모의 중앙값","Simulation median")} <b>{median.toFixed(2)}{t("초"," s")}</b></span>
+      <span>{t("현장 총 작업량","Crew labour")} <b>{measured&&staffed?(seconds*people/60).toFixed(1)+t("인·분"," person-min"):"—"}</b></span>
+    </output>
+    <p>{t("실물 로봇으로 작업 시간, 필요 인원, 건당 비용과 파손률을 비교한 결과는 아직 없습니다.","We have no field comparison with a physical robot for time, staffing, cost per job or damage rates.")}</p>
+    <p>{t("현장 비교에는 설치와 철수, 사람이 다시 들어 옮긴 횟수도 포함합니다. 작업 전에는 가구 상태를 함께 기록하고, 파손 시 확인 절차와 책임 범위를 협의해야 합니다.","A field comparison should include setup, pack-down and manual interventions. Partners would document the furniture’s condition and agree on damage reporting and responsibility before a trial.")}</p>
+  </>;
+}
+
+// Native disclosures keep the complete brief in the static export, including
+// before hydration. Only the optional comparison needs a running client.
+export default function ForMovers({en}:{en:boolean}) {
+  const t=(ko:string,english:string)=>en?english:ko;
+  const specs=[
+    [t("운반 방식","Handling"),t("모듈 4대가 받치고 양쪽 기둥으로 침대를 약 90°까지 세웁니다.","Four modules support the bed. Two end columns turn it upright by about 90°.")],
+    [t("모듈 한 대","One module"),t("320 × 278 × 100 mm (고정판 포함)","320 × 278 × 100 mm including mounting plates")],
+    [t("기본형 차폭","Standard width"),t("658 mm (두 열의 중심 간격 380 mm)","658 mm with 380 mm between row centres")],
+    [t("목표 하중","Target load"),t("4대 합계 200 kg. 저중심 200 kg 모의시험 16건 중 "+release.bench_200kg.passed+"건 통과. 실물 정격은 미확정입니다.","200 kg across four modules. "+release.bench_200kg.passed+" of 16 low-centre 200 kg trials passed. The physical load rating is unverified.")],
+    [t("구동","Drive"),t("좌우 독립 구동, 모듈당 휠 2개 (지름 100 mm, 폭 40 mm)","Two independently driven wheels per module, 100 mm in diameter and 40 mm wide")],
+    [t("전원과 배터리","Power and battery"),t("주행 전원은 24 V로 설계 중입니다. 배터리 용량과 1회 충전 사용 시간은 미정입니다.","The drive design uses 24 V. Battery capacity and runtime per charge are undetermined.")],
+  ];
+  return <section className={c.brief} id="for-movers" aria-labelledby="movers-title">
+    <div className={c.lead}>
+      <h2 id="movers-title">{t("이사업체 안내","For moving companies")}</h2>
+      <p>{t("작업자가 무거운 침대를 세워 좁은 방문을 지날 때, 네 모듈이 하중을 나눠 받는 방식을 연구합니다.","We’re studying how four modules can share the weight as a moving crew turns a bed upright to pass through a narrow doorway.")}</p>
+      <p>{t("현재 설계와 시뮬레이션 단계입니다. 아직 실물을 제작하거나 현장에서 시험하지 않았습니다.","Deulso is in design and simulation. A physical prototype and field trials are pending.")}</p>
+      <a href={"mailto:support@fcde.app?subject="+encodeURIComponent(t("들소 이사업체 현장 협력 문의","Deulso moving company research enquiry"))}>{t("현장 협력 문의","Discuss a field study")}</a>
+    </div>
+    <div className={c.study}>
+      <h3>{t("침대 한 대의 침실 반출 시뮬레이션","Simulated bedroom exit with one bed")}</h3>
+      <dl className={c.metrics}>
+        <div><dt>{t("문 통과 시간 중앙값","Median crossing time")}</dt><dd>{median.toFixed(2)}<small>{t("초"," s")}</small></dd></div>
+        <div><dt>{t("기본형 통과 단지","Sites cleared by the standard rig")}</dt><dd>{times.length}<small> / {sites.length}{t("곳","")}</small></dd></div>
+      </dl>
+      <p>{t("건조한 바닥에서 침대 무게를 68.96 kg으로 가정했습니다. 통과한 세 곳에서 시험 시작부터 운반 장치의 맨 뒤가 문 중심선을 넘기까지 걸린 시간을 비교했습니다.","The dry-floor model assumes a 68.96 kg bed. The median covers the three successful trials, from simulation start until the back of the assembly crossed the doorway centreline.")}</p>
+      <details>
+        <summary>{t("설계 사양","Design specifications")}<Plus aria-hidden size={18}/></summary>
+        <div>
+          <dl className={c.specs}>{specs.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+          <p>{t("연구 버전 ","Research revision ")}{trials.version}{t("은 설계와 시뮬레이션 기록을 구분하는 번호입니다."," identifies the design and simulation records.")}</p>
+        </div>
+      </details>
+      <details>
+        <summary>{t("서울 9개 단지의 통과 기록","Results for nine sites in Seoul")}<Plus aria-hidden size={18}/></summary>
+        <div>
+          <p>{t("목동신시가지 7단지의 복도식 구축 사례를 포함해 모델의 문 폭이 좁은 순서로 정리했습니다. 장치 후단이 문 중심선을 120 mm 넘으면 통과로 판정합니다.","The sample includes an older corridor-access apartment in Mokdong 7. Widths come from the models. A pass requires the rear of the assembly to move 120 mm beyond the doorway centreline.")}</p>
+          <table>
+            <thead><tr><th scope="col">{t("단지","Site")}</th><th scope="col">{t("문 폭","Opening")}</th><th scope="col">{t("후단 통과","Rear crossing")}</th></tr></thead>
+            <tbody>{sites.map(key=>{
+              const [ko,eng]=names[key];
+              const r=trials.cases[key];
+              return <tr key={key}><th scope="row">{t(ko,eng)}</th><td>{Math.round(r.width*1000)} mm</td>
+                <td>{r.passed&&r.rear!=null?r.rear.toFixed(2)+t("초"," s"):t("정지","Stopped")}</td></tr>;
+            })}</tbody>
+          </table>
+          <p>{t("별도 시험에서 6 mm 문턱은 16건 모두 통과하지 못했습니다. 복도식과 계단식의 회전 공간, 승강기 출입구와 내부 치수는 현장별로 확인할 항목입니다.","All 16 separate trials with a 6 mm threshold failed. Turning space in corridor and stairwell layouts, lift openings and cabin dimensions still need site checks.")}</p>
+          <p>{t("가구·가전 100종의 경로 검사, 트럭 5종의 진입 시험과 사다리차 2종의 배치 시험은 각각 진행했습니다. 이사 전 과정을 연속으로 검증한 사례는 없습니다.","The 100-item clearance study, five moving truck models and two ladder truck models were tested separately. No complete move has been validated.")}</p>
+        </div>
+      </details>
+      <details>
+        <summary>{t("우리 팀의 작업 시간과 비교","Compare your crew’s time")}<Plus aria-hidden size={18}/></summary>
+        <div><FieldComparison en={en}/></div>
+      </details>
+    </div>
+  </section>;
+}

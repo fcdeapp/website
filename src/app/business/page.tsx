@@ -42,6 +42,7 @@ const products = [
   },
   {
     name: "DEULSO ROBOTICS",
+    preview: "/videos/business/deulso.mp4",
     logo: "/modular-robot/deulso-logo.svg",
     motionLabel: "Four DEULSO modules lifting and carrying a cabinet",
     kind: "Robotics research",

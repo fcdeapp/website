@@ -1578,6 +1578,9 @@
 }
 
 .site {--bar:68px;-webkit-font-smoothing:antialiased}
+@media (scripting:none) {
+  .site .archiveOpener,.site .menuButton,.site .language,.site .nav a:not([href="#for-movers"]) {display:none}
+}
 .site .header,.site .header[data-scrolled="true"] {height:var(--bar)}
 .site .closing {min-height:0;margin:auto;display:flex;justify-content:flex-end;padding:20px 5%}
 .site .closing>a {width:auto;height:44px;padding:0 20px;border-radius:22px;font-size:14px}

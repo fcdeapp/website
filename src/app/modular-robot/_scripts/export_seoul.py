@@ -12,6 +12,8 @@ from zipfile import ZipFile
 parser = argparse.ArgumentParser()
 parser.add_argument("research", type=Path)
 parser.add_argument("--tiles", type=Path)
+parser.add_argument("--band", choices=["north","center","south"], default="center",
+                    help="Export a neighbouring map band for portrait screens without rewriting routes")
 parser.add_argument("--version",choices=["1.2.3","1.2.4"],default="1.2.3")
 args = parser.parse_args()
 tag="v"+args.version.replace(".","")
@@ -70,7 +72,8 @@ for origin in points:
 assert len(routes)==72
 data=dict(version=args.version,apartment=site_version,points={aliases.get(k,k):pt for k,pt in points.items()},routes=routes,
           attribution="© OpenStreetMap contributors · ODbL 1.0",coordinates="Web Mercator z12, tile 3491/1586 NW, 350 units per tile")
-(out/"seoul.json").write_text(json.dumps(data,separators=(",",":"))+"\n")
+if args.band == "center":
+    (out/"seoul.json").write_text(json.dumps(data,separators=(",",":"))+"\n")
 print("Directed paths",len(routes),"distance range",min(r["m"] for r in routes.values()),max(r["m"] for r in routes.values()))
 
 if args.tiles:
@@ -80,9 +83,10 @@ if args.tiles:
     from shapely.ops import unary_union,linemerge
 
     layers=defaultdict(list)
+    first_y={"north":1584, "center":1586, "south":1588}[args.band]
     for i in range(4):
         for j in range(2):
-            tile=args.tiles/f"seoul-{3491+i}-{1586+j}.pbf"
+            tile=args.tiles/f"seoul-{3491+i}-{first_y+j}.pbf"
             decoded=mapbox_vector_tile.decode(tile.read_bytes(),default_options={"y_coord_down":True})
             for layer in ("water","landcover","landuse","transportation"):
                 extent=decoded[layer]["extent"]
@@ -123,7 +127,7 @@ if args.tiles:
             for child in g.geoms:
                 yield from paths(child)
 
-    svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" preserveAspectRatio="none">',
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700">',
          '<title>Seoul · OpenFreeMap © OpenMapTiles · © OpenStreetMap contributors (ODbL)</title>',
          '<rect width="1400" height="700" fill="#eef0ea"/>']
     for layer,color in [("forest","#d5e4d2"),("park","#c5ddc9"),("street","#fff"),("river","#a7d2e1"),("avenue","#fff")]:
@@ -136,4 +140,5 @@ if args.tiles:
             g=unary_union(geoms).simplify(.6)
             style=f'fill="{color}" fill-rule="evenodd"'
         svg.append(f'<path {style} d="'+"".join(paths(g))+'"/>')
-    (out/"seoul.svg").write_text("\n".join(svg+["</svg>"]))
+    name="seoul.svg" if args.band=="center" else f"seoul-{args.band}.svg"
+    (out/name).write_text("\n".join(svg+["</svg>"]))

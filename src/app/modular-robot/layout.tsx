@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+const title="들소 · DEULSO ROBOTICS | 이사업체를 위한 가구 운반 로봇 연구";
+const description="네 개의 모듈, 하나의 움직임. 이사업체를 위한 가구 운반 로봇 들소의 설계 사양과 서울 9개 단지의 침실 반출 시뮬레이션, 가구·가전 100종의 경로 검사 결과를 확인하세요.";
+const image="/modular-robot/journey/v125/studio/00.webp";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://website.fcde.app"),
-  title: "들소 · DEULSO ROBOTICS | 이사를 돕는 로봇",
-  description:
-    "들소 v1.2.5의 가구 운반 연구입니다. 서울 9개 단지의 이사 경로와 가구 100종, 트럭 5종과 사다리차 2종의 시험 결과를 3D로 확인하세요.",
+  title,
+  description,
   alternates: { canonical: "https://website.fcde.app/modular-robot/" },
   openGraph: {
-    title: "들소 · DEULSO ROBOTICS",
-    description: "네 개의 모듈, 하나의 움직임.",
-    images: ["/modular-robot/assembly-1200.webp"],
+    type:"website",url:"/modular-robot/",locale:"ko_KR",
+    title,description,
+    images:[{url:image,width:2100,height:1400,alt:"들소 가구 운반 모듈의 설계 렌더"}],
   },
+  twitter:{card:"summary_large_image",title,description,images:[image]},
   icons: { icon: "/modular-robot/deulso-logo.svg" },
   robots: { index: true, follow: true },
 };

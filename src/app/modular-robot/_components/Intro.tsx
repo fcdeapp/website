@@ -139,11 +139,12 @@ export default function Intro({en}:{en:boolean}) {
     <div className={c.stage}>
       <div className={c.copy}>
         <h1>{t("들소","Deulso")}</h1>
-        <p>{t("가구 운반 로봇","Furniture moving robot")}</p>
+        <p>{t("이사업체를 위한 가구 운반 로봇 연구","Robotics research for moving companies")}</p>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
+          <noscript><a href="#for-movers">{t("설계 사양과 시험 기록","Specifications and trials")}</a></noscript>
           <Help floating label={t("들소 소개","About Deulso")}>
-            <p>{t("네 대가 가구의 양쪽을 받쳐 함께 들어 올립니다. 좁은 문을 지날 때는 가구를 세워 폭을 줄입니다.","Four modules lift the furniture from both sides and turn it upright to fit through narrow doors.")}</p>
+            <p>{t("네 개의 모듈, 하나의 움직임. 작업자가 좁은 방문 앞에서 침대를 세울 때, 네 모듈이 양쪽을 받쳐 함께 들어 올리는 방식을 연구합니다.","Four modules, one motion. We are studying how four modules can support a bed as a moving crew turns it upright to clear a narrow doorway.")}</p>
             <p>{t("v1.2.2 외피와 v1.2.5 구동 휠을 조합한 렌더입니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","The render pairs the v1.2.2 housing with the v1.2.5 wheel. Finishes and movement are illustrative, pending assembly.")}</p>
           </Help>
         </div>

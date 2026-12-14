@@ -3,10 +3,11 @@
 import {createElement, useEffect, useMemo, useRef, useState} from "react";
 import {englishNames,koreanNames} from "./Truck122";
 import Help from "./Help";
-import {roadMarker} from "./roadMarker";
+import {roadMarker,routeFrame} from "./roadMarker";
 import Image from "next/image";
 import {Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
 import data from "../_data/current";
+import {names} from "../_data/siteNames";
 import s from "../robot.module.css";
 import m from "./move.module.css";
 
@@ -17,17 +18,6 @@ type Chapter = {action:string;time:number};
 type Plan = {duration:number;chapters:Chapter[];entryBlocked:boolean;contours:number[]};
 type Vehicles = {truck:number;ladder:string};
 type Pair = {from:string;to:string};
-const names:Record<string,string[]> = {
-  onebailey:["래미안 원베일리","One Bailey","원베일리","Bailey"],
-  hannam:["한남더힐","Hannam The Hill","한남","Hannam"],
-  apgujeong:["압구정 현대","Apgujeong Hyundai","압구정","Apgujeong"],
-  mokdong:["목동신시가지 7단지","Mokdong 7","목동","Mokdong"],
-  eunma:["은마아파트","Eunma","은마","Eunma"],
-  towerpalace:["타워팰리스","Tower Palace","타워팰리스","Tower"],
-  jamsil:["잠실주공5단지","Jamsil 5","잠실","Jamsil"],
-  olympic:["올림픽선수기자촌","Olympic Village","올림픽","Olympic"],
-  bangbae_grand_xi:["방배그랑자이","Bangbae Grand Xi","방배","Bangbae"],
-};
 const text=(en:boolean)=>(ko:string,english:string)=>en?english:ko;
 const label=(id:string,en:boolean,short=false)=>names[id]?.[(en?1:0)+(short?2:0)];
 const km=(route:Route)=>(route.m/1000).toFixed(1)+" km";
@@ -42,21 +32,9 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
   const vehicle=useRef<SVGGElement>(null);
   const sample=useMemo(()=>roadMarker(route.points),[route]);
   const moving=progress!==undefined;
-  const [aspect,setAspect]=useState(2);
-  useEffect(()=>{
-    const map=ref.current?.ownerSVGElement;
-    if(!moving||!map)return;
-    const measure=()=>{
-      if(map.clientWidth&&map.clientHeight)setAspect(map.clientWidth/map.clientHeight);
-    };
-    measure();
-    const observer=new ResizeObserver(measure);
-    observer.observe(map);
-    return ()=>observer.disconnect();
-  },[moving]);
   useEffect(()=>{
     const draw=(fraction:number)=>{
-      const {x,y,hi,angle}=sample(fraction,aspect);
+      const {x,y,hi,angle}=sample(fraction);
       vehicle.current?.setAttribute("transform","rotate("+angle+" 12 12)");
       if (marker.current) {
         marker.current.style.left=x/14+"%";
@@ -107,8 +85,8 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
     window.addEventListener("scroll",onScroll,{passive:true});
     reduce.addEventListener("change",finish);
     return stop;
-  },[d,progress,route,sample,aspect]);
-  return <><svg className={m.line} viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true">
+  },[d,progress,route,sample]);
+  return <><svg className={m.line} viewBox="0 0 1400 700" aria-hidden="true">
     <g fill="none" strokeLinejoin="round" strokeLinecap="round">
       <path d={d} stroke="#fff" strokeWidth="8" vectorEffect="non-scaling-stroke"/>
       <path d={d} stroke="#97b0bb" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
@@ -133,15 +111,24 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
 
 function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:string)=>void;progress?:number}&Pair) {
   const t=text(en),route=map.routes[from+"__"+to];
+  const viewport=useRef<HTMLDivElement>(null);
+  const [ratio,setRatio]=useState(.5);
+  const road=!pick;
+  useEffect(()=>{
+    const node=viewport.current;
+    if(!node||!road)return;
+    const observer=new ResizeObserver(([{contentRect:{width,height}}])=>{
+      if(width&&height)setRatio(height/width);
+    });
+    observer.observe(node);
+    return ()=>observer.disconnect();
+  },[road]);
   const zoom=useMemo(()=>{
-    if (!route || pick) return {};
-    const xs=route.points.map(p=>p[0]),ys=route.points.map(p=>p[1]);
-    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
-    const scale=Math.min(2.8,1070/(right-left),440/(bottom-top));
-    const shift=(v:number)=>Math.min(0,Math.max(1-scale,.5-v*scale))*100+"%";
-    return {"--inverse":1/scale,transform:"translate("+shift((left+right)/2800)+","+shift((top+bottom)/1400)+") scale("+scale+")"};
-  },[pick,route]);
-  return <div className={m.map} data-road={!pick} role="group" aria-label={t("서울 이사 경로","Moving route in Seoul")}>
+    if(!route||!road)return {};
+    const {scale,shiftX,shiftY}=routeFrame([map.points[from],...route.points,map.points[to]],ratio);
+    return {"--inverse":1/scale,transform:`translate(${shiftX/14}%,${shiftY/7}%) scale(${scale})`};
+  },[road,ratio,route,map.points,from,to]);
+  return <div ref={viewport} className={m.map} data-road={road} role="group" aria-label={t("서울 이사 경로","Moving route in Seoul")}>
     <div className={m.tiles} style={zoom}>
       {route&&<Line key={from+to} route={route} a={map.points[from]} b={map.points[to]} progress={progress}/>}
       {Object.entries(map.points).map(([id,[x,y]])=>{

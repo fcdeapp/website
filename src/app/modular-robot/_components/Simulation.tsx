@@ -45,7 +45,7 @@ export default function Simulation({lang}:{lang:"ko"|"en"}) {
       const result=trials.cases[row.site as Site];
       const label=(status:string)=>status==="BEDROOM_EXIT"?t("통과","Passed"):t("정지","Stopped");
       return <tr key={row.site}>
-        <th scope="row"><button aria-pressed={site===row.site} onClick={()=>{select(row.site as Site);stage.current?.scrollIntoView({block:"start"});}}>{name(row.site)} ↓</button></th>
+        <th scope="row"><button aria-pressed={site===row.site} onClick={()=>{select(row.site as Site);stage.current?.scrollIntoView({block:"start"});}}>{name(row.site)}</button></th>
         <td>{label(row.prior_indoor)}</td><td>{label(row.indoor)}</td><td>{row.clearance_mm} mm</td>
         <td>{Math.round(result.trailing_edge_past_door_m*1000)} mm</td><td>{row.inbound_trucks.length} / 5</td>
       </tr>;
@@ -67,7 +67,7 @@ export default function Simulation({lang}:{lang:"ko"|"en"}) {
   </>;
   return <section id="latest" className={s.section} ref={root}>
     <div className={s.sectionHeading} data-reveal>
-      <span>v{release.version} · {t("시뮬레이션","Simulation")}</span><h2>{t("최신 시험 결과","Latest trial results")}</h2>
+      <span>{t("시뮬레이션 연구 버전","Simulation revision")} {release.version}</span><h2>{t("최신 시험 결과","Latest trial results")}</h2>
     </div>
     <Help label={t("버전별 차이와 시험 조건","What changed and trial conditions")}>
       <p>{t("구동 휠 폭을 40 mm로 바꾸면서 차체 전체 폭이 614 mm에서 658 mm로 늘어 잠실과 원베일리에서 멈췄습니다. 두 단지 모두 338 mm 열 간격의 좁은 차체로는 통과했습니다.","40 mm wheels increased overall width from 614 to 658 mm. The standard rig stopped at Jamsil and One Bailey. Both passed with the 338 mm compact configuration.")}</p>

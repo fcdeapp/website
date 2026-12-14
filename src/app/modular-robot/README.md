@@ -10,6 +10,12 @@
 
 이 페이지에서는 흰 배경과 넉넉한 여백을 유지합니다. 재질과 지도, 경로, 판정처럼 색이 정보를 주는 곳에는 고유한 색을 사용합니다. 장식용 점과 버전 배지, 밑줄과 화살표가 달린 링크 버튼은 쓰지 않습니다. 부가 설명은 물음표에, 상세 화면과 선택 기능은 섬 버튼에 둡니다.
 
+### 이사업체 안내
+
+`#for-movers`는 정적 HTML에 기본형 설계 사양과 건조 조건의 9개 침실 기록을 담습니다. `journey/v125/replay.json`에서 통과한 기록의 `rear`는 전체 운반 장치의 후단이 문 중심선을 처음 지난 시점입니다. 시험 종료 시간인 `physics_s`와 구분합니다. 통과 판정에는 120 mm를 더 벗어나야 한다는 조건이 있습니다. 좁은 차체 대조 시험은 중앙값에 포함하지 않습니다.
+
+모듈 크기는 연구 프로젝트의 `electronics/v1.2.5/README.md`에 명시된 고정판 포함 외곽입니다. 전원과 배터리는 같은 버전의 `circuits.md`를 따릅니다. 6 mm 문턱 기록은 `README_v125.md`, 목동 복도식 조건은 `deulso_mokdong_v0.5.0.zip`의 설명을 따릅니다. 비교 입력은 현재 페이지에서만 처리합니다. 현장 작업량은 입력 시간(초)과 인원수를 곱해 60으로 나눈 값이며 로봇 사용 시 절감량을 추정하지 않습니다.
+
 ### 가구 100종 경로 검사
 
 `_scripts/export_catalog_finishes.py`에 연구 프로젝트 루트 경로를 전달하면 가구 v0.17의 GLB 해시와 부품별 재질 이름을 검증하고 `journey/v124/catalog/finish-*.bin`을 만듭니다. v0.17 압축본에 빠진 PNG 270개는 경로와 재질 정의 전체가 일치하는 v0.11 파일에서 가져옵니다. 이미지가 지정되지 않은 `PA_design`과 `steel_design`은 GLB 색상을 사용합니다. 제품에 필요한 묶음만 읽고 표면 무늬를 제품 좌표에 고정합니다. 금속성·반사 등 표에 없는 값은 시각화용 추정치입니다.
@@ -105,7 +111,7 @@ python3 src/app/modular-robot/_scripts/export_seoul.py ../../modular-robot
 node --test src/app/modular-robot/_tests/*.test.cjs
 ```
 
-데이터 추출기는 `SHA256SUMS_v123.txt`로 연구 기록을 확인합니다. 지도 추출기는 `simulation/environments/source_v123/verified`에서 0.4.6 원본 ZIP을 읽습니다. 지도 배경을 재생성할 때만 `mapbox-vector-tile`과 Shapely를 설치하고 `--tiles <디렉터리>`를 추가합니다. 사용한 타일은 [OpenFreeMap](https://openfreemap.org/quick_start/)의 `https://tiles.openfreemap.org/planet/20261122_124456_pt/12/{x}/{y}.pbf`에서 x 3491–3494, y 1586–1587 범위의 8개입니다. 파일 이름은 `seoul-{x}-{y}.pbf`입니다. 지도는 저장된 SVG를 사용해 외부 지도 요청 없이 표시합니다.
+데이터 추출기는 `SHA256SUMS_v123.txt`로 연구 기록을 확인합니다. 지도 추출기는 `simulation/environments/source_v123/verified`에서 0.4.6 원본 ZIP을 읽습니다. 지도 배경을 재생성할 때만 `mapbox-vector-tile`과 Shapely를 설치하고 `--tiles <디렉터리>`를 추가합니다. 사용한 타일은 [OpenFreeMap](https://openfreemap.org/quick_start/)의 `https://tiles.openfreemap.org/planet/20261122_124456_pt/12/{x}/{y}.pbf`에서 x 3491–3494, y 1584–1589 범위의 24개입니다. 가운데 8장은 기존 `v123/seoul.svg`입니다. 위아래 8장씩은 `--version 1.2.4 --tiles <디렉터리>`와 함께 `--band north`, `--band south`로 각각 생성하며 기존 경로 파일은 유지합니다. 각 영역은 가로 1400, 세로 700의 동일 축척을 유지하고 창 크기에 맞춰 가장자리만 잘라 냅니다. 파일 이름은 `seoul-{x}-{y}.pbf`입니다. 지도는 저장된 SVG를 사용해 외부 지도 요청 없이 표시합니다.
 
 지도 배경은 [OpenFreeMap](https://openfreemap.org/)과 [OpenMapTiles](https://openmaptiles.org/), 도로와 지도 데이터는 [© OpenStreetMap 기여자](https://www.openstreetmap.org/copyright)에게 저작권이 있습니다. 도로 데이터에는 ODbL 1.0이 적용됩니다.
 
