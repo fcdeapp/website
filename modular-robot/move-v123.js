@@ -9,7 +9,8 @@ import {buildTruck,loadModel,buildSite} from './truck-v122.js';
 
 import {accessTrack,truckDrive} from './truck-drive.js';
 import {planBedroomEntry} from './bedroom-entry.js';
-import {districtData,districtPass} from './district-v125.js';
+import {districtPass} from './district-v125.js';
+import {aerialData,aerialModel} from './aerial-v126.js';
 import {ladder,unpack} from './mechanics-v125.js';
 
 // v0.6.0 interface.json C/F, vehicle lengths and reference rear axles (m).
@@ -267,7 +268,7 @@ export function ladderStation(data) {
 async function approach(read,signal,id,truckId,outgoing) {
   const [index,world,info,district,paths,data]=await Promise.all([
     read('v124/'+id+'-routes.json',signal),read('v124/'+id+'-routes.bin',signal,true),
-    read('v125/'+id+'-site.json',signal),districtData(read,id,signal),
+    read('v125/'+id+'-site.json',signal),aerialData(read,id,signal),
     outgoing&&read('v125/departures.json',signal),outgoing&&read('v125/departures.bin',signal,true),
   ]);
   const trial=index.trials.find(t=>t.approach==='inbound'&&t.truck===truckId);
@@ -522,7 +523,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     view.scene.environmentIntensity=.85;
     const from=room(view,first,bodies),to=room(view,last,bodies),update=equipment(view,truck,runs,station,spec,
       first.location.surfaces.finishes,last.location.surfaces.finishes);
-    const relief=districtPass(view,runs,signal);
+    const relief=districtPass(view,runs,signal,aerialModel);
     const cargo=new T.Group();
     view.scene.add(cargo);
     cargo.add(...bodies.slice(1));

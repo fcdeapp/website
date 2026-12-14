@@ -1,0 +1,43 @@
+# 라이선스와 출처 — 서울 OSM 3D v0.1.0
+
+이 배포물은 OpenStreetMap 데이터, Mapzen Terrain Tiles 지형, OSM2World 변환 소프트웨어를 사용합니다. **데이터·소프트웨어·지형의 조건을 구분해서 적용**해야 합니다. 배포물 전체를 일괄적으로 MIT 또는 CC0라고 표시하지 않습니다.
+
+## 1. OpenStreetMap 데이터와 3D 결과물
+
+원본 OSM 데이터와 이를 가공한 데이터베이스에는 **Open Database License 1.0(ODbL)**이 적용됩니다. 상업적 이용, 복사, 수정, 배포가 허용되며 출처 표시와 해당 라이선스 조건을 따라야 합니다. 공개적으로 사용하는 수정 데이터베이스에는 동일조건변경허락과 데이터 제공 의무가 적용될 수 있습니다. 공식 근거: [OSM 저작권·라이선스](https://www.openstreetmap.org/copyright), [ODbL 1.0 원문](https://opendatacommons.org/licenses/odbl/1-0/), [OSMF 출처 표시 지침](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines).
+
+화면, 동영상, 이미지 등의 **Produced Work(데이터베이스로부터 만든 결과물)**와 재사용 가능한 데이터베이스는 구분됩니다. 결과물 자체에 적용하는 조건과 별개로 OSM 출처를 표시해야 하며, 수정 데이터베이스에서 결과물을 공개했다면 그 데이터베이스 또는 변경사항 제공 의무도 검토해야 합니다. GLB라는 확장자만으로 데이터베이스 의무가 사라지는 것은 아닙니다. 이 배포물은 OSM ID와 태그도 보존하므로 원본·가공 내역·재현 절차를 함께 제공합니다. 공식 근거: [ODbL §4.3–4.6](https://opendatacommons.org/licenses/odbl/1-0/), [OSMF Produced Work 지침](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline).
+
+이 배포물의 OSM 출처는 **2026-12-12T00:00:00Z BBBike Seoul 스냅샷**입니다. 원본 광역 PBF, 서울 행정경계 추출 PBF, 누락된 수계·산림·해안선 참조 형상의 스냅샷 호환 보충 자료, 변환 전용 변경 명세와 재현 스크립트를 보존합니다. 변환 전용 변경은 원본 OSM에 업로드한 수정이 아닙니다. 취득 URL·해시·객체 버전·날짜는 `SOURCE_PROVENANCE.json`과 보충 자료 감사 파일을 기준으로 확인할 수 있습니다. [BBBike Seoul 원본 배포처](https://download.bbbike.org/osm/bbbike/Seoul/), [서울 행정경계 OSM relation 2297418](https://www.openstreetmap.org/relation/2297418).
+
+## 2. 권장 표시 문구
+
+뷰어의 출처 영역과 공유하는 이미지·동영상·모델 설명에 다음 문구를 표시하십시오.
+
+> © OpenStreetMap contributors — ODbL 1.0. Terrain: Mapzen Terrain Tiles; upstream providers credited in LICENSES_AND_ATTRIBUTION.md.
+
+가능한 매체에서는 **OpenStreetMap contributors**를 <https://www.openstreetmap.org/copyright>에 연결하고, 함께 제공하는 문서에는 ODbL 원문 링크도 유지하십시오. 출처를 바이너리 내부 메타데이터에만 숨기지 않고 이용자가 확인할 수 있는 위치에 표시합니다.
+
+## 3. 지형: Mapzen Terrain Tiles
+
+사용한 HGT 지형은 **Mapzen Terrain Tiles**의 AWS 공개 저장소에서 2026-12-14에 취득했습니다. 이 서비스는 여러 원천 DEM을 합성합니다. 자료 제공자는 원천별 출처 표시와 조건을 안내하며, AWS 등록 페이지도 그 안내를 라이선스 근거로 연결합니다. [AWS Terrain Tiles 등록 정보](https://registry.opendata.aws/terrain-tiles/), [Mapzen 원천 자료 목록](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md), [Mapzen 출처 표시·이용 조건](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+공식 안내에 따라 **Mapzen**, SRTM·GMTED2010 제공자인 **U.S. Geological Survey(USGS)**, 전 지구 해저지형 ETOPO1 제공자인 **NOAA**의 출처를 보존합니다. 원천 제공자 이름을 나열하는 것과 이번 서울 HGT의 각 표본이 어느 자료에서 왔는지 확인하는 것은 다릅니다. 이 배포물은 타일별 원천 footprint 또는 source header로 기여 비율을 검증하지 않았으므로, 특정 서울 표본을 단일 기관의 직접 관측값으로 단정하지 않습니다. 검토한 공식 Terrain Tiles 출처 문서에는 CGIAR를 이 서울 타일의 제공자로 확정하는 근거가 없으므로, CGIAR 자료를 사용했다고 추정하여 표기하지 않습니다.
+
+지형은 원본 1각초 HGT와 그 출처·해시를 보존하고, 원본 격자를 읽어 변환에 사용합니다. HGT의 높이는 EGM96 지오이드 기준 미터 단위입니다. 격자 간격이나 2026년 취득 날짜는 최신 측량 정확도를 뜻하지 않습니다. 원본과 보간·좌표 변환·지형 메시 생성 절차를 함께 제공합니다. [HGT 형식·단위·기준면](https://github.com/tilezen/joerd/blob/master/docs/formats.md).
+
+## 4. OSM2World 소프트웨어와 재질
+
+사용한 바이너리는 **OSM2World 0.5.0-SNAPSHOT**, 공식 배포 파일 수정일 **2026-11-11**입니다. 실제 배포 파일에 동봉된 `LICENSE.txt`는 **MIT**, 저작권 표시는 **Copyright 2010–2026 OSM2World contributors**입니다. 오래된 문서의 LGPL 설명을 이 바이너리의 라이선스로 대신하지 않습니다. 재배포하는 런타임·소스 수정에는 실제 동봉 MIT 고지와 각 의존성의 라이선스 고지를 유지합니다. [OSM2World 공식 라이선스 저장소](https://github.com/tordanik/OSM2World/blob/master/LICENSE.txt).
+
+공식 기본 스타일 저장소는 CC0를 표시하지만, 이번 설정은 일반 사진 기반 외벽·지붕 텍스처나 외부 기본 모델 자산을 불러오지 않습니다. 사용된 색·기본 재질과 절차적 형상은 현장 촬영 자료가 아닙니다. **서울 S-Map 또는 Google 지도·영상·3D 자산은 사용하지 않았습니다.** 소프트웨어·스타일의 라이선스가 OSM 데이터의 ODbL을 대체하지 않습니다. [OSM2World 기본 스타일의 CC0 고지](https://github.com/tordanik/OSM2World-default-style).
+
+## 5. 원본, 변경 명세와 검증 기록
+
+최종 서울 원본 추출 PBF의 SHA-256은 `8a7c12797f5474bb1c2c7adcfdc95748a9b54376720e83df17a862055bdf13a0`입니다. 참조 형상 보충 전후의 해시는 모두 기록하며, 건물·도로 감사 대상 303,228개 객체의 ID·버전·시각·태그가 동일함을 재검증했습니다. 건물 높이·층수·도로 폭 정보의 충실도는 원본 데이터 감사 결과이며, 실제 측량 정확도나 인증된 BIM/CityGML LOD를 의미하지 않습니다.
+
+`conversion_normalizations.json`은 롯데월드타워의 outline/part 역할, 그랑서울의 기존 관계 속성 전달, 비현실적 높이를 유발한 115개 나무 지름 태그의 변환 전용 격리를 원래 값과 함께 기록합니다. 나무 위치는 유지되며, 격리 후 생성되는 일반적인 크기는 추정값으로 분류합니다. 좌표·way의 노드 참조·원본 버전·시각은 변경하지 않습니다.
+
+도로 표면의 지형 정합 후처리는 보수적인 조건을 통과한 객체의 원래 수평 범위와 OSM 태그를 유지하면서, 이미 출력된 지형 삼각형에 맞춰 면을 나누고 높이를 추정합니다. 0.03m 간격은 렌더링을 위한 값이며 측량 높이나 도로 두께가 아닙니다. 교량·터널·명시된 높이·계단·연석 등의 보호 대상은 원래 형상을 유지합니다. 이 변경의 재현 코드와 객체별 감사 기록을 제공하고, 원래 BIN 및 primitive 정의를 보존하여 원래 기하를 복구할 수 있게 합니다. 세부 조건과 검증 범위는 `ROAD_TERRAIN_CONFORMANCE.md`를 기준으로 확인하십시오.
+
+타일별 메타데이터 캐시 `seoul-glb-metadata/v2`는 실제 GLB의 파일명·바이트 수·SHA-256·원점·OSM ID/태그·높이 범위와 asset/node의 전체 extras를 저장합니다. 높이 근거·변환 전용 변경·도로 지형 정합 표식도 실제 모델에 있는 값 그대로 보존합니다. 이전 검토용 v1 캐시는 기본 ID·태그·높이 범위를 포함하지만 전체 extras는 포함하지 않습니다. 캐시는 압축·전송 후 의미 정보 비교를 계속하기 위한 기록이며, 바이너리 구조·유한 좌표·인덱스 검증을 대신하지 않습니다. 도로 기하 검증 이후 JSON 근거 정보를 추가하면 전체 GLB 해시가 바뀔 수 있으므로, BIN 보존 확인과 최종 검증 해시를 함께 기록합니다. 배포 모델을 수정했다면 해당 모델의 해시와 검증 기록도 다시 생성해야 합니다.
