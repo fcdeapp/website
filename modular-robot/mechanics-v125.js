@@ -1,5 +1,10 @@
 import * as T from './three.module.min.js';
 
+import {finishLadder} from './vehicle-finish.js';
+import {loadSurfaces,surface,surfaceTexture} from './surfaces.js';
+import {platformMaterials} from './studio-rig.js';
+import {dressBed} from './bed-finish.js';
+
 const base='/modular-robot/journey/v125/';
 const unit=new T.Vector3(1,1,1);
 export async function unpack(file,signal) {
@@ -24,7 +29,7 @@ export function model(data) {
     g.setIndex(new T.BufferAttribute(values(p.indices),1));
     const m=doc.materials[p.material].pbrMetallicRoughness;
     const mat=new T.MeshStandardMaterial({color:new T.Color().fromArray(m.baseColorFactor),side:T.DoubleSide,
-      roughness:m.roughnessFactor??.53,metalness:Math.min(.48,m.metallicFactor??.12)});
+      roughness:m.roughnessFactor??.53,metalness:m.metallicFactor??.12});
     return [g,mat];
   });
   return {doc,values,meshes};
@@ -129,17 +134,31 @@ export function ladder(data,scene) {
   };
 }
 
-async function loadTrial(scene,name,signal) {
+async function loadTrial(scene,name,signal,studio) {
   const [data,meta]=await Promise.all([unpack(name,signal),fetch(base+name+'.json',{signal}).then(r=>r.json())]);
   const src=new Float32Array(data),count=meta.items.length;
   if(src.length!==263*count*12)throw Error('Incomplete platform data');
   const shapes=[new T.BoxGeometry(2,2,2),new T.CylinderGeometry(1,1,2,24).rotateX(Math.PI/2),new T.SphereGeometry(1,16,12)];
   const stride=count*12,mat=new T.Matrix4();
-  const parts=meta.items.map(([kind,size,color,id],i)=>{
-    const mesh=new T.Mesh(shapes[kind],new T.MeshStandardMaterial({color:new T.Color().setRGB(...color,T.SRGBColorSpace),roughness:.7}));
+  const bed=new T.Group(),cabinet=surface('walnut'),deck=surface('plate');
+  const recordedBed=name.includes('-bed-');
+  const bedMeta={names:[],parts:[]};
+  scene.add(bed);
+  const parts=meta.items.map(([kind,size,,id],i)=>{
+    const onBed=recordedBed&&i>=45&&i<131;
+    const coating=/^(tyre|caster|pad)/.test(id)?'Moulded tread':
+      /^(cap|guide|trunnion)/.test(id)?'Machined hub':
+      /^(housing|column|nose|bearing|geom_)/.test(id)?'Satin aluminium':'Bead blasted trim';
+    const finish=id==='level'?deck:/^(cabinet|foot)/.test(id)?cabinet:studio[coating];
+    const mesh=new T.Mesh(shapes[kind],finish);
     mesh.scale.fromArray(size);
-    if(id.startsWith('tyre'))mesh.material.color.set(0xd38a31);
-    scene.add(mesh);
+    if(onBed) {
+      bed.add(mesh);
+      bedMeta.names.push(id);
+      bedMeta.parts.push([15,kind,null,[0,0,0],size]);
+      // dressBed uses a unit box except for the unmodified fasteners.
+      if(!id.includes('socket_fastener'))mesh.scale.multiplyScalar(2);
+    } else scene.add(mesh);
     const poses=Array.from({length:263},(_,j)=>{
       const k=j*stride+i*12;
       mat.set(src[k+3],src[k+4],src[k+5],0,src[k+6],src[k+7],src[k+8],0,src[k+9],src[k+10],src[k+11],0,0,0,0,1);
@@ -147,6 +166,7 @@ async function loadTrial(scene,name,signal) {
     });
     return {mesh,poses};
   });
+  if(recordedBed)dressBed(bed,bedMeta);
   return {wheels:meta.wheels,force:meta.force,draw(f){
     const a=Math.floor(f),b=Math.min(262,a+1);
     for(const {mesh,poses} of parts) {
@@ -162,7 +182,12 @@ export async function review(host,motion,signal) {
   const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.001,260);
   camera.up.set(0,0,1);
   scene.background=new T.Color(0xe9efed);
-  const [data,load]=await Promise.all([unpack(rig,signal),rig!==motion?loadTrial(scene,motion,signal):null]);
+  const [data,studio]=await Promise.all([unpack(rig,signal),
+    rig!==motion?unpack('studio-rig',signal):null,loadSurfaces()]);
+  const load=studio?await loadTrial(scene,motion,signal,platformMaterials(studio)):null;
+  scene.environment=surfaceTexture('studio');
+  scene.environmentRotation.x=Math.PI/2;
+  scene.environmentIntensity=.82;
   signal.throwIfAborted();
   const drive=axle?assembly(data):null;
   const update=axle?null:ladder(data,scene);
@@ -170,6 +195,7 @@ export async function review(host,motion,signal) {
     scene.add(drive);
     drive.rotation.x=Math.PI/2;
   } else {
+    finishLadder(scene);
     const floor=new T.GridHelper(140,140,0xabbdb7,0xd2dddd);
     floor.rotation.x=Math.PI/2;
     scene.add(floor);

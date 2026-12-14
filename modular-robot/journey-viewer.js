@@ -48,8 +48,8 @@ class JourneyViewer extends HTMLElement {
       this.elevation = .66;
       this.transport = scene(this);
       this.observe(signal);
-      this.dispatchEvent(new CustomEvent('journey-ready',{bubbles:true,detail:this.transport.info}));
       this.draw();
+      this.dispatchEvent(new CustomEvent('journey-ready',{bubbles:true,detail:this.transport.info}));
       return;
     }
     const road = mode === 'road';
@@ -111,11 +111,14 @@ class JourneyViewer extends HTMLElement {
       rows.forEach((row,i)=>{
         const [id,,half]=row,b=boxes[i];
         if(b.z1<-.012||b.z0>2.65||b.x0>maxX+6||b.x1<minX-6||b.y0>maxY+6||b.y1<minY-6)return;
-        if(b.z0>2.18&&(half[2]<.09||Math.min(half[0],half[1])>.24)
+        if(b.z0>2.18&&(half[2]<.09||Math.min(half[0],half[1])>.24||id.startsWith("C42_"))
           && !/(^|:)D4[124]_/.test(id)&&id!==obstruction)return;
-        parts.push({row,kind:roomMaterial(id,b,obstruction)});
+        parts.push({row,floor:b.z1<=.002});
       });
-      for(const row of this.location.surfaces.floors??[])parts.push({row,kind:'oak'});
+      const {floors,finishes}=this.location.surfaces;
+      for(const row of floors)parts.push({row,floor:true});
+      const {windows}=finishes;
+      if(windows.rows.length)apartmentSurfaces(parent,windows.rows.map(row=>({row})),{...windows,finishes},this.cut);
       apartmentSurfaces(parent,parts,this.location.surfaces,this.cut);
       return {};
     }

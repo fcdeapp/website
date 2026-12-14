@@ -1,4 +1,4 @@
-import {surface,apartmentSurfaces} from './surfaces.js';
+import {architecturalMaterial,apartmentSurfaces} from './surfaces.js';
 import {loadFinishes,productFinish,catalogLight,panelJoints} from './catalog-finish.js';
 import * as T from './three.module.min.js';
 
@@ -50,11 +50,9 @@ function doorway(view,opening,trial) {
     const [id,[,y,z],half]=row;
     const hit=trial.blocked_state==='passage'&&i===trial.object_index;
     if(!hit&&(/^(C4[12]_|P41_)|:ceiling_|:fixing:/.test(id)||z>2.4||(z>2.26&&half[2]<.01)))return;
-    const hardware=/screw|pin|lever|hinge|spindle|handle|H\d+_/.test(id);
     const door=/D4[124]_|:d4[124]_door:/.test(id);
-    const kind=hardware?'metal':door?'walnut':'wall';
     const frame=door&&Math.abs(y)<.65&&/jamb|stop|casing/.test(id);
-    layers[frame||Math.abs(y)<.28?1:y<0?0:2].push({row,kind});
+    layers[frame||Math.abs(y)<.28?1:y<0?0:2].push({row});
   });
   const sides=layers.map(parts=>{
     const group=new T.Group();
@@ -62,13 +60,12 @@ function doorway(view,opening,trial) {
     for(const mesh of group.children){
       const mat=mesh.material;
       mat.clippingPlanes=limits;
-      if(mat.name==='walnut')mat.color.set('#eee7dc');
-      if(mat.name==='metal')mat.color.set('#9e9b94');
+      mat.userData.restOpacity=mat.opacity;
     }
     view.scene.add(group);
     return group;
   });
-  const floor=new T.Mesh(view.box,surface('oak'));
+  const floor=new T.Mesh(view.box,architecturalMaterial(opening.finishes,opening.finishes.floor));
   floor.scale.set(7,4,.05);
   floor.position.z=-.026;
   floor.receiveShadow=true;
@@ -82,10 +79,11 @@ function doorway(view,opening,trial) {
         T.MathUtils.smoothstep(-p.x*direction.x,-.12,.1);
       for(const mesh of sides[i].children) {
         const mat=mesh.material;
-        mat.opacity=1-occlusion;
-        mat.transparent=occlusion>0;
-        mat.depthWrite=occlusion===0;
-        mesh.castShadow=occlusion<.5;
+        const glass=mat.userData.restOpacity<1;
+        mat.opacity=(1-occlusion)*mat.userData.restOpacity;
+        mat.transparent=glass||occlusion>0;
+        mat.depthWrite=!mat.transparent;
+        mesh.castShadow=!glass&&occlusion<.5;
         mesh.visible=occlusion<1;
       }
     }
@@ -150,7 +148,9 @@ export async function prepareProduct(read,signal,{item,site,dimensions,profile})
   const solo=site==='solo',truck=/^\d/.test(site);
   const [world,surround,asset]=await Promise.all([
     solo?null:read(path+site+'.json',signal),
-    solo?null:truck?cargoBay(site,signal):read(path+site+'-opening.json',signal),
+    solo?null:truck?cargoBay(site,signal):Promise.all([
+      read(path+site+'-opening.json',signal),read('v125/'+site+'-finishes.json',signal)
+    ]).then(([door,finishes])=>({...door,finishes})),
     read(path+item+'.bin',signal,true).then(async data=>{
       const bytes=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
       const doc=documentOf(bytes);
