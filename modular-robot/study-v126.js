@@ -362,7 +362,7 @@ function replay(buffer,category) {
   function pose(time) {
     let a=0,b=h.n-1;
     while(b-a>1){const mid=(a+b)>>1;if(timeline[9*mid]<=time)a=mid;else b=mid}
-    const f=T.MathUtils.clamp((time-timeline[9*a])/(timeline[9*b]-timeline[9*a]),0,1);
+    const f=a===b?0:T.MathUtils.clamp((time-timeline[9*a])/(timeline[9*b]-timeline[9*a]),0,1);
     for(let k=0;k<bodies.length;k++) {
       const j=frame(a,k),p=frame(b,k),body=bodies[k];
       body.position.fromArray(poses,j).lerp(next.fromArray(poses,p),f);
@@ -420,13 +420,27 @@ async function dress(run,signal) {
   });
 }
 
+export function unpackStudy(buffer,index){
+  const view=new DataView(buffer),count=view.getUint32(0,true);
+  if(!Number.isInteger(index)||index<0||index>=count||count>16)throw Error('Invalid trial');
+  let offset=4*(count+1);
+  for(let i=0;i<index;i++)offset+=view.getUint32(4*(i+1),true);
+  const end=offset+view.getUint32(4*(index+1),true);
+  if(end>buffer.byteLength)throw Error('Truncated trial');
+  return buffer.slice(offset,end);
+}
+
 export async function openView(host,key,category,signal) {
   const trial=/^(trials|live)\/[0-9a-f]{20}$/.test(key);
   const hardware=/^hardware\/(POD|DF1|H1|RAIL|EXTRA|folded)$/.test(key);
-  const census=trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const study=/^study129\/((?:scout|sweep|transfer)-\d{3})\/(\d{1,2})$/.exec(key);
+  const census=!!study||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer;
-  if(hardware){
+  if(study){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v129/'+study[1]+'.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(study[2]));
+  }else if(hardware){
     [product]=await Promise.all([wiringModel(key,category,signal),loadSurfaces()]);
   }else if(original){
     const [catalog]=await Promise.all([fetch('/modular-robot/journey/v124/catalog/index.json',{signal}).then(r=>r.json()),loadSurfaces()]);

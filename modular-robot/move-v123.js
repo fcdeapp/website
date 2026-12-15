@@ -9,6 +9,7 @@ import {buildTruck,loadModel} from './truck-v122.js';
 
 import {entranceModel,gateData,entranceTrack,entranceShot} from './entrance-v126.js';
 import {truckDrive} from './truck-drive.js';
+import {landingPlan,walkToLift,buildLobby} from './lobby-v129.js';
 import {planBedroomEntry} from './bedroom-entry.js';
 import {districtPass} from './district-v125.js';
 import {aerialData,aerialModel} from './aerial-v126.js';
@@ -43,14 +44,16 @@ export function roomRecord(frames,room,info,index) {
 
 // A single seekable clock drives the bed, wheels, door leaves, platforms,
 // truck, camera and map. Source recordings and planned segments are labeled separately.
-export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],station) {
+export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],station,destination) {
   const {deck,sill,cargo}=spec;
   const berth=station?.y??-7.3;
-  const startY=berth-sill-2.389239,endY=apron-sill-2.389239;
+  const plan=landingPlan(destination,liftX,liftY);
+  const {bay:[bx,by],heading,grade}=plan;
+  const startY=berth-sill-2.389239,endY=by-heading*(sill+2.389239);
   const loadX=station?.loadX??xBay;
   const lowered=station?.bottom.z??deck;
   let pose={...start,source:1,destination:0,angle:-.75,range:6.6,elevation:0,
-    outbound:0,inbound:0,departure:0,approach:0,table:0,sled:0,truck:startY,bay:loadX,showLoad:1,lower:lowered,rear:cargo?1:0,bridge:0,platform:deck,cabin:0,doors:0};
+    outbound:0,inbound:0,departure:0,approach:0,table:0,sled:0,truck:startY,bay:loadX,showLoad:1,lower:lowered,rear:cargo?1:0,bridge:0,platform:deck,cabin:0,doors:0,portal:0,heading:1,grade:0};
   let time=0;
   const segments=[];
   function go(action,seconds,delta) {
@@ -83,27 +86,28 @@ export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],stat
     go('departure',access[0],{departure:1,angle:1.04});
   }
   go('originTerrain',4.5,{});
-  go('road',13,{x:xBay,bay:xBay,y:endY+(cargo??sill/2),truck:endY,angle:-3.35,range:17,outbound:0,inbound:1});
+  // Reverse the unloading direction only under the opaque road map.
+  const flip=heading<0?Math.PI:0;
+  go('road',13,{x:bx,bay:bx,y:endY+heading*(cargo??sill/2),z:deck+grade,heading,grade,
+    yaw:heading*90,truck:endY,angle:-3.35+flip,range:17,outbound:0,inbound:1});
   go('destinationTerrain',4.5,{});
-  go('approach',access[1],{approach:1,angle:-3.83});
+  go('approach',access[1],{approach:1,angle:-3.83+flip});
   go('arrive',2.25,{inbound:0,range:12});
   if(cargo) {
-    go('open',1.75,{rear:1,bridge:1,angle:-3.55,range:10.5});
-    go('unload',4.4,{y:apron,range:8.6});
+    go('open',1.75,{rear:1,bridge:1,angle:-3.55+flip,range:10.5});
+    go('unload',4.4,{y:by,range:8.6});
   } else {
-    go('arrive',1.6,{y:apron,angle:-3.55,range:10.5});
+    go('arrive',1.6,{y:by,angle:-3.55+flip,range:10.5});
     go('separate',2.6,{showLoad:1,range:8.6});
   }
-  go('platform',1.1,{bridge:0,angle:-3.32});
-  go('platform',2.2,{platform:0,z:0,angle:-2.51});
-  go('turn',2.1,{yaw:0,rear:0,angle:-1.91});
-  go('lobby',5.4,{x:liftX,range:7.8,angle:-1.02});
-  go('turn',2.1,{yaw:90,doors:1,angle:-1.28});
+  go('platform',1.1,{bridge:0,angle:-3.32+flip});
+  go('platform',2.2,{platform:0,z:grade,angle:-2.51+flip});
+  walkToLift(go,plan);
   // Keep the upper end clamp in front of the rear handrail throughout
   // the turn. The diagonal pose also leaves room for the landing doors.
   go('board',3.3,{y:liftY-.165,range:6.7});
   go('board',1.4,{x:liftX+.06,y:liftY-.075,yaw:60,angle:-1.57});
-  go('doors',1.2,{doors:0,range:10.3,elevation:-.33});
+  go('doors',1.2,{doors:0,portal:0,range:10.3,elevation:-.33});
   go('elevator',4.2,{cabin:upper,z:upper,angle:-.65});
   go('doors',1.2,{doors:1,range:7.3,elevation:0});
   go('exit',1.4,{x:liftX,y:liftY-.165,yaw:90,angle:-1.57});
@@ -121,7 +125,7 @@ export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],stat
     // the canvas. The two sampled site runs remain at their exact endpoints.
     if (s.action==='road') {
       const g=smooth(clamp((t-s.time-1.4)/(s.seconds-2.8)));
-      for (const k of ['x','bay','angle','range','y','truck','inbound','outbound']) result[k]=lerp(s.from[k],s.to[k],g);
+      for (const k of ['x','bay','angle','range','y','z','grade','yaw','heading','truck','inbound','outbound']) result[k]=lerp(s.from[k],s.to[k],g);
     }
     if(s.action==='ladder'){
       if(station)Object.assign(result,station.sample(f));
@@ -299,9 +303,11 @@ function surroundings(view,{track,entrance},name) {
   };
 }
 
-function equipment(view,data,runs,station,spec,source,target) {
+function equipment(view,data,runs,station,spec,source,target,destination) {
   const {deck,sill}=spec,{loadX,y:berth}=station;
-  const startY=berth-sill-2.389239,endY=apron-sill-2.389239;
+  const plan=landingPlan(destination,liftX,liftY);
+  const {bay:[bx,by],heading,grade}=plan;
+  const startY=berth-sill-2.389239,endY=by-heading*(sill+2.389239);
   const group=new T.Group();
   view.scene.add(group);
   const colors=new Map();
@@ -322,10 +328,11 @@ function equipment(view,data,runs,station,spec,source,target) {
   }
   function unit() { const u=new T.Group();group.add(u);return u; }
   const table=unit(),sled=unit(),platform=unit(),cabin=unit(),hall=unit(),front=unit();
-  const support=block(group,[1.86,1.86,1],[xBay,apron,0],trim);
-  block(group,[54,65,.18],[-6,-21,-.12],'#bac7c6');
-  block(group,[14,52,.04],[xBay+2,-27,-.03],'#8e9a9d');
-  for (let i=0;i<12;i++) block(group,[.12,2,.01],[xBay-2.65,-4-4*i,-.005],'#f2e7bd');
+  const support=block(group,[1.86,1.86,1],[bx,by,0],trim);
+  block(group,[138,132,.18],[0,-40,grade-.12],'#bac7c6');
+  if(grade<0)block(group,[38,42,-grade],[0,-9,grade/2-.03],'#bac7c6');
+  block(group,[14,28,.025],[xBay+2,-15,-.0175],'#8e9a9d');
+  for (let i=0;i<7;i++) block(group,[.12,2,.004],[xBay-2.65,-4-4*i,-.003],'#f2e7bd');
   // Removable sash, open span 4 m, sill 359 mm and head 2247 mm.
   // The table is flush with the finish floor at rest. Leave a real opening
   // through the slab and a small expansion joint around its moving deck.
@@ -377,14 +384,13 @@ function equipment(view,data,runs,station,spec,source,target) {
   for (const p of [platform,lift]) {
     for (const s of [-1,1]) block(p,[.09,2.84,.005],[s*1.34,0,.0025],honey);
   }
-  const ramps=[berth,apron].map((y,i)=>block(group,[1.38,1,.024],[i?xBay:loadX,y,deck-.012],honey));
+  const ramps=[berth,by].map((y,i)=>block(group,[1.38,1,.024],[i?bx:loadX,y,deck-.012+(i?grade:0)],honey));
   const model=buildTruck(data,surface('enamel'));
   const rear=rearMotion(model,sill);
   const truck=model.truck;
   finishTruck(truck);
   const drive=truckDrive(truck,runs,runs[0].wheels,spec.axle);
   truck.name="moving-truck";
-  truck.rotation.z=Math.PI/2;
   view.scene.add(truck);
   const [outgoing,incoming]=runs.map((run,i)=>surroundings(view,run,i?'approach':'departure'));
   // The two landing openings face the apron. A cutaway shows the bed
@@ -432,12 +438,14 @@ function equipment(view,data,runs,station,spec,source,target) {
       o.material=finishes.get(source);
     });
   }
+  const slide=buildLobby(view,unit,block,colors,plan);
   const show=fade(group),floorCut=fade(hall),doorCut=fade(front);
   return p=>{
     const opacity=clamp(1-p.source-p.destination-p.outbound-p.inbound);
     show(opacity);
     truck.visible=p.source+p.destination<1;
-    truck.position.set(p.bay,p.truck,0);
+    truck.position.set(p.bay,p.truck,p.grade);
+    truck.rotation.z=p.heading*Math.PI/2;
     rear(p.rear);
     drive(p);
     outgoing(p.outbound,p.departure,truck);
@@ -447,7 +455,7 @@ function equipment(view,data,runs,station,spec,source,target) {
     floorCut(opacity*landing);
     doorCut(opacity*(.17+.83*Math.pow(Math.abs(1-2*p.cabin/upper),4)));
     support.scale.z=Math.max(.001,p.platform-.14);
-    support.position.z=support.scale.z*.5;
+    support.position.z=grade+support.scale.z*.5;
     table.position.z=12+p.table;
     const tray=station.sample(p.sled);
     sled.position.set(tray.x,tray.y,tray.z);
@@ -458,11 +466,12 @@ function equipment(view,data,runs,station,spec,source,target) {
       arm.rotation.y=sign*Math.atan2(rise,2.3);
       arm.position.z=.1+(level+.5)*rise;
     }
-    platform.position.set(xBay,apron,p.platform);
+    platform.position.set(bx,by,p.platform+grade);
+    slide(p.portal);
     ramps.forEach((mesh,i)=>{
       mesh.visible=p.bridge>0 && (i ? p.truck===endY : p.truck===startY);
       mesh.scale.y=.88*p.bridge;
-      mesh.position.y=(i?apron:berth)-1.42-mesh.scale.y/2;
+      mesh.position.y=(i?by:berth)-(i?heading:1)*(1.42+mesh.scale.y/2);
     });
     cabin.position.set(liftX,liftY,p.cabin);
     for (const {side,h,leaf} of leaves) {
@@ -503,7 +512,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const [first,last]=files.map(([frames,location],i)=>roomRecord(frames,location,meta.cases[i?destination:origin],i));
   const seconds=runs.map(({track})=>clamp(track.length/3.2,7,13));
   const entry=planBedroomEntry(last,files[1][0]);
-  const path=transfer(first.endpoint,last.endpoint,seconds,spec,station);
+  const path=transfer(first.endpoint,last.endpoint,seconds,spec,station,destination);
   const road=path.segments.find(s=>s.action==='road');
   const arrival=first.duration+path.duration;
   const duration=arrival+entry.duration;
@@ -516,7 +525,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     view.scene.environmentRotation.x=Math.PI/2;
     view.scene.environmentIntensity=.85;
     const from=room(view,first,bodies),to=room(view,last,bodies),update=equipment(view,truck,runs,station,spec,
-      first.location.surfaces.finishes,last.location.surfaces.finishes);
+      first.location.surfaces.finishes,last.location.surfaces.finishes,destination);
     const relief=districtPass(view,runs,signal,aerialModel);
     const cargo=new T.Group();
     view.scene.add(cargo);
@@ -562,13 +571,13 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         aim.y-=span*1.4;
       }
       if(weight>0) {
-        aim.x-=shot.side*weight;
-        aim.y+=((incoming?-1:1)*shot.along+spec.length/2-(spec.cargo??spec.sill/2))*weight;
+        aim.x-=p.heading*shot.side*weight;
+        aim.y+=p.heading*((incoming?-1:1)*shot.along+spec.length/2-(spec.cargo??spec.sill/2))*weight;
         aim.z+=shot.rise*weight;
       }
       const narrow=clamp((1.78-view.clientWidth/view.clientHeight)/.78);
       const frame=shot.range*(1+narrow*(shot.range===26?.78:.37));
-      camera(view,aim,lerp(p.angle,shot.angle,weight),lerp(p.range,frame,weight),lerp(p.elevation,shot.offset,weight));
+      camera(view,aim,lerp(p.angle,shot.angle+(p.heading<0?Math.PI:0),weight),lerp(p.range,frame,weight),lerp(p.elevation,shot.offset,weight));
     }
     return {info:{duration,chapters,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
   };
