@@ -31,8 +31,9 @@ class JourneyViewer extends HTMLElement {
     if (['replay','through','move','product'].includes(mode)) {
       const prepare=async()=>{
         if (mode==='move') {
-          const {prepareMove} = await import('./move-v123.js?v=129');
-          return prepareMove(read,signal,site,this.dataset.destination,this.dataset.truck,this.dataset.ladder);
+          const {prepareMove} = await import('./move-v123.js?v=129-p0');
+          return prepareMove(read,signal,site,this.dataset.destination,this.dataset.truck,this.dataset.ladder,
+            this.dataset.metres?{metres:Number(this.dataset.metres),alignment:Number(this.dataset.alignment),heightConflict:this.dataset.heightConflict==='true'}:null);
         }
         if (mode==='product') {
           const {prepareProduct} = await import('./catalog-v123.js');
