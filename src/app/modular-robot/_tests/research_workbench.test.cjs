@@ -262,7 +262,7 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
       if (binary) return Promise.resolve(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
       return Promise.resolve(JSON.parse(raw.toString('utf8')));
     };
-    const mount = await prepareMove(read, new AbortController().signal, 'hannam', 'bangbae_grand_xi', undefined, '07', {
+    const mount = await prepareMove(read, new AbortController().signal, 'bangbae_grand_xi', 'hannam', undefined, '07', {
       metres: 7500,
       alignment: 5,
       heightConflict: false,
@@ -299,24 +299,54 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     const cargo = view.scene.children.find(c => c.children.length === 15);
     assert.ok(cargo, 'Rig 15 bodies present');
     const carrier = cargo.children[0];
+    const pod0 = cargo.children[1];
+    const pod2 = cargo.children[7];
     const bed = cargo.children[14];
+    const cols = carrier.children.filter(m => m.name === 'column');
+    assert.equal(cols.length, 2, 'Two vertical lifting columns');
+    const tie = carrier.children.find(m => m.name === 'tie');
+    const straps = bed.children.filter(m => /^(clamp|webbing_top|webbing_edge)/.test(m.name));
+    assert.ok(tie && straps.length >= 6, 'Tie bar & straps indexed');
 
-    // During pickupApproach (0..3.2s): bed stays fixed on floor while carrier approaches
+    // During pickupApproach (t=0.1s): bed stays on floor, both halves split outward along ±X without touching mattress, straps/tie hidden
     draw(0.1);
-    const bStart0 = bed.position.clone(), cStart0 = carrier.position.clone();
-    draw(2.0);
-    const bStart1 = bed.position.clone(), cStart1 = carrier.position.clone();
-    assert.ok(bStart0.distanceTo(bStart1) < 1e-5, 'Bed stays stationary on floor during pickupApproach');
-    assert.ok(cStart0.distanceTo(cStart1) > 0.3, 'Carrier moves toward bed during pickupApproach');
+    const bStart0 = bed.position.clone();
+    const p0Split = pod0.position.clone();
+    const p2Split = pod2.position.clone();
+    assert.equal(tie.visible, false);
+    assert.ok(straps.every(m => !m.visible), 'Straps hidden while split on floor');
+    for (const col of cols) {
+      assert.ok(Math.abs(col.position.x) >= 1.104, `Column ${col.position.x} must stay outside mattress [-1.02, 1.02]`);
+    }
 
-    // During roomRelease (final chapter): bed stays fixed on floor while carrier rolls away
+    // Docked cleanly at end of pickupApproach (t=3.19s): still flat on floor, tie & straps engaged; at t=4.0s: lifting up along +Z
+    draw(3.19);
+    const bDocked = bed.position.clone();
+    const p0Docked = pod0.position.clone();
+    const p2Docked = pod2.position.clone();
+    assert.ok(bStart0.distanceTo(bDocked) < 1e-4, 'Bed stays on floor at dock completion');
+    assert.ok(p0Split.distanceTo(p0Docked) > 0.35, 'End 0 pods roll inward along -X');
+    assert.ok(p2Split.distanceTo(p2Docked) > 0.35, 'End 1 pods roll inward along +X');
+    assert.equal(tie.visible, true);
+    assert.ok(straps.every(m => m.visible), 'Straps engaged when docked');
+    draw(4.0);
+    assert.ok(bed.position.z > bDocked.z + 0.05, 'Bed rises vertically in floorLift');
+
+    // During roomRelease (final chapter): bed stays stationary while both halves roll outward and release straps
     const releaseStart = info.chapters.find(c => c.action === 'roomRelease').time;
-    draw(releaseStart + 0.1);
-    const bEnd0 = bed.position.clone(), cEnd0 = carrier.position.clone();
-    draw(releaseStart + 2.9);
-    const bEnd1 = bed.position.clone(), cEnd1 = carrier.position.clone();
+    draw(releaseStart + 0.05);
+    const bEnd0 = bed.position.clone(), p0End0 = pod0.position.clone(), p2End0 = pod2.position.clone();
+    assert.equal(tie.visible, true);
+    draw(releaseStart + 3.2);
+    const bEnd1 = bed.position.clone(), p0End1 = pod0.position.clone(), p2End1 = pod2.position.clone();
     assert.ok(bEnd0.distanceTo(bEnd1) < 1e-5, 'Bed stays stationary on floor during roomRelease');
-    assert.ok(cEnd0.distanceTo(cEnd1) > 0.5, 'Carrier rolls clear of placed bed during roomRelease');
+    assert.ok(p0End0.distanceTo(p0End1) > 0.15, 'End 0 pods roll outward on release');
+    assert.ok(p2End0.distanceTo(p2End1) > 0.40, 'End 1 pods roll outward on release');
+    assert.equal(tie.visible, false);
+    assert.ok(straps.every(m => !m.visible), 'Straps release when detached');
+    for (const col of cols) {
+      assert.ok(Math.abs(col.position.x) >= 1.104, `Released column ${col.position.x} stays outside bed`);
+    }
   } finally {
     restoreFetch();
   }
