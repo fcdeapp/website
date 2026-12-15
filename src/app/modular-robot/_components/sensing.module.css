@@ -42,6 +42,15 @@
 .route span{flex:1}
 .recorded{border-top:1px solid #e5e7e6;padding-top:12px;display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:20px}
 .panorama{margin:12px 0;image-rendering:pixelated;border-radius:3px}
+.cockpit{margin:14px 0 6px;border-top:1px solid #e6e7e7;padding-top:14px}
+.interlocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.interlocks span{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:#f4f6f5;font-size:12px;color:#4f5457}
+.interlocks b{font-weight:550;color:#1d2224}
+.interlocks span[data-state=trigger],.interlocks span[data-state=blocked],.interlocks span[data-state=hold]{background:#f7ece7;color:#7a341b}
+.interlocks span[data-state=trigger] b,.interlocks span[data-state=blocked] b,.interlocks span[data-state=hold] b{color:#9a3b18}
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.timeline button{border-radius:9px;background:#f1f2f2;padding:5px 10px;font-size:12px;color:#2c3033;cursor:pointer}
+.timeline button[aria-current=step]{background:#242829;color:#fff}
 @media(max-width:1050px){
  .feeds:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
  .feeds figure{grid-column:span 2}

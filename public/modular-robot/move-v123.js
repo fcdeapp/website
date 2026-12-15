@@ -32,6 +32,76 @@ const {lerp}=T.MathUtils;
 const clamp=(v,low=0,high=1)=>T.MathUtils.clamp(v,low,high);
 const smooth=t=>t*t*(3-2*t);
 const defaultTruck='03_mighty_24_high';
+const sensorHeights=[.035,.085,.186,.44,1.22,1.76];
+const makeFan=(n,deg)=>Array.from({length:n},(_,i)=>{
+  const a=deg*(2*i/(n-1)-1)*Math.PI/180;
+  return [Math.abs(Math.cos(a))<1e-9?0:Math.cos(a),Math.sin(a)];
+});
+const frontRays=makeFan(609,76),guardRays=makeFan(181,90);
+
+function roomStaticBoxes(record){
+  const [ox,oy,oz]=record.offset,rows=record.location.walls.concat(record.location.doors);
+  const out=[];
+  for(const row of rows){
+    const b=bounds(row);
+    if(b.z1<=.005||b.z0>=2.6)continue;
+    out.push({min:{x:b.x0+ox,y:b.y0+oy,z:b.z0+oz},max:{x:b.x1+ox,y:b.y1+oy,z:b.z1+oz},actor:null});
+  }
+  return out;
+}
+
+function gateStaticBoxes(entrance){
+  const boxes=[],cell=1.1;
+  for(const {name,xyz} of entrance.parts){
+    if(['ground','terrain','road','paint','barrier'].includes(name))continue;
+    const buckets=new Map();
+    for(let i=0;i<xyz.length;i+=3){
+      const x=xyz[i],y=xyz[i+1],z=xyz[i+2];
+      if(z<.12||z>3.4)continue;
+      const key=Math.floor(x/cell)+','+Math.floor(y/cell);
+      let b=buckets.get(key);
+      if(!b){b={min:{x,y,z},max:{x,y,z},actor:null};buckets.set(key,b)}
+      else{
+        if(x<b.min.x)b.min.x=x;if(y<b.min.y)b.min.y=y;if(z<b.min.z)b.min.z=z;
+        if(x>b.max.x)b.max.x=x;if(y>b.max.y)b.max.y=y;if(z>b.max.z)b.max.z=z;
+      }
+    }
+    for(const b of buckets.values())boxes.push(b);
+  }
+  return boxes;
+}
+
+function scanWorld(boxes,ox,oy,oz,yaw,rays,limit){
+  const c=Math.cos(yaw),s=Math.sin(yaw);
+  const hits=new Int16Array(rays.length).fill(-1);
+  const actors=new Array(rays.length).fill(null);
+  const nearby=[];
+  for(const box of boxes){
+    if(oz<box.min.z||oz>box.max.z)continue;
+    if(box.max.x<ox-limit||box.min.x>ox+limit||box.max.y<oy-limit||box.min.y>oy+limit)continue;
+    nearby.push(box);
+  }
+  if(!nearby.length)return {hits,actors};
+  for(let i=0;i<rays.length;i++){
+    const [lx,ly]=rays[i];
+    const wx=lx*c-ly*s,wy=lx*s+ly*c;
+    let best=limit+1,bestActor=null;
+    for(const {min,max,actor} of nearby){
+      const tx0=wx?(min.x-ox)/wx:(ox>=min.x&&ox<=max.x?-Infinity:Infinity);
+      const tx1=wx?(max.x-ox)/wx:(ox>=min.x&&ox<=max.x?Infinity:-Infinity);
+      const ty0=wy?(min.y-oy)/wy:(oy>=min.y&&oy<=max.y?-Infinity:Infinity);
+      const ty1=wy?(max.y-oy)/wy:(oy>=min.y&&oy<=max.y?Infinity:-Infinity);
+      const tmin=Math.max(Math.min(tx0,tx1),Math.min(ty0,ty1),0);
+      const tmax=Math.min(Math.max(tx0,tx1),Math.max(ty0,ty1),limit);
+      if(tmin<=tmax&&tmin<best){best=tmin;bestActor=actor}
+    }
+    if(best<=limit){
+      hits[i]=Math.max(1,Math.round(best*1000));
+      actors[i]=bestActor;
+    }
+  }
+  return {hits,actors};
+}
 // Local coordinates for the illustrative transfer, in metres. The bedroom
 // geometry and all 15 bodies move together into this coordinate system.
 const xBay=2.25, top=12.44;
@@ -167,6 +237,7 @@ function fade(group) {
 
 function room(view,record,bodies) {
   const group=new T.Group();
+  group.name='move-equipment';
   view.scene.add(group);
   group.position.fromArray(record.offset);
   const location=record.location;
@@ -312,6 +383,7 @@ function equipment(view,data,runs,station,spec,source,target,destination) {
   const {bay:[bx,by],heading,grade}=plan;
   const startY=berth-sill-2.389239,endY=by-heading*(sill+2.389239);
   const group=new T.Group();
+  group.name='move-equipment';
   view.scene.add(group);
   const colors=new Map();
   const steel='#344956', honey='#d68437', trim='#a6bab7', wall='#d0dad7', floor='bedroom';
@@ -550,6 +622,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     separate:'cargo',entryGap:'closed',levelGap:'step',road:route.heightConflict&&'height',
     departure:runs[0].track.exterior&&'gate',approach:runs[1].track.exterior&&'gate',
   }}):null;
+  const firstBoxes=roomStaticBoxes(first),lastBoxes=roomStaticBoxes(last);
+  const gateBoxes=runs.map(r=>gateStaticBoxes(r.entrance));
+  const decisionTimeline=(drive?.chapters??chapters).map(c=>({at:c.time,action:c.action}));
   return view=>{
     for(const actor of crossings)view.scene.add(actor.root);
     const bodies=createRig(view,meta.parts,null,meta.names);
@@ -564,8 +639,180 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     view.scene.add(cargo);
     cargo.add(...bodies.slice(1));
     const showLoad=fade(cargo);
-    let onboard=null;
+    const worldBoxes=()=>{
+      const out=[],box3=new T.Box3();
+      const equip=view.scene.getObjectByName('move-equipment');
+      if(equip){
+        equip.updateMatrixWorld(true);
+        equip.traverse(o=>{
+          if(!o.isMesh||!o.visible||o.scale.z<=.05||o.scale.z>50)return;
+          box3.setFromObject(o);
+          if(box3.max.z-box3.min.z<=.05)return;
+          out.push({min:{x:box3.min.x,y:box3.min.y,z:box3.min.z},max:{x:box3.max.x,y:box3.max.y,z:box3.max.z},actor:null});
+        });
+      }
+      return out;
+    };
+    let onboard=null,lastYaw=0;
     const capture=view.renderer?cameraRig(view.renderer,view.scene,()=>onboard,signal):null;
+    const probeBodies=Array.from({length:16},()=>new T.Group());
+    function computePose(clock){
+      const reading=drive?drive.sample(clock):{time:clock,key:'pickup',error:null,angle:null,waiting:false,event:null};
+      const time=reading.time,t=time-first.duration,p=path.at(t);
+      return {reading,time,t,p};
+    }
+    function chapterAction(time,fallback){
+      if(time<first.duration)return 'bedroom';
+      if(time>=arrival){
+        for(let i=entry.chapters.length-1;i>=0;i--){
+          if(time>=arrival+entry.chapters[i].time)return entry.chapters[i].action;
+        }
+      }
+      return fallback;
+    }
+    function sense(clock){
+      const {reading,time,t,p}=computePose(clock);
+      const action=chapterAction(time,p.action);
+      const inRoad=action==='road'||action.endsWith('Terrain');
+      if(inRoad){
+        return {
+          scan:null,near:null,timeline:decisionTimeline,
+          decision:{
+            mode:action==='road'?'ROAD_CRUISE':'TERRAIN_TRANSIT',
+            action,stageKey:reading.key,activeSource:'map-route',
+            speedMps:action==='road'?11.1:3.2,errorMm:reading.error,angleDeg:reading.angle,
+            frontMm:null,leftMm:null,rightMm:null,nearestMm:null,nearestHeightMm:null,nearestActor:null,
+            interlocks:{guard:'na',freshness:'ok',permit:'ok',width:'ok'},
+            summaryKo:action==='road'?'서울 도로 후보 경로를 따라 목적지 단지로 이동 중입니다.':'단지 지형 고도 변화를 통과 중입니다 (2D 광역 경로 구간).',
+            summaryEn:action==='road'?'Following the candidate Seoul road link toward the destination complex.':'Transiting complex terrain relief (macro route segment).',
+          },
+        };
+      }
+      const isVehicle=p.outbound>0||p.inbound>0;
+      let ox,oy,oz,yaw,boxes;
+      if(isVehicle){
+        const incoming=p.inbound>0;
+        const tr=runs[+incoming].track;
+        const f=incoming?p.approach:p.departure;
+        const sp=tr.sample(f);
+        ox=sp[0];oy=sp[1];oz=sp[2];
+        yaw=incoming?0:Math.PI;
+        boxes=gateBoxes[+incoming].slice();
+        if(tr.pose(f).lift<.55){
+          boxes.push({min:{x:-.6,y:incoming?1.4:3.2,z:.8},max:{x:-.15,y:incoming?4.8:5.6,z:1.3},actor:'BARRIER'});
+        }
+      }else{
+        sampleBed(probeBodies,time,p);
+        const pos=probeBodies[1].position;
+        ox=pos.x;oy=pos.y;oz=Math.max(0,pos.z-.08);
+        const dt=.08,t1=clamp(time+dt,0,duration),p1=path.at(t1-first.duration);
+        sampleBed(probeBodies,t1,p1);
+        const dx=probeBodies[1].position.x-ox,dy=probeBodies[1].position.y-oy;
+        if(Math.hypot(dx,dy)>.004)yaw=Math.atan2(dy,dx);
+        else{
+          const t0=clamp(time-dt,0,duration),p0=path.at(t0-first.duration);
+          sampleBed(probeBodies,t0,p0);
+          const bx=ox-probeBodies[1].position.x,by=oy-probeBodies[1].position.y;
+          yaw=Math.hypot(bx,by)>.004?Math.atan2(by,bx):p.yaw*Math.PI/180;
+        }
+        sampleBed(probeBodies,time,p);
+        boxes=p.source>0?firstBoxes:p.destination>0?lastBoxes:worldBoxes();
+        if(action==='corridor'){
+          for(let i=0;i<crossings.length;i++){
+            const act=crossings[i],raw=actors[i],ev=drive?.events[i];
+            if(!ev||!raw)continue;
+            const at=clock-ev.start;
+            if(at>=0&&at<act.duration){
+              raw.scan(at,b=>{
+                boxes.push({min:{x:b.min.x,y:b.min.y,z:b.min.z},max:{x:b.max.x,y:b.max.y,z:b.max.z},actor:act.id});
+              });
+              act.draw(at);
+            }
+          }
+        }
+      }
+      const c=Math.cos(yaw),s=Math.sin(yaw);
+      const fwd=isVehicle?spec.length*.5:.654,sideBase=isVehicle?.2:0.489,lat=isVehicle?1.1:.312,guardFwd=isVehicle?spec.length*.5:.659;
+      const frontRes=scanWorld(boxes,ox+c*fwd,oy+s*fwd,oz+.155,yaw,frontRays,6);
+      const leftRes=scanWorld(boxes,ox+c*sideBase-s*lat,oy+s*sideBase+c*lat,oz+.155,yaw,[[0,1]],6);
+      const rightRes=scanWorld(boxes,ox+c*sideBase+s*lat,oy+s*sideBase-c*lat,oz+.155,yaw,[[0,-1]],6);
+      const guardRes=sensorHeights.map(h=>scanWorld(boxes,ox+c*guardFwd,oy+s*guardFwd,oz+h,yaw,guardRays,4));
+      let near=null;
+      const checkNear=(res,rays,level)=>{
+        for(let i=0;i<rays.length;i++){
+          const mm=res.hits[i];
+          if(mm<=0)continue;
+          const d=mm*.001,x=d*rays[i][0],off=d*rays[i][1];
+          const actor=res.actors[i];
+          if(x>1.15||Math.abs(off)>.45)continue;
+          if(!near||(actor&&!near.actor)||(!(!actor&&near.actor)&&x<near.x)){
+            near={level,index:i,x,offset:off,heightMm:level<0?155:Math.round(sensorHeights[level]*1000),actor};
+          }
+        }
+      };
+      checkNear(frontRes,frontRays,-1);
+      guardRes.forEach((res,j)=>checkNear(res,guardRays,j));
+      if(!near&&reading.waiting&&reading.event){
+        const ev=reading.event;
+        const gapM=Math.min(ev.lower,ev.load);
+        near={level:ev.id==='D02'?1:4,index:90,x:Math.max(.2,gapM),offset:0,heightMm:ev.id==='D02'?85:1220,actor:ev.id};
+      }
+      const frontMm=frontRes.hits[304],leftMm=leftRes.hits[0],rightMm=rightRes.hits[0];
+      const stopHandoff=(action==='handoff'&&siteBlocked(first))||(action==='receive'&&entry.blocked)||['entryGap','levelGap','separate'].includes(action)||(action==='arrive'&&(destination==='apgujeong'||siteInboundBlocked(runs[1])));
+      const mode=reading.waiting?(reading.event?.id==='H01'?'YIELD_PERSON':reading.event?.id==='D02'?'YIELD_ANIMAL':'VERIFY_CLEAR')
+        :stopHandoff?'HANDOFF_HOLD'
+        :isVehicle?(p.inbound>0?'GATE_APPROACH':'GATE_DEPARTURE')
+        :action==='board'||action==='waitLift'||action==='doors'?'LIFT_BOARD'
+        :action==='elevator'?'LIFT_RIDE'
+        :action==='corridor'?'CORRIDOR_DRIVE'
+        :action==='bedroom'?'BEDROOM_EXIT'
+        :action.startsWith('room')||action==='arrival'?'ROOM_PLACE'
+        :['window','sill','ladder','sideLift','lower'].includes(action)?'WINDOW_TRANSFER'
+        :['load','secure','open','unload','platform'].includes(action)?'TRUCK_OP'
+        :'LOBBY_NAV';
+      const activeSource=action==='bedroom'?'recorded':stopHandoff?'handoff-assumed':'web-closed-loop';
+      const guardState=near&&reading.waiting?'trigger':near?'trigger':'clear';
+      const permitState=stopHandoff?'hold':action==='doors'&&p.doors<.5?'hold':'ok';
+      const widthState=stopHandoff?'blocked':(leftMm>0&&rightMm>0&&leftMm+rightMm<150)?'narrow':'ok';
+      const speedMps=reading.waiting||stopHandoff?0:isVehicle?3.2:['ladder','elevator'].includes(action)?1.0:.45;
+      const nearestMm=near?Math.round(near.x*1000):(frontMm>0?frontMm:null);
+      let summaryKo,summaryEn;
+      if(reading.waiting&&reading.event){
+        const who=reading.event.id==='H01'?'보행자(H01)':'반려견(D02)';
+        const whoEn=reading.event.id==='H01'?'pedestrian (H01)':'dog (D02)';
+        const hMm=near?.heightMm??(reading.event.id==='D02'?85:1220);
+        summaryKo=clock<reading.event.clear
+          ?`높이 ${hMm} mm 보조 감지면에서 ${who}가 통과 영역(${Math.round((near?.x??.35)*1000)} mm)에 들어와 제동 대기 중입니다.`
+          :`${who} 이탈 후 0.6초 안전 여유를 재확인한 뒤 주행을 재개합니다.`;
+        summaryEn=clock<reading.event.clear
+          ?`Guard plane at ${hMm} mm detects ${whoEn} inside the travel envelope (${Math.round((near?.x??.35)*1000)} mm); braking.`
+          :`Rechecking 0.6 s clearance buffer after ${whoEn} exits before resuming.`;
+      }else if(stopHandoff){
+        summaryKo='기준 경로가 단절되거나 간섭이 확인돼 현재 안전 자세에서 정지·별도 인계합니다.';
+        summaryEn='Reference path blocked or discontinuous; holding safe pose for separate handoff.';
+      }else if(isVehicle){
+        summaryKo=`단지 ${p.inbound>0?'진입':'출차'} 중 · 전방 ${frontMm>0?(frontMm/1000).toFixed(2)+' m':'개방'} 및 문주 여유를 감시하며 주행합니다.`;
+        summaryEn=`${p.inbound>0?'Entering':'Leaving'} complex; monitoring gate clearance (${frontMm>0?(frontMm/1000).toFixed(2)+' m ahead':'clear'}).`;
+      }else{
+        const err=reading.error!=null?reading.error.toFixed(1)+' mm':'—';
+        summaryKo=`전방 155 mm LiDAR 및 6단 보조 감지면이 이상 없음을 확인하고 추종 오차 ${err}로 주행 중입니다.`;
+        summaryEn=`Front 155 mm LiDAR & 6-layer guard planes clear; closed-loop tracking error ${err}.`;
+      }
+      return {
+        scan:{front:frontRes.hits,sides:[leftMm,rightMm],guard:guardRes.map(g=>g.hits)},
+        near,timeline:decisionTimeline,
+        decision:{
+          mode,action,stageKey:reading.key,activeSource,speedMps,
+          errorMm:reading.error,angleDeg:reading.angle,
+          frontMm:frontMm>0?frontMm:null,leftMm:leftMm>0?leftMm:null,rightMm:rightMm>0?rightMm:null,
+          nearestMm,nearestHeightMm:near?.heightMm??null,nearestActor:near?.actor??null,
+          interlocks:{guard:guardState,freshness:'ok',permit:permitState,width:widthState},
+          summaryKo,summaryEn,
+        },
+      };
+    }
+    function siteBlocked(rec){return !rec.info.passed}
+    function siteInboundBlocked(r){return r.track.exterior}
     function draw(clock) {
       onboard=null;
       const time=drive?drive.sample(clock).time:clock;
@@ -583,10 +830,19 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       to(p.destination);
       update(p);
       sampleBed(bodies,time,p);
-      if(p.showLoad===1&&!p.inbound&&!p.outbound&&p.action!=='road'&&opacity===0){
-        const pos=bodies[1].position;
-        const yaw=new T.Euler().setFromQuaternion(bodies[1].quaternion,'ZYX').z;
-        onboard={x:pos.x,y:pos.y,z:pos.z+1.15,yaw,along:1.38,across:.84};
+      if(opacity===0&&p.action!=='road'){
+        if(p.outbound>0||p.inbound>0){
+          onboard={x:p.bay,y:p.truck,z:p.grade+1.85,
+            yaw:p.heading*Math.PI/2+Math.PI,along:spec.length*.52,across:1.15};
+        }else{
+          const pos=bodies[1].position;
+          const dt=.08,t1=clamp(time+dt,0,duration);
+          sampleBed(probeBodies,t1,path.at(t1-first.duration));
+          const dx=probeBodies[1].position.x-pos.x,dy=probeBodies[1].position.y-pos.y;
+          const yaw=Math.hypot(dx,dy)>.004?Math.atan2(dy,dx):lastYaw;
+          lastYaw=yaw;
+          onboard={x:pos.x,y:pos.y,z:pos.z+1.15,yaw,along:1.38,across:.84};
+        }
       }
       const incoming=p.inbound>0,track=runs[Number(incoming)].track;
       const f=incoming?p.approach:p.departure;
@@ -620,6 +876,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const frame=shot.range*(1+narrow*(shot.range===26?.78:.37));
       camera(view,aim,lerp(p.angle,shot.angle+(p.heading<0?Math.PI:0),weight),lerp(p.range,frame,weight),lerp(p.elevation,shot.offset,weight));
     }
-    return {info:{capture,duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
+    return {info:{capture,sense,duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
   };
 }

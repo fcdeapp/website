@@ -13,7 +13,7 @@ const images="/modular-robot/journey/v128/hardware/";
 const number=(v:number)=>v.toLocaleString("ko-KR",{maximumFractionDigits:2});
 const won=(v:number,en:boolean)=>en?"₩"+number(v):number(v)+"원";
 const groupNames=[["구동 모듈","Pods"],["운반 프레임","Frames"],["보조 로봇 H1","Helper H1"],["운송·통관","Logistics"]];
-const routes=["parts","assembly","power"];
+const routes=["parts","sensors","assembly","power"];
 const digits=(v:string)=>v.replace(/[^0-9]/g,"").slice(0,9);
 
 export default function Detail(){
@@ -48,7 +48,7 @@ export default function Detail(){
       [t("구성","Plan"),"ID",t("품명","Part"),t("수량","Qty"),t("단가","Unit"),t("통화","Currency"),t("적용 환율","Rate"),t("세전 소계(원)","Line KRW"),t("단가 근거","Basis"),t("조달 후보","Source"),"URL",t("확인 사항","Check")],
       ...lines.map(i=>[plan,i.id,title(i),i.qty,i.revised?Number(prices[i.id]):i.unit,i.revised?"KRW":i.currency,i.revised?1:i.rate*(fx&&i.currency!=="KRW"?1.1:1),i.total,basis(i),vendor(i),link(i),en?parts[i.id][1]:i.note]),
       ...[net,tax,total].map((v,k)=>[plan,"",[t("세전","Net"),t("세금 예비비","Tax allowance"),t("예상 합계","Total")][k],"","","KRW","",v]),
-      [sheet.date,t("1.2.6 가격표 기준 · 추가 전장과 DF-1 독립 전원, 가공 변경, 외주 조립, 시험과 인증 비용 별도","1.2.6 estimate. Excludes additional electronics, DF-1 power, machining changes, outsourced assembly, testing and certification.")],
+      [sheet.date,t("1.2.6 가격표 기준 · 1.2.8 추가 전장과 DF-1 독립 전원, 1.2.10 가드 센서·카메라 추가분, 가공 변경, 외주 조립, 시험과 인증 비용 별도","1.2.6 estimate. Excludes 1.2.8 electronics, DF-1 power, 1.2.10 guard sensor/camera additions, machining changes, outsourced assembly, testing and certification.")],
     ];
     const content=fields.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(",")).join("\r\n");
     const a=document.createElement("a");
@@ -63,7 +63,7 @@ export default function Detail(){
         <span className={s.brandName}>DEULSO<span>ROBOTICS</span></span>
       </a>
       <nav className={menu?s.navOpen:s.nav} aria-label={t("주요 메뉴","Main menu")}>
-        {routes.map((id,i)=><a key={id} href={"#"+id} onClick={()=>toggle(false)}>{[t("부품별 견적","Parts"),t("조립 순서","Assembly"),t("충전과 구동시간","Power")][i]}</a>)}
+        {routes.map((id,i)=><a key={id} href={"#"+id} onClick={()=>toggle(false)}>{[t("부품별 견적","Parts"),t("센서·카메라","Sensors"),t("조립 순서","Assembly"),t("충전과 구동시간","Power")][i]}</a>)}
         <a href={home+"#moving-journey"}>{t("운반 시뮬레이션","Simulation")}</a>
       </nav>
       <div className={s.language}>{["KO","EN"].map((l,i)=><button key={l} aria-pressed={+en===i} onClick={()=>lang(!!i)}>{l}</button>)}</div>
@@ -80,7 +80,7 @@ export default function Detail(){
               {sheet.plans.map(p=><option key={p.id} value={p.id}>{p.id} · {options[p.id][+en]}</option>)}
             </select>
           </label>
-          <small>{sheet.date} · {t("서울 도착 기준 추산 · 추가 전장과 조립비 별도","Estimated delivery to Seoul · extra electronics and assembly excluded")}</small>
+          <small>{sheet.date} · {t("서울 도착 기준 1.2.6 추산 · 1.2.8·1.2.10 전장·센서와 조립비 별도","Estimated delivery to Seoul (1.2.6 base) · 1.2.8/1.2.10 electronics, sensors and assembly excluded")}</small>
         </div>
         <Image priority unoptimized src={images+"view-set_S.webp"} alt={t("레일 두 개를 받치는 구동 모듈 네 대","Four drive pods under two load rails")} width={1500} height={1000}/>
       </section>
@@ -133,12 +133,13 @@ export default function Detail(){
           <div><span>{t("세금 예비비 10%","10% tax reserve")}</span>{won(tax,en)}</div>
           <div><span>{t("한 세트 합계","Set total")}</span><strong>{won(total,en)}</strong></div>
         </div>
-        <p>{t("1.2.6 가격표의 예상액입니다. 1.2.8 추가 전장과 DF-1 독립 전원은 별도 견적이 필요합니다. 외주 조립, 재가공, 시험과 인증 비용은 빠져 있습니다.","Based on the 1.2.6 budget. Quote the 1.2.8 electronics additions and independent DF-1 power separately. Outsourced assembly, rework, testing and certification are excluded.")}</p>
+        <p>{t("1.2.6 가격표의 예상액입니다. 1.2.8 추가 전장과 DF-1 독립 전원, 1.2.10 6단 가드 센서·4방향 RGB-D 카메라는 별도 견적이 필요합니다. 외주 조립, 재가공, 시험과 인증 비용은 빠져 있습니다.","Based on the 1.2.6 budget (38 BOM items). Quote the 1.2.8 electronics additions, independent DF-1 power, and 1.2.10 6-layer guard sensors/4-way RGB-D cameras separately. Outsourced assembly, rework, testing and certification are excluded.")}</p>
         <details className={c.more}><summary>{t("가격 기준과 발주 전 확인 사항","Cost assumptions and procurement checks")}<Plus size={18}/></summary>
           <p>{t("달러당 1,500원, 유로당 1,750원을 고정해 품목별로 원 단위 반올림했습니다. 직접 입력한 원화는 같은 품번의 모든 구성에 적용하며 이 페이지를 닫으면 사라집니다. 세금 예비비는 실제 세액과 다를 수 있습니다.","USD 1 = KRW 1,500 and EUR 1 = KRW 1,750. Converted lines round to won. Quoted prices apply across plans by ID until the page closes. Actual taxes may differ.")}</p>
           <p>{t("가정 단가는 공급사 견적을 받기 전의 예산입니다. 특히 F01 인양 구동기와 P07 승강 장치의 하중 조건과 단가를 먼저 확인하세요. 재고, 국내 배송, 납기와 조립 적합성은 미확인입니다.","Allowances are provisional. Verify loaded performance and pricing for F01 and P07 first. Stock, delivery, lead time and fit are unconfirmed.")}</p>
         </details>
       </section>
+      <Sensors en={en}/>
       <Assembly en={en} home={home}/>
       <Power en={en}/>
     </main>
@@ -171,7 +172,7 @@ function Assembly({en,home}:{en:boolean;home:string}){
   const selected=steps[step],pcb=sheet.boards[board];
   return <section id="assembly">
     <h2>{t("조립 순서","Assembly sequence")}</h2>
-    <p>{t("1.2.9 모의시험에 사용한 1.2.8 설계 기준입니다. 실제 조립과 부하 시험은 아직 진행하지 않았습니다.","The 1.2.9 simulations retain the 1.2.8 hardware design. Physical assembly and load tests remain outstanding.")}</p>
+    <p>{t("1.2.10 모의시험(6단 가드·4방향 카메라·안전 인터록)은 1.2.8 하드웨어·기구 설계를 기준으로 검증했습니다. 실제 조립과 부하 시험은 아직 진행하지 않았습니다.","The 1.2.10 simulations (6-layer guard, 4-way cameras, safety interlocks) run on the 1.2.8 mechanical and electronics baseline. Physical assembly and load tests remain outstanding.")}</p>
     <div className={c.build}>
       <Image key={selected[0]} unoptimized src={images+"view-"+selected[0]+".webp"} alt={selected[2+Number(en)]} width={1200} height={800}/>
       <div>{steps.map((row,i)=><div key={row[0]}>
@@ -205,7 +206,7 @@ function Power({en}:{en:boolean}){
   const fields=[t("팩 용량 (Wh)","Capacity (Wh)"),t("평균 소비전력 (W)","Average draw (W)"),t("평균 순충전 전력 (W)","Net charge power (W)"),t("남길 잔량 (%)","Reserve (%)")];
   return <section id="power">
     <h2>{t("충전과 구동시간","Charging and runtime")}</h2>
-    <p>{t("한 번 충전했을 때 실제로 몇 시간 움직이는지는 아직 측정하지 않았습니다. 충전 단자, 분리형 여부, 팩 용량과 전압, 충전기 사양도 확정 전입니다.","Runtime has not been measured. Connector type, removability, capacity, voltage and charger specification are still open.")}</p>
+    <p>{t("한 번 충전했을 때 실제로 몇 시간 움직이는지는 아직 측정하지 않았습니다. 충전 단자, 분리형 여부, 팩 용량과 전압, 충전기 사양과 v1.2.10 센서·카메라 추가 소비전력도 실물 확정 전입니다.","Runtime has not been measured. Connector type, removability, capacity, voltage, charger spec, and v1.2.10 sensor/camera draw budget are still open prior to physical build.")}</p>
     <dl className={c.power}>
       <div><dt>{t("구동 모듈 4대","Four drive pods")}</dt><dd>{t("P08은 포드마다 전지와 배터리 관리 장치(BMS), 충전 경로를 독립적으로 두는 가정입니다. 24 V 표기는 모터 후보의 사양입니다.","P08 assumes an independent battery, BMS and charge path for each pod. The 24 V figure describes a motor candidate.")}</dd></div>
       <div><dt>{t("보조 로봇 H1","H1 helper")}</dt><dd>{t("H05는 별도 전지와 BMS, 충전 비용을 화면과 음성 장치 비용에 묶었습니다. 주행과 센서, 연산 장치의 소비전력을 합쳐야 합니다.","H05 groups a separate battery, BMS and charging with display and audio. Total draw includes drive, sensors and computing.")}</dd></div>
@@ -226,5 +227,53 @@ function Power({en}:{en:boolean}){
       </dl>
     </div>
     <p>{t("사용 가능 에너지는 팩 용량에 사용할 비율을 곱한 값입니다. 이 값을 평균 소비전력 또는 팩에 실제로 저장되는 평균 전력으로 나눕니다. 온도, 열화, 충전 말기의 전력 변화에 따라 실제 시간은 달라집니다.","Divide usable energy by average draw or net power stored in the battery. Actual times depend on temperature, ageing and charging taper.")}</p>
+  </section>;
+}
+
+function Sensors({en}:{en:boolean}){
+  const t=(ko:string,eng:string)=>en?eng:ko;
+  const pillars:[string,string][]=[
+    [t("155 mm 정면·측면 + 4방향 RGB-D","155 mm LiDAR + 4-way RGB-D"),
+      t("155 mm 높이 609빔(152°) 정면 라이다와 좌우 2개 측면 거리계, 전·좌·우·후 RGB 및 깊이 시야를 결합해 주행 경로와 적재물을 감시합니다.","Combines a 609-ray (152°) 155 mm front LiDAR, 2 side rangers, and Front/Left/Right/Rear RGB + Depth views to track clear paths and payloads.")],
+    [t("6단 가드 평면 (35–1,760 mm)","6-layer guard planes (35–1,760 mm)"),
+      t("35·85·186·440·1,220·1,760 mm 6개 높이(각 181빔, 180°)에서 저상 문턱·반려견·가구 하단·보행자 상체를 동시 감지합니다.","Scans six heights (35, 85, 186, 440, 1220, 1760 mm; 181 rays × 180° each) to spot low thresholds, pets, cargo undersides, and pedestrians.")],
+    [t("4종 인터록 · 120 ms 워치독","4 safety interlocks · 120 ms watchdog"),
+      t("가드 베토, 센서 신선도(120 ms 초과 시 정지), 광학 호출 허가(45 ms 누름 · 3프레임 LED), 통로 여유폭(편측 40 mm · 6프레임 안정)을 실시간 판정합니다.","Evaluates guard vetoes, 120 ms freshness limit, optical call permit (45 ms press + 3 LED frames), and width clearance (40 mm/side × 6 stable frames).")]
+  ];
+  const hardware:[string,string,string][]=[
+    [t("정면·측면 라이다 (155 mm · 609빔)","Front/side LiDAR (155 mm · 609 rays)"),"H01 · H10",t("1.2.6 기본 + 1.2.8 별도","1.2.6 base + 1.2.8 excl.")],
+    [t("6단 가드 평면 스캔 (35–1,760 mm)","6-layer guard planes (35–1,760 mm)"),t("신규 추가","Added"),t("1.2.10 별도 견적","1.2.10 quote needed")],
+    [t("4방향 RGB + 깊이 카메라 (전·좌·우·후)","4-way RGB + Depth cameras (F/L/R/B)"),"H05 · H11",t("시야 확장 별도","Vision expansion excl.")],
+    [t("IMU·인코더·정지 워치독 (120 ms)","IMU, encoders & 120 ms watchdog"),"P02 · H02 · H12",t("1.2.6/1.2.8 혼용","1.2.6/1.2.8 split")],
+    [t("광학 호출·비콘·문열림 허가 링크","Optical call, beacon & gate permit"),"H03 · H13",t("광학/비콘 별도","Optics/beacon excl.")]
+  ];
+  const rules:[string,string,string][]=[
+    [t("저상/화물/보행자 가드 베토","Guard clearance veto"),t("stop / slow / pass 실시간 판정","Real-time stop / slow / pass"),"35–1,760 mm"],
+    [t("센서 프레임 신선도 감시","Sensor freshness watchdog"),t("120 ms 초과 시 정지 베토","Stop veto above 120 ms"),"≤ 120 ms"],
+    [t("승강기 호출 광학 확인","Optical elevator permit"),t("45 ms 누름 + LED 3프레임 확인","45 ms press + 3 LED frames"),"3 frames"],
+    [t("문폭·통로 안정 여유 판정","Passage width stability"),t("편측 40 mm · 6프레임 연속 확인","40 mm/side × 6 stable frames"),"± 40 mm"]
+  ];
+  return <section id="sensors">
+    <h2>{t("센서·카메라·판단 구성 (v1.2.10)","Sensing, cameras and decision stack (v1.2.10)")}</h2>
+    <p>{t("38개 부품 견적(1.2.6 기준)에는 구동 모듈·프레임·H1 기본 구조가 포함되며, v1.2.10에서 검증한 6단 가드 센서와 4방향 RGB-D 카메라, 광학 호출 인터록은 1.2.8 추가 전장과 함께 별도 견적 항목으로 분리되어 있습니다.","The 38-item 1.2.6 BOM covers pods, frames and base H1 mechanics. The v1.2.10 6-layer guard array, 4-way RGB-D cameras and optical permit hardware sit outside the base price alongside 1.2.8 electronics additions.")}</p>
+    <dl className={c.power}>
+      {pillars.map(([title,desc],i)=><div key={i}><dt>{title}</dt><dd>{desc}</dd></div>)}
+    </dl>
+    <div className={c.circuit}>
+      <div>
+        <h3>{t("센서·카메라별 BOM 반영 범위","Sensor & camera BOM coverage")}</h3>
+        <table>
+          <thead><tr><th>{t("구성 항목","Subsystem")}</th><th>BOM</th><th>{t("견적 상태","Budget scope")}</th></tr></thead>
+          <tbody>{hardware.map(([name,bom,scope],i)=><tr key={i}><td>{name}</td><td>{bom}</td><td>{scope}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div>
+        <h3>{t("v1.2.10 안전 인터록 판정 기준","v1.2.10 safety interlock thresholds")}</h3>
+        <table>
+          <thead><tr><th>{t("인터록","Interlock")}</th><th>{t("동작","Rule")}</th><th>{t("기준값","Threshold")}</th></tr></thead>
+          <tbody>{rules.map(([name,rule,val],i)=><tr key={i}><td>{name}</td><td>{rule}</td><td>{val}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
   </section>;
 }

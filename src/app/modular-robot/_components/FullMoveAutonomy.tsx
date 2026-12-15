@@ -1,0 +1,138 @@
+"use client";
+
+import {Fan,range,type Capture,type Return,type Scan} from "./SensorViews";
+import {Cameras} from "./SensorViews";
+import s from "./sensing.module.css";
+
+export type SenseReading={
+  scan:Scan|null;
+  near:(Return&{heightMm?:number;actor?:string|null})|null;
+  timeline:{at:number;action:string}[];
+  decision:{
+    mode:string;
+    action:string;
+    stageKey:string;
+    activeSource:"recorded"|"web-closed-loop"|"handoff-assumed"|"map-route";
+    speedMps:number;
+    errorMm:number|null;
+    angleDeg:number|null;
+    frontMm:number|null;
+    leftMm:number|null;
+    rightMm:number|null;
+    nearestMm:number|null;
+    nearestHeightMm:number|null;
+    nearestActor:string|null;
+    interlocks:{guard:"clear"|"trigger"|"na";freshness:"ok";permit:"ok"|"hold";width:"ok"|"narrow"|"blocked"};
+    summaryKo:string;
+    summaryEn:string;
+  };
+};
+
+const modeNames:Record<string,string[]>={
+  YIELD_PERSON:["보행자 감지 · 제동 정지","Person detected · braking"],
+  YIELD_ANIMAL:["반려견 감지 · 저단 제동","Animal detected · low-guard stop"],
+  VERIFY_CLEAR:["통로 0.6초 재확인","Rechecking 0.6 s clearance"],
+  HANDOFF_HOLD:["간섭·단절 · 별도 인계 정지","Blocked/gap · separate handoff"],
+  GATE_APPROACH:["단지 진입 · 문주 감시 주행","Gate approach · monitoring clearance"],
+  GATE_DEPARTURE:["단지 출차 · 문주 감시 주행","Gate departure · monitoring clearance"],
+  ROAD_CRUISE:["서울 광역 도로 주행","Seoul road transit"],
+  TERRAIN_TRANSIT:["단지 지형 통과","Site terrain transit"],
+  LIFT_BOARD:["승강기 문폭 확인 · 진입","Lift door width check · boarding"],
+  LIFT_RIDE:["승강기 수직 이동","Lift vertical ascent"],
+  CORRIDOR_DRIVE:["상층 복도 자율주행","Upper corridor autonomous drive"],
+  BEDROOM_EXIT:["출발 침실 반출","Origin bedroom exit"],
+  ROOM_PLACE:["도착 침실 반입·배치","Destination room placement"],
+  WINDOW_TRANSFER:["창호·사다리차 이송","Window & ladder transfer"],
+  TRUCK_OP:["트럭 적재·하역 운용","Truck loading / unloading"],
+  LOBBY_NAV:["공동현관·홀 경로 추종","Lobby & vestibule navigation"],
+};
+
+const sourceNames:Record<string,string[]>={
+  recorded:["1.2.5 실물리 기록","1.2.5 physics record"],
+  "web-closed-loop":["웹 폐루프 자율주행","Web closed-loop drive"],
+  "handoff-assumed":["별도 인계 가정","Separate handoff assumed"],
+  "map-route":["1.2.7 서울 도로망","1.2.7 Seoul road network"],
+};
+
+const lockText:Record<string,string[]>={
+  clear:["통과","Clear"],
+  trigger:["감지·제동","Triggered"],
+  na:["광역 구간","Macro"],
+  ok:["정상","OK"],
+  hold:["대기","Hold"],
+  narrow:["협소","Narrow"],
+  blocked:["차단","Blocked"],
+};
+
+export default function FullMoveAutonomy({
+  en,capture,sense,time,road,terrain,jump,onSensorTrial,actionLabel,
+}:{
+  en:boolean;
+  capture:Capture;
+  sense?:(clock:number)=>SenseReading;
+  time:number;
+  road:boolean;
+  terrain:boolean;
+  jump:(t:number,play?:boolean)=>void;
+  onSensorTrial:()=>void;
+  actionLabel?:(action:string)=>string;
+}){
+  const t=(ko:string,eng:string)=>en?eng:ko;
+  if(!sense)return null;
+  const reading=sense(time);
+  const {decision:d,scan,near,timeline}=reading;
+  const modeLabel=modeNames[d.mode]?.[+en]??d.mode;
+  const sourceLabel=sourceNames[d.activeSource]?.[+en]??d.activeSource;
+  const mm=(v:number|null)=>v==null?"—":v.toFixed(1)+" mm";
+  return <div className={s.cockpit} aria-label={t("전 과정 센서·카메라 및 자율주행 판단","End-to-end sensors, cameras and autonomous decisions")}>
+    <Cameras capture={capture} time={time} en={en} hidden={road||terrain}/>
+    <div className={s.grid}>
+      <div className={s.main}>
+        <div className={s.reading}>
+          <strong>{modeLabel}</strong>
+          <p>{en?d.summaryEn:d.summaryKo}</p>
+          <div className={s.interlocks} aria-label={t("자율주행 안전 인터록","Autonomous safety interlocks")}>
+            <span data-state={d.interlocks.guard}>
+              {t("6단 보조 감지","6-layer guard")}
+              <b>{lockText[d.interlocks.guard]?.[+en]??d.interlocks.guard}</b>
+            </span>
+            <span data-state={d.interlocks.freshness}>
+              {t("신호 신선도","Freshness ≤120 ms")}
+              <b>{lockText[d.interlocks.freshness]?.[+en]??d.interlocks.freshness}</b>
+            </span>
+            <span data-state={d.interlocks.permit}>
+              {t("통행·호출 허가","Call / gate permit")}
+              <b>{lockText[d.interlocks.permit]?.[+en]??d.interlocks.permit}</b>
+            </span>
+            <span data-state={d.interlocks.width}>
+              {t("문폭·여유 검사","Width & clearance")}
+              <b>{lockText[d.interlocks.width]?.[+en]??d.interlocks.width}</b>
+            </span>
+          </div>
+          <dl>
+            <div><dt>{t("제어 속도 / 출처","Speed / basis")}</dt><dd>{d.speedMps.toFixed(2)} m/s · <small>{sourceLabel}</small></dd></div>
+            <div><dt>{t("경로 추종 오차","Tracking error")}</dt><dd>{mm(d.errorMm)}</dd></div>
+            <div><dt>{t("전방 155 mm / 좌·우","Ahead / L · R")}</dt><dd>{range(d.frontMm)} · {range(d.leftMm)} / {range(d.rightMm)}</dd></div>
+            <div><dt>{t("최단 보조 감지","Nearest guard")}</dt><dd>{d.nearestMm!=null?`${range(d.nearestMm)} (${d.nearestHeightMm??155} mm)`:t("감지 없음","Clear")}</dd></div>
+          </dl>
+        </div>
+        <div className={s.route}>
+          <strong>{t("구간별 자율주행 상태 전이","Stage decision transitions")}</strong>
+          <span>{t("센서로 1.2.10 정밀 진입을 직접 시험할 수도 있습니다.","Or test closed-loop 1.2.10 sensor entry directly.")}</span>
+          <button type="button" onClick={onSensorTrial}>{t("센서 자율주행 시험","Run sensor drive")}</button>
+        </div>
+        <div className={s.timeline} aria-label={t("판단 타임라인","Decision timeline")}>
+          {timeline.slice(0,18).map((item,i)=><button
+            key={item.action+i}
+            type="button"
+            aria-current={d.action===item.action?"step":undefined}
+            onClick={()=>jump(item.at+(item.action==="road"||item.action.endsWith("Terrain")?1.4:0),false)}
+          >{item.at.toFixed(1)}s · {actionLabel?.(item.action)??item.action}</button>)}
+        </div>
+      </div>
+      <div className={s.side}>
+        <Fan scan={scan} near={near} en={en}/>
+      </div>
+    </div>
+  </div>;
+}

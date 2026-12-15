@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import {Minus,Plus,RotateCcw} from "lucide-react";
 import {initial,placeObstacle,sense,step,type Obstacle,type EventCode,type Observe} from "../_data/live128";
 import data from "../_data/live.json";
+import v1210 from "../_data/v1210.json";
 import {names} from "../_data/siteNames";
 import TrialAdvice from "./TrialAdvice";
 import {Cameras,type Capture} from "./SensorViews";
@@ -27,16 +28,17 @@ const events:Record<EventCode,string[]>={
 
 export default function LivePanel({en,initialSite}:{en:boolean;initialSite:string}){
   const t=(ko:string,eng:string)=>en?eng:ko;
-  const [mode,select]=useState<"current"|"previous"|"scout"|"p0"|"sense">("sense");
+  const [mode,select]=useState<"v1210"|"current"|"previous"|"scout"|"p0"|"sense">("sense");
   const [site,pick]=useState(initialSite);
+  const v1210Highlights=v1210.dynamic.highlights as Record<string,{clear?:{asset:string;seconds:number}}>;
   const source:Record<string,Props["run"]>=mode==="previous"?data.previous:data.current;
-  const run=source[site]??source.onebailey;
+  const run=mode==="v1210"?(v1210Highlights[site]?.clear??v1210Highlights.towerpalace.clear!):(source[site]??source.onebailey);
   return <div id="live-trial" className={c.study+" "+s.panel} data-study="live">
     <div className={s.toolbar}>
       <h3>{t("자율주행 오차와 돌발 상황","Drive errors and incidents")}</h3>
       <div className={c.switcher}>
         <button aria-pressed={mode==="sense"} onClick={()=>select("sense")}>{t("센서 자율주행","Sensor drive")}</button>
-        <button aria-pressed={mode==="current"||mode==="previous"} onClick={()=>select("current")}>{t("승강기 진입 기록","Lift entry replay")}</button>
+        <button aria-pressed={mode==="v1210"||mode==="current"||mode==="previous"} onClick={()=>select("v1210")}>{t("승강기 진입 기록","Lift entry replay")}</button>
         <button aria-pressed={mode==="p0"} onClick={()=>select("p0")}>{t("P0 장애물 동작 99개","99 P0 motions")}</button>
         <button aria-pressed={mode==="scout"} onClick={()=>select("scout")}>{t("H1 자율주행 기록","H1 driving replays")}</button>
       </div>
@@ -46,7 +48,8 @@ export default function LivePanel({en,initialSite}:{en:boolean;initialSite:strin
         <select aria-label={t("단지","Site")} value={site} onChange={e=>pick(e.target.value)}>
           {Object.entries(names).map(([k,n])=><option key={k} value={k}>{n[+en]}</option>)}
         </select>
-        <select aria-label={t("주행 기록","Drive recording")} value={mode} onChange={e=>select(e.target.value==="previous"?"previous":"current")}>
+        <select aria-label={t("주행 기록","Drive recording")} value={mode} onChange={e=>select(e.target.value as "v1210"|"current"|"previous")}>
+          <option value="v1210">{t("1.2.10 · 보조 감지 실물리","1.2.10 · guard-aware physics")}</option>
           <option value="current">{t("1.2.9 · 1.8 m 정면","1.2.9 · 1.8 m aligned")}</option>
           <option value="previous">{t("1.2.8 · 보정 후","1.2.8 · corrected")}</option>
         </select>
@@ -69,7 +72,7 @@ function LiveTrial({en,run,context}:Props){
   const x=useRef(-2);
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=129-sight";
+    const path="/modular-robot/study-v126.js?v=1210";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,"live/"+run.asset,"",ctrl.signal)).then((v:View)=>{
       if(!ctrl.signal.aborted)setView(v);
     }).catch(()=>{if(!ctrl.signal.aborted)fail(true)});
@@ -140,7 +143,7 @@ function LiveTrial({en,run,context}:Props){
       </div>
     </div>
     {view&&<Cameras capture={view.capture} time={state.time+state.wait+position} en={en}/>}
-    {run.asset.startsWith("study129/")&&<RecordedSensors asset={run.asset} time={state.time} en={en}/>}
+    {(run.asset.startsWith("study129/")||run.asset.startsWith("study1210/"))&&<RecordedSensors asset={run.asset} time={state.time} en={en}/>}
     <p>{t("옷장 74.81 kg을 실은 진입 시험입니다. P0 부위별 경계가 운반대 또는 가구 통과 영역 350 mm 안에 들어오면 기록 재생을 멈추고, 통로가 빈 뒤 0.6초 후 재개합니다. 오차는 해당 시점의 원본 기록이며 장애물을 넣어 물리 연산을 다시 하지는 않습니다. 이미 통로에 들어갔을 때 새 장애물을 놓으면 출발점으로 돌아갑니다.","A 74.81 kg wardrobe enters the lift. P0 link bounds within 350 mm of either swept volume pause the recording until the path is clear for 0.6 s. Errors come from the original trial, without a new dynamics solve. New obstacles after approach reset the trial.")}</p>
   </>;
 }

@@ -266,7 +266,10 @@ function replay(buffer,category) {
   const steel=studioReflection(new T.MeshStandardMaterial({color:0xb2b6b7,metalness:.65,roughness:.34}),1.2);
   const item=surface(/소파|침대|매트/.test(category)?'fabric':/TV|냉장|건조/.test(category)?'enamel':'walnut',0xd9dbdc);
   const materials={lift:steel,paving:surface('paving'),body:surface('enamel',0xe9eae9),plate:studioReflection(surface('plate'),2.4),rubber:finish('rubber'),tyre:finish('tyre'),hub:finish('hub'),
-    enamel:finish('shell'),drive:finish('drive'),wall:surface('wall'),floor:surface(h.uid?'paving':'oak'),hit:surface('enamel',0xb25236)};
+    enamel:finish('shell'),drive:finish('drive'),wall:surface('wall'),floor:surface(h.uid?'paving':'oak'),hit:surface('enamel',0xb25236),
+    human:new T.MeshStandardMaterial({color:0x36505e,roughness:.72}),
+    dog:new T.MeshStandardMaterial({color:0x9c6d42,roughness:.76}),
+    cart:finish('drive')};
   const ceiling=.68;
   const cuts=[],walkers=[];
   if(h.uid){
@@ -290,7 +293,7 @@ function replay(buffer,category) {
   for(let i=0;i<h.finishes.length;i++){
     const j=16*i,kind=geom[j],body=geom[j+1],layer=geom[j+2];
     if(kind===0){ground=true;continue}
-    let shape=kind===2?ball:kind===5?wheel:box;
+    let shape=kind===2?ball:kind===5?wheel:kind===3?new T.CapsuleGeometry(geom[j+9],2*geom[j+10],5,10).rotateX(Math.PI/2):box;
     if(kind>=100) {
       const bytes=Uint8Array.from(atob(h.meshes[kind-100]),c=>c.charCodeAt(0));
       shape=new T.BufferGeometry();
@@ -416,12 +419,16 @@ export function unpackStudy(buffer,index){
 }
 
 const seriesKey=/^study129\/((?:scout|sweep|transfer)-\d{3})\/(\d{1,2})$/;
+const study1210Key=/^study1210\/((?:paired|align|exit|gate|link)-\d{3})\/(\d{1,2})$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
-  if(!pair&&!/^[0-9a-f]{20}$/.test(asset))throw Error('Unknown trial');
-  const file=pair?pair[1]:asset;
-  const pack=await compressed('/modular-robot/journey/telemetry/'+file+'.bin',signal);
-  return new Float32Array(unpackStudy(pack,pair?+pair[2]:0));
+  const s10=study1210Key.exec(asset);
+  if(!pair&&!s10&&!/^[0-9a-f]{20}$/.test(asset))throw Error('Unknown trial');
+  const url=s10
+    ?'/modular-robot/journey/v1210/tel-'+s10[1]+'.bin'
+    :'/modular-robot/journey/telemetry/'+(pair?pair[1]:asset)+'.bin';
+  const pack=await compressed(url,signal);
+  return new Float32Array(unpackStudy(pack,s10?+s10[2]:pair?+pair[2]:0));
 }
 
 export async function openView(host,key,category,signal) {
@@ -430,7 +437,8 @@ export async function openView(host,key,category,signal) {
   const trial=/^(trials|live)\/[0-9a-f]{20}$/.test(key);
   const hardware=/^hardware\/(POD|DF1|H1|RAIL|EXTRA|folded)$/.test(key);
   const study=seriesKey.exec(live?key.slice(5):key);
-  const census=interactive||!!study||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const s10=study1210Key.exec(live?key.slice(5):key);
+  const census=interactive||!!study||!!s10||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
   if(interactive){
@@ -449,6 +457,9 @@ export async function openView(host,key,category,signal) {
   }else if(study){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v129/'+study[1]+'.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(study[2]));
+  }else if(s10){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v1210/'+s10[1]+'.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(s10[2]));
   }else if(hardware){
     [product]=await Promise.all([wiringModel(key,category,signal),loadSurfaces()]);
   }else if(original){

@@ -4,8 +4,8 @@ import {createElement, useEffect, useMemo, useRef, useState} from "react";
 import {englishNames,koreanNames} from "./Truck122";
 import {profile,approach} from "../_data/study127";
 import Help from "./Help";
-import {Cameras,type Capture} from "./SensorViews";
-import vision from "./sensing.module.css";
+import {type Capture} from "./SensorViews";
+import FullMoveAutonomy,{type SenseReading} from "./FullMoveAutonomy";
 import DriveReport,{driveStatus,type Drive} from "./DriveReport";
 import {roadMarker,routeFrame} from "./roadMarker";
 import Image from "next/image";
@@ -21,7 +21,7 @@ type Point = [number,number];
 type Route = {points:Point[];m:number;gaps:[number,number];heightLimit:number|null;heightCoverage:number;heights:number[]};
 type Seoul = {points:Record<string,Point>;routes:Record<string,Route>};
 type Chapter = {action:string;time:number};
-type Plan = {capture:Capture;duration:number;source:Chapter[];drive:Drive;chapters:Chapter[];entryBlocked:boolean;contours:number[]};
+type Plan = {capture:Capture;sense?:(clock:number)=>SenseReading;duration:number;source:Chapter[];drive:Drive;chapters:Chapter[];entryBlocked:boolean;contours:number[]};
 type Vehicles = {truck:number;ladder:string};
 type Pair = {from:string;to:string};
 const text=(en:boolean)=>(ko:string,english:string)=>en?english:ko;
@@ -320,7 +320,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       script=document.createElement("script");
       script.type="module";
       script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js?v=129-sight";
+      script.src="/modular-robot/journey-viewer.js?v=1210";
       script.onerror=()=>script?.remove();
       document.body.append(script);
     }
@@ -435,14 +435,17 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
         {[.5,1,2,4].map(v=><option value={v} key={v}>{v}×</option>)}
       </select>
     </div>
-    {plan&&<>
-      <div className={vision.route}>
-        <strong>{t("경로 추종 재생","Route following")}</strong>
-        <span>{reading?.event?t("P0 동작의 예상 점유 구간에 맞춰 정차와 재출발을 미리 계산했습니다.","Stops are precomputed from the P0 crossing."):t("이 장면은 미리 계산한 경로를 따릅니다. 센서로 주행을 결정하는 시험은 별도로 실행할 수 있습니다.","This follows a prepared path. Run sensor drive to test decisions from live ranges.")}</span>
-        <button onClick={()=>{setPlaying(false);location.hash="live-trial"}}>{t("센서 자율주행 시험","Run sensor drive")}</button>
-      </div>
-      <Cameras capture={plan.capture} time={time} en={en} hidden={road||terrain!==null}/>
-    </>}
+    {plan&&<FullMoveAutonomy
+      en={en}
+      capture={plan.capture}
+      sense={plan.sense}
+      time={time}
+      road={road}
+      terrain={terrain!==null}
+      actionLabel={a=>actions[a]?.[Number(en)]??a}
+      jump={(t,play=false)=>{seek(t);setPlaying(play);host.current?.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+      onSensorTrial={()=>{setPlaying(false);location.hash="live-trial"}}
+    />}
     {plan&&<DriveReport drive={plan.drive} clock={time} en={en} gaps={route.gaps} alignment={alignment} ladder={ladder} pause={()=>setPlaying(false)}
       jump={(t,play)=>{seek(t);setPlaying(play);host.current?.scrollIntoView({block:"nearest",behavior:"smooth"})}}/>}
     {plan&&<div className={s.journeyChapters}>
@@ -537,7 +540,7 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
     </>}
     {route&&<div className={m.explainer}>
       {(blocked.length>0||outside.length>0||vehicles.truck<2)&&<span>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
-      <span>{t("침대 이사 예시 · 1.2.5","Bed move example · 1.2.5")}</span>
+      <span>{t("침대 이사 예시 · 1.2.10 자율주행·센서 연동","Bed move example · 1.2.10 sensor & decision view")}</span>
       <Help floating label={t("이사 경로와 인계 조건","Route and transfer notes")}>
         <div className={m.notes}>
           <p>{t("1.2.7에서 가구 93종을 출발지 승강기 모델로 시험했습니다. B5는 회전 경로와 하중 배분을 함께 정합니다. 도착지에서 차량 높이가 기준을 넘는 경우의 수를 표시합니다. 방배는 주차장 자료, 타워팰리스는 가정한 높이입니다. 실제 진입 여부는 미확인입니다.","Revision 1.2.7 tests 93 items in the pickup lift model. B5 jointly plans turning and load distribution. Delivery checks count height conflicts with parking references at Bangbae or assumed heights at Tower Palace. Access is unverified.")}</p>

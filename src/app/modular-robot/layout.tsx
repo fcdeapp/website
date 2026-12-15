@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 const title="들소 · DEULSO ROBOTICS | 이사업체를 위한 가구 운반 로봇 연구";
-const description="들소 1.2.9의 승강기 진입, H1 탐색, 출발 자세 전달 시험을 확인하세요. 서울 9개 단지의 이사 경로와 부품 견적, 조립 순서와 전원 설계를 살펴볼 수 있습니다.";
+const description="들소 1.2.10의 동적 장애물 짝 비교, 6단 보조 감지면 제동, 스카우트 정렬 C, 전 과정 센서·카메라 자율주행과 부품 견적을 확인하세요.";
 const image="/modular-robot/journey/v128/studio/00.webp";
 
 export const metadata: Metadata = {

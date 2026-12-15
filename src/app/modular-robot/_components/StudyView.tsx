@@ -3,22 +3,35 @@
 import {useEffect,useRef,useState} from "react";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
 import RecordedSensors from "./RecordedSensors";
+import {Cameras,type Capture} from "./SensorViews";
 import Telemetry from "./Telemetry";
 import c from "./study.module.css";
 
-type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void};
+type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void;capture?:Capture};
 const stages:Record<string,string>={
   TRACKING_STOP:"출발 편차로 정지",ACQUIRE:"초기 위치 확인",ENTER:"승강기 진입",SETTLE:"정차 확인",ARRIVED:"진입 완료",REAR_CLEARANCE:"후방 확인",
   REVERSE:"후진",YIELD_REAR:"후방 보행자 대기",EXIT_HOLD:"하차 후 대기",EXITED:"후진 완료",BLOCKED:"통로 막힘",
   YIELD:"통로 확보 대기",EXPLORE:"탐색",WAIT_HELP:"도움 대기",APPROACH:"접근",FOUND:"목표 확인",OBSERVE:"관찰",
   NO_FRONTIER:"탐색 경계 없음",REPLAN:"경로 재계산",HALT:"정지",RESCAN:"재탐색",TRACK:"경로 추종",
   AT_STANDOFF:"이격 정차",AMBIGUOUS:"판별 보류",NO_VIEW:"시야 미확보",NEAR_FIELD:"근거리 확인",
+  NEAR:"보조 감지면 제동",STALE:"센서 지연 제동",NO_CALL:"호출 미허가",WIDTH:"문폭 부족 제동",
+  CARRIER_WIDTH:"캐리어 폭 부족",RX_STALE:"명령 수신 지연 제동",SUPPORT_REQUEST:"지원 요청 정지",
+  INITIAL_OVERLAP:"초기 기구 관입",CONTACT:"물체 접촉 중단",HANDOFF:"정렬 완료 · 인계",
+  LOAD:"하중 안정화",TURN_0:"선회 조향 준비",TURN_1:"편심 회전",ROTATE:"정면 각도 정렬",
+  SIDE_0:"횡이동 조향",SIDE_1:"횡편차 보정",SLIDE:"정렬 수평 이동",HOME_0:"주행 복귀 조향",HOME_1:"주행 위치 복귀",
+  LOWER:"잭 하강",
   load:"하중 안정화",steer:"바퀴 정렬",drive:"주행",turn:"수평 회전",settle:"자세 안정화",park:"정차",brake:"제동",
 };
 const phases:Record<string,string>={
   "하중 안정화":"Load settling","바퀴 정렬":"Wheel alignment","수평 회전":"Turning","자세 안정화":"Settling","주행":"Travel",
   "정차":"Stopped","시작 자세":"Starting pose","발끝 인양":"Lifting","받침 레일 진입":"Rail insertion",
   "받침으로 하강":"Lowering onto rails","발끝 회수":"Toe withdrawal","이송 확인":"Transfer check","제동":"Braking",
+  "보조 감지면 제동":"Guard brake","센서 지연 제동":"Stale scan brake","호출 미허가":"No call permit",
+  "문폭 부족 제동":"Width brake","캐리어 폭 부족":"Carrier aperture brake","명령 수신 지연 제동":"Link stale brake",
+  "지원 요청 정지":"Support requested","초기 기구 관입":"Initial overlap","물체 접촉 중단":"Contact stop",
+  "정렬 완료 · 인계":"Aligned · handoff","선회 조향 준비":"Pre-turn steer","편심 회전":"Eccentric turn",
+  "정면 각도 정렬":"Heading align","횡이동 조향":"Crab steer","횡편차 보정":"Lateral shift","정렬 수평 이동":"Align slide",
+  "주행 복귀 조향":"Home steer","주행 위치 복귀":"Return to drive","잭 하강":"Lowering jacks",
 };
 const format=(s:number)=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
@@ -31,7 +44,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=129-sight";
+    const path="/modular-robot/study-v126.js?v=1210";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -84,7 +97,8 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
       <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(+e.target.value)}>{[.5,1,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>}
     {readout?.(time)}
-    {asset.startsWith("study129/scout-")&&<RecordedSensors key={asset} asset={asset} time={time} en={en}/>}
-    {asset.startsWith("study129/")&&<Telemetry key={asset} en={en} time={time} asset={asset} scout={asset.includes("/scout-")} compact/>}
+    {asset.startsWith("study1210/")&&view?.capture&&<Cameras capture={view.capture} time={time} en={en}/>}
+    {(asset.startsWith("study129/scout-")||asset.startsWith("study1210/"))&&<RecordedSensors key={asset} asset={asset} time={time} en={en}/>}
+    {(asset.startsWith("study129/")||asset.startsWith("study1210/"))&&<Telemetry key={asset+"-tel"} en={en} time={time} asset={asset} scout={asset.includes("/scout-")} compact/>}
   </>;
 }

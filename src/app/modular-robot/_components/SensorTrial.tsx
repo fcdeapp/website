@@ -54,7 +54,7 @@ export default function SensorTrial({en,site,select}:{en:boolean;site:string;sel
   const [offset,initial]=useState(15),[y,place]=useState(0);
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=129-sight";
+    const path="/modular-robot/study-v126.js?v=1210";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,"sense/"+site,"",ctrl.signal)).then((v:Viewer)=>{
       if(!ctrl.signal.aborted){
         setFrame(v.control("reset","H01",0,.015));setView(v);
@@ -161,7 +161,7 @@ export default function SensorTrial({en,site,select}:{en:boolean;site:string;sel
       </div>}
     </div>
     <details className={s.method}><summary>{t("센서 배치와 시험 조건","Sensors and test conditions")}</summary>
-      <p>{t("1.2.9의 F057 옷장, 운반대 초기 자세와 열린 승강기 형상을 사용합니다. 전방 152°에 609개 광선과 좌우 거리계가 있고, 연구 중인 1.2.10의 보조 감지면 6개는 각각 180°에 181개 광선을 씁니다. 표시한 점은 각 방향에서 가장 먼저 닿은 면입니다. 측면 수치는 차체 양옆 센서 기준입니다.","Uses the initial F057 wardrobe fixture and open lift from 1.2.9. The main scanner has 609 beams across 152°, plus two side sensors. Six experimental 1.2.10 layers use 181 beams each over 180°. Dots show first returns.")}</p>
+      <p>{t("1.2.9의 F057 옷장, 운반대 초기 자세와 열린 승강기 형상을 사용합니다. 전방 152°에 609개 광선과 좌우 거리계가 있고, 1.2.10에서 검증한 보조 감지면 6개(35·85·186·440·1220·1760 mm)는 각각 180°에 181개 광선을 씁니다. 표시한 점은 각 방향에서 가장 먼저 닿은 면입니다. 측면 수치는 차체 양옆 센서 기준입니다.","Uses the initial F057 wardrobe fixture and open lift from 1.2.9. The main scanner has 609 beams across 152°, plus two side sensors. Six 1.2.10 guard layers (35–1760 mm) use 181 beams each over 180°. Dots show first returns.")}</p>
       <p>{t("브라우저가 50 ms마다 거리와 바퀴 이동량을 바탕으로 문틀, 뒤벽, 정차점을 추정합니다. 전방 1.05 m, 좌우 390 mm 범위의 물체를 확인하고 재출발 전 0.6초간 기다립니다. 장애물은 P0 부위별 경계 상자로 근사했습니다. 중심선 이탈은 사후 비교값입니다. 바퀴 마찰이나 하중 변화를 푸는 물리 실험, 실물 센서 검증은 별도로 필요합니다.","Every 50 ms the browser estimates the doorway, back wall and stop from range and odometry. It checks 1.05 m ahead and 390 mm to either side, then requires 0.6 s clear. P0 links use bounding boxes. Lateral error is for evaluation. The model omits tyre and load dynamics. Hardware validation is pending.")}</p>
     </details>
   </>;

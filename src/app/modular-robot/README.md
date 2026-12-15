@@ -2,6 +2,13 @@
 
 `/modular-robot/`는 파사드커넥트의 협력 인양 로봇 연구를 소개하는 독립 페이지입니다. 한국어와 영어, 기록 자세 기반 3D 탐색, 검증 결과 및 미해결 과제를 제공합니다.
 
+## v1.2.10 연구 데이터셋과 이사 전 과정 자율주행·센서·판단
+
+- **데이터셋 내보내기**: `/Users/tommydoh/Projects/modular-robot/.venv/bin/python -B src/app/modular-robot/_scripts/export_v1210.py /Users/tommydoh/Projects/modular-robot` 명령으로 `src/app/modular-robot/_data/v1210.json`과 `public/modular-robot/journey/v1210/`(`index.json`, 3D 리플레이 194건, 6단 가드 관측 패킷 `obs-*.bin`, 텔레메트리 `tel-*.bin`)을 생성한다.
+- **검증 지표**: 전체 본시험 `336`건(`10`개 스위트: `paired` 136, `align` 35, `exit` 6, `gate` 13, `link` 4, `elevator` 42, `portal` 24, `truck` 40, `street` 18, `scout` 18), 스모크 시험 `71`건, 로직 검증 `139`건이며 연속 실물 경로 검증 수(`continuousRoutesVerified`)는 `0`이다.
+- **이사 전 과정 자율주행·판단 조종실**: `FullMoveAutonomy.tsx`와 `move-v123.js`의 `sense(clock)`이 재생 시점마다 155 mm 정면 609빔 라이다, 좌우 2개 측면 거리계, 6단 가드 평면(`35·85·186·440·1220·1760 mm`, 각 181빔), 전/좌/우/후 RGB 및 깊이 카메라(`cameraRig` — 운반대 구간 및 차량 진출입 구간), 4종 안전 인터록(`guard`, `freshness ≤ 120 ms`, `permit`, `width ±40 mm`), 한국어/영어 실시간 판단 이유 및 타임라인을 동기화해 표시한다.
+- **상세 견적 페이지(`/modular-robot/detail#sensors`)**: `v1.2.10` 센서·4방향 카메라·안전 인터록 사양을 기존 `v1.2.6` 38개 부품 견적(`BOM`)과 `v1.2.8` 전장/별도 견적 범위로 구분해 표시한다. (`detail.json`과 `math.ts` 단가는 변경하지 않는다.)
+
 ## P0 장애물과 이사 전 과정의 자율주행 모의시험
 
 `#moving-journey`의 이사 전 과정에서 단지와 차량을 선택하고 출발하면 11개 구간의 결과를 미리 계산한다. 경로 추종 오차와 원본 시험의 간섭·정렬 결과는 서로 다른 지표다. 구간 이름은 시작점으로, 최대 추종 오차는 해당 시점으로 이동한다. 재생 완료는 통과 판정이 아니다. 출발 창의 수평 정렬은 `v125.json`의 동일 단지·차종에서 창 높이에 도달한 배치 중 가장 작은 오차를 20 mm 기준과 비교한다. 48개 배치 중 기준에 맞는 사례는 0개다. 가상 받침판과 별도 인계 구간을 실측 결과로 해석할 수 없다.
