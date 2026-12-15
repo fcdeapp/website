@@ -10,6 +10,7 @@ import FullMove, {RenderPreview} from "./FullMove";
 import release from "../_data/current";
 import Hardware128 from "./Hardware128";
 import LivePanel from "./LiveTrial";
+import Study1211 from "./Study1211";
 import Study1210 from "./Study1210";
 import Study129 from "./Study129";
 import Study128 from "./Study128";
@@ -43,7 +44,7 @@ const base = "/modular-robot/journey/";
 export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:number)=>void;lang:"ko"|"en";scene?:{site:string;frame:number}}) {
   const en = lang === "en";
   const t = (ko:string, english:string) => en ? english : ko;
-  const [showcase,setShowcase] = useState<Topic|Showcase|"live"|"legacy129"|"legacy128"|"legacy127"|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
+  const [showcase,setShowcase] = useState<Topic|Showcase|"pickupDrop"|"live"|"legacy129"|"legacy128"|"legacy127"|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
   const [hardware,setHardware] = useState(!!scene);
   const [recordSite,setRecordSite] = useState(scene?.site??"apgujeong");
   const [initialFrame,setInitialFrame] = useState(scene?.frame??1);
@@ -72,24 +73,25 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
     <div className={c.stageTitle}>
       <h2>{t("가구 운반 시뮬레이션","Furniture transport")}</h2>
       <div className={c.tabs} style={{scrollMarginTop:96}} ref={menu} role="group" aria-label={t("시뮬레이션 선택","Simulation")}>
-        {(["move","live","runs","products","fleet","sites","hardware"] as const).map((value,i)=>
+        {(["move","pickupDrop","live","runs","products","fleet","sites","hardware"] as const).map((value,i)=>
           <button key={value} aria-pressed={showcase===value} onClick={event=>{
             if(value==="live"||location.hash==="#live-trial")history.replaceState(null,"",value==="live"?"#live-trial":"#moving-journey");
             setHardware(false);setInitialFrame(1);setPreview(vehicles.truck+1);setShowcase(value);
             event.currentTarget.scrollIntoView({block:"nearest",inline:"nearest"});
           }}>
-            {[t("이사 전 과정","Full move"),t("실시간 시험","Live trial"),t("구간별 시험","Trial replays"),t("가구 100종","100 items"),
+            {[t("이사 전 과정","Full move"),t("상·하차 3D","Pickup & Drop 3D"),t("실시간 시험","Live trial"),t("구간별 시험","Trial replays"),t("가구 100종","100 items"),
               t("트럭·사다리차","Vehicles"),t("단지·서울","Sites and Seoul"),t("기구·배선","Hardware")][i]}
           </button>)}
       </div>
       <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
         <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-        <p>{t("이사 전 과정은 1.2.5 침대 반출과 이전 차량 동작을 1.2.7 서울 도로 경로에 연결하고 전 구간 카메라·6단 센서·판단 상태를 표시합니다. 구간별 시험에서는 1.2.10 본평가 336건(동적 장애물 짝 비교, 정렬 C, 신호·이탈)을 재생합니다. 실시간 시험에서는 1.2.10·1.2.9 경로의 센서 주행과 P0 장애물, AI 요청을 확인합니다.","Full move links the 1.2.5 bed example and vehicle drives with 1.2.7 Seoul routes and live cameras, 6-layer guard sensors and decision states. Trial replays cover the 336 v1.2.10 subsystem runs. Live trial adds closed-loop sensor drives and P0 obstacles.")}</p>
+        <p>{t("이사 전 과정은 바닥 상차·초기 인양(1.2.11 참조)부터 1.2.5 침대 반출, 차량·서울 경로, 도착지 바닥 하차·장비 분리까지 전 구간 카메라·6단 센서·판단 상태를 표시합니다. 상·하차 3D에서는 v1.2.11-pickup(16건)과 v1.2.11-drop(16건) MuJoCo 3D 움직임을 직접 재생합니다. 구간별 시험과 실시간 시험에서는 1.2.10 본평가 336건 및 P0 장애물 주행을 확인합니다.","Full move connects initial floor pickup/lift, the 1.2.5 bed move, Seoul routes, and final floor set-down/undock with live cameras, 6-layer guard sensors and decisions. Pickup & Drop 3D replays all 32 v1.2.11-pickup and v1.2.11-drop MuJoCo trials. Trial replays and Live trial cover 1.2.10 runs and closed-loop P0 obstacles.")}</p>
         <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지","Sites")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
       </Help>
     </div>
     {showcase==="move" ? <FullMove en={en} onRoute={setPair} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
       inspect={id=>{setPreview(id);setShowcase("fleet");menu.current?.scrollIntoView({block:"start"})}}/> :
+      showcase==="pickupDrop"?<Study1211 en={en} initialTab="pickup" /> :
       showcase==="runs"?<Study1210 en={en} initialSite={pair.from}/> :
       showcase==="live"?<LivePanel en={en} initialSite={pair.from}/> :
       showcase==="legacy129"?<Study129 en={en} initialSite={pair.from}/> :

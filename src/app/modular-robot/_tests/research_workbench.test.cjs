@@ -229,3 +229,95 @@ test('move-v123.js seeded obstacle spawning randomizes realistic zones and bans 
     restoreFetch();
   }
 });
+
+test('v1.2.11 pickup and drop 3D packs unpack cleanly via study-v126', async () => {
+  const zlib = require('node:zlib');
+  const { unpackStudy } = await import(path.join(WEBSITE, 'public/modular-robot/study-v126.js'));
+  for (const name of ['pickup-000.bin', 'drop-000.bin']) {
+    const file = path.join(JOURNEY_PUBLIC, 'v1211', name);
+    assert.equal(fs.existsSync(file), true, `Missing ${name}`);
+    const raw = zlib.gunzipSync(fs.readFileSync(file));
+    const ab = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
+    const count = new DataView(ab).getUint32(0, true);
+    assert.equal(count, 16, `${name} trial count`);
+    for (let i = 0; i < count; i++) {
+      const trial = unpackStudy(ab, i);
+      const hlen = new DataView(trial).getUint32(0, true);
+      const header = JSON.parse(Buffer.from(trial, 4, hlen).toString('utf8'));
+      assert.ok(header.n >= 50, `${name}[${i}] frames >= 50`);
+      assert.ok([38, 57].includes(header.cargo.id), `${name}[${i}] cargo id`);
+      assert.ok(header.labels.length >= 4, `${name}[${i}] stage labels`);
+    }
+  }
+});
+
+test('move-v123 includes initial floor pickup/lift and final set-down/undock with stationary bed', async () => {
+  const restoreFetch = stubPublicFetch();
+  try {
+    const T = await import(path.join(WEBSITE, 'public/modular-robot/three.module.min.js'));
+    const { prepareMove } = await import(path.join(WEBSITE, 'public/modular-robot/move-v123.js'));
+    const read = (relPath, signal, binary) => {
+      signal?.throwIfAborted();
+      const raw = fs.readFileSync(path.join(JOURNEY_PUBLIC, relPath));
+      if (binary) return Promise.resolve(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+      return Promise.resolve(JSON.parse(raw.toString('utf8')));
+    };
+    const mount = await prepareMove(read, new AbortController().signal, 'hannam', 'bangbae_grand_xi', undefined, '07', {
+      metres: 7500,
+      alignment: 5,
+      heightConflict: false,
+      obstacleSeed: 12107,
+    });
+    const box = new T.BoxGeometry(1, 1, 1);
+    const view = {
+      scene: new T.Scene(),
+      camera: new T.PerspectiveCamera(45, 16 / 9, 0.1, 100),
+      sun: { shadow: { camera: { left: -4, right: 4, bottom: -4, top: 4, updateProjectionMatrix() {} }, normalBias: 0 }, target: { position: new T.Vector3() }, position: new T.Vector3() },
+      box,
+      cut: new T.Plane(),
+      skirting: new T.Plane(),
+      foreground: new T.Plane(),
+      aboveSkirting: new T.Plane(),
+      approachCut: new T.Plane(),
+      treeCut: new T.Plane(),
+      dataset: { mode: 'move' },
+      clientWidth: 1280,
+      clientHeight: 720,
+      material(color) { return new T.MeshStandardMaterial({ color }); },
+      block(parent) { const m = new T.Mesh(box); parent.add(m); return m; },
+      buildRoom() { return {}; },
+      dispatchEvent() {},
+      renderFrame() {},
+    };
+
+    const { info, draw } = mount(view);
+    const actions = info.source.map(c => c.action);
+    assert.deepEqual(actions.slice(0, 3), ['pickupApproach', 'floorLift', 'bedroom']);
+    assert.deepEqual(actions.slice(-2), ['roomSettle', 'roomRelease']);
+    assert.ok(info.drive.events.some(e => e.zone === 'corridor'));
+
+    const cargo = view.scene.children.find(c => c.children.length === 15);
+    assert.ok(cargo, 'Rig 15 bodies present');
+    const carrier = cargo.children[0];
+    const bed = cargo.children[14];
+
+    // During pickupApproach (0..3.2s): bed stays fixed on floor while carrier approaches
+    draw(0.1);
+    const bStart0 = bed.position.clone(), cStart0 = carrier.position.clone();
+    draw(2.0);
+    const bStart1 = bed.position.clone(), cStart1 = carrier.position.clone();
+    assert.ok(bStart0.distanceTo(bStart1) < 1e-5, 'Bed stays stationary on floor during pickupApproach');
+    assert.ok(cStart0.distanceTo(cStart1) > 0.3, 'Carrier moves toward bed during pickupApproach');
+
+    // During roomRelease (final chapter): bed stays fixed on floor while carrier rolls away
+    const releaseStart = info.chapters.find(c => c.action === 'roomRelease').time;
+    draw(releaseStart + 0.1);
+    const bEnd0 = bed.position.clone(), cEnd0 = carrier.position.clone();
+    draw(releaseStart + 2.9);
+    const bEnd1 = bed.position.clone(), cEnd1 = carrier.position.clone();
+    assert.ok(bEnd0.distanceTo(bEnd1) < 1e-5, 'Bed stays stationary on floor during roomRelease');
+    assert.ok(cEnd0.distanceTo(cEnd1) > 0.5, 'Carrier rolls clear of placed bed during roomRelease');
+  } finally {
+    restoreFetch();
+  }
+});

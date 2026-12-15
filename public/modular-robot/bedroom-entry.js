@@ -37,6 +37,28 @@ function coast(t,ramp=.22) {
   return (u-ramp/2)/(1-ramp);
 }
 
+function worldPoseOf15(pose) {
+  const w14p=pose[1].p.clone().add(pose[14].p.clone().applyQuaternion(pose[1].q));
+  const w14q=pose[1].q.clone().multiply(pose[14].q);
+  const w15p=w14p.clone().add(pose[15].p.clone().applyQuaternion(w14q));
+  const w15q=w14q.clone().multiply(pose[15].q);
+  return {p:w15p,q:w15q};
+}
+
+function makeReleasePose(rest,restWorld15,dir,distM,cradleDropM) {
+  const out=[null];
+  for(let i=1;i<=15;i++) out.push({p:rest[i].p.clone(),q:rest[i].q.clone()});
+  out[1].p.x+=dir.x*distM;
+  out[1].p.y+=dir.y*distM;
+  out[14].p.z-=cradleDropM;
+  const w14p=out[1].p.clone().add(out[14].p.clone().applyQuaternion(out[1].q));
+  const w14q=out[1].q.clone().multiply(out[14].q);
+  const inv14=w14q.clone().invert();
+  out[15].p.copy(restWorld15.p).sub(w14p).applyQuaternion(inv14);
+  out[15].q.copy(inv14).multiply(restWorld15.q);
+  return out;
+}
+
 export function planBedroomEntry(record,frames) {
   const data=new Float32Array(frames),offset=new Vector3(...record.offset);
   const start=keyPose(data,offset,record.info.frames-1);
@@ -44,27 +66,52 @@ export function planBedroomEntry(record,frames) {
   const chapters=[{action:'arrival',time:0}];
   const legs=[];
   let duration=0,from=start;
-  function leg(to,seconds,progress=coast) {
-    legs.push({from,to,seconds,time:duration,progress});
+  function leg(to,seconds,progress=coast,pinBed=null) {
+    legs.push({from,to,seconds,time:duration,progress,pinBed});
     duration+=seconds;
     from=to;
   }
   const chapter=action=>chapters.push({action,time:duration});
+
+  const stages=new Map();
+  for(let i=0;i<data.length;i+=stride) {
+    const stage=data[i+1];
+    if(!stages.has(stage))stages.set(stage,{first:i/stride});
+    stages.get(stage).last=i/stride;
+  }
+  const pose=(stage,end='first')=>keyPose(data,offset,stages.get(stage)[end]);
+  const travel=(target,speed)=>leg(target,.5+from[1].p.distanceTo(target[1].p)/speed);
+
+  const rest=pose(0);
+  const restWorld15=worldPoseOf15(rest);
+  const doorXY=record.info.door;
+  const openDir=new Vector3(
+    doorXY?(offset.x+doorXY[0]-rest[1].p.x):1,
+    doorXY?(offset.y+doorXY[1]-rest[1].p.y):0,
+    0
+  );
+  if(openDir.lengthSq()<1e-6) openDir.set(1,0,0);
+  else openDir.normalize();
+
+  const disengaged=makeReleasePose(rest,restWorld15,openDir,0,0.03);
+  const rolledAway=makeReleasePose(rest,restWorld15,openDir,0.92,0.03);
+
   if(blocked) {
-    // An obstructed export does not establish a path through the doorway.
-    leg(start,2.4);
+    // An obstructed doorway holds briefly at the permitted stop pose before
+    // demonstrating local levelling, soft floor set-down, and carrier undocking.
+    leg(start,1.8);
+    chapter('roomLevel');
+    leg(pose(1,'last'),.45);
+    leg(pose(1),2.6,t=>coast(t,.35));
+    chapter('roomSettle');
+    const drop=from[14].p.z-rest[14].p.z;
+    const split=clamp(1-.035/Math.max(.05,drop));
+    leg(rest,3.2,t=>t<.73?split*coast(t/.73):split+(1-split)*coast((t-.73)/.27));
+    chapter('roomRelease');
+    leg(disengaged,.8,coast,restWorld15);
+    leg(rolledAway,2.4,coast,restWorld15);
+    leg(rolledAway,.4,coast,restWorld15);
   } else {
-    // Read the first and last poses of each manoeuvre once. All intermediate
-    // positions, wheel rotations and the entry speed profile are generated.
-    // v125 stage IDs: lift 0, tilt 1, pivot 2, depth 3, lateral 4, door 6.
-    const stages=new Map();
-    for(let i=0;i<data.length;i+=stride) {
-      const stage=data[i+1];
-      if(!stages.has(stage))stages.set(stage,{first:i/stride});
-      stages.get(stage).last=i/stride;
-    }
-    const pose=(stage,end='first')=>keyPose(data,offset,stages.get(stage)[end]);
-    const travel=(target,speed)=>leg(target,.5+from[1].p.distanceTo(target[1].p)/speed);
     // Upright across the door, stop with the entire load in the room, then
     // swivel the four pods before each lateral or longitudinal adjustment.
     travel(pose(6),.51);
@@ -83,11 +130,14 @@ export function planBedroomEntry(record,frames) {
     leg(pose(1,'last'),.6);
     leg(pose(1),4,t=>coast(t,.35));
     chapter('roomSettle');
-    // Slow to a crawl for the final 35 mm of lowering, then hold the bed.
-    const rest=pose(0),drop=from[14].p.z-rest[14].p.z;
-    const split=clamp(1-.035/drop);
+    // Slow to a crawl for the final 35 mm of lowering, then hold and release.
+    const drop=from[14].p.z-rest[14].p.z;
+    const split=clamp(1-.035/Math.max(.05,drop));
     leg(rest,4.5,t=>t<.73?split*coast(t/.73):split+(1-split)*coast((t-.73)/.27));
-    leg(rest,.55);
+    chapter('roomRelease');
+    leg(disengaged,.8,coast,restWorld15);
+    leg(rolledAway,2.4,coast,restWorld15);
+    leg(rolledAway,.4,coast,restWorld15);
   }
 
   const axle=new Quaternion();
@@ -127,6 +177,10 @@ export function planBedroomEntry(record,frames) {
     const leg=legs.find(s=>t<s.time+s.seconds)??legs.at(-1);
     const u=leg.progress(clamp((t-leg.time)/leg.seconds));
     apply(bodies,leg,u);
+    if(leg.pinBed) {
+      bodies[15].position.copy(leg.pinBed.p);
+      bodies[15].quaternion.copy(leg.pinBed.q);
+    }
     for(let i=3;i<14;i++)if(wheel(i)) {
       const angle=leg.before[i]+(leg.after[i]-leg.before[i])*u;
       const pod=bodies[parentOf(i)];

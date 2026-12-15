@@ -591,10 +591,53 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const entry=planBedroomEntry(last,files[1][0]);
   const path=transfer(first.endpoint,last.endpoint,seconds,spec,station,destination);
   const road=path.segments.find(s=>s.action==='road');
-  const arrival=first.duration+path.duration;
+  const originData=new Float32Array(files[0][0]);
+  const stride=108;
+  let lastStage0Time=18.0;
+  for(let i=0;i+stride<=originData.length;i+=stride){
+    if(Math.round(originData[i+1])===0)lastStage0Time=originData[i];
+  }
+  const liftEnd=clamp(lastStage0Time/5,0.5,Math.max(0.5,first.duration-0.5));
+  const prepDuration=3.2;
+  const originEnd=prepDuration+first.duration;
+  const arrival=originEnd+path.duration;
   const duration=arrival+entry.duration;
-  const chapters=[{action:'bedroom',time:0},...path.segments.map(({action,time})=>({action,time:first.duration+time})),
-    ...entry.chapters.map(({action,time})=>({action,time:arrival+time}))];
+  const originChapters=[
+    {action:'pickupApproach',time:0},
+    {action:'floorLift',time:prepDuration},
+    {action:'bedroom',time:prepDuration+liftEnd},
+  ];
+  const chapters=[
+    ...originChapters,
+    ...path.segments.map(({action,time})=>({action,time:originEnd+time})),
+    ...entry.chapters.map(({action,time})=>({action,time:arrival+time})),
+  ];
+  const originDoor=first.info.door;
+  const odx=originDoor?originDoor[0]-originData[3]:1,ody=originDoor?originDoor[1]-originData[4]:0;
+  const oLen=Math.hypot(odx,ody);
+  const originOpenDir=oLen>1e-5?{x:odx/oLen,y:ody/oLen}:{x:1,y:0};
+  const approachAxis=new T.Vector3(0,1,0),approachQuat=new T.Quaternion(),podFwd=new T.Vector3();
+  const isWheel=i=>i>2&&i<14&&i%3!==2;
+  function sampleOriginApproach(bodies,u){
+    first.sample(bodies,0);
+    const f=clamp(u);
+    const dist=f<.72?(1-smooth(f/.72))*0.92:0;
+    const dropZ=f<.72?0.03:(1-smooth((f-.72)/.28))*0.03;
+    for(let i=1;i<=14;i++){
+      bodies[i].position.x+=originOpenDir.x*dist;
+      bodies[i].position.y+=originOpenDir.y*dist;
+    }
+    bodies[14].position.z-=dropZ;
+    if(dist>0){
+      for(let i=3;i<14;i++)if(isWheel(i)){
+        const pod=bodies[i-(i%3+1)];
+        podFwd.set(1,0,0).applyQuaternion(pod.quaternion);
+        const dot=originOpenDir.x*podFwd.x+originOpenDir.y*podFwd.y;
+        const sign=Math.abs(dot)>1e-4?Math.sign(dot):1;
+        bodies[i].quaternion.multiply(approachQuat.setFromAxisAngle(approachAxis,-sign*dist/0.05));
+      }
+    }
+  }
 
   let actors=fixedActors;
   let crossings=actors.map(actor=>crossing(actor,{x:liftX,y:apron,z:upper}));
@@ -607,7 +650,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       if(len<7.5)return;
       candidateSegments.push({
         segmentIndex:segIdx,
-        chapterIndex:segIdx+1,
+        chapterIndex:segIdx+originChapters.length,
         action:seg.action,
         zone:seg.action==='corridor'?'corridor':'walkway',
         x0:seg.from.x,y0:seg.from.y,x1:seg.to.x,y1:seg.to.y,
@@ -630,14 +673,15 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   }
   const scratch=Array.from({length:16},()=>new T.Group());
   function sampleBed(bodies,time,p){
-    if(time<=first.duration)first.sample(bodies,time);
+    if(time<prepDuration)sampleOriginApproach(bodies,clamp(time/prepDuration));
+    else if(time<=originEnd)first.sample(bodies,time-prepDuration);
     else if(time>=arrival)entry.sample(bodies,time-arrival);
-    else positionRig(bodies,first,last,p,(time-first.duration)/path.duration);
+    else positionRig(bodies,first,last,p,(time-originEnd)/path.duration);
   }
   function measure(time,action){
-    const p=path.at(time-first.duration);
+    const p=path.at(time-originEnd);
     if(action==='road'){
-      const u=smooth(clamp((time-first.duration-road.time-1.35)/(road.seconds-2.7)));
+      const u=smooth(clamp((time-originEnd-road.time-1.35)/(road.seconds-2.7)));
       return {position:new T.Vector3(u*route.metres,0,0),quaternion:new T.Quaternion()};
     }
     if(action==='departure'||action==='approach'){
@@ -647,7 +691,8 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         new T.Euler(roll,pitch*Math.PI/180,yaw*Math.PI/180,'ZYX'))};
     }
     sampleBed(scratch,time,p);
-    return {position:scratch[15].position.clone(),quaternion:scratch[15].quaternion.clone()};
+    const bodyIdx=(action==='pickupApproach'||action==='roomRelease')?1:15;
+    return {position:scratch[bodyIdx].position.clone(),quaternion:scratch[bodyIdx].quaternion.clone()};
   }
   const drive=route?simulate({duration,chapters,measure,crossings,issues:{
     bedroom:!first.info.passed&&'pickup',arrival:entry.blocked&&'placement',
@@ -691,11 +736,13 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     const probeBodies=Array.from({length:16},()=>new T.Group());
     function computePose(clock){
       const reading=drive?drive.sample(clock):{time:clock,key:'pickup',error:null,angle:null,waiting:false,event:null};
-      const time=reading.time,t=time-first.duration,p=path.at(t);
+      const time=reading.time,t=time-originEnd,p=path.at(t);
       return {reading,time,t,p};
     }
     function chapterAction(time,fallback){
-      if(time<first.duration)return 'bedroom';
+      if(time<prepDuration)return 'pickupApproach';
+      if(time<prepDuration+liftEnd)return 'floorLift';
+      if(time<originEnd)return 'bedroom';
       if(time>=arrival){
         for(let i=entry.chapters.length-1;i>=0;i--){
           if(time>=arrival+entry.chapters[i].time)return entry.chapters[i].action;
@@ -748,9 +795,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         pods,
         auxiliary:{
           df1Lifter:{
-            active:['bedroom','handoff','receive'].includes(action),
-            state:stopHandoff?'HOLD_SEPARATE':action==='bedroom'?'LIFT_CARRY':action==='receive'?'LOWER_PLACE':'STANDBY',
-            forceN:['bedroom','handoff','receive'].includes(action)?420:0,
+            active:['pickupApproach','floorLift','bedroom','handoff','receive','roomSettle','roomRelease'].includes(action),
+            state:stopHandoff?'HOLD_SEPARATE':action==='pickupApproach'?'WEDGE_APPROACH':action==='floorLift'?'COG_LIFT':action==='bedroom'?'LIFT_CARRY':action==='roomSettle'?'SOFT_TOUCHDOWN':action==='roomRelease'?'EXTRACT_UNDOCK':action==='receive'?'LOWER_PLACE':'STANDBY',
+            forceN:action==='floorLift'?680:action==='roomSettle'?520:action==='roomRelease'?0:['pickupApproach','bedroom','handoff','receive'].includes(action)?420:0,
           },
           ladderSled:{
             active:['window','sill','ladder','sideLift','lower'].includes(action),
@@ -870,6 +917,10 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const mode=reading.waiting?(evCat==='human'?'YIELD_PERSON':evCat==='dog'?'YIELD_ANIMAL':reading.event?'YIELD_VEHICLE':'VERIFY_CLEAR')
         :stopHandoff?'HANDOFF_HOLD'
         :isVehicle?(p.inbound>0?'GATE_APPROACH':'GATE_DEPARTURE')
+        :action==='pickupApproach'?'FLOOR_PICKUP'
+        :action==='floorLift'?'FLOOR_LIFT'
+        :action==='roomSettle'?'FLOOR_DROP'
+        :action==='roomRelease'?'UNDOCK_RELEASE'
         :action==='board'||action==='waitLift'||action==='doors'?'LIFT_BOARD'
         :action==='elevator'?'LIFT_RIDE'
         :action==='corridor'?'CORRIDOR_DRIVE'
@@ -878,7 +929,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         :['window','sill','ladder','sideLift','lower'].includes(action)?'WINDOW_TRANSFER'
         :['load','secure','open','unload','platform'].includes(action)?'TRUCK_OP'
         :'LOBBY_NAV';
-      const activeSource=action==='bedroom'?'recorded':stopHandoff?'handoff-assumed':'web-closed-loop';
+      const activeSource=['pickupApproach','floorLift','bedroom','roomSettle','roomRelease'].includes(action)?'recorded':stopHandoff?'handoff-assumed':'web-closed-loop';
       const guardState=near&&reading.waiting?'trigger':near?'trigger':'clear';
       const permitState=stopHandoff?'hold':action==='doors'&&p.doors<.5?'hold':'ok';
       const widthState=stopHandoff?'blocked':(leftMm>0&&rightMm>0&&leftMm+rightMm<150)?'narrow':'ok';
@@ -929,7 +980,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       onboard=null;
       const time=drive?drive.sample(clock).time:clock;
       crossings.forEach((actor,i)=>actor.draw(clock-drive.events[i].start));
-      const t=time-first.duration;
+      const t=time-originEnd;
       const p=path.at(t);
       const r=t-road.time,end=r-road.seconds;
       const left=r<road.seconds/2;
@@ -949,7 +1000,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         }else{
           const pos=bodies[1].position;
           const dt=.08,t1=clamp(time+dt,0,duration);
-          sampleBed(probeBodies,t1,path.at(t1-first.duration));
+          sampleBed(probeBodies,t1,path.at(t1-originEnd));
           const dx=probeBodies[1].position.x-pos.x,dy=probeBodies[1].position.y-pos.y;
           const yaw=Math.hypot(dx,dy)>.004?Math.atan2(dy,dx):lastYaw;
           lastYaw=yaw;

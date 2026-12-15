@@ -153,6 +153,8 @@ function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:
 }
 
 const actions:Record<string,string[]> = {
+  pickupApproach:["로봇 진입·장착","Robot approach & dock"],
+  floorLift:["가구 들어올리기","Initial floor lift"],
   bedroom:["침실 반출","Bedroom exit"],handoff:["장비 인계","Handoff"],align:["위치 정렬","Aligning"],
   level:["수평 복원","Levelling"],sill:["창턱 높이 맞춤","Raising the platform"],window:["창호 통과","Window transfer"],
   ladder:["사다리차 하강","Ladder descent"],stand:["침대 세우기","Tilting upright"],turn:["방향 전환","Turning"],
@@ -168,9 +170,10 @@ const actions:Record<string,string[]> = {
   board:["승강기 탑승","Boarding"],doors:["승강기 문","Lift doors"],elevator:["승강기 상승","Lift ascent"],
   exit:["승강기 하차","Leaving the lift"],corridor:["복도 이동","Hallway"],receive:["침실 인계","Handoff"],
   arrival:["침실 반입","Bedroom entry"],roomAlign:["실내 위치 정렬","Positioning in the room"],roomTurn:["침대 방향 맞춤","Turning the bed"],
-  roomLevel:["침대 수평 복원","Levelling the bed"],roomSettle:["침대 내려놓기","Setting down the bed"],end:["배치 예시 완료","Placement example complete"],
+  roomLevel:["침대 수평 복원","Levelling the bed"],roomSettle:["침대 내려놓기","Setting down the bed"],
+  roomRelease:["하차·장비 분리","Set-down & undock"],end:["배치 예시 완료","Placement example complete"],
 };
-const stops=["bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","walkway","levelGap","entryGap","entrance","lobby","board","elevator","arrival"];
+const stops=["pickupApproach","floorLift","bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","walkway","levelGap","entryGap","entrance","lobby","board","elevator","arrival","roomSettle","roomRelease"];
 const site=(id:string)=>data.sites.find(row=>row.site===id)!;
 
 const renderPath="/modular-robot/journey/v125/renders/";
@@ -320,7 +323,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       script=document.createElement("script");
       script.type="module";
       script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js?v=1210";
+      script.src="/modular-robot/journey-viewer.js?v=1211";
       script.onerror=()=>script?.remove();
       document.body.append(script);
     }
@@ -349,7 +352,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const reading=plan?.drive.sample(time);
   const motion=reading?.time??time;
   const sourceAt=(action:string)=>plan?.source.find(c=>c.action===action)?.time??0;
-  const chapter=chapters.reduce((v,c)=>c.time<=time?c.action:v,"bedroom");
+  const chapter=chapters.reduce((v,c)=>c.time<=time?c.action:v,"pickupApproach");
   const jumps=stops.filter(id=>chapters.some(c=>c.action===id)).sort((a,b)=>at(a)-at(b));
   const roadStart=sourceAt("road"),roadEnd=sourceAt("destinationTerrain");
   const road=chapter==="road";
@@ -360,7 +363,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const entryStop=chapter==="arrival"&&plan?.entryBlocked;
   const stop=(chapter==="handoff"&&site(from).indoor==="STOPPED")||(chapter==="receive"&&plan?.entryBlocked);
   const placing=chapter==="arrival"||chapter.startsWith("room");
-  const inRoom=chapter==="bedroom"||placing;
+  const inRoom=["pickupApproach","floorLift","bedroom"].includes(chapter)||placing;
   const closeUp=detail&&inRoom;
   const magnification=closeUp?detailZoom:zoom;
   const adjust=closeUp?setDetailZoom:setZoom;
@@ -376,7 +379,8 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     chapter==="window"&&alignment!==null&&alignment<0?t("창 높이 미달 · 가상 인계","Out of reach · assumed handoff"):
     chapter==="window"&&alignment!==null&&alignment>20?t("창 정렬 미달 · 가상 인계","Window misaligned · assumed handoff"):
     chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
-    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
+    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="pickupApproach"?t("바닥 진입·도킹 예시 (1.2.11 참조)","Floor approach & dock (1.2.11 ref)"):chapter==="floorLift"?t("초기 바닥 인양 기록","Initial floor lift record"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
+    (chapter==="roomSettle"||chapter==="roomRelease")?(plan?.entryBlocked?t("별도 인계 후 하차·분리 예시","Post-handoff set-down & undock"):t("바닥 하차·장비 분리 (1.2.11 참조)","Floor set-down & undock (1.2.11 ref)")):
     placing?t("반입 경로 예시","Planned placement"):
     chapter==="dispatch"?t("출구 방향 정차 가정","Staged facing exit"):
     chapter==="departure"||chapter==="approach"?entrances[chapter==="departure"?from:to][Number(en)]:

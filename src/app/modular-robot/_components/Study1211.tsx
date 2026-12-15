@@ -3,6 +3,7 @@
 import {useState} from "react";
 import data from "../_data/v1211.json";
 import {names} from "../_data/siteNames";
+import StudyView from "./StudyView";
 import c from "./study.module.css";
 
 type SuiteTab="coBoarding"|"pickup"|"drop";
@@ -64,21 +65,25 @@ export function Results1211({en}:{en:boolean}){
   </div>;
 }
 
-export default function Study1211({en}:{en:boolean}){
+export default function Study1211({en,initialTab="coBoarding"}:{en:boolean;initialTab?:SuiteTab}){
   const t=(ko:string,eng:string)=>en?eng:ko;
-  const [tab,setTab]=useState<SuiteTab>("coBoarding");
+  const [tab,setTab]=useState<SuiteTab>(initialTab);
+  const [pickupIdx,setPickupIdx]=useState(0);
+  const [dropIdx,setDropIdx]=useState(0);
   const co=data.coBoarding,pu=data.pickup,dr=data.drop;
+  const activePu=pu.rows[pickupIdx]??pu.rows[0];
+  const activeDr=dr.rows[dropIdx]??dr.rows[0];
 
   return <div className={c.study}>
     <div className={c.switcher} role="tablist" aria-label={t("v1.2.11 스위트 선택","Choose v1.2.11 suite")}>
-      <button type="button" role="tab" aria-pressed={tab==="coBoarding"} onClick={()=>setTab("coBoarding")}>
-        v1.2.11 · {t("승강기 동반 탑승","Co-Boarding")} ({co.passed}/{co.total})
-      </button>
       <button type="button" role="tab" aria-pressed={tab==="pickup"} onClick={()=>setTab("pickup")}>
-        v1.2.11-pickup · {t("바닥·구석 상차","Floor Pickup")} ({pu.passed}/{pu.total})
+        v1.2.11-pickup · {t("바닥·구석 상차 3D","Floor Pickup 3D")} ({pu.passed}/{pu.total})
       </button>
       <button type="button" role="tab" aria-pressed={tab==="drop"} onClick={()=>setTab("drop")}>
-        v1.2.11-drop · {t("목적지 하차","Drop & Tuck-in")} ({dr.passed}/{dr.total})
+        v1.2.11-drop · {t("목적지 하차 3D","Drop & Tuck-in 3D")} ({dr.passed}/{dr.total})
+      </button>
+      <button type="button" role="tab" aria-pressed={tab==="coBoarding"} onClick={()=>setTab("coBoarding")}>
+        v1.2.11 · {t("승강기 동반 탑승","Co-Boarding")} ({co.passed}/{co.total})
       </button>
     </div>
 
@@ -109,11 +114,33 @@ export default function Study1211({en}:{en:boolean}){
     </>}
 
     {tab==="pickup"&&<>
+      <div className={c.inputs}>
+        <label className={c.grow}>{t("v1.2.11-pickup 시험 선택","Select v1.2.11-pickup trial")}
+          <select value={pickupIdx} onChange={e=>setPickupIdx(Number(e.target.value))}>
+            {pu.rows.map((r,idx)=><option key={r.trial} value={idx}>
+              {r.trial} · {itemNames[r.item_id]?.[+en]??`F0${r.item_id}`} · {r.tyres} · {t("벽","gap")} {r.rear_gap_mm}/{r.side_gap_mm??t("개방","open")} mm · {r.passed?"PASS":`FAIL (${r.gates_failed})`}
+            </option>)}
+          </select>
+        </label>
+        <div className={c.info}>
+          <span><strong>{itemNames[activePu.item_id]?.[+en]??`F0${activePu.item_id}`}</strong> · {activePu.tyres} · CoG {(activePu.cog_shift_frac*100).toFixed(0)}%</span>
+          <span><strong>{t("벽 간격","Walls")}</strong> {activePu.rear_gap_mm} / {activePu.side_gap_mm!=null?`${activePu.side_gap_mm} mm`:t("개방","open")}</span>
+          <span><strong>{t("인양 · 하중","Lift · Hoist")}</strong> {activePu.lifted_mm.toFixed(1)} mm · {activePu.peak_hoist_N.toFixed(1)} N</span>
+          <span><strong>{t("기울기 · 벽 접촉","Tilt · Wall")}</strong> {activePu.item_tilt_deg.toFixed(3)}° · {activePu.wall_contacts}</span>
+        </div>
+      </div>
+      <StudyView
+        key={activePu.asset}
+        asset={activePu.asset}
+        en={en}
+        label={activePu.trial}
+        category={activePu.item_id===38?"건조기":"옷장"}
+        duration={activePu.durationS}
+      />
       <div className={c.info}>
-        <span>{t("시동 블록 0개 · 마이크로 웨지 미세 부양 → DF-1 순응 삽입 → 무게중심 상승","Zero starter block · Micro-wedge lift → DF-1 insert → CoG hoist")}</span>
-        <span><strong>{t("벽 접촉 · 충격","Wall · Bump")}</strong> {pu.wallContactsTotal} · {pu.entryBumpsTotal}</span>
+        <span>{t("시동 블록 0개 · 마이크로 웨지 미세 부양 → DF-1 순응 삽입 → 무게중심 상승 (행을 누르면 해당 시험 3D를 불러옵니다)","Zero starter block · Micro-wedge lift → DF-1 insert → CoG hoist (click a row to load its 3D replay)")}</span>
+        <span><strong>{t("전체 벽 접촉 · 충격","Total wall · Bump")}</strong> {pu.wallContactsTotal} · {pu.entryBumpsTotal}</span>
         <span><strong>{t("최대 인양 하중","Peak hoist")}</strong> {pu.peakHoistN} N</span>
-        <span><strong>{t("최대 기울기","Max tilt")}</strong> {pu.maxTiltDeg}°</span>
       </div>
       <div className={c.scroll}><table>
         <thead><tr>
@@ -121,7 +148,7 @@ export default function Study1211({en}:{en:boolean}){
           <th>{t("편심","CoG")}</th><th>{t("인양 높이 · 하중","Lift · Hoist")}</th><th>{t("기울기 · 밀림","Tilt · Slip")}</th>
           <th>{t("판정","Result")}</th><th>{t("시간","Time")}</th>
         </tr></thead>
-        <tbody>{pu.rows.map(r=><tr key={r.trial}>
+        <tbody>{pu.rows.map((r,idx)=><tr key={r.trial} onClick={()=>setPickupIdx(idx)} style={{cursor:"pointer",background:idx===pickupIdx?"#f1f3f2":undefined}}>
           <th>{r.trial}</th>
           <td>{itemNames[r.item_id]?.[+en]??`F0${r.item_id}`}</td>
           <td>{r.rear_gap_mm} mm · {r.side_gap_mm!=null?`${r.side_gap_mm} mm`:t("개방","open")}</td>
@@ -135,11 +162,33 @@ export default function Study1211({en}:{en:boolean}){
     </>}
 
     {tab==="drop"&&<>
+      <div className={c.inputs}>
+        <label className={c.grow}>{t("v1.2.11-drop 시험 선택","Select v1.2.11-drop trial")}
+          <select value={dropIdx} onChange={e=>setDropIdx(Number(e.target.value))}>
+            {dr.rows.map((r,idx)=><option key={r.trial} value={idx}>
+              {r.trial} · {itemNames[r.item_id]?.[+en]??`F0${r.item_id}`} · yaw {r.err_yaw_deg.toFixed(1)}° · CoG {(r.cog_shift_frac*100).toFixed(0)}% · {r.passed?"PASS":`FAIL (${r.gates_failed})`}
+            </option>)}
+          </select>
+        </label>
+        <div className={c.info}>
+          <span><strong>{itemNames[activeDr.item_id]?.[+en]??`F0${activeDr.item_id}`}</strong> · {activeDr.tyres} · yaw {activeDr.err_yaw_deg.toFixed(1)}°</span>
+          <span><strong>{t("목표→실제 벽 간격","Target → Final gap")}</strong> {activeDr.target_rear_gap_mm} → {activeDr.final_rear_gap_mm.toFixed(1)} mm</span>
+          <span><strong>{t("착지 비 · 기울기","Touchdown · Tilt")}</strong> {activeDr.touchdown_force_ratio.toFixed(2)}× · {activeDr.item_tilt_deg.toFixed(3)}°</span>
+          <span><strong>{t("판정","Status")}</strong> {activeDr.passed?"PASS":`FAIL (${activeDr.gates_failed})`}</span>
+        </div>
+      </div>
+      <StudyView
+        key={activeDr.asset}
+        asset={activeDr.asset}
+        en={en}
+        label={activeDr.trial}
+        category={activeDr.item_id===38?"건조기":"옷장"}
+        duration={activeDr.durationS}
+      />
       <div className={c.info}>
-        <span>{t("DF-1 인양 인계 → 연착지(≤ 1.00×mg) → 인출 → 벽 밀착 정렬","DF-1 takeover → Soft touchdown (≤ 1.00×mg) → Extract → Wall tuck-in")}</span>
+        <span>{t("DF-1 인양 인계 → 연착지(≤ 1.00×mg) → 인출 → 벽 밀착 정렬 (행을 누르면 해당 시험 3D를 불러옵니다)","DF-1 takeover → Soft touchdown (≤ 1.00×mg) → Extract → Wall tuck-in (click a row to load its 3D replay)")}</span>
         <span><strong>{t("벽 접촉 · 충격","Wall · Undock bump")}</strong> {dr.wallContactsTotal} · {dr.undockBumpsTotal}</span>
         <span><strong>{t("후방 간격 오차","Max rear gap err")}</strong> {dr.maxRearGapErrMm} mm</span>
-        <span><strong>{t("최대 기울기","Max tilt")}</strong> {dr.maxTiltDeg}°</span>
       </div>
       <div className={c.scroll}><table>
         <thead><tr>
@@ -147,7 +196,7 @@ export default function Study1211({en}:{en:boolean}){
           <th>{t("목표→실제 간격","Target → Final")}</th><th>{t("착지 비 · 각도","TD ratio · Yaw")}</th>
           <th>{t("기울기","Tilt")}</th><th>{t("판정","Result")}</th><th>{t("시간","Time")}</th>
         </tr></thead>
-        <tbody>{dr.rows.map(r=><tr key={r.trial}>
+        <tbody>{dr.rows.map((r,idx)=><tr key={r.trial} onClick={()=>setDropIdx(idx)} style={{cursor:"pointer",background:idx===dropIdx?"#f1f3f2":undefined}}>
           <th>{r.trial}</th>
           <td>{itemNames[r.item_id]?.[+en]??`F0${r.item_id}`}</td>
           <td>{r.err_yaw_deg.toFixed(1)}° · {(r.cog_shift_frac*100).toFixed(0)}% · {r.tyres}</td>

@@ -62,6 +62,8 @@ const SITE_IDS = Object.keys(names);
 const CAM_LABELS_KO = ["전방 RGB", "좌측 RGB", "우측 RGB", "후방 RGB"];
 const CAM_LABELS_EN = ["Front RGB", "Left RGB", "Right RGB", "Rear RGB"];
 const ACTIONS: Record<string, [string, string]> = {
+  pickupApproach: ["로봇 진입·장착", "Robot approach & dock"],
+  floorLift: ["가구 들어올리기", "Initial floor lift"],
   bedroom: ["침실 반출", "Bedroom exit"],
   handoff: ["창문 앞 인계", "Window handoff"],
   align: ["위치 정렬", "Aligning"],
@@ -78,6 +80,7 @@ const ACTIONS: Record<string, [string, string]> = {
   approach: ["도착 단지 진입", "Dest. gate approach"],
   open: ["후문 개방", "Open rear door"],
   platform: ["적재함 하역", "Platform unload"],
+  lobby: ["승강기 홀", "Lift lobby"],
   waitLift: ["승강기 호출 대기", "Wait elevator call"],
   doors: ["승강기 문 열림", "Lift doors"],
   board: ["승강기 탑승", "Lift boarding"],
@@ -85,6 +88,11 @@ const ACTIONS: Record<string, [string, string]> = {
   corridor: ["상층 복도 자율주행", "Corridor autonomous drive"],
   receive: ["세대 현관 인계", "Doorway handoff"],
   arrival: ["도착 침실 배치", "Room placement"],
+  roomAlign: ["실내 위치 정렬", "Room alignment"],
+  roomTurn: ["침대 방향 맞춤", "Room turn"],
+  roomLevel: ["침대 수평 복원", "Room levelling"],
+  roomSettle: ["침대 내려놓기", "Floor set-down"],
+  roomRelease: ["하차·장비 분리", "Set-down & undock"],
   separate: ["별도 인계", "Separate handoff"],
   entryGap: ["현관 통과 불가", "Facade blocked"],
   levelGap: ["단차 정지", "Level gap stop"],
@@ -187,7 +195,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       script = document.createElement("script");
       script.type = "module";
       script.dataset.journeyViewer = "true";
-      script.src = "/modular-robot/journey-viewer.js?v=1210";
+      script.src = "/modular-robot/journey-viewer.js?v=1211";
       script.onerror = () => script?.remove();
       document.body.append(script);
     }
@@ -354,7 +362,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   };
 
   const chapters = plan?.chapters || [];
-  const currentChapter = chapters.reduce((v, c) => (c.time <= time ? c.action : v), "bedroom");
+  const currentChapter = chapters.reduce((v, c) => (c.time <= time ? c.action : v), "pickupApproach");
   const isMacroRoad = currentChapter === "road" || currentChapter.endsWith("Terrain");
   const end = !!plan && time >= duration;
   const spawnedEvents = plan?.drive.events || [];
@@ -383,7 +391,8 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   };
 
   const stageSourceTag = useMemo(() => {
-    if (currentChapter === "bedroom") return en ? "Recorded bedroom" : "실측 침실 녹화";
+    if (["pickupApproach", "floorLift", "bedroom"].includes(currentChapter)) return en ? "Origin floor & lift" : "출발 바닥 상차·반출";
+    if (["roomSettle", "roomRelease"].includes(currentChapter)) return en ? "Dest. drop & undock" : "도착 바닥 하차·분리";
     if (["handoff", "align", "level", "sill", "window", "ladder", "sideLift", "lower", "stand", "turn", "load", "secure", "open", "unload", "separate"].includes(currentChapter)) {
       return en ? "Handoff stage" : "창호·인계 가정 무대";
     }

@@ -267,6 +267,7 @@ function replay(buffer,category) {
   const item=surface(/소파|침대|매트/.test(category)?'fabric':/TV|냉장|건조/.test(category)?'enamel':'walnut',0xd9dbdc);
   const materials={lift:steel,paving:surface('paving'),body:surface('enamel',0xe9eae9),plate:studioReflection(surface('plate'),2.4),rubber:finish('rubber'),tyre:finish('tyre'),hub:finish('hub'),
     enamel:finish('shell'),drive:finish('drive'),wall:surface('wall'),floor:surface(h.uid?'paving':'oak'),hit:surface('enamel',0xb25236),
+    wedge:studioReflection(new T.MeshStandardMaterial({color:0x3b86c4,metalness:.72,roughness:.26}),2.2),
     human:new T.MeshStandardMaterial({color:0x36505e,roughness:.72}),
     dog:new T.MeshStandardMaterial({color:0x9c6d42,roughness:.76}),
     cart:finish('drive')};
@@ -420,6 +421,7 @@ export function unpackStudy(buffer,index){
 
 const seriesKey=/^study129\/((?:scout|sweep|transfer)-\d{3})\/(\d{1,2})$/;
 const study1210Key=/^study1210\/((?:paired|align|exit|gate|link)-\d{3})\/(\d{1,2})$/;
+const study1211Key=/^study1211\/((?:pickup|drop)-\d{3})\/(\d{1,2})$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
   const s10=study1210Key.exec(asset);
@@ -438,7 +440,8 @@ export async function openView(host,key,category,signal) {
   const hardware=/^hardware\/(POD|DF1|H1|RAIL|EXTRA|folded)$/.test(key);
   const study=seriesKey.exec(live?key.slice(5):key);
   const s10=study1210Key.exec(live?key.slice(5):key);
-  const census=interactive||!!study||!!s10||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const s11=study1211Key.exec(live?key.slice(5):key);
+  const census=interactive||!!study||!!s10||!!s11||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
   if(interactive){
@@ -460,6 +463,9 @@ export async function openView(host,key,category,signal) {
   }else if(s10){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v1210/'+s10[1]+'.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(s10[2]));
+  }else if(s11){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v1211/'+s11[1]+'.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(s11[2]));
   }else if(hardware){
     [product]=await Promise.all([wiringModel(key,category,signal),loadSurfaces()]);
   }else if(original){

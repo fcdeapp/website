@@ -21,6 +21,10 @@ const stages:Record<string,string>={
   SIDE_0:"횡이동 조향",SIDE_1:"횡편차 보정",SLIDE:"정렬 수평 이동",HOME_0:"주행 복귀 조향",HOME_1:"주행 위치 복귀",
   LOWER:"잭 하강",
   load:"하중 안정화",steer:"바퀴 정렬",drive:"주행",turn:"수평 회전",settle:"자세 안정화",park:"정차",brake:"제동",
+  PIVOT_PULLOUT:"구석 인출",WEDGE_MICRO_LIFT:"마이크로 웨지 부양",DF1_COMPLIANT_INSERT:"DF-1 발끝 순응 삽입",
+  COG_LIFT:"무게중심 상승 인양",CARRIER_UNDERRIDE_SEAT:"4포드 언더라이드 안착",
+  ALIGN_DROP:"하차 지점 정렬",DF1_TAKEOVER_UNDOCK:"DF-1 인계 · 포드 분리",SOFT_TOUCHDOWN:"바닥 연착지",
+  DF1_EXTRACT:"DF-1 발끝 인출",WALL_TUCKIN:"벽 밀착 최종 배치",
 };
 const phases:Record<string,string>={
   "하중 안정화":"Load settling","바퀴 정렬":"Wheel alignment","수평 회전":"Turning","자세 안정화":"Settling","주행":"Travel",
@@ -32,6 +36,10 @@ const phases:Record<string,string>={
   "정렬 완료 · 인계":"Aligned · handoff","선회 조향 준비":"Pre-turn steer","편심 회전":"Eccentric turn",
   "정면 각도 정렬":"Heading align","횡이동 조향":"Crab steer","횡편차 보정":"Lateral shift","정렬 수평 이동":"Align slide",
   "주행 복귀 조향":"Home steer","주행 위치 복귀":"Return to drive","잭 하강":"Lowering jacks",
+  "구석 인출":"Alcove pullout","마이크로 웨지 부양":"Micro-wedge lift","DF-1 발끝 순응 삽입":"DF-1 compliant insert",
+  "무게중심 상승 인양":"CoG hoist lift","4포드 언더라이드 안착":"4-pod underride seat",
+  "하차 지점 정렬":"Drop alignment","DF-1 인계 · 포드 분리":"DF-1 takeover & undock","바닥 연착지":"Soft floor touchdown",
+  "DF-1 발끝 인출":"DF-1 toe extract","벽 밀착 최종 배치":"Rear-wall tuck-in",
 };
 const format=(s:number)=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
@@ -44,7 +52,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=1210";
+    const path="/modular-robot/study-v126.js?v=1211";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
