@@ -66,6 +66,7 @@ for (const version of ["v124", "v125"]) test(version + " Cycles stills match fra
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
   assert.ok(files.every((x) => x === path.join("journey", "sofa-35mm.mp4") ||
+    /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||
     x === path.join("journey", "v125", "renders", "onebailey.mp4") ||
     x === path.join("journey", "v124", "renders", "onebailey.mp4") ||
     /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));

@@ -6,6 +6,11 @@ import c from "./study.module.css";
 
 type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void};
 const stages:Record<string,string>={
+  ACQUIRE:"초기 위치 확인",ENTER:"승강기 진입",SETTLE:"정차 확인",ARRIVED:"진입 완료",REAR_CLEARANCE:"후방 확인",
+  REVERSE:"후진",YIELD_REAR:"후방 보행자 대기",EXIT_HOLD:"하차 후 대기",EXITED:"후진 완료",BLOCKED:"통로 막힘",
+  YIELD:"통로 확보 대기",EXPLORE:"탐색",WAIT_HELP:"도움 대기",APPROACH:"접근",FOUND:"목표 확인",OBSERVE:"관찰",
+  NO_FRONTIER:"탐색 경계 없음",REPLAN:"경로 재계산",HALT:"정지",RESCAN:"재탐색",TRACK:"경로 추종",
+  AT_STANDOFF:"이격 정차",AMBIGUOUS:"판별 보류",NO_VIEW:"시야 미확보",NEAR_FIELD:"근거리 확인",
   load:"하중 안정화",steer:"바퀴 정렬",drive:"주행",turn:"수평 회전",settle:"자세 안정화",park:"정차",brake:"제동",
 };
 const phases:Record<string,string>={
@@ -24,7 +29,7 @@ export default function StudyView({asset,en,label,category="",duration=0}:{asset
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=127";
+    const path="/modular-robot/study-v126.js?v=128";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -63,7 +68,7 @@ export default function StudyView({asset,en,label,category="",duration=0}:{asset
           <button aria-label={t("배율 초기화","Reset zoom")} onClick={()=>setZoom(view.scale(0))}>{Math.round(zoom*100)}%</button>
           <button aria-label={t("확대","Zoom in")} onClick={()=>setZoom(view.scale(1.25))}><Plus size={16}/></button>
         </div>
-        {phase&&<span className={c.phase}>{en?phases[stages[phase]??phase]??phase:stages[phase]??phase}</span>}
+        {phase&&<span className={c.phase}>{en?phases[stages[phase]??phase]??phase.replaceAll('_',' ').toLowerCase():stages[phase]??phase}</span>}
       </>}
     </div>
     {duration>0&&<div className={c.play}>

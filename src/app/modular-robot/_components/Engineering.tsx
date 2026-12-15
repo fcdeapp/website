@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { CircuitBoard, Box, Layers3, Receipt, Plus } from "lucide-react";
 import IslandDock from "./IslandDock";
-import Hardware126 from "./Hardware126";
+import dynamic from "next/dynamic";
+import Hardware128 from "./Hardware128";
 import Electronics122 from "./Electronics122";
 import e from "../_data/engineering.json";
 import s from "../robot.module.css";
@@ -35,11 +36,13 @@ function Stage({ steps, en }: { steps: [string, string, boolean][]; en: boolean 
   );
 }
 
+const Hardware126=dynamic(()=>import("./Hardware126"));
 export default function Engineering({ lang, onScene, earlier=false }: { earlier?:boolean;lang: "ko" | "en"; onScene:(site:string,frame:number)=>void }) {
   const en = lang === "en";
   const t = (ko: string, eng: string) => (en ? eng : ko);
   const won = (v: number) => (en ? `KRW ${v.toLocaleString("en-US")}` : `${v.toLocaleString("ko-KR")}원`);
   const { pcb, exterior, materials, cost, requirements: req } = e;
+  const [archive,showArchive]=useState(false);
   const [exteriorView, setExteriorView] = useState("folded");
   const exteriorViews = [
     { id: "folded", name: t("접힘", "Folded") },
@@ -180,13 +183,13 @@ export default function Engineering({ lang, onScene, earlier=false }: { earlier?
 
   if(!earlier) return <section id="engineering" className={s.section}>
     <div className={s.sectionHeading}><h2>{t("현장에서 자주 묻는 질문","Questions from moving crews")}</h2></div>
-    <Hardware126 en={en}/>
+    <Hardware128 en={en}/>
     <div className={c.study+" "+c.faq}>
       {[
         [t("1톤 트럭에 실을 수 있나요?","Can we load it into a one-ton truck?"),
          t("차종마다 적재함과 인계판 높이가 다릅니다. 1.2.7에서 가구 93종을 트럭 5종에 배치하니 기본 높이에서는 후보가 남지 않았습니다. 25 mm 높인 별도 계산에서는 465개 중 389개가 남았습니다. 실제 상하차는 추가 시험이 필요합니다.","Bed and bridge heights vary by truck. For 93 items and five trucks, no candidate cleared the original height in 1.2.7. Raising the reference by 25 mm left 389 of 465 static candidates. Loading still needs testing.")],
         [t("사다리차 없이 승강기만 써도 되나요?","Can we use the lift alone?"),
-         t("가구와 승강기 모델의 837개 조합 중 B5 방식으로 383건이 통과했습니다. 열린 문 앞에서 출발한 모의시험입니다. 현장에서는 복도 회전 공간과 문 폭, 내부 깊이, 보호재 두께를 따로 확인해야 합니다.","B5 passed 383 of 837 item and lift combinations in simulation, starting at an open door. Check corridor turns, door width, cabin depth and padding on site.")],
+         t("1.2.7에서 가구와 승강기 모델의 837개 조합 중 B5 방식으로 383건이 통과했습니다. 열린 문 앞에서 출발한 모의시험입니다. 현장에서는 복도 회전 공간과 문 폭, 내부 깊이, 보호재 두께를 따로 확인해야 합니다.","In 1.2.7, B5 passed 383 of 837 item and lift combinations in simulation, starting at an open door. Check corridor turns, door width, cabin depth and padding on site.")],
         [t("한 번 충전하면 몇 집까지 작업할 수 있나요?","How many jobs can we do on one charge?"),
          t("배터리 용량과 가구 무게에 따른 실제 사용 시간을 시험한 뒤에야 하루 작업량을 산정할 수 있습니다.","Battery capacity and runtime under load need testing before we can estimate jobs per charge.")],
         [t("작업 중에 고장 나면 어떻게 하나요?","What happens if the equipment fails?"),
@@ -196,6 +199,9 @@ export default function Engineering({ lang, onScene, earlier=false }: { earlier?
         [t("가구를 옮기기 전에 사람이 할 일은 무엇인가요?","What does the crew need to prepare?"),
          t("가구에 따라 미리 기울이거나 받침을 놓고 세우는 작업이 필요합니다. 시험에서 가정한 준비 인원은 0~2명이며 실제 작업 인원과 소요 시간은 확인 전입니다.","Some loads need manual tilting, blocking or standing upright. The trials assumed zero to two people for setup. Actual staffing and time remain unverified.")],
       ].map(([q,a])=><details key={q}><summary>{q}<Plus aria-hidden size={18}/></summary><div><p>{a}</p></div></details>)}
+      <details onToggle={e=>showArchive(e.currentTarget.open)}><summary>{t("이전 전장과 외피 설계 · 1.2.6","Earlier electronics and enclosure · 1.2.6")}<Plus aria-hidden size={18}/></summary>
+        {archive&&<div><Hardware126 en={en}/></div>}
+      </details>
       <details><summary>{t("이전 전장과 외피 설계 · 1.2.2","Earlier electronics and enclosure · 1.2.2")}<Plus aria-hidden size={18}/></summary>
         <div><Electronics122 en={en} onScene={onScene}/></div>
       </details>

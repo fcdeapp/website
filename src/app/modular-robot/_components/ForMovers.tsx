@@ -2,11 +2,11 @@ import {useState} from "react";
 import {Plus} from "lucide-react";
 import trials from "../../../../public/modular-robot/journey/v125/replay.json";
 import {names} from "../_data/siteNames";
-import summary from "../_data/v127.json";
-import {baseline,joint} from "../_data/study127";
+import summary from "../_data/v128.json";
 import {crossingCount,medianCrossing as median} from "../_data/current";
 import c from "./movers.module.css";
 
+const {fresh_base:baseline,fresh:joint}=summary.entry;
 const sites=(Object.keys(trials.cases) as (keyof typeof trials.cases)[])
   .sort((a,b)=>trials.cases[a].width-trials.cases[b].width);
 
@@ -75,12 +75,12 @@ export default function ForMovers({en}:{en:boolean}) {
       <p className={c.contact}>{t("메일로 참여 의사를 남겨 주세요. 시험 일정은 미정입니다.","Email us to register interest. Trial dates are pending.")}<br/>support@fcde.app</p>
     </div>
     <div className={c.study}>
-      <h3>{t("가구와 로봇의 승강기 진입","Lift entry with furniture and pods")}</h3>
+      <h3>{t("옷장을 실은 채 승강기 진입","Lift entry with furniture and pods")}</h3>
       <dl className={c.metrics}>
-        <div><dt>{t("방향 고정 · B1","Fixed direction · B1")}</dt><dd>{baseline.passed}/{baseline.total}</dd></div>
-        <div><dt>{t("회전과 하중 배분 · B5","Turning and load planning · B5")}</dt><dd>{joint.passed}/{joint.total}</dd></div>
+        <div><dt>{t("보정 전","Before correction")}</dt><dd>{baseline.passed}/{baseline.total}</dd></div>
+        <div><dt>{t("보정 후","After correction")}</dt><dd>{joint.passed}/{joint.total}</dd></div>
       </dl>
-      <p>{t("가구 93종과 승강기 모델 9개를 조합했습니다. B5에서 14건 더 통과했습니다. 정차 후 가구와 장치가 사방과 위로 15 mm 이상 여유를 확보해야 합니다. 실제 작업 시간과 필요 인원은 현장 비교 전입니다.","Across 93 items and nine lift models, B5 passed 14 more cases. The load and equipment need at least 15 mm of clearance on all sides and above at rest. Crew time and staffing still need field comparisons.")}</p>
+      <p>{t("74.81 kg 옷장을 싣고 승강기 모델 9개에서 빈 통로와 보행자 횡단을 시험했습니다. 별도로 상자가 길을 막은 9건은 모두 대기했습니다. 층간 이동과 작업 시간 단축은 검증 전입니다.","A 74.81 kg wardrobe entered nine model lifts on clear paths and with a crossing pedestrian. All nine separate box trials waited. Floor changes and time savings remain unverified.")}</p>
       <h3>{t("침대 한 대의 침실 반출 · 1.2.5","One bed through a doorway · 1.2.5")}</h3>
       <dl className={c.metrics}>
         <div><dt>{t("문 통과 시간 중앙값","Median crossing time")}</dt><dd>{median.toFixed(2)}<small>{t("초"," s")}</small></dd></div>

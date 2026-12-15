@@ -1,12 +1,12 @@
 "use client";
 
 import {useEffect,useRef,type MouseEvent} from "react";
-import {joint} from "../_data/study127";
+import summary from "../_data/v128.json";
 import Help from "./Help";
 import {introMotion} from "./introMotion";
 import c from "./experience.module.css";
 
-const studio="/modular-robot/journey/v126/studio/";
+const studio="/modular-robot/journey/v128/studio/";
 const last=60;
 
 // All views are Cycles renders of the same rig. Prefetch a sparse set first
@@ -141,7 +141,7 @@ export default function Intro({en}:{en:boolean}) {
       <div className={c.copy}>
         <h1>{t("이 가구, 승강기에","Will it fit")}<br/>{t("들어갈까요?","in the lift?")}</h1>
         <p>{t("이삿날 들고 나가기 전에, 우리 팀이 옮길 가구와 단지를 골라 경로를 확인해 보세요.","Check the route for your crew’s furniture and building before moving day.")}</p>
-        <small>{t("승강기 모델 9개 · 가구 93종 · B5 통과 ","9 lift models · 93 items · B5 passed ")}{joint.passed}/{joint.total}</small>
+        <small>{t("옷장 한 대 · 승강기 진입 모의시험 ","One wardrobe · simulated lift entries ")}{summary.entry.fresh.passed}/{summary.entry.fresh.total}</small>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
           <a className={c.compare} href="#crew-comparison" onClick={()=>{
@@ -150,8 +150,8 @@ export default function Intro({en}:{en:boolean}) {
           }}>{t("우리 팀과 비교","Compare crew time")}</a>
           <Help floating label={t("들소 소개","About Deulso")}>
             <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다. 포장과 배치에 쓸 시간이 얼마나 늘어나는지는 현장에서 비교할 예정입니다.","Deulso is a robot in development for moving crews. We want to test whether supporting a bed during a lift gives crews more time for packing and placement.")}</p>
-            <p>{t("1.2.7의 B5 방식은 이동 경로와 하중 배분을 함께 정합니다. 승강기 치수는 시뮬레이션용이며 현장 실측이 필요합니다.","B5 in study 1.2.7 plans the route and load distribution together. Lift dimensions are for simulation and require site measurements.")}</p>
-            <p>{t("1.2.6 벨트 구동 모듈의 외피를 렌더링했습니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","This render shows the 1.2.6 belt-driven pod. Finishes and movement are illustrative, pending assembly.")}</p>
+            <p>{t("승강기 9개 모델에서 빈 통로와 보행자 횡단을 각각 시험했습니다. 상자가 길을 막은 9건은 진입하지 않고 대기했습니다.","Nine lifts were tested with clear paths and crossing pedestrians. All nine separate box trials stopped short of entry.")}</p>
+            <p>{t("1.2.8 벨트 구동 모듈의 외피를 렌더링했습니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","This render shows the 1.2.8 belt-driven pod. Finishes and movement are illustrative, pending assembly.")}</p>
           </Help>
         </div>
       </div>
