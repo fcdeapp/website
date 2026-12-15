@@ -9,6 +9,7 @@ import Truck122 from "./Truck122";
 import FullMove, {RenderPreview} from "./FullMove";
 import release from "../_data/current";
 import Hardware128 from "./Hardware128";
+import Study129 from "./Study129";
 import Study128 from "./Study128";
 import Study127 from "./Study127";
 import Study126, {type Topic} from "./Study126";
@@ -40,7 +41,7 @@ const base = "/modular-robot/journey/";
 export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:number)=>void;lang:"ko"|"en";scene?:{site:string;frame:number}}) {
   const en = lang === "en";
   const t = (ko:string, english:string) => en ? english : ko;
-  const [showcase,setShowcase] = useState<Topic|Showcase|"live"|"legacy127"|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
+  const [showcase,setShowcase] = useState<Topic|Showcase|"live"|"legacy128"|"legacy127"|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
   const [hardware,setHardware] = useState(!!scene);
   const [recordSite,setRecordSite] = useState(scene?.site??"apgujeong");
   const [initialFrame,setInitialFrame] = useState(scene?.frame??1);
@@ -75,13 +76,14 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
       </div>
       <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
         <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-        <p>{t("이사 전 과정은 1.2.5 침대 반출과 이전 차량 동작을 1.2.7 서울 도로 경로에 연결한 예시입니다. 구간별 시험에서는 1.2.8 기록을 재생하고 실시간 시험에서는 장애물을 바꿀 수 있습니다.","Full move combines the 1.2.5 bed example and earlier vehicle movements with the 1.2.7 Seoul routes. Use Trial replays for 1.2.8 recordings or Live trial to change obstacles.")}</p>
+        <p>{t("이사 전 과정은 1.2.5 침대 반출과 이전 차량 동작을 1.2.7 서울 도로 경로에 연결한 예시입니다. 구간별 시험에서는 1.2.9의 승강기 진입과 H1 탐색을 재생합니다. 실시간 시험은 1.2.8 옷장 경로에 장애물을 추가합니다.","Full move combines the 1.2.5 bed example and earlier vehicle movements with the 1.2.7 Seoul routes. Trial replays use 1.2.9. Live trial adds obstacles to the 1.2.8 wardrobe path.")}</p>
         <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지","Sites")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
       </Help>
     </div>
     {showcase==="move" ? <FullMove en={en} onRoute={setPair} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
       inspect={id=>{setPreview(id);setShowcase("fleet");menu.current?.scrollIntoView({block:"start"})}}/> :
-      showcase==="runs"||showcase==="live"?<Study128 key={showcase} live={showcase==="live"} en={en} initialSite={pair.from}/> :
+      showcase==="runs"?<Study129 en={en} initialSite={pair.from}/> :
+      showcase==="legacy128"||showcase==="live"?<Study128 key={showcase} live={showcase==="live"} en={en} initialSite={pair.from}/> :
       showcase==="legacy127"||showcase==="products"?<Study127 key={showcase} product={showcase==="products"} en={en} initialSite={pair.from}/> :
       showcase==="legacy"||showcase==="legacyProducts"?<Study126 key={showcase} topic={showcase==="legacy"?"runs":"products"} en={en} initialSite={pair.from} initialVehicle={vehicles.truck+1}/> :
       showcase==="hardware"?<Hardware128 en={en} initial="mount"/> :
@@ -93,6 +95,7 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
     {showcase!=="move"&&<details className={z.archive}>
       <summary>{t("이전 버전 비교","Previous versions")}</summary>
       <div className={z.links}>
+        <button onClick={()=>{setShowcase("legacy128");menu.current?.scrollIntoView()}}>1.2.8 · {t("옷장 후진·탐색·트럭 접근","Reversing, search and truck approach")}</button>
         <button onClick={()=>{setShowcase("legacy127");menu.current?.scrollIntoView()}}>1.2.7 · {t("승강기 진입 비교","Lift comparisons")}</button>
         <button onClick={()=>{setShowcase("legacy");menu.current?.scrollIntoView()}}>1.2.6 · {t("구간별 시험","Trial replays")}</button>
         <button onClick={()=>{setShowcase("legacyProducts");menu.current?.scrollIntoView()}}>1.2.6 · {t("제품별 시험","Item trials")}</button>
@@ -192,7 +195,7 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
     if (!script) {
       script = document.createElement("script");
       script.type = "module";
-      script.src = "/modular-robot/journey-viewer.js";
+      script.src = "/modular-robot/journey-viewer.js?v=129";
       script.dataset.journeyViewer = "true";
       script.onerror = () => {script?.remove();failed();};
       document.body.append(script);

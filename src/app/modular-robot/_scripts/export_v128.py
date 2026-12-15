@@ -120,8 +120,8 @@ def electrical():
     (HW/'wiring.json').write_bytes(encode(data))
 
 
-def write_run(record,header,time,stages,frames,solids):
-    assert len(time)>1 and np.all(np.diff(time)>0)
+def encode_run(record,header,time,stages,frames,solids):
+    assert len(time)>=1 and np.all(np.diff(time)>0)
     assert frames.shape==(len(time),header['nb'],7) and np.isfinite(frames).all()
     header.update(n=len(time),uid=record['uid'],meshes=[])
     raw=encode(header)
@@ -129,10 +129,14 @@ def write_run(record,header,time,stages,frames,solids):
     clock=np.zeros((len(time),9),dtype='<f4')
     clock[:,0]=time
     clock[:,1]=stages
+    return struct.pack('<I',len(raw))+raw+b''.join(np.asarray(v,dtype='<f4').tobytes() for v in (clock,frames,solids))
+
+
+def write_run(record,header,time,stages,frames,solids):
+    data=encode_run(record,header,time,stages,frames,solids)
     with (OUT/'runs'/(record['uid']+'.bin')).open('wb') as f,gzip.GzipFile(
             fileobj=f,mode='wb',mtime=0,compresslevel=5) as dst:
-        dst.write(struct.pack('<I',len(raw))+raw)
-        for v in (clock,frames,solids):dst.write(np.asarray(v,dtype='<f4').tobytes())
+        dst.write(data)
     return dict(**record,samples=len(time),seconds=round(float(time[-1]),4))
 
 
@@ -148,7 +152,12 @@ def carry(path,batch):
     r=obj(path/'result.json')
     assert r['sku']==57 and r['seat']==0
     z=arrays(path/'replay.npz')
-    model=mj.MjModel.from_xml_string(gzip.decompress(verified(path/'model.xml.gz')).decode())
+    return write_run(*carry_data(r,z,verified(path/'model.xml.gz'),batch,identifier(path)))
+
+
+def carry_data(r,z,model_bytes,batch,uid):
+    assert r['sku']==57 and r['seat']==0
+    model=mj.MjModel.from_xml_string(gzip.decompress(model_bytes).decode())
     data=mj.MjData(model)
     t=z['time']
     frames=np.empty((len(t),model.nbody,7),dtype='<f4')
@@ -163,7 +172,8 @@ def carry(path,batch):
         assert np.allclose(frames[:,body,k],signals['item_'+axis],atol=.003)
     labels=[label for at,label in r['modes']]
     stages=np.searchsorted([at for at,label in r['modes']],t+1e-6,side='right')-1
-    assert min(stages)>=0 and labels[stages[-1]]==r['mode']
+    assert min(stages)>=0 and (labels[stages[-1]]==r['mode'] or (len(t)==1 and r['mode']=='TRACKING_STOP'))
+    if len(t)==1 and r['mode']=='TRACKING_STOP':labels=['TRACKING_STOP'];stages=[0]
     solids,roles=[],[]
     for i in range(model.ngeom):
         g=model.geom(i)
@@ -178,11 +188,11 @@ def carry(path,batch):
     assert hashlib.sha256(original).hexdigest()==product['glb_sha256']
     header=dict(nb=model.nbody,item=body,labels=labels,finishes=roles,
                 cargo=dict(id=57,origin=product['origin_mm'],order=[0,1,2],height=1.76))
-    record=dict(uid=identifier(path),batch=batch,site=r['site'],kind=r['kind'],result=r['mode'],
+    record=dict(uid=uid,batch=batch,site=r['site'],kind=r['kind'],result=r['mode'],
                 passed=r['passed'],blocked=r['safe_block'],seed=r['seed'],error=value(r['track_rms_mm']),
                 reverse=value(r.get('exit_path_rms_mm')),slip=value(r['slip_mm']),
                 waited=r['yielded'],resumed=r['resumed'],changes=[[round(at,3),label] for at,label in r['modes']])
-    return write_run(record,header,t,stages,frames,solids)
+    return record,header,t,stages,frames,solids
 
 
 def strips(layout,track):
@@ -204,6 +214,10 @@ def strips(layout,track):
 def helper(path,layout=None,batch='dock'):
     r=obj(path)
     z=arrays(path.with_suffix('.npz'))
+    return write_run(*helper_data(r,z,layout,batch,identifier(path)))
+
+
+def helper_data(r,z,layout,batch,uid):
     dock=layout is None
     tracks=z['states' if dock else 'track']
     t=tracks[:,0]
@@ -244,10 +258,10 @@ def helper(path,layout=None,batch='dock'):
         result=r['result']
         metrics=dict(error=value(r['cross_rmse_m']*1000) if r['cross_rmse_m'] is not None else None,
                      wait=r['yield_s'],passed=r['success'])
-    record=dict(uid=identifier(path),batch=batch,site=r.get('site'),vehicle=vehicle,kind=kind,
+    record=dict(uid=uid,batch=batch,site=r.get('site'),vehicle=vehicle,kind=kind,
                 result=result,seed=r['seed'],**metrics)
     header=dict(nb=frames.shape[1],item=1,labels=labels,finishes=roles,helper=context)
-    return write_run(record,header,t,stages,frames,solids)
+    return record,header,t,stages,frames,solids
 
 
 def studies():

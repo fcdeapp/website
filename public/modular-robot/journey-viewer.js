@@ -31,7 +31,7 @@ class JourneyViewer extends HTMLElement {
     if (['replay','through','move','product'].includes(mode)) {
       const prepare=async()=>{
         if (mode==='move') {
-          const {prepareMove} = await import('./move-v123.js');
+          const {prepareMove} = await import('./move-v123.js?v=129');
           return prepareMove(read,signal,site,this.dataset.destination,this.dataset.truck,this.dataset.ladder);
         }
         if (mode==='product') {

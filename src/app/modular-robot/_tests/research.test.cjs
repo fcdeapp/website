@@ -98,10 +98,13 @@ test("Pages preparation serves robot with and without a trailing slash", () => {
     fs.mkdirSync(src);
     fs.writeFileSync(path.join(src, "index.html"), "home");
     fs.writeFileSync(path.join(src, "modular-robot.html"), "robot");
+    fs.mkdirSync(path.join(src, "modular-robot"));
+    fs.writeFileSync(path.join(src, "modular-robot/detail.html"), "detail");
     require(path.join(root, "scripts/prepare-pages.cjs")).preparePages({
       source: src,
       destination: path.join(temp, "publish"),
     });
+    assert.equal(fs.readFileSync(path.join(temp, "publish/modular-robot/detail/index.html"), "utf8"), "detail");
     assert.equal(
       fs.readFileSync(
         path.join(temp, "publish/modular-robot/index.html"),

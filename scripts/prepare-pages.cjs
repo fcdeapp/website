@@ -87,6 +87,7 @@ function preparePages({ source, destination, maxFileBytes = MAX_FILE_BYTES, maxS
   for (const [page, index] of [
     ['daewanggorae/support.html', 'daewanggorae/support/index.html'],
     ['modular-robot.html', 'modular-robot/index.html'],
+    ['modular-robot/detail.html', 'modular-robot/detail/index.html'],
   ]) {
     if (files.includes(page) && !files.includes(index)) {
       aliases.push([page, index]);

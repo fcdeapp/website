@@ -2,11 +2,11 @@ import {useState} from "react";
 import {Plus} from "lucide-react";
 import trials from "../../../../public/modular-robot/journey/v125/replay.json";
 import {names} from "../_data/siteNames";
-import summary from "../_data/v128.json";
+import summary from "../_data/v129.json";
 import {crossingCount,medianCrossing as median} from "../_data/current";
 import c from "./movers.module.css";
 
-const {fresh_base:baseline,fresh:joint}=summary.entry;
+const {original,revised}=summary.controllers;
 const sites=(Object.keys(trials.cases) as (keyof typeof trials.cases)[])
   .sort((a,b)=>trials.cases[a].width-trials.cases[b].width);
 
@@ -77,10 +77,10 @@ export default function ForMovers({en}:{en:boolean}) {
     <div className={c.study}>
       <h3>{t("옷장을 실은 채 승강기 진입","Lift entry with furniture and pods")}</h3>
       <dl className={c.metrics}>
-        <div><dt>{t("보정 전","Before correction")}</dt><dd>{baseline.passed}/{baseline.total}</dd></div>
-        <div><dt>{t("보정 후","After correction")}</dt><dd>{joint.passed}/{joint.total}</dd></div>
+        <div><dt>{t("기존 제어","Original")}</dt><dd>{original.join("/")}</dd></div>
+        <div><dt>{t("수정 제어","Revised")}</dt><dd>{revised.join("/")}</dd></div>
       </dl>
-      <p>{t("74.81 kg 옷장을 싣고 승강기 모델 9개에서 빈 통로와 보행자 횡단을 시험했습니다. 별도로 상자가 길을 막은 9건은 모두 대기했습니다. 층간 이동과 작업 시간 단축은 검증 전입니다.","A 74.81 kg wardrobe entered nine model lifts on clear paths and with a crossing pedestrian. All nine separate box trials waited. Floor changes and time savings remain unverified.")}</p>
+      <p>{t("74.81 kg 옷장을 실은 채 승강기 앞 1.8 m에서 출발했습니다. 9개 단지 모델마다 위치와 각도를 121가지로 바꿨습니다. 두 방식 모두 936건은 출발 편차 때문에 첫 10 ms에 멈췄습니다.","With a 74.81 kg wardrobe, each of nine lifts was tested from 121 poses at 1.8 m. Both controllers stopped within 10 ms on 936 starts due to initial misalignment.")}</p>
       <h3>{t("침대 한 대의 침실 반출 · 1.2.5","One bed through a doorway · 1.2.5")}</h3>
       <dl className={c.metrics}>
         <div><dt>{t("문 통과 시간 중앙값","Median crossing time")}</dt><dd>{median.toFixed(2)}<small>{t("초"," s")}</small></dd></div>
@@ -95,6 +95,7 @@ export default function ForMovers({en}:{en:boolean}) {
         <summary>{t("설계 사양","Design specifications")}<Plus aria-hidden size={18}/></summary>
         <div>
           <dl className={c.specs}>{specs.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+          <p><a href={"/modular-robot/detail/"+(en?"?lang=en":"")}>{t("부품 견적과 조립 순서 보기","View parts and assembly")}</a></p>
           <p>{t("연구 버전 ","Research revision ")}{summary.version}{t("은 설계와 시뮬레이션 기록을 구분하는 번호입니다."," identifies the design and simulation records.")}</p>
         </div>
       </details>

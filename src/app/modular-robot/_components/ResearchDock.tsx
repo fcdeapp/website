@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from "react";
 import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
 import {BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3,X} from "lucide-react";
 import {BedroomRenders} from "./FullMove";
+import Study129,{Results129} from "./Study129";
 import Study128,{Results128} from "./Study128";
 import Results127 from "./Results127";
 import Study127 from "./Study127";
@@ -18,6 +19,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
   const labels=en?["Bed lift","Trial results","Field FAQ","Past designs"]:["침대 기립","시험 결과","현장 질문","이전 설계"];
   const titles=en?["Raising the bed","Latest trial results","Field FAQ and hardware","Earlier designs and build reviews"]:
     ["침대가 일어서는 순간","최신 시험 결과","현장 질문과 하드웨어 설계","이전 설계와 제작 검토"];
+  const [prior,showPrior]=useState(false);
   const [earlier,showEarlier]=useState(false);
   const [archive,showArchive]=useState(false);
   const [active,open]=useState(-1);
@@ -64,8 +66,12 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
           <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
           {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
             active===1?<section id="latest">
-              <Results128 en={en}/>
-              <div id="motion" style={{scrollMarginTop:100}}><Study128 en={en}/></div>
+              <Results129 en={en}/>
+              <div id="motion" style={{scrollMarginTop:100}}><Study129 en={en}/></div>
+              <details className={z.archive} onToggle={e=>showPrior(e.currentTarget.open)} open={prior}>
+                <summary>{en?"Wardrobe entry, reversing and H1 · 1.2.8":"옷장 진입과 후진, H1 · 1.2.8"}</summary>
+                {prior&&<><Results128 en={en}/><Study128 en={en}/></>}
+              </details>
               <details className={z.archive} onToggle={e=>showEarlier(e.currentTarget.open)} open={earlier}>
                 <summary>{en?"Lift comparisons · 1.2.7":"승강기 진입 비교 · 1.2.7"}</summary>
                 {earlier&&<><Results127 en={en}/><Study127 en={en}/></>}

@@ -6,7 +6,7 @@ import c from "./study.module.css";
 
 type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void};
 const stages:Record<string,string>={
-  ACQUIRE:"초기 위치 확인",ENTER:"승강기 진입",SETTLE:"정차 확인",ARRIVED:"진입 완료",REAR_CLEARANCE:"후방 확인",
+  TRACKING_STOP:"출발 편차로 정지",ACQUIRE:"초기 위치 확인",ENTER:"승강기 진입",SETTLE:"정차 확인",ARRIVED:"진입 완료",REAR_CLEARANCE:"후방 확인",
   REVERSE:"후진",YIELD_REAR:"후방 보행자 대기",EXIT_HOLD:"하차 후 대기",EXITED:"후진 완료",BLOCKED:"통로 막힘",
   YIELD:"통로 확보 대기",EXPLORE:"탐색",WAIT_HELP:"도움 대기",APPROACH:"접근",FOUND:"목표 확인",OBSERVE:"관찰",
   NO_FRONTIER:"탐색 경계 없음",REPLAN:"경로 재계산",HALT:"정지",RESCAN:"재탐색",TRACK:"경로 추종",
@@ -29,7 +29,7 @@ export default function StudyView({asset,en,label,category="",duration=0}:{asset
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=128";
+    const path="/modular-robot/study-v126.js?v=129";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);

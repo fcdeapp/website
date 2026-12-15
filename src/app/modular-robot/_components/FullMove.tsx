@@ -158,12 +158,15 @@ const actions:Record<string,string[]> = {
   separate:["별도 인계","Separate handoff"],
   dispatch:["출차 준비","Departure"],departure:["단지 출차","Leaving the complex"],approach:["도착 단지 진입","Entering the complex"],arrive:["하역 위치 인계","Transfer to unloading area"],
   open:["후문 열기","Opening the truck"],unload:["트럭 하차","Unloading"],platform:["승강대 하강","Lowering the platform"],
-  lobby:["로비 진입","Lobby"],board:["승강기 탑승","Boarding"],doors:["승강기 문","Lift doors"],elevator:["승강기 상승","Lift ascent"],
+  walkway:["하차 후 이동","From the truck"],entrance:["공동현관 통과","Building entrance"],
+  lobbyTurn:["통로 회전","Turning in the passage"],entryGap:["공동현관 앞 정지","Closed entry"],levelGap:["단차 앞 정지","Stop at level change"],
+  lobby:["승강기 홀","Lift lobby"],waitLift:["탑승 대기","Waiting for the lift"],
+  board:["승강기 탑승","Boarding"],doors:["승강기 문","Lift doors"],elevator:["승강기 상승","Lift ascent"],
   exit:["승강기 하차","Leaving the lift"],corridor:["복도 이동","Hallway"],receive:["침실 인계","Handoff"],
   arrival:["침실 반입","Bedroom entry"],roomAlign:["실내 위치 정렬","Positioning in the room"],roomTurn:["침대 방향 맞춤","Turning the bed"],
   roomLevel:["침대 수평 복원","Levelling the bed"],roomSettle:["침대 내려놓기","Setting down the bed"],end:["배치 예시 완료","Placement example complete"],
 };
-const stops=["bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","elevator","arrival"];
+const stops=["bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","walkway","levelGap","entryGap","entrance","lobby","board","elevator","arrival"];
 const site=(id:string)=>data.sites.find(row=>row.site===id)!;
 
 const renderPath="/modular-robot/journey/v125/renders/";
@@ -308,7 +311,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       script=document.createElement("script");
       script.type="module";
       script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js";
+      script.src="/modular-robot/journey-viewer.js?v=129";
       script.onerror=()=>script?.remove();
       document.body.append(script);
     }
@@ -335,7 +338,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const chapters=plan?.chapters??[];
   const at=(action:string)=>chapters.find(c=>c.action===action)?.time??0;
   const chapter=chapters.reduce((v,c)=>c.time<=time?c.action:v,"bedroom");
-  const jumps=stops.filter(id=>chapters.some(c=>c.action===id));
+  const jumps=stops.filter(id=>chapters.some(c=>c.action===id)).sort((a,b)=>at(a)-at(b));
   const roadStart=at("road"),roadEnd=at("destinationTerrain");
   const road=chapter==="road";
   const f=plan?clamp((time-roadStart-1.35)/(roadEnd-roadStart-2.7)):0;
@@ -350,12 +353,20 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const magnification=closeUp?detailZoom:zoom;
   const adjust=closeUp?setDetailZoom:setZoom;
   const terrain=chapter==="originTerrain"?0:chapter==="destinationTerrain"?1:null;
+  const landing=chapter==="entryGap"?t("현관 통과 불가 · 별도 인계","Closed facade · separate handoff"):
+    chapter==="levelGap"?t("단차 0.75 m · 별도 인계 가정","0.75 m step · separate handoff"):
+    to==="onebailey"?t("107동 지하 2층 · 경로 자료 기반","B2, building 107 · model path"):
+    to==="towerpalace"?t("A동 지하 5층 · 회전 여유 보정","B5, building A · turn adjusted"):
+    to==="eunma"?t("1동 모의 경로 · 실측 전","Building 1 · model path"):
+    to==="apgujeong"&&chapter!=="walkway"&&chapter!=="lobbyTurn"?
+      t("현관 안쪽 · 경로 자료 기반","Interior · model path"):t("공동현관 동선 예시","Illustrative approach");
   const caption=terrain!==null?label(terrain?to:from,en,true)+" · "+t("등고선 ","Contours ")+plan?.contours[terrain]+" m":
     chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
     chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
     placing?t("반입 경로 예시","Planned placement"):
     chapter==="dispatch"?t("출구 방향 정차 가정","Staged facing exit"):
     chapter==="departure"||chapter==="approach"?entrances[chapter==="departure"?from:to][Number(en)]:
+    ["walkway","lobbyTurn","entryGap","levelGap","entrance","lobby","waitLift"].includes(chapter)?landing:
     road?km(route)+" · "+t("도로 경로","Road trace"):t("인계 가정","Illustration");
   return <>
     <div className={m.playHeader}>
@@ -514,6 +525,8 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
         t("도로 높이 제한이 기록된 구간","Tagged height limits")+" "+route.heightCoverage+"% · "+t("최저 제한 높이","Lowest recorded limit")+" "+route.heightLimit+" m"} {t("도로 폭과 전 구간 차량 통행은 미확인입니다.","Road width and end-to-end passage are unverified.")}</p>
       {[from,to].includes("onebailey")&&<p>{t("원베일리는 107동과 110동 사이 문주 앞을 지납니다. 지하주차장 진입로는 문주와 위치가 다릅니다.","At One Bailey the truck passes the arch between buildings 107 and 110. The garage has a separate approach.")}</p>}
       {condition.length>0&&<p>{condition.map(id=>label(id,en)).join(" · ")} {t("침실은 시작 위치를 조정한 기록입니다.","Bedroom trials use adjusted starting positions.")}</p>}
+      <p>{t("원베일리는 107동 지하 2층 하역장에서 통로를 따라 공동현관을 지난 뒤 승강기 쪽으로 90도 회전합니다. 타워팰리스는 A동 지하 5층 대표 경로를 따릅니다. 타워팰리스는 침대가 돌 수 있도록 승강기 앞 공간을 넓혔습니다. 압구정 10동은 모델의 현관이 닫혀 있고, 은마 1동은 모의 경로에 약 75 cm 높이 차가 있습니다. 두 곳 모두 장애물 앞에 멈춘 후 별도 인계로 장면을 잇습니다.","At One Bailey 107 B2 the load follows the aisle from the bay, crosses the entrance and turns 90° toward the lift. Tower Palace A B5 uses a representative path with extra turning room. Apgujeong 10 has a closed facade in the model. Eunma 1 has an unresolved 75 cm level change. Both stop for a separate handoff.")}</p>
+      <p>{t("나머지 5곳의 공동현관 동선과 차량 정차 지점에서 끊기는 구간은 예시입니다. 현관 형상과 승강기, 재생 시간은 현장 실측값이 아닙니다.","The other five lobbies and missing links from the vehicle stop are illustrated. Entrance geometry, lift dimensions and playback time are illustrative.")}</p>
       <p>{t("출차는 출구 쪽을 향해 정차한 트럭이 전진하는 경로입니다. 회차와 공도 연결은 검증 전입니다. 출발지 침실 반출은 시험 기록입니다. 침실 반입은 문 통과를 확인한 곳에서만 배치 예시를 보여 줍니다. 창호·사다리차·상하차·승강기 인계를 포함한 전 구간 연속 운반은 검증 전입니다.","The truck starts facing the exit and drives forward. Turning around and joining the public road are unverified. Bedroom pickup uses a recorded trial. Placement is illustrated only where the doorway trial passed. Equipment transfers and continuous transport remain unverified.")}</p>
       <p>{t("서울 도로망에서 계산한 1.2.7 후보 경로입니다. 점선은 출발지와 도착지에서 도로까지 연결이 확인되지 않은 거리입니다.","The 1.2.7 road candidate uses Seoul’s street network. Dotted links at pickup and delivery are unverified.")} {route.gaps.map(gap=>gap.toFixed(1)+" m").join(" · ")}</p>
 
