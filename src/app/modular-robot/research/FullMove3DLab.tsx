@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, Compass, Minus, Pause, Play, Plus, RotateCcw, ShieldAlert, Terminal } from "lucide-react";
+import { Camera, Compass, Minus, Pause, Play, Plus, RotateCcw, ShieldAlert, Shuffle, Terminal } from "lucide-react";
 import DriveReport, { driveStatus, type Drive } from "../_components/DriveReport";
 import { Fan, range, type Capture, type Return, type Scan } from "../_components/SensorViews";
 import { englishNames, koreanNames } from "../_components/Truck122";
@@ -38,6 +38,8 @@ export interface LiveLabState {
   to: string;
   truckIdx: number;
   ladder: string;
+  obstacleMode: "random" | "fixed";
+  obstacleSeed: number;
   time: number;
   duration: number;
   reading: SenseReadingWithActuators | null;
@@ -100,6 +102,8 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   const [viewMode, setViewMode] = useState<"orbit" | "module">("orbit");
   const [zoom, setZoom] = useState(1);
   const [autoPauseAi, setAutoPauseAi] = useState(false);
+  const [obstacleMode, setObstacleMode] = useState<"random" | "fixed">("random");
+  const [obstacleSeed, setObstacleSeed] = useState(12107);
 
   const [map, setMap] = useState<SeoulMap | null>(null);
   const [mapErr, setMapErr] = useState(false);
@@ -190,7 +194,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
     script.addEventListener("error", onErr, { signal: ctrl.signal });
 
     return () => ctrl.abort();
-  }, [from, to, truckIdx, ladder, attempt, route, seek]);
+  }, [from, to, truckIdx, ladder, obstacleMode, obstacleSeed, attempt, route, seek]);
 
   const reading: SenseReadingWithActuators | null = useMemo(() => {
     if (!plan?.sense) return null;
@@ -330,6 +334,8 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       to,
       truckIdx,
       ladder,
+      obstacleMode,
+      obstacleSeed,
       time,
       duration,
       reading,
@@ -339,7 +345,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       jumpToTime,
       selectRoute,
     });
-  }, [from, to, truckIdx, ladder, time, duration, reading, plan?.drive, route, captureSnapshot, jumpToTime, selectRoute, onStateChange]);
+  }, [from, to, truckIdx, ladder, obstacleMode, obstacleSeed, time, duration, reading, plan?.drive, route, captureSnapshot, jumpToTime, selectRoute, onStateChange]);
 
   const triggerCaptureAndSend = (autoSend: boolean) => {
     setPlaying(false);
@@ -351,8 +357,14 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   const currentChapter = chapters.reduce((v, c) => (c.time <= time ? c.action : v), "bedroom");
   const isMacroRoad = currentChapter === "road" || currentChapter.endsWith("Terrain");
   const end = !!plan && time >= duration;
-  const h01Event = plan?.drive.events.find(e => e.id === "H01");
-  const d02Event = plan?.drive.events.find(e => e.id === "D02");
+  const spawnedEvents = plan?.drive.events || [];
+
+  const randomizeSeed = () => {
+    const next = Math.floor(10000 + Math.random() * 89999);
+    setObstacleMode("random");
+    setObstacleSeed(next);
+    setAttempt(n => n + 1);
+  };
 
   const jumpChapter = (actName: string, offset = 0.2) => {
     const c = chapters.find(ch => ch.action === actName);
@@ -446,6 +458,51 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
           </label>
         </div>
 
+        {/* Realistic Seeded Obstacle Control Bar */}
+        <div className={s.seedBar}>
+          <div className={s.seedControls}>
+            <span className={s.seedLabel}>{t("동적 장애물 스폰", "Dynamic obstacles")}</span>
+            <select
+              aria-label={t("장애물 스폰 방식", "Obstacle mode")}
+              className={s.speedSel}
+              value={obstacleMode}
+              onChange={e => {
+                setObstacleMode(e.target.value === "fixed" ? "fixed" : "random");
+                setAttempt(n => n + 1);
+              }}
+            >
+              <option value="random">{t("현실 랜덤 스폰 (시드)", "Realistic random (seeded)")}</option>
+              <option value="fixed">{t("고정 기준 (H01 · D02)", "Fixed baseline (H01 · D02)")}</option>
+            </select>
+            {obstacleMode === "random" && (
+              <>
+                <label className={s.seedInputWrap}>
+                  <span>seed</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={999999}
+                    value={obstacleSeed}
+                    onChange={e => {
+                      const val = Number(e.target.value);
+                      if (Number.isFinite(val) && val > 0) setObstacleSeed(Math.floor(val));
+                    }}
+                  />
+                </label>
+                <button type="button" className={s.chipBtn} onClick={randomizeSeed}>
+                  <Shuffle size={12} /> {t("새 랜덤 시드", "New seed")}
+                </button>
+              </>
+            )}
+          </div>
+          <span className={s.seedRuleNote}>
+            {t(
+              "상층 복도: 보행자(성인·아동·노인)·반려견·평판대차만 출현 / 자전거는 야외 단지 보행로(7.5 m+)에만 출현",
+              "Corridors allow humans, dogs & hand-carts only; bicycles spawn solely on outdoor paths (7.5 m+)."
+            )}
+          </span>
+        </div>
+
         {/* Flush Instrument Bar directly above 3D Viewport */}
         <div className={s.stageToolbar}>
           <div className={s.stageReadout}>
@@ -480,7 +537,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
         <div className={s.stageWrap} ref={hostRef}>
           {route && !failed &&
             createElement("journey-viewer", {
-              key: `${from}-${to}-${truckIdx}-${ladder}-${attempt}`,
+              key: `${from}-${to}-${truckIdx}-${ladder}-${obstacleMode}-${obstacleSeed}-${attempt}`,
               "data-metres": route.m,
               "data-alignment": alignment ?? "",
               "data-height-conflict": route.heightLimit !== null && route.heights[truckIdx] > route.heightLimit ? "true" : "false",
@@ -491,6 +548,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
               "data-destination": to,
               "data-time": time,
               "data-zoom": zoom,
+              "data-obstacle-seed": obstacleMode === "random" ? String(obstacleSeed) : "fixed",
               "data-view": viewMode === "module" ? "module" : undefined,
             })}
 
@@ -539,16 +597,23 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
             <span>{t("판단 지점 자동 일시정지", "Auto-pause at AI triggers")}</span>
           </label>
           <div className={s.jumpChips}>
-            {h01Event && (
-              <button type="button" className={s.jumpAlertChip} onClick={() => jumpToTime(h01Event.hold + 0.25, false)}>
-                <ShieldAlert size={12} /> {t("H01 보행자 교차", "H01 Pedestrian")}
-              </button>
-            )}
-            {d02Event && (
-              <button type="button" className={s.jumpAlertChip} onClick={() => jumpToTime(d02Event.hold + 0.25, false)}>
-                <ShieldAlert size={12} /> {t("D02 반려견 교차", "D02 Dog guard")}
-              </button>
-            )}
+            {spawnedEvents.map((ev, idx) => {
+              const zoneTag = ev.zone === "walkway" ? t("보행로", "Path") : t("복도", "Hall");
+              const shortLabel = ev.nameKo || ev.nameEn
+                ? (en ? ev.nameEn : ev.nameKo)?.split("·")[0]?.trim()
+                : ev.id;
+              return (
+                <button
+                  key={`${ev.id}-${idx}`}
+                  type="button"
+                  className={s.jumpAlertChip}
+                  onClick={() => jumpToTime(ev.hold + 0.25, false)}
+                >
+                  <ShieldAlert size={12} /> {zoneTag} · {ev.id} {shortLabel}
+                  {ev.station != null ? ` (${ev.station.toFixed(1)} m)` : ""}
+                </button>
+              );
+            })}
             <button type="button" className={s.ctxChip} onClick={() => jumpChapter("bedroom", 0.5)}>{t("출발 침실", "Bedroom")}</button>
             <button type="button" className={s.ctxChip} onClick={() => jumpChapter("board", 0.4)}>{t("승강기 탑승", "Lift board")}</button>
             <button type="button" className={s.ctxChip} onClick={() => jumpChapter("departure", 1.2)}>{t("출발지 출차", "Origin gate")}</button>

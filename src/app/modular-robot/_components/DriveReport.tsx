@@ -5,7 +5,7 @@ import TrialAdvice from "./TrialAdvice";
 import s from "./drive.module.css";
 
 type Stats={key:string;start:number;peak:number;peakTime:number;rms:number|null;angle:number;wait:number;issues:string[]};
-type Incident={id:string;start:number;hold:number;clear:number;resume:number;end:number;lower:number;load:number};
+type Incident={id:string;category?:string;nameKo?:string;nameEn?:string;zone?:string;station?:number;angleDeg?:number;start:number;hold:number;clear:number;resume:number;end:number;lower:number;load:number};
 type Reading={time:number;error:number|null;angle:number|null;key:string;waiting:boolean;event?:Incident};
 export type Drive={rows:Stats[];total:Stats;events:Incident[];duration:number;sample:(t:number)=>Reading};
 
@@ -14,7 +14,17 @@ const names:Record<string,string[]>={
   load:["트럭 적재","Loading"],departure:["단지 출차","Departure"],road:["서울 도로","Road"],
   approach:["단지 진입","Vehicle entry"],unload:["트럭 하차","Unloading"],lobby:["공동현관과 홀","Entrance and hall"],
   lift:["승강기","Lift"],hall:["층 복도","Corridor"],placement:["침실 반입","Placement"],
-  H01:["보행자 횡단","Pedestrian crossing"],D02:["반려견 횡단","Dog crossing"],
+  H01:["보행자 횡단 (H01)","Pedestrian crossing (H01)"],
+  H03:["보행자 정지·재출발 (H03)","Pedestrian pause & resume (H03)"],
+  H09:["보행자 비켜서 양보 (H09)","Pedestrian oblique yield (H09)"],
+  H11:["아동 보행자 우회 (H11)","Child sidestep pass (H11)"],
+  H12:["노인 보행자 서행 (H12)","Senior careful walk (H12)"],
+  H14:["보행자 유턴 복귀 (H14)","Pedestrian U-turn (H14)"],
+  D01:["반려견 직진 (D01)","Dog straight walk (D01)"],
+  D02:["반려견 횡단 (D02)","Dog crossing (D02)"],
+  D04:["반려견 코너 선회 (D04)","Dog corner turn (D04)"],
+  W01:["단지 자전거 (W01)","Complex bicycle (W01)"],
+  W06:["평판 대차 (W06)","Flatbed hand-cart (W06)"],
 };
 const reasons:Record<string,string[]>={
   pickup:["원본 반출 중단","Exit interrupted"],placement:["반입 경로 막힘","Entry blocked"],
@@ -38,7 +48,7 @@ export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,la
   const [ask,toggle]=useState(false);
   const {rows,total,events}=drive;
   const now=drive.sample(clock);
-  const name=(id:string)=>names[id][+en];
+  const name=(id:string)=>names[id]?.[+en]??id;
   const scene=now.waiting&&now.event&&clock<now.event.clear?now.event.id==="H01"?"PERSON":"UNKNOWN_OBJECT":"CLEAR";
   const tolerance=Number(limit)>0?Number(limit):Infinity;
   const above=rows.filter(r=>r.peak>tolerance);
@@ -53,7 +63,7 @@ export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,la
     <div className={s.head}>
       <span data-issue={!!issues.length}>{driveStatus(drive,en)}</span>
       {issues.map(r=><button key={r.key} onClick={()=>jump(r.start,false)}>{name(r.key)} · {r.issues.map(k=>reasons[k][+en]).join(", ")}</button>)}
-      {events.map(e=><button key={e.id} aria-pressed={now.event===e} onClick={()=>jump(e.start,true)}>
+      {events.map((e,idx)=><button key={`${e.id}-${idx}`} aria-pressed={now.event===e} onClick={()=>jump(e.start,true)}>
         {name(e.id)} · {(e.resume-e.hold).toFixed(2)} s
       </button>)}
     </div>
@@ -76,7 +86,7 @@ export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,la
       <p>{t("출발지 창 정렬 시험","Pickup window alignment")} · {ladder==="06"?"HR250N-P25P0":"PE-450"} · {alignment===null?t("기록 없음","No data"):alignment<0?t("창 높이 미달","Out of reach"):
         t("최소 수평 오차 ","Minimum horizontal gap ")+mm(alignment)+t(" / 기준 20 mm"," / target 20 mm")}. {ladder==="06"?t("침대 폭이 적재판을 넘습니다.","The bed is wider than the deck."):t("침대가 힌지에 걸립니다.","The bed interferes with the hinge.")} {t("본편은 가상 받침판으로 연결합니다. 정렬 오차는 주행 추종 오차와 별개입니다.","The animation assumes a virtual platform. Alignment is separate from tracking error.")}</p>
       <p>{t("구간 이름을 누르면 시작점, 최대 위치 오차를 누르면 해당 시점에서 멈춥니다. 수치는 전체 경로를 미리 계산한 결과입니다.","Select a stage or a peak to pause there. The table covers the entire precomputed route.")}</p>
-      {events.map(e=><div className={s.event} key={e.id}>
+      {events.map((e,idx)=><div className={s.event} key={`${e.id}-row-${idx}`}>
         <button onClick={()=>jump((e.hold+e.clear)/2,false)}>P0 {e.id} · {name(e.id)}</button>
         <span>{when(e.hold)} {t("정지","Stop")} · {when(e.resume)} {t("재개","Resume")}</span>
         <span>{t("정차 위치 최소 간격","Minimum gap at stop")} · {t("운반대","Rig")} {mm(1000*e.lower)} · {t("침대","Bed")} {mm(1000*e.load)}</span>
@@ -92,7 +102,7 @@ export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,la
       <summary>{t("복도 장애물 AI API 요청","Corridor AI API requests")}</summary>
       {ask&&<>
         <p>{t("장애물을 선택하면 횡단 중 일시정지합니다. 현장 영상 없이 CARRY 상황 코드만 전송합니다. 응답은 참고용이며 정지와 재개는 웹에서 계산합니다.","Select a crossing to pause. Only a CARRY scene code is sent, with no video. Responses are advisory. The browser computes the stop and restart.")}</p>
-        <div className={s.head}>{events.map(e=><button key={e.id} onClick={()=>jump((e.hold+e.clear)/2,false)}>{name(e.id)} · {t("정지 장면","Stopped")}</button>)}</div>
+        <div className={s.head}>{events.map((e,idx)=><button key={`${e.id}-ask-${idx}`} onClick={()=>jump((e.hold+e.clear)/2,false)}>{name(e.id)} · {t("정지 장면","Stopped")}</button>)}</div>
         <TrialAdvice epoch={events.findIndex(e=>e===now.event)} en={en} scene={scene} pause={pause} active={now.key==="hall"}/>
       </>}
     </details>

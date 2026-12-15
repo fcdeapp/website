@@ -135,3 +135,97 @@ test('research studio fixes HiDPI 3D canvas sizing, renders Markdown, removes pi
   assert.doesNotMatch(copilotSrc, /<pre className=\{s\.msgText\}>/);
   assert.match(workbenchSrc, /copilotOpen/);
 });
+
+test('move-v123.js seeded obstacle spawning randomizes realistic zones and bans bicycles indoors', async () => {
+  const restoreFetch = stubPublicFetch();
+  try {
+    const T = await import(path.join(WEBSITE, 'public/modular-robot/three.module.min.js'));
+    const { CORRIDOR_OBSTACLE_POOL } = await import(path.join(WEBSITE, 'public/modular-robot/autonomy.js'));
+    const { prepareMove } = await import(path.join(WEBSITE, 'public/modular-robot/move-v123.js'));
+
+    // 1. Corridor pool strictly excludes bicycles (W01-W05) & motor vehicles
+    assert.ok(CORRIDOR_OBSTACLE_POOL.length >= 8);
+    assert.equal(CORRIDOR_OBSTACLE_POOL.some(o => o.category === 'bicycle' || /^W0[1-5]$/.test(o.id)), false);
+
+    const read = (relPath, signal, binary) => {
+      signal?.throwIfAborted();
+      const raw = fs.readFileSync(path.join(JOURNEY_PUBLIC, relPath));
+      if (binary) return Promise.resolve(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+      return Promise.resolve(JSON.parse(raw.toString('utf8')));
+    };
+
+    const makeView = () => {
+      const box = new T.BoxGeometry(1, 1, 1);
+      return {
+        scene: new T.Scene(),
+        camera: new T.PerspectiveCamera(45, 16 / 9, 0.1, 100),
+        sun: { shadow: { camera: { left: -4, right: 4, bottom: -4, top: 4, updateProjectionMatrix() {} }, normalBias: 0 }, target: { position: new T.Vector3() }, position: new T.Vector3() },
+        box,
+        cut: new T.Plane(),
+        skirting: new T.Plane(),
+        foreground: new T.Plane(),
+        aboveSkirting: new T.Plane(),
+        approachCut: new T.Plane(),
+        treeCut: new T.Plane(),
+        dataset: { mode: 'move' },
+        clientWidth: 1280,
+        clientHeight: 720,
+        material(color) { return new T.MeshStandardMaterial({ color }); },
+        block(parent) { const m = new T.Mesh(box); parent.add(m); return m; },
+        buildRoom() { return {}; },
+        dispatchEvent() {},
+        renderFrame() {},
+      };
+    };
+
+    // 2. Different seeds on towerpalace -> onebailey vary spawns, keep bicycles outdoors only, and preserve clear stops
+    const mA = await prepareMove(read, new AbortController().signal, 'towerpalace', 'onebailey', undefined, '07', {
+      metres: 5200,
+      alignment: 5,
+      heightConflict: false,
+      obstacleSeed: 12107,
+    });
+    const mB = await prepareMove(read, new AbortController().signal, 'towerpalace', 'onebailey', undefined, '07', {
+      metres: 5200,
+      alignment: 5,
+      heightConflict: false,
+      obstacleSeed: 48291,
+    });
+    const infoA = mA(makeView()).info;
+    const infoB = mB(makeView()).info;
+
+    assert.ok(infoA.drive.events.length >= 2);
+    assert.ok(infoB.drive.events.length >= 2);
+    const sigA = infoA.drive.events.map(e => `${e.zone}:${e.id}@${e.station}`).join('|');
+    const sigB = infoB.drive.events.map(e => `${e.zone}:${e.id}@${e.station}`).join('|');
+    assert.notEqual(sigA, sigB);
+
+    for (const ev of [...infoA.drive.events, ...infoB.drive.events]) {
+      if (ev.zone === 'corridor') {
+        assert.notEqual(ev.category, 'bicycle');
+        assert.doesNotMatch(ev.id, /^W0[1-5]$/);
+      }
+      const s = (ev.zone === 'walkway' ? infoA : infoB);
+      assert.ok(ev.lower > 0 && ev.load > 0, `Obstacle ${ev.id} overlapped stopped rig`);
+      void s;
+    }
+
+    // Verify sense() emits valid actuator/guard readings at every spawned hold point
+    for (const ev of infoA.drive.events) {
+      const r = infoA.sense(ev.hold + 0.25);
+      assert.ok(r.decision.mode.startsWith('YIELD_'));
+      assert.ok(r.actuators.aiTriggerRecommended);
+    }
+
+    // 3. Omitting obstacleSeed keeps exact deterministic baseline H01 + D02
+    const mFixed = await prepareMove(read, new AbortController().signal, 'eunma', 'towerpalace', undefined, '07', {
+      metres: 11000,
+      alignment: 5,
+      heightConflict: false,
+    });
+    const infoFixed = mFixed(makeView()).info;
+    assert.deepEqual(infoFixed.drive.events.map(e => e.id), ['H01', 'D02']);
+  } finally {
+    restoreFetch();
+  }
+});

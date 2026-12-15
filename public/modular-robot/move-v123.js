@@ -14,7 +14,7 @@ import {planBedroomEntry} from './bedroom-entry.js';
 import {districtPass} from './district-v125.js';
 import {aerialData,aerialModel} from './aerial-v126.js';
 import {cameraRig} from './sight.js';
-import {simulate,crossing} from './autonomy.js';
+import {simulate,crossing,planRealisticObstacles} from './autonomy.js';
 import {p0Index,loadP0} from './p0.js';
 import {ladder,unpack} from './mechanics-v125.js';
 
@@ -576,8 +576,9 @@ export function moduleCamera(view,bodies) {
 export async function prepareMove(read,signal,origin,destination,truckId=defaultTruck,ladderId='07',route) {
   if(!Object.hasOwn(fleet,truckId)||!['06','07'].includes(ladderId))throw Error('Unknown vehicle');
   const wheelData=read('v125/departures.json',signal);
-  const [actors,meta,studio,truck,boom,runs,...files]=await Promise.all([
-    route?p0Index(signal).then(index=>Promise.all(['H01','D02'].map(id=>loadP0(index,id,signal)))):[],
+  const useRandomSeed=Boolean(route&&route.obstacleSeed!=null&&Number.isFinite(route.obstacleSeed));
+  const [fixedActors,meta,studio,truck,boom,runs,...files]=await Promise.all([
+    route&&!useRandomSeed?p0Index(signal).then(index=>Promise.all(['H01','D02'].map(id=>loadP0(index,id,signal)))):[],
     read('v125/replay.json',signal),unpack('studio-rig',signal),loadModel(truckId,signal,'v124'),
     unpack('ladder-'+ladderId,signal),
     Promise.all([origin,destination].map((id,i)=>approach(read,signal,id,truckId,i===0,wheelData))),
@@ -594,7 +595,39 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const duration=arrival+entry.duration;
   const chapters=[{action:'bedroom',time:0},...path.segments.map(({action,time})=>({action,time:first.duration+time})),
     ...entry.chapters.map(({action,time})=>({action,time:arrival+time}))];
-  const crossings=actors.map(actor=>crossing(actor,{x:liftX,y:apron,z:upper}));
+
+  let actors=fixedActors;
+  let crossings=actors.map(actor=>crossing(actor,{x:liftX,y:apron,z:upper}));
+  if(useRandomSeed){
+    const candidateSegments=[];
+    path.segments.forEach((seg,segIdx)=>{
+      if(seg.action!=='corridor'&&seg.action!=='walkway')return;
+      if(Math.abs(seg.to.z-seg.from.z)>0.05)return;
+      const len=Math.hypot(seg.to.x-seg.from.x,seg.to.y-seg.from.y);
+      if(len<7.5)return;
+      candidateSegments.push({
+        segmentIndex:segIdx,
+        chapterIndex:segIdx+1,
+        action:seg.action,
+        zone:seg.action==='corridor'?'corridor':'walkway',
+        x0:seg.from.x,y0:seg.from.y,x1:seg.to.x,y1:seg.to.y,
+        z:seg.from.z,
+        length:len,
+      });
+    });
+    const specs=planRealisticObstacles(route.obstacleSeed,candidateSegments);
+    const p0Idx=await p0Index(signal);
+    const loadedActors=await Promise.all(specs.map(sp=>loadP0(p0Idx,sp.id,signal)));
+    signal.throwIfAborted();
+    const resolved=[];
+    specs.forEach((sp,i)=>{
+      const cr=crossing(loadedActors[i],null,sp);
+      if(cr)resolved.push({actor:loadedActors[i],cross:cr});
+    });
+    resolved.sort((a,b)=>(a.cross.chapterIndex-b.cross.chapterIndex)||(a.cross.stop-b.cross.stop));
+    actors=resolved.map(r=>r.actor);
+    crossings=resolved.map(r=>r.cross);
+  }
   const scratch=Array.from({length:16},()=>new T.Group());
   function sampleBed(bodies,time,p){
     if(time<=first.duration)first.sample(bodies,time);
@@ -705,6 +738,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       });
       const triggerReason=mode==='YIELD_PERSON'?'PEDESTRIAN_CROSSING'
         :mode==='YIELD_ANIMAL'?'ANIMAL_LOW_GUARD'
+        :mode==='YIELD_VEHICLE'?'WHEELED_OBSTACLE_CROSSING'
         :mode==='VERIFY_CLEAR'?'CLEARANCE_RECHECK'
         :mode==='HANDOFF_HOLD'?'HANDOFF_DISCONTINUITY'
         :mode==='LIFT_BOARD'||widthState==='narrow'?'LIFT_DOOR_ALIGNMENT'
@@ -790,17 +824,15 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         }
         sampleBed(probeBodies,time,p);
         boxes=p.source>0?firstBoxes:p.destination>0?lastBoxes:worldBoxes();
-        if(action==='corridor'){
-          for(let i=0;i<crossings.length;i++){
-            const act=crossings[i],raw=actors[i],ev=drive?.events[i];
-            if(!ev||!raw)continue;
-            const at=clock-ev.start;
-            if(at>=0&&at<act.duration){
-              raw.scan(at,b=>{
-                boxes.push({min:{x:b.min.x,y:b.min.y,z:b.min.z},max:{x:b.max.x,y:b.max.y,z:b.max.z},actor:act.id});
-              });
-              act.draw(at);
-            }
+        for(let i=0;i<crossings.length;i++){
+          const act=crossings[i],raw=actors[i],ev=drive?.events[i];
+          if(!ev||!raw)continue;
+          const at=clock-ev.start;
+          if(at>=0&&at<act.duration){
+            raw.scan(at,b=>{
+              boxes.push({min:{x:b.min.x,y:b.min.y,z:b.min.z},max:{x:b.max.x,y:b.max.y,z:b.max.z},actor:act.id});
+            });
+            act.draw(at);
           }
         }
       }
@@ -828,11 +860,14 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       if(!near&&reading.waiting&&reading.event){
         const ev=reading.event;
         const gapM=Math.min(ev.lower,ev.load);
-        near={level:ev.id==='D02'?1:4,index:90,x:Math.max(.2,gapM),offset:0,heightMm:ev.id==='D02'?85:1220,actor:ev.id};
+        const cat=ev.category||(ev.id?.startsWith('D')?'dog':ev.id?.startsWith('W')?'cart':'human');
+        const hMm=cat==='dog'?85:cat==='human'?1220:440;
+        near={level:cat==='dog'?1:cat==='human'?4:3,index:90,x:Math.max(.2,gapM),offset:0,heightMm:hMm,actor:ev.id};
       }
       const frontMm=frontRes.hits[304],leftMm=leftRes.hits[0],rightMm=rightRes.hits[0];
       const stopHandoff=(action==='handoff'&&siteBlocked(first))||(action==='receive'&&entry.blocked)||['entryGap','levelGap','separate'].includes(action)||(action==='arrive'&&(destination==='apgujeong'||siteInboundBlocked(runs[1])));
-      const mode=reading.waiting?(reading.event?.id==='H01'?'YIELD_PERSON':reading.event?.id==='D02'?'YIELD_ANIMAL':'VERIFY_CLEAR')
+      const evCat=reading.event?.category||(reading.event?.id?.startsWith('D')?'dog':reading.event?.id?.startsWith('W')?'cart':'human');
+      const mode=reading.waiting?(evCat==='human'?'YIELD_PERSON':evCat==='dog'?'YIELD_ANIMAL':reading.event?'YIELD_VEHICLE':'VERIFY_CLEAR')
         :stopHandoff?'HANDOFF_HOLD'
         :isVehicle?(p.inbound>0?'GATE_APPROACH':'GATE_DEPARTURE')
         :action==='board'||action==='waitLift'||action==='doors'?'LIFT_BOARD'
@@ -851,15 +886,18 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const nearestMm=near?Math.round(near.x*1000):(frontMm>0?frontMm:null);
       let summaryKo,summaryEn;
       if(reading.waiting&&reading.event){
-        const who=reading.event.id==='H01'?'보행자(H01)':'반려견(D02)';
-        const whoEn=reading.event.id==='H01'?'pedestrian (H01)':'dog (D02)';
-        const hMm=near?.heightMm??(reading.event.id==='D02'?85:1220);
-        summaryKo=clock<reading.event.clear
-          ?`높이 ${hMm} mm 보조 감지면에서 ${who}가 통과 영역(${Math.round((near?.x??.35)*1000)} mm)에 들어와 제동 대기 중입니다.`
-          :`${who} 이탈 후 0.6초 안전 여유를 재확인한 뒤 주행을 재개합니다.`;
-        summaryEn=clock<reading.event.clear
-          ?`Guard plane at ${hMm} mm detects ${whoEn} inside the travel envelope (${Math.round((near?.x??.35)*1000)} mm); braking.`
-          :`Rechecking 0.6 s clearance buffer after ${whoEn} exits before resuming.`;
+        const ev=reading.event;
+        const zoneKo=ev.zone==='walkway'?'단지 보행로':'층 복도';
+        const zoneEn=ev.zone==='walkway'?'complex walkway':'corridor';
+        const who=ev.nameKo?`${ev.nameKo}(${ev.id})`:(ev.id==='H01'?'보행자(H01)':'반려견(D02)');
+        const whoEn=ev.nameEn?`${ev.nameEn} (${ev.id})`:(ev.id==='H01'?'pedestrian (H01)':'dog (D02)');
+        const hMm=near?.heightMm??(evCat==='dog'?85:evCat==='human'?1220:440);
+        summaryKo=clock<ev.clear
+          ?`${zoneKo} · 높이 ${hMm} mm 보조 감지면에서 ${who}가 통과 영역(${Math.round((near?.x??.35)*1000)} mm)에 들어와 제동 대기 중입니다.`
+          :`${zoneKo} · ${who} 이탈 후 0.6초 안전 여유를 재확인한 뒤 주행을 재개합니다.`;
+        summaryEn=clock<ev.clear
+          ?`${zoneEn}: Guard plane at ${hMm} mm detects ${whoEn} inside the travel envelope (${Math.round((near?.x??.35)*1000)} mm); braking.`
+          :`${zoneEn}: Rechecking 0.6 s clearance buffer after ${whoEn} exits before resuming.`;
       }else if(stopHandoff){
         summaryKo='기준 경로가 단절되거나 간섭이 확인돼 현재 안전 자세에서 정지·별도 인계합니다.';
         summaryEn='Reference path blocked or discontinuous; holding safe pose for separate handoff.';
@@ -950,6 +988,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const frame=shot.range*(1+narrow*(shot.range===26?.78:.37));
       camera(view,aim,lerp(p.angle,shot.angle+(p.heading<0?Math.PI:0),weight),lerp(p.range,frame,weight),lerp(p.elevation,shot.offset,weight));
     }
-    return {info:{capture,sense,duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
+    return {info:{capture,sense,duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId,obstacleSeed:useRandomSeed?route.obstacleSeed:null},draw};
   };
 }
