@@ -120,3 +120,18 @@ test('move-v123.js exposes 4-pod actuator telemetry, auxiliary actuators, and AI
     restoreFetch();
   }
 });
+
+test('research studio fixes HiDPI 3D canvas sizing, renders Markdown, removes pill styling, and supports collapsible Co-Pilot', () => {
+  const researchDir = path.join(WEBSITE, 'src/app/modular-robot/research');
+  const css = fs.readFileSync(path.join(researchDir, 'research.module.css'), 'utf8');
+  const copilotSrc = fs.readFileSync(path.join(researchDir, 'AiCopilotPane.tsx'), 'utf8');
+  const workbenchSrc = fs.readFileSync(path.join(researchDir, 'ResearchWorkbench.tsx'), 'utf8');
+
+  assert.match(css, /\.stageWrap\s+:global\(canvas\)\s*\{[^}]*width:\s*100%;[^}]*height:\s*100%;/s);
+  assert.doesNotMatch(css, /border-radius:\s*999px/);
+
+  assert.equal(fs.existsSync(path.join(researchDir, 'MarkdownMessage.tsx')), true);
+  assert.match(copilotSrc, /<MarkdownMessage/);
+  assert.doesNotMatch(copilotSrc, /<pre className=\{s\.msgText\}>/);
+  assert.match(workbenchSrc, /copilotOpen/);
+});

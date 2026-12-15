@@ -2,23 +2,25 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Bot,
   Camera,
   Check,
   ChevronDown,
   ChevronRight,
   Download,
   KeyRound,
+  PanelRightClose,
   Paperclip,
   Play,
   RotateCcw,
   Send,
-  Sparkles,
+  SlidersHorizontal,
   Square,
+  Terminal,
   Trash2,
   X,
   Zap,
 } from "lucide-react";
+import MarkdownMessage from "./MarkdownMessage";
 import {
   EDITABLE_FIELDS,
   parseDeulsoCommands,
@@ -80,6 +82,7 @@ interface Props {
   pendingAutoPrompt: { id: string; snapshot: CapturedSnapshot; autoSend: boolean } | null;
   onConsumedPendingPrompt: () => void;
   prePatchSnapshot: RobotConfig | null;
+  onCollapse?: () => void;
 }
 
 const FALLBACK_MODELS: ResearchModelSpec[] = [
@@ -116,6 +119,7 @@ export default function AiCopilotPane({
   pendingAutoPrompt,
   onConsumedPendingPrompt,
   prePatchSnapshot,
+  onCollapse,
 }: Props) {
   const t = (ko: string, eng: string) => (en ? eng : ko);
   const [models, setModels] = useState<ResearchModelSpec[]>(FALLBACK_MODELS);
@@ -503,31 +507,39 @@ export default function AiCopilotPane({
     <aside className={s.copilot} aria-label="Deulso AI Co-Pilot">
       <div className={s.copilotHead}>
         <div className={s.copilotTitle}>
-          <Bot size={16} />
+          <span
+            className={apiState === "ready" ? s.statusDotOnline : s.statusDotOffline}
+            aria-hidden="true"
+          />
           <strong>DEULSO COPILOT</strong>
           <span className={apiState === "ready" ? s.dotOnline : s.dotOffline}>
             {apiState === "ready"
-              ? `OPENAI_DEULSO_API_KEY${liveDiscCount ? ` · +${liveDiscCount}` : ""}`
+              ? `DEULSO_KEY${liveDiscCount ? ` +${liveDiscCount}` : ""}`
               : apiState === "unconfigured"
-              ? t("서버 키 미설정", "Key unset")
+              ? t("키 미설정", "Key unset")
               : apiState === "checking"
-              ? t("연결 확인중", "Checking")
+              ? t("확인중", "Checking")
               : t("오프라인", "Offline")}
           </span>
         </div>
         <div className={s.copilotActions}>
           <button type="button" className={s.iconBtn} title={t("작업로그 Markdown 저장", "Download Markdown log")} onClick={() => downloadWorklog("md")}>
-            <Download size={14} /> .md
+            <Download size={13} /> .md
           </button>
           <button type="button" className={s.iconBtn} title={t("작업로그 JSON 저장", "Download JSON log")} onClick={() => downloadWorklog("json")}>
             .json
           </button>
           <button type="button" className={s.iconBtn} title="Token" onClick={() => setShowTokenBox(v => !v)}>
-            <KeyRound size={14} />
+            <KeyRound size={13} />
           </button>
           <button type="button" className={s.iconBtn} title={t("대화 초기화", "Reset chat")} onClick={() => { setTurns([]); setErrorBanner(null); }}>
-            <Trash2 size={14} />
+            <Trash2 size={13} />
           </button>
+          {onCollapse && (
+            <button type="button" className={s.iconBtn} title={t("AI 패널 접기", "Collapse panel")} onClick={onCollapse}>
+              <PanelRightClose size={13} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -640,7 +652,7 @@ export default function AiCopilotPane({
         {attachments.length > 0 && (
           <div className={s.attachList}>
             {attachments.map(a => (
-              <span key={a.id} className={s.attachPill}>
+              <span key={a.id} className={s.attachItem}>
                 {/* Data URL captures require a plain <img> in static export */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {a.kind === "image" && <img src={a.content} alt="" width={20} height={12} style={{ borderRadius: 2, objectFit: "cover" }} />}
@@ -656,7 +668,7 @@ export default function AiCopilotPane({
 
       {streaming && liveStage && (
         <div className={s.liveThinkingBar}>
-          <Sparkles size={13} />
+          <Terminal size={13} />
           <span>{stageLabel(liveStage)}</span>
         </div>
       )}
@@ -690,14 +702,16 @@ export default function AiCopilotPane({
                   else void sendMessage(t("현재 두 단지 경로와 모터·제어기 상태를 분석해줘", "Analyze active two-complex route and actuator state"));
                 }}
               >
-                📷 {t("지금 3D 장면 5카메라 + 모터 캡쳐해 AI 조향·속도 판단 받기", "Capture 5 cams + motors right now and ask for steering/speed command")}
+                <Camera size={13} />
+                <span>{t("지금 3D 장면 5카메라 + 모터 캡쳐해 AI 조향·속도 판단 받기", "Capture 5 cams + motors now for steering & speed command")}</span>
               </button>
               <button
                 type="button"
                 className={s.quickBtn}
                 onClick={() => void sendMessage(t("v1.2.10, v1.2.10-a, v1.2.10-b 결과를 비교하고 실차 자율주행 출시를 위해 우선 해결할 제어기 과제를 정리해줘", "Compare v1.2.10, v1.2.10-a, and v1.2.10-b and prioritize controller fixes for physical deployment"))}
               >
-                🔍 {t("v1.2.10 · a · b 비교 및 실차 자율주행 출시 핵심 개선안 요청", "Compare v1.2.10 · a · b & prioritize physical release fixes")}
+                <SlidersHorizontal size={13} />
+                <span>{t("v1.2.10 · a · b 비교 및 실차 자율주행 출시 핵심 개선안 요청", "Compare v1.2.10 · a · b & prioritize physical release fixes")}</span>
               </button>
             </div>
           </div>
@@ -732,11 +746,23 @@ export default function AiCopilotPane({
                       {showReason ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
                       {t("실시간 추론 과정", "Reasoning summary")} ({turn.reasoning.length} chars)
                     </button>
-                    {showReason && <pre className={s.reasoningPre}>{turn.reasoning}</pre>}
+                    {showReason && (
+                      <div className={s.reasoningBody}>
+                        <MarkdownMessage content={turn.reasoning} en={en} compact />
+                      </div>
+                    )}
                   </div>
                 )}
 
-                <pre className={s.msgText}>{turn.content || (streaming ? "..." : "")}</pre>
+                {turn.role === "assistant" ? (
+                  <MarkdownMessage
+                    content={turn.content || (streaming ? "..." : "")}
+                    en={en}
+                    collapseStructuredBlocks
+                  />
+                ) : (
+                  <div className={s.userMsgText}>{turn.content}</div>
+                )}
 
                 {cmds.map((cmd, idx) => (
                   <div key={`cmd-${idx}`} className={s.cmdCard}>

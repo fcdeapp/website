@@ -21,6 +21,7 @@ export default function MotorTelemetryPanel({ en, actuators, activeOverride, onC
     <section className={s.card} aria-label={t("모터 · 액추에이터 상태 모니터", "Motor & Actuator Telemetry Monitor")}>
       <div className={s.cardHead}>
         <div>
+          <span className={s.eyebrow}>02 / ACTUATOR &amp; POD TELEMETRY</span>
           <h2>{t("모터 · 조향 · 리프트 잭 실시간 상태 모니터", "Per-Pod Motor, Steer & Actuator Telemetry")}</h2>
           <p className={s.muted}>
             {t(

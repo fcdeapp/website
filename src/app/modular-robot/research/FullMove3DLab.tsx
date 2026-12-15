@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, Compass, Minus, Pause, Play, Plus, RotateCcw, Sparkles, ShieldAlert } from "lucide-react";
+import { Camera, Compass, Minus, Pause, Play, Plus, RotateCcw, ShieldAlert, Terminal } from "lucide-react";
 import DriveReport, { driveStatus, type Drive } from "../_components/DriveReport";
 import { Fan, range, type Capture, type Return, type Scan } from "../_components/SensorViews";
 import { englishNames, koreanNames } from "../_components/Truck122";
@@ -370,6 +370,17 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
     setAttempt(n => n + 1);
   };
 
+  const stageSourceTag = useMemo(() => {
+    if (currentChapter === "bedroom") return en ? "Recorded bedroom" : "실측 침실 녹화";
+    if (["handoff", "align", "level", "sill", "window", "ladder", "sideLift", "lower", "stand", "turn", "load", "secure", "open", "unload", "separate"].includes(currentChapter)) {
+      return en ? "Handoff stage" : "창호·인계 가정 무대";
+    }
+    if (["departure", "approach", "dispatch", "arrive", "originTerrain", "destinationTerrain", "road"].includes(currentChapter)) {
+      return en ? "Site access / road" : "단지 출입 · 도로";
+    }
+    return en ? "Closed-loop drive" : "폐루프 자율주행";
+  }, [currentChapter, en]);
+
   const actuators: ActuatorSnapshot | null = reading?.actuators || null;
   const scan: Scan | null = reading?.scan || null;
   const near: (Return & { heightMm?: number; actor?: string | null }) | null = reading?.near || null;
@@ -379,6 +390,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       <section className={s.card} aria-label={t("3D 두 단지 이사 전 과정 시뮬레이터", "Real 3D Two-Complex Full-Move Simulator")}>
         <div className={s.cardHead}>
           <div>
+            <span className={s.eyebrow}>01 / FULL-MOVE 3D STAGE</span>
             <h1>{t("3D 전 과정 자율주행 · 카메라 · 센서 · 모터 테스트 랩", "Real 3D Full-Move Autonomy, Vision, Sensor & Motor Lab")}</h1>
             <p className={s.muted}>
               {t(
@@ -434,6 +446,36 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
           </label>
         </div>
 
+        {/* Flush Instrument Bar directly above 3D Viewport */}
+        <div className={s.stageToolbar}>
+          <div className={s.stageReadout}>
+            {plan && reading ? (
+              <>
+                <span className={actuators?.aiTriggerRecommended ? s.stageStateAlert : s.stageStateNormal}>
+                  {reading.decision.mode} · {ACTIONS[currentChapter]?.[en ? 1 : 0] || currentChapter}
+                </span>
+                <span className={s.stageSourceTag}>{stageSourceTag}</span>
+                {reading.decision.errorMm != null && (
+                  <span className={s.stageMetric}>{t("추종오차", "Err")} {reading.decision.errorMm.toFixed(1)} mm</span>
+                )}
+                {reading.decision.nearestMm != null && (
+                  <span className={s.stageMetric}>{t("최단", "Near")} {range(reading.decision.nearestMm)} ({reading.decision.nearestHeightMm ?? 155} mm)</span>
+                )}
+              </>
+            ) : (
+              <span className={s.stageMetric}>{t("3D 뷰포트 준비 중", "Initializing 3D viewport")}</span>
+            )}
+          </div>
+          <div className={s.camToolbar}>
+            <button type="button" onClick={() => setViewMode(v => (v === "orbit" ? "module" : "orbit"))}>
+              <Compass size={12} /> {viewMode === "orbit" ? t("모듈 근접뷰", "Module close-up") : t("전체 3D뷰", "Wide 3D view")}
+            </button>
+            <button type="button" onClick={() => setZoom(z => Math.max(0.6, Number((z - 0.2).toFixed(1))))}><Minus size={12} /></button>
+            <span>{Math.round(zoom * 100)}%</span>
+            <button type="button" onClick={() => setZoom(z => Math.min(2.0, Number((z + 0.2).toFixed(1))))}><Plus size={12} /></button>
+          </div>
+        </div>
+
         {/* 3D WebGL Viewer Stage */}
         <div className={s.stageWrap} ref={hostRef}>
           {route && !failed &&
@@ -462,30 +504,6 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
             <div className={s.stageOverlay}>
               <p>{t("3D 장면을 불러오지 못했습니다.", "Unable to load 3D scene.")}</p>
               <button type="button" className={s.chipBtn} onClick={() => setAttempt(n => n + 1)}>{t("다시 시도", "Retry")}</button>
-            </div>
-          )}
-
-          {plan && reading && (
-            <div className={s.stageHud}>
-              <div className={s.hudBadgeRow}>
-                <span className={actuators?.aiTriggerRecommended ? s.hudAlert : s.hudNormal}>
-                  {reading.decision.mode} · {ACTIONS[currentChapter]?.[en ? 1 : 0] || currentChapter}
-                </span>
-                {reading.decision.errorMm != null && (
-                  <span className={s.hudStat}>{t("추종오차", "Err")} {reading.decision.errorMm.toFixed(1)} mm</span>
-                )}
-                {reading.decision.nearestMm != null && (
-                  <span className={s.hudStat}>{t("최단", "Near")} {range(reading.decision.nearestMm)} ({reading.decision.nearestHeightMm ?? 155} mm)</span>
-                )}
-              </div>
-              <div className={s.camToolbar}>
-                <button type="button" onClick={() => setViewMode(v => (v === "orbit" ? "module" : "orbit"))}>
-                  <Compass size={12} /> {viewMode === "orbit" ? t("모듈 근접뷰", "Module close-up") : t("전체 3D뷰", "Wide 3D view")}
-                </button>
-                <button type="button" onClick={() => setZoom(z => Math.max(0.6, Number((z - 0.2).toFixed(1))))}><Minus size={12} /></button>
-                <span>{Math.round(zoom * 100)}%</span>
-                <button type="button" onClick={() => setZoom(z => Math.min(2.0, Number((z + 0.2).toFixed(1))))}><Plus size={12} /></button>
-              </div>
             </div>
           )}
         </div>
@@ -588,7 +606,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
                 </div>
                 {actuators?.aiTriggerRecommended && (
                   <button type="button" className={s.aiInlineCta} onClick={() => triggerCaptureAndSend(true)}>
-                    <Sparkles size={13} /> {t(`상황 '${actuators.aiTriggerReason}' 포착됨 — 5뷰 캡쳐 후 GPT-6 판단 받기`, `Trigger '${actuators.aiTriggerReason}' active — Capture 5 views & ask GPT-6`)}
+                    <Terminal size={13} /> {t(`상황 '${actuators.aiTriggerReason}' 포착됨 — 5뷰 캡쳐 후 GPT-6 판단 받기`, `Trigger '${actuators.aiTriggerReason}' active — Capture 5 views & ask GPT-6`)}
                   </button>
                 )}
               </div>
@@ -616,6 +634,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
         <section className={s.card} aria-label={t("구간별 주행·추종 오차 보고서", "Stage-by-stage tracking error report")}>
           <div className={s.cardHead}>
             <div>
+              <span className={s.eyebrow}>03 / STAGE TRACKING &amp; CLEARANCE</span>
               <h2>{t("구간별 주행 오차 · 정지 여유 · 폐루프 상태", "Stage Tracking Errors, Clearances & Status")}</h2>
               <p className={s.muted}>
                 {driveStatus(plan.drive, en)} · {t("행 또는 오차를 클릭하면 해당 3D 시점으로 즉시 이동합니다.", "Click any row or peak error to jump directly to that 3D instant.")}

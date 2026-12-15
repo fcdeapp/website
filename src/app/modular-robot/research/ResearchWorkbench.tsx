@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Layers, Play, RotateCcw, Sliders } from "lucide-react";
+import { Layers, PanelRightClose, PanelRightOpen, Play, RotateCcw, Sliders } from "lucide-react";
 import Link from "next/link";
 import bench from "../_data/research_bench.json";
 import v1210 from "../_data/v1210.json";
@@ -46,6 +46,7 @@ export default function ResearchWorkbench() {
   const [auditEntries, setAuditEntries] = useState<DecisionAuditEntry[]>([]);
   const [attachments, setAttachments] = useState<AttachedFileItem[]>([]);
   const [mobilePane, setMobilePane] = useState<"bench" | "ai">("bench");
+  const [copilotOpen, setCopilotOpen] = useState(true);
   const [batchSiteId, setBatchSiteId] = useState("eunma");
   const [batchResult, setBatchResult] = useState<BatchResult | null>(null);
   const [prevBatch, setPrevBatch] = useState<BatchResult | null>(null);
@@ -224,11 +225,19 @@ export default function ResearchWorkbench() {
           <Link href="/modular-robot" className={s.brand}>
             DEULSO <span>RESEARCH STUDIO</span>
           </Link>
-          <span className={s.verPill}>3D Full-Move · GPT-6</span>
+          <span className={s.verTag}>v1.2.10 · LAB</span>
         </div>
         <nav className={s.navRow}>
           <Link href="/modular-robot">{t("연구 홈", "Overview")}</Link>
           <Link href="/modular-robot/detail">{t("부품·견적·센서", "BOM & Sensors")}</Link>
+          <button
+            type="button"
+            className={s.collapseToggleBtn}
+            onClick={() => setCopilotOpen(v => !v)}
+          >
+            {copilotOpen ? <PanelRightClose size={13} /> : <PanelRightOpen size={13} />}
+            {copilotOpen ? t("AI 패널 접기", "Hide AI") : t("AI 패널 열기", "Open AI")}
+          </button>
           <button type="button" className={s.langBtn} onClick={() => changeLanguage(en ? "ko" : "en")}>
             {en ? "한국어" : "EN"}
           </button>
@@ -244,7 +253,7 @@ export default function ResearchWorkbench() {
         </button>
       </div>
 
-      <div className={s.workspace}>
+      <div className={copilotOpen ? s.workspace : s.workspaceCollapsed}>
         <main className={`${s.leftPane} ${mobilePane === "ai" ? s.hiddenMobile : ""}`}>
           <FullMove3DLab
             en={en}
@@ -253,6 +262,7 @@ export default function ResearchWorkbench() {
             onStateChange={handleStateChange}
             onCaptureToAi={(snapshot, autoSend) => {
               setPendingAutoPrompt({ id: snapshot.id, snapshot, autoSend });
+              setCopilotOpen(true);
               setMobilePane("ai");
             }}
           />
@@ -266,6 +276,7 @@ export default function ResearchWorkbench() {
           <section className={s.card}>
             <div className={s.cardHead}>
               <div>
+                <span className={s.eyebrow}>05 / CONTROLLER BENCH</span>
                 <h2>{t("로봇 설계·제어 파라미터 & 24건 MuJoCo 기준 회귀 검증", "Robot Controller Parameters & 24-Case Bench Verification")}</h2>
                 <p className={s.muted}>
                   {t(
@@ -355,12 +366,13 @@ export default function ResearchWorkbench() {
                 if (prev.length >= 16) return prev;
                 return [...prev, { id: `${name}-${Date.now()}`, name, kind: "text", content, bytes: content.length }];
               });
+              setCopilotOpen(true);
               setMobilePane("ai");
             }}
           />
         </main>
 
-        <div className={`${s.rightPane} ${mobilePane === "bench" ? s.hiddenMobile : ""}`}>
+        <div className={`${s.rightPane} ${!copilotOpen ? s.copilotHidden : ""} ${mobilePane === "bench" ? s.hiddenMobile : ""}`}>
           <AiCopilotPane
             en={en}
             config={config}
@@ -376,8 +388,24 @@ export default function ResearchWorkbench() {
             pendingAutoPrompt={pendingAutoPrompt}
             onConsumedPendingPrompt={() => setPendingAutoPrompt(null)}
             prePatchSnapshot={prePatchSnapshot}
+            onCollapse={() => setCopilotOpen(false)}
           />
         </div>
+
+        {!copilotOpen && (
+          <div className={s.rightRailCollapsed}>
+            <button
+              type="button"
+              className={s.railExpandBtn}
+              onClick={() => setCopilotOpen(true)}
+              title={t("AI 코파일럿 펼치기", "Expand Co-Pilot")}
+            >
+              <PanelRightOpen size={16} />
+              <span className={s.railLabel}>COPILOT</span>
+              {auditEntries.length > 0 && <span className={s.railCount}>{auditEntries.length}</span>}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

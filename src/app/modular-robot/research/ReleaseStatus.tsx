@@ -70,6 +70,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
     <section className={s.card}>
       <div className={s.cardHead}>
         <div>
+          <span className={s.eyebrow}>06 / BENCHMARK RELEASES</span>
           <h2>{t("검증된 릴리스 현황 (v1.2.10 · v1.2.10-a · v1.2.10-b)", "Verified Release Status (v1.2.10 · v1.2.10-a · v1.2.10-b)")}</h2>
           <p className={s.muted}>
             {t(

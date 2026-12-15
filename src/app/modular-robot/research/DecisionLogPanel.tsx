@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Download, Trash2 } from "lucide-react";
+import MarkdownMessage from "./MarkdownMessage";
 import type { DecisionAuditEntry } from "./simEngine";
 import s from "./research.module.css";
 
@@ -51,6 +52,7 @@ export default function DecisionLogPanel({ en, entries, onClear }: Props) {
     <section className={s.card} aria-label={t("센서·AI 판단 감사 로그", "Decision & AI Audit Log")}>
       <div className={s.cardHead}>
         <div>
+          <span className={s.eyebrow}>04 / DECISION &amp; CAPTURE AUDIT</span>
           <h2>{t("카메라 · 센서 · AI 모터 판단 전체 로그", "Full Multimodal Capture, AI Reasoning & Motor Decision Log")}</h2>
           <p className={s.muted}>
             {t(
@@ -83,8 +85,8 @@ export default function DecisionLogPanel({ en, entries, onClear }: Props) {
       {visible.length === 0 ? (
         <p className={s.muted}>
           {t(
-            "아직 기록된 판단 로그가 없습니다. 상단 3D 장면에서 '📷 현재 3D 캡쳐 → AI 판단 요청' 버튼을 누르면 카메라 5뷰·센서·모터 로그가 여기에 누적됩니다.",
-            "No log entries yet. Click 'Capture 3D Views & Request AI Decision' above to log 5 cameras, sensors, motors, and streamed AI commands."
+            "아직 기록된 판단 로그가 없습니다. 상단 3D 장면에서 '5카메라·센서·모터 캡쳐 -> AI 판단'을 누르면 스냅샷과 제어 판단 로그가 여기에 누적됩니다.",
+            "No log entries yet. Capture the 5 onboard cameras and motor states above to record snapshots and AI controller decisions."
           )}
         </p>
       ) : (
@@ -113,7 +115,9 @@ export default function DecisionLogPanel({ en, entries, onClear }: Props) {
               {entry.reasoning && (
                 <details className={s.reasoningBox}>
                   <summary className={s.reasoningToggle}>{t("추론 로그 보기", "Reasoning trace")} ({entry.reasoning.length} chars)</summary>
-                  <pre className={s.reasoningPre}>{entry.reasoning}</pre>
+                  <div className={s.reasoningBody}>
+                    <MarkdownMessage content={entry.reasoning} en={en} compact />
+                  </div>
                 </details>
               )}
               {entry.command && (
