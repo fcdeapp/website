@@ -5,6 +5,9 @@ import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
 import c from "./study.module.css";
 
 type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void};
+const stages:Record<string,string>={
+  load:"하중 안정화",steer:"바퀴 정렬",drive:"주행",turn:"수평 회전",settle:"자세 안정화",park:"정차",brake:"제동",
+};
 const phases:Record<string,string>={
   "하중 안정화":"Load settling","바퀴 정렬":"Wheel alignment","수평 회전":"Turning","자세 안정화":"Settling","주행":"Travel",
   "정차":"Stopped","시작 자세":"Starting pose","발끝 인양":"Lifting","받침 레일 진입":"Rail insertion",
@@ -21,7 +24,7 @@ export default function StudyView({asset,en,label,category="",duration=0}:{asset
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js";
+    const path="/modular-robot/study-v126.js?v=127";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -60,7 +63,7 @@ export default function StudyView({asset,en,label,category="",duration=0}:{asset
           <button aria-label={t("배율 초기화","Reset zoom")} onClick={()=>setZoom(view.scale(0))}>{Math.round(zoom*100)}%</button>
           <button aria-label={t("확대","Zoom in")} onClick={()=>setZoom(view.scale(1.25))}><Plus size={16}/></button>
         </div>
-        {phase&&<span className={c.phase}>{en?phases[phase]??phase:phase}</span>}
+        {phase&&<span className={c.phase}>{en?phases[stages[phase]??phase]??phase:stages[phase]??phase}</span>}
       </>}
     </div>
     {duration>0&&<div className={c.play}>

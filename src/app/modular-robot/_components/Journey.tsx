@@ -8,6 +8,7 @@ import s from "../robot.module.css";
 import Truck122 from "./Truck122";
 import FullMove, {RenderPreview} from "./FullMove";
 import release from "../_data/current";
+import Study127 from "./Study127";
 import Study126, {type Topic} from "./Study126";
 import z from "./study.module.css";
 import c from "./experience.module.css";
@@ -37,7 +38,7 @@ const base = "/modular-robot/journey/";
 export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:number)=>void;lang:"ko"|"en";scene?:{site:string;frame:number}}) {
   const en = lang === "en";
   const t = (ko:string, english:string) => en ? english : ko;
-  const [showcase,setShowcase] = useState<Topic|Showcase|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
+  const [showcase,setShowcase] = useState<Topic|Showcase|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
   const [hardware,setHardware] = useState(!!scene);
   const [recordSite,setRecordSite] = useState(scene?.site??"apgujeong");
   const [initialFrame,setInitialFrame] = useState(scene?.frame??1);
@@ -61,13 +62,15 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
       </div>
       <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
         <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-        <p>{t("이사 전 과정은 최신 서울 지형·단지 형상에 1.2.5 침대 반출과 1.2.4 도로·차량 경로를 이은 예시입니다. 각 단지에서 독립적으로 실행한 1.2.6 기록은 구간별 시험에서 볼 수 있습니다.","Full move combines the latest city and site models with the 1.2.5 bed demonstration and 1.2.4 routes. Trial replays show independent 1.2.6 runs.")}</p>
+        <p>{t("이사 전 과정은 1.2.5 침대 반출과 이전 차량 동작을 1.2.7 서울 도로 경로에 연결한 예시입니다. 구간별 시험에서 1.2.7의 승강기 주행을 재생할 수 있습니다.","Full move combines the 1.2.5 bed example and earlier vehicle movements with the 1.2.7 Seoul routes. Trial replays show the separate 1.2.7 lift runs.")}</p>
         <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지","Sites")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
       </Help>
     </div>
     {showcase==="move" ? <FullMove en={en} onRoute={setPair} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
       inspect={id=>{setPreview(id);setShowcase("fleet");menu.current?.scrollIntoView({block:"start"})}}/> :
-      showcase==="runs"||showcase==="products"||showcase==="fleet"||showcase==="sites"||showcase==="hardware"?
+      showcase==="runs"||showcase==="products"?<Study127 key={showcase} product={showcase==="products"} en={en} initialSite={pair.from}/> :
+      showcase==="legacy"||showcase==="legacyProducts"?<Study126 key={showcase} topic={showcase==="legacy"?"runs":"products"} en={en} initialSite={pair.from} initialVehicle={vehicles.truck+1}/> :
+      showcase==="fleet"||showcase==="sites"||showcase==="hardware"?
         <Study126 key={showcase} topic={showcase} en={en} initialSite={pair.from} initialVehicle={showcase==="fleet"?preview:vehicles.truck+1}/> :
       showcase==="ladder"||showcase==="wheel"?<Mechanics key={showcase} en={en} wheel={showcase==="wheel"}/> : showcase==="previous" ? <Products en={en}/> : showcase==="truck" ? <Truck122 en={en} selected={recordSite} setSelected={setRecordSite} onIndoor={()=>{
       setShowcase("replay");menu.current?.scrollIntoView();
@@ -75,6 +78,8 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
     {showcase!=="move"&&<details className={z.archive}>
       <summary>{t("이전 버전 비교","Previous versions")}</summary>
       <div className={z.links}>
+        <button onClick={()=>{setShowcase("legacy");menu.current?.scrollIntoView()}}>1.2.6 · {t("구간별 시험","Trial replays")}</button>
+        <button onClick={()=>{setShowcase("legacyProducts");menu.current?.scrollIntoView()}}>1.2.6 · {t("제품별 시험","Item trials")}</button>
         {(["truck","ladder","replay","wheel","previous"] as const).map((value,i)=>
           <button key={value} onClick={()=>{setShowcase(value);setHardware(false);menu.current?.scrollIntoView()}}>
             {["1.2.4","1.2.5","1.2.5","1.2.5","1.2.4"][i]} · {[t("트럭 진입·하역","Truck access"),t("사다리차","Ladder trucks"),

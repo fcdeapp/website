@@ -2,7 +2,8 @@ import {useState} from "react";
 import {Plus} from "lucide-react";
 import trials from "../../../../public/modular-robot/journey/v125/replay.json";
 import {names} from "../_data/siteNames";
-import summary from "../_data/v126.json";
+import summary from "../_data/v127.json";
+import {baseline,joint} from "../_data/study127";
 import {crossingCount,medianCrossing as median} from "../_data/current";
 import c from "./movers.module.css";
 
@@ -76,10 +77,10 @@ export default function ForMovers({en}:{en:boolean}) {
     <div className={c.study}>
       <h3>{t("가구와 로봇의 승강기 진입","Lift entry with furniture and pods")}</h3>
       <dl className={c.metrics}>
-        <div><dt>{t("목표점 정차","Stopped at target")}</dt><dd>{summary.dry_controller}</dd></div>
-        <div><dt>{t("전체 진입","Fully inside")}</dt><dd>{summary.dry}</dd></div>
+        <div><dt>{t("방향 고정 · B1","Fixed direction · B1")}</dt><dd>{baseline.passed}/{baseline.total}</dd></div>
+        <div><dt>{t("회전과 하중 배분 · B5","Turning and load planning · B5")}</dt><dd>{joint.passed}/{joint.total}</dd></div>
       </dl>
-      <p>{t("선별한 건조 주행 중 정차 후 사방과 위쪽에 15 mm 이상 여유가 남은 경우는 11건입니다. 실제 현장에서는 승강기 문 폭과 내부 깊이를 함께 확인해야 합니다.","In 11 selected dry runs, the load stopped with at least 15 mm on each side and above. Check both lift door width and cabin depth on site.")}</p>
+      <p>{t("가구 93종과 승강기 모델 9개를 조합했습니다. B5에서 14건 더 통과했습니다. 정차 후 가구와 장치가 사방과 위로 15 mm 이상 여유를 확보해야 합니다. 실제 작업 시간과 필요 인원은 현장 비교 전입니다.","Across 93 items and nine lift models, B5 passed 14 more cases. The load and equipment need at least 15 mm of clearance on all sides and above at rest. Crew time and staffing still need field comparisons.")}</p>
       <h3>{t("침대 한 대의 침실 반출 · 1.2.5","One bed through a doorway · 1.2.5")}</h3>
       <dl className={c.metrics}>
         <div><dt>{t("문 통과 시간 중앙값","Median crossing time")}</dt><dd>{median.toFixed(2)}<small>{t("초"," s")}</small></dd></div>

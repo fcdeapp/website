@@ -140,8 +140,17 @@ function replay(buffer,category) {
   const steel=studioReflection(new T.MeshStandardMaterial({color:0xb2b6b7,metalness:.65,roughness:.34}),1.2);
   const item=surface(/소파|침대|매트/.test(category)?'fabric':/TV|냉장|건조/.test(category)?'enamel':'walnut',0xd9dbdc);
   const materials={lift:steel,paving:surface('paving'),body:surface('enamel',0xe9eae9),plate:studioReflection(surface('plate'),2.4),rubber:finish('rubber'),tyre:finish('tyre'),hub:finish('hub'),
-    enamel:finish('shell'),drive:finish('drive'),wall:surface('wall'),floor:surface('oak'),hit:surface('enamel',0xb25236)};
+    enamel:finish('shell'),drive:finish('drive'),wall:surface('wall'),floor:surface(h.uid?'paving':'oak'),hit:surface('enamel',0xb25236)};
   const ceiling=.68;
+  const cuts=[];
+  if(h.uid){
+    materials.roof=steel;
+    materials.metal=finish('hub');
+    materials.door=surface('walnut');
+    materials.glass=studioReflection(new T.MeshStandardMaterial({
+      color:0xcddbdd,roughness:.14,metalness:.1,transparent:true,opacity:.32,depthWrite:false,
+    }),1);
+  }
   const clip=[new T.Plane(new T.Vector3(0,0,-1),ceiling)];
   materials.body.clippingPlanes=clip;
   materials.body.clipShadows=true;
@@ -171,10 +180,35 @@ function replay(buffer,category) {
     if(kind===5)mesh.scale.set(geom[j+9],geom[j+9],geom[j+10]);
     mesh.quaternion.set(geom[j+13],geom[j+14],geom[j+15],geom[j+12]);
     bodies[body].add(mesh);
+    if(h.uid&&body===0&&kind===6){
+      // Cap the open section by shortening vertical solids, preserving the
+      // full-height pose for inspection. Never scale the moving bodies.
+      const bottom=mesh.position.z-mesh.scale.z/2;
+      if(['wall','lift','roof'].includes(h.finishes[i])&&bottom+mesh.scale.z>ceiling){
+        cuts.push({mesh,bottom,height:mesh.scale.z});
+      }
+      // The underside of the recorded roof defines the cabin footprint.
+      if(h.finishes[i]==='roof'){
+        const deck=solid(box,studioReflection(surface('metal',0xadb0af),1.3));
+        deck.scale.set(mesh.scale.x,mesh.scale.y,.012);
+        deck.position.set(mesh.position.x,mesh.position.y,-.006);
+        deck.castShadow=false;
+        root.add(deck);
+      }
+    }
   }
+  function walls(full){
+    clip[0].constant=full?100:ceiling;
+    for(const {mesh,bottom,height} of cuts){
+      mesh.visible=full||bottom<ceiling;
+      mesh.scale.z=full?height:Math.max(.0001,ceiling-bottom-.0001);
+      mesh.position.z=bottom+mesh.scale.z/2;
+    }
+  }
+  walls(false);
   if(ground) {
     const floor=solid(box,materials.floor);
-    floor.scale.set(span.x+5,span.y+5,.05);
+    floor.scale.set(span.x+5,Math.max(h.uid?6:5,span.y+5),.05);
     floor.position.set(center.x,center.y,-.026);
     floor.castShadow=false;
     root.add(floor);
@@ -194,12 +228,11 @@ function replay(buffer,category) {
   }
   pose(0);
   const focus=bodies[h.item].position;
-  const height=new T.Box3().setFromObject(bodies[h.item]).getSize(new T.Vector3()).z;
-  return {root,pose,focus,height,duration,clip,ceiling,center,item:bodies[h.item],cargo:h.cargo,overview:Math.max(5,span.length()+3.5)};
+  const height=h.uid?h.cargo.height:new T.Box3().setFromObject(bodies[h.item]).getSize(new T.Vector3()).z;
+  return {root,pose,focus,height,duration,walls,center,item:bodies[h.item],cargo:h.cargo,props:h.props,overview:Math.max(5,span.length()+3.5)};
 }
 
-async function dress(run,signal) {
-  const {id,origin,order,height}=run.cargo;
+async function productShell({id,origin,order=[0,1,2]},signal) {
   const read=async path=>{
     const response=await fetch('/modular-robot/journey/'+path,{signal});
     if(!response.ok)throw Error('Catalog '+response.status);
@@ -218,23 +251,43 @@ async function dress(run,signal) {
     axes.elements[order[i]*4+i]=1;
   }
   shell.applyMatrix4(axes);
-  shell.position.z=height/2;
+  return shell;
+}
+
+async function dress(run,signal) {
+  const [shell,...props]=await Promise.all([run.cargo,...(run.props??[])].map(p=>productShell(p,signal)));
+  shell.position.z=run.cargo.height/2;
   for(const child of run.item.children)child.visible=false;
   run.item.add(shell);
+  props.forEach((part,i)=>{
+    const def=run.props[i];
+    part.position.fromArray(def.position);
+    part.position.z+=def.height/2;
+    run.root.add(part);
+  });
 }
 
 export async function openView(host,key,category,signal) {
-  const response=await fetch(base+key+'.bin',{signal});
-  if(!response.ok)throw Error('3D '+response.status);
-  const bytes=new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  const [buffer]=await Promise.all([bytes,loadSurfaces()]);
+  const census=/^runs\/[0-9a-f]{20}$/.test(key);
+  const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
+  let product,buffer;
+  if(original){
+    const [catalog]=await Promise.all([fetch('/modular-robot/journey/v124/catalog/index.json',{signal}).then(r=>r.json()),loadSurfaces()]);
+    const item=catalog.items.find(p=>p.id===Number(key.slice(6)));
+    product=await productShell({id:item.id,origin:item.origin_mm},signal);
+  }else{
+    const response=await fetch((census?'/modular-robot/journey/v127/':base)+key+'.bin',{signal});
+    if(!response.ok)throw Error('3D '+response.status);
+    const bytes=new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    [buffer]=await Promise.all([bytes,loadSurfaces()]);
+  }
   signal.throwIfAborted();
   const city=key==='seoul',district=key.startsWith('site-'),isSite=city||district;
-  const run=key.startsWith('run-')?replay(buffer,category):null;
+  const run=census||key.startsWith('run-')?replay(buffer,category):null;
   if(run?.cargo)await dress(run,signal);
   signal.throwIfAborted();
   const gate=key.startsWith('gate-')?gateData(buffer,key.slice(5)):null;
-  const model=run?.root??(gate?entranceModel(gate).group:city?citySurface(buffer):/^F\d/.test(key)?productMesh(buffer,category):assembly(buffer,district,/^(DF|SET|POD|H1)/.test(key)));
+  const model=product??run?.root??(gate?entranceModel(gate).group:city?citySurface(buffer):/^F\d/.test(key)?productMesh(buffer,category):assembly(buffer,district,/^(DF|SET|POD|H1)/.test(key)));
   const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,alpha:true});
   const canvas=renderer.domElement;
   illuminate(scene,renderer);
@@ -270,7 +323,8 @@ export async function openView(host,key,category,signal) {
       scene.add(shadow);
     }
   }
-  let azimuth=city?0:run ? -.52 : .63,elevation=city ? 1.18 : district ? .77 : run ? 1.02 : .36;
+  const follow=census ? .76:1.02;
+  let azimuth=city?0:run ? -.52 : .63,elevation=city ? 1.18 : district ? .77 : run ? follow : .36;
   if(gate) {
     azimuth=arch?2.84:-1.04;
     elevation=arch?.29:booth?.42:.55;
@@ -285,7 +339,7 @@ export async function openView(host,key,category,signal) {
     // Fit the initial pose to both viewport axes. Keep scale independent
     // of dragging so camera rotation never "pumps" the zoom level.
     const angle=city?0:.63,tilt=city?1.18:district ? .77 : .36;
-    const field=run?(overview?run.overview:4.3):Math.max(
+    const field=run?(overview?run.overview:census?Math.max(3.25,run.height+1.4):4.3):Math.max(
       size.z*Math.cos(tilt)+(size.x*Math.sin(angle)+size.y*Math.cos(angle))*Math.sin(tilt),
       (size.x*Math.cos(angle)+size.y*Math.sin(angle))/ratio,
       radius*.53
@@ -332,7 +386,7 @@ export async function openView(host,key,category,signal) {
   return {
     seek(seconds){const label=run?.pose(seconds);draw();return label},
     scale(factor){zoom=factor?T.MathUtils.clamp(zoom*factor,.55,8):1;draw();return zoom},
-    wide(value){overview=value;if(value)elevation=1.5;else elevation=1.02;draw()},
-    walls(value){if(run)run.clip[0].constant=value?100:run.ceiling;draw()},
+    wide(value){overview=value;if(value)elevation=1.5;else elevation=follow;draw()},
+    walls(value){run?.walls(value);draw()},
   };
 }

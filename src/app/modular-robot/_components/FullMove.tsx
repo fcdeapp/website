@@ -2,7 +2,7 @@
 
 import {createElement, useEffect, useMemo, useRef, useState} from "react";
 import {englishNames,koreanNames} from "./Truck122";
-import {siteStats} from "./Study126";
+import {profile,approach} from "../_data/study127";
 import Help from "./Help";
 import {roadMarker,routeFrame} from "./roadMarker";
 import Image from "next/image";
@@ -14,7 +14,7 @@ import s from "../robot.module.css";
 import m from "./move.module.css";
 
 type Point = [number,number];
-type Route = {points:Point[];m:number;alternate:boolean};
+type Route = {points:Point[];m:number;gaps:[number,number];heightLimit:number|null;heightCoverage:number;heights:number[]};
 type Seoul = {points:Record<string,Point>;routes:Record<string,Route>};
 type Chapter = {action:string;time:number};
 type Plan = {duration:number;chapters:Chapter[];entryBlocked:boolean;contours:number[]};
@@ -416,7 +416,7 @@ function RouteBrief({from,to,en,vehicles}:Pair&{en:boolean;vehicles:Vehicles}) {
   const t=text(en),origin=site(from);
   const seconds=origin.crossingSeconds;
   const alternative=compact.cases[from as keyof typeof compact.cases];
-  const access=to?siteStats(to).access[vehicles.truck]:null;
+  const access=to?profile(to).vehicles[vehicles.truck]:null;
   return <div className={m.brief} aria-live="polite" aria-atomic="true">
     <p>{t("다음 작업 단지를 골라보세요.","Choose your next job site.")}</p>
     <dl>
@@ -426,10 +426,10 @@ function RouteBrief({from,to,en,vehicles}:Pair&{en:boolean;vehicles:Vehicles}) {
           {seconds===null&&alternative?.passed&&<small>{t("좁은 차체 ","Compact ")}{alternative.rear.toFixed(2)}{t("초"," s")}</small>}
         </dd>
       </div>
-      <div><dt>{t("출발지 승강기 전체 진입","Pickup lift entry")}</dt>
-        <dd>{siteStats(from).dry}<small>{t("건조 주행","Dry trials")}</small></dd></div>
+      <div><dt>{t("출발지 승강기 모의시험","Pickup lift model")}</dt>
+        <dd>{profile(from).passed[4]}/93<small>{t("B5 통과 품목","B5 items passed")}</small></dd></div>
       <div><dt>{t("도착지 트럭 접근","Delivery access")}</dt>
-        <dd>{access?t("경고 ","Warnings ")+access.warnings+"/"+access.total:t("도착지 선택","Choose destination")}</dd></div>
+        <dd>{access?approach(access,en):t("도착지 선택","Choose destination")}</dd></div>
       <div><dt>{t("사다리차","Ladder truck")}</dt><dd>{t("사용 가정","Assumed")}<small>{t("필요 여부는 현장 확인","Verify on site")}</small></dd></div>
     </dl>
   </div>;
@@ -448,7 +448,7 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
   useEffect(()=>{if(to)onRoute({from,to})},[from,to,onRoute]);
   useEffect(()=>{
     const ctrl=new AbortController();
-    fetch("/modular-robot/journey/v124/seoul.json",{signal:ctrl.signal})
+    fetch("/modular-robot/journey/v127/seoul.json",{signal:ctrl.signal})
       .then(response=>{if(!response.ok) throw new Error();return response.json();})
       .then(value=>{if (!ctrl.signal.aborted) setMap(value);})
       .catch(()=>{if (!ctrl.signal.aborted) setError(true);});
@@ -500,7 +500,7 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
       <span>{t("침대 이사 예시 · 1.2.5","Bed move example · 1.2.5")}</span>
       <Help floating label={t("이사 경로와 인계 조건","Route and transfer notes")}>
         <div className={m.notes}>
-          <p>{t("승강기와 트럭 접근 수치는 1.2.6 독립 시험입니다. 트럭은 조향·폭·윤곽 중 하나라도 경고가 있는 접근로 수를 표시합니다. 경고가 없어도 현장 진입은 미확인입니다.","Lift and access figures are independent 1.2.6 studies. Approach warnings cover steering, width and overlap. Access remains unverified even without warnings.")}</p>
+          <p>{t("1.2.7에서 가구 93종을 출발지 승강기 모델로 시험했습니다. B5는 회전 경로와 하중 배분을 함께 정합니다. 도착지에서 차량 높이가 기준을 넘는 경우의 수를 표시합니다. 방배는 주차장 자료, 타워팰리스는 가정한 높이입니다. 실제 진입 여부는 미확인입니다.","Revision 1.2.7 tests 93 items in the pickup lift model. B5 jointly plans turning and load distribution. Delivery checks count height conflicts with parking references at Bangbae or assumed heights at Tower Palace. Access is unverified.")}</p>
           <strong>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</strong>
           <p>{t("반출 시간은 건조 조건에서 시험 시작부터 운반 장치 후단이 방문 중심선을 넘을 때까지입니다. 본편은 기본형으로 재생합니다. 좁은 차체는 별도 시험이며 전체 이사 시간과 인원 절감은 현장에서 확인해야 합니다.","Pickup time runs from the start of the dry-floor trial until the rear crosses the bedroom doorway centreline. Playback uses the standard rig. The compact rig was tested separately. Total job time and staffing changes require field data.")}</p>
           <p>{t("실내 마감은 단지별 모델의 재질표를 따릅니다. 은마의 마루는 구정 텍스처 125 스테디 오크를 사용한 리모델링 사례를 참고했습니다. 무늬와 광택은 예시이며 개별 세대의 실제 마감은 확인되지 않았습니다.","Interior finishes follow the individual model schedules. Eunma references a renovation using Gujung Texture 125 Steady Oak. Grain and gloss are illustrative. Actual finishes in individual homes are unverified.")}</p>
@@ -509,10 +509,13 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
       {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("기준 진입 시험에서 막혔거나 차단기가 닫힌 곳은 외부 인계를 가정합니다.","External handoff is assumed for a blocked trial or a closed barrier.")}</p>}
       <p>{vehicles.ladder==="06"?"HR250N-P25P0":"PE-450"} · {(en?englishNames:koreanNames)[vehicles.truck]}{vehicles.truck<2&&t(" · 세운 침대는 후문에 걸려 적재와 하차를 별도 인계로 처리합니다."," · Separate handoffs replace loading and unloading because the bed cannot clear the rear door.")}</p>
       <p>{t("서울 지도는 0.1.0, 단지 지형과 출입구는 0.5.6 자료를 사용합니다. 출입구 주변 주행은 예시이며 실제 통과 여부는 현장 확인이 필요합니다.","The map uses Seoul 0.1.0 and the sites and entrances use 0.5.6. The drives illustrate the approaches. Actual clearance requires site verification.")}</p>
+      <p>{t("주행 높이","Travel height")} · {t("트럭","Truck")} {route.heights[vehicles.truck]} m · {t("사다리차","Ladder")} {route.heights[Number(vehicles.ladder)-1]} m</p>
+      <p>{route.heightLimit===null?t("이 경로에는 도로 높이 제한 자료가 없습니다.","No tagged height limits along this route."):
+        t("도로 높이 제한이 기록된 구간","Tagged height limits")+" "+route.heightCoverage+"% · "+t("최저 제한 높이","Lowest recorded limit")+" "+route.heightLimit+" m"} {t("도로 폭과 전 구간 차량 통행은 미확인입니다.","Road width and end-to-end passage are unverified.")}</p>
       {[from,to].includes("onebailey")&&<p>{t("원베일리는 107동과 110동 사이 문주 앞을 지납니다. 지하주차장 진입로는 문주와 위치가 다릅니다.","At One Bailey the truck passes the arch between buildings 107 and 110. The garage has a separate approach.")}</p>}
       {condition.length>0&&<p>{condition.map(id=>label(id,en)).join(" · ")} {t("침실은 시작 위치를 조정한 기록입니다.","Bedroom trials use adjusted starting positions.")}</p>}
       <p>{t("출차는 출구 쪽을 향해 정차한 트럭이 전진하는 경로입니다. 회차와 공도 연결은 검증 전입니다. 출발지 침실 반출은 시험 기록입니다. 침실 반입은 문 통과를 확인한 곳에서만 배치 예시를 보여 줍니다. 창호·사다리차·상하차·승강기 인계를 포함한 전 구간 연속 운반은 검증 전입니다.","The truck starts facing the exit and drives forward. Turning around and joining the public road are unverified. Bedroom pickup uses a recorded trial. Placement is illustrated only where the doorway trial passed. Equipment transfers and continuous transport remain unverified.")}</p>
-      <p>{t("도시 경로는 단지 주소 기준입니다. 점선은 도로와 주소 사이의 미검증 구간입니다.","Road traces use address references. Dotted links to the addresses are unverified.")} {route.alternate&&t("은마는 대체 도로 접속점을 사용합니다.","Eunma uses an alternate road connection.")}</p>
+      <p>{t("서울 도로망에서 계산한 1.2.7 후보 경로입니다. 점선은 출발지와 도착지에서 도로까지 연결이 확인되지 않은 거리입니다.","The 1.2.7 road candidate uses Seoul’s street network. Dotted links at pickup and delivery are unverified.")} {route.gaps.map(gap=>gap.toFixed(1)+" m").join(" · ")}</p>
 
           <p>{t("사다리차 하강은 원본 관절 기록에 가상 받침판과 승강대를 더한 예시입니다. 06·07의 창 정렬 시험은 48건 모두 기준을 충족하지 못했습니다. 별도 하강 기록은 사다리차 탭에서 볼 수 있습니다.","The ladder uses recorded joints with an illustrative deck and lift. None of the 48 window alignment trials met the target. See Ladder trucks for recorded descents.")}</p>
         </div>

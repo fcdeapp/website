@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const ts = require("typescript");
-const map = require("../../../../public/modular-robot/journey/v124/seoul.json");
+const map = require("../../../../public/modular-robot/journey/v127/seoul.json");
 const source = readFileSync(resolve(__dirname, "../_components/roadMarker.ts"), "utf8");
 const { outputText } = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },

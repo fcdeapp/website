@@ -3,6 +3,8 @@ import {useEffect,useRef,useState} from "react";
 import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
 import {BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3,X} from "lucide-react";
 import {BedroomRenders} from "./FullMove";
+import Results127 from "./Results127";
+import Study127 from "./Study127";
 import Study126,{Results} from "./Study126";
 import z from "./study.module.css";
 import Simulation from "./Simulation";
@@ -15,6 +17,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
   const labels=en?["Bed lift","Trial results","Field FAQ","Past designs"]:["침대 기립","시험 결과","현장 질문","이전 설계"];
   const titles=en?["Raising the bed","Latest trial results","Field FAQ and hardware","Earlier designs and build reviews"]:
     ["침대가 일어서는 순간","최신 시험 결과","현장 질문과 하드웨어 설계","이전 설계와 제작 검토"];
+  const [archive,showArchive]=useState(false);
   const [active,open]=useState(-1);
   const target=useRef(""),buttons=useRef<(HTMLButtonElement|null)[]>([]);
   const scroll=()=>{
@@ -59,8 +62,12 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
           <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
           {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
             active===1?<section id="latest">
-              <Results en={en}/>
-              <div id="motion" style={{scrollMarginTop:100}}><Study126 en={en} topic="runs"/></div>
+              <Results127 en={en}/>
+              <div id="motion" style={{scrollMarginTop:100}}><Study127 en={en}/></div>
+              <details className={z.archive} onToggle={e=>showArchive(e.currentTarget.open)} open={archive}>
+                <summary>{en?"Earlier trial results · 1.2.6":"이전 구간별 시험 · 1.2.6"}</summary>
+                {archive&&<><Results en={en}/><Study126 en={en} topic="runs"/></>}
+              </details>
               <details className={z.archive}><summary>{en?"Bedroom exit trials · 1.2.5":"이전 침실 반출 시험 · 1.2.5"}</summary>
                 <Simulation lang={lang}/>
               </details>

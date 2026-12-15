@@ -184,9 +184,9 @@ export default function Engineering({ lang, onScene, earlier=false }: { earlier?
     <div className={c.study+" "+c.faq}>
       {[
         [t("1톤 트럭에 실을 수 있나요?","Can we load it into a one-ton truck?"),
-         t("상하차 시험은 트럭 5종에 가구 3종을 조합해 90건 중 85건이 통과했습니다. 봉고Ⅲ에 17번 소파를 실을 때는 5건에서 밀림 기준을 넘었습니다. 품목별로 확인해야 합니다.","85 of 90 loading and unloading runs passed across five trucks and three items. Item 17, a sofa, exceeded the slip limit in five Bongo III runs. Results depend on the load.")],
+         t("차종마다 적재함과 인계판 높이가 다릅니다. 1.2.7에서 가구 93종을 트럭 5종에 배치하니 기본 높이에서는 후보가 남지 않았습니다. 25 mm 높인 별도 계산에서는 465개 중 389개가 남았습니다. 실제 상하차는 추가 시험이 필요합니다.","Bed and bridge heights vary by truck. For 93 items and five trucks, no candidate cleared the original height in 1.2.7. Raising the reference by 25 mm left 389 of 465 static candidates. Loading still needs testing.")],
         [t("사다리차 없이 승강기만 써도 되나요?","Can we use the lift alone?"),
-         t("선별한 건조 주행 60건 중 가구와 로봇이 승강기에 완전히 들어간 경우는 21건입니다. 이사 장면에서는 출발지에서 사다리차를 쓰고 도착지에서 승강기를 이용한다고 가정했습니다. 창 개방 폭, 승강기 출입구와 내부 깊이, 복도 회전 공간을 현장에서 확인해야 합니다.","The entire load entered the lift in 21 of 60 selected dry runs. The route assumes a ladder truck at pickup and a lift at delivery. We need measurements of window openings, lift doors, cabin depth and corridor turns before choosing equipment for a site.")],
+         t("가구와 승강기 모델의 837개 조합 중 B5 방식으로 383건이 통과했습니다. 열린 문 앞에서 출발한 모의시험입니다. 현장에서는 복도 회전 공간과 문 폭, 내부 깊이, 보호재 두께를 따로 확인해야 합니다.","B5 passed 383 of 837 item and lift combinations in simulation, starting at an open door. Check corridor turns, door width, cabin depth and padding on site.")],
         [t("한 번 충전하면 몇 집까지 작업할 수 있나요?","How many jobs can we do on one charge?"),
          t("배터리 용량과 가구 무게에 따른 실제 사용 시간을 시험한 뒤에야 하루 작업량을 산정할 수 있습니다.","Battery capacity and runtime under load need testing before we can estimate jobs per charge.")],
         [t("작업 중에 고장 나면 어떻게 하나요?","What happens if the equipment fails?"),
