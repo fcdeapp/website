@@ -38,6 +38,10 @@
     "src/**/*"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "out",
+    "out-pages",
+    "src/constants/freq/index.js",
+    "src/constants/freq/*.json"
   ]
 }

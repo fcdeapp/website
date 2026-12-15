@@ -35,6 +35,8 @@ jobs:
         run: npm install
 
       - name: Build Next.js app
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npm run build
 
       - name: Create CNAME file
