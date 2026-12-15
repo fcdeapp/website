@@ -12,56 +12,143 @@ interface Props {
   onAttachSummary: (name: string, content: string) => void;
 }
 
+type ReleaseTab = "v1211" | "v1211Pickup" | "v1211Drop" | "v1210b" | "v1210a" | "v1210";
+
 export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: Props) {
   const t = (ko: string, eng: string) => (en ? eng : ko);
-  const [tab, setTab] = useState<"v1210b" | "v1210a" | "v1210">("v1210b");
+  const [tab, setTab] = useState<ReleaseTab>("v1211");
 
+  const co = bench.v1211;
+  const pu = bench.v1211Pickup;
+  const dr = bench.v1211Drop;
   const a = bench.v1210a;
   const b = bench.v1210b;
 
   const attachCurrentRelease = () => {
-    if (tab === "v1210b") {
+    if (tab === "v1211") {
+      onAttachSummary(
+        "v1.2.11_co_boarding_summary.json",
+        JSON.stringify(
+          {
+            version: co.version,
+            cargo: co.cargo,
+            auxiliaryRobot: co.auxiliaryRobot,
+            total: co.total,
+            passed: co.passed,
+            failed: co.failed,
+            zeroResetAll: co.zeroResetAll,
+            siteBreakdown: co.siteBreakdown,
+            minCabinReserveMm: co.minCabinReserveMm,
+            minH1CabinReserveMm: co.minH1CabinReserveMm,
+            minInterRobotMm: co.minInterRobotMm,
+            maxSlipMm: co.maxSlipMm,
+            maxTiltDeg: co.maxTiltDeg,
+            verifiedPackets: co.verifiedPackets,
+            failures: co.rows.filter(r => !r.passed),
+            limitations: co.limitations,
+          },
+          null,
+          2
+        )
+      );
+    } else if (tab === "v1211Pickup") {
+      onAttachSummary(
+        "v1.2.11-pickup_summary.json",
+        JSON.stringify(
+          {
+            version: pu.version,
+            total: pu.total,
+            passed: pu.passed,
+            failed: pu.failed,
+            zeroResetAll: pu.zeroResetAll,
+            wallContactsTotal: pu.wallContactsTotal,
+            entryBumpsTotal: pu.entryBumpsTotal,
+            maxTiltDeg: pu.maxTiltDeg,
+            peakHoistN: pu.peakHoistN,
+            minPodLoadN: pu.minPodLoadN,
+            limitations: pu.limitations,
+          },
+          null,
+          2
+        )
+      );
+    } else if (tab === "v1211Drop") {
+      onAttachSummary(
+        "v1.2.11-drop_summary.json",
+        JSON.stringify(
+          {
+            version: dr.version,
+            total: dr.total,
+            passed: dr.passed,
+            failed: dr.failed,
+            zeroResetAll: dr.zeroResetAll,
+            wallContactsTotal: dr.wallContactsTotal,
+            undockBumpsTotal: dr.undockBumpsTotal,
+            maxTiltDeg: dr.maxTiltDeg,
+            peakHoistN: dr.peakHoistN,
+            maxTouchdownRatio: dr.maxTouchdownRatio,
+            maxRearGapErrMm: dr.maxRearGapErrMm,
+            failures: dr.rows.filter(r => !r.passed),
+            limitations: dr.limitations,
+          },
+          null,
+          2
+        )
+      );
+    } else if (tab === "v1210b") {
       onAttachSummary(
         "v1.2.10-b_summary.json",
-        JSON.stringify({
-          version: b.version,
-          site: b.site,
-          cargo: b.cargo,
-          total: b.total,
-          passed: b.passed,
-          failed: b.failed,
-          maxPosJumpM: b.maxPosJumpM,
-          minCabinReserveMm: b.minCabinReserveMm,
-          minExitDoorClearMm: b.minExitDoorClearMm,
-          maxSlipMm: b.maxSlipMm,
-          failures: b.rows.filter(r => !r.passed),
-        }, null, 2)
+        JSON.stringify(
+          {
+            version: b.version,
+            site: b.site,
+            cargo: b.cargo,
+            total: b.total,
+            passed: b.passed,
+            failed: b.failed,
+            maxPosJumpM: b.maxPosJumpM,
+            minCabinReserveMm: b.minCabinReserveMm,
+            minExitDoorClearMm: b.minExitDoorClearMm,
+            maxSlipMm: b.maxSlipMm,
+            failures: b.rows.filter(r => !r.passed),
+          },
+          null,
+          2
+        )
       );
     } else if (tab === "v1210a") {
       onAttachSummary(
         "v1.2.10-a_summary.json",
-        JSON.stringify({
-          version: a.version,
-          site: a.site,
-          cargo: a.cargo,
-          total: a.total,
-          passed: a.passed,
-          metrics: a.metrics,
-          limitations: a.limitations,
-        }, null, 2)
+        JSON.stringify(
+          {
+            version: a.version,
+            site: a.site,
+            cargo: a.cargo,
+            total: a.total,
+            passed: a.passed,
+            metrics: a.metrics,
+            limitations: a.limitations,
+          },
+          null,
+          2
+        )
       );
     } else {
       onAttachSummary(
         "v1.2.10_summary.json",
-        JSON.stringify({
-          version: v1210.version,
-          full: v1210.full,
-          smoke: v1210.smoke,
-          logicChecks: v1210.logicChecks,
-          continuousRoutesVerified: v1210.continuousRoutesVerified,
-          alignment: v1210.alignment,
-          failures: v1210.dynamic.failures,
-        }, null, 2)
+        JSON.stringify(
+          {
+            version: v1210.version,
+            full: v1210.full,
+            smoke: v1210.smoke,
+            logicChecks: v1210.logicChecks,
+            continuousRoutesVerified: v1210.continuousRoutesVerified,
+            alignment: v1210.alignment,
+            failures: v1210.dynamic.failures,
+          },
+          null,
+          2
+        )
       );
     }
   };
@@ -71,11 +158,16 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       <div className={s.cardHead}>
         <div>
           <span className={s.eyebrow}>06 / BENCHMARK RELEASES</span>
-          <h2>{t("검증된 릴리스 현황 (v1.2.10 · v1.2.10-a · v1.2.10-b)", "Verified Release Status (v1.2.10 · v1.2.10-a · v1.2.10-b)")}</h2>
+          <h2>
+            {t(
+              "검증된 릴리스 현황 (v1.2.11 계열 · v1.2.10-b · v1.2.10-a · v1.2.10)",
+              "Verified Release Status (v1.2.11 Series · v1.2.10-b · v1.2.10-a · v1.2.10)"
+            )}
+          </h2>
           <p className={s.muted}>
             {t(
-              "단절 구간 시험(v1.2.10)과 두 갈래 단일 경로 연속 M0 검증(v1.2.10-a, v1.2.10-b)의 실측 데이터를 비교하고 시뮬레이터·AI 채팅으로 바로 보냅니다.",
-              "Compare segmented tests (v1.2.10) with both continuous single-route M0 branches (v1.2.10-a, v1.2.10-b), load them into the simulator, or attach to AI."
+              "4포드+H1 동반 탑승(v1.2.11), 무블록 바닥·구석 상차(v1.2.11-pickup), 목적지 하차(v1.2.11-drop)와 기존 v1.2.10 계열 실측 데이터를 비교하고 시뮬레이터·AI 채팅으로 보냅니다.",
+              "Compare 4-pod + H1 co-boarding (v1.2.11), floor pickup (v1.2.11-pickup), and set-down (v1.2.11-drop) against v1.2.10 benchmarks, load into 3D, or attach to AI."
             )}
           </p>
         </div>
@@ -86,16 +178,201 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       </div>
 
       <div className={s.tabs} role="tablist">
+        <button type="button" role="tab" aria-selected={tab === "v1211"} className={tab === "v1211" ? s.tabActive : s.tab} onClick={() => setTab("v1211")}>
+          v1.2.11 · {t("동반 탑승", "Co-boarding")} ({co.passed}/{co.total})
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "v1211Pickup"} className={tab === "v1211Pickup" ? s.tabActive : s.tab} onClick={() => setTab("v1211Pickup")}>
+          v1.2.11-pickup · {t("바닥 상차", "Pickup")} ({pu.passed}/{pu.total})
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "v1211Drop"} className={tab === "v1211Drop" ? s.tabActive : s.tab} onClick={() => setTab("v1211Drop")}>
+          v1.2.11-drop · {t("목적지 하차", "Set-down")} ({dr.passed}/{dr.total})
+        </button>
         <button type="button" role="tab" aria-selected={tab === "v1210b"} className={tab === "v1210b" ? s.tabActive : s.tab} onClick={() => setTab("v1210b")}>
-          v1.2.10-b · {t("은마 F057 왕복", "Eunma F057 Round-trip")} ({b.passed}/{b.total})
+          v1.2.10-b · {t("은마 F057", "Eunma F057")} ({b.passed}/{b.total})
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1210a"} className={tab === "v1210a" ? s.tabActive : s.tab} onClick={() => setTab("v1210a")}>
-          v1.2.10-a · {t("타워팰리스 F038", "Tower Palace F038")} ({a.passed}/{a.total})
+          v1.2.10-a · {t("타워팰리스", "Tower Palace")} ({a.passed}/{a.total})
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1210"} className={tab === "v1210" ? s.tabActive : s.tab} onClick={() => setTab("v1210")}>
-          v1.2.10 · {t("10개 스위트", "10 Suites")} ({v1210.full})
+          v1.2.10 ({v1210.full})
         </button>
       </div>
+
+      {tab === "v1211" && (
+        <div className={s.releaseBody}>
+          <div className={s.kpiGrid}>
+            <div className={s.kpi}><small>{t("동반 탑승·복귀", "Co-boarding pass")}</small><strong>{co.passed}/{co.total}</strong></div>
+            <div className={s.kpi}><small>{t("단지별 (타워 / 은마)", "By site (TP / Eunma)")}</small><strong>{co.siteBreakdown.towerpalace.passed}/{co.siteBreakdown.towerpalace.total} · {co.siteBreakdown.eunma.passed}/{co.siteBreakdown.eunma.total}</strong></div>
+            <div className={s.kpi}><small>{t("포드 · H1 승강기 여유", "Min cabin (Pod / H1)")}</small><strong>{co.minCabinReserveMm} / {co.minH1CabinReserveMm} mm</strong></div>
+            <div className={s.kpi}><small>{t("로봇 간 최소 · 밀림", "Inter-robot · Slip")}</small><strong>{co.minInterRobotMm} mm · {co.maxSlipMm} mm</strong></div>
+          </div>
+          <p className={s.noteText}>
+            {t(
+              `MuJoCo 4.1.0 (${co.verifiedPackets.toLocaleString("en-US")} 패킷, zero reset). 미통과 6건은 은마 단지에서 발생했습니다(latency_03 15.45 mm·blackout_04 19.5 mm 로봇 간 < 20 mm 여유, H09/H11/H14 접촉, D01 대기).`,
+              `MuJoCo 4.1.0 (${co.verifiedPackets.toLocaleString("en-US")} packets, zero reset). All 6 failures occurred on Eunma (latency_03 15.45 mm & blackout_04 19.5 mm below 20 mm inter-robot gate; H09/H11/H14 contact; D01 blocked).`
+            )}
+          </p>
+          <div className={s.tableWrap}>
+            <table className={s.table}>
+              <thead>
+                <tr>
+                  <th>{t("시험", "Trial")}</th>
+                  <th>{t("조건", "Condition")}</th>
+                  <th>{t("상태", "State")}</th>
+                  <th>{t("시간", "Time")}</th>
+                  <th>{t("포드 · H1 여유", "Pod · H1 cabin")}</th>
+                  <th>{t("로봇 간격", "Gap")}</th>
+                  <th>{t("동작", "Action")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {co.rows.map(r => (
+                  <tr key={r.trial}>
+                    <td><code>{r.trial}</code></td>
+                    <td>{[r.site, r.tyres, r.board_actor !== "none" ? `B:${r.board_actor}` : "", r.exit_actor !== "none" ? `E:${r.exit_actor}` : "", r.fault !== "none" ? r.fault : ""].filter(Boolean).join(" · ")}</td>
+                    <td><span className={r.passed ? s.badgePass : s.badgeFail}>{r.passed ? "PASS" : r.gates_failed || r.state}</span></td>
+                    <td>{r.total_s.toFixed(1)} s</td>
+                    <td>{r.cabin_reserve_mm != null ? `${r.cabin_reserve_mm} mm` : "—"} · {r.h1_cabin_reserve_mm != null ? `${r.h1_cabin_reserve_mm} mm` : "—"}</td>
+                    <td>{r.min_inter_robot_mm.toFixed(1)} mm</td>
+                    <td>
+                      <button
+                        type="button"
+                        className={s.miniBtn}
+                        onClick={() =>
+                          onLoadScenario({
+                            siteId: r.site === "towerpalace" ? "towerpalace" : "eunma",
+                            cargoId: "F057",
+                            scenarioId:
+                              r.fault === "latency_200ms"
+                                ? "latency_200ms"
+                                : r.fault === "blackout_1400ms"
+                                ? "blackout_1400ms"
+                                : r.board_actor === "D01" || r.board_actor === "D02"
+                                ? "board_dog_00"
+                                : r.board_actor.startsWith("H")
+                                ? "board_human_00"
+                                : r.exit_actor.startsWith("H")
+                                ? "exit_human_00"
+                                : "nominal_clear_00",
+                          })
+                        }
+                      >
+                        <Play size={11} /> {t("불러오기", "Load")}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {tab === "v1211Pickup" && (
+        <div className={s.releaseBody}>
+          <div className={s.kpiGrid}>
+            <div className={s.kpi}><small>{t("무블록 상차 통과", "Floor pickup pass")}</small><strong>{pu.passed}/{pu.total}</strong></div>
+            <div className={s.kpi}><small>{t("벽 접촉 · 인입 충격", "Wall · Entry bumps")}</small><strong>{pu.wallContactsTotal} · {pu.entryBumpsTotal}</strong></div>
+            <div className={s.kpi}><small>{t("최대 인양 하중", "Peak hoist force")}</small><strong>{pu.peakHoistN} N</strong></div>
+            <div className={s.kpi}><small>{t("최대 기울기 · 최소 포드 하중", "Max tilt · Min pod")}</small><strong>{pu.maxTiltDeg}° · {pu.minPodLoadN} N</strong></div>
+          </div>
+          <p className={s.noteText}>
+            {t(
+              "시동 블록 없이 구석·바닥(후방 20–35 mm, 측벽 50–70 mm/개방)에 놓인 F057·F038을 마이크로 웨지로 미세 부양한 뒤 DF-1 삽입·무게중심 상승·언더라이드 안착까지 16건 전수 통과했습니다.",
+              "Zero-starter-block pickup on floor-flush & alcove corners (20–35 mm rear, 50–70 mm/open side) across F057 & F038: all 16 trials passed with 0 wall contact."
+            )}
+          </p>
+          <div className={s.tableWrap}>
+            <table className={s.table}>
+              <thead>
+                <tr>
+                  <th>{t("시험", "Trial")}</th>
+                  <th>{t("가구 · 조건", "Cargo · Cond")}</th>
+                  <th>{t("결과", "Result")}</th>
+                  <th>{t("후/측 간격", "Gaps R/S")}</th>
+                  <th>{t("인양 높이 · 하중", "Lift · Hoist")}</th>
+                  <th>{t("기울기 · 밀림", "Tilt · Slip")}</th>
+                  <th>{t("동작", "Action")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pu.rows.map(r => (
+                  <tr key={r.trial}>
+                    <td><code>{r.trial}</code></td>
+                    <td>F0{r.item_id} · {r.tyres} · CoG {(r.cog_shift_frac * 100).toFixed(0)}%</td>
+                    <td><span className={r.passed ? s.badgePass : s.badgeFail}>{r.passed ? "PASS" : r.gates_failed}</span></td>
+                    <td>{r.rear_gap_mm} / {r.side_gap_mm != null ? `${r.side_gap_mm} mm` : t("개방", "open")}</td>
+                    <td>{r.lifted_mm.toFixed(1)} mm · {r.peak_hoist_N.toFixed(1)} N</td>
+                    <td>{r.item_tilt_deg.toFixed(3)}° · {r.slip_mm.toFixed(2)} mm</td>
+                    <td>
+                      <button
+                        type="button"
+                        className={s.miniBtn}
+                        onClick={() => onLoadScenario({ siteId: "eunma", cargoId: r.item_id === 38 ? "F038" : "F057", scenarioId: "nominal_clear_00" })}
+                      >
+                        <Play size={11} /> F0{r.item_id}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {tab === "v1211Drop" && (
+        <div className={s.releaseBody}>
+          <div className={s.kpiGrid}>
+            <div className={s.kpi}><small>{t("목적지 하차 통과", "Set-down pass")}</small><strong>{dr.passed}/{dr.total}</strong></div>
+            <div className={s.kpi}><small>{t("벽 접촉 · 언독 충격", "Wall · Undock bump")}</small><strong>{dr.wallContactsTotal} · {dr.undockBumpsTotal}</strong></div>
+            <div className={s.kpi}><small>{t("최대 착지 하중비", "Max touchdown")}</small><strong>{dr.maxTouchdownRatio.toFixed(2)}× mg</strong></div>
+            <div className={s.kpi}><small>{t("후방 간격 최대 오차", "Max rear gap err")}</small><strong>{dr.maxRearGapErrMm} mm</strong></div>
+          </div>
+          <p className={s.noteText}>
+            {t(
+              "drop_f057_02·03(±12% 편심, ±2.5° 요 오차)은 벽 접촉 0건·33.4/42.8 mm로 안착했으나 인출 전 toe_released 1.4 s 안정화 게이트를 초과해 미통과 2건으로 분류되었습니다.",
+              "drop_f057_02 & 03 (±12% CoG ballast, ±2.5° approach yaw) tucked in with 0 wall contact (33.4 / 42.8 mm gap) yet exceeded the pre-extract toe_released settling gate."
+            )}
+          </p>
+          <div className={s.tableWrap}>
+            <table className={s.table}>
+              <thead>
+                <tr>
+                  <th>{t("시험", "Trial")}</th>
+                  <th>{t("가구 · 조건", "Cargo · Cond")}</th>
+                  <th>{t("결과", "Result")}</th>
+                  <th>{t("목표→실제 간격", "Target → Final")}</th>
+                  <th>{t("착지 비 · 각도", "TD · Yaw")}</th>
+                  <th>{t("기울기", "Tilt")}</th>
+                  <th>{t("동작", "Action")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dr.rows.map(r => (
+                  <tr key={r.trial}>
+                    <td><code>{r.trial}</code></td>
+                    <td>F0{r.item_id} · {r.tyres} · yaw {r.err_yaw_deg.toFixed(1)}° · CoG {(r.cog_shift_frac * 100).toFixed(0)}%</td>
+                    <td><span className={r.passed ? s.badgePass : s.badgeFail}>{r.passed ? "PASS" : r.gates_failed}</span></td>
+                    <td>{r.target_rear_gap_mm} → {r.final_rear_gap_mm.toFixed(1)} mm</td>
+                    <td>{r.touchdown_force_ratio.toFixed(2)}× · {r.final_yaw_deg.toFixed(2)}°</td>
+                    <td>{r.item_tilt_deg.toFixed(3)}°</td>
+                    <td>
+                      <button
+                        type="button"
+                        className={s.miniBtn}
+                        onClick={() => onLoadScenario({ siteId: "towerpalace", cargoId: r.item_id === 38 ? "F038" : "F057", scenarioId: "nominal_clear_00" })}
+                      >
+                        <Play size={11} /> F0{r.item_id}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {tab === "v1210b" && (
         <div className={s.releaseBody}>

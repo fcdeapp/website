@@ -1,4 +1,4 @@
-"""Export verified v1.2.10-a, v1.2.10-b, and 9-site corridor/cabin geometry for /modular-robot/research.
+"""Export verified v1.2.10-a, v1.2.10-b, v1.2.11 series, and 9-site corridor/cabin geometry for /modular-robot & /modular-robot/research.
 
 Run from website/:
   /Users/tommydoh/Projects/modular-robot/.venv/bin/python -B src/app/modular-robot/_scripts/export_research_bench.py /Users/tommydoh/Projects/modular-robot
@@ -12,6 +12,7 @@ import numpy as np
 
 RESEARCH = Path(sys.argv[1]).resolve()
 OUT_DATA = Path(__file__).resolve().parents[1] / "_data/research_bench.json"
+OUT_V1211 = Path(__file__).resolve().parents[1] / "_data/v1211.json"
 
 sys.path[:0] = [
     str(RESEARCH / "study1210b"),
@@ -212,9 +213,184 @@ def load_v1210b() -> dict:
     )
 
 
+def load_v1211() -> dict:
+    sdir = RESEARCH / "study1211"
+    summary = json.loads((sdir / "results/summary.json").read_text(encoding="utf-8"))
+    ver_path = sdir / "results/verification.json"
+    ver = json.loads(ver_path.read_text(encoding="utf-8")) if ver_path.exists() else {}
+
+    sites = {}
+    for r in summary["rows"]:
+        st = sites.setdefault(r["site"], {"total": 0, "passed": 0, "failed": 0})
+        st["total"] += 1
+        if r["passed"]:
+            st["passed"] += 1
+        else:
+            st["failed"] += 1
+
+    rows = [
+        dict(
+            trial=r["trial"],
+            site=r["site"],
+            smoke=r["smoke"],
+            tyres=r["tyres"],
+            board_actor=r["board_actor"],
+            exit_actor=r["exit_actor"],
+            fault=r["fault"],
+            seed=r["seed"],
+            passed=r["passed"],
+            state=r["state"],
+            total_s=r["total_s"],
+            cabin_reserve_mm=r["cabin_reserve_mm"],
+            h1_cabin_reserve_mm=r["h1_cabin_reserve_mm"],
+            min_inter_robot_mm=r["min_inter_robot_mm"],
+            exit_door_clear_mm=r["exit_door_clear_mm"],
+            exit_wall_clear_mm=r["exit_wall_clear_mm"],
+            slip_mm=r["slip_mm"],
+            tilt_deg=r["tilt_deg"],
+            peak_jack_N=r["peak_jack_N"],
+            max_pos_jump_m=r["max_pos_jump_m"],
+            co_boarded=r["co_boarded"],
+            gates_failed=r["gates_failed"],
+            packets=r["packets"],
+        )
+        for r in summary["rows"]
+    ]
+
+    return dict(
+        version=summary["version"],
+        cargo=summary["cargo"],
+        auxiliaryRobot=summary["auxiliary_robot"],
+        total=summary["total"],
+        passed=summary["passed"],
+        failed=summary["failed"],
+        zeroResetAll=summary["zero_reset_all"],
+        minCabinReserveMm=summary["min_cabin_reserve_mm"],
+        minH1CabinReserveMm=summary["min_h1_cabin_reserve_mm"],
+        minInterRobotMm=summary["min_inter_robot_mm"],
+        maxSlipMm=summary["max_slip_mm"],
+        maxTiltDeg=summary["max_tilt_deg"],
+        verifiedPackets=ver.get("total_packets_replayed", sum(r["packets"] for r in rows)),
+        astImports=ver.get("controller_imports", []),
+        siteBreakdown=sites,
+        limitations=[
+            "Eunma 10/16 vs Tower Palace 4/4 under simultaneous 4-pod + H1 elevator co-boarding (zero reset).",
+            "eunma_latency_03 (15.45 mm) and eunma_blackout_04 (19.5 mm) exited safely but violated the >= 20 mm inter-robot clearance gate.",
+            "eunma_obs_H09_07, eunma_obs_H11_08, eunma_obs_H14_10 halted in CONTACT at 14.1-15.4 s; eunma_obs_D01_11 held BLOCKED at 19.9 s.",
+        ],
+        rows=rows,
+    )
+
+
+def load_v1211_pickup() -> dict:
+    sdir = RESEARCH / "study1211_pickup"
+    summary = json.loads((sdir / "results/summary.json").read_text(encoding="utf-8"))
+    ver_path = sdir / "results/verification.json"
+    ver = json.loads(ver_path.read_text(encoding="utf-8")) if ver_path.exists() else {}
+
+    rows = [
+        dict(
+            trial=r["trial"],
+            item_id=r["item_id"],
+            tyres=r["tyres"],
+            rear_gap_mm=r["rear_gap_mm"],
+            side_gap_mm=r["side_gap_mm"],
+            cog_shift_frac=r["cog_shift_frac"],
+            lifted_mm=r["lifted_mm"],
+            peak_hoist_N=r["peak_hoist_N"],
+            item_tilt_deg=r["item_tilt_deg"],
+            min_pod_load_N=r["min_pod_load_N"],
+            slip_mm=r["slip_mm"],
+            wall_contacts=r["wall_contacts"],
+            entry_bumps=r["entry_bumps"],
+            max_pos_jump_m=r["max_pos_jump_m"],
+            passed=r["passed"],
+            total_s=r["total_s"],
+            gates_failed=r["gates_failed"],
+        )
+        for r in summary["rows"]
+    ]
+
+    return dict(
+        version=summary["version"],
+        total=summary["total"],
+        passed=summary["passed"],
+        failed=summary["failed"],
+        zeroResetAll=summary["zero_reset_all"],
+        wallContactsTotal=summary["wall_contacts_total"],
+        entryBumpsTotal=summary["entry_bumps_total"],
+        maxTiltDeg=summary["max_tilt_deg"],
+        peakHoistN=summary["peak_hoist_N"],
+        minPodLoadN=summary["min_pod_load_N"],
+        elapsedS=summary.get("elapsed_s"),
+        reproduced=ver.get("reproduced", []),
+        limitations=[
+            "Simulated floor-flush & alcove corner micro-wedge pickup in MuJoCo 4.1.0 without starter blocks.",
+            "Physical steel micro-wedge toe geometry, friction pair, and linear hoist bench tests remain pending.",
+        ],
+        rows=rows,
+    )
+
+
+def load_v1211_drop() -> dict:
+    sdir = RESEARCH / "study1211_drop"
+    summary = json.loads((sdir / "results/summary.json").read_text(encoding="utf-8"))
+    ver_path = sdir / "results/verification.json"
+    ver = json.loads(ver_path.read_text(encoding="utf-8")) if ver_path.exists() else {}
+
+    rows = [
+        dict(
+            trial=r["trial"],
+            item_id=r["item_id"],
+            tyres=r["tyres"],
+            err_yaw_deg=r["err_yaw_deg"],
+            cog_shift_frac=r["cog_shift_frac"],
+            target_rear_gap_mm=r["target_rear_gap_mm"],
+            peak_hoist_N=r["peak_hoist_N"],
+            item_tilt_deg=r["item_tilt_deg"],
+            touchdown_force_ratio=r["touchdown_force_ratio"],
+            toe_released=r["toe_released"],
+            final_rear_gap_mm=r["final_rear_gap_mm"],
+            final_yaw_deg=r["final_yaw_deg"],
+            wall_contacts=r["wall_contacts"],
+            undock_bumps=r["undock_bumps"],
+            max_pos_jump_m=r["max_pos_jump_m"],
+            passed=r["passed"],
+            total_s=r["total_s"],
+            gates_failed=r["gates_failed"],
+        )
+        for r in summary["rows"]
+    ]
+
+    return dict(
+        version=summary["version"],
+        total=summary["total"],
+        passed=summary["passed"],
+        failed=summary["failed"],
+        zeroResetAll=summary["zero_reset_all"],
+        wallContactsTotal=summary["wall_contacts_total"],
+        undockBumpsTotal=summary["undock_bumps_total"],
+        maxTiltDeg=summary["max_tilt_deg"],
+        peakHoistN=summary["peak_hoist_N"],
+        maxTouchdownRatio=summary["max_touchdown_ratio"],
+        maxRearGapErrMm=summary["max_rear_gap_err_mm"],
+        elapsedS=summary.get("elapsed_s"),
+        reproduced=ver.get("reproduced", []),
+        limitations=[
+            "drop_f057_02 and drop_f057_03 (±12% CoG ballast & ±2.5 deg approach yaw) completed extraction & tuck-in with 0 wall contact (33.4 / 42.8 mm gap) yet failed pre-extract toe_released settling gate.",
+            "Destination set-down uses MuJoCo 4.1.0 virtual destination room geometry prior to real floor friction calibration.",
+        ],
+        rows=rows,
+    )
+
+
 def main():
+    v1211 = load_v1211()
+    v1211_pickup = load_v1211_pickup()
+    v1211_drop = load_v1211_drop()
+
     payload = dict(
-        version="1.2.10-research",
+        version="1.2.11-research",
         sites=[extract_site_geometry(s) for s in SITES],
         cargos=[
             dict(id="F057", name="F057 Wardrobe", massKg=74.8, lengthM=1.170, widthM=0.550, heightM=1.760),
@@ -242,11 +418,31 @@ def main():
         ),
         v1210a=load_v1210a(),
         v1210b=load_v1210b(),
+        v1211=v1211,
+        v1211Pickup=v1211_pickup,
+        v1211Drop=v1211_drop,
     )
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     assert "/Users/" not in text and "model_xml" not in text and "qpos" not in text
     OUT_DATA.write_text(text, encoding="utf-8")
-    print(f"Exported research_bench.json: {len(text)} bytes, sites={len(payload['sites'])}, v1210a={payload['v1210a']['passed']}/{payload['v1210a']['total']}, v1210b={payload['v1210b']['passed']}/{payload['v1210b']['total']}")
+
+    v1211_payload = dict(
+        version="1.2.11",
+        commit="b6f110f",
+        coBoarding=v1211,
+        pickup=v1211_pickup,
+        drop=v1211_drop,
+    )
+    v1211_text = json.dumps(v1211_payload, ensure_ascii=False, separators=(",", ":"))
+    assert "/Users/" not in v1211_text and "model_xml" not in v1211_text and "qpos" not in v1211_text
+    OUT_V1211.write_text(v1211_text, encoding="utf-8")
+
+    print(
+        f"Exported research_bench.json ({len(text)} bytes) & v1211.json ({len(v1211_text)} bytes): "
+        f"v1211={v1211['passed']}/{v1211['total']}, "
+        f"pickup={v1211_pickup['passed']}/{v1211_pickup['total']}, "
+        f"drop={v1211_drop['passed']}/{v1211_drop['total']}"
+    )
 
 
 if __name__ == "__main__":

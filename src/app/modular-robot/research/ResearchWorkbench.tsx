@@ -174,6 +174,51 @@ export default function ResearchWorkbench() {
         },
       },
       {
+        id: "v1211",
+        label: "v1.2.11",
+        buildText: () =>
+          JSON.stringify({
+            version: bench.v1211.version,
+            cargo: bench.v1211.cargo,
+            auxiliaryRobot: bench.v1211.auxiliaryRobot,
+            passed: `${bench.v1211.passed}/${bench.v1211.total}`,
+            siteBreakdown: bench.v1211.siteBreakdown,
+            minCabinReserveMm: bench.v1211.minCabinReserveMm,
+            minH1CabinReserveMm: bench.v1211.minH1CabinReserveMm,
+            minInterRobotMm: bench.v1211.minInterRobotMm,
+            maxSlipMm: bench.v1211.maxSlipMm,
+            failures: bench.v1211.rows.filter(r => !r.passed),
+          }),
+      },
+      {
+        id: "v1211-pickup",
+        label: "v1.2.11-pickup",
+        buildText: () =>
+          JSON.stringify({
+            version: bench.v1211Pickup.version,
+            passed: `${bench.v1211Pickup.passed}/${bench.v1211Pickup.total}`,
+            wallContactsTotal: bench.v1211Pickup.wallContactsTotal,
+            entryBumpsTotal: bench.v1211Pickup.entryBumpsTotal,
+            peakHoistN: bench.v1211Pickup.peakHoistN,
+            minPodLoadN: bench.v1211Pickup.minPodLoadN,
+            maxTiltDeg: bench.v1211Pickup.maxTiltDeg,
+          }),
+      },
+      {
+        id: "v1211-drop",
+        label: "v1.2.11-drop",
+        buildText: () =>
+          JSON.stringify({
+            version: bench.v1211Drop.version,
+            passed: `${bench.v1211Drop.passed}/${bench.v1211Drop.total}`,
+            wallContactsTotal: bench.v1211Drop.wallContactsTotal,
+            undockBumpsTotal: bench.v1211Drop.undockBumpsTotal,
+            maxTouchdownRatio: bench.v1211Drop.maxTouchdownRatio,
+            maxRearGapErrMm: bench.v1211Drop.maxRearGapErrMm,
+            failures: bench.v1211Drop.rows.filter(r => !r.passed),
+          }),
+      },
+      {
         id: "v1210b",
         label: "v1.2.10-b",
         buildText: () =>
@@ -235,7 +280,7 @@ export default function ResearchWorkbench() {
           <Link href="/modular-robot" className={s.brand}>
             DEULSO <span>RESEARCH STUDIO</span>
           </Link>
-          <span className={s.verTag}>v1.2.10 · LAB</span>
+          <span className={s.verTag}>v1.2.11 · LAB</span>
         </div>
         <nav className={s.navRow}>
           <Link href="/modular-robot">{t("연구 홈", "Overview")}</Link>
@@ -251,6 +296,15 @@ export default function ResearchWorkbench() {
           <button type="button" className={s.langBtn} onClick={() => changeLanguage(en ? "ko" : "en")}>
             {en ? "한국어" : "EN"}
           </button>
+          <a
+            href="/modular-robot/Deulso_IR_2026.12.pdf"
+            download="DEULSO_IR_2026.12.pdf"
+            className={s.irLink}
+            title={t("IR 자료 다운로드 (PDF)", "Download IR Deck (PDF)")}
+            aria-label={t("IR 자료 다운로드 (PDF)", "Download IR Deck (PDF)")}
+          >
+            IR
+          </a>
         </nav>
       </header>
 

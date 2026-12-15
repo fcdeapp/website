@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect,useRef,type MouseEvent} from "react";
+import v1211 from "../_data/v1211.json";
 import summary from "../_data/v1210.json";
 import Help from "./Help";
 import {introMotion} from "./introMotion";
@@ -141,7 +142,10 @@ export default function Intro({en}:{en:boolean}) {
       <div className={c.copy}>
         <h1>{t("이 가구, 승강기에","Will it fit")}<br/>{t("들어갈까요?","in the lift?")}</h1>
         <p>{t("이삿날 들고 나가기 전에, 우리 팀이 옮길 가구와 단지를 골라 경로를 확인해 보세요.","Check the route for your crew’s furniture and building before moving day.")}</p>
-        <small>{t("1.2.10 실내 짝 비교 통과 ","1.2.10 indoor guard-aware passes ")}{summary.dynamic.groups[1].passed}/{summary.dynamic.groups[1].eligible} · {t("정렬 C ","Alignment C ")}{summary.alignment.C}/{summary.alignment.total}</small>
+        <small>{t(
+          `1.2.11 동반 탑승 ${v1211.coBoarding.passed}/${v1211.coBoarding.total} · 바닥 상차 ${v1211.pickup.passed}/${v1211.pickup.total} · 목적지 하차 ${v1211.drop.passed}/${v1211.drop.total}`,
+          `1.2.11 co-boarding ${v1211.coBoarding.passed}/${v1211.coBoarding.total} · floor pickup ${v1211.pickup.passed}/${v1211.pickup.total} · set-down ${v1211.drop.passed}/${v1211.drop.total}`
+        )}</small>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
           <a className={c.compare} href="#crew-comparison" onClick={()=>{
@@ -150,7 +154,10 @@ export default function Intro({en}:{en:boolean}) {
           }}>{t("우리 팀과 비교","Compare crew time")}</a>
           <Help floating label={t("들소 소개","About Deulso")}>
             <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다. 포장과 배치에 쓸 시간이 얼마나 늘어나는지는 현장에서 비교할 예정입니다.","Deulso is a robot in development for moving crews. We want to test whether supporting a bed during a lift gives crews more time for packing and placement.")}</p>
-            <p>{t("1.2.10에서는 동적 장애물(사람·개·대차·상자) 336건 본평가와 6단 보조 감지면 제동을 검증해 실내 접촉 실패를 11건에서 1건으로 줄였습니다. 연속 검증 경로는 0개입니다.","Study 1.2.10 ran 336 subsystem trials with P0 obstacles and 6-layer guard braking, cutting indoor contact failures from 11 to 1 (continuous verified routes: 0).")}</p>
+            <p>{t(
+              `1.2.11에서는 4포드+H1 승강기 동반 탑승·복귀(${v1211.coBoarding.passed}/${v1211.coBoarding.total}), 무블록 바닥·구석 마이크로 웨지 상차(${v1211.pickup.passed}/${v1211.pickup.total}), 목적지 하차·벽 밀착(${v1211.drop.passed}/${v1211.drop.total})을 모두 리셋 없이 MuJoCo 4.1.0으로 검증했습니다. (1.2.10 동적 장애물 ${summary.full}건 본평가 포함)`,
+              `Study 1.2.11 verified 4-pod + H1 elevator co-boarding (${v1211.coBoarding.passed}/${v1211.coBoarding.total}), zero-starter-block alcove/floor pickup (${v1211.pickup.passed}/${v1211.pickup.total}), and destination set-down/tuck-in (${v1211.drop.passed}/${v1211.drop.total}) with zero reset in MuJoCo 4.1.0, building on 1.2.10's ${summary.full} obstacle trials.`
+            )}</p>
             <p>{t("1.2.8 벨트 구동 모듈의 외피를 렌더링했습니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","This render shows the 1.2.8 belt-driven pod. Finishes and movement are illustrative, pending assembly.")}</p>
           </Help>
         </div>

@@ -67,7 +67,7 @@ export default function Detail(){
         <a href={home+"#moving-journey"}>{t("운반 시뮬레이션","Simulation")}</a>
         <a href={"/modular-robot/research/"+(en?"?lang=en":"")}>{t("연구 작업실","Research AI")}</a>
       </nav>
-      <div className={s.language}>{["KO","EN"].map((l,i)=><button key={l} aria-pressed={+en===i} onClick={()=>lang(!!i)}>{l}</button>)}</div>
+      <div className={s.language}>{["KO","EN"].map((l,i)=><button key={l} aria-pressed={+en===i} onClick={()=>lang(!!i)}>{l}</button>)}<a href="/modular-robot/Deulso_IR_2026.12.pdf" download="DEULSO_IR_2026.12.pdf" className={s.irLink} title={t("IR 자료 다운로드 (PDF)","Download IR Deck (PDF)")} aria-label={t("IR 자료 다운로드 (PDF)","Download IR Deck (PDF)")}>IR</a></div>
       <button className={s.menuButton} onClick={()=>toggle(!menu)} aria-expanded={menu} aria-label={t("메뉴","Menu")}>{menu?<X size={18}/>:<Menu size={18}/>}</button>
     </header>
     <main className={c.main}>
