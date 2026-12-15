@@ -4,7 +4,7 @@ import {useState} from "react";
 import catalog from "../../../../public/modular-robot/journey/v126/catalog.json";
 import trials from "../../../../public/modular-robot/journey/v126/trials.json";
 import summary from "../_data/v126.json";
-import {names} from "../_data/siteNames";
+import {entrances,names} from "../_data/siteNames";
 import StudyView from "./StudyView";
 import Help from "./Help";
 import c from "./study.module.css";
@@ -65,7 +65,10 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const [deploy,setDeploy]=useState(false),[part,setPart]=useState("SET_S");
   const [goal,setGoal]=useState("car"),[query,search]=useState("");
   const [id,pick]=useState(57),[state,configure]=useState(""),[chosen,choose]=useState(-1);
-  const [city,showCity]=useState(false);
+  const [extent,setExtent]=useState("site");
+  const [north,setNorth]=useState(false);
+  const city=extent==="city",gate=extent==="gate";
+  const westGate=gate&&site==="onebailey";
   const product=topic==="products",isRun=topic==="runs",fleet=topic==="fleet",sites=topic==="sites";
   const truck=goal==="load"||goal==="unload",indoor=goal==="car"||goal==="window";
   const options=runs.filter(x=>x.goal===goal&&(!indoor||site===x.site)&&(!truck||x.truck===vehicle));
@@ -87,16 +90,20 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const label=(v:number)=>en?vehicles[v-1]:catalog.fleet[v-1].name;
   const text=(key:string)=>labels[key]?.[lang]??key;
   const outcome=(v:Run)=>v.passed?(v.end?t("전체 진입","Fully inside"):t("통과","Passed")):v.end&&v.end[0]<0?t("전면 돌출","Protruding"):t("미달","Failed");
-  const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?city?"seoul":"site-"+site:topic==="hardware"?part:"";
+  const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?city?"seoul":extent+"-"+site+(westGate&&north?"-north":""):topic==="hardware"?part:"";
   const title=run?stages[run.goal][lang]+" · "+pad(run.number):product&&item?name(item):fleet?label(vehicle):sites?city?t("서울 전역","Seoul"):names[site][lang]:hardware[part][lang];
   const reset=()=>choose(-1);
   const vehicleSelect=(limit:number)=><label>{t("차량","Vehicle")}<select value={vehicle} onChange={e=>{setVehicle(+e.target.value);reset()}}>{catalog.fleet.slice(0,limit).map((v,i)=><option key={i} value={i+1}>{label(i+1)}</option>)}</select></label>;
   return <div className={c.study} data-study={topic}>
     <div className={c.inputs}>
       {isRun&&<label>{t("시험 구간","Trial")}<select value={goal} onChange={e=>{setGoal(e.target.value);reset()}}>{Object.entries(stages).map(([k,v])=><option key={k} value={k}>{v[lang]}</option>)}</select></label>}
-      {sites&&<label>{t("지도 범위","Extent")}<select value={city?"city":"site"} onChange={e=>showCity(e.target.value==="city")}><option value="site">{t("단지 입체도","Site model")}</option><option value="city">{t("서울 전역","All Seoul")}</option></select></label>}
+      {sites&&<label>{t("지도 범위","Extent")}<select value={extent} onChange={e=>setExtent(e.target.value)}><option value="site">{t("단지 입체도","Site model")}</option><option value="gate">{t("출입구와 진입로","Entrances and approaches")}</option><option value="city">{t("서울 전역","All Seoul")}</option></select></label>}
       {((sites&&!city)||product||(isRun&&indoor)||fleet&&vehicle<6)&&<label>{t("단지","Site")}<select value={site} onChange={e=>{setSite(e.target.value);reset()}}>
         {Object.keys(names).map(k=><option key={k} value={k}>{names[k][lang]}</option>)}
+      </select></label>}
+      {sites&&westGate&&<label>{t("문주","Gate")}<select value={north?"W1":"W2"} onChange={e=>setNorth(e.target.value==="W1")}>
+        <option value="W2">{t("서남측 · 107동과 110동 사이","Southwest · 107 and 110")}</option>
+        <option value="W1">{t("서북측 · 105동과 107동 사이","Northwest · 105 and 107")}</option>
       </select></label>}
       {fleet&&vehicleSelect(7)}{isRun&&truck&&vehicleSelect(5)}
       {fleet&&<label>{t("자세","Configuration")}<select value={pose} onChange={e=>setDeploy(e.target.value==="deployed")}><option value="transport">{t("주행","Transport")}</option><option value="deployed">{t("작업","Deployed")}</option></select></label>}
@@ -138,7 +145,7 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         <span>{t("기존 적재대 외곽 조건 충족","Trial platform envelope fits")} {Object.values(trials.ladder[vehicle===6?"06":"07"]).filter(x=>x==="ENVELOPE").length}/100</span>}
         <span>{t("현장 확인 전","Unverified on site")}</span></>:
       sites?city?<span>{t("서울 전역 0.1.0 · 지형과 건물 높이를 42 m 간격으로 요약했습니다.","Seoul 0.1.0 · Terrain and roof heights sampled at 42 m intervals.")}</span>:
-        <><strong>{names[site][lang]} · 0.5.6</strong><span>{t("단지 배치 검토용 · 실제 출입구와 동선은 현장 확인이 필요합니다.","Planning model · Entrances and routes require site verification.")}</span></>:
+        <><strong>{names[site][lang]} · 0.5.6</strong><span>{westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:t("단지 배치 검토용 · 실제 출입구와 동선은 현장 확인이 필요합니다.","Planning model · Entrances and routes require site verification.")}</span></>:
       <><strong>{title}</strong><span>{t("기구 설계 1.2.6 · 실물 제작 전","Mechanical design 1.2.6 · Pre-prototype")}</span></>}
     </div>
     {asset&&<StudyView key={asset} asset={asset} en={en} category={run?primary(run.number).category:product?config.category:""} duration={run?.duration} label={title}/>}

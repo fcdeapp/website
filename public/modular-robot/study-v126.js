@@ -1,4 +1,5 @@
 import * as T from './three.module.min.js';
+import {entranceModel,gateData} from './entrance-v126.js';
 import {illuminate, loadSurfaces, surface, studioReflection} from './surfaces.js';
 
 import {loadFinishes} from './catalog-finish.js';
@@ -232,7 +233,8 @@ export async function openView(host,key,category,signal) {
   const run=key.startsWith('run-')?replay(buffer,category):null;
   if(run?.cargo)await dress(run,signal);
   signal.throwIfAborted();
-  const model=run?.root??(city?citySurface(buffer):/^F\d/.test(key)?productMesh(buffer,category):assembly(buffer,district,/^(DF|SET|POD|H1)/.test(key)));
+  const gate=key.startsWith('gate-')?gateData(buffer,key.slice(5)):null;
+  const model=run?.root??(gate?entranceModel(gate).group:city?citySurface(buffer):/^F\d/.test(key)?productMesh(buffer,category):assembly(buffer,district,/^(DF|SET|POD|H1)/.test(key)));
   const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,alpha:true});
   const canvas=renderer.domElement;
   illuminate(scene,renderer);
@@ -244,6 +246,12 @@ export async function openView(host,key,category,signal) {
   camera.up.copy(up);
   const light=new T.DirectionalLight(0xfff8ee,2.05);
   scene.add(model,new T.HemisphereLight(0xfffefa,0xd0cbc3,1.4),light,light.target);
+  const arch=gate?.site.startsWith('onebailey'),booth=gate?.site==='mokdong';
+  if(gate){
+    const p=new T.Vector3(0,gate.site==='jamsil'?-14:arch?2:0,1.4);
+    const span=arch?(gate.site.endsWith('north')?15:24):booth?13:gate.site==='apgujeong'?11:22;
+    model.userData.bounds=new T.Box3().setFromCenterAndSize(p,new T.Vector3(span,span*.72,4.6));
+  }
   const bounds=run?null:model.userData.bounds??new T.Box3().setFromObject(model);
   const size=bounds?.getSize(new T.Vector3());
   const center=bounds?.getCenter(new T.Vector3())??new T.Vector3();
@@ -255,7 +263,7 @@ export async function openView(host,key,category,signal) {
     light.shadow.radius=3;
     light.shadow.bias=-.00015;
     Object.assign(light.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:radius*.1,far:radius*9});
-    if(!run){
+    if(!run&&!gate){
       const shadow=solid(new T.PlaneGeometry(radius*4,radius*4),new T.ShadowMaterial({opacity:.16}));
       shadow.position.copy(center);shadow.position.z=bounds.min.z-.0005*radius;
       shadow.castShadow=false;
@@ -263,6 +271,10 @@ export async function openView(host,key,category,signal) {
     }
   }
   let azimuth=city?0:run ? -.52 : .63,elevation=city ? 1.18 : district ? .77 : run ? 1.02 : .36;
+  if(gate) {
+    azimuth=arch?2.84:-1.04;
+    elevation=arch?.29:booth?.42:.55;
+  }
   let zoom=1,overview=false,drag;
   const offset=new T.Vector3(),focus=new T.Vector3();
   function draw(){

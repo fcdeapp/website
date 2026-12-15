@@ -2,8 +2,8 @@
 // views meet in screen space. No inferred geographic alignment is applied.
 import * as T from './three.module.min.js';
 
-export async function aerialData(read,site,signal) {
-  const packed=await read('v126/aerial-'+site+'.bin',signal,true);
+export async function aerialData(read,site,signal,kind='aerial') {
+  const packed=await read('v126/'+kind+'-'+site+'.bin',signal,true);
   const buffer=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   signal.throwIfAborted();
   return buffer;
