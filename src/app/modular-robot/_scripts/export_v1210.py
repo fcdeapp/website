@@ -147,11 +147,26 @@ def stage_timeline(t: np.ndarray, events: list[list], fallback: str) -> tuple[li
     return labels, stages
 
 
+def thin_indices(n: int, stride: int = 2) -> np.ndarray:
+    """Keep evenly strided keyframes plus exact final frame when n > 100."""
+    if n <= 100 or stride <= 1:
+        return np.arange(n, dtype=int)
+    idx = np.arange(0, n, stride, dtype=int)
+    if idx[-1] != n - 1:
+        idx = np.append(idx, n - 1)
+    return idx
+
+
 def encode_obs_v1210(asset: str, sha: str, ticks: list[tuple], has_guard: bool) -> bytes:
-    """Pack per-tick decisions and 20 Hz LiDAR + 6-layer guard scans."""
+    """Pack per-tick decisions (100%) and event-preserving 5 Hz LiDAR + 6-layer guard scans."""
     labels: list[str] = []
     vetoes: list[str] = [""]
     n = len(ticks)
+    scan_ticks = [i for i, row in enumerate(ticks) if row[8] is not None]
+    last_scan_i = scan_ticks[-1] if scan_ticks else -1
+    first_scan_i = scan_ticks[0] if scan_ticks else -1
+    scan_rank = {i: k for k, i in enumerate(scan_ticks)}
+    last_key: tuple[str, str] | None = None
     cmds = bytearray()
     samples = bytearray()
     for i, (speed, age_ms, mode, veto, ask, permit, door_est, goal_est, front_mm, side_mm, guard_mm) in enumerate(ticks):
@@ -171,6 +186,12 @@ def encode_obs_v1210(asset: str, sha: str, ticks: list[tuple], has_guard: bool) 
             float(goal_est if goal_est is not None else -1.0),
         )
         if front_mm is not None:
+            key = (mode, veto)
+            k = scan_rank[i]
+            emit = (i == first_scan_i) or (i == last_scan_i) or (key != last_key) or (k % 4 == 0)
+            if not emit:
+                continue
+            last_key = key
             fvals = [round(x * 1000) if x > 0 else -1 for x in front_mm]
             svals = [round(x * 1000) if x > 0 else -1 for x in side_mm]
             assert len(fvals) == 609 and len(svals) == 2
@@ -254,7 +275,7 @@ def parse_list_wire(raw_gz: bytes, is_exit: bool = False) -> tuple[str, list[tup
 def pack_bundle(name: str, run_blobs: list[bytes], obs_blobs: list[bytes], tel_blobs: list[bytes]) -> None:
     for prefix, blobs in [("", run_blobs), ("obs-", obs_blobs), ("tel-", tel_blobs)]:
         header = struct.pack("<" + "I" * (1 + len(blobs)), len(blobs), *map(len, blobs))
-        (DEST / f"{prefix}{name}.bin").write_bytes(gzip.compress(header + b"".join(blobs), compresslevel=5, mtime=0))
+        (DEST / f"{prefix}{name}.bin").write_bytes(gzip.compress(header + b"".join(blobs), compresslevel=9, mtime=0))
 
 
 def build_paired_records(prows: list[dict[str, str]]) -> tuple[list[dict], dict[str, bytes]]:
@@ -270,10 +291,13 @@ def build_paired_records(prows: list[dict[str, str]]) -> tuple[list[dict], dict[
         item_body = m.body("item").id
         qpos = z["qpos"]
         assert qpos.shape[1] == m.nq, (trial, qpos.shape, m.nq)
-        frames = model_frames(m, qpos)
         t = z["signals"][:, 0]
         if len(t) == 1 and t[0] <= 0:
             t = np.array([0.001], dtype=float)
+        orig_samples = len(t)
+        keep = thin_indices(orig_samples, 2)
+        frames = model_frames(m, qpos[keep])
+        t = t[keep]
         labels, stages = stage_timeline(t, res.get("events", []), r["state"])
         solids, roles = extract_solids(m, item_body)
         uid = hashlib.sha256(("paired/" + trial).encode()).hexdigest()[:20]
@@ -317,7 +341,7 @@ def build_paired_records(prows: list[dict[str, str]]) -> tuple[list[dict], dict[
             ageMs=int(float(r["age_ms"])),
             visibleLow=int(r["visible_low"]),
             visibleHigh=int(r["visible_high"]),
-            samples=len(t),
+            samples=orig_samples,
             contact=(r["base_contact"] == "True") or (r["load_contact"] == "True"),
         )
         records.append(rec)
@@ -334,8 +358,11 @@ def build_align_records(arows: list[dict[str, str]]) -> tuple[list[dict], dict[s
         m = mj.MjModel.from_xml_string(gzip.decompress((folder / "model.xml.gz").read_bytes()).decode("utf-8"))
         item_body = m.body("item").id
         z = np.load(folder / "replay.npz", allow_pickle=False)
-        frames = model_frames(m, z["qpos"])
         t = z["time"]
+        orig_samples = len(t)
+        keep = thin_indices(orig_samples, 2)
+        frames = model_frames(m, z["qpos"][keep])
+        t = t[keep]
         modes = [[int(tick) * 0.01, lbl] for tick, lbl in res.get("modes", [])]
         labels, stages = stage_timeline(t, modes, r["mode"])
         solids, roles = extract_solids(m, item_body)
@@ -382,7 +409,7 @@ def build_align_records(arows: list[dict[str, str]]) -> tuple[list[dict], dict[s
                 finalMm=round(float(r["final_mm"]), 2),
                 peakTrackMm=round(float(r["track_max_mm"]), 2),
                 simS=round(float(r["sim_s"]), 4),
-                samples=len(t),
+                samples=orig_samples,
                 contact=r["contact"] == "True",
             )
         )
@@ -409,8 +436,12 @@ def build_exit_records(erows: list[dict[str, str]]) -> tuple[list[dict], dict[st
         m = spec.compile()
         item_body = m.body("item").id
         z = np.load(folder / "replay.npz", allow_pickle=False)
-        frames = model_frames(m, z["qpos"], z["mocap"] if "mocap" in z.files else None)
         t = z["time"]
+        orig_samples = len(t)
+        keep = thin_indices(orig_samples, 2)
+        mocap = z["mocap"][keep] if ("mocap" in z.files and len(z["mocap"])) else None
+        frames = model_frames(m, z["qpos"][keep], mocap)
+        t = t[keep]
         labels, stages = stage_timeline(t, res.get("modes", []), r["mode"])
         solids, roles = extract_solids(m, item_body)
         uid = hashlib.sha256(("exit/" + tid).encode()).hexdigest()[:20]
@@ -446,7 +477,7 @@ def build_exit_records(erows: list[dict[str, str]]) -> tuple[list[dict], dict[st
                 finalMm=round(float(r["final_mm"]), 2),
                 peakTrackMm=round(float(r["track_max_mm"]), 2),
                 simS=round(float(r["sim_s"]), 4),
-                samples=len(t),
+                samples=orig_samples,
                 contact=r["contact"] == "True",
             )
         )
