@@ -2,6 +2,7 @@
 
 import {useEffect,useRef,useState} from "react";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
+import Telemetry from "./Telemetry";
 import c from "./study.module.css";
 
 type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void};
@@ -20,7 +21,7 @@ const phases:Record<string,string>={
 };
 const format=(s:number)=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
-export default function StudyView({asset,en,label,category="",duration=0}:{asset:string;en:boolean;label:string;category?:string;duration?:number}){
+export default function StudyView({asset,en,label,category="",duration=0,contact=false}:{contact?:boolean;asset:string;en:boolean;label:string;category?:string;duration?:number}){
   const host=useRef<HTMLDivElement>(null),clock=useRef(0);
   const [view,setView]=useState<Viewer>();
   const [attempt,retry]=useState(0),[error,fail]=useState(false);
@@ -29,7 +30,7 @@ export default function StudyView({asset,en,label,category="",duration=0}:{asset
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=129";
+    const path="/modular-robot/study-v126.js?v=129-live";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -71,6 +72,9 @@ export default function StudyView({asset,en,label,category="",duration=0}:{asset
         {phase&&<span className={c.phase}>{en?phases[stages[phase]??phase]??phase.replaceAll('_',' ').toLowerCase():stages[phase]??phase}</span>}
       </>}
     </div>
+    {contact&&<button className={c.retry} disabled={!view} onClick={()=>{seek(Math.max(0,duration-4));setSpeed(1);play(true)}}>
+      {t("접촉 4초 전부터 재생","Play last 4 seconds")}
+    </button>}
     {duration>0&&<div className={c.play}>
       <button disabled={!view} aria-label={playing?t("일시정지","Pause"):t("재생","Play")} onClick={()=>{if(time>=duration)seek(0);play(!playing)}}>{playing?<Pause size={19}/>:<Play size={19}/>}</button>
       <button disabled={!view} aria-label={t("처음부터","Restart")} onClick={()=>seek(0)}><RotateCcw size={17}/></button>
@@ -78,5 +82,6 @@ export default function StudyView({asset,en,label,category="",duration=0}:{asset
       <span>{format(time)} / {format(duration)}</span>
       <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(+e.target.value)}>{[.5,1,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>}
+    {asset.startsWith("study129/")&&<Telemetry key={asset} en={en} time={time} asset={asset} scout={asset.includes("/scout-")} compact/>}
   </>;
 }

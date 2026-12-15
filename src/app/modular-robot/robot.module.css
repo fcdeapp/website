@@ -1589,3 +1589,14 @@
   .site {--bar:60px}
   .site .navOpen {top:var(--bar)}
 }
+@media(min-width:768px) and (max-width:1140px){
+  .site .header {padding-inline:3%;gap:14px}
+  .site .nav {gap:clamp(9px,1.5vw,17px);font-size:12px}
+  .site .nav a {white-space:nowrap}
+}
+@media(min-width:768px) and (max-width:929px){
+  .site .nav {display:none}
+  .site .menuButton {display:grid;place-items:center}
+  .site .language {margin-left:auto}
+  .site .navOpen {display:flex;position:absolute;top:100%;left:0;right:0;padding:22px 4%;gap:18px;background:white;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+}

@@ -1,0 +1,113 @@
+{
+  "current": {
+    "apgujeong": {
+      "asset": "study129/sweep-067/9",
+      "seconds": 17.95
+    },
+    "bangbae_grand_xi": {
+      "asset": "study129/sweep-067/11",
+      "seconds": 19.22
+    },
+    "eunma": {
+      "asset": "study129/sweep-067/13",
+      "seconds": 18.1
+    },
+    "hannam": {
+      "asset": "study129/sweep-067/15",
+      "seconds": 20.54
+    },
+    "jamsil": {
+      "asset": "study129/sweep-068/1",
+      "seconds": 17.76
+    },
+    "mokdong": {
+      "asset": "study129/sweep-068/3",
+      "seconds": 17.89
+    },
+    "olympic": {
+      "asset": "study129/sweep-068/5",
+      "seconds": 17.75
+    },
+    "onebailey": {
+      "asset": "study129/sweep-068/7",
+      "seconds": 19.1
+    },
+    "towerpalace": {
+      "asset": "study129/sweep-068/9",
+      "seconds": 20.46
+    }
+  },
+  "previous": {
+    "apgujeong": {
+      "asset": "53db85abf7b4f07a86da",
+      "seconds": 17.8
+    },
+    "bangbae_grand_xi": {
+      "asset": "78567c0d6ab6f00cfdea",
+      "seconds": 19.45
+    },
+    "eunma": {
+      "asset": "f07afb2106e689938828",
+      "seconds": 17.85
+    },
+    "hannam": {
+      "asset": "3a63d30b1e58405ff5d9",
+      "seconds": 20.75
+    },
+    "jamsil": {
+      "asset": "1bbc56a37c3a7ba6fb0e",
+      "seconds": 18.15
+    },
+    "mokdong": {
+      "asset": "c426935e79e2a7102e25",
+      "seconds": 18.01
+    },
+    "olympic": {
+      "asset": "6593a3c65be188665662",
+      "seconds": 17.7
+    },
+    "onebailey": {
+      "asset": "560be55cb3a42a2f5f06",
+      "seconds": 18.57
+    },
+    "towerpalace": {
+      "asset": "a6a5a84ef1efcc7cd814",
+      "seconds": 20.37
+    }
+  },
+  "requests": [
+    {
+      "stage": "EXPLORE",
+      "scene": "PERSON",
+      "expected": "YIELD",
+      "hint": "WAIT",
+      "status": 200,
+      "round_trip_ms": 531
+    },
+    {
+      "stage": "SELECT_FLOOR",
+      "scene": "PANEL_OCCUPIED",
+      "expected": "REQUEST_PRESS",
+      "hint": "REQUEST_PRESS",
+      "status": 200,
+      "round_trip_ms": 467
+    },
+    {
+      "stage": "CARRY",
+      "scene": "UNKNOWN_OBJECT",
+      "expected": "ASK_HELP",
+      "hint": "ASK_HELP",
+      "status": 200,
+      "round_trip_ms": 478
+    },
+    {
+      "stage": "CALL_LIFT",
+      "scene": "PANEL_VISIBLE",
+      "expected": "VERIFY_PANEL",
+      "hint": "VERIFY_PANEL",
+      "status": 200,
+      "round_trip_ms": 486
+    }
+  ],
+  "model": "gpt-realtime-mini"
+}

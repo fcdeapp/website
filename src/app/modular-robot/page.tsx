@@ -28,6 +28,7 @@ import s from "./robot.module.css";
 import { CountUp, useScrollReveal, useScrolled } from "./_components/Motion";
 const sections = [
   ["moving-journey", "가구 운반", "Furniture transport"],
+  ["live-trial", "실시간 시험", "Live trial"],
   ["for-movers", "이사업체 안내", "For movers"],
   ["latest", "최신 시험", "Latest trials"],
   ["engineering", "현장 질문", "Field FAQ"],

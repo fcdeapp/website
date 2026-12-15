@@ -27,11 +27,11 @@ const ratio=(a:number[])=>a.join("/");
 const point=(x:number,y:number)=>x+"/"+y;
 const describe=(r:Trial)=>r.offset+" mm  /  "+r.yaw+"°";
 
-export default function Study129({en,initialSite="towerpalace"}:{en:boolean;initialSite?:string}){
+export default function Study129({en,initialSite="towerpalace",scoutOnly=false}:{en:boolean;initialSite?:string;scoutOnly?:boolean}){
   const t=(ko:string,eng:string)=>en?eng:ko;
   const [data,setData]=useState<Data>(),[retry,load]=useState(0),[error,fail]=useState(false);
-  const [topic,pick]=useState<Topic>("sweep"),[site,change]=useState(initialSite),[method,choose]=useState("revised");
-  const [distance,move]=useState(1.8),[coord,position]=useState("0/0"),[scenario,prefer]=useState("");
+  const [topic,pick]=useState<Topic>(scoutOnly?"scout":"sweep"),[site,change]=useState(initialSite),[method,choose]=useState(scoutOnly?"O0":"revised");
+  const [distance,move]=useState(1.8),[coord,position]=useState("0/0"),[scenario,prefer]=useState(scoutOnly?"mixed/12801":"");
   useEffect(()=>{
     const ctrl=new AbortController();
     fetch("/modular-robot/journey/v129/index.json",{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error();return r.json()})
@@ -53,13 +53,14 @@ export default function Study129({en,initialSite="towerpalace"}:{en:boolean;init
   if(sweep)for(const r of subset)counts.set(id(r),(counts.get(id(r))??0)+Number(r.passed));
   const offsets=sweep?unique(choices.map(r=>r.offset)):[],angles=sweep?unique(choices.map(r=>r.yaw)):[];
   const list=sweep?["revised","original"]:transfer?["A","B"]:Object.keys(summary.scout);
+  const contact=topic==="scout"&&data.scout.find(r=>r.contact&&r.method==="O0");
   return <div className={c.study} data-study="v129">
-    <div className={c.switcher}>
+    {!scoutOnly&&<div className={c.switcher}>
       {(Object.keys(topics) as Topic[]).map(key=><button key={key} aria-pressed={topic===key} onClick={()=>{
         if(key===topic)return;
         choose(({sweep:"revised",transfer:"A",scout:"O0"})[key]);pick(key);prefer("");
       }}>{topics[key][+en]}</button>)}
-    </div>
+    </div>}
     <div className={c.inputs}>
       <label>{t("단지","Site")}<select value={selected} onChange={e=>change(e.target.value)}>
         {sites.map(k=><option key={k} value={k}>{names[k][+en]}</option>)}
@@ -78,13 +79,16 @@ export default function Study129({en,initialSite="towerpalace"}:{en:boolean;init
           {choices.map(r=><option key={r.asset} value={id(r)}>{label(r)}</option>)}
         </select>
       </label>
+      {contact&&<button className={c.retry} onClick={()=>{choose(contact.method);change(contact.site);prefer(id(contact))}}>
+        {t("은마 보행자 접촉 사례","Eunma pedestrian contact")}
+      </button>}
     </div>
     <p className={z.outcome} aria-live="polite"><strong>{status(run)}</strong> · {run.seconds.toFixed(2)} s
       {run.samples>1&&<> · {t("종료 시 목표 오차","Final target error")} {run.error.toLocaleString(en?"en-US":"ko-KR")} mm</>}
       {sweep&&<> · {t("같은 출발 조건에서","Same start")} {cell.filter(r=>r.passed).length}/{cell.length} {t("곳 통과","lifts passed")}</>}
       {transfer&&<> · {describe(run)}</>}
     </p>
-    <StudyView key={run.asset} asset={run.asset} label={names[selected][+en]+" · "+label(run)} en={en} duration={run.samples>1?run.seconds:0}/>
+    <StudyView contact={run.contact} key={run.asset} asset={run.asset} label={names[selected][+en]+" · "+label(run)} en={en} duration={run.samples>1?run.seconds:0}/>
     <p>{t("1.2.9 모의시험","1.2.9 simulation")} · {run.samples===1?
       t("첫 10 ms에 정지해 한 프레임만 남았습니다.","Stopped in the first 10 ms. Only one frame was recorded."):
       topic==="scout"?t("평면 주행 기록에 표시용 벽과 H1 외형을 입혔습니다.","Recorded planar path with illustrative walls and H1 geometry."):

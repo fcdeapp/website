@@ -9,6 +9,7 @@ import Truck122 from "./Truck122";
 import FullMove, {RenderPreview} from "./FullMove";
 import release from "../_data/current";
 import Hardware128 from "./Hardware128";
+import LivePanel from "./LiveTrial";
 import Study129 from "./Study129";
 import Study128 from "./Study128";
 import Study127 from "./Study127";
@@ -51,13 +52,19 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
   const menu = useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const reveal=()=>{
-      if(location.hash!=="#live-trial"||scene)return;
+      if(scene)return;
+      if(location.hash==="#moving-journey"){
+        setShowcase(v=>v==="live"?"move":v);
+        return;
+      }
+      if(location.hash!=="#live-trial")return;
       setShowcase("live");
       requestAnimationFrame(()=>menu.current?.scrollIntoView({block:"start"}));
     };
     reveal();
     window.addEventListener("hashchange",reveal);
-    return ()=>window.removeEventListener("hashchange",reveal);
+    window.addEventListener("robot-reveal",reveal);
+    return ()=>{window.removeEventListener("hashchange",reveal);window.removeEventListener("robot-reveal",reveal)};
   },[scene]);
   useEffect(()=>{if (scene) menu.current?.scrollIntoView();},[scene]);
   return <><section id="moving-journey" className={c.journey} tabIndex={-1}>
@@ -76,14 +83,15 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
       </div>
       <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
         <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-        <p>{t("이사 전 과정은 1.2.5 침대 반출과 이전 차량 동작을 1.2.7 서울 도로 경로에 연결한 예시입니다. 구간별 시험에서는 1.2.9의 승강기 진입과 H1 탐색을 재생합니다. 실시간 시험은 1.2.8 옷장 경로에 장애물을 추가합니다.","Full move combines the 1.2.5 bed example and earlier vehicle movements with the 1.2.7 Seoul routes. Trial replays use 1.2.9. Live trial adds obstacles to the 1.2.8 wardrobe path.")}</p>
+        <p>{t("이사 전 과정은 1.2.5 침대 반출과 이전 차량 동작을 1.2.7 서울 도로 경로에 연결한 예시입니다. 구간별 시험에서는 1.2.9의 승강기 진입과 H1 탐색을 재생합니다. 실시간 시험에서는 1.2.9와 1.2.8 경로의 시점별 오차, 보행자와 상자, AI 요청을 확인합니다.","Full move combines the 1.2.5 bed example and earlier vehicle movements with the 1.2.7 Seoul routes. Trial replays use 1.2.9. Live trial shows errors from 1.2.9 and 1.2.8, obstacles and AI requests.")}</p>
         <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지","Sites")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
       </Help>
     </div>
     {showcase==="move" ? <FullMove en={en} onRoute={setPair} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
       inspect={id=>{setPreview(id);setShowcase("fleet");menu.current?.scrollIntoView({block:"start"})}}/> :
       showcase==="runs"?<Study129 en={en} initialSite={pair.from}/> :
-      showcase==="legacy128"||showcase==="live"?<Study128 key={showcase} live={showcase==="live"} en={en} initialSite={pair.from}/> :
+      showcase==="live"?<LivePanel en={en} initialSite={pair.from}/> :
+      showcase==="legacy128"?<Study128 en={en} initialSite={pair.from}/> :
       showcase==="legacy127"||showcase==="products"?<Study127 key={showcase} product={showcase==="products"} en={en} initialSite={pair.from}/> :
       showcase==="legacy"||showcase==="legacyProducts"?<Study126 key={showcase} topic={showcase==="legacy"?"runs":"products"} en={en} initialSite={pair.from} initialVehicle={vehicles.truck+1}/> :
       showcase==="hardware"?<Hardware128 en={en} initial="mount"/> :

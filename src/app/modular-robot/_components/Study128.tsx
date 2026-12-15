@@ -4,7 +4,6 @@ import {useEffect,useState} from "react";
 import summary from "../_data/v128.json";
 import {names} from "../_data/siteNames";
 import {fleetNames} from "../_data/study127";
-import LiveTrial from "./LiveTrial";
 import StudyView from "./StudyView";
 import c from "./study.module.css";
 
@@ -26,10 +25,10 @@ const outcomes:Record<string,string>={
   AT_STANDOFF:"이격 정차",WAIT_HELP:"도움 대기",
 };
 
-export default function Study128({en,initialSite="eunma",live=false}:{en:boolean;initialSite?:string;live?:boolean}){
+export default function Study128({en,initialSite="eunma"}:{en:boolean;initialSite?:string}){
   const t=(ko:string,eng:string)=>en?eng:ko;
   const [trials,set]=useState<Trial[]>([]),[error,fail]=useState(false),[retry,load]=useState(0);
-  const [site,pick]=useState(initialSite),[batch,choose]=useState(live?"fresh":"exit");
+  const [site,pick]=useState(initialSite),[batch,choose]=useState("exit");
   const [vehicle,truck]=useState(1),[uid,select]=useState("");
   useEffect(()=>{
     const ctrl=new AbortController();
@@ -41,25 +40,25 @@ export default function Study128({en,initialSite="eunma",live=false}:{en:boolean
   },[retry]);
   if(!trials.length)return <div className={c.study} role="status">{error?<button onClick={()=>{fail(false);load(n=>n+1)}}>{t("다시 불러오기","Retry")}</button>:t("시험 목록 불러오는 중","Loading trials")}</div>;
   const dock=batch==="dock",search=!dock&&batch!=="exit"&&!Object.hasOwn(summary.entry,batch);
-  const options=trials.filter(r=>r.batch===batch&&(dock?r.vehicle===vehicle:r.site===site)&&(!live||r.kind==="open"));
+  const options=trials.filter(r=>r.batch===batch&&(dock?r.vehicle===vehicle:r.site===site));
   const run=options.find(r=>r.uid===uid)??options[0];
   const result=(r:Trial)=>en?r.result.toLowerCase().replaceAll("_"," "):outcomes[r.result]??r.result;
   const context=dock?fleetNames[vehicle-1]:names[site][+en];
-  return <div className={c.study} data-study={live?"live":"trials"}>
+  return <div className={c.study} data-study="trials">
     <div className={c.inputs}>
-      {!live&&<label>{t("시험 구간","Trial")}<select value={batch} onChange={e=>{choose(e.target.value);select("")}}>
+      <label>{t("시험 구간","Trial")}<select value={batch} onChange={e=>{choose(e.target.value);select("")}}>
         {Object.entries(batches).map(([k,label])=><option key={k} value={k}>{label[+en]}</option>)}
-      </select></label>}
+      </select></label>
       {dock?<label>{t("차량","Truck")}<select value={vehicle} onChange={e=>truck(+e.target.value)}>
         {fleetNames.slice(0,5).map((name,i)=><option key={name} value={i+1}>{name}</option>)}
       </select></label>:<label>{t("단지","Site")}<select value={site} onChange={e=>pick(e.target.value)}>
         {Object.entries(names).map(([k,n])=><option key={k} value={k}>{n[+en]}</option>)}
       </select></label>}
-      {!live&&<label>{t("조건과 결과","Scenario and outcome")}<select value={run.uid} onChange={e=>select(e.target.value)}>
+      <label>{t("조건과 결과","Scenario and outcome")}<select value={run.uid} onChange={e=>select(e.target.value)}>
         {options.map(r=><option value={r.uid} key={r.uid}>{kinds[r.kind][+en]} · {result(r)} · {r.seed}</option>)}
-      </select></label>}
+      </select></label>
     </div>
-    {live?<LiveTrial key={run.uid} {...{en,run,context}}/>:<>
+
       <p>{run.passed?t("통과","Passed"):t("미통과","Did not pass")} · {result(run)} · {run.seconds.toFixed(2)} s
         {run.error!=null&&<> · {t("경로 오차","Path RMS")} {run.error.toFixed(2)} mm</>}
         {run.reverse!=null&&<> · {t("후진 오차","Reverse RMS")} {run.reverse.toFixed(2)} mm</>}
@@ -69,7 +68,6 @@ export default function Study128({en,initialSite="eunma",live=false}:{en:boolean
         t("H1의 평면 주행과 20 mm 격자 지도입니다. 벽 높이는 표시용입니다.","H1 planar trace over a 20 mm occupancy grid. Wall heights are illustrative."):
         dock?t("트럭 뒤 정차 지점까지의 평면 주행입니다. 상하차는 포함하지 않습니다.","Planar approach to a stop behind the truck. Loading is excluded."):
         t("옷장 F057 · 74.81 kg · 열린 승강기에서 같은 층으로만 주행했습니다.","Wardrobe F057 · 74.81 kg · Open lift on one floor only.")}</p>
-    </>}
   </div>;
 }
 
