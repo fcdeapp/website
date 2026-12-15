@@ -5,9 +5,10 @@ import {studioRig,groundWheels} from './studio-rig.js';
 import {dressBed} from './bed-finish.js';
 import {finishTruck,finishLadder} from './vehicle-finish.js';
 import {bounds} from './journey-motion.js';
-import {buildTruck,loadModel,buildSite} from './truck-v122.js';
+import {buildTruck,loadModel} from './truck-v122.js';
 
-import {accessTrack,truckDrive} from './truck-drive.js';
+import {entranceModel,gateData,entranceTrack,entranceShot} from './entrance-v126.js';
+import {truckDrive} from './truck-drive.js';
 import {planBedroomEntry} from './bedroom-entry.js';
 import {districtPass} from './district-v125.js';
 import {aerialData,aerialModel} from './aerial-v126.js';
@@ -78,14 +79,14 @@ export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],stat
   else go('separate',2.6,{showLoad:0,range:11});
   go(cargo?'secure':'separate',1.65,{y:startY+(cargo??sill/2),bridge:0,rear:0,angle:.57,range:11.5});
   if (access[0]) {
-    go('dispatch',1.6,{outbound:1,angle:.83,range:17});
+    go('dispatch',2.25,{outbound:1,angle:.83,range:17});
     go('departure',access[0],{departure:1,angle:1.04});
   }
   go('originTerrain',4.5,{});
   go('road',13,{x:xBay,bay:xBay,y:endY+(cargo??sill/2),truck:endY,angle:-3.35,range:17,outbound:0,inbound:1});
   go('destinationTerrain',4.5,{});
   go('approach',access[1],{approach:1,angle:-3.83});
-  go('arrive',1.6,{inbound:0,range:12});
+  go('arrive',2.25,{inbound:0,range:12});
   if(cargo) {
     go('open',1.75,{rear:1,bridge:1,angle:-3.55,range:10.5});
     go('unload',4.4,{y:apron,range:8.6});
@@ -265,42 +266,34 @@ export function ladderStation(data) {
   return {group,sample,bottom,y,high,low,loadX:bottom.x+2.82};
 }
 
-async function approach(read,signal,id,truckId,outgoing) {
-  const [index,world,info,district,paths,data]=await Promise.all([
-    read('v124/'+id+'-routes.json',signal),read('v124/'+id+'-routes.bin',signal,true),
-    read('v125/'+id+'-site.json',signal),aerialData(read,id,signal),
-    outgoing&&read('v125/departures.json',signal),outgoing&&read('v125/departures.bin',signal,true),
+async function approach(read,signal,id,truckId,outgoing,wheelData) {
+  const [index,district,buffer,paths]=await Promise.all([
+    read('v124/'+id+'-routes.json',signal),aerialData(read,id,signal),
+    aerialData(read,id,signal,'gate'),wheelData,
   ]);
   const trial=index.trials.find(t=>t.approach==='inbound'&&t.truck===truckId);
-  const track=accessTrack(index,world,fleet[truckId],truckId,outgoing?{index:paths,site:id,data}:null);
-  return {track,trial,info,district,wheels:paths?.wheels?.[truckId],rows:new Float32Array(world,0,index.worldCount*20)};
+  const entrance=gateData(buffer,id);
+  const wheels=paths.wheels[truckId];
+  const track=entranceTrack(entrance,fleet[truckId],outgoing,trial.status!=='clear',wheels[0].center[0]);
+  const info={step:['bangbae_grand_xi','hannam'].includes(id)?5:2};
+  return {track,entrance,district,info,wheels};
 }
 
-function surroundings(view,{rows,trial,track,info},name) {
-  if(!track)return ()=>{};
-  const group=new T.Group();
-  group.name=name+"-road";
-  view.scene.add(group);
-  buildSite(group,rows,trial.highlight,new T.MeshLambertMaterial(),track,trial.status==='clear',info,false);
-  // Nearby buildings can enclose the tracking camera while the truck
-  // turns. Cut only foreground solids, leaving the entire road intact.
+function surroundings(view,{track,entrance},name) {
   view.approachCut??=new T.Plane();
   view.treeCut??=new T.Plane();
-  group.traverse(o=>{
-    if(o.userData.gate)return;
-    if(o.userData.foliage)o.material.clippingPlanes=[view.treeCut];
-    else if(o.isInstancedMesh&&o.material.name!=='metal'&&!['asphalt','paving','ground'].includes(o.material.name)){
-      o.material.clippingPlanes=[view.approachCut];
-    }
-  });
+  const {group,open}=entranceModel(entrance,view);
+  group.name=name+"-road";
+  view.scene.add(group);
   const show=fade(group),matrix=new T.Matrix4();
-  // Render the measured road in truck coordinates, so the same truck and
+  // Render the site in truck coordinates, so the same truck and
   // its constrained cargo stay in frame through both changes of context.
   return (opacity,fraction,truck)=>{
     show(opacity);
     if (!group.visible) return;
-    const [x,y,z,yaw,pitch]=track.sample(fraction);
-    matrix.makeRotationFromEuler(new T.Euler(0,pitch*Math.PI/180,yaw*Math.PI/180,'ZYX')).setPosition(x,y,z);
+    open(track.lane,track.pose(fraction).lift);
+    const [x,y,z,yaw,pitch,bank]=track.sample(fraction);
+    matrix.makeRotationFromEuler(new T.Euler(bank,pitch*Math.PI/180,yaw*Math.PI/180,'ZYX')).setPosition(x,y,z);
     truck.updateMatrix();
     matrix.invert().premultiply(truck.matrix).decompose(group.position,group.quaternion,group.scale);
   };
@@ -498,16 +491,17 @@ export function moduleCamera(view,bodies) {
 
 export async function prepareMove(read,signal,origin,destination,truckId=defaultTruck,ladderId='07') {
   if(!Object.hasOwn(fleet,truckId)||!['06','07'].includes(ladderId))throw Error('Unknown vehicle');
+  const wheelData=read('v125/departures.json',signal);
   const [meta,studio,truck,boom,runs,...files]=await Promise.all([
     read('v125/replay.json',signal),unpack('studio-rig',signal),loadModel(truckId,signal,'v124'),
     unpack('ladder-'+ladderId,signal),
-    Promise.all([origin,destination].map((id,i)=>approach(read,signal,id,truckId,i===0))),
+    Promise.all([origin,destination].map((id,i)=>approach(read,signal,id,truckId,i===0,wheelData))),
     ...[origin,destination].map(id=>Promise.all([read('v125/'+id+'.bin',signal,true),readRoom(read,signal,'v125/',id)])),
   ]);
   signal.throwIfAborted();
   const spec=fleet[truckId],station=ladderStation(boom);
   const [first,last]=files.map(([frames,location],i)=>roomRecord(frames,location,meta.cases[i?destination:origin],i));
-  const seconds=runs.map(({track})=>track?clamp(track.length/6,7,20):0);
+  const seconds=runs.map(({track})=>clamp(track.length/3.2,7,13));
   const entry=planBedroomEntry(last,files[1][0]);
   const path=transfer(first.endpoint,last.endpoint,seconds,spec,station);
   const road=path.segments.find(s=>s.action==='road');
@@ -546,28 +540,35 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       else positionRig(bodies,first,last,p,t/path.duration);
       const incoming=p.inbound>0,track=runs[Number(incoming)].track;
       const f=incoming?p.approach:p.departure;
-      const near=track?Math.hypot(track.gateDistance,(f-track.gateFraction)*track.length):Infinity;
-      const weight=(p.outbound+p.inbound)*(1-smooth(clamp(near/17)));
-      const pitch=track?(p.outbound+p.inbound)*track.sample(f)[4]*Math.PI/180:0;
-      view.camera.up.set(0,-Math.sin(pitch),Math.cos(pitch));
+      const weight=p.outbound+p.inbound;
+      const pose=track.sample(f),pitch=weight*pose[4]*Math.PI/180,bank=weight*pose[5];
+      // The bedroom's 8 m shadow map would crop even a single portal.
+      const shadow=view.sun.shadow.camera,edge=lerp(4,23,weight);
+      if(shadow.right!==edge) {
+        Object.assign(shadow,{left:-edge,right:edge,bottom:-edge,top:edge});
+        shadow.updateProjectionMatrix();
+        view.sun.shadow.normalBias=.005+.026*weight;
+      }
+      view.camera.up.set(-Math.cos(pitch)*Math.sin(bank),-Math.sin(pitch),Math.cos(pitch)*Math.cos(bank));
       if(view.dataset.view==='module'&&(t<=0||time>=arrival)) {
         moduleCamera(view,bodies);
         return;
       }
-      // Leave space for the raised arm and the booth at the near side of
-      // the road. Only widen the shot around a modeled gate crossing.
-      const width=runs[Number(incoming)].info.portal?.width??0;
-      const range=p.range+weight*(4.4+Math.max(0,spec.length-6.57,width-5));
+      const shot=entranceShot(incoming?destination:origin,!incoming,track.pose(f).center);
       const aim=bodies[1].position.clone();
       if(p.action==='ladder') {
         const span=Math.sin(Math.PI*p.sled);
         aim.z-=span*2.45;
         aim.y-=span*1.4;
       }
-      // The tree row alongside the One Bailey surface bay hides the cab
-      // from the standard side. Follow the open side through the bend.
-      const openSide=origin==='onebailey'?1.32*p.outbound:0;
-      camera(view,aim,p.angle+openSide+(incoming?1.28:-.26)*weight,range,p.elevation-.14*weight);
+      if(weight>0) {
+        aim.x-=shot.side*weight;
+        aim.y+=((incoming?-1:1)*shot.along+spec.length/2-(spec.cargo??spec.sill/2))*weight;
+        aim.z+=shot.rise*weight;
+      }
+      const narrow=clamp((1.78-view.clientWidth/view.clientHeight)/.78);
+      const frame=shot.range*(1+narrow*(shot.range===26?.78:.37));
+      camera(view,aim,lerp(p.angle,shot.angle,weight),lerp(p.range,frame,weight),lerp(p.elevation,shot.offset,weight));
     }
     return {info:{duration,chapters,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
   };

@@ -28,8 +28,8 @@ export function wheelPath(track,center,axle) {
   const angles=new Float64Array(n+1),steer=new Float64Array(n+1);
   const hub=new T.Vector3(),prev=new T.Vector3(),rotation=new T.Euler(0,0,0,'ZYX');
   for(let i=0;i<=n;i++) {
-    const [u,v,z,yaw,pitch]=track.sample(i/n);
-    rotation.set(0,pitch*rad,yaw*rad);
+    const [u,v,z,yaw,pitch,bank=0]=track.sample(i/n);
+    rotation.set(bank,pitch*rad,yaw*rad);
     hub.fromArray(center).applyEuler(rotation);
     hub.x+=u;hub.y+=v;hub.z+=z;
     if(i)angles[i]=angles[i-1]-hub.distanceTo(prev)/radius;
