@@ -13,6 +13,7 @@ import {landingPlan,walkToLift,buildLobby} from './lobby-v129.js';
 import {planBedroomEntry} from './bedroom-entry.js';
 import {districtPass} from './district-v125.js';
 import {aerialData,aerialModel} from './aerial-v126.js';
+import {cameraRig} from './sight.js';
 import {simulate,crossing} from './autonomy.js';
 import {p0Index,loadP0} from './p0.js';
 import {ladder,unpack} from './mechanics-v125.js';
@@ -563,7 +564,10 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     view.scene.add(cargo);
     cargo.add(...bodies.slice(1));
     const showLoad=fade(cargo);
+    let onboard=null;
+    const capture=view.renderer?cameraRig(view.renderer,view.scene,()=>onboard,signal):null;
     function draw(clock) {
+      onboard=null;
       const time=drive?drive.sample(clock).time:clock;
       crossings.forEach((actor,i)=>actor.draw(clock-drive.events[i].start));
       const t=time-first.duration;
@@ -579,6 +583,11 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       to(p.destination);
       update(p);
       sampleBed(bodies,time,p);
+      if(p.showLoad===1&&!p.inbound&&!p.outbound&&p.action!=='road'&&opacity===0){
+        const pos=bodies[1].position;
+        const yaw=new T.Euler().setFromQuaternion(bodies[1].quaternion,'ZYX').z;
+        onboard={x:pos.x,y:pos.y,z:pos.z+1.15,yaw,along:1.38,across:.84};
+      }
       const incoming=p.inbound>0,track=runs[Number(incoming)].track;
       const f=incoming?p.approach:p.departure;
       const weight=p.outbound+p.inbound;
@@ -611,6 +620,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const frame=shot.range*(1+narrow*(shot.range===26?.78:.37));
       camera(view,aim,lerp(p.angle,shot.angle+(p.heading<0?Math.PI:0),weight),lerp(p.range,frame,weight),lerp(p.elevation,shot.offset,weight));
     }
-    return {info:{duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
+    return {info:{capture,duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
   };
 }

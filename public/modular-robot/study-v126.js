@@ -1,3 +1,4 @@
+import {cameraRig} from './sight.js';
 import * as T from './three.module.min.js';
 import {entranceModel,gateData} from './entrance-v126.js';
 import {illuminate, loadSurfaces, surface, studioReflection} from './surfaces.js';
@@ -366,7 +367,7 @@ function replay(buffer,category) {
   pose(0);
   const focus=bodies[h.item].position;
   const height=h.helper?1.48:h.uid?h.cargo.height:new T.Box3().setFromObject(bodies[h.item]).getSize(new T.Vector3()).z;
-  return {root,pose,focus,height,duration,walls,center,item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
+  return {root,pose,bodies,focus,height,duration,walls,center,item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
 }
 
 async function productShell({id,origin,order=[0,1,2]},signal) {
@@ -425,13 +426,21 @@ export async function telemetry(asset,signal){
 
 export async function openView(host,key,category,signal) {
   const live=key.startsWith('live/');
+  const interactive=key.startsWith('sense/');
   const trial=/^(trials|live)\/[0-9a-f]{20}$/.test(key);
   const hardware=/^hardware\/(POD|DF1|H1|RAIL|EXTRA|folded)$/.test(key);
   const study=seriesKey.exec(live?key.slice(5):key);
-  const census=!!study||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const census=interactive||!!study||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
-  if(key.startsWith('p0/')){
+  if(interactive){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/observations/fixtures.bin',signal),loadSurfaces()]);
+    for(let i=0;i<new DataView(packet).getUint32(0,true);i++){
+      const trialBuffer=unpackStudy(packet,i);
+      if(unpack(trialBuffer).header.site===key.slice(6)){buffer=trialBuffer;break}
+    }
+    if(!buffer)throw Error('Missing lift fixture');
+  }else if(key.startsWith('p0/')){
     const {loadP0,p0Index}=await import('./p0.js');
     const index=await p0Index(signal);
     [clip]=await Promise.all([loadP0(index,key.slice(3),signal),loadSurfaces()]);
@@ -455,6 +464,7 @@ export async function openView(host,key,category,signal) {
   const run=census||key.startsWith('run-')?replay(buffer,category):null;
   if(run?.cargo)await dress(run,signal);
   if(run?.helper)await helperScene(run,signal);
+  const simulation=interactive?await (await import('./sensor-drive.js')).sensorScene(run,record(buffer),signal):null;
   const obstacle=live&&run?.cargo?await (await import('./p0.js')).obstacleView(run,signal):null;
   signal.throwIfAborted();
   const gate=key.startsWith('gate-')?gateData(buffer,key.slice(5)):null;
@@ -506,7 +516,10 @@ export async function openView(host,key,category,signal) {
     azimuth=arch?2.84:-1.04;
     elevation=arch?.29:booth?.42:.55;
   }
-  let zoom=1,overview=false,drag;
+  let zoom=1,overview=false,drag,fullWalls=false;
+  const capture=run?.cargo?cameraRig(renderer,scene,()=>({x:run.focus.x,y:run.focus.y,z:run.focus.z+1.09,
+    yaw:new T.Euler().setFromQuaternion(run.item.quaternion,'ZYX').z,along:.68,across:.37}),signal,
+    visible=>run.walls(visible||fullWalls)):null;
   const offset=new T.Vector3(),focus=new T.Vector3();
   function draw(){
     if(signal.aborted)return;
@@ -516,7 +529,7 @@ export async function openView(host,key,category,signal) {
     // Fit the initial pose to both viewport axes. Keep scale independent
     // of dragging so camera rotation never "pumps" the zoom level.
     const angle=city?0:panel?.97:.63,tilt=city?1.18:district ? .77 : .36;
-    const field=hardware?radius*1.1/Math.min(1,ratio):run?(overview?run.overview:run.helper?.vehicle?4.7:census?Math.max(3.25,run.height+1.4):4.3):Math.max(
+    const field=hardware?radius*1.1/Math.min(1,ratio):run?(overview?(interactive?6.5:run.overview):run.helper?.vehicle?4.7:census?Math.max(3.25,run.height+1.4):4.3):Math.max(
       size.z*Math.cos(tilt)+(size.x*Math.sin(angle)+size.y*Math.cos(angle))*Math.sin(tilt),
       (size.x*Math.cos(angle)+size.y*Math.sin(angle))/ratio,
       radius*.53
@@ -525,9 +538,10 @@ export async function openView(host,key,category,signal) {
     Object.assign(camera,{left:-vertical*ratio/2,right:vertical*ratio/2,top:vertical/2,bottom:-vertical/2,near:.001*radius,far:radius*18});
     camera.updateProjectionMatrix();
     focus.copy(run?(overview?run.center:run.focus):center);
+    if(interactive&&overview)focus.x=0;
     if(run)focus.z+=run.height*.42;
     if(run?.helper?.vehicle&&!overview)focus.x+=1.12;
-    if(obstacle&&!overview)focus.x+=T.MathUtils.clamp(-.65-focus.x,0,.8)*.55;
+    if((obstacle||simulation)&&!overview)focus.x+=T.MathUtils.clamp(-.65-focus.x,0,.8)*.55;
     offset.set(Math.sin(azimuth)*Math.cos(elevation),-Math.cos(azimuth)*Math.cos(elevation),Math.sin(elevation));
     camera.position.copy(focus).addScaledVector(offset,radius*6);
     camera.lookAt(focus);
@@ -563,11 +577,18 @@ export async function openView(host,key,category,signal) {
   host.append(canvas);
   resize.observe(host);
   return {
+    capture,
+    control:simulation?(action,...args)=>{
+      const state=simulation.motor[action](...args);
+      simulation.update(state);
+      draw();
+      return state;
+    }:undefined,
     observe:obstacle?.observe,
     test:obstacle?(time,kind,y,clock)=>{const x=obstacle.render(time,kind,y,clock);draw();return x}:undefined,
     seek(seconds){clip?.pose(seconds);const label=run?.pose(seconds);draw();return label},
     scale(factor){zoom=factor?T.MathUtils.clamp(zoom*factor,.55,8):1;draw();return zoom},
     wide(value){overview=value;if(value)elevation=1.5;else elevation=follow;draw()},
-    walls(value){run?.walls(value);draw()},
+    walls(value){fullWalls=value;run?.walls(value);draw()},
   };
 }

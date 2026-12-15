@@ -1,0 +1,72 @@
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,28vw,380px);gap:clamp(18px,2.1vw,38px);margin:16px 0}
+.main,.side,.fan,.cameras{min-width:0}
+.grid,.options,.recorded,.cameras,.method{font-size:13px;color:#52565a;line-height:1.55;font-variant-numeric:tabular-nums;word-break:keep-all}
+.grid .stage{height:clamp(348px,49svh,608px)}
+.options,.controls,.title,.distances,.route{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.options label,.controls label,.controls button{display:inline-flex;align-items:center;gap:7px}
+.options select,.controls select,.title select{font-size:13px;border:1px solid #e1e3e3;background:#fff;border-radius:9px;padding:8px;color:#272a2b;cursor:pointer;min-width:0;max-width:100%}
+.controls{margin:11px 0;gap:6px}
+.controls time{margin-left:auto;padding-right:4px}
+.controls button,.route button{border-radius:9px;background:#f1f2f2;min-height:35px;padding:7px 11px;color:#222526;cursor:pointer}
+.controls button:hover,.route button:hover{background:#e4e6e7}
+.stage+.controls button:first-child,.controls button[aria-pressed=true]{background:#242829;color:white}
+.controls button:disabled{cursor:default;opacity:.45}
+.controls input{max-width:140px;accent-color:#434749}
+.title{justify-content:space-between;gap:5px 10px;margin-bottom:9px}
+.title strong,.reading strong,.route strong,.grid summary,.recorded summary,.method summary{color:#202326;font-size:15px;font-weight:550}
+.title span,.cameras small,.recorded small{font-size:12px;color:#676b6c}
+.plot{position:relative}
+.plot canvas,.panorama{width:100%;height:auto;display:block;border-radius:10px}
+.plot span{position:absolute;inset:0;display:grid;place-items:center}
+.distances{justify-content:space-between;margin:8px 0 14px}
+.reading{border-top:1px solid #e6e7e7;padding:13px 0}
+.grid p,.recorded p,.method p{color:#606467;font-size:13px;line-height:1.62;margin:6px 0}
+.reading dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.reading dt{font-size:12px;color:#686b6d}
+.reading dd{font-size:16px;letter-spacing:-.024em;margin:0;color:#212426}
+.events{max-height:116px;overflow:auto;list-style:none;padding:8px 0 0;margin:0;border-top:1px solid #e6e7e7;font-size:13px}
+.events li{padding:2px 0}
+.events li:first-child{color:#232626;font-weight:550}
+.events time{display:inline-block;width:74px;color:#676a6c;font-weight:400}
+.grid summary,.recorded summary,.method summary{font-size:13px;cursor:pointer;padding:10px 0}
+.cameras,.recorded{margin:19px 0 8px}
+.feeds:not([hidden]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.feeds button,.feeds figure{display:block;min-width:0;overflow:hidden;cursor:pointer;padding:0;margin:0;color:#52575a;background:none;text-align:left}
+.feeds canvas{width:100%;height:auto;display:block;border-radius:8px;margin-bottom:5px}
+.feeds button[aria-pressed=true] canvas{outline:2px solid #303334;outline-offset:-2px}
+.feeds button[aria-pressed=true]{font-weight:550;color:#181c1f}
+.feeds figure{cursor:default}
+.feeds span,.feeds figcaption{font-size:12px;display:block;line-height:1.55}
+.cameras small{display:block;margin-top:7px}
+.route{justify-content:space-between;gap:10px;margin:12px 0}
+.route span{flex:1}
+.recorded{border-top:1px solid #e5e7e6;padding-top:12px;display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:20px}
+.panorama{margin:12px 0;image-rendering:pixelated;border-radius:3px}
+@media(max-width:1050px){
+ .feeds:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .feeds figure{grid-column:span 2}
+}
+@media(max-width:880px){
+ .grid{display:flex;flex-direction:column;gap:8px}
+ .grid .stage{height:clamp(285px,42svh,460px)}
+ .main,.side{display:contents}
+ .stage{order:1}
+ .controls{order:2;margin:2px 0}
+ .fan{order:4;align-self:center;width:min(100%,440px)}
+ .reading{order:3}
+ .events{order:6}
+ .side details{order:7}
+ .grid .cameras{order:5}
+ .recorded{grid-template-columns:1fr}
+ .recorded .fan{max-width:420px;width:100%;justify-self:center}
+}
+@media(max-width:560px){
+ .options{gap:6px}
+ .options select{min-width:0;flex:1 0 46%}
+ .controls label{flex-wrap:wrap}
+ .controls button{padding:7px 9px}
+ .feeds:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route span{flex-basis:100%}
+ .title span{font-size:11px}
+ .grid .stage{height:300px}
+}

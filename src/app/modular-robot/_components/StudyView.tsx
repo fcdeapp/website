@@ -2,6 +2,7 @@
 
 import {useEffect,useRef,useState} from "react";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
+import RecordedSensors from "./RecordedSensors";
 import Telemetry from "./Telemetry";
 import c from "./study.module.css";
 
@@ -30,7 +31,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=129-p0";
+    const path="/modular-robot/study-v126.js?v=129-sight";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -83,6 +84,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
       <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(+e.target.value)}>{[.5,1,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>}
     {readout?.(time)}
+    {asset.startsWith("study129/scout-")&&<RecordedSensors key={asset} asset={asset} time={time} en={en}/>}
     {asset.startsWith("study129/")&&<Telemetry key={asset} en={en} time={time} asset={asset} scout={asset.includes("/scout-")} compact/>}
   </>;
 }
