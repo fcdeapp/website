@@ -967,6 +967,545 @@
   color: #ffffff;
 }
 
+.labSelectors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
+  max-height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #d1d5db;
+  background: #eaeff1;
+}
+
+.stageWrap :global(journey-viewer) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stageOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(248, 250, 252, 0.9);
+  color: #334155;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.stageHud {
+  position: absolute;
+  inset: 10px 10px auto 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hudBadgeRow,
+.camToolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+.hudNormal,
+.hudAlert,
+.hudStat {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.hudNormal {
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+}
+
+.hudAlert {
+  background: rgba(185, 28, 28, 0.9);
+  color: #ffffff;
+}
+
+.hudStat {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.camToolbar {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.camToolbar button {
+  border: 0;
+  background: transparent;
+  color: #1e293b;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.speedSel {
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  font-size: 12px;
+}
+
+.jumpRow {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.autoPauseToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #334155;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.autoPauseToggle input {
+  accent-color: #0f766e;
+  width: 15px;
+  height: 15px;
+}
+
+.jumpChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.jumpAlertChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #fda4af;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sensorSplit {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.camPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.subHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.camGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.camFeed,
+.camFeedActive,
+.camDepth {
+  margin: 0;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.camFeedActive {
+  border-color: #0f766e;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-weight: 650;
+}
+
+.camFeed canvas,
+.camFeedActive canvas,
+.camDepth canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 5px;
+  background: #111827;
+}
+
+.camDepth figcaption {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.decisionCard {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 12px;
+}
+
+.decisionTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.decisionCard p {
+  margin: 0 0 8px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.interlockMini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.interlockMini b {
+  color: #111315;
+}
+
+.lidarCol {
+  min-width: 0;
+}
+
+.aiPulseBtn,
+.aiInlineCta,
+.captureNowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aiInlineCta {
+  margin-top: 8px;
+  width: 100%;
+  background: #0d9488;
+}
+
+.captureActionBar {
+  padding: 8px 12px 0;
+}
+
+.captureNowBtn {
+  width: 100%;
+  background: #111315;
+  border-color: #111315;
+}
+
+.telemetryBadges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #475569;
+}
+
+.telemetryBadges strong {
+  color: #111315;
+}
+
+.overrideBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.overrideBanner p {
+  margin: 2px 0 0;
+  color: #1e40af;
+}
+
+.podGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.podCard,
+.podCardOverride {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.podCardOverride {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.podHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.badgeWarn {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 650;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.podMetrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  font-size: 11px;
+}
+
+.podMetrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.podMetrics dt {
+  color: #64748b;
+}
+
+.podMetrics dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.barBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
+  height: 5px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.barFill,
+.barWarn {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.15s;
+}
+
+.barFill {
+  background: #0f766e;
+}
+
+.barWarn {
+  background: #dc2626;
+}
+
+.auxStrip {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.auxActive,
+.auxIdle {
+  padding: 8px 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.auxIdle {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.auxActive {
+  background: #f0fdfa;
+  border: 1px solid #5eead4;
+  color: #0f766e;
+}
+
+.auxActive strong,
+.auxIdle strong {
+  color: #111315;
+}
+
+.triggerHint {
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.auditList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.auditItem {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.auditHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.thumbRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.thumb {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  color: #475569;
+}
+
+.thumb img {
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  display: block;
+}
+
+.miniTableWrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-top: 6px;
+  background: #ffffff;
+}
+
+.cmdCard {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+}
+
 @media (max-width: 1120px) {
   .mobileSwitch {
     display: flex;
@@ -985,14 +1524,24 @@
     display: none;
   }
   .controlsBar,
-  .kpiGrid {
+  .kpiGrid,
+  .labSelectors,
+  .podGrid,
+  .auxStrip {
     grid-template-columns: 1fr 1fr;
+  }
+  .sensorSplit {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
   .controlsBar,
-  .kpiGrid {
+  .kpiGrid,
+  .labSelectors,
+  .podGrid,
+  .auxStrip,
+  .camGrid {
     grid-template-columns: 1fr;
   }
   .cardHead {

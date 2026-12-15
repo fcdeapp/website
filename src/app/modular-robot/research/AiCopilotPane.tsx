@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bot,
+  Camera,
   Check,
   ChevronDown,
   ChevronRight,
@@ -16,10 +17,15 @@ import {
   Square,
   Trash2,
   X,
+  Zap,
 } from "lucide-react";
 import {
   EDITABLE_FIELDS,
+  parseDeulsoCommands,
   parseDeulsoPatches,
+  type CapturedSnapshot,
+  type DecisionAuditEntry,
+  type DeulsoMotorCommand,
   type DeulsoPatchProposal,
   type RobotConfig,
 } from "./simEngine";
@@ -29,6 +35,8 @@ export interface ResearchModelSpec {
   id: string;
   label: string;
   family: "reasoning" | "standard";
+  vision?: boolean;
+  discovered?: boolean;
   description: string;
 }
 
@@ -49,7 +57,6 @@ export interface ChatTurn {
   statusStage?: string;
   elapsedMs?: number;
   usage?: { input_tokens?: number; output_tokens?: number; reasoning_tokens?: number };
-  appliedPatch?: Partial<RobotConfig>;
 }
 
 interface ContextOption {
@@ -67,17 +74,23 @@ interface Props {
   onRemoveAttachment: (id: string) => void;
   onApplyPatch: (patch: Partial<RobotConfig>, title: string) => void;
   onRevertPatch: (prevConfig: RobotConfig) => void;
+  onApplyCommand: (cmd: DeulsoMotorCommand, modelId: string) => void;
+  onLogEntry: (entry: DecisionAuditEntry) => void;
+  onRequest3DCapture: () => CapturedSnapshot | null;
+  pendingAutoPrompt: { id: string; snapshot: CapturedSnapshot; autoSend: boolean } | null;
+  onConsumedPendingPrompt: () => void;
   prePatchSnapshot: RobotConfig | null;
 }
 
 const FALLBACK_MODELS: ResearchModelSpec[] = [
-  { id: "gpt-5.4-mini", label: "GPT-5.4 mini", family: "reasoning", description: "Fast reasoning & patch synthesis" },
-  { id: "gpt-5.4", label: "GPT-5.4", family: "reasoning", description: "Flagship engineering & control analysis" },
-  { id: "gpt-5.2", label: "GPT-5.2", family: "reasoning", description: "Deep multi-stage diagnosis" },
-  { id: "gpt-4.1", label: "GPT-4.1", family: "standard", description: "Precision code & parameter diffs" },
-  { id: "gpt-4.1-mini", label: "GPT-4.1 mini", family: "standard", description: "Low-latency iteration" },
-  { id: "o4-mini", label: "o4-mini", family: "reasoning", description: "Compact kinematics & math reasoning" },
-  { id: "o3", label: "o3", family: "reasoning", description: "Deepest physics & safety reasoning" },
+  { id: "gpt-6.3-astra", label: "GPT-6.3 Astra", family: "reasoning", vision: true, description: "Flagship deep reasoning & multi-step robotics control (~1.05M ctx)" },
+  { id: "gpt-6.2-sol", label: "GPT-6.2 Sol", family: "reasoning", vision: true, description: "Primary balanced engineering & control workhorse (~1.05M ctx)" },
+  { id: "gpt-6.1-terra", label: "GPT-6.1 Terra", family: "reasoning", vision: true, description: "Fast visual & multi-camera spatial reasoning (~1.05M ctx)" },
+  { id: "gpt-6-luna", label: "GPT-6 Luna", family: "standard", vision: true, description: "Ultra-fast structured command & log formatting (~1.05M ctx)" },
+  { id: "gpt-5.4", label: "GPT-5.4", family: "reasoning", vision: true, description: "Previous-gen flagship reasoning" },
+  { id: "gpt-5.4-mini", label: "GPT-5.4 mini", family: "reasoning", vision: true, description: "Previous-gen fast reasoning" },
+  { id: "o3", label: "o3", family: "reasoning", vision: true, description: "Legacy physics & math reasoning" },
+  { id: "o4-mini", label: "o4-mini", family: "reasoning", vision: true, description: "Legacy compact reasoning" },
 ];
 
 function researchEndpoint(): string | null {
@@ -97,18 +110,26 @@ export default function AiCopilotPane({
   onRemoveAttachment,
   onApplyPatch,
   onRevertPatch,
+  onApplyCommand,
+  onLogEntry,
+  onRequest3DCapture,
+  pendingAutoPrompt,
+  onConsumedPendingPrompt,
   prePatchSnapshot,
 }: Props) {
   const t = (ko: string, eng: string) => (en ? eng : ko);
   const [models, setModels] = useState<ResearchModelSpec[]>(FALLBACK_MODELS);
-  const [selectedModel, setSelectedModel] = useState("gpt-5.4-mini");
-  const [effort, setEffort] = useState<"low" | "medium" | "high">("medium");
+  const [selectedModel, setSelectedModel] = useState("gpt-6.2-sol");
+  const [customModel, setCustomModel] = useState("");
+  const [useCustomModel, setUseCustomModel] = useState(false);
+  const [effort, setEffort] = useState<"low" | "medium" | "high">("high");
   const [apiState, setApiState] = useState<"checking" | "ready" | "unconfigured" | "offline">("checking");
+  const [liveDiscCount, setLiveDiscCount] = useState(0);
   const [tokenRequired, setTokenRequired] = useState(false);
   const [bearerToken, setBearerToken] = useState("");
   const [showTokenBox, setShowTokenBox] = useState(false);
 
-  const [selectedCtx, setSelectedCtx] = useState<string[]>(["sim", "robot", "v1210b"]);
+  const [selectedCtx, setSelectedCtx] = useState<string[]>(["3d-live", "motors", "v1210b"]);
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [draft, setDraft] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -133,6 +154,7 @@ export default function AiCopilotPane({
         if (ctrl.signal.aborted) return;
         if (Array.isArray(data.models) && data.models.length) setModels(data.models);
         if (data.defaultModel) setSelectedModel(data.defaultModel);
+        if (typeof data.liveDiscoveryCount === "number") setLiveDiscCount(data.liveDiscoveryCount);
         setTokenRequired(Boolean(data.tokenRequired));
         setApiState(data.enabled ? "ready" : "unconfigured");
       })
@@ -148,6 +170,8 @@ export default function AiCopilotPane({
     }
   }, [turns, streaming]);
 
+  const activeModelId = useCustomModel && customModel.trim() ? customModel.trim() : selectedModel;
+
   const toggleCtx = (id: string) => {
     setSelectedCtx(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]));
   };
@@ -155,7 +179,7 @@ export default function AiCopilotPane({
   const handleFiles = async (fileList: FileList | null) => {
     if (!fileList) return;
     for (const file of Array.from(fileList)) {
-      if (attachments.length >= 12) break;
+      if (attachments.length >= 16) break;
       const isImg = /^image\/(png|jpeg|webp|gif)$/.test(file.type);
       if (isImg) {
         if (file.size > 1_100_000) continue;
@@ -173,7 +197,7 @@ export default function AiCopilotPane({
           bytes: file.size,
         });
       } else {
-        const text = (await file.text()).slice(0, 190000);
+        const text = (await file.text()).slice(0, 240000);
         onAddAttachment({
           id: `${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           name: file.name,
@@ -192,58 +216,65 @@ export default function AiCopilotPane({
       .join("\n\n");
 
     const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-    let content = "";
-    let mime = "text/markdown";
-    if (format === "json") {
-      mime = "application/json";
-      content = JSON.stringify(
-        {
-          exportedAt: new Date().toISOString(),
-          model: selectedModel,
-          reasoningEffort: effort,
-          activeConfig: config,
-          selectedContexts: selectedCtx,
-          attachments: attachments.map(a => ({ name: a.name, kind: a.kind, bytes: a.bytes })),
-          turns,
-          contextSnapshot: contextText,
-        },
-        null,
-        2
-      );
-    } else {
-      content = [
-        `# Deulso Research Workbench Log (${stamp})`,
-        `- Model: ${selectedModel} (reasoning: ${effort})`,
-        `- Robot Config: \`${JSON.stringify(config)}\``,
-        "",
-        contextText,
-        "",
-        "## AI Session Transcript",
-        ...turns.flatMap(turn => [
-          `### ${turn.role === "user" ? "User" : `Assistant (${turn.model || selectedModel})`}`,
-          turn.reasoning ? `<details><summary>Reasoning</summary>\n\n${turn.reasoning}\n\n</details>\n` : "",
-          turn.content,
-          "",
-        ]),
-      ].join("\n");
-    }
+    const content =
+      format === "json"
+        ? JSON.stringify(
+            {
+              exportedAt: new Date().toISOString(),
+              model: activeModelId,
+              reasoningEffort: effort,
+              activeConfig: config,
+              selectedContexts: selectedCtx,
+              attachments: attachments.map(a => ({ name: a.name, kind: a.kind, bytes: a.bytes })),
+              turns,
+              contextSnapshot: contextText,
+            },
+            null,
+            2
+          )
+        : [
+            `# Deulso 3D Research Co-Pilot Log (${stamp})`,
+            `- Model: ${activeModelId} (reasoning: ${effort})`,
+            `- Robot Config: \`${JSON.stringify(config)}\``,
+            "",
+            contextText,
+            "",
+            "## AI Session Transcript",
+            ...turns.flatMap(turn => [
+              `### ${turn.role === "user" ? "Engineer" : `Assistant (${turn.model || activeModelId})`}`,
+              turn.reasoning ? `<details><summary>Reasoning</summary>\n\n${turn.reasoning}\n\n</details>\n` : "",
+              turn.content,
+              "",
+            ]),
+          ].join("\n");
 
-    const blob = new Blob([content], { type: mime });
+    const blob = new Blob([content], { type: format === "json" ? "application/json" : "text/markdown" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `deulso-research-log-${stamp}.${format}`;
+    a.download = `deulso-3d-copilot-log-${stamp}.${format}`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  const sendMessage = async (promptOverride?: string) => {
+  const sendMessage = async (
+    promptOverride?: string,
+    extraAttachments?: AttachedFileItem[],
+    snapshotMeta?: CapturedSnapshot
+  ) => {
     const prompt = (promptOverride ?? draft).trim();
     if (!prompt || streaming) return;
     setErrorBanner(null);
 
+    const requestAttachments = [...attachments, ...(extraAttachments || [])].slice(-16);
+
     if (!baseUrl) {
-      setErrorBanner(t("현재 출처에서는 AI 엔드포인트가 비활성입니다 (kr.fcde.app 또는 로컬 standalone 서버 필요).", "AI endpoint unavailable on this origin."));
+      setErrorBanner(
+        t(
+          "현재 출처에서는 AI API가 비활성입니다 (kr.fcde.app 또는 로컬 standalone 서버 필요). 3D 캡쳐 및 감사 로그는 그대로 기록됩니다.",
+          "AI API unavailable on this origin. 3D captures & audit logs are still recorded."
+        )
+      );
       return;
     }
 
@@ -254,7 +285,7 @@ export default function AiCopilotPane({
       role: "assistant",
       content: "",
       reasoning: "",
-      model: selectedModel,
+      model: activeModelId,
       statusStage: "analyzing_context",
     };
 
@@ -270,8 +301,22 @@ export default function AiCopilotPane({
       .map(c => `### ${c.label}\n${c.buildText()}`)
       .join("\n\n");
 
+    onLogEntry({
+      id: `req-${Date.now()}`,
+      at: new Date().toISOString().slice(11, 19),
+      kind: "AI_REQUEST",
+      simTimeS: snapshotMeta?.t ?? 0,
+      routeLabel: snapshotMeta?.routeLabel || "active-3d-route",
+      model: activeModelId,
+      title: t(`AI 판단 요청 (${activeModelId})`, `AI request (${activeModelId})`),
+      summary: `${prompt} · ${requestAttachments.length} attachments`,
+    });
+
     const ctrl = new AbortController();
     abortRef.current = ctrl;
+
+    let finalReasoning = "";
+    let finalText = "";
 
     try {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -282,11 +327,11 @@ export default function AiCopilotPane({
         headers,
         signal: ctrl.signal,
         body: JSON.stringify({
-          model: selectedModel,
+          model: activeModelId,
           reasoningEffort: effort,
           contextSummary,
           messages: nextTurns.map(x => ({ role: x.role, content: x.content })),
-          attachments: attachments.map(a => ({ name: a.name, kind: a.kind, content: a.content })),
+          attachments: requestAttachments.map(a => ({ name: a.name, kind: a.kind, content: a.content })),
         }),
       });
 
@@ -325,8 +370,10 @@ export default function AiCopilotPane({
             setLiveStage(payload.stage || "");
             updateAssistant(item => ({ ...item, statusStage: payload.stage || item.statusStage }));
           } else if (eventName === "reasoning") {
+            finalReasoning += payload.delta || "";
             updateAssistant(item => ({ ...item, reasoning: (item.reasoning || "") + (payload.delta || "") }));
           } else if (eventName === "text") {
+            finalText += payload.delta || "";
             updateAssistant(item => ({ ...item, content: item.content + (payload.delta || "") }));
           } else if (eventName === "usage") {
             updateAssistant(item => ({ ...item, elapsedMs: payload.elapsed_ms, usage: payload }));
@@ -334,6 +381,27 @@ export default function AiCopilotPane({
             setErrorBanner(payload.error || "stream_error");
           }
         }
+      }
+
+      const parsedCmds = parseDeulsoCommands(finalText);
+      const parsedPatches = parseDeulsoPatches(finalText);
+      if (finalText || finalReasoning) {
+        onLogEntry({
+          id: `res-${Date.now()}`,
+          at: new Date().toISOString().slice(11, 19),
+          kind: "AI_COMMAND",
+          simTimeS: snapshotMeta?.t ?? 0,
+          routeLabel: snapshotMeta?.routeLabel || "active-3d-route",
+          model: activeModelId,
+          title: parsedCmds[0]
+            ? t(`AI 판단 수신: ${parsedCmds[0].decision}`, `AI decision: ${parsedCmds[0].decision}`)
+            : t("AI 분석 완료", "AI analysis complete"),
+          summary: parsedCmds[0]?.summary || finalText.slice(0, 180),
+          command: parsedCmds[0],
+          patch: parsedPatches[0]?.patch,
+          reasoning: finalReasoning || undefined,
+          rawText: finalText,
+        });
       }
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
@@ -354,11 +422,69 @@ export default function AiCopilotPane({
     }
   };
 
-  const quickPrompts = [
-    t("현재 시뮬레이션 로그와 v1.2.10-b 데이터를 분석해 개선 패치를 제안해줘", "Analyze active sim log + v1.2.10-b and propose a parameter patch"),
-    t("dual_human_01 정지 접촉(-40도)을 방지하려면 어떤 제어 파라미터를 바꿔야 할까?", "How can we eliminate dual_human_01 stationary contact via control parameters?"),
-    t("이 단지의 후방 벽 거리와 문폭에 맞게 가드·속도 설정을 최적화해줘", "Optimize guard and speed parameters for this site's corridor & door geometry"),
-  ];
+  const handleCapturePrompt = async (snapshot: CapturedSnapshot, autoSend: boolean) => {
+    const stamp = snapshot.capturedAt.replace(/:/g, "");
+    const camFiles: AttachedFileItem[] = snapshot.cameras.map(cam => ({
+      id: `${cam.name}-${stamp}`,
+      name: `${snapshot.from}_t${snapshot.t.toFixed(1)}s_${cam.name}`,
+      kind: "image",
+      content: cam.dataUrl,
+      bytes: Math.round(cam.dataUrl.length * 0.75),
+    }));
+    const telemetryFile: AttachedFileItem = {
+      id: `telemetry-${stamp}`,
+      name: `${snapshot.from}_to_${snapshot.to}_t${snapshot.t.toFixed(1)}s_telemetry.json`,
+      kind: "text",
+      content: JSON.stringify(
+        {
+          route: snapshot.routeLabel,
+          t: snapshot.t,
+          mode: snapshot.mode,
+          action: snapshot.action,
+          triggerReason: snapshot.triggerReason,
+          errorMm: snapshot.errorMm,
+          angleDeg: snapshot.angleDeg,
+          lidar: { frontMm: snapshot.frontMm, leftMm: snapshot.leftMm, rightMm: snapshot.rightMm, nearestMm: snapshot.nearestMm, nearestHeightMm: snapshot.nearestHeightMm, nearestActor: snapshot.nearestActor },
+          actuators: snapshot.actuators,
+        },
+        null,
+        2
+      ),
+      bytes: 1200,
+    };
+
+    for (const item of [...camFiles, telemetryFile]) {
+      onAddAttachment(item);
+    }
+
+    onLogEntry({
+      id: snapshot.id,
+      at: snapshot.capturedAt,
+      kind: "CAPTURE",
+      simTimeS: snapshot.t,
+      routeLabel: snapshot.routeLabel,
+      title: t(`${snapshot.mode} (${snapshot.triggerReason || snapshot.action}) 스냅샷 캡쳐`, `${snapshot.mode} (${snapshot.triggerReason || snapshot.action}) snapshot`),
+      summary: `${en ? snapshot.summaryEn : snapshot.summaryKo} · ${snapshot.cameras.length} cams · err=${snapshot.errorMm?.toFixed(1) ?? "—"} mm`,
+      snapshot,
+    });
+
+    if (autoSend) {
+      const prompt = t(
+        `[실시간 3D 판단 요청 @ t=${snapshot.t.toFixed(2)}s · ${snapshot.routeLabel}] 현재 상태는 '${snapshot.mode}'(${snapshot.triggerReason || snapshot.action})이며 추종오차 ${snapshot.errorMm?.toFixed(1) ?? "—"} mm입니다. 첨부된 5개 카메라 뷰(전·좌·우·후·깊이)와 6단 LiDAR·4개 포드 모터 상태를 판독해 지금 어떤 모터를 어떻게 움직여야 할지(\`deulso-command\`)와 필요한 제어기 개선(\`deulso-patch\`)을 제시해 주세요.`,
+        `[Live 3D Decision Request @ t=${snapshot.t.toFixed(2)}s · ${snapshot.routeLabel}] State is '${snapshot.mode}' (${snapshot.triggerReason || snapshot.action}), tracking error ${snapshot.errorMm?.toFixed(1) ?? "—"} mm. Inspect the attached 5 camera views + LiDAR + 4-pod actuator telemetry and prescribe exact motor/steer/jack actions (\`deulso-command\`) and controller improvements (\`deulso-patch\`).`
+      );
+      await sendMessage(prompt, [...camFiles, telemetryFile], snapshot);
+    }
+  };
+
+  // Triggered when user clicks the Capture CTA inside FullMove3DLab
+  useEffect(() => {
+    if (!pendingAutoPrompt) return;
+    const target = pendingAutoPrompt;
+    onConsumedPendingPrompt();
+    void handleCapturePrompt(target.snapshot, target.autoSend);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingAutoPrompt?.id]);
 
   const fieldLabel = (k: string) => {
     const f = EDITABLE_FIELDS.find(x => x.key === k);
@@ -366,9 +492,9 @@ export default function AiCopilotPane({
   };
 
   const stageLabel = (stage?: string) => {
-    if (stage === "analyzing_context") return t("컨텍스트·로그 분석 중...", "Analyzing context & logs...");
+    if (stage === "analyzing_context") return t("카메라·센서·모터 컨텍스트 분석 중...", "Analyzing camera, sensor & motor context...");
     if (stage === "thinking") return t("추론 중 (Thinking)...", "Thinking (Reasoning)...");
-    if (stage === "writing") return t("해결책·패치 작성 중...", "Writing diagnosis & patch...");
+    if (stage === "writing") return t("모터 명령·개선안 작성 중...", "Writing motor commands & patch...");
     if (stage === "done") return t("완료", "Done");
     return stage || "";
   };
@@ -381,7 +507,7 @@ export default function AiCopilotPane({
           <strong>DEULSO COPILOT</strong>
           <span className={apiState === "ready" ? s.dotOnline : s.dotOffline}>
             {apiState === "ready"
-              ? "OPENAI_DEULSO_API_KEY"
+              ? `OPENAI_DEULSO_API_KEY${liveDiscCount ? ` · +${liveDiscCount}` : ""}`
               : apiState === "unconfigured"
               ? t("서버 키 미설정", "Key unset")
               : apiState === "checking"
@@ -407,13 +533,25 @@ export default function AiCopilotPane({
 
       <div className={s.modelBar}>
         <label className={s.selectWrap}>
-          <span>{t("모델", "Model")}</span>
-          <select value={selectedModel} onChange={e => setSelectedModel(e.target.value)} disabled={streaming}>
+          <span>{t("모델 (GPT-6 / 최신)", "Model (GPT-6 / Latest)")}</span>
+          <select
+            value={useCustomModel ? "__custom__" : selectedModel}
+            onChange={e => {
+              if (e.target.value === "__custom__") {
+                setUseCustomModel(true);
+              } else {
+                setUseCustomModel(false);
+                setSelectedModel(e.target.value);
+              }
+            }}
+            disabled={streaming}
+          >
             {models.map(m => (
               <option key={m.id} value={m.id}>
-                {m.label} ({m.family})
+                {m.label}{m.discovered ? " (API)" : ""}
               </option>
             ))}
+            <option value="__custom__">{t("직접 모델 ID 입력...", "Custom model ID...")}</option>
           </select>
         </label>
         <label className={s.selectWrap}>
@@ -425,6 +563,17 @@ export default function AiCopilotPane({
           </select>
         </label>
       </div>
+
+      {useCustomModel && (
+        <div className={s.tokenBox}>
+          <input
+            type="text"
+            value={customModel}
+            onChange={e => setCustomModel(e.target.value)}
+            placeholder={t("OpenAI 모델 ID (예: gpt-6.3-astra, gpt-6.2-sol)", "Enter OpenAI model ID (e.g. gpt-6.3-astra)")}
+          />
+        </div>
+      )}
 
       {(showTokenBox || tokenRequired) && (
         <div className={s.tokenBox}>
@@ -440,11 +589,25 @@ export default function AiCopilotPane({
       {apiState !== "ready" && (
         <div className={s.noticeBar}>
           {t(
-            "백엔드에 OPENAI_DEULSO_API_KEY가 연결되면 실시간 스트리밍 추론이 활성화됩니다. 좌측 시뮬레이터·배치 테스트·파라미터 수정·로그 다운로드는 키 없이도 즉시 동작합니다.",
-            "Live streaming reasoning activates once OPENAI_DEULSO_API_KEY is live on the backend. Simulator, batch testing, parameter edits, and log downloads work offline."
+            "백엔드에 OPENAI_DEULSO_API_KEY가 연결되면 실시간 멀티모달 GPT-6 판단이 동작합니다. 좌측 3D 전 과정·5카메라 캡쳐·모터 모니터링·감사 로그는 키 없이도 즉시 사용 가능합니다.",
+            "Live multimodal GPT-6 reasoning activates once OPENAI_DEULSO_API_KEY is live on the backend. 3D playback, 5-camera captures, motor monitor & audit log work locally."
           )}
         </div>
       )}
+
+      <div className={s.captureActionBar}>
+        <button
+          type="button"
+          className={s.captureNowBtn}
+          disabled={streaming}
+          onClick={() => {
+            const snap = onRequest3DCapture();
+            if (snap) void handleCapturePrompt(snap, true);
+          }}
+        >
+          <Camera size={14} /> {t("현재 3D 5카메라·센서·모터 캡쳐 → AI 판단", "Capture 5 Cams + Motors -> Ask AI")}
+        </button>
+      </div>
 
       <div className={s.contextSection}>
         <div className={s.contextRow}>
@@ -478,6 +641,9 @@ export default function AiCopilotPane({
           <div className={s.attachList}>
             {attachments.map(a => (
               <span key={a.id} className={s.attachPill}>
+                {/* Data URL captures require a plain <img> in static export */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {a.kind === "image" && <img src={a.content} alt="" width={20} height={12} style={{ borderRadius: 2, objectFit: "cover" }} />}
                 <span>{a.name} ({Math.max(1, Math.round(a.bytes / 1024))} KB)</span>
                 <button type="button" onClick={() => onRemoveAttachment(a.id)} aria-label="Remove attachment">
                   <X size={11} />
@@ -510,26 +676,40 @@ export default function AiCopilotPane({
           <div className={s.emptyChat}>
             <p>
               {t(
-                "시뮬레이션 결과, 24건 배치 Diff, 릴리스 데이터(v1.2.10 / a / b) 및 업로드 파일을 컨텍스트로 묶어 GPT 모델과 실시간으로 개선안을 탐색합니다.",
-                "Bundle live sim logs, 24-case batch diffs, release datasets (v1.2.10 / a / b), and uploaded files to inspect failures and synthesize patches."
+                "3D 이사 전 과정의 5개 탑재 카메라(전·좌·우·후·깊이), 6단 LiDAR, 4개 구동 포드 모터를 GPT-6 (Astra / Sol / Terra / Luna)에게 직접 전송해 실시간 제어 판단과 파라미터 패치를 받을 수 있습니다.",
+                "Send live 5-camera captures, 6-layer LiDAR, tracking errors, and 4-pod motor telemetry directly to GPT-6 for closed-loop motor commands and controller patches."
               )}
             </p>
             <div className={s.quickList}>
-              {quickPrompts.map((q, idx) => (
-                <button key={idx} type="button" className={s.quickBtn} onClick={() => void sendMessage(q)}>
-                  {q}
-                </button>
-              ))}
+              <button
+                type="button"
+                className={s.quickBtn}
+                onClick={() => {
+                  const snap = onRequest3DCapture();
+                  if (snap) void handleCapturePrompt(snap, true);
+                  else void sendMessage(t("현재 두 단지 경로와 모터·제어기 상태를 분석해줘", "Analyze active two-complex route and actuator state"));
+                }}
+              >
+                📷 {t("지금 3D 장면 5카메라 + 모터 캡쳐해 AI 조향·속도 판단 받기", "Capture 5 cams + motors right now and ask for steering/speed command")}
+              </button>
+              <button
+                type="button"
+                className={s.quickBtn}
+                onClick={() => void sendMessage(t("v1.2.10, v1.2.10-a, v1.2.10-b 결과를 비교하고 실차 자율주행 출시를 위해 우선 해결할 제어기 과제를 정리해줘", "Compare v1.2.10, v1.2.10-a, and v1.2.10-b and prioritize controller fixes for physical deployment"))}
+              >
+                🔍 {t("v1.2.10 · a · b 비교 및 실차 자율주행 출시 핵심 개선안 요청", "Compare v1.2.10 · a · b & prioritize physical release fixes")}
+              </button>
             </div>
           </div>
         ) : (
           turns.map(turn => {
+            const cmds: DeulsoMotorCommand[] = turn.role === "assistant" ? parseDeulsoCommands(turn.content) : [];
             const patches: DeulsoPatchProposal[] = turn.role === "assistant" ? parseDeulsoPatches(turn.content) : [];
             const showReason = expandedReasoning[turn.id] ?? false;
             return (
               <div key={turn.id} className={turn.role === "user" ? s.msgUser : s.msgAssistant}>
                 <div className={s.msgMeta}>
-                  <strong>{turn.role === "user" ? t("연구자", "Engineer") : turn.model || selectedModel}</strong>
+                  <strong>{turn.role === "user" ? t("연구자", "Engineer") : turn.model || activeModelId}</strong>
                   {turn.statusStage && turn.role === "assistant" && (
                     <span className={s.stageBadge}>{stageLabel(turn.statusStage)}</span>
                   )}
@@ -558,8 +738,47 @@ export default function AiCopilotPane({
 
                 <pre className={s.msgText}>{turn.content || (streaming ? "..." : "")}</pre>
 
+                {cmds.map((cmd, idx) => (
+                  <div key={`cmd-${idx}`} className={s.cmdCard}>
+                    <div className={s.patchHead}>
+                      <strong><Zap size={12} /> {t("모터 제어 판단", "Motor Command")}: {cmd.decision} ({Math.round(cmd.confidence * 100)}%)</strong>
+                      <button type="button" className={s.patchApplyBtn} onClick={() => onApplyCommand(cmd, turn.model || activeModelId)}>
+                        <Play size={12} /> {t("모터 명령 적용 & 로그 기록", "Apply & Log")}
+                      </button>
+                    </div>
+                    {cmd.summary && <p className={s.patchRationale}>{cmd.summary}</p>}
+                    {cmd.clampedFields.length > 0 && (
+                      <small className={s.warnTxt}>{t("안전 리미트 클램프 적용", "Safety clamped")}: {cmd.clampedFields.join(", ")}</small>
+                    )}
+                    <div className={s.miniTableWrap}>
+                      <table className={s.table}>
+                        <thead>
+                          <tr>
+                            <th>Pod</th>
+                            <th>Steer</th>
+                            <th>L / R (rad/s)</th>
+                            <th>Torque</th>
+                            <th>Jack Trim</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {cmd.pods.map(pod => (
+                            <tr key={pod.id}>
+                              <td><code>{pod.id}</code></td>
+                              <td>{pod.steerDeg}°</td>
+                              <td>{pod.wheelLeftRadS} / {pod.wheelRightRadS}</td>
+                              <td>≤{pod.torqueLimitNm} N·m</td>
+                              <td>{pod.jackTrimMm} mm</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ))}
+
                 {patches.map((p, idx) => (
-                  <div key={idx} className={s.patchCard}>
+                  <div key={`patch-${idx}`} className={s.patchCard}>
                     <div className={s.patchHead}>
                       <strong>{p.title}</strong>
                       <div className={s.patchBtns}>
@@ -569,7 +788,7 @@ export default function AiCopilotPane({
                           </button>
                         )}
                         <button type="button" className={s.patchApplyBtn} onClick={() => onApplyPatch(p.patch, p.title)}>
-                          <Play size={12} /> {t("적용 후 재시뮬레이션", "Apply & Re-run")}
+                          <Play size={12} /> {t("파라미터 적용", "Apply Patch")}
                         </button>
                       </div>
                     </div>
@@ -580,9 +799,7 @@ export default function AiCopilotPane({
                         return (
                           <div key={k} className={s.diffRow}>
                             <span>{fieldLabel(k)}</span>
-                            <code>
-                              {String(prevVal)} → <strong>{String(nextVal)}</strong>
-                            </code>
+                            <code>{String(prevVal)} → <strong>{String(nextVal)}</strong></code>
                           </div>
                         );
                       })}
@@ -613,12 +830,12 @@ export default function AiCopilotPane({
             }
           }}
           placeholder={t(
-            "질문이나 수정 요청 입력 (⌘/Ctrl+Enter 전송 · 파일 드래그 첨부 가능)",
-            "Ask about a failure or request a controller patch (⌘/Ctrl+Enter to send · Drop files above)"
+            "질문이나 모터 제어·파라미터 수정 요청 입력 (⌘/Ctrl+Enter 전송)",
+            "Ask about camera frames, tracking error, or request motor commands / controller patches (⌘/Ctrl+Enter)"
           )}
         />
         <div className={s.composerFoot}>
-          <small>{t(`${selectedCtx.length}개 컨텍스트 · ${attachments.length}개 파일 첨부됨`, `${selectedCtx.length} contexts · ${attachments.length} files`)}</small>
+          <small>{t(`${selectedCtx.length}개 컨텍스트 · ${attachments.length}개 파일/이미지`, `${selectedCtx.length} contexts · ${attachments.length} files/imgs`)}</small>
           {streaming ? (
             <button type="button" className={s.stopBtn} onClick={() => abortRef.current?.abort()}>
               <Square size={13} /> {t("중단", "Stop")}

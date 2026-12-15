@@ -670,15 +670,88 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       }
       return fallback;
     }
+    const nominalLoads=[255.7,148.1,255.7,209.8];
+    function buildActuators(mode,action,isVehicle,waiting,stopHandoff,speedMps,errorMm,angleDeg,guardState,widthState,p){
+      const inRoad=action==='road'||action.endsWith('Terrain');
+      const onLift=['ladder','elevator','sideLift','lower','sill','window'].includes(action);
+      const podActive=!inRoad&&!isVehicle&&!onLift;
+      const braked=waiting||stopHandoff||action==='doors'||action==='waitLift';
+      const vPod=podActive&&!braked?Math.min(.45,speedMps):0;
+      const omega=clamp((angleDeg??0)*Math.PI/180*-.65,-.3,.3);
+      const steerRad=clamp((angleDeg??0)*Math.PI/180*.45,-.78,.78);
+      const steerDeg=Number((steerRad*180/Math.PI).toFixed(2));
+      const baseRad=vPod/.05;
+      const diffRad=omega*.115/.05;
+      const status=!podActive?(isVehicle||inRoad?'TRANSPORT':'IDLE'):stopHandoff?'VETO_LOCK':waiting?'BRAKE_HOLD':'DRIVE';
+      const pitchBias=waiting?-28:vPod>0?12:0;
+      const rollBias=(errorMm??0)*.35;
+      const pods=['POD0_FL','POD1_FR','POD2_RL','POD3_RR'].map((id,i)=>{
+        const lr=i%2===0?1:-1;
+        const fb=i<2?-1:1;
+        const leftR=Number((podActive&&!braked?clamp(baseRad-diffRad*.5,-9,9):0).toFixed(2));
+        const rightR=Number((podActive&&!braked?clamp(baseRad+diffRad*.5,-9,9):0).toFixed(2));
+        const torque=podActive?(waiting?-.85:stopHandoff?-.45:braked?0:clamp(vPod*.95+(errorMm??0)*.012*lr,-2,2)):0;
+        const force=clamp(nominalLoads[i]+fb*pitchBias+lr*rollBias,40,980);
+        return {
+          id,
+          status,
+          steerDeg:podActive?Number((steerDeg+lr*1.5*(errorMm?Math.sign(errorMm):0)).toFixed(2)):0,
+          wheelLeftRadS:leftR,
+          wheelRightRadS:rightR,
+          torqueNm:Number(torque.toFixed(2)),
+          jackMm:podActive||onLift?12.0:0.0,
+          jackForceN:Number(force.toFixed(1)),
+        };
+      });
+      const triggerReason=mode==='YIELD_PERSON'?'PEDESTRIAN_CROSSING'
+        :mode==='YIELD_ANIMAL'?'ANIMAL_LOW_GUARD'
+        :mode==='VERIFY_CLEAR'?'CLEARANCE_RECHECK'
+        :mode==='HANDOFF_HOLD'?'HANDOFF_DISCONTINUITY'
+        :mode==='LIFT_BOARD'||widthState==='narrow'?'LIFT_DOOR_ALIGNMENT'
+        :isVehicle?'GATE_CLEARANCE'
+        :null;
+      return {
+        pods,
+        auxiliary:{
+          df1Lifter:{
+            active:['bedroom','handoff','receive'].includes(action),
+            state:stopHandoff?'HOLD_SEPARATE':action==='bedroom'?'LIFT_CARRY':action==='receive'?'LOWER_PLACE':'STANDBY',
+            forceN:['bedroom','handoff','receive'].includes(action)?420:0,
+          },
+          ladderSled:{
+            active:['window','sill','ladder','sideLift','lower'].includes(action),
+            progressPct:Math.round(clamp(p.sled)*100),
+            heightM:Number((p.lower??0).toFixed(2)),
+          },
+          truckPlatform:{
+            active:['load','secure','open','unload','platform'].includes(action)||isVehicle,
+            heightM:Number((p.platform??0).toFixed(2)),
+            rearDoorPct:Math.round(clamp(p.rear)*100),
+          },
+          elevatorCar:{
+            active:['waitLift','doors','board','elevator'].includes(action),
+            heightM:Number((p.cabin??0).toFixed(2)),
+            doorsOpenPct:Math.round(clamp(p.doors)*100),
+          },
+        },
+        limits:{maxTorqueNm:2.0,maxJackForceN:1050,maxSlipMm:25,maxTiltDeg:6.0},
+        estimatedSlipMm:Number((podActive?(waiting?0.22:0.14+Math.abs(errorMm??0)*.03):0.05).toFixed(2)),
+        estimatedTiltDeg:Number((onLift?.45:podActive?.12+Math.abs(angleDeg??0)*.04:.08).toFixed(2)),
+        aiTriggerRecommended:triggerReason!==null,
+        aiTriggerReason:triggerReason,
+      };
+    }
     function sense(clock){
       const {reading,time,t,p}=computePose(clock);
       const action=chapterAction(time,p.action);
       const inRoad=action==='road'||action.endsWith('Terrain');
       if(inRoad){
+        const roadMode=action==='road'?'ROAD_CRUISE':'TERRAIN_TRANSIT';
         return {
           scan:null,near:null,timeline:decisionTimeline,
+          actuators:buildActuators(roadMode,action,false,false,false,action==='road'?11.1:3.2,reading.error,reading.angle,'na','ok',p),
           decision:{
-            mode:action==='road'?'ROAD_CRUISE':'TERRAIN_TRANSIT',
+            mode:roadMode,
             action,stageKey:reading.key,activeSource:'map-route',
             speedMps:action==='road'?11.1:3.2,errorMm:reading.error,angleDeg:reading.angle,
             frontMm:null,leftMm:null,rightMm:null,nearestMm:null,nearestHeightMm:null,nearestActor:null,
@@ -801,6 +874,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       return {
         scan:{front:frontRes.hits,sides:[leftMm,rightMm],guard:guardRes.map(g=>g.hits)},
         near,timeline:decisionTimeline,
+        actuators:buildActuators(mode,action,isVehicle,reading.waiting,stopHandoff,speedMps,reading.error,reading.angle,guardState,widthState,p),
         decision:{
           mode,action,stageKey:reading.key,activeSource,speedMps,
           errorMm:reading.error,angleDeg:reading.angle,

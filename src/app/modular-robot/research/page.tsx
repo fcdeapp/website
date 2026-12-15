@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ResearchWorkbench from "./ResearchWorkbench";
 
 export const metadata: Metadata = {
-  title: "들소 연구 작업실 · 시뮬레이터 & AI 코파일럿 | DEULSO ROBOTICS",
+  title: "들소 3D 자율주행 · 센서 · 모터 연구 작업실 | DEULSO ROBOTICS",
   description:
-    "v1.2.10, v1.2.10-a, v1.2.10-b 검증 결과와 9개 실측 기반 단지 지오메트리에서 직접 시뮬레이션을 돌리고, GPT 추론 스트리밍과 파라미터 패치를 적용해 로봇을 개선하세요.",
+    "서울 아파트 두 단지를 선택해 이사 전 과정을 3D로 주행하고, 5개 탑재 카메라·6단 LiDAR·4개 포드 모터 상태를 GPT-6 AI 코파일럿에 실시간 전송해 제어 판단과 로그를 검증하세요.",
   alternates: { canonical: "https://website.fcde.app/modular-robot/research/" },
 };
 
