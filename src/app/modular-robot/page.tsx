@@ -33,6 +33,7 @@ const sections = [
   ["latest", "최신 시험", "Latest trials"],
   ["engineering", "현장 질문", "Field FAQ"],
   ["detail", "부품·견적", "Parts & cost"],
+  ["research", "연구 작업실", "Research AI"],
   ["research-archive", "개발 기록", "Development log"],
 ];
 const phases = [
@@ -107,7 +108,7 @@ export default function Page() {
         </a>
         <nav aria-label="주요 메뉴" className={menu ? s.navOpen : s.nav}>
           {sections.map(([id, label, english]) => (
-            <a key={id} href={id==="detail"?"/modular-robot/detail/"+(lang==="en"?"?lang=en":""):"#" + id} onClick={() => { setMenu(false); setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); }}>
+            <a key={id} href={id==="detail"?"/modular-robot/detail/"+(lang==="en"?"?lang=en":""):id==="research"?"/modular-robot/research/"+(lang==="en"?"?lang=en":""):"#" + id} onClick={() => { setMenu(false); setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); }}>
               {lang === "ko" ? label : english}
             </a>
           ))}

@@ -65,6 +65,7 @@ export default function Detail(){
       <nav className={menu?s.navOpen:s.nav} aria-label={t("주요 메뉴","Main menu")}>
         {routes.map((id,i)=><a key={id} href={"#"+id} onClick={()=>toggle(false)}>{[t("부품별 견적","Parts"),t("센서·카메라","Sensors"),t("조립 순서","Assembly"),t("충전과 구동시간","Power")][i]}</a>)}
         <a href={home+"#moving-journey"}>{t("운반 시뮬레이션","Simulation")}</a>
+        <a href={"/modular-robot/research/"+(en?"?lang=en":"")}>{t("연구 작업실","Research AI")}</a>
       </nav>
       <div className={s.language}>{["KO","EN"].map((l,i)=><button key={l} aria-pressed={+en===i} onClick={()=>lang(!!i)}>{l}</button>)}</div>
       <button className={s.menuButton} onClick={()=>toggle(!menu)} aria-expanded={menu} aria-label={t("메뉴","Menu")}>{menu?<X size={18}/>:<Menu size={18}/>}</button>
