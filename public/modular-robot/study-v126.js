@@ -156,22 +156,6 @@ function carton(){
   return box;
 }
 
-function obstacleView(run){
-  const person=pedestrian(),crate=carton();
-  crate.scale.set(.24,.29,.5);
-  run.root.add(person,crate);
-  person.visible=crate.visible=false;
-  return (time,kind,y)=>{
-    run.pose(time);
-    person.visible=kind==='cross'||kind==='person';
-    crate.visible=kind==='box';
-    person.position.set(-.65,y,.81);
-    person.userData.stride(kind==='cross'&&y<1.24?Math.sin((y+1.24)*6.3):0);
-    crate.position.set(-.65,0,.25);
-    return run.focus.x;
-  };
-}
-
 function unpack(buffer) {
   const n=new DataView(buffer).getUint32(0,true);
   const header=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,n)));
@@ -446,8 +430,14 @@ export async function openView(host,key,category,signal) {
   const study=seriesKey.exec(live?key.slice(5):key);
   const census=!!study||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
-  let product,buffer;
-  if(study){
+  let product,buffer,clip;
+  if(key.startsWith('p0/')){
+    const {loadP0,p0Index}=await import('./p0.js');
+    const index=await p0Index(signal);
+    [clip]=await Promise.all([loadP0(index,key.slice(3),signal),loadSurfaces()]);
+    clip.frame();
+    product=clip.root;
+  }else if(study){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v129/'+study[1]+'.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(study[2]));
   }else if(hardware){
@@ -465,7 +455,7 @@ export async function openView(host,key,category,signal) {
   const run=census||key.startsWith('run-')?replay(buffer,category):null;
   if(run?.cargo)await dress(run,signal);
   if(run?.helper)await helperScene(run,signal);
-  const obstacle=live&&run?.cargo?obstacleView(run):null;
+  const obstacle=live&&run?.cargo?await (await import('./p0.js')).obstacleView(run,signal):null;
   signal.throwIfAborted();
   const gate=key.startsWith('gate-')?gateData(buffer,key.slice(5)):null;
   const model=product??run?.root??(gate?entranceModel(gate).group:city?citySurface(buffer):/^F\d/.test(key)?productMesh(buffer,category):assembly(buffer,district,/^(DF|SET|POD|H1)/.test(key)));
@@ -506,6 +496,8 @@ export async function openView(host,key,category,signal) {
   }
   const follow=census ? .76:1.02;
   let azimuth=city?0:run ? -.52 : .63,elevation=city ? 1.18 : district ? .77 : run ? follow : .36;
+  const panel=/^p0\/(I_)?H20/.test(key);
+  if(panel)azimuth=-.97;
   if(hardware&&!key.endsWith('folded')){
     elevation=key.endsWith('POD')?.49:key.endsWith('H1')?1.38:1.07;
     if(key.endsWith('POD')&&category)azimuth=1.1;
@@ -523,7 +515,7 @@ export async function openView(host,key,category,signal) {
     const ratio=w/h;
     // Fit the initial pose to both viewport axes. Keep scale independent
     // of dragging so camera rotation never "pumps" the zoom level.
-    const angle=city?0:.63,tilt=city?1.18:district ? .77 : .36;
+    const angle=city?0:panel?.97:.63,tilt=city?1.18:district ? .77 : .36;
     const field=hardware?radius*1.1/Math.min(1,ratio):run?(overview?run.overview:run.helper?.vehicle?4.7:census?Math.max(3.25,run.height+1.4):4.3):Math.max(
       size.z*Math.cos(tilt)+(size.x*Math.sin(angle)+size.y*Math.cos(angle))*Math.sin(tilt),
       (size.x*Math.cos(angle)+size.y*Math.sin(angle))/ratio,
@@ -571,8 +563,9 @@ export async function openView(host,key,category,signal) {
   host.append(canvas);
   resize.observe(host);
   return {
-    test:obstacle?(time,kind,y)=>{const x=obstacle(time,kind,y);draw();return x}:undefined,
-    seek(seconds){const label=run?.pose(seconds);draw();return label},
+    observe:obstacle?.observe,
+    test:obstacle?(time,kind,y,clock)=>{const x=obstacle.render(time,kind,y,clock);draw();return x}:undefined,
+    seek(seconds){clip?.pose(seconds);const label=run?.pose(seconds);draw();return label},
     scale(factor){zoom=factor?T.MathUtils.clamp(zoom*factor,.55,8):1;draw();return zoom},
     wide(value){overview=value;if(value)elevation=1.5;else elevation=follow;draw()},
     walls(value){run?.walls(value);draw()},

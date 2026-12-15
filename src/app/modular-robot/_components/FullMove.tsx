@@ -4,11 +4,13 @@ import {createElement, useEffect, useMemo, useRef, useState} from "react";
 import {englishNames,koreanNames} from "./Truck122";
 import {profile,approach} from "../_data/study127";
 import Help from "./Help";
+import DriveReport,{driveStatus,type Drive} from "./DriveReport";
 import {roadMarker,routeFrame} from "./roadMarker";
 import Image from "next/image";
 import {Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
 import compact from "../../../../public/modular-robot/journey/v125/compact/replay.json";
 import data from "../_data/current";
+import ladderStudy from "../_data/v125.json";
 import {entrances,names} from "../_data/siteNames";
 import s from "../robot.module.css";
 import m from "./move.module.css";
@@ -17,7 +19,7 @@ type Point = [number,number];
 type Route = {points:Point[];m:number;gaps:[number,number];heightLimit:number|null;heightCoverage:number;heights:number[]};
 type Seoul = {points:Record<string,Point>;routes:Record<string,Route>};
 type Chapter = {action:string;time:number};
-type Plan = {duration:number;chapters:Chapter[];entryBlocked:boolean;contours:number[]};
+type Plan = {duration:number;source:Chapter[];drive:Drive;chapters:Chapter[];entryBlocked:boolean;contours:number[]};
 type Vehicles = {truck:number;ladder:string};
 type Pair = {from:string;to:string};
 const text=(en:boolean)=>(ko:string,english:string)=>en?english:ko;
@@ -299,6 +301,11 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const current=useRef(0);
   const duration=plan?.duration??0;
   const route=map.routes[from+"__"+to];
+  const alignment=useMemo(()=>{
+    const records=ladderStudy.placements.filter(v=>v.site===from&&v.vehicle===ladder);
+    const gaps=records.flatMap(v=>v.reached&&v.gap!==null?[v.gap*1000]:[]);
+    return gaps.length?Math.min(...gaps):records.length?-1:null;
+  },[from,ladder]);
   useEffect(()=>{
     const node=host.current!;
     const controller=new AbortController();
@@ -311,7 +318,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       script=document.createElement("script");
       script.type="module";
       script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js?v=129";
+      script.src="/modular-robot/journey-viewer.js?v=129-p0";
       script.onerror=()=>script?.remove();
       document.body.append(script);
     }
@@ -337,12 +344,15 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   },[duration,playing,speed]);
   const chapters=plan?.chapters??[];
   const at=(action:string)=>chapters.find(c=>c.action===action)?.time??0;
+  const reading=plan?.drive.sample(time);
+  const motion=reading?.time??time;
+  const sourceAt=(action:string)=>plan?.source.find(c=>c.action===action)?.time??0;
   const chapter=chapters.reduce((v,c)=>c.time<=time?c.action:v,"bedroom");
   const jumps=stops.filter(id=>chapters.some(c=>c.action===id)).sort((a,b)=>at(a)-at(b));
-  const roadStart=at("road"),roadEnd=at("destinationTerrain");
+  const roadStart=sourceAt("road"),roadEnd=sourceAt("destinationTerrain");
   const road=chapter==="road";
-  const f=plan?clamp((time-roadStart-1.35)/(roadEnd-roadStart-2.7)):0;
-  const opacity=road?ease(clamp(Math.min(time-roadStart,roadEnd-time)/1.35)):0;
+  const f=plan?clamp((motion-roadStart-1.35)/(roadEnd-roadStart-2.7)):0;
+  const opacity=road?ease(clamp(Math.min(motion-roadStart,roadEnd-motion)/1.35)):0;
   const end=!!plan&&time>=duration;
   const gateStop=chapter==="arrive"&&(to==="apgujeong"||site(to).inbound[truck]!=="clear");
   const entryStop=chapter==="arrival"&&plan?.entryBlocked;
@@ -361,6 +371,8 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     to==="apgujeong"&&chapter!=="walkway"&&chapter!=="lobbyTurn"?
       t("현관 안쪽 · 경로 자료 기반","Interior · model path"):t("공동현관 동선 예시","Illustrative approach");
   const caption=terrain!==null?label(terrain?to:from,en,true)+" · "+t("등고선 ","Contours ")+plan?.contours[terrain]+" m":
+    chapter==="window"&&alignment!==null&&alignment<0?t("창 높이 미달 · 가상 인계","Out of reach · assumed handoff"):
+    chapter==="window"&&alignment!==null&&alignment>20?t("창 정렬 미달 · 가상 인계","Window misaligned · assumed handoff"):
     chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
     chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
     placing?t("반입 경로 예시","Planned placement"):
@@ -375,7 +387,8 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     </div>
     <div className={s.journeyStage+" "+m.stage} ref={host}>
       {!failed&&createElement("journey-viewer",{
-        key:attempt,"data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":magnification,"data-view":closeUp?"module":undefined,"aria-hidden":true,
+        key:attempt,"data-metres":route.m,"data-alignment":alignment,"data-height-conflict":route.heightLimit!==null&&route.heights[truck]>route.heightLimit?"true":"false",
+        "data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":magnification,"data-view":closeUp?"module":undefined,"aria-hidden":true,
       })}
       {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}
         <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
@@ -390,9 +403,13 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
             <div className={m.mileage}>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>
           </div>}
           <div className={s.journeyStageLabel} data-stop={!!stop||gateStop||!!entryStop} role="status">
-            {entryStop?t("침실 반입 중단 · 별도 인계","Bedroom entry blocked · Separate handoff"):gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[end?"end":chapter][Number(en)]}
+            {reading?.event?(reading.event.id==="H01"?t("보행자 횡단","Pedestrian crossing"):t("반려견 횡단","Dog crossing"))+
+              (reading.waiting?(time<reading.event.clear?t(" · 정지"," · stopped"):t(" · 통로 확인"," · clearance check")):time>=reading.event.resume?t(" · 주행 재개"," · resuming"):""):
+              end?driveStatus(plan.drive,en):entryStop?t("침실 반입 중단 · 별도 인계","Bedroom entry blocked · Separate handoff"):gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[chapter][Number(en)]}
           </div>
-          <div className={s.journeySource}>{caption}</div>
+          <div className={s.journeySource}>{reading?.event?"P0 "+reading.event.id:caption}
+            {reading?.error!=null&&<span className={m.errorValue}>{t("추종 오차","Tracking error")} {reading.error.toFixed(1)} mm</span>}
+          </div>
           {!road&&<div className={s.journeyCamera}>
             {inRoom&&<button onClick={()=>setDetail(!detail)} title={detail?t("이사 장면 전체 보기","Show the whole room"):t("구동 모듈 가까이 보기","Inspect the drive module")}>
               {detail?t("전체 보기","Wide view"):t("모듈 보기","Close-up")}
@@ -409,13 +426,15 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
         {playing?<Pause size={17}/>:<Play size={17}/>}
       </button>
       <button disabled={!plan} aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true);}}><RotateCcw size={16}/></button>
-      <input type="range" aria-label={t("이사 재생 위치","Move position")} min={0} max={duration} step=".01" value={time}
+      <input type="range" aria-label={t("이사 재생 위치","Move position")} min={0} max={duration} step="any" value={time}
         disabled={!plan} onChange={e=>{setPlaying(false);seek(Number(e.target.value));}}/>
       <span className={s.journeyTime}>{timeLabel(time)} / {timeLabel(duration)}</span>
       <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>
         {[.5,1,2,4].map(v=><option value={v} key={v}>{v}×</option>)}
       </select>
     </div>
+    {plan&&<DriveReport drive={plan.drive} clock={time} en={en} gaps={route.gaps} alignment={alignment} ladder={ladder} pause={()=>setPlaying(false)}
+      jump={(t,play)=>{seek(t);setPlaying(play);host.current?.scrollIntoView({block:"nearest",behavior:"smooth"})}}/>}
     {plan&&<div className={s.journeyChapters}>
       {jumps.map((id,i)=><button key={id} aria-current={time>=at(id)&&(!jumps[i+1]||time<at(jumps[i+1]))?"step":undefined}
         onClick={()=>seek(at(id)+(id==='road'||id.endsWith("Terrain")?1.4:0))}>{actions[id][Number(en)]}</button>)}

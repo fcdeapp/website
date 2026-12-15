@@ -1,35 +1,41 @@
-export type Obstacle="sequence"|"clear"|"cross"|"person"|"box";
+export type Obstacle="sequence"|"clear"|"cross"|"person"|"box"|"cart"|"dog";
 export type Scene="CLEAR"|"PERSON"|"UNKNOWN_OBJECT";
 export type EventCode=Scene|"HOLD"|"RESUME"|"END";
 export type Incident={code:EventCode;at:number};
 export const initial=()=>({time:0,crossing:0,wait:0,hold:0,events:[] as Incident[]});
 export type State=ReturnType<typeof initial>;
 
-export function sense(state:State,kind:Obstacle,position:number){
-  // The displayed crossing and the corridor gate use the same local coordinates.
-  // A 0.59 m half-width plus the proxy radius covers the moving rig and a margin.
-  // Sample the same actor and coordinates for the overlay and motion gate.
-  if(kind==="sequence")kind=state.crossing<5.95?"cross":state.crossing<9.45?"box":"clear";
-  const y=kind==="cross"?Math.min(1.24,-1.24+state.crossing*.48):position;
-  const scene:Scene=kind==="box"?"UNKNOWN_OBJECT":kind!=="clear"&&Math.abs(y)<.76?"PERSON":"CLEAR";
-  return {y,scene,actor:kind};
+export type Observe=(kind:Obstacle,clock:number,y:number)=>{id:string;lower:number;load:number;blocked:boolean}|undefined;
+
+export function sense(state:State,kind:Obstacle,position:number,observe?:Observe){
+  let clock=state.crossing;
+  if(kind==="sequence"){
+    kind=clock<5.95?"cross":clock<9.45?"box":"clear";
+    if(kind==="box")clock-=5.95;
+  }
+  const gap=observe?.(kind,clock,position);
+  // Headless event tests also run before any meshes are available.
+  const blocked=gap?.blocked??(kind==="cross"?clock>=1.15&&clock<=3.8:
+    kind==="person"?Math.abs(position)<.98:kind!=="clear");
+  const scene:Scene=!blocked?"CLEAR":kind==="cross"||kind==="person"?"PERSON":"UNKNOWN_OBJECT";
+  return {y:position,scene,actor:kind,clock,gap};
 }
 
 function event(state:State,code:EventCode){
   if(state.events.at(-1)?.code!==code)state.events=[...state.events.slice(-19),{code,at:state.time+state.wait}];
 }
-export function placeObstacle(state:State,kind:Obstacle,position:number){
+export function placeObstacle(state:State,kind:Obstacle,position:number,observe?:Observe){
   const next={...state,crossing:0};
-  const {scene}=sense(next,kind,position);
+  const {scene}=sense(next,kind,position,observe);
   if(scene!=="CLEAR")next.hold=.6;
   event(next,scene==="CLEAR"&&next.hold>0?"HOLD":scene);
   return next;
 }
 
-export function step(state:State,kind:Obstacle,position:number,dt:number,duration:number){
+export function step(state:State,kind:Obstacle,position:number,dt:number,duration:number,observe?:Observe){
   const next={...state};
-  if(kind==="cross"||kind==="sequence")next.crossing+=dt;
-  const {scene}=sense(next,kind,position);
+  if(kind!=="clear")next.crossing+=dt;
+  const {scene}=sense(next,kind,position,observe);
   next.hold=scene!=="CLEAR"?.6:Math.max(0,state.hold-dt);
   if(scene!=="CLEAR")event(next,scene);
   else if(next.hold>0)event(next,"HOLD");

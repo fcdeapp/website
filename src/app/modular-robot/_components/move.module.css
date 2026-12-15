@@ -245,3 +245,10 @@
   mix-blend-mode:soft-light;opacity:.78;
 }
 @media(max-width:960px){.brief dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;width:100%}}
+
+.move .stage{scroll-margin-block:86px 16px}
+.errorValue{margin-left:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@container(max-width:650px){
+  .stage .errorValue{display:block;margin-left:0}
+  .stage .road~div:has(.errorValue){border-radius:12px;max-width:calc(100% - 28px);line-height:1.55}
+}

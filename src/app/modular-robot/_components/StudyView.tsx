@@ -21,7 +21,7 @@ const phases:Record<string,string>={
 };
 const format=(s:number)=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
-export default function StudyView({asset,en,label,category="",duration=0,contact=false}:{contact?:boolean;asset:string;en:boolean;label:string;category?:string;duration?:number}){
+export default function StudyView({asset,en,label,category="",duration=0,contact=false,readout}:{readout?:(t:number)=>React.ReactNode;contact?:boolean;asset:string;en:boolean;label:string;category?:string;duration?:number}){
   const host=useRef<HTMLDivElement>(null),clock=useRef(0);
   const [view,setView]=useState<Viewer>();
   const [attempt,retry]=useState(0),[error,fail]=useState(false);
@@ -30,7 +30,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=129-live";
+    const path="/modular-robot/study-v126.js?v=129-p0";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -60,7 +60,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
       <div ref={host} role="img" aria-label={label} className={c.canvas}/>
       {!view&&(error?<button className={c.retry} onClick={()=>{fail(false);retry(i=>i+1)}}>{t("다시 불러오기","Retry")}</button>:<span role="status">{t("3D 모델 불러오는 중","Loading 3D model")}</span>)}
       {view&&<>
-        {duration>0&&<div className={c.camera}>
+        {duration>0&&!asset.startsWith("p0/")&&<div className={c.camera}>
           <button aria-pressed={wide} onClick={()=>{view.wide(!wide);setWide(!wide)}}>{t("전체 경로","Overview")}</button>
           <button aria-pressed={walls} onClick={()=>{view.walls(!walls);setWalls(!walls)}}>{t("벽 전체","Full walls")}</button>
         </div>}
@@ -82,6 +82,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
       <span>{format(time)} / {format(duration)}</span>
       <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(+e.target.value)}>{[.5,1,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>}
+    {readout?.(time)}
     {asset.startsWith("study129/")&&<Telemetry key={asset} en={en} time={time} asset={asset} scout={asset.includes("/scout-")} compact/>}
   </>;
 }

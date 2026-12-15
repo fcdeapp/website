@@ -12,7 +12,7 @@ export default function Telemetry({en,asset,time,paused=false,scout=false,compac
   const [series,set]=useState<Series>(),[failed,fail]=useState(false),[attempt,retry]=useState(0);
   useEffect(()=>{
     const ctrl=new AbortController();
-    const path="/modular-robot/study-v126.js?v=129-live";
+    const path="/modular-robot/study-v126.js?v=129-p0";
     import(/* webpackIgnore: true */ path).then(m=>m.telemetry(asset,ctrl.signal)).then(buffer=>{
       if(!ctrl.signal.aborted)set(monitor(buffer));
     }).catch(()=>{if(!ctrl.signal.aborted)fail(true)});

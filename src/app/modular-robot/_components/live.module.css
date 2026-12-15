@@ -69,3 +69,10 @@
   .history{order:2}
   .advice{margin-top:0;padding-top:10px}
 }
+
+.filters select{max-width:100%}
+@media(max-width:570px){.filters select{flex:1 1 100%}}
+.sweep{font-size:13px;font-variant-numeric:tabular-nums;margin-top:16px}
+.sweep summary{cursor:pointer}
+.sweep table{width:100%;text-align:left;border-collapse:collapse}
+.sweep th,.sweep td{padding:8px 2px;border-bottom:1px solid #e7e7e7;font-weight:400}

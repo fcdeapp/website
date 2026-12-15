@@ -13,6 +13,8 @@ import {landingPlan,walkToLift,buildLobby} from './lobby-v129.js';
 import {planBedroomEntry} from './bedroom-entry.js';
 import {districtPass} from './district-v125.js';
 import {aerialData,aerialModel} from './aerial-v126.js';
+import {simulate,crossing} from './autonomy.js';
+import {p0Index,loadP0} from './p0.js';
 import {ladder,unpack} from './mechanics-v125.js';
 
 // v0.6.0 interface.json C/F, vehicle lengths and reference rear axles (m).
@@ -498,10 +500,11 @@ export function moduleCamera(view,bodies) {
   view.renderFrame(center);
 }
 
-export async function prepareMove(read,signal,origin,destination,truckId=defaultTruck,ladderId='07') {
+export async function prepareMove(read,signal,origin,destination,truckId=defaultTruck,ladderId='07',route) {
   if(!Object.hasOwn(fleet,truckId)||!['06','07'].includes(ladderId))throw Error('Unknown vehicle');
   const wheelData=read('v125/departures.json',signal);
-  const [meta,studio,truck,boom,runs,...files]=await Promise.all([
+  const [actors,meta,studio,truck,boom,runs,...files]=await Promise.all([
+    route?p0Index(signal).then(index=>Promise.all(['H01','D02'].map(id=>loadP0(index,id,signal)))):[],
     read('v125/replay.json',signal),unpack('studio-rig',signal),loadModel(truckId,signal,'v124'),
     unpack('ladder-'+ladderId,signal),
     Promise.all([origin,destination].map((id,i)=>approach(read,signal,id,truckId,i===0,wheelData))),
@@ -518,7 +521,36 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const duration=arrival+entry.duration;
   const chapters=[{action:'bedroom',time:0},...path.segments.map(({action,time})=>({action,time:first.duration+time})),
     ...entry.chapters.map(({action,time})=>({action,time:arrival+time}))];
+  const crossings=actors.map(actor=>crossing(actor,{x:liftX,y:apron,z:upper}));
+  const scratch=Array.from({length:16},()=>new T.Group());
+  function sampleBed(bodies,time,p){
+    if(time<=first.duration)first.sample(bodies,time);
+    else if(time>=arrival)entry.sample(bodies,time-arrival);
+    else positionRig(bodies,first,last,p,(time-first.duration)/path.duration);
+  }
+  function measure(time,action){
+    const p=path.at(time-first.duration);
+    if(action==='road'){
+      const u=smooth(clamp((time-first.duration-road.time-1.35)/(road.seconds-2.7)));
+      return {position:new T.Vector3(u*route.metres,0,0),quaternion:new T.Quaternion()};
+    }
+    if(action==='departure'||action==='approach'){
+      const inbound=action==='approach';
+      const [x,y,z,yaw,pitch,roll]=runs[+inbound].track.sample(inbound?p.approach:p.departure);
+      return {position:new T.Vector3(x,y,z),quaternion:new T.Quaternion().setFromEuler(
+        new T.Euler(roll,pitch*Math.PI/180,yaw*Math.PI/180,'ZYX'))};
+    }
+    sampleBed(scratch,time,p);
+    return {position:scratch[15].position.clone(),quaternion:scratch[15].quaternion.clone()};
+  }
+  const drive=route?simulate({duration,chapters,measure,crossings,issues:{
+    bedroom:!first.info.passed&&'pickup',arrival:entry.blocked&&'placement',
+    window:!Number.isFinite(route.alignment)?'missing':route.alignment<0?'reach':route.alignment>20?'alignment':null,
+    separate:'cargo',entryGap:'closed',levelGap:'step',road:route.heightConflict&&'height',
+    departure:runs[0].track.exterior&&'gate',approach:runs[1].track.exterior&&'gate',
+  }}):null;
   return view=>{
+    for(const actor of crossings)view.scene.add(actor.root);
     const bodies=createRig(view,meta.parts,null,meta.names);
     studioRig(studio)(bodies,meta);
     dressBed(bodies[15],meta);
@@ -531,7 +563,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     view.scene.add(cargo);
     cargo.add(...bodies.slice(1));
     const showLoad=fade(cargo);
-    function draw(time) {
+    function draw(clock) {
+      const time=drive?drive.sample(clock).time:clock;
+      crossings.forEach((actor,i)=>actor.draw(clock-drive.events[i].start));
       const t=time-first.duration;
       const p=path.at(t);
       const r=t-road.time,end=r-road.seconds;
@@ -544,9 +578,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       from(p.source);
       to(p.destination);
       update(p);
-      if (t<=0) first.sample(bodies,time);
-      else if (time>=arrival) entry.sample(bodies,time-arrival);
-      else positionRig(bodies,first,last,p,t/path.duration);
+      sampleBed(bodies,time,p);
       const incoming=p.inbound>0,track=runs[Number(incoming)].track;
       const f=incoming?p.approach:p.departure;
       const weight=p.outbound+p.inbound;
@@ -579,6 +611,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const frame=shot.range*(1+narrow*(shot.range===26?.78:.37));
       camera(view,aim,lerp(p.angle,shot.angle+(p.heading<0?Math.PI:0),weight),lerp(p.range,frame,weight),lerp(p.elevation,shot.offset,weight));
     }
-    return {info:{duration,chapters,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
+    return {info:{duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId},draw};
   };
 }
