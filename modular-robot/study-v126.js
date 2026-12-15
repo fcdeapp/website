@@ -430,10 +430,20 @@ export function unpackStudy(buffer,index){
   return buffer.slice(offset,end);
 }
 
+const seriesKey=/^study129\/((?:scout|sweep|transfer)-\d{3})\/(\d{1,2})$/;
+export async function telemetry(asset,signal){
+  const pair=seriesKey.exec(asset);
+  if(!pair&&!/^[0-9a-f]{20}$/.test(asset))throw Error('Unknown trial');
+  const file=pair?pair[1]:asset;
+  const pack=await compressed('/modular-robot/journey/telemetry/'+file+'.bin',signal);
+  return new Float32Array(unpackStudy(pack,pair?+pair[2]:0));
+}
+
 export async function openView(host,key,category,signal) {
+  const live=key.startsWith('live/');
   const trial=/^(trials|live)\/[0-9a-f]{20}$/.test(key);
   const hardware=/^hardware\/(POD|DF1|H1|RAIL|EXTRA|folded)$/.test(key);
-  const study=/^study129\/((?:scout|sweep|transfer)-\d{3})\/(\d{1,2})$/.exec(key);
+  const study=seriesKey.exec(live?key.slice(5):key);
   const census=!!study||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer;
@@ -455,7 +465,7 @@ export async function openView(host,key,category,signal) {
   const run=census||key.startsWith('run-')?replay(buffer,category):null;
   if(run?.cargo)await dress(run,signal);
   if(run?.helper)await helperScene(run,signal);
-  const obstacle=key.startsWith('live/')&&trial?obstacleView(run):null;
+  const obstacle=live&&run?.cargo?obstacleView(run):null;
   signal.throwIfAborted();
   const gate=key.startsWith('gate-')?gateData(buffer,key.slice(5)):null;
   const model=product??run?.root??(gate?entranceModel(gate).group:city?citySurface(buffer):/^F\d/.test(key)?productMesh(buffer,category):assembly(buffer,district,/^(DF|SET|POD|H1)/.test(key)));
@@ -525,6 +535,7 @@ export async function openView(host,key,category,signal) {
     focus.copy(run?(overview?run.center:run.focus):center);
     if(run)focus.z+=run.height*.42;
     if(run?.helper?.vehicle&&!overview)focus.x+=1.12;
+    if(obstacle&&!overview)focus.x+=T.MathUtils.clamp(-.65-focus.x,0,.8)*.55;
     offset.set(Math.sin(azimuth)*Math.cos(elevation),-Math.cos(azimuth)*Math.cos(elevation),Math.sin(elevation));
     camera.position.copy(focus).addScaledVector(offset,radius*6);
     camera.lookAt(focus);
