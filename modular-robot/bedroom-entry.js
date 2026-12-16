@@ -64,16 +64,8 @@ export function planBedroomEntry(record,frames) {
   const releaseDuration=3.2;
 
   if(blocked) {
-    // An obstructed doorway holds briefly at the permitted stop pose before
-    // demonstrating local levelling, soft floor set-down, and carrier undocking.
+    // Retain the stopped pose and its support geometry at the obstructed doorway.
     leg(start,1.8);
-    chapter('roomLevel');
-    leg(pose(1,'last'),.45);
-    leg(pose(1),2.6,t=>coast(t,.35));
-    chapter('roomSettle');
-    const drop=from[14].p.z-rest[14].p.z;
-    const split=clamp(1-.035/Math.max(.05,drop));
-    leg(rest,3.2,t=>t<.73?split*coast(t/.73):split+(1-split)*coast((t-.73)/.27));
   } else {
     // Upright across the door, stop with the entire load in the room, then
     // swivel the four pods before each lateral or longitudinal adjustment.
@@ -98,12 +90,16 @@ export function planBedroomEntry(record,frames) {
     const split=clamp(1-.035/Math.max(.05,drop));
     leg(rest,4.5,t=>t<.73?split*coast(t/.73):split+(1-split)*coast((t-.73)/.27));
   }
-  const unrigStart=duration;
-  chapter('helperUnrig');
-  leg(rest,unrigDuration);
-  const releaseStart=duration;
-  chapter('roomRelease');
-  leg(rest,releaseDuration);
+  const unrigStart=blocked?null:duration;
+  if(!blocked){
+    chapter('helperUnrig');
+    leg(rest,unrigDuration);
+  }
+  const releaseStart=blocked?null:duration;
+  if(!blocked){
+    chapter('roomRelease');
+    leg(rest,releaseDuration);
+  }
 
   const axle=new Quaternion();
   function apply(bodies,{from,to},u) {
