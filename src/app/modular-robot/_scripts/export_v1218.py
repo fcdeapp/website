@@ -1,4 +1,5 @@
-"""Publish the v1.2.18 trials: every condition as a table row, one replay per condition, and the fastening record of the move scene.
+"""Publish the v1.2.18 trials: every condition as a table row, one replay per condition, the misses of the first version,
+and the fastening record of the move scene.
 
 Replays are drawn in the lift frame, so the lift stands straight and the cradles start askew, as in the logs.
 """
@@ -78,6 +79,16 @@ def compact(m):
                 holds=[{k: (r(v, 3) if isinstance(v, float) else v) for k, v in h.items() if k in ("request_s", "stopped_s", "cleared_s", "resume_s", "detected_s", "stopped_front_m", "before_door_m", "opening_min_m", "opening_m", "resume_opening_m", "occupied_all")} for h in m.get("holds") or []])
 
 
+def load(results, signals):
+    """Rows of one frozen version, refused unless the independent check covers exactly this summary."""
+    raw = (results/"summary.json").read_bytes()
+    data, check, freeze = (json.loads(x) for x in (raw, (results/"verification.json").read_text(), (results/"freeze.json").read_text()))
+    sha = hashlib.sha256(raw).hexdigest()
+    if data["version"] != "1.2.18" or tuple(data["signal_columns"]) != signals or check["summary_sha256"] != sha or check["disagreements"] or check["runs"] != len(data["rows"]):
+        raise SystemExit(f"{results} is not a verified v1.2.18 release")
+    return data, check, freeze, sha
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("study", type=Path)
@@ -89,12 +100,12 @@ def main():
     from study1218 import compare, report, scene
     from study1218.observe import SIGNALS
 
-    results = o.results or study/"results"
-    raw = (results/"summary.json").read_bytes()
-    data, check, freeze = json.loads(raw), json.loads((results/"verification.json").read_text()), json.loads((results/"freeze.json").read_text())
-    sha = hashlib.sha256(raw).hexdigest()
-    if data["version"] != "1.2.18" or tuple(data["signal_columns"]) != SIGNALS or check["summary_sha256"] != sha or check["disagreements"] or check["runs"] != len(data["rows"]):
-        raise SystemExit("The results are not the verified v1.2.18 release")
+    results, before = o.results or study/"results", study/"first"
+    data, check, freeze, sha = load(results, SIGNALS)
+    first, first_check, first_freeze, _ = load(before, SIGNALS)
+    for r in first["rows"]:
+        r["suite"], r["source"] = "first", r["key"]
+        r["key"] = "first__"+r["key"]
     out = o.web/"public/modular-robot/journey/v1218"
     shutil.rmtree(out/"runs", ignore_errors=True)
     (out/"runs").mkdir(parents=True)
@@ -104,12 +115,12 @@ def main():
     replays = []
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp)/"runs").mkdir()
-        for row in chosen(data["rows"]):
-            key = row["key"]
-            packed = (results/"runs"/(key+".npz")).read_bytes()
-            if hashlib.sha256(packed).hexdigest() != check["traces"][key]:
+        for row, folder, traces in [*((r, results, check["traces"]) for r in chosen(data["rows"])), *((r, before, first_check["traces"]) for r in first["rows"] if not r["passed"])]:
+            key, name = row["key"], row.get("source", row["key"])
+            packed = (folder/"runs"/(name+".npz")).read_bytes()
+            if hashlib.sha256(packed).hexdigest() != traces[name]:
                 raise SystemExit("Unverified recording "+key)
-            z = np.load(results/"runs"/(key+".npz"))
+            z = np.load(folder/"runs"/(name+".npz"))
             keep = np.unique(np.r_[np.arange(0, len(z["time"]), STEP), len(z["time"])-1])
             np.savez(Path(tmp)/"runs"/(key+".npz"), time=z["time"][keep], qpos=z["qpos"][keep], signals=z["signals"][keep][:, columns])
             model = {}
@@ -124,15 +135,15 @@ def main():
             replays.append(dict(key=key, suite=row["suite"], id=row["id"], seed=row["seed"], status=row["status"], expected=row["case"].get("expected"), passed=row["passed"], passed30=row["passed_30mm_rule"], missed=report.reasons(row), telemetry=not old(row["case"]),
                                 asset="study1218/"+key, sha256=hashlib.sha256(blob).hexdigest(), duration=replay["duration"], frames=replay["frames"], checkpoints=replay["checkpoints"], metrics=compact(row["metrics"])))
             (Path(tmp)/"runs"/(key+".npz")).unlink()
-    first = next((r for r in data["rows"] if r["suite"] == "main" and r["passed"]), None)
-    if first is None:
+    normal = next((r for r in data["rows"] if r["suite"] == "main" and r["passed"]), None)
+    if normal is None:
         raise SystemExit("No normal run passed")
-    write_rigging(out/"rigging.json", first, np.load(results/"runs"/(first["key"]+".npz")), scene.build, SIGNALS)
+    write_rigging(out/"rigging.json", normal, np.load(results/"runs"/(normal["key"]+".npz")), scene.build, SIGNALS)
     evidence = json.loads((study/"inputs/site_evidence.json").read_text())
     protocol = json.loads((study/"protocol.json").read_text())
-    table = report.conditions(data["rows"])
+    table = report.conditions(data["rows"]+first["rows"])
     page = dict(version=data["version"], frozen=freeze["time"], finished=data["finished"], mujoco=data["mujoco"], runs=len(data["rows"]), poses=check["poses"], deepestOverlapMm=check["deepest_overlap_mm"], disagreements=len(check["disagreements"]), gates=protocol["gates"], start=protocol["normal_start"],
-                site={k: evidence["used"][k] for k in ("label", "source", "measured", "dimensions")}, surveyFound=evidence["survey"]["found"], routeJoined=evidence["route_link"]["joined"],
+                site={k: evidence["used"][k] for k in ("label", "source", "measured", "dimensions")}, first=dict(frozen=first_freeze["time"], runs=len(first["rows"]), disagreements=len(first_check["disagreements"])), surveyFound=evidence["survey"]["found"], routeJoined=evidence["route_link"]["joined"],
                 suites=[dict(id=k, name=report.SUITES[k], conditions=[dict(c, name=report.CASES[c["id"]], replays=[r["key"] for r in replays if (r["suite"], r["id"]) == (k, c["id"])]) for c in table if c["suite"] == k]) for k in report.SUITES if any(c["suite"] == k for c in table)],
                 reasons=report.REASONS, replays=replays, sourceSha256=sha)
     (o.web/"src/app/modular-robot/_data/v1218.json").write_text(json.dumps(page, ensure_ascii=False, indent=1)+"\n")

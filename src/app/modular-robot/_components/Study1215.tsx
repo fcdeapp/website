@@ -19,6 +19,7 @@ const labels:Record<string,[string,string]>={
   PULL_TEST:["연결 바 인출 저항 확인","Check tie-bar retention"],
   CHECK_STRAP_PATH:["웨빙 경로 확인","Check webbing route"],
   CLEAR_ARM:["H1 팔 이격","Retract H1 arm"],
+  TENSION_BOTH_STRAPS:["양쪽 모터가 웨빙을 함께 당김","Both motors pull the webbing together"],
   FLOOR_LIFT:["바닥에서 인양","Hoist from floor"],
   BED_UPRIGHT:["침대 기립","Raise bed upright"],
   SET_TRANSPORT_HEIGHT:["운반 높이 조정","Set transport height"],

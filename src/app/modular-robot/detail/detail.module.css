@@ -4,13 +4,13 @@
 .main h3 {font-size:21px;letter-spacing:-.035em;font-weight:550}
 .main section+section {margin-top:108px}
 .main .hero+section {margin-top:16px}
-.main section>p,.main .more p,.main .build p,.main .calculator p {margin:14px 0;color:#636568;font-size:14px;max-width:70ch}
+.main section>p,.main .more p,.main .calculator p {margin:14px 0;color:#636568;font-size:14px;max-width:70ch}
 .main small {font-size:12px;color:#737576;font-weight:400}
 .main button,.main select,.main summary {cursor:pointer;touch-action:manipulation}
 .main :is(input,select){background:#f6f6f5;border:1px solid #ececea;border-radius:10px;min-height:43px;color:#1c1c1d;font-size:14px;padding:8px 12px;max-width:100%}
 .main :is(input,select):focus-visible{outline:2px solid #363738;outline-offset:2px}
 .hero {display:grid;align-items:center;grid-template-columns:minmax(375px,42%) 1fr;padding:clamp(34px,5vw,75px) 0 45px}
-.hero img,.build img,.circuit img {width:100%;height:auto;object-fit:contain}
+.hero img,.circuit img {width:100%;height:auto;object-fit:contain}
 .hero img {max-height:490px}
 .hero h1 {font-size:clamp(21px,1.75vw,27px);font-weight:500;letter-spacing:-.045em}
 .hero .total {font-size:clamp(42px,4.7vw,68px);letter-spacing:-.055em;font-weight:550;line-height:1.35;white-space:nowrap}
@@ -39,7 +39,7 @@
 .row::-webkit-details-marker,.more summary::-webkit-details-marker{display:none}
 .row>span:first-child{text-align:left}
 .table .head {font-size:13px;color:#727474;border-bottom:1px solid #a8aaa9;padding:12px 5px}
-.table details,.main .more,.build>div>div {border-bottom:1px solid #e6e7e6}
+.table details,.main .more {border-bottom:1px solid #e6e7e6}
 .table summary:hover {background:#fafafa}
 .name {display:flex;align-items:baseline;gap:10px;font-weight:500}
 .name small {min-width:32px}
@@ -57,12 +57,6 @@
 .main .more summary {list-style:none;padding:16px 0;font-weight:500}
 .main summary svg {transition:transform .25s;flex-shrink:0}
 .main details[open]>summary svg {transform:rotate(45deg)}
-.build {margin-top:36px;display:grid;align-items:center;grid-template-columns:1.15fr 1fr;gap:7%}
-.build img{height:clamp(350px,36vw,530px)}
-.build button {display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 0;font-size:16px}
-.build button[aria-expanded=true]{font-weight:650}
-.build button span {margin-left:auto;color:#747677;font-size:12px}
-.main .build p {margin:0 0 22px 32px}
 .circuit,.calculator {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;margin:30px 0}
 .circuit img{max-height:380px}
 .circuit table {width:100%;text-align:right;font-size:14px;margin-top:18px}
@@ -85,7 +79,7 @@
 }
 @media (max-width:760px){
  .main {margin-bottom:80px}
- .hero,.build,.circuit,.calculator,.power {grid-template-columns:1fr;gap:22px}
+ .hero,.circuit,.calculator,.power {grid-template-columns:1fr;gap:22px}
  .hero {padding:20px 0 32px;gap:10px}
  .hero img {grid-row:1;max-height:29svh}
  .hero div>p {margin:10px 0 16px;font-size:14px}
@@ -108,13 +102,12 @@
  .row svg{grid-column:4}
  .unit small{width:auto;margin-left:8px}
  .expanded {grid-template-columns:1fr;padding:8px 0 24px;gap:12px}
- .build img {height:250px}
  .calculator dl{padding:0;grid-template-columns:1fr 1fr;gap:8px}
  .calculator dd{font-size:22px}
  .main :is(select,input){font-size:16px}
  .power {margin:24px 0}
 }
 @media (prefers-reduced-motion:no-preference){
- .build img,.build p,.expanded,.more[open]>p {animation:enter .36s ease-out}
+ .expanded,.more[open]>p {animation:enter .36s ease-out}
  @keyframes enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 }

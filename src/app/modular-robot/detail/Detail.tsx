@@ -7,6 +7,7 @@ import sheet from "../_data/detail.json";
 import {options,parts,channels,boards} from "./sources";
 import {estimate,energy,type Edits} from "./math";
 import HeaderNav from "../_components/HeaderNav";
+import AssemblyGuide from "./AssemblyGuide";
 import s from "../robot.module.css";
 import c from "./detail.module.css";
 
@@ -148,40 +149,15 @@ export default function Detail(){
   </div>;
 }
 
-const steps=[
-  ["service","P01–P07","구동 모듈 4대","Four drive pods",
-    "가공한 차체 한 대에 좌우 모터와 감속기, 축, 풀리, 벨트, 베어링과 구동륜 두 개를 배치합니다. 보조 캐스터와 선회부, 승강 패드를 더합니다. 네 모듈의 패드 높이와 축 정렬을 비교합니다.",
-    "Each machined chassis carries two gearmotors, shafts, pulleys, belts, bearings and wheels. Add the casters, swivels and lift pads. Compare pad heights and shaft alignment across all four pods."],
-  ["toe","F01–F03","DF-1 인양 장치","DF-1 lifting units",
-    "좌우 마스트와 가이드에 승강 구동기, 발끝 받침, 지지 다리와 잠금부를 맞춰 두 조를 구성합니다. 독립 전원과 하중 유지 장치가 필요하며 별도로 검증해야 합니다.",
-    "Two units pair masts and guides with actuators, toes, supports and locks. Independent power and load retention still need design verification."],
-  ["kit","F04–F07","받침 레일과 기립대","Rails and uprights",
-    "DF-2 레일 두 개에 보호 패드와 위치 핀을 배치합니다. DF-3 기립대 두 개와 DF-4 반쪽 경사판 여섯 장은 작업 조건별로 쓰는 별도 부속입니다. 결속구와 고정 위치는 미확정입니다.",
-    "Fit pads and locators to two DF-2 rails. Two DF-3 uprights and six DF-4 half ramps are separate accessories. Restraints and attachment points are undecided."],
-  ["helper","H01–H14","보조 로봇 H1","H1 helper",
-    "H1 차체에 주행부와 승강 기둥, 팔과 그리퍼를 배치합니다. 센서와 카메라 시야, 낮은 위치에서 팔을 회전할 때의 간섭을 확인해야 합니다. C안에는 H1이 없습니다.",
-    "The H1 chassis supports a drive base, lift column, arm and gripper. Check sight lines and low arm clearance. Plan C omits H1."],
-  ["voice","P09 · H10","기판과 배선","Electronics and harness",
-    "포드와 DF-1, H1의 각 장착부에 기판을 배치하고 레일 계측함 두 개를 더합니다. H1 오른쪽에는 항법과 음성 기판이 들어갑니다. 전선 길이와 굽힘 여유는 실제 크기의 모형에서 확인해야 합니다.",
-    "The pod, DF-1 and H1 boards are joined by two rail sensor enclosures. Navigation and voice boards sit on the right of H1. Check lengths and bend clearance on a full-size mock-up."],
-  ["set_L","S / L","한 세트로 결합","Set integration",
-    "S형은 포드 네 대가 레일 두 개를 받치고 L형은 인양기 두 조를 포드에 결합합니다. 설계 검토 후에는 부품 간섭, 무부하 작동, 독립 정지와 제동, 하중 유지, 단계별 부하 시험을 거쳐야 합니다. 현재 실물 제작과 동력 인가는 보류 중입니다.",
-    "In S mode four pods support two rails. In L mode they carry two lifting units. Fit checks, unloaded operation, independent stopping, braking, retention and staged load tests remain. Fabrication and powered operation are on hold."],
-];
 function Assembly({en,home}:{en:boolean;home:string}){
   const t=(ko:string,eng:string)=>en?eng:ko;
-  const [step,show]=useState(0),[board,change]=useState<keyof typeof sheet.boards>("nav");
-  const selected=steps[step],pcb=sheet.boards[board];
-  return <section id="assembly">
-    <h2>{t("조립 순서","Assembly sequence")}</h2>
-    <p>{t("1.2.10 모의시험(6단 가드·4방향 카메라·안전 인터록)은 1.2.8 하드웨어·기구 설계를 기준으로 검증했습니다. 실제 조립과 부하 시험은 아직 진행하지 않았습니다.","The 1.2.10 simulations (6-layer guard, 4-way cameras, safety interlocks) run on the 1.2.8 mechanical and electronics baseline. Physical assembly and load tests remain outstanding.")}</p>
-    <div className={c.build}>
-      <Image key={selected[0]} unoptimized src={images+"view-"+selected[0]+".webp"} alt={selected[2+Number(en)]} width={1200} height={800}/>
-      <div>{steps.map((row,i)=><div key={row[0]}>
-        <button aria-expanded={step===i} onClick={()=>show(i)}><small>0{i+1}</small>{row[2+Number(en)]}<span>{row[1]}</span></button>
-        {step===i&&<p>{row[4+Number(en)]}</p>}
-      </div>)}</div>
-    </div>
+  const [board,change]=useState<keyof typeof sheet.boards>("nav");
+  const pcb=sheet.boards[board];
+  return <section id="assembly" aria-labelledby="assembly-heading">
+    <h2 id="assembly-heading">{t("조립 순서","Assembly sequence")}</h2>
+    <p>{t("파란 부품과 점선으로 결합 자리를 찾고, 설명에서 끼우는 방향을 확인하세요.", "Use the blue parts and dashed arrows to find each joint, then follow the instructions for the fitting direction.")}</p>
+    <AssemblyGuide en={en}/>
+    <p>{t("기구 v1.2.6과 전장 배치 v1.2.8 CAD에 따른 가조립 안내입니다. 실물 제작·통전·인양에 앞서 체결 사양과 배선, 간섭 및 하중 유지 검증이 필요합니다.", "This dry-fit guide uses the v1.2.6 mechanical and v1.2.8 electronics CAD. Fasteners, wiring, clearance and load retention need verification before physical fabrication, power-up or lifting.")}</p>
     <details className={c.more}><summary>{t("기판 9종 · 21장의 세부 부품표","Component list for 21 boards across 9 designs")}<Plus size={18}/></summary>
       <p>{t("실장 부품 1,113개에 대한 수량표입니다. 앞의 제어·배선 묶음과 중복될 수 있어 별도 금액을 더하지 않았습니다.","1,113 on-board components. These can overlap the control and wiring allowances and are not added to the price twice.")}</p>
       <div className={c.circuit}>

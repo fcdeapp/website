@@ -1,0 +1,140 @@
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  --controls-ink: #242a31;
+  --controls-surface: rgb(255 255 255 / .94);
+  --controls-line: #bbc0c8;
+  --controls-hover: #eceff2;
+  --controls-focus: #1b527d;
+}
+
+.viewport[data-background="dark"] {
+  --controls-ink: #f3f4f6;
+  --controls-surface: rgb(31 35 42 / .94);
+  --controls-line: #69717a;
+  --controls-hover: #444a53;
+  --controls-focus: #a6d8ff;
+}
+
+.viewport[data-active="false"] {
+  pointer-events: none;
+}
+
+.poster,
+.host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.poster {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity .24s ease;
+}
+
+.viewport[data-ready="true"] .poster {
+  opacity: 0;
+}
+
+.host {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .24s ease;
+}
+
+.viewport[data-ready="true"] .host {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.viewport[data-ready="true"][data-active="true"] .host canvas {
+  /* The focusable host owns the accessible controls; the canvas still takes drag input. */
+  pointer-events: auto;
+}
+
+.host canvas:active {
+  cursor: grabbing;
+}
+
+.host:focus-visible,
+.controls button:focus-visible {
+  outline: 2px solid var(--controls-focus);
+  outline-offset: -3px;
+}
+
+.status,
+.controls {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  color: var(--controls-ink);
+  background: var(--controls-surface);
+  border: 1px solid var(--controls-line);
+  border-radius: 6px;
+}
+
+.status {
+  display: block;
+  padding: 6px 8px;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+}
+
+.controls button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  transition: background .18s ease;
+}
+
+.controls button + button {
+  border-left: 1px solid var(--controls-line);
+}
+
+.controls button:hover {
+  background: var(--controls-hover);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .controls button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .host,
+  .poster,
+  .controls button {
+    transition: none;
+  }
+}

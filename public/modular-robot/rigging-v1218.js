@@ -276,12 +276,11 @@ export function riggingShot(rigging,time,side) {
     [at('APPROACH_STRAP_LEFT')+1.2,1,[left*.62,.80,.08],.60,.62,1.9],
     [at('PRESS_STRAP_LEFT')+.6,1,[left-side*.06,.84,.07],1.06,.42,1.06],
     [at('LOCK_STRAP_LEFT')+.4,1,[left-side*.05,.83,.06],1.00,.46,.96],
-    [at('TENSION_STRAP_LEFT')+.5,1,[left,.62,.16],.72,.74,1.75],
     [at('APPROACH_STRAP_RIGHT')+1.0,1,[0,.72,.12],0,.80,2.5],
     [at('PRESS_STRAP_RIGHT')+.5,1,[-left+side*.06,.84,.07],-1.06,.42,1.06],
     [at('LOCK_STRAP_RIGHT')+.4,1,[-left+side*.05,.83,.06],-1.00,.46,.96],
-    [at('TENSION_STRAP_RIGHT')+.5,1,[-left,.62,.16],-.72,.74,1.75],
-    [at('H1_WAIT_LANDING')+1.0,.8,[0,.60,.16],-.35,.78,2.4],
+    [at('TENSION_BOTH_STRAPS')-.2,1,[0,.58,.16],-.30,.74,2.45],
+    [at('H1_WAIT_LANDING')+.4,.9,[0,.58,.16],-.18,.76,2.5],
     [rigging.length-.1,0,[0,.4,.2],0,.7,3.2],
   ];
   if(time<=keys[0][0]||time>=keys.at(-1)[0])return null;

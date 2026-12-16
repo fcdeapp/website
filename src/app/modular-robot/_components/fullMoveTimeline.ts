@@ -20,7 +20,7 @@ export function unverifiedJoints({chapters,entryBlocked}:MoveRoute):Joint[] {
   const joints:Joint[]=[];
   for(let i=1;i<chapters.length;i++) {
     const from=evidenceOf(chapters[i-1].action),to=evidenceOf(chapters[i].action);
-    if(chapters[i-1].action==="pickupApproach")continue;
+    if(chapters[i-1].action==="pickupApproach"||chapters[i].action==="roomRelease")continue;
     if(from!==to||chapters[i].action==="handoff"||chapters[i].action==="arrival")joints.push({...chapters[i],from,to});
   }
   return entryBlocked?joints.filter(joint=>joint.to!=="fastening"):joints;

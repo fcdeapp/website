@@ -301,7 +301,7 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
 
     const { info, draw } = mount(view);
     const actions = info.source.map(c => c.action);
-    assert.deepEqual(actions.slice(0, 4), ['pickupApproach', 'helperRigging', 'floorLift', 'bedroom']);
+    assert.deepEqual(actions.slice(0, 7), ['pickupApproach', 'rigConnect', 'rigLeft', 'rigRight', 'helperRigging', 'floorLift', 'bedroom']);
     assert.deepEqual(actions.slice(-3), ['roomSettle', 'helperUnrig', 'roomRelease']);
     assert.ok(info.drive.events.some(e => e.zone === 'corridor'));
     const helper = view.scene.children.find(c => c.name === 'helper-h1');
@@ -316,8 +316,9 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     const topOf = mesh => boxOf(mesh).max.z;
     const chapterAt = action => info.source.find(c => c.action === action).time;
     const sideLiftStart = chapterAt('sideLift'), loadStart = chapterAt('load');
+    const liftOff = chapterAt('floorLift'), lowered = liftOff + 49;
     let held;
-    for (const time of [sideLiftStart + .2, sideLiftStart + 2, chapterAt('lower') + 1, 57, loadStart - .04, loadStart, loadStart + 1.2]) {
+    for (const time of [sideLiftStart + .2, sideLiftStart + 2, chapterAt('lower') + 1, lowered, loadStart - .04, loadStart, loadStart + 1.2]) {
       draw(time);
       const pose = info.helperAt(time).pose;
       const footprint = boxOf(helper);
@@ -336,8 +337,8 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     assert.ok(Math.abs(topOf(tray) - upperPlate) < 1e-6, 'Ladder tray and side-lift plate align at lateral transfer');
     draw(sideLiftStart + 2);
     assert.ok(Math.abs(topOf(plate) - upperPlate) < 1e-6, 'Side lift is a horizontal transfer at fixed support height');
-    draw(57);
-    assert.ok(Math.abs(topOf(plate) - 1.04) < 1e-6, 'Lower plate stays at Mighty truck deck height at 0:57');
+    draw(lowered);
+    assert.ok(Math.abs(topOf(plate) - 1.04) < 1e-6, 'Lower plate stays at Mighty truck deck height until loading');
     const cargo = view.scene.children.find(c => c.children.length === 15);
     assert.ok(cargo, 'Rig 15 bodies present');
     const carrier = cargo.children[0];
@@ -347,15 +348,16 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     const cols = carrier.children.filter(m => m.name === 'column');
     assert.equal(cols.length, 2, 'Two vertical lifting columns');
     const tie = carrier.children.find(m => m.name === 'tie');
-    const top0 = bed.children.find(m => m.name === 'webbing_top0');
-    const top1 = bed.children.find(m => m.name === 'webbing_top1');
     const clamp0 = bed.children.find(m => m.name === 'clamp0');
     const clamp1 = bed.children.find(m => m.name === 'clamp1');
-    assert.ok(tie && top0 && top1 && clamp0 && clamp1, 'Tie bar, straps & clamps indexed');
+    const part = name => bed.getObjectByName(name);
+    const [bar, left, right, webbing] = ['tie-bar', 'tab-left', 'tab-right', 'webbing-left'].map(part);
+    assert.ok(tie && clamp0 && clamp1 && bar && left && right && webbing, 'Clamps and fastening parts indexed');
+    assert.ok(!part('webbing_top0').visible && !part('webbing_top1').visible, 'The recorded webbing replaces the fixed bands');
 
     let previousHelperPose = null;
     let previousHelperTime = null;
-    for (let time = 0.016; time < 8.0; time += 0.016) {
+    for (let time = 0.016; time < liftOff; time += 0.016) {
       const sampleTime = info.drive.sample(time).time;
       const pose = info.helperAt(time).pose;
       if (!pose.visible) {
@@ -390,28 +392,42 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     assert.equal(helper.visible, true);
     const bStart0 = bed.position.clone();
     const p0Start = pod0.position.clone(), p2Start = pod2.position.clone();
-    const restraints = [tie,top0,top1,clamp0,clamp1];
-    const restraintPoses = restraints.map(mesh => [mesh.position.clone(), mesh.quaternion.clone(), mesh.scale.clone()]);
-    function assertPreparedLoad(){
-      for(const [i,mesh] of restraints.entries()){
-        const [position,rotation,scale]=restraintPoses[i];
-        assert.equal(mesh.visible,true);
-        assert.ok(mesh.position.equals(position)&&mesh.quaternion.equals(rotation)&&mesh.scale.equals(scale),
-          'Playback keeps the prepared restraints fixed to the load');
+    const steady = [tie, clamp0, clamp1];
+    const steadyPoses = steady.map(mesh => [mesh.position.clone(), mesh.quaternion.clone()]);
+    const outward = mesh => Math.abs(bed.worldToLocal(mesh.getWorldPosition(new T.Vector3())).y);
+    function assertRest(reference, pods) {
+      for (const [i, mesh] of steady.entries()) {
+        assert.equal(mesh.visible, true);
+        assert.ok(mesh.position.equals(steadyPoses[i][0]) && mesh.quaternion.equals(steadyPoses[i][1]), 'Clamps stay on the load');
       }
+      assert.ok(bed.position.distanceTo(reference) < 1e-4);
+      assert.ok(pod0.position.distanceTo(pods[0]) < 1e-4 && pod2.position.distanceTo(pods[1]) < 1e-4);
     }
-    for(const clock of [4.4,5.1,6,7.95]){
-      draw(clock);
-      assertPreparedLoad();
-      const pose=info.helperAt(clock).pose;
-      assert.equal(pose.reach,0);
-      assert.equal(pose.target,undefined);
-      assert.ok(bed.position.distanceTo(bStart0)<1e-4);
-      assert.ok(pod0.position.distanceTo(p0Start)<1e-4&&pod2.position.distanceTo(p2Start)<1e-4);
+    // The terminals go in one after the other, then both straps tighten together. The bed does not move.
+    const order = [['rigConnect', bar], ['rigLeft', left], ['rigRight', right]];
+    draw(chapterAt('rigConnect') + .1);
+    const open = order.map(([, mesh]) => outward(mesh));
+    for (const [i, [action, mesh]] of order.entries()) {
+      const end = chapterAt([...order.map(([name]) => name), 'helperRigging'][i + 1]) - .05;
+      draw(chapterAt(action) + .1);
+      order.slice(i).forEach(([, later], k) => assert.ok(Math.abs(outward(later) - open[i + k]) < 1e-3, 'Later terminals wait outside'));
+      assert.ok(info.rigging(chapterAt(action) + .1).row.T_left < 5, 'Webbing stays slack until both ends are locked');
+      draw(end);
+      assert.ok(open[i] - outward(mesh) > .05, `${action} pushes its terminal in`);
+      assertRest(bStart0, [p0Start, p2Start]);
     }
+    const tight = info.rigging(chapterAt('helperRigging')).row;
+    assert.ok(tight.T_left > 50 && tight.T_right > 50 && Math.min(tight.pin_bar, tight.pin_left, tight.pin_right) > .031, 'Three pins and both straps hold before the lift');
+    for (const clock of [chapterAt('rigLeft') + 3, chapterAt('rigRight') + 3]) {
+      const pose = info.helperAt(clock).pose;
+      assert.ok(pose.rigging && pose.tool && pose.target, 'H1 holds its push tool at the terminal');
+    }
+    const clear = info.helperAt(liftOff + .3).pose;
+    assert.equal(clear.reach, 0);
+    assert.ok(!clear.target || clear.targetBlend < 1e-6, 'H1 has let go of the terminals before the lift');
 
-    // 3. floorLift (t=8.8s): bed rises vertically off floor while H1 stands clear
-    draw(8.8);
+    // 3. floorLift: bed rises vertically off floor while H1 stands clear
+    draw(liftOff + .8);
     assert.equal(helper.visible, true);
     assert.ok(bed.position.z > bStart0.z + 0.05, 'Bed rises vertically in floorLift');
 
@@ -435,15 +451,16 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     const end = info.chapters.find(c => c.action === 'roomRelease').time;
     draw(setDown+.1);
     const bEnd=bed.position.clone(), p0End=pod0.position.clone(), p2End=pod2.position.clone();
-    for(const clock of [setDown+2.6,end+2.9]){
+    assert.ok(info.rigging(setDown + .1).row.T_left > 50, 'Webbing is still tight when the bed touches the floor');
+    for (const clock of [setDown + 2.6, end, end + 2.9]) {
       draw(clock);
-      assertPreparedLoad();
-      assert.ok(bed.position.distanceTo(bEnd)<1e-5);
-      assert.ok(pod0.position.distanceTo(p0End)<1e-5&&pod2.position.distanceTo(p2End)<1e-5);
-      const pose=info.helperAt(clock).pose;
-      assert.equal(pose.reach,0);
-      assert.equal(pose.target,undefined);
+      assertRest(bEnd, [p0End, p2End]);
+      const pose = info.helperAt(clock).pose;
+      assert.equal(pose.reach, 0);
+      assert.equal(pose.target, undefined);
     }
+    const released = info.rigging(end + 2.9).row;
+    assert.ok(released.T_left < 5 && released.T_right < 5 && released.pin_left < .004 && released.pin_right < .004, 'The nuts pay out, then the pins withdraw');
   } finally {
     restoreFetch();
   }

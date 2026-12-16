@@ -12,32 +12,32 @@ const {outputText}=ts.transpileModule(readFileSync(source,'utf8'),{
 });
 const exported={};
 new Function('require','exports',outputText)(createRequire(source),exported);
-const {fullMoveTimeline,moveFixture,moveFixturePhase}=exported;
+const {evidenceOf,isLiftChapter,unverifiedJoints,chapterAt}=exported;
 
-const route={entryBlocked:false,duration:150,chapters:[
-  {time:0,action:'pickupApproach'},{time:2.6,action:'helperRigging'},{time:8,action:'floorLift'},
-  {time:38,action:'road'},{time:140,action:'roomSettle'},{time:146,action:'helperUnrig'},{time:148,action:'roomRelease'},
-]};
-const fixtureAt=phase=>moveFixture.checkpoints.find(entry=>entry.phase===phase).time;
+const actions=['pickupApproach','rigConnect','rigLeft','rigRight','helperRigging','floorLift','bedroom','handoff','window','load','departure','road','approach',
+  'lobby','waitLift','board','doors','elevator','exit','corridor','receive','arrival','roomSettle','helperUnrig','roomRelease'];
+const route={entryBlocked:false,duration:200,chapters:actions.map((action,i)=>({action,time:i*8}))};
 
-test('one move clock plays the recorded assembly, local route clock and supported release',()=>{
-  const move=fullMoveTimeline(route);
-  assert.equal(moveFixture.id,'f003_compact_cabin_cycle');
-  const lift=fixtureAt('FLOOR_LIFT');
-  const release=fixtureAt('SLACKEN_STRAPS_ON_SUPPORT');
-  assert.deepEqual(move.chapters.slice(0,4).map(({action})=>action),['rigConnect','rigLeft','rigRight','floorLift']);
-  assert.equal(move.clocks(lift-.01).segment,'fastening');
-  assert.equal(moveFixturePhase(move.clocks(fixtureAt('LOCK_STRAP_RIGHT')).fixtureTime),'LOCK_STRAP_RIGHT');
-  assert.deepEqual(move.clocks(lift),{segment:'route',fixtureTime:undefined,routeTime:8});
-  assert.equal(move.clocks(move.toMove(40)).routeTime,40);
-  const arrival=move.chapters.find(({action})=>action==='rigRelease').time;
-  assert.deepEqual(move.clocks(arrival),{segment:'release',fixtureTime:release,routeTime:146});
-  assert.equal(moveFixturePhase(move.clocks(move.duration).fixtureTime),'COMPACT_CYCLE_COMPLETE');
-  assert.equal(move.clocks(move.chapters[1].time).segment,'fastening');
+test('the move keeps one clock and says where every stretch comes from',()=>{
+  assert.deepEqual(['rigConnect','rigLeft','rigRight','helperRigging','helperUnrig'].map(evidenceOf),Array(5).fill('fastening'));
+  assert.deepEqual(['floorLift','bedroom'].map(evidenceOf),['trial','trial']);
+  assert.equal(evidenceOf('road'),'map');
+  assert.equal(evidenceOf('board'),'illustration');
+  assert.deepEqual(actions.filter(isLiftChapter),['waitLift','board','doors','elevator','exit']);
+  assert.equal(chapterAt(route.chapters,0).action,'pickupApproach');
+  assert.equal(chapterAt(route.chapters,8).action,'rigConnect');
+  assert.equal(chapterAt(route.chapters,15.99).action,'rigConnect');
+  assert.equal(chapterAt(route.chapters,199).action,'roomRelease');
 });
 
-test('a blocked destination retains its route outcome without a supported release recording',()=>{
-  const move=fullMoveTimeline({...route,entryBlocked:true});
-  assert.ok(!move.chapters.some(({action})=>action==='rigRelease'));
-  assert.deepEqual(move.clocks(move.duration),{segment:'route',fixtureTime:undefined,routeTime:route.duration});
+test('every joint between separate trials and illustrations is marked, none inside the fastening record',()=>{
+  const joints=unverifiedJoints(route);
+  const marked=joints.map(joint=>joint.action);
+  for(const action of ['floorLift','handoff','road','arrival','helperUnrig'])assert.ok(marked.includes(action),action);
+  for(const action of ['rigConnect','rigLeft','rigRight','helperRigging','bedroom','roomRelease'])assert.ok(!marked.includes(action),action);
+  assert.ok(joints.every((joint,i)=>i===0||joint.time>=joints[i-1].time));
+  assert.equal(joints.find(joint=>joint.action==='floorLift').from,'fastening');
+  assert.equal(joints.find(joint=>joint.action==='helperUnrig').to,'fastening');
+  const blocked=unverifiedJoints({...route,entryBlocked:true,chapters:route.chapters.filter(c=>c.action!=='helperUnrig')});
+  assert.ok(!blocked.some(joint=>joint.to==='fastening'));
 });
