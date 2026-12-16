@@ -60,7 +60,8 @@ export function planBedroomEntry(record,frames) {
   const pose=(stage,end='first')=>keyPose(data,offset,stages.get(stage)[end]);
   const travel=(target,speed)=>leg(target,.5+from[1].p.distanceTo(target[1].p)/speed);
   const rest=pose(0);
-  const releaseDuration=3.6;
+  const unrigDuration=5.0;
+  const releaseDuration=3.2;
 
   if(blocked) {
     // An obstructed doorway holds briefly at the permitted stop pose before
@@ -92,11 +93,14 @@ export function planBedroomEntry(record,frames) {
     leg(pose(1,'last'),.6);
     leg(pose(1),4,t=>coast(t,.35));
     chapter('roomSettle');
-    // Slow to a crawl for the final 35 mm of lowering, then hold for release.
+    // Slow to a crawl for the final 35 mm of lowering, then hold for unrig & release.
     const drop=from[14].p.z-rest[14].p.z;
     const split=clamp(1-.035/Math.max(.05,drop));
     leg(rest,4.5,t=>t<.73?split*coast(t/.73):split+(1-split)*coast((t-.73)/.27));
   }
+  const unrigStart=duration;
+  chapter('helperUnrig');
+  leg(rest,unrigDuration);
   const releaseStart=duration;
   chapter('roomRelease');
   leg(rest,releaseDuration);
@@ -144,5 +148,5 @@ export function planBedroomEntry(record,frames) {
       bodies[i].quaternion.copy(pod.quaternion).multiply(axle.setFromAxisAngle(wheelAxis,angle)).multiply(start[i].q);
     }
   }
-  return {blocked,duration,releaseStart,releaseDuration,chapters,sample};
+  return {blocked,duration,unrigStart,unrigDuration,releaseStart,releaseDuration,chapters,sample};
 }

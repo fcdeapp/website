@@ -63,6 +63,7 @@ const CAM_LABELS_KO = ["전방 RGB", "좌측 RGB", "우측 RGB", "후방 RGB"];
 const CAM_LABELS_EN = ["Front RGB", "Left RGB", "Right RGB", "Rear RGB"];
 const ACTIONS: Record<string, [string, string]> = {
   pickupApproach: ["로봇 진입·장착", "Robot approach & dock"],
+  helperRigging: ["H1 골조·끈 결속", "H1 frame & straps"],
   floorLift: ["가구 들어올리기", "Initial floor lift"],
   bedroom: ["침실 반출", "Bedroom exit"],
   handoff: ["창문 앞 인계", "Window handoff"],
@@ -92,6 +93,7 @@ const ACTIONS: Record<string, [string, string]> = {
   roomTurn: ["침대 방향 맞춤", "Room turn"],
   roomLevel: ["침대 수평 복원", "Room levelling"],
   roomSettle: ["침대 내려놓기", "Floor set-down"],
+  helperUnrig: ["H1 끈·골조 해체", "H1 unstrap & unrig"],
   roomRelease: ["하차·장비 분리", "Set-down & undock"],
   separate: ["별도 인계", "Separate handoff"],
   entryGap: ["현관 통과 불가", "Facade blocked"],
@@ -195,7 +197,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       script = document.createElement("script");
       script.type = "module";
       script.dataset.journeyViewer = "true";
-      script.src = "/modular-robot/journey-viewer.js?v=1211b";
+      script.src = "/modular-robot/journey-viewer.js?v=1211c";
       script.onerror = () => script?.remove();
       document.body.append(script);
     }
@@ -391,8 +393,8 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   };
 
   const stageSourceTag = useMemo(() => {
-    if (["pickupApproach", "floorLift", "bedroom"].includes(currentChapter)) return en ? "Origin floor & lift" : "출발 바닥 상차·반출";
-    if (["roomSettle", "roomRelease"].includes(currentChapter)) return en ? "Dest. drop & undock" : "도착 바닥 하차·분리";
+    if (["pickupApproach", "helperRigging", "floorLift", "bedroom"].includes(currentChapter)) return en ? "Origin floor & H1 rig" : "출발 바닥 상차·H1 결속";
+    if (["roomSettle", "helperUnrig", "roomRelease"].includes(currentChapter)) return en ? "Dest. drop & H1 unrig" : "도착 바닥 하차·H1 해체";
     if (["handoff", "align", "level", "sill", "window", "ladder", "sideLift", "lower", "stand", "turn", "load", "secure", "open", "unload", "separate"].includes(currentChapter)) {
       return en ? "Handoff stage" : "창호·인계 가정 무대";
     }

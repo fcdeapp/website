@@ -292,10 +292,12 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
 
     const { info, draw } = mount(view);
     const actions = info.source.map(c => c.action);
-    assert.deepEqual(actions.slice(0, 3), ['pickupApproach', 'floorLift', 'bedroom']);
-    assert.deepEqual(actions.slice(-2), ['roomSettle', 'roomRelease']);
+    assert.deepEqual(actions.slice(0, 4), ['pickupApproach', 'helperRigging', 'floorLift', 'bedroom']);
+    assert.deepEqual(actions.slice(-3), ['roomSettle', 'helperUnrig', 'roomRelease']);
     assert.ok(info.drive.events.some(e => e.zone === 'corridor'));
 
+    const helper = view.scene.children.find(c => c.name === 'helper-h1');
+    assert.ok(helper, 'Articulated helper robot H1 is mounted in scene');
     const cargo = view.scene.children.find(c => c.children.length === 15);
     assert.ok(cargo, 'Rig 15 bodies present');
     const carrier = cargo.children[0];
@@ -305,45 +307,91 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     const cols = carrier.children.filter(m => m.name === 'column');
     assert.equal(cols.length, 2, 'Two vertical lifting columns');
     const tie = carrier.children.find(m => m.name === 'tie');
-    const straps = bed.children.filter(m => /^(clamp|webbing_top|webbing_edge)/.test(m.name));
-    assert.ok(tie && straps.length >= 6, 'Tie bar & straps indexed');
+    const top0 = bed.children.find(m => m.name === 'webbing_top0');
+    const top1 = bed.children.find(m => m.name === 'webbing_top1');
+    const clamp0 = bed.children.find(m => m.name === 'clamp0');
+    const clamp1 = bed.children.find(m => m.name === 'clamp1');
+    assert.ok(tie && top0 && top1 && clamp0 && clamp1, 'Tie bar, straps & clamps indexed');
 
-    // During pickupApproach (t=0.1s): bed stays on floor, both halves split outward along ±X without touching mattress, straps/tie hidden
+    // 1. pickupApproach (t=0.1s): H1 approaches bed, pods split outward, tie & straps hidden, columns clear mattress
     draw(0.1);
+    assert.equal(helper.visible, true);
     const bStart0 = bed.position.clone();
     const p0Split = pod0.position.clone();
     const p2Split = pod2.position.clone();
     assert.equal(tie.visible, false);
-    assert.ok(straps.every(m => !m.visible), 'Straps hidden while split on floor');
+    assert.equal(top0.visible, false);
+    assert.equal(top1.visible, false);
     for (const col of cols) {
       assert.ok(Math.abs(col.position.x) >= 1.104, `Column ${col.position.x} must stay outside mattress [-1.02, 1.02]`);
     }
 
-    // Docked cleanly at end of pickupApproach (t=3.19s): still flat on floor, tie & straps engaged; at t=4.0s: lifting up along +Z
-    draw(3.19);
-    const bDocked = bed.position.clone();
+    // 2. helperRigging sequence (2.6..8.0s):
+    // Step 2a (t=4.4s, r=0.33): tie connects BEFORE strap0 & strap1 wrap
+    draw(4.4);
+    assert.equal(helper.visible, true);
+    assert.equal(tie.visible, true, 'Tie connects in first subphase of helperRigging');
+    assert.equal(top0.visible, false, 'Strap 0 waits until tie connects');
+    assert.equal(top1.visible, false, 'Strap 1 waits until strap 0 finishes');
+    assert.ok(bed.position.distanceTo(bStart0) < 1e-4, 'Bed stays on floor during helperRigging');
+
+    // Step 2b (t=6.0s, r=0.63): strap0 engaged/wrapping BEFORE strap1
+    draw(6.0);
+    assert.equal(tie.visible, true);
+    assert.equal(top0.visible, true, 'Strap 0 wraps in second subphase');
+    assert.equal(top1.visible, false, 'Strap 1 waits until third subphase');
+
+    // Step 2c (t=7.95s, end of helperRigging): both straps & clamps engaged before floorLift starts
+    draw(7.95);
     const p0Docked = pod0.position.clone();
     const p2Docked = pod2.position.clone();
-    assert.ok(bStart0.distanceTo(bDocked) < 1e-4, 'Bed stays on floor at dock completion');
+    assert.ok(bed.position.distanceTo(bStart0) < 1e-4, 'Bed stays on floor at rigging completion');
     assert.ok(p0Split.distanceTo(p0Docked) > 0.35, 'End 0 pods roll inward along -X');
     assert.ok(p2Split.distanceTo(p2Docked) > 0.35, 'End 1 pods roll inward along +X');
     assert.equal(tie.visible, true);
-    assert.ok(straps.every(m => m.visible), 'Straps engaged when docked');
-    draw(4.0);
-    assert.ok(bed.position.z > bDocked.z + 0.05, 'Bed rises vertically in floorLift');
+    assert.equal(top0.visible, true);
+    assert.equal(top1.visible, true);
+    assert.equal(clamp0.visible, true);
+    assert.equal(clamp1.visible, true);
 
-    // During roomRelease (final chapter): bed stays stationary while both halves roll outward and release straps
+    // 3. floorLift (t=8.8s): bed rises vertically off floor while H1 stands clear
+    draw(8.8);
+    assert.equal(helper.visible, true);
+    assert.ok(bed.position.z > bStart0.z + 0.05, 'Bed rises vertically in floorLift');
+
+    // 4. Elevator co-boarding & upper corridor scout: H1 rides inside elevator cabin (z > 1.0) and scouts corridor
+    const elevChap = info.chapters.find(c => c.action === 'elevator');
+    const corrChap = info.chapters.find(c => c.action === 'corridor');
+    assert.ok(elevChap && corrChap);
+    draw(elevChap.time + 2.5);
+    assert.equal(helper.visible, true);
+    assert.ok(helper.position.z > 1.0, `H1 rides up in elevator cabin (z=${helper.position.z.toFixed(2)})`);
+    draw(corrChap.time + 1.0);
+    assert.equal(helper.visible, true);
+
+    // 5. Destination helperUnrig -> roomRelease:
+    // strap1 unfastens -> strap0 unfastens -> tie disconnects -> End 0/1 roll outward while bed stays fixed
+    const unrigStart = info.chapters.find(c => c.action === 'helperUnrig').time;
     const releaseStart = info.chapters.find(c => c.action === 'roomRelease').time;
-    draw(releaseStart + 0.05);
+    draw(unrigStart + 0.1);
     const bEnd0 = bed.position.clone(), p0End0 = pod0.position.clone(), p2End0 = pod2.position.clone();
+    assert.equal(helper.visible, true);
     assert.equal(tie.visible, true);
-    draw(releaseStart + 3.2);
+    assert.equal(top1.visible, true);
+
+    draw(unrigStart + 2.6); // mid strap0 release (strap1 already released)
+    assert.equal(top1.visible, false, 'Strap 1 released first in helperUnrig');
+    assert.equal(tie.visible, true, 'Tie remains connected until straps are off');
+
+    draw(releaseStart + 2.9); // End 0/1 rolled outward, H1 parked clear
     const bEnd1 = bed.position.clone(), p0End1 = pod0.position.clone(), p2End1 = pod2.position.clone();
-    assert.ok(bEnd0.distanceTo(bEnd1) < 1e-5, 'Bed stays stationary on floor during roomRelease');
+    assert.equal(helper.visible, true);
+    assert.ok(bEnd0.distanceTo(bEnd1) < 1e-5, 'Bed stays stationary on floor during helperUnrig & roomRelease');
     assert.ok(p0End0.distanceTo(p0End1) > 0.15, 'End 0 pods roll outward on release');
     assert.ok(p2End0.distanceTo(p2End1) > 0.40, 'End 1 pods roll outward on release');
     assert.equal(tie.visible, false);
-    assert.ok(straps.every(m => !m.visible), 'Straps release when detached');
+    assert.equal(top0.visible, false);
+    assert.equal(top1.visible, false);
     for (const col of cols) {
       assert.ok(Math.abs(col.position.x) >= 1.104, `Released column ${col.position.x} stays outside bed`);
     }
