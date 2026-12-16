@@ -1,0 +1,5244 @@
+{
+  "version": "1.2.14-a",
+  "rows": [
+    {
+      "id": "f003_full_fixture",
+      "kind": "task_success",
+      "status": "DELIVERED_FIXTURE",
+      "expected": "DELIVERED_FIXTURE",
+      "passed": true,
+      "asset": "study1214a/mission/0",
+      "metrics": {
+        "deck_x_m": 10.8,
+        "lift_mm": 1268.172,
+        "min_transport_tension_N": 65.82,
+        "release_confirmed": true,
+        "strap_feed_mm": {
+          "strap_left": [
+            349.99,
+            349.06
+          ],
+          "strap_right": [
+            349.32,
+            348.6
+          ]
+        },
+        "latches": {
+          "bar": {
+            "stroke_mm": 54.45,
+            "pin_mm": 35.22,
+            "tension_N": null,
+            "seated": true
+          },
+          "strap_left": {
+            "stroke_mm": 54.1,
+            "pin_mm": 34.78,
+            "tension_N": 93.8,
+            "seated": true
+          },
+          "strap_right": {
+            "stroke_mm": 54.11,
+            "pin_mm": 34.78,
+            "tension_N": 90.14,
+            "seated": true
+          }
+        }
+      },
+      "duration": 91.61,
+      "frames": 1834,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "FEED_STRAP_LEFT"
+        },
+        {
+          "time": 11.44,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 13.44,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 18.18,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 18.46,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 19.86,
+          "phase": "FEED_STRAP_RIGHT"
+        },
+        {
+          "time": 21.61,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 23.61,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 28.09,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 28.37,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 29.77,
+          "phase": "CLEAR_ARM"
+        },
+        {
+          "time": 33.47,
+          "phase": "FLOOR_LIFT"
+        },
+        {
+          "time": 35.37,
+          "phase": "BED_UPRIGHT"
+        },
+        {
+          "time": 37.67,
+          "phase": "SET_TRANSPORT_HEIGHT"
+        },
+        {
+          "time": 39.07,
+          "phase": "OPEN_LIFT_DOORS"
+        },
+        {
+          "time": 41.37,
+          "phase": "WAIT_APERTURE"
+        },
+        {
+          "time": 45.9,
+          "phase": "BOARD_LIFT"
+        },
+        {
+          "time": 53.9,
+          "phase": "CLOSE_LIFT_DOORS"
+        },
+        {
+          "time": 56.1,
+          "phase": "WAIT_CLOSED"
+        },
+        {
+          "time": 60.67,
+          "phase": "LOWER_LIFT_DECK"
+        },
+        {
+          "time": 64.17,
+          "phase": "TRANSFER_TO_DOCK"
+        },
+        {
+          "time": 69.47,
+          "phase": "TRUCK_ACCELERATION_SURROGATE"
+        },
+        {
+          "time": 75.47,
+          "phase": "ARRIVAL_DOCK"
+        },
+        {
+          "time": 79.87,
+          "phase": "RAISE_RECEIVING_DECK"
+        },
+        {
+          "time": 83.37,
+          "phase": "RAISE_TO_LOWER_BED"
+        },
+        {
+          "time": 84.97,
+          "phase": "LEVEL_BED"
+        },
+        {
+          "time": 87.57,
+          "phase": "SET_DOWN"
+        },
+        {
+          "time": 90.47,
+          "phase": "RELEASE_STRAPS_ON_SUPPORT"
+        },
+        {
+          "time": 91.61,
+          "phase": "DELIVERED_FIXTURE"
+        }
+      ]
+    },
+    {
+      "id": "f003_route_rejected",
+      "kind": "safety_interlock",
+      "status": "STRAP_PATH",
+      "expected": "STRAP_PATH",
+      "passed": true,
+      "asset": "study1214a/mission/1",
+      "metrics": {
+        "deck_x_m": -0.0,
+        "lift_mm": 8.897,
+        "min_transport_tension_N": null,
+        "release_confirmed": false,
+        "strap_feed_mm": {
+          "strap_left": [
+            349.99,
+            349.06
+          ]
+        },
+        "latches": {
+          "bar": {
+            "stroke_mm": 54.45,
+            "pin_mm": 35.22,
+            "tension_N": null,
+            "seated": true
+          },
+          "strap_left": {
+            "stroke_mm": 54.1,
+            "pin_mm": 34.78,
+            "tension_N": 93.8,
+            "seated": true
+          }
+        }
+      },
+      "duration": 19.86,
+      "frames": 399,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "FEED_STRAP_LEFT"
+        },
+        {
+          "time": 11.44,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 13.44,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 18.18,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 18.46,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 19.86,
+          "phase": "CHECK_STRAP_PATH"
+        },
+        {
+          "time": 19.86,
+          "phase": "STRAP_PATH"
+        }
+      ]
+    },
+    {
+      "id": "f003_buckle_unlatched",
+      "kind": "safety_interlock",
+      "status": "LOCK_SLIP",
+      "expected": "LOCK_SLIP",
+      "passed": true,
+      "asset": "study1214a/mission/2",
+      "metrics": {
+        "deck_x_m": 0.0,
+        "lift_mm": 8.897,
+        "min_transport_tension_N": null,
+        "release_confirmed": false,
+        "strap_feed_mm": {
+          "strap_left": [
+            349.99,
+            349.06
+          ],
+          "strap_right": [
+            349.32,
+            348.6
+          ]
+        },
+        "latches": {
+          "bar": {
+            "stroke_mm": 54.45,
+            "pin_mm": 35.22,
+            "tension_N": null,
+            "seated": true
+          },
+          "strap_left": {
+            "stroke_mm": 54.1,
+            "pin_mm": 34.78,
+            "tension_N": 93.8,
+            "seated": true
+          },
+          "strap_right": {
+            "stroke_mm": 0.13,
+            "pin_mm": -0.14,
+            "tension_N": 0.0,
+            "seated": false
+          }
+        }
+      },
+      "duration": 29.02,
+      "frames": 582,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "FEED_STRAP_LEFT"
+        },
+        {
+          "time": 11.44,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 13.44,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 18.18,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 18.46,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 19.86,
+          "phase": "FEED_STRAP_RIGHT"
+        },
+        {
+          "time": 21.61,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 23.61,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 28.09,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 28.37,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 29.02,
+          "phase": "LOCK_SLIP"
+        }
+      ]
+    },
+    {
+      "id": "f003_low_header",
+      "kind": "safety_interlock",
+      "status": "DOOR_INTERLOCK",
+      "expected": "DOOR_INTERLOCK",
+      "passed": true,
+      "asset": "study1214a/mission/3",
+      "metrics": {
+        "deck_x_m": -0.0,
+        "lift_mm": 1267.876,
+        "min_transport_tension_N": 81.21,
+        "release_confirmed": false,
+        "strap_feed_mm": {
+          "strap_left": [
+            349.99,
+            349.06
+          ],
+          "strap_right": [
+            349.32,
+            348.6
+          ]
+        },
+        "latches": {
+          "bar": {
+            "stroke_mm": 54.45,
+            "pin_mm": 35.22,
+            "tension_N": null,
+            "seated": true
+          },
+          "strap_left": {
+            "stroke_mm": 54.1,
+            "pin_mm": 34.78,
+            "tension_N": 93.8,
+            "seated": true
+          },
+          "strap_right": {
+            "stroke_mm": 54.11,
+            "pin_mm": 34.78,
+            "tension_N": 90.14,
+            "seated": true
+          }
+        }
+      },
+      "duration": 45.9,
+      "frames": 919,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "FEED_STRAP_LEFT"
+        },
+        {
+          "time": 11.44,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 13.44,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 18.18,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 18.46,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 19.86,
+          "phase": "FEED_STRAP_RIGHT"
+        },
+        {
+          "time": 21.61,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 23.61,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 28.09,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 28.37,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 29.77,
+          "phase": "CLEAR_ARM"
+        },
+        {
+          "time": 33.47,
+          "phase": "FLOOR_LIFT"
+        },
+        {
+          "time": 35.37,
+          "phase": "BED_UPRIGHT"
+        },
+        {
+          "time": 37.67,
+          "phase": "SET_TRANSPORT_HEIGHT"
+        },
+        {
+          "time": 39.07,
+          "phase": "OPEN_LIFT_DOORS"
+        },
+        {
+          "time": 41.37,
+          "phase": "WAIT_APERTURE"
+        },
+        {
+          "time": 45.9,
+          "phase": "DOOR_INTERLOCK"
+        }
+      ]
+    },
+    {
+      "id": "f003_closed_aperture",
+      "kind": "safety_interlock",
+      "status": "DOOR_INTERLOCK",
+      "expected": "DOOR_INTERLOCK",
+      "passed": true,
+      "asset": "study1214a/mission/4",
+      "metrics": {
+        "deck_x_m": -0.0,
+        "lift_mm": 1267.876,
+        "min_transport_tension_N": 81.86,
+        "release_confirmed": false,
+        "strap_feed_mm": {
+          "strap_left": [
+            349.99,
+            349.06
+          ],
+          "strap_right": [
+            349.32,
+            348.6
+          ]
+        },
+        "latches": {
+          "bar": {
+            "stroke_mm": 54.45,
+            "pin_mm": 35.22,
+            "tension_N": null,
+            "seated": true
+          },
+          "strap_left": {
+            "stroke_mm": 54.1,
+            "pin_mm": 34.78,
+            "tension_N": 93.8,
+            "seated": true
+          },
+          "strap_right": {
+            "stroke_mm": 54.11,
+            "pin_mm": 34.78,
+            "tension_N": 90.14,
+            "seated": true
+          }
+        }
+      },
+      "duration": 44.64,
+      "frames": 894,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "FEED_STRAP_LEFT"
+        },
+        {
+          "time": 11.44,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 13.44,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 18.18,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 18.46,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 19.86,
+          "phase": "FEED_STRAP_RIGHT"
+        },
+        {
+          "time": 21.61,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 23.61,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 28.09,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 28.37,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 29.77,
+          "phase": "CLEAR_ARM"
+        },
+        {
+          "time": 33.47,
+          "phase": "FLOOR_LIFT"
+        },
+        {
+          "time": 35.37,
+          "phase": "BED_UPRIGHT"
+        },
+        {
+          "time": 37.67,
+          "phase": "SET_TRANSPORT_HEIGHT"
+        },
+        {
+          "time": 39.07,
+          "phase": "OPEN_LIFT_DOORS"
+        },
+        {
+          "time": 41.37,
+          "phase": "WAIT_APERTURE"
+        },
+        {
+          "time": 44.64,
+          "phase": "DOOR_INTERLOCK"
+        }
+      ]
+    }
+  ],
+  "sha256": "4a9997040a456d0b7ba120a2df615788e917d5dbdf01870e6969c765a26b031b",
+  "coverage": {
+    "directional_road_candidates": 72,
+    "vehicle_road_screens": 504,
+    "site_vehicle_screens": 63,
+    "continuous_named_site_trips_verified": 0,
+    "routes": [
+      {
+        "origin": "eunma",
+        "destination": "towerpalace",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 1828.17
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "bangbae_grand_xi",
+        "destination": "hannam",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8421.03
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "apgujeong",
+        "destination": "bangbae_grand_xi",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8325.93
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "apgujeong",
+        "destination": "eunma",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 6550.29
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "apgujeong",
+        "destination": "hannam",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 4038.97
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "apgujeong",
+        "destination": "jamsil",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 7386.91
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "apgujeong",
+        "destination": "mokdong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 17809.99
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "apgujeong",
+        "destination": "olympic",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 12181.99
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "apgujeong",
+        "destination": "onebailey",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5082.78
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "apgujeong",
+        "destination": "towerpalace",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 6901.93
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "bangbae_grand_xi",
+        "destination": "apgujeong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8375.62
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "bangbae_grand_xi",
+        "destination": "eunma",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 6720.92
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "bangbae_grand_xi",
+        "destination": "jamsil",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 10135.39
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "bangbae_grand_xi",
+        "destination": "mokdong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 15321.2
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "bangbae_grand_xi",
+        "destination": "olympic",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 14316.12
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "bangbae_grand_xi",
+        "destination": "onebailey",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 4240.92
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "bangbae_grand_xi",
+        "destination": "towerpalace",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5690.58
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "eunma",
+        "destination": "apgujeong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5949.54
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "eunma",
+        "destination": "bangbae_grand_xi",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 6663.14
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "eunma",
+        "destination": "hannam",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8591.25
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "eunma",
+        "destination": "jamsil",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 4095.96
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "eunma",
+        "destination": "mokdong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 20676.76
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "eunma",
+        "destination": "olympic",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8276.69
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "eunma",
+        "destination": "onebailey",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 7665.82
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "hannam",
+        "destination": "apgujeong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 4177.74
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "hannam",
+        "destination": "bangbae_grand_xi",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8673.6
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "hannam",
+        "destination": "eunma",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8553.39
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "hannam",
+        "destination": "jamsil",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 10144.1
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "hannam",
+        "destination": "mokdong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 15007.89
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "hannam",
+        "destination": "olympic",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 13821.41
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "hannam",
+        "destination": "onebailey",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5441.48
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "hannam",
+        "destination": "towerpalace",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8433.57
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "jamsil",
+        "destination": "apgujeong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 7808.78
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "jamsil",
+        "destination": "bangbae_grand_xi",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 10089.58
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "jamsil",
+        "destination": "eunma",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 4240.61
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "jamsil",
+        "destination": "hannam",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 9902.8
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "jamsil",
+        "destination": "mokdong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 22930.77
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "jamsil",
+        "destination": "olympic",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5250.41
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "jamsil",
+        "destination": "onebailey",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 9919.83
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "jamsil",
+        "destination": "towerpalace",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5254.61
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "mokdong",
+        "destination": "apgujeong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 16509.73
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "mokdong",
+        "destination": "bangbae_grand_xi",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 14741.46
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "mokdong",
+        "destination": "eunma",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 20099.99
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "mokdong",
+        "destination": "hannam",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 14566.89
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "mokdong",
+        "destination": "jamsil",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 22320.98
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "mokdong",
+        "destination": "olympic",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 26613.02
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "mokdong",
+        "destination": "onebailey",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 12532.5
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "mokdong",
+        "destination": "towerpalace",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 19586.79
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "olympic",
+        "destination": "apgujeong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 12247.65
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "olympic",
+        "destination": "bangbae_grand_xi",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 14253.89
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "olympic",
+        "destination": "eunma",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8404.92
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "olympic",
+        "destination": "hannam",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 13824.17
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "olympic",
+        "destination": "jamsil",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5175.26
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "olympic",
+        "destination": "mokdong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 27100.52
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "olympic",
+        "destination": "onebailey",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 14089.58
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "olympic",
+        "destination": "towerpalace",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 9418.92
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "onebailey",
+        "destination": "apgujeong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 4969.2
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "onebailey",
+        "destination": "bangbae_grand_xi",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 4252.68
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "onebailey",
+        "destination": "eunma",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 7690.69
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "onebailey",
+        "destination": "hannam",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5012.88
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "onebailey",
+        "destination": "jamsil",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 9911.68
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "onebailey",
+        "destination": "mokdong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 13646.41
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "onebailey",
+        "destination": "olympic",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 14203.73
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "onebailey",
+        "destination": "towerpalace",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 7550.98
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "towerpalace",
+        "destination": "apgujeong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 6447.13
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 15.32
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "towerpalace",
+        "destination": "bangbae_grand_xi",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5340.01
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 43.19
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "towerpalace",
+        "destination": "eunma",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 1853.16
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 10.37
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "turn"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "towerpalace",
+        "destination": "hannam",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 8236.11
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 16.0
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "independent_model",
+            "evidence": "legacy bedroom replay"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "towerpalace",
+        "destination": "jamsil",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 5267.63
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 86.39
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "modeled_block",
+            "evidence": "canopy"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "towerpalace",
+        "destination": "mokdong",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 19812.43
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 4.3
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "towerpalace",
+        "destination": "olympic",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 9448.36
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 28.02
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      },
+      {
+        "origin": "towerpalace",
+        "destination": "onebailey",
+        "vehicle": "03_mighty_24_high",
+        "full_trip_closed": false,
+        "boundaries": [
+          {
+            "boundary": "source_room_exit",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "source_vertical_to_loading_point",
+            "status": "evidence_gap",
+            "evidence": "load and rig state at the downstairs transfer"
+          },
+          {
+            "boundary": "carrier_to_truck",
+            "status": "evidence_gap",
+            "evidence": "registered deck geometry, support, restraint and release state"
+          },
+          {
+            "boundary": "source_gate",
+            "status": "independent_model",
+            "evidence": "legacy local departure trace"
+          },
+          {
+            "boundary": "source_gate_to_road",
+            "status": "evidence_gap",
+            "evidence": 21.59
+          },
+          {
+            "boundary": "seoul_road",
+            "status": "route_candidate",
+            "evidence": 7231.8
+          },
+          {
+            "boundary": "road_to_destination_gate",
+            "status": "evidence_gap",
+            "evidence": 159.69
+          },
+          {
+            "boundary": "destination_gate",
+            "status": "independent_model",
+            "evidence": "clear"
+          },
+          {
+            "boundary": "truck_to_destination_floor",
+            "status": "evidence_gap",
+            "evidence": "registered unload and vertical transfer with continuous load and restraint state"
+          },
+          {
+            "boundary": "destination_room_entry",
+            "status": "modeled_block",
+            "evidence": "legacy bedroom clearance test stopped"
+          },
+          {
+            "boundary": "unfasten_and_set_down",
+            "status": "evidence_gap",
+            "evidence": "continuous load support and strap release after reaching the placement area"
+          }
+        ]
+      }
+    ]
+  }
+}

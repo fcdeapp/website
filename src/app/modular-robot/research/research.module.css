@@ -512,6 +512,36 @@
   height: 100%;
 }
 
+.recordedRiggingWrap {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.recordedRiggingWrap :global(journey-viewer) {
+  display: none;
+}
+
+.recordedRigging {
+  border: 1px solid var(--rule);
+  border-radius: 0 0 4px 4px;
+  overflow: hidden;
+  background: #f2f2ef;
+}
+
+.recordedRigging > p {
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .stageWrap :global(canvas) {
   display: block;
   width: 100%;

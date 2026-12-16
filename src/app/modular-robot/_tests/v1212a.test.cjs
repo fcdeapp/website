@@ -62,3 +62,43 @@ test('H1 playback holds at an obstruction, including after scrubbing past it',as
   assert.deepEqual(advanced,b('landing',0,.8));
   assert.ok(a('landing',0,.08).pose.x<-.225);
 });
+
+test('H1 tracking limits each visible motion step instead of teleporting to a new pose',async()=>{
+  const {helperTrack}=await import(path.join(assets,'helper-clearance.js'));
+  const sample=time=>({pose:{
+    x:time*1.5,y:0,z:0,yaw:time*4,reach:0,slideZ:.6,gripOpen:.85,
+    wheelAngle:0,scanAngle:0,visible:true,
+  }});
+  const track=helperTrack(sample,()=>null);
+  let previous=track('continuous',0,0).pose;
+  for(let i=1;i<=60;i++){
+    const current=track('continuous',0,i*.016).pose;
+    assert.ok(Math.hypot(current.x-previous.x,current.y-previous.y,current.z-previous.z)<=.017301);
+    assert.ok(Math.abs(Math.atan2(
+      Math.sin(current.yaw-previous.yaw),
+      Math.cos(current.yaw-previous.yaw),
+    ))<=.058001);
+    previous=current;
+  }
+});
+
+test('H1 two-link IK places the gripper jaw center at its world-space target',async()=>{
+  const T=await import(path.join(assets,'three.module.min.js'));
+  const {createHelperH1}=await import(path.join(assets,'helper-h1.js'));
+  const helper=createHelperH1();
+  const position=new T.Vector3(.43,-.28,.1);
+  const yaw=.71;
+  const target=new T.Vector3(.39,.1,.54)
+    .applyAxisAngle(new T.Vector3(0,0,1),yaw)
+    .add(position);
+  helper.setPose({
+    x:position.x,y:position.y,z:position.z,yaw,slideZ:.68,
+    target:{x:target.x,y:target.y,z:target.z},targetBlend:1,visible:true,
+  });
+  helper.root.updateMatrixWorld(true);
+
+  const left=helper.root.getObjectByName('h1_finger_L').getWorldPosition(new T.Vector3());
+  const right=helper.root.getObjectByName('h1_finger_R').getWorldPosition(new T.Vector3());
+  const jawCenter=left.add(right).multiplyScalar(.5);
+  assert.ok(jawCenter.distanceTo(target)<1e-6);
+});

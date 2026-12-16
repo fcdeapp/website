@@ -325,7 +325,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       script=document.createElement("script");
       script.type="module";
       script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js?v=1213a";
+      script.src="/modular-robot/journey-viewer.js?v=1214a";
       script.onerror=()=>script?.remove();
       document.body.append(script);
     }

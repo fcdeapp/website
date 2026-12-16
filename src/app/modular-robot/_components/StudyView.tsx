@@ -7,7 +7,8 @@ import {Cameras,type Capture} from "./SensorViews";
 import Telemetry from "./Telemetry";
 import c from "./study.module.css";
 
-type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void;capture?:Capture};
+type MissionSample={deckHeight:number;leftTension:number;rightTension:number};
+type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void;capture?:Capture;mission?:(time:number)=>MissionSample};
 const stages:Record<string,string>={
   wait_door:"문 개방 대기",wait_obstacle:"간섭 앞 대기",crossing:"문 통과",clear:"이격 확인",
   contact_probe:"의도적 접촉 시험",settling:"바닥 하중 안정화",approach_handle:"H1 손잡이 접근",insert_key:"연결부 삽입",
@@ -85,7 +86,7 @@ const phases:Record<string,string>={
 };
 const format=(s:number)=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
-export default function StudyView({asset,en,label,category="",duration=0,contact=false,readout}:{readout?:(t:number)=>React.ReactNode;contact?:boolean;asset:string;en:boolean;label:string;category?:string;duration?:number}){
+export default function StudyView({asset,en,label,category="",duration=0,contact=false,readout,compact=false,checkpoints,phaseLabel}:{readout?:(time:number,sample?:MissionSample)=>React.ReactNode;contact?:boolean;asset:string;en:boolean;label:string;category?:string;duration?:number;compact?:boolean;checkpoints?:{time:number;label:string}[];phaseLabel?:(phase:string)=>string}){
   const host=useRef<HTMLDivElement>(null),clock=useRef(0);
   const [view,setView]=useState<Viewer>();
   const [attempt,retry]=useState(0),[error,fail]=useState(false);
@@ -94,7 +95,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=1213a";
+    const path="/modular-robot/study-v126.js?v=1214a";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -120,7 +121,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
     if(view)setPhase(view.seek(value));
   }
   return <>
-    <div className={c.stage}>
+    <div className={compact?`${c.stage} ${c.compactStage}`:c.stage}>
       <div ref={host} role="img" aria-label={label} className={c.canvas}/>
       {!view&&(error?<button className={c.retry} onClick={()=>{fail(false);retry(i=>i+1)}}>{t("다시 불러오기","Retry")}</button>:<span role="status">{t("3D 모델 불러오는 중","Loading 3D model")}</span>)}
       {view&&<>
@@ -133,7 +134,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
           <button aria-label={t("배율 초기화","Reset zoom")} onClick={()=>setZoom(view.scale(0))}>{Math.round(zoom*100)}%</button>
           <button aria-label={t("확대","Zoom in")} onClick={()=>setZoom(view.scale(1.25))}><Plus size={16}/></button>
         </div>
-        {phase&&<span className={c.phase}>{en?phases[stages[phase]??phase]??phase.replaceAll('_',' ').toLowerCase():stages[phase]??phase}</span>}
+        {phase&&<span className={c.phase}>{phaseLabel?.(phase)??(en?phases[stages[phase]??phase]??phase.replaceAll('_',' ').toLowerCase():stages[phase]??phase)}</span>}
       </>}
     </div>
     {contact&&<button className={c.retry} disabled={!view} onClick={()=>{seek(Math.max(0,duration-4));setSpeed(1);play(true)}}>
@@ -146,7 +147,11 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
       <span>{format(time)} / {format(duration)}</span>
       <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(+e.target.value)}>{[.5,1,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>}
-    {readout?.(time)}
+    {checkpoints&&checkpoints.length>0&&<label>{t("시험 단계","Trial phase")} <select aria-label={t("시험 단계","Trial phase")} disabled={!view} value="" onChange={e=>{play(false);seek(Number(e.target.value))}}>
+      <option value="" disabled>{t("재생 위치로 이동","Jump to phase")}</option>
+      {checkpoints.map(({time,label},i)=><option key={`${i}-${time}`} value={time}>{format(time)} · {label}</option>)}
+    </select></label>}
+    {readout?.(time,view?.mission?.(time))}
     {asset.startsWith("study1210/")&&view?.capture&&<Cameras capture={view.capture} time={time} en={en}/>}
     {(asset.startsWith("study129/scout-")||asset.startsWith("study1210/"))&&<RecordedSensors key={asset} asset={asset} time={time} en={en}/>}
     {(asset.startsWith("study129/")||asset.startsWith("study1210/"))&&<Telemetry key={asset+"-tel"} en={en} time={time} asset={asset} scout={asset.includes("/scout-")} compact/>}

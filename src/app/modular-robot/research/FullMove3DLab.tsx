@@ -5,6 +5,7 @@ import { Camera, Compass, Minus, Pause, Play, Plus, RotateCcw, ShieldAlert, Shuf
 import DriveReport, { driveStatus, type Drive } from "../_components/DriveReport";
 import { Fan, range, type Capture, type Return, type Scan } from "../_components/SensorViews";
 import { englishNames, koreanNames } from "../_components/Truck122";
+import StudyView from "../_components/StudyView";
 import data from "../_data/current";
 import ladderStudy from "../_data/v125.json";
 import { entrances, names } from "../_data/siteNames";
@@ -131,6 +132,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   const hostRef = useRef<HTMLDivElement>(null);
   const camHostRef = useRef<HTMLDivElement>(null);
   const clockRef = useRef(0);
+  const lastChapterRef = useRef<string | null>(null);
   const lastTriggerRef = useRef<string | null>(null);
   const pendingJumpRef = useRef<string | null>(null);
 
@@ -197,7 +199,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       script = document.createElement("script");
       script.type = "module";
       script.dataset.journeyViewer = "true";
-      script.src = "/modular-robot/journey-viewer.js?v=1212a";
+      script.src = "/modular-robot/journey-viewer.js?v=1214a";
       script.onerror = () => script?.remove();
       document.body.append(script);
     }
@@ -365,6 +367,11 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
 
   const chapters = plan?.chapters || [];
   const currentChapter = chapters.reduce((v, c) => (c.time <= time ? c.action : v), "pickupApproach");
+  const recordedRigging = currentChapter === "helperRigging";
+  useEffect(() => {
+    if (recordedRigging && lastChapterRef.current !== currentChapter) setPlaying(false);
+    lastChapterRef.current = currentChapter;
+  }, [currentChapter, recordedRigging]);
   const isMacroRoad = currentChapter === "road" || currentChapter.endsWith("Terrain");
   const end = !!plan && time >= duration;
   const spawnedEvents = plan?.drive.events || [];
@@ -393,7 +400,8 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   };
 
   const stageSourceTag = useMemo(() => {
-    if (["pickupApproach", "helperRigging", "floorLift", "bedroom"].includes(currentChapter)) return en ? "Origin floor & H1 rig" : "출발 바닥 상차·H1 결속";
+    if (currentChapter === "helperRigging") return en ? "v1.2.13-a MuJoCo replay · standalone" : "v1.2.13-a MuJoCo 기록 · 독립 시험";
+    if (["pickupApproach", "floorLift", "bedroom"].includes(currentChapter)) return en ? "Origin floor & H1 rig" : "출발 바닥 상차·H1 결속";
     if (["roomSettle", "helperUnrig", "roomRelease"].includes(currentChapter)) return en ? "Dest. drop & H1 unrig" : "도착 바닥 하차·H1 해체";
     if (["handoff", "align", "level", "sill", "window", "ladder", "sideLift", "lower", "stand", "turn", "load", "secure", "open", "unload", "separate"].includes(currentChapter)) {
       return en ? "Handoff stage" : "창호·인계 가정 무대";
@@ -410,15 +418,15 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
 
   return (
     <>
-      <section className={s.card} aria-label={t("3D 두 단지 이사 전 과정 시뮬레이터", "Real 3D Two-Complex Full-Move Simulator")}>
+      <section className={s.card} aria-label={t("3D 두 단지 이동 경로 및 검증 시험 재생", "3D Two-Complex Route & Verified Trial Replay")}>
         <div className={s.cardHead}>
           <div>
             <span className={s.eyebrow}>01 / FULL-MOVE 3D STAGE</span>
-            <h1>{t("3D 전 과정 자율주행 · 카메라 · 센서 · 모터 테스트 랩", "Real 3D Full-Move Autonomy, Vision, Sensor & Motor Lab")}</h1>
+            <h1>{t("3D 이사 경로 예시 · 검증 기록 · 센서·모터 랩", "3D Move Route Illustration, Verified Trials & Sensor/Motor Lab")}</h1>
             <p className={s.muted}>
               {t(
-                "실제 두 단지와 차량을 선택해 MuJoCo/Three.js 3D 전 과정을 재생하고, 문제·판단 지점에서 5대 카메라·6단 LiDAR·4개 포드 모터를 AI에게 직접 보내 판단과 모터 명령을 받습니다.",
-                "Select any two apartment complexes and vehicles to run the real 3D scene, monitor 5 cameras + 6-layer LiDAR + tracking error + 4 pod actuators, and send captures to GPT for live motor decisions."
+                "이동 경로 예시와 개별 검증 시험 기록을 구분해 재생합니다. H1 체결 구간은 v1.2.13-a MuJoCo 기록이며 전체 이사 경로와의 연속 연결은 검증되지 않았습니다. 카메라·LiDAR·모터 상태도 시각화/모델 기반으로, 실물 운용 인증이 아닙니다.",
+                "Route illustrations are shown separately from verified trial replays. H1 rigging uses the v1.2.13-a MuJoCo record; continuity into the full-move route is unverified. Camera, LiDAR and motor states are visualized/model-based, not real-hardware qualification."
               )}
             </p>
           </div>
@@ -545,7 +553,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
         </div>
 
         {/* 3D WebGL Viewer Stage */}
-        <div className={s.stageWrap} ref={hostRef}>
+        <div className={recordedRigging ? `${s.stageWrap} ${s.recordedRiggingWrap}` : s.stageWrap} ref={hostRef}>
           {route && !failed &&
             createElement("journey-viewer", {
               key: `${from}-${to}-${truckIdx}-${ladder}-${obstacleMode}-${obstacleSeed}-${attempt}`,
@@ -562,6 +570,24 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
               "data-obstacle-seed": obstacleMode === "random" ? String(obstacleSeed) : "fixed",
               "data-view": viewMode === "module" ? "module" : undefined,
             })}
+
+          {recordedRigging && (
+            <div className={s.recordedRigging}>
+              <p>{t(
+                "검증된 v1.2.13-a MuJoCo H1 체결 기록 (35.3초). 전체 이사 경로와의 연속 연결은 검증되지 않았습니다.",
+                "Verified v1.2.13-a MuJoCo H1 rigging record (35.3 s). Its handoff to the full-move route is not validated."
+              )}</p>
+              <p><a href="#mission-1214a">{t("v1.2.14-a 통합 물리 시험 열기","Open the v1.2.14-a integrated physics trial")}</a></p>
+              <StudyView
+                asset="study1213a/erect/0"
+                category="침대"
+                duration={35.3}
+                en={en}
+                label={t("v1.2.13-a H1 침대 체결 물리 기록","v1.2.13-a H1 bed-rigging physics record")}
+                compact
+              />
+            </div>
+          )}
 
           {(!map || !plan) && !failed && (
             <div className={s.stageOverlay}>

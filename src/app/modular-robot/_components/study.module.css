@@ -19,6 +19,7 @@
 .info{gap:6px 22px;color:#626364;font-size:14px;margin:20px 0 14px;font-variant-numeric:tabular-nums}
 .info strong{color:#232526;font-size:16px;font-weight:550}
 .stage{position:relative;background:#f6f6f5;display:grid;place-items:center;height:clamp(360px,59svh,740px);border-radius:18px;overflow:hidden;isolation:isolate}
+.compactStage{height:clamp(320px,50svh,500px);border-radius:0}
 .stage>span,.retry{font-size:14px;color:#666}
 .canvas{position:absolute;inset:0;z-index:-1}
 .canvas canvas{width:100%;height:100%;cursor:grab;touch-action:none;animation:appear .35s ease-out}

@@ -4,6 +4,7 @@ import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
 import {BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3,X} from "lucide-react";
 import {BedroomRenders} from "./FullMove";
 import Study1213a,{Results1213a} from "./Study1213a";
+import Study1214a from "./Study1214a";
 import Study1212a from "./Study1212a";
 import Study1211,{Results1211} from "./Study1211";
 import Study1210,{Results1210} from "./Study1210";
@@ -39,7 +40,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
   };
   useEffect(()=>{
     const reveal=()=>{
-      const hash=location.hash.slice(1),isTrial=hash==="motion"||hash==="v1212a"||hash==="v1213a",idx=keys.indexOf(isTrial?"latest":hash);
+      const hash=location.hash.slice(1),isTrial=["motion","v1212a","v1213a","mission-1214a"].includes(hash),idx=keys.indexOf(isTrial?"latest":hash);
       if(idx<0)return;
       if(hash==="v1212a")showPrior12a(true);
       if(hash==="motion")showPrior11(true);
@@ -55,7 +56,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
   const close=()=>{
     buttons.current[active]?.focus({preventScroll:true});
     open(-1);target.current="";
-    if([...keys,"motion","v1212a","v1213a"].includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);
+    if([...keys,"motion","v1212a","v1213a","mission-1214a"].includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);
   };
   return <div className={c.dock} onKeyDown={e=>{if(e.key==="Escape"&&active!==-1&&!e.defaultPrevented)close()}}>
     <div className={c.icons} role="group" aria-label={en?"Research":"연구 자료"}>
@@ -76,6 +77,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
           <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
           {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
             active===1?<section id="latest">
+              <Study1214a en={en} compact/>
               <Results1213a en={en}/>
               <section id="v1213a" style={{scrollMarginTop:100}}><Study1213a en={en}/></section>
               <details id="v1212a" style={{scrollMarginTop:100}} className={z.archive} onToggle={e=>showPrior12a(e.currentTarget.open)} open={prior12a}>

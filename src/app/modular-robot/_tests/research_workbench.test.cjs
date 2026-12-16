@@ -304,9 +304,40 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     assert.deepEqual(actions.slice(0, 4), ['pickupApproach', 'helperRigging', 'floorLift', 'bedroom']);
     assert.deepEqual(actions.slice(-3), ['roomSettle', 'helperUnrig', 'roomRelease']);
     assert.ok(info.drive.events.some(e => e.zone === 'corridor'));
-
     const helper = view.scene.children.find(c => c.name === 'helper-h1');
     assert.ok(helper, 'Articulated helper robot H1 is mounted in scene');
+    const plate = view.scene.getObjectByName('origin-transfer-plate');
+    const apron = view.scene.getObjectByName('origin-apron');
+    const tray = view.scene.getObjectByName('ladder-transfer-tray');
+    const boxOf = mesh => {
+      mesh.updateWorldMatrix(true, true);
+      return new T.Box3().setFromObject(mesh);
+    };
+    const topOf = mesh => boxOf(mesh).max.z;
+    const chapterAt = action => info.source.find(c => c.action === action).time;
+    const sideLiftStart = chapterAt('sideLift'), loadStart = chapterAt('load');
+    let held;
+    for (const time of [sideLiftStart + .2, sideLiftStart + 2, chapterAt('lower') + 1, 57, loadStart - .04, loadStart, loadStart + 1.2]) {
+      draw(time);
+      const pose = info.helperAt(time).pose;
+      const footprint = boxOf(helper);
+      const surface = boxOf(apron);
+      const plateBox = boxOf(plate);
+      assert.equal(helper.visible, true);
+      assert.equal(pose.reason, 'origin-apron');
+      assert.ok(Math.abs(footprint.min.z - surface.max.z) < 1e-6, `H1 wheels contact the apron at ${time}s`);
+      assert.ok(footprint.min.x > plateBox.max.x && footprint.max.x < surface.max.x);
+      assert.ok(footprint.min.y > surface.min.y && footprint.max.y < surface.max.y);
+      if (held) assert.ok(helper.position.distanceTo(held) < 1e-6);
+      held = helper.position.clone();
+    }
+    draw(sideLiftStart + .2);
+    const upperPlate = topOf(plate);
+    assert.ok(Math.abs(topOf(tray) - upperPlate) < 1e-6, 'Ladder tray and side-lift plate align at lateral transfer');
+    draw(sideLiftStart + 2);
+    assert.ok(Math.abs(topOf(plate) - upperPlate) < 1e-6, 'Side lift is a horizontal transfer at fixed support height');
+    draw(57);
+    assert.ok(Math.abs(topOf(plate) - 1.04) < 1e-6, 'Lower plate stays at Mighty truck deck height at 0:57');
     const cargo = view.scene.children.find(c => c.children.length === 15);
     assert.ok(cargo, 'Rig 15 bodies present');
     const carrier = cargo.children[0];
@@ -321,6 +352,39 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     const clamp0 = bed.children.find(m => m.name === 'clamp0');
     const clamp1 = bed.children.find(m => m.name === 'clamp1');
     assert.ok(tie && top0 && top1 && clamp0 && clamp1, 'Tie bar, straps & clamps indexed');
+
+    let previousHelperPose = null;
+    let previousHelperTime = null;
+    for (let time = 0.016; time < 8.0; time += 0.016) {
+      const sampleTime = info.drive.sample(time).time;
+      const pose = info.helperAt(time).pose;
+      if (!pose.visible) {
+        previousHelperPose = null;
+        previousHelperTime = null;
+        continue;
+      }
+      if (previousHelperPose) {
+        const stepDistance = Math.hypot(
+          pose.x - previousHelperPose.x,
+          pose.y - previousHelperPose.y,
+          pose.z - previousHelperPose.z,
+        );
+        const elapsed = sampleTime - previousHelperTime;
+        assert.ok(
+          stepDistance <= 1.075 * elapsed + 0.0001,
+          `H1 jumps ${stepDistance.toFixed(3)}m between visible poses at ${time.toFixed(2)}s`,
+        );
+        assert.ok(
+          Math.abs(Math.atan2(
+            Math.sin(pose.yaw - previousHelperPose.yaw),
+            Math.cos(pose.yaw - previousHelperPose.yaw),
+          )) <= 3.625 * elapsed + 0.0001,
+          `H1 snaps its heading at ${time.toFixed(2)}s`,
+        );
+      }
+      previousHelperPose = pose;
+      previousHelperTime = sampleTime;
+    }
 
     // 1. pickupApproach (t=0.1s): H1 approaches bed, pods split outward, tie & straps hidden, columns clear mattress
     draw(0.1);
@@ -349,6 +413,18 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     assert.equal(tie.visible, true);
     assert.equal(top0.visible, true, 'Strap 0 wraps in second subphase');
     assert.equal(top1.visible, false, 'Strap 1 waits until third subphase');
+
+    draw(5.1);
+    const strapTarget = info.helperAt(5.1).pose;
+    assert.ok(strapTarget.target && strapTarget.targetBlend > 0.99, 'H1 has an active strap target');
+    helper.updateMatrixWorld(true);
+    const fingerL = helper.getObjectByName('h1_finger_L').getWorldPosition(new T.Vector3());
+    const fingerR = helper.getObjectByName('h1_finger_R').getWorldPosition(new T.Vector3());
+    const jawCenter = fingerL.add(fingerR).multiplyScalar(0.5);
+    assert.ok(
+      jawCenter.distanceTo(new T.Vector3(strapTarget.target.x, strapTarget.target.y, strapTarget.target.z)) < 1e-5,
+      'H1 gripper jaw center stays aligned to the moving strap target',
+    );
 
     // Step 2c (t=7.95s, end of helperRigging): both straps & clamps engaged before floorLift starts
     draw(7.95);
@@ -413,6 +489,18 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
   } finally {
     restoreFetch();
   }
+});
+
+test('H1 yields when a moving obstacle reaches its held pose between replay checkpoints', async () => {
+  const { helperTrack } = await import(path.join(WEBSITE, 'public/modular-robot/helper-clearance.js'));
+  const sample = time => ({ time, pose: { x: time, y: 0, z: 0, yaw: 0, slideZ: .68, reach: 0,
+    gripOpen: .85, wheelAngle: 0, scanAngle: 0, visible: true } });
+  const track = helperTrack(sample, (pose, frame) => frame.time >= .025 && pose.x < .05 ? 'bed' : null);
+  assert.equal(track('staging', 0, .015).pose.visible, true);
+  const obstructed = track('staging', 0, .03);
+  assert.equal(obstructed.pose.visible, false);
+  assert.equal(obstructed.reason, 'bed');
+  assert.equal(track('staging', 0, .015).pose.visible, true, 'Seeking back restores the clear pose');
 });
 
 test('header navigation has no trailing-slash /modular-robot/research/ links and uses categorized groups', () => {
