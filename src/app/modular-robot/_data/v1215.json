@@ -1,0 +1,746 @@
+{
+  "version": "1.2.15",
+  "rows": [
+    {
+      "id": "f003_pinned_fixture",
+      "kind": "task_success",
+      "status": "DELIVERED_FIXTURE",
+      "expected": "DELIVERED_FIXTURE",
+      "passed": true,
+      "asset": "study1215/fastening/0",
+      "duration": 89.13,
+      "frames": 1784,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 11.69,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 15.74,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 16.02,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 17.42,
+          "phase": "TENSION_STRAP_LEFT"
+        },
+        {
+          "time": 18.03,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 20.03,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 24.12,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 24.4,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 25.8,
+          "phase": "TENSION_STRAP_RIGHT"
+        },
+        {
+          "time": 26.41,
+          "phase": "CLEAR_ARM"
+        },
+        {
+          "time": 30.23,
+          "phase": "FLOOR_LIFT"
+        },
+        {
+          "time": 32.13,
+          "phase": "BED_UPRIGHT"
+        },
+        {
+          "time": 34.43,
+          "phase": "SET_TRANSPORT_HEIGHT"
+        },
+        {
+          "time": 35.83,
+          "phase": "OPEN_LIFT_DOORS"
+        },
+        {
+          "time": 38.13,
+          "phase": "WAIT_APERTURE"
+        },
+        {
+          "time": 42.66,
+          "phase": "BOARD_LIFT"
+        },
+        {
+          "time": 50.66,
+          "phase": "CLOSE_LIFT_DOORS"
+        },
+        {
+          "time": 52.86,
+          "phase": "WAIT_CLOSED"
+        },
+        {
+          "time": 57.43,
+          "phase": "LOWER_LIFT_DECK"
+        },
+        {
+          "time": 60.93,
+          "phase": "TRANSFER_TO_DOCK"
+        },
+        {
+          "time": 66.23,
+          "phase": "TRUCK_ACCELERATION_SURROGATE"
+        },
+        {
+          "time": 72.23,
+          "phase": "ARRIVAL_DOCK"
+        },
+        {
+          "time": 76.63,
+          "phase": "RAISE_RECEIVING_DECK"
+        },
+        {
+          "time": 80.13,
+          "phase": "RAISE_TO_LOWER_BED"
+        },
+        {
+          "time": 81.73,
+          "phase": "LEVEL_BED"
+        },
+        {
+          "time": 84.33,
+          "phase": "SET_DOWN"
+        },
+        {
+          "time": 87.23,
+          "phase": "SLACKEN_STRAPS_ON_SUPPORT"
+        },
+        {
+          "time": 88.53,
+          "phase": "RELEASE_STRAPS_ON_SUPPORT"
+        },
+        {
+          "time": 89.13,
+          "phase": "DELIVERED_FIXTURE"
+        }
+      ],
+      "checkpoints": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.3499999940395355,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.3499999046325684,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.349999904632568,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.599999904632568,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 8.0,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.600000381469727,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.699999809265137,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 11.699999809265137,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 15.75,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 16.049999237060547,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 17.450000762939453,
+          "phase": "TENSION_STRAP_LEFT"
+        },
+        {
+          "time": 18.049999237060547,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 20.049999237060547,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 24.149999618530273,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 24.399999618530273,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 25.799999237060547,
+          "phase": "TENSION_STRAP_RIGHT"
+        },
+        {
+          "time": 26.450000762939453,
+          "phase": "CLEAR_ARM"
+        },
+        {
+          "time": 30.25,
+          "phase": "FLOOR_LIFT"
+        },
+        {
+          "time": 32.150001525878906,
+          "phase": "BED_UPRIGHT"
+        },
+        {
+          "time": 34.45000076293945,
+          "phase": "SET_TRANSPORT_HEIGHT"
+        },
+        {
+          "time": 35.849998474121094,
+          "phase": "OPEN_LIFT_DOORS"
+        },
+        {
+          "time": 38.150001525878906,
+          "phase": "WAIT_APERTURE"
+        },
+        {
+          "time": 42.70000076293945,
+          "phase": "BOARD_LIFT"
+        },
+        {
+          "time": 50.70000076293945,
+          "phase": "CLOSE_LIFT_DOORS"
+        },
+        {
+          "time": 52.900001525878906,
+          "phase": "WAIT_CLOSED"
+        },
+        {
+          "time": 57.45000076293945,
+          "phase": "LOWER_LIFT_DECK"
+        },
+        {
+          "time": 60.95000076293945,
+          "phase": "TRANSFER_TO_DOCK"
+        },
+        {
+          "time": 66.25,
+          "phase": "TRUCK_ACCELERATION_SURROGATE"
+        },
+        {
+          "time": 72.25,
+          "phase": "ARRIVAL_DOCK"
+        },
+        {
+          "time": 76.6500015258789,
+          "phase": "RAISE_RECEIVING_DECK"
+        },
+        {
+          "time": 80.1500015258789,
+          "phase": "RAISE_TO_LOWER_BED"
+        },
+        {
+          "time": 81.75,
+          "phase": "LEVEL_BED"
+        },
+        {
+          "time": 84.3499984741211,
+          "phase": "SET_DOWN"
+        },
+        {
+          "time": 87.25,
+          "phase": "SLACKEN_STRAPS_ON_SUPPORT"
+        },
+        {
+          "time": 88.55000305175781,
+          "phase": "RELEASE_STRAPS_ON_SUPPORT"
+        },
+        {
+          "time": 89.12999725341797,
+          "phase": "DELIVERED_FIXTURE"
+        }
+      ]
+    },
+    {
+      "id": "f003_unseated_pin",
+      "kind": "safety_interlock",
+      "status": "LOCK_SLIP",
+      "expected": "LOCK_SLIP",
+      "passed": true,
+      "asset": "study1215/fastening/1",
+      "duration": 25.05,
+      "frames": 502,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 11.69,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 15.74,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 16.02,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 17.42,
+          "phase": "TENSION_STRAP_LEFT"
+        },
+        {
+          "time": 18.03,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 20.03,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 24.12,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 24.4,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 25.05,
+          "phase": "LOCK_SLIP"
+        }
+      ],
+      "checkpoints": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.3499999940395355,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.3499999046325684,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.349999904632568,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.599999904632568,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 8.0,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.600000381469727,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.699999809265137,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 11.699999809265137,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 15.75,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 16.049999237060547,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 17.450000762939453,
+          "phase": "TENSION_STRAP_LEFT"
+        },
+        {
+          "time": 18.049999237060547,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 20.049999237060547,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 24.149999618530273,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 24.399999618530273,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 25.049999237060547,
+          "phase": "LOCK_SLIP"
+        }
+      ]
+    },
+    {
+      "id": "f003_wrong_route",
+      "kind": "safety_interlock",
+      "status": "STRAP_PATH",
+      "expected": "STRAP_PATH",
+      "passed": true,
+      "asset": "study1215/fastening/2",
+      "duration": 18.03,
+      "frames": 362,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 11.69,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 15.74,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 16.02,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 17.42,
+          "phase": "TENSION_STRAP_LEFT"
+        },
+        {
+          "time": 18.03,
+          "phase": "CHECK_STRAP_PATH"
+        },
+        {
+          "time": 18.03,
+          "phase": "STRAP_PATH"
+        }
+      ],
+      "checkpoints": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.3499999940395355,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.3499999046325684,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.349999904632568,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.599999904632568,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 8.0,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.600000381469727,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.699999809265137,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 11.699999809265137,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 15.75,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 16.049999237060547,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 17.450000762939453,
+          "phase": "TENSION_STRAP_LEFT"
+        },
+        {
+          "time": 18.030000686645508,
+          "phase": "STRAP_PATH"
+        }
+      ]
+    },
+    {
+      "id": "f003_stalled_screw",
+      "kind": "safety_interlock",
+      "status": "STALLED_TAKEUP",
+      "expected": "STALLED_TAKEUP",
+      "passed": true,
+      "asset": "study1215/fastening/3",
+      "duration": 28.3,
+      "frames": 567,
+      "events": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.35,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.35,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.31,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.59,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 7.99,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.59,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.69,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 11.69,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 15.74,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 16.02,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 17.42,
+          "phase": "TENSION_STRAP_LEFT"
+        },
+        {
+          "time": 18.03,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 20.03,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 24.12,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 24.4,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 25.8,
+          "phase": "TENSION_STRAP_RIGHT"
+        },
+        {
+          "time": 28.3,
+          "phase": "STALLED_TAKEUP"
+        }
+      ],
+      "checkpoints": [
+        {
+          "time": 0.0,
+          "phase": "FLOOR_REST"
+        },
+        {
+          "time": 0.3499999940395355,
+          "phase": "APPROACH_BAR"
+        },
+        {
+          "time": 2.3499999046325684,
+          "phase": "PRESS_BAR"
+        },
+        {
+          "time": 6.349999904632568,
+          "phase": "LOCK_BAR"
+        },
+        {
+          "time": 6.599999904632568,
+          "phase": "RETRACT_BAR"
+        },
+        {
+          "time": 8.0,
+          "phase": "PULL_TEST"
+        },
+        {
+          "time": 8.600000381469727,
+          "phase": "TOUCH_PADS"
+        },
+        {
+          "time": 9.699999809265137,
+          "phase": "APPROACH_STRAP_LEFT"
+        },
+        {
+          "time": 11.699999809265137,
+          "phase": "PRESS_STRAP_LEFT"
+        },
+        {
+          "time": 15.75,
+          "phase": "LOCK_STRAP_LEFT"
+        },
+        {
+          "time": 16.049999237060547,
+          "phase": "RETRACT_STRAP_LEFT"
+        },
+        {
+          "time": 17.450000762939453,
+          "phase": "TENSION_STRAP_LEFT"
+        },
+        {
+          "time": 18.049999237060547,
+          "phase": "APPROACH_STRAP_RIGHT"
+        },
+        {
+          "time": 20.049999237060547,
+          "phase": "PRESS_STRAP_RIGHT"
+        },
+        {
+          "time": 24.149999618530273,
+          "phase": "LOCK_STRAP_RIGHT"
+        },
+        {
+          "time": 24.399999618530273,
+          "phase": "RETRACT_STRAP_RIGHT"
+        },
+        {
+          "time": 25.799999237060547,
+          "phase": "TENSION_STRAP_RIGHT"
+        },
+        {
+          "time": 28.299999237060547,
+          "phase": "STALLED_TAKEUP"
+        }
+      ]
+    }
+  ],
+  "sha256": "ed14540762bbe012b74f1fa3e7eae4777990819b47b4dd0c8e00a6ac10c0beb6"
+}

@@ -7,7 +7,7 @@ import {Cameras,type Capture} from "./SensorViews";
 import Telemetry from "./Telemetry";
 import c from "./study.module.css";
 
-type MissionSample={deckHeight:number;leftTension:number;rightTension:number};
+type MissionSample={deckHeight:number;leftTension:number;rightTension:number;hardware?:number[]};
 type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void;capture?:Capture;mission?:(time:number)=>MissionSample};
 const stages:Record<string,string>={
   wait_door:"문 개방 대기",wait_obstacle:"간섭 앞 대기",crossing:"문 통과",clear:"이격 확인",
@@ -95,7 +95,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=1214a";
+    const path="/modular-robot/study-v126.js?v=1215";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);

@@ -1,9 +1,6 @@
 "use client";
 
 import {useEffect,useRef,type MouseEvent} from "react";
-import v1213a from "../_data/v1213a.json";
-import v1211 from "../_data/v1211.json";
-import summary from "../_data/v1210.json";
 import Help from "./Help";
 import {introMotion} from "./introMotion";
 import c from "./experience.module.css";
@@ -144,8 +141,8 @@ export default function Intro({en}:{en:boolean}) {
         <h1>{t("이 가구, 승강기에","Will it fit")}<br/>{t("들어갈까요?","in the lift?")}</h1>
         <p>{t("이삿날 들고 나가기 전에, 우리 팀이 옮길 가구와 단지를 골라 경로를 확인해 보세요.","Check the route for your crew’s furniture and building before moving day.")}</p>
         <small>{t(
-          `1.2.13-a H1 자율 체결·91.6° 기립·운반 ${v1213a.passed}/${v1213a.runs} · 0.5 ms 2/2 · 장애물 339동작(P0·P1·P2)`,
-          `1.2.13-a H1 autonomous rigging, 91.6° lift & carry ${v1213a.passed}/${v1213a.runs} · 0.5 ms 2/2 · 339 obstacle motions (P0–P2)`
+          "v1.2.15 H1 스트랩 단자 삽입·잠금 모의시험 · 장애물 P0–P4",
+          "v1.2.15 H1 strap terminal insertion and lock simulation · P0–P4 obstacles"
         )}</small>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
@@ -154,10 +151,10 @@ export default function Intro({en}:{en:boolean}) {
             if(form)form.open=true;
           }}>{t("우리 팀과 비교","Compare crew time")}</a>
           <Help floating label={t("들소 소개","About Deulso")}>
-            <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다. H1 보조 로봇의 자율 체결 방향을 기준으로 포장과 배치 효율을 현장에서 검증할 예정입니다.","Deulso is a modular carrier with H1 autonomous rigging in development for moving crews, reducing the manual strain of uprighting and moving heavy furniture.")}</p>
+            <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다.","Deulso is a modular carrier in development to reduce the manual work of lifting and moving beds.")}</p>
             <p>{t(
-              `1.2.13-a에서는 해시 동결 MuJoCo 4.1.0 물리(${v1213a.verification.frames.toLocaleString("en-US")}프레임 독립 감사 불일치 0건)에서 노이즈 EMA 필터 기반 H1 자율 체결, freejoint 69 kg 침대 91.6° 기립, 기립 4모듈 은마·타워팰리스 통과(${v1213a.passed}/${v1213a.runs}), 타이바/스트랩 제거 대조군(${v1213a.byCategory.physical_ablation.matched}/${v1213a.byCategory.physical_ablation.total})을 검증했습니다. (1.2.11 ${v1211.coBoarding.passed}/${v1211.coBoarding.total} · 1.2.10 ${summary.full}건 · P0–P2 장애물 339동작 반영)`,
-              `Study 1.2.13-a verified noisy EMA-filtered H1 autonomous rigging, freejoint 69 kg 91.6° upright bed erection, upright 4-pod Eunma & Tower Palace transit (${v1213a.passed}/${v1213a.runs} hash-frozen MuJoCo 4.1.0, ${v1213a.verification.frames.toLocaleString("en-US")} audited frames, zero disagreements), and fastener ablations (${v1213a.byCategory.physical_ablation.matched}/${v1213a.byCategory.physical_ablation.total}), alongside 1.2.11 (${v1211.coBoarding.passed}/${v1211.coBoarding.total}), 1.2.10 (${summary.full} runs), and 339 P0–P2 obstacle motions.`
+              "v1.2.15 시험에서는 H1 손이 가이드 안의 금속 탭을 밀고, 잠금핀을 꽂은 뒤 전동 조임 장치로 웨빙을 당겨 장력을 확인합니다. 이사 경로에는 P0–P2 동작을 사용합니다. P3 차단기와 P4 케이블 덮개는 연구실에서 재생할 수 있습니다.",
+              "In the v1.2.15 fixture, H1 pushes a captive metal terminal into its seat. A locking pin engages, then a motor pulls the webbing and the controller checks tension. The route uses P0–P2 motions. The research lab also includes P3 barrier and P4 cable-cover replays."
             )}</p>
             <p>{t("1.2.8 벨트 구동 모듈의 외피를 렌더링했습니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","This render shows the 1.2.8 belt-driven pod. Finishes and movement are illustrative, pending assembly.")}</p>
           </Help>

@@ -7,6 +7,7 @@ import bench from "../_data/research_bench.json";
 import v1210 from "../_data/v1210.json";
 import detailJson from "../_data/detail.json";
 import Study1214a from "../_components/Study1214a";
+import Study1215 from "../_components/Study1215";
 import AiCopilotPane, { type AttachedFileItem } from "./AiCopilotPane";
 import DecisionLogPanel from "./DecisionLogPanel";
 import FullMove3DLab, { type LiveLabState } from "./FullMove3DLab";
@@ -296,7 +297,7 @@ export default function ResearchWorkbench() {
           <Link href="/modular-robot" className={s.brand}>
             DEULSO <span>RESEARCH STUDIO</span>
           </Link>
-          <span className={s.verTag}>v1.2.14-a · LAB</span>
+          <span className={s.verTag}>v1.2.15 · LAB</span>
         </div>
         <nav className={s.navRow}>
           <Link href="/modular-robot">{t("연구 홈", "Overview")}</Link>
@@ -335,6 +336,7 @@ export default function ResearchWorkbench() {
 
       <div className={copilotOpen ? s.workspace : s.workspaceCollapsed}>
         <main className={`${s.leftPane} ${mobilePane === "ai" ? s.hiddenMobile : ""}`}>
+          <section className={s.card}><Study1215 en={en}/></section>
           <section className={s.card}><Study1214a en={en} compact/></section>
           <FullMove3DLab
             en={en}

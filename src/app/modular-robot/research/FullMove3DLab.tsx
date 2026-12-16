@@ -5,7 +5,6 @@ import { Camera, Compass, Minus, Pause, Play, Plus, RotateCcw, ShieldAlert, Shuf
 import DriveReport, { driveStatus, type Drive } from "../_components/DriveReport";
 import { Fan, range, type Capture, type Return, type Scan } from "../_components/SensorViews";
 import { englishNames, koreanNames } from "../_components/Truck122";
-import StudyView from "../_components/StudyView";
 import data from "../_data/current";
 import ladderStudy from "../_data/v125.json";
 import { entrances, names } from "../_data/siteNames";
@@ -64,7 +63,7 @@ const CAM_LABELS_KO = ["전방 RGB", "좌측 RGB", "우측 RGB", "후방 RGB"];
 const CAM_LABELS_EN = ["Front RGB", "Left RGB", "Right RGB", "Rear RGB"];
 const ACTIONS: Record<string, [string, string]> = {
   pickupApproach: ["로봇 진입·장착", "Robot approach & dock"],
-  helperRigging: ["H1 골조·끈 결속", "H1 frame & straps"],
+  helperRigging: ["결속 상태에서 대기", "Hold with prepared restraints"],
   floorLift: ["가구 들어올리기", "Initial floor lift"],
   bedroom: ["침실 반출", "Bedroom exit"],
   handoff: ["창문 앞 인계", "Window handoff"],
@@ -94,8 +93,8 @@ const ACTIONS: Record<string, [string, string]> = {
   roomTurn: ["침대 방향 맞춤", "Room turn"],
   roomLevel: ["침대 수평 복원", "Room levelling"],
   roomSettle: ["침대 내려놓기", "Floor set-down"],
-  helperUnrig: ["H1 끈·골조 해체", "H1 unstrap & unrig"],
-  roomRelease: ["하차·장비 분리", "Set-down & undock"],
+  helperUnrig: ["안착 자세 확인", "Check set-down pose"],
+  roomRelease: ["안착 상태 유지", "Hold set-down pose"],
   separate: ["별도 인계", "Separate handoff"],
   entryGap: ["현관 통과 불가", "Facade blocked"],
   levelGap: ["단차 정지", "Level gap stop"],
@@ -132,7 +131,6 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   const hostRef = useRef<HTMLDivElement>(null);
   const camHostRef = useRef<HTMLDivElement>(null);
   const clockRef = useRef(0);
-  const lastChapterRef = useRef<string | null>(null);
   const lastTriggerRef = useRef<string | null>(null);
   const pendingJumpRef = useRef<string | null>(null);
 
@@ -199,7 +197,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       script = document.createElement("script");
       script.type = "module";
       script.dataset.journeyViewer = "true";
-      script.src = "/modular-robot/journey-viewer.js?v=1214a";
+      script.src = "/modular-robot/journey-viewer.js?v=1215";
       script.onerror = () => script?.remove();
       document.body.append(script);
     }
@@ -367,11 +365,6 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
 
   const chapters = plan?.chapters || [];
   const currentChapter = chapters.reduce((v, c) => (c.time <= time ? c.action : v), "pickupApproach");
-  const recordedRigging = currentChapter === "helperRigging";
-  useEffect(() => {
-    if (recordedRigging && lastChapterRef.current !== currentChapter) setPlaying(false);
-    lastChapterRef.current = currentChapter;
-  }, [currentChapter, recordedRigging]);
   const isMacroRoad = currentChapter === "road" || currentChapter.endsWith("Terrain");
   const end = !!plan && time >= duration;
   const spawnedEvents = plan?.drive.events || [];
@@ -400,9 +393,9 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   };
 
   const stageSourceTag = useMemo(() => {
-    if (currentChapter === "helperRigging") return en ? "v1.2.13-a MuJoCo replay · standalone" : "v1.2.13-a MuJoCo 기록 · 독립 시험";
+    if (currentChapter === "helperRigging") return en ? "Prepared restraints · route illustration" : "사전 결속 상태 · 경로 예시";
     if (["pickupApproach", "floorLift", "bedroom"].includes(currentChapter)) return en ? "Origin floor & H1 rig" : "출발 바닥 상차·H1 결속";
-    if (["roomSettle", "helperUnrig", "roomRelease"].includes(currentChapter)) return en ? "Dest. drop & H1 unrig" : "도착 바닥 하차·H1 해체";
+    if (["roomSettle", "helperUnrig", "roomRelease"].includes(currentChapter)) return en ? "Destination set-down" : "도착지 안착";
     if (["handoff", "align", "level", "sill", "window", "ladder", "sideLift", "lower", "stand", "turn", "load", "secure", "open", "unload", "separate"].includes(currentChapter)) {
       return en ? "Handoff stage" : "창호·인계 가정 무대";
     }
@@ -425,8 +418,8 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
             <h1>{t("3D 이사 경로 예시 · 검증 기록 · 센서·모터 랩", "3D Move Route Illustration, Verified Trials & Sensor/Motor Lab")}</h1>
             <p className={s.muted}>
               {t(
-                "이동 경로 예시와 개별 검증 시험 기록을 구분해 재생합니다. H1 체결 구간은 v1.2.13-a MuJoCo 기록이며 전체 이사 경로와의 연속 연결은 검증되지 않았습니다. 카메라·LiDAR·모터 상태도 시각화/모델 기반으로, 실물 운용 인증이 아닙니다.",
-                "Route illustrations are shown separately from verified trial replays. H1 rigging uses the v1.2.13-a MuJoCo record; continuity into the full-move route is unverified. Camera, LiDAR and motor states are visualized/model-based, not real-hardware qualification."
+                "운반 경로는 스트랩이 체결된 상태에서 시작합니다. 체결 동작은 v1.2.15 시험에서 확인할 수 있습니다. 카메라·LiDAR·모터 상태는 모델을 기반으로 표시합니다.",
+                "The route starts with prepared restraints. See v1.2.15 for the fastening trial. Camera, LiDAR and motor readouts are model-based."
               )}
             </p>
           </div>
@@ -553,7 +546,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
         </div>
 
         {/* 3D WebGL Viewer Stage */}
-        <div className={recordedRigging ? `${s.stageWrap} ${s.recordedRiggingWrap}` : s.stageWrap} ref={hostRef}>
+        <div className={s.stageWrap} ref={hostRef}>
           {route && !failed &&
             createElement("journey-viewer", {
               key: `${from}-${to}-${truckIdx}-${ladder}-${obstacleMode}-${obstacleSeed}-${attempt}`,
@@ -571,24 +564,6 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
               "data-view": viewMode === "module" ? "module" : undefined,
             })}
 
-          {recordedRigging && (
-            <div className={s.recordedRigging}>
-              <p>{t(
-                "검증된 v1.2.13-a MuJoCo H1 체결 기록 (35.3초). 전체 이사 경로와의 연속 연결은 검증되지 않았습니다.",
-                "Verified v1.2.13-a MuJoCo H1 rigging record (35.3 s). Its handoff to the full-move route is not validated."
-              )}</p>
-              <p><a href="#mission-1214a">{t("v1.2.14-a 통합 물리 시험 열기","Open the v1.2.14-a integrated physics trial")}</a></p>
-              <StudyView
-                asset="study1213a/erect/0"
-                category="침대"
-                duration={35.3}
-                en={en}
-                label={t("v1.2.13-a H1 침대 체결 물리 기록","v1.2.13-a H1 bed-rigging physics record")}
-                compact
-              />
-            </div>
-          )}
-
           {(!map || !plan) && !failed && (
             <div className={s.stageOverlay}>
               <span>{mapErr ? t("지도 로드 실패", "Map load error") : t("실측 아파트 3D 씬 · 트럭 · 장애물 로드 중...", "Loading real 3D apartment, truck & obstacles...")}</span>
@@ -602,6 +577,10 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
             </div>
           )}
         </div>
+
+        {(["helperRigging","helperUnrig"].includes(currentChapter)) && <p className={s.muted}>
+          <a href="#fastening-1215">{t("v1.2.15 체결 장치와 물리 시험 보기", "View the v1.2.15 fastener and physics trials")}</a>
+        </p>}
 
         {/* Playback & Quick AI Scenario Jumps */}
         <div className={s.playbackRow}>

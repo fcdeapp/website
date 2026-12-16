@@ -154,7 +154,7 @@ function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:
 
 const actions:Record<string,string[]> = {
   pickupApproach:["로봇 진입·장착","Robot approach & dock"],
-  helperRigging:["H1 골조·끈 결속","H1 frame & straps"],
+  helperRigging:["결속 상태에서 대기","Hold with prepared restraints"],
   floorLift:["가구 들어올리기","Initial floor lift"],
   bedroom:["침실 반출","Bedroom exit"],handoff:["장비 인계","Handoff"],align:["위치 정렬","Aligning"],
   level:["수평 복원","Levelling"],sill:["창턱 높이 맞춤","Raising the platform"],window:["창호 통과","Window transfer"],
@@ -172,8 +172,8 @@ const actions:Record<string,string[]> = {
   exit:["승강기 하차","Leaving the lift"],corridor:["복도 이동","Hallway"],receive:["침실 인계","Handoff"],
   arrival:["침실 반입","Bedroom entry"],roomAlign:["실내 위치 정렬","Positioning in the room"],roomTurn:["침대 방향 맞춤","Turning the bed"],
   roomLevel:["침대 수평 복원","Levelling the bed"],roomSettle:["침대 내려놓기","Setting down the bed"],
-  helperUnrig:["H1 끈·골조 해체","H1 unstrap & unrig"],
-  roomRelease:["하차·장비 분리","Set-down & undock"],end:["배치 예시 완료","Placement example complete"],
+  helperUnrig:["안착 자세 확인","Check set-down pose"],
+  roomRelease:["안착 상태 유지","Hold set-down pose"],end:["배치 예시 완료","Placement example complete"],
 };
 const stops=["pickupApproach","helperRigging","floorLift","bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","walkway","levelGap","entryGap","entrance","lobby","board","elevator","arrival","roomSettle","helperUnrig","roomRelease"];
 const site=(id:string)=>data.sites.find(row=>row.site===id)!;
@@ -325,7 +325,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       script=document.createElement("script");
       script.type="module";
       script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js?v=1214a";
+      script.src="/modular-robot/journey-viewer.js?v=1215";
       script.onerror=()=>script?.remove();
       document.body.append(script);
     }
@@ -381,9 +381,9 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     chapter==="window"&&alignment!==null&&alignment<0?t("창 높이 미달 · 가상 인계","Out of reach · assumed handoff"):
     chapter==="window"&&alignment!==null&&alignment>20?t("창 정렬 미달 · 가상 인계","Window misaligned · assumed handoff"):
     chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
-    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="pickupApproach"?t("바닥 진입·도킹 예시 (1.2.11 참조)","Floor approach & dock (1.2.11 ref)"):chapter==="helperRigging"?t("연결 골조·스트랩 결속 예시","Frame and strap rigging illustration"):chapter==="floorLift"?t("초기 바닥 인양 기록","Initial floor lift record"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
-    chapter==="helperUnrig"?(plan?.entryBlocked?t("별도 인계 후 H1 스트랩·골조 해체","Post-handoff H1 unstrap & unrig"):t("H1 보조로봇 스트랩·골조 해체","Helper H1 unstrap & frame disassembly")):
-    (chapter==="roomSettle"||chapter==="roomRelease")?(plan?.entryBlocked?t("별도 인계 후 하차·분리 예시","Post-handoff set-down & undock"):t("바닥 하차·장비 분리 (1.2.11 참조)","Floor set-down & undock (1.2.11 ref)")):
+    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="pickupApproach"?t("바닥 진입·도킹 예시 (1.2.11 참조)","Floor approach & dock (1.2.11 ref)"):chapter==="helperRigging"?t("체결된 장비의 운반 준비 자세","Prepared restraints for transport"):chapter==="floorLift"?t("초기 바닥 인양 기록","Initial floor lift record"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
+    chapter==="helperUnrig"?t("안착 자세 유지","Hold set-down pose"):
+    (chapter==="roomSettle"||chapter==="roomRelease")?(plan?.entryBlocked?t("별도 인계 후 안착 예시","Post-handoff set-down"):t("바닥 안착","Floor set-down")):
     placing?t("반입 경로 예시","Planned placement"):
     chapter==="dispatch"?t("출구 방향 정차 가정","Staged facing exit"):
     chapter==="departure"||chapter==="approach"?entrances[chapter==="departure"?from:to][Number(en)]:
@@ -442,6 +442,9 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
         {[.5,1,2,4].map(v=><option value={v} key={v}>{v}×</option>)}
       </select>
     </div>
+    {plan&&["helperRigging","helperUnrig"].includes(chapter)&&<p>
+      <a href="/modular-robot/research#fastening-1215">{t("v1.2.15 체결·해제 시험 보기","View the v1.2.15 fastening and release trial")}</a>
+    </p>}
     {plan&&<FullMoveAutonomy
       en={en}
       capture={plan.capture}

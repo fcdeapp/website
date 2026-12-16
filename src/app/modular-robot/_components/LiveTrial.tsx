@@ -39,7 +39,7 @@ export default function LivePanel({en,initialSite}:{en:boolean;initialSite:strin
       <div className={c.switcher}>
         <button aria-pressed={mode==="sense"} onClick={()=>select("sense")}>{t("센서 자율주행","Sensor drive")}</button>
         <button aria-pressed={mode==="v1210"||mode==="current"||mode==="previous"} onClick={()=>select("v1210")}>{t("승강기 진입 기록","Lift entry replay")}</button>
-        <button aria-pressed={mode==="p0"} onClick={()=>select("p0")}>{t("장애물 데이터셋 (339)","Obstacle datasets (339)")}</button>
+        <button aria-pressed={mode==="p0"} onClick={()=>select("p0")}>{t("장애물 데이터셋 P0–P4","Obstacle datasets P0–P4")}</button>
         <button aria-pressed={mode==="scout"} onClick={()=>select("scout")}>{t("H1 자율주행 기록","H1 driving replays")}</button>
       </div>
     </div>

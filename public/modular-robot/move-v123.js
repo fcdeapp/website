@@ -622,13 +622,11 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   }
   const liftEnd=clamp(lastStage0Time/5,0.5,Math.max(0.5,first.duration-0.5));
   const approachDuration=2.6;
-  const rigDuration=5.4;
-  const prepDuration=approachDuration+rigDuration;
+  const preparedHoldDuration=5.4;
+  const prepDuration=approachDuration+preparedHoldDuration;
   const originEnd=prepDuration+first.duration;
   const arrival=originEnd+path.duration;
   const duration=arrival+entry.duration;
-  const unrigStartAbs=entry.unrigStart===null?Infinity:arrival+entry.unrigStart;
-  const releaseStartAbs=entry.releaseStart===null?Infinity:arrival+entry.releaseStart;
   const originChapters=[
     {action:'pickupApproach',time:0},
     {action:'helperRigging',time:approachDuration},
@@ -642,49 +640,13 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   ];
   const firstBoxes=roomStaticBoxes(first),lastBoxes=roomStaticBoxes(last);
   const scratch=Array.from({length:16},()=>new T.Group());
-  const approachAxis=new T.Vector3(0,1,0),approachQuat=new T.Quaternion(),podFwd=new T.Vector3(),splitAxisX=new T.Vector3();
-  const isWheel=i=>i>2&&i<14&&i%3!==2;
+  const splitAxisX=new T.Vector3();
   const roomWallsOnly=(boxes,floorZ=0)=>boxes.filter(b=>{
     const z0=b.min.z-floorZ,z1=b.max.z-floorZ;
     if(z1<0.08||z0>1.45)return false;
     if((z1-z0)<0.06&&(b.max.x-b.min.x)>2.0)return false;
     return true;
   });
-  function computeSplitClearance(sampleFn,sampleAt,boxes,floorZ=0){
-    sampleFn(scratch,sampleAt);
-    const frame=scratch[1];
-    const cx=frame.position.x,cy=frame.position.y;
-    splitAxisX.set(1,0,0).applyQuaternion(frame.quaternion).setZ(0);
-    if(splitAxisX.lengthSq()<1e-6)splitAxisX.set(1,0,0);
-    else splitAxisX.normalize();
-    const ux=splitAxisX.x,uy=splitAxisX.y,vx=-uy,vy=ux;
-    const walls=roomWallsOnly(boxes,floorZ);
-    const sweepEnd=sign=>{
-      let maxClear=0;
-      for(let step=1;step<=28;step++){
-        const d=step*0.02;
-        let blocked=false;
-        for(const lxOff of [0.0,-0.15,-0.30]){
-          for(const ly of [-0.23,0.0,0.23]){
-            const lx=sign*(1.136+d+lxOff);
-            const wx=cx+lx*ux+ly*vx,wy=cy+lx*uy+ly*vy;
-            for(const b of walls){
-              if(wx>=b.min.x-0.04&&wx<=b.max.x+0.04&&wy>=b.min.y-0.04&&wy<=b.max.y+0.04){
-                blocked=true;
-                break;
-              }
-            }
-            if(blocked)break;
-          }
-          if(blocked)break;
-        }
-        if(blocked)break;
-        maxClear=d;
-      }
-      return maxClear;
-    };
-    return [sweepEnd(-1),sweepEnd(1)];
-  }
   function computeHelperSide(sampleFn,sampleAt,boxes,floorZ=0){
     sampleFn(scratch,sampleAt);
     const frame=scratch[1];
@@ -725,115 +687,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     const ly=sign*(0.78+clamp(bestClear-0.025,0.305,0.34));
     return {cx,cy,cz,yaw,ux,uy,vx,vy,sign,ly,bestClear};
   }
-  const originSplit=computeSplitClearance((b,at)=>first.sample(b,at),0,firstBoxes,first.offset[2]);
   const destClearanceAt=entry.unrigStart??entry.duration;
-  const destSplit=computeSplitClearance((b,at)=>entry.sample(b,at),destClearanceAt,lastBoxes,last.offset[2]);
   const originHelper=computeHelperSide((b,at)=>first.sample(b,at),0,firstBoxes,first.offset[2]);
   const destHelper=computeHelperSide((b,at)=>entry.sample(b,at),destClearanceAt,lastBoxes,last.offset[2]);
-  function indexRigSplitParts(bodies){
-    const leftFrame=[],rightFrame=[],leftCradle=[],rightCradle=[];
-    let tie=null;
-    for(const mesh of bodies[1].children){
-      if(mesh.name==='tie')tie={mesh,baseScaleX:mesh.scale.x||1};
-      else if(mesh.position.x<-0.5)leftFrame.push({mesh,baseX:mesh.position.x,baseZ:mesh.position.z});
-      else if(mesh.position.x>0.5)rightFrame.push({mesh,baseX:mesh.position.x,baseZ:mesh.position.z});
-    }
-    for(const mesh of bodies[14].children){
-      if(mesh.position.x<-0.5)leftCradle.push({mesh,baseX:mesh.position.x,baseZ:mesh.position.z});
-      else if(mesh.position.x>0.5)rightCradle.push({mesh,baseX:mesh.position.x,baseZ:mesh.position.z});
-    }
-    const makeStrap=idx=>{
-      let top=null,clampMesh=null;
-      const edges=[];
-      for(const mesh of bodies[15].children){
-        if(mesh.name===`clamp${idx}`)clampMesh=mesh;
-        else if(mesh.name===`webbing_top${idx}`){
-          top={mesh,basePosY:mesh.position.y,baseScaleY:mesh.scale.y||1};
-        }else if(mesh.name&&mesh.name.startsWith(`webbing_edge${idx}_`)){
-          edges.push({mesh,basePosZ:mesh.position.z,baseScaleZ:mesh.scale.z||1});
-        }
-      }
-      return {top,edges,clampMesh};
-    };
-    return {
-      leftFrame,rightFrame,leftCradle,rightCradle,tie,
-      strap0:makeStrap(0),strap1:makeStrap(1),
-    };
-  }
-  function applyStrapState(strap,frac,helperSign){
-    const f=clamp(frac,0,1);
-    if(strap.top){
-      const vis=f>0.01;
-      strap.top.mesh.visible=vis;
-      if(vis){
-        const sy=clamp(f/0.72,0.05,1);
-        strap.top.mesh.scale.y=strap.top.baseScaleY*sy;
-        strap.top.mesh.position.y=strap.top.basePosY+helperSign*0.781*(1-sy);
-      }
-    }
-    for(const edge of strap.edges){
-      const vis=f>0.45;
-      edge.mesh.visible=vis;
-      if(vis){
-        const sz=clamp((f-0.45)/0.40,0.05,1);
-        edge.mesh.scale.z=edge.baseScaleZ*sz;
-        edge.mesh.position.z=edge.basePosZ+0.155*(1-sz);
-      }
-    }
-    if(strap.clampMesh)strap.clampMesh.visible=f>0.80;
-  }
-  function applyRigSplit(bodies,parts,d0,d1,cradleDrop,tieFrac,strap0Frac,strap1Frac,helperSign=1){
-    splitAxisX.set(1,0,0).applyQuaternion(bodies[1].quaternion).setZ(0);
-    if(splitAxisX.lengthSq()<1e-6)splitAxisX.set(1,0,0);
-    else splitAxisX.normalize();
-    if(d0>0){
-      for(let i=2;i<=7;i++){
-        bodies[i].position.x-=splitAxisX.x*d0;
-        bodies[i].position.y-=splitAxisX.y*d0;
-        if(isWheel(i)){
-          const pod=bodies[i-(i%3+1)];
-          podFwd.set(1,0,0).applyQuaternion(pod.quaternion);
-          const dot=-splitAxisX.x*podFwd.x-splitAxisX.y*podFwd.y;
-          const sign=Math.abs(dot)>1e-4?Math.sign(dot):1;
-          bodies[i].quaternion.multiply(approachQuat.setFromAxisAngle(approachAxis,sign*d0/0.05));
-        }
-      }
-    }
-    if(d1>0){
-      for(let i=8;i<=13;i++){
-        bodies[i].position.x+=splitAxisX.x*d1;
-        bodies[i].position.y+=splitAxisX.y*d1;
-        if(isWheel(i)){
-          const pod=bodies[i-(i%3+1)];
-          podFwd.set(1,0,0).applyQuaternion(pod.quaternion);
-          const dot=splitAxisX.x*podFwd.x+splitAxisX.y*podFwd.y;
-          const sign=Math.abs(dot)>1e-4?Math.sign(dot):1;
-          bodies[i].quaternion.multiply(approachQuat.setFromAxisAngle(approachAxis,sign*d1/0.05));
-        }
-      }
-    }
-    if(parts){
-      for(const item of parts.leftFrame)item.mesh.position.x=item.baseX-d0;
-      for(const item of parts.rightFrame)item.mesh.position.x=item.baseX+d1;
-      for(const item of parts.leftCradle){
-        item.mesh.position.x=item.baseX-d0;
-        item.mesh.position.z=item.baseZ-cradleDrop;
-      }
-      for(const item of parts.rightCradle){
-        item.mesh.position.x=item.baseX+d1;
-        item.mesh.position.z=item.baseZ-cradleDrop;
-      }
-      if(parts.tie){
-        parts.tie.mesh.visible=tieFrac>0.01;
-        if(parts.tie.mesh.visible){
-          parts.tie.mesh.scale.x=parts.tie.baseScaleX*clamp(tieFrac,0.05,1);
-        }
-      }
-      applyStrapState(parts.strap0,strap0Frac,helperSign);
-      applyStrapState(parts.strap1,strap1Frac,helperSign);
-    }
-  }
-
   let actors=fixedActors;
   let crossings=actors.map(actor=>crossing(actor,{x:liftX,y:apron,z:upper}));
   if(useRandomSeed){
@@ -885,58 +741,11 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     return (t-ramp/2)/(1-ramp);
   };
   const lerpAngle=(a,b,f)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*f;
-  const bodyWorldPt=(body,lx,ly,lz)=>{
-    const v=new T.Vector3(lx,ly,lz).applyQuaternion(body.quaternion).add(body.position);
-    return {x:v.x,y:v.y,z:v.z};
-  };
-  const strapWorldTarget=(body,strapX,frac,sign)=>{
-    if(frac<=0.45){
-      const sy=clamp(frac/0.72,0.05,1);
-      return bodyWorldPt(body,strapX,sign*lerp(0.781,0.66,sy),0.285);
-    }
-    const sz=clamp((frac-0.45)/0.40,0.05,1);
-    return bodyWorldPt(body,strapX,sign*0.781,lerp(0.277,0.06,sz));
-  };
-  function rigState(r){
-    const tieFrac=smooth(clamp((r-0.04)/0.16));
-    const cradleDrop=(1-smooth(clamp((r-0.06)/0.16)))*0.03;
-    const strap0Frac=smooth(clamp((r-0.42)/0.12));
-    const strap1Frac=smooth(clamp((r-0.86)/0.11));
-    return {tieFrac,cradleDrop,strap0Frac,strap1Frac};
-  }
-  function unrigState(r){
-    const strap1Frac=1-smooth(clamp((r-0.04)/0.13));
-    const strap0Frac=1-smooth(clamp((r-0.52)/0.12));
-    const tieFrac=1-smooth(clamp((r-0.85)/0.12));
-    const cradleDrop=smooth(clamp((r-0.90)/0.10))*0.03;
-    return {tieFrac,cradleDrop,strap0Frac,strap1Frac};
-  }
-  function sampleBed(bodies,time,p,parts=null){
-    if(time<approachDuration){
-      first.sample(bodies,0);
-      const u=clamp(time/approachDuration);
-      const factor=1-smooth(u);
-      applyRigSplit(bodies,parts,factor*originSplit[0],factor*originSplit[1],0.03,0,0,0,originHelper.sign);
-    }else if(time<prepDuration){
-      first.sample(bodies,0);
-      const r=clamp((time-approachDuration)/rigDuration);
-      const {tieFrac,cradleDrop,strap0Frac,strap1Frac}=rigState(r);
-      applyRigSplit(bodies,parts,0,0,cradleDrop,tieFrac,strap0Frac,strap1Frac,originHelper.sign);
-    }else if(time<unrigStartAbs){
-      if(time<=originEnd)first.sample(bodies,time-prepDuration);
-      else if(time>=arrival)entry.sample(bodies,time-arrival);
-      else positionRig(bodies,first,last,p,(time-originEnd)/path.duration);
-      applyRigSplit(bodies,parts,0,0,0,1,1,1,1);
-    }else if(time<releaseStartAbs){
-      entry.sample(bodies,time-arrival);
-      const r=clamp((time-unrigStartAbs)/entry.unrigDuration);
-      const {tieFrac,cradleDrop,strap0Frac,strap1Frac}=unrigState(r);
-      applyRigSplit(bodies,parts,0,0,cradleDrop,tieFrac,strap0Frac,strap1Frac,destHelper.sign);
-    }else{
-      entry.sample(bodies,time-arrival);
-      const s=smooth(clamp((time-releaseStartAbs)/entry.releaseDuration));
-      applyRigSplit(bodies,parts,s*destSplit[0],s*destSplit[1],0.03,0,0,0,destHelper.sign);
-    }
+  function sampleBed(bodies,time,p){
+    // This route starts with a prepared load. Keep its recorded restraints attached.
+    if(time<=originEnd)first.sample(bodies,Math.max(0,time-prepDuration));
+    else if(time>=arrival)entry.sample(bodies,time-arrival);
+    else positionRig(bodies,first,last,p,(time-originEnd)/path.duration);
   }
   const bedPt=(info,lx,ly,zOff=0)=>({
     x:info.cx+lx*info.ux+ly*info.vx,
@@ -970,11 +779,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const exteriorDestActions=new Set(['open','unload','platform']);
   const originStepOutCap=Math.max(0,Math.min(0.14,originHelper.bestClear-(Math.abs(originHelper.ly)-0.78)-0.06));
   const destStepOutCap=Math.max(0,Math.min(0.14,destHelper.bestClear-(Math.abs(destHelper.ly)-0.78)-0.06));
-  const destReleaseCap=Math.max(0.02,Math.min(0.22,destHelper.bestClear-(Math.abs(destHelper.ly)-0.78)-0.06));
   function helperPose(time,p,bodies){
     const scanAngle=time*2.2;
     const faceBedOrigin=originHelper.yaw-originHelper.sign*Math.PI/2;
-    const faceBedDest=destHelper.yaw-destHelper.sign*Math.PI/2;
     if(time<approachDuration){
       const u=coastMove(clamp(time/approachDuration),0.15);
       const lx=lerp(0.72,0,u);
@@ -982,41 +789,13 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       return {...pos,yaw:faceBedOrigin,slideZ:0.65,reach:0,gripOpen:0.9,wheelAngle:lx/0.05,scanAngle,visible:true};
     }
     if(time<prepDuration){
-      const r=clamp((time-approachDuration)/rigDuration);
-      const {tieFrac,strap0Frac,strap1Frac}=rigState(r);
-      if(r<0.24){
-        const pos=bedPt(originHelper,0,originHelper.ly);
-        const blend=r<0.05?smooth(r/0.05):r<0.19?1:1-smooth((r-0.19)/0.05);
-        const target=bodyWorldPt(bodies[15],lerp(-0.14,0.14,tieFrac),originHelper.sign*0.765,0.0);
-        return {...pos,yaw:faceBedOrigin,slideZ:0.30,reach:0,gripOpen:lerp(0.85,0.15,blend),wheelAngle:0,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
-      }
-      if(r<0.40){
-        const u=coastMove((r-0.24)/0.16,0.15);
-        const lx=lerp(0,-0.68,u);
-        const pos=bedPt(originHelper,lx,originHelper.ly);
-        return {...pos,yaw:faceBedOrigin,slideZ:lerp(0.30,0.58,u),reach:0,gripOpen:0.85,wheelAngle:lx/0.05,scanAngle,target:null,targetBlend:0,rigging:false,visible:true};
-      }
-      if(r<0.56){
-        const pos=bedPt(originHelper,-0.68,originHelper.ly);
-        const blend=r<0.43?smooth((r-0.40)/0.03):r<0.53?1:1-smooth((r-0.53)/0.03);
-        const target=strapWorldTarget(bodies[15],-0.68,strap0Frac,originHelper.sign);
-        return {...pos,yaw:faceBedOrigin,slideZ:0.58,reach:0,gripOpen:lerp(0.85,0.20,blend),wheelAngle:-0.68/0.05,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
-      }
-      if(r<0.84){
-        const u=coastMove((r-0.56)/0.28,0.12);
-        const lx=lerp(-0.68,0.68,u);
-        const pos=bedPt(originHelper,lx,originHelper.ly);
-        return {...pos,yaw:faceBedOrigin,slideZ:0.58,reach:0,gripOpen:0.85,wheelAngle:lx/0.05,scanAngle,target:null,targetBlend:0,rigging:false,visible:true};
-      }
-      const pos=bedPt(originHelper,0.68,originHelper.ly);
-      const blend=r<0.87?smooth((r-0.84)/0.03):r<0.96?1:1-smooth((r-0.96)/0.04);
-      const target=strapWorldTarget(bodies[15],0.68,strap1Frac,originHelper.sign);
-      return {...pos,yaw:faceBedOrigin,slideZ:0.58,reach:0,gripOpen:lerp(0.85,0.20,blend),wheelAngle:0.68/0.05,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
+      const pos=bedPt(originHelper,0,originHelper.ly);
+      return {...pos,yaw:faceBedOrigin,slideZ:.65,reach:0,gripOpen:.9,wheelAngle:0,scanAngle,visible:true};
     }
     if(time<originEnd){
       const u=coastMove(clamp((time-prepDuration)/Math.min(liftEnd,1.2)),0.2);
       const stepOut=u*originStepOutCap;
-      const pos=bedPt(originHelper,0.68,originHelper.ly+originHelper.sign*stepOut);
+      const pos=bedPt(originHelper,0,originHelper.ly+originHelper.sign*stepOut);
       const watchYaw=originHelper.bestClear>=0.42
         ?Math.atan2(bodies[1].position.y-pos.y,bodies[1].position.x-pos.x)
         :faceBedOrigin;
@@ -1067,47 +846,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       };
     }
     if(time<arrival)return {visible:false};
-    if(time<unrigStartAbs){
-      const pos=bedPt(destHelper,0.68,destHelper.ly+destHelper.sign*destStepOutCap);
-      return {...pos,yaw:faceBedDest,slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:0,scanAngle,visible:true};
-    }
-    if(time<releaseStartAbs){
-      const r=clamp((time-unrigStartAbs)/entry.unrigDuration);
-      const {tieFrac,strap0Frac,strap1Frac}=unrigState(r);
-      if(r<0.20){
-        const stepIn=1-smooth(clamp(r/0.04));
-        const pos=bedPt(destHelper,0.68,destHelper.ly+destHelper.sign*stepIn*destStepOutCap);
-        const blend=r<0.05?smooth((r-0.02)/0.03):r<0.17?1:1-smooth((r-0.17)/0.03);
-        const target=strapWorldTarget(bodies[15],0.68,strap1Frac,destHelper.sign);
-        return {...pos,yaw:faceBedDest,slideZ:0.58,reach:0,gripOpen:lerp(0.85,0.20,blend),wheelAngle:stepIn*destStepOutCap/0.05,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
-      }
-      if(r<0.49){
-        const u=coastMove((r-0.20)/0.29,0.12);
-        const lx=lerp(0.68,-0.68,u);
-        const pos=bedPt(destHelper,lx,destHelper.ly);
-        return {...pos,yaw:faceBedDest,slideZ:0.58,reach:0,gripOpen:0.85,wheelAngle:lx/0.05,scanAngle,target:null,targetBlend:0,rigging:false,visible:true};
-      }
-      if(r<0.67){
-        const pos=bedPt(destHelper,-0.68,destHelper.ly);
-        const blend=r<0.52?smooth((r-0.49)/0.03):r<0.64?1:1-smooth((r-0.64)/0.03);
-        const target=strapWorldTarget(bodies[15],-0.68,strap0Frac,destHelper.sign);
-        return {...pos,yaw:faceBedDest,slideZ:0.58,reach:0,gripOpen:lerp(0.85,0.20,blend),wheelAngle:-0.68/0.05,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
-      }
-      if(r<0.82){
-        const u=coastMove((r-0.67)/0.15,0.12);
-        const lx=lerp(-0.68,0,u);
-        const pos=bedPt(destHelper,lx,destHelper.ly);
-        return {...pos,yaw:faceBedDest,slideZ:lerp(0.58,0.30,u),reach:0,gripOpen:0.85,wheelAngle:lx/0.05,scanAngle,target:null,targetBlend:0,rigging:false,visible:true};
-      }
-      const pos=bedPt(destHelper,0,destHelper.ly);
-      const blend=r<0.85?smooth((r-0.82)/0.03):r<0.96?1:1-smooth((r-0.96)/0.04);
-      const target=bodyWorldPt(bodies[15],lerp(-0.14,0.14,tieFrac),destHelper.sign*0.765,0.0);
-      return {...pos,yaw:faceBedDest,slideZ:0.30,reach:0,gripOpen:lerp(0.85,0.15,blend),wheelAngle:0,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
-    }
-    const v=coastMove(clamp((time-releaseStartAbs)/entry.releaseDuration),0.15);
-    const backOff=v*destReleaseCap;
-    const pos=bedPt(destHelper,0,destHelper.ly+destHelper.sign*backOff);
-    return {...pos,yaw:faceBedDest,slideZ:lerp(0.30,0.68,v),reach:0,gripOpen:0.85,wheelAngle:backOff/0.05,scanAngle,visible:true};
+    const pos=bedPt(destHelper,0.68,destHelper.ly+destHelper.sign*destStepOutCap);
+    return {...pos,yaw:destHelper.yaw-destHelper.sign*Math.PI/2,slideZ:.68,reach:0,
+      gripOpen:.85,wheelAngle:0,scanAngle,visible:true};
   }
   function measure(time,action){
     const p=path.at(time-originEnd);
@@ -1122,19 +863,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         new T.Euler(roll,pitch*Math.PI/180,yaw*Math.PI/180,'ZYX'))};
     }
     sampleBed(scratch,time,p);
-    if(action==='helperRigging'||action==='helperUnrig'){
-      const hp=helperPose(time,p,scratch);
-      const b=hp.target&&hp.targetBlend?clamp(hp.targetBlend):0;
-      const mx=b?lerp(hp.x,hp.target.x,b):hp.x;
-      const my=b?lerp(hp.y,hp.target.y,b):hp.y;
-      const mz=(b?lerp(hp.z,hp.target.z,b):hp.z)+((hp.slideZ??0.68)-0.68)*0.5;
-      const progress=(action==='helperRigging'?(time-approachDuration):(time-unrigStartAbs))*0.02;
-      return {position:new T.Vector3(mx,my,mz+progress),quaternion:new T.Quaternion().setFromAxisAngle(splitAxisX.set(0,0,1),hp.yaw)};
-    }
-    let bodyIdx=15;
-    if(action==='pickupApproach')bodyIdx=originSplit[1]>=originSplit[0]?8:2;
-    else if(action==='roomRelease')bodyIdx=destSplit[1]>=destSplit[0]?8:2;
-    return {position:scratch[bodyIdx].position.clone(),quaternion:scratch[bodyIdx].quaternion.clone()};
+    return {position:scratch[15].position.clone(),quaternion:scratch[15].quaternion.clone()};
   }
   const drive=route?simulate({duration,chapters,measure,crossings,issues:{
     bedroom:!first.info.passed&&'pickup',arrival:entry.blocked&&'placement',
@@ -1149,7 +878,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     const bodies=createRig(view,meta.parts,null,meta.names);
     studioRig(studio)(bodies,meta);
     dressBed(bodies[15],meta);
-    const splitParts=indexRigSplitParts(bodies);
     const helper=createHelperH1();
     view.scene.add(helper.root);
     const checkHelper=helperObstruction(createHelperH1());
@@ -1267,7 +995,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         auxiliary:{
           df1Lifter:{
             active:['pickupApproach','helperRigging','floorLift','bedroom','handoff','receive','roomSettle','helperUnrig','roomRelease'].includes(action),
-            state:stopHandoff?'HOLD_SEPARATE':action==='pickupApproach'?'WEDGE_APPROACH':action==='helperRigging'?'H1_FRAME_STRAP_RIG':action==='floorLift'?'COG_LIFT':action==='bedroom'?'LIFT_CARRY':action==='roomSettle'?'SOFT_TOUCHDOWN':action==='helperUnrig'?'H1_UNSTRAP_UNRIG':action==='roomRelease'?'EXTRACT_UNDOCK':action==='receive'?'LOWER_PLACE':'STANDBY',
+            state:stopHandoff?'HOLD_SEPARATE':action==='pickupApproach'?'WEDGE_APPROACH':action==='helperRigging'?'LOAD_ALREADY_SECURED':action==='floorLift'?'COG_LIFT':action==='bedroom'?'LIFT_CARRY':action==='roomSettle'?'SOFT_TOUCHDOWN':action==='helperUnrig'?'STANDBY':action==='roomRelease'?'STANDBY':action==='receive'?'LOWER_PLACE':'STANDBY',
             forceN:action==='floorLift'?680:action==='roomSettle'?520:(action==='roomRelease'||action==='helperRigging'||action==='helperUnrig')?0:['pickupApproach','bedroom','handoff','receive'].includes(action)?420:0,
           },
           ladderSled:{
@@ -1427,11 +1155,11 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         summaryKo='기준 경로가 단절되거나 간섭이 확인돼 현재 안전 자세에서 정지·별도 인계합니다.';
         summaryEn='Reference path blocked or discontinuous; holding safe pose for separate handoff.';
       }else if(action==='helperRigging'){
-        summaryKo='연결 골조와 스트랩의 체결 순서를 보여 주는 예시입니다. 결속과 기립의 물리 기록은 연구 시험에서 확인할 수 있습니다.';
-        summaryEn='Illustrated tie-bar and strap sequence. The research trials provide the physics replay of rigging and upright lift.';
+        summaryKo='결속된 상태에서 운반을 시작하는 예시입니다. 핀 체결과 장력 조절은 v1.2.15 시험에서 재생합니다.';
+        summaryEn='The route starts with prepared restraints. The v1.2.15 trial shows how the fitting is fastened.';
       }else if(action==='helperUnrig'){
-        summaryKo='바닥에 내려놓은 뒤 스트랩을 풀고 골조를 해체하는 순서의 예시입니다.';
-        summaryEn='Illustrated strap release and frame removal after setting the bed down.';
+        summaryKo='침대는 바닥에 안착한 자세를 유지합니다.';
+        summaryEn='The bed stays in its set-down pose.';
       }else if(isOriginStaging(time,action)){
         summaryKo='화물의 이송을 재생하는 동안 H1은 하부 판 옆 지면에 대기합니다.';
         summaryEn='H1 waits on the apron beside the lift plate during the illustrated cargo transfer.';
@@ -1478,7 +1206,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       from(p.source);
       to(p.destination);
       update(p);
-      sampleBed(bodies,time,p,splitParts);
+      sampleBed(bodies,time,p);
       helper.setPose(opacity>.06?{visible:false}:helperAt(time).pose);
       if(opacity===0&&p.action!=='road'){
         if(p.outbound>0||p.inbound>0){

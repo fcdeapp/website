@@ -1,0 +1,106 @@
+{
+  "version": "0.5.7",
+  "drive": "https://drive.google.com/drive/folders/1wBTACbY_0MU-zgAuLVRcfuoToYQ7Glbs",
+  "sites": {
+    "bangbae_grand_xi": {
+      "archive": "deulso_bangbae_v0.5.7.zip",
+      "sha256": "8b2656a207da3340e2bbc26f3fb073748ba9715b4c897360f7c153703ca2c41c",
+      "model": "deulso_bangbae_v0.5.7/model/bangbae_v057_site.glb",
+      "revision": "r3",
+      "overviewCellM": 1.25,
+      "note": [
+        "어린이집과 108동 앞 놀이터 외곽을 대조한 단지 모델입니다.",
+        "Site model with map-matched outlines for the daycare and the playground by building 108."
+      ],
+      "asset": "site-v057-bangbae_grand_xi",
+      "assetSha256": "d7c9306c9bdd3e29149c315f782680c95221ddb623d347f990e6327d5dfd32ac"
+    },
+    "jamsil": {
+      "archive": "deulso_jamsil_v0.5.7.zip",
+      "sha256": "cd4bcbeb4b4f4b5e9785c9b04d818c021b91d7a87b4bfaf69973d67d13005104",
+      "model": "model/jamsil_v057.glb",
+      "revision": "r4",
+      "note": [
+        "정사영상과 대조한 건물 외곽, 지형, 도로 표식을 표시합니다.",
+        "Building outlines, terrain and road markings reviewed against orthophotos."
+      ],
+      "asset": "site-v057-jamsil",
+      "assetSha256": "f9d89f931a52cda469adabb1470a4532e599595bc6d7a7d1f7318aab697afa7b"
+    },
+    "mokdong": {
+      "archive": "deulso_mokdong_v0.5.7.zip",
+      "sha256": "fe25ad9ec18815eb90cfcf39ee4ed9c2f3620491e8027e9acdd3fdc08d984909",
+      "model": "v057/models/mokdong_district_v057.glb",
+      "revision": "r3",
+      "note": [
+        "주동 34개와 관리동·복지시설동·상가 A/B의 S-Map 외곽을 표시합니다.",
+        "S-Map exteriors of 34 residential buildings, management and welfare buildings, and two retail blocks."
+      ],
+      "asset": "site-v057-mokdong",
+      "assetSha256": "8449caf0d748aa6dd2664a0dbeffff6a0447be1b8dbdfc1675d2c9f3b7964452"
+    },
+    "apgujeong": {
+      "archive": "deulso_apgujeong_v0.5.7_evidence_review.zip",
+      "sha256": "9319d3fb400d5e08656d0e3f23fc5813f3ec9aa0f9096604357eb25b3615607f",
+      "model": "glb/apgujeong_v057_site.glb",
+      "revision": "r3",
+      "overviewCellM": 0.75,
+      "note": [
+        "13개 동의 외벽과 옥상 파라펫, 공공 지도 도로면을 표시합니다.",
+        "Exterior walls and roof parapets of 13 buildings, with road surfaces traced from public mapping."
+      ],
+      "asset": "site-v057-apgujeong",
+      "assetSha256": "09c856291a8df02815435d0536306b0794deef8a12607aa87bf1482d966f3075"
+    },
+    "towerpalace": {
+      "archive": "deulso_towerpalace_v0.5.7_evidence_review.zip",
+      "sha256": "890bf1a3511e259b28ba0f64bd3a149840ad87f3ce4c7e5ee1feade442250e2b",
+      "model": "deulso_towerpalace_v0.5.7_evidence_review/models/towerpalace_v057_current_review.glb",
+      "revision": "r3",
+      "note": [
+        "A~D동과 공공 지도에 기록된 단지 주변 도로·보행 공간을 표시합니다.",
+        "Towers A–D and surrounding roads and pedestrian areas from public maps."
+      ],
+      "asset": "site-v057-towerpalace",
+      "assetSha256": "e4af9a697f5cd5ad1982fec85cee3a93563e19fe4c0e71e748bfdd5085b08f50"
+    },
+    "olympic": {
+      "archive": "deulso_olympic_v0.5.7.zip",
+      "sha256": "7ed20cf2df4e7f62b71d41ea03251d1414adbd0096ac5398f7bf8c2f8e8fed44",
+      "model": "olympic_v057/models/olympic_v057_site_evidence.glb",
+      "revision": "r4",
+      "overviewCellM": 3.0,
+      "note": [
+        "S-Map 지형과 외곽, 지도 교통 시설과 단지 출입구 후보를 표시합니다.",
+        "S-Map terrain and exteriors, mapped traffic features, and entrance candidates."
+      ],
+      "asset": "site-v057-olympic",
+      "assetSha256": "50f8183b8808ddab01d7a6a8e56c9141defedfdf309029382e7e76ad2f5664f0"
+    },
+    "onebailey": {
+      "archive": "deulso_onebailey_v0.5.7_evidence_review.zip",
+      "sha256": "68d963a95c1ada6cce618d786b15644d056666ed18dda98f508a509f29294740",
+      "model": "v057/model/onebailey_v057.glb",
+      "revision": "r4",
+      "overviewCellM": 0.6,
+      "note": [
+        "단지 합본의 건물 위치는 원본을 따릅니다. r4는 위치 비교와 107·110동 사진 입면을 별도 자료로 제공합니다.",
+        "Building positions follow the combined model. Release r4 provides position comparisons and photo facades for buildings 107 and 110 as separate evidence."
+      ],
+      "asset": "site-v057-onebailey",
+      "assetSha256": "36a1090adfa13b945d0b1a822c91848c4b7429d406fd489c1ffde1ce187a8330"
+    },
+    "eunma": {
+      "archive": "eunma_v057_active.zip",
+      "sha256": "13cd6edd63c3087571c606aedbe4c1194eb7ecf2ac82cb4c58f08c691c76b4eb",
+      "model": "EUNMA_V057.glb",
+      "revision": "r4",
+      "note": [
+        "최신 합본의 추정 지형과 2019년 영상에서 읽은 수관 높이를 표시합니다.",
+        "The latest package's terrain estimate and canopy heights derived from 2019 imagery."
+      ],
+      "asset": "site-v057-eunma",
+      "assetSha256": "4a885abdec92c8b777726d7bae0f90a8fce5822fca2752a9645d1e7ebec6436f"
+    }
+  }
+}

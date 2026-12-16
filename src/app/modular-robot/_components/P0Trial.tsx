@@ -4,15 +4,19 @@ import {useEffect,useState} from "react";
 import StudyView from "./StudyView";
 import s from "./live.module.css";
 
-type DatasetId="p0"|"p1"|"p2";
-type Clip={category:string;name_ko:string;person?:string;actor?:string;duration_s:number;samples:number;events?:[number,string][]};
+type DatasetId="p0"|"p1"|"p2"|"p3"|"p4";
+type Clip={category:string;name_ko:string;name_en?:string;person?:string;actor?:string;duration_s:number;samples:number;events?:[number,string][];
+  mode?:string;installation?:string;rateHz?:number;outcome?:string;firstContactS?:number|null;contactPair?:string;overlapMm?:number;
+  brakeS?:number|null;maxTipMm?:number;dimension?:string};
 type Crossing={actor:string;payload:string;delay_s:number;lower_mm:number;load_mm:number;first_lower_s:number|null;first_load_s:number|null};
-type Bundle={version?:string;qa?:Record<string,number|string|boolean>;clips:Record<string,Clip>;crossings?:Crossing[]};
+type Bundle={version?:string;qa?:Record<string,number|string|boolean|number[]>;clips:Record<string,Clip>;crossings?:Crossing[]};
 
 const datasetLabels:Record<DatasetId,[string,string]>={
   p0:["P0 v0.4.0 · 기본 장애물 99동작 (CAD 12종·2,203솔리드)","P0 v0.4.0 · 99 base motions (12 CAD assemblies, 2,203 solids)"],
-  p1:["P1 v0.4.0 · 이동·운반 접촉 100동작 (21모델)","P1 v0.4.0 · 100 transit contacts (21 models)"],
-  p2:["P2 v0.2.0 · 생활환경 행동 140동작 (41모델)","P2 v0.2.0 · 140 living-env behaviors (41 models)"],
+  p1:["P1 v0.5.0 · 이동·운반 접촉 100동작","P1 v0.5.0 · 100 transit motions"],
+  p2:["P2 v0.5.0 · 생활환경 행동 140동작","P2 v0.5.0 · 140 living-environment motions"],
+  p3:["P3 v0.4.0 · BA-01 R02 회전 차단기","P3 v0.4.0 · BA-01 R02 rotating barrier"],
+  p4:["P4 v0.4.0 · CR90C 가동 케이블 덮개","P4 v0.4.0 · CR90C hinged cable cover"],
 };
 
 const groupsByDataset:Record<DatasetId,Record<string,[string,string]>>={
@@ -34,6 +38,8 @@ const groupsByDataset:Record<DatasetId,Record<string,[string,string]>>={
     "생활용품·쓰레기":["생활용품·쓰레기 O01–25","Objects & litter O01–25"],
     "관리·배송 장비":["관리·배송 장비 E01–30","Facility & delivery E01–30"],
   },
+  p3:{"BA-01 R02":["M01 레일 시험","M01 rail trials"]},
+  p4:{},
 };
 
 const actors:Record<string,string>={adult:"성인",broad:"넓은 체형",senior:"고령자",child:"어린이"};
@@ -45,13 +51,18 @@ const motions:Record<string,string[]>={
   G:["Push and hold","Swing shut","Half open","Latch","Auto door","Reopen","Extended hold","Lift opening","Lift closing","Lift reopen"],
   O:["Push parcel","Tip box","Drop from step","Roll can","Tip can","Can at sill","Spin book","Falling book","Bottle","Bottle and can"],
 };
-const defaults:Record<DatasetId,string>={p0:"H01",p1:"A11",p2:"R01"};
+const defaults:Record<DatasetId,string>={p0:"H01",p1:"A11",p2:"R01",p3:"M01_late_parts_load",p4:"H03_loose_held"};
+const installations:Record<string,[string,string]>={secured:["볼트·핀 고정","Bolts and pins fitted"],loose:["핀만 장착","Pins only"],released:["축만 장착","Hinges only"]};
+const policies:Record<string,[string,string]>={held:["일정 추진력","Constant drive"],watch:["30 Hz 감시·제동","30 Hz sensing and braking"]};
+const outcomes:Record<string,[string,string]>={reached:["도달","Reached"],blocked:["차단","Blocked"],contact:["접촉","Contact"],passed:["무접촉 통과","Passed without contact"],incomplete:["무접촉 미통과","Incomplete without contact"]};
 
 function describe(ds:DatasetId,id:string,clip:Clip,en:boolean){
   if(ds==="p0"){
     const who=clip.person?(en?clip.person:actors[clip.person])+" · ":"";
     return id+" · "+who+(en?motions[id[0]]?.[Number(id.slice(1,3))-1]??"Lift button and door":clip.name_ko);
   }
+  if(ds==="p3")return `M01 · ${en?clip.name_en??clip.name_ko:clip.name_ko}`;
+  if(ds==="p4")return `${installations[clip.installation??""]?.[+en]} · ${policies[clip.mode??""]?.[+en]}`;
   const actorTag=clip.actor?`${clip.actor} · `:"";
   return `${id} · ${actorTag}${clip.name_ko}`;
 }
@@ -108,10 +119,18 @@ export default function P0Trial({en}:{en:boolean}){
   if(!bundle||!clip)return <p role="status">{t("장애물 데이터셋을 불러오는 중","Loading obstacle dataset")}</p>;
 
   const clips=Object.entries(bundle.clips);
-  const groups=groupsByDataset[ds];
+  const groups=ds==="p4"
+    ? Object.fromEntries(clips.map(([,row])=>[row.category,[`${row.category} · ${row.name_ko}`,row.category]]))
+    : groupsByDataset[ds];
   const runs=ds==="p0"?(bundle.crossings??[]).filter(r=>r.actor===id):[];
   const contact=(seconds:number|null,mm:number)=>seconds===null?mm.toFixed(1)+" mm":seconds.toFixed(2)+t("초 접촉"," s contact");
   const assetKey=ds==="p0"?`p0/${id}`:`obstacles/${ds}/${id}`;
+  const contactTime=clip.firstContactS;
+  const checkpoints=ds==="p3"||ds==="p4"?[
+    ...(clip.brakeS!=null?[{time:clip.brakeS,label:t("첫 제동","First brake")}]:[]),
+    ...(contactTime!=null?[{time:contactTime,label:t("첫 접촉","First contact")}]:[]),
+  ]:undefined;
+  const qa=bundle.qa;
 
   return <>
     <div className={s.filters}>
@@ -125,11 +144,30 @@ export default function P0Trial({en}:{en:boolean}){
         {clips.filter(([,v])=>v.category===clip.category).map(([k,v])=><option key={k} value={k}>{describe(ds,k,v,en)}</option>)}
       </select>
       <span>
-        v{bundle.version??(ds==="p0"?"0.4.0":ds==="p1"?"0.4.0":"0.2.0")} · {clip.samples} {t("프레임","frames")} · {clip.duration_s.toFixed(2)} s
-        {ds!=="p0"&&bundle.qa&&` · ${t("정적 간섭","Static overlap")} ${bundle.qa.staticOverlaps??0}`}
+        v{bundle.version??"0.4.0"} · {clip.samples} {t("저장 프레임","saved frames")} · {clip.duration_s.toFixed(2)} s
+        {clip.rateHz&&` · ${t("원본 계산","Source solver")} ${clip.rateHz.toLocaleString("en-US")} Hz`}
       </span>
     </div>
-    <StudyView key={assetKey} en={en} asset={assetKey} duration={clip.duration_s} label={describe(ds,id,clip,en)} readout={time=>{
+    {ds==="p1"&&qa&&<p>{t(
+      `휠체어와 유모차의 무인 잠금장치 시험을 추가한 판입니다. 원본 100동작 중 ${qa.updatedMotionContexts}동작의 장비 형상이 갱신됐습니다. 무인 시험에서 잠금핀 최대 변위는 ${qa.servicePinStrokeMm} mm입니다.`,
+      `This release adds unattended wheelchair and stroller lock fixtures. It updates the equipment geometry for ${qa.updatedMotionContexts} of the 100 source motions. Maximum service pin travel was ${qa.servicePinStrokeMm} mm.`)}</p>}
+    {ds==="p2"&&qa&&<p>{t(
+      `140개 기본 동작을 유지했습니다. 별도 빈 대차의 회전 바퀴 잠금 시험은 ${qa.swivelTrials}회와 재시험 ${qa.swivelRetests}회이며, 가까운 짐 접촉 ${qa.swivelNearLoadContacts}회를 기록했습니다.`,
+      `This release retains 140 baseline motions. The separate unoccupied trolley swivel-lock fixture recorded ${qa.swivelNearLoadContacts} near-load contacts across ${qa.swivelTrials} main trials, with ${qa.swivelRetests} reruns.`)}</p>}
+    {ds==="p3"&&qa&&<p>{t(
+      `BA-01 R02를 고정된 1축 레일에서 시험했습니다. ${qa.railTests}회 중 장면 ${qa.changedVerdicts}개의 판정이 이전 차단기와 달라졌습니다. 아래는 M01 다섯 조건의 레일과 차단기 기록이며, 배경 보행자는 표시하지 않습니다.`,
+      `BA-01 R02 was tested on a fixed single-axis rail. ${qa.changedVerdicts} scenes changed verdicts relative to the prior barrier model in a ${qa.railTests}-trial suite. The viewer shows the rail and barrier for five M01 conditions. Background pedestrians are omitted.`)}</p>}
+    {ds==="p4"&&qa&&<p>{t(
+      `CR90C 가상 케이블 보호대와 1축 운반체의 ${qa.jobs}회 시험 중 4,800 Hz의 ${clips.length}건을 재생합니다. 덮개 각도는 중력·외란·접촉으로 계산했습니다. 네 시간 간격 비교에서 ${qa.dimensionHolds}개 조합은 치수 판정을 보류했습니다.`,
+      `Replay ${clips.length} of ${qa.jobs} virtual CR90C cover and single-axis carrier trials at the 4,800 Hz source rate. Gravity, applied disturbance, and contact determine the cover angle. Dimensional review was held for ${qa.dimensionHolds} combinations across four solver rates.`)}</p>}
+    <StudyView key={assetKey} en={en} asset={assetKey} duration={clip.duration_s} label={describe(ds,id,clip,en)} checkpoints={checkpoints} readout={time=>{
+      if((ds==="p3"||ds==="p4")&&clip.outcome)return <div className={s.filters}>
+        <strong>{outcomes[clip.outcome]?.[+en]??clip.outcome}</strong>
+        {contactTime!=null&&<span>{t("첫 접촉","First contact")} {contactTime.toFixed(4)} s · {clip.contactPair}</span>}
+        {clip.brakeS!=null&&<span>{t("첫 제동","First brake")} {clip.brakeS.toFixed(4)} s</span>}
+        {clip.maxTipMm!=null&&<span>{t("덮개 최고 높이","Peak cover height")} {clip.maxTipMm.toFixed(2)} mm</span>}
+        {clip.dimension==="HOLD"&&<span>{t("치수 판정 보류","Dimensional review held")}</span>}
+      </div>;
       if(ds!=="p0"||!clip.events||trace?.id!==id)return null;
       const [travel,force,gap]=trace.rows.map(row=>row[Math.min(row.length-1,Math.round(time*120))]);
       const event=clip.events.filter(([at])=>at<=time).at(-1)?.[1];

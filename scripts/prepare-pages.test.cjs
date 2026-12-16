@@ -68,6 +68,21 @@ test('rebuilds generated staging without retaining stale source archives', t => 
   assert.ok(!fs.existsSync(path.join(f.destination, 'stale.zip')));
 });
 
+test('publishes current site overviews and the earlier files still used by the site picker', t => {
+  const f = fixture(t);
+  const replaced = f.write('modular-robot/journey/v126/site-bangbae_grand_xi.bin');
+  const keep = ['modular-robot/journey/sites057/site-v057-bangbae_grand_xi.bin',
+    'modular-robot/journey/sites057/site-v057-eunma.bin',
+    'modular-robot/journey/v126/site-eunma.bin', 'modular-robot/journey/v126/site-hannam.bin',
+    'modular-robot/journey/v126/site-onebailey.bin', 'modular-robot/journey/v126/gate-bangbae_grand_xi.bin',
+    'modular-robot/journey/v126/aerial-bangbae_grand_xi.bin', 'modular-robot/journey/v126/run-0.bin'];
+  keep.forEach(name => f.write(name));
+  const result = preparePages(f);
+  assert.deepEqual(result.skipped, ['modular-robot/journey/v126/site-bangbae_grand_xi.bin']);
+  assert.ok(fs.existsSync(replaced));
+  for (const name of keep) assert.ok(fs.existsSync(path.join(f.destination, name)), name);
+});
+
 test('rejects symlink assets', t => {
   const f = fixture(t);
   fs.symlinkSync(path.join(f.source, 'index.html'), path.join(f.source, 'link.html'));

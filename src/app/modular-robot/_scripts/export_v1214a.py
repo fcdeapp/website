@@ -14,7 +14,7 @@ import numpy as np
 from export_v1213a import _event_timeline
 
 
-def encode(results, row, model_of):
+def encode(results, row, model_of, *, fastener=False):
     trial_id = row["id"]
     if not re.fullmatch(r"[a-z0-9_]+", trial_id):
         raise ValueError(f"Invalid replay ID: {trial_id}")
@@ -22,7 +22,7 @@ def encode(results, row, model_of):
     with np.load(results / "runs" / f"{trial_id}.npz") as source:
         times, qpos, signals = [source[key] for key in ("time", "qpos", "signals")]
     if (len(times) < 2 or times.ndim != 1 or qpos.shape != (len(times), m.nq)
-            or signals.shape != (len(times), 3) or np.any(np.diff(times) <= 0)
+            or signals.shape != (len(times), 9 if fastener else 3) or np.any(np.diff(times) <= 0)
             or any(not np.isfinite(values).all() for values in (times, qpos, signals))):
         raise ValueError(f"Malformed trajectory: {trial_id}")
     events = [(event["time"], event["phase"]) if isinstance(event, dict) else event for event in row["events"]]
@@ -72,11 +72,20 @@ def encode(results, row, model_of):
     header = dict(n=len(times), nb=m.nbody, item=m.body("item").id, finishes=finishes,
                   colors=m.geom_rgba.round(5).tolist(), labels=labels, contactStudy="mission",
                   names=names, belts=paths)
+    if fastener:
+        header.update(contactStudy="fastener", fastenerChannels=6, beltWidth=.025)
     raw = json.dumps(header, separators=(",", ":"), allow_nan=False).encode()
     raw += b" " * (-len(raw) % 4)
     payload = struct.pack("<I", len(raw)) + raw + timeline.tobytes() + poses.tobytes() + solids.tobytes()
+    if fastener:
+        payload += signals[:, 3:].astype("<f4").tobytes()
     model_events = [dict(time=round(float(time), 4), phase=phase) for time, phase in events]
-    return payload, dict(duration=round(float(times[-1]), 4), frames=len(times), events=model_events)
+    replay = dict(duration=round(float(times[-1]), 4), frames=len(times), events=model_events)
+    if fastener:
+        starts = np.flatnonzero(np.r_[True, np.diff(timeline[:, 1]) != 0])
+        replay["checkpoints"] = [dict(time=float(timeline[i, 0]), phase=labels[int(timeline[i, 1])])
+                                 for i in starts]
+    return payload, replay
 
 
 def main():

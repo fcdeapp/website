@@ -31,7 +31,7 @@ class JourneyViewer extends HTMLElement {
     if (['replay','through','move','product'].includes(mode)) {
       const prepare=async()=>{
         if (mode==='move') {
-          const {prepareMove} = await import('./move-v123.js?v=1214a');
+          const {prepareMove} = await import('./move-v123.js?v=1215');
           const seedRaw=this.dataset.obstacleSeed;
           const obstacleSeed=seedRaw&&seedRaw!=='fixed'&&Number.isFinite(Number(seedRaw))?Number(seedRaw):null;
           const routeArg=this.dataset.metres

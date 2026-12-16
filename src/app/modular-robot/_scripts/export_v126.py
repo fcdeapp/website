@@ -211,7 +211,7 @@ class Model:
         for idx in self.g['scenes'][self.g.get('scene',0)]['nodes']:
             yield from visit(idx,np.eye(4))
 
-    def write(self,name):
+    def write(self,name,simplify=None):
         from PIL import Image
         from io import BytesIO
         site=name.startswith('site-')
@@ -248,15 +248,20 @@ class Model:
                     im=images[image]
                     u,v=(self.attr(a['TEXCOORD_0']).clip(0,1)*[im.shape[1]-1,im.shape[0]-1]).round().astype(int).T
                     rgb=(im[v,u]/255.)**2.2
+                normals=self.attr(a['NORMAL']) if 'NORMAL' in a else None
+                if simplify is not None:
+                    xyz,ix,normals,rgb=simplify(xyz,ix,normals,rgb)
+                    if not len(ix):
+                        continue
                 mats=np.asarray(matrices)
                 corners=np.array(np.meshgrid(*zip(xyz.min(0),xyz.max(0)))).reshape(3,-1)
                 box=mats[:,:3,:3]@corners+mats[:,:3,3:4]
                 low=np.minimum(low,box.min((0,2)))
                 high=np.maximum(high,box.max((0,2)))
-                normal='NORMAL' in a
+                normal=normals is not None
                 chunks.extend([mats.astype('<f4').tobytes(),xyz.astype('<f4').tobytes(),ix.astype('<u4').tobytes()])
                 if normal:
-                    chunks.append(self.attr(a['NORMAL']).astype('<f4').tobytes())
+                    chunks.append(normals.astype('<f4').tobytes())
                 if rgb is not None:
                     chunks.append(np.column_stack([rgb.clip(0,1)*255,np.full(len(rgb),255)]).round().astype('u1').tobytes())
                 pad='pad' if self.g['meshes'][i].get('name','').endswith('pad_part') else ''

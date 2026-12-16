@@ -5,6 +5,7 @@ const { gzipSync } = require('node:zlib');
 
 // Authoring inputs remain in public/ and Git LFS. The web client reads runtime/.
 const SOURCE_ONLY = ['daewanggorae/bodyparts3d', 'daewanggorae/medicine'];
+const SUPERSEDED_SITE = /^modular-robot\/journey\/v126\/site-(apgujeong|bangbae_grand_xi|jamsil|mokdong|olympic|onebailey|towerpalace)\.bin$/;
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
 // Temporary project-side publishing limit; does not change hosting limits.
 const MAX_SITE_BYTES = 3 * 1024 * 1024 * 1024;
@@ -45,6 +46,11 @@ function preparePages({ source, destination, maxFileBytes = MAX_FILE_BYTES, maxS
       if (entry.isSymbolicLink()) throw new Error(`Unexpected publishing symlink: ${name}`);
       if (entry.isDirectory()) { scan(name); continue; }
       if (!entry.isFile()) throw new Error(`Unexpected publishing entry: ${name}`);
+      const upgraded = SUPERSEDED_SITE.exec(name);
+      if (upgraded && fs.existsSync(path.join(source, `modular-robot/journey/sites057/site-v057-${upgraded[1]}.bin`))) {
+        skipped.push(name);
+        continue;
+      }
       const file = path.join(source, name);
       const size = fs.statSync(file).size;
       if (size >= maxFileBytes) {

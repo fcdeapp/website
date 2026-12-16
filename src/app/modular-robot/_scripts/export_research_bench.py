@@ -410,12 +410,18 @@ def load_obstacle_datasets() -> dict:
     p0 = json.loads((pub / "p0/index.json").read_text(encoding="utf-8"))
     p1 = json.loads((pub / "obstacles/p1/index.json").read_text(encoding="utf-8"))
     p2 = json.loads((pub / "obstacles/p2/index.json").read_text(encoding="utf-8"))
+    p3 = json.loads((pub / "obstacles/p3/index.json").read_text(encoding="utf-8"))
+    p4 = json.loads((pub / "obstacles/p4/index.json").read_text(encoding="utf-8"))
     return dict(
         totalClips=len(p0["clips"]) + len(p1["clips"]) + len(p2["clips"]),
         datasets=[
             dict(id="p0", version=p0.get("version", "0.4.0"), clips=len(p0["clips"]), summary=p0.get("engineering", {})),
-            dict(id="p1", version=p1["version"], clips=len(p1["clips"]), summary=p1["qa"]),
-            dict(id="p2", version=p2["version"], clips=len(p2["clips"]), summary=p2["qa"]),
+            dict(id="p1", version=p1["version"], clips=len(p1["clips"]), sha256=p1["sha256"], summary=p1["qa"]),
+            dict(id="p2", version=p2["version"], clips=len(p2["clips"]), sha256=p2["sha256"], summary=p2["qa"]),
+        ],
+        fixtures=[
+            dict(id="p3", version=p3["version"], replays=len(p3["clips"]), sha256=p3["sha256"], summary=p3["qa"]),
+            dict(id="p4", version=p4["version"], replays=len(p4["clips"]), sha256=p4["sha256"], summary=p4["qa"]),
         ],
     )
 

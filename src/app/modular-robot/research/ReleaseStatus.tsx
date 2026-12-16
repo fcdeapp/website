@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Paperclip, Play } from "lucide-react";
 import bench from "../_data/research_bench.json";
 import v1210 from "../_data/v1210.json";
+import P0Trial from "../_components/P0Trial";
 import s from "./research.module.css";
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
   onAttachSummary: (name: string, content: string) => void;
 }
 
-type ReleaseTab = "v1213a" | "v1211" | "v1211Pickup" | "v1211Drop" | "v1210b" | "v1210a" | "v1210";
+type ReleaseTab = "v1213a" | "obstacles" | "v1211" | "v1211Pickup" | "v1211Drop" | "v1210b" | "v1210a" | "v1210";
 
 export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: Props) {
   const t = (ko: string, eng: string) => (en ? eng : ko);
@@ -27,7 +28,9 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
   const b = bench.v1210b;
 
   const attachCurrentRelease = () => {
-    if (tab === "v1213a") {
+    if (tab === "obstacles") {
+      onAttachSummary("obstacle_datasets.json", JSON.stringify(obs, null, 2));
+    } else if (tab === "v1213a") {
       onAttachSummary(
         "v1.2.13-a_summary.json",
         JSON.stringify(
@@ -40,7 +43,6 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
             numericalCheck: v13a.numericalCheck,
             verification: v13a.verification,
             limits: v13a.limits,
-            obstacleDatasets: obs,
             limitations: v13a.limitations,
           },
           null,
@@ -188,8 +190,8 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
           </h2>
           <p className={s.muted}>
             {t(
-              `H1 자율 체결·91.6° 침대 기립·4포드 운반(v1.2.13-a ${v13a.passed}/${v13a.runs})과 장애물 ${obs.totalClips}동작(P0 v0.4.0·P1 v0.4.0·P2 v0.2.0), v1.2.11/v1.2.10 실측을 비교하고 시뮬레이터·AI 채팅으로 보냅니다.`,
-              `Compare H1 autonomous rigging & 91.6° bed lift/carry (v1.2.13-a ${v13a.passed}/${v13a.runs}), ${obs.totalClips} Drive obstacle motions (P0 v0.4.0, P1 v0.4.0, P2 v0.2.0), and v1.2.11/v1.2.10 datasets.`
+              `H1 체결·침대 기립·운반 기록, 드라이브 장애물 P0–P4 및 v1.2.11/v1.2.10 시험을 확인합니다.`,
+              `Review H1 rigging, bed lift and carry records, Drive obstacle datasets P0–P4, and v1.2.11/v1.2.10 trials.`
             )}
           </p>
         </div>
@@ -202,6 +204,9 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       <div className={s.tabs} role="tablist">
         <button type="button" role="tab" aria-selected={tab === "v1213a"} className={tab === "v1213a" ? s.tabActive : s.tab} onClick={() => setTab("v1213a")}>
           v1.2.13-a · {t("H1 자율 체결", "H1 Rigging")} ({v13a.passed}/{v13a.runs})
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "obstacles"} className={tab === "obstacles" ? s.tabActive : s.tab} onClick={() => setTab("obstacles")}>
+          {t("장애물 P0–P4", "Obstacles P0–P4")}
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1211"} className={tab === "v1211" ? s.tabActive : s.tab} onClick={() => setTab("v1211")}>
           v1.2.11 · {t("동반 탑승", "Co-boarding")} ({co.passed}/{co.total})
@@ -223,18 +228,27 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
         </button>
       </div>
 
+      {tab === "obstacles" && (
+        <div className={s.releaseBody}>
+          <p className={s.noteText}>{t(
+            `P0–P2 기본 ${obs.totalClips}동작과 P3 회전 차단기·P4 케이블 덮개의 독립 시뮬레이션 기록을 재생합니다.`,
+            `Replay ${obs.totalClips} baseline P0–P2 motions and standalone P3 barrier and P4 cable-cover simulation records.`
+          )}</p>
+          <P0Trial en={en} />
+        </div>
+      )}
+
       {tab === "v1213a" && (
         <div className={s.releaseBody}>
           <div className={s.kpiGrid}>
             <div className={s.kpi}><small>{t("본실험 (해시 동결)", "Frozen matrix")}</small><strong>{v13a.passed}/{v13a.runs}</strong></div>
             <div className={s.kpi}><small>{t("0.5 ms 수치 안정성", "0.5 ms check")}</small><strong>{v13a.numericalCheck.filter(r => r.passed).length}/{v13a.numericalCheck.length}</strong></div>
             <div className={s.kpi}><small>{t("독립 감사 (불일치 0)", "Independent audit")}</small><strong>{v13a.verification.runs} · {v13a.verification.frames.toLocaleString("en-US")}f</strong></div>
-            <div className={s.kpi}><small>{t("드라이브 장애물 스위트", "Obstacle suite")}</small><strong>{obs.totalClips} (P0–P2)</strong></div>
           </div>
           <p className={s.noteText}>
             {t(
-              `H1 자율 체결 방향(노이즈 EMA sense + 손끝 카메라)으로 freejoint F003 침대 91.6° 기립(0.806 m), 은마·타워팰리스 기립 운반, 물성 대조군 8/8 통과. 타이바 Z 오차 한계는 2 mm(${v13a.limits.bar_z_mm["2"]})까지 100%, 4 mm부터 탈락(${v13a.limits.bar_z_mm["4"]})입니다. 장애물 데이터는 P0 v0.4.0(99) + P1 v0.4.0(100) + P2 v0.2.0(140) 총 ${obs.totalClips}종을 반영했습니다.`,
-              `H1 autonomous rigging direction (noisy EMA sense() + hand camera): freejoint F003 91.6° lift (0.806 m), Eunma/Tower Palace carry, and 8/8 physical ablations passed. Tie-bar Z tolerance holds 3/3 at 2 mm and drops to 0/3 at >= 4 mm. Reflects ${obs.totalClips} Drive obstacle clips (P0 v0.4.0: 99, P1 v0.4.0: 100, P2 v0.2.0: 140).`
+              `H1 자율 체결 방향(노이즈 EMA sense + 손끝 카메라)에서 freejoint F003 침대 91.6° 기립(0.806 m), 은마·타워팰리스 기립 운반, 물성 대조군 8/8을 기록했습니다. 타이바 Z 오차 2 mm에서 ${v13a.limits.bar_z_mm["2"]}, 4 mm에서 ${v13a.limits.bar_z_mm["4"]}을 통과했습니다.`,
+              `H1 rigging trials with noisy EMA sensing and a hand camera recorded a 91.6° lift (0.806 m) of the free-jointed F003 bed, carry at Eunma and Tower Palace, and 8/8 simulated physical ablations. Tie-bar Z error passed 3/3 at 2 mm and 0/3 at 4 mm.`
             )}
           </p>
           <div className={s.tableWrap}>

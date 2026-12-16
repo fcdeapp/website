@@ -97,8 +97,8 @@ export default function Study1214a({en,compact=false}:{en:boolean;compact?:boole
   return <section id="mission-1214a" className={c.study} style={{scrollMarginTop:100}}>
     <h2>v{data.version} · {t("침대 결속부터 운반까지","Bed rigging and transport")}</h2>
     <p>{t(
-      "가이드에 걸친 스트랩을 조이고 H1이 버클을 누르는 순간부터, 같은 침대를 시험대로 운반해 안착하고 결속을 푸는 과정까지 재생합니다. 실제 단지와 서울 도로의 연결 근거도 구간별로 볼 수 있습니다.",
-      "Replay the guided straps being tightened, H1 pressing the buckles, and the same bed moving on the test platform before set-down and release. Route evidence is available for individual apartment and road stages."
+      "이전 시험대의 전체 운반 기록입니다. 이 모델은 스트랩의 유효 길이를 시뮬레이션 값으로 조정했습니다. 실제 체결 장치의 움직임은 v1.2.15에서 확인할 수 있습니다. 단지와 서울 도로의 연결 근거는 아래에서 구간별로 볼 수 있습니다.",
+      "This is the earlier transport fixture, which changes a simulated effective strap length. See v1.2.15 for the fastener's hardware motion. The route evidence below shows individual apartment and road stages."
     )}</p>
     <details className={c.archive} open={open} onToggle={e=>setOpen(e.currentTarget.open)}>
       <summary>{t("3D 시험과 구간별 검증 상태","3D trials and stage evidence")}</summary>

@@ -59,17 +59,21 @@ test('v1.2.13-a serves verified MuJoCo 3D replay packs (nav, erect, carry)', asy
   }
 });
 
-test('P0 v0.4.0, P1 v0.4.0, and P2 v0.2.0 obstacle packs decode cleanly via obstacles.js', async () => {
+test('P0 v0.4.0 and refreshed P1/P2 v0.5.0 obstacle packs decode cleanly', async () => {
   const p0 = JSON.parse(fs.readFileSync(path.join(ASSETS, 'journey/p0/index.json'), 'utf8'));
   const p1 = JSON.parse(fs.readFileSync(path.join(ASSETS, 'journey/obstacles/p1/index.json'), 'utf8'));
   const p2 = JSON.parse(fs.readFileSync(path.join(ASSETS, 'journey/obstacles/p2/index.json'), 'utf8'));
 
   assert.equal(p0.version, '0.4.0');
   assert.equal(Object.keys(p0.clips).length, 99);
-  assert.equal(p1.version, '0.4.0');
+  assert.equal(p1.version, '0.5.0');
+  assert.equal(p1.sha256, '0dc5755f65c35904aa3604278af50434050bbb856aa927f8c77238cdfaa01c68');
   assert.equal(Object.keys(p1.clips).length, 100);
-  assert.equal(p2.version, '0.2.0');
+  assert.equal(p1.qa.updatedMotionContexts, 25);
+  assert.equal(p2.version, '0.5.0');
+  assert.equal(p2.sha256, '1d8b2d39a059e8bbf4fba5a3ec0fb8f05853297bc86d7be5c65e296d3b685276');
   assert.equal(Object.keys(p2.clips).length, 140);
+  assert.equal(p2.qa.swivelTrials, 96);
 
   const { decodeObstacle } = await import(path.join(ASSETS, 'obstacles.js'));
   for (const [ds, sampleIds] of [['p1', ['A11', 'B18', 'C01', 'D06', 'D15']], ['p2', ['R01', 'S24', 'A17', 'O14', 'E01', 'E27']]]) {
@@ -87,6 +91,56 @@ test('P0 v0.4.0, P1 v0.4.0, and P2 v0.2.0 obstacle packs decode cleanly via obst
       assert.ok(boxCount > 0, `${ds}/${id} scan yielded 0 boxes`);
     }
   }
+});
+
+test('P3/P4 stand-alone 3D replays preserve source case outcomes and mechanical motion', async () => {
+  const { decodeObstacle } = await import(path.join(ASSETS, 'obstacles.js'));
+  function readSet(dataset) {
+    const dir = path.join(ASSETS, 'journey/obstacles', dataset);
+    const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+    const parse = file => Uint8Array.from(gunzipSync(fs.readFileSync(path.join(dir, file)))).buffer;
+    function replay(id) {
+      const clip = index.clips[id];
+      const replay = decodeObstacle(parse(`models/${clip.model}.bin`), parse(`clips/${id}.bin`), id);
+      assert.ok(!replay.frame().isEmpty());
+      assert.ok(Math.abs(replay.duration - clip.duration_s) < 0.00001);
+      return replay;
+    }
+    return { index, replay };
+  }
+  const p3 = readSet('p3');
+  const p4 = readSet('p4');
+  assert.equal(p3.index.sha256, '5d4635840d1ba5e32373534af1e723a350a67a8575c026edd046728bb584f5b4');
+  assert.equal(p4.index.sha256, '26f362946d886dff63e569e3746341b188b1434e24d990891fb56961a852c0e6');
+  assert.equal(p3.index.version, '0.4.0');
+  assert.equal(p4.index.version, '0.4.0');
+  assert.equal(p3.index.qa.railTests, 2166);
+  assert.equal(p4.index.qa.jobs, 288);
+  assert.equal(Object.keys(p3.index.clips).length, 5);
+  assert.equal(Object.keys(p4.index.clips).length, 72);
+
+  const p3late = p3.replay('M01_late_parts_load');
+  assert.equal(p3.index.clips.M01_late_parts_load.firstContactS, 13.8125);
+  assert.equal(p3.index.clips.M01_late_sector_load.outcome, 'blocked');
+  const swing = p3late.root.getObjectByName('swing');
+  const carrier = p3late.root.getObjectByName('carrier');
+  const initialRailY = carrier.position.y;
+  assert.equal(swing.quaternion.z, 0);
+  p3late.pose(p3late.duration);
+  assert.ok(swing.quaternion.z > 0.35);
+  assert.ok(carrier.position.y > initialRailY + 2);
+
+  const p4loose = p4.replay('H03_loose_held');
+  const p4released = p4.replay('H03_released_held');
+  assert.equal(p4.index.clips.H03_secured_held.outcome, 'passed');
+  assert.equal(p4.index.clips.H03_loose_held.contactPair, 'shoe0:cr_cover;shoe1:cr_cover');
+  assert.equal(p4.index.clips.H03_released_held.contactPair, 'chassis:cr_cover');
+  assert.equal(p4.index.clips.H03_loose_watch.brakeS, 0.9333333333333333);
+  const looseHinge = p4loose.root.getObjectByName('cr_lid');
+  const releasedHinge = p4released.root.getObjectByName('cr_lid');
+  p4loose.pose(0.8);
+  p4released.pose(0.8);
+  assert.ok(Math.abs(releasedHinge.quaternion.x) > Math.abs(looseHinge.quaternion.x) + 0.1);
 });
 
 test('seeded prepareMove integrates P0/P1/P2 pools without indoor bicycles or collisions across 6 seeds', async () => {

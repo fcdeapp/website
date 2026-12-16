@@ -86,7 +86,7 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
       <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
         <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
         <p>{t("이사 전 과정은 바닥 상차·초기 인양(1.2.11 참조)부터 1.2.5 침대 반출, 차량·서울 경로, 도착지 바닥 하차·장비 분리까지 전 구간 카메라·6단 센서·판단 상태를 표시합니다. 상·하차 3D에서는 v1.2.11-pickup(16건)과 v1.2.11-drop(16건) MuJoCo 3D 움직임을 직접 재생합니다. 구간별 시험과 실시간 시험에서는 1.2.10 본평가 336건 및 P0 장애물 주행을 확인합니다.","Full move connects initial floor pickup/lift, the 1.2.5 bed move, Seoul routes, and final floor set-down/undock with live cameras, 6-layer guard sensors and decisions. Pickup & Drop 3D replays all 32 v1.2.11-pickup and v1.2.11-drop MuJoCo trials. Trial replays and Live trial cover 1.2.10 runs and closed-loop P0 obstacles.")}</p>
-        <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지","Sites")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
+        <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지 입체도","Site overviews")} 0.5.7 · {t("출입구","Entrances")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
       </Help>
     </div>
     {showcase==="move" ? <FullMove en={en} onRoute={setPair} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
@@ -208,7 +208,7 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
     if (!script) {
       script = document.createElement("script");
       script.type = "module";
-      script.src = "/modular-robot/journey-viewer.js?v=1214a";
+      script.src = "/modular-robot/journey-viewer.js?v=1215";
       script.dataset.journeyViewer = "true";
       script.onerror = () => {script?.remove();failed();};
       document.body.append(script);

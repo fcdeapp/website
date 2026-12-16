@@ -386,58 +386,29 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
       previousHelperTime = sampleTime;
     }
 
-    // 1. pickupApproach (t=0.1s): H1 approaches bed, pods split outward, tie & straps hidden, columns clear mattress
     draw(0.1);
     assert.equal(helper.visible, true);
     const bStart0 = bed.position.clone();
-    const p0Split = pod0.position.clone();
-    const p2Split = pod2.position.clone();
-    assert.equal(tie.visible, false);
-    assert.equal(top0.visible, false);
-    assert.equal(top1.visible, false);
-    for (const col of cols) {
-      assert.ok(Math.abs(col.position.x) >= 1.104, `Column ${col.position.x} must stay outside mattress [-1.02, 1.02]`);
+    const p0Start = pod0.position.clone(), p2Start = pod2.position.clone();
+    const restraints = [tie,top0,top1,clamp0,clamp1];
+    const restraintPoses = restraints.map(mesh => [mesh.position.clone(), mesh.quaternion.clone(), mesh.scale.clone()]);
+    function assertPreparedLoad(){
+      for(const [i,mesh] of restraints.entries()){
+        const [position,rotation,scale]=restraintPoses[i];
+        assert.equal(mesh.visible,true);
+        assert.ok(mesh.position.equals(position)&&mesh.quaternion.equals(rotation)&&mesh.scale.equals(scale),
+          'Playback keeps the prepared restraints fixed to the load');
+      }
     }
-
-    // 2. helperRigging sequence (2.6..8.0s):
-    // Step 2a (t=4.4s, r=0.33): tie connects BEFORE strap0 & strap1 wrap
-    draw(4.4);
-    assert.equal(helper.visible, true);
-    assert.equal(tie.visible, true, 'Tie connects in first subphase of helperRigging');
-    assert.equal(top0.visible, false, 'Strap 0 waits until tie connects');
-    assert.equal(top1.visible, false, 'Strap 1 waits until strap 0 finishes');
-    assert.ok(bed.position.distanceTo(bStart0) < 1e-4, 'Bed stays on floor during helperRigging');
-
-    // Step 2b (t=6.0s, r=0.63): strap0 engaged/wrapping BEFORE strap1
-    draw(6.0);
-    assert.equal(tie.visible, true);
-    assert.equal(top0.visible, true, 'Strap 0 wraps in second subphase');
-    assert.equal(top1.visible, false, 'Strap 1 waits until third subphase');
-
-    draw(5.1);
-    const strapTarget = info.helperAt(5.1).pose;
-    assert.ok(strapTarget.target && strapTarget.targetBlend > 0.99, 'H1 has an active strap target');
-    helper.updateMatrixWorld(true);
-    const fingerL = helper.getObjectByName('h1_finger_L').getWorldPosition(new T.Vector3());
-    const fingerR = helper.getObjectByName('h1_finger_R').getWorldPosition(new T.Vector3());
-    const jawCenter = fingerL.add(fingerR).multiplyScalar(0.5);
-    assert.ok(
-      jawCenter.distanceTo(new T.Vector3(strapTarget.target.x, strapTarget.target.y, strapTarget.target.z)) < 1e-5,
-      'H1 gripper jaw center stays aligned to the moving strap target',
-    );
-
-    // Step 2c (t=7.95s, end of helperRigging): both straps & clamps engaged before floorLift starts
-    draw(7.95);
-    const p0Docked = pod0.position.clone();
-    const p2Docked = pod2.position.clone();
-    assert.ok(bed.position.distanceTo(bStart0) < 1e-4, 'Bed stays on floor at rigging completion');
-    assert.ok(p0Split.distanceTo(p0Docked) > 0.35, 'End 0 pods roll inward along -X');
-    assert.ok(p2Split.distanceTo(p2Docked) > 0.35, 'End 1 pods roll inward along +X');
-    assert.equal(tie.visible, true);
-    assert.equal(top0.visible, true);
-    assert.equal(top1.visible, true);
-    assert.equal(clamp0.visible, true);
-    assert.equal(clamp1.visible, true);
+    for(const clock of [4.4,5.1,6,7.95]){
+      draw(clock);
+      assertPreparedLoad();
+      const pose=info.helperAt(clock).pose;
+      assert.equal(pose.reach,0);
+      assert.equal(pose.target,undefined);
+      assert.ok(bed.position.distanceTo(bStart0)<1e-4);
+      assert.ok(pod0.position.distanceTo(p0Start)<1e-4&&pod2.position.distanceTo(p2Start)<1e-4);
+    }
 
     // 3. floorLift (t=8.8s): bed rises vertically off floor while H1 stands clear
     draw(8.8);
@@ -460,31 +431,18 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     draw(corrChap.time + 1.0);
     assert.equal(helper.visible, false);
 
-    // 5. Destination helperUnrig -> roomRelease:
-    // strap1 unfastens -> strap0 unfastens -> tie disconnects -> End 0/1 roll outward while bed stays fixed
-    const unrigStart = info.chapters.find(c => c.action === 'helperUnrig').time;
-    const releaseStart = info.chapters.find(c => c.action === 'roomRelease').time;
-    draw(unrigStart + 0.1);
-    const bEnd0 = bed.position.clone(), p0End0 = pod0.position.clone(), p2End0 = pod2.position.clone();
-    assert.equal(helper.visible, true);
-    assert.equal(tie.visible, true);
-    assert.equal(top1.visible, true);
-
-    draw(unrigStart + 2.6); // mid strap0 release (strap1 already released)
-    assert.equal(top1.visible, false, 'Strap 1 released first in helperUnrig');
-    assert.equal(tie.visible, true, 'Tie remains connected until straps are off');
-
-    draw(releaseStart + 2.9); // End 0/1 rolled outward, H1 parked clear
-    const bEnd1 = bed.position.clone(), p0End1 = pod0.position.clone(), p2End1 = pod2.position.clone();
-    assert.equal(helper.visible, true);
-    assert.ok(bEnd0.distanceTo(bEnd1) < 1e-5, 'Bed stays stationary on floor during helperUnrig & roomRelease');
-    assert.ok(p0End0.distanceTo(p0End1) > 0.15, 'End 0 pods roll outward on release');
-    assert.ok(p2End0.distanceTo(p2End1) > 0.40, 'End 1 pods roll outward on release');
-    assert.equal(tie.visible, false);
-    assert.equal(top0.visible, false);
-    assert.equal(top1.visible, false);
-    for (const col of cols) {
-      assert.ok(Math.abs(col.position.x) >= 1.104, `Released column ${col.position.x} stays outside bed`);
+    const setDown = info.chapters.find(c => c.action === 'helperUnrig').time;
+    const end = info.chapters.find(c => c.action === 'roomRelease').time;
+    draw(setDown+.1);
+    const bEnd=bed.position.clone(), p0End=pod0.position.clone(), p2End=pod2.position.clone();
+    for(const clock of [setDown+2.6,end+2.9]){
+      draw(clock);
+      assertPreparedLoad();
+      assert.ok(bed.position.distanceTo(bEnd)<1e-5);
+      assert.ok(pod0.position.distanceTo(p0End)<1e-5&&pod2.position.distanceTo(p2End)<1e-5);
+      const pose=info.helperAt(clock).pose;
+      assert.equal(pose.reach,0);
+      assert.equal(pose.target,undefined);
     }
   } finally {
     restoreFetch();
