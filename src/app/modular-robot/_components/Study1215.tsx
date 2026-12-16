@@ -47,18 +47,20 @@ const actions:Record<string,[string,string]>={
   TENSION:["모터가 조임 너트를 이동","Motor moves the take-up nut"],
 };
 
+export function fasteningPhase(phase:string,en:boolean){
+  if(labels[phase])return labels[phase][+en];
+  const m=/^(APPROACH|PRESS|LOCK|RETRACT|TENSION)_(BAR|STRAP_LEFT|STRAP_RIGHT)$/.exec(phase);
+  if(!m)return undefined;
+  const side=m[2]==="BAR"?(en?"Tie bar":"연결 바"):m[2]==="STRAP_LEFT"?(en?"Left webbing":"왼쪽 웨빙"):(en?"Right webbing":"오른쪽 웨빙");
+  return `${side} · ${actions[m[1]][+en]}`;
+}
+
 export default function Study1215({en}:{en:boolean}){
   const [open,setOpen]=useState(false);
   const [selected,select]=useState(data.rows[0].id);
   const trial=data.rows.find(row=>row.id===selected)??data.rows[0];
   const t=(ko:string,eng:string)=>en?eng:ko;
-  function label(phase:string){
-    if(labels[phase])return labels[phase][+en];
-    const m=/^(APPROACH|PRESS|LOCK|RETRACT|TENSION)_(BAR|STRAP_LEFT|STRAP_RIGHT)$/.exec(phase);
-    if(!m)return phase.replaceAll("_"," ");
-    const side=m[2]==="BAR"?t("연결 바","Tie bar"):m[2]==="STRAP_LEFT"?t("왼쪽 웨빙","Left webbing"):t("오른쪽 웨빙","Right webbing");
-    return `${side} · ${actions[m[1]][+en]}`;
-  }
+  const label=(phase:string)=>fasteningPhase(phase,en)??phase.replaceAll("_"," ");
   useEffect(()=>{
     const reveal=()=>{if(location.hash==="#fastening-1215")setOpen(true)};
     reveal();

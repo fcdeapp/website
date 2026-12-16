@@ -40,6 +40,12 @@
 .electrical img{display:block;width:100%;max-height:60svh;object-fit:contain;border-radius:12px;margin-top:12px}
 .scroll{max-height:375px;overflow:auto;font-size:13px;white-space:nowrap}
 .scroll thead{position:sticky;top:0;background:white}
+.crossingRecords{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:18px 0;font-size:13px}
+.crossingRecords table{border-collapse:collapse;align-self:start;text-align:left;font-variant-numeric:tabular-nums}
+.crossingRecords caption{text-align:left;font-weight:600;padding:5px 0}
+.crossingRecords :is(th,td){padding:5px 8px;border-bottom:1px solid #e8e9e9}
+.crossingRecords th{font-weight:450}
+.crossingRecords td{white-space:nowrap}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.canvas canvas{animation:none}}
 @media(max-width:760px){

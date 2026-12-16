@@ -14,15 +14,16 @@ import numpy as np
 from export_v1213a import _event_timeline
 
 
-def encode(results, row, model_of, *, fastener=False):
+def encode(results, row, model_of, *, fastener=False, transport_channels=(), external_pose_of=None):
     trial_id = row["id"]
     if not re.fullmatch(r"[a-z0-9_]+", trial_id):
         raise ValueError(f"Invalid replay ID: {trial_id}")
     m, d = model_of(row["case"])
     with np.load(results / "runs" / f"{trial_id}.npz") as source:
         times, qpos, signals = [source[key] for key in ("time", "qpos", "signals")]
+    signal_count = (9 if fastener else 3) + len(transport_channels)
     if (len(times) < 2 or times.ndim != 1 or qpos.shape != (len(times), m.nq)
-            or signals.shape != (len(times), 9 if fastener else 3) or np.any(np.diff(times) <= 0)
+            or signals.shape != (len(times), signal_count) or np.any(np.diff(times) <= 0)
             or any(not np.isfinite(values).all() for values in (times, qpos, signals))):
         raise ValueError(f"Malformed trajectory: {trial_id}")
     events = [(event["time"], event["phase"]) if isinstance(event, dict) else event for event in row["events"]]
@@ -33,8 +34,11 @@ def encode(results, row, model_of, *, fastener=False):
     timeline, labels = _event_timeline(times, events, signals, True)
     timeline[:, 6] = signals[:, 2]
     poses = np.empty((len(times), m.nbody * 7), dtype="<f4")
+    external_pose = external_pose_of(m, d, row["case"]) if external_pose_of else None
     for i, q in enumerate(qpos):
         d.qpos[:] = q
+        if external_pose:
+            external_pose(signals[i, -1])
         mj.mj_kinematics(m, d)
         poses[i] = np.column_stack((d.xpos, d.xquat)).ravel()
     if not np.isfinite(poses).all():
@@ -47,7 +51,11 @@ def encode(results, row, model_of, *, fastener=False):
                               m.geom_pos, m.geom_size, m.geom_quat)).astype("<f4")
     paths = []
     for name in ("strap_left", "strap_right"):
-        tendon = m.tendon(name).id
+        tendon = mj.mj_name2id(m, mj.mjtObj.mjOBJ_TENDON, name)
+        if tendon == -1 and transport_channels and m.ntendon == 0:
+            continue
+        if tendon == -1:
+            raise ValueError(f"Missing tendon {name} in {trial_id}")
         start = m.tendon_adr[tendon]
         points = []
         for i in range(start, start + m.tendon_num[tendon]):
@@ -69,22 +77,33 @@ def encode(results, row, model_of, *, fastener=False):
             raise ValueError(f"Missing belt route in {trial_id}")
         paths.append(points)
 
-    header = dict(n=len(times), nb=m.nbody, item=m.body("item").id, finishes=finishes,
+    item = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, "item")
+    if item == -1 and transport_channels:
+        item = mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, "h1")
+    if item == -1:
+        raise ValueError(f"Missing replay focus body in {trial_id}")
+    header = dict(n=len(times), nb=m.nbody, item=item, finishes=finishes,
                   colors=m.geom_rgba.round(5).tolist(), labels=labels, contactStudy="mission",
                   names=names, belts=paths)
     if fastener:
         header.update(contactStudy="fastener", fastenerChannels=6, beltWidth=.025)
+    if transport_channels:
+        header.update(transportChannels=transport_channels)
     raw = json.dumps(header, separators=(",", ":"), allow_nan=False).encode()
     raw += b" " * (-len(raw) % 4)
     payload = struct.pack("<I", len(raw)) + raw + timeline.tobytes() + poses.tobytes() + solids.tobytes()
     if fastener:
-        payload += signals[:, 3:].astype("<f4").tobytes()
+        payload += signals[:, 3:9].astype("<f4").tobytes()
+    if transport_channels:
+        payload += signals[:, signal_count-len(transport_channels):].astype("<f4").tobytes()
     model_events = [dict(time=round(float(time), 4), phase=phase) for time, phase in events]
     replay = dict(duration=round(float(times[-1]), 4), frames=len(times), events=model_events)
     if fastener:
         starts = np.flatnonzero(np.r_[True, np.diff(timeline[:, 1]) != 0])
         replay["checkpoints"] = [dict(time=float(timeline[i, 0]), phase=labels[int(timeline[i, 1])])
                                  for i in starts]
+    if transport_channels:
+        replay["fastener"] = bool(paths)
     return payload, replay
 
 

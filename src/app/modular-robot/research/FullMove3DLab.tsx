@@ -418,8 +418,8 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
             <h1>{t("3D 이사 경로 예시 · 검증 기록 · 센서·모터 랩", "3D Move Route Illustration, Verified Trials & Sensor/Motor Lab")}</h1>
             <p className={s.muted}>
               {t(
-                "운반 경로는 스트랩이 체결된 상태에서 시작합니다. 체결 동작은 v1.2.15 시험에서 확인할 수 있습니다. 카메라·LiDAR·모터 상태는 모델을 기반으로 표시합니다.",
-                "The route starts with prepared restraints. See v1.2.15 for the fastening trial. Camera, LiDAR and motor readouts are model-based."
+                "운반 경로는 스트랩이 체결된 상태에서 시작합니다. 체결과 문턱 통과 기록은 v1.2.16 시험에서 확인할 수 있습니다. 카메라·LiDAR·모터 상태는 모델을 기반으로 표시합니다.",
+                "The route starts with prepared restraints. See the v1.2.16 records for fastening and threshold crossing. Camera, LiDAR and motor readouts are model-based."
               )}
             </p>
           </div>
@@ -579,7 +579,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
         </div>
 
         {(["helperRigging","helperUnrig"].includes(currentChapter)) && <p className={s.muted}>
-          <a href="#fastening-1215">{t("v1.2.15 체결 장치와 물리 시험 보기", "View the v1.2.15 fastener and physics trials")}</a>
+          <a href="#crossing-1216">{t("v1.2.16 체결과 문턱 통과 시험 보기", "View the v1.2.16 fastening and threshold trials")}</a>
         </p>}
 
         {/* Playback & Quick AI Scenario Jumps */}

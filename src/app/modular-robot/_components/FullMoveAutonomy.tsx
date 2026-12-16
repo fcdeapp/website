@@ -72,7 +72,7 @@ const lockText:Record<string,string[]>={
 };
 
 export default function FullMoveAutonomy({
-  en,capture,sense,time,road,terrain,jump,onSensorTrial,actionLabel,
+  en,capture,sense,time,road,terrain,jump,onSensorTrial,actionLabel,displayTime=time=>time,fromTime=0,
 }:{
   en:boolean;
   capture:Capture;
@@ -83,6 +83,8 @@ export default function FullMoveAutonomy({
   jump:(t:number,play?:boolean)=>void;
   onSensorTrial:()=>void;
   actionLabel?:(action:string)=>string;
+  displayTime?:(time:number)=>number;
+  fromTime?:number;
 }){
   const t=(ko:string,eng:string)=>en?eng:ko;
   if(!sense)return null;
@@ -129,12 +131,12 @@ export default function FullMoveAutonomy({
           <button type="button" onClick={onSensorTrial}>{t("센서 자율주행 시험","Run sensor drive")}</button>
         </div>
         <div className={s.timeline} aria-label={t("판단 타임라인","Decision timeline")}>
-          {timeline.slice(0,18).map((item,i)=><button
+          {timeline.filter(item=>item.at>=fromTime).slice(0,18).map((item,i)=><button
             key={item.action+i}
             type="button"
             aria-current={d.action===item.action?"step":undefined}
             onClick={()=>jump(item.at+(item.action==="road"||item.action.endsWith("Terrain")?1.4:0),false)}
-          >{item.at.toFixed(1)}s · {actionLabel?.(item.action)??item.action}</button>)}
+          >{displayTime(item.at).toFixed(1)}s · {actionLabel?.(item.action)??item.action}</button>)}
         </div>
       </div>
       <div className={s.side}>

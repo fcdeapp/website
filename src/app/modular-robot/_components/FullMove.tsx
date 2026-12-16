@@ -7,6 +7,8 @@ import Help from "./Help";
 import {type Capture} from "./SensorViews";
 import FullMoveAutonomy,{type SenseReading} from "./FullMoveAutonomy";
 import DriveReport,{driveStatus,type Drive} from "./DriveReport";
+import {fasteningPhase} from "./Study1215";
+import {fullMoveTimeline,moveFixture,moveFixturePhase} from "./fullMoveTimeline";
 import {roadMarker,routeFrame} from "./roadMarker";
 import Image from "next/image";
 import {Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
@@ -22,6 +24,7 @@ type Route = {points:Point[];m:number;gaps:[number,number];heightLimit:number|nu
 type Seoul = {points:Record<string,Point>;routes:Record<string,Route>};
 type Chapter = {action:string;time:number};
 type Plan = {capture:Capture;sense?:(clock:number)=>SenseReading;duration:number;source:Chapter[];drive:Drive;chapters:Chapter[];entryBlocked:boolean;contours:number[]};
+type FixtureViewer = {seek:(time:number)=>void;scale:(factor:number)=>number;wide:(wide:boolean)=>void;mission?:(time:number)=>{leftTension:number;rightTension:number}};
 type Vehicles = {truck:number;ladder:string};
 type Pair = {from:string;to:string};
 const text=(en:boolean)=>(ko:string,english:string)=>en?english:ko;
@@ -153,6 +156,8 @@ function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:
 }
 
 const actions:Record<string,string[]> = {
+  rigConnect:["연결 바 체결","Connect tie bar"],rigLeft:["왼쪽 웨빙 체결","Fasten left webbing"],
+  rigRight:["오른쪽 웨빙 체결","Fasten right webbing"],rigRelease:["안착 후 웨빙 해제","Release webbing after set-down"],
   pickupApproach:["로봇 진입·장착","Robot approach & dock"],
   helperRigging:["결속 상태에서 대기","Hold with prepared restraints"],
   floorLift:["가구 들어올리기","Initial floor lift"],
@@ -175,7 +180,7 @@ const actions:Record<string,string[]> = {
   helperUnrig:["안착 자세 확인","Check set-down pose"],
   roomRelease:["안착 상태 유지","Hold set-down pose"],end:["배치 예시 완료","Placement example complete"],
 };
-const stops=["pickupApproach","helperRigging","floorLift","bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","walkway","levelGap","entryGap","entrance","lobby","board","elevator","arrival","roomSettle","helperUnrig","roomRelease"];
+const stops=["rigConnect","rigLeft","rigRight","floorLift","bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","walkway","levelGap","entryGap","entrance","lobby","board","elevator","arrival","roomSettle","helperUnrig","roomRelease","rigRelease"];
 const site=(id:string)=>data.sites.find(row=>row.site===id)!;
 
 const renderPath="/modular-robot/journey/v125/renders/";
@@ -296,17 +301,28 @@ function VehiclePicker({en,vehicles,change,inspect}:{inspect:(id:number)=>void;e
 function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()=>void}&Pair&Vehicles) {
   const t=text(en);
   const [plan,setPlan]=useState<Plan>();
+  const [fixture,setFixture]=useState<FixtureViewer>();
   const [playing,setPlaying]=useState(true);
   const [failed,setFailed]=useState(false);
   const [speed,setSpeed]=useState(1);
   const [zoom,setZoom]=useState(1);
   const [detail,setDetail]=useState(false);
   const [detailZoom,setDetailZoom]=useState(1);
+  const [fixtureZoom,setFixtureZoom]=useState(1);
+  const [fixtureWide,setFixtureWide]=useState(false);
   const [time,setTime]=useState(0);
   const [attempt,retry]=useState(0);
   const host=useRef<HTMLDivElement>(null);
+  const fixtureHost=useRef<HTMLDivElement>(null);
   const current=useRef(0);
-  const duration=plan?.duration??0;
+  const timeline=useMemo(()=>plan&&fullMoveTimeline(plan),[plan]);
+  const ready=!!timeline&&!!fixture;
+  const duration=timeline?.duration??0;
+  const clocks=timeline?.clocks(time);
+  const routeTime=clocks?.routeTime??0;
+  const fixtureTime=clocks?.fixtureTime??(timeline?undefined:0);
+  const segment=clocks?.segment??"fastening";
+  const onRoute=segment==="route";
   const route=map.routes[from+"__"+to];
   const alignment=useMemo(()=>{
     const records=ladderStudy.placements.filter(v=>v.site===from&&v.vehicle===ladder);
@@ -318,6 +334,11 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     const controller=new AbortController();
     const options={signal:controller.signal};
     const error=()=>{setFailed(true);setPlaying(false);};
+    const fixtureNode=fixtureHost.current!;
+    const modulePath="/modular-robot/study-v126.js?v=1216";
+    import(/* webpackIgnore: true */ modulePath).then(api=>api.openView(fixtureNode,moveFixture.asset,"침대",controller.signal)).then((viewer:FixtureViewer)=>{
+      if(!controller.signal.aborted)setFixture(viewer);
+    }).catch(()=>{if(!controller.signal.aborted)error()});
     node.addEventListener("journey-ready",e=>setPlan((e as CustomEvent<Plan>).detail),options);
     node.addEventListener("journey-error",error,options);
     let script=document.querySelector<HTMLScriptElement>("script[data-journey-viewer]");
@@ -337,7 +358,10 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     setTime(next);
   }
   useEffect(()=>{
-    if (!duration || !playing) return;
+    if(fixtureTime!==undefined)fixture?.seek(fixtureTime);
+  },[fixture,fixtureTime]);
+  useEffect(()=>{
+    if (!ready || !duration || !playing || failed) return;
     let frame:number,prev=performance.now();
     const tick=(now:number)=>{
       const next=Math.min(duration,current.current+speed*Math.max(0,Math.min(.1,(now-prev)/1000)));
@@ -348,19 +372,19 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     };
     frame=requestAnimationFrame(tick);
     return ()=>cancelAnimationFrame(frame);
-  },[duration,playing,speed]);
-  const chapters=plan?.chapters??[];
+  },[ready,duration,playing,speed,failed]);
+  const chapters=timeline?.chapters??[];
   const at=(action:string)=>chapters.find(c=>c.action===action)?.time??0;
-  const reading=plan?.drive.sample(time);
-  const motion=reading?.time??time;
+  const reading=onRoute?plan?.drive.sample(routeTime):undefined;
+  const motion=reading?.time??routeTime;
   const sourceAt=(action:string)=>plan?.source.find(c=>c.action===action)?.time??0;
-  const chapter=chapters.reduce((v,c)=>c.time<=time?c.action:v,"pickupApproach");
+  const chapter=chapters.reduce((v,c)=>c.time<=time?c.action:v,"rigConnect");
   const jumps=stops.filter(id=>chapters.some(c=>c.action===id)).sort((a,b)=>at(a)-at(b));
   const roadStart=sourceAt("road"),roadEnd=sourceAt("destinationTerrain");
-  const road=chapter==="road";
+  const road=onRoute&&chapter==="road";
   const f=plan?clamp((motion-roadStart-1.35)/(roadEnd-roadStart-2.7)):0;
   const opacity=road?ease(clamp(Math.min(motion-roadStart,roadEnd-motion)/1.35)):0;
-  const end=!!plan&&time>=duration;
+  const end=ready&&time>=duration;
   const gateStop=chapter==="arrive"&&(to==="apgujeong"||site(to).inbound[truck]!=="clear");
   const entryStop=chapter==="arrival"&&plan?.entryBlocked;
   const stop=(chapter==="handoff"&&site(from).indoor==="STOPPED")||(chapter==="receive"&&plan?.entryBlocked);
@@ -370,6 +394,14 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const magnification=closeUp?detailZoom:zoom;
   const adjust=closeUp?setDetailZoom:setZoom;
   const terrain=chapter==="originTerrain"?0:chapter==="destinationTerrain"?1:null;
+  const phase=fixtureTime===undefined?undefined:moveFixturePhase(fixtureTime);
+  const fixtureAction=phase==="H1_WAIT_LANDING"?t("체결 완료 · H1 대기","Fastened · H1 holding"):
+    phase==="DELIVERED_TEST_FIXTURE"?t("웨빙 해제 완료","Webbing released"):phase?fasteningPhase(phase,en):undefined;
+  const fixtureReadout=fixtureTime===undefined?undefined:fixture?.mission?.(fixtureTime);
+  const jumpRoute=(clock:number,play=false)=>{
+    if(!timeline)return;
+    seek(timeline.toMove(clock));setPlaying(play);host.current?.scrollIntoView({block:"nearest",behavior:"smooth"});
+  };
   const landing=chapter==="entryGap"?t("현관 통과 불가 · 별도 인계","Closed facade · separate handoff"):
     chapter==="levelGap"?t("단차 0.75 m · 별도 인계 가정","0.75 m step · separate handoff"):
     to==="onebailey"?t("107동 지하 2층 · 경로 자료 기반","B2, building 107 · model path"):
@@ -381,7 +413,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     chapter==="window"&&alignment!==null&&alignment<0?t("창 높이 미달 · 가상 인계","Out of reach · assumed handoff"):
     chapter==="window"&&alignment!==null&&alignment>20?t("창 정렬 미달 · 가상 인계","Window misaligned · assumed handoff"):
     chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
-    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="pickupApproach"?t("바닥 진입·도킹 예시 (1.2.11 참조)","Floor approach & dock (1.2.11 ref)"):chapter==="helperRigging"?t("체결된 장비의 운반 준비 자세","Prepared restraints for transport"):chapter==="floorLift"?t("초기 바닥 인양 기록","Initial floor lift record"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
+    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="floorLift"?t("시험대에서 단지 반출 기록으로 인계","Handoff from fixture to site pickup recording"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
     chapter==="helperUnrig"?t("안착 자세 유지","Hold set-down pose"):
     (chapter==="roomSettle"||chapter==="roomRelease")?(plan?.entryBlocked?t("별도 인계 후 안착 예시","Post-handoff set-down"):t("바닥 안착","Floor set-down")):
     placing?t("반입 경로 예시","Planned placement"):
@@ -394,26 +426,42 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       <button onClick={back}>{t("경로 변경","Edit route")}</button>
       <strong>{label(from,en)} – {label(to,en)}</strong>
     </div>
-    <div className={s.journeyStage+" "+m.stage} ref={host}>
-      {!failed&&createElement("journey-viewer",{
+    <div className={s.journeyStage+" "+m.stage} ref={host} data-move-segment={segment}>
+      <div ref={fixtureHost} className={m.replayScene} data-move-scene="fixture" data-active={!onRoute} aria-hidden={onRoute}/>
+      <div className={m.replayScene} data-move-scene="route" data-active={onRoute} aria-hidden={!onRoute}>
+        {!failed&&createElement("journey-viewer",{
         key:attempt,"data-metres":route.m,"data-alignment":alignment,"data-height-conflict":route.heightLimit!==null&&route.heights[truck]>route.heightLimit?"true":"false",
-        "data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":magnification,"data-view":closeUp?"module":undefined,"aria-hidden":true,
-      })}
+        "data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":routeTime,"data-zoom":magnification,"data-view":closeUp?"module":undefined,"aria-hidden":true,
+        })}
+      </div>
       {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}
-        <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
+        <button onClick={()=>{setFailed(false);setPlan(undefined);setFixture(undefined);setFixtureWide(false);setFixtureZoom(1);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
         <>
-        <div className={m.poster} data-ready={!!plan} aria-hidden={!!plan}>
+        <div className={m.poster} data-ready={ready} aria-hidden={ready}>
           <Image unoptimized src={renderPath+from+"-start.webp"} fill alt="" loading="eager" fetchPriority="high"/>
-          {!plan&&<p role="status">{t("침실과 트럭을 불러오는 중","Loading bedrooms and truck")}</p>}
+          {!ready&&<p role="status">{t("체결과 이사 경로를 불러오는 중","Loading fastening and moving route")}</p>}
         </div>
-        {plan&&<>
+        {ready&&!onRoute&&<>
+          <div className={s.journeyStageLabel} role="status">{fixtureAction??actions[chapter][+en]}</div>
+          <div className={s.journeySource}>{segment==="release"?t("안착 후 해제 시험대 · v1.2.16","Supported release fixture · v1.2.16"):
+            t("체결 시험대 · v1.2.16","Fastening fixture · v1.2.16")}</div>
+          <div className={s.journeyCamera}>
+            <button aria-pressed={fixtureWide} onClick={()=>{fixture?.wide(!fixtureWide);setFixtureWide(!fixtureWide)}}>
+              {fixtureWide?t("체결부 보기","Fastener view"):t("시험대 전체 보기","Fixture overview")}
+            </button>
+            <button aria-label={t("축소","Zoom out")} onClick={()=>fixture&&setFixtureZoom(fixture.scale(.8))}><Minus size={16}/></button>
+            <button onClick={()=>fixture&&setFixtureZoom(fixture.scale(0))}>{Math.round(fixtureZoom*100)}%</button>
+            <button aria-label={t("확대","Zoom in")} onClick={()=>fixture&&setFixtureZoom(fixture.scale(1.25))}><Plus size={16}/></button>
+          </div>
+        </>}
+        {ready&&plan&&onRoute&&<>
           {road&&<div className={m.road} style={{opacity}}>
             <MapView {...{from,to,map,en}} progress={ease(f)}/>
             <div className={m.mileage}>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>
           </div>}
           <div className={s.journeyStageLabel} data-stop={!!stop||gateStop||!!entryStop} role="status">
             {reading?.event?(reading.event.id==="H01"?t("보행자 횡단","Pedestrian crossing"):t("반려견 횡단","Dog crossing"))+
-              (reading.waiting?(time<reading.event.clear?t(" · 정지"," · stopped"):t(" · 통로 확인"," · clearance check")):time>=reading.event.resume?t(" · 주행 재개"," · resuming"):""):
+              (reading.waiting?(routeTime<reading.event.clear?t(" · 정지"," · stopped"):t(" · 통로 확인"," · clearance check")):routeTime>=reading.event.resume?t(" · 주행 재개"," · resuming"):""):
               end?driveStatus(plan.drive,en):entryStop?t("침실 반입 중단 · 별도 인계","Bedroom entry blocked · Separate handoff"):gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[chapter][Number(en)]}
           </div>
           <div className={s.journeySource}>{reading?.event?"P0 "+reading.event.id:caption}
@@ -431,34 +479,38 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
         </>}
     </div>
     <div className={s.replayControls}>
-      <button disabled={!plan} aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(end) seek(0);setPlaying(!playing);}}>
+      <button disabled={!ready||failed} aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(end) seek(0);setPlaying(!playing);}}>
         {playing?<Pause size={17}/>:<Play size={17}/>}
       </button>
-      <button disabled={!plan} aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true);}}><RotateCcw size={16}/></button>
+      <button disabled={!ready||failed} aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true);}}><RotateCcw size={16}/></button>
       <input type="range" aria-label={t("이사 재생 위치","Move position")} min={0} max={duration} step="any" value={time}
-        disabled={!plan} onChange={e=>{setPlaying(false);seek(Number(e.target.value));}}/>
+        disabled={!ready||failed} onChange={e=>{setPlaying(false);seek(Number(e.target.value));}}/>
       <span className={s.journeyTime}>{timeLabel(time)} / {timeLabel(duration)}</span>
       <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>
         {[.5,1,2,4].map(v=><option value={v} key={v}>{v}×</option>)}
       </select>
     </div>
-    {plan&&["helperRigging","helperUnrig"].includes(chapter)&&<p>
-      <a href="/modular-robot/research#fastening-1215">{t("v1.2.15 체결·해제 시험 보기","View the v1.2.15 fastening and release trial")}</a>
+    {ready&&!onRoute&&<p className={m.fixtureNote}>
+      {segment==="release"?t("도착지의 안착 예시 뒤 시험대의 해제 기록으로 이어집니다.","The illustrated destination set-down is followed by the fixture release recording."):
+        t("H1이 연결 바와 웨빙 끝단을 밀어 넣습니다. 구동기가 핀을 꽂고, 전동 너트가 웨빙을 당깁니다. 체결 후 선택한 단지의 반출 장면으로 이어집니다.","H1 pushes in the tie bar and webbing terminals. An actuator inserts the pins and a motorized nut tensions the webbing. The selected site's pickup scene follows fastening.")}
+      {fixtureReadout&&<span>{t("웨빙 장력 왼쪽","Webbing tension left")} {fixtureReadout.leftTension.toFixed(1)} N · {t("오른쪽","right")} {fixtureReadout.rightTension.toFixed(1)} N</span>}
     </p>}
-    {plan&&<FullMoveAutonomy
+    {ready&&plan&&onRoute&&<FullMoveAutonomy
       en={en}
       capture={plan.capture}
       sense={plan.sense}
-      time={time}
+      time={routeTime}
       road={road}
       terrain={terrain!==null}
       actionLabel={a=>actions[a]?.[Number(en)]??a}
-      jump={(t,play=false)=>{seek(t);setPlaying(play);host.current?.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+      jump={jumpRoute}
+      displayTime={timeline.toMove}
+      fromTime={timeline.clocks(0).routeTime}
       onSensorTrial={()=>{setPlaying(false);location.hash="live-trial"}}
     />}
-    {plan&&<DriveReport drive={plan.drive} clock={time} en={en} gaps={route.gaps} alignment={alignment} ladder={ladder} pause={()=>setPlaying(false)}
-      jump={(t,play)=>{seek(t);setPlaying(play);host.current?.scrollIntoView({block:"nearest",behavior:"smooth"})}}/>}
-    {plan&&<div className={s.journeyChapters}>
+    {ready&&plan&&onRoute&&<DriveReport drive={plan.drive} clock={routeTime} displayTime={timeline.toMove} en={en} gaps={route.gaps} alignment={alignment} ladder={ladder} pause={()=>setPlaying(false)}
+      jump={jumpRoute}/>}
+    {ready&&<div className={s.journeyChapters}>
       {jumps.map((id,i)=><button key={id} aria-current={time>=at(id)&&(!jumps[i+1]||time<at(jumps[i+1]))?"step":undefined}
         onClick={()=>seek(at(id)+(id==='road'||id.endsWith("Terrain")?1.4:0))}>{actions[id][Number(en)]}</button>)}
     </div>}
@@ -550,9 +602,10 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
     </>}
     {route&&<div className={m.explainer}>
       {(blocked.length>0||outside.length>0||vehicles.truck<2)&&<span>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
-      <span>{t("침대 이사 예시 · 1.2.10 자율주행·센서 연동","Bed move example · 1.2.10 sensor & decision view")}</span>
+      <span>{t("침대 이사 예시 · v1.2.16 체결·해제 기록","Bed move example · v1.2.16 fastening and release replay")}</span>
       <Help floating label={t("이사 경로와 인계 조건","Route and transfer notes")}>
         <div className={m.notes}>
+          <p>{t("체결과 해제는 v1.2.16 시험대에서 기록했습니다. 선택한 단지의 반출·운반·반입 예시를 같은 재생 시간축에 연결했습니다. 시험대와 단지 장비의 물리적 인계는 검증 전입니다.","Fastening and release use v1.2.16 fixture recordings on the same playback timeline as the selected site's pickup, transport, and placement. Physical handoffs between the fixture and site equipment remain unverified.")}</p>
           <p>{t("1.2.7에서 가구 93종을 출발지 승강기 모델로 시험했습니다. B5는 회전 경로와 하중 배분을 함께 정합니다. 도착지에서 차량 높이가 기준을 넘는 경우의 수를 표시합니다. 방배는 주차장 자료, 타워팰리스는 가정한 높이입니다. 실제 진입 여부는 미확인입니다.","Revision 1.2.7 tests 93 items in the pickup lift model. B5 jointly plans turning and load distribution. Delivery checks count height conflicts with parking references at Bangbae or assumed heights at Tower Palace. Access is unverified.")}</p>
           <strong>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</strong>
           <p>{t("반출 시간은 건조 조건에서 시험 시작부터 운반 장치 후단이 방문 중심선을 넘을 때까지입니다. 본편은 기본형으로 재생합니다. 좁은 차체는 별도 시험이며 전체 이사 시간과 인원 절감은 현장에서 확인해야 합니다.","Pickup time runs from the start of the dry-floor trial until the rear crosses the bedroom doorway centreline. Playback uses the standard rig. The compact rig was tested separately. Total job time and staffing changes require field data.")}</p>

@@ -42,7 +42,7 @@ export function driveStatus(drive:Drive,en:boolean){
     (en?"No known interruption · unverified":"기록상 중단 없음 · 실증 전");
 }
 
-export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,ladder}:{en:boolean;drive:Drive;clock:number;jump:(t:number,play:boolean)=>void;pause:()=>void;gaps:number[];alignment:number|null;ladder:string}){
+export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,ladder,displayTime=time=>time}:{en:boolean;drive:Drive;clock:number;jump:(t:number,play:boolean)=>void;pause:()=>void;gaps:number[];alignment:number|null;ladder:string;displayTime?:(time:number)=>number}){
   const t=(ko:string,eng:string)=>en?eng:ko;
   const [limit,edit]=useState("");
   const [ask,toggle]=useState(false);
@@ -58,7 +58,7 @@ export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,la
       <strong>{t("자율주행 모의시험","Driving simulation")}</strong>
       <span>{name(now.key)} · {t("위치 오차","Position error")} {mm(now.error)} · {t("각도차","Angle error")} {deg(now.key==="road"?null:now.angle)}</span>
       <span>{t("추종 RMS","Tracking RMS")} {mm(total.rms)}</span>
-      <button onClick={()=>jump(total.peakTime,false)}>{t("최대 추종 오차","Peak tracking error")} {mm(total.peak)} · {when(total.peakTime)}</button>
+      <button onClick={()=>jump(total.peakTime,false)}>{t("최대 추종 오차","Peak tracking error")} {mm(total.peak)} · {when(displayTime(total.peakTime))}</button>
     </div>
     <div className={s.head}>
       <span data-issue={!!issues.length}>{driveStatus(drive,en)}</span>
@@ -88,7 +88,7 @@ export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,la
       <p>{t("구간 이름을 누르면 시작점, 최대 위치 오차를 누르면 해당 시점에서 멈춥니다. 수치는 전체 경로를 미리 계산한 결과입니다.","Select a stage or a peak to pause there. The table covers the entire precomputed route.")}</p>
       {events.map((e,idx)=><div className={s.event} key={`${e.id}-row-${idx}`}>
         <button onClick={()=>jump((e.hold+e.clear)/2,false)}>P0 {e.id} · {name(e.id)}</button>
-        <span>{when(e.hold)} {t("정지","Stop")} · {when(e.resume)} {t("재개","Resume")}</span>
+        <span>{when(displayTime(e.hold))} {t("정지","Stop")} · {when(displayTime(e.resume))} {t("재개","Resume")}</span>
         <span>{t("정차 위치 최소 간격","Minimum gap at stop")} · {t("운반대","Rig")} {mm(1000*e.lower)} · {t("침대","Bed")} {mm(1000*e.load)}</span>
       </div>)}
       <details><summary>{t("측정 방법과 한계","Method and limits")}</summary>

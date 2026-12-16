@@ -253,13 +253,14 @@ export function record(buffer) {
   const timeline=take(h.n*9),poses=take(h.n*h.nb*7);
   const geom=take(h.finishes.length*16);
   const fastener=h.fastenerChannels?take(h.n*h.fastenerChannels):undefined;
+  const transport=h.transportChannels?.length?take(h.n*h.transportChannels.length):undefined;
   const frame=(i,b)=>7*(i*h.nb+b);
   const duration=timeline[9*(h.n-1)];
-  return {h,timeline,poses,frame,geom,duration,fastener};
+  return {h,timeline,poses,frame,geom,duration,fastener,transport};
 }
 
 function replay(buffer,category) {
-  const {h,timeline,poses,frame,geom,duration,fastener}=record(buffer);
+  const {h,timeline,poses,frame,geom,duration,fastener,transport}=record(buffer);
   const root=new T.Group(),bodies=Array.from({length:h.nb},()=>new T.Group());
   root.add(...bodies);
   const box=new T.BoxGeometry(),ball=new T.SphereGeometry(1,18,10);
@@ -306,8 +307,9 @@ function replay(buffer,category) {
     const finish=materials[h.finishes[i]];
     let mat=layer===6?materials.hit:body===h.item?item:finish??(layer===2?materials.wall:layer===1?materials.floor:materials.enamel);
     if(h.colors){
-      const rgb=h.colors[i].slice(0,3),key=rgb.join();
-      if(!recordedFinishes.has(key))recordedFinishes.set(key,new T.MeshStandardMaterial({color:new T.Color(...rgb),roughness:.72}));
+      const rgb=h.colors[i].slice(0,3),opacity=transport?(h.colors[i][3]??1):1;
+      const key=[...rgb,opacity].join();
+      if(!recordedFinishes.has(key))recordedFinishes.set(key,new T.MeshStandardMaterial({color:new T.Color(...rgb),roughness:.72,opacity,transparent:opacity<1,depthWrite:opacity===1}));
       mat=recordedFinishes.get(key);
     }
     const role=h.finishes[i];
@@ -432,6 +434,10 @@ function replay(buffer,category) {
     const {a,b,f}=frameAt(time), i=9*(f>=1?b:a);
     const sample={deckHeight:timeline[i+6],leftTension:timeline[i+7],rightTension:timeline[i+8]};
     if(fastener)sample.hardware=Array.from(fastener.subarray(i/9*h.fastenerChannels,(i/9+1)*h.fastenerChannels));
+    if(transport){
+      const start=i/9*h.transportChannels.length;
+      sample.transport=Object.fromEntries(h.transportChannels.map((channel,index)=>[channel,transport[start+index]]));
+    }
     return sample;
   }:undefined;
   return {root,pose,bodies,focus,height,duration,walls,center,mission,get detail(){return detail},item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
@@ -489,6 +495,7 @@ const study1212aKey=/^study1212a\/(doors|rigging)\/(\d{1,2})$/;
 const study1213aKey=/^study1213a\/(nav|erect|carry)\/(\d{1,2})$/;
 const study1214aKey=/^study1214a\/mission\/(\d{1,2})$/;
 const study1215Key=/^study1215\/fastening\/(\d{1,2})$/;
+const study1216Key=/^study1216\/crossing\/(\d{1,2})$/;
 const driveObsKey=/^obstacles\/(p[1-4])\/([A-Za-z0-9_]+)$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
@@ -513,8 +520,9 @@ export async function openView(host,key,category,signal) {
   const s13=study1213aKey.exec(key);
   const s14=study1214aKey.exec(key);
   const s15=study1215Key.exec(key);
+  const s16=study1216Key.exec(key);
   const driveObs=driveObsKey.exec(key);
-  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||!!s15||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||!!s15||!!s16||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
   if(interactive){
@@ -556,6 +564,9 @@ export async function openView(host,key,category,signal) {
   }else if(s15){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v1215/fastening.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(s15[1]));
+  }else if(s16){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v1216/crossing.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(s16[1]));
   }else if(/^site-v057-[a-z0-9_]+$/.test(key)){
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites057/'+key+'.bin',signal),loadSurfaces()]);
   }else if(hardware){
