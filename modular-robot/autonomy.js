@@ -5,7 +5,7 @@ const {lerp,clamp}=T.MathUtils;
 const smooth=x=>x*x*(3-2*x);
 const inverse=f=>.5-Math.sin(Math.asin(clamp(1-2*f,-1,1))/3);
 const groups={
-  pickupApproach:'pickup',helperRigging:'pickup',floorLift:'pickup',bedroom:'pickup',handoff:'window',sideLift:'load',dispatch:'departure',originTerrain:'departure',
+  pickupApproach:'pickup',rigConnect:'pickup',rigLeft:'pickup',rigRight:'pickup',helperRigging:'pickup',floorLift:'pickup',bedroom:'pickup',handoff:'window',sideLift:'load',dispatch:'departure',originTerrain:'departure',
   road:'road',destinationTerrain:'approach',open:'unload',platform:'unload',walkway:'lobby',
   waitLift:'lift',corridor:'hall',receive:'placement',arrival:'placement',helperUnrig:'placement',roomRelease:'placement',
 };
