@@ -496,6 +496,7 @@ const study1213aKey=/^study1213a\/(nav|erect|carry)\/(\d{1,2})$/;
 const study1214aKey=/^study1214a\/mission\/(\d{1,2})$/;
 const study1215Key=/^study1215\/fastening\/(\d{1,2})$/;
 const study1216Key=/^study1216\/crossing\/(\d{1,2})$/;
+const study1217Key=/^study1217\/crossing\/(\d{1,2})$/;
 const driveObsKey=/^obstacles\/(p[1-4])\/([A-Za-z0-9_]+)$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
@@ -521,8 +522,9 @@ export async function openView(host,key,category,signal) {
   const s14=study1214aKey.exec(key);
   const s15=study1215Key.exec(key);
   const s16=study1216Key.exec(key);
+  const s17=study1217Key.exec(key);
   const driveObs=driveObsKey.exec(key);
-  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||!!s15||!!s16||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||!!s15||!!s16||!!s17||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
   if(interactive){
@@ -539,7 +541,7 @@ export async function openView(host,key,category,signal) {
     clip.frame();
     product=clip.root;
   }else if(driveObs){
-    const {loadDriveObstacle}=await import('./obstacles.js');
+    const {loadDriveObstacle}=await import('./obstacles.js?v=050');
     [clip]=await Promise.all([loadDriveObstacle(driveObs[1],driveObs[2],signal),loadSurfaces()]);
     clip.frame();
     product=clip.root;
@@ -567,6 +569,9 @@ export async function openView(host,key,category,signal) {
   }else if(s16){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v1216/crossing.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(s16[1]));
+  }else if(s17){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v1217/crossing.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(s17[1]));
   }else if(/^site-v057-[a-z0-9_]+$/.test(key)){
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites057/'+key+'.bin',signal),loadSurfaces()]);
   }else if(hardware){
