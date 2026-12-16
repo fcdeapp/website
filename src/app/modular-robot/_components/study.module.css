@@ -38,6 +38,39 @@
 .play select{background:transparent;color:inherit;cursor:pointer}
 .electrical{margin:30px 0}
 .electrical img{display:block;width:100%;max-height:60svh;object-fit:contain;border-radius:12px;margin-top:12px}
+.hardwareHeading {
+  font-size:clamp(24px,2.8vw,38px);font-weight:590;letter-spacing:-.045em;line-height:1.25;
+}
+.switcher.hardwareTabs {
+  margin:18px 0 clamp(24px,3.4vw,46px);padding-bottom:13px;border-bottom:1px solid #e6e8eb;
+  gap:5px;
+}
+.hardwareTabs button {min-height:40px;white-space:nowrap}
+.hardwareTabs button[aria-pressed=true] {background:#edf0f3;color:#202124}
+.hardwareTabs button:hover {background:#f2f3f5;color:#202124}
+.wiringFigure,.hardwareFigure {min-width:0;margin:0}
+.wiringFigure {padding-bottom:clamp(30px,4.6vw,60px);border-bottom:1px solid #e6e8eb}
+.inputs.wiringControls {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px;
+  gap:12px 16px;margin-bottom:clamp(22px,3vw,38px);
+}
+.wiringControls select {border-radius:7px;background:#fff;border-color:#dcdfe3}
+.wiringFigure .stage {background:#f5f6f8;border:1px solid #e8eaee;border-radius:12px}
+.hardwareCaption {display:grid;gap:7px;margin-top:clamp(16px,2.1vw,27px)}
+.electrical .hardwareCaption p {margin:0;color:#5a5e64;font-size:13px}
+.hardwareCaption p[role=status] {color:#26292d;font-variant-numeric:tabular-nums}
+.hardwareFigure {margin-top:clamp(22px,3vw,38px)}
+.hardwareFigure a {display:block}
+.electrical .hardwareFigure img {margin-top:0}
+@media(prefers-reduced-motion:no-preference) {
+  .hardwareTabs button {transition:background-color .22s ease,color .22s ease}
+  .hardwareFigure img {animation:appear .32s ease-out}
+}
+@media(max-width:420px) {
+  .hardwareTabs button {padding-inline:9px}
+  .inputs.wiringControls {gap:12px}
+  .wiringControls select {padding-inline:9px;font-size:13px}
+}
 .scroll{max-height:375px;overflow:auto;font-size:13px;white-space:nowrap}
 .scroll thead{position:sticky;top:0;background:white}
 .crossingRecords{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:18px 0;font-size:13px}

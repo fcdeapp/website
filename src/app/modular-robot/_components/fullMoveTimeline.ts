@@ -1,46 +1,31 @@
-import trials from "../_data/v1217.json";
+// One scene and one clock carry the whole move. This file only says where each
+// stretch comes from and which joints between stretches have no continuous evidence.
+export type Chapter={action:string;time:number};
+export type MoveRoute={chapters:Chapter[];duration:number;entryBlocked:boolean};
+export type Evidence="fastening"|"trial"|"illustration"|"map";
+export type Joint={action:string;time:number;from:Evidence;to:Evidence};
 
-export const moveFixture=trials.rows.find(row=>row.id==="f003_compact_cabin_cycle")!;
+const fastening=new Set(["rigConnect","rigLeft","rigRight","helperRigging","helperUnrig"]);
+const trials=new Set(["floorLift","bedroom"]);
+const maps=new Set(["originTerrain","road","destinationTerrain"]);
+const lifts=new Set(["waitLift","board","doors","elevator","exit"]);
 
-type Chapter={action:string;time:number};
-type MoveRoute={chapters:Chapter[];duration:number;entryBlocked:boolean};
-type Window={start:number;end:number};
-
-function checkpoint(phase:string){
-  const entry=moveFixture.checkpoints.find(entry=>entry.phase===phase);
-  if(!entry)throw Error(`Missing move fixture checkpoint ${phase}`);
-  return entry.time;
+export function evidenceOf(action:string):Evidence {
+  return fastening.has(action)?"fastening":trials.has(action)?"trial":maps.has(action)?"map":"illustration";
 }
+export const isLiftChapter=(action:string)=>lifts.has(action);
 
-const fixtureStart=checkpoint("FLOOR_REST");
-const fixtureLift=checkpoint("FLOOR_LIFT");
-const fixtureRelease={start:checkpoint("SLACKEN_STRAPS_ON_SUPPORT"),end:moveFixture.checkpoints.at(-1)!.time};
-
-export function fullMoveTimeline(route:MoveRoute){
-  const preparation=fixtureLift-fixtureStart;
-  const routeStart=route.chapters.find(chapter=>chapter.action==="floorLift")?.time??0;
-  const assistRelease=route.chapters.find(chapter=>chapter.action==="helperUnrig");
-  const release:Window|undefined=!route.entryBlocked&&assistRelease&&route.chapters.some(chapter=>chapter.action==="roomRelease")?fixtureRelease:undefined;
-  const routeEnd=release&&assistRelease?assistRelease.time:route.duration;
-  const offset=preparation-routeStart;
-  const destination=routeEnd+offset;
-  const duration=destination+(release?release.end-release.start:0);
-  const chapters:Chapter[]=[
-    {action:"rigConnect",time:0},
-    {action:"rigLeft",time:checkpoint("APPROACH_STRAP_LEFT")-fixtureStart},
-    {action:"rigRight",time:checkpoint("APPROACH_STRAP_RIGHT")-fixtureStart},
-    ...route.chapters.filter(chapter=>chapter.time>=routeStart&&(release?chapter.time<routeEnd:chapter.time<=routeEnd))
-      .map(chapter=>({...chapter,time:chapter.time+offset})),
-  ];
-  if(release)chapters.push({action:"rigRelease",time:destination});
-
-  function clocks(time:number){
-    const routeTime=Math.min(routeEnd,Math.max(routeStart,time-offset));
-    if(time<preparation)return {segment:"fastening",fixtureTime:fixtureStart+Math.max(time,0),routeTime} as const;
-    if(release&&time>=destination)return {segment:"release",fixtureTime:time>=duration?release.end:release.start+(time-destination),routeTime} as const;
-    return {segment:"route",fixtureTime:undefined,routeTime} as const;
+// Every change of source is a joint. The physics never ran across one of them.
+export function unverifiedJoints({chapters,entryBlocked}:MoveRoute):Joint[] {
+  const joints:Joint[]=[];
+  for(let i=1;i<chapters.length;i++) {
+    const from=evidenceOf(chapters[i-1].action),to=evidenceOf(chapters[i].action);
+    if(chapters[i-1].action==="pickupApproach")continue;
+    if(from!==to||chapters[i].action==="handoff"||chapters[i].action==="arrival")joints.push({...chapters[i],from,to});
   }
-  return {chapters,duration,offset,clocks,toMove:(routeTime:number)=>Math.min(routeEnd,Math.max(routeStart,routeTime))+offset};
+  return entryBlocked?joints.filter(joint=>joint.to!=="fastening"):joints;
 }
 
-export const moveFixturePhase=(time:number)=>moveFixture.checkpoints.reduce<string|undefined>((phase,entry)=>entry.time<=time?entry.phase:phase,undefined);
+export function chapterAt(chapters:Chapter[],time:number) {
+  return chapters.reduce<Chapter|undefined>((found,chapter)=>chapter.time<=time+1e-6?chapter:found,undefined)??chapters[0];
+}

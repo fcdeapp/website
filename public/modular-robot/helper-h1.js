@@ -9,8 +9,22 @@ function h1Mat(name, color, metal, rough, grain, ribs = false) {
   return studioReflection(m, metal > 0.5 ? 5.5 : 1.65);
 }
 
-function addBox(parent, size, pos, mat, name = '') {
-  const mesh = new T.Mesh(new T.BoxGeometry(size[0], size[1], size[2]), mat);
+// Soft edges catch the light in the fastening close-ups. Outer sizes stay exact.
+function softBox([w, d, h], radius) {
+  const n = 5, g = new T.BoxGeometry(1, 1, 1, n, n, n), { position, normal } = g.attributes;
+  const half = [w / 2, d / 2, h / 2], r = Math.min(radius, ...half.map(v => v * 0.9));
+  const edge = v => Math.sign(v) * Math.max(0, n * Math.abs(v) - 0.5), o = new T.Vector3();
+  for (let i = 0; i < position.count; i++) {
+    const p = [position.getX(i), position.getY(i), position.getZ(i)];
+    o.set(...p.map(edge)).normalize();
+    position.setXYZ(i, ...p.map((v, k) => Math.sign(v) * (half[k] - r) + o.getComponent(k) * r));
+    normal.setXYZ(i, o.x, o.y, o.z);
+  }
+  return g;
+}
+
+function addBox(parent, size, pos, mat, name = '', radius = Math.min(0.006, 0.22 * Math.min(...size))) {
+  const mesh = new T.Mesh(softBox(size, radius), mat);
   mesh.position.set(pos[0], pos[1], pos[2]);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
@@ -43,8 +57,25 @@ export function createHelperH1() {
     ),
   };
 
+  const screw = (parent, x, y, z, axis = 'z', size = 0.0052) => {
+    const g = new T.CylinderGeometry(size, size, 0.003, 6);
+    if (axis === 'z') g.rotateX(Math.PI / 2);
+    if (axis === 'x') g.rotateZ(Math.PI / 2);
+    const m = new T.Mesh(g, mat.metal);
+    m.position.set(x, y, z);
+    m.receiveShadow = true;
+    parent.add(m);
+  };
+
   // Base chassis matching H1 folded.bin bounds (0.52 x 0.42 x 1.48 m)
-  addBox(root, [0.52, 0.42, 0.165], [0, 0, 0.1175], mat.shell, 'h1_chassis');
+  addBox(root, [0.52, 0.42, 0.165], [0, 0, 0.1175], mat.shell, 'h1_chassis', 0.014);
+  // Deck seam, vents, front status strip and cover screws. All stay inside the same outline.
+  addBox(root, [0.006, 0.386, 0.0016], [0.122, 0, 0.2002], mat.dark);
+  addBox(root, [0.006, 0.386, 0.0016], [-0.122, 0, 0.2002], mat.dark);
+  for (let k = 0; k < 6; k++) addBox(root, [0.004, 0.092, 0.0016], [0.168 + 0.012 * k, 0, 0.2003], mat.rubber);
+  addBox(root, [0.0016, 0.150, 0.007], [0.2600, 0, 0.168], mat.glass);
+  for (const x of [-0.092, 0.092]) for (const y of [-0.180, -0.084, 0.084, 0.180]) screw(root, x, y, 0.2072);
+  for (const x of [-0.238, 0.238]) for (const y of [-0.188, 0.188]) screw(root, x, y, 0.2008);
   addBox(root, [0.212, 0.122, 0.008], [0, -0.132, 0.202], mat.hatch, 'h1_hatch_L');
   addBox(root, [0.212, 0.122, 0.008], [0, 0.132, 0.202], mat.hatch, 'h1_hatch_R');
   addBox(root, [0.015, 0.178, 0.108], [0.267, -0.12, 0.066], mat.drive, 'h1_blade_L');
@@ -103,23 +134,44 @@ export function createHelperH1() {
   shoulder.position.set(0.025, 0, 0.01);
   const shCyl = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.046, 16).rotateX(Math.PI / 2), mat.drive);
   shoulder.add(shCyl);
-  addBox(shoulder, [0.28, 0.042, 0.04], [0.14, 0, 0], mat.metal, 'h1_arm1');
+  addBox(shoulder, [0.28, 0.042, 0.04], [0.14, 0, 0], mat.metal, 'h1_arm1', 0.010);
+  addBox(shoulder, [0.170, 0.026, 0.0016], [0.14, 0, 0.0203], mat.drive);
+  for (const x of [0.062, 0.218]) screw(shoulder, x, 0, 0.0215, 'z', 0.0046);
   slide.add(shoulder);
 
   const elbow = new T.Group();
   elbow.position.set(0.28, 0, -0.02);
   const elCyl = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.072, 16).rotateX(Math.PI / 2), mat.drive);
   elbow.add(elCyl);
-  addBox(elbow, [0.26, 0.036, 0.036], [0.13, 0, -0.01], mat.metal, 'h1_arm2');
+  addBox(elbow, [0.26, 0.036, 0.036], [0.13, 0, -0.01], mat.metal, 'h1_arm2', 0.009);
+  addBox(elbow, [0.150, 0.021, 0.0016], [0.13, 0, 0.0083], mat.drive);
+  for (const x of [0.062, 0.198]) screw(elbow, x, 0, 0.0095, 'z', 0.0042);
+  const cap = new T.Mesh(new T.CylinderGeometry(0.0232, 0.0232, 0.005, 24).rotateX(Math.PI / 2), mat.metal);
+  cap.position.z = 0.0385;
+  elbow.add(cap);
   shoulder.add(elbow);
 
   const wrist = new T.Group();
   wrist.position.set(0.26, 0, -0.015);
   const wrCyl = new T.Mesh(new T.CylinderGeometry(0.024, 0.024, 0.052, 16).rotateX(Math.PI / 2), mat.gold);
   wrist.add(wrCyl);
-  addBox(wrist, [0.034, 0.12, 0.046], [0.024, 0, -0.032], mat.drive, 'h1_palm');
-  const fingerL = addBox(wrist, [0.068, 0.012, 0.034], [0.068, -0.048, -0.032], mat.rubber, 'h1_finger_L');
-  const fingerR = addBox(wrist, [0.068, 0.012, 0.034], [0.068, 0.048, -0.032], mat.rubber, 'h1_finger_R');
+  addBox(wrist, [0.034, 0.12, 0.046], [0.024, 0, -0.032], mat.drive, 'h1_palm', 0.007);
+  addBox(wrist, [0.0016, 0.104, 0.010], [0.0412, 0, -0.032], mat.metal);
+  addBox(wrist, [0.012, 0.030, 0.0016], [0.024, 0, -0.0086], mat.glass);
+  const fingerL = addBox(wrist, [0.068, 0.012, 0.034], [0.068, -0.048, -0.032], mat.rubber, 'h1_finger_L', 0.004);
+  const fingerR = addBox(wrist, [0.068, 0.012, 0.034], [0.068, 0.048, -0.032], mat.rubber, 'h1_finger_R', 0.004);
+  for (const finger of [fingerL, fingerR]) {
+    const rib = addBox(finger, [0.030, 0.0128, 0.030], [-0.018, 0, 0], mat.metal, '', 0.003);
+    rib.receiveShadow = true;
+  }
+  // Push tool held between the fingers while H1 works on a terminal.
+  const tool = new T.Group();
+  tool.name = 'h1_tool';
+  addBox(tool, [0.044, 0.019, 0.019], [0.102, 0, -0.032], mat.metal);
+  addBox(tool, [0.006, 0.026, 0.026], [0.122, 0, -0.032], mat.rubber);
+  tool.traverse(o => { o.userData.tool = true; });
+  tool.visible = false;
+  wrist.add(tool);
   elbow.add(wrist);
 
   function setPose({
@@ -136,8 +188,10 @@ export function createHelperH1() {
     scanAngle = 0,
     target = null,
     targetBlend = 0,
+    tool: holding = false,
     visible = true,
   }) {
+    tool.visible = holding;
     root.visible = visible;
     if (!visible) return;
     root.position.set(x, y, z);

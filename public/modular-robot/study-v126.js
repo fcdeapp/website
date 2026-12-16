@@ -497,6 +497,7 @@ const study1214aKey=/^study1214a\/mission\/(\d{1,2})$/;
 const study1215Key=/^study1215\/fastening\/(\d{1,2})$/;
 const study1216Key=/^study1216\/crossing\/(\d{1,2})$/;
 const study1217Key=/^study1217\/crossing\/(\d{1,2})$/;
+const study1218Key=/^study1218\/([a-z0-9_]+)$/;
 const driveObsKey=/^obstacles\/(p[1-4])\/([A-Za-z0-9_]+)$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
@@ -523,8 +524,9 @@ export async function openView(host,key,category,signal) {
   const s15=study1215Key.exec(key);
   const s16=study1216Key.exec(key);
   const s17=study1217Key.exec(key);
+  const s18=study1218Key.exec(key);
   const driveObs=driveObsKey.exec(key);
-  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||!!s15||!!s16||!!s17||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||!!s15||!!s16||!!s17||!!s18||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
   if(interactive){
@@ -572,6 +574,9 @@ export async function openView(host,key,category,signal) {
   }else if(s17){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v1217/crossing.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(s17[1]));
+  }else if(s18){
+    // One file per run, so a page visit loads only the chosen trial.
+    [buffer]=await Promise.all([compressed('/modular-robot/journey/v1218/runs/'+s18[1]+'.bin',signal),loadSurfaces()]);
   }else if(/^site-v057-[a-z0-9_]+$/.test(key)){
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites057/'+key+'.bin',signal),loadSurfaces()]);
   }else if(hardware){

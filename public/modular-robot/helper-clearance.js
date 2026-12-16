@@ -41,7 +41,7 @@ function isArmChainMesh(obj){
 export function helperObstruction(helper){
   const meshes=[];
   helper.root.traverse(o=>{
-    if(!o.isMesh)return;
+    if(!o.isMesh||o.userData.tool)return;
     if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
     meshes.push({mesh:o,isArm:isArmChainMesh(o)});
   });

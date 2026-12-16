@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import s from "../robot.module.css";
 
 type NavItem = {
@@ -36,6 +37,24 @@ export default function HeaderNav({
   onCloseMenu,
   onHashNavigate,
 }: HeaderNavProps) {
+  const home = currentPage === "home";
+  const [activeGroup, setActiveGroup] = useState<{id: string; source: "pointer" | "button"} | null>(null);
+  const nav = useRef<HTMLElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => {
+    if (!menuOpen) setActiveGroup(null);
+  }, [menuOpen]);
+  useEffect(() => {
+    if (!home) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!nav.current?.contains(event.target as Node)) setActiveGroup(null);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      clearTimeout(closeTimer.current);
+    };
+  }, [home]);
   const en = lang === "en";
   const t = (ko: string, eng: string) => (en ? eng : ko);
   const query = en ? "?lang=en" : "";
@@ -116,8 +135,8 @@ export default function HeaderNav({
           href: homeHref("#for-movers"),
           labelKo: "이사업체 안내",
           labelEn: "For movers",
-          descKo: "현장 투입 방식과 운용 시나리오 안내",
-          descEn: "Field deployment workflow and scenarios",
+          descKo: "가구 운반 방식과 현장 도입 상담",
+          descEn: "Furniture handling and on-site pilot inquiries",
           samePageHash: currentPage === "home",
         },
         {
@@ -166,6 +185,7 @@ export default function HeaderNav({
   ];
 
   const handleNavigate = (samePageHash?: boolean) => {
+    setActiveGroup(null);
     onCloseMenu();
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
@@ -176,18 +196,43 @@ export default function HeaderNav({
   };
 
   return (
-    <nav aria-label={t("주요 메뉴", "Main menu")} className={menuOpen ? s.navOpen : s.nav}>
-      {groups.map((group) => (
-        <div key={group.id} className={s.navGroup}>
-          <a
-            href={group.href}
-            className={s.navTrigger}
-            onClick={() => handleNavigate(group.samePageHash)}
-          >
-            <span>{t(group.labelKo, group.labelEn)}</span>
-            <ChevronDown size={12} className={s.navChevron} aria-hidden="true" />
-          </a>
-          <div className={s.navMenuWrap}>
+    <nav ref={nav} id={home ? "modular-robot-home-navigation" : undefined}
+      aria-label={t("주요 메뉴", "Main menu")}
+      className={home ? `${s.nav} ${s.navOpen} ${s.homeNav}` : menuOpen ? s.navOpen : s.nav}
+      data-menu-open={home ? menuOpen : undefined}
+      onBlur={event => {
+        if (home && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setActiveGroup(null);
+      }}
+      onKeyDown={event => {
+        if (!home || event.key !== "Escape" || !activeGroup) return;
+        event.preventDefault();
+        event.currentTarget.querySelector<HTMLButtonElement>(`[aria-controls="header-menu-${activeGroup.id}"]`)?.focus();
+        setActiveGroup(null);
+      }}>
+      {groups.map((group) => {
+        const open = activeGroup?.id === group.id;
+        const contents = <><span>{t(group.labelKo, group.labelEn)}</span>
+          <ChevronDown size={12} className={s.navChevron} aria-hidden="true" /></>;
+        return <div key={group.id} className={s.navGroup} data-group-open={home ? open : undefined}
+          onPointerEnter={event => {
+            if (!home || event.pointerType !== "mouse" || !matchMedia("(min-width:930px)").matches) return;
+            clearTimeout(closeTimer.current);
+            setActiveGroup(current => current?.source === "button" ? current : {id: group.id, source: "pointer"});
+          }}
+          onPointerLeave={event => {
+            if (!home || event.pointerType !== "mouse") return;
+            clearTimeout(closeTimer.current);
+            closeTimer.current = setTimeout(() => {
+              setActiveGroup(current => current?.id === group.id && current.source === "pointer" ? null : current);
+            }, 120);
+          }}>
+          {home ? <button type="button" className={s.navTrigger} aria-controls={`header-menu-${group.id}`} aria-expanded={open}
+            onClick={() => setActiveGroup(current => current?.id === group.id && current.source === "button"
+              ? null : {id: group.id, source: "button"})}>
+            {contents}
+          </button> : <a href={group.href} className={s.navTrigger} onClick={() => handleNavigate(group.samePageHash)}>{contents}</a>}
+          <div className={s.navMenuWrap} id={home ? `header-menu-${group.id}` : undefined}
+            aria-hidden={home ? !open : undefined} inert={home ? !open : undefined}>
             <div className={s.navMenu}>
               {group.items.map((item) => (
                 <a
@@ -202,8 +247,9 @@ export default function HeaderNav({
               ))}
             </div>
           </div>
-        </div>
-      ))}
+        </div>;
+      })}
+      {home && <noscript><a href="#for-movers">{t("이사업체 안내", "For movers")}</a></noscript>}
     </nav>
   );
 }

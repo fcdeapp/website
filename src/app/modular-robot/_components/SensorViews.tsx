@@ -46,26 +46,41 @@ export function Cameras({capture,time,en,hidden=false}:{capture:Capture;time:num
   </div>;
 }
 
+type FanProps={
+  scan:Scan|null;
+  near?:Return|null;
+  en:boolean;
+  panorama?:boolean;
+  rgb?:Uint8Array;
+  depth?:Uint16Array;
+  multipleLayers?:boolean;
+};
+
+const layerIds=[-1,...heights.map((_,index)=>index)];
+const layerName=(level:number,en:boolean)=>level<0
+  ?en?"Front 155 mm":"전방 155 mm"
+  :`${en?"Guard":"보조"} ${heights[level]} mm`;
+
 // Sensor-frame plot. Positive Y is left. Missing returns never form a wall.
-export function Fan({scan,near,en,panorama=false,rgb,depth}:{scan:Scan|null;near?:Return|null;en:boolean;panorama?:boolean;rgb?:Uint8Array;depth?:Uint16Array}){
+function FanPlot({scan,near,en,panorama,rgb,depth,level,compact=false}:Omit<FanProps,"multipleLayers">&{level:number;compact?:boolean}){
   const t=(ko:string,eng:string)=>en?eng:ko;
-  const [chosen,select]=useState(-2),ref=useRef<HTMLCanvasElement>(null);
-  const level=chosen===-2?near?.level??-1:chosen;
+  const ref=useRef<HTMLCanvasElement>(null);
   const data=level<0?scan?.front:scan?.guard[level];
-  const label=level<0?t("전방 155 mm","Front 155 mm"):t("보조 ","Guard ")+heights[level]+" mm";
   useEffect(()=>{
-    const canvas=ref.current!;
-    const g=canvas.getContext("2d")!;
-    const w=canvas.width,h=canvas.height;
-    g.fillStyle="#f4f6f5";g.fillRect(0,0,w,h);
-    if(!data)return;
+    const canvas=ref.current;
+    const g=canvas?.getContext("2d");
+    if(!canvas||!g)return;
+    const w=740,h=panorama?600:468;
+    g.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    g.fillStyle=compact?"#f4f6f8":"#f4f6f5";g.fillRect(0,0,w,h);
+    if(!data?.length)return;
     const x=w/2,y=panorama?h/2:h-65,scale=panorama?50:119;
     const a=panorama?Math.PI:level<0?76*Math.PI/180:Math.PI/2;
-    const angle=(i:number)=>panorama?i*2*Math.PI/data.length:a*(2*i/(data.length-1)-1);
+    const angle=(i:number)=>panorama?i*2*Math.PI/data.length:a*(2*i/Math.max(1,data.length-1)-1);
     const xy=(r:number,u:number)=>[x-Math.sin(u)*r*scale,y-Math.cos(u)*r*scale] as const;
     g.save();
     g.strokeStyle="#ced4d3";g.lineWidth=1.5;
-    g.fillStyle="#67716f";g.font="19px sans-serif";
+    g.fillStyle="#67716f";g.font=compact?"34px sans-serif":"19px sans-serif";
     for(let m=1;m<=(panorama?5:3);m++){
       g.beginPath();g.arc(x,y,m*scale,0,Math.PI*2);g.stroke();
       g.fillText(m+" m",x+9,y-m*scale-6);
@@ -74,7 +89,7 @@ export function Fan({scan,near,en,panorama=false,rgb,depth}:{scan:Scan|null;near
       g.beginPath();g.moveTo(x,y);g.lineTo(...xy(7,u));g.stroke();
     }
     if(!panorama){
-      g.fillStyle="#ebe1d3";g.fillRect(x-.39*scale,y-1.05*scale,.78*scale,1.05*scale);
+      g.fillStyle=compact?"#e0e4e8":"#ebe1d3";g.fillRect(x-.39*scale,y-1.05*scale,.78*scale,1.05*scale);
     }
     g.beginPath();g.moveTo(x,y);
     for(let i=0;i<data.length;i++)g.lineTo(...xy(Math.max(0,data[i])/1000,angle(i)));
@@ -90,7 +105,7 @@ export function Fan({scan,near,en,panorama=false,rgb,depth}:{scan:Scan|null;near
       }
     }
     if(!panorama){
-      scan?.sides.forEach((mm,i)=>{
+      if(!compact)scan?.sides.forEach((mm,i)=>{
         if(mm<=0)return;
         const dir=i===0?-1:1;
         g.beginPath();g.moveTo(x+dir*.312*scale,y+20);
@@ -106,25 +121,62 @@ export function Fan({scan,near,en,panorama=false,rgb,depth}:{scan:Scan|null;near
     g.fillStyle="#202628";g.beginPath();g.arc(x,y,8,0,Math.PI*2);g.fill();
     g.fillStyle="#556360";g.fillText(t("좌","L"),16,h-20);g.fillText(t("우","R"),w-39,h-20);
     g.restore();
-  },[data,level,near,panorama,scan,en,rgb,depth]);
+  },[data,level,near,panorama,scan,en,rgb,depth,compact]);
+  return <div className={s.plot}>
+    <canvas width={compact?480:740} height={compact?304:panorama?600:468} ref={ref}
+      aria-label={compact?`${layerName(level,en)} · ${t("거리 관측도","range map")}`:t("로봇 기준 거리 관측도","Robot-relative range map")}/>
+    {!data?.length&&<span>{t("수신 중단","No signal")}</span>}
+  </div>;
+}
+
+export function Fan({scan,near,en,panorama=false,rgb,depth,multipleLayers=false}:FanProps){
+  const t=(ko:string,eng:string)=>en?eng:ko;
+  const [chosen,select]=useState(-2);
+  const [compare,setCompare]=useState(false);
+  const [layers,setLayers]=useState([-1,0]);
+  const allowCompare=multipleLayers&&!panorama;
+  const comparing=allowCompare&&compare;
+  const level=chosen===-2?near?.level??-1:chosen;
+  const data=level<0?scan?.front:scan?.guard[level];
   const front=data?.[panorama?0:Math.floor(data.length/2)];
-  return <div className={s.fan}>
+  return <div className={allowCompare?`${s.fan} ${s.comparableFan}`:s.fan}>
     <div className={s.title}>
       <strong>{panorama?t("360° 거리 관측","360° scan"):t("센서 시야","Sensor coverage")}</strong>
-      {!!scan?.guard.length&&<select aria-label={t("감지 높이","Scan layer")} value={chosen} onChange={e=>select(+e.target.value)}>
-        <option value={-2}>{t("자동","Auto")} · {chosen===-2?label:t("감지면","Detection")}</option>
-        <option value={-1}>{t("전방 155 mm","Front 155 mm")}</option>
-        {heights.map((v,i)=><option key={v} value={i}>{t("보조 ","Guard ")}{v} mm</option>)}
-      </select>}
+      <div className={s.fanToolbar}>
+        {!comparing&&!!scan?.guard.length&&<select aria-label={t("감지 높이","Scan layer")} value={chosen} onChange={e=>select(+e.target.value)}>
+          <option value={-2}>{t("자동","Auto")} · {chosen===-2?layerName(level,en):t("감지면","Detection")}</option>
+          {layerIds.map(id=><option key={id} value={id}>{layerName(id,en)}</option>)}
+        </select>}
+        {allowCompare&&<div className={s.layerMode} role="group" aria-label={t("시야 표시 방식","View layout")}>
+          <button type="button" aria-pressed={!comparing} onClick={()=>setCompare(false)}>{t("한 시야","Single view")}</button>
+          <button type="button" aria-pressed={comparing} onClick={()=>setCompare(true)}>{t("여러 시야","Multiple views")}</button>
+        </div>}
+      </div>
     </div>
-    <div className={s.plot}>
-      <canvas width="740" height={panorama?600:468} ref={ref} aria-label={t("로봇 기준 거리 관측도","Robot-relative range map")}/>
-      {!data&&<span>{t("수신 중단","No signal")}</span>}
-    </div>
-    <div className={s.distances}>
-      <span>{t("좌","Left")} {range(panorama?data?.[90]:scan?.sides[0])}</span>
-      <span>{t("정면","Ahead")} {range(front)}</span>
-      <span>{t("우","Right")} {range(panorama?data?.[270]:scan?.sides[1])}</span>
-    </div>
+    {comparing?<div className={s.layerComparison}>
+      <div className={s.layerControls} role="group" aria-label={t("비교할 감지 높이","Layers to compare")}>
+        {layerIds.map(id=><button key={id} type="button" aria-pressed={layers.includes(id)}
+          onClick={()=>setLayers(current=>current.includes(id)?current.filter(layer=>layer!==id):[...current,id])}>
+          {layerName(id,en)}
+        </button>)}
+        <button type="button" disabled={layers.length===layerIds.length} onClick={()=>setLayers(layerIds)}>{t("모두 선택","Select all")}</button>
+      </div>
+      {layers.length===0?<p className={s.emptyLayers}>{t("비교할 감지 높이를 선택하세요.","Select a layer to compare.")}</p>:<div className={s.layerGrid}>
+        {layerIds.filter(id=>layers.includes(id)).map(id=>{
+          const values=id<0?scan?.front:scan?.guard[id];
+          return <figure className={s.layerCard} key={id}>
+            <figcaption><strong>{layerName(id,en)}</strong><span>{t("정면","Ahead")} {range(values?.[Math.floor(values.length/2)])}</span></figcaption>
+            <FanPlot {...{scan,near,en}} level={id} compact/>
+          </figure>;
+        })}
+      </div>}
+    </div>:<div className={allowCompare?s.singleLayer:undefined}>
+      <FanPlot {...{scan,near,en,panorama,rgb,depth,level}}/>
+      <div className={s.distances}>
+        <span>{t("좌","Left")} {range(panorama?data?.[90]:scan?.sides[0])}</span>
+        <span>{t("정면","Ahead")} {range(front)}</span>
+        <span>{t("우","Right")} {range(panorama?data?.[270]:scan?.sides[1])}</span>
+      </div>
+    </div>}
   </div>;
 }

@@ -32,6 +32,7 @@ export default function Hardware128({en,initial="enclosure"}:{en:boolean;initial
   const [unit,setUnit]=useState<keyof typeof wiring.ports>("EXTRA"),[port,setPort]=useState("");
   const [audio,choose]=useState(wiring.audio[0]);
   const connector=wiring.ports[unit].find(p=>p.board+"_"+p.header===port);
+  const unitName=(key:string)=>key==="EXTRA"?t("항법과 음성","Navigation and voice"):key;
   const tabs:Record<string,string>={enclosure:t("외피","Enclosure"),mount:t("배선 3D","Wiring 3D"),cad:t("기구 3D","Assembly"),board:t("기판과 회로","PCB and circuit"),pins:t("핀 배선","Pin wiring"),links:t("시스템 배선","System wiring"),sound:t("음성 안내","Voice prompts")};
   const pins=panel==="pins";
   const rows=(pins?wiring.pins.filter(p=>p[0]===board).map(p=>p.slice(1)):wiring.links)
@@ -40,28 +41,31 @@ export default function Hardware128({en,initial="enclosure"}:{en:boolean;initial
     ["ID",t("장치","Unit"),t("출발","From"),t("도착","To"),t("기능","Function"),t("적용","Applies"),t("경로","Route")];
   const src=path+(panel==="board"?board+(diagram?".svg":".png"):"view-"+view+".webp");
   return <div className={c.electrical}>
-    <h3>{t("들소의 구조와 배선","Inside Deulso")}</h3>
-    <div className={c.switcher}>{Object.entries(tabs).map(([key,name])=>
-      <button key={key} aria-pressed={panel===key} onClick={()=>{select(key);search("")}}>{name}</button>)}</div>
+    <h3 className={c.hardwareHeading}>{t("들소의 구조와 배선","Inside Deulso")}</h3>
+    <div className={c.switcher+" "+c.hardwareTabs} role="group" aria-label={t("기구와 배선 보기","Hardware and wiring views")}>{Object.entries(tabs).map(([key,name])=>
+      <button key={key} type="button" aria-pressed={panel===key} onClick={()=>{select(key);search("")}}>{name}</button>)}</div>
     {panel==="sound"?<>
       <div className={c.inputs}><label>{t("한국어 안내","Korean prompts")}<select value={audio.id} onChange={e=>choose(wiring.audio.find(a=>a.id===e.target.value)!)}>
         {wiring.audio.map(a=><option value={a.id} key={a.id}>{a.id} · {a.text}</option>)}
       </select></label></div>
       <p>{audio.text}</p><audio controls preload="none" src={path+audio.id+".wav"}/>
-    </>:panel==="mount"?<>
-      <div className={c.inputs}>
+    </>:panel==="mount"?<figure className={c.wiringFigure}>
+      <div className={c.inputs+" "+c.wiringControls}>
         <label>{t("기판 장착부","Mount")}<select value={unit} onChange={e=>{setUnit(e.target.value as keyof typeof wiring.ports);setPort("")}}>
-          {Object.keys(wiring.ports).map(k=><option key={k} value={k}>{k==="EXTRA"?t("항법과 음성","Navigation and voice"):k}</option>)}
+          {Object.keys(wiring.ports).map(k=><option key={k} value={k}>{unitName(k)}</option>)}
         </select></label>
         <label>{t("커넥터 확대","Inspect connector")}<select value={port} onChange={e=>setPort(e.target.value)}>
           <option value="">{t("전체 배치","All components")}</option>
           {wiring.ports[unit].map(p=><option key={p.board+p.header} value={p.board+"_"+p.header}>{boards[p.board][lang]} · {p.header}</option>)}
         </select></label>
-        {connector&&<p>Ø {connector.diameter} mm · {t("굽힘 반경","Bend radius")} {connector.radius} mm</p>}
       </div>
-      <StudyView key={unit+port} asset={"hardware/"+unit} category={port} label={unit+" "+port} en={en}/>
-      <p>{t("커넥터를 선택하면 해당 기판만 보입니다. 전선은 첫 굽힘까지 표시합니다. 전체 배선 경로와 실제 마감은 조립 전 검토 단계입니다.","Select a connector to isolate its board. Leads show the first bend. Full routing and production finishes await assembly checks.")}</p>
-    </>:panel==="cad"?<Study126 en={en} topic="hardware"/>:<>
+      <StudyView key={unit+port} asset={"hardware/"+unit} category={port}
+        label={connector?`${unitName(unit)} · ${boards[connector.board][lang]} ${connector.header}`:unitName(unit)} en={en}/>
+      <figcaption className={c.hardwareCaption}>
+        {connector&&<p role="status">Ø {connector.diameter} mm · {t("굽힘 반경","Bend radius")} {connector.radius} mm</p>}
+        <p>{t("커넥터를 선택하면 해당 기판만 보입니다. 전선은 첫 굽힘까지 표시합니다. 전체 배선 경로와 실제 마감은 조립 전 검토 단계입니다.","Select a connector to isolate its board. Leads show the first bend. Full routing and production finishes await assembly checks.")}</p>
+      </figcaption>
+    </figure>:panel==="cad"?<Study126 en={en} topic="hardware"/>:<>
       <div className={c.inputs}>
         {panel==="enclosure"&&<label>{t("설계 장면","Design view")}<select value={view} onChange={e=>show(e.target.value)}>
           {Object.entries(views).map(([key,v])=><option key={key} value={key}>{v[lang]}</option>)}
@@ -79,10 +83,12 @@ export default function Hardware128({en,initial="enclosure"}:{en:boolean;initial
         <div className={c.scroll}><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead>
           <tbody>{rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table></div>
       </>:<>
-        {/* eslint-disable-next-line @next/next/no-img-element -- Both board schematics and Cycles images can be opened at native size. */}
-        <a href={src} target="_blank" rel="noreferrer"><img key={src} src={src} alt={panel==="board"?boards[board][lang]+(diagram?t(" 회로도"," schematic"):" PCB"):views[view][lang]}/></a>
-        <p>{panel==="board"?t("기판 9종을 총 21장 쓰는 설계입니다. 조립과 전원 시험은 확인 전입니다.","Nine board designs, 21 boards planned. Assembly and power tests remain unverified."):
-          t("1.2.8 Blender 설계를 기준으로 렌더링했습니다. 표면 마감은 예시입니다.","Rendered from the 1.2.8 Blender design. Finishes are illustrative.")}</p>
+        <figure className={c.hardwareFigure}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Both board schematics and Cycles images can be opened at native size. */}
+          <a href={src} target="_blank" rel="noreferrer"><img key={src} src={src} alt={panel==="board"?boards[board][lang]+(diagram?t(" 회로도"," schematic"):" PCB"):views[view][lang]}/></a>
+          <figcaption className={c.hardwareCaption}><p>{panel==="board"?t("기판 9종을 총 21장 쓰는 설계입니다. 조립과 전원 시험은 확인 전입니다.","Nine board designs, 21 boards planned. Assembly and power tests remain unverified."):
+            t("1.2.8 Blender 설계를 기준으로 렌더링했습니다. 표면 마감은 예시입니다.","Rendered from the 1.2.8 Blender design. Finishes are illustrative.")}</p></figcaption>
+        </figure>
       </>}
     </>}
   </div>;

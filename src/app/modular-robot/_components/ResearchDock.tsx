@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
-import {BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3,X} from "lucide-react";
+import {BedDouble,ChartNoAxesColumn,ChevronDown,CircuitBoard,Layers3,X} from "lucide-react";
 import {BedroomRenders} from "./FullMove";
 import Study1213a,{Results1213a} from "./Study1213a";
 import Study1214a from "./Study1214a";
@@ -36,6 +36,8 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
   const [earlier,showEarlier]=useState(false);
   const [archive,showArchive]=useState(false);
   const [active,open]=useState(-1);
+  const disclosure=useRef<HTMLDetailsElement>(null);
+  const disclosureToggle=useRef<HTMLElement>(null);
   const target=useRef(""),buttons=useRef<(HTMLButtonElement|null)[]>([]);
   const scroll=()=>{
     if(!target.current)return;
@@ -46,6 +48,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
     const reveal=()=>{
       const hash=location.hash.slice(1),isTrial=trialKeys.includes(hash),idx=keys.indexOf(isTrial?"latest":hash);
       if(idx<0)return;
+      if(disclosure.current)disclosure.current.open=true;
       if(hash==="v1212a")showPrior12a(true);
       if(hash==="motion")showPrior11(true);
       target.current=isTrial?hash:"research-panel";
@@ -62,7 +65,16 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
     open(-1);target.current="";
     if([...keys,...trialKeys].includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);
   };
-  return <div className={c.dock} onKeyDown={e=>{if(e.key==="Escape"&&active!==-1&&!e.defaultPrevented)close()}}>
+  return <details className={c.dock} ref={disclosure} onKeyDown={e=>{
+    if(e.key!=="Escape"||e.defaultPrevented||!e.currentTarget.open)return;
+    if(active!==-1&&e.target!==disclosureToggle.current)close();
+    else {
+      e.currentTarget.open=false;
+      disclosureToggle.current?.focus({preventScroll:true});
+    }
+  }}>
+    <summary ref={disclosureToggle}>{en?"Trial results and field questions":"시험 결과와 현장 질문"}<ChevronDown size={19} aria-hidden="true"/></summary>
+    <div className={c.dockBody}>
     <div className={c.icons} role="group" aria-label={en?"Research":"연구 자료"}>
       {[BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3].map((Icon,i)=>
         <button type="button" key={keys[i]} ref={el=>{buttons.current[i]=el}} title={titles[i]} aria-label={titles[i]}
@@ -122,5 +134,6 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
         </div>
       </motion.div>}
     </AnimatePresence>
-  </div>;
+    </div>
+  </details>;
 }

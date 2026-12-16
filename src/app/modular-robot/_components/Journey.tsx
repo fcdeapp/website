@@ -1,7 +1,8 @@
 "use client";
 
 import {createElement, useEffect, useRef, useState} from "react";
-import {Minus, Pause, Play, Plus, RotateCcw} from "lucide-react";
+import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
+import {ChevronDown, Minus, Pause, Play, Plus, RotateCcw} from "lucide-react";
 import bench from "../../../../public/modular-robot/journey/bench-summary.json";
 import sites from "../../../../public/modular-robot/apartments/index.json";
 import s from "../robot.module.css";
@@ -19,7 +20,6 @@ import Study126, {type Topic} from "./Study126";
 import z from "./study.module.css";
 import c from "./experience.module.css";
 import Help from "./Help";
-import ResearchDock from "./ResearchDock";
 import Mechanics from "./Mechanics";
 import Products from "./Products";
 import Apartment3D from "./Apartment3D";
@@ -28,6 +28,7 @@ type Item = {id:number; name:string; sku:string; category:string; mesh_size_m:[n
 type Trial = {yaw_deg:number; samples:number; first_block:{segment:number;geom:string;position_m:number[]}|null};
 type Mode = "room" | "elevator" | "reference";
 type Showcase = "through" | "replay" | "catalog";
+type Pair = {from:string;to:string};
 type Leg = "origin" | "road" | "destination";
 type IndoorRecord = {
   passed:boolean; frames:number; shift:number[]; unsupportedMs:number; width:number|null; gap:number;
@@ -41,22 +42,34 @@ type Plan = {
 type Pose = {action:string; tilt:number; width?:number; height?:string; source?:"record"|"model"|"reverse"};
 const base = "/modular-robot/journey/";
 
-export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:number)=>void;lang:"ko"|"en";scene?:{site:string;frame:number}}) {
+export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?:{site:string;frame:number};pair:Pair;onRoute:(pair:Pair)=>void}) {
   const en = lang === "en";
   const t = (ko:string, english:string) => en ? english : ko;
+  const reduce = useReducedMotion();
   const [showcase,setShowcase] = useState<Topic|Showcase|"pickupDrop"|"live"|"legacy129"|"legacy128"|"legacy127"|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
   const [hardware,setHardware] = useState(!!scene);
   const [recordSite,setRecordSite] = useState(scene?.site??"apgujeong");
   const [initialFrame,setInitialFrame] = useState(scene?.frame??1);
-  const [pair,setPair]=useState({from:"onebailey",to:"hannam"});
   const [vehicles,setVehicles]=useState({truck:2,ladder:"07"});
   const [preview,setPreview]=useState(3);
   const menu = useRef<HTMLDivElement>(null);
+  const modeMenu = useRef<HTMLDetailsElement>(null);
+  const modeToggle = useRef<HTMLElement>(null);
+  const modes = [
+    ["move",t("이사 전 과정","Full move")],
+    ["pickupDrop",t("상·하차 3D","Pickup & Drop 3D")],
+    ["live",t("실시간 시험","Live trial")],
+    ["runs",t("구간별 시험","Trial replays")],
+    ["products",t("가구 100종","100 items")],
+    ["fleet",t("트럭·사다리차","Vehicles")],
+    ["sites",t("단지·서울","Sites and Seoul")],
+    ["hardware",t("기구·배선","Hardware")],
+  ] as const;
   useEffect(()=>{
     const reveal=()=>{
       if(scene)return;
       if(location.hash==="#moving-journey"){
-        setShowcase(v=>v==="live"?"move":v);
+        setShowcase("move");
         return;
       }
       if(location.hash!=="#live-trial")return;
@@ -69,27 +82,36 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
     return ()=>{window.removeEventListener("hashchange",reveal);window.removeEventListener("robot-reveal",reveal)};
   },[scene]);
   useEffect(()=>{if (scene) menu.current?.scrollIntoView();},[scene]);
-  return <><section id="moving-journey" className={c.journey} tabIndex={-1}>
-    <div className={c.stageTitle}>
-      <h2>{t("가구 운반 시뮬레이션","Furniture transport")}</h2>
-      <div className={c.tabs} style={{scrollMarginTop:96}} ref={menu} role="group" aria-label={t("시뮬레이션 선택","Simulation")}>
-        {(["move","pickupDrop","live","runs","products","fleet","sites","hardware"] as const).map((value,i)=>
-          <button key={value} aria-pressed={showcase===value} onClick={event=>{
-            if(value==="live"||location.hash==="#live-trial")history.replaceState(null,"",value==="live"?"#live-trial":"#moving-journey");
-            setHardware(false);setInitialFrame(1);setPreview(vehicles.truck+1);setShowcase(value);
-            event.currentTarget.scrollIntoView({block:"nearest",inline:"nearest"});
-          }}>
-            {[t("이사 전 과정","Full move"),t("상·하차 3D","Pickup & Drop 3D"),t("실시간 시험","Live trial"),t("구간별 시험","Trial replays"),t("가구 100종","100 items"),
-              t("트럭·사다리차","Vehicles"),t("단지·서울","Sites and Seoul"),t("기구·배선","Hardware")][i]}
-          </button>)}
+  return <section id="moving-journey" className={c.journey} tabIndex={-1} aria-labelledby="journey-title">
+    <div className={c.stageTitle} ref={menu}>
+      <h2 id="journey-title">{t("이사 전 과정을","Follow the move")}<br/>{t("미리 살펴보세요","from door to door")}</h2>
+      <div className={c.stageTools}>
+        <p>{t("출발지와 도착지를 고르면 장비 조립과 끈 체결부터 가구를 내려놓기까지의 장면을 볼 수 있습니다.","Choose the pickup and destination sites to see the move from assembly and strap fastening through to set-down.")}</p>
+        <div className={c.stageControls}>
+          <details className={c.modeMenu} ref={modeMenu}>
+            <summary ref={modeToggle}>{t("시뮬레이션 선택","Choose a simulation")}<ChevronDown size={16} aria-hidden="true"/></summary>
+            <div className={c.tabs} role="group" aria-label={t("시뮬레이션 선택","Simulation")}>
+              {modes.map(([value,label])=>
+                <button key={value} type="button" aria-pressed={showcase===value} onClick={()=>{
+                  if(value==="live"||location.hash==="#live-trial")history.replaceState(null,"",value==="live"?"#live-trial":"#moving-journey");
+                  setHardware(false);setInitialFrame(1);setPreview(vehicles.truck+1);setShowcase(value);
+                  if(modeMenu.current)modeMenu.current.open=false;
+                  modeToggle.current?.focus({preventScroll:true});
+                }}>{label}</button>)}
+            </div>
+          </details>
+          <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
+            <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
+            <p>{t("전 과정에서 조립과 끈 체결, 침대 반출, 차량 이동, 도착지 배치 장면을 볼 수 있습니다. 기록과 예시의 적용 범위는 ‘경로와 시험 조건’에 나옵니다. 상·하차 3D와 실시간 시험에서는 개별 작업을 더 자세히 살펴볼 수 있습니다.","Full move shows assembly, strap fastening, bed pickup, road transport and placement. Route and trial notes describe which records and illustrations the replay uses. Pickup & Drop 3D and Live trial give a closer look at individual tasks.")}</p>
+            <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지 입체도","Site overviews")} 0.5.7 · {t("출입구","Entrances")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
+          </Help>
+        </div>
       </div>
-      <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
-        <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-        <p>{t("이사 전 과정은 v1.2.17의 연결 바 조립과 웨빙 체결 기록에서 시작해 침대 반출, 차량 이동, 도착지 배치로 이어집니다. 카메라와 6단 센서, 주행 판단은 단지 경로에서 확인할 수 있습니다. 상·하차 3D에서는 v1.2.11의 MuJoCo 시험 32건을 재생합니다. 구간별 시험과 실시간 시험에서는 1.2.10 본평가와 장애물 주행을 확인합니다.","Full move starts with recorded v1.2.17 tie-bar assembly and webbing fastening, then follows bedroom exit, vehicle travel and placement. The site route provides cameras, six-layer guard sensors and driving decisions. Pickup & Drop 3D replays 32 v1.2.11 MuJoCo trials. Trial replays and Live trial cover the 1.2.10 evaluation and obstacle driving.")}</p>
-        <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지 입체도","Site overviews")} 0.5.7 · {t("출입구","Entrances")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
-      </Help>
     </div>
-    {showcase==="move" ? <FullMove en={en} onRoute={setPair} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
+    <AnimatePresence initial={false} mode="wait">
+    <motion.div key={showcase} initial={{opacity:0,y:reduce?0:5}} animate={{opacity:1,y:0}} exit={{opacity:0}}
+      transition={{duration:reduce?0:.25,ease:[.25,.1,.25,1]}}>
+    {showcase==="move" ? <FullMove en={en} onRoute={onRoute} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
       inspect={id=>{setPreview(id);setShowcase("fleet");menu.current?.scrollIntoView({block:"start"})}}/> :
       showcase==="pickupDrop"?<Study1211 en={en} initialTab="pickup" /> :
       showcase==="runs"?<Study1210 en={en} initialSite={pair.from}/> :
@@ -121,9 +143,9 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
         <button onClick={()=>{setShowcase("through");menu.current?.scrollIntoView();}}>v1.2.1 · {t("방배에서 한남까지","Bangbae to Hannam")}</button>
       </div>
     </details>}
-  </section>
-    <ResearchDock lang={lang} pair={pair} onScene={onScene}/>
-  </>;
+    </motion.div>
+    </AnimatePresence>
+  </section>;
 }
 
 export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame,hardware,study=false}:{

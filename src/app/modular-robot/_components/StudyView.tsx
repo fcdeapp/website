@@ -86,7 +86,7 @@ const phases:Record<string,string>={
 };
 const format=(s:number)=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
-export default function StudyView({asset,en,label,category="",duration=0,contact=false,readout,compact=false,checkpoints,phaseLabel}:{readout?:(time:number,sample?:MissionSample)=>React.ReactNode;contact?:boolean;asset:string;en:boolean;label:string;category?:string;duration?:number;compact?:boolean;checkpoints?:{time:number;label:string}[];phaseLabel?:(phase:string)=>string}){
+export default function StudyView({asset,en,label,category="",duration=0,contact=false,ending,readout,compact=false,checkpoints,phaseLabel}:{ending?:string;readout?:(time:number,sample?:MissionSample)=>React.ReactNode;contact?:boolean;asset:string;en:boolean;label:string;category?:string;duration?:number;compact?:boolean;checkpoints?:{time:number;label:string}[];phaseLabel?:(phase:string)=>string}){
   const host=useRef<HTMLDivElement>(null),clock=useRef(0);
   const [view,setView]=useState<Viewer>();
   const [attempt,retry]=useState(0),[error,fail]=useState(false);
@@ -95,7 +95,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=1217";
+    const path="/modular-robot/study-v126.js?v=1218";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -137,8 +137,8 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
         {phase&&<span className={c.phase}>{phaseLabel?.(phase)??(en?phases[stages[phase]??phase]??phase.replaceAll('_',' ').toLowerCase():stages[phase]??phase)}</span>}
       </>}
     </div>
-    {contact&&<button className={c.retry} disabled={!view} onClick={()=>{seek(Math.max(0,duration-4));setSpeed(1);play(true)}}>
-      {t("접촉 4초 전부터 재생","Play last 4 seconds")}
+    {(contact||ending)&&<button className={c.retry} disabled={!view} onClick={()=>{seek(Math.max(0,duration-4));setSpeed(1);play(true)}}>
+      {ending??t("접촉 4초 전부터 재생","Play last 4 seconds")}
     </button>}
     {duration>0&&<div className={c.play}>
       <button disabled={!view} aria-label={playing?t("일시정지","Pause"):t("재생","Play")} onClick={()=>{if(time>=duration)seek(0);play(!playing)}}>{playing?<Pause size={19}/>:<Play size={19}/>}</button>

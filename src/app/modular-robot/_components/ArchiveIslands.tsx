@@ -1,7 +1,7 @@
 "use client";
 import { Children, isValidElement, useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Archive, X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { popItem, popPanel, popTray, springIn } from "./Motion";
 import s from "../robot.module.css";
 
@@ -13,7 +13,7 @@ export function ArchiveItem(props: ArchiveItemProps) { return <>{props.children}
  * Past records, two layers deep: one quiet island opens a tray of record islands, and each of those
  * opens its panel. Menu links into a record open both layers, then scroll once the panel has settled.
  */
-export default function ArchiveIslands({ children, title, caption, closeLabel }: { children: ReactNode; title: string; caption: string; closeLabel: string }) {
+export default function ArchiveIslands({ children, title, closeLabel }: { children: ReactNode; title: string; closeLabel: string }) {
   const items = Children.toArray(children).filter(isValidElement).map((c) => (c as ReactElement<ArchiveItemProps>).props);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -60,11 +60,9 @@ export default function ArchiveIslands({ children, title, caption, closeLabel }:
         else if (open) { setOpen(false); opener.current?.focus(); }
       }}
     >
-      <div className={s.archiveOpener} data-reveal>
-        <button ref={opener} type="button" className={s.roundTrigger} aria-expanded={open} aria-controls="research-archive-tray" onClick={toggleTray}>
-          <span className={s.roundCircle} aria-hidden="true"><Archive size={20} strokeWidth={1.4} /></span>
-          <span className={s.roundLabel}>{title}</span>
-          <small className={s.roundCaption}>{caption}</small>
+      <div className={s.archiveOpener}>
+        <button ref={opener} type="button" className={s.archiveToggle} aria-expanded={open} aria-controls="research-archive-tray" onClick={toggleTray}>
+          {title}<ChevronDown size={19} aria-hidden="true" />
         </button>
       </div>
       <AnimatePresence initial={false}>

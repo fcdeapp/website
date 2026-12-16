@@ -140,18 +140,15 @@ export default function Intro({en}:{en:boolean}) {
       <div className={c.copy}>
         <h1>{t("이 가구, 승강기에","Will it fit")}<br/>{t("들어갈까요?","in the lift?")}</h1>
         <p>{t("이삿날 들고 나가기 전에, 우리 팀이 옮길 가구와 단지를 골라 경로를 확인해 보세요.","Check the route for your crew’s furniture and building before moving day.")}</p>
-        <small>{t(
-          "v1.2.17 짧아진 크래들의 승강기 탑승·하차 모의시험 · 장애물 P0–P4",
-          "v1.2.17 shorter-cradle lift entry and exit · P0–P4 obstacles"
-        )}</small>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
-          <a className={c.compare} href="#crew-comparison" onClick={()=>{
-            const form=document.querySelector<HTMLDetailsElement>("#crew-comparison");
-            if(form)form.open=true;
-          }}>{t("우리 팀과 비교","Compare crew time")}</a>
+          <a className={c.compare} href="#for-movers">{t("도입 안내","Explore a pilot")}</a>
           <Help floating label={t("들소 소개","About Deulso")}>
             <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다.","Deulso is a modular carrier in development to reduce the manual work of lifting and moving beds.")}</p>
+            <p>{t(
+              "v1.2.17 짧아진 크래들의 승강기 탑승·하차 모의시험 · 장애물 P0–P4",
+              "v1.2.17 shorter-cradle lift entry and exit · P0–P4 obstacles"
+            )}</p>
             <p>{t(
               "v1.2.17은 F003 침대의 체결부터 모형 승강기 탑승, 문 닫힘, 같은 층 후진 하차와 안착까지 재생합니다. 연구실에서 문턱 점유 중 닫힘 요청에 대한 반응도 확인할 수 있습니다.",
               "Study v1.2.17 follows the F003 bed through fastening, model cabin entry, door closure, reverse exit on the same floor, and set-down. The lab also shows the response to a close request while the threshold is occupied."
