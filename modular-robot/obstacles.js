@@ -9,7 +9,7 @@ async function compressed(url, signal) {
 }
 
 export async function obstacleIndex(dataset, signal) {
-  if (dataset !== 'p1' && dataset !== 'p2') throw Error('Unknown obstacle dataset ' + dataset);
+  if (!/^p[1-4]$/.test(dataset)) throw Error('Unknown obstacle dataset ' + dataset);
   const res = await fetch(`${base}${dataset}/index.json`, { signal });
   if (!res.ok) throw Error('Obstacle manifest ' + res.status);
   return res.json();

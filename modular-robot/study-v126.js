@@ -252,13 +252,14 @@ export function record(buffer) {
   const {header:h,take}=unpack(buffer);
   const timeline=take(h.n*9),poses=take(h.n*h.nb*7);
   const geom=take(h.finishes.length*16);
+  const fastener=h.fastenerChannels?take(h.n*h.fastenerChannels):undefined;
   const frame=(i,b)=>7*(i*h.nb+b);
   const duration=timeline[9*(h.n-1)];
-  return {h,timeline,poses,frame,geom,duration};
+  return {h,timeline,poses,frame,geom,duration,fastener};
 }
 
 function replay(buffer,category) {
-  const {h,timeline,poses,frame,geom,duration}=record(buffer);
+  const {h,timeline,poses,frame,geom,duration,fastener}=record(buffer);
   const root=new T.Group(),bodies=Array.from({length:h.nb},()=>new T.Group());
   root.add(...bodies);
   const box=new T.BoxGeometry(),ball=new T.SphereGeometry(1,18,10);
@@ -272,7 +273,7 @@ function replay(buffer,category) {
     dog:new T.MeshStandardMaterial({color:0x9c6d42,roughness:.76}),
     cart:finish('drive')};
   const ceiling=.68;
-  const cuts=[],walkers=[];
+  const cuts=[],walkers=[],fastenerParts=new Map();
   const recordedFinishes=new Map();
   if(h.uid){
     materials.roof=steel;
@@ -318,6 +319,9 @@ function replay(buffer,category) {
     if(kind===5&&role!=='walker')mesh.scale.set(geom[j+9],geom[j+9],geom[j+10]);
     mesh.quaternion.set(geom[j+13],geom[j+14],geom[j+15],geom[j+12]);
     bodies[body].add(mesh);
+    if(fastener&&/^(tab_(bar|strap_(left|right))|takeup_nut_(left|right))$/.test(h.names[i])){
+      fastenerParts.set(h.names[i],mesh);
+    }
     if((h.uid||h.contactStudy)&&body===0&&kind===6){
       // Cap the open section by shortening vertical solids, preserving the
       // full-height pose for inspection. Never scale the moving bodies.
@@ -336,7 +340,7 @@ function replay(buffer,category) {
     }
   }
   const bands=(h.belts??[]).map(sites=>({sites,segments:sites.slice(1).map(()=>{
-    const mesh=solid(wheel,new T.MeshStandardMaterial({color:0xe87928,roughness:.8}));
+    const mesh=solid(fastener?box:wheel,new T.MeshStandardMaterial({color:0xe87928,roughness:.8}));
     root.add(mesh);
     return mesh;
   })}));
@@ -360,6 +364,8 @@ function replay(buffer,category) {
   }
   const target=new T.Quaternion(),next=new T.Vector3();
   const start=new T.Vector3(),end=new T.Vector3(),axis=new T.Vector3(0,0,1),delta=new T.Vector3();
+  const across=new T.Vector3(),normal=new T.Vector3(),beltFrame=new T.Matrix4();
+  let detail;
   function frameAt(time) {
     let a=0,b=h.n-1;
     while(b-a>1){const mid=(a+b)>>1;if(timeline[9*mid]<=time)a=mid;else b=mid}
@@ -385,26 +391,50 @@ function replay(buffer,category) {
     bands.forEach(({sites,segments},i)=>{
       const tension=T.MathUtils.lerp(timeline[a*9+7+i],timeline[b*9+7+i],f);
       for(const [j,mesh] of segments.entries()){
+        // Site-to-site geometry describes a taut path. Slack webbing has its own deformation.
+        mesh.visible=tension>=(fastener?5:45);
+        if(!mesh.visible)continue;
         const [from,...p0]=sites[j],[to,...p1]=sites[j+1];
         start.fromArray(p0).applyQuaternion(bodies[from].quaternion).add(bodies[from].position);
         end.fromArray(p1).applyQuaternion(bodies[to].quaternion).add(bodies[to].position);
         mesh.position.copy(start).lerp(end,.5);
         delta.subVectors(end,start);
-        mesh.scale.set(.006,.006,delta.length()/2);
-        mesh.quaternion.setFromUnitVectors(axis,delta.normalize());
-        mesh.material.color.set(tension>=45?0xe87928:0x9c846f);
+        const length=delta.length();
+        if(length<1e-6){mesh.visible=false;continue;}
+        delta.divideScalar(length);
+        if(fastener){
+          across.set(1,0,0).applyQuaternion(bodies[sites[0][0]].quaternion);
+          across.addScaledVector(delta,-across.dot(delta));
+          if(across.lengthSq()<1e-6)across.set(0,Math.abs(delta.z)<.9?0:1,Math.abs(delta.z)<.9?1:0).cross(delta);
+          across.normalize();
+          normal.crossVectors(delta,across);
+          mesh.scale.set(h.beltWidth,.002,length);
+          mesh.quaternion.setFromRotationMatrix(beltFrame.makeBasis(across,normal,delta));
+        }else{
+          mesh.scale.set(.006,.006,length/2);
+          mesh.quaternion.setFromUnitVectors(axis,delta);
+        }
       }
     });
-    return h.labels[timeline[9*(f>=1?b:a)+1]];
+    const phase=h.labels[timeline[9*(f>=1?b:a)+1]];
+    if(fastener){
+      const fastening=/^(APPROACH|PRESS|LOCK|RETRACT|TENSION)_(BAR|STRAP_LEFT|STRAP_RIGHT)$/.exec(phase);
+      const rear=fastening?.[1]==='TENSION';
+      const part=fastening&&fastenerParts.get(rear?'takeup_nut_'+fastening[2].slice(6).toLowerCase():'tab_'+fastening[2].toLowerCase());
+      detail=part?{part,rear}:undefined;
+    }
+    return phase;
   }
   pose(0);
   const focus=bodies[h.item].position;
   const height=h.contactStudy==='rigging'?.55:h.helper?1.48:h.uid?h.cargo.height:new T.Box3().setFromObject(bodies[h.item]).getSize(new T.Vector3()).z;
-  const mission=h.contactStudy==='mission'?time=>{
+  const mission=(h.contactStudy==='mission'||fastener)?time=>{
     const {a,b,f}=frameAt(time), i=9*(f>=1?b:a);
-    return {deckHeight:timeline[i+6],leftTension:timeline[i+7],rightTension:timeline[i+8]};
+    const sample={deckHeight:timeline[i+6],leftTension:timeline[i+7],rightTension:timeline[i+8]};
+    if(fastener)sample.hardware=Array.from(fastener.subarray(i/9*h.fastenerChannels,(i/9+1)*h.fastenerChannels));
+    return sample;
   }:undefined;
-  return {root,pose,bodies,focus,height,duration,walls,center,mission,item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
+  return {root,pose,bodies,focus,height,duration,walls,center,mission,get detail(){return detail},item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
 }
 
 async function productShell({id,origin,order=[0,1,2]},signal) {
@@ -458,7 +488,8 @@ const study1211Key=/^study1211\/((?:pickup|drop)-\d{3})\/(\d{1,2})$/;
 const study1212aKey=/^study1212a\/(doors|rigging)\/(\d{1,2})$/;
 const study1213aKey=/^study1213a\/(nav|erect|carry)\/(\d{1,2})$/;
 const study1214aKey=/^study1214a\/mission\/(\d{1,2})$/;
-const driveObsKey=/^obstacles\/(p1|p2)\/([A-Za-z0-9_]+)$/;
+const study1215Key=/^study1215\/fastening\/(\d{1,2})$/;
+const driveObsKey=/^obstacles\/(p[1-4])\/([A-Za-z0-9_]+)$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
   const s10=study1210Key.exec(asset);
@@ -481,8 +512,9 @@ export async function openView(host,key,category,signal) {
   const s12=study1212aKey.exec(key);
   const s13=study1213aKey.exec(key);
   const s14=study1214aKey.exec(key);
+  const s15=study1215Key.exec(key);
   const driveObs=driveObsKey.exec(key);
-  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||!!s15||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
   if(interactive){
@@ -521,6 +553,11 @@ export async function openView(host,key,category,signal) {
   }else if(s14){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v1214a/mission.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(s14[1]));
+  }else if(s15){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v1215/fastening.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(s15[1]));
+  }else if(/^site-v057-[a-z0-9_]+$/.test(key)){
+    [buffer]=await Promise.all([compressed('/modular-robot/journey/sites057/'+key+'.bin',signal),loadSurfaces()]);
   }else if(hardware){
     [product]=await Promise.all([wiringModel(key,category,signal),loadSurfaces()]);
   }else if(original){
@@ -601,12 +638,14 @@ export async function openView(host,key,category,signal) {
     // Fit the initial pose to both viewport axes. Keep scale independent
     // of dragging so camera rotation never "pumps" the zoom level.
     const angle=city?0:panel?.97:.63,tilt=city?1.18:district ? .77 : .36;
+    const detail=overview?undefined:run?.detail;
     const field=hardware?radius*1.1/Math.min(1,ratio):run?(overview?(interactive?6.5:run.overview):run.helper?.vehicle?4.7:census?Math.max(3.25,run.height+1.4):4.3):Math.max(
       size.z*Math.cos(tilt)+(size.x*Math.sin(angle)+size.y*Math.cos(angle))*Math.sin(tilt),
       (size.x*Math.cos(angle)+size.y*Math.sin(angle))/ratio,
       radius*.53
     )*1.18;
-    const vertical=(run?field/Math.min(1,ratio):field)/zoom;
+    const viewHeight=detail?(detail.rear ? .46 : .7):field;
+    const vertical=(run?viewHeight/Math.min(1,ratio):viewHeight)/zoom;
     Object.assign(camera,{left:-vertical*ratio/2,right:vertical*ratio/2,top:vertical/2,bottom:-vertical/2,near:.001*radius,far:radius*18});
     camera.updateProjectionMatrix();
     focus.copy(run?(overview?run.center:run.focus):center);
@@ -614,7 +653,9 @@ export async function openView(host,key,category,signal) {
     if(run)focus.z+=run.height*.42;
     if(run?.helper?.vehicle&&!overview)focus.x+=1.12;
     if((obstacle||simulation)&&!overview)focus.x+=T.MathUtils.clamp(-.65-focus.x,0,.8)*.55;
-    offset.set(Math.sin(azimuth)*Math.cos(elevation),-Math.cos(azimuth)*Math.cos(elevation),Math.sin(elevation));
+    if(detail)detail.part.getWorldPosition(focus);
+    const bearing=detail?.rear?azimuth+Math.PI:azimuth;
+    offset.set(Math.sin(bearing)*Math.cos(elevation),-Math.cos(bearing)*Math.cos(elevation),Math.sin(elevation));
     camera.position.copy(focus).addScaledVector(offset,radius*6);
     camera.lookAt(focus);
     light.target.position.copy(focus);
