@@ -6,6 +6,7 @@ import {Download,Menu,Plus,Search,X} from "lucide-react";
 import sheet from "../_data/detail.json";
 import {options,parts,channels,boards} from "./sources";
 import {estimate,energy,type Edits} from "./math";
+import HeaderNav from "../_components/HeaderNav";
 import s from "../robot.module.css";
 import c from "./detail.module.css";
 
@@ -13,7 +14,6 @@ const images="/modular-robot/journey/v128/hardware/";
 const number=(v:number)=>v.toLocaleString("ko-KR",{maximumFractionDigits:2});
 const won=(v:number,en:boolean)=>en?"₩"+number(v):number(v)+"원";
 const groupNames=[["구동 모듈","Pods"],["운반 프레임","Frames"],["보조 로봇 H1","Helper H1"],["운송·통관","Logistics"]];
-const routes=["parts","sensors","assembly","power"];
 const digits=(v:string)=>v.replace(/[^0-9]/g,"").slice(0,9);
 
 export default function Detail(){
@@ -62,11 +62,12 @@ export default function Detail(){
         <Image unoptimized src="/modular-robot/deulso-logo.svg" width={48} height={30} alt=""/>
         <span className={s.brandName}>DEULSO<span>ROBOTICS</span></span>
       </a>
-      <nav className={menu?s.navOpen:s.nav} aria-label={t("주요 메뉴","Main menu")}>
-        {routes.map((id,i)=><a key={id} href={"#"+id} onClick={()=>toggle(false)}>{[t("부품별 견적","Parts"),t("센서·카메라","Sensors"),t("조립 순서","Assembly"),t("충전과 구동시간","Power")][i]}</a>)}
-        <a href={home+"#moving-journey"}>{t("운반 시뮬레이션","Simulation")}</a>
-        <a href={"/modular-robot/research/"+(en?"?lang=en":"")}>{t("연구 작업실","Research AI")}</a>
-      </nav>
+      <HeaderNav
+        lang={en?"en":"ko"}
+        currentPage="detail"
+        menuOpen={menu}
+        onCloseMenu={()=>toggle(false)}
+      />
       <div className={s.language}>{["KO","EN"].map((l,i)=><button key={l} aria-pressed={+en===i} onClick={()=>lang(!!i)}>{l}</button>)}<a href="/modular-robot/Deulso_IR_2026.12.pdf" download="DEULSO_IR_2026.12.pdf" className={s.irLink} title={t("IR 자료 다운로드 (PDF)","Download IR Deck (PDF)")} aria-label={t("IR 자료 다운로드 (PDF)","Download IR Deck (PDF)")}>IR</a></div>
       <button className={s.menuButton} onClick={()=>toggle(!menu)} aria-expanded={menu} aria-label={t("메뉴","Menu")}>{menu?<X size={18}/>:<Menu size={18}/>}</button>
     </header>

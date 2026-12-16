@@ -103,7 +103,16 @@ test('move-v123.js exposes 4-pod actuator telemetry, auxiliary actuators, and AI
       renderFrame() {},
     };
 
-    const { info } = mount(view);
+    const { info, draw } = mount(view);
+    draw(0.1);
+    const eunmaHelper = view.scene.children.find(c => c.name === 'helper-h1');
+    const eunmaCargo = view.scene.children.find(c => c.children.length === 15);
+    const eunmaBed = eunmaCargo.children[14];
+    assert.ok(eunmaHelper && eunmaHelper.visible, 'H1 helper mounted in eunma');
+    assert.ok(
+      eunmaHelper.position.x > eunmaBed.position.x + 0.5,
+      `H1 spawns on open local -Y (+X world) side in eunma instead of behind wall (helper.x=${eunmaHelper.position.x.toFixed(2)}, bed.x=${eunmaBed.position.x.toFixed(2)})`,
+    );
     const start = info.sense(0);
     assert.equal(start.actuators.pods.length, 4);
     for (const p of start.actuators.pods) {
@@ -398,4 +407,23 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
   } finally {
     restoreFetch();
   }
+});
+
+test('header navigation has no trailing-slash /modular-robot/research/ links and uses categorized groups', () => {
+  const files = [
+    path.join(WEBSITE, 'src/app/modular-robot/page.tsx'),
+    path.join(WEBSITE, 'src/app/modular-robot/detail/Detail.tsx'),
+    path.join(WEBSITE, 'src/app/modular-robot/_components/HeaderNav.tsx'),
+    path.join(WEBSITE, 'src/app/modular-robot/research/page.tsx'),
+  ];
+  for (const file of files) {
+    const src = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(src, /\/modular-robot\/research\//, `Unexpected trailing slash link in ${path.basename(file)}`);
+  }
+  const navSrc = fs.readFileSync(path.join(WEBSITE, 'src/app/modular-robot/_components/HeaderNav.tsx'), 'utf8');
+  assert.match(navSrc, /\/modular-robot\/research\$\{query\}/);
+  assert.match(navSrc, /시뮬레이션/);
+  assert.match(navSrc, /시험·연구/);
+  assert.match(navSrc, /현장 안내/);
+  assert.match(navSrc, /하드웨어/);
 });

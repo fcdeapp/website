@@ -21,21 +21,12 @@ import ForMovers from "./_components/ForMovers";
 import Evolution from "./_components/Evolution";
 import Scenarios104 from "./_components/Scenarios104";
 import Details from "./_components/Details";
+import HeaderNav from "./_components/HeaderNav";
 import { localize } from "./_data/localize";
 import Model from "./_components/Model";
 import evidence from "./_data/evidence.json";
 import s from "./robot.module.css";
 import { CountUp, useScrollReveal, useScrolled } from "./_components/Motion";
-const sections = [
-  ["moving-journey", "가구 운반", "Furniture transport"],
-  ["live-trial", "실시간 시험", "Live trial"],
-  ["for-movers", "이사업체 안내", "For movers"],
-  ["latest", "최신 시험", "Latest trials"],
-  ["engineering", "현장 질문", "Field FAQ"],
-  ["detail", "부품·견적", "Parts & cost"],
-  ["research", "연구 작업실", "Research AI"],
-  ["research-archive", "개발 기록", "Development log"],
-];
 const phases = [
   ["PRECHECK", "준비", "모듈과 인양 조건을 확인합니다."],
   ["PRETENSION", "장력 형성", "초기 장력을 점진적으로 형성합니다."],
@@ -106,13 +97,13 @@ export default function Page() {
           <img src="/modular-robot/deulso-logo.svg" width="48" height="30" alt="" />
           <span className={s.brandName}>DEULSO<span>ROBOTICS</span></span>
         </a>
-        <nav aria-label="주요 메뉴" className={menu ? s.navOpen : s.nav}>
-          {sections.map(([id, label, english]) => (
-            <a key={id} href={id==="detail"?"/modular-robot/detail/"+(lang==="en"?"?lang=en":""):id==="research"?"/modular-robot/research/"+(lang==="en"?"?lang=en":""):"#" + id} onClick={() => { setMenu(false); setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0); }}>
-              {lang === "ko" ? label : english}
-            </a>
-          ))}
-        </nav>
+        <HeaderNav
+          lang={lang}
+          currentPage="home"
+          menuOpen={menu}
+          onCloseMenu={() => setMenu(false)}
+          onHashNavigate={() => setTimeout(() => window.dispatchEvent(new Event("robot-reveal")), 0)}
+        />
         <div className={s.language} aria-label="Language">
           <button
             aria-pressed={lang === "ko"}
