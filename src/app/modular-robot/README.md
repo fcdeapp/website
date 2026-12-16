@@ -2,9 +2,22 @@
 
 `/modular-robot/`는 파사드커넥트의 협력 인양 로봇 연구를 소개하는 독립 페이지입니다. 한국어와 영어, 기록 자세 기반 3D 탐색, 검증 결과 및 미해결 과제를 제공합니다.
 
+## v1.2.18 가이드 없이 스스로 맞춰 타는 승강기
+
+`/modular-robot/research#free-1218`에서 조건별 성공 수와 실패 원인을 표로 보고, 조건마다 저장된 MuJoCo 자세를 재생합니다. 정상 왕복과 층간 이동, 문 닫힘, 체결 고장, 문턱·마찰·출발 오차, 수정 전 1차 설계의 실패가 들어 있습니다. 재생 파일은 시험마다 하나씩이라 고른 시험만 내려받습니다(`journey/v1218/runs/*.bin`, 10 Hz, 승강기 좌표계). 치수는 타워팰리스 B66 모형이며 실측이 아닙니다.
+
+메인 **이사 전 과정**은 3D 장면 하나와 재생 막대 하나를 씁니다. 체결과 해제는 본시험 정상 기록(`journey/v1218/rigging.json`)의 순서·시간·삽입량·장력으로 움직입니다. 부품 위치와 웨빙 모양은 그 방의 침대에 맞춘 그림입니다(`public/modular-robot/rigging-v1218.js`). 서로 다른 시험이나 예시가 만나는 곳은 재생 막대의 눈금과 화면 문구로 표시합니다. 승강기 구간은 시험한 승강기와 같다는 근거가 없어 시험 기록에 연결하지 않았습니다.
+
+```sh
+../../modular-robot/.venv/bin/python -B src/app/modular-robot/_scripts/export_v1218.py ../../modular-robot/study1218
+node --test src/app/modular-robot/_tests/v1218.test.cjs src/app/modular-robot/_tests/fullMoveTimeline.test.cjs src/app/modular-robot/_tests/research_workbench.test.cjs
+```
+
+내보내기는 `study1218/verify.py`의 검산을 통과한 결과만 받습니다.
+
 ## v1.2.17 짧아진 크래들의 승강기 탑승과 하차
 
-`/modular-robot/research#cabin-1217`은 F003 침대와 크래들이 한 MuJoCo 기록 안에서 체결, 인양, 객실 탑승, 문 닫힘, 같은 층 하차와 안착·해제를 수행하는 시험입니다. 타워팰리스 B66 모형을 사용하고 직선 주행 중의 문턱 점유, 닫힘 요청, 객실 앞뒤 여유와 바퀴·바닥 지지력을 기록합니다. 메인 **이사 전 과정**은 이 버전의 체결과 안착 후 해제 기록을 선택한 단지 경로에 연결하며 장비 인계 지점을 표시합니다.
+`/modular-robot/research#cabin-1217`은 F003 침대와 크래들이 한 MuJoCo 기록 안에서 체결, 인양, 객실 탑승, 문 닫힘, 같은 층 하차와 안착·해제를 수행하는 시험입니다. 타워팰리스 B66 모형을 사용하고 직선 주행 중의 문턱 점유, 닫힘 요청, 객실 앞뒤 여유와 바퀴·바닥 지지력을 기록합니다.
 
 ```sh
 ../../modular-robot/.venv/bin/python -B src/app/modular-robot/_scripts/export_v1217.py ../../modular-robot/study1217
@@ -179,7 +192,7 @@ node --test src/app/modular-robot/_tests/*.test.cjs
 
 ### 이사업체 안내
 
-`#for-movers`는 무거운 가구를 지지하고 세우는 장비의 구성, 단지별 운반 시뮬레이션, 현장 도입 상담을 안내합니다. 침대 운반 이미지는 설계 렌더입니다. 승강기 시험의 검증 범위는 v1.2.17 연구 기록에서 확인할 수 있습니다. `상담하기` 버튼은 `tommydoh@fcde.app`을 받는 사람으로 채운 메일 작성 창을 엽니다. 이전 `#crew-comparison` 링크도 상담 위치로 연결됩니다.
+`#for-movers`는 무거운 가구를 지지하고 세우는 장비의 구성, 단지별 운반 시뮬레이션, 현장 도입 상담을 안내합니다. 침대 운반 이미지는 설계 렌더입니다. 승강기 시험의 검증 범위는 v1.2.18 연구 기록에서 확인할 수 있습니다. `상담하기` 버튼은 `tommydoh@fcde.app`을 받는 사람으로 채운 메일 작성 창을 엽니다. 이전 `#crew-comparison` 링크도 상담 위치로 연결됩니다.
 
 기존 침실 반출 기록은 `journey/v125/replay.json`에 있습니다. `rear`는 운반 장비의 후단이 방문 중심선을 처음 지나는 시점입니다. 통과 판정에는 후단이 중심선에서 120 mm 더 벗어나야 한다는 조건이 있습니다.
 

@@ -49,8 +49,8 @@ export default function ForMovers({en}:{en:boolean}) {
               <p>{t("구동 모듈, 레일, 인양기 구성을 살펴볼 수 있습니다.","Review the drive pods, rails and lifting attachments.")}</p>
             </li>
             <li>
-              <a href={"/modular-robot/research"+lang+"#cabin-1217"}>{t("승강기 모의시험 기록 보기","View the simulated lift trial")}</a>
-              <p>{t("v1.2.17에서 약 69 kg 침대를 고정해 모형 승강기에 싣고, 같은 층에서 후진해 나오는 과정을 시험했습니다.","Study v1.2.17 simulated securing a roughly 69 kg bed, taking it into a model lift and reversing out on the same floor.")}</p>
+              <a href={"/modular-robot/research"+lang+"#free-1218"}>{t("승강기 모의시험 기록 보기","View the simulated lift trial")}</a>
+              <p>{t("v1.2.18에서 약 69 kg 침대를 고정하고, 비뚤게 선 자세에서 출발해 모형 승강기에 타고 내리는 과정을 시험했습니다.","Study v1.2.18 simulated securing a roughly 69 kg bed, starting askew, and moving it into and out of a model lift.")}</p>
             </li>
           </ul>
         </div>

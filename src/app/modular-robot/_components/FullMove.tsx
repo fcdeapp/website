@@ -386,7 +386,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const terrain=chapter==="originTerrain"?0:chapter==="destinationTerrain"?1:null;
   const cameraUnavailable=road||terrain!==null;
   const rigging=plan?.rigging(time);
-  const rigStep=rigging?.stage&&rigging.phase?rigging.phase==="H1_WAIT_LANDING"?t("체결 완료 · H1 물러남","Fastened · H1 stepping back"):
+  const rigStep=rigging?.stage&&rigging.phase&&rigging.phase!=="FLOOR_REST"?rigging.phase==="H1_WAIT_LANDING"?t("체결 완료 · H1 물러남","Fastened · H1 stepping back"):
     rigging.stage==="release"&&rigging.phase.endsWith("_COMPLETE")?t("웨빙 해제 완료","Webbing released"):fasteningPhase(rigging.phase,en):undefined;
   const evidence=evidenceOf(chapter);
   // Say so on the stage for a moment after every joint the physics did not cross.

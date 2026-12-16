@@ -63,7 +63,10 @@ const CAM_LABELS_KO = ["전방 RGB", "좌측 RGB", "우측 RGB", "후방 RGB"];
 const CAM_LABELS_EN = ["Front RGB", "Left RGB", "Right RGB", "Rear RGB"];
 const ACTIONS: Record<string, [string, string]> = {
   pickupApproach: ["로봇 진입·장착", "Robot approach & dock"],
-  helperRigging: ["결속 상태에서 대기", "Hold with prepared restraints"],
+  rigConnect: ["연결 바 체결", "Connect tie bar"],
+  rigLeft: ["왼쪽 웨빙 체결", "Fasten left webbing"],
+  rigRight: ["오른쪽 웨빙 체결", "Fasten right webbing"],
+  helperRigging: ["체결 확인 · H1 물러남", "Fastening checked · H1 steps back"],
   floorLift: ["가구 들어올리기", "Initial floor lift"],
   bedroom: ["침실 반출", "Bedroom exit"],
   handoff: ["창문 앞 인계", "Window handoff"],
@@ -93,13 +96,15 @@ const ACTIONS: Record<string, [string, string]> = {
   roomTurn: ["침대 방향 맞춤", "Room turn"],
   roomLevel: ["침대 수평 복원", "Room levelling"],
   roomSettle: ["침대 내려놓기", "Floor set-down"],
-  helperUnrig: ["안착 자세 확인", "Check set-down pose"],
-  roomRelease: ["안착 상태 유지", "Hold set-down pose"],
+  helperUnrig: ["안착 후 웨빙 풀기", "Releasing the webbing"],
+  roomRelease: ["배치 완료", "Placed"],
   separate: ["별도 인계", "Separate handoff"],
   entryGap: ["현관 통과 불가", "Facade blocked"],
   levelGap: ["단차 정지", "Level gap stop"],
 };
 
+// Chapters that replay the recorded fastening and release.
+const RIGGING = ["rigConnect", "rigLeft", "rigRight", "helperRigging", "helperUnrig"];
 const timeLabel = (v: number) => `${Math.floor(v / 60)}:${String(Math.floor(v % 60)).padStart(2, "0")}`;
 
 export default function FullMove3DLab({ en, activeOverride, onClearOverride, onStateChange, onCaptureToAi }: Props) {
@@ -197,7 +202,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       script = document.createElement("script");
       script.type = "module";
       script.dataset.journeyViewer = "true";
-      script.src = "/modular-robot/journey-viewer.js?v=1215";
+      script.src = "/modular-robot/journey-viewer.js?v=1218";
       script.onerror = () => script?.remove();
       document.body.append(script);
     }
@@ -393,9 +398,9 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
   };
 
   const stageSourceTag = useMemo(() => {
-    if (currentChapter === "helperRigging") return en ? "Prepared restraints · route illustration" : "사전 결속 상태 · 경로 예시";
+    if (RIGGING.includes(currentChapter)) return en ? "v1.2.18 fastening record · fitted to this bed" : "v1.2.18 체결 기록 · 이 침대에 맞춘 배치";
     if (["pickupApproach", "floorLift", "bedroom"].includes(currentChapter)) return en ? "Origin floor & H1 rig" : "출발 바닥 상차·H1 결속";
-    if (["roomSettle", "helperUnrig", "roomRelease"].includes(currentChapter)) return en ? "Destination set-down" : "도착지 안착";
+    if (["roomSettle", "roomRelease"].includes(currentChapter)) return en ? "Destination set-down" : "도착지 안착";
     if (["handoff", "align", "level", "sill", "window", "ladder", "sideLift", "lower", "stand", "turn", "load", "secure", "open", "unload", "separate"].includes(currentChapter)) {
       return en ? "Handoff stage" : "창호·인계 가정 무대";
     }
@@ -578,8 +583,8 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
           )}
         </div>
 
-        {(["helperRigging","helperUnrig"].includes(currentChapter)) && <p className={s.muted}>
-          <a href="#cabin-1217">{t("v1.2.17 같은 층 승강기 탑승·하차 시험 보기", "View the v1.2.17 same-floor cabin cycle")}</a>
+        {RIGGING.includes(currentChapter) && <p className={s.muted}>
+          <a href="#free-1218">{t("v1.2.18 체결·승강기 시험 보기", "View the v1.2.18 fastening and lift trials")}</a>
         </p>}
 
         {/* Playback & Quick AI Scenario Jumps */}

@@ -146,12 +146,12 @@ export default function Intro({en}:{en:boolean}) {
           <Help floating label={t("들소 소개","About Deulso")}>
             <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다.","Deulso is a modular carrier in development to reduce the manual work of lifting and moving beds.")}</p>
             <p>{t(
-              "v1.2.17 짧아진 크래들의 승강기 탑승·하차 모의시험 · 장애물 P0–P4",
-              "v1.2.17 shorter-cradle lift entry and exit · P0–P4 obstacles"
+              "v1.2.18 가이드 없이 승강기에 맞춰 타고 내리는 모의시험 · 장애물 P0–P4",
+              "v1.2.18 lift boarding without guides · P0–P4 obstacles"
             )}</p>
             <p>{t(
-              "v1.2.17은 F003 침대의 체결부터 모형 승강기 탑승, 문 닫힘, 같은 층 후진 하차와 안착까지 재생합니다. 연구실에서 문턱 점유 중 닫힘 요청에 대한 반응도 확인할 수 있습니다.",
-              "Study v1.2.17 follows the F003 bed through fastening, model cabin entry, door closure, reverse exit on the same floor, and set-down. The lab also shows the response to a close request while the threshold is occupied."
+              "v1.2.18은 F003 침대를 체결해 세운 크래들이 비뚤게 선 자세에서 출발해 모형 승강기에 맞춰 타고, 문을 닫고, 다시 나와 내려놓는 과정을 재생합니다. 연구실에서 통과한 조건과 실패한 조건을 모두 볼 수 있습니다.",
+              "Study v1.2.18 follows cradles that fasten and raise the F003 bed, start askew, line themselves up with a model lift, board, leave again and set the bed down. The lab shows the conditions that passed and those that failed."
             )}</p>
             <p>{t("1.2.8 벨트 구동 모듈의 외피를 렌더링했습니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","This render shows the 1.2.8 belt-driven pod. Finishes and movement are illustrative, pending assembly.")}</p>
           </Help>
