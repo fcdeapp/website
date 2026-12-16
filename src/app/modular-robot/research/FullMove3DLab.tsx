@@ -579,7 +579,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
         </div>
 
         {(["helperRigging","helperUnrig"].includes(currentChapter)) && <p className={s.muted}>
-          <a href="#crossing-1216">{t("v1.2.16 체결과 문턱 통과 시험 보기", "View the v1.2.16 fastening and threshold trials")}</a>
+          <a href="#cabin-1217">{t("v1.2.17 같은 층 승강기 탑승·하차 시험 보기", "View the v1.2.17 same-floor cabin cycle")}</a>
         </p>}
 
         {/* Playback & Quick AI Scenario Jumps */}

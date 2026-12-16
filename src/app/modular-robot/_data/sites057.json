@@ -52,6 +52,48 @@
       "asset": "site-v057-apgujeong",
       "assetSha256": "09c856291a8df02815435d0536306b0794deef8a12607aa87bf1482d966f3075"
     },
+    "hannam": {
+      "archive": "deulso_hannam_v0.5.7.zip",
+      "sha256": "a22fa52ddec2b31d4609a636f788e90b841cdef3ebc9ed63282e7dc81a1671c8",
+      "model": "hannam_v056/model/hannam_v057_east_context_twin.glb",
+      "revision": "r3",
+      "note": [
+        "동측 접근로 B·RM, 116~119동 외피와 지도에 기록된 도로·보도·계단·문주 범위를 표시합니다.",
+        "East approaches B and RM, exteriors of buildings 116–119, and mapped roads, sidewalks, stairs, and gate footprints."
+      ],
+      "views": [
+        {
+          "id": "terrain",
+          "model": "hannam_v056/model/hannam_v057_priority_native_terrain.glb",
+          "label": [
+            "우선 검토 구역의 지형",
+            "Terrain in priority areas"
+          ],
+          "note": [
+            "101동, 110~113동, 122동의 원격자 1 m 지형입니다.",
+            "Original 1 m terrain grid near buildings 101, 110–113, and 122."
+          ],
+          "asset": "site-v057-hannam_terrain",
+          "assetSha256": "303240819791f5dd1e6e51681a5b01a7b148777be976fbcb88fa72eafbec0db1"
+        },
+        {
+          "id": "facades",
+          "model": "hannam_v056/model/hannam_v057_native_exterior_patches.glb",
+          "label": [
+            "우선 검토 7개 동 외피",
+            "Exteriors of seven priority buildings"
+          ],
+          "note": [
+            "101·110~113·116·122동 외피를 원본 면에서 나눈 영역으로 표시합니다.",
+            "Original exterior surfaces partitioned into patches for buildings 101, 110–113, 116, and 122."
+          ],
+          "asset": "site-v057-hannam_facades",
+          "assetSha256": "2db6378c158284541349d598fd892a4a0b564a77ea5e88743770575fcec7d53a"
+        }
+      ],
+      "asset": "site-v057-hannam",
+      "assetSha256": "266317d73863fde6095ceeb73b28dd3bc9a43d1d722d8fb4707119f115b61fc2"
+    },
     "towerpalace": {
       "archive": "deulso_towerpalace_v0.5.7_evidence_review.zip",
       "sha256": "890bf1a3511e259b28ba0f64bd3a149840ad87f3ce4c7e5ee1feade442250e2b",

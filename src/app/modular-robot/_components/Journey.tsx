@@ -85,7 +85,7 @@ export default function Journey({lang,scene,onScene}:{onScene:(id:string,frame:n
       </div>
       <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
         <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-        <p>{t("이사 전 과정은 v1.2.16의 연결 바 조립과 웨빙 체결 기록에서 시작해 침대 반출, 차량 이동, 도착지 배치로 이어집니다. 카메라와 6단 센서, 주행 판단은 단지 경로에서 확인할 수 있습니다. 상·하차 3D에서는 v1.2.11의 MuJoCo 시험 32건을 재생합니다. 구간별 시험과 실시간 시험에서는 1.2.10 본평가와 장애물 주행을 확인합니다.","Full move starts with recorded v1.2.16 tie-bar assembly and webbing fastening, then follows bedroom exit, vehicle travel and placement. The site route provides cameras, six-layer guard sensors and driving decisions. Pickup & Drop 3D replays 32 v1.2.11 MuJoCo trials. Trial replays and Live trial cover the 1.2.10 evaluation and obstacle driving.")}</p>
+        <p>{t("이사 전 과정은 v1.2.17의 연결 바 조립과 웨빙 체결 기록에서 시작해 침대 반출, 차량 이동, 도착지 배치로 이어집니다. 카메라와 6단 센서, 주행 판단은 단지 경로에서 확인할 수 있습니다. 상·하차 3D에서는 v1.2.11의 MuJoCo 시험 32건을 재생합니다. 구간별 시험과 실시간 시험에서는 1.2.10 본평가와 장애물 주행을 확인합니다.","Full move starts with recorded v1.2.17 tie-bar assembly and webbing fastening, then follows bedroom exit, vehicle travel and placement. The site route provides cameras, six-layer guard sensors and driving decisions. Pickup & Drop 3D replays 32 v1.2.11 MuJoCo trials. Trial replays and Live trial cover the 1.2.10 evaluation and obstacle driving.")}</p>
         <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지 입체도","Site overviews")} 0.5.7 · {t("출입구","Entrances")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
       </Help>
     </div>

@@ -72,10 +72,15 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const [extent,setExtent]=useState("site");
   const [north,setNorth]=useState(false);
   const [eunmaBuildings,showEunmaBuildings]=useState(false);
+  const [hannamView,showHannamView]=useState("east");
   const city=extent==="city",gate=extent==="gate";
   const westGate=gate&&site==="onebailey";
   const eunmaOverview=extent==="site"&&site==="eunma";
-  const siteModel=extent==="site"&&!(eunmaOverview&&eunmaBuildings)?siteModels[site]:undefined;
+  const hannamOverview=extent==="site"&&site==="hannam";
+  const historicalOverview=(eunmaOverview&&eunmaBuildings)||(hannamOverview&&hannamView==="whole");
+  const siteModel=extent==="site"&&!historicalOverview?siteModels[site]:undefined;
+  const hannamDetails=sites057.sites.hannam.views;
+  const siteDetail=hannamOverview?hannamDetails.find(view=>view.id===hannamView):undefined;
   const product=topic==="products",isRun=topic==="runs",fleet=topic==="fleet",sites=topic==="sites";
   const truck=goal==="load"||goal==="unload",indoor=goal==="car"||goal==="window";
   const options=runs.filter(x=>x.goal===goal&&(!indoor||site===x.site)&&(!truck||x.truck===vehicle));
@@ -98,7 +103,8 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const label=(v:number)=>en?vehicles[v-1]:catalog.fleet[v-1].name;
   const text=(key:string)=>labels[key]?.[lang]??key;
   const outcome=(v:Run)=>v.passed?(v.end?t("전체 진입","Fully inside"):t("통과","Passed")):v.end&&v.end[0]<0?t("전면 돌출","Protruding"):t("미달","Failed");
-  const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?city?"seoul":siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":""):topic==="hardware"?part:"";
+  const siteAsset=city?"seoul":siteDetail?.asset??siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":"");
+  const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?siteAsset:topic==="hardware"?part:"";
   const title=run?stages[run.goal][lang]+" · "+pad(run.number):product&&item?name(item):fleet?label(vehicle):sites?city?t("서울 전역","Seoul"):names[site][lang]:hardware[part][lang];
   const reset=()=>choose(-1);
   const vehicleSelect=(limit:number)=><label>{t("차량","Vehicle")}<select value={vehicle} onChange={e=>{setVehicle(+e.target.value);reset()}}>{catalog.fleet.slice(0,limit).map((v,i)=><option key={i} value={i+1}>{label(i+1)}</option>)}</select></label>;
@@ -112,6 +118,11 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
       {sites&&eunmaOverview&&<label>{t("표시 자료","Model")}<select value={eunmaBuildings?"buildings":"terrain"} onChange={e=>showEunmaBuildings(e.target.value==="buildings")}>
         <option value="terrain">{t("추정 지형과 수관","Estimated terrain and canopy")} · 0.5.7</option>
         <option value="buildings">{t("이전 건물 모델","Earlier building model")} · 0.5.6</option>
+      </select></label>}
+      {sites&&hannamOverview&&<label>{t("표시 자료","Model")}<select value={hannamView} onChange={e=>showHannamView(e.target.value)}>
+        <option value="east">{t("동측 접근로와 116~119동","East approach and buildings 116–119")} · 0.5.7</option>
+        {hannamDetails.map(view=><option key={view.id} value={view.id}>{view.label[lang]} · 0.5.7</option>)}
+        <option value="whole">{t("이전 단지 전경","Earlier whole-site view")} · 0.5.6</option>
       </select></label>}
       {sites&&westGate&&<label>{t("문주","Gate")}<select value={north?"W1":"W2"} onChange={e=>setNorth(e.target.value==="W1")}>
         <option value="W2">{t("서남측 · 107동과 110동 사이","Southwest · 107 and 110")}</option>
@@ -145,7 +156,7 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         {product&&<p>{t("치수와 질량은 선택한 조립 상태의 값입니다. 경로와 주행 판정은 시험 당시의 가구와 준비 상태에만 해당합니다.","Dimensions and mass follow the displayed configuration. Route and drive results refer to the original trial configuration only.")}</p>}
         <p>{t("재생은 저장된 위치와 회전을 보간한 단면도입니다. 세 축 치수가 맞는 가구에는 시험 원본의 외형을 입히고 나머지는 충돌 검사 형상으로 표시합니다. 벽 전체를 켜면 원래 높이를 볼 수 있습니다.","Playback interpolates recorded poses in cutaway. Original product meshes are shown only when all three dimensions match. Other cases show collision solids. Choose Full walls to restore their height.")}</p></>}
         {sites&&<>
-          <p>{t("단지 입체도는 8개 단지의 0.5.7 외부 모델을 표시합니다. 한남더힐의 0.5.7 공유 폴더에는 파일이 없어 0.5.6을 표시합니다. 출입구 상세는 0.5.6, 서울 전역은 0.1.0입니다.","The site overview shows 0.5.7 outdoor models for eight sites. Hannam uses 0.5.6 because its shared 0.5.7 folder has no files. Entrance details use 0.5.6, and the Seoul overview uses 0.1.0.")}</p>
+          <p>{t("단지 입체도는 9개 단지의 0.5.7 외부 모델을 표시합니다. 출입구 상세는 0.5.6, 서울 전역은 0.1.0입니다.","The site overview shows 0.5.7 outdoor models for nine sites. Entrance details use 0.5.6, and the Seoul overview uses 0.1.0.")}</p>
           <p>{t("차량 진입, 시설 치수와 건물 내부 동선은 현장 확인이 필요합니다.","Vehicle access, facility clearances and indoor routes require on-site verification.")}</p>
           {siteModel&&<p>{siteModel.archive}{"overviewCellM" in siteModel&&` · ${t("웹 표시용 단순화","Simplified for web display")}`}</p>}
         </>}
@@ -170,7 +181,7 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         {access.gap!=null&&<span>{t("직선 도로 폭과 차폭 차이","Road width minus vehicle width")} {access.gap} m</span>}
         <span>{t("현장 확인 전","Unverified on site")}</span></>:
       sites?city?<span>{t("서울 전역 0.1.0 · 지형과 건물 높이를 42 m 간격으로 요약했습니다.","Seoul 0.1.0 · Terrain and roof heights sampled at 42 m intervals.")}</span>:
-        <><strong>{names[site][lang]} · {siteModel?`${sites057.version} ${siteModel.revision}`:"0.5.6"}</strong><span>{siteModel?siteModel.note[lang]:westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:eunmaOverview?t("이전 주거동 배치 검토용 형상입니다.","Earlier schematic residential building layout."):t("0.5.7 공유 폴더에 파일이 없습니다.","The shared 0.5.7 folder is empty.")}</span></>:
+        <><strong>{names[site][lang]} · {siteModel?`${sites057.version} ${siteModel.revision}`:"0.5.6"}</strong><span>{siteDetail?siteDetail.note[lang]:siteModel?siteModel.note[lang]:westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:hannamOverview?t("동별 외피와 지형을 포함한 이전 단지 전경입니다.","Earlier whole-site overview with building exteriors and terrain."):t("이전 주거동 배치 검토용 형상입니다.","Earlier schematic residential building layout.")}</span></>:
       <><strong>{title}</strong><span>{t("기구 설계 1.2.6 · 실물 제작 전","Mechanical design 1.2.6 · Pre-prototype")}</span></>}
     </div>
     {asset&&<StudyView key={asset} asset={asset} en={en} category={run?primary(run.number).category:product?config.category:""} duration={run?.duration} label={title}/>}

@@ -7,7 +7,8 @@ import s from "./live.module.css";
 type DatasetId="p0"|"p1"|"p2"|"p3"|"p4";
 type Clip={category:string;name_ko:string;name_en?:string;person?:string;actor?:string;duration_s:number;samples:number;events?:[number,string][];
   mode?:string;installation?:string;rateHz?:number;outcome?:string;firstContactS?:number|null;contactPair?:string;overlapMm?:number;
-  brakeS?:number|null;maxTipMm?:number;dimension?:string};
+  brakeS?:number|null;maxTipMm?:number;dimension?:string;sourceStartS?:number;stopS?:number|null;station?:string;
+  phase?:string;lagMs?:number;inelastic?:string;stopAngleDeg?:number};
 type Crossing={actor:string;payload:string;delay_s:number;lower_mm:number;load_mm:number;first_lower_s:number|null;first_load_s:number|null};
 type Bundle={version?:string;qa?:Record<string,number|string|boolean|number[]>;clips:Record<string,Clip>;crossings?:Crossing[]};
 
@@ -15,8 +16,8 @@ const datasetLabels:Record<DatasetId,[string,string]>={
   p0:["P0 v0.4.0 · 기본 장애물 99동작 (CAD 12종·2,203솔리드)","P0 v0.4.0 · 99 base motions (12 CAD assemblies, 2,203 solids)"],
   p1:["P1 v0.5.0 · 이동·운반 접촉 100동작","P1 v0.5.0 · 100 transit motions"],
   p2:["P2 v0.5.0 · 생활환경 행동 140동작","P2 v0.5.0 · 140 living-environment motions"],
-  p3:["P3 v0.4.0 · BA-01 R02 회전 차단기","P3 v0.4.0 · BA-01 R02 rotating barrier"],
-  p4:["P4 v0.4.0 · CR90C 가동 케이블 덮개","P4 v0.4.0 · CR90C hinged cable cover"],
+  p3:["P3 v0.5.0 · BA-01 R03 회전 차단기","P3 v0.5.0 · BA-01 R03 rotating barrier"],
+  p4:["P4 v0.5.0 · CR90D 가동 케이블 덮개","P4 v0.5.0 · CR90D hinged cable cover"],
 };
 
 const groupsByDataset:Record<DatasetId,Record<string,[string,string]>>={
@@ -38,7 +39,7 @@ const groupsByDataset:Record<DatasetId,Record<string,[string,string]>>={
     "생활용품·쓰레기":["생활용품·쓰레기 O01–25","Objects & litter O01–25"],
     "관리·배송 장비":["관리·배송 장비 E01–30","Facility & delivery E01–30"],
   },
-  p3:{"BA-01 R02":["M01 레일 시험","M01 rail trials"]},
+  p3:{},
   p4:{},
 };
 
@@ -51,9 +52,10 @@ const motions:Record<string,string[]>={
   G:["Push and hold","Swing shut","Half open","Latch","Auto door","Reopen","Extended hold","Lift opening","Lift closing","Lift reopen"],
   O:["Push parcel","Tip box","Drop from step","Roll can","Tip can","Can at sill","Spin book","Falling book","Bottle","Bottle and can"],
 };
-const defaults:Record<DatasetId,string>={p0:"H01",p1:"A11",p2:"R01",p3:"M01_late_parts_load",p4:"H03_loose_held"};
-const installations:Record<string,[string,string]>={secured:["볼트·핀 고정","Bolts and pins fitted"],loose:["핀만 장착","Pins only"],released:["축만 장착","Hinges only"]};
+const defaults:Record<DatasetId,string>={p0:"H01",p1:"A11",p2:"R01",p3:"M01_C_late_load_6",p4:"J03_late_held"};
+const installations:Record<string,[string,string]>={secured:["볼트·핀 고정","Bolts and pins fitted"],loose:["핀만 장착","Pins only"],released:["축만 장착","Hinges only"],early:["짧은 슬롯","Shorter slot"],nominal:["기준 슬롯","Nominal slot"],late:["긴 슬롯","Longer slot"]};
 const policies:Record<string,[string,string]>={held:["일정 추진력","Constant drive"],watch:["30 Hz 감시·제동","30 Hz sensing and braking"]};
+const barrierPolicies:Record<string,[string,string]>={base:["차체 감시","Chassis sensing"],load:["차체·짐 감시","Chassis and load sensing"],sector:["회전 영역 감시","Swept sector sensing"]};
 const outcomes:Record<string,[string,string]>={reached:["도달","Reached"],blocked:["차단","Blocked"],contact:["접촉","Contact"],passed:["무접촉 통과","Passed without contact"],incomplete:["무접촉 미통과","Incomplete without contact"]};
 
 function describe(ds:DatasetId,id:string,clip:Clip,en:boolean){
@@ -61,7 +63,11 @@ function describe(ds:DatasetId,id:string,clip:Clip,en:boolean){
     const who=clip.person?(en?clip.person:actors[clip.person])+" · ":"";
     return id+" · "+who+(en?motions[id[0]]?.[Number(id.slice(1,3))-1]??"Lift button and door":clip.name_ko);
   }
-  if(ds==="p3")return `M01 · ${en?clip.name_en??clip.name_ko:clip.name_ko}`;
+  if(ds==="p3"){
+    const onset=clip.phase==="early"?(en?"Early torque":"이른 외력"):(en?"Late torque":"늦은 외력");
+    const lag=clip.lagMs?` · ${clip.lagMs} ms ${en?"delay":"지연"}`:"";
+    return `${clip.station} · ${onset} · ${barrierPolicies[clip.mode??""]?.[+en]}${lag}`;
+  }
   if(ds==="p4")return `${installations[clip.installation??""]?.[+en]} · ${policies[clip.mode??""]?.[+en]}`;
   const actorTag=clip.actor?`${clip.actor} · `:"";
   return `${id} · ${actorTag}${clip.name_ko}`;
@@ -80,7 +86,8 @@ export default function P0Trial({en}:{en:boolean}){
   useEffect(()=>{
     const ctrl=new AbortController();
     if(!bundle){
-      const url=ds==="p0"?"/modular-robot/journey/p0/index.json":`/modular-robot/journey/obstacles/${ds}/index.json`;
+      const fixture=ds==="p3"||ds==="p4";
+      const url=ds==="p0"?"/modular-robot/journey/p0/index.json":`/modular-robot/journey/obstacles/${ds}/index.json${fixture?"?v=050":""}`;
       fetch(url,{signal:ctrl.signal}).then(r=>{
         if(!r.ok)throw Error("Obstacle index");
         return r.json();
@@ -119,7 +126,7 @@ export default function P0Trial({en}:{en:boolean}){
   if(!bundle||!clip)return <p role="status">{t("장애물 데이터셋을 불러오는 중","Loading obstacle dataset")}</p>;
 
   const clips=Object.entries(bundle.clips);
-  const groups=ds==="p4"
+  const groups=ds==="p3"||ds==="p4"
     ? Object.fromEntries(clips.map(([,row])=>[row.category,[`${row.category} · ${row.name_ko}`,row.category]]))
     : groupsByDataset[ds];
   const runs=ds==="p0"?(bundle.crossings??[]).filter(r=>r.actor===id):[];
@@ -128,6 +135,7 @@ export default function P0Trial({en}:{en:boolean}){
   const contactTime=clip.firstContactS;
   const checkpoints=ds==="p3"||ds==="p4"?[
     ...(clip.brakeS!=null?[{time:clip.brakeS,label:t("첫 제동","First brake")}]:[]),
+    ...(clip.stopS!=null?[{time:clip.stopS,label:t("정지부에 닿음","Rotation stop engages")}]:[]),
     ...(contactTime!=null?[{time:contactTime,label:t("첫 접촉","First contact")}]:[]),
   ]:undefined;
   const qa=bundle.qa;
@@ -155,16 +163,20 @@ export default function P0Trial({en}:{en:boolean}){
       `140개 기본 동작을 유지했습니다. 별도 빈 대차의 회전 바퀴 잠금 시험은 ${qa.swivelTrials}회와 재시험 ${qa.swivelRetests}회이며, 가까운 짐 접촉 ${qa.swivelNearLoadContacts}회를 기록했습니다.`,
       `This release retains 140 baseline motions. The separate unoccupied trolley swivel-lock fixture recorded ${qa.swivelNearLoadContacts} near-load contacts across ${qa.swivelTrials} main trials, with ${qa.swivelRetests} reruns.`)}</p>}
     {ds==="p3"&&qa&&<p>{t(
-      `BA-01 R02를 고정된 1축 레일에서 시험했습니다. ${qa.railTests}회 중 장면 ${qa.changedVerdicts}개의 판정이 이전 차단기와 달라졌습니다. 아래는 M01 다섯 조건의 레일과 차단기 기록이며, 배경 보행자는 표시하지 않습니다.`,
-      `BA-01 R02 was tested on a fixed single-axis rail. ${qa.changedVerdicts} scenes changed verdicts relative to the prior barrier model in a ${qa.railTests}-trial suite. The viewer shows the rail and barrier for five M01 conditions. Background pedestrians are omitted.`)}</p>}
+      `BA-01 R03의 정지부 A–D를 1축 레일에서 시험했습니다. 전체 ${qa.railTests}회 중 ${qa.recordedScenes}개 장면의 240 Hz 기록 ${clips.length}건을 재생합니다. 화면에는 차단기·레일 운반체·짐을 표시합니다.`,
+      `BA-01 R03 stop positions A–D were tested on a single-axis rail. Replay ${clips.length} source records from ${qa.recordedScenes} scenes in the ${qa.railTests}-trial suite. The viewer shows the barrier, rail carrier, and load.`)}</p>}
     {ds==="p4"&&qa&&<p>{t(
-      `CR90C 가상 케이블 보호대와 1축 운반체의 ${qa.jobs}회 시험 중 4,800 Hz의 ${clips.length}건을 재생합니다. 덮개 각도는 중력·외란·접촉으로 계산했습니다. 네 시간 간격 비교에서 ${qa.dimensionHolds}개 조합은 치수 판정을 보류했습니다.`,
-      `Replay ${clips.length} of ${qa.jobs} virtual CR90C cover and single-axis carrier trials at the 4,800 Hz source rate. Gravity, applied disturbance, and contact determine the cover angle. Dimensional review was held for ${qa.dimensionHolds} combinations across four solver rates.`)}</p>}
+      `CR90D 케이블 보호대의 1축 운반 시험 ${qa.jobs}회 중 4,800 Hz의 ${clips.length}건을 재생합니다. H는 조립 상태, J는 슬롯 끝 위치를 비교합니다. 네 계산 간격 대조에서 ${qa.dimensionHolds}개 조합의 치수 판정을 보류했습니다.`,
+      `Replay ${clips.length} of ${qa.jobs} single-axis CR90D cable-cover trials at the 4,800 Hz source rate. H compares mountings and J compares slot endpoints. Dimensional review was held for ${qa.dimensionHolds} combinations across four solver rates.`)}</p>}
     <StudyView key={assetKey} en={en} asset={assetKey} duration={clip.duration_s} label={describe(ds,id,clip,en)} checkpoints={checkpoints} readout={time=>{
       if((ds==="p3"||ds==="p4")&&clip.outcome)return <div className={s.filters}>
         <strong>{outcomes[clip.outcome]?.[+en]??clip.outcome}</strong>
         {contactTime!=null&&<span>{t("첫 접촉","First contact")} {contactTime.toFixed(4)} s · {clip.contactPair}</span>}
         {clip.brakeS!=null&&<span>{t("첫 제동","First brake")} {clip.brakeS.toFixed(4)} s</span>}
+        {clip.stopS!=null&&<span>{t("정지부에 닿음","Rotation stop engages")} {clip.stopS.toFixed(4)} s</span>}
+        {clip.sourceStartS!=null&&<span>{t("원본 기록 시작 시각","Start in original recording")} {clip.sourceStartS.toFixed(3)} s</span>}
+        {clip.stopAngleDeg!=null&&<span>{t("설계 정지각","Designed stop angle")} {clip.stopAngleDeg.toFixed(3)}°</span>}
+        {clip.inelastic&&<span>{t("독립 강체 대조","Independent rigid comparison")} {outcomes[clip.inelastic==="pad"||clip.inelastic==="chassis"?"contact":clip.inelastic]?.[+en]??clip.inelastic}</span>}
         {clip.maxTipMm!=null&&<span>{t("덮개 최고 높이","Peak cover height")} {clip.maxTipMm.toFixed(2)} mm</span>}
         {clip.dimension==="HOLD"&&<span>{t("치수 판정 보류","Dimensional review held")}</span>}
       </div>;

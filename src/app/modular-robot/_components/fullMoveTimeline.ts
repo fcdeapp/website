@@ -1,6 +1,6 @@
-import trials from "../_data/v1216.json";
+import trials from "../_data/v1217.json";
 
-export const moveFixture=trials.rows.find(row=>row.id==="f003_portal_nominal")!;
+export const moveFixture=trials.rows.find(row=>row.id==="f003_compact_cabin_cycle")!;
 
 type Chapter={action:string;time:number};
 type MoveRoute={chapters:Chapter[];duration:number;entryBlocked:boolean};

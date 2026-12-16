@@ -10,7 +10,8 @@ async function compressed(url, signal) {
 
 export async function obstacleIndex(dataset, signal) {
   if (!/^p[1-4]$/.test(dataset)) throw Error('Unknown obstacle dataset ' + dataset);
-  const res = await fetch(`${base}${dataset}/index.json`, { signal });
+  const version = /^p[34]$/.test(dataset) ? '?v=050' : '';
+  const res = await fetch(`${base}${dataset}/index.json${version}`, { signal });
   if (!res.ok) throw Error('Obstacle manifest ' + res.status);
   return res.json();
 }
@@ -158,9 +159,10 @@ export async function loadDriveObstacle(dataset, id, signal, preloadedIndex = nu
   const index = preloadedIndex ?? (await obstacleIndex(dataset, signal));
   if (!Object.hasOwn(index.clips, id)) throw Error(`Unknown ${dataset} clip ${id}`);
   const modelKey = index.clips[id].model;
+  const version = /^p[34]$/.test(dataset) ? `?v=${index.sha256.slice(0, 12)}` : '';
   const [modelBuf, clipBuf] = await Promise.all([
-    compressed(`${base}${dataset}/models/${modelKey}.bin`, signal),
-    compressed(`${base}${dataset}/clips/${id}.bin`, signal),
+    compressed(`${base}${dataset}/models/${modelKey}.bin${version}`, signal),
+    compressed(`${base}${dataset}/clips/${id}.bin${version}`, signal),
   ]);
   signal?.throwIfAborted?.();
   return decodeObstacle(modelBuf, clipBuf, id);

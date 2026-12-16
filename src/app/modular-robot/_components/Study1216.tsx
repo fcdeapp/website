@@ -58,12 +58,16 @@ const channels=[
 
 const mm=(metres:number)=>`${(metres*1000).toFixed(1)} mm`;
 
+export function crossingPhase(phase:string,en:boolean){
+  return labels[phase]?.[+en]??fasteningPhase(phase,en);
+}
+
 export default function Study1216({en}:{en:boolean}){
   const [open,setOpen]=useState(false);
   const [selected,select]=useState(data.rows[0].id);
   const trial=data.rows.find(row=>row.id===selected)??data.rows[0];
   const t=(ko:string,eng:string)=>en?eng:ko;
-  const label=(phase:string)=>labels[phase]?.[+en]??fasteningPhase(phase,en)??phase.replaceAll("_"," ");
+  const label=(phase:string)=>crossingPhase(phase,en)??phase.replaceAll("_"," ");
   useEffect(()=>{
     const reveal=()=>{if(location.hash==="#crossing-1216")setOpen(true)};
     reveal();

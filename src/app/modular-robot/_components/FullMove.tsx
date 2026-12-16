@@ -335,7 +335,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     const options={signal:controller.signal};
     const error=()=>{setFailed(true);setPlaying(false);};
     const fixtureNode=fixtureHost.current!;
-    const modulePath="/modular-robot/study-v126.js?v=1216";
+    const modulePath="/modular-robot/study-v126.js?v=1217";
     import(/* webpackIgnore: true */ modulePath).then(api=>api.openView(fixtureNode,moveFixture.asset,"침대",controller.signal)).then((viewer:FixtureViewer)=>{
       if(!controller.signal.aborted)setFixture(viewer);
     }).catch(()=>{if(!controller.signal.aborted)error()});
@@ -396,7 +396,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const terrain=chapter==="originTerrain"?0:chapter==="destinationTerrain"?1:null;
   const phase=fixtureTime===undefined?undefined:moveFixturePhase(fixtureTime);
   const fixtureAction=phase==="H1_WAIT_LANDING"?t("체결 완료 · H1 대기","Fastened · H1 holding"):
-    phase==="DELIVERED_TEST_FIXTURE"?t("웨빙 해제 완료","Webbing released"):phase?fasteningPhase(phase,en):undefined;
+    phase==="COMPACT_CYCLE_COMPLETE"?t("웨빙 해제 완료","Webbing released"):phase?fasteningPhase(phase,en):undefined;
   const fixtureReadout=fixtureTime===undefined?undefined:fixture?.mission?.(fixtureTime);
   const jumpRoute=(clock:number,play=false)=>{
     if(!timeline)return;
@@ -443,8 +443,8 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
         </div>
         {ready&&!onRoute&&<>
           <div className={s.journeyStageLabel} role="status">{fixtureAction??actions[chapter][+en]}</div>
-          <div className={s.journeySource}>{segment==="release"?t("안착 후 해제 시험대 · v1.2.16","Supported release fixture · v1.2.16"):
-            t("체결 시험대 · v1.2.16","Fastening fixture · v1.2.16")}</div>
+          <div className={s.journeySource}>{segment==="release"?t("안착 후 해제 기록 · v1.2.17","Supported release recording · v1.2.17"):
+            t("크래들 체결 기록 · v1.2.17","Cradle fastening recording · v1.2.17")}</div>
           <div className={s.journeyCamera}>
             <button aria-pressed={fixtureWide} onClick={()=>{fixture?.wide(!fixtureWide);setFixtureWide(!fixtureWide)}}>
               {fixtureWide?t("체결부 보기","Fastener view"):t("시험대 전체 보기","Fixture overview")}
@@ -602,10 +602,10 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
     </>}
     {route&&<div className={m.explainer}>
       {(blocked.length>0||outside.length>0||vehicles.truck<2)&&<span>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
-      <span>{t("침대 이사 예시 · v1.2.16 체결·해제 기록","Bed move example · v1.2.16 fastening and release replay")}</span>
+      <span>{t("침대 이사 예시 · v1.2.17 체결·해제 기록","Bed move example · v1.2.17 fastening and release replay")}</span>
       <Help floating label={t("이사 경로와 인계 조건","Route and transfer notes")}>
         <div className={m.notes}>
-          <p>{t("체결과 해제는 v1.2.16 시험대에서 기록했습니다. 선택한 단지의 반출·운반·반입 예시를 같은 재생 시간축에 연결했습니다. 시험대와 단지 장비의 물리적 인계는 검증 전입니다.","Fastening and release use v1.2.16 fixture recordings on the same playback timeline as the selected site's pickup, transport, and placement. Physical handoffs between the fixture and site equipment remain unverified.")}</p>
+          <p>{t("v1.2.17 크래들 체결·해제 기록과 선택한 단지의 반출·운반·반입 예시를 같은 재생 시간축에 연결했습니다. 그 사이의 장비 인계와 선택한 단지의 연속 운반은 현장 검증 전입니다.","The v1.2.17 cradle fastening and release recordings share a playback timeline with the selected site's pickup, transport, and placement. The equipment handoffs and continuous operation at the site still await field verification.")}</p>
           <p>{t("1.2.7에서 가구 93종을 출발지 승강기 모델로 시험했습니다. B5는 회전 경로와 하중 배분을 함께 정합니다. 도착지에서 차량 높이가 기준을 넘는 경우의 수를 표시합니다. 방배는 주차장 자료, 타워팰리스는 가정한 높이입니다. 실제 진입 여부는 미확인입니다.","Revision 1.2.7 tests 93 items in the pickup lift model. B5 jointly plans turning and load distribution. Delivery checks count height conflicts with parking references at Bangbae or assumed heights at Tower Palace. Access is unverified.")}</p>
           <strong>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</strong>
           <p>{t("반출 시간은 건조 조건에서 시험 시작부터 운반 장치 후단이 방문 중심선을 넘을 때까지입니다. 본편은 기본형으로 재생합니다. 좁은 차체는 별도 시험이며 전체 이사 시간과 인원 절감은 현장에서 확인해야 합니다.","Pickup time runs from the start of the dry-floor trial until the rear crosses the bedroom doorway centreline. Playback uses the standard rig. The compact rig was tested separately. Total job time and staffing changes require field data.")}</p>

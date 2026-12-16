@@ -35,8 +35,8 @@ SPECS = {
     },
 }
 
-P3 = {"zip": "DEULSO_P3_v0.4.0.zip", "sha256": "5d4635840d1ba5e32373534af1e723a350a67a8575c026edd046728bb584f5b4"}
-P4 = {"zip": "DEULSO_P4_v0.4.0.zip", "sha256": "26f362946d886dff63e569e3746341b188b1434e24d990891fb56961a852c0e6"}
+P3 = {"zip": "DEULSO_P3_v0.5.0.zip", "sha256": "be99e720583d01482fb5ee745cae214ce88ff4164a4b1bde64a9007aae78e21a"}
+P4 = {"zip": "DEULSO_P4_v0.5.0.zip", "sha256": "7f8de8170d70eab3613a8e96c48cca27255bb15af50b6b61b1592e561c1b3fa7"}
 
 
 def verified_zip(local_dir: Path, spec: dict) -> zipfile.ZipFile:
@@ -259,11 +259,11 @@ def fixture_dirs(root: Path):
     (root / "clips").mkdir(parents=True, exist_ok=True)
 
 
-def pack_p3_model(parts: list, keep_pin: bool) -> bytes:
+def pack_p3_model(parts: list, station: str) -> bytes:
     geoms, mesh_counts, mesh_data = [], [], []
-    body_ids = {"fixed": 0, "key": 1, "swing": 1, "base": 2, "load": 2}
+    body_ids = {"fixed": 0, "swing": 1, "base": 2, "load": 2, "key" + station: 0}
     for _, group, color, vertices, faces in parts:
-        if group == "key" and not keep_pin:
+        if group not in body_ids:
             continue
         vertices = np.asarray(vertices, dtype="<f4") / 1000
         faces = np.asarray(faces, dtype="<u4")
@@ -281,77 +281,84 @@ def export_p3(local_dir: Path, dest: Path):
     fixture_dirs(dest)
     with verified_zip(local_dir, P3) as archive:
         root = "P3/"
-        qa = json.loads(archive.read(root + "qa_v04/verification.json"))
-        # Use the source CAD viewer's tessellation as data. No source webpage code runs here.
-        source_view = archive.read(root + "BA01_R02_3D.html").decode("utf-8")
+        qa = json.loads(archive.read(root + "qa_v05/verification.json"))
+        # Read the source CAD tessellation. The source page's code is not executed.
+        source_view = archive.read(root + "BA01_R03_3D.html").decode("utf-8")
         parts = json.JSONDecoder().raw_decode(source_view.split(", parts=", 1)[1])[0]
-        for name in ["fixed_pin", "unpinned"]:
-            (dest / "models" / f"{name}.bin").write_bytes(pack_p3_model(parts, name == "fixed_pin"))
+        for station in "ABCD":
+            (dest / "models" / f"BA01_R03_{station}.bin").write_bytes(pack_p3_model(parts, station))
 
-        trial_rows = archive_rows(archive, root + "qa_v04/trials.csv")
-        motion_rows = archive_rows(archive, root + "qa_v04/motion.csv")
-        ons = archive_rows(archive, root + "qa_v04/onsets.csv")
-        shuffled = np.frombuffer(archive.read(root + "qa_v04/suffix.delta"), dtype="u1")
-        deltas = shuffled.reshape(16, -1).T.copy().view("<u8")
-        tails = np.cumsum(deltas, axis=0, dtype=np.uint64).astype("<u8").view("<f8")
-        conditions = [
-            ("park", "parts_load", "개방 · 차체와 짐", "Parked · chassis and load"),
-            ("block", "parts_base", "차단 · 차체만 관측", "Blocked · chassis-only sensing"),
-            ("early", "parts_load", "이른 회전 · 현재 형상", "Early rotation · current geometry"),
-            ("late", "parts_load", "늦은 회전 · 현재 형상", "Late rotation · current geometry"),
-            ("late", "sector_load", "늦은 회전 · 회전 영역", "Late rotation · swept sector"),
-        ]
+        trials, scenes = {}, {}
+        for name in ("trials", "controls"):
+            for trial in archive_rows(archive, root + f"qa_v05/{name}.csv"):
+                if trial["hz"] != "240":
+                    continue
+                case = "_".join(trial[key] for key in ("station", "phase", "policy", "lag_frames"))
+                trials[(trial["id"], case)] = trial
+        for scene in json.loads(archive.read(root + "index.json")):
+            scenes[scene["id"]] = scene
+        onsets = {(row["id"],row["case"]):row for row in archive_rows(archive, root + "qa_v05/onsets.csv")}
         clips = {}
-        with np.load(io.BytesIO(archive.read(root + "traces_v02/M01.npz"))) as base:
-            for state, mode, ko, en in conditions:
-                cid = f"M01_{state}_{mode}"
-                match = dict(id="M01", state=state, mode=mode)
-                motion = next(row for row in motion_rows if all(row[k] == v for k, v in match.items()))
-                trial = next(row for row in trial_rows if row["hz"] == "240" and all(row[k] == v for k, v in match.items()))
-                onset = next((row for row in ons if all(row[k] == v for k, v in match.items())), None)
-                with np.load(io.BytesIO(archive.read(root + f"motion_v03/M01_{state}.npz"))) as prev:
-                    prior = np.vstack([base["parts_load" if mode == "sector_load" else mode][:int(prev[f"{mode}_prefix"]), :2], prev[f"{mode}_suffix"]])
-                start_tail = int(motion["offset_bytes"]) // 16
-                yv = np.vstack([prior[:int(motion["prefix"])], tails[start_tail:start_tail + int(motion["suffix"])]])
-                if len(yv) != int(motion["samples"]) or hashlib.sha256(yv.astype("<f8").tobytes()).hexdigest() != motion["sha256_le_f64"]:
-                    raise ValueError(f"P3 reconstructed trajectory hash mismatch: {cid}")
-                ticks = np.arange(len(yv))
-                angle = np.full(len(yv), np.pi / 2 if state == "block" else 0.)
-                if motion["start"]:
-                    frames = np.arange((len(yv) + 2) // 4 + 1)
-                    u = np.clip((frames - int(motion["start"])) / 72, 0, 1)
-                    angle = np.interp(ticks / 4, frames, np.pi / 2 * (10 * u**3 - 15 * u**4 + 6 * u**5))
-                poses = np.zeros((len(yv), 3, 7), dtype="<f4")
-                poses[:, :, 3] = 1
-                poses[:, 1, 1] = 0.106
-                poses[:, 1, 3] = np.cos(angle / 2)
-                poses[:, 1, 6] = np.sin(angle / 2)
-                poses[:, 2, 1] = yv[:, 0] - float(trial["post_y_m"])
-                (dest / "clips" / f"{cid}.bin").write_bytes(pack_poses(cid, ticks / 240, poses))
-                clips[cid] = dict(
-                    name_ko=ko, name_en=en, category="BA-01 R02", model="unpinned" if motion["start"] else "fixed_pin",
-                    duration_s=float(trial["last_s"]), samples=len(yv), rateHz=240, outcome=trial["result"],
-                    firstContactS=int(onset["contact_tick"]) / 240 if onset else None,
-                    contactPair=trial["pair"], overlapMm=float(trial["overlap_mm"]), finalAngleDeg=float(trial["angle_end_deg"]),
-                )
+        for sid in sorted({sid for sid, _ in trials}):
+            post_x, post_y, _ = scenes[sid]["layout"]["guard_m"]
+            with np.load(io.BytesIO(archive.read(root + f"motion_v05/{sid}.npz")), allow_pickle=False) as records:
+                expected = {case for trial_sid, case in trials if trial_sid == sid}
+                if set(records.files) != expected:
+                    raise ValueError(f"P3 case index mismatch: {sid}")
+                for case in records.files:
+                    cid = f"{sid}_{case}"
+                    trial, trajectory = trials[(sid, case)], records[case]
+                    rate = int(trial["hz"])
+                    start = int(trial["start_frame"]) / 60 - 1
+                    duration = (len(trajectory) - 1) / rate
+                    if abs(start + duration - float(trial["last_s"])) > 1.e-6:
+                        raise ValueError(f"P3 source clock mismatch: {cid}")
+                    onset = onsets.get((sid, case))
+                    if onset and int(onset["contact_step"]) != round(float(trial["last_s"]) * rate):
+                        raise ValueError(f"P3 external contact clock mismatch: {cid}")
+                    stop = float(trial["stop_s"]) - start if trial["stop_s"] else None
+                    # The web samples 30 Hz and also keeps the exact internal stop and final sample.
+                    last = len(trajectory) - 1
+                    keep = np.unique([*range(0, last, rate // 30), last, *([round(stop * rate)] if stop is not None else [])])
+                    q = trajectory[keep]
+                    poses = np.zeros((len(keep), 3, 7), dtype="<f4")
+                    half_angle = q[:, 2] / 2
+                    poses[:, :, 3] = 1
+                    poses[:, 1, 1] = 0.106
+                    poses[:, 1, 3] = np.cos(half_angle)
+                    poses[:, 1, 6] = np.sin(half_angle)
+                    poses[:, 2, 0] = .880 - post_x
+                    poses[:, 2, 1] = q[:, 0] - post_y
+                    (dest / "clips" / f"{cid}.bin").write_bytes(pack_poses(cid, keep / rate, poses))
+                    clips[cid] = dict(
+                        name_ko=scenes[sid]["name_ko"], category=sid, model=f"BA01_R03_{trial['station']}",
+                        duration_s=duration, samples=len(trajectory), packed_samples=len(keep), rateHz=rate, outcome=trial["result"],
+                        firstContactS=duration if trial["result"] == "contact" else None,
+                        contactPair=trial["external_pair"], overlapMm=float(trial["external_overlap_mm"]),
+                        finalAngleDeg=float(trial["end_deg"]), sourceStartS=start, stopS=stop,
+                        station=trial["station"], phase=trial["phase"], mode=trial["policy"],
+                        lagMs=round(int(trial["lag_frames"]) * 1000 / 60),
+                    )
 
+    if len(clips) != qa["saved_240"]:
+        raise ValueError("P3 saved trial count mismatch")
     write_index(dest, dict(version=qa["version"], sha256=P3["sha256"], clips=clips, qa=dict(
-        mujoco=qa["engine"], baselineEpisodes=qa["baseline_episodes"], railTests=qa["total_rail_tests"],
-        changedVerdicts=qa["changed_unique_ids"], matchedAblations=qa["matched_observer_ablation"],
-        recorded240Hz=qa["records_240"], hostTests=qa["host_tests"],
+        mujoco=qa["engine"], baselineEpisodes=qa["episodes"], recordedScenes=len({c["category"] for c in clips.values()}),
+        railTests=qa["total_rail"], recorded240Hz=qa["saved_240"], hostTests=qa["host_checks"],
     )))
-    print(f"Exported P3 v{qa['version']}: {len(clips)} source M01 rail replays")
+    print(f"Exported P3 v{qa['version']}: {len(clips)} source rail replays")
 
 
 def export_p4(local_dir: Path, dest: Path):
     fixture_dirs(dest)
     with verified_zip(local_dir, P4) as archive:
-        root = "P4/v04/"
+        root = "P4/v05/"
         qa = json.loads(archive.read(root + "qa/report.json"))
         models, clips = {}, {}
         for row in archive_rows(archive, root + "MATCHED.csv"):
             code, mode, rate = row["code"], row["mode"], int(row["rate"])
-            for state in qa["states"]:
+            for column in "ABC":
+                state = row[column]
                 cid = f"{code}_{state}_{mode}"
                 record_path = f"{root}records/{cid}_{rate}"
                 meta = json.loads(archive.read(record_path + ".json"))
@@ -376,15 +383,19 @@ def export_p4(local_dir: Path, dest: Path):
                     samples=len(times), rateHz=rate, mode=mode, installation=state,
                     outcome="contact" if stats["hit"] else "passed" if stats["passed"] else "incomplete",
                     firstContactS=stats["first_s"], contactPair=stats["hits"], brakeS=stats["brake_s"],
-                    overlapMm=stats["max_overlap_mm"], maxTipMm=stats["max_tip_mm"], dimension=row[f"{state}_dimension"],
+                    overlapMm=stats["max_overlap_mm"], maxTipMm=stats["max_tip_mm"], dimension=row[f"{column}_dimension"],
+                    inelastic=row[f"{column}_inelastic"], stopAngleDeg=stats["stop_deg"],
                 )
 
-    write_index(dest, dict(version="0.4.0", sha256=P4["sha256"], clips=clips, qa=dict(
+    if len(clips) != qa["screen_rows"]:
+        raise ValueError("P4 saved trial count mismatch")
+    write_index(dest, dict(version="0.5.0", sha256=P4["sha256"], clips=clips, qa=dict(
         mujoco=qa["mujoco"], cases=qa["cases"], jobs=qa["jobs"], ratesHz=qa["rates_hz"],
         fullSamplesChecked=qa["full_samples_checked"], satDisagreements=qa["sat_disagreements"],
-        dimensionHolds=qa["dimension_hold"], firstContactSpreadMs=qa["cross_rate_max_first_contact_ms"],
+        dimensionHolds=qa["dimension_hold"], eventHolds=qa["event_hold"],
+        modelOutcomeDifferences=qa["J_cross_model_outcome_changes"], firstContactSpreadMs=qa["cross_rate_max_first_contact_ms"],
     )))
-    print(f"Exported P4 v0.4.0: {len(clips)} saved 4,800 Hz trial records")
+    print(f"Exported P4 v0.5.0: {len(clips)} saved 4,800 Hz trial records")
 
 
 def main():

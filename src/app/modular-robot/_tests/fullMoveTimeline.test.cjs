@@ -22,6 +22,7 @@ const fixtureAt=phase=>moveFixture.checkpoints.find(entry=>entry.phase===phase).
 
 test('one move clock plays the recorded assembly, local route clock and supported release',()=>{
   const move=fullMoveTimeline(route);
+  assert.equal(moveFixture.id,'f003_compact_cabin_cycle');
   const lift=fixtureAt('FLOOR_LIFT');
   const release=fixtureAt('SLACKEN_STRAPS_ON_SUPPORT');
   assert.deepEqual(move.chapters.slice(0,4).map(({action})=>action),['rigConnect','rigLeft','rigRight','floorLift']);
@@ -31,7 +32,7 @@ test('one move clock plays the recorded assembly, local route clock and supporte
   assert.equal(move.clocks(move.toMove(40)).routeTime,40);
   const arrival=move.chapters.find(({action})=>action==='rigRelease').time;
   assert.deepEqual(move.clocks(arrival),{segment:'release',fixtureTime:release,routeTime:146});
-  assert.equal(moveFixturePhase(move.clocks(move.duration).fixtureTime),'DELIVERED_TEST_FIXTURE');
+  assert.equal(moveFixturePhase(move.clocks(move.duration).fixtureTime),'COMPACT_CYCLE_COMPLETE');
   assert.equal(move.clocks(move.chapters[1].time).segment,'fastening');
 });
 

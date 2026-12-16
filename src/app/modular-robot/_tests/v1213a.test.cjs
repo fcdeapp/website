@@ -110,25 +110,30 @@ test('P3/P4 stand-alone 3D replays preserve source case outcomes and mechanical 
   }
   const p3 = readSet('p3');
   const p4 = readSet('p4');
-  assert.equal(p3.index.sha256, '5d4635840d1ba5e32373534af1e723a350a67a8575c026edd046728bb584f5b4');
-  assert.equal(p4.index.sha256, '26f362946d886dff63e569e3746341b188b1434e24d990891fb56961a852c0e6');
-  assert.equal(p3.index.version, '0.4.0');
-  assert.equal(p4.index.version, '0.4.0');
-  assert.equal(p3.index.qa.railTests, 2166);
-  assert.equal(p4.index.qa.jobs, 288);
-  assert.equal(Object.keys(p3.index.clips).length, 5);
-  assert.equal(Object.keys(p4.index.clips).length, 72);
+  assert.equal(p3.index.sha256, 'be99e720583d01482fb5ee745cae214ce88ff4164a4b1bde64a9007aae78e21a');
+  assert.equal(p4.index.sha256, '7f8de8170d70eab3613a8e96c48cca27255bb15af50b6b61b1592e561c1b3fa7');
+  assert.equal(p3.index.version, '0.5.0');
+  assert.equal(p4.index.version, '0.5.0');
+  assert.equal(p3.index.qa.railTests, 984);
+  assert.equal(p4.index.qa.jobs, 576);
+  assert.equal(Object.keys(p3.index.clips).length, 432);
+  assert.equal(Object.keys(p4.index.clips).length, 144);
 
-  const p3late = p3.replay('M01_late_parts_load');
-  assert.equal(p3.index.clips.M01_late_parts_load.firstContactS, 13.8125);
-  assert.equal(p3.index.clips.M01_late_sector_load.outcome, 'blocked');
+  const p3late = p3.replay('M01_D_late_load_0');
+  const d = p3.index.clips.M01_D_late_load_0;
+  assert.ok(Math.abs(d.sourceStartS + d.firstContactS - 13.733333333333333) < 1e-9);
+  const delayed = p3.index.clips.M01_C_late_load_6;
+  assert.equal(delayed.lagMs, 100);
+  assert.equal(delayed.outcome, 'contact');
+  assert.equal(p3.index.clips.M01_C_late_load_0.outcome, 'blocked');
+  assert.equal(p3.index.clips.M01_C_late_sector_6.outcome, 'blocked');
   const swing = p3late.root.getObjectByName('swing');
   const carrier = p3late.root.getObjectByName('carrier');
   const initialRailY = carrier.position.y;
   assert.equal(swing.quaternion.z, 0);
   p3late.pose(p3late.duration);
   assert.ok(swing.quaternion.z > 0.35);
-  assert.ok(carrier.position.y > initialRailY + 2);
+  assert.ok(carrier.position.y > initialRailY + 0.5);
 
   const p4loose = p4.replay('H03_loose_held');
   const p4released = p4.replay('H03_released_held');
@@ -136,6 +141,15 @@ test('P3/P4 stand-alone 3D replays preserve source case outcomes and mechanical 
   assert.equal(p4.index.clips.H03_loose_held.contactPair, 'shoe0:cr_cover;shoe1:cr_cover');
   assert.equal(p4.index.clips.H03_released_held.contactPair, 'chassis:cr_cover');
   assert.equal(p4.index.clips.H03_loose_watch.brakeS, 0.9333333333333333);
+  assert.equal(p4.index.clips.J03_nominal_held.outcome, 'passed');
+  const extended = p4.index.clips.J03_late_held;
+  assert.equal(extended.firstContactS, 1.2064583333333334);
+  assert.equal(extended.dimension, 'HOLD');
+  assert.equal(p4.index.clips.J10_nominal_held.outcome, 'contact');
+  assert.equal(p4.index.clips.J10_nominal_held.inelastic, 'passed');
+  const p4extended = p4.replay('J03_late_held');
+  p4extended.pose(extended.firstContactS);
+  assert.ok(p4extended.root.getObjectByName('cr_lid'));
   const looseHinge = p4loose.root.getObjectByName('cr_lid');
   const releasedHinge = p4released.root.getObjectByName('cr_lid');
   p4loose.pose(0.8);

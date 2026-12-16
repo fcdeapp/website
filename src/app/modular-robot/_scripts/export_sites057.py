@@ -62,6 +62,15 @@ def extract_exterior(model, slug):
         scene['nodes'] = [i for i in scene['nodes'] if nodes[i]['name'] not in excluded]
 
 
+def export_model(archive, slug, source):
+    mesh = viewer.Model(archive.read(source['model']))
+    extract_exterior(mesh, slug)
+    asset = 'site-v057-' + slug
+    mesh.write(asset, overview(source['overviewCellM']) if 'overviewCellM' in source else None)
+    with (viewer.OUT / (asset + '.bin')).open('rb') as handle:
+        return {**source, 'asset': asset, 'assetSha256': hashlib.file_digest(handle, 'sha256').hexdigest()}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix='.sites057-', dir=OUT.parent) as tmp:
@@ -74,13 +83,10 @@ def main():
             if digest != source['sha256']:
                 raise ValueError(f'Unexpected archive checksum for {path.name}: {digest}')
             with zipfile.ZipFile(path) as archive:
-                mesh = viewer.Model(archive.read(source['model']))
-            extract_exterior(mesh, slug)
-            name = 'site-v057-' + slug
-            mesh.write(name, overview(source['overviewCellM']) if 'overviewCellM' in source else None)
-            output = viewer.OUT / (name + '.bin')
-            with output.open('rb') as handle:
-                results[slug] = {**source, 'asset': name, 'assetSha256': hashlib.file_digest(handle, 'sha256').hexdigest()}
+                results[slug] = export_model(archive, slug, source)
+                if 'views' in source:
+                    results[slug]['views'] = [export_model(archive, slug + '_' + view['id'], view)
+                                              for view in source['views']]
         # Do not publish a subset when a source archive or a model export fails.
         for output in sorted(viewer.OUT.glob('*.bin')):
             output.replace(OUT / output.name)

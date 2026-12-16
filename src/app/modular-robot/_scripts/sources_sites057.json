@@ -32,6 +32,27 @@
       "overviewCellM": 0.75,
       "note": ["13개 동의 외벽과 옥상 파라펫, 공공 지도 도로면을 표시합니다.", "Exterior walls and roof parapets of 13 buildings, with road surfaces traced from public mapping."]
     },
+    "hannam": {
+      "archive": "deulso_hannam_v0.5.7.zip",
+      "sha256": "a22fa52ddec2b31d4609a636f788e90b841cdef3ebc9ed63282e7dc81a1671c8",
+      "model": "hannam_v056/model/hannam_v057_east_context_twin.glb",
+      "revision": "r3",
+      "note": ["동측 접근로 B·RM, 116~119동 외피와 지도에 기록된 도로·보도·계단·문주 범위를 표시합니다.", "East approaches B and RM, exteriors of buildings 116–119, and mapped roads, sidewalks, stairs, and gate footprints."],
+      "views": [
+        {
+          "id": "terrain",
+          "model": "hannam_v056/model/hannam_v057_priority_native_terrain.glb",
+          "label": ["우선 검토 구역의 지형", "Terrain in priority areas"],
+          "note": ["101동, 110~113동, 122동의 원격자 1 m 지형입니다.", "Original 1 m terrain grid near buildings 101, 110–113, and 122."]
+        },
+        {
+          "id": "facades",
+          "model": "hannam_v056/model/hannam_v057_native_exterior_patches.glb",
+          "label": ["우선 검토 7개 동 외피", "Exteriors of seven priority buildings"],
+          "note": ["101·110~113·116·122동 외피를 원본 면에서 나눈 영역으로 표시합니다.", "Original exterior surfaces partitioned into patches for buildings 101, 110–113, 116, and 122."]
+        }
+      ]
+    },
     "towerpalace": {
       "archive": "deulso_towerpalace_v0.5.7_evidence_review.zip",
       "sha256": "890bf1a3511e259b28ba0f64bd3a149840ad87f3ce4c7e5ee1feade442250e2b",
