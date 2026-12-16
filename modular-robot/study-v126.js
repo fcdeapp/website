@@ -360,10 +360,14 @@ function replay(buffer,category) {
   }
   const target=new T.Quaternion(),next=new T.Vector3();
   const start=new T.Vector3(),end=new T.Vector3(),axis=new T.Vector3(0,0,1),delta=new T.Vector3();
-  function pose(time) {
+  function frameAt(time) {
     let a=0,b=h.n-1;
     while(b-a>1){const mid=(a+b)>>1;if(timeline[9*mid]<=time)a=mid;else b=mid}
     const f=a===b?0:T.MathUtils.clamp((time-timeline[9*a])/(timeline[9*b]-timeline[9*a]),0,1);
+    return {a,b,f};
+  }
+  function pose(time) {
+    const {a,b,f}=frameAt(time);
     for(let k=0;k<bodies.length;k++) {
       const j=frame(a,k),p=frame(b,k),body=bodies[k];
       body.position.fromArray(poses,j).lerp(next.fromArray(poses,p),f);
@@ -396,7 +400,11 @@ function replay(buffer,category) {
   pose(0);
   const focus=bodies[h.item].position;
   const height=h.contactStudy==='rigging'?.55:h.helper?1.48:h.uid?h.cargo.height:new T.Box3().setFromObject(bodies[h.item]).getSize(new T.Vector3()).z;
-  return {root,pose,bodies,focus,height,duration,walls,center,item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
+  const mission=h.contactStudy==='mission'?time=>{
+    const {a,b,f}=frameAt(time), i=9*(f>=1?b:a);
+    return {deckHeight:timeline[i+6],leftTension:timeline[i+7],rightTension:timeline[i+8]};
+  }:undefined;
+  return {root,pose,bodies,focus,height,duration,walls,center,mission,item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
 }
 
 async function productShell({id,origin,order=[0,1,2]},signal) {
@@ -449,6 +457,7 @@ const study1210Key=/^study1210\/((?:paired|align|exit|gate|link)-\d{3})\/(\d{1,2
 const study1211Key=/^study1211\/((?:pickup|drop)-\d{3})\/(\d{1,2})$/;
 const study1212aKey=/^study1212a\/(doors|rigging)\/(\d{1,2})$/;
 const study1213aKey=/^study1213a\/(nav|erect|carry)\/(\d{1,2})$/;
+const study1214aKey=/^study1214a\/mission\/(\d{1,2})$/;
 const driveObsKey=/^obstacles\/(p1|p2)\/([A-Za-z0-9_]+)$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
@@ -471,8 +480,9 @@ export async function openView(host,key,category,signal) {
   const s11=study1211Key.exec(live?key.slice(5):key);
   const s12=study1212aKey.exec(key);
   const s13=study1213aKey.exec(key);
+  const s14=study1214aKey.exec(key);
   const driveObs=driveObsKey.exec(key);
-  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||!!s14||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
   if(interactive){
@@ -508,6 +518,9 @@ export async function openView(host,key,category,signal) {
   }else if(s13){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v1213a/'+s13[1]+'.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(s13[2]));
+  }else if(s14){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v1214a/mission.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(s14[1]));
   }else if(hardware){
     [product]=await Promise.all([wiringModel(key,category,signal),loadSurfaces()]);
   }else if(original){
@@ -637,6 +650,7 @@ export async function openView(host,key,category,signal) {
   resize.observe(host);
   return {
     capture,
+    mission:run?.mission,
     control:simulation?(action,...args)=>{
       const state=simulation.motor[action](...args);
       simulation.update(state);

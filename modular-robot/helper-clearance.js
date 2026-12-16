@@ -8,6 +8,18 @@ function between(a,b,f){
   const next={...b};
   for(const key of movingFields)next[key]=T.MathUtils.lerp(a[key],b[key],f);
   next.yaw=a.yaw+Math.atan2(Math.sin(b.yaw-a.yaw),Math.cos(b.yaw-a.yaw))*f;
+  if(a.targetBlend!=null||b.targetBlend!=null){
+    next.targetBlend=T.MathUtils.lerp(a.targetBlend??0,b.targetBlend??0,f);
+  }
+  if(a.target&&b.target){
+    next.target={
+      x:T.MathUtils.lerp(a.target.x,b.target.x,f),
+      y:T.MathUtils.lerp(a.target.y,b.target.y,f),
+      z:T.MathUtils.lerp(a.target.z,b.target.z,f),
+    };
+  }else if(a.target||b.target){
+    next.target=b.target??a.target;
+  }
   return next;
 }
 
@@ -17,6 +29,13 @@ function intersects(a,b){
     a.min.z<b.max.z+margin&&a.max.z>b.min.z-margin;
 }
 
+function isArmChainMesh(obj){
+  for(let cur=obj;cur;cur=cur.parent){
+    if(cur.name==='h1_shoulder')return true;
+  }
+  return false;
+}
+
 // Geometry follows the displayed H1, including its fingers and mast.
 // Bounds are conservative in the solid's own axes for the rolled bed.
 export function helperObstruction(helper){
@@ -24,20 +43,21 @@ export function helperObstruction(helper){
   helper.root.traverse(o=>{
     if(!o.isMesh)return;
     if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
-    meshes.push(o);
+    meshes.push({mesh:o,isArm:isArmChainMesh(o)});
   });
   const bounds=new T.Box3(), transform=new T.Matrix4();
   return (pose,scene)=>{
     if(!pose.visible)return null;
     helper.setPose(pose);
     helper.root.updateMatrixWorld(true);
-    for(const mesh of meshes){
+    for(const {mesh,isArm} of meshes){
       const local=mesh.geometry.boundingBox;
       bounds.copy(local).applyMatrix4(mesh.matrixWorld);
       for(const solid of scene.solids){
         if(intersects(bounds,solid))return solid.reason;
       }
       for(const solid of scene.oriented){
+        if(pose.rigging&&isArm&&solid.reason==='bed')continue;
         transform.multiplyMatrices(solid.inverse,mesh.matrixWorld);
         bounds.copy(local).applyMatrix4(transform);
         if(intersects(bounds,solid))return solid.reason;
@@ -71,11 +91,25 @@ export function helperTrack(sample,blocked){
   return (key,start,time)=>{
     let rows=segments.get(key);
     if(!rows){rows=[];segments.set(key,rows);}
-    const count=Math.max(0,Math.floor((time-start)/step+1e-8));
+    const position=Math.max(0,(time-start)/step);
+    const count=Math.floor(position+1e-8);
     for(let i=rows.length;i<=count;i++)rows.push(advance(rows.at(-1),sample(start+i*step)));
     const row=rows[count];
-    if(Math.abs(time-start-count*step)<1e-7||!row.pose.visible)return row;
-    const reason=blocked(row.pose,sample(time));
-    return reason?{...row,pose:{...row.pose,visible:false},reason}:row;
+    const fraction=T.MathUtils.clamp(position-count,0,1);
+    if(fraction<1e-7||!row.pose.visible)return row;
+    const next=rows[count+1]??advance(row,sample(start+(count+1)*step));
+    rows[count+1]=next;
+    const frame=sample(time);
+    const pose=next.pose.visible?between(row.pose,next.pose,fraction):row.pose;
+    const reason=blocked(pose,frame);
+    if(reason){
+      const held=blocked(row.pose,frame);
+      return {...row,pose:held?{...row.pose,visible:false}:row.pose,reason};
+    }
+    return {
+      pose,
+      reason:fraction>=1-1e-7?next.reason:row.reason,
+      held:next.held,
+    };
   };
 }

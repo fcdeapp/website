@@ -18,8 +18,8 @@ import {simulate,crossing,planRealisticObstacles} from './autonomy.js';
 import {p0Index,loadP0} from './p0.js';
 import {obstacleIndex,loadDriveObstacle} from './obstacles.js';
 import {ladder,unpack} from './mechanics-v125.js';
-import {createHelperH1} from './helper-h1.js?v=1211d';
-import {helperObstruction,helperTrack} from './helper-clearance.js';
+import {createHelperH1} from './helper-h1.js?v=1213ik';
+import {helperObstruction,helperTrack} from './helper-clearance.js?v=1214a';
 
 // v0.6.0 interface.json C/F, vehicle lengths and reference rear axles (m).
 // Only 03–05 passed the upright bed test at the 20 mm bridge setting.
@@ -109,6 +109,8 @@ function scanWorld(boxes,ox,oy,oz,yaw,rays,limit){
 // Local coordinates for the illustrative transfer, in metres. The bedroom
 // geometry and all 15 bodies move together into this coordinate system.
 const xBay=2.25, top=12.44;
+const originApron={size:[14,28,.025],center:[xBay+2,-15,-.0175]};
+const originPlateSize=[2.8,2.84,.14];
 const apron=-46+8.858239;
 const liftX=-4.95, liftY=apron+3.62, upper=3.2;
 const stations=[[3.04,4.754,12],[liftX-18.59,apron-.52,upper]];
@@ -424,7 +426,8 @@ function equipment(view,data,runs,station,spec,source,target,destination) {
   const support=block(group,[1.86,1.86,1],[bx,by,0],trim);
   block(group,[138,132,.18],[0,-40,grade-.12],'#bac7c6');
   if(grade<0)block(group,[38,42,-grade],[0,-9,grade/2-.03],'#bac7c6');
-  block(group,[14,28,.025],[xBay+2,-15,-.0175],'#8e9a9d');
+  const originSurface=block(group,originApron.size,originApron.center,'#8e9a9d');
+  originSurface.name='origin-apron';
   for (let i=0;i<7;i++) block(group,[.12,2,.004],[xBay-2.65,-4-4*i,-.003],'#f2e7bd');
   // Removable sash, open span 4 m, sill 359 mm and head 2247 mm.
   // The table is flush with the finish floor at rest. Leave a real opening
@@ -464,9 +467,11 @@ function equipment(view,data,runs,station,spec,source,target,destination) {
   group.add(station.group);
   // A removable bridge joins the sill and the side of the extension.
   block(group,[2.8,-berth-1.52,.055],[xBay,(berth+1.32)/2,top-.0275],steel);
-  block(sled,[2.8,2.84,.08],[0,0,-.04],steel);
+  const ladderTray=block(sled,[2.8,2.84,.08],[0,0,-.04],steel);
+  ladderTray.name='ladder-transfer-tray';
   const lift=unit();
-  block(lift,[2.8,2.84,.14],[0,0,-.07],steel);
+  const liftPlate=block(lift,originPlateSize,[0,0,-originPlateSize[2]/2],steel);
+  liftPlate.name='origin-transfer-plate';
   block(group,[2.6,2.5,.1],[loadX,berth,.05],steel);
   const braces=[];
   for(const side of [-1,1])for(const sign of [-1,1])for(let level=0;level<2;level++) {
@@ -604,8 +609,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   ]);
   signal.throwIfAborted();
   const spec=fleet[truckId],station=ladderStation(boom);
-  const {deck}=spec,{y:berth}=station;
-  const [,by]=landingPlan(destination,liftX,liftY).bay;
   const [first,last]=files.map(([frames,location],i)=>roomRecord(frames,location,meta.cases[i?destination:origin],i));
   const seconds=runs.map(({track})=>clamp(track.length/3.2,7,13));
   const entry=planBedroomEntry(last,files[1][0]);
@@ -719,7 +722,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     const clearM=sweepSide(-1),clearP=sweepSide(1);
     const sign=clearP>=clearM?1:-1;
     const bestClear=Math.max(clearM,clearP);
-    const ly=sign*(0.78+clamp(bestClear-0.025,0.305,0.40));
+    const ly=sign*(0.78+clamp(bestClear-0.025,0.305,0.34));
     return {cx,cy,cz,yaw,ux,uy,vx,vy,sign,ly,bestClear};
   }
   const originSplit=computeSplitClearance((b,at)=>first.sample(b,at),0,firstBoxes,first.offset[2]);
@@ -874,6 +877,40 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     crossings=resolved.map(r=>r.cross);
   }
   const helperProbe=Array.from({length:16},()=>new T.Group());
+  const helperProbe2=Array.from({length:16},()=>new T.Group());
+  const coastMove=(u,ramp=0.12)=>{
+    const t=clamp(u);
+    if(t<ramp)return t*t/(2*ramp*(1-ramp));
+    if(t>1-ramp)return 1-(1-t)**2/(2*ramp*(1-ramp));
+    return (t-ramp/2)/(1-ramp);
+  };
+  const lerpAngle=(a,b,f)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*f;
+  const bodyWorldPt=(body,lx,ly,lz)=>{
+    const v=new T.Vector3(lx,ly,lz).applyQuaternion(body.quaternion).add(body.position);
+    return {x:v.x,y:v.y,z:v.z};
+  };
+  const strapWorldTarget=(body,strapX,frac,sign)=>{
+    if(frac<=0.45){
+      const sy=clamp(frac/0.72,0.05,1);
+      return bodyWorldPt(body,strapX,sign*lerp(0.781,0.66,sy),0.285);
+    }
+    const sz=clamp((frac-0.45)/0.40,0.05,1);
+    return bodyWorldPt(body,strapX,sign*0.781,lerp(0.277,0.06,sz));
+  };
+  function rigState(r){
+    const tieFrac=smooth(clamp((r-0.04)/0.16));
+    const cradleDrop=(1-smooth(clamp((r-0.06)/0.16)))*0.03;
+    const strap0Frac=smooth(clamp((r-0.42)/0.12));
+    const strap1Frac=smooth(clamp((r-0.86)/0.11));
+    return {tieFrac,cradleDrop,strap0Frac,strap1Frac};
+  }
+  function unrigState(r){
+    const strap1Frac=1-smooth(clamp((r-0.04)/0.13));
+    const strap0Frac=1-smooth(clamp((r-0.52)/0.12));
+    const tieFrac=1-smooth(clamp((r-0.85)/0.12));
+    const cradleDrop=smooth(clamp((r-0.90)/0.10))*0.03;
+    return {tieFrac,cradleDrop,strap0Frac,strap1Frac};
+  }
   function sampleBed(bodies,time,p,parts=null){
     if(time<approachDuration){
       first.sample(bodies,0);
@@ -883,10 +920,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     }else if(time<prepDuration){
       first.sample(bodies,0);
       const r=clamp((time-approachDuration)/rigDuration);
-      const tieFrac=smooth(clamp(r/0.34));
-      const cradleDrop=(1-smooth(clamp((r-0.12)/0.22)))*0.03;
-      const strap0Frac=smooth(clamp((r-0.38)/0.28));
-      const strap1Frac=smooth(clamp((r-0.70)/0.28));
+      const {tieFrac,cradleDrop,strap0Frac,strap1Frac}=rigState(r);
       applyRigSplit(bodies,parts,0,0,cradleDrop,tieFrac,strap0Frac,strap1Frac,originHelper.sign);
     }else if(time<unrigStartAbs){
       if(time<=originEnd)first.sample(bodies,time-prepDuration);
@@ -896,10 +930,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     }else if(time<releaseStartAbs){
       entry.sample(bodies,time-arrival);
       const r=clamp((time-unrigStartAbs)/entry.unrigDuration);
-      const strap1Frac=1-smooth(clamp(r/0.32));
-      const strap0Frac=1-smooth(clamp((r-0.34)/0.32));
-      const tieFrac=1-smooth(clamp((r-0.68)/0.30));
-      const cradleDrop=smooth(clamp((r-0.80)/0.20))*0.03;
+      const {tieFrac,cradleDrop,strap0Frac,strap1Frac}=unrigState(r);
       applyRigSplit(bodies,parts,0,0,cradleDrop,tieFrac,strap0Frac,strap1Frac,destHelper.sign);
     }else{
       entry.sample(bodies,time-arrival);
@@ -917,61 +948,85 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const liftStart=waitLift?originEnd+waitLift.time:startLift;
   const liftExit=path.segments.findLast(s=>s.action==='exit');
   const liftEndTime=originEnd+liftExit.time+liftExit.seconds;
+  const destPlan=landingPlan(destination,liftX,liftY);
+  const [destBx,destBy]=destPlan.bay;
+  const destHeading=destPlan.heading||1;
+  const walkwaySeg=path.segments.find(s=>s.action==='walkway');
+  const walkwayStartAbs=walkwaySeg?originEnd+walkwaySeg.time:liftStart;
+  sampleBed(helperProbe,Math.min(liftStart-0.01,walkwayStartAbs+1.5),path.at(Math.min(liftStart-0.01,walkwayStartAbs+1.5)-originEnd));
+  const initWdx=helperProbe[1].position.x-destBx,initWdy=helperProbe[1].position.y-destBy;
+  const initWlen=Math.hypot(initWdx,initWdy)||1;
+  const initWalkUx=initWlen>0.05?initWdx/initWlen:0;
+  const initWalkUy=initWlen>0.05?initWdy/initWlen:destHeading;
+  const initWalkYaw=Math.atan2(initWalkUy,initWalkUx);
+  const exteriorOriginActions=new Set(['align','level','sill','window','ladder','sideLift','lower','stand','turn','load','secure','separate','dispatch']);
+  const originHold={
+    x:station.loadX+originPlateSize[0]/2+.53,
+    y:station.y-.45,
+    z:originApron.center[2]+originApron.size[2]/2,
+    yaw:Math.PI,
+  };
+  const isOriginStaging=(time,action)=>time<originEnd+road.time&&exteriorOriginActions.has(action);
+  const exteriorDestActions=new Set(['open','unload','platform']);
+  const originStepOutCap=Math.max(0,Math.min(0.14,originHelper.bestClear-(Math.abs(originHelper.ly)-0.78)-0.06));
+  const destStepOutCap=Math.max(0,Math.min(0.14,destHelper.bestClear-(Math.abs(destHelper.ly)-0.78)-0.06));
+  const destReleaseCap=Math.max(0.02,Math.min(0.22,destHelper.bestClear-(Math.abs(destHelper.ly)-0.78)-0.06));
   function helperPose(time,p,bodies){
     const scanAngle=time*2.2;
     const faceBedOrigin=originHelper.yaw-originHelper.sign*Math.PI/2;
     const faceBedDest=destHelper.yaw-destHelper.sign*Math.PI/2;
     if(time<approachDuration){
-      const u=smooth(clamp(time/approachDuration));
+      const u=coastMove(clamp(time/approachDuration),0.15);
       const lx=lerp(0.72,0,u);
       const pos=bedPt(originHelper,lx,originHelper.ly);
       return {...pos,yaw:faceBedOrigin,slideZ:0.65,reach:0,gripOpen:0.9,wheelAngle:lx/0.05,scanAngle,visible:true};
     }
     if(time<prepDuration){
       const r=clamp((time-approachDuration)/rigDuration);
-      if(r<0.36){
-        const u=smooth(r/0.36);
-        const reach=Math.sin(Math.PI*clamp(u*1.12));
+      const {tieFrac,strap0Frac,strap1Frac}=rigState(r);
+      if(r<0.24){
         const pos=bedPt(originHelper,0,originHelper.ly);
-        return {...pos,yaw:faceBedOrigin,slideZ:lerp(0.65,0.24,u),reach,gripOpen:lerp(0.9,0.15,u),wheelAngle:0,scanAngle,visible:true};
+        const blend=r<0.05?smooth(r/0.05):r<0.19?1:1-smooth((r-0.19)/0.05);
+        const target=bodyWorldPt(bodies[15],lerp(-0.14,0.14,tieFrac),originHelper.sign*0.765,0.0);
+        return {...pos,yaw:faceBedOrigin,slideZ:0.30,reach:0,gripOpen:lerp(0.85,0.15,blend),wheelAngle:0,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
       }
-      if(r<0.68){
-        const u=(r-0.36)/0.32;
-        const lx=lerp(0,-0.68,smooth(clamp(u/0.45)));
-        const reach=u>0.28?Math.sin(Math.PI*clamp((u-0.28)/0.72))*0.96:0;
+      if(r<0.40){
+        const u=coastMove((r-0.24)/0.16,0.15);
+        const lx=lerp(0,-0.68,u);
         const pos=bedPt(originHelper,lx,originHelper.ly);
-        return {...pos,yaw:faceBedOrigin,slideZ:lerp(0.24,0.58,clamp(u*2.5)),reach,gripOpen:lerp(0.25,0.6,clamp(u)),wheelAngle:lx/0.05,scanAngle,visible:true};
+        return {...pos,yaw:faceBedOrigin,slideZ:lerp(0.30,0.58,u),reach:0,gripOpen:0.85,wheelAngle:lx/0.05,scanAngle,target:null,targetBlend:0,rigging:false,visible:true};
       }
-      const u=(r-0.68)/0.32;
-      const lx=lerp(-0.68,0.68,smooth(clamp(u/0.48)));
-      const reach=u>0.30?Math.sin(Math.PI*clamp((u-0.30)/0.70))*0.96:0;
-      const pos=bedPt(originHelper,lx,originHelper.ly);
-      return {...pos,yaw:faceBedOrigin,slideZ:0.58,reach,gripOpen:lerp(0.25,0.85,clamp(u)),wheelAngle:lx/0.05,scanAngle,visible:true};
-    }
-    if(time<prepDuration+liftEnd){
-      const u=clamp((time-prepDuration)/liftEnd);
-      const stepOut=smooth(clamp(u*3.5))*0.14;
-      const pos=bedPt(originHelper,0.68,originHelper.ly+originHelper.sign*stepOut);
-      return {...pos,yaw:faceBedOrigin,slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:stepOut/0.05,scanAngle,visible:true};
+      if(r<0.56){
+        const pos=bedPt(originHelper,-0.68,originHelper.ly);
+        const blend=r<0.43?smooth((r-0.40)/0.03):r<0.53?1:1-smooth((r-0.53)/0.03);
+        const target=strapWorldTarget(bodies[15],-0.68,strap0Frac,originHelper.sign);
+        return {...pos,yaw:faceBedOrigin,slideZ:0.58,reach:0,gripOpen:lerp(0.85,0.20,blend),wheelAngle:-0.68/0.05,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
+      }
+      if(r<0.84){
+        const u=coastMove((r-0.56)/0.28,0.12);
+        const lx=lerp(-0.68,0.68,u);
+        const pos=bedPt(originHelper,lx,originHelper.ly);
+        return {...pos,yaw:faceBedOrigin,slideZ:0.58,reach:0,gripOpen:0.85,wheelAngle:lx/0.05,scanAngle,target:null,targetBlend:0,rigging:false,visible:true};
+      }
+      const pos=bedPt(originHelper,0.68,originHelper.ly);
+      const blend=r<0.87?smooth((r-0.84)/0.03):r<0.96?1:1-smooth((r-0.96)/0.04);
+      const target=strapWorldTarget(bodies[15],0.68,strap1Frac,originHelper.sign);
+      return {...pos,yaw:faceBedOrigin,slideZ:0.58,reach:0,gripOpen:lerp(0.85,0.20,blend),wheelAngle:0.68/0.05,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
     }
     if(time<originEnd){
-      const bx=bodies[1].position.x,by=bodies[1].position.y,bz=originHelper.cz;
-      const tx=originHelper.cx+originHelper.ux*0+originHelper.vx*originHelper.ly;
-      const door=first.info.door;
-      const dx=door?(first.offset[0]+door[0]-bx):-originHelper.vx*originHelper.sign;
-      const dy=door?(first.offset[1]+door[1]-by):-originHelper.vy*originHelper.sign;
-      const len=Math.hypot(dx,dy)||1;
-      const dirX=dx/len,dirY=dy/len;
-      const offX=(bx-dirX*1.05)*0.6+tx*0.4;
-      const offY=(by-dirY*1.05)*0.6+(originHelper.cy+originHelper.vy*originHelper.ly)*0.4;
-      const followX=bx-dirX*1.08,followY=by-dirY*1.08;
-      const u=smooth(clamp((time-prepDuration-liftEnd)/1.6));
+      const u=coastMove(clamp((time-prepDuration)/Math.min(liftEnd,1.2)),0.2);
+      const stepOut=u*originStepOutCap;
+      const pos=bedPt(originHelper,0.68,originHelper.ly+originHelper.sign*stepOut);
+      const watchYaw=originHelper.bestClear>=0.42
+        ?Math.atan2(bodies[1].position.y-pos.y,bodies[1].position.x-pos.x)
+        :faceBedOrigin;
+      const yawU=smooth(clamp((time-prepDuration-liftEnd*0.4)/2.0));
       return {
-        x:lerp(offX,followX,u),y:lerp(offY,followY,u),z:bz,
-        yaw:Math.atan2(dirY,dirX),slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:time*6,scanAngle,visible:true,
+        ...pos,yaw:lerpAngle(faceBedOrigin,watchYaw,yawU),
+        slideZ:lerp(0.58,0.68,u),reach:0,gripOpen:0.85,wheelAngle:stepOut/0.05,scanAngle,visible:true,
       };
     }
-    if(p.action==='road'||p.action.endsWith('Terrain')||p.outbound>0.02||p.inbound>0.02){
+    if(p.action==='handoff'||p.action==='road'||p.action.endsWith('Terrain')||p.outbound>0.02||p.inbound>0.02){
       return {visible:false};
     }
     if(time>=liftStart&&time<liftEndTime){
@@ -980,69 +1035,79 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         reach:0,gripOpen:.85,wheelAngle:0,scanAngle,visible:true,reason:'landing'};
     }
     if(time>=liftEndTime&&time<arrival)return {visible:false,reason:'landing'};
-    if(['handoff','align','level','sill','window','ladder','sideLift','lower'].includes(p.action)){
-      const lx=station?.loadX??xBay;
-      return {
-        x:lx-1.25,y:berth+1.05,z:0,yaw:0,slideZ:0.72,reach:0,gripOpen:0.85,wheelAngle:0,scanAngle,visible:true,
-      };
+    if(time<originEnd+road.time){
+      // The illustrated bridge carries the load along its centreline. Stage
+      // H1 separately on the apron beside the lift and the loading lane.
+      if(!isOriginStaging(time,p.action))return {visible:false};
+      return {...originHold,slideZ:.68,reach:0,gripOpen:.85,wheelAngle:0,scanAngle,
+        visible:true,reason:'origin-apron'};
     }
-    if(['stand','turn','load','secure'].includes(p.action)){
-      const intoTruck=p.action==='load'||p.action==='secure';
-      const fLoad=p.action==='load'?clamp((p.y-berth)/Math.max(1,spec.cargo??2)):p.action==='secure'?1:0;
-      const hx=lerp(station?.loadX??xBay,p.bay,fLoad)-0.62;
-      const hy=lerp(berth+1.05,p.truck+1.05,smooth(fLoad));
-      const hz=intoTruck?lerp(p.lower??deck,deck,clamp(fLoad*2)):(p.lower??deck);
-      return {x:hx,y:hy,z:hz,yaw:Math.PI/2,slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:fLoad*14,scanAngle,visible:p.action!=='secure'||p.rear>0.15};
+    const ax=destBx+initWalkUx*1.58,ay=destBy+initWalkUy*1.58;
+    if(exteriorDestActions.has(p.action)||p.action==='separate'){
+      return {x:ax,y:ay,z:destPlan.grade,yaw:initWalkYaw,slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:0,scanAngle,visible:true};
     }
-    if(['open','unload','platform'].includes(p.action)){
-      const sgn=p.heading||1;
-      const fOut=p.action==='open'?0:p.action==='unload'?smooth(clamp(1-(p.y-by)/(spec.cargo??3))):1;
-      const hx=p.bay-0.58*sgn;
-      const hy=lerp(p.truck+1.05*sgn,by-0.95*sgn,fOut);
-      const hz=p.action==='platform'?(p.platform+p.grade):(deck+p.grade);
-      return {x:hx,y:hy,z:hz,yaw:sgn>0?-Math.PI/2:Math.PI/2,slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:fOut*14,scanAngle,visible:p.action!=='open'||p.rear>0.15};
-    }
-    if(time<arrival){
+    if(time>=walkwayStartAbs&&time<liftStart){
       const bx=bodies[1].position.x,by=bodies[1].position.y,bz=bodies[1].position.z;
-      const dt=0.22,tNext=clamp(time+dt,originEnd,arrival-0.01);
-      sampleBed(helperProbe,tNext,path.at(tNext-originEnd));
-      const dx=helperProbe[1].position.x-bx,dy=helperProbe[1].position.y-by;
-      const yaw=Math.hypot(dx,dy)>0.005?Math.atan2(dy,dx):p.yaw*Math.PI/180;
-      const ux=Math.cos(yaw),uy=Math.sin(yaw);
-      const leadDist=['walkway','corridor'].includes(p.action)?1.22:0.95;
+      const tPrev=clamp(time-0.9,walkwayStartAbs,liftStart-0.01);
+      const tNext=clamp(time+0.9,walkwayStartAbs,liftStart-0.01);
+      sampleBed(helperProbe,tPrev,path.at(tPrev-originEnd));
+      sampleBed(helperProbe2,tNext,path.at(tNext-originEnd));
+      const dx=helperProbe2[1].position.x-helperProbe[1].position.x;
+      const dy=helperProbe2[1].position.y-helperProbe[1].position.y;
+      const pathYaw=Math.hypot(dx,dy)>0.02?Math.atan2(dy,dx):initWalkYaw;
+      const ux=Math.cos(pathYaw),uy=Math.sin(pathYaw);
+      const lx=bx+ux*1.58,ly=by+uy*1.58,lz=bz;
+      const cx=liftX+1.03,cy=landingDoorY-.63,cz=0,cyaw=Math.PI/2;
+      const wIn=smooth(clamp((time-walkwayStartAbs)/1.8));
+      const wOut=smooth(clamp((time-(liftStart-2.8))/2.8));
+      const mx=lerp(ax,lx,wIn),my=lerp(ay,ly,wIn),mz=lerp(destPlan.grade,lz,wIn),myaw=lerpAngle(initWalkYaw,pathYaw,wIn);
       return {
-        x:bx+ux*leadDist,y:by+uy*leadDist,z:Math.max(0,bz),yaw,slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:time*7,scanAngle,visible:true,
+        x:lerp(mx,cx,wOut),y:lerp(my,cy,wOut),z:lerp(mz,cz,wOut),
+        yaw:lerpAngle(myaw,cyaw,wOut),slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:time*7,scanAngle,visible:true,
       };
     }
+    if(time<arrival)return {visible:false};
     if(time<unrigStartAbs){
-      const pos=bedPt(destHelper,0.68,destHelper.ly+destHelper.sign*0.12);
+      const pos=bedPt(destHelper,0.68,destHelper.ly+destHelper.sign*destStepOutCap);
       return {...pos,yaw:faceBedDest,slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:0,scanAngle,visible:true};
     }
     if(time<releaseStartAbs){
       const r=clamp((time-unrigStartAbs)/entry.unrigDuration);
-      if(r<0.34){
-        const u=r/0.34;
-        const reach=Math.sin(Math.PI*smooth(u))*0.96;
-        const pos=bedPt(destHelper,0.68,destHelper.ly);
-        return {...pos,yaw:faceBedDest,slideZ:0.58,reach,gripOpen:lerp(0.2,0.85,u),wheelAngle:0,scanAngle,visible:true};
+      const {tieFrac,strap0Frac,strap1Frac}=unrigState(r);
+      if(r<0.20){
+        const stepIn=1-smooth(clamp(r/0.04));
+        const pos=bedPt(destHelper,0.68,destHelper.ly+destHelper.sign*stepIn*destStepOutCap);
+        const blend=r<0.05?smooth((r-0.02)/0.03):r<0.17?1:1-smooth((r-0.17)/0.03);
+        const target=strapWorldTarget(bodies[15],0.68,strap1Frac,destHelper.sign);
+        return {...pos,yaw:faceBedDest,slideZ:0.58,reach:0,gripOpen:lerp(0.85,0.20,blend),wheelAngle:stepIn*destStepOutCap/0.05,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
       }
-      if(r<0.68){
-        const u=(r-0.34)/0.34;
-        const lx=lerp(0.68,-0.68,smooth(clamp(u/0.45)));
-        const reach=u>0.28?Math.sin(Math.PI*clamp((u-0.28)/0.72))*0.96:0;
+      if(r<0.49){
+        const u=coastMove((r-0.20)/0.29,0.12);
+        const lx=lerp(0.68,-0.68,u);
         const pos=bedPt(destHelper,lx,destHelper.ly);
-        return {...pos,yaw:faceBedDest,slideZ:0.58,reach,gripOpen:lerp(0.2,0.85,u),wheelAngle:lx/0.05,scanAngle,visible:true};
+        return {...pos,yaw:faceBedDest,slideZ:0.58,reach:0,gripOpen:0.85,wheelAngle:lx/0.05,scanAngle,target:null,targetBlend:0,rigging:false,visible:true};
       }
-      const u=(r-0.68)/0.32;
-      const lx=lerp(-0.68,0,smooth(clamp(u/0.45)));
-      const reach=u>0.25?Math.sin(Math.PI*clamp((u-0.25)/0.75))*0.92:0;
-      const pos=bedPt(destHelper,lx,destHelper.ly);
-      return {...pos,yaw:faceBedDest,slideZ:lerp(0.58,0.24,smooth(u)),reach,gripOpen:lerp(0.2,0.9,u),wheelAngle:lx/0.05,scanAngle,visible:true};
+      if(r<0.67){
+        const pos=bedPt(destHelper,-0.68,destHelper.ly);
+        const blend=r<0.52?smooth((r-0.49)/0.03):r<0.64?1:1-smooth((r-0.64)/0.03);
+        const target=strapWorldTarget(bodies[15],-0.68,strap0Frac,destHelper.sign);
+        return {...pos,yaw:faceBedDest,slideZ:0.58,reach:0,gripOpen:lerp(0.85,0.20,blend),wheelAngle:-0.68/0.05,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
+      }
+      if(r<0.82){
+        const u=coastMove((r-0.67)/0.15,0.12);
+        const lx=lerp(-0.68,0,u);
+        const pos=bedPt(destHelper,lx,destHelper.ly);
+        return {...pos,yaw:faceBedDest,slideZ:lerp(0.58,0.30,u),reach:0,gripOpen:0.85,wheelAngle:lx/0.05,scanAngle,target:null,targetBlend:0,rigging:false,visible:true};
+      }
+      const pos=bedPt(destHelper,0,destHelper.ly);
+      const blend=r<0.85?smooth((r-0.82)/0.03):r<0.96?1:1-smooth((r-0.96)/0.04);
+      const target=bodyWorldPt(bodies[15],lerp(-0.14,0.14,tieFrac),destHelper.sign*0.765,0.0);
+      return {...pos,yaw:faceBedDest,slideZ:0.30,reach:0,gripOpen:lerp(0.85,0.15,blend),wheelAngle:0,scanAngle,target,targetBlend:blend,rigging:true,visible:true};
     }
-    const v=smooth(clamp((time-releaseStartAbs)/entry.releaseDuration));
-    const backOff=v*0.22;
+    const v=coastMove(clamp((time-releaseStartAbs)/entry.releaseDuration),0.15);
+    const backOff=v*destReleaseCap;
     const pos=bedPt(destHelper,0,destHelper.ly+destHelper.sign*backOff);
-    return {...pos,yaw:faceBedDest,slideZ:lerp(0.24,0.68,v),reach:0,gripOpen:0.85,wheelAngle:backOff/0.05,scanAngle,visible:true};
+    return {...pos,yaw:faceBedDest,slideZ:lerp(0.30,0.68,v),reach:0,gripOpen:0.85,wheelAngle:backOff/0.05,scanAngle,visible:true};
   }
   function measure(time,action){
     const p=path.at(time-originEnd);
@@ -1059,7 +1124,12 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     sampleBed(scratch,time,p);
     if(action==='helperRigging'||action==='helperUnrig'){
       const hp=helperPose(time,p,scratch);
-      return {position:new T.Vector3(hp.x,hp.y,hp.z),quaternion:new T.Quaternion().setFromAxisAngle(splitAxisX.set(0,0,1),hp.yaw)};
+      const b=hp.target&&hp.targetBlend?clamp(hp.targetBlend):0;
+      const mx=b?lerp(hp.x,hp.target.x,b):hp.x;
+      const my=b?lerp(hp.y,hp.target.y,b):hp.y;
+      const mz=(b?lerp(hp.z,hp.target.z,b):hp.z)+((hp.slideZ??0.68)-0.68)*0.5;
+      const progress=(action==='helperRigging'?(time-approachDuration):(time-unrigStartAbs))*0.02;
+      return {position:new T.Vector3(mx,my,mz+progress),quaternion:new T.Quaternion().setFromAxisAngle(splitAxisX.set(0,0,1),hp.yaw)};
     }
     let bodyIdx=15;
     if(action==='pickupApproach')bodyIdx=originSplit[1]>=originSplit[0]?8:2;
@@ -1357,11 +1427,14 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         summaryKo='기준 경로가 단절되거나 간섭이 확인돼 현재 안전 자세에서 정지·별도 인계합니다.';
         summaryEn='Reference path blocked or discontinuous; holding safe pose for separate handoff.';
       }else if(action==='helperRigging'){
-        summaryKo='H1 보조 로봇의 연결 골조·스트랩 자율 결속 순서를 보여 주는 장면입니다. 노이즈 기반 자율 체결·기립 결과는 v1.2.13-a 시험에서 확인할 수 있습니다.';
-        summaryEn='Illustrating H1 autonomous tie-bar & strap rigging sequence. See v1.2.13-a for noisy-IK autonomous rigging and upright lift checks.';
+        summaryKo='연결 골조와 스트랩의 체결 순서를 보여 주는 예시입니다. 결속과 기립의 물리 기록은 연구 시험에서 확인할 수 있습니다.';
+        summaryEn='Illustrated tie-bar and strap sequence. The research trials provide the physics replay of rigging and upright lift.';
       }else if(action==='helperUnrig'){
         summaryKo='바닥에 내려놓은 뒤 스트랩을 풀고 골조를 해체하는 순서의 예시입니다.';
         summaryEn='Illustrated strap release and frame removal after setting the bed down.';
+      }else if(isOriginStaging(time,action)){
+        summaryKo='화물의 이송을 재생하는 동안 H1은 하부 판 옆 지면에 대기합니다.';
+        summaryEn='H1 waits on the apron beside the lift plate during the illustrated cargo transfer.';
       }else if(isLiftAction(action)){
         summaryKo='이 이사 경로 예시에서는 H1이 아래층 승강장에 대기합니다. 문과 침대 간섭을 시험한 기록은 v1.2.13-a에서 볼 수 있습니다.';
         summaryEn='H1 waits at the lower landing in this route illustration. See v1.2.13-a for the door closure, H1 autonomy, and bed carry trials.';

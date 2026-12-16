@@ -99,6 +99,7 @@ export function createHelperH1() {
   root.add(slide);
 
   const shoulder = new T.Group();
+  shoulder.name = 'h1_shoulder';
   shoulder.position.set(0.025, 0, 0.01);
   const shCyl = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.046, 16).rotateX(Math.PI / 2), mat.drive);
   shoulder.add(shCyl);
@@ -133,16 +134,41 @@ export function createHelperH1() {
     gripOpen = 0.85,
     wheelAngle = 0,
     scanAngle = 0,
+    target = null,
+    targetBlend = 0,
     visible = true,
   }) {
     root.visible = visible;
     if (!visible) return;
     root.position.set(x, y, z);
     root.rotation.set(0, 0, yaw);
-    slide.position.z = clamp(slideZ, 0.22, 1.24);
-    const r = clamp(reach, 0, 1);
-    const shAngle = lerp(1.18, 0.10, r) + yawBias;
-    const elAngle = lerp(-2.28, -0.20, r);
+    let resolvedSlideZ = slideZ;
+    let shAngle;
+    let elAngle;
+    if (target && targetBlend > 0) {
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const localX = (target.x - x) * cosY + (target.y - y) * sinY;
+      const localY = -(target.x - x) * sinY + (target.y - y) * cosY;
+      const wx = localX + 0.022;
+      const wy = localY;
+      const L1 = 0.28;
+      const L2 = 0.26;
+      const d = clamp(Math.hypot(wx, wy), 0.04, L1 + L2 - 0.002);
+      const cosEl = clamp((d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1);
+      const elIK = -Math.acos(cosEl);
+      const shIK = Math.atan2(wy, wx) - Math.atan2(L2 * Math.sin(elIK), L1 + L2 * Math.cos(elIK));
+      const slideIK = clamp((target.z - z) + 0.057, 0.22, 1.24);
+      const b = clamp(targetBlend, 0, 1);
+      shAngle = lerp(1.18, shIK, b) + yawBias;
+      elAngle = lerp(-2.28, elIK, b);
+      resolvedSlideZ = lerp(slideZ, slideIK, b);
+    } else {
+      const r = clamp(reach, 0, 1);
+      shAngle = lerp(1.18, 0.10, r) + yawBias;
+      elAngle = lerp(-2.28, -0.20, r);
+    }
+    slide.position.z = clamp(resolvedSlideZ, 0.22, 1.24);
     shoulder.rotation.set(0, pitch * 0.4, shAngle);
     elbow.rotation.set(0, pitch * 0.6, elAngle);
     wrist.rotation.set(0, 0, -(shAngle + elAngle));
