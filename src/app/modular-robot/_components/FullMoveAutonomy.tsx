@@ -12,7 +12,7 @@ export type SenseReading={
     mode:string;
     action:string;
     stageKey:string;
-    activeSource:"recorded"|"web-closed-loop"|"handoff-assumed"|"map-route";
+    activeSource:"recorded"|"web-closed-loop"|"handoff-assumed"|"map-route"|"illustration";
     speedMps:number;
     errorMm:number|null;
     angleDeg:number|null;
@@ -43,10 +43,10 @@ const modeNames:Record<string,string[]>={
   BEDROOM_EXIT:["출발 침실 반출","Origin bedroom exit"],
   ROOM_PLACE:["도착 침실 반입·배치","Destination room placement"],
   FLOOR_PICKUP:["바닥 상차 · 마이크로 웨지 진입","Floor pickup · micro-wedge approach"],
-  HELPER_RIGGING:["H1 보조로봇 · 골조 연결·끈 결속","H1 helper · frame & strap rigging"],
+  HELPER_RIGGING:["골조 연결과 끈 결속 예시","Frame and strap rigging illustration"],
   FLOOR_LIFT:["초기 바닥 인양 · 적재 안착","Initial floor lift · carrier seat"],
   FLOOR_DROP:["바닥 연착지 · 하중 인계","Soft floor touchdown · takeover"],
-  HELPER_UNRIG:["H1 보조로봇 · 끈 해제·골조 해체","H1 helper · unstrap & unrig"],
+  HELPER_UNRIG:["끈 해제와 골조 해체 예시","Unstrapping and frame removal illustration"],
   UNDOCK_RELEASE:["바닥 배치 완료 · 장비 분리","Set-down complete · robot undock"],
   WINDOW_TRANSFER:["창호·사다리차 이송","Window & ladder transfer"],
   TRUCK_OP:["트럭 적재·하역 운용","Truck loading / unloading"],
@@ -55,6 +55,7 @@ const modeNames:Record<string,string[]>={
 
 const sourceNames:Record<string,string[]>={
   recorded:["1.2.5 실물리 기록","1.2.5 physics record"],
+  illustration:["동작 순서 예시","Motion sequence illustration"],
   "web-closed-loop":["웹 폐루프 자율주행","Web closed-loop drive"],
   "handoff-assumed":["별도 인계 가정","Separate handoff assumed"],
   "map-route":["1.2.7 서울 도로망","1.2.7 Seoul road network"],

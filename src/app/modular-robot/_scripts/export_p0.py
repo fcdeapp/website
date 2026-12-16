@@ -10,13 +10,13 @@ import zipfile
 
 import numpy as np
 
-DIGEST = "99a581b53d314fee1bc98ecd103e00540d805fc03b76ab1df83ad7c4f2033197"
+DIGEST = "66da8aec72d98ff0983f3e38235297ee84e408b37c92437b69bf39cbfbb31707"
 OUT = Path(__file__).resolve().parents[4] / "public/modular-robot/journey/p0"
 
 
 def export(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() != DIGEST:
-        raise ValueError("P0 archive does not match SHA256SUMS_P0.txt")
+        raise ValueError("P0 archive does not match SHA256SUMS_P0_v0.4.0")
     OUT.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path) as archive:
         def read(file):
@@ -50,7 +50,21 @@ def export(path):
             for key in ("delay_s", "lower_mm", "load_mm", "first_lower_s", "first_load_s"):
                 entry[key] = round(float(row[key]), 4) if row[key] else None
             sweep.append(entry)
-        write("index.json", dict(sha256=DIGEST, clips=clips, crossings=sweep))
+        write("index.json", dict(
+            version="0.4.0",
+            sha256=DIGEST,
+            engineering=dict(
+                assemblies=12,
+                solids=2203,
+                fits=1139,
+                staticPairs=346237,
+                staticOverlap=0,
+                bicycleInterferenceResolved="219/219",
+                lod400Certified=False,
+            ),
+            clips=clips,
+            crossings=sweep,
+        ))
 
 
 if __name__ == "__main__":

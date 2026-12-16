@@ -384,13 +384,51 @@ def load_v1211_drop() -> dict:
     )
 
 
+def load_v1213a() -> dict:
+    v1213_path = Path(__file__).resolve().parents[1] / "_data/v1213a.json"
+    d = json.loads(v1213_path.read_text(encoding="utf-8"))
+    return dict(
+        version=d["version"],
+        runs=d["runs"],
+        passed=d["passed"],
+        steps=d["steps"],
+        byCategory=d["byCategory"],
+        numericalCheck=d["numericalCheck"],
+        verification=d["verification"],
+        limits=d["limits"],
+        cases=[{k: v for k, v in c.items() if k != "asset"} for c in d["cases"]],
+        direction="H1 autonomous rigging (noisy EMA sense() + hand camera) · freejoint 91.6 deg bed erection · 4-pod DF-3 narrow-doorway carry",
+        limitations=[
+            "nav (13), erect (11), and carry (7) were verified as separate MuJoCo 4.1.0 suites; continuous erect-to-carry handoff remains future integration.",
+            "Simulation verification only; physical tie-bar tolerances (bar_z <= 2 mm limit), DF-1 lift actuators, and floor friction require physical testing.",
+        ],
+    )
+
+
+def load_obstacle_datasets() -> dict:
+    pub = Path(__file__).resolve().parents[4] / "public/modular-robot/journey"
+    p0 = json.loads((pub / "p0/index.json").read_text(encoding="utf-8"))
+    p1 = json.loads((pub / "obstacles/p1/index.json").read_text(encoding="utf-8"))
+    p2 = json.loads((pub / "obstacles/p2/index.json").read_text(encoding="utf-8"))
+    return dict(
+        totalClips=len(p0["clips"]) + len(p1["clips"]) + len(p2["clips"]),
+        datasets=[
+            dict(id="p0", version=p0.get("version", "0.4.0"), clips=len(p0["clips"]), summary=p0.get("engineering", {})),
+            dict(id="p1", version=p1["version"], clips=len(p1["clips"]), summary=p1["qa"]),
+            dict(id="p2", version=p2["version"], clips=len(p2["clips"]), summary=p2["qa"]),
+        ],
+    )
+
+
 def main():
+    v1213a = load_v1213a()
+    obstacle_datasets = load_obstacle_datasets()
     v1211 = load_v1211()
     v1211_pickup = load_v1211_pickup()
     v1211_drop = load_v1211_drop()
 
     payload = dict(
-        version="1.2.11-research",
+        version="1.2.13-a-research",
         sites=[extract_site_geometry(s) for s in SITES],
         cargos=[
             dict(id="F057", name="F057 Wardrobe", massKg=74.8, lengthM=1.170, widthM=0.550, heightM=1.760),
@@ -416,6 +454,8 @@ def main():
             trackGain=1.40,
             liftRampS=0.50,
         ),
+        v1213a=v1213a,
+        obstacleDatasets=obstacle_datasets,
         v1210a=load_v1210a(),
         v1210b=load_v1210b(),
         v1211=v1211,

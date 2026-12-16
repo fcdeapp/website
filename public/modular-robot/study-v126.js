@@ -273,6 +273,7 @@ function replay(buffer,category) {
     cart:finish('drive')};
   const ceiling=.68;
   const cuts=[],walkers=[];
+  const recordedFinishes=new Map();
   if(h.uid){
     materials.roof=steel;
     materials.metal=finish('hub');
@@ -302,7 +303,12 @@ function replay(buffer,category) {
       shape.computeVertexNormals();
     }
     const finish=materials[h.finishes[i]];
-    const mat=layer===6?materials.hit:body===h.item?item:finish??(layer===2?materials.wall:layer===1?materials.floor:materials.enamel);
+    let mat=layer===6?materials.hit:body===h.item?item:finish??(layer===2?materials.wall:layer===1?materials.floor:materials.enamel);
+    if(h.colors){
+      const rgb=h.colors[i].slice(0,3),key=rgb.join();
+      if(!recordedFinishes.has(key))recordedFinishes.set(key,new T.MeshStandardMaterial({color:new T.Color(...rgb),roughness:.72}));
+      mat=recordedFinishes.get(key);
+    }
     const role=h.finishes[i];
     const mesh=role==='walker'?pedestrian():role==='crate'?carton():solid(shape,mat);
     if(role==='walker')walkers.push({mesh,body});
@@ -312,7 +318,7 @@ function replay(buffer,category) {
     if(kind===5&&role!=='walker')mesh.scale.set(geom[j+9],geom[j+9],geom[j+10]);
     mesh.quaternion.set(geom[j+13],geom[j+14],geom[j+15],geom[j+12]);
     bodies[body].add(mesh);
-    if(h.uid&&body===0&&kind===6){
+    if((h.uid||h.contactStudy)&&body===0&&kind===6){
       // Cap the open section by shortening vertical solids, preserving the
       // full-height pose for inspection. Never scale the moving bodies.
       const bottom=mesh.position.z-mesh.scale.z/2;
@@ -329,6 +335,11 @@ function replay(buffer,category) {
       }
     }
   }
+  const bands=(h.belts??[]).map(sites=>({sites,segments:sites.slice(1).map(()=>{
+    const mesh=solid(wheel,new T.MeshStandardMaterial({color:0xe87928,roughness:.8}));
+    root.add(mesh);
+    return mesh;
+  })}));
   function walls(full){
     clip[0].constant=full?100:ceiling;
     for(const {mesh,bottom,height} of cuts){
@@ -348,6 +359,7 @@ function replay(buffer,category) {
     root.add(floor);
   }
   const target=new T.Quaternion(),next=new T.Vector3();
+  const start=new T.Vector3(),end=new T.Vector3(),axis=new T.Vector3(0,0,1),delta=new T.Vector3();
   function pose(time) {
     let a=0,b=h.n-1;
     while(b-a>1){const mid=(a+b)>>1;if(timeline[9*mid]<=time)a=mid;else b=mid}
@@ -366,11 +378,24 @@ function replay(buffer,category) {
         mesh.userData.stride(Math.sin(time*5));
       }else mesh.userData.stride(0);
     }
+    bands.forEach(({sites,segments},i)=>{
+      const tension=T.MathUtils.lerp(timeline[a*9+7+i],timeline[b*9+7+i],f);
+      for(const [j,mesh] of segments.entries()){
+        const [from,...p0]=sites[j],[to,...p1]=sites[j+1];
+        start.fromArray(p0).applyQuaternion(bodies[from].quaternion).add(bodies[from].position);
+        end.fromArray(p1).applyQuaternion(bodies[to].quaternion).add(bodies[to].position);
+        mesh.position.copy(start).lerp(end,.5);
+        delta.subVectors(end,start);
+        mesh.scale.set(.006,.006,delta.length()/2);
+        mesh.quaternion.setFromUnitVectors(axis,delta.normalize());
+        mesh.material.color.set(tension>=45?0xe87928:0x9c846f);
+      }
+    });
     return h.labels[timeline[9*(f>=1?b:a)+1]];
   }
   pose(0);
   const focus=bodies[h.item].position;
-  const height=h.helper?1.48:h.uid?h.cargo.height:new T.Box3().setFromObject(bodies[h.item]).getSize(new T.Vector3()).z;
+  const height=h.contactStudy==='rigging'?.55:h.helper?1.48:h.uid?h.cargo.height:new T.Box3().setFromObject(bodies[h.item]).getSize(new T.Vector3()).z;
   return {root,pose,bodies,focus,height,duration,walls,center,item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
 }
 
@@ -422,6 +447,9 @@ export function unpackStudy(buffer,index){
 const seriesKey=/^study129\/((?:scout|sweep|transfer)-\d{3})\/(\d{1,2})$/;
 const study1210Key=/^study1210\/((?:paired|align|exit|gate|link)-\d{3})\/(\d{1,2})$/;
 const study1211Key=/^study1211\/((?:pickup|drop)-\d{3})\/(\d{1,2})$/;
+const study1212aKey=/^study1212a\/(doors|rigging)\/(\d{1,2})$/;
+const study1213aKey=/^study1213a\/(nav|erect|carry)\/(\d{1,2})$/;
+const driveObsKey=/^obstacles\/(p1|p2)\/([A-Za-z0-9_]+)$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
   const s10=study1210Key.exec(asset);
@@ -441,7 +469,10 @@ export async function openView(host,key,category,signal) {
   const study=seriesKey.exec(live?key.slice(5):key);
   const s10=study1210Key.exec(live?key.slice(5):key);
   const s11=study1211Key.exec(live?key.slice(5):key);
-  const census=interactive||!!study||!!s10||!!s11||trial||/^runs\/[0-9a-f]{20}$/.test(key);
+  const s12=study1212aKey.exec(key);
+  const s13=study1213aKey.exec(key);
+  const driveObs=driveObsKey.exec(key);
+  const census=interactive||!!study||!!s10||!!s11||!!s12||!!s13||trial||/^runs\/[0-9a-f]{20}$/.test(key);
   const original=/^items\/(?:[1-9]\d?|100)$/.test(key);
   let product,buffer,clip;
   if(interactive){
@@ -457,6 +488,11 @@ export async function openView(host,key,category,signal) {
     [clip]=await Promise.all([loadP0(index,key.slice(3),signal),loadSurfaces()]);
     clip.frame();
     product=clip.root;
+  }else if(driveObs){
+    const {loadDriveObstacle}=await import('./obstacles.js');
+    [clip]=await Promise.all([loadDriveObstacle(driveObs[1],driveObs[2],signal),loadSurfaces()]);
+    clip.frame();
+    product=clip.root;
   }else if(study){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v129/'+study[1]+'.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(study[2]));
@@ -466,6 +502,12 @@ export async function openView(host,key,category,signal) {
   }else if(s11){
     const [packet]=await Promise.all([compressed('/modular-robot/journey/v1211/'+s11[1]+'.bin',signal),loadSurfaces()]);
     buffer=unpackStudy(packet,Number(s11[2]));
+  }else if(s12){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v1212a/'+s12[1]+'.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(s12[2]));
+  }else if(s13){
+    const [packet]=await Promise.all([compressed('/modular-robot/journey/v1213a/'+s13[1]+'.bin',signal),loadSurfaces()]);
+    buffer=unpackStudy(packet,Number(s13[2]));
   }else if(hardware){
     [product]=await Promise.all([wiringModel(key,category,signal),loadSurfaces()]);
   }else if(original){

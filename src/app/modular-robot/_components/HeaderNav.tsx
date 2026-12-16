@@ -84,8 +84,8 @@ export default function HeaderNav({
           href: homeHref("#latest"),
           labelKo: "최신 시험",
           labelEn: "Latest trials",
-          descKo: "v1.2.11 승강기 합승·상하차 최신 결과",
-          descEn: "Latest v1.2.11 co-boarding & pickup/drop results",
+          descKo: "v1.2.13-a H1 자율 체결·기립·운반 64/64 검증 결과",
+          descEn: "Latest v1.2.13-a H1 autonomous rigging & carry (64/64)",
           samePageHash: currentPage === "home",
         },
         {

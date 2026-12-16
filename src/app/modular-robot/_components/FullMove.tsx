@@ -325,7 +325,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       script=document.createElement("script");
       script.type="module";
       script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js?v=1211d";
+      script.src="/modular-robot/journey-viewer.js?v=1213a";
       script.onerror=()=>script?.remove();
       document.body.append(script);
     }
@@ -381,7 +381,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     chapter==="window"&&alignment!==null&&alignment<0?t("창 높이 미달 · 가상 인계","Out of reach · assumed handoff"):
     chapter==="window"&&alignment!==null&&alignment>20?t("창 정렬 미달 · 가상 인계","Window misaligned · assumed handoff"):
     chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
-    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="pickupApproach"?t("바닥 진입·도킹 예시 (1.2.11 참조)","Floor approach & dock (1.2.11 ref)"):chapter==="helperRigging"?t("H1 보조로봇 연결 골조·스트랩 결속","Helper H1 frame & strap rigging"):chapter==="floorLift"?t("초기 바닥 인양 기록","Initial floor lift record"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
+    chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="pickupApproach"?t("바닥 진입·도킹 예시 (1.2.11 참조)","Floor approach & dock (1.2.11 ref)"):chapter==="helperRigging"?t("연결 골조·스트랩 결속 예시","Frame and strap rigging illustration"):chapter==="floorLift"?t("초기 바닥 인양 기록","Initial floor lift record"):chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
     chapter==="helperUnrig"?(plan?.entryBlocked?t("별도 인계 후 H1 스트랩·골조 해체","Post-handoff H1 unstrap & unrig"):t("H1 보조로봇 스트랩·골조 해체","Helper H1 unstrap & frame disassembly")):
     (chapter==="roomSettle"||chapter==="roomRelease")?(plan?.entryBlocked?t("별도 인계 후 하차·분리 예시","Post-handoff set-down & undock"):t("바닥 하차·장비 분리 (1.2.11 참조)","Floor set-down & undock (1.2.11 ref)")):
     placing?t("반입 경로 예시","Planned placement"):
@@ -567,6 +567,7 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
       <p>{t("원베일리는 107동 지하 2층 하역장에서 통로를 따라 공동현관을 지난 뒤 승강기 쪽으로 90도 회전합니다. 타워팰리스는 A동 지하 5층 대표 경로를 따릅니다. 타워팰리스는 침대가 돌 수 있도록 승강기 앞 공간을 넓혔습니다. 압구정 10동은 모델의 현관이 닫혀 있고, 은마 1동은 모의 경로에 약 75 cm 높이 차가 있습니다. 두 곳 모두 장애물 앞에 멈춘 후 별도 인계로 장면을 잇습니다.","At One Bailey 107 B2 the load follows the aisle from the bay, crosses the entrance and turns 90° toward the lift. Tower Palace A B5 uses a representative path with extra turning room. Apgujeong 10 has a closed facade in the model. Eunma 1 has an unresolved 75 cm level change. Both stop for a separate handoff.")}</p>
       <p>{t("나머지 5곳의 공동현관 동선과 차량 정차 지점에서 끊기는 구간은 예시입니다. 현관 형상과 승강기, 재생 시간은 현장 실측값이 아닙니다.","The other five lobbies and missing links from the vehicle stop are illustrated. Entrance geometry, lift dimensions and playback time are illustrative.")}</p>
       <p>{t("출차는 출구 쪽을 향해 정차한 트럭이 전진하는 경로입니다. 회차와 공도 연결은 검증 전입니다. 출발지 침실 반출은 시험 기록입니다. 침실 반입은 문 통과를 확인한 곳에서만 배치 예시를 보여 줍니다. 창호·사다리차·상하차·승강기 인계를 포함한 전 구간 연속 운반은 검증 전입니다.","The truck starts facing the exit and drives forward. Turning around and joining the public road are unverified. Bedroom pickup uses a recorded trial. Placement is illustrated only where the doorway trial passed. Equipment transfers and continuous transport remain unverified.")}</p>
+      <p><a href="#v1213a">{t("v1.2.13-a H1 자율 체결 · 91.6° 침대 기립 · 기립 4모듈 운반 시험","H1 autonomous rigging, 91.6° upright lift & carry trials")} · v1.2.13-a</a></p>
       <p>{t("서울 도로망에서 계산한 1.2.7 후보 경로입니다. 점선은 출발지와 도착지에서 도로까지 연결이 확인되지 않은 거리입니다.","The 1.2.7 road candidate uses Seoul’s street network. Dotted links at pickup and delivery are unverified.")} {route.gaps.map(gap=>gap.toFixed(1)+" m").join(" · ")}</p>
 
           <p>{t("사다리차 하강은 원본 관절 기록에 가상 받침판과 승강대를 더한 예시입니다. 06·07의 창 정렬 시험은 48건 모두 기준을 충족하지 못했습니다. 별도 하강 기록은 사다리차 탭에서 볼 수 있습니다.","The ladder uses recorded joints with an illustrative deck and lift. None of the 48 window alignment trials met the target. See Ladder trucks for recorded descents.")}</p>

@@ -368,15 +368,21 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     assert.equal(helper.visible, true);
     assert.ok(bed.position.z > bStart0.z + 0.05, 'Bed rises vertically in floorLift');
 
-    // 4. Elevator co-boarding & upper corridor scout: H1 rides inside elevator cabin (z > 1.0) and scouts corridor
+    // 4. During the illustrated lift transfer H1 stays outside the landing doors.
     const elevChap = info.chapters.find(c => c.action === 'elevator');
     const corrChap = info.chapters.find(c => c.action === 'corridor');
     assert.ok(elevChap && corrChap);
     draw(elevChap.time + 2.5);
     assert.equal(helper.visible, true);
-    assert.ok(helper.position.z > 1.0, `H1 rides up in elevator cabin (z=${helper.position.z.toFixed(2)})`);
-    draw(corrChap.time + 1.0);
+    assert.equal(helper.position.z, 0);
+    const landing = helper.position.clone();
+    const board = info.chapters.find(c => c.action === 'board');
+    draw(board.time + 1);
     assert.equal(helper.visible, true);
+    assert.ok(helper.position.distanceTo(landing) < 1e-5);
+    assert.equal(info.helperAt(board.time + 1).reason, 'landing');
+    draw(corrChap.time + 1.0);
+    assert.equal(helper.visible, false);
 
     // 5. Destination helperUnrig -> roomRelease:
     // strap1 unfastens -> strap0 unfastens -> tie disconnects -> End 0/1 roll outward while bed stays fixed

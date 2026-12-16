@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect,useRef,type MouseEvent} from "react";
+import v1213a from "../_data/v1213a.json";
 import v1211 from "../_data/v1211.json";
 import summary from "../_data/v1210.json";
 import Help from "./Help";
@@ -143,8 +144,8 @@ export default function Intro({en}:{en:boolean}) {
         <h1>{t("이 가구, 승강기에","Will it fit")}<br/>{t("들어갈까요?","in the lift?")}</h1>
         <p>{t("이삿날 들고 나가기 전에, 우리 팀이 옮길 가구와 단지를 골라 경로를 확인해 보세요.","Check the route for your crew’s furniture and building before moving day.")}</p>
         <small>{t(
-          `1.2.11 동반 탑승 ${v1211.coBoarding.passed}/${v1211.coBoarding.total} · 바닥 상차 ${v1211.pickup.passed}/${v1211.pickup.total} · 목적지 하차 ${v1211.drop.passed}/${v1211.drop.total}`,
-          `1.2.11 co-boarding ${v1211.coBoarding.passed}/${v1211.coBoarding.total} · floor pickup ${v1211.pickup.passed}/${v1211.pickup.total} · set-down ${v1211.drop.passed}/${v1211.drop.total}`
+          `1.2.13-a H1 자율 체결·91.6° 기립·운반 ${v1213a.passed}/${v1213a.runs} · 0.5 ms 2/2 · 장애물 339동작(P0·P1·P2)`,
+          `1.2.13-a H1 autonomous rigging, 91.6° lift & carry ${v1213a.passed}/${v1213a.runs} · 0.5 ms 2/2 · 339 obstacle motions (P0–P2)`
         )}</small>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
@@ -153,10 +154,10 @@ export default function Intro({en}:{en:boolean}) {
             if(form)form.open=true;
           }}>{t("우리 팀과 비교","Compare crew time")}</a>
           <Help floating label={t("들소 소개","About Deulso")}>
-            <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다. 포장과 배치에 쓸 시간이 얼마나 늘어나는지는 현장에서 비교할 예정입니다.","Deulso is a robot in development for moving crews. We want to test whether supporting a bed during a lift gives crews more time for packing and placement.")}</p>
+            <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다. H1 보조 로봇의 자율 체결 방향을 기준으로 포장과 배치 효율을 현장에서 검증할 예정입니다.","Deulso is a modular carrier with H1 autonomous rigging in development for moving crews, reducing the manual strain of uprighting and moving heavy furniture.")}</p>
             <p>{t(
-              `1.2.11에서는 4포드+H1 승강기 동반 탑승·복귀(${v1211.coBoarding.passed}/${v1211.coBoarding.total}), 무블록 바닥·구석 마이크로 웨지 상차(${v1211.pickup.passed}/${v1211.pickup.total}), 목적지 하차·벽 밀착(${v1211.drop.passed}/${v1211.drop.total})을 모두 리셋 없이 MuJoCo 4.1.0으로 검증했습니다. (1.2.10 동적 장애물 ${summary.full}건 본평가 포함)`,
-              `Study 1.2.11 verified 4-pod + H1 elevator co-boarding (${v1211.coBoarding.passed}/${v1211.coBoarding.total}), zero-starter-block alcove/floor pickup (${v1211.pickup.passed}/${v1211.pickup.total}), and destination set-down/tuck-in (${v1211.drop.passed}/${v1211.drop.total}) with zero reset in MuJoCo 4.1.0, building on 1.2.10's ${summary.full} obstacle trials.`
+              `1.2.13-a에서는 해시 동결 MuJoCo 4.1.0 물리(${v1213a.verification.frames.toLocaleString("en-US")}프레임 독립 감사 불일치 0건)에서 노이즈 EMA 필터 기반 H1 자율 체결, freejoint 69 kg 침대 91.6° 기립, 기립 4모듈 은마·타워팰리스 통과(${v1213a.passed}/${v1213a.runs}), 타이바/스트랩 제거 대조군(${v1213a.byCategory.physical_ablation.matched}/${v1213a.byCategory.physical_ablation.total})을 검증했습니다. (1.2.11 ${v1211.coBoarding.passed}/${v1211.coBoarding.total} · 1.2.10 ${summary.full}건 · P0–P2 장애물 339동작 반영)`,
+              `Study 1.2.13-a verified noisy EMA-filtered H1 autonomous rigging, freejoint 69 kg 91.6° upright bed erection, upright 4-pod Eunma & Tower Palace transit (${v1213a.passed}/${v1213a.runs} hash-frozen MuJoCo 4.1.0, ${v1213a.verification.frames.toLocaleString("en-US")} audited frames, zero disagreements), and fastener ablations (${v1213a.byCategory.physical_ablation.matched}/${v1213a.byCategory.physical_ablation.total}), alongside 1.2.11 (${v1211.coBoarding.passed}/${v1211.coBoarding.total}), 1.2.10 (${summary.full} runs), and 339 P0–P2 obstacle motions.`
             )}</p>
             <p>{t("1.2.8 벨트 구동 모듈의 외피를 렌더링했습니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","This render shows the 1.2.8 belt-driven pod. Finishes and movement are illustrative, pending assembly.")}</p>
           </Help>

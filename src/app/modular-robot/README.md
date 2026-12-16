@@ -2,6 +2,12 @@
 
 `/modular-robot/`는 파사드커넥트의 협력 인양 로봇 연구를 소개하는 독립 페이지입니다. 한국어와 영어, 기록 자세 기반 3D 탐색, 검증 결과 및 미해결 과제를 제공합니다.
 
+## v1.2.12-a H1 간섭과 인양 전 결속
+
+`#v1212a`에서 문·침대 간섭 14건과 조립·결속 8건의 MuJoCo 기록을 재생합니다. 시험의 충돌 형상, 부품 자세, 스트랩 경로와 장력으로 화면을 구성합니다. 이사 경로 예시에서는 승강기 구간의 H1을 아래층 승강장에 두고, 반입 시험에서 막힌 목적지는 마지막 자세에서 정지합니다.
+
+연구 저장소의 `study1212a/run.py`와 `verify.py`를 실행한 뒤 `../../modular-robot/.venv/bin/python -B src/app/modular-robot/_scripts/export_v1212a.py ../../modular-robot/study1212a`로 재생 자료를 생성합니다.
+
 ## v1.2.10 연구 데이터셋과 이사 전 과정 자율주행·센서·판단
 
 - **데이터셋 내보내기**: `/Users/tommydoh/Projects/modular-robot/.venv/bin/python -B src/app/modular-robot/_scripts/export_v1210.py /Users/tommydoh/Projects/modular-robot` 명령으로 `src/app/modular-robot/_data/v1210.json`과 `public/modular-robot/journey/v1210/`(`index.json`, 3D 리플레이 194건, 6단 가드 관측 패킷 `obs-*.bin`, 텔레메트리 `tel-*.bin`)을 생성한다.

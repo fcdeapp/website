@@ -12,12 +12,14 @@ interface Props {
   onAttachSummary: (name: string, content: string) => void;
 }
 
-type ReleaseTab = "v1211" | "v1211Pickup" | "v1211Drop" | "v1210b" | "v1210a" | "v1210";
+type ReleaseTab = "v1213a" | "v1211" | "v1211Pickup" | "v1211Drop" | "v1210b" | "v1210a" | "v1210";
 
 export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: Props) {
   const t = (ko: string, eng: string) => (en ? eng : ko);
-  const [tab, setTab] = useState<ReleaseTab>("v1211");
+  const [tab, setTab] = useState<ReleaseTab>("v1213a");
 
+  const v13a = bench.v1213a;
+  const obs = bench.obstacleDatasets;
   const co = bench.v1211;
   const pu = bench.v1211Pickup;
   const dr = bench.v1211Drop;
@@ -25,7 +27,27 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
   const b = bench.v1210b;
 
   const attachCurrentRelease = () => {
-    if (tab === "v1211") {
+    if (tab === "v1213a") {
+      onAttachSummary(
+        "v1.2.13-a_summary.json",
+        JSON.stringify(
+          {
+            version: v13a.version,
+            passed: `${v13a.passed}/${v13a.runs}`,
+            steps: v13a.steps,
+            direction: v13a.direction,
+            byCategory: v13a.byCategory,
+            numericalCheck: v13a.numericalCheck,
+            verification: v13a.verification,
+            limits: v13a.limits,
+            obstacleDatasets: obs,
+            limitations: v13a.limitations,
+          },
+          null,
+          2
+        )
+      );
+    } else if (tab === "v1211") {
       onAttachSummary(
         "v1.2.11_co_boarding_summary.json",
         JSON.stringify(
@@ -160,14 +182,14 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
           <span className={s.eyebrow}>06 / BENCHMARK RELEASES</span>
           <h2>
             {t(
-              "검증된 릴리스 현황 (v1.2.11 계열 · v1.2.10-b · v1.2.10-a · v1.2.10)",
-              "Verified Release Status (v1.2.11 Series · v1.2.10-b · v1.2.10-a · v1.2.10)"
+              "검증된 릴리스 현황 (v1.2.13-a · v1.2.11 계열 · v1.2.10 계열)",
+              "Verified Release Status (v1.2.13-a · v1.2.11 Series · v1.2.10 Series)"
             )}
           </h2>
           <p className={s.muted}>
             {t(
-              "4포드+H1 동반 탑승(v1.2.11), 무블록 바닥·구석 상차(v1.2.11-pickup), 목적지 하차(v1.2.11-drop)와 기존 v1.2.10 계열 실측 데이터를 비교하고 시뮬레이터·AI 채팅으로 보냅니다.",
-              "Compare 4-pod + H1 co-boarding (v1.2.11), floor pickup (v1.2.11-pickup), and set-down (v1.2.11-drop) against v1.2.10 benchmarks, load into 3D, or attach to AI."
+              `H1 자율 체결·91.6° 침대 기립·4포드 운반(v1.2.13-a ${v13a.passed}/${v13a.runs})과 장애물 ${obs.totalClips}동작(P0 v0.4.0·P1 v0.4.0·P2 v0.2.0), v1.2.11/v1.2.10 실측을 비교하고 시뮬레이터·AI 채팅으로 보냅니다.`,
+              `Compare H1 autonomous rigging & 91.6° bed lift/carry (v1.2.13-a ${v13a.passed}/${v13a.runs}), ${obs.totalClips} Drive obstacle motions (P0 v0.4.0, P1 v0.4.0, P2 v0.2.0), and v1.2.11/v1.2.10 datasets.`
             )}
           </p>
         </div>
@@ -178,6 +200,9 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       </div>
 
       <div className={s.tabs} role="tablist">
+        <button type="button" role="tab" aria-selected={tab === "v1213a"} className={tab === "v1213a" ? s.tabActive : s.tab} onClick={() => setTab("v1213a")}>
+          v1.2.13-a · {t("H1 자율 체결", "H1 Rigging")} ({v13a.passed}/{v13a.runs})
+        </button>
         <button type="button" role="tab" aria-selected={tab === "v1211"} className={tab === "v1211" ? s.tabActive : s.tab} onClick={() => setTab("v1211")}>
           v1.2.11 · {t("동반 탑승", "Co-boarding")} ({co.passed}/{co.total})
         </button>
@@ -197,6 +222,75 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
           v1.2.10 ({v1210.full})
         </button>
       </div>
+
+      {tab === "v1213a" && (
+        <div className={s.releaseBody}>
+          <div className={s.kpiGrid}>
+            <div className={s.kpi}><small>{t("본실험 (해시 동결)", "Frozen matrix")}</small><strong>{v13a.passed}/{v13a.runs}</strong></div>
+            <div className={s.kpi}><small>{t("0.5 ms 수치 안정성", "0.5 ms check")}</small><strong>{v13a.numericalCheck.filter(r => r.passed).length}/{v13a.numericalCheck.length}</strong></div>
+            <div className={s.kpi}><small>{t("독립 감사 (불일치 0)", "Independent audit")}</small><strong>{v13a.verification.runs} · {v13a.verification.frames.toLocaleString("en-US")}f</strong></div>
+            <div className={s.kpi}><small>{t("드라이브 장애물 스위트", "Obstacle suite")}</small><strong>{obs.totalClips} (P0–P2)</strong></div>
+          </div>
+          <p className={s.noteText}>
+            {t(
+              `H1 자율 체결 방향(노이즈 EMA sense + 손끝 카메라)으로 freejoint F003 침대 91.6° 기립(0.806 m), 은마·타워팰리스 기립 운반, 물성 대조군 8/8 통과. 타이바 Z 오차 한계는 2 mm(${v13a.limits.bar_z_mm["2"]})까지 100%, 4 mm부터 탈락(${v13a.limits.bar_z_mm["4"]})입니다. 장애물 데이터는 P0 v0.4.0(99) + P1 v0.4.0(100) + P2 v0.2.0(140) 총 ${obs.totalClips}종을 반영했습니다.`,
+              `H1 autonomous rigging direction (noisy EMA sense() + hand camera): freejoint F003 91.6° lift (0.806 m), Eunma/Tower Palace carry, and 8/8 physical ablations passed. Tie-bar Z tolerance holds 3/3 at 2 mm and drops to 0/3 at >= 4 mm. Reflects ${obs.totalClips} Drive obstacle clips (P0 v0.4.0: 99, P1 v0.4.0: 100, P2 v0.2.0: 140).`
+            )}
+          </p>
+          <div className={s.tableWrap}>
+            <table className={s.table}>
+              <thead>
+                <tr>
+                  <th>{t("시험", "Case")}</th>
+                  <th>{t("스위트 · 구분", "Suite · Cat")}</th>
+                  <th>{t("결과", "Result")}</th>
+                  <th>{t("주요 실측", "Metrics")}</th>
+                  <th>{t("시간", "Time")}</th>
+                  <th>{t("3D", "3D")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {v13a.cases.map(r => (
+                  <tr key={r.id}>
+                    <td><code>{r.id}</code></td>
+                    <td>{r.suite} · {r.category}</td>
+                    <td><span className={r.passed === r.seeds ? s.badgePass : s.badgeFail}>{r.status} ({r.passed}/{r.seeds})</span></td>
+                    <td>
+                      {(() => {
+                        const row = r as Record<string, unknown>;
+                        if (r.suite === "erect" && typeof row.tilt_deg === "number" && row.tilt_deg > 0) {
+                          return `${row.tilt_deg.toFixed(1)}° · drift ${row.span_drift_mm ?? "—"} mm · sep ${row.mattress_sep_mm ?? "—"} mm`;
+                        }
+                        if (r.suite === "carry" && typeof row.load_shift_mm === "number") {
+                          return `shift ${row.load_shift_mm} mm · split ${row.bed_split_mm ?? "—"} mm · gap ${row.pair_gap_mm ?? "—"} mm`;
+                        }
+                        if (typeof row.travel_m === "number") {
+                          return `${row.travel_m.toFixed(2)} m`;
+                        }
+                        return "—";
+                      })()}
+                    </td>
+                    <td>{r.duration_s.toFixed(1)} s</td>
+                    <td>
+                      <button
+                        type="button"
+                        className={s.miniBtn}
+                        onClick={() => onLoadScenario({
+                          siteId: "site" in r && r.site === "towerpalace" ? "towerpalace" : "eunma",
+                          cargoId: "F057",
+                          scenarioId: "nominal_clear_00",
+                        })}
+                      >
+                        <Play size={11} /> {t("불러오기", "Load")}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {tab === "v1211" && (
         <div className={s.releaseBody}>

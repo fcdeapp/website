@@ -3,6 +3,8 @@ import {useEffect,useRef,useState} from "react";
 import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
 import {BedDouble,ChartNoAxesColumn,CircuitBoard,Layers3,X} from "lucide-react";
 import {BedroomRenders} from "./FullMove";
+import Study1213a,{Results1213a} from "./Study1213a";
+import Study1212a from "./Study1212a";
 import Study1211,{Results1211} from "./Study1211";
 import Study1210,{Results1210} from "./Study1210";
 import Study129,{Results129} from "./Study129";
@@ -21,6 +23,8 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
   const labels=en?["Bed lift","Trial results","Field FAQ","Past designs"]:["침대 기립","시험 결과","현장 질문","이전 설계"];
   const titles=en?["Raising the bed","Latest trial results","Field FAQ and hardware","Earlier designs and build reviews"]:
     ["침대가 일어서는 순간","최신 시험 결과","현장 질문과 하드웨어 설계","이전 설계와 제작 검토"];
+  const [prior12a,showPrior12a]=useState(false);
+  const [prior11,showPrior11]=useState(false);
   const [prior10,showPrior10]=useState(false);
   const [prior9,showPrior9]=useState(false);
   const [prior,showPrior]=useState(false);
@@ -35,9 +39,11 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
   };
   useEffect(()=>{
     const reveal=()=>{
-      const hash=location.hash.slice(1),idx=keys.indexOf(hash==="motion"?"latest":hash);
+      const hash=location.hash.slice(1),isTrial=hash==="motion"||hash==="v1212a"||hash==="v1213a",idx=keys.indexOf(isTrial?"latest":hash);
       if(idx<0)return;
-      target.current=hash==="motion"?"motion":"research-panel";
+      if(hash==="v1212a")showPrior12a(true);
+      if(hash==="motion")showPrior11(true);
+      target.current=isTrial?hash:"research-panel";
       open(idx);
       if(active===idx)requestAnimationFrame(scroll);
     };
@@ -49,7 +55,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
   const close=()=>{
     buttons.current[active]?.focus({preventScroll:true});
     open(-1);target.current="";
-    if([...keys,"motion"].includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);
+    if([...keys,"motion","v1212a","v1213a"].includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);
   };
   return <div className={c.dock} onKeyDown={e=>{if(e.key==="Escape"&&active!==-1&&!e.defaultPrevented)close()}}>
     <div className={c.icons} role="group" aria-label={en?"Research":"연구 자료"}>
@@ -70,8 +76,16 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
           <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
           {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
             active===1?<section id="latest">
-              <Results1211 en={en}/>
-              <div id="motion" style={{scrollMarginTop:100}}><Study1211 en={en}/></div>
+              <Results1213a en={en}/>
+              <section id="v1213a" style={{scrollMarginTop:100}}><Study1213a en={en}/></section>
+              <details id="v1212a" style={{scrollMarginTop:100}} className={z.archive} onToggle={e=>showPrior12a(e.currentTarget.open)} open={prior12a}>
+                <summary>{en?"H1 clearance and pre-lift rigging · 1.2.12-a":"H1 문·침대 간섭 및 인양 전 결속 · 1.2.12-a"}</summary>
+                {prior12a&&<Study1212a en={en}/>}
+              </details>
+              <details id="motion" style={{scrollMarginTop:100}} className={z.archive} onToggle={e=>showPrior11(e.currentTarget.open)} open={prior11}>
+                <summary>{en?"Co-boarding & floor pickup/set-down · 1.2.11":"동반 탑승 및 바닥 상하차 · 1.2.11"}</summary>
+                {prior11&&<><Results1211 en={en}/><Study1211 en={en}/></>}
+              </details>
               <details className={z.archive} onToggle={e=>showPrior10(e.currentTarget.open)} open={prior10}>
                 <summary>{en?"Dynamic obstacles & 6-layer guard · 1.2.10":"동적 장애물과 6단 보조 감지 · 1.2.10"}</summary>
                 {prior10&&<><Results1210 en={en}/><Study1210 en={en}/></>}

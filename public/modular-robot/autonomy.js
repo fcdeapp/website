@@ -10,26 +10,47 @@ const groups={
   waitLift:'lift',corridor:'hall',receive:'placement',arrival:'placement',helperUnrig:'placement',roomRelease:'placement',
 };
 
+// Indoor residential hallway pool: strictly excludes bicycles, scooters, motorcycles, birds, and motor vehicles.
 export const CORRIDOR_OBSTACLE_POOL = [
-  { id: 'H01', category: 'human', nameKo: '성인 보행자 · 직선 통과', nameEn: 'Adult pedestrian · straight walk', anchorX: 2.05, anchorY: 0 },
-  { id: 'H03', category: 'human', nameKo: '성인 보행자 · 멈췄다 재출발', nameEn: 'Adult pedestrian · pause & resume', anchorX: 1.55, anchorY: 0 },
-  { id: 'H09', category: 'human', nameKo: '성인 보행자 · 비스듬히 양보', nameEn: 'Adult pedestrian · oblique yield', anchorX: 0.85, anchorY: 0.25 },
-  { id: 'H11', category: 'human', nameKo: '아동 보행자 · 옆으로 돌아 지나가기', nameEn: 'Child pedestrian · sidestep pass', anchorX: 1.6, anchorY: 0.2 },
-  { id: 'H12', category: 'human', nameKo: '노인 보행자 · 서행 통과', nameEn: 'Senior pedestrian · careful crossing', anchorX: 1.3, anchorY: 0 },
-  { id: 'H14', category: 'human', nameKo: '성인 보행자 · 유턴 복귀', nameEn: 'Adult pedestrian · U-turn return', anchorX: 0.4, anchorY: 0.35 },
-  { id: 'D01', category: 'dog', nameKo: '반려견(적갈색) · 직진 보행', nameEn: 'Dog (red-brown) · straight walk', anchorX: 0.9, anchorY: 0 },
-  { id: 'D02', category: 'dog', nameKo: '반려견(흑색) · 대각선 속보', nameEn: 'Dog (black) · diagonal trot', anchorX: 1.9, anchorY: 0 },
-  { id: 'D04', category: 'dog', nameKo: '반려견 · 코너 곡선 주행', nameEn: 'Dog · curved corner turn', anchorX: 0.35, anchorY: 0.45 },
-  { id: 'W06', category: 'cart', nameKo: '택배·이사 평판 대차 · 직선 이동', nameEn: 'Flatbed hand-cart · straight roll', anchorX: 1.9, anchorY: 0 },
+  { dataset: 'p0', id: 'H01', category: 'human', nameKo: '성인 보행자 · 직선 통과', nameEn: 'Adult pedestrian · straight walk', anchorX: 2.05, anchorY: 0 },
+  { dataset: 'p0', id: 'H03', category: 'human', nameKo: '성인 보행자 · 멈췄다 재출발', nameEn: 'Adult pedestrian · pause & resume', anchorX: 1.55, anchorY: 0 },
+  { dataset: 'p0', id: 'H09', category: 'human', nameKo: '성인 보행자 · 비스듬히 양보', nameEn: 'Adult pedestrian · oblique yield', anchorX: 0.85, anchorY: 0.25 },
+  { dataset: 'p0', id: 'H11', category: 'human', nameKo: '아동 보행자 · 옆으로 돌아 지나가기', nameEn: 'Child pedestrian · sidestep pass', anchorX: 1.6, anchorY: 0.2 },
+  { dataset: 'p0', id: 'H12', category: 'human', nameKo: '노인 보행자 · 서행 통과', nameEn: 'Senior pedestrian · careful crossing', anchorX: 1.3, anchorY: 0 },
+  { dataset: 'p0', id: 'H14', category: 'human', nameKo: '성인 보행자 · 유턴 복귀', nameEn: 'Adult pedestrian · U-turn return', anchorX: 0.4, anchorY: 0.35 },
+  { dataset: 'p0', id: 'D01', category: 'dog', nameKo: '반려견(적갈색) · 직진 보행', nameEn: 'Dog (red-brown) · straight walk', anchorX: 0.9, anchorY: 0 },
+  { dataset: 'p0', id: 'D02', category: 'dog', nameKo: '반려견(흑색) · 대각선 속보', nameEn: 'Dog (black) · diagonal trot', anchorX: 1.9, anchorY: 0 },
+  { dataset: 'p0', id: 'D04', category: 'dog', nameKo: '반려견 · 코너 곡선 주행', nameEn: 'Dog · curved corner turn', anchorX: 0.35, anchorY: 0.45 },
+  { dataset: 'p0', id: 'W06', category: 'cart', nameKo: '택배·이사 평판 대차 · 직선 이동', nameEn: 'Flatbed hand-cart · straight roll', anchorX: 1.9, anchorY: 0 },
+  { dataset: 'p1', id: 'A11', category: 'cart', nameKo: 'P1 유모차 · 살피며 재출발', nameEn: 'P1 Stroller · pause & resume', anchorX: 2.09, anchorY: 0 },
+  { dataset: 'p1', id: 'C01', category: 'human', nameKo: 'P1 상자 운반자 · 상자 들기·내리기', nameEn: 'P1 Box carrier · lift & lower pass', anchorX: 1.14, anchorY: 0 },
+  { dataset: 'p1', id: 'C02', category: 'human', nameKo: 'P1 상자 운반자 · 시야 확보 이동', nameEn: 'P1 Box carrier · clear-sight pass', anchorX: 2.1, anchorY: 0 },
+  { dataset: 'p1', id: 'D06', category: 'human', nameKo: 'P1 보행자 · 사선 횡단', nameEn: 'P1 Pedestrian · diagonal crossing', anchorX: 1.22, anchorY: -0.46 },
+  { dataset: 'p1', id: 'D08', category: 'human', nameKo: 'P1 보행자 · 정지 후 경로 이탈', nameEn: 'P1 Pedestrian · stop & clear lane', anchorX: 1.0, anchorY: 0 },
+  { dataset: 'p1', id: 'D15', category: 'dog', nameKo: 'P1 반려견 · 교차 후 측면 이탈', nameEn: 'P1 Dog · side exit crossing', anchorX: 1.67, anchorY: -0.15 },
+  { dataset: 'p2', id: 'R01', category: 'human', nameKo: 'P2 입주민 아동 · 책가방 보행', nameEn: 'P2 Resident child · backpack walk', anchorX: 0.71, anchorY: 0 },
+  { dataset: 'p2', id: 'R05', category: 'human', nameKo: 'P2 입주민 · 몸 돌려 옆걸음', nameEn: 'P2 Resident · sideways yield', anchorX: 1.58, anchorY: 0 },
+  { dataset: 'p2', id: 'R06', category: 'human', nameKo: 'P2 입주민(장신) · 숙인 보행', nameEn: 'P2 Resident (tall) · ducking walk', anchorX: 1.56, anchorY: 0 },
+  { dataset: 'p2', id: 'S24', category: 'human', nameKo: 'P2 배송원 · 인사 후 사선 퇴장', nameEn: 'P2 Courier · diagonal exit', anchorX: 0.61, anchorY: 0.4 },
+  { dataset: 'p2', id: 'A12', category: 'dog', nameKo: 'P2 반려견 · 방향 전환 정지', nameEn: 'P2 Dog · dash & turn stop', anchorX: 1.79, anchorY: 0 },
+  { dataset: 'p2', id: 'E11', category: 'cart', nameKo: 'P2 청소차 · 복도 벽면 밀착 주행', nameEn: 'P2 Cleaning cart · wall-hugging roll', anchorX: 1.41, anchorY: -0.19 },
+  { dataset: 'p2', id: 'E27', category: 'cart', nameKo: 'P2 배송차 · 합류 전 일시정지', nameEn: 'P2 Delivery cart · merge pause', anchorX: 0.99, anchorY: -0.08 },
 ];
 
 export const WALKWAY_OBSTACLE_POOL = [
-  { id: 'W01', category: 'bicycle', nameKo: '자전거 · 단지 보행로 감속 주행', nameEn: 'Bicycle · complex path glide & brake', anchorX: 4.5, anchorY: 0 },
-  { id: 'H01', category: 'human', nameKo: '단지 보행자 · 직선 통과', nameEn: 'Pedestrian · straight walk', anchorX: 2.05, anchorY: 0 },
-  { id: 'H11', category: 'human', nameKo: '아동 보행자 · 옆으로 통과', nameEn: 'Child pedestrian · sidestep pass', anchorX: 1.6, anchorY: 0.2 },
-  { id: 'H12', category: 'human', nameKo: '노인 보행자 · 서행 통과', nameEn: 'Senior pedestrian · careful walk', anchorX: 1.3, anchorY: 0 },
-  { id: 'D02', category: 'dog', nameKo: '반려견 · 단지 내 속보 횡단', nameEn: 'Dog · diagonal crossing', anchorX: 1.9, anchorY: 0 },
-  { id: 'W06', category: 'cart', nameKo: '택배 대차 · 단지 보행로 이동', nameEn: 'Delivery cart · outdoor path', anchorX: 1.9, anchorY: 0 },
+  { dataset: 'p0', id: 'W01', category: 'bicycle', nameKo: '자전거 · 단지 보행로 감속 주행', nameEn: 'Bicycle · complex path glide & brake', anchorX: 4.5, anchorY: 0 },
+  { dataset: 'p0', id: 'H01', category: 'human', nameKo: '단지 보행자 · 직선 통과', nameEn: 'Pedestrian · straight walk', anchorX: 2.05, anchorY: 0 },
+  { dataset: 'p0', id: 'H11', category: 'human', nameKo: '아동 보행자 · 옆으로 통과', nameEn: 'Child pedestrian · sidestep pass', anchorX: 1.6, anchorY: 0.2 },
+  { dataset: 'p0', id: 'H12', category: 'human', nameKo: '노인 보행자 · 서행 통과', nameEn: 'Senior pedestrian · careful walk', anchorX: 1.3, anchorY: 0 },
+  { dataset: 'p0', id: 'D02', category: 'dog', nameKo: '반려견 · 단지 내 속보 횡단', nameEn: 'Dog · diagonal crossing', anchorX: 1.9, anchorY: 0 },
+  { dataset: 'p0', id: 'W06', category: 'cart', nameKo: '택배 대차 · 단지 보행로 이동', nameEn: 'Delivery cart · outdoor path', anchorX: 1.9, anchorY: 0 },
+  { dataset: 'p1', id: 'B18', category: 'bicycle', nameKo: 'P1 자전거 · 코너 진입 감속', nameEn: 'P1 Bicycle · corner glide', anchorX: 7.82, anchorY: 0 },
+  { dataset: 'p1', id: 'B19', category: 'bicycle', nameKo: 'P1 자전거 · 보행자 양보 후 합류', nameEn: 'P1 Bicycle · yield & merge', anchorX: 2.83, anchorY: 0.02 },
+  { dataset: 'p1', id: 'A11', category: 'cart', nameKo: 'P1 유모차 · 단지 보행로 이동', nameEn: 'P1 Stroller · walkway pass', anchorX: 2.09, anchorY: 0 },
+  { dataset: 'p1', id: 'D14', category: 'dog', nameKo: 'P1 반려견 · 보행로 회차 횡단', nameEn: 'P1 Dog · outdoor return cross', anchorX: 2.66, anchorY: 0.18 },
+  { dataset: 'p2', id: 'A17', category: 'bird', nameKo: 'P2 비둘기 · 선회 후 착지', nameEn: 'P2 Pigeon · circling landing', anchorX: 1.15, anchorY: 0.08 },
+  { dataset: 'p2', id: 'A20', category: 'bird', nameKo: 'P2 비둘기 · 낮게 횡단 탐색', nameEn: 'P2 Pigeon · low crossing forage', anchorX: 2.03, anchorY: 0.2 },
+  { dataset: 'p2', id: 'E01', category: 'cart', nameKo: 'P2 이동 판매차 · 단지 보행로 통과', nameEn: 'P2 Vendor cart · complex walkway', anchorX: 1.51, anchorY: 0 },
 ];
 
 function mulberry32(seed) {
@@ -57,7 +78,7 @@ export function planRealisticObstacles(seed, segments) {
     const chosen = [pick(humans), pick(others)];
     while (chosen.length < count) {
       const candidate = pick(CORRIDOR_OBSTACLE_POOL);
-      if (!chosen.some(c => c.id === candidate.id)) chosen.push(candidate);
+      if (!chosen.some(c => c.id === candidate.id && c.dataset === candidate.dataset)) chosen.push(candidate);
     }
     const stations = [];
     const span = Math.max(4.5, seg.length - 5.2);
@@ -94,8 +115,9 @@ export function planRealisticObstacles(seed, segments) {
     .sort((a, b) => b.length - a.length);
   if (walkways.length > 0) {
     const seg = walkways[0];
-    const bike = WALKWAY_OBSTACLE_POOL[0];
-    const entry = rng() < 0.38 ? bike : pick(WALKWAY_OBSTACLE_POOL.slice(1));
+    const bikes = WALKWAY_OBSTACLE_POOL.filter(o => o.category === 'bicycle');
+    const nonBikes = WALKWAY_OBSTACLE_POOL.filter(o => o.category !== 'bicycle');
+    const entry = rng() < 0.38 ? pick(bikes) : pick(nonBikes);
     const station = Number(rand(3.6, Math.max(3.8, seg.length - 2.6)).toFixed(2));
     planned.push({
       ...entry,

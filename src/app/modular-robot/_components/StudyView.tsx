@@ -9,6 +9,14 @@ import c from "./study.module.css";
 
 type Viewer={seek:(time:number)=>string;scale:(factor:number)=>number;wide:(on:boolean)=>void;walls:(on:boolean)=>void;capture?:Capture};
 const stages:Record<string,string>={
+  wait_door:"문 개방 대기",wait_obstacle:"간섭 앞 대기",crossing:"문 통과",clear:"이격 확인",
+  contact_probe:"의도적 접촉 시험",settling:"바닥 하중 안정화",approach_handle:"H1 손잡이 접근",insert_key:"연결부 삽입",
+  backoff_key:"삽입 저항 감지 · 팔 후퇴",insert_pins:"고정핀 삽입",proof:"연결부 인출 저항 확인",seat_buckles:"버클 삽입",
+  lock_buckles:"버클 잠금",seat_pads:"지지 패드 접근",tension_belts:"스트랩 장력 확인",lift:"인양",hold_load:"하중 유지",
+  lower_after_loss:"장력 상실 · 하강",blocked_key:"연결부 정렬 대기",blocked_pin:"고정핀 확인 실패",
+  blocked_buckle:"버클 삽입 미완료",blocked_latch:"버클 잠금 미완료",blocked_route:"스트랩과 매트리스 간섭",
+  blocked_tension:"장력 부족",lift_aborted:"바닥 복귀",lifted:"인양 완료",crossed:"무접촉 통과",
+  blocked_door:"문 앞 정지",blocked_obstacle:"간섭 앞 정지",contact_retained:"접촉으로 이동 차단",
   TRACKING_STOP:"출발 편차로 정지",ACQUIRE:"초기 위치 확인",ENTER:"승강기 진입",SETTLE:"정차 확인",ARRIVED:"진입 완료",REAR_CLEARANCE:"후방 확인",
   REVERSE:"후진",YIELD_REAR:"후방 보행자 대기",EXIT_HOLD:"하차 후 대기",EXITED:"후진 완료",BLOCKED:"통로 막힘",
   YIELD:"통로 확보 대기",EXPLORE:"탐색",WAIT_HELP:"도움 대기",APPROACH:"접근",FOUND:"목표 확인",OBSERVE:"관찰",
@@ -25,8 +33,30 @@ const stages:Record<string,string>={
   COG_LIFT:"무게중심 상승 인양",CARRIER_UNDERRIDE_SEAT:"4포드 언더라이드 안착",
   ALIGN_DROP:"하차 지점 정렬",DF1_TAKEOVER_UNDOCK:"DF-1 인계 · 포드 분리",SOFT_TOUCHDOWN:"바닥 연착지",
   DF1_EXTRACT:"DF-1 발끝 인출",WALL_TUCKIN:"벽 밀착 최종 배치",
+  CROSS:"문 통과",WAIT_CAR:"카 대기",RIDE:"승강기 탑승",EXIT:"승강기 하차",
+  WAIT_HALL:"문선 밖 대기",WAIT_DOORWAY:"문턱 대기",BACK_OUT:"후진 이탈",
+  FLOOR_REST:"바닥 안정화",APPROACH_BAR:"타이바 접근",PRESS_BAR:"타이바 삽입 압착",LOCK_BAR:"타이바 핀 잠금",RETRACT_BAR:"팔 후퇴",
+  PULL_TEST:"인출 저항 시험",TOUCH_PADS:"지지 패드 밀착",
+  APPROACH_STRAP_LEFT:"좌측 버클 접근",PRESS_STRAP_LEFT:"좌측 버클 체결",LOCK_STRAP_LEFT:"좌측 핀 잠금",RETRACT_STRAP_LEFT:"팔 후퇴",
+  APPROACH_STRAP_RIGHT:"우측 버클 접근",PRESS_STRAP_RIGHT:"우측 버클 체결",LOCK_STRAP_RIGHT:"우측 핀 잠금",RETRACT_STRAP_RIGHT:"팔 후퇴",
+  CLEAR_ARM:"H1 팔 접기",HOIST_UP:"0.98 m 수직 인양",TILT_UPRIGHT:"91.6° 직립 회전",UPRIGHT_PULL:"직립 인장 확인",UPRIGHT_CONFIRMED:"기립·체결 확인",
+  ABORT_RETURN_LEVEL:"수평 안전 복귀",ABORT_LOWER_FLOOR:"바닥 안전 하강",ABORTED_SAFE_FLOOR:"안전 하강 완료",
+  CARRIAGE_SPLAYED:"크래들 벌어짐",MATTRESS_DROPPED:"매트리스 추락",
+  DRIVE_IN:"승강기 진입",DOOR_CLOSE:"승강기 문 닫힘",DOOR_OPEN:"승강기 문 열림",DRIVE_OUT:"후진 하차",
+  SILL_AND_DOOR:"문턱·문틈 통과",FAST:"가속 주행",FRONT_STOPS:"전방 모듈 급정지",BOTH_STOPPED:"양측 정지 안정화",SIDE_PUSH:"횡방향 충격 부하",
+  DELIVERED:"목적지 통과 완료",PAIR_SPLAYED:"캐리어 쌍 벌어짐",LOAD_UNSTABLE:"적재 하중 불안정",
 };
 const phases:Record<string,string>={
+  "문 개방 대기":"Waiting for doors", "간섭 앞 대기":"Waiting before obstruction", "문 통과":"Crossing the doorway",
+  "이격 확인":"Clearance confirmed", "의도적 접촉 시험":"Deliberate contact test", "바닥 하중 안정화":"Settling on floor",
+  "H1 손잡이 접근":"H1 approaches the handle", "연결부 삽입":"Crossmember insertion", "삽입 저항 감지 · 팔 후퇴":"Insertion resistance · arm retracts",
+  "고정핀 삽입":"Inserting locking pins", "연결부 인출 저항 확인":"Checking retention", "버클 삽입":"Inserting buckles",
+  "버클 잠금":"Locking buckles", "지지 패드 접근":"Bringing support pads into position", "스트랩 장력 확인":"Checking strap tension",
+  "인양":"Lifting", "하중 유지":"Holding the load", "장력 상실 · 하강":"Loss of tension · lowering", "연결부 정렬 대기":"Crossmember alignment required",
+  "고정핀 확인 실패":"Locking pin check failed", "버클 삽입 미완료":"Buckle not seated", "버클 잠금 미완료":"Buckle not latched",
+  "스트랩과 매트리스 간섭":"Strap intersects mattress", "장력 부족":"Insufficient tension", "바닥 복귀":"Returned to the floor",
+  "인양 완료":"Lift complete", "무접촉 통과":"Crossed without contact", "문 앞 정지":"Held at the door",
+  "간섭 앞 정지":"Held before the obstruction", "접촉으로 이동 차단":"Contact prevented motion",
   "하중 안정화":"Load settling","바퀴 정렬":"Wheel alignment","수평 회전":"Turning","자세 안정화":"Settling","주행":"Travel",
   "정차":"Stopped","시작 자세":"Starting pose","발끝 인양":"Lifting","받침 레일 진입":"Rail insertion",
   "받침으로 하강":"Lowering onto rails","발끝 회수":"Toe withdrawal","이송 확인":"Transfer check","제동":"Braking",
@@ -40,6 +70,18 @@ const phases:Record<string,string>={
   "무게중심 상승 인양":"CoG hoist lift","4포드 언더라이드 안착":"4-pod underride seat",
   "하차 지점 정렬":"Drop alignment","DF-1 인계 · 포드 분리":"DF-1 takeover & undock","바닥 연착지":"Soft floor touchdown",
   "DF-1 발끝 인출":"DF-1 toe extract","벽 밀착 최종 배치":"Rear-wall tuck-in",
+  "카 대기":"Wait for car","승강기 탑승":"Ride lift","승강기 하차":"Exit lift",
+  "문선 밖 대기":"Held outside hall","문턱 대기":"Held at doorway","후진 이탈":"Back out clear",
+  "바닥 안정화":"Floor rest","타이바 접근":"Approach tie-bar","타이바 삽입 압착":"Insert tie-bar","타이바 핀 잠금":"Lock tie-bar pin","팔 후퇴":"Retract arm",
+  "인출 저항 시험":"Retention pull test","지지 패드 밀착":"Seat support pads",
+  "좌측 버클 접근":"Approach left buckle","좌측 버클 체결":"Seat left buckle","좌측 핀 잠금":"Lock left pin",
+  "우측 버클 접근":"Approach right buckle","우측 버클 체결":"Seat right buckle","우측 핀 잠금":"Lock right pin",
+  "H1 팔 접기":"Stow H1 arm","0.98 m 수직 인양":"0.98 m vertical hoist","91.6° 직립 회전":"91.6° upright tilt","직립 인장 확인":"Upright pull check","기립·체결 확인":"Upright & rigged confirmed",
+  "수평 안전 복귀":"Level safety return","바닥 안전 하강":"Lower to floor","안전 하강 완료":"Safe floor abort",
+  "크래들 벌어짐":"Cradles splayed","매트리스 추락":"Mattress dropped",
+  "승강기 진입":"Drive into lift","승강기 문 닫힘":"Lift door closing","승강기 문 열림":"Lift door opening","후진 하차":"Reverse egress",
+  "문턱·문틈 통과":"Cross sill & doorway","가속 주행":"Cruise speed","전방 모듈 급정지":"Front pair emergency stop","양측 정지 안정화":"All pods stopped","횡방향 충격 부하":"Lateral impulse load",
+  "목적지 통과 완료":"Delivered cleanly","캐리어 쌍 벌어짐":"Carrier pair splayed","적재 하중 불안정":"Load unstable",
 };
 const format=(s:number)=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
@@ -52,7 +94,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=1211";
+    const path="/modular-robot/study-v126.js?v=1213a";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
@@ -82,7 +124,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
       <div ref={host} role="img" aria-label={label} className={c.canvas}/>
       {!view&&(error?<button className={c.retry} onClick={()=>{fail(false);retry(i=>i+1)}}>{t("다시 불러오기","Retry")}</button>:<span role="status">{t("3D 모델 불러오는 중","Loading 3D model")}</span>)}
       {view&&<>
-        {duration>0&&!asset.startsWith("p0/")&&<div className={c.camera}>
+        {duration>0&&!asset.startsWith("p0/")&&!asset.startsWith("obstacles/")&&<div className={c.camera}>
           <button aria-pressed={wide} onClick={()=>{view.wide(!wide);setWide(!wide)}}>{t("전체 경로","Overview")}</button>
           <button aria-pressed={walls} onClick={()=>{view.walls(!walls);setWalls(!walls)}}>{t("벽 전체","Full walls")}</button>
         </div>}

@@ -202,7 +202,10 @@ test('move-v123.js info.sense computes 609-ray front, 2 sides, 6-layer guard pla
     assert.equal(start.scan.sides.length, 2);
     assert.equal(start.scan.guard.length, 6);
     for (const layer of start.scan.guard) assert.equal(layer.length, 181);
-    assert.equal(start.decision.mode, 'BEDROOM_EXIT');
+    assert.equal(start.decision.mode, 'FLOOR_PICKUP');
+    assert.equal(start.decision.activeSource, 'illustration');
+    const bedroom = info.chapters.find(chapter => chapter.action === 'bedroom');
+    assert.equal(info.sense(bedroom.time + .1).decision.mode, 'BEDROOM_EXIT');
     assert.ok(start.decision.summaryKo.length > 0 && start.decision.summaryEn.length > 0);
     assert.ok(start.timeline.length > 0);
 

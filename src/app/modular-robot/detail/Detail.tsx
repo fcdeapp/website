@@ -48,7 +48,7 @@ export default function Detail(){
       [t("구성","Plan"),"ID",t("품명","Part"),t("수량","Qty"),t("단가","Unit"),t("통화","Currency"),t("적용 환율","Rate"),t("세전 소계(원)","Line KRW"),t("단가 근거","Basis"),t("조달 후보","Source"),"URL",t("확인 사항","Check")],
       ...lines.map(i=>[plan,i.id,title(i),i.qty,i.revised?Number(prices[i.id]):i.unit,i.revised?"KRW":i.currency,i.revised?1:i.rate*(fx&&i.currency!=="KRW"?1.1:1),i.total,basis(i),vendor(i),link(i),en?parts[i.id][1]:i.note]),
       ...[net,tax,total].map((v,k)=>[plan,"",[t("세전","Net"),t("세금 예비비","Tax allowance"),t("예상 합계","Total")][k],"","","KRW","",v]),
-      [sheet.date,t("1.2.6 가격표 기준 · 1.2.8 추가 전장과 DF-1 독립 전원, 1.2.10 가드 센서·카메라 추가분, 가공 변경, 외주 조립, 시험과 인증 비용 별도","1.2.6 estimate. Excludes 1.2.8 electronics, DF-1 power, 1.2.10 guard sensor/camera additions, machining changes, outsourced assembly, testing and certification.")],
+      [sheet.date,t("1.2.6 가격표 기준 · 1.2.8 추가 전장과 DF-1 독립 전원, 1.2.10 가드 센서·카메라 추가분, 1.2.13-a H1 자율 체결 기구·스트랩·소켓, 가공 변경, 외주 조립, 시험과 인증 비용 별도","1.2.6 estimate. Excludes 1.2.8 electronics, DF-1 power, 1.2.10 guard sensor/camera additions, 1.2.13-a H1 autonomous rigging hardware, machining changes, outsourced assembly, testing and certification.")],
     ];
     const content=fields.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(",")).join("\r\n");
     const a=document.createElement("a");
@@ -82,7 +82,7 @@ export default function Detail(){
               {sheet.plans.map(p=><option key={p.id} value={p.id}>{p.id} · {options[p.id][+en]}</option>)}
             </select>
           </label>
-          <small>{sheet.date} · {t("서울 도착 기준 1.2.6 추산 · 1.2.8·1.2.10 전장·센서와 조립비 별도","Estimated delivery to Seoul (1.2.6 base) · 1.2.8/1.2.10 electronics, sensors and assembly excluded")}</small>
+          <small>{sheet.date} · {t("서울 도착 기준 1.2.6 추산 · 1.2.8~1.2.13-a 전장·센서·H1 자율 체결 기구와 조립비 별도","Estimated delivery to Seoul (1.2.6 base) · 1.2.8–1.2.13-a electronics, sensors, H1 rigging hardware and assembly excluded")}</small>
         </div>
         <Image priority unoptimized src={images+"view-set_S.webp"} alt={t("레일 두 개를 받치는 구동 모듈 네 대","Four drive pods under two load rails")} width={1500} height={1000}/>
       </section>

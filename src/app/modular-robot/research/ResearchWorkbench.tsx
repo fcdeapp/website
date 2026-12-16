@@ -174,6 +174,21 @@ export default function ResearchWorkbench() {
         },
       },
       {
+        id: "v1213a",
+        label: "v1.2.13-a",
+        buildText: () =>
+          JSON.stringify({
+            version: bench.v1213a.version,
+            passed: `${bench.v1213a.passed}/${bench.v1213a.runs}`,
+            direction: bench.v1213a.direction,
+            byCategory: bench.v1213a.byCategory,
+            verification: bench.v1213a.verification,
+            limits: bench.v1213a.limits,
+            obstacleDatasets: bench.obstacleDatasets,
+            limitations: bench.v1213a.limitations,
+          }),
+      },
+      {
         id: "v1211",
         label: "v1.2.11",
         buildText: () =>
@@ -280,7 +295,7 @@ export default function ResearchWorkbench() {
           <Link href="/modular-robot" className={s.brand}>
             DEULSO <span>RESEARCH STUDIO</span>
           </Link>
-          <span className={s.verTag}>v1.2.11 · LAB</span>
+          <span className={s.verTag}>v1.2.13-a · LAB</span>
         </div>
         <nav className={s.navRow}>
           <Link href="/modular-robot">{t("연구 홈", "Overview")}</Link>
