@@ -17,7 +17,7 @@ import {cameraRig} from './sight.js';
 import {simulate,crossing,planRealisticObstacles} from './autonomy.js';
 import {p0Index,loadP0} from './p0.js';
 import {ladder,unpack} from './mechanics-v125.js';
-import {createHelperH1} from './helper-h1.js';
+import {createHelperH1} from './helper-h1.js?v=1211d';
 
 // v0.6.0 interface.json C/F, vehicle lengths and reference rear axles (m).
 // Only 03–05 passed the upright bed test at the 20 mm bridge setting.
@@ -622,12 +622,13 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const scratch=Array.from({length:16},()=>new T.Group());
   const approachAxis=new T.Vector3(0,1,0),approachQuat=new T.Quaternion(),podFwd=new T.Vector3(),splitAxisX=new T.Vector3();
   const isWheel=i=>i>2&&i<14&&i%3!==2;
-  const roomWallsOnly=boxes=>boxes.filter(b=>{
-    if(b.max.z<0.08||b.min.z>1.45)return false;
-    if((b.max.z-b.min.z)<0.06&&(b.max.x-b.min.x)>2.0)return false;
+  const roomWallsOnly=(boxes,floorZ=0)=>boxes.filter(b=>{
+    const z0=b.min.z-floorZ,z1=b.max.z-floorZ;
+    if(z1<0.08||z0>1.45)return false;
+    if((z1-z0)<0.06&&(b.max.x-b.min.x)>2.0)return false;
     return true;
   });
-  function computeSplitClearance(sampleFn,sampleAt,boxes){
+  function computeSplitClearance(sampleFn,sampleAt,boxes,floorZ=0){
     sampleFn(scratch,sampleAt);
     const frame=scratch[1];
     const cx=frame.position.x,cy=frame.position.y;
@@ -635,7 +636,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     if(splitAxisX.lengthSq()<1e-6)splitAxisX.set(1,0,0);
     else splitAxisX.normalize();
     const ux=splitAxisX.x,uy=splitAxisX.y,vx=-uy,vy=ux;
-    const walls=roomWallsOnly(boxes);
+    const walls=roomWallsOnly(boxes,floorZ);
     const sweepEnd=sign=>{
       let maxClear=0;
       for(let step=1;step<=28;step++){
@@ -662,7 +663,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     };
     return [sweepEnd(-1),sweepEnd(1)];
   }
-  function computeHelperSide(sampleFn,sampleAt,boxes){
+  function computeHelperSide(sampleFn,sampleAt,boxes,floorZ=0){
     sampleFn(scratch,sampleAt);
     const frame=scratch[1];
     const cx=frame.position.x,cy=frame.position.y,cz=frame.position.z;
@@ -671,7 +672,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     else splitAxisX.normalize();
     const ux=splitAxisX.x,uy=splitAxisX.y,vx=-uy,vy=ux;
     const yaw=Math.atan2(uy,ux);
-    const walls=roomWallsOnly(boxes);
+    const walls=roomWallsOnly(boxes,floorZ);
     const sweepSide=sign=>{
       let maxClear=0;
       for(let step=1;step<=49;step++){
@@ -702,10 +703,10 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     const ly=sign*(0.78+clamp(bestClear-0.05,0.26,0.34));
     return {cx,cy,cz,yaw,ux,uy,vx,vy,sign,ly,bestClear};
   }
-  const originSplit=computeSplitClearance((b,at)=>first.sample(b,at),0,firstBoxes);
-  const destSplit=computeSplitClearance((b,at)=>entry.sample(b,at),entry.unrigStart,lastBoxes);
-  const originHelper=computeHelperSide((b,at)=>first.sample(b,at),0,firstBoxes);
-  const destHelper=computeHelperSide((b,at)=>entry.sample(b,at),entry.unrigStart,lastBoxes);
+  const originSplit=computeSplitClearance((b,at)=>first.sample(b,at),0,firstBoxes,first.offset[2]);
+  const destSplit=computeSplitClearance((b,at)=>entry.sample(b,at),entry.unrigStart,lastBoxes,last.offset[2]);
+  const originHelper=computeHelperSide((b,at)=>first.sample(b,at),0,firstBoxes,first.offset[2]);
+  const destHelper=computeHelperSide((b,at)=>entry.sample(b,at),entry.unrigStart,lastBoxes,last.offset[2]);
   function indexRigSplitParts(bodies){
     const leftFrame=[],rightFrame=[],leftCradle=[],rightCradle=[];
     let tie=null;
