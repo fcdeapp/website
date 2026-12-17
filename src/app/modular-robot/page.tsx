@@ -119,15 +119,6 @@ export default function Page() {
           >
             EN
           </button>
-          <a
-            href="/modular-robot/Deulso_IR_2026.12.pdf"
-            download="DEULSO_IR_2026.12.pdf"
-            className={s.irLink}
-            title={lang === "en" ? "Download IR Deck (PDF)" : "IR 자료 다운로드 (PDF)"}
-            aria-label={lang === "en" ? "Download IR Deck (PDF)" : "IR 자료 다운로드 (PDF)"}
-          >
-            IR
-          </a>
         </div>
         <button
           className={s.menuButton}

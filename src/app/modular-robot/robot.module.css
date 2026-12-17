@@ -729,22 +729,6 @@
 .language button[aria-pressed="true"] {
   color: var(--ink);
 }
-.irLink {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 0 6px 10px;
-  margin-left: 2px;
-  border-left: 1px solid var(--rule);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  opacity: 0.72;
-  transition: color 0.2s, opacity 0.2s;
-}
-.irLink:hover {
-  color: var(--ink);
-  opacity: 1;
-}
 .details {
   max-width: 1440px;
   margin: auto;

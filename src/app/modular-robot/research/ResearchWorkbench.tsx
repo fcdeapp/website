@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Layers, PanelRightClose, PanelRightOpen, Play, RotateCcw, Sliders } from "lucide-react";
+import { ChevronDown, Layers, PanelRightClose, PanelRightOpen, Play, RotateCcw, Sliders } from "lucide-react";
 import Link from "next/link";
 import bench from "../_data/research_bench.json";
 import v1210 from "../_data/v1210.json";
 import detailJson from "../_data/detail.json";
+import { irDownload } from "../_components/HeaderNav";
 import Study1214a from "../_components/Study1214a";
 import Study1215 from "../_components/Study1215";
 import Study1216 from "../_components/Study1216";
@@ -318,15 +319,13 @@ export default function ResearchWorkbench() {
           <button type="button" className={s.langBtn} onClick={() => changeLanguage(en ? "ko" : "en")}>
             {en ? "한국어" : "EN"}
           </button>
-          <a
-            href="/modular-robot/Deulso_IR_2026.12.pdf"
-            download="DEULSO_IR_2026.12.pdf"
-            className={s.irLink}
-            title={t("IR 자료 다운로드 (PDF)", "Download IR Deck (PDF)")}
-            aria-label={t("IR 자료 다운로드 (PDF)", "Download IR Deck (PDF)")}
-          >
-            IR
-          </a>
+          <details className={s.resources}>
+            <summary className={s.langBtn}>{t("자료", "Resources")} <ChevronDown size={12} aria-hidden="true" /></summary>
+            <a href={irDownload.href} download={irDownload.download}
+              onClick={event => event.currentTarget.parentElement?.removeAttribute("open")}>
+              {t(irDownload.labelKo, irDownload.labelEn)} <small>PDF</small>
+            </a>
+          </details>
         </nav>
       </header>
 

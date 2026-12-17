@@ -81,21 +81,42 @@
   color: var(--ink);
 }
 
-.navRow .irLink {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 450;
-  color: var(--muted);
-  opacity: 0.72;
-  padding-left: 10px;
-  border-left: 1px solid var(--rule);
-  letter-spacing: 0.04em;
-  transition: color 0.2s, opacity 0.2s;
+.resources {
+  position: relative;
 }
 
-.navRow .irLink:hover {
-  color: var(--ink);
-  opacity: 1;
+.resources summary {
+  list-style: none;
+}
+
+.resources summary::-webkit-details-marker {
+  display: none;
+}
+
+.resources:not([open]) a {
+  display: none;
+}
+
+.resources a {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.resources a:hover,
+.resources a:focus-visible {
+  background: var(--surface-subtle);
+}
+
+.resources small {
+  padding-left: 4px;
+  color: var(--muted);
 }
 
 .langBtn,
@@ -1921,6 +1942,12 @@
 @media (max-width: 640px) {
   .topbar {
     padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .navRow {
+    flex-wrap: wrap;
+    gap: 8px 12px;
   }
   .verTag {
     display: none;

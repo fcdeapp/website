@@ -11,6 +11,16 @@ type NavItem = {
   descKo: string;
   descEn: string;
   samePageHash?: boolean;
+  download?: string;
+};
+
+export const irDownload = {
+  href: "/modular-robot/Deulso_IR_2026.12.pdf",
+  download: "DEULSO_IR_2026.12.pdf",
+  labelKo: "IR 자료",
+  labelEn: "IR deck",
+  descKo: "PDF 다운로드",
+  descEn: "Download PDF",
 };
 
 type NavGroup = {
@@ -45,7 +55,6 @@ export default function HeaderNav({
     if (!menuOpen) setActiveGroup(null);
   }, [menuOpen]);
   useEffect(() => {
-    if (!home) return;
     const closeOutside = (event: PointerEvent) => {
       if (!nav.current?.contains(event.target as Node)) setActiveGroup(null);
     };
@@ -54,7 +63,7 @@ export default function HeaderNav({
       document.removeEventListener("pointerdown", closeOutside);
       clearTimeout(closeTimer.current);
     };
-  }, [home]);
+  }, []);
   const en = lang === "en";
   const t = (ko: string, eng: string) => (en ? eng : ko);
   const query = en ? "?lang=en" : "";
@@ -122,6 +131,7 @@ export default function HeaderNav({
           descEn: "Version history and experiment archive",
           samePageHash: currentPage === "home",
         },
+        irDownload,
       ],
     },
     {
@@ -201,43 +211,45 @@ export default function HeaderNav({
       className={home ? `${s.nav} ${s.navOpen} ${s.homeNav}` : menuOpen ? s.navOpen : s.nav}
       data-menu-open={home ? menuOpen : undefined}
       onBlur={event => {
-        if (home && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setActiveGroup(null);
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setActiveGroup(null);
       }}
       onKeyDown={event => {
-        if (!home || event.key !== "Escape" || !activeGroup) return;
+        if (event.key !== "Escape" || !activeGroup) return;
         event.preventDefault();
         event.currentTarget.querySelector<HTMLButtonElement>(`[aria-controls="header-menu-${activeGroup.id}"]`)?.focus();
         setActiveGroup(null);
       }}>
       {groups.map((group) => {
+        const disclosure = home || (group.id === "trials" && !menuOpen);
         const open = activeGroup?.id === group.id;
         const contents = <><span>{t(group.labelKo, group.labelEn)}</span>
           <ChevronDown size={12} className={s.navChevron} aria-hidden="true" /></>;
-        return <div key={group.id} className={s.navGroup} data-group-open={home ? open : undefined}
+        return <div key={group.id} className={s.navGroup} data-group-open={disclosure ? open : undefined}
           onPointerEnter={event => {
-            if (!home || event.pointerType !== "mouse" || !matchMedia("(min-width:930px)").matches) return;
+            if (!disclosure || event.pointerType !== "mouse" || !matchMedia("(min-width:930px)").matches) return;
             clearTimeout(closeTimer.current);
             setActiveGroup(current => current?.source === "button" ? current : {id: group.id, source: "pointer"});
           }}
           onPointerLeave={event => {
-            if (!home || event.pointerType !== "mouse") return;
+            if (!disclosure || event.pointerType !== "mouse") return;
             clearTimeout(closeTimer.current);
             closeTimer.current = setTimeout(() => {
               setActiveGroup(current => current?.id === group.id && current.source === "pointer" ? null : current);
             }, 120);
           }}>
-          {home ? <button type="button" className={s.navTrigger} aria-controls={`header-menu-${group.id}`} aria-expanded={open}
+          {disclosure ? <button type="button" className={s.navTrigger} aria-controls={`header-menu-${group.id}`} aria-expanded={open}
             onClick={() => setActiveGroup(current => current?.id === group.id && current.source === "button"
               ? null : {id: group.id, source: "button"})}>
             {contents}
           </button> : <a href={group.href} className={s.navTrigger} onClick={() => handleNavigate(group.samePageHash)}>{contents}</a>}
-          <div className={s.navMenuWrap} id={home ? `header-menu-${group.id}` : undefined}
-            aria-hidden={home ? !open : undefined} inert={home ? !open : undefined}>
+          <div className={s.navMenuWrap} id={disclosure ? `header-menu-${group.id}` : undefined}
+            aria-hidden={disclosure ? !open : undefined} inert={disclosure ? !open : undefined}>
             <div className={s.navMenu}>
               {group.items.map((item) => (
                 <a
                   key={item.href + item.labelEn}
                   href={item.href}
+                  download={item.download}
                   className={s.navItem}
                   onClick={() => handleNavigate(item.samePageHash)}
                 >

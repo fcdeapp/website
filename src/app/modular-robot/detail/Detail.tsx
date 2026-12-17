@@ -69,7 +69,7 @@ export default function Detail(){
         menuOpen={menu}
         onCloseMenu={()=>toggle(false)}
       />
-      <div className={s.language}>{["KO","EN"].map((l,i)=><button key={l} aria-pressed={+en===i} onClick={()=>lang(!!i)}>{l}</button>)}<a href="/modular-robot/Deulso_IR_2026.12.pdf" download="DEULSO_IR_2026.12.pdf" className={s.irLink} title={t("IR 자료 다운로드 (PDF)","Download IR Deck (PDF)")} aria-label={t("IR 자료 다운로드 (PDF)","Download IR Deck (PDF)")}>IR</a></div>
+      <div className={s.language}>{["KO","EN"].map((l,i)=><button key={l} aria-pressed={+en===i} onClick={()=>lang(!!i)}>{l}</button>)}</div>
       <button className={s.menuButton} onClick={()=>toggle(!menu)} aria-expanded={menu} aria-label={t("메뉴","Menu")}>{menu?<X size={18}/>:<Menu size={18}/>}</button>
     </header>
     <main className={c.main}>
