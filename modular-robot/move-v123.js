@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js';
 import {architecturalMaterial,equipmentMaterial,surface} from './surfaces.js';
-import {camera,createRig,positionRig,recording,readRoom} from './journey-v121.js';
+import {camera,createRig,positionRig,recording,readRoom} from './journey-v121.js?fix=arrival';
 import {studioRig,groundWheels} from './studio-rig.js';
 import {dressBed} from './bed-finish.js';
 import {finishTruck,finishLadder} from './vehicle-finish.js';
@@ -10,11 +10,11 @@ import {buildTruck,loadModel} from './truck-v122.js';
 import {entranceModel,gateData,entranceTrack,entranceShot} from './entrance-v126.js';
 import {truckDrive} from './truck-drive.js';
 import {landingPlan,walkToLift,buildLobby} from './lobby-v129.js';
-import {planBedroomEntry} from './bedroom-entry.js';
+import {planBedroomEntry} from './bedroom-entry.js?fix=arrival';
 import {districtPass} from './district-v125.js';
 import {aerialData,aerialModel} from './aerial-v126.js';
 import {cameraRig} from './sight.js';
-import {simulate,crossing,planRealisticObstacles} from './autonomy.js?v=1218';
+import {simulate,crossing,planRealisticObstacles} from './autonomy.js?v=1218&fix=arrival';
 import {p0Index,loadP0} from './p0.js';
 import {obstacleIndex,loadDriveObstacle} from './obstacles.js';
 import {ladder,unpack} from './mechanics-v125.js';
@@ -35,6 +35,7 @@ export const fleet={
 const {lerp}=T.MathUtils;
 const clamp=(v,low=0,high=1)=>T.MathUtils.clamp(v,low,high);
 const smooth=t=>t*t*(3-2*t);
+const angleBetween=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const defaultTruck='03_mighty_24_high';
 const rigActions=new Set(['rigConnect','rigLeft','rigRight','helperRigging']);
 const sensorHeights=[.035,.085,.186,.44,1.22,1.76];
@@ -45,12 +46,22 @@ const makeFan=(n,deg)=>Array.from({length:n},(_,i)=>{
 const frontRays=makeFan(609,76),guardRays=makeFan(181,90);
 
 function roomStaticBoxes(record){
-  const [ox,oy,oz]=record.offset,rows=record.location.walls.concat(record.location.doors);
+  return placedBoxes(record.location.walls.concat(record.location.doors),record);
+}
+
+function placedBoxes(rows,record){
+  const [ox,oy,oz]=record.offset;
+  const turn=(record.yaw??0)*Math.PI/180,c=Math.cos(turn),s=Math.sin(turn);
   const out=[];
   for(const row of rows){
     const b=bounds(row);
     if(b.z1<=.005||b.z0>=2.6)continue;
-    out.push({min:{x:b.x0+ox,y:b.y0+oy,z:b.z0+oz},max:{x:b.x1+ox,y:b.y1+oy,z:b.z1+oz},actor:null,
+    let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+    for(const x of [b.x0,b.x1])for(const y of [b.y0,b.y1]){
+      const u=x*c-y*s,v=x*s+y*c;
+      x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v);
+    }
+    out.push({min:{x:x0+ox,y:y0+oy,z:b.z0+oz},max:{x:x1+ox,y:y1+oy,z:b.z1+oz},actor:null,
       reason:row[0].startsWith('D41_')?'door':'structure'});
   }
   return out;
@@ -117,6 +128,7 @@ const apron=-46+8.858239;
 const liftX=-4.95, liftY=apron+3.62, upper=3.2;
 const stations=[[3.04,4.754,12],[liftX-18.59,apron-.52,upper]];
 const landingDoorY=liftY-1.32;
+const guideMouth=[liftX,landingDoorY-.54];
 // A site's lift as journey/v1220/lifts.json gives it: interior car width,
 // depth and height and the door opening (v1.2.6 model measurements, not a
 // field survey). Without a profile the 1.2.6-1.2.19 illustrative car is used.
@@ -129,27 +141,161 @@ const isLiftAction=action=>['waitLift','board','doors','elevator','exit'].includ
 // H1 plan radius (corner of its 0.53 x 0.50 m footprint) and the gap it keeps
 // from the unloading platform, the ramps and the truck.
 const H1_RADIUS=.41,H1_STAND_CLEAR=.15;
+const H1_SPEED=1,H1_TURN_SPEED=1.65;
+const h1Point=(x,y,z,yaw)=>({x,y,z,yaw,distance:0,visible:true});
+
+function groundGuide(plan){
+  const steps=[];
+  walkToLift((action,seconds,delta)=>steps.push({action,seconds,delta}),plan);
+  const [bx,by]=plan.bay;
+  const first=steps.find(({delta})=>Math.hypot((delta.x??bx)-bx,(delta.y??by)-by)>.3)?.delta;
+  const dx=(first?.x??bx)-bx,dy=(first?.y??plan.door[1])-by,d=Math.hypot(dx,dy)||1;
+  const initWalkUx=dx/d,initWalkUy=dy/d;
+  const destStandOff=Math.abs(initWalkUx)*1.4+Math.abs(initWalkUy)*1.42+H1_RADIUS+H1_STAND_CLEAR;
+  return {steps,start:h1Point(bx+initWalkUx*destStandOff,by+initWalkUy*destStandOff,plan.grade,Math.atan2(dy,dx)),
+    dx:initWalkUx,dy:initWalkUy,standOff:destStandOff};
+}
 
 function solidAt(x,y,z,hx,hy,hz,reason){
   return {min:{x:x-hx,y:y-hy,z:z-hz},max:{x:x+hx,y:y+hy,z:z+hz},reason};
 }
 
+const unitScale=new T.Vector3(1,1,1);
+function loadSolids(bodies){
+  const on=(box,body)=>({...box,inverse:new T.Matrix4().compose(body.position,body.quaternion,unitScale).invert()});
+  return [on(solidAt(0,0,.016,1.046,.783,.256,'bed'),bodies[15]),
+    ...[2,5,8,11].map(i=>on(solidAt(0,0,0,.17,.129,.06,'structure'),bodies[i]))];
+}
+
+export function arrivalClearance(record,parts,solids){
+  const bodies=Array.from({length:16},()=>new T.Group());
+  const rig=parts.map(([i,type,,center,half,q])=>{
+    const r=new T.Vector3(...(type===6?half:[half[0],half[0],type===5?half[1]:half[0]]));
+    return {i,box:new T.Box3(r.clone().negate(),r),
+      local:new T.Matrix4().compose(new T.Vector3(...center),new T.Quaternion(q[1],q[2],q[3],q[0]).normalize(),unitScale)};
+  });
+  const matrix=new T.Matrix4(),partBox=new T.Box3();
+  const bodyMatrices=bodies.map(()=>new T.Matrix4());
+  const cells=new Map(),cache=new Map();
+  for(const b of solids){
+    for(let x=Math.floor(b.min.x);x<=Math.floor(b.max.x);x++){
+      for(let y=Math.floor(b.min.y);y<=Math.floor(b.max.y);y++){
+        const key=x+','+y;
+        if(!cells.has(key))cells.set(key,[]);
+        cells.get(key).push(b);
+      }
+    }
+  }
+  return (pose,extra=[])=>{
+    const key=[pose.x,pose.y,pose.z,pose.yaw,pose.axis,pose.roll,pose.cabin,pose.doors].join();
+    if(cache.has(key))return cache.get(key);
+    positionRig(bodies,record,record,pose,1);
+    for(let i=1;i<=15;i++)bodyMatrices[i].compose(bodies[i].position,bodies[i].quaternion,unitScale);
+    for(const {i,box,local} of rig){
+      partBox.copy(box).applyMatrix4(matrix.multiplyMatrices(bodyMatrices[i],local));
+      if(extra.some(b=>partBox.intersectsBox(b))){cache.set(key,false);return false;}
+      for(let x=Math.floor(partBox.min.x);x<=Math.floor(partBox.max.x);x++){
+        for(let y=Math.floor(partBox.min.y);y<=Math.floor(partBox.max.y);y++){
+          if(cells.get(x+','+y)?.some(b=>partBox.intersectsBox(b))){cache.set(key,false);return false;}
+        }
+      }
+    }
+    cache.set(key,true);
+    return true;
+  };
+}
+
 function liftSolids(p,g=liftGeometry()){
-  return [-1,1].flatMap(side=>[0,upper].flatMap(h=>[
+  const carFront=liftY-1.11,mid=carFront+g.d/2;
+  const doors=[-1,1].flatMap(side=>[0,upper].flatMap(h=>[
     solidAt(landingDoorX(side,h,p,g),landingDoorY,h+g.dh/2,g.dw/4,.03,g.dh/2,'door'),
     solidAt(liftX+side*(g.dw/2+.28),landingDoorY,h+(g.dh+.33)/2,.28,.07,(g.dh+.33)/2,'structure'),
   ]));
+  return [...doors,
+    ...[-1,1].map(side=>solidAt(liftX+side*(g.w/2+.04),mid,p.cabin+g.h/2,.04,g.d/2,g.h/2,'car')),
+    solidAt(liftX,carFront+g.d+.03,p.cabin+g.h/2,g.w/2,.04,g.h/2,'car')];
 }
 
-export function roomRecord(frames,room,info,index) {
+export function roomRecord(frames,room,info,index,place) {
   const trace=new Float32Array(frames);
+  if(place)return recording(trace,room,info,place.offset,place.yaw);
   const [x,y,z]=stations[index];
   return recording(trace,room,info,[x-trace.at(-105),y-trace.at(-104),z]);
 }
 
+// The destination's own floor (journey/v1220/routes/<site>.json, site frame of
+// v1.2.6): turn it so the site's lift door faces the scene's car (-y) and shift
+// it so the door face lies on the landing door line, one storey up. The bedroom
+// recording, the arrival path and the corridor colliders share this placement.
+export function placeArrival(route){
+  const turn=route.yaw*Math.PI/180,c=Math.cos(turn),s=Math.sin(turn);
+  const at=([x,y])=>[x*c-y*s,x*s+y*c];
+  const [ax,ay]=at(route.anchor);
+  const offset=[liftX-ax,landingDoorY-ay,upper];
+  return {yaw:route.yaw,offset,path:route.path.map(p=>{const [x,y]=at(p);return [x+offset[0],y+offset[1]];})};
+}
+
+// H1 takes the same doorway and corridor waypoints first. A small detour
+// around a jamb is allowed only when the complete turn and drive are clear.
+export function planUpperGuide(points,blocked,parkingBlocked){
+  let pose=h1Point(...points[0],upper,-Math.PI/2);
+  const route=[pose];
+  const legClear=(from,x,y)=>{
+    const yaw=Math.atan2(y-from.y,x-from.x),turn=angleBetween(from.yaw,yaw);
+    const steps=Math.max(1,Math.ceil(Math.abs(turn)/.08));
+    for(let i=0;i<=steps;i++)if(blocked({...from,yaw:from.yaw+turn*i/steps}))return null;
+    const n=Math.max(1,Math.ceil(Math.hypot(x-from.x,y-from.y)/.04));
+    for(let i=1;i<=n;i++)if(blocked({...from,x:lerp(from.x,x,i/n),y:lerp(from.y,y,i/n),yaw}))return null;
+    return {...from,x,y,yaw};
+  };
+  const offsets=[[0,0]];
+  for(const d of [.12,.24,.38,.56,.78])for(let k=0;k<8;k++)offsets.push([d*Math.cos(k*Math.PI/4),d*Math.sin(k*Math.PI/4)]);
+  let reached=true;
+  function getNext(from,x,y){
+    for(const [dx,dy] of offsets){
+      if(Math.hypot(x+dx-from.x,y+dy-from.y)<.05)continue;
+      const q=legClear(from,x+dx,y+dy);
+      if(q)return q;
+    }
+    return null;
+  }
+  for(const [x,y] of points.slice(1)){
+    if(Math.hypot(x-pose.x,y-pose.y)<.05)continue;
+    let next=getNext(pose,x,y);
+    if(!next){
+      // Check intermediate points along a long segment so a single grip or
+      // jamb can be bypassed without changing to another apartment's route.
+      const start=pose,length=Math.hypot(x-pose.x,y-pose.y);
+      const count=Math.ceil(length/.64);
+      for(let k=1;k<=count;k++){
+        next=getNext(pose,lerp(start.x,x,k/count),lerp(start.y,y,k/count));
+        if(!next)break;
+        pose=next;
+        route.push(pose);
+      }
+      if(!next){reached=false;break;}
+      continue;
+    }
+    pose=next;
+    route.push(pose);
+  }
+  // Park beside the route if possible. Work back from the bedroom so a
+  // blocked bedroom or a tight last turn does not park H1 under the bed.
+  for(let i=route.length-1;i>=0;i--){
+    const a=route[i];
+    for(const [dx,dy] of offsets){
+      const next=dx||dy?legClear(a,a.x+dx,a.y+dy):a;
+      if(next&&!blocked(next)&&!parkingBlocked(next)){
+        return {upper:[...route.slice(1,i+1),next].map(p=>[p.x,p.y]),reached:reached&&i===route.length-1};
+      }
+    }
+  }
+  return {upper:route.slice(1).map(p=>[p.x,p.y]),reached:false};
+}
+
 // A single seekable clock drives the bed, wheels, door leaves, platforms,
 // truck, camera and map. Source recordings and planned segments are labeled separately.
-export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],station,destination,lift) {
+export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],station,destination,lift,arrivalPath,guidePlan) {
   const {deck,sill,cargo}=spec;
   const berth=station?.y??-7.3;
   const plan=landingPlan(destination,liftX,liftY);
@@ -158,14 +304,74 @@ export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],stat
   const loadX=station?.loadX??xBay;
   const lowered=station?.bottom.z??deck;
   let pose={...start,source:1,destination:0,angle:-.75,range:6.6,elevation:0,
-    outbound:0,inbound:0,departure:0,approach:0,table:0,sled:0,truck:startY,bay:loadX,showLoad:1,lower:lowered,rear:cargo?1:0,bridge:0,platform:deck,cabin:0,doors:0,portal:0,heading:1,grade:0};
-  let time=0;
+    outbound:0,inbound:0,departure:0,approach:0,table:0,sled:0,truck:startY,bay:loadX,showLoad:1,lower:lowered,rear:cargo?1:0,bridge:0,platform:deck,cabin:0,doors:0,portal:0,heading:1,grade:0,upperRevealed:0,arrivalFloor:0};
+  let time=0,guide=null,corridorBlocked=false;
   const segments=[];
-  function go(action,seconds,delta) {
+  function go(action,seconds,delta,helper) {
     const next={...pose,...delta};
-    segments.push({action,time,seconds,from:pose,to:next});
+    const nextGuide=guide&&{...guide,...helper};
+    segments.push({action,time,seconds,from:pose,to:next,guide,nextGuide});
     time+=seconds;
     pose=next;
+    guide=nextGuide;
+  }
+  function turnGuide(action,yaw){
+    const turn=angleBetween(guide.yaw,yaw);
+    if(Math.abs(turn)>1e-6)go(action,1.5*Math.abs(turn)/H1_TURN_SPEED,{}, {yaw:guide.yaw+turn,focus:1});
+  }
+  function driveGuide(action,x,y){
+    const dx=x-guide.x,dy=y-guide.y,d=Math.hypot(dx,dy);
+    if(d<1e-6)return;
+    turnGuide(action,Math.atan2(dy,dx));
+    go(action,1.5*d/H1_SPEED,{}, {x,y,distance:guide.distance+d,focus:1});
+  }
+  function skipGuide(action,x,y,z,yaw){
+    go(action,.70,{}, {visible:false});
+    go(action,1.25,{}, {x,y,z,yaw});
+    go(action,.70,{}, {visible:true});
+  }
+  function floorMove(action,seconds,delta){
+    if(!guidePlan?.canCarry){go(action,seconds,delta);return true;}
+    const from=pose,to={...pose,...delta,arrivalFloor:1};
+    const count=Math.max(1,Math.ceil(Math.hypot(to.x-from.x,to.y-from.y)/.025),Math.ceil(Math.abs(to.yaw-from.yaw)/2));
+    let safe=null,safeFraction=0;
+    for(let i=0;i<=count;i++){
+      const f=i/count;
+      const sample={...to,x:lerp(from.x,to.x,f),y:lerp(from.y,to.y,f),yaw:lerp(from.yaw,to.yaw,f),doors:lerp(from.doors,to.doors,f)};
+      if(!guidePlan.canCarry(sample,liftSolids(sample,geometry))){
+        corridorBlocked=true;
+        if(safeFraction>0&&safe)go(action,Math.max(.3,seconds*safeFraction),safe);
+        return false;
+      }
+      safe=sample;
+      safeFraction=f;
+    }
+    go(action,seconds,to);
+    return true;
+  }
+  function floorHandoff(to){
+    if(pose.showLoad>0){
+      go('corridorStop',1.1,{});
+      go('corridorHandoff',.85,{showLoad:0});
+    }
+    go('corridorHandoff',1.4,{...to,arrivalFloor:1});
+    go('corridorHandoff',.85,{showLoad:1});
+  }
+  function resumeFloor(next,x,y,d){
+    // Stage back on a clear suffix of this leg. Every point between the
+    // staging pose and the waypoint must also clear at the travel heading.
+    const candidate={...pose,...next,z:upper};
+    const n=Math.max(1,Math.ceil(d/.025));
+    let start=1;
+    for(let k=n;k>=0;k--){
+      const f=k/n,q={...candidate,x:lerp(x,next.x,f),y:lerp(y,next.y,f)};
+      if(!guidePlan.canCarry(q,liftSolids(q,geometry)))break;
+      start=f;
+    }
+    if(d*(1-start)>.35){
+      floorHandoff({...candidate,x:lerp(x,next.x,start),y:lerp(y,next.y,start)});
+      floorMove('corridor',.6+d*(1-start)/1.15,next);
+    }
   }
   // The load stays at the last permitted pose until the entire measured
   // room has dissolved. Never animate a continuation through its obstacle.
@@ -207,8 +413,74 @@ export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],stat
   }
   go('platform',1.1,{bridge:0,angle:-3.32+flip});
   go('platform',2.2,{platform:0,z:grade,angle:-2.51+flip});
+  const ground=guidePlan&&groundGuide(plan),geometry=liftGeometry(lift);
+  const waitX=liftX+(destination==='towerpalace'||destination==='eunma'?1.32:-1.32);
+  const waitY=landingDoorY-.76;
+  if(ground){
+    guide={...ground.start,focus:0};
+    go('guideWalk',.7,{}, {focus:1});
+    let {x,y,z}=pose;
+    for(const {action,delta} of ground.steps){
+      const nx=delta.x??x,ny=delta.y??y,nz=delta.z??z;
+      if(delta.portal===1)go('guideWalk',1.2,{portal:1});
+      // The two documented breaks in the lower floor require a separate
+      // handoff, for H1 as well as for the load.
+      if(['levelGap','entryGap'].includes(action)&&(nx!==x||ny!==y||nz!==z)){
+        skipGuide(action,nx,ny,nz,Math.PI/2);
+      }else if(action!=='waitLift'&&(nx!==x||ny!==y)&&
+        (nx-bx)*ground.dx+(ny-by)*ground.dy>ground.standOff-.04){
+        driveGuide('guideWalk',nx,ny);
+      }
+      x=nx;y=ny;z=nz;
+    }
+    driveGuide('guideWalk',waitX,guide.y);
+    driveGuide('guideWalk',waitX,waitY);
+    turnGuide('guideWalk',Math.PI/2);
+    go('guideWalk',1.65,{portal:0}, {focus:0});
+  }
   walkToLift(go,plan);
-  if(liftGeometry(lift).fits){
+  // Where the handed-off load reappears upstairs: on the destination path, a
+  // load length (0.55 m past the landing point) clear of the car door.
+  let pathFrom=0,reappear=null;
+  if(arrivalPath&&!liftGeometry(lift).fits){
+    let need=.55;
+    for(let k=0;k<arrivalPath.length-1;k++){
+      const [ax,ay]=arrivalPath[k],[bx2,by2]=arrivalPath[k+1],len=Math.hypot(bx2-ax,by2-ay);
+      if(len>=need||k===arrivalPath.length-2){
+        const f=Math.min(1,need/Math.max(len,1e-6));
+        reappear={x:ax+(bx2-ax)*f,y:ay+(by2-ay)*f,heading:Math.atan2(by2-ay,bx2-ax)*180/Math.PI};
+        pathFrom=k+1;
+        break;
+      }
+      need-=len;
+    }
+  }
+  if(guide){
+    if(!geometry.fits){
+      go('board',3.3,{x:liftX,y:landingDoorY-1.45,range:7.4});
+      go('board',1.4,{showLoad:0,angle:-1.57});
+    }
+    // H1 rides an empty car. Its approach stays outside the jamb until it
+    // is in line with the opening. The same pose carries through door close
+    // and ascent, then it turns while the car is stopped.
+    go('board',.7,{range:7.4}, {focus:1});
+    const carY=liftY-1.11+geometry.d/2;
+    driveGuide('board',liftX,waitY);
+    driveGuide('board',liftX,carY);
+    go('doors',1.2,{doors:0,portal:0,range:10.3,elevation:-.33});
+    go('elevator',4.8,{cabin:upper,angle:-.65}, {z:upper});
+    go('doors',1.2,{doors:1,range:7.3,elevation:0,upperRevealed:1});
+    turnGuide('exit',-Math.PI/2);
+    driveGuide('exit',...guideMouth);
+    for(const [x,y] of guidePlan.upper)driveGuide('guideHall',x,y);
+    go('guideHall',1.65,{}, {focus:0});
+    if(geometry.fits){
+      go('doors',1.2,{doors:0});
+      go('elevatorReturn',4.8,{cabin:0});
+      go('waitLift',1.45,{doors:1}, {focus:0});
+    }
+  }
+  if(geometry.fits){
     // Keep the upper end clamp in front of the rear handrail throughout
     // the turn. The diagonal pose also leaves room for the landing doors.
     go('board',3.3,{y:liftY-.165,range:6.7});
@@ -217,29 +489,84 @@ export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],stat
     go('elevator',4.2,{cabin:upper,z:upper,angle:-.65});
     go('doors',1.2,{doors:1,range:7.3,elevation:0});
     go('exit',1.4,{x:liftX,y:liftY-.165,yaw:90,angle:-1.57});
-    go('exit',3.3,{y:apron,angle:-2.35});
+    if(!arrivalPath)go('exit',3.3,{y:apron,angle:-2.35});
   }else{
     // The cradle does not fit this site's car (lifts.json). It stops a load
     // length short of the landing doors, leaves the scene while the empty car
     // rides, and returns at the same place on the upper landing: a separate
     // handoff, never a ride through the car walls.
-    go('board',3.3,{x:liftX,y:landingDoorY-1.45,range:7.4});
-    go('board',1.4,{showLoad:0,angle:-1.57});
-    go('doors',1.2,{doors:0,portal:0,range:10.3,elevation:-.33});
-    go('elevator',4.2,{cabin:upper,z:upper,angle:-.65});
-    go('doors',1.2,{doors:1,range:7.3,elevation:0});
-    go('exit',1.4,{showLoad:1,angle:-1.57});
-    go('exit',3.3,{y:apron,yaw:90,angle:-2.35});
+    if(!guide){
+      go('board',3.3,{x:liftX,y:landingDoorY-1.45,range:7.4});
+      go('board',1.4,{showLoad:0,angle:-1.57});
+      go('doors',1.2,{doors:0,portal:0,range:10.3,elevation:-.33});
+      go('elevator',4.2,{cabin:upper,z:upper,angle:-.65});
+      go('doors',1.2,{doors:1,range:7.3,elevation:0});
+    }
+    if(reappear){
+      // Hidden, the load moves to where it reappears on the destination path.
+      let yaw=reappear.heading;
+      while(yaw-pose.yaw>90)yaw-=180;
+      while(yaw-pose.yaw<-90)yaw+=180;
+      const staged={...pose,z:upper,x:reappear.x,y:reappear.y,yaw,arrivalFloor:1};
+      if(guidePlan?.canCarry&&!guidePlan.canCarry(staged,liftSolids(staged,geometry)))corridorBlocked=true;
+      else go('floorTransfer',1.4,{...staged,angle:-.65});
+    }else if(guide)go('floorTransfer',1.4,{z:upper});
+    if(!corridorBlocked)go('exit',1.4,{showLoad:1,angle:-1.57});
+    if(!arrivalPath)go('exit',3.3,{y:apron,yaw:90,angle:-2.35});
   }
-  go('turn',2.1,{yaw:0,doors:0,angle:-1.95});
-  go('corridor',9.5,{x:liftX-16,angle:-.92,range:8.5});
-  go('align',2.8,{...finish,range:7.6});
-  go('receive',1.65,{destination:1,range:6.6,angle:-.75});
+  if(arrivalPath) {
+    // Follow the destination's own floor from the car to the bedroom door. The
+    // load travels lengthwise, turning in place where the path turns. Points
+    // between the load and the car (already passed) are skipped.
+    let {x,y,yaw,angle}=pose,i=pathFrom;
+    let first=true;
+    for(;i<arrivalPath.length;i++){
+      const [px,py]=arrivalPath[i],d=Math.hypot(px-x,py-y);
+      if(d<.05)continue;
+      let heading=Math.atan2(py-y,px-x)*180/Math.PI;
+      while(heading-yaw>90)heading-=180;
+      while(heading-yaw<-90)heading+=180;
+      const turn=heading-yaw;
+      if(Math.abs(turn)>4){
+        angle+=turn*Math.PI/180;
+        if(pose.showLoad>0&&!floorMove('turn',.5+Math.abs(turn)/55,{yaw:heading,angle})){
+          go('corridorStop',1.1,{});
+          go('corridorHandoff',.85,{showLoad:0});
+        }
+        first=false;
+        yaw=heading;
+      }
+      const next={x:px,y:py,yaw,range:8.6,angle:first?angle-.4:angle};
+      if(pose.showLoad>0&&!floorMove(first?'exit':'corridor',.6+d/1.15,next)){
+        go('corridorStop',1.1,{});
+        go('corridorHandoff',.85,{showLoad:0});
+      }
+      if(pose.showLoad<=0)resumeFloor(next,x,y,d);
+      if(first)angle-=.4;
+      first=false;
+      x=px;y=py;
+    }
+    let finalYaw=finish.yaw;
+    while(finalYaw-pose.yaw>180)finalYaw-=360;
+    while(finalYaw-pose.yaw<-180)finalYaw+=360;
+    // A rigid 180° reversal still needs clearance, even when the front
+    // and back of the displayed bed look similar.
+    if(pose.showLoad<=0||!floorMove('align',2.8,{...finish,yaw:finalYaw,range:7.6,angle})){
+      floorHandoff({...finish,range:7.6});
+    }
+    go('receive',1.65,{destination:1,range:6.6,angle});
+  } else {
+    go('turn',2.1,{yaw:0,doors:0,angle:-1.95});
+    go('corridor',9.5,{x:liftX-16,angle:-.92,range:8.5});
+    go('align',2.8,{...finish,range:7.6});
+    go('receive',1.65,{destination:1,range:6.6,angle:-.75});
+  }
   function at(t) {
     const s=segments.find(v=>v.time+v.seconds>t)??segments.at(-1);
     const f=smooth(clamp((t-s.time)/s.seconds));
     const result={action:s.action};
     for (const key in s.from) result[key]=s.from[key]===s.to[key]?s.from[key]:lerp(s.from[key],s.to[key],f);
+    result.arrivalFloor=s.to.arrivalFloor===1;
     // Cross the schematic distance only while the route map fully covers
     // the canvas. The two sampled site runs remain at their exact endpoints.
     if (s.action==='road') {
@@ -250,9 +577,16 @@ export function transfer(start,finish,access=[9,9],spec=fleet[defaultTruck],stat
       if(station)Object.assign(result,station.sample(f));
       result.range+=11*Math.sin(Math.PI*f);
     }
+    if(s.guide){
+      const {guide:a,nextGuide:b}=s;
+      const visible=a.visible&&b.visible || (a.visible!==b.visible&&(b.visible?f>=1:f<1));
+      result.helper={x:lerp(a.x,b.x,f),y:lerp(a.y,b.y,f),z:lerp(a.z,b.z,f),yaw:lerp(a.yaw,b.yaw,f),
+        wheelAngle:lerp(a.distance,b.distance,f)/.05,focus:lerp(a.focus,b.focus,f),visible,
+        reason:visible?null:'handoff'};
+    }
     return result;
   }
-  return {duration:time,segments,at};
+  return {duration:time,segments,at,helperStart:ground?.start,corridorBlocked};
 }
 
 function fade(group) {
@@ -286,6 +620,7 @@ function room(view,record,bodies) {
   group.name='move-room';
   view.scene.add(group);
   group.position.fromArray(record.offset);
+  group.rotation.z=(record.yaw??0)*Math.PI/180;
   const location=record.location;
   const rows=location.walls.concat(location.doors);
   view.location=location;
@@ -423,7 +758,7 @@ function surroundings(view,{track,entrance},name) {
   };
 }
 
-function equipment(view,data,runs,station,spec,source,target,destination,liftProfile) {
+function equipment(view,data,runs,station,spec,source,target,destination,liftProfile,arrivalRoute,arrivalPlace) {
   const {deck,sill}=spec,{loadX,y:berth}=station;
   const plan=landingPlan(destination,liftX,liftY);
   const {bay:[bx,by],heading,grade}=plan;
@@ -542,13 +877,46 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
     block(front,[g.dw+1.12,.16,.33],[liftX,liftY-1.32,h+g.dh+.165],trim);
     block(group,[g.dw+.75,.29,.04],[liftX,liftY-1.245,h-.02],'lift-trim');
   }
-  block(hall,[22.6,4.4,.18],[liftX-9.55,apron+.03,upper-.09],'landing');
-  block(hall,[19.5,.16,2.6],[liftX-11.1,apron+2.2,upper+1.3],wall);
-  block(hall,[22.6,.14,.22],[liftX-9.55,apron-2.1,upper+.11],trim);
-  for (const gap of [-4,-13]) {
-    block(hall,[.16,1.47,2.4],[liftX+gap,apron+1.42,upper+1.2],wall);
-    block(hall,[.16,1.41,.23],[liftX+gap,apron-1.39,upper+.115],trim);
-    block(hall,[.17,1.39,.21],[liftX+gap,apron,upper+2.32],trim);
+  if(arrivalRoute) {
+    // The destination's floor: its 0.5.5 interior colliders near the path from
+    // the lift to the bedroom, placed with the bedroom (placeArrival). The car
+    // and shaft stay the scene's own; the bedroom rows come with the room.
+    const floor=new T.Group();
+    floor.position.fromArray(arrivalPlace.offset);
+    floor.rotation.z=arrivalPlace.yaw*Math.PI/180;
+    hall.add(floor);
+    const rows=arrivalRoute.rows,matrix=new T.Matrix4();
+    const mat=new T.MeshStandardMaterial({roughness:.83,side:T.DoubleSide});
+    mat.clippingPlanes=[view.cut,view.skirting];
+    mat.clipIntersection=true;
+    const walls=new T.InstancedMesh(view.box,mat,rows.length);
+    rows.forEach(([id,[x,y,z],[w,d,h],a],i)=>{
+      matrix.set(a[0]*2*w,a[1]*2*d,a[2]*2*h,x, a[3]*2*w,a[4]*2*d,a[5]*2*h,y, a[6]*2*w,a[7]*2*d,a[8]*2*h,z, 0,0,0,1);
+      walls.setMatrixAt(i,matrix);
+      const top=z+h,low=z-h,door=/(^|:)D4[124]_/.test(id);
+      walls.setColorAt(i,new T.Color(door?(/jamb|header|stop/.test(id)?'#715541':'#cd945b'):top<=.02?'#d8d6cc':low>1.96||top<.14?'#91a39f':'#c9d2cf'));
+    });
+    walls.castShadow=walls.receiveShadow=true;
+    floor.add(walls);
+    // A plain slab under the whole path so no part of the floor is missing.
+    const xs=arrivalRoute.path.map(p=>p[0]),ys=arrivalRoute.path.map(p=>p[1]);
+    const slab=block(floor,[Math.max(...xs)-Math.min(...xs)+4,Math.max(...ys)-Math.min(...ys)+4,.06],
+      [(Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2,-.045],'landing');
+    slab.receiveShadow=true;
+    const trace=new T.Line(new T.BufferGeometry().setFromPoints(arrivalRoute.path.map(([x,y])=>new T.Vector3(x,y,.026))),
+      new T.LineDashedMaterial({color:'#077f76',dashSize:.16,gapSize:.10}));
+    trace.name='arrival-route';
+    trace.computeLineDistances();
+    floor.add(trace);
+  } else {
+    block(hall,[22.6,4.4,.18],[liftX-9.55,apron+.03,upper-.09],'landing');
+    block(hall,[19.5,.16,2.6],[liftX-11.1,apron+2.2,upper+1.3],wall);
+    block(hall,[22.6,.14,.22],[liftX-9.55,apron-2.1,upper+.11],trim);
+    for (const gap of [-4,-13]) {
+      block(hall,[.16,1.47,2.4],[liftX+gap,apron+1.42,upper+1.2],wall);
+      block(hall,[.16,1.41,.23],[liftX+gap,apron-1.39,upper+.115],trim);
+      block(hall,[.17,1.39,.21],[liftX+gap,apron,upper+2.32],trim);
+    }
   }
   // Independently fade the floor and landing screens in front of the car.
   for (const part of [hall,front]) {
@@ -567,7 +935,25 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
       o.material=finishes.get(source);
     });
   }
-  const slide=buildLobby(view,unit,block,colors,plan);
+  const lobbyParts=[];
+  const slide=buildLobby(view,unit,(parent,size,pos,color)=>{
+    const part=block(parent,size,pos,color);
+    if(size[2]>.033)lobbyParts.push(part);
+    return part;
+  },colors,plan);
+  let lobbyPortal,lobbyBoxes;
+  function lobbySolids(p){
+    if(p.portal===lobbyPortal&&lobbyBoxes)return lobbyBoxes;
+    lobbyPortal=p.portal;
+    slide(p.portal);
+    group.updateMatrixWorld(true);
+    lobbyBoxes=lobbyParts.map(part=>{
+      const box=new T.Box3().setFromObject(part);
+      return {min:box.min,max:box.max,reason:'lobby'};
+    });
+    return lobbyBoxes;
+  }
+  view.scene.add(hall);
   const show=fade(group),floorCut=fade(hall),doorCut=fade(front);
   // Solids H1 must keep clear of at the destination kerb: the raised platform
   // and its column, the ramp while it bridges the truck, and the parked truck.
@@ -599,6 +985,8 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
   const update=p=>{
     const opacity=clamp(1-p.source-p.destination-p.outbound-p.inbound);
     show(opacity);
+    const landing=Math.max(p.upperRevealed,smooth(clamp((p.cabin-upper+.6)/.6)));
+    floorCut(clamp(1-p.source-p.outbound-p.inbound)*landing);
     truck.visible=p.source+p.destination<1;
     truck.position.set(p.bay,p.truck,p.grade);
     truck.rotation.z=p.heading*Math.PI/2;
@@ -607,8 +995,6 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
     outgoing(p.outbound,p.departure,truck);
     incoming(p.inbound,p.approach,truck);
     if (!group.visible) return;
-    const landing=smooth(clamp((p.cabin-upper+.6)/.6));
-    floorCut(opacity*landing);
     doorCut(opacity*(.17+.83*Math.pow(Math.abs(1-2*p.cabin/upper),4)));
     support.scale.z=Math.max(.001,p.platform-.14);
     support.position.z=grade+support.scale.z*.5;
@@ -635,6 +1021,7 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
     }
   };
   update.unloadSolids=unloadSolids;
+  update.lobbySolids=lobbySolids;
   return update;
 }
 
@@ -662,6 +1049,11 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const useRandomSeed=Boolean(route&&route.obstacleSeed!=null&&Number.isFinite(route.obstacleSeed));
   // Per-site lift profiles (v1.2.20). Without the file the earlier illustrative car is drawn.
   const liftProfiles=read('v1220/lifts.json',signal).catch(error=>{if(error.name==='AbortError')throw error;return null});
+  // The destination's own floor from the lift to the bedroom (v1.2.20).
+  // The obstacle lab uses its original, shared lane so the same seed tests
+  // the same reference obstacles even when the destination model changes.
+  const arrivalFile=route?.referenceCorridor?null:read('v1220/routes/'+destination+'.json',signal)
+    .catch(error=>{if(error.name==='AbortError')throw error;return null});
   const [rigging,fixedActors,meta,studio,truck,boom,runs,...files]=await Promise.all([
     loadRigging(read,signal),
     route&&!useRandomSeed?p0Index(signal).then(index=>Promise.all(['H01','D02'].map(id=>loadP0(index,id,signal)))):[],
@@ -670,14 +1062,46 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     Promise.all([origin,destination].map((id,i)=>approach(read,signal,id,truckId,i===0,wheelData))),
     ...[origin,destination].map(id=>Promise.all([read('v125/'+id+'.bin',signal,true),readRoom(read,signal,'v125/',id)])),
   ]);
-  const lifts=await liftProfiles;
+  const lifts=await liftProfiles,candidate=await arrivalFile;
+  const arrivalRoute=candidate?.site===destination&&['stored','grid'].includes(candidate.source?.kind)&&
+    candidate.path?.length>1&&candidate.path.every(p=>p.length===2&&p.every(Number.isFinite))&&
+    candidate.anchor?.length===2&&candidate.anchor.every(Number.isFinite)&&Number.isFinite(candidate.yaw)&&
+    Array.isArray(candidate.rows)?candidate:null;
+  const arrivalPlace=arrivalRoute?placeArrival(arrivalRoute):null;
   signal.throwIfAborted();
   const spec=fleet[truckId],station=ladderStation(boom);
-  const [first,last]=files.map(([frames,location],i)=>roomRecord(frames,location,meta.cases[i?destination:origin],i));
+  const [first,last]=files.map(([frames,location],i)=>roomRecord(frames,location,meta.cases[i?destination:origin],i,i?arrivalPlace:null));
   const seconds=runs.map(({track})=>clamp(track.length/3.2,7,13));
   const entry=planBedroomEntry(last,files[1][0]);
   const lift=lifts?.sites?.[destination]??null,liftShape=liftGeometry(lift);
-  const path=transfer(first.endpoint,last.endpoint,seconds,spec,station,destination,lift);
+  const firstBoxes=roomStaticBoxes(first),lastBoxes=roomStaticBoxes(last);
+  const floorBoxes=arrivalRoute?placedBoxes(arrivalRoute.rows,arrivalPlace):[];
+  const upperBoxes=[...floorBoxes,...lastBoxes].filter(b=>b.max.z>upper+.008);
+  const upperPath=arrivalPlace?.path??[[liftX,landingDoorY-.90],[liftX,apron],[liftX-16,apron],[last.endpoint.x,last.endpoint.y]];
+  const checkHelper=helperObstruction(createHelperH1());
+  const probe=Array.from({length:16},()=>new T.Group());
+  const canCarry=arrivalRoute?arrivalClearance(last,meta.parts,upperBoxes):null;
+  const preview=transfer(first.endpoint,last.endpoint,seconds,spec,station,destination,lift,arrivalPlace?.path,{upper:[],canCarry});
+  const parkFrames=[];
+  const addParkFrame=()=>parkFrames.push({x:probe[1].position.x,y:probe[1].position.y,oriented:loadSolids(probe)});
+  const lastRide=preview.segments.findLast(s=>s.action==='elevator');
+  for(let t=lastRide.time;t<preview.duration;t+=.06){
+    const q=preview.at(t);
+    if(q.z<upper-.01||q.showLoad<=0)continue;
+    positionRig(probe,last,last,q,1);
+    addParkFrame();
+  }
+  for(let t=0;t<=entry.duration+.06;t+=.06){
+    entry.sample(probe,t);
+    addParkFrame();
+  }
+  const upperGuideSolids=[...upperBoxes,...liftSolids({cabin:0,doors:0},liftShape)];
+  const guidePlan=planUpperGuide([guideMouth,...upperPath],
+    pose=>checkHelper(pose,{solids:upperGuideSolids.filter(({min,max})=>
+      min.x<pose.x+.5&&max.x>pose.x-.5&&min.y<pose.y+.5&&max.y>pose.y-.5),oriented:[]}),
+    pose=>parkFrames.some(f=>Math.hypot(f.x-pose.x,f.y-pose.y)<1.65&&
+      checkHelper(pose,{solids:[],oriented:f.oriented})));
+  const path=transfer(first.endpoint,last.endpoint,seconds,spec,station,destination,lift,arrivalPlace?.path,{...guidePlan,canCarry});
   const road=path.segments.find(s=>s.action==='road');
   const originData=new Float32Array(files[0][0]);
   const stride=108;
@@ -701,10 +1125,13 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   ];
   const chapters=[
     ...originChapters,
-    ...path.segments.map(({action,time})=>({action,time:originEnd+time})),
+    ...path.segments.map(s=>({action:s.action,time:originEnd+s.time,
+      // The guide has its own motion clock while the cradle waits, and a
+      // handoff relocates the hidden load without a simulated drive.
+      scripted:!s.from.showLoad||s.action==='corridorHandoff'||(s.guide?.focus>0&&
+        s.from.x===s.to.x&&s.from.y===s.to.y&&s.from.z===s.to.z&&s.from.yaw===s.to.yaw)})),
     ...entry.chapters.map(({action,time})=>({action,time:arrival+time})),
   ];
-  const firstBoxes=roomStaticBoxes(first),lastBoxes=roomStaticBoxes(last);
   const scratch=Array.from({length:16},()=>new T.Group());
   const splitAxisX=new T.Vector3();
   const roomWallsOnly=(boxes,floorZ=0)=>boxes.filter(b=>{
@@ -753,9 +1180,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     const ly=sign*(0.78+clamp(bestClear-0.025,0.305,0.34));
     return {cx,cy,cz,yaw,ux,uy,vx,vy,sign,ly,bestClear};
   }
-  const destClearanceAt=entry.unrigStart??entry.duration;
   const originHelper=computeHelperSide((b,at)=>first.sample(b,at),0,firstBoxes,first.offset[2]);
-  const destHelper=computeHelperSide((b,at)=>entry.sample(b,at),destClearanceAt,lastBoxes,last.offset[2]);
   // Bed axes at the pickup. H1 works from the side with more floor, so the
   // terminals are fitted on that side and stay there for the whole move.
   first.sample(scratch,0);
@@ -764,12 +1189,11 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const alongSign=Math.sign(bedX.x*originHelper.ux+bedX.y*originHelper.uy)||1;
   const rigSide=originHelper.sign*(Math.sign(bedY.x*originHelper.vx+bedY.y*originHelper.vy)||1);
   const rigReach=originHelper.sign*(0.78+clamp(originHelper.bestClear-0.025,0.305,0.40));
-  let actors=fixedActors;
-  let crossings=actors.map(actor=>crossing(actor,{x:liftX,y:apron,z:upper}));
-  if(useRandomSeed){
+  let actors=!arrivalRoute&&!useRandomSeed?fixedActors:[],crossings=actors.map(actor=>crossing(actor,{x:liftX,y:apron,z:upper}));
+  if(useRandomSeed||(arrivalRoute&&route)){
     const candidateSegments=[];
     path.segments.forEach((seg,segIdx)=>{
-      if(seg.action!=='corridor'&&seg.action!=='walkway')return;
+      if((seg.action!=='corridor'&&seg.action!=='walkway')||seg.from.showLoad!==1||seg.to.showLoad!==1)return;
       if(Math.abs(seg.to.z-seg.from.z)>0.05)return;
       const len=Math.hypot(seg.to.x-seg.from.x,seg.to.y-seg.from.y);
       if(len<7.5)return;
@@ -783,19 +1207,24 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         length:len,
       });
     });
-    const specs=planRealisticObstacles(route.obstacleSeed,candidateSegments);
+    const lane=candidateSegments.filter(s=>s.zone==='corridor').sort((a,b)=>b.length-a.length)[0]??
+      candidateSegments.filter(s=>s.zone==='walkway').sort((a,b)=>b.length-a.length)[0];
+    const specs=useRandomSeed?planRealisticObstacles(route.obstacleSeed,candidateSegments):fixedActors.flatMap((actor,i)=>lane?[{
+      ...lane,dataset:'p0',id:actor.id,category:i?'dog':'human',anchorX:i?1.9:2.04,anchorY:0,
+      station:lane.length*(i?.77:.56),side:i?-1:1,relAngle:i?.98:1.01,
+    }]:[]);
     const neededSets=new Set(specs.map(sp=>sp.dataset||'p0'));
     const [p0Idx,p1Idx,p2Idx]=await Promise.all([
       neededSets.has('p0')?p0Index(signal):null,
       neededSets.has('p1')?obstacleIndex('p1',signal):null,
       neededSets.has('p2')?obstacleIndex('p2',signal):null,
     ]);
-    const loadedActors=await Promise.all(specs.map(sp=>{
+    const loadedActors=useRandomSeed?await Promise.all(specs.map(sp=>{
       const ds=sp.dataset||'p0';
       if(ds==='p1')return loadDriveObstacle('p1',sp.id,signal,p1Idx);
       if(ds==='p2')return loadDriveObstacle('p2',sp.id,signal,p2Idx);
       return loadP0(p0Idx,sp.id,signal);
-    }));
+    })):fixedActors;
     signal.throwIfAborted();
     const resolved=[];
     specs.forEach((sp,i)=>{
@@ -806,8 +1235,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     actors=resolved.map(r=>r.actor);
     crossings=resolved.map(r=>r.cross);
   }
-  const helperProbe=Array.from({length:16},()=>new T.Group());
-  const helperProbe2=Array.from({length:16},()=>new T.Group());
   const coastMove=(u,ramp=0.12)=>{
     const t=clamp(u);
     if(t<ramp)return t*t/(2*ramp*(1-ramp));
@@ -819,39 +1246,13 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     // This route starts with a prepared load. Keep its recorded restraints attached.
     if(time<=originEnd)first.sample(bodies,Math.max(0,time-prepDuration));
     else if(time>=arrival)entry.sample(bodies,time-arrival);
-    else positionRig(bodies,first,last,p,(time-originEnd)/path.duration);
+    else positionRig(bodies,first,last,p,p.arrivalFloor?1:(time-originEnd)/path.duration);
   }
   const bedPt=(info,lx,ly,zOff=0)=>({
     x:info.cx+lx*info.ux+ly*info.vx,
     y:info.cy+lx*info.uy+ly*info.vy,
     z:info.cz+zOff,
   });
-  const startLift=originEnd+path.segments.find(s=>s.action==='board').time;
-  const waitLift=path.segments.find(s=>s.action==='waitLift');
-  const liftStart=waitLift?originEnd+waitLift.time:startLift;
-  const liftExit=path.segments.findLast(s=>s.action==='exit');
-  const liftEndTime=originEnd+liftExit.time+liftExit.seconds;
-  const destPlan=landingPlan(destination,liftX,liftY);
-  const [destBx,destBy]=destPlan.bay;
-  const destHeading=destPlan.heading||1;
-  const walkwaySeg=path.segments.find(s=>s.action==='walkway');
-  const walkwayStartAbs=walkwaySeg?originEnd+walkwaySeg.time:liftStart;
-  // The direction the load first leaves the platform in. Routes that start
-  // with a turn in place have no displacement at a fixed probe time, so step
-  // along the path until the load has moved, then fall back to the door.
-  const [initWalkUx,initWalkUy]=(()=>{
-    for(let t=walkwayStartAbs;t<liftStart;t+=.25){
-      sampleBed(helperProbe,t,path.at(t-originEnd));
-      const dx=helperProbe[1].position.x-destBx,dy=helperProbe[1].position.y-destBy,d=Math.hypot(dx,dy);
-      if(d>.3)return [dx/d,dy/d];
-    }
-    const dx=destPlan.door[0]-destBx,dy=destPlan.door[1]-destBy,d=Math.hypot(dx,dy);
-    return d>.05?[dx/d,dy/d]:[0,destHeading];
-  })();
-  const initWalkYaw=Math.atan2(initWalkUy,initWalkUx);
-  // Stand off the unloading platform (2.8 x 2.84 m, axis aligned) by the
-  // H1 footprint radius and a margin, measured along the leaving direction.
-  const destStandOff=Math.abs(initWalkUx)*1.4+Math.abs(initWalkUy)*1.42+H1_RADIUS+H1_STAND_CLEAR;
   const exteriorOriginActions=new Set(['align','level','sill','window','ladder','sideLift','lower','stand','turn','load','secure','separate','dispatch']);
   const originHold={
     x:station.loadX+originPlateSize[0]/2+.53,
@@ -862,7 +1263,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   const isOriginStaging=(time,action)=>time<originEnd+road.time&&exteriorOriginActions.has(action);
   const exteriorDestActions=new Set(['open','unload','platform']);
   const originStepOutCap=Math.max(0,Math.min(0.14,originHelper.bestClear-(Math.abs(originHelper.ly)-0.78)-0.06));
-  const destStepOutCap=Math.max(0,Math.min(0.14,destHelper.bestClear-(Math.abs(destHelper.ly)-0.78)-0.06));
   function helperPose(time,p,bodies){
     const scanAngle=time*2.2;
     const faceBedOrigin=originHelper.yaw-originHelper.sign*Math.PI/2;
@@ -897,12 +1297,6 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     if(p.action==='handoff'||p.action==='road'||p.action.endsWith('Terrain')||p.outbound>0.02||p.inbound>0.02){
       return {visible:false};
     }
-    if(time>=liftStart&&time<liftEndTime){
-      // H1 waits outside the landing doors during the illustrated transfer.
-      return {x:liftX+1.03,y:landingDoorY-.63,z:0,yaw:Math.PI/2,slideZ:.68,
-        reach:0,gripOpen:.85,wheelAngle:0,scanAngle,visible:true,reason:'landing'};
-    }
-    if(time>=liftEndTime&&time<arrival)return {visible:false,reason:'landing'};
     if(time<originEnd+road.time){
       // The illustrated bridge carries the load along its centreline. Stage
       // H1 separately on the apron beside the lift and the loading lane.
@@ -910,34 +1304,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       return {...originHold,slideZ:.68,reach:0,gripOpen:.85,wheelAngle:0,scanAngle,
         visible:true,reason:'origin-apron'};
     }
-    const ax=destBx+initWalkUx*destStandOff,ay=destBy+initWalkUy*destStandOff;
-    if(exteriorDestActions.has(p.action)||p.action==='separate'){
-      return {x:ax,y:ay,z:destPlan.grade,yaw:initWalkYaw,slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:0,scanAngle,visible:true};
-    }
-    if(time>=walkwayStartAbs&&time<liftStart){
-      const bx=bodies[1].position.x,by=bodies[1].position.y,bz=bodies[1].position.z;
-      const tPrev=clamp(time-0.9,walkwayStartAbs,liftStart-0.01);
-      const tNext=clamp(time+0.9,walkwayStartAbs,liftStart-0.01);
-      sampleBed(helperProbe,tPrev,path.at(tPrev-originEnd));
-      sampleBed(helperProbe2,tNext,path.at(tNext-originEnd));
-      const dx=helperProbe2[1].position.x-helperProbe[1].position.x;
-      const dy=helperProbe2[1].position.y-helperProbe[1].position.y;
-      const pathYaw=Math.hypot(dx,dy)>0.02?Math.atan2(dy,dx):initWalkYaw;
-      const ux=Math.cos(pathYaw),uy=Math.sin(pathYaw);
-      const lx=bx+ux*1.58,ly=by+uy*1.58,lz=bz;
-      const cx=liftX+1.03,cy=landingDoorY-.63,cz=0,cyaw=Math.PI/2;
-      const wIn=smooth(clamp((time-walkwayStartAbs)/1.8));
-      const wOut=smooth(clamp((time-(liftStart-2.8))/2.8));
-      const mx=lerp(ax,lx,wIn),my=lerp(ay,ly,wIn),mz=lerp(destPlan.grade,lz,wIn),myaw=lerpAngle(initWalkYaw,pathYaw,wIn);
-      return {
-        x:lerp(mx,cx,wOut),y:lerp(my,cy,wOut),z:lerp(mz,cz,wOut),
-        yaw:lerpAngle(myaw,cyaw,wOut),slideZ:0.68,reach:0,gripOpen:0.85,wheelAngle:time*7,scanAngle,visible:true,
-      };
-    }
-    if(time<arrival)return {visible:false};
-    const pos=bedPt(destHelper,0.68,destHelper.ly+destHelper.sign*destStepOutCap);
-    return {...pos,yaw:destHelper.yaw-destHelper.sign*Math.PI/2,slideZ:.68,reach:0,
-      gripOpen:.85,wheelAngle:0,scanAngle,visible:true};
+    const at=p.helper??((exteriorDestActions.has(p.action)||p.action==='separate')?path.helperStart:null);
+    if(!at?.visible)return {visible:false,reason:at?.reason};
+    return {...at,slideZ:.68,reach:0,gripOpen:.85,wheelAngle:at.wheelAngle??0,scanAngle,visible:true};
   }
   const releaseFrom=entry.blocked?Infinity:arrival+entry.unrigStart+1.2;
   const fastened=rigging.connect(rigging.length),loosened=rigging.connect(0);
@@ -979,41 +1348,36 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     const kit=riggingKit(bodies[15],rigSide);
     const helper=createHelperH1();
     view.scene.add(helper.root);
-    const checkHelper=helperObstruction(createHelperH1());
     const clearanceBodies=Array.from({length:16},()=>new T.Group());
-    const one=new T.Vector3(1,1,1);
-    function oriented(box,body){
-      return {...box,inverse:new T.Matrix4().compose(body.position,body.quaternion,one).invert()};
-    }
+    let unloadSolids=()=>[],lobbySolids=()=>[];
     function clearanceSample(time){
       const p=path.at(time-originEnd);
       sampleBed(clearanceBodies,time,p);
       const pose=helperPose(time,p,clearanceBodies);
-      const solids=time<originEnd?firstBoxes:time>=arrival?lastBoxes:isLiftAction(p.action)?liftSolids(p,liftShape):
-        time>=originEnd+road.time&&(exteriorDestActions.has(p.action)||p.action==='separate'||p.action==='walkway')?unloadSolids(p):[];
-      if(!pose.visible||p.showLoad<=0)return {pose,solids,oriented:[]};
-      const cargo=[oriented(solidAt(0,0,.016,1.046,.783,.256,'bed'),clearanceBodies[15])];
-      for(const pod of [2,5,8,11]){
-        cargo.push(oriented(solidAt(0,0,0,.17,.129,.06,'structure'),clearanceBodies[pod]));
+      let solids=[];
+      if(time<originEnd)solids=firstBoxes;
+      else if(pose.visible&&time>=originEnd+road.time){
+        const car=liftSolids(p,liftShape);
+        solids=pose.z>=upper-.01?[...upperBoxes,...car]:
+          [...unloadSolids(p),...lobbySolids(p).filter(b=>b.max.z>pose.z+.008),...car];
       }
-      return {pose,solids,oriented:cargo};
+      return {pose,solids,oriented:pose.visible&&p.showLoad>0?loadSolids(clearanceBodies):[]};
     }
-    let unloadSolids=()=>[];
     const safeHelper=helperTrack(clearanceSample,checkHelper);
     function helperAt(time){
-      const segment=time<originEnd?['origin',0]:time>=arrival?['destination',arrival]:
-        time>=liftStart&&time<liftEndTime?['landing',liftStart]:null;
-      if(segment)return safeHelper(...segment,time);
+      if(time<originEnd)return safeHelper('origin',0,time);
       const frame=clearanceSample(time),reason=checkHelper(frame.pose,frame);
       return {reason:reason??frame.pose.reason,pose:reason?{...frame.pose,visible:false}:frame.pose};
     }
     view.scene.environmentRotation.x=Math.PI/2;
     view.scene.environmentIntensity=.85;
     const from=room(view,first,bodies),to=room(view,last,bodies),update=equipment(view,truck,runs,station,spec,
-      first.location.surfaces.finishes,last.location.surfaces.finishes,destination,lift);
+      first.location.surfaces.finishes,last.location.surfaces.finishes,destination,lift,arrivalRoute,arrivalPlace);
     unloadSolids=update.unloadSolids;
+    lobbySolids=update.lobbySolids;
     const relief=districtPass(view,runs,signal,aerialModel);
     const cargo=new T.Group();
+    cargo.name='move-load';
     view.scene.add(cargo);
     cargo.add(...bodies.slice(1));
     const showLoad=fade(cargo);
@@ -1171,7 +1535,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
           yaw=Math.hypot(bx,by)>.004?Math.atan2(by,bx):p.yaw*Math.PI/180;
         }
         sampleBed(probeBodies,time,p);
-        boxes=p.source>0?firstBoxes:p.destination>0?lastBoxes:worldBoxes();
+        boxes=p.source>0?firstBoxes:p.destination>0?upperBoxes:p.z===upper?[...upperBoxes,...liftSolids(p,liftShape)]:worldBoxes();
         for(let i=0;i<crossings.length;i++){
           const act=crossings[i],raw=actors[i],ev=drive?.events[i];
           if(!ev||!raw)continue;
@@ -1213,7 +1577,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         near={level:cat==='dog'?1:cat==='human'?4:3,index:90,x:Math.max(.2,gapM),offset:0,heightMm:hMm,actor:ev.id};
       }
       const frontMm=frontRes.hits[304],leftMm=leftRes.hits[0],rightMm=rightRes.hits[0];
-      const stopHandoff=(action==='handoff'&&siteBlocked(first))||(action==='receive'&&entry.blocked)||['entryGap','levelGap','separate'].includes(action)||(action==='arrive'&&(destination==='apgujeong'||siteInboundBlocked(runs[1])));
+      const stopHandoff=(action==='handoff'&&siteBlocked(first))||(action==='receive'&&entry.blocked)||
+        ['entryGap','levelGap','separate','floorTransfer','corridorStop','corridorHandoff'].includes(action)||
+        (action==='arrive'&&(destination==='apgujeong'||siteInboundBlocked(runs[1])));
       const evCat=reading.event?.category||(reading.event?.id?.startsWith('D')?'dog':reading.event?.id?.startsWith('W')?'cart':'human');
       const mode=reading.waiting?(evCat==='human'?'YIELD_PERSON':(evCat==='dog'||evCat==='bird')?'YIELD_ANIMAL':reading.event?'YIELD_VEHICLE':'VERIFY_CLEAR')
         :stopHandoff?'HANDOFF_HOLD'
@@ -1268,8 +1634,8 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         summaryKo='화물의 이송을 재생하는 동안 H1은 하부 판 옆 지면에 대기합니다.';
         summaryEn='H1 waits on the apron beside the lift plate during the illustrated cargo transfer.';
       }else if(isLiftAction(action)){
-        summaryKo='이 이사 경로 예시에서는 H1이 아래층 승강장에 대기합니다. 문과 침대 간섭을 시험한 기록은 v1.2.13-a에서 볼 수 있습니다.';
-        summaryEn='H1 waits at the lower landing in this route illustration. See v1.2.13-a for the door closure, H1 autonomy, and bed carry trials.';
+        summaryKo='모형에서 H1이 빈 승강기로 먼저 이동합니다. 크래들은 별도로 이동하거나 인계합니다.';
+        summaryEn='In the model H1 goes first in the empty car. The cradle travels separately or uses a handoff.';
       }else if(isVehicle){
         summaryKo=`단지 ${p.inbound>0?'진입':'출차'} 중 · 전방 ${frontMm>0?(frontMm/1000).toFixed(2)+' m':'개방'} 및 문주 여유를 감시하며 주행합니다.`;
         summaryEn=`${p.inbound>0?'Entering':'Leaving'} complex; monitoring gate clearance (${frontMm>0?(frontMm/1000).toFixed(2)+' m ahead':'clear'}).`;
@@ -1347,6 +1713,9 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       }
       const portal=entranceShot(incoming?destination:origin,!incoming,track.pose(f).center);
       const aim=bodies[1].position.clone();
+      if(p.helper?.focus>0&&p.helper.visible){
+        aim.lerp(new T.Vector3(p.helper.x,p.helper.y,p.helper.z+.35),p.helper.focus);
+      }
       if(p.action==='ladder') {
         const span=Math.sin(Math.PI*p.sled);
         aim.z-=span*2.45;
@@ -1367,6 +1736,8 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const state=riggingState(drive?drive.sample(clock).time:clock);
       return {stage:state.stage,phase:state.stage==='connect'?rigging.phase(state.clock):state.stage==='release'?rigging.releasePhase(Math.max(0,state.clock)):null,row:state.row,source:rigging.data.source};
     },helperAt:clock=>helperAt(drive?drive.sample(clock).time:clock),duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId,obstacleSeed:useRandomSeed?route.obstacleSeed:null,
-      lift:lift?{car:lift.car,door:lift.door,cradleFits:liftShape.fits,grade:lift.grade,cradle:lifts.cradle}:null},draw};
+      lift:lift?{car:lift.car,door:lift.door,cradleFits:liftShape.fits,grade:lift.grade,cradle:lifts.cradle}:null,
+      route:arrivalRoute?{kind:arrivalRoute.source.kind,length:arrivalRoute.length_m,clearance:arrivalRoute.source.clearance_m??null,
+        item:arrivalRoute.source.item??null,blocked:path.corridorBlocked,helperReached:guidePlan.reached}:null},draw};
   };
 }

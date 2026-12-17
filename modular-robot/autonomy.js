@@ -6,8 +6,9 @@ const smooth=x=>x*x*(3-2*x);
 const inverse=f=>.5-Math.sin(Math.asin(clamp(1-2*f,-1,1))/3);
 const groups={
   pickupApproach:'pickup',rigConnect:'pickup',rigLeft:'pickup',rigRight:'pickup',helperRigging:'pickup',floorLift:'pickup',bedroom:'pickup',handoff:'window',sideLift:'load',dispatch:'departure',originTerrain:'departure',
-  road:'road',destinationTerrain:'approach',open:'unload',platform:'unload',walkway:'lobby',
-  waitLift:'lift',corridor:'hall',receive:'placement',arrival:'placement',helperUnrig:'placement',roomRelease:'placement',
+  road:'road',destinationTerrain:'approach',open:'unload',platform:'unload',walkway:'lobby',guideWalk:'lobby',
+  waitLift:'lift',guideHall:'hall',corridor:'hall',corridorStop:'hall',corridorHandoff:'hall',
+  receive:'placement',arrival:'placement',helperUnrig:'placement',roomRelease:'placement',
 };
 
 // Indoor residential hallway pool: strictly excludes bicycles, scooters, motorcycles, birds, and motor vehicles.
@@ -408,7 +409,7 @@ export function simulate({duration,chapters,measure,issues={},crossings=[]}){
   }
   const hasTargeted = crossings.some(c => c.chapterIndex != null);
   for(let i=0;i<chapters.length;i++){
-    const {action,time}=chapters[i];
+    const {action,time,scripted}=chapters[i];
     const span=(chapters[i+1]?.time??duration)-time;
     const key=action==='arrive'&&row?.key==='approach'?'unload':groups[action]??row?.key;
     if(key!==row?.key){row=summary(key,at);rows.push(row)}
@@ -418,7 +419,7 @@ export function simulate({duration,chapters,measure,issues={},crossings=[]}){
       ? crossings.filter(c => c.chapterIndex === i).sort((a, b) => a.stop - b.stop)
       : (action === 'corridor' ? crossings : []);
     if(!chapterCrossings.length){
-      run(action,span,f=>time+f*span,['entryGap','levelGap','separate'].includes(action));
+      run(action,span,f=>time+f*span,scripted||['entryGap','levelGap','separate'].includes(action));
       continue;
     }
     // Split the path at observed conflict zones, easing to rest before
