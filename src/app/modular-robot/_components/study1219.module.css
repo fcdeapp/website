@@ -1,0 +1,9 @@
+.trace{margin:16px 0;padding:12px;border:1px solid #e8e9e9;border-radius:12px;background:#fbfbfa}
+.trace svg{display:block;width:100%;height:auto;max-height:440px}
+.plan{fill:none;stroke:#b9bcbc;stroke-linejoin:round;stroke-linecap:round}
+.path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.trace figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;line-height:1.45;color:#5e6061;word-break:keep-all}
+.trace figcaption span{display:inline-flex;align-items:center;gap:6px}
+.trace figcaption i{display:inline-block;width:14px;height:4px;border-radius:2px}
+.list{margin:8px 0 16px;padding-left:20px;line-height:1.6}
+.list li+li{margin-top:4px}

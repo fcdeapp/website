@@ -9,6 +9,7 @@ import Study1215 from "./Study1215";
 import Study1216 from "./Study1216";
 import Study1217 from "./Study1217";
 import Study1218 from "./Study1218";
+import Study1219 from "./Study1219";
 import Study1212a from "./Study1212a";
 import Study1211,{Results1211} from "./Study1211";
 import Study1210,{Results1210} from "./Study1210";
@@ -94,6 +95,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
           <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
           {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
             active===1?<section id="latest">
+              <Study1219 en={en}/>
               <Study1218 en={en}/>
               <Study1217 en={en}/>
               <Study1216 en={en}/>

@@ -67,11 +67,12 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
   assert.ok(files.every((x) => x === "Deulso_IR_2026.12.pdf" ||
     x === path.join("journey", "sofa-35mm.mp4") ||
+    x === path.join("journey", "v1219", "lift_measurement_sheet.csv") ||
     /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||
     x === path.join("journey", "v125", "renders", "onebailey.mp4") ||
     x === path.join("journey", "v124", "renders", "onebailey.mp4") ||
     /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
-  for (const file of files.filter((x) => /\.(json|js|txt)$/.test(x))) {
+  for (const file of files.filter((x) => /\.(json|js|txt|csv)$/.test(x))) {
     const text = fs.readFileSync(path.join(assets, file), "utf8");
     assert.doesNotMatch(
       text,

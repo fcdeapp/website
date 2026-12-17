@@ -1,0 +1,204 @@
+{
+  "version": "0.5.9",
+  "bangbae": "0.5.10",
+  "drive": "https://drive.google.com/drive/folders/1wBTACbY_0MU-zgAuLVRcfuoToYQ7Glbs",
+  "overviewModel": "0.5.7",
+  "sites": {
+    "bangbae_grand_xi": {
+      "archive": "DEULSO_BangbaeGrandXi_v0.5.9_LEGACY_SITE.zip",
+      "sha256": "9742e8f1b61b4baaa7a834404ef82cd9152289c373d66fbd42fb2528724ab5e8",
+      "model": "deulso_bangbae_v0.5.7/model/bangbae_v057_site.glb",
+      "revision": "r3",
+      "overviewCellM": 1.25,
+      "note": [
+        "어린이집과 108동 앞 놀이터 외곽을 대조한 단지 모델입니다.",
+        "Site model with map-matched outlines for the daycare and the playground by building 108."
+      ],
+      "asset": "site-v057-bangbae_grand_xi",
+      "assetSha256": "d7c9306c9bdd3e29149c315f782680c95221ddb623d347f990e6327d5dfd32ac",
+      "version": "0.5.10",
+      "sameAs057": true
+    },
+    "jamsil": {
+      "archive": "DEULSO_Jamsil5_v0.5.9.zip",
+      "sha256": "f35245eef0ddd3b1cbbffb151701397c38c840b3b5043d4471dc678d2c040cd6",
+      "model": "model/jamsil_v057.glb",
+      "revision": "r4",
+      "note": [
+        "정사영상과 대조한 건물 외곽, 지형, 도로 표식을 표시합니다.",
+        "Building outlines, terrain and road markings reviewed against orthophotos."
+      ],
+      "asset": "site-v057-jamsil",
+      "assetSha256": "f9d89f931a52cda469adabb1470a4532e599595bc6d7a7d1f7318aab697afa7b",
+      "version": "0.5.9",
+      "sameAs057": true
+    },
+    "mokdong": {
+      "archive": "DEULSO_Mokdong7_v0.5.9.zip",
+      "sha256": "ea4ba363529f46ef6c634aaa55df5b25d943c91c2ab61edd9798e9623e0a8664",
+      "model": "v057/models/mokdong_district_v057.glb",
+      "revision": "r3",
+      "note": [
+        "주동 34개와 관리동·복지시설동·상가 A/B의 S-Map 외곽을 표시합니다.",
+        "S-Map exteriors of 34 residential buildings, management and welfare buildings, and two retail blocks."
+      ],
+      "asset": "site-v057-mokdong",
+      "assetSha256": "8449caf0d748aa6dd2664a0dbeffff6a0447be1b8dbdfc1675d2c9f3b7964452",
+      "version": "0.5.9",
+      "sameAs057": true
+    },
+    "apgujeong": {
+      "archive": "DEULSO_ApgujeongHyundai_12_v0.5.9.zip",
+      "sha256": "00fdf5a0c2dd9b366b1d1c2ece5bfb3ed23d6dc8a55b268c73e0a59f5412a4f7",
+      "model": "glb/apgujeong_v057_site.glb",
+      "revision": "r3",
+      "overviewCellM": 0.75,
+      "note": [
+        "13개 동의 외벽과 옥상 파라펫, 공공 지도 도로면을 표시합니다.",
+        "Exterior walls and roof parapets of 13 buildings, with road surfaces traced from public mapping."
+      ],
+      "asset": "site-v057-apgujeong",
+      "assetSha256": "09c856291a8df02815435d0536306b0794deef8a12607aa87bf1482d966f3075",
+      "version": "0.5.9",
+      "sameAs057": true
+    },
+    "hannam": {
+      "archive": "DEULSO_HannamTheHill_v0.5.9.zip",
+      "sha256": "e0de8a6fe0abde8b9b43d5d6fd0c19da130952e0bd98e12cc7be9f96fd55d4df",
+      "model": "hannam_v056/model/hannam_v057_east_context_twin.glb",
+      "revision": "r3",
+      "note": [
+        "동측 접근로 B·RM, 116~119동 외피와 지도에 기록된 도로·보도·계단·문주 범위를 표시합니다.",
+        "East approaches B and RM, exteriors of buildings 116–119, and mapped roads, sidewalks, stairs, and gate footprints."
+      ],
+      "views": [
+        {
+          "id": "terrain",
+          "model": "hannam_v056/model/hannam_v057_priority_native_terrain.glb",
+          "label": [
+            "우선 검토 구역의 지형",
+            "Terrain in priority areas"
+          ],
+          "note": [
+            "101동, 110~113동, 122동의 원격자 1 m 지형입니다.",
+            "Original 1 m terrain grid near buildings 101, 110–113, and 122."
+          ],
+          "asset": "site-v057-hannam_terrain",
+          "assetSha256": "303240819791f5dd1e6e51681a5b01a7b148777be976fbcb88fa72eafbec0db1",
+          "sameAs057": true
+        },
+        {
+          "id": "facades",
+          "model": "hannam_v056/model/hannam_v057_native_exterior_patches.glb",
+          "label": [
+            "우선 검토 7개 동 외피",
+            "Exteriors of seven priority buildings"
+          ],
+          "note": [
+            "101·110~113·116·122동 외피를 원본 면에서 나눈 영역으로 표시합니다.",
+            "Original exterior surfaces partitioned into patches for buildings 101, 110–113, 116, and 122."
+          ],
+          "asset": "site-v057-hannam_facades",
+          "assetSha256": "2db6378c158284541349d598fd892a4a0b564a77ea5e88743770575fcec7d53a",
+          "sameAs057": true
+        }
+      ],
+      "asset": "site-v057-hannam",
+      "assetSha256": "266317d73863fde6095ceeb73b28dd3bc9a43d1d722d8fb4707119f115b61fc2",
+      "version": "0.5.9",
+      "sameAs057": true
+    },
+    "towerpalace": {
+      "archive": "DEULSO_TowerPalace_I_v0.5.9.zip",
+      "sha256": "23556941092e50f10504ea0ff0fe9ad20c39d4458d9edb3627788f0af786f090",
+      "model": "deulso_towerpalace_v0.5.7_evidence_review/models/towerpalace_v057_current_review.glb",
+      "revision": "r3",
+      "note": [
+        "A~D동과 공공 지도에 기록된 단지 주변 도로·보행 공간을 표시합니다.",
+        "Towers A–D and surrounding roads and pedestrian areas from public maps."
+      ],
+      "asset": "site-v057-towerpalace",
+      "assetSha256": "e4af9a697f5cd5ad1982fec85cee3a93563e19fe4c0e71e748bfdd5085b08f50",
+      "version": "0.5.9",
+      "sameAs057": true
+    },
+    "olympic": {
+      "archive": "DEULSO_Olympic_Village_v0.5.9_01_BASE.zip",
+      "sha256": "f7487eb1508f3bd6339a0d8df4334bc2ceebe0afeee64434f5f4a00a6c569d14",
+      "model": "olympic_v057/models/olympic_v057_site_evidence.glb",
+      "revision": "r4",
+      "overviewCellM": 3.0,
+      "note": [
+        "S-Map 지형과 외곽, 지도 교통 시설과 단지 출입구 후보를 표시합니다.",
+        "S-Map terrain and exteriors, mapped traffic features, and entrance candidates."
+      ],
+      "asset": "site-v057-olympic",
+      "assetSha256": "50f8183b8808ddab01d7a6a8e56c9141defedfdf309029382e7e76ad2f5664f0",
+      "version": "0.5.9",
+      "sameAs057": true
+    },
+    "onebailey": {
+      "archive": "DEULSO_OneBailey_v0.5.9.zip",
+      "sha256": "6970372443127d6a748c2afdcf8ec21939a3be60b00fba42067ba2f81b1adced",
+      "model": "v057/model/onebailey_v057.glb",
+      "revision": "r4",
+      "overviewCellM": 0.6,
+      "note": [
+        "단지 합본의 건물 위치는 원본을 따릅니다. r4는 위치 비교와 107·110동 사진 입면을 별도 자료로 제공합니다.",
+        "Building positions follow the combined model. Release r4 provides position comparisons and photo facades for buildings 107 and 110 as separate evidence."
+      ],
+      "asset": "site-v057-onebailey",
+      "assetSha256": "36a1090adfa13b945d0b1a822c91848c4b7429d406fd489c1ffde1ce187a8330",
+      "version": "0.5.9",
+      "sameAs057": true
+    },
+    "eunma": {
+      "archive": "eunma_v057_active.zip",
+      "sha256": "13cd6edd63c3087571c606aedbe4c1194eb7ecf2ac82cb4c58f08c691c76b4eb",
+      "model": "EUNMA_V057.glb",
+      "revision": "r4",
+      "note": [
+        "최신 합본의 추정 지형과 2019년 영상에서 읽은 수관 높이를 표시합니다.",
+        "The latest package's terrain estimate and canopy heights derived from 2019 imagery."
+      ],
+      "asset": "site-v057-eunma",
+      "assetSha256": "4a885abdec92c8b777726d7bae0f90a8fce5822fca2752a9645d1e7ebec6436f",
+      "release": "EUNMA_v0.5.9_SITE.zip",
+      "releaseSha256": "b85a685bc8a918ae01de30b4ae311b64d8ae2e2c01f681f9308d7f3632fb4d63",
+      "version": "0.5.9",
+      "sameAs057": null,
+      "overviewFrom": "0.5.7",
+      "releaseModels": [
+        "EUNMA_V058.glb",
+        "v059/buildings/models/B06L1_AAP205A.glb",
+        "v059/buildings/models/B06L1_AAP205D.glb",
+        "v059/buildings/models/B06L1_AAP205E.glb",
+        "v059/buildings/models/B06L1_FIX.glb",
+        "v059/site/gate_C.glb",
+        "v059/site/gate_N.glb",
+        "v059/site/gate_O.glb"
+      ]
+    }
+  },
+  "seoul": {
+    "version": "0.9.0",
+    "archive": "DEULSO_Seoul_v0.9.0_OVERVIEW_01.zip",
+    "sha256": "150eb060aa8b08d3858158bce0b51f2fc3411986725fc24e26ebaf3443bbce4f",
+    "asset": "seoul-v090",
+    "assetSha256": "3fb4875927523855a4ecb69757e37eaaeb74fa1c66ae4c91495b0d5925b7db89",
+    "meshes": 388,
+    "cells": 348418,
+    "roofCells": 134649,
+    "against": {
+      "version": "0.1.0",
+      "sameTerrain": true,
+      "sameLand": true,
+      "sameCells": true,
+      "roofChanged": 46780,
+      "roofChangedShare": 0.1343,
+      "roofChangeMedianM": 2.03,
+      "roofChangeMaxM": 84.3
+    }
+  },
+  "sameAs057": 8
+}

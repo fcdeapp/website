@@ -497,7 +497,7 @@ const study1214aKey=/^study1214a\/mission\/(\d{1,2})$/;
 const study1215Key=/^study1215\/fastening\/(\d{1,2})$/;
 const study1216Key=/^study1216\/crossing\/(\d{1,2})$/;
 const study1217Key=/^study1217\/crossing\/(\d{1,2})$/;
-const study1218Key=/^study1218\/([a-z0-9_]+)$/;
+const study1218Key=/^study(1218|1219)\/([a-z0-9_]+)$/;
 const driveObsKey=/^obstacles\/(p[1-4])\/([A-Za-z0-9_]+)$/;
 export async function telemetry(asset,signal){
   const pair=seriesKey.exec(asset);
@@ -576,7 +576,10 @@ export async function openView(host,key,category,signal) {
     buffer=unpackStudy(packet,Number(s17[1]));
   }else if(s18){
     // One file per run, so a page visit loads only the chosen trial.
-    [buffer]=await Promise.all([compressed('/modular-robot/journey/v1218/runs/'+s18[1]+'.bin',signal),loadSurfaces()]);
+    [buffer]=await Promise.all([compressed('/modular-robot/journey/v'+s18[1]+'/runs/'+s18[2]+'.bin',signal),loadSurfaces()]);
+  }else if(key==='seoul-v090'){
+    // Seoul 0.9.0 city summary, published with the 0.5.9 site records.
+    [buffer]=await Promise.all([compressed('/modular-robot/journey/sites059/seoul-v090.bin',signal),loadSurfaces()]);
   }else if(/^site-v057-[a-z0-9_]+$/.test(key)){
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites057/'+key+'.bin',signal),loadSurfaces()]);
   }else if(hardware){
@@ -590,7 +593,7 @@ export async function openView(host,key,category,signal) {
     [buffer]=await Promise.all([compressed(url+'.bin',signal),loadSurfaces()]);
   }
   signal.throwIfAborted();
-  const city=key==='seoul',district=key.startsWith('site-'),isSite=city||district;
+  const city=key==='seoul'||key==='seoul-v090',district=key.startsWith('site-'),isSite=city||district;
   const run=census||key.startsWith('run-')?replay(buffer,category):null;
   if(run?.cargo)await dress(run,signal);
   if(run?.helper)await helperScene(run,signal);

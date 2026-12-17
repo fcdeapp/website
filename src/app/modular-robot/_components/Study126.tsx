@@ -6,6 +6,7 @@ import trials from "../../../../public/modular-robot/journey/v126/trials.json";
 import summary from "../_data/v126.json";
 import current from "../_data/v127.json";
 import sites057 from "../_data/sites057.json";
+import sites059 from "../_data/sites059.json";
 import {profile,approach,fleetNames as vehicles} from "../_data/study127";
 import {entrances,names} from "../_data/siteNames";
 import StudyView from "./StudyView";
@@ -38,7 +39,7 @@ const pad=(id:number)=>String(id).padStart(3,"0");
 const primary=(id:number)=>items.find(x=>x.id===id)!;
 const dry=(x:Run)=>!x.noise&&x.tyre==="dry";
 export const siteStats=(site:string)=>summary.sites[site as keyof typeof summary.sites];
-const siteModels:Partial<Record<string,(typeof sites057.sites)[keyof typeof sites057.sites]>>=sites057.sites;
+const siteModels:Partial<Record<string,(typeof sites059.sites)[keyof typeof sites059.sites]>>=sites059.sites;
 
 export function Results({en}:{en:boolean}){
   const t=(ko:string,eng:string)=>en?eng:ko;
@@ -79,7 +80,7 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const hannamOverview=extent==="site"&&site==="hannam";
   const historicalOverview=(eunmaOverview&&eunmaBuildings)||(hannamOverview&&hannamView==="whole");
   const siteModel=extent==="site"&&!historicalOverview?siteModels[site]:undefined;
-  const hannamDetails=sites057.sites.hannam.views;
+  const hannamDetails=sites059.sites.hannam.views;
   const siteDetail=hannamOverview?hannamDetails.find(view=>view.id===hannamView):undefined;
   const product=topic==="products",isRun=topic==="runs",fleet=topic==="fleet",sites=topic==="sites";
   const truck=goal==="load"||goal==="unload",indoor=goal==="car"||goal==="window";
@@ -103,7 +104,7 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const label=(v:number)=>en?vehicles[v-1]:catalog.fleet[v-1].name;
   const text=(key:string)=>labels[key]?.[lang]??key;
   const outcome=(v:Run)=>v.passed?(v.end?t("전체 진입","Fully inside"):t("통과","Passed")):v.end&&v.end[0]<0?t("전면 돌출","Protruding"):t("미달","Failed");
-  const siteAsset=city?"seoul":siteDetail?.asset??siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":"");
+  const siteAsset=city?sites059.seoul.asset:siteDetail?.asset??siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":"");
   const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?siteAsset:topic==="hardware"?part:"";
   const title=run?stages[run.goal][lang]+" · "+pad(run.number):product&&item?name(item):fleet?label(vehicle):sites?city?t("서울 전역","Seoul"):names[site][lang]:hardware[part][lang];
   const reset=()=>choose(-1);
@@ -156,9 +157,9 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         {product&&<p>{t("치수와 질량은 선택한 조립 상태의 값입니다. 경로와 주행 판정은 시험 당시의 가구와 준비 상태에만 해당합니다.","Dimensions and mass follow the displayed configuration. Route and drive results refer to the original trial configuration only.")}</p>}
         <p>{t("재생은 저장된 위치와 회전을 보간한 단면도입니다. 세 축 치수가 맞는 가구에는 시험 원본의 외형을 입히고 나머지는 충돌 검사 형상으로 표시합니다. 벽 전체를 켜면 원래 높이를 볼 수 있습니다.","Playback interpolates recorded poses in cutaway. Original product meshes are shown only when all three dimensions match. Other cases show collision solids. Choose Full walls to restore their height.")}</p></>}
         {sites&&<>
-          <p>{t("단지 입체도는 9개 단지의 0.5.7 외부 모델을 표시합니다. 출입구 상세는 0.5.6, 서울 전역은 0.1.0입니다.","The site overview shows 0.5.7 outdoor models for nine sites. Entrance details use 0.5.6, and the Seoul overview uses 0.1.0.")}</p>
+          <p>{t("단지 자료는 0.5.9(방배 0.5.10)입니다. 단지 입체도는 각 릴리스에 들어 있는 0.5.7 외부 모델을 그대로 표시합니다. 은마 0.5.9에는 이 모델이 없어 0.5.7 릴리스의 모델을 씁니다. 출입구 상세는 0.5.6, 서울 전역은 0.9.0입니다.","Site data is 0.5.9 (Bangbae 0.5.10). The site overview shows the 0.5.7 exterior model each release still ships. Eunma 0.5.9 no longer ships it, so the 0.5.7 release model is shown. Entrance details use 0.5.6, and the Seoul overview uses 0.9.0.")}</p>
           <p>{t("차량 진입, 시설 치수와 건물 내부 동선은 현장 확인이 필요합니다.","Vehicle access, facility clearances and indoor routes require on-site verification.")}</p>
-          {siteModel&&<p>{siteModel.archive}{"overviewCellM" in siteModel&&` · ${t("웹 표시용 단순화","Simplified for web display")}`}</p>}
+          {siteModel&&<p>{"release" in siteModel?siteModel.release:siteModel.archive}{"overviewCellM" in siteModel&&` · ${t("웹 표시용 단순화","Simplified for web display")}`}</p>}
         </>}
         {topic==="hardware"&&<p>{t("1.2.7의 주행 시험은 1.2.6의 기구 설계를 기반으로 합니다.","Study 1.2.7 uses the 1.2.6 mechanical design.")}</p>}
       </Help>
@@ -180,13 +181,13 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         <span>{t("진입로","Access")} · {approach(access,en)}</span>
         {access.gap!=null&&<span>{t("직선 도로 폭과 차폭 차이","Road width minus vehicle width")} {access.gap} m</span>}
         <span>{t("현장 확인 전","Unverified on site")}</span></>:
-      sites?city?<span>{t("서울 전역 0.1.0 · 지형과 건물 높이를 42 m 간격으로 요약했습니다.","Seoul 0.1.0 · Terrain and roof heights sampled at 42 m intervals.")}</span>:
-        <><strong>{names[site][lang]} · {siteModel?`${sites057.version} ${siteModel.revision}`:"0.5.6"}</strong><span>{siteDetail?siteDetail.note[lang]:siteModel?siteModel.note[lang]:westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:hannamOverview?t("동별 외피와 지형을 포함한 이전 단지 전경입니다.","Earlier whole-site overview with building exteriors and terrain."):t("이전 주거동 배치 검토용 형상입니다.","Earlier schematic residential building layout.")}</span></>:
+      sites?city?<span>{t(`서울 전역 ${sites059.seoul.version} · 지형과 건물 높이를 42 m 간격으로 요약했습니다.`,`Seoul ${sites059.seoul.version} · Terrain and roof heights sampled at 42 m intervals.`)}</span>:
+        <><strong>{names[site][lang]} · {siteModel?("overviewFrom" in siteModel?`${sites057.version} ${siteModel.revision}`:`${sites059.version} · ${t("외부 모델","exterior")} ${sites057.version} ${siteModel.revision}`):"0.5.6"}</strong><span>{siteDetail?siteDetail.note[lang]:siteModel?siteModel.note[lang]:westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:hannamOverview?t("동별 외피와 지형을 포함한 이전 단지 전경입니다.","Earlier whole-site overview with building exteriors and terrain."):t("이전 주거동 배치 검토용 형상입니다.","Earlier schematic residential building layout.")}</span></>:
       <><strong>{title}</strong><span>{t("기구 설계 1.2.6 · 실물 제작 전","Mechanical design 1.2.6 · Pre-prototype")}</span></>}
     </div>
     {asset&&<StudyView key={asset} asset={asset} en={en} category={run?primary(run.number).category:product?config.category:""} duration={run?.duration} label={title}/>}
     {run?.end&&<p>{t("정차 시 후면","Rear gap at stop")} {run.end[1]} mm · {t("측면","Side")} {run.end[2]} mm · {t("상부","Top")} {run.end[3]} mm</p>}
     {run?.goal==="window"&&<p>{t("창가 대기점까지의 기록입니다. 창 통과와 적재대 인계는 시험하지 않았습니다.","The recording ends at the staging point. Window passage and platform handoff were not tested.")}</p>}
-    {sites&&<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · Mapzen Terrain Tiles · USGS · S-Map · <a href="/modular-robot/journey/v126/attribution.txt">{t("지형 출처","Terrain credits")}</a> · <a href={sites057.drive}>{t("단지 원본 자료","Site data archives")}</a></p>}
+    {sites&&<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · Mapzen Terrain Tiles · USGS · S-Map · <a href="/modular-robot/journey/v126/attribution.txt">{t("지형 출처","Terrain credits")}</a> · <a href={sites059.drive}>{t("단지 원본 자료","Site data archives")}</a></p>}
   </div>;
 }

@@ -10,6 +10,7 @@ import Study1214a from "../_components/Study1214a";
 import Study1215 from "../_components/Study1215";
 import Study1216 from "../_components/Study1216";
 import Study1218 from "../_components/Study1218";
+import Study1219 from "../_components/Study1219";
 import Study1217 from "../_components/Study1217";
 import AiCopilotPane, { type AttachedFileItem } from "./AiCopilotPane";
 import DecisionLogPanel from "./DecisionLogPanel";
@@ -339,6 +340,7 @@ export default function ResearchWorkbench() {
 
       <div className={copilotOpen ? s.workspace : s.workspaceCollapsed}>
         <main className={`${s.leftPane} ${mobilePane === "ai" ? s.hiddenMobile : ""}`}>
+          <section className={s.card}><Study1219 en={en}/></section>
           <section className={s.card}><Study1218 en={en}/></section>
           <section className={s.card}><Study1217 en={en}/></section>
           <section className={s.card}><Study1216 en={en}/></section>
