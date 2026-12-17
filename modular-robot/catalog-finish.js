@@ -125,11 +125,22 @@ export function productFinish({name,pbrMetallicRoughness:pbr},entry) {
   const color=rgb?new T.Color().setRGB(rgb[0]/255,rgb[1]/255,rgb[2]/255,T.SRGBColorSpace)
     :new T.Color().fromArray(pbr.baseColorFactor);
   const metalness=entry?.metalness??(coated?.42:metal?.78:0);
-  const params={name,color,map:map??null,metalness,roughness,side:T.DoubleSide};
+  // Door and lid glazing transmits light, so the drum or shelf behind it shows.
+  // The finish colour tints what passes through. Displays and mirrors stay opaque.
+  const clear=glass&&!/display|mirror/.test(name);
+  // Dark coated sheet (space black, real black, caviar) reads as a silhouette
+  // under the studio light unless its lacquer reflects the softboxes.
+  const dark=coated&&color.r+color.g+color.b<.12;
+  const params={name,color,map:map??null,metalness,roughness:clear?Math.min(roughness,.08):roughness,side:T.DoubleSide};
   const mat=glass||coated||polished?new T.MeshPhysicalMaterial({...params,
-    clearcoat:glass||polished?.84:.58,clearcoatRoughness:glass||polished?.09:.23
+    clearcoat:glass||polished?.84:dark?.92:.58,clearcoatRoughness:glass||polished?.09:dark?.11:.23,
+    ...(clear?{transmission:/tint/.test(name)?.62:.9,thickness:5,ior:1.5,
+      attenuationColor:color.clone(),attenuationDistance:/tint/.test(name)?.02:.25}:{})
   }):new T.MeshStandardMaterial(params);
-  mat.envMapIntensity=glass||polished?.8:metalness>.1?.68:.28;
+  // A transmissive surface takes its colour from the attenuation above.
+  if(clear)mat.color.set(1,1,1);
+  mat.envMapIntensity=glass||polished?.8:dark?.86:metalness>.1?.68:.28;
+  mat.userData.finish=clear?'glazing':dark?'dark-lacquer':glass?'opaque-glass':coated?'coated':metal?'metal':cloth?'textile':wood?'wood':'other';
   mat.defaultAttributeValues={jointBounds:[10000,10000,10000,10000],lid:[0]};
   if(map) {
     grain(mat,cloth?260:wood?930:metal?480:350,cloth?1.45:wood?1.7:1,glass?.14:cloth?.9:.55);

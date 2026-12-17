@@ -9,7 +9,8 @@ const pivots={visitor:1.67,exit:3.63,resident:-2.23};
 export function gateData(buffer,id) {
   const size=new DataView(buffer).getUint32(0,true);
   const meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,size)));
-  if(meta.site!==id||meta.version!=='0.5.6'||meta.surveyed!==false)throw Error('Entrance data mismatch');
+  // 0.5.6 crops of 1.2.6, and the 0.5.12 east pedestrian gate of Bangbae (1.2.20).
+  if(meta.site!==id||!['0.5.6','0.5.12'].includes(meta.version)||meta.surveyed!==false)throw Error('Entrance data mismatch');
   let offset=size+4;
   const take=(Type,count)=>{
     const data=new Type(buffer,offset,count);
