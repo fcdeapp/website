@@ -81,6 +81,97 @@ test('the move timeline boards only where the cradle fits, and hands off elsewhe
   }
 });
 
+test('H1 follows a continuous, speed-limited boarding and exit track at every destination',async()=>{
+  const {transfer,placeArrival}=await import(assets+'move-v123.js');
+  const start={x:3,y:4,z:12,yaw:0,axis:1.005,roll:90};
+  const doorY=-46+8.858239+3.62-1.32;
+  const delta=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+  for(const [site,lift] of Object.entries(lifts.sites)){
+    const record=json('v1220/routes/'+site+'.json'),placed=placeArrival(record);
+    const [x,y]=placed.path.at(-1);
+    const route=transfer(start,{...start,x,y,z:3.2},[9,9],undefined,undefined,site,lift,placed.path,{upper:[]});
+    const stages=route.segments;
+    const ride=stages.find(s=>s.action==='elevator'),leave=stages.find(s=>s.action==='exit');
+    assert.equal(ride.from.cabin,0,site);
+    assert.equal(ride.to.cabin,3.2,site);
+    assert.ok(ride.guide.y>doorY,site);
+    assert.ok(Math.abs(ride.guide.x+4.95)<1e-9,site);
+    assert.equal(ride.guide.z,ride.from.cabin,site);
+    assert.equal(ride.nextGuide.z,ride.to.cabin,site);
+    assert.equal(ride.guide.yaw,ride.nextGuide.yaw,site);
+    assert.equal(leave.guide.z,3.2,site);
+    for(const s of stages.filter(s=>s.guide)){
+      const a=route.at(s.time-1e-5).helper,b=route.at(s.time+1e-5).helper;
+      if(a?.visible&&b?.visible){
+        assert.ok(delta(a,b)<.00005,site+' '+s.action+' position');
+        assert.ok(Math.abs(Math.sin((a.yaw-b.yaw)/2))<.00005,site+' '+s.action+' heading');
+      }
+      const t=s.time+s.seconds/2,dt=Math.min(.001,s.seconds/4);
+      const p=route.at(t-dt).helper,q=route.at(t+dt).helper;
+      if(!p.visible||!q.visible){
+        assert.ok(['levelGap','entryGap'].includes(s.action),site+' unexpected handoff');
+        continue;
+      }
+      assert.ok(delta(p,q)/(2*dt)<1.001,site+' '+s.action+' speed');
+      const angularSpeed=Math.abs(Math.atan2(Math.sin(q.yaw-p.yaw),Math.cos(q.yaw-p.yaw)))/(2*dt);
+      assert.ok(angularSpeed<1.651,site+' '+s.action+' angular speed');
+    }
+  }
+});
+
+test('arrival routes place each site and rotated bedroom together and label their source',async()=>{
+  const {placeArrival,roomRecord}=await import(assets+'move-v123.js');
+  const {planBedroomEntry}=await import(assets+'bedroom-entry.js');
+  const {Group}=await import(assets+'three.module.min.js');
+  const meta=json('v125/replay.json'),paths=new Set();
+  let grid=0;
+  for(const site of Object.keys(lifts.sites)){
+    const route=json('v1220/routes/'+site+'.json'),placed=placeArrival(route);
+    assert.equal(route.site,site);
+    assert.ok(route.rows.length>0);
+    if(route.source.kind==='grid'){
+      grid++;
+      assert.ok(route.source.clearance_m<route.source.cradle_half_width_m,site);
+    }else{
+      assert.equal(route.source.kind,'stored',site);
+      assert.ok(Number.isInteger(route.source.item),site);
+    }
+    paths.add(JSON.stringify(placed.path));
+    const input=readFileSync(path.join(journey,'v125',site+'.bin'));
+    const frames=input.buffer.slice(input.byteOffset,input.byteOffset+input.byteLength);
+    const record=roomRecord(frames,null,meta.cases[site],1,placed);
+    const [x,y]=placed.path.at(-1);
+    assert.ok(Math.hypot(record.endpoint.x-x,record.endpoint.y-y)<.06,site);
+    const bodies=()=>Array.from({length:16},()=>new Group());
+    const a=bodies(),b=bodies();
+    record.sample(a,record.duration);
+    planBedroomEntry(record,frames).sample(b,0);
+    for(let i=1;i<16;i++){
+      assert.ok(a[i].position.distanceTo(b[i].position)<1e-6,site+' position '+i);
+      assert.ok(a[i].quaternion.angleTo(b[i].quaternion)<1e-6,site+' rotation '+i);
+    }
+  }
+  assert.equal(paths.size,9);
+  assert.equal(grid,2);
+});
+
+test('a blocked modeled corridor stops or hands off the load before entering that stretch',async()=>{
+  const {transfer}=await import(assets+'move-v123.js');
+  const start={x:3,y:4,z:12,yaw:0,axis:1.005,roll:90};
+  const [x,y]=[-4.95,-35.741761];
+  const route=transfer(start,{...start,x:x+8,y,z:3.2},[9,9],undefined,undefined,'eunma',lifts.sites.eunma,
+    [[x,y],[x+8,y]],{upper:[],canCarry:p=>p.x<x+2||p.x>x+4});
+  assert.equal(route.corridorBlocked,true);
+  assert.ok(route.segments.some(s=>s.action==='corridorStop'));
+  assert.ok(route.segments.some(s=>s.action==='corridor'&&s.from.x>x+4&&s.to.x===x+8),'continues on a later clear portion');
+  for(const s of route.segments.filter(s=>s.from.arrivalFloor)){
+    for(let i=0;i<128;i++){
+      const p=route.at(s.time+s.seconds*i/128);
+      if(p.showLoad>0)assert.ok(p.x<x+2||p.x>x+4,'the load remains outside the blocked stretch while visible');
+    }
+  }
+});
+
 test('the kerb scene keeps H1 clear of the platform, ramp and truck and names its groups apart',()=>{
   const source=readFileSync(path.join(pub,'move-v123.js'),'utf8');
   assert.equal(source.match(/name='move-equipment'/g).length,1,'one equipment group');

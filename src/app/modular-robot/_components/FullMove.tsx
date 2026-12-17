@@ -25,7 +25,8 @@ type Seoul = {points:Record<string,Point>;routes:Record<string,Route>};
 type Chapter = {action:string;time:number};
 type Rigging = {stage:"connect"|"release"|null;phase:string|null;row:Record<string,number>;source:string};
 type Lift = {car:[number,number,number];door:[number,number];cradleFits:boolean;grade:string;cradle:{length:number;width:number;height:number}};
-type Plan = {capture:Capture;sense?:(clock:number)=>SenseReading;rigging:(clock:number)=>Rigging;duration:number;source:Chapter[];drive:Drive;chapters:Chapter[];entryBlocked:boolean;contours:number[];lift?:Lift|null};
+type ArrivalRoute = {kind:"stored"|"grid";length:number;clearance:number|null;item:number|null;blocked:boolean;helperReached:boolean};
+type Plan = {capture:Capture;sense?:(clock:number)=>SenseReading;rigging:(clock:number)=>Rigging;duration:number;source:Chapter[];drive:Drive;chapters:Chapter[];entryBlocked:boolean;contours:number[];lift?:Lift|null;route?:ArrivalRoute|null};
 type Vehicles = {truck:number;ladder:string};
 type Pair = {from:string;to:string};
 const text=(en:boolean)=>(ko:string,english:string)=>en?english:ko;
@@ -176,12 +177,15 @@ const actions:Record<string,string[]> = {
   lobby:["승강기 홀","Lift lobby"],waitLift:["탑승 대기","Waiting for the lift"],
   board:["승강기 탑승","Boarding"],doors:["승강기 문","Lift doors"],elevator:["승강기 상승","Lift ascent"],
   exit:["승강기 하차","Leaving the lift"],corridor:["복도 이동","Hallway"],receive:["침실 인계","Handoff"],
+  guideWalk:["H1이 승강기 홀로 먼저 이동","H1 goes ahead to the lift"],guideHall:["H1이 도착 층으로 먼저 이동","H1 goes ahead on the arrival floor"],
+  elevatorReturn:["빈 승강기 복귀","Empty car returns"],floorTransfer:["도착 층 별도 인계","Separate transfer to the arrival floor"],
+  corridorStop:["복도 간섭 앞 정지","Stop before the corridor obstruction"],corridorHandoff:["복도 별도 인계","Separate corridor handoff"],
   arrival:["침실 반입","Bedroom entry"],roomAlign:["실내 위치 정렬","Positioning in the room"],roomTurn:["침대 방향 맞춤","Turning the bed"],
   roomLevel:["침대 수평 복원","Levelling the bed"],roomSettle:["침대 내려놓기","Setting down the bed"],
   helperUnrig:["안착 후 웨빙 풀기","Releasing the webbing"],
   roomRelease:["배치 완료","Placed"],end:["배치 예시 완료","Placement example complete"],
 };
-const stops=["pickupApproach","rigConnect","rigLeft","rigRight","floorLift","bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","walkway","levelGap","entryGap","entrance","lobby","board","elevator","arrival","roomSettle","helperUnrig"];
+const stops=["pickupApproach","rigConnect","rigLeft","rigRight","floorLift","bedroom","window","ladder","load","separate","departure","originTerrain","road","destinationTerrain","approach","unload","walkway","levelGap","entryGap","entrance","lobby","board","elevator","guideHall","corridor","arrival","roomSettle","helperUnrig"];
 // Where a stretch of the move comes from, in the words shown on the stage.
 const sources:Record<Evidence,[string,string]>={
   fastening:["v1.2.18 체결 기록 · 이 침대에 맞춘 배치","v1.2.18 fastening record · fitted to this bed"],
@@ -339,7 +343,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
       script=document.createElement("script");
       script.type="module";
       script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js?v=1220";
+      script.src="/modular-robot/journey-viewer.js?v=1220&fix=arrival";
       script.onerror=()=>script?.remove();
       document.body.append(script);
     }
@@ -380,6 +384,14 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   // v1.2.20: the destination's own lift (model measurements). Where the cradle does not fit, the scene hands off instead of riding.
   const lift=plan?.lift,liftHandoff=!!lift&&!lift.cradleFits&&isLiftChapter(chapter);
   const carSize=lift?`${lift.car[0].toFixed(2)}×${lift.car[1].toFixed(2)} m`:"";
+  // After the ride the load follows the destination's own floor (journey/v1220/routes).
+  const arrivalRoute=plan?.route,liftAt=plan?.source.find(c=>c.action==="elevator")?.time;
+  const upstairs=liftAt!==undefined&&motion>liftAt&&["exit","turn","corridor","align","guideHall","corridorStop","corridorHandoff"].includes(chapter);
+  const routeCaption=arrivalRoute?(arrivalRoute.kind==="stored"?
+    t(`도착 층 · 단지 모형 저장 경로 ${arrivalRoute.length.toFixed(1)} m · 현장 미검증`,`Arrival floor · stored model route ${arrivalRoute.length.toFixed(1)} m · field unverified`):
+    t(`도착 층 · 단지 모형 격자 탐색 경로 ${arrivalRoute.length.toFixed(1)} m · 탐색 여유 ${arrivalRoute.clearance?.toFixed(2)} m · 운반 미검증`,`Arrival floor · model grid route ${arrivalRoute.length.toFixed(1)} m · search clearance ${arrivalRoute.clearance?.toFixed(2)} m · transport unverified`)):
+    t("도착 층 · 단지 경로 자료 없음 · 가상 복도 · 이동 미검증","Arrival floor · no site route available · virtual corridor · movement unverified");
+  const corridorStop=arrivalRoute?.blocked&&["corridorStop","corridorHandoff"].includes(chapter);
   const stop=(chapter==="handoff"&&site(from).indoor==="STOPPED")||(chapter==="receive"&&plan?.entryBlocked);
   const placing=chapter==="arrival"||chapter.startsWith("room")||chapter==="helperUnrig";
   const rigged=["rigConnect","rigLeft","rigRight","helperRigging"].includes(chapter);
@@ -415,10 +427,11 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     chapter==="window"&&alignment!==null&&alignment>20?t("창 정렬 미달 · 가상 인계","Window misaligned · assumed handoff"):
     chapter==="ladder"?(ladder==="06"?"HR250N-P25P0":"PE-450")+t(" · 가상 받침판"," · virtual deck"):
     chapter==="separate"?t("후문 간섭","Doorway conflict"):chapter==="pickupApproach"?t("접근 예시","Illustrated approach"):chapter==="floorLift"||chapter==="bedroom"?t("반출 시험 기록","Recorded trial"):entryStop?t("마지막 허용 자세","Last permitted pose"):
-    isLiftChapter(chapter)?(lift?(lift.cradleFits?t(`이 단지 승강기 모형 카 ${carSize} · 크래들 탑승 가능 · 현장 실측 아님`,`This site's model car ${carSize} · the cradle fits · not a field survey`):
-      t(`이 단지 승강기 모형 카 ${carSize} · 크래들 ${lift.cradle.length.toFixed(2)} m가 들어가지 않아 별도 인계`,`This site's model car ${carSize} · the ${lift.cradle.length.toFixed(2)} m cradle does not fit · separate handoff`)):
+    upstairs?routeCaption+(corridorStop?t(" · 간섭으로 짐 별도 인계"," · separate cargo handoff at obstruction"):""):
+    isLiftChapter(chapter)?(lift?(lift.cradleFits?t(`단지 모형 카 ${carSize} · H1과 크래들 순차 탑승 · 현장 미검증`,`Site model car ${carSize} · separate trips for H1 and the cradle · field unverified`):
+      t(`단지 모형 카 ${carSize} · H1 탑승 · 크래들 ${lift.cradle.length.toFixed(2)} m 별도 인계`,`Site model car ${carSize} · H1 rides · separate handoff for the ${lift.cradle.length.toFixed(2)} m cradle`)):
       to==="towerpalace"?t("승강기 예시 · B66 시험과 같은 승강기라는 근거 없음","Illustrated lift · not shown to be the tested B66 car"):t("승강기 예시 · 이 단지에서는 시험 전","Illustrated lift · not tested at this site")):
-    chapter==="corridor"?t("도착 층 복도 · 9개 단지 공통 예시","Arrival corridor · same illustration at every site"):
+    chapter==="floorTransfer"?t("승강기 밖 별도 인계 예시 · 연속 운반 미검증","Illustrated handoff outside the lift · continuous transport unverified"):
     (chapter==="roomSettle"||chapter==="roomRelease")?(plan?.entryBlocked?t("별도 인계 후 안착 예시","Post-handoff set-down"):t("바닥 안착","Floor set-down")):
     placing?t("반입 경로 예시","Planned placement"):
     chapter==="dispatch"?t("출구 방향 정차 가정","Staged facing exit"):
@@ -449,10 +462,10 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
             <MapView {...{from,to,map,en}} progress={ease(f)}/>
             <div className={m.mileage}>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>
           </div>}
-          <div className={s.journeyStageLabel} data-stop={!!stop||gateStop||!!entryStop||liftHandoff} role="status">
+          <div className={s.journeyStageLabel} data-stop={!!stop||gateStop||!!entryStop||liftHandoff||!!corridorStop} role="status">
             {rigStep??(reading?.event?(reading.event.id==="H01"?t("보행자 횡단","Pedestrian crossing"):t("반려견 횡단","Dog crossing"))+
               (reading.waiting?(time<reading.event.clear?t(" · 정지"," · stopped"):t(" · 통로 확인"," · clearance check")):time>=reading.event.resume?t(" · 주행 재개"," · resuming"):""):
-              end?driveStatus(plan.drive,en):liftHandoff?t("승강기 탑승 불가 · 별도 인계","Car too small · separate handoff"):entryStop?t("침실 반입 중단 · 별도 인계","Bedroom entry blocked · Separate handoff"):gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[chapter][Number(en)])}
+              end?driveStatus(plan.drive,en):liftHandoff?t("H1 승강기 이동 · 크래들 별도 인계","H1 lift trip · separate cradle handoff"):entryStop?t("침실 반입 중단 · 별도 인계","Bedroom entry blocked · Separate handoff"):gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[chapter][Number(en)])}
           </div>
           <div className={s.journeySource}>{reading?.event?"P0 "+reading.event.id:evidence==="fastening"?sources.fastening[Number(en)]:caption}
             {reading?.error!=null&&<span className={m.errorValue}>{t("추종 오차","Tracking error")} {reading.error.toFixed(1)} mm</span>}

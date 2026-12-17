@@ -77,6 +77,7 @@ test('move-v123.js exposes 4-pod actuator telemetry, auxiliary actuators, and AI
     };
 
     const mount = await prepareMove(read, new AbortController().signal, 'eunma', 'towerpalace', undefined, '07', {
+      referenceCorridor: true,
       metres: 11000,
       alignment: 5,
       heightConflict: false,
@@ -189,12 +190,14 @@ test('move-v123.js seeded obstacle spawning randomizes realistic zones and bans 
 
     // 2. Different seeds on towerpalace -> onebailey vary spawns, keep bicycles outdoors only, and preserve clear stops
     const mA = await prepareMove(read, new AbortController().signal, 'towerpalace', 'onebailey', undefined, '07', {
+      referenceCorridor: true,
       metres: 5200,
       alignment: 5,
       heightConflict: false,
       obstacleSeed: 12107,
     });
     const mB = await prepareMove(read, new AbortController().signal, 'towerpalace', 'onebailey', undefined, '07', {
+      referenceCorridor: true,
       metres: 5200,
       alignment: 5,
       heightConflict: false,
@@ -228,6 +231,7 @@ test('move-v123.js seeded obstacle spawning randomizes realistic zones and bans 
 
     // 3. Omitting obstacleSeed keeps exact deterministic baseline H01 + D02
     const mFixed = await prepareMove(read, new AbortController().signal, 'eunma', 'towerpalace', undefined, '07', {
+      referenceCorridor: true,
       metres: 11000,
       alignment: 5,
       heightConflict: false,
@@ -272,6 +276,7 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
       return Promise.resolve(JSON.parse(raw.toString('utf8')));
     };
     const mount = await prepareMove(read, new AbortController().signal, 'bangbae_grand_xi', 'hannam', undefined, '07', {
+      referenceCorridor: true,
       metres: 7500,
       alignment: 5,
       heightConflict: false,
@@ -431,21 +436,20 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
     assert.equal(helper.visible, true);
     assert.ok(bed.position.z > bStart0.z + 0.05, 'Bed rises vertically in floorLift');
 
-    // 4. During the illustrated lift transfer H1 stays outside the landing doors.
+    // 4. The helper boards before ascent and stays visible through exit.
     const elevChap = info.chapters.find(c => c.action === 'elevator');
     const corrChap = info.chapters.find(c => c.action === 'corridor');
     assert.ok(elevChap && corrChap);
     draw(elevChap.time + 2.5);
     assert.equal(helper.visible, true);
-    assert.equal(helper.position.z, 0);
-    const landing = helper.position.clone();
+    assert.ok(helper.position.z > 0 && helper.position.z < 3.2);
     const board = info.chapters.find(c => c.action === 'board');
     draw(board.time + 1);
     assert.equal(helper.visible, true);
-    assert.ok(helper.position.distanceTo(landing) < 1e-5);
-    assert.equal(info.helperAt(board.time + 1).reason, 'landing');
+    assert.equal(helper.position.z, 0);
     draw(corrChap.time + 1.0);
-    assert.equal(helper.visible, false);
+    assert.equal(helper.visible, true);
+    assert.equal(helper.position.z, 3.2);
 
     const setDown = info.chapters.find(c => c.action === 'helperUnrig').time;
     const end = info.chapters.find(c => c.action === 'roomRelease').time;

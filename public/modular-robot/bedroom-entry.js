@@ -12,12 +12,12 @@ const clamp=t=>Math.max(0,Math.min(1,t));
 // The outbound trial supplies spatial constraints, not a clock. Express pods
 // in the carrier frame, wheels in their own pod frame and the bed at its pivot.
 // This makes turns follow circular arcs instead of pulling the rig apart.
-function keyPose(data,offset,index) {
+function keyPose(data,offset,index,turn=new Quaternion()) {
   const pose=[null];
   for(let i=1;i<=15;i++) {
     const j=index*stride+3+7*(i-1);
-    const p=new Vector3().fromArray(data,j).add(offset);
-    const q=new Quaternion(data[j+4],data[j+5],data[j+6],data[j+3]).normalize();
+    const p=new Vector3().fromArray(data,j).applyQuaternion(turn).add(offset);
+    const q=new Quaternion(data[j+4],data[j+5],data[j+6],data[j+3]).normalize().premultiply(turn);
     pose.push({p,q});
   }
   for(let i=15;i>1;i--) {
@@ -39,7 +39,9 @@ function coast(t,ramp=.22) {
 
 export function planBedroomEntry(record,frames) {
   const data=new Float32Array(frames),offset=new Vector3(...record.offset);
-  const start=keyPose(data,offset,record.info.frames-1);
+  // A room placed with a turn (recording(..., turnDeg)) keeps it in every key pose.
+  const turn=new Quaternion().setFromAxisAngle(new Vector3(0,0,1),(record.yaw??0)*Math.PI/180);
+  const start=keyPose(data,offset,record.info.frames-1,turn);
   const blocked=!record.info.passed||!!record.info.obstruction;
   const chapters=[{action:'arrival',time:0}];
   const legs=[];
@@ -57,7 +59,7 @@ export function planBedroomEntry(record,frames) {
     if(!stages.has(stage))stages.set(stage,{first:i/stride});
     stages.get(stage).last=i/stride;
   }
-  const pose=(stage,end='first')=>keyPose(data,offset,stages.get(stage)[end]);
+  const pose=(stage,end='first')=>keyPose(data,offset,stages.get(stage)[end],turn);
   const travel=(target,speed)=>leg(target,.5+from[1].p.distanceTo(target[1].p)/speed);
   const rest=pose(0);
   const unrigDuration=5.0;

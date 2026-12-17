@@ -210,6 +210,7 @@ test('seeded prepareMove integrates P0/P1/P2 pools without indoor bicycles or co
 
     for (const seed of [1213, 2401, 5509, 7731, 9012, 12107]) {
       const mount = await prepareMove(read, new AbortController().signal, 'towerpalace', 'onebailey', undefined, '07', {
+        referenceCorridor: true,
         metres: 5200,
         alignment: 5,
         heightConflict: false,

@@ -148,7 +148,7 @@ test('move-v123.js info.sense computes 609-ray front, 2 sides, 6-layer guard pla
       'jamsil',
       undefined,
       '07',
-      { metres: 12000, alignment: 5, heightConflict: false }
+      { metres: 12000, alignment: 5, heightConflict: false, referenceCorridor: true }
     );
 
     const box = new T.BoxGeometry(1, 1, 1);

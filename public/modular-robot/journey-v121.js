@@ -45,8 +45,12 @@ export function createRig(view, parts, mount, names) {
   return bodies;
 }
 
-export function recording(data, location, info, offset) {
+// turnDeg places a recording that is not aligned with the scene: positions and
+// rotations turn about z before the offset is added (the destination room of
+// move-v123.js when its site's lift faces another axis).
+export function recording(data, location, info, offset, turnDeg = 0) {
   const frames = new Float32Array(data);
+  const turn = new T.Quaternion().setFromAxisAngle(zAxis, turnDeg*toRad);
   if (frames.length!==info.frames*stride) throw new Error('Incomplete replay');
   const end = (info.frames-1)*stride;
   const duration = frames[end]/speed;
@@ -63,8 +67,8 @@ export function recording(data, location, info, offset) {
     const a=lo*stride, b=hi*stride, f=(t-frames[a])/(frames[b]-frames[a]);
     for (let i=1;i<bodies.length;i++) {
       const j=a+3+(i-1)*7, k=j+stride;
-      bodies[i].position.fromArray(frames,j).lerp(position.fromArray(frames,k),f).add(origin);
-      readRotation(bodies[i].quaternion,frames,j+3).slerp(readRotation(q,frames,k+3),f);
+      bodies[i].position.fromArray(frames,j).lerp(position.fromArray(frames,k),f).applyQuaternion(turn).add(origin);
+      readRotation(bodies[i].quaternion,frames,j+3).slerp(readRotation(q,frames,k+3),f).premultiply(turn);
     }
     return {stage:frames[a+1],roll:mix(frames[a+2],frames[b+2],f)};
   }
@@ -78,8 +82,9 @@ export function recording(data, location, info, offset) {
     return {p:new T.Vector3().fromArray(frames,j).sub(center).applyQuaternion(inverse),
       q:readRotation(new T.Quaternion(),frames,j+3).premultiply(inverse)};
   });
-  const endpoint = {x:center.x+origin.x,y:center.y+origin.y,z:origin.z,yaw:yaw/toRad,axis:1.005,roll:90};
-  return {info,location,duration,offset,sample,local,endpoint};
+  const placed = center.clone().applyQuaternion(turn);
+  const endpoint = {x:placed.x+origin.x,y:placed.y+origin.y,z:origin.z,yaw:yaw/toRad+turnDeg,axis:1.005,roll:90};
+  return {info,location,duration,offset,yaw:turnDeg,sample,local,endpoint};
 }
 
 export function positionRig(bodies,from,to,pose,t) {

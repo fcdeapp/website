@@ -89,7 +89,7 @@ test("controlled moves use the real scene clock, flag missing transfers and repr
     const gaps=placements.filter(p=>p.site===from&&p.vehicle==="07"&&p.reached&&p.gap!=null).map(p=>1000*p.gap);
     const alignment=gaps.length?Math.min(...gaps):-1;
     const mount=await prepareMove(read,ctrl.signal,from,to,"03_mighty_24_high","07",
-      {metres:route.m,alignment,heightConflict:route.heightLimit!=null&&route.heights[2]>route.heightLimit});
+      {metres:route.m,alignment,referenceCorridor:true,heightConflict:route.heightLimit!=null&&route.heights[2]>route.heightLimit});
     const scene=new T.Scene();
     const {draw,info}=mount({camera:new T.PerspectiveCamera(),scene,box:new T.BoxGeometry(),
       dataset:{},sun:new T.DirectionalLight(),clientWidth:1100,clientHeight:570,

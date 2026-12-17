@@ -31,11 +31,12 @@ class JourneyViewer extends HTMLElement {
     if (['replay','through','move','product'].includes(mode)) {
       const prepare=async()=>{
         if (mode==='move') {
-          const {prepareMove} = await import('./move-v123.js?v=1220');
+          const {prepareMove} = await import('./move-v123.js?v=1220&fix=arrival');
           const seedRaw=this.dataset.obstacleSeed;
           const obstacleSeed=seedRaw&&seedRaw!=='fixed'&&Number.isFinite(Number(seedRaw))?Number(seedRaw):null;
           const routeArg=this.dataset.metres
-            ?{metres:Number(this.dataset.metres),alignment:Number(this.dataset.alignment),heightConflict:this.dataset.heightConflict==='true',obstacleSeed}
+            ?{metres:Number(this.dataset.metres),alignment:Number(this.dataset.alignment),heightConflict:this.dataset.heightConflict==='true',
+              referenceCorridor:this.dataset.referenceCorridor==='true',obstacleSeed}
             :obstacleSeed!==null?{obstacleSeed}:null;
           return prepareMove(read,signal,site,this.dataset.destination,this.dataset.truck,this.dataset.ladder,routeArg);
         }
