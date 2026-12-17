@@ -7,6 +7,8 @@ import summary from "../_data/v126.json";
 import current from "../_data/v127.json";
 import sites057 from "../_data/sites057.json";
 import sites059 from "../_data/sites059.json";
+import seoul1220 from "../_data/seoul1220.json";
+import sites1220 from "../_data/sites1220.json";
 import {profile,approach,fleetNames as vehicles} from "../_data/study127";
 import {entrances,names} from "../_data/siteNames";
 import StudyView from "./StudyView";
@@ -40,6 +42,7 @@ const primary=(id:number)=>items.find(x=>x.id===id)!;
 const dry=(x:Run)=>!x.noise&&x.tyre==="dry";
 export const siteStats=(site:string)=>summary.sites[site as keyof typeof summary.sites];
 const siteModels:Partial<Record<string,(typeof sites059.sites)[keyof typeof sites059.sites]>>=sites059.sites;
+const latestSites=Object.values(sites1220.sites).map(x=>x.latest).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
 
 export function Results({en}:{en:boolean}){
   const t=(ko:string,eng:string)=>en?eng:ko;
@@ -72,10 +75,13 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const [id,pick]=useState(57),[state,configure]=useState(""),[chosen,choose]=useState(-1);
   const [extent,setExtent]=useState("site");
   const [north,setNorth]=useState(false);
+  const [eastGate,setEastGate]=useState(true);
   const [eunmaBuildings,showEunmaBuildings]=useState(false);
   const [hannamView,showHannamView]=useState("east");
   const city=extent==="city",gate=extent==="gate";
   const westGate=gate&&site==="onebailey";
+  // Bangbae: the photo-based east pedestrian gate of 0.5.12, or the estimated north vehicle gate of 0.5.6.
+  const bangbaeGate=gate&&site==="bangbae_grand_xi",bangbaeEast=bangbaeGate&&eastGate;
   const eunmaOverview=extent==="site"&&site==="eunma";
   const hannamOverview=extent==="site"&&site==="hannam";
   const historicalOverview=(eunmaOverview&&eunmaBuildings)||(hannamOverview&&hannamView==="whole");
@@ -104,7 +110,7 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const label=(v:number)=>en?vehicles[v-1]:catalog.fleet[v-1].name;
   const text=(key:string)=>labels[key]?.[lang]??key;
   const outcome=(v:Run)=>v.passed?(v.end?t("전체 진입","Fully inside"):t("통과","Passed")):v.end&&v.end[0]<0?t("전면 돌출","Protruding"):t("미달","Failed");
-  const siteAsset=city?sites059.seoul.asset:siteDetail?.asset??siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":"");
+  const siteAsset=city?seoul1220.asset:siteDetail?.asset??siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":"")+(bangbaeEast?"-east":"");
   const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?siteAsset:topic==="hardware"?part:"";
   const title=run?stages[run.goal][lang]+" · "+pad(run.number):product&&item?name(item):fleet?label(vehicle):sites?city?t("서울 전역","Seoul"):names[site][lang]:hardware[part][lang];
   const reset=()=>choose(-1);
@@ -124,6 +130,10 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         <option value="east">{t("동측 접근로와 116~119동","East approach and buildings 116–119")} · 0.5.7</option>
         {hannamDetails.map(view=><option key={view.id} value={view.id}>{view.label[lang]} · 0.5.7</option>)}
         <option value="whole">{t("이전 단지 전경","Earlier whole-site view")} · 0.5.6</option>
+      </select></label>}
+      {sites&&bangbaeGate&&<label>{t("출입구","Entrance")}<select value={eastGate?"east":"north"} onChange={e=>setEastGate(e.target.value==="east")}>
+        <option value="east">{t("동측 보행문 · 방배로","East pedestrian gate · Bangbae-ro")}</option>
+        <option value="north">{t("북측 차량 출입구","North vehicle gate")}</option>
       </select></label>}
       {sites&&westGate&&<label>{t("문주","Gate")}<select value={north?"W1":"W2"} onChange={e=>setNorth(e.target.value==="W1")}>
         <option value="W2">{t("서남측 · 107동과 110동 사이","Southwest · 107 and 110")}</option>
@@ -157,8 +167,9 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         {product&&<p>{t("치수와 질량은 선택한 조립 상태의 값입니다. 경로와 주행 판정은 시험 당시의 가구와 준비 상태에만 해당합니다.","Dimensions and mass follow the displayed configuration. Route and drive results refer to the original trial configuration only.")}</p>}
         <p>{t("재생은 저장된 위치와 회전을 보간한 단면도입니다. 세 축 치수가 맞는 가구에는 시험 원본의 외형을 입히고 나머지는 충돌 검사 형상으로 표시합니다. 벽 전체를 켜면 원래 높이를 볼 수 있습니다.","Playback interpolates recorded poses in cutaway. Original product meshes are shown only when all three dimensions match. Other cases show collision solids. Choose Full walls to restore their height.")}</p></>}
         {sites&&<>
-          <p>{t("단지 자료는 0.5.9(방배 0.5.10)입니다. 단지 입체도는 각 릴리스에 들어 있는 0.5.7 외부 모델을 그대로 표시합니다. 은마 0.5.9에는 이 모델이 없어 0.5.7 릴리스의 모델을 씁니다. 출입구 상세는 0.5.6, 서울 전역은 0.9.0입니다.","Site data is 0.5.9 (Bangbae 0.5.10). The site overview shows the 0.5.7 exterior model each release still ships. Eunma 0.5.9 no longer ships it, so the 0.5.7 release model is shown. Entrance details use 0.5.6, and the Seoul overview uses 0.9.0.")}</p>
+          <p>{t(`단지 자료 최신판은 ${latestSites[0]}–${latestSites.at(-1)}입니다. 0.5.10 이후 판은 세대·문 상세, 충돌 검산, 도면과 참고층을 더한 것이라 단지 입체도는 0.5.7 외부 모델을 그대로 표시합니다. 은마는 0.5.7 릴리스의 모델을 씁니다. 출입구 상세는 0.5.6이고, 방배 동측 보행문은 0.5.12입니다. 서울 전역은 0.15.0(0.9.0 개요에 0.13·0.14 건물 높이 보정 5동)입니다.`,`The latest site releases are ${latestSites[0]} to ${latestSites.at(-1)}. Releases after 0.5.9 add unit and door details, collision checks, plans and reference layers, so the site overview keeps the 0.5.7 exterior models. Eunma shows its 0.5.7 release model. Entrance details use 0.5.6; the Bangbae east pedestrian gate uses 0.5.12. The Seoul overview uses 0.15.0 (the 0.9.0 overview with the 0.13 and 0.14 height corrections of five buildings).`)}</p>
           <p>{t("차량 진입, 시설 치수와 건물 내부 동선은 현장 확인이 필요합니다.","Vehicle access, facility clearances and indoor routes require on-site verification.")}</p>
+          {bangbaeGate&&<p>{t("방배 북측 차량 출입구는 위치가 GIS 추정이고, 기둥·차단기·초소는 자료에 가정 형상으로 들어 있습니다. 0.5.12까지 현장 사진이나 측량이 없습니다. 동측 보행문은 2025년 3월 공개 사진 1장으로 만든 문틀·유리·철제 펜스·상부 글자를 표시하며, 아치형 지지대와 띠는 가정 형상입니다. 치수는 실측이 아닙니다. 옅은 파란 면은 서울시 T-GIS 공식 횡단보도 면(0.5.11)으로 위치 참고용입니다.","At Bangbae the north vehicle gate is placed from GIS and its pillars, barriers and booth are assumed shapes in the data; up to 0.5.12 there is no site photo or survey. The east pedestrian gate shows the frame, glazing, wrought fence and fascia letters modelled from one public photo of March 2025; the arched supports and band are assumed. Dimensions are not measured. The pale blue area is the official Seoul T-GIS crossing (0.5.11), for location only.")}</p>}
           {siteModel&&<p>{"release" in siteModel?siteModel.release:siteModel.archive}{"overviewCellM" in siteModel&&` · ${t("웹 표시용 단순화","Simplified for web display")}`}</p>}
         </>}
         {topic==="hardware"&&<p>{t("1.2.7의 주행 시험은 1.2.6의 기구 설계를 기반으로 합니다.","Study 1.2.7 uses the 1.2.6 mechanical design.")}</p>}
@@ -181,8 +192,8 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         <span>{t("진입로","Access")} · {approach(access,en)}</span>
         {access.gap!=null&&<span>{t("직선 도로 폭과 차폭 차이","Road width minus vehicle width")} {access.gap} m</span>}
         <span>{t("현장 확인 전","Unverified on site")}</span></>:
-      sites?city?<span>{t(`서울 전역 ${sites059.seoul.version} · 지형과 건물 높이를 42 m 간격으로 요약했습니다.`,`Seoul ${sites059.seoul.version} · Terrain and roof heights sampled at 42 m intervals.`)}</span>:
-        <><strong>{names[site][lang]} · {siteModel?("overviewFrom" in siteModel?`${sites057.version} ${siteModel.revision}`:`${sites059.version} · ${t("외부 모델","exterior")} ${sites057.version} ${siteModel.revision}`):"0.5.6"}</strong><span>{siteDetail?siteDetail.note[lang]:siteModel?siteModel.note[lang]:westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:hannamOverview?t("동별 외피와 지형을 포함한 이전 단지 전경입니다.","Earlier whole-site overview with building exteriors and terrain."):t("이전 주거동 배치 검토용 형상입니다.","Earlier schematic residential building layout.")}</span></>:
+      sites?city?<span>{t(`서울 전역 ${seoul1220.version} · 지형과 건물 높이를 42 m 간격으로 요약했습니다.`,`Seoul ${seoul1220.version} · Terrain and roof heights sampled at 42 m intervals.`)}</span>:
+        <><strong>{names[site][lang]} · {siteModel?("overviewFrom" in siteModel?`${sites057.version} ${siteModel.revision}`:`${sites059.version} · ${t("외부 모델","exterior")} ${sites057.version} ${siteModel.revision}`):bangbaeEast?"0.5.12":"0.5.6"}</strong><span>{siteDetail?siteDetail.note[lang]:siteModel?siteModel.note[lang]:bangbaeEast?t("동측 보행문 · 공개 사진 1장 기반 · 치수 미실측","East pedestrian gate · From one public photo · Not measured"):westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:hannamOverview?t("동별 외피와 지형을 포함한 이전 단지 전경입니다.","Earlier whole-site overview with building exteriors and terrain."):t("이전 주거동 배치 검토용 형상입니다.","Earlier schematic residential building layout.")}</span></>:
       <><strong>{title}</strong><span>{t("기구 설계 1.2.6 · 실물 제작 전","Mechanical design 1.2.6 · Pre-prototype")}</span></>}
     </div>
     {asset&&<StudyView key={asset} asset={asset} en={en} category={run?primary(run.number).category:product?config.category:""} duration={run?.duration} label={title}/>}

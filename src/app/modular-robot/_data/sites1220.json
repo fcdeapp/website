@@ -1,0 +1,115 @@
+{
+ "version": "1.2.20",
+ "listed": "2026-12-18",
+ "sites": {
+  "eunma": {
+   "latest": "0.5.13",
+   "title": "은마아파트 v0.5.13 · 25동 공동현관 시각 참고",
+   "releases": [
+    "0.5.10",
+    "0.5.11 도로 충돌 메시 보정판",
+    "0.5.12 경로 접점·충돌 정합 추가판",
+    "0.5.13 25동 공동현관 시각 참고"
+   ]
+  },
+  "onebailey": {
+   "latest": "0.5.18",
+   "title": "래미안 원베일리 v0.5.18 · 46A·74A 분양 배정 근거",
+   "releases": [
+    "0.5.10",
+    "0.5.11",
+    "0.5.12",
+    "0.5.13 가상 충돌 보정 추가판",
+    "0.5.14 문·가구 연속 충돌 검증",
+    "0.5.15 74A 승인평면 로컬 모듈",
+    "0.5.16 46A 승인평면 로컬 모듈",
+    "0.5.17 101A·116A 승인평면 모듈",
+    "0.5.18 46A·74A 분양 배정 근거"
+   ]
+  },
+  "olympic": {
+   "latest": "0.5.15",
+   "title": "올림픽선수촌 v0.5.15 · 1987 PC 제작부재 라이브러리",
+   "releases": [
+    "0.5.10",
+    "0.5.11",
+    "0.5.12 충돌 좌표 추가판",
+    "0.5.13 IFC 변환 호환성 추가판",
+    "0.5.14 1986 접근로 도면 참고층",
+    "0.5.15 1987 PC 제작부재 라이브러리"
+   ]
+  },
+  "towerpalace": {
+   "latest": "0.5.11",
+   "title": "v0.5.11",
+   "releases": [
+    "0.5.10",
+    "0.5.11"
+   ]
+  },
+  "hannam": {
+   "latest": "0.5.10",
+   "title": "v0.5.10",
+   "releases": [
+    "0.5.10"
+   ]
+  },
+  "apgujeong": {
+   "latest": "0.5.12",
+   "title": "압구정현대 1·2차 v0.5.12 · 논현로190길 도색 참고층",
+   "releases": [
+    "0.5.10 P43 선택형 보정 모듈",
+    "0.5.11 22동 현관 역사 관측 부록",
+    "0.5.12 논현로190길 도색 참고층"
+   ]
+  },
+  "mokdong": {
+   "latest": "0.5.13",
+   "title": "목동신시가지 7단지 v0.5.13 · 공용시설 외곽 참고",
+   "releases": [
+    "0.5.10",
+    "0.5.11 충돌 입력 검증 추가판",
+    "0.5.12 MuJoCo 충돌 검산 추가판",
+    "0.5.13 공용시설 외곽 참고"
+   ]
+  },
+  "jamsil": {
+   "latest": "0.5.14",
+   "title": "잠실주공5단지 v0.5.14 · 정문 횡단보도 참고면",
+   "releases": [
+    "0.5.10",
+    "0.5.11",
+    "0.5.12 513동 표고 비교선 보정",
+    "0.5.13 서울시 보행망 참고 레이어",
+    "0.5.14 정문 횡단보도 참고면"
+   ]
+  },
+  "bangbae_grand_xi": {
+   "latest": "0.5.17",
+   "title": "방배그랑자이 v0.5.17 · 매봉재산 계획 위치 대조",
+   "releases": [
+    "0.5.10 84A 중문",
+    "0.5.11 동측 보행문 앞 횡단부",
+    "0.5.12 동측 보행망",
+    "0.5.13 84A IFC 보정 추가판",
+    "0.5.14 SH54 공식 평면 보강",
+    "0.5.15 SH54 전실·복도 도면 보강",
+    "0.5.16 매봉재산 계획 경사·옹벽 단면",
+    "0.5.17 매봉재산 계획 위치 대조"
+   ],
+   "checked": {
+    "archive": "DEULSO_BangbaeGrandXi_v0.5.12_MAIN.zip",
+    "sha256": "968136ff4cc4a6b95bbff81df6ae9319344009354aa36745221e21acdfede3a1",
+    "published_sha256_match": true,
+    "legacy_site_sha256_same_as_0_5_9": true,
+    "used": [
+     "east pedestrian gate (EAST_V055_*) and the 0.5.11 crossing layer"
+    ]
+   }
+  }
+ },
+ "display": {
+  "overview": "0.5.7 exterior models; the later releases are collision, plan and reference packages",
+  "verified": "Bangbae: LEGACY_SITE of 0.5.12 has the same SHA-256 as 0.5.9. Others: release titles and READMEs"
+ }
+}

@@ -3,7 +3,7 @@ import * as T from './three.module.min.js';
 import {entranceModel,gateData} from './entrance-v126.js';
 import {illuminate, loadSurfaces, surface, studioReflection} from './surfaces.js';
 
-import {loadFinishes} from './catalog-finish.js';
+import {loadFinishes,productFinish,catalogLight} from './catalog-finish.js';
 import {productGeometry} from './catalog-v123.js';
 import {material as grainMaterial} from './studio-rig.js';
 
@@ -193,6 +193,61 @@ export function productMesh(buffer,category) {
   mat.vertexColors=true;
   if(appliance){mat.metalness=.25;mat.roughness=.28;studioReflection(mat,1.6)}
   return solid(geo,mat);
+}
+
+// Alternate product states (doors open, drawers out) are Drive viewer meshes
+// with one sRGB vertex colour per finish. journey/v1220/state-finishes.json
+// names each colour from the item's own GLB materials, so a state gets the
+// same glass, lacquer, metal and fabric as the default view. Colours with no
+// match keep the vertex-colour surface of productMesh.
+let stateIndex;
+async function productState(buffer,key,category,signal){
+  stateIndex??=fetch('/modular-robot/journey/v1220/state-finishes.json').then(r=>r.ok?r.json():null).catch(()=>null);
+  const index=(await stateIndex)?.states?.[key];
+  if(!index)return productMesh(buffer,category);
+  const read=async(path,abort,binary)=>{
+    const response=await fetch('/modular-robot/journey/'+path,{signal:abort});
+    if(!response.ok)throw Error('Catalog '+response.status);
+    return binary?response.arrayBuffer():response.json();
+  };
+  const named=[...new Set(index.finishes.map(row=>row[3]).filter(Boolean))];
+  const finishes=await loadFinishes(read,signal,named.map(name=>({name})));
+  signal.throwIfAborted();
+  const [n,count]=new Uint32Array(buffer,0,2);
+  const source=new Int16Array(buffer,8,n*3),colors=new Uint8Array(buffer,8+n*6,n*4);
+  const indices=new Uint32Array(buffer.slice(8+10*n),0,count);
+  // Millimetres, like the GLB, so the finish grain has the same scale.
+  const position=new T.BufferAttribute(Float32Array.from(source,x=>x*.1),3);
+  const slot=new Map(index.finishes.map(([r,g,b],i)=>[(r<<16)|(g<<8)|b,i]));
+  const faces=index.finishes.map(()=>[]),loose=[];
+  for(let f=0;f<count;f+=3){
+    const v=4*indices[f],i=slot.get((colors[v]<<16)|(colors[v+1]<<8)|colors[v+2]);
+    (i===undefined?loose:faces[i]).push(indices[f],indices[f+1],indices[f+2]);
+  }
+  const group=new T.Group(),identity=new T.Matrix4();
+  const part=(list,material,name)=>{
+    if(!list.length)return;
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',position);
+    geo.setIndex(list);
+    geo.computeVertexNormals();
+    const mesh=new T.InstancedMesh(geo,material,1);
+    mesh.setMatrixAt(0,identity);
+    mesh.name=name;
+    mesh.castShadow=mesh.receiveShadow=true;
+    group.add(mesh);
+  };
+  index.finishes.forEach(([r,g,b,name],i)=>{
+    const color=new T.Color().setRGB(r/255,g/255,b/255,T.SRGBColorSpace);
+    const entry=name&&finishes.get(name);
+    const material=entry?productFinish({name,pbrMetallicRoughness:{roughnessFactor:entry.roughness??.6,baseColorFactor:[color.r,color.g,color.b,1]}},entry)
+      :studioReflection(new T.MeshStandardMaterial({color,roughness:.45,metalness:.2,side:T.DoubleSide}),1.2);
+    part(faces[i],material,name??'vertex-colour');
+  });
+  part(loose,new T.MeshStandardMaterial({color:0x808080,roughness:.6,side:T.DoubleSide}),'unindexed');
+  group.scale.setScalar(.001);
+  group.userData.finishes=index.finishes.length;
+  return group;
 }
 
 // The flattened transforms include all GLB parents, units and rotations.
@@ -580,6 +635,12 @@ export async function openView(host,key,category,signal) {
   }else if(key==='seoul-v090'){
     // Seoul 0.9.0 city summary, published with the 0.5.9 site records.
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites059/seoul-v090.bin',signal),loadSurfaces()]);
+  }else if(key==='seoul-v0150'){
+    // Seoul 0.15.0: the 0.9.0 summary with the 0.13.0 and 0.14.0 registered heights.
+    [buffer]=await Promise.all([compressed('/modular-robot/journey/sites1220/seoul-v0150.bin',signal),loadSurfaces()]);
+  }else if(key==='gate-bangbae_grand_xi-east'){
+    // Photo-based east pedestrian gate from the 0.5.12 release (1.2.20).
+    [buffer]=await Promise.all([compressed('/modular-robot/journey/sites1220/'+key+'.bin',signal),loadSurfaces()]);
   }else if(/^site-v057-[a-z0-9_]+$/.test(key)){
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites057/'+key+'.bin',signal),loadSurfaces()]);
   }else if(hardware){
@@ -593,7 +654,8 @@ export async function openView(host,key,category,signal) {
     [buffer]=await Promise.all([compressed(url+'.bin',signal),loadSurfaces()]);
   }
   signal.throwIfAborted();
-  const city=key==='seoul'||key==='seoul-v090',district=key.startsWith('site-'),isSite=city||district;
+  if(!product&&/^F\d/.test(key))product=await productState(buffer,key,category,signal);
+  const city=key==='seoul'||key==='seoul-v090'||key==='seoul-v0150',district=key.startsWith('site-'),isSite=city||district;
   const run=census||key.startsWith('run-')?replay(buffer,category):null;
   if(run?.cargo)await dress(run,signal);
   if(run?.helper)await helperScene(run,signal);
@@ -605,6 +667,15 @@ export async function openView(host,key,category,signal) {
   const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,alpha:true});
   const canvas=renderer.domElement;
   illuminate(scene,renderer);
+  // Catalogue products take the softbox studio of the main catalogue view.
+  // Its panels are brighter than the room map, so lacquer, chrome and glass
+  // show reflections instead of reading as flat silhouettes.
+  const studio=Boolean(product&&(original||/^F\d/.test(key)));
+  if(studio){
+    catalogLight({renderer,scene},signal);
+    scene.environmentIntensity=.3;
+    renderer.toneMappingExposure=.94;
+  }
   scene.environmentRotation.x=Math.PI/2;
   renderer.localClippingEnabled=true;
   renderer.shadowMap.enabled=!isSite;
@@ -612,7 +683,9 @@ export async function openView(host,key,category,signal) {
   const camera=new T.OrthographicCamera(-1,1,1,-1,.01,100);
   camera.up.copy(up);
   const light=new T.DirectionalLight(0xfff8ee,2.05);
-  scene.add(model,new T.HemisphereLight(0xfffefa,0xd0cbc3,1.4),light,light.target);
+  // With the softbox studio the fill comes from the panels; a full hemisphere
+  // on top would wash out beige and white finishes.
+  scene.add(model,new T.HemisphereLight(0xfffefa,0xd0cbc3,studio?.8:1.4),light,light.target);
   const arch=gate?.site.startsWith('onebailey'),booth=gate?.site==='mokdong';
   if(gate){
     const p=new T.Vector3(0,gate.site==='jamsil'?-14:arch?2:0,1.4);

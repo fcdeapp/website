@@ -22,5 +22,5 @@ export const entrances:Record<string,[string,string]> = {
   towerpalace:["북측 상가 하부 · 도면 기반","North underpass · Plan model"],
   jamsil:["송파대로 정문 앞 · 문주 미확인","Songpa-daero approach · Gate unverified"],
   olympic:["양재대로 북측 연결로 · 정문 미확인","Yangjae-daero north · Gate unverified"],
-  bangbae_grand_xi:["북측 차량 출입구 · 추정 형상","North vehicle gate · Estimated"],
+  bangbae_grand_xi:["북측 차량 출입구 · 위치 GIS 추정 · 기둥·차단기·초소 가정 형상","North vehicle gate · GIS-estimated · Assumed pillars, barriers and booth"],
 };

@@ -1,0 +1,131 @@
+{
+ "version": "0.15.0",
+ "base": "0.9.0",
+ "asset": "seoul-v0150",
+ "assetSha256": "8ba3563a02c3f6bdb44f4c93e884255f8e6c3d57bf9b5c4dddccf29b860e0b34",
+ "cells": 348418,
+ "against": {
+  "version": "0.9.0",
+  "sameTerrainLandCells": true,
+  "roofChanged": 11,
+  "roofChangeMinM": -26.0,
+  "roofChangeMaxM": -2.06
+ },
+ "buildings": [
+  {
+   "release": "0.14.0",
+   "name": "논현문화마루",
+   "registeredHeightM": 19.02,
+   "priorHeightM": 38.0,
+   "roofVertices": 4,
+   "topYOld": 76.977,
+   "topYNew": 57.997
+  },
+  {
+   "release": "0.14.0",
+   "name": "서울특별시교육청 동작도서관",
+   "registeredHeightM": 12.0,
+   "priorHeightM": 38.0,
+   "roofVertices": 12,
+   "topYOld": 76.365,
+   "topYNew": 50.365
+  },
+  {
+   "release": "0.14.0",
+   "name": "월계도서관(월계문화정보도서관)",
+   "registeredHeightM": 19.31,
+   "priorHeightM": 32.6996,
+   "roofVertices": 4,
+   "topYOld": 63.964,
+   "topYNew": 50.575
+  },
+  {
+   "release": "0.14.0",
+   "name": "성북정보도서관",
+   "registeredHeightM": 29.0,
+   "priorHeightM": 38.0,
+   "roofVertices": 6,
+   "topYOld": 84.468,
+   "topYNew": 75.468
+  },
+  {
+   "release": "0.13.0",
+   "name": "중림종합복지센터",
+   "registeredHeightM": 29.36,
+   "priorHeightM": 38.0,
+   "roofVertices": 12,
+   "topYOld": 85.597,
+   "topYNew": 76.957
+  }
+ ],
+ "deltas": [
+  {
+   "version": "0.10.0",
+   "file": "DEULSO_Seoul_v0.10.0_PRIORITY_ROAD_PILOT_DELTA.zip",
+   "bytes": 20744,
+   "sha256": "bb2854d5d1c222b72fd76e53273aee6cee76f75886b4f5b7dac725092b7db794",
+   "published_sha256": "bb2854d5d1c222b72fd76e53273aee6cee76f75886b4f5b7dac725092b7db794",
+   "zip_test": true,
+   "scope": "road QA pilot layer, not in the overview",
+   "changes_overview": false
+  },
+  {
+   "version": "0.11.0",
+   "file": "DEULSO_Seoul_v0.11.0_PRIORITY_ROADS_QA_DELTA.zip",
+   "bytes": 27163,
+   "sha256": "764066efc1260b85a35eb3b1572ce329eb6a81f1696333bc2b3ae0f770eb99e9",
+   "published_sha256": "764066efc1260b85a35eb3b1572ce329eb6a81f1696333bc2b3ae0f770eb99e9",
+   "zip_test": true,
+   "scope": "road QA layer, not in the overview",
+   "changes_overview": false
+  },
+  {
+   "version": "0.12.0",
+   "file": "DEULSO_Seoul_v0.12.0_FULL_TRANSPORT_DUPLICATE_FIX_DELTA.zip",
+   "bytes": 18739,
+   "sha256": "3a0afb328f483cb2d0ebb406dad33ffc1890bb9874c76e82de51ad1dc93a62ea",
+   "published_sha256": null,
+   "zip_test": true,
+   "scope": "duplicate faces removed from the full transport mesh; the overview has no transport layer",
+   "changes_overview": false
+  },
+  {
+   "version": "0.13.0",
+   "file": "DEULSO_Seoul_v0.13.0_VERIFIED_ONE_BUILDING_HEIGHT_DELTA.zip",
+   "bytes": 24755,
+   "sha256": "b35454bbf25f286ea3c90029fb714d6b7b1fb56461ac285d691af4d783b8d91d",
+   "published_sha256": null,
+   "zip_test": true,
+   "scope": "registered height of one building",
+   "changes_overview": true
+  },
+  {
+   "version": "0.14.0",
+   "file": "DEULSO_Seoul_v0.14.0_FOUR_PUBLIC_BUILDINGS_HEIGHT_DELTA.zip",
+   "bytes": 26588,
+   "sha256": "a602aac5eed7ea269cc030f396386acca50ed13d7bc3676662169b0ca1a58ae4",
+   "published_sha256": null,
+   "zip_test": true,
+   "scope": "registered height of four public buildings",
+   "changes_overview": true
+  },
+  {
+   "version": "0.15.0",
+   "file": "DEULSO_Seoul_v0.15.0_CROSSING_MARK_REFERENCE_AND_IMAGERY_QA.zip",
+   "bytes": 1021149,
+   "sha256": "ed8819794a2a6755e8bc9571f1f72a30360813828940a9cab45fa49558cba26b",
+   "published_sha256": null,
+   "zip_test": true,
+   "scope": "crossing-mark reference layer, not in the overview",
+   "changes_overview": false
+  }
+ ],
+ "overview": {
+  "file": "DEULSO_Seoul_v0.9.0_OVERVIEW_01.zip",
+  "sha256": "150eb060aa8b08d3858158bce0b51f2fc3411986725fc24e26ebaf3443bbce4f"
+ },
+ "tiles": {
+  "file": "DEULSO_Seoul_v0.9.0_BUILDING_01.zip",
+  "sha256": "bbe1a4ca43138e07b0c572b4424cc0ccc6cb6b4b60aea947ebbd916b0819c671"
+ }
+}

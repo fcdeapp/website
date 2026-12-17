@@ -2,6 +2,37 @@
 
 `/modular-robot/`는 파사드커넥트의 협력 인양 로봇 연구를 소개하는 독립 페이지입니다. 한국어와 영어, 기록 자세 기반 3D 탐색, 검증 결과 및 미해결 과제를 제공합니다.
 
+## v1.2.20 이사 화면의 하차·제품 재질·정문·도착 장면
+
+메인 **이사 전 과정**에서 보이던 네 가지 문제를 원인별로 고쳤습니다. 연구 화면의 `#v1220`에 원인과 확인 결과가 있습니다.
+
+- **하차 중 H1이 잘려 보임 (웹)**: 제자리 회전으로 시작하는 경로에서 대기 방향이 0이 되어, H1이 1.04 m로 올라간 승강대 밑에 그려졌습니다. 이제 대기 방향은 짐이 처음 움직이는 방향을 따릅니다. 대기 거리는 상판 반폭에 H1 반경 0.41 m와 여유 0.15 m를 더한 값입니다(`public/modular-robot/move-v123.js`). 트럭·후문 회전 범위·발판·승강대를 H1 충돌 상자에 넣었고, 침실 그룹 이름을 `move-room`으로 바꿔 센서가 하역 장비를 읽게 했습니다.
+- **제품 재질이 단색처럼 보임 (원본 형식과 웹)**: 유리에 투과·굴절을 주고, 짙은 도장면에 반사를 살렸습니다(`catalog-finish.js`). 제품 형상 보기는 메인 카탈로그의 소프트박스 조명을 씁니다. 다른 조립 상태 147개는 정점색을 같은 제품 GLB의 재질 이름으로 연결해 같은 재질을 입힙니다(`journey/v1220/state-finishes.json`, `_scripts/export_finishes_v1220.py`).
+- **방배 정문이 현장과 다름 (자료)**: 북측 차량 출입구는 위치가 GIS 추정이고 기둥·차단기·초소는 가정 형상입니다. 0.5.17까지 현장 사진과 측량이 없습니다. 같은 자료 0.5.12의 동측 보행문을 함께 보여줍니다. 공개 사진 1장으로 만든 문틀·유리·펜스·글자이고, 0.5.11의 공식 횡단보도 면을 겹쳤습니다(`journey/sites1220/gate-bangbae_grand_xi-east.bin`, `_scripts/export_gates_v1220.py`). 출입구마다 근거 수준을 표시합니다.
+- **도착 뒤 장면이 단지마다 같음 (웹)**: 9곳 모두 같은 카(2.16×2.28 m)와 복도를 그렸습니다. 이제 카와 승강장 문은 단지별 모형 치수를 씁니다(`journey/v1220/lifts.json`, `_scripts/export_lifts_v1220.py`). 크래들이 들어가지 않는 카에서는 승강장에서 별도 인계로 표시하고 벽을 뚫고 타지 않습니다. 도착 층 복도는 9곳 공통 예시라고 표시합니다.
+- **최신 자료**: 서울 전역은 0.15.0입니다(0.9.0 개요에 0.13·0.14 건물 높이 보정 5동, `journey/sites1220/seoul-v0150.bin`, `_data/seoul1220.json`). 단지 최신판 목록은 `_data/sites1220.json`에 있습니다. 단지 입체도는 0.5.7 외부 모델을 그대로 씁니다.
+
+```sh
+RESEARCH=../../modular-robot
+"$RESEARCH/.venv/bin/python" -B src/app/modular-robot/_scripts/export_lifts_v1220.py "$RESEARCH"
+python3 src/app/modular-robot/_scripts/export_finishes_v1220.py
+"$RESEARCH/.venv/bin/python" -B src/app/modular-robot/_scripts/export_seoul_v1220.py "$RESEARCH" "$RESEARCH/simulation/environments/source_v1219/drive/seoul" "$RESEARCH/simulation/environments/source_v1220/drive/seoul"
+"$RESEARCH/.venv/bin/python" -B src/app/modular-robot/_scripts/export_gates_v1220.py "$RESEARCH" "$RESEARCH/simulation/environments/source_v1220/drive/bangbae_grand_xi/DEULSO_BangbaeGrandXi_v0.5.12_MAIN.zip" "$RESEARCH/simulation/environments/source_v1219/drive/bangbae_grand_xi/DEULSO_BangbaeGrandXi_v0.5.9_LEGACY_SITE.zip"
+"$RESEARCH/.venv/bin/python" -B src/app/modular-robot/_scripts/export_v1220.py "$RESEARCH"
+node --test src/app/modular-robot/_tests/v1220.test.cjs
+```
+
+`export_v1220.py`는 `study1220/web_check`의 헤드리스 브라우저 기록(9개 도착지의 하차 구간 H1 표시와 승강기 구간)을 읽습니다. 도착지가 하나라도 빠지면 내보내지 않습니다.
+
+## v1.2.19 승강기 크기로 고른 운반 방식과 9개 단지 연속 이사
+
+`/modular-robot/research#v1219`에 운반 방식별 승강기 적합성, 9개 단지 연속 이사 142건, 크래들 241건의 결과와 재생이 있습니다. 내보내기는 `study1219`의 두 검산(`results/rig/verification.json`, `results/move/verification.json`)이 원장과 일치할 때만 진행합니다.
+
+```sh
+../../modular-robot/.venv/bin/python -B src/app/modular-robot/_scripts/export_v1219.py ../../modular-robot
+node --test src/app/modular-robot/_tests/v1219.test.cjs
+```
+
 ## v1.2.18 가이드 없이 스스로 맞춰 타는 승강기
 
 `/modular-robot/research#free-1218`에서 조건별 성공 수와 실패 원인을 표로 보고, 조건마다 저장된 MuJoCo 자세를 재생합니다. 정상 왕복과 층간 이동, 문 닫힘, 체결 고장, 문턱·마찰·출발 오차, 수정 전 1차 설계의 실패가 들어 있습니다. 재생 파일은 시험마다 하나씩이라 고른 시험만 내려받습니다(`journey/v1218/runs/*.bin`, 10 Hz, 승강기 좌표계). 치수는 타워팰리스 B66 모형이며 실측이 아닙니다.

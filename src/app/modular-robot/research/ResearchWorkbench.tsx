@@ -11,6 +11,7 @@ import Study1215 from "../_components/Study1215";
 import Study1216 from "../_components/Study1216";
 import Study1218 from "../_components/Study1218";
 import Study1219 from "../_components/Study1219";
+import Study1220 from "../_components/Study1220";
 import Study1217 from "../_components/Study1217";
 import AiCopilotPane, { type AttachedFileItem } from "./AiCopilotPane";
 import DecisionLogPanel from "./DecisionLogPanel";
@@ -301,7 +302,7 @@ export default function ResearchWorkbench() {
           <Link href="/modular-robot" className={s.brand}>
             DEULSO <span>RESEARCH STUDIO</span>
           </Link>
-          <span className={s.verTag}>v1.2.18 · LAB</span>
+          <span className={s.verTag}>v1.2.20 · LAB</span>
         </div>
         <nav className={s.navRow}>
           <Link href="/modular-robot">{t("연구 홈", "Overview")}</Link>
@@ -340,6 +341,7 @@ export default function ResearchWorkbench() {
 
       <div className={copilotOpen ? s.workspace : s.workspaceCollapsed}>
         <main className={`${s.leftPane} ${mobilePane === "ai" ? s.hiddenMobile : ""}`}>
+          <section className={s.card}><Study1220 en={en}/></section>
           <section className={s.card}><Study1219 en={en}/></section>
           <section className={s.card}><Study1218 en={en}/></section>
           <section className={s.card}><Study1217 en={en}/></section>
