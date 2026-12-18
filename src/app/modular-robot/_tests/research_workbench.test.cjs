@@ -138,12 +138,14 @@ test('research studio fixes HiDPI 3D canvas sizing, renders Markdown, removes pi
   const workbenchSrc = fs.readFileSync(path.join(researchDir, 'ResearchWorkbench.tsx'), 'utf8');
 
   assert.match(css, /\.stageWrap\s+:global\(canvas\)\s*\{[^}]*width:\s*100%;[^}]*height:\s*100%;/s);
-  assert.doesNotMatch(css, /border-radius:\s*999px/);
+  assert.match(css, /\.aiDrawer :is\(\.ctxChip,\.ctxActive,\.ctxAdd,\.quickBtn,\.attachItem\)\s*\{[^}]*border:0;[^}]*border-radius:0/);
 
   assert.equal(fs.existsSync(path.join(researchDir, 'MarkdownMessage.tsx')), true);
   assert.match(copilotSrc, /<MarkdownMessage/);
   assert.doesNotMatch(copilotSrc, /<pre className=\{s\.msgText\}>/);
-  assert.match(workbenchSrc, /copilotOpen/);
+  assert.match(workbenchSrc, /aria-expanded=\{drawerOpen\}/);
+  assert.match(css, /\.aiDrawer \.modelBar\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1\.4fr\)\s*minmax\(0,\s*1fr\)/);
+  assert.match(css, /\.aiDrawer \.selectWrap\s*\{[^}]*min-width:\s*0/);
 });
 
 test('move-v123.js seeded obstacle spawning randomizes realistic zones and bans bicycles indoors', async () => {

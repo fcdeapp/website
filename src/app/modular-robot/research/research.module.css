@@ -2235,17 +2235,20 @@
 }
 
 /* Workbench: keep dense controls quiet and use type, not badge outlines, for selection. */
-.aiDrawer .copilotHead { background:#fff; padding:16px 17px 11px; gap:5px; }
-.aiDrawer .copilotTitle { font-family:inherit; gap:7px; }
+.aiDrawer .copilotHead { background:#fff; padding:16px 17px 11px; gap:5px; flex-wrap:wrap; }
+.aiDrawer .copilotTitle { font-family:inherit; gap:7px; min-width:0; flex-wrap:wrap; overflow-wrap:anywhere; }
 .aiDrawer .copilotTitle strong { font-size:16px; font-weight:620; }
 .aiDrawer :is(.dotOnline,.dotOffline) { font-family:inherit; }
-.aiDrawer .copilotActions { gap:2px; }
+.aiDrawer .copilotActions { gap:2px; min-width:0; flex-wrap:wrap; margin-inline-start:auto; }
 .aiDrawer .iconBtn {
   padding:4px 5px; min-width:24px; min-height:28px; justify-content:center; border:0;
   border-radius:4px; background:transparent; color:var(--muted);
 }
 .aiDrawer .iconBtn:hover { color:var(--ink); }
-.aiDrawer .modelBar { padding-block:9px 10px; }
+/* An option's intrinsic width must not push the reasoning control off-panel. */
+.aiDrawer .modelBar { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); padding-block:9px 10px; }
+.aiDrawer .selectWrap { min-width:0; overflow-wrap:anywhere; }
+.aiDrawer .attachItem { min-width:0; max-width:100%; overflow-wrap:anywhere; }
 .aiDrawer .selectWrap select {
   border:0; border-radius:4px; background:transparent;
   padding:6px 3px 6px 0; min-width:0; max-width:100%; font-size:13px; font-weight:580; cursor:pointer;
