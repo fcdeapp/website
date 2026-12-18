@@ -12,7 +12,7 @@ const order=["towerpalace","hannam","bangbae_grand_xi","onebailey","apgujeong","
 const kerb=data.kerb as Record<string,Kerb>;
 const lifts=data.lifts.sites as Record<string,{car:number[];door:number[];cradleFits:boolean}>;
 
-export default function Study1220({en}:{en:boolean}){
+export default function Study1220({en,editorial=false}:{en:boolean;editorial?:boolean}){
   const t=(ko:string,english:string)=>en?english:ko;
   const site=(s:string)=>siteNames[s]?.[en?1:0]??s;
   const [open,setOpen]=useState(false);
@@ -27,8 +27,11 @@ export default function Study1220({en}:{en:boolean}){
   const m=(v:number)=>v.toFixed(2);
   const cradle=data.lifts.cradle,gate=data.gate.evidence;
   return <section id="v1220" className={`${c.study} ${f.free}`} style={{scrollMarginTop:100}}>
-    <h2>v1.2.20 · {t("이사 화면의 하차·제품 재질·정문·도착 장면","Unloading, product finishes, gates and arrival in the move scene")}</h2>
-    <p>{t(
+    <h2>v1.2.20 · {editorial?t("하차 화면과 단지별 도착 장면","Unloading and arrival at each complex"):t("이사 화면의 하차·제품 재질·정문·도착 장면","Unloading, product finishes, gates and arrival in the move scene")}</h2>
+    <p>{editorial?t(
+      `하차할 때 승강판 뒤에 가려지던 보조 로봇의 대기 위치를 옮겼습니다. 브라우저 재생에서 9개 도착지의 하차 표본 ${visible}/${frames}에 로봇이 보였습니다. 크래들이 들어가는 승강기 모형은 ${order.length}개 중 ${fit.length}개였습니다.`,
+      `We moved the helper’s waiting spot so the loading platform would not obscure it. It was visible in ${visible} of ${frames} browser samples across nine destinations. The cradle fit ${fit.length} of the ${order.length} lift models.`
+    ):t(
       "이사 전 과정 화면에서 보이던 네 가지 문제를 원인별로 나눠 고쳤습니다. 하차 중 H1과 도착 장면은 웹 구현의 문제였습니다. 정문은 자료의 근거 수준이 화면에 드러나지 않은 문제였고, 제품 재질은 원본 형식과 웹 렌더링이 함께 걸린 문제였습니다. 단지와 서울 자료는 Drive의 최신판을 확인해 반영했습니다.",
       "Four problems seen in the move scene were traced and fixed. The cut-off H1 at unloading and the identical arrival scenes came from the web scene. The gate came from data whose evidence the page did not show, and the flat product finishes from the source format and the web rendering together. Site and Seoul data were checked against the latest releases on Drive."
     )}</p>
@@ -39,7 +42,7 @@ export default function Study1220({en}:{en:boolean}){
       <div><dt>{t(`서울 ${data.seoul.version} · 지붕 보정 칸`,`Seoul ${data.seoul.version} · corrected roof cells`)}</dt><dd>{data.seoul.roofChanged}</dd></div>
     </dl>
     <details className={c.archive} open={open} onToggle={e=>setOpen(e.currentTarget.open)}>
-      <summary>{t("원인과 확인 결과 보기","Show causes and checks")}</summary>
+      <summary>{editorial?t("하차·제품 재질·정문·승강기 확인","Check unloading, finishes, entrances and lifts"):t("원인과 확인 결과 보기","Show causes and checks")}</summary>
       {open&&<>
         <div className={f.table} tabIndex={0} role="region" aria-label={t("문제별 원인과 수정","Causes and fixes")}><table style={{whiteSpace:"normal",minWidth:860}}>
           <thead><tr><th scope="col">{t("증상","Symptom")}</th><th scope="col">{t("원인","Cause")}</th><th scope="col">{t("수정","Fix")}</th><th scope="col">{t("확인","Check")}</th></tr></thead>

@@ -42,7 +42,7 @@ export function driveStatus(drive:Drive,en:boolean){
     (en?"No known interruption · unverified":"기록상 중단 없음 · 실증 전");
 }
 
-export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,ladder,displayTime=time=>time}:{en:boolean;drive:Drive;clock:number;jump:(t:number,play:boolean)=>void;pause:()=>void;gaps:number[];alignment:number|null;ladder:string;displayTime?:(time:number)=>number}){
+export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,ladder,plain=false,displayTime=time=>time}:{en:boolean;plain?:boolean;drive:Drive;clock:number;jump:(t:number,play:boolean)=>void;pause:()=>void;gaps:number[];alignment:number|null;ladder:string;displayTime?:(time:number)=>number}){
   const t=(ko:string,eng:string)=>en?eng:ko;
   const [limit,edit]=useState("");
   const [ask,toggle]=useState(false);
@@ -53,14 +53,14 @@ export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,la
   const tolerance=Number(limit)>0?Number(limit):Infinity;
   const above=rows.filter(r=>r.peak>tolerance);
   const issues=rows.filter(r=>r.issues.length);
-  return <section className={s.report} aria-label={t("전 과정 자율주행 모의시험","End-to-end driving simulation")}>
+  return <section className={plain ? `${s.report} ${s.plain}` : s.report} aria-label={t("전 과정 자율주행 모의시험","End-to-end driving simulation")}>
     <div className={s.head}>
       <strong>{t("자율주행 모의시험","Driving simulation")}</strong>
       <span>{name(now.key)} · {t("위치 오차","Position error")} {mm(now.error)} · {t("각도차","Angle error")} {deg(now.key==="road"?null:now.angle)}</span>
       <span>{t("추종 RMS","Tracking RMS")} {mm(total.rms)}</span>
       <button onClick={()=>jump(total.peakTime,false)}>{t("최대 추종 오차","Peak tracking error")} {mm(total.peak)} · {when(displayTime(total.peakTime))}</button>
     </div>
-    <div className={s.head}>
+    <div className={s.head} data-role="issues">
       <span data-issue={!!issues.length}>{driveStatus(drive,en)}</span>
       {issues.map(r=><button key={r.key} onClick={()=>jump(r.start,false)}>{name(r.key)} · {r.issues.map(k=>reasons[k][+en]).join(", ")}</button>)}
       {events.map((e,idx)=><button key={`${e.id}-${idx}`} aria-pressed={now.event===e} onClick={()=>jump(e.start,true)}>

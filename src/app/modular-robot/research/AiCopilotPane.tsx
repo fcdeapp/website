@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Camera,
-  Check,
   ChevronDown,
   ChevronRight,
   Download,
@@ -504,14 +503,10 @@ export default function AiCopilotPane({
   };
 
   return (
-    <aside className={s.copilot} aria-label="Deulso AI Co-Pilot">
+    <aside className={s.copilot} aria-label={t("AI 작업창", "AI workbench")}>
       <div className={s.copilotHead}>
         <div className={s.copilotTitle}>
-          <span
-            className={apiState === "ready" ? s.statusDotOnline : s.statusDotOffline}
-            aria-hidden="true"
-          />
-          <strong>DEULSO COPILOT</strong>
+          <strong>{t("AI 작업창", "AI panel")}</strong>
           <span className={apiState === "ready" ? s.dotOnline : s.dotOffline}>
             {apiState === "ready"
               ? `DEULSO_KEY${liveDiscCount ? ` +${liveDiscCount}` : ""}`
@@ -545,7 +540,7 @@ export default function AiCopilotPane({
 
       <div className={s.modelBar}>
         <label className={s.selectWrap}>
-          <span>{t("모델 (GPT-6 / 최신)", "Model (GPT-6 / Latest)")}</span>
+          <span>{t("모델", "Model")}</span>
           <select
             value={useCustomModel ? "__custom__" : selectedModel}
             onChange={e => {
@@ -567,7 +562,7 @@ export default function AiCopilotPane({
           </select>
         </label>
         <label className={s.selectWrap}>
-          <span>{t("사고 깊이", "Reasoning")}</span>
+          <span>{t("추론 강도", "Reasoning")}</span>
           <select value={effort} onChange={e => setEffort(e.target.value as "low" | "medium" | "high")} disabled={streaming}>
             <option value="low">low</option>
             <option value="medium">medium</option>
@@ -601,8 +596,8 @@ export default function AiCopilotPane({
       {apiState !== "ready" && (
         <div className={s.noticeBar}>
           {t(
-            "백엔드에 OPENAI_DEULSO_API_KEY가 연결되면 실시간 멀티모달 GPT-6 판단이 동작합니다. 좌측 3D 전 과정·5카메라 캡쳐·모터 모니터링·감사 로그는 키 없이도 즉시 사용 가능합니다.",
-            "Live multimodal GPT-6 reasoning activates once OPENAI_DEULSO_API_KEY is live on the backend. 3D playback, 5-camera captures, motor monitor & audit log work locally."
+            "현재 AI 요청을 보낼 수 없습니다. 3D 재생, 장면 캡처, 모터 상태 확인과 로그 저장은 계속 사용할 수 있습니다.",
+            "AI requests are unavailable right now. You can still replay the scene, capture frames, check the motors and save logs."
           )}
         </div>
       )}
@@ -617,12 +612,12 @@ export default function AiCopilotPane({
             if (snap) void handleCapturePrompt(snap, true);
           }}
         >
-          <Camera size={14} /> {t("현재 3D 5카메라·센서·모터 캡쳐 → AI 판단", "Capture 5 Cams + Motors -> Ask AI")}
+          <Camera size={14} /> {t("현재 장면을 AI에 보내기", "Send current frame to AI")}
         </button>
       </div>
 
       <div className={s.contextSection}>
-        <div className={s.contextRow}>
+        <div className={s.contextRow} role="group" aria-label={t("참조 자료와 파일", "References and files")}>
           {contextOptions.map(ctx => {
             const active = selectedCtx.includes(ctx.id);
             return (
@@ -630,9 +625,10 @@ export default function AiCopilotPane({
                 key={ctx.id}
                 type="button"
                 className={active ? s.ctxActive : s.ctxChip}
+                aria-pressed={active}
                 onClick={() => toggleCtx(ctx.id)}
               >
-                {active && <Check size={11} />} #{ctx.label}
+                {ctx.label}
               </button>
             );
           })}
@@ -688,7 +684,7 @@ export default function AiCopilotPane({
           <div className={s.emptyChat}>
             <p>
               {t(
-                "3D 이사 전 과정의 5개 탑재 카메라(전·좌·우·후·깊이), 6단 LiDAR, 4개 구동 포드 모터를 GPT-6 (Astra / Sol / Terra / Luna)에게 직접 전송해 실시간 제어 판단과 파라미터 패치를 받을 수 있습니다.",
+                "재생 화면의 센서 값과 모터 상태를 첨부해 질문할 수 있습니다. 제안된 명령은 직접 적용할 때만 모형에 반영됩니다.",
                 "Send live 5-camera captures, 6-layer LiDAR, tracking errors, and 4-pod motor telemetry directly to GPT-6 for closed-loop motor commands and controller patches."
               )}
             </p>
@@ -703,15 +699,15 @@ export default function AiCopilotPane({
                 }}
               >
                 <Camera size={13} />
-                <span>{t("지금 3D 장면 5카메라 + 모터 캡쳐해 AI 조향·속도 판단 받기", "Capture 5 cams + motors now for steering & speed command")}</span>
+                <span>{t("이 장면의 조향과 속도 검토", "Review steering and speed in this frame")}</span>
               </button>
               <button
                 type="button"
                 className={s.quickBtn}
-                onClick={() => void sendMessage(t("v1.2.10, v1.2.10-a, v1.2.10-b 결과를 비교하고 실차 자율주행 출시를 위해 우선 해결할 제어기 과제를 정리해줘", "Compare v1.2.10, v1.2.10-a, and v1.2.10-b and prioritize controller fixes for physical deployment"))}
+                onClick={() => void sendMessage(t("v1.2.10, v1.2.10-a, v1.2.10-b 시험의 차이와 다음에 검증할 제어 조건을 정리해줘", "Compare v1.2.10, v1.2.10-a and v1.2.10-b and identify the next controller conditions to test"))}
               >
                 <SlidersHorizontal size={13} />
-                <span>{t("v1.2.10 · a · b 비교 및 실차 자율주행 출시 핵심 개선안 요청", "Compare v1.2.10 · a · b & prioritize physical release fixes")}</span>
+                <span>{t("v1.2.10 세 시험 비교", "Compare the three v1.2.10 trials")}</span>
               </button>
             </div>
           </div>
@@ -856,8 +852,8 @@ export default function AiCopilotPane({
             }
           }}
           placeholder={t(
-            "질문이나 모터 제어·파라미터 수정 요청 입력 (⌘/Ctrl+Enter 전송)",
-            "Ask about camera frames, tracking error, or request motor commands / controller patches (⌘/Ctrl+Enter)"
+            "장면이나 제어 설정에 대해 질문하기 (⌘/Ctrl+Enter 전송)",
+            "Ask about the scene or controller settings (⌘/Ctrl+Enter to send)"
           )}
         />
         <div className={s.composerFoot}>

@@ -2,7 +2,7 @@
 
 import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Camera, Compass, Minus, Pause, Play, Plus, RotateCcw, ShieldAlert, Shuffle, Terminal } from "lucide-react";
-import DriveReport, { driveStatus, type Drive } from "../_components/DriveReport";
+import DriveReport, { type Drive } from "../_components/DriveReport";
 import { Fan, range, type Capture, type Return, type Scan } from "../_components/SensorViews";
 import { englishNames, koreanNames } from "../_components/Truck122";
 import data from "../_data/current";
@@ -51,6 +51,7 @@ export interface LiveLabState {
 }
 
 interface Props {
+  active: boolean;
   en: boolean;
   activeOverride: DeulsoMotorCommand | null;
   onClearOverride: () => void;
@@ -107,7 +108,7 @@ const ACTIONS: Record<string, [string, string]> = {
 const RIGGING = ["rigConnect", "rigLeft", "rigRight", "helperRigging", "helperUnrig"];
 const timeLabel = (v: number) => `${Math.floor(v / 60)}:${String(Math.floor(v % 60)).padStart(2, "0")}`;
 
-export default function FullMove3DLab({ en, activeOverride, onClearOverride, onStateChange, onCaptureToAi }: Props) {
+export default function FullMove3DLab({ active, en, activeOverride, onClearOverride, onStateChange, onCaptureToAi }: Props) {
   const t = (ko: string, eng: string) => (en ? eng : ko);
 
   const [from, setFrom] = useState("eunma");
@@ -222,7 +223,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
 
   // Playback tick loop + optional Auto-Pause when an AI-decision boundary occurs
   useEffect(() => {
-    if (!duration || !playing) return;
+    if (!active || !duration || !playing) return;
     let raf = 0;
     let prev = performance.now();
     const step = (now: number) => {
@@ -250,30 +251,33 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [duration, playing, speed, autoPauseAi, plan, seek]);
+  }, [active, duration, playing, speed, autoPauseAi, plan, seek]);
 
-  // Keep live 5 cameras rendered in sync with 3D time & selected depth cam
+  // Throttle capture independently of the 3D playback clock so a new tick cannot cancel it.
+  const cameraOnRoad = reading?.decision.mode === "ROAD_CRUISE" || reading?.decision.mode === "TERRAIN_TRANSIT";
+  const stillTime = playing ? null : time;
   useEffect(() => {
-    if (!plan?.capture || camFailed || !camHostRef.current) return;
-    const road = reading?.decision.mode === "ROAD_CRUISE" || reading?.decision.mode === "TERRAIN_TRANSIT";
-    if (road) {
-      setCamDepthCentre(null);
-      return;
-    }
-    const timer = window.setTimeout(() => {
+    if (!active || !plan?.capture || camFailed) return;
+    if (cameraOnRoad) { setCamDepthCentre(null); return; }
+    const capture = () => {
       if (!camHostRef.current || !plan.capture) return;
       try {
         const canvases = Array.from(camHostRef.current.querySelectorAll("canvas"));
         if (canvases.length >= 5) {
-          const v = plan.capture(canvases, activeCam);
-          setCamDepthCentre(v?.centre ?? null);
+          const result = plan.capture(canvases, activeCam);
+          setCamDepthCentre(result?.centre ?? null);
         }
       } catch {
         setCamFailed(true);
       }
-    }, 90);
-    return () => window.clearTimeout(timer);
-  }, [plan, time, activeCam, camFailed, reading?.decision.mode]);
+    };
+    const first = window.setTimeout(capture, 60);
+    const loop = playing ? window.setInterval(capture, 180) : undefined;
+    return () => {
+      window.clearTimeout(first);
+      if (loop !== undefined) window.clearInterval(loop);
+    };
+  }, [active, plan, stillTime, playing, activeCam, camFailed, cameraOnRoad]);
 
   const captureSnapshot = useCallback((): CapturedSnapshot | null => {
     if (!plan) return null;
@@ -419,23 +423,23 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       <section className={s.card} aria-label={t("3D 두 단지 이동 경로 및 검증 시험 재생", "3D Two-Complex Route & Verified Trial Replay")}>
         <div className={s.cardHead}>
           <div>
-            <span className={s.eyebrow}>01 / FULL-MOVE 3D STAGE</span>
-            <h1>{t("3D 이사 경로 예시 · 검증 기록 · 센서·모터 랩", "3D Move Route Illustration, Verified Trials & Sensor/Motor Lab")}</h1>
+            <h2>{t("3D 경로 재생", "3D route replay")}</h2>
             <p className={s.muted}>
               {t(
-                "운반 경로는 스트랩이 체결된 상태에서 시작합니다. 체결과 문턱 통과 기록은 v1.2.16 시험에서 확인할 수 있습니다. 카메라·LiDAR·모터 상태는 모델을 기반으로 표시합니다.",
-                "The route starts with prepared restraints. See the v1.2.16 records for fastening and threshold crossing. Camera, LiDAR and motor readouts are model-based."
+                "짐을 이미 묶어 놓은 상태에서 재생을 시작합니다. 끈을 걸고 문턱을 넘는 시험은 v1.2.16에 있습니다. 카메라·LiDAR·모터 값도 모형에서 얻은 수치입니다.",
+                "Replay starts with the load already strapped. The v1.2.16 records show fastening and threshold crossing. Camera, LiDAR and motor readings all come from the model."
               )}
             </p>
           </div>
           <div className={s.headBtns}>
+            <a className={s.sensorLink} href="#research-sensors">{t("카메라·LiDAR 보기 ↓", "Cameras & LiDAR ↓")}</a>
             <button
               type="button"
               className={actuators?.aiTriggerRecommended ? s.aiPulseBtn : s.primaryBtn}
               disabled={!plan}
               onClick={() => triggerCaptureAndSend(true)}
             >
-              <Camera size={14} /> {t("5카메라·센서·모터 캡쳐 → AI 판단", "Capture 5 Cams + Sensors -> Ask AI")}
+              <Camera size={14} /> {t("현재 장면을 AI에 보내기", "Send this frame to AI")}
             </button>
           </div>
         </div>
@@ -544,9 +548,9 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
             <button type="button" onClick={() => setViewMode(v => (v === "orbit" ? "module" : "orbit"))}>
               <Compass size={12} /> {viewMode === "orbit" ? t("모듈 근접뷰", "Module close-up") : t("전체 3D뷰", "Wide 3D view")}
             </button>
-            <button type="button" onClick={() => setZoom(z => Math.max(0.6, Number((z - 0.2).toFixed(1))))}><Minus size={12} /></button>
+            <button type="button" aria-label={t("축소", "Zoom out")} onClick={() => setZoom(z => Math.max(0.6, Number((z - 0.2).toFixed(1))))}><Minus size={12} /></button>
             <span>{Math.round(zoom * 100)}%</span>
-            <button type="button" onClick={() => setZoom(z => Math.min(2.0, Number((z + 0.2).toFixed(1))))}><Plus size={12} /></button>
+            <button type="button" aria-label={t("확대", "Zoom in")} onClick={() => setZoom(z => Math.min(2.0, Number((z + 0.2).toFixed(1))))}><Plus size={12} /></button>
           </div>
         </div>
 
@@ -584,17 +588,13 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
           )}
         </div>
 
-        {RIGGING.includes(currentChapter) && <p className={s.muted}>
-          <a href="#free-1218">{t("v1.2.18 체결·승강기 시험 보기", "View the v1.2.18 fastening and lift trials")}</a>
-        </p>}
-
         {/* Playback & Quick AI Scenario Jumps */}
         <div className={s.playbackRow}>
           <button type="button" className={s.playBtn} disabled={!plan} onClick={() => { if (end) seek(0); setPlaying(p => !p); }}>
             {playing ? <Pause size={14} /> : <Play size={14} />}
             {playing ? t("일시정지", "Pause") : t("재생", "Play")}
           </button>
-          <button type="button" className={s.chipBtn} disabled={!plan} onClick={() => { seek(0); setPlaying(true); }}>
+          <button type="button" className={s.chipBtn} disabled={!plan} aria-label={t("처음부터 재생", "Replay from start")} onClick={() => { seek(0); setPlaying(true); }}>
             <RotateCcw size={13} />
           </button>
           <input
@@ -636,16 +636,22 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
                 </button>
               );
             })}
-            <button type="button" className={s.ctxChip} onClick={() => jumpChapter("bedroom", 0.5)}>{t("출발 침실", "Bedroom")}</button>
-            <button type="button" className={s.ctxChip} onClick={() => jumpChapter("board", 0.4)}>{t("승강기 탑승", "Lift board")}</button>
-            <button type="button" className={s.ctxChip} onClick={() => jumpChapter("departure", 1.2)}>{t("출발지 출차", "Origin gate")}</button>
-            <button type="button" className={s.ctxChip} onClick={() => jumpChapter("approach", 1.2)}>{t("도착지 진입", "Dest. gate")}</button>
-            <button type="button" className={s.ctxChip} onClick={() => jumpChapter("arrival", 0.3)}>{t("도착 반입", "Dest. room")}</button>
+            <button type="button" className={s.chapterLink} aria-current={currentChapter === "bedroom" ? "step" : undefined} onClick={() => jumpChapter("bedroom", 0.5)}>{t("출발 침실", "Bedroom")}</button>
+            <button type="button" className={s.chapterLink} aria-current={currentChapter === "board" ? "step" : undefined} onClick={() => jumpChapter("board", 0.4)}>{t("승강기 탑승", "Lift board")}</button>
+            <button type="button" className={s.chapterLink} aria-current={currentChapter === "departure" ? "step" : undefined} onClick={() => jumpChapter("departure", 1.2)}>{t("출발지 출차", "Origin gate")}</button>
+            <button type="button" className={s.chapterLink} aria-current={currentChapter === "approach" ? "step" : undefined} onClick={() => jumpChapter("approach", 1.2)}>{t("도착지 진입", "Dest. gate")}</button>
+            <button type="button" className={s.chapterLink} aria-current={currentChapter === "arrival" ? "step" : undefined} onClick={() => jumpChapter("arrival", 0.3)}>{t("도착 반입", "Dest. room")}</button>
           </div>
         </div>
 
         {/* Live 5-Camera Strip + Live 6-Layer Guard LiDAR + Decision Breakdown */}
-        {plan && reading && (
+        <section id="research-sensors" className={s.sensorSection} aria-labelledby="research-sensors-heading">
+          <h3 id="research-sensors-heading">{t("카메라·LiDAR", "Cameras & LiDAR")}</h3>
+          {!plan || !reading ? (
+            <p className={s.muted} role="status">{failed || mapErr
+              ? t("3D 장면을 불러오지 못해 센서 화면을 표시할 수 없습니다.", "Sensors are unavailable because the 3D scene did not load.")
+              : t("3D 장면을 불러오면 카메라 5뷰와 LiDAR 스캔이 여기에 표시됩니다.", "The five camera views and LiDAR scan appear here once the 3D scene is ready.")}</p>
+          ) : (
           <div className={s.sensorSplit}>
             <div className={s.camPanel} ref={camHostRef}>
               <div className={s.subHead}>
@@ -654,6 +660,7 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
                   <Camera size={11} /> {t("AI에 스냅샷 첨부", "Attach snapshot")}
                 </button>
               </div>
+              {camFailed && <p className={s.muted} role="status">{t("카메라 영상을 그리지 못했습니다. LiDAR는 계속 볼 수 있습니다.", "Camera rendering failed. LiDAR is still available.")}</p>}
               {isMacroRoad && (
                 <p className={s.muted}>{t("광역 도로·지형 이동 구간에서는 운반대 근접 시점이 비활성입니다. 복도·문주 구간으로 이동하세요.", "Onboard carrier cameras are inactive during macro road/terrain transit.")}</p>
               )}
@@ -699,11 +706,12 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
               </div>
             </div>
 
-            <div className={s.lidarCol}>
-              <Fan scan={scan} near={near} en={en} />
+            <div className={s.lidarCol} aria-label={t("LiDAR 감지 높이별 스캔", "LiDAR scans by height")}>
+              <Fan scan={scan} near={near} en={en} multipleLayers />
             </div>
           </div>
-        )}
+          )}
+        </section>
       </section>
 
       {/* Per-Motor & Actuator Telemetry Monitor */}
@@ -719,20 +727,16 @@ export default function FullMove3DLab({ en, activeOverride, onClearOverride, onS
       {/* Real Stage-by-Stage Closed-Loop Tracking Error Report */}
       {plan && (
         <section className={s.card} aria-label={t("구간별 주행·추종 오차 보고서", "Stage-by-stage tracking error report")}>
-          <div className={s.cardHead}>
-            <div>
-              <span className={s.eyebrow}>03 / STAGE TRACKING &amp; CLEARANCE</span>
-              <h2>{t("구간별 주행 오차 · 정지 여유 · 폐루프 상태", "Stage Tracking Errors, Clearances & Status")}</h2>
-              <p className={s.muted}>
-                {driveStatus(plan.drive, en)} · {t("행 또는 오차를 클릭하면 해당 3D 시점으로 즉시 이동합니다.", "Click any row or peak error to jump directly to that 3D instant.")}
-              </p>
-            </div>
-            <small className={s.muted}>
-              {from} ({entrances[from]?.[en ? 1 : 0]}) → {to} ({entrances[to]?.[en ? 1 : 0]}) ·{" "}
-              {compact.cases[from as keyof typeof compact.cases]?.passed ? t("좁은 차체 반출 통과", "Compact rig cleared") : ""}
-            </small>
+          <div className={s.driveHeading}>
+            <h2>{t("주행 오차와 정지 여유", "Tracking error and stopping margin")}</h2>
+            <p className={s.muted}>
+              {names[from]?.[en ? 1 : 0] ?? from} ({entrances[from]?.[en ? 1 : 0]}) → {names[to]?.[en ? 1 : 0] ?? to} ({entrances[to]?.[en ? 1 : 0]})
+              {compact.cases[from as keyof typeof compact.cases]?.passed ? t(" · 좁은 차체 반출 통과", " · Compact rig cleared") : ""}
+            </p>
+            <p className={s.muted}>{t("구간 이름은 시작점, 최대 오차는 해당 시점으로 이동합니다.", "Select a stage for its start or a peak error for its exact time.")}</p>
           </div>
           <DriveReport
+            plain
             drive={plan.drive}
             clock={time}
             en={en}

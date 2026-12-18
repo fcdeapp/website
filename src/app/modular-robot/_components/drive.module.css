@@ -26,3 +26,30 @@
   .report table button{padding:4px 1px}
   .report th{word-break:keep-all}
 }
+
+/* Only the research page uses the plain result view. */
+.report.plain { margin-top:15px; padding:12px 0 0; color:#55595e; }
+.plain .head { gap:3px 18px; }
+.plain .head > strong { width:100%; font-size:13px; }
+.plain .head[data-role="issues"] { margin:12px 0 15px; }
+.plain .head[data-role="issues"] > span { width:100%; color:#292c30; font-weight:600; }
+.plain button { border:0; border-radius:0; padding:3px 0; background:transparent; }
+.plain :is(.head,.event) button { background:transparent; color:#4b5056; }
+.plain button[aria-pressed="true"] { background:transparent; color:#1b1b1b; font-weight:650; }
+.plain button:hover { background:transparent; color:#1b1b1b; text-decoration:underline; text-underline-offset:3px; }
+.plain > details { border-top:1px solid #e8eaed; margin:0; padding-block:7px; overflow-x:auto; }
+.plain details details { margin-top:14px; }
+.plain summary { width:fit-content; }
+.plain table { margin-top:7px; }
+.plain table button { padding:4px 0; }
+.plain tr[aria-current="step"] { background:transparent; color:#1b1b1b; }
+.plain tr[aria-current="step"] button { font-weight:650; }
+.plain small { color:#60646b; font-size:11px; }
+.plain .limit input { border:0; border-bottom:1px solid #cfd3d8; border-radius:0; background:transparent; }
+.plain .event { gap:4px 16px; margin:8px 0; }
+@media (max-width:640px) {
+  .plain .head,.plain .event { gap:4px 10px; }
+  .plain table th:first-child { min-width:76px; }
+  .plain table thead th { line-height:1.35; }
+  .plain .event > :last-child { width:100%; }
+}

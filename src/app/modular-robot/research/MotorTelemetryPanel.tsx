@@ -64,7 +64,7 @@ export default function MotorTelemetryPanel({ en, actuators, activeOverride, onC
             <div key={pod.id} className={ov ? s.podCardOverride : s.podCard}>
               <div className={s.podHead}>
                 <code>{pod.id}</code>
-                <span className={statusClass}>{ov ? `${activeOverride?.decision}` : pod.status}</span>
+                <span className={statusClass} data-drive={!ov && pod.status === "DRIVE" ? "true" : undefined}>{ov ? `${activeOverride?.decision}` : pod.status}</span>
               </div>
               <dl className={s.podMetrics}>
                 <div><dt>{t("조향각", "Steer")}</dt><dd>{displaySteer.toFixed(1)}°</dd></div>

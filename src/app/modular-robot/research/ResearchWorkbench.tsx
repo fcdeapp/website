@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, Layers, PanelRightClose, PanelRightOpen, Play, RotateCcw, Sliders } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { BookOpen, ChevronDown, Database, Logs, PanelRightClose, PanelRightOpen, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import bench from "../_data/research_bench.json";
 import v1210 from "../_data/v1210.json";
 import detailJson from "../_data/detail.json";
@@ -30,6 +31,17 @@ import {
   type RobotConfig,
 } from "./simEngine";
 import s from "./research.module.css";
+import site from "../robot.module.css";
+
+const ISLANDS = [
+  { id: "research-records", ko: "시험 기록", en: "Test records", icon: BookOpen },
+  { id: "research-replay", ko: "3D 재생", en: "3D replay", icon: Play },
+  { id: "research-log", ko: "판단 로그", en: "Decision log", icon: Logs },
+  { id: "research-controller", ko: "제어기 시험", en: "Controller test", icon: SlidersHorizontal },
+  { id: "research-data", ko: "버전별 자료", en: "Release data", icon: Database },
+] as const;
+type IslandId = (typeof ISLANDS)[number]["id"];
+const RECORD_ANCHORS = new Set(["v1220", "v1219", "free-1218", "cabin-1217", "crossing-1216", "fastening-1215", "mission-1214a"]);
 
 export default function ResearchWorkbench() {
   const [lang, setLang] = useState<"ko" | "en">("ko");
@@ -53,8 +65,61 @@ export default function ResearchWorkbench() {
   const [activeOverride, setActiveOverride] = useState<DeulsoMotorCommand | null>(null);
   const [auditEntries, setAuditEntries] = useState<DecisionAuditEntry[]>([]);
   const [attachments, setAttachments] = useState<AttachedFileItem[]>([]);
-  const [mobilePane, setMobilePane] = useState<"bench" | "ai">("bench");
-  const [copilotOpen, setCopilotOpen] = useState(true);
+  const [activeIsland, setActiveIsland] = useState<IslandId | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerVisited, setDrawerVisited] = useState(false);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const drawerTriggerRef = useRef<HTMLButtonElement>(null);
+  const openDrawer = useCallback(() => {
+    setDrawerVisited(true);
+    setDrawerOpen(true);
+  }, []);
+  const closeDrawer = useCallback(() => {
+    setDrawerOpen(false);
+    drawerTriggerRef.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) closeDrawer();
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [drawerOpen, closeDrawer]);
+
+  const [visitedIslands, setVisitedIslands] = useState<ReadonlySet<IslandId>>(() => new Set());
+  const openIsland = useCallback((id: IslandId) => {
+    setVisitedIslands(previous => {
+      if (previous.has(id)) return previous;
+      return new Set([...previous, id]);
+    });
+    setActiveIsland(id);
+  }, []);
+  const closeIsland = (id: IslandId) => {
+    setActiveIsland(null);
+    document.getElementById(`${id}-trigger`)?.focus({ preventScroll: true });
+  };
+  useEffect(() => {
+    let timer: number | undefined;
+    const reveal = () => {
+      if (timer !== undefined) clearTimeout(timer);
+      const anchor = location.hash.slice(1);
+      if (anchor === "research-copilot") { openDrawer(); return; }
+      const id = RECORD_ANCHORS.has(anchor) ? "research-records" : anchor === "research-sensors" ? "research-replay" : ISLANDS.find(x => x.id === anchor)?.id;
+      if (!id) return;
+      openIsland(id);
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      timer = window.setTimeout(() => {
+        document.getElementById(anchor)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+      }, reduce ? 30 : 350);
+    };
+    window.addEventListener("hashchange", reveal);
+    reveal();
+    return () => {
+      window.removeEventListener("hashchange", reveal);
+      if (timer !== undefined) clearTimeout(timer);
+    };
+  }, [openIsland, openDrawer]);
   const [batchSiteId, setBatchSiteId] = useState("eunma");
   const [batchResult, setBatchResult] = useState<BatchResult | null>(null);
   const [prevBatch, setPrevBatch] = useState<BatchResult | null>(null);
@@ -66,9 +131,15 @@ export default function ResearchWorkbench() {
   } | null>(null);
 
   const labStateRef = useRef<LiveLabState | null>(null);
+  const pendingScenario = useRef<{ from: string; to: string; action: string } | null>(null);
 
   const handleStateChange = useCallback((st: LiveLabState) => {
     labStateRef.current = st;
+    const request = pendingScenario.current;
+    if (request) {
+      pendingScenario.current = null;
+      st.selectRoute(request.from, request.to, request.action);
+    }
   }, []);
 
   const appendAudit = useCallback((entry: DecisionAuditEntry) => {
@@ -134,7 +205,7 @@ export default function ResearchWorkbench() {
     () => [
       {
         id: "3d-live",
-        label: "3d-route-sensors",
+        label: en ? "Route & sensors" : "경로·센서",
         buildText: () => {
           const st = labStateRef.current;
           if (!st || !st.reading) return "3D move scene still loading.";
@@ -166,7 +237,7 @@ export default function ResearchWorkbench() {
       },
       {
         id: "motors",
-        label: "motors-actuators",
+        label: en ? "Motors" : "모터 상태",
         buildText: () => {
           const st = labStateRef.current;
           return JSON.stringify(
@@ -293,28 +364,68 @@ export default function ResearchWorkbench() {
           }),
       },
     ],
-    [activeOverride, config, patchHistory]
+    [activeOverride, config, patchHistory, en]
   );
 
+  const renderIsland = (id: IslandId, content: ReactNode, mountForCapture = false) => {
+    const item = ISLANDS.find(x => x.id === id)!;
+    const label = t(item.ko, item.en);
+    const active = activeIsland === id;
+    return (
+      <div
+        id={id}
+        role="region"
+        aria-labelledby={`${id}-trigger`}
+        aria-hidden={!active}
+        inert={!active}
+        data-open={active}
+        className={s.islandDisclosure}
+        onKeyDown={event => {
+          if (event.key === "Escape") { event.stopPropagation(); closeIsland(id); }
+        }}
+      >
+        <div className={s.islandClip}>
+          <div className={s.islandContent}>
+            <button type="button" className={s.islandClose} aria-label={t(`${label} 닫기`, `Close ${label}`)} onClick={() => closeIsland(id)}>
+              <X size={17} strokeWidth={1.6} aria-hidden="true" />
+            </button>
+            {(visitedIslands.has(id) || mountForCapture) && content}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <div className={s.shell} lang={lang}>
+    <div className={s.shell} data-drawer-open={drawerOpen} lang={lang}>
       <header className={s.topbar}>
         <div className={s.brandRow}>
-          <Link href="/modular-robot" className={s.brand}>
-            DEULSO <span>RESEARCH STUDIO</span>
+          <Link href="/modular-robot" className={`${s.brand} ${site.wordmark}`} aria-label="들소 · DEULSO ROBOTICS">
+            <Image src="/modular-robot/deulso-logo.svg" width={48} height={30} alt="" unoptimized />
+            <span className={site.brandName}>DEULSO<span>ROBOTICS</span></span>
           </Link>
-          <span className={s.verTag}>v1.2.20 · LAB</span>
+          <span className={s.verTag}>v1.2.20</span>
         </div>
-        <nav className={s.navRow}>
-          <Link href="/modular-robot">{t("연구 홈", "Overview")}</Link>
-          <Link href="/modular-robot/detail">{t("부품·견적·센서", "BOM & Sensors")}</Link>
+        <nav className={s.navRow} aria-label={t("연구 페이지 메뉴", "Research navigation")}>
+          <Link href="/modular-robot">{t("들소 홈", "Deulso home")}</Link>
+          <Link href="/modular-robot/detail">{t("부품과 센서", "Parts and sensors")}</Link>
           <button
+            ref={drawerTriggerRef}
             type="button"
-            className={s.collapseToggleBtn}
-            onClick={() => setCopilotOpen(v => !v)}
+            className={s.drawerToggle}
+            aria-expanded={drawerOpen}
+            aria-controls="research-copilot"
+            aria-label={drawerOpen ? t("AI 작업창 닫기", "Close AI workbench") : t("AI 작업창 열기", "Open AI workbench")}
+            onClick={() => {
+              if (drawerOpen) closeDrawer();
+              else {
+                openDrawer();
+                requestAnimationFrame(() => drawerRef.current?.focus({ preventScroll: true }));
+              }
+            }}
           >
-            {copilotOpen ? <PanelRightClose size={13} /> : <PanelRightOpen size={13} />}
-            {copilotOpen ? t("AI 패널 접기", "Hide AI") : t("AI 패널 열기", "Open AI")}
+            {drawerOpen ? <PanelRightClose size={15} aria-hidden="true" /> : <PanelRightOpen size={15} aria-hidden="true" />}
+            <span>{t("AI 작업창", "AI workbench")}</span>
           </button>
           <button type="button" className={s.langBtn} onClick={() => changeLanguage(en ? "ko" : "en")}>
             {en ? "한국어" : "EN"}
@@ -329,63 +440,111 @@ export default function ResearchWorkbench() {
         </nav>
       </header>
 
-      <div className={s.mobileSwitch}>
-        <button type="button" className={mobilePane === "bench" ? s.tabActive : s.tab} onClick={() => setMobilePane("bench")}>
-          <Sliders size={14} /> {t("3D 랩 · 모터 · 로그", "3D Lab · Motors · Logs")}
-        </button>
-        <button type="button" className={mobilePane === "ai" ? s.tabActive : s.tab} onClick={() => setMobilePane("ai")}>
-          <Layers size={14} /> DEULSO COPILOT
-        </button>
-      </div>
-
-      <div className={copilotOpen ? s.workspace : s.workspaceCollapsed}>
-        <main className={`${s.leftPane} ${mobilePane === "ai" ? s.hiddenMobile : ""}`}>
-          <section className={s.card}><Study1220 en={en}/></section>
-          <section className={s.card}><Study1219 en={en}/></section>
-          <section className={s.card}><Study1218 en={en}/></section>
-          <section className={s.card}><Study1217 en={en}/></section>
-          <section className={s.card}><Study1216 en={en}/></section>
-          <section className={s.card}><Study1215 en={en}/></section>
-          <section className={s.card}><Study1214a en={en} compact/></section>
+      <main className={s.overview}>
+        <section className={s.fieldnote} aria-labelledby="research-title">
+          <div className={s.fieldnoteText}>
+            <h1 id="research-title">{t("들소 연구 기록", "Deulso research notes")}</h1>
+            <p>{t(
+              "가구를 들어 올리고, 문과 승강기를 지나, 다시 바닥에 놓기까지. 어느 구간에서 장비가 걸리는지 시험하고 기록합니다.",
+              "We test where the equipment catches as it lifts furniture, moves through doors and lifts, and sets the load back on the floor."
+            )}</p>
+            <p className={s.scopeNote}>{t(
+              "이 페이지의 수치는 모형 시험에서 얻었습니다. 실제 현장에서의 통과 여부나 안전성을 확인한 결과는 아닙니다.",
+              "The figures on this page come from model tests. They do not establish clearance or safety on site."
+            )}</p>
+          </div>
+        </section>
+        <div className={`${site.site} ${s.islandDock}`}>
+          <div className={site.roundTriggers} role="group" aria-label={t("연구 항목", "Research sections")}>
+            {ISLANDS.map(({ id, ko, en: english, icon: Icon }) =>
+              <button
+                key={id}
+                id={`${id}-trigger`}
+                type="button"
+                className={site.roundTrigger}
+                aria-expanded={activeIsland === id}
+                aria-controls={id}
+                onClick={() => activeIsland === id ? closeIsland(id) : openIsland(id)}
+              >
+                <span className={site.roundCircle} aria-hidden="true"><Icon size={20} strokeWidth={1.6} /></span>
+                <span className={site.roundLabel}>{t(ko, english)}</span>
+              </button>
+            )}
+          </div>
+        </div>
+        <div className={s.islandPanels}>
+          {renderIsland("research-records",
+          <div className={s.journalGroup} aria-labelledby="research-records-heading" role="region">
+            <div className={s.archiveHead}>
+              <h2 id="research-records-heading">{t("시험 기록", "Test records")}</h2>
+              <p>{t("최근 버전부터 정리했습니다. 각 기록에서 사용한 모형과 시험 조건을 확인할 수 있습니다.", "Most recent first, with the model and conditions used in each test.")}</p>
+            </div>
+            <ul className={s.versionIndex} aria-label={t("버전으로 이동", "Jump to a release")}>
+              <li><a href="#v1220">1.2.20</a></li>
+              <li><a href="#v1219">1.2.19</a></li>
+              <li><a href="#free-1218">1.2.18</a></li>
+              <li><a href="#cabin-1217">1.2.17</a></li>
+              <li><a href="#crossing-1216">1.2.16</a></li>
+              <li><a href="#fastening-1215">1.2.15</a></li>
+              <li><a href="#mission-1214a">1.2.14-a</a></li>
+            </ul>
+            <div className={s.changeNote}>
+              <span>v1.2.20</span>
+              <p>{t("도착 층 복도는 공통 예시입니다. 단지별 모형 치수를 쓰는 부분은 승강기 카와 승강장 문입니다.", "The corridors on arrival floors are shared illustrations. The lift car and landing doors use dimensions from each complex model.")}</p>
+            </div>
+            <div className={s.journalEntry}><Study1220 en={en} editorial/></div>
+            <div className={s.journalEntry}><Study1219 en={en}/></div>
+            <div className={s.journalEntry}><Study1218 en={en}/></div>
+            <div className={s.journalEntry}><Study1217 en={en}/></div>
+            <div className={s.journalEntry}><Study1216 en={en}/></div>
+            <div className={s.journalEntry}><Study1215 en={en}/></div>
+            <div className={s.journalEntry}><Study1214a en={en} compact/></div>
+          </div>
+          )}
+          {renderIsland("research-replay",
           <FullMove3DLab
+            active={activeIsland === "research-replay"}
             en={en}
             activeOverride={activeOverride}
             onClearOverride={() => setActiveOverride(null)}
             onStateChange={handleStateChange}
             onCaptureToAi={(snapshot, autoSend) => {
               setPendingAutoPrompt({ id: snapshot.id, snapshot, autoSend });
-              setCopilotOpen(true);
-              setMobilePane("ai");
+              openDrawer();
             }}
-          />
+          />, drawerVisited)}
 
+          {renderIsland("research-log",
           <DecisionLogPanel
             en={en}
             entries={auditEntries}
             onClear={() => setAuditEntries([])}
-          />
+          />)}
 
+          {renderIsland("research-controller",
           <section className={s.card}>
             <div className={s.cardHead}>
               <div>
-                <span className={s.eyebrow}>05 / CONTROLLER BENCH</span>
-                <h2>{t("로봇 설계·제어 파라미터 & 24건 MuJoCo 기준 회귀 검증", "Robot Controller Parameters & 24-Case Bench Verification")}</h2>
+                <h2>{t("제어기 설정과 24개 시험", "Controller settings and 24 tests")}</h2>
                 <p className={s.muted}>
                   {t(
-                    "AI 패치로 제안되거나 직접 조정한 제어기 파라미터가 실제 단지 문폭·맞은편 벽·동적 장애물 게이트를 통과하는지 24건 배치로 검증합니다.",
-                    "Verify controller patches across all 24 corridor, obstacle, wet-floor, and watchdog scenarios."
+                    "단지를 고르고 제어기 값을 바꿔 보세요. 같은 모형 조건에서 문폭, 맞은편 벽, 장애물 때문에 멈춘 경우를 비교할 수 있습니다.",
+                    "Select a site and adjust the controller settings. Compare stops caused by doors, facing walls, or obstacles under the same model conditions."
                   )}
                 </p>
               </div>
               <div className={s.headBtns}>
-                <select value={batchSiteId} onChange={e => setBatchSiteId(e.target.value)} className={s.speedSel}>
+                <select aria-label={t("제어기 시험 단지", "Controller test site")} value={batchSiteId} onChange={e => setBatchSiteId(e.target.value)} className={s.speedSel}>
                   {SITES.map(st => <option key={st.id} value={st.id}>{en ? st.en : st.ko}</option>)}
                 </select>
-                <button type="button" className={s.chipBtn} onClick={() => { setConfig(DEFAULT_ROBOT_CONFIG); setPrePatchSnapshot(null); }}>
-                  <RotateCcw size={13} /> {t("기본값(v1.2.10-b)", "Reset v1.2.10-b")}
+                <button type="button" className={s.controllerIcon} aria-label={t("기본값 복원", "Restore defaults")}
+                  title={t("기본값 복원 (v1.2.10-b)", "Restore defaults (v1.2.10-b)")}
+                  onClick={() => { setConfig(DEFAULT_ROBOT_CONFIG); setPrePatchSnapshot(null); }}>
+                  <RotateCcw size={17} strokeWidth={1.7} aria-hidden="true" />
                 </button>
-                <button type="button" className={s.primaryBtn} onClick={runFullBatch}>
-                  <Play size={13} /> {t("24건 배치 실행", "Run 24-Case Suite")}
+                <button type="button" className={`${s.controllerIcon} ${s.controllerRun}`} aria-label={t("24건 배치 실행", "Run 24-Case Suite")}
+                  title={t("24건 배치 실행", "Run 24-Case Suite")} onClick={runFullBatch}>
+                  <Play size={17} strokeWidth={1.7} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -444,28 +603,33 @@ export default function ResearchWorkbench() {
                 </div>
               </div>
             )}
-          </section>
+          </section>)}
 
+          {renderIsland("research-data",
           <ReleaseStatus
             en={en}
             onLoadScenario={({ siteId, cargoId }) => {
               setConfig(prev => ({ ...prev, cargoId }));
               const nextTo = siteId === "towerpalace" ? "eunma" : "towerpalace";
-              labStateRef.current?.selectRoute(siteId, nextTo, "corridor");
+              if (labStateRef.current) labStateRef.current.selectRoute(siteId, nextTo, "corridor");
+              else pendingScenario.current = { from: siteId, to: nextTo, action: "corridor" };
+              openIsland("research-replay");
             }}
             onAttachSummary={(name, content) => {
               setAttachments(prev => {
                 if (prev.length >= 16) return prev;
                 return [...prev, { id: `${name}-${Date.now()}`, name, kind: "text", content, bytes: content.length }];
               });
-              setCopilotOpen(true);
-              setMobilePane("ai");
+              openDrawer();
             }}
-          />
-        </main>
+          />)}
 
-        <div className={`${s.rightPane} ${!copilotOpen ? s.copilotHidden : ""} ${mobilePane === "bench" ? s.hiddenMobile : ""}`}>
-          <AiCopilotPane
+        </div>
+      </main>
+      <div className={s.drawerShade} data-open={drawerOpen} aria-hidden="true" onClick={closeDrawer} />
+      <div ref={drawerRef} id="research-copilot" tabIndex={-1}
+        aria-hidden={!drawerOpen} inert={!drawerOpen} data-open={drawerOpen} className={s.aiDrawer}>
+          {drawerVisited && <AiCopilotPane
             en={en}
             config={config}
             contextOptions={contextOptions}
@@ -480,24 +644,8 @@ export default function ResearchWorkbench() {
             pendingAutoPrompt={pendingAutoPrompt}
             onConsumedPendingPrompt={() => setPendingAutoPrompt(null)}
             prePatchSnapshot={prePatchSnapshot}
-            onCollapse={() => setCopilotOpen(false)}
-          />
-        </div>
-
-        {!copilotOpen && (
-          <div className={s.rightRailCollapsed}>
-            <button
-              type="button"
-              className={s.railExpandBtn}
-              onClick={() => setCopilotOpen(true)}
-              title={t("AI 코파일럿 펼치기", "Expand Co-Pilot")}
-            >
-              <PanelRightOpen size={16} />
-              <span className={s.railLabel}>COPILOT</span>
-              {auditEntries.length > 0 && <span className={s.railCount}>{auditEntries.length}</span>}
-            </button>
-          </div>
-        )}
+            onCollapse={closeDrawer}
+          />}
       </div>
     </div>
   );

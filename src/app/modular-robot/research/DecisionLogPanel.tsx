@@ -52,12 +52,11 @@ export default function DecisionLogPanel({ en, entries, onClear }: Props) {
     <section className={s.card} aria-label={t("센서·AI 판단 감사 로그", "Decision & AI Audit Log")}>
       <div className={s.cardHead}>
         <div>
-          <span className={s.eyebrow}>04 / DECISION &amp; CAPTURE AUDIT</span>
-          <h2>{t("카메라 · 센서 · AI 모터 판단 전체 로그", "Full Multimodal Capture, AI Reasoning & Motor Decision Log")}</h2>
+          <h2>{t("판단 로그", "Decision log")}</h2>
           <p className={s.muted}>
             {t(
-              "3D 주행 중 캡쳐한 5개 카메라 이미지, 센서·추종오차·모터 상태, GPT 추론 과정, 그리고 실제 적용된 모터/파라미터 명령을 시간순으로 기록합니다.",
-              "Chronological audit trail of 5-camera captures, sensor/tracking/motor states, streamed GPT reasoning, and validated actuator commands."
+              "재생 중 저장한 카메라 화면, 센서 값, AI가 제안한 명령과 모형에 실제로 적용한 명령을 시간순으로 볼 수 있습니다.",
+              "A timeline of saved camera frames, sensor readings, commands suggested by AI and commands actually applied to the model."
             )}
           </p>
         </div>
@@ -74,9 +73,9 @@ export default function DecisionLogPanel({ en, entries, onClear }: Props) {
         </div>
       </div>
 
-      <div className={s.tabs}>
+      <div className={s.tabs} role="group" aria-label={t("판단 로그 필터", "Log filters")}>
         {(["ALL", "CAPTURE", "AI_REQUEST", "AI_COMMAND", "APPLIED"] as const).map(k => (
-          <button key={k} type="button" className={filter === k ? s.tabActive : s.tab} onClick={() => setFilter(k)}>
+          <button key={k} type="button" aria-pressed={filter === k} className={filter === k ? s.tabActive : s.tab} onClick={() => setFilter(k)}>
             {k === "ALL" ? t("전체", "All") : k} ({k === "ALL" ? entries.length : entries.filter(e => e.kind === k).length})
           </button>
         ))}
@@ -85,7 +84,7 @@ export default function DecisionLogPanel({ en, entries, onClear }: Props) {
       {visible.length === 0 ? (
         <p className={s.muted}>
           {t(
-            "아직 기록된 판단 로그가 없습니다. 상단 3D 장면에서 '5카메라·센서·모터 캡쳐 -> AI 판단'을 누르면 스냅샷과 제어 판단 로그가 여기에 누적됩니다.",
+            "아직 기록이 없습니다. 3D 재생 화면에서 ‘현재 장면을 AI에 보내기’를 누르면 여기에 기록됩니다.",
             "No log entries yet. Capture the 5 onboard cameras and motor states above to record snapshots and AI controller decisions."
           )}
         </p>

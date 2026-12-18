@@ -181,7 +181,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
     <section className={s.card}>
       <div className={s.cardHead}>
         <div>
-          <span className={s.eyebrow}>06 / BENCHMARK RELEASES</span>
+          <span className={s.eyebrow}>{t("시험 자료", "Test data")}</span>
           <h2>
             {t(
               "검증된 릴리스 현황 (v1.2.13-a · v1.2.11 계열 · v1.2.10 계열)",
@@ -195,9 +195,10 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
             )}
           </p>
         </div>
-        <button type="button" className={s.chipBtn} onClick={attachCurrentRelease}>
-          <Paperclip size={13} />
-          {t("현재 탭 결과 AI 첨부", "Attach tab to AI")}
+        <button type="button" className={`${s.releaseIcon} ${s.releaseAttachIcon}`}
+          aria-label={t("현재 탭 결과 AI 첨부", "Attach tab to AI")}
+          title={t("현재 탭 결과 AI 첨부", "Attach tab to AI")} onClick={attachCurrentRelease}>
+          <Paperclip size={19} strokeWidth={1.65} aria-hidden="true" />
         </button>
       </div>
 
@@ -288,14 +289,16 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                     <td>
                       <button
                         type="button"
-                        className={s.miniBtn}
+                        className={s.releaseIcon}
+                        aria-label={t("3D 재생으로 불러오기", "Load in 3D replay")}
+                        title={t("3D 재생으로 불러오기", "Load in 3D replay")}
                         onClick={() => onLoadScenario({
                           siteId: "site" in r && r.site === "towerpalace" ? "towerpalace" : "eunma",
                           cargoId: "F057",
                           scenarioId: "nominal_clear_00",
                         })}
                       >
-                        <Play size={11} /> {t("불러오기", "Load")}
+                        <Play size={15} strokeWidth={1.65} aria-hidden="true" />
                       </button>
                     </td>
                   </tr>
@@ -345,7 +348,9 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                     <td>
                       <button
                         type="button"
-                        className={s.miniBtn}
+                        className={s.releaseIcon}
+                        aria-label={t("3D 재생으로 불러오기", "Load in 3D replay")}
+                        title={t("3D 재생으로 불러오기", "Load in 3D replay")}
                         onClick={() =>
                           onLoadScenario({
                             siteId: r.site === "towerpalace" ? "towerpalace" : "eunma",
@@ -365,7 +370,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                           })
                         }
                       >
-                        <Play size={11} /> {t("불러오기", "Load")}
+                        <Play size={15} strokeWidth={1.65} aria-hidden="true" />
                       </button>
                     </td>
                   </tr>
@@ -415,10 +420,12 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                     <td>
                       <button
                         type="button"
-                        className={s.miniBtn}
+                        className={s.releaseIcon}
+                        aria-label={t(`재생 F0${r.item_id}`, `Play F0${r.item_id}`)}
+                        title={t(`재생 F0${r.item_id}`, `Play F0${r.item_id}`)}
                         onClick={() => onLoadScenario({ siteId: "eunma", cargoId: r.item_id === 38 ? "F038" : "F057", scenarioId: "nominal_clear_00" })}
                       >
-                        <Play size={11} /> F0{r.item_id}
+                        <Play size={15} strokeWidth={1.65} aria-hidden="true" />
                       </button>
                     </td>
                   </tr>
@@ -468,10 +475,12 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                     <td>
                       <button
                         type="button"
-                        className={s.miniBtn}
+                        className={s.releaseIcon}
+                        aria-label={t(`재생 F0${r.item_id}`, `Play F0${r.item_id}`)}
+                        title={t(`재생 F0${r.item_id}`, `Play F0${r.item_id}`)}
                         onClick={() => onLoadScenario({ siteId: "towerpalace", cargoId: r.item_id === 38 ? "F038" : "F057", scenarioId: "nominal_clear_00" })}
                       >
-                        <Play size={11} /> F0{r.item_id}
+                        <Play size={15} strokeWidth={1.65} aria-hidden="true" />
                       </button>
                     </td>
                   </tr>
@@ -515,7 +524,9 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                     <td>
                       <button
                         type="button"
-                        className={s.miniBtn}
+                        className={s.releaseIcon}
+                        aria-label={t("3D 재생으로 불러오기", "Load in 3D replay")}
+                        title={t("3D 재생으로 불러오기", "Load in 3D replay")}
                         onClick={() =>
                           onLoadScenario({
                             siteId: "eunma",
@@ -539,7 +550,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                           })
                         }
                       >
-                        <Play size={11} /> {t("불러오기", "Load")}
+                        <Play size={15} strokeWidth={1.65} aria-hidden="true" />
                       </button>
                     </td>
                   </tr>
@@ -589,10 +600,12 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                     <td>
                       <button
                         type="button"
-                        className={s.miniBtn}
+                        className={s.releaseIcon}
+                        aria-label={t("타워팰리스 F038 재생", "Play Tower Palace F038")}
+                        title={t("타워팰리스 F038 재생", "Play Tower Palace F038")}
                         onClick={() => onLoadScenario({ siteId: "towerpalace", cargoId: "F038", scenarioId: "nominal_clear_00" })}
                       >
-                        <Play size={11} /> {t("타워팰리스 F038", "Load F038")}
+                        <Play size={15} strokeWidth={1.65} aria-hidden="true" />
                       </button>
                     </td>
                   </tr>
