@@ -2,6 +2,7 @@
 
 import {useId,useMemo,useState} from "react";
 import raw from "../_data/past-site-results.json";
+import nativeRaw from "../_data/past-site-native-v1222.json";
 import s from "./PastSiteResults.module.css";
 
 type Verdict="pass"|"fail"|"safe"|"undecided"|"unknown";
@@ -9,8 +10,13 @@ type Display=Verdict|"mixed"|"missing"|"other"|"partial";
 type Trial=[string,string,Verdict,string,string];
 type Group={id:string;label:[string,string];scope:[string,string];data:Record<string,Record<string,Trial[]>>};
 type Site=[string,string,string];
+type Bilingual=[string,string];
+type NativeTrial={label:Bilingual;verdict:Verdict;value:Bilingual};
+type NativeCell={route:Bilingual;primary:NativeTrial;local:NativeTrial[];hover:Bilingual;originTicks:number};
+type NativeRow={version:string;context:Bilingual;sites:Record<string,NativeCell>};
 type Counts=Record<Verdict,number>;
 const data=raw as unknown as {sites:Site[];versions:string[];coverage:Record<string,Record<string,Record<string,number>>>;cohorts:Group[]};
+const nativeRows=(nativeRaw as unknown as {rows:NativeRow[]}).rows;
 const empty=():Counts=>({pass:0,fail:0,safe:0,undecided:0,unknown:0});
 function add(rows:Trial[]) {return rows.reduce((c,x)=>(c[x[2]]++,c),empty())}
 const colour:Record<Display,[string,string]>={
@@ -79,13 +85,20 @@ export default function PastSiteResults({en}:{en:boolean}){
  const byVersion=useMemo(()=>data.versions.map(v=>[v,add(sites.filter(([id])=>graphSite==="*"||id===graphSite).flatMap(([id])=>group.data[v]?.[id]||[]))] as [string,Counts]),[group,graphSite,sites]);
  const recorded=(v:string)=>sites.some(([site])=>(group.data[v]?.[site]?.length||0)>0);
  const visible=[...data.versions].filter(v=>!onlyMeasured||recorded(v)).sort((a,b)=>Number(recorded(b))-Number(recorded(a)));
+ // The appended rows report a distinct native test, not any historic chart denominator.
+ const appendix=!onlyMeasured||group.id==="street-journey"?nativeRows:[];
+ const matrixVersions=[...visible,...appendix.map(row=>row.version)];
+ const selectedNative=selected?appendix.find(row=>row.version===selected.version):undefined;
+ const nativeCell=selected&&selectedNative?selectedNative.sites[selected.site[0]]:undefined;
  const selRows=selected?group.data[selected.version]?.[selected.site[0]]||[]:[];
  const other=selected?data.coverage[selected.version]?.[selected.site[0]]||{}:{};
  const count=add(selRows);
  const codeList=Object.keys(colour) as Display[];
  return <div className={s.root} data-past-dashboard>
    <h4>{t("단지별 버전 기록","Version outcomes by site")}</h4>
-   <p className={s.note}>{t("비교할 수 있는 버전을 먼저 보여줍니다. 다른 시험이나 기록이 없는 칸은 0%로 계산하지 않습니다.","Comparable versions are shown first. Different tests and missing records do not count as 0%.")}</p>
+   <p className={s.note}>{t("비교할 수 있는 버전을 먼저 보여줍니다. 다른 시험이나 기록이 없는 칸은 0%로 계산하지 않습니다.","Comparable versions are shown first. Different tests and missing records do not count as 0%.")}
+      {!!appendix.length&&<> {t("1.2.22-a/b/c의 색은 출발 모형에서 확인한 반출·정차 결과입니다. 독립 시험은 칸의 상세에 있으며, 아래 성공 비율에는 합치지 않습니다.","Colors for 1.2.22-a/b/c show pickup and stopping in the origin model. Separate tests are in each cell and are not pooled into the success chart.")}</>}
+   </p>
    <div className={s.filters}>
       <label htmlFor={uid+"-cohort"}>{t("비교할 시험","Comparable test")}</label>
       <select id={uid+"-cohort"} data-past-cohort value={group.id} onChange={e=>{change(data.cohorts.find(n=>n.id===e.currentTarget.value)||data.cohorts[0]);pick(null);}}>
@@ -95,16 +108,20 @@ export default function PastSiteResults({en}:{en:boolean}){
    </div>
    <p className={s.note}>{group.scope[+en]}</p>
    <div className={s.legend} aria-label={t("상태 범례","Verdict legend")}>{codeList.map(c=><span key={c}><i className={s[c]} aria-hidden="true"/>{label(c)}</span>)}</div>
-   {visible.length>1?<div className={s.scroller} tabIndex={0} role="region" aria-label={t("단지별 버전 상태표","Version-by-site verdict matrix")}>
+   {matrixVersions.length>1?<div className={s.scroller} tabIndex={0} role="region" aria-label={t("단지별 버전 상태표","Version-by-site verdict matrix")}>
     <table data-past-table>
       <thead><tr><th scope="col">{t("버전","Version")}</th>{sites.map(([id,ko,eng])=><th key={id} scope="col">{en?eng:ko}</th>)}</tr></thead>
-      <tbody>{visible.map(v=><tr key={v} data-past-version={v}><th scope="row">{v}</th>{sites.map(site=>{
+      <tbody>{matrixVersions.map(v=><tr key={v} data-past-version={v}><th scope="row">{v}</th>{sites.map(site=>{
        const [id,ko,eng]=site;
        const rows=group.data[v]?.[id]||[];
-       const c=add(rows),status=result(c,!!data.coverage[v]?.[id]);
-       const accessible=`${v} · ${en?eng:ko} · ${label(status)} · n=${n(c)}`;
+       const c=add(rows);
+       const evidence=appendix.find(row=>row.version===v)?.sites[id];
+       const status=evidence?.primary.verdict??result(c,!!data.coverage[v]?.[id]);
+       const accessible=evidence
+          ? [v,en?eng:ko,label(status),evidence.hover[+en]].join(" · ")
+          : [v,en?eng:ko,label(status),"n="+n(c)].join(" · ");
        const select=()=>pick({version:v,site});
-       return <td key={id} className={s[status]} data-past-verdict={status}><button type="button" aria-label={accessible} title={accessible} aria-controls={uid+"-cell"}
+       return <td key={id} className={s[status]} data-past-site={id} data-past-verdict={status}><button type="button" aria-label={accessible} title={accessible} aria-controls={uid+"-cell"}
         aria-pressed={selected?.version===v&&selected?.site[0]===id} onClick={select} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();select();}}}/></td>
       })}</tr>)}</tbody>
     </table>
@@ -118,7 +135,16 @@ export default function PastSiteResults({en}:{en:boolean}){
      })}
    </div>:<p className={s.note}>{t("이 시험의 기록이 있는 버전이 없습니다.","No release has records under this cohort.")}</p>}
    <div id={uid+"-cell"} className={s.detail} aria-live="polite" data-past-detail>
-     {selected?<>
+     {selected&&selectedNative&&nativeCell?<>
+      <p><strong>{selected.version} · {selected.site[en?2:1]}</strong> · {label(nativeCell.primary.verdict)}</p>
+      <p>{nativeCell.route[+en]} · {nativeCell.originTicks.toLocaleString(en?"en":"ko")} {t("MuJoCo 적분 틱","MuJoCo integration steps")}</p>
+      <p>{nativeCell.primary.value[+en]}</p>
+      <p>{t("지상 접속·고박·도로까지 연결한 시험은 미실행입니다. 전 과정 성공 여부는 평가하지 못했습니다.","The ground links, rated restraints and road travel were not run as one sequence. Whole-move success could not be assessed.")}</p>
+      <details key={selected.version+"-"+selected.site[0]} open><summary>{t("시험별 결과와 근거","Trial outcomes and evidence")} ({1+nativeCell.local.length})</summary>
+       <ul>{[nativeCell.primary,...nativeCell.local].map((q,i)=><li key={i}>{q.label[+en]} · <strong>{label(q.verdict)}</strong> · {q.value[+en]}</li>)}</ul>
+       <p>{selectedNative.context[+en]}</p>
+      </details>
+     </>:selected?<>
       <p><strong>{selected.version} · {selected.site[en?2:1]}</strong> · n={n(count)} · {n(count)?pct(count)+"%":t("성공 비율 확인 불가","No confirmed ratio")}</p>
       <p>{Object.entries(count).filter(([,v])=>v).map(([k,v])=>label(k as Verdict)+" "+v).join(" · ")||t("선택한 평가군의 원시 판정이 없습니다.","No source verdict for the selected cohort.")}</p>
       {!!Object.keys(other).length&&<details><summary>{t("공개 기록에서 확인한 다른 시험·자료 유형","Other trial and evidence types in the archive")}</summary>
