@@ -6,6 +6,7 @@ import {names} from "../_data/siteNames";
 import {profile,methodNames,fleetNames} from "../_data/study127";
 import StudyView from "./StudyView";
 import Help from "./Help";
+import {HistoricalStatus,historicalLabel,historicalReason,historicalRow} from "./HistoricalReview";
 import c from "./study.module.css";
 
 type Decision={status:string;uid?:string;yaw?:number;initial?:number;both?:boolean};
@@ -111,12 +112,13 @@ function Diagnostics({en,segment,choose}:{en:boolean;segment:string;choose:(v:st
   const choices=list?.filter(r=>r.group===segment);
   const run=choices?.find(x=>x.name===chosen)??choices?.[0];
   const item=items.find(x=>x.id===(segment==="chair"?94:38))!;
+  const group="v127-diagnostics", recordId=(r:LocalRun)=>r.group+"/"+r.uid;
   return <div className={c.study} data-study="diagnostics">
     <div className={c.inputs}>
       <TrialMenu {...{en,segment,choose}}/>
       {run&&<label className={c.grow}>{t("시험 조건","Condition")} ({choices?.length})
         <select value={run.name} onChange={e=>pick(e.target.value)}>
-          {choices?.map(r=><option key={r.name} value={r.name}>{diagnosticsTitle(r,en)} · {r.passed?t("통과","Passed"):t("실패","Failed")}</option>)}
+          {choices?.map(r=><option key={r.name} value={r.name}>{diagnosticsTitle(r,en)} · {historicalLabel(group,recordId(r),en)}</option>)}
         </select>
       </label>}
       <Help floating label={t("추가 시험 안내","About the additional trials")}>
@@ -128,11 +130,11 @@ function Diagnostics({en,segment,choose}:{en:boolean;segment:string;choose:(v:st
     </div>
     {run?<>
       <div className={c.info} aria-live="polite">
-        <strong>{run.passed?t("통과","Passed"):t("실패","Failed")}</strong>
+        <HistoricalStatus compact group={group} id={recordId(run)} en={en}/>
         <span>{item.key} · {en?item.sku:item.name} · {item.mass_kg} kg</span>
         <span>{t("밀림","Slip")} {run.slip.toFixed(2)} mm</span>
         <span>{t("최대 기울기","Peak tilt")} {run.tilt.toFixed(2)}°</span>
-        <span>{run.reasons.map(k=>messages[k][+en]).join(" · ")}</span>
+        <span>{historicalReason(group,recordId(run),en)}</span>
       </div>
       <StudyView key={run.uid} en={en} asset={"runs/"+run.uid} label={diagnosticsTitle(run,en)} category={item.category} duration={run.seconds}/>
     </>:error?<button className={c.retry} onClick={()=>{fail(false);retry(n=>n+1)}}>{t("다시 시도","Retry")}</button>:<p role="status">{t("기록 불러오는 중","Loading runs")}</p>}
@@ -179,7 +181,12 @@ export default function Study127({en,product=false,initialSite="eunma"}:{en:bool
     configure("");
     if(mode.startsWith("C"))setMode("B5");
   }
-  const result=(d:Decision)=>d.uid?(runs[d.uid].passed?t("통과","Passed"):t("실패","Failed")):t("미실행","No run")+" · "+label(d.status);
+  const group="v127-"+site;
+  const recordId=(planner:string)=>`F${String(item?.id).padStart(3,"0")}/${planner}`;
+  const activeGroup=extra?"v127-cold":group;
+  const activeId=extra?extra.uid:recordId(mode);
+  const result=(d:Decision,planner:string)=>d.uid?historicalLabel(group,recordId(planner),en):t("미실행","No run")+" · "+label(d.status);
+  const diagnostic=historicalRow(activeGroup,activeId)?.[4];
   const fit=(v:boolean)=>v?t("후보","Candidate"):t("제외","Excluded");
   return <div className={c.study} data-study={product?"products":"runs"}>
     <div className={c.inputs}>
@@ -214,14 +221,14 @@ export default function Study127({en,product=false,initialSite="eunma"}:{en:bool
           <span>{config.mass_kg==null?t("순중량 미확인","Mass unknown"):config.mass_kg+" kg"+(config.mass_is_estimate?t(" 추정"," estimated"):"")}</span></>}
         {!config.primary?<span>{t("기본 조립 상태에서만 시험했습니다.","Only the primary state was tested.")}</span>:
           !trial?<strong>{t("시험 제외","Excluded")} · {label(table.excluded[item.id])}</strong>:
-          model?<span>B5 · {result(trial.B5)}</span>:
-          !run?<strong>{result(decision)}</strong>:<>
-            <strong>{run.passed?t("통과","Passed"):t("실패","Failed")}</strong>
+          model?<span>B5 · {result(trial.B5,"B5")}</span>:
+          !run?<strong>{result(decision,mode)}</strong>:<>
+            <HistoricalStatus compact group={activeGroup} id={activeId} en={en}/>
             {extra?<span>{t("별도 배치","Separate layout")} {extra.k} · {extra.rail.toUpperCase()} · {t("지지 반간격","Half spacing")} {extra.half.toFixed(1)} mm</span>:
               <span>{t("수평 회전","Yaw")} {decision.yaw}°</span>}
             <span>{t("최종 최소 여유","Min. final gap")} {Math.min(...run.clear).toFixed(1)} mm</span>
             <span>{t("밀림","Slip")} {run.slip.toFixed(2)} mm</span>
-            {run.reasons.length>0&&<span>{run.reasons.map(label).join(" · ")}{!!decision?.initial&&" "+decision.initial+" mm"}</span>}
+            <span>{historicalReason(activeGroup,activeId,en)}{!!decision?.initial&&" "+decision.initial+" mm"}</span>
           </>}
         {!model&&!run&&<span>{t("제품 형상만 표시","Product model only")}</span>}
       </div>
@@ -231,15 +238,16 @@ export default function Study127({en,product=false,initialSite="eunma"}:{en:bool
           {run&&<>
             <p>{t("앞·뒤·왼쪽·오른쪽·위쪽 여유","Front, rear, left, right and roof gaps")} · {run.clear.map(v=>v.toFixed(1)).join(" / ")} mm</p>
             {decision?.both===false&&<p>{t("이 B2 주행은 질량과 마찰 변동을 포함한 보수적 선별 조건을 충족하지 못했습니다.","This nominal B2 run did not meet conservative screening for mass and friction changes.")}</p>}
+            {diagnostic!=null&&<p>{t("최대 경로 편차","Peak path deviation")} {diagnostic.toLocaleString(en?"en":"ko")} mm · {t("계측값","Diagnostic")}</p>}
             <p>{t("최대 기울기","Peak tilt")} {run.tilt.toFixed(2)}° · {t("최대 서보 힘","Peak servo force")} {run.peak.toFixed(1)} N · {t("모의 주행","Simulated time")} {run.seconds.toFixed(2)} s</p>
           </>}
           <div className={c.scroll}><table><thead><tr>
             <th>{t("방식","Method")}</th><th>{t("판정","Result")}</th><th>{t("수평 회전","Yaw")}</th><th>{t("최종 여유","Final gap")}</th>
           </tr></thead><tbody>{Object.entries(methodNames).map(([key,name])=>{
             const d=trial[key],r=d.uid?runs[d.uid]:undefined;
-            return <tr key={key}><th>{key} · {name[+en]}</th><td>{result(d)}</td><td>{r?d.yaw+"°":"—"}</td><td>{r?Math.min(...r.clear).toFixed(1)+" mm":"—"}</td></tr>;
+            return <tr key={key}><th>{key} · {name[+en]}</th><td title={d.uid?historicalReason(group,recordId(key),en):undefined}>{result(d,key)}</td><td>{r?d.yaw+"°":"—"}</td><td>{r?Math.min(...r.clear).toFixed(1)+" mm":"—"}</td></tr>;
           })}</tbody></table></div>
-          <p>{t("보기에서 방식을 바꿔 비교하세요. B2는 기본 조건으로 선별합니다. 음수는 해당 면을 넘어선 거리입니다.","Choose a planner under View. B2 uses nominal screening. Negative gaps indicate protrusion.")}</p>
+          <p>{t("보기에서 방식을 바꿔 비교하세요. B2는 기본 조건으로 선별합니다. 음수는 카의 해당 면을 넘어선 거리입니다. 인양·하역은 시험 범위 밖입니다.","Choose a planner under View. B2 uses nominal screening. Negative gaps indicate protrusion. Pickup and unloading are outside this test.")}</p>
           {cold.length>0&&<p>{t("냉장고 배치 시험은 보기에서 별도로 재생할 수 있습니다.","Extra refrigerator layouts are available under View.")}</p>}
         </details>
         {["mokdong","apgujeong","bangbae_grand_xi"].includes(site)&&<details onToggle={e=>toggle(e.currentTarget.open)}>

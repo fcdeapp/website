@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Produce catalog from read-only archived web data and matching native results. No sim runs."""
-import argparse, collections, hashlib, json, math, re
+import argparse, collections, csv, hashlib, io, json, math, re
 from pathlib import Path
 
 CLI=argparse.ArgumentParser()
@@ -154,14 +154,109 @@ group("v126-runs","v1.2.6 공개 시험","v1.2.6 published runs","bench",lambda 
 group("v126-ladder","v1.2.6 사다리 형상 선별","v1.2.6 ladder screening","screen",lambda i,x:record(i,x,new=keep("unknown","geometry")),[{"id":vehicle+"/F"+item.zfill(3),"status":code} for vehicle,items in v126["ladder"].items() for item,code in items.items()])
 
 v127=public("journey/v127/cases")
-def transfer127(i,x):
-    st=x["status"]
-    return record(i,x,x["id"],st,keep("unknown","not_run" if st in ("NO_SEAT","PLAN") else "component_no_terminal"))
+v127_measurements=public("journey/v127/measurements")
+v127_prefix="simulation/results/v1.2.7/"
+v127_checksum={}
+for line in (A.robot/"SHA256SUMS_v127.txt").read_text().splitlines():
+    if line:
+        digest, path=line.split("  ",1)
+        v127_checksum[path]=digest
+def checked127(path):
+    raw=(A.robot/path).read_bytes()
+    digest=hashlib.sha256(raw).hexdigest()
+    if digest!=v127_checksum.get(path):
+        raise ValueError("v1.2.7 checksum mismatch: "+path)
+    sources["robot:"+path]=digest
+    return raw
+def csv127(path):
+    return list(csv.DictReader(io.StringIO(checked127(path).decode("utf-8-sig"))))
+def loaded127(raw):
+    """Final cabin/run scope only. Do not infer missing route, parking or support evidence."""
+    diagnostic=raw.get("tracking_mm")
+    archived=raw.get("outcome")
+    reasons=set(raw.get("reasons",[]))
+    # An overlapping start is an invalid placement, not dynamic transport evidence.
+    if raw.get("initial"):
+        return keep("unknown","initial_overlap",diagnostic)
+    if raw.get("contacts") or raw.get("pod_contact"):
+        return keep("fail","collision",diagnostic)
+    if raw.get("ground"):
+        return keep("fail","support",diagnostic)
+    if reasons.intersection(("slip","tilt","force")):
+        return keep("fail","hazard",diagnostic)
+    # Reserve at an unfinished pose is not evidence of motion being unable to finish.
+    if archived=="TRACKING_STOP":
+        return keep("undecided","tracking_cutoff",diagnostic)
+    if archived!="ARRIVED" or raw.get("warnings") or not raw.get("steps"):
+        return keep("unknown","insufficient",diagnostic)
+    gap=raw.get("plane_mm",[])
+    if len(gap)!=5:
+        return keep("unknown","insufficient",diagnostic)
+    if min(gap)<15:
+        return keep("fail","clearance",diagnostic)
+    # 'stop' is just endpoint position error in this source, not a measured ability to brake.
+    # Without a positive terminal record, drop neither the distinction nor the evidence requirement.
+    if reasons-{"track"}:
+        return keep("unknown","component_no_terminal",diagnostic)
+    return keep("pass","cabin127",diagnostic)
+joined127=csv127("research/results/joined.csv")
+assert len(joined127)==4185
+joined_index127={(r["site"],r["id"],r["method"]):r for r in joined127}
+assert len(joined_index127)==len(joined127)
+uid_results127={}
+def linked127(uid,path,measurements=v127_measurements):
+    obj=uid_results127.get(uid)
+    if obj is not None:
+        assert obj[0]==path
+        return obj[1]
+    raw=json.loads(checked127(v127_prefix+path+"/result.json"))
+    m=measurements[uid]
+    assert m["reasons"]==raw["reasons"] and m["passed"]==raw["passed"]
+    assert all(abs(a-b)<=0.000501 for a,b in zip(m["clear"],raw["plane_mm"])) and len(m["clear"])==len(raw["plane_mm"])==5
+    uid_results127[uid]=path,raw
+    return raw
+def transfer127(site,x):
+    item,method=x["id"].split("/")
+    archived=joined_index127[(site,str(int(item[1:])),method)]
+    assert archived["status"]==x["status"] and (archived["uid"] or None)==x.get("uid")
+    if not archived["uid"]:
+        return record(0,x,x["id"],x["status"],keep("unknown","not_run"))
+    uid=archived["uid"]
+    raw=linked127(uid,archived["source"]+"/"+uid)
+    assert raw["site"]==site and raw["id"]==int(item[1:])
+    assert archived["passed"]==str(raw["passed"]) and archived["outcome"]==raw["outcome"]
+    return record(0,x,x["id"],legacy_bool(raw["passed"])+" / "+raw["outcome"],loaded127(raw))
 for site,furniture in v127["cases"].items():
     a=[{**row,"id":f"F{int(i):03d}/{design}"} for i,options in furniture.items() for design,row in options.items()]
-    group("v127-"+site,"v1.2.7 가구·차량 · "+site,"v1.2.7 furniture–vehicle · "+site,"screen",transfer127,a)
-group("v127-diagnostics","v1.2.7 반복·스트레스","v1.2.7 repeated and stress trials","bench",
- lambda i,x:record(i,x,x["group"]+"/"+x["uid"],x["passed"],keep("unknown","component_no_terminal")),public("journey/v127/diagnostics"))
+    assert len(a)==93*5
+    group("v127-"+site,"v1.2.7 승강기 모의 진입 · "+site,"v1.2.7 simulated lift entry · "+site,"cabin127",lambda i,x:transfer127(site,x),a)
+assert len(uid_results127)==1245
+cold127={r["uid"]:r for r in csv127("research/results/cold.csv")}
+assert len(cold127)==len(v127["cold"])==23
+def cold_case127(i,x):
+    row=cold127[x["uid"]]
+    assert row["site"]==x["site"] and int(row["id"])==x["id"] and int(row["k"])==x["k"]
+    raw=linked127(x["uid"],row["source"]+"/"+x["uid"])
+    assert row["passed"]==str(raw["passed"])
+    return record(i,x,x["uid"],legacy_bool(raw["passed"])+" / "+raw["outcome"],loaded127(raw))
+group("v127-cold","v1.2.7 냉장고 받침 배치","v1.2.7 refrigerator support layouts","cabin127",cold_case127,v127["cold"])
+diagnostics127=public("journey/v127/diagnostics")
+for root in ("scenarios","scenarios/followup","portal_r1","chair"):
+    for p in (A.robot/v127_prefix/root).glob("*/result.json"):
+        key=root+"/"+p.parent.name
+        uid=hashlib.sha256(("v127/"+key).encode()).hexdigest()[:20]
+        d=next((item for item in diagnostics127 if item["uid"]==uid),None)
+        if d:
+            linked127(uid,key,{uid:d})
+def other_case127(i,x):
+    raw=uid_results127[x["uid"]][1]
+    assert x["passed"]==raw["passed"]
+    status=loaded127(raw)
+    if status[0]=="pass" and x["group"]!="chair":
+        status=keep("pass","component",raw["tracking_mm"])
+    return record(i,x,x["group"]+"/"+x["uid"],legacy_bool(raw["passed"])+" / "+raw["outcome"],status)
+group("v127-diagnostics","v1.2.7 복도·출입구·받침","v1.2.7 corridors, doorways and supports","bench",other_case127,diagnostics127)
+assert len(uid_results127)==1314
 group("v127-doors","v1.2.7 출입구 폭 검토","v1.2.7 doorway geometry","screen",
  lambda i,x:record(i,x,x["site"]+"/"+x["name"]+"/"+str(i+1),x["mode"],keep("unknown","geometry")),public("journey/v127/doors"))
 
@@ -241,8 +336,10 @@ for release in ("v1210a","v1210b"):
 v1211=web("v1211")
 def r1211(i,x):
     old=x.get("state",legacy_bool(x.get("passed")))
-    fail=set(x.get("gates_failed",[]))
-    if old=="CONTACT" or (x.get("wall_contacts") or 0)>0 or {"inter_robot_gap","no_robot_frame_contact"} & fail: n=keep("fail","collision")
+    gates=x.get("gates_failed") or []
+    fail=set(gates.split("|") if isinstance(gates,str) else gates)
+    if old=="CONTACT" or (x.get("wall_contacts") or 0)>0 or "no_robot_frame_contact" in fail: n=keep("fail","collision")
+    elif "inter_robot_gap" in fail and isinstance(x.get("min_inter_robot_mm"),(int,float)) and x["min_inter_robot_mm"]<20:n=keep("fail","clearance")
     elif x.get("toe_released") is False or "toe_released" in fail:n=keep("fail","support")
     elif x.get("passed") and not fail:
         n=keep("pass","pickup_scope" if "lifted_mm" in x else "setdown" if x.get("toe_released") else "exit_scope")

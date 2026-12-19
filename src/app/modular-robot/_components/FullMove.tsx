@@ -1,5 +1,7 @@
 "use client";
 
+import {historicalRecords} from "./HistoricalReview";
+
 import {createElement, useEffect, useMemo, useRef, useState} from "react";
 import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
 import {englishNames,koreanNames} from "./Truck122";
@@ -541,7 +543,9 @@ function RouteBrief({from,to,en,vehicles}:Pair&{en:boolean;vehicles:Vehicles}) {
   const seconds=origin.crossingSeconds;
   const alternative=compact.cases[from as keyof typeof compact.cases];
   const access=to?profile(to).vehicles[vehicles.truck]:null;
-  return <div className={m.brief} aria-live="polite" aria-atomic="true">
+  const b5=historicalRecords("v127-"+from).filter(row=>row[0].endsWith("/B5"));
+  const recorded=b5.filter(row=>row[3]!=="not_run").length;
+  return <div className={m.brief} data-route-brief aria-live="polite" aria-atomic="true">
     <dl>
       <div>
         <dt>{t("침대 반출 예시","Bed example")} · {origin.doorWidthMm} mm</dt>
@@ -550,7 +554,9 @@ function RouteBrief({from,to,en,vehicles}:Pair&{en:boolean;vehicles:Vehicles}) {
         </dd>
       </div>
       <div><dt>{t("출발지 승강기 모의시험","Pickup lift model")}</dt>
-        <dd>{profile(from).passed[4]}/93<small>{t("B5 통과 품목","B5 items passed")}</small></dd></div>
+        <dd>{recorded?t(`주행 기록 ${recorded}건`,`${recorded} drive records`):t("주행 기록 없음","No drive records")}
+          <small>{b5.length?t(`v1.2.7 B5 · ${b5.length}종 검토 · 인양·하역 제외`,`v1.2.7 B5 · ${b5.length} items checked · no pickup or unloading`):
+            t("승강기 모의시험 범위","Lift simulation coverage")}</small></dd></div>
       <div><dt>{t("도착지 트럭 접근","Delivery access")}</dt>
         <dd>{access?approach(access,en):t("도착지 선택","Choose destination")}</dd></div>
       <div><dt>{t("사다리차","Ladder truck")}</dt><dd>{t("사용 가정","Assumed")}<small>{t("필요 여부는 현장 확인","Verify on site")}</small></dd></div>
@@ -635,7 +641,7 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
       {route&&<div className={m.notes}>
         <p>{t("체결과 해제는 v1.2.18 기록의 순서·시간·삽입량·장력으로 이 방의 침대 위에서 재생합니다. 시험 장비는 소형 크래들이고 반출 기록은 네 모듈 운반 장치라, 부품 위치는 이 장면에 맞춰 옮긴 예시입니다. 재생 막대의 눈금에서 자료가 바뀌며, 그 사이의 연속 운반은 검증 전입니다.","Fastening and release replay the order, timing, insertion depth and tension of the v1.2.18 record on the bed of this room. The trial used compact cradles and the pickup record used the four-module rig, so part positions are fitted to this scene. Marks on the bar show where the source changes. Continuous transport across them is not verified.")}</p>
         <p>{t("v1.2.18 승강기 시험은 타워팰리스 B66 모형에서 한 별도 기록입니다. 이 경로의 승강기와 같은 장비라는 근거가 없어 연결하지 않았습니다. 나머지 8개 단지 모형의 승강기는 길이 2.25 m인 크래들보다 짧습니다.","The v1.2.18 lift trial ran separately in the Tower Palace B66 model. Nothing shows that it is the lift on this route, so it is not joined. The lift models of the other eight sites are shorter than the 2.25 m cradle.")} <a href="/modular-robot/research#free-1218">{t("승강기 시험 보기","Open the lift trial")}</a></p>
-        <p>{t("1.2.7에서 가구 93종을 출발지 승강기 모델로 시험했습니다. B5는 회전 경로와 하중 배분을 함께 정합니다. 도착지에서 차량 높이가 기준을 넘는 경우의 수를 표시합니다. 방배는 주차장 자료, 타워팰리스는 가정한 높이입니다. 실제 진입 여부는 미확인입니다.","Revision 1.2.7 tests 93 items in the pickup lift model. B5 jointly plans turning and load distribution. Delivery checks count height conflicts with parking references at Bangbae or assumed heights at Tower Palace. Access is unverified.")}</p>
+        <p>{t("v1.2.7은 승강기 모형마다 가구 93종을 검토했습니다. B5 주행 기록은 이미 적재한 상태에서 열린 카에 진입하고 정차하는 구간만 다룹니다. 도착지에서 차량 높이가 기준을 넘는 경우의 수를 표시합니다. 방배는 주차장 자료, 타워팰리스는 가정한 높이입니다. 실제 진입 여부는 미확인입니다.","v1.2.7 screened 93 items per lift model. B5 driving records only cover preloaded entry and stopping in an open car. Delivery checks count height conflicts with parking references at Bangbae or assumed heights at Tower Palace. Access is unverified.")}</p>
         <strong>{t("침대와 매트리스","Bed and mattress")} · 68.96 kg</strong>
         <p>{t("반출 시간은 건조 조건에서 시험 시작부터 운반 장치 후단이 방문 중심선을 넘을 때까지입니다. 본편은 기본형으로 재생합니다. 좁은 차체는 별도 시험이며 전체 이사 시간과 인원 절감은 현장에서 확인해야 합니다.","Pickup time runs from the start of the dry-floor trial until the rear crosses the bedroom doorway centreline. Playback uses the standard rig. The compact rig was tested separately. Total job time and staffing changes require field data.")}</p>
         <p>{t("실내 마감은 단지별 모델의 재질표를 따릅니다. 은마의 마루는 구정 텍스처 125 스테디 오크를 사용한 리모델링 사례를 참고했습니다. 무늬와 광택은 예시이며 개별 세대의 실제 마감은 확인되지 않았습니다.","Interior finishes follow the individual model schedules. Eunma references a renovation using Gujung Texture 125 Steady Oak. Grain and gloss are illustrative. Actual finishes in individual homes are unverified.")}</p>

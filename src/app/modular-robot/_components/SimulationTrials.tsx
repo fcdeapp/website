@@ -75,10 +75,10 @@ export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
       </figure>
     </Record>
     <Record id="trial-physx" engine="Isaac Sim · PhysX" title={t("한남 반입 주행: 고정띠 접촉 전후", "Hannam entry: strap contact A/B")}
-      status={t("물리 시험 · 두 주행 모두 중단", "Physics run · both drives stopped")} {...choice("physx")}>
-      <p>{t("고정띠로 묶인 부품 사이의 접촉을 복구하자 0.6초 정지 시험의 최대 추종 오차가 21.5→9.2mm로 줄었습니다. 주행 중에는 수정 전후 모두 오차가 60mm를 넘어 멈췄습니다.", "Restoring contact between strap-connected bodies reduced peak tracking error in the 0.6-second hold from 21.5 to 9.2 mm. Both drives stopped after tracking error exceeded 60 mm.")}</p>
-      <table className={s.table}><thead><tr><th scope="col">{t("시험 조건", "Trial condition")}</th><th scope="col">{t("중단 시점", "Time to stop")}</th><th scope="col">{t("당시 오차·중단 기록", "Original error or stop record")}</th></tr></thead>
-        <tbody>{rows.map(([id,condition,time,result])=><tr key={id}><th scope="row">{condition}</th><td>{time}</td><td>{result}</td></tr>)}</tbody>
+      status={t("물리 시험 · 두 주행 모두 기록 종료", "Physics run · both records end before arrival")} {...choice("physx")}>
+      <p>{t("고정띠로 묶인 부품 사이의 접촉을 복구하자 0.6초 정지 시험의 최대 추종 오차가 21.5→9.2mm로 줄었습니다. 두 주행 기록은 경로 편차가 약 60mm에 이른 지점에서 끝납니다. 그 뒤 도착이나 하중 인계는 확인할 수 없습니다.", "Restoring contact between strap-connected bodies reduced peak tracking error in the 0.6-second hold from 21.5 to 9.2 mm. Both driving records end at about 60 mm of path deviation. Later arrival and load transfer are not documented.")}</p>
+      <table className={s.table}><thead><tr><th scope="col">{t("시험 조건", "Trial condition")}</th><th scope="col">{t("중단 시점", "Time to stop")}</th><th scope="col">{t("경로 편차·종료 사유", "Path deviation or termination cause")}</th></tr></thead>
+        <tbody>{rows.map(([id,condition,time,result])=><tr key={id}><th scope="row">{condition}</th><td>{time}</td><td>{result} · <HistoricalStatus compact group="f038" id={id} en={lang==="en"}/></td></tr>)}</tbody>
       </table>
     </Record>
   </article>;

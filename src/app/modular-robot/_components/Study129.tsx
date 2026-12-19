@@ -4,7 +4,7 @@ import {useEffect,useState} from "react";
 import summary from "../_data/v129.json";
 import {names} from "../_data/siteNames";
 import StudyView from "./StudyView";
-import {HistoricalStatus,v129HistoryGroup} from "./HistoricalReview";
+import {HistoricalStatus,historicalRecords,historicalRow,statusCounts,v129HistoryGroup} from "./HistoricalReview";
 import c from "./study.module.css";
 import z from "./study129.module.css";
 
@@ -19,10 +19,6 @@ const methods:Record<string,string[]>={
   O3:["표지 첫 노출 정보","First sign sighting"],O4:["보행자 제거","Pedestrian removed"],
 };
 const scenes:Record<string,string[]>={empty:["빈 통로","Clear"],box:["상자","Boxes"],mixed:["상자와 보행자","Boxes and pedestrian"]};
-const results:Record<string,string>={
-  ARRIVED:"진입 완료",SUCCESS:"목표 도착",TRACKING_STOP:"출발 편차로 정지",BLOCKED:"진입 보류",NO_REFERENCE:"기준 경로 없음",
-  NO_FRONTIER:"탐색 후보 소진",TIMEOUT:"시간 초과",WAIT_HELP:"도움 요청",PERSON_CONTACT:"보행자 모형 접촉",
-};
 const unique=(values:number[])=>Array.from(new Set(values)).sort((a,b)=>a-b);
 const ratio=(a:number[])=>a.join("/");
 const point=(x:number,y:number)=>x+"/"+y;
@@ -49,9 +45,11 @@ export default function Study129({en,initialSite="towerpalace",scoutOnly=false}:
   const run=choices.find(r=>id(r)===(sweep?coord:scenario))??choices.find(r=>sweep&&id(r)==="0/0")??choices[0];
   const label=(r:Trial)=>sweep?describe(r):(r.method==="O4"?t("상자만 유지","Boxes retained"):scenes[r.kind!][+en])+" · "+r.seed;
   const cell=sweep?subset.filter(r=>id(r)===id(run)):[];
-  const status=(r:Trial)=>en?r.result.toLowerCase().replaceAll("_"," "):(results[r.result]??r.result);
-  const counts=new Map<string,number>();
-  if(sweep)for(const r of subset)counts.set(id(r),(counts.get(id(r))??0)+Number(r.passed));
+  const evidence=(r:Trial)=>historicalRow(v129HistoryGroup(topic,r.method,r.distance),r.asset);
+  const counts=new Map<string,Trial[]>();
+  if(sweep)for(const r of subset)counts.set(id(r),[...(counts.get(id(r))??[]),r]);
+  const cellCount=statusCounts(cell.map(evidence));
+  const subsetCount=statusCounts(subset.map(evidence));
   const offsets=sweep?unique(choices.map(r=>r.offset)):[],angles=sweep?unique(choices.map(r=>r.yaw)):[];
   const list=sweep?["revised","original"]:transfer?["A","B"]:Object.keys(summary.scout);
   const contact=topic==="scout"&&data.scout.find(r=>r.contact&&r.method==="O0");
@@ -84,46 +82,52 @@ export default function Study129({en,initialSite="towerpalace",scoutOnly=false}:
         {t("은마 보행자 접촉 사례","Eunma pedestrian contact")}
       </button>}
     </div>
-    <p className={z.outcome} aria-live="polite"><HistoricalStatus compact group={v129HistoryGroup(topic,run.method,run.distance)} id={run.asset} en={en}/> · {t("당시","Original")}: {status(run)} · {run.seconds.toFixed(2)} s
+    <p className={z.outcome} aria-live="polite"><HistoricalStatus compact group={v129HistoryGroup(topic,run.method,run.distance)} id={run.asset} en={en}/> · {run.seconds.toFixed(2)} s
       {run.samples>1&&<> · {t("종료 시 목표 오차","Final target error")} {run.error.toLocaleString(en?"en-US":"ko-KR")} mm</>}
-      {sweep&&<> · {t("같은 출발 조건에서","Same start")} {cell.filter(r=>r.passed).length}/{cell.length} {t("곳 통과","lifts passed")}</>}
+      {sweep&&<> · {t("같은 출발 조건","Same start")}: {t("진입 확인","Entries confirmed")} {cellCount.pass} · {t("기록 종료·미확인","Ended or unconfirmed")} {cellCount.undecided+cellCount.unknown}</>}
       {transfer&&<> · {describe(run)}</>}
     </p>
     <StudyView contact={run.contact} key={run.asset} asset={run.asset} label={names[selected][+en]+" · "+label(run)} en={en} duration={run.samples>1?run.seconds:0}/>
     <p>{t("1.2.9 모의시험","1.2.9 simulation")} · {run.samples===1?
-      t("첫 10 ms에 정지해 한 프레임만 남았습니다.","Stopped in the first 10 ms. Only one frame was recorded."):
+      t("첫 10 ms에 기록이 끝나 한 프레임만 남았습니다.","The record ends at 10 ms, with only one frame."):
       topic==="scout"?t("평면 주행 기록에 표시용 벽과 H1 외형을 입혔습니다.","Recorded planar path with illustrative walls and H1 geometry."):
       t("옷장 F057, 74.81 kg. 마른 바닥에서 열린 승강기로 진입합니다.","Wardrobe F057, 74.81 kg. Dry floor, open lift.")}</p>
     {transfer&&<p>{t("탐색에 성공한 7개 단지의 정지 위치만 이어 썼습니다. 잠실과 목동은 도착 기록이 없습니다. 정면 정렬은 시작 조건이며 회전하는 과정은 시험하지 않았습니다.","Only seven sites had arrivals to transfer. Jamsil and Mokdong had none. Alignment was an initial condition. The turn itself was not tested.")}</p>}
     {sweep?<details className={c.archive}>
-      <summary>{t("당시 출발 위치·각도별 통과 단지 수","Original lift counts by start position and yaw")} · {distance} m</summary>
-      <p>{t("가로는 좌우 편차(mm), 세로는 각도(°)입니다. 숫자를 선택하면 해당 조건의 기록을 엽니다. 빈칸은 시험하지 않은 조합입니다.","Columns show lateral offset (mm) and rows show yaw (°). Select a count for that run. Blank cells were not tested.")}</p>
+      <summary>{t("출발 위치·각도별 진입 확인","Confirmed entries by start position and yaw")} · {distance} m</summary>
+      <p>{t("가로는 좌우 편차(mm), 세로는 각도(°)입니다. 숫자는 진입이 확인된 단지 수입니다. 기록 종료·미확인만 있는 칸은 —로 표시합니다. 칸을 눌러 기록을 볼 수 있습니다.","Columns show lateral offset (mm) and rows show yaw (°). Counts show confirmed entries. A dash means the available records ended or do not confirm entry. Select a cell to inspect its records.")}</p>
       <div className={c.scroll}><table className={z.matrix}>
         <thead><tr><th>° / mm</th>{offsets.map(x=><th key={x} scope="col">{x}</th>)}</tr></thead>
         <tbody>{angles.map(a=><tr key={a}><th scope="row">{a}</th>{offsets.map(x=>{
-          const key=point(x,a),n=counts.get(key);
-          return <td key={x}>{n!=null&&<button aria-label={x+" mm, "+a+"°, "+n+"/9"} aria-pressed={id(run)===key}
-            style={{backgroundColor:"rgba(40,54,56,"+(.035+n*.083)+")",color:n>=7?"white":"#192023"}}
-            onClick={()=>position(key)}>{n}</button>}</td>;
+          const key=point(x,a), tests=counts.get(key), stats=statusCounts((tests??[]).map(evidence));
+          const n=stats.pass, available=n+stats.fail, unresolved=stats.undecided+stats.unknown;
+          const detail=x+" mm, "+a+"° · "+t("진입 확인","Entry confirmed")+" "+n+" · "+t("기록 종료·미확인","Ended or unconfirmed")+" "+unresolved;
+          return <td key={x}>{tests&&<button aria-label={detail} title={detail} aria-pressed={id(run)===key}
+            style={{backgroundColor:available?"rgba(40,54,56,"+(.035+n*.083)+")":"#edf0f3",color:n>=7?"white":"#192023"}}
+            onClick={()=>position(key)}>{available?n:"—"}</button>}</td>;
         })}</tr>)}</tbody>
       </table></div>
-    </details>:<p>{methods[method][+en]} · {subset.filter(r=>r.passed).length}/{subset.length} {t("건 통과","passed")}
+    </details>:<p>{methods[method][+en]} · {t("목표 확인","Goals verified")} {subsetCount.pass} · {t("전체 기록","Records")} {subset.length}
+      {subsetCount.undecided+subsetCount.unknown>0&&<> · {t("기록 종료·미확인","Ended or unconfirmed")} {subsetCount.undecided+subsetCount.unknown}</>}
       {topic==="scout"&&<> · {t("보행자 모형 접촉","Pedestrian contacts")} {subset.filter(r=>r.contact).length}</>}</p>}
   </div>;
 }
 
 export function Results129({en}:{en:boolean}){
   const t=(ko:string,eng:string)=>en?eng:ko;
-  const {controllers,transfer,scout,pedestrian}=summary;
+  const {scout,pedestrian}=summary;
+  const evidence=(group:string)=>statusCounts(historicalRecords(group));
+  const original=evidence("v129-sweep-original"), adjusted=evidence("v129-sweep-revised");
+  const a=evidence("v129-transfer-A"), b=evidence("v129-transfer-B");
   return <div className={c.results}>
     <h2>{t("승강기 앞에서 얼마나 곧게 서야 할까요?","How closely must the load line up with the lift?")}</h2>
     <dl className={c.metrics}>
-      <div><dt>{t("1.8 m · 기존 제어","1.8 m · original")}</dt><dd>{ratio(controllers.original)}</dd></div>
-      <div><dt>{t("1.8 m · 수정 제어","1.8 m · revised")}</dt><dd>{ratio(controllers.revised)}</dd></div>
-      <div><dt>{t("탐색 후 방향 유지","Heading retained")}</dt><dd>{ratio(transfer.A)}</dd></div>
-      <div><dt>{t("탐색 후 정면 정렬 가정","Assumed aligned")}</dt><dd>{ratio(transfer.B)}</dd></div>
+      <div><dt>{t("1.8 m · 기존 제어","1.8 m · original")}</dt><dd>{t("진입 확인","Entries")} {original.pass}<small> · {t("기록 종료","Ended")} {original.undecided}</small></dd></div>
+      <div><dt>{t("1.8 m · 수정 제어","1.8 m · revised")}</dt><dd>{t("진입 확인","Entries")} {adjusted.pass}<small> · {t("기록 종료","Ended")} {adjusted.undecided}</small></dd></div>
+      <div><dt>{t("탐색 후 방향 유지","Heading retained")}</dt><dd>{t("진입 확인","Entries")} {a.pass}</dd></div>
+      <div><dt>{t("탐색 후 정면 정렬 가정","Assumed aligned")}</dt><dd>{t("진입 확인","Entries")} {b.pass}</dd></div>
     </dl>
-    <p>{t("9개 승강기에서 출발 자세를 121가지씩 바꿨습니다. 두 제어기 모두 936건은 첫 10 ms에 멈췄습니다. 별도로 H1이 도착한 35건의 위치를 넘겼을 때는 방향만 맞춰도 25건에서 좌우 편차가 컸습니다.","Each of nine lifts had 121 start poses. Both controllers stopped in the first 10 ms in 936 cases each. In a separate test using 35 H1 arrivals, 25 lateral offsets remained too large even with the heading aligned.")}</p>
+    <p>{t("9개 승강기의 출발 자세를 121가지씩 비교했습니다. 제어기마다 1,089건 중 936건은 센서 처리 전 첫 10 ms에 기록이 끝났습니다. 기존 제어의 24건은 진입 완료를 확인할 수 없습니다. H1 인계는 각 35건의 별도 시험입니다.","Each lift had 121 start poses. For each controller, 936 of 1,089 records ended before sensor processing at 10 ms. A further 24 original-controller records do not confirm entry. The H1 handoff used a separate 35 records per method.")}</p>
     <details><summary>{t("거리별 결과와 H1 탐색 조건","Distances and search conditions")} · {summary.version}</summary>
       <p>{t("중앙과 네 모서리 조건만 비교하면 수정 제어는 1.8 m와 2.5 m에서 각각 45건 모두 통과했습니다. 3.5 m에서는 양쪽 벽을 감지한 광선이 부족해 두 방식 모두 45건 전부 멈췄습니다. 실물의 허용 거리로 해석할 수 없습니다.","For the centre and four corners only, the revised controller passed 45/45 at both 1.8 and 2.5 m. At 3.5 m both methods stopped in all 45 runs due to insufficient wall returns in this model. These are not real-world distance limits.")}</p>
       <p>{t("보행자가 있는 27개 장면에서 H1 도착은 ","H1 arrived with pedestrians in ")}{ratio(pedestrian)}{t("건, 같은 배치에서 보행자만 제거하면 "," cases. With pedestrians removed it arrived in ")}{ratio(scout.O4)}{t("건이었습니다. 기본 탐색 중 보행자 모형에 한 번 접촉했습니다."," cases. The baseline had one pedestrian contact.")}</p>

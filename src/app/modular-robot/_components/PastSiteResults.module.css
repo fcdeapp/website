@@ -7,6 +7,7 @@
 .check{display:flex;align-items:center;gap:.35rem;}
 .legend{display:flex;flex-wrap:wrap;gap:.32rem 1rem;margin:.48rem 0 .7rem;font-size:.8rem}
 .legend span{display:inline-flex;align-items:center;gap:.35rem}.legend i{width:.83rem;height:.83rem;border-radius:.15rem;border:1px solid #16243036}
+.partial{background:#c9d7c8}
 .pass{background:#3d9b69}.fail{background:#b94155}.mixed{background:#8159b1}.safe{background:#507ec1}.undecided{background:#e6ac38}.unknown{background:#cbd4e1}.other{background:#a6bdcd}.missing{background:#edf1f5}
 .scroller{max-width:100%;max-height:27rem;overflow:auto;isolation:isolate;border:1px solid #dce5ee;border-radius:.75rem;background:white}
 .scroller table{width:100%;min-width:51rem;border-spacing:0;table-layout:fixed;font-size:.8rem;color:#25364b}

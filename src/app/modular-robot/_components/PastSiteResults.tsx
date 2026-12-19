@@ -5,7 +5,7 @@ import raw from "../_data/past-site-results.json";
 import s from "./PastSiteResults.module.css";
 
 type Verdict="pass"|"fail"|"safe"|"undecided"|"unknown";
-type Display=Verdict|"mixed"|"missing"|"other";
+type Display=Verdict|"mixed"|"missing"|"other"|"partial";
 type Trial=[string,string,Verdict,string,string];
 type Group={id:string;label:[string,string];scope:[string,string];data:Record<string,Record<string,Trial[]>>};
 type Site=[string,string,string];
@@ -15,7 +15,7 @@ const empty=():Counts=>({pass:0,fail:0,safe:0,undecided:0,unknown:0});
 function add(rows:Trial[]) {return rows.reduce((c,x)=>(c[x[2]]++,c),empty())}
 const colour:Record<Display,[string,string]>={
  pass:["통과","Passed"],fail:["실패","Failed"],mixed:["통과·실패 혼재","Passed and failed"],
- safe:["안전 정지","Safe stop"],undecided:["기록 종료","Record ended"],unknown:["미검증","Unverified"],
+ partial:["일부만 확인","Partly confirmed"], safe:["안전 정지","Safe stop"],undecided:["기록 종료","Record ended"],unknown:["미검증","Unverified"],
  missing:["자료 없음","No record"],other:["다른 시험 기록","Other test records"],
 };
 const meanings:Record<string,[string,string]>={
@@ -23,7 +23,7 @@ const meanings:Record<string,[string,string]>={
  goal:["시험 목표 동작 미완료","Trial target not reached"],pickup:["인양·기울임 정지 확인","Pickup, tilt, and hold confirmed"],
  unconfirmed:["필요 기록 부족","Required evidence unavailable"],prepared:["준비 창으로 지상 도착","Ground reached through the prepared opening"],
  pre_sensor:["센서 처리 전 10ms 기록 종료","Record ended at 10 ms before sensor processing"],
- tracking_cutoff:["당시 추종 기준에 기록 종료","Record ended at the original tracking gate"],
+ tracking_cutoff:["경로 편차에서 기록 종료","Record ended at the path-deviation cutoff"],
  blocked_no_arrival:["진입 보류 · 도착 확인 불가","Entry held · arrival unavailable"],
  entry_scope:["기록된 승강기 진입 범위 통과","Passed recorded lift entry"],
  collision:["금지 접촉 확인","Prohibited contact confirmed"],clearance:["모형 여유 부족","Insufficient model clearance"],
@@ -32,6 +32,7 @@ const meanings:Record<string,[string,string]>={
 };
 function result(c:Counts,hasCoverage:boolean):Display{
   if(c.pass&&c.fail)return "mixed";
+  if((c.pass||c.fail)&&(c.safe||c.undecided||c.unknown))return "partial";
   if(c.fail)return "fail";
   if(c.pass)return "pass";
   if(c.safe)return "safe";
@@ -123,10 +124,10 @@ export default function PastSiteResults({en}:{en:boolean}){
       {!!Object.keys(other).length&&<details><summary>{t("공개 기록에서 확인한 다른 시험·자료 유형","Other trial and evidence types in the archive")}</summary>
         <ul>{Object.entries(other).map(([k,v])=><li key={k}>{k}: {v}</li>)}</ul>
       </details>}
-      {!!selRows.length&&<details><summary>{t("원본 행과 판정 근거","Original tests and revised outcomes")} ({selRows.length})</summary>
-       <ul>{selRows.map(([id,old,now,why,value],i)=><li key={id+"-"+i}><code>{id}</code> · {t("당시","Original")}: {old} · <strong>{label(now)}</strong>{meanings[why]&&<> · {meanings[why][+en]}</>}{value&&<> · {value}</>}</li>)}</ul>
+      {!!selRows.length&&<details><summary>{t("시험별 결과와 근거","Trial outcomes and evidence")} ({selRows.length})</summary>
+       <ul>{selRows.map(([id,old,now,why,value],i)=><li key={id+"-"+i}><code>{id}</code> · {t("기록 코드","Recorded code")}: {old} · <strong>{label(now)}</strong>{meanings[why]&&<> · {meanings[why][+en]}</>}{value&&<> · {value}</>}</li>)}</ul>
       </details>}
-     </>:<p>{t("칸을 누르면 원본 시험과 새 판정, 제외 건수를 확인할 수 있습니다.","Select a cell to see original trials, revised verdicts, and exclusions.")}</p>}
+     </>:<p>{t("칸을 누르면 시험별 결과와 확인 범위를 볼 수 있습니다.","Select a cell to see the trial outcomes and what the evidence covers.")}</p>}
    </div>
    <section className={s.chart} aria-labelledby={uid+"-chart"}>
     <h4 id={uid+"-chart"}>{t("버전별 성공 비율","Success by version")}</h4>

@@ -1,5 +1,5 @@
 "use client";
-import {HistoricalStatus} from "./HistoricalReview";
+import {HistoricalStatus,historicalLabel} from "./HistoricalReview";
 import {useEffect,useState} from 'react';
 import {Play,Pause,RotateCcw,Plus,Minus,SlidersHorizontal,ChartNoAxesColumn,List,Scan,BookOpen} from 'lucide-react';
 import Apartment3D from './Apartment3D';
@@ -25,16 +25,6 @@ const summariesEn: Record<string, string> = {
  '1.1.3': 'Wider supports and inboard plates enabled the standalone 200 kg lift and 85° tilt. Ladder clearance and structural margins remained open.',
  '1.1.4': 'A 1 m ladder offset and a 1.3 m transfer height resolved vehicle interference in the standalone descent model. The net link section still fell below its strength target.',
  '1.1.5': 'The revised design uses 28 × 60 mm links, 26 mm pins and a 50 mm shaft. Pickup passed at eight of nine sites and the bench load tilted to 85°. Wardrobe acquisition and end-to-end transport remain unresolved.',
-};
-const resultLabel = (c: (typeof data.cases)[number], en: boolean) => {
- if ('initialContactCount' in c && Number(c.initialContactCount) > 0) return en ? 'Mechanical interference' : '기구 간섭';
- if ('selected_equipment_reach_feasible' in c.result && c.result.selected_equipment_reach_feasible === false) return en ? 'Equipment reach exceeded' : '선정 장비 도달 범위 초과';
- if (c.result.status === 'COMPONENT_PASS') return en ? 'Standalone component passed' : '부품 단독 시험 통과';
- if (c.result.status === 'END_TO_END_PASS') return en ? 'End-to-end completed' : '연속 반출 완료';
- if (c.result.status === 'PASS') return en ? 'Test passed' : '해당 시험 통과';
- if (c.result.status === 'INFEASIBLE_SELECTED_EQUIPMENT') return en ? 'Equipment limit' : '선정 장비 한도';
- if ('dynamic_executed' in c.result && c.result.dynamic_executed === false) return en ? 'Clearance review' : '이격 검토';
- return c.recorded ? (en ? 'Test stopped' : '시험 중단') : (en ? 'No motion record' : '동작 기록 없음');
 };
 const windowTrials: Record<string, {ko:string; en:string}> = {
  window: {ko:'창문 반출 · 창호 분해', en:'Window transfer · window assembly removed'},
@@ -67,7 +57,8 @@ export default function Evolution({lang, archived = false}:{lang:'ko'|'en'; arch
  useEffect(()=>{if(!playing)return;let last=0,elapsed=0,handle=0;const tick=(now:number)=>{if(last){elapsed+=Math.min(.2,(now-last)/1000)*speed;if(elapsed>=.1){const dt=elapsed;elapsed=0;setTime(t=>Math.min(t+dt,current.duration))}}last=now;handle=requestAnimationFrame(tick)};handle=requestAnimationFrame(tick);return()=>cancelAnimationFrame(handle)},[playing,speed,current.duration]);
  useEffect(()=>{if(time>=current.duration)setPlaying(false)},[time,current.duration]);
  const stage=[...current.stageEvents].reverse().find(e=>e.time_s<=time)?.to_stage??'settle';
- const status=resultLabel(current,en);
+ const status=historicalLabel("evo-"+version,current.id,en);
+ const routeRecords=siteCases.filter(c=>["route","sensor_route"].includes(c.mode)&&c.recorded);
 
  const conditions=<> {archived && <div className={s.filter} aria-label={en?'Design version':'설계 버전'}>{earlierVersions.map(v=><button key={v.version} aria-pressed={version===v.version} onClick={()=>{reset();setVersion(v.version)}}>{v.version}</button>)}</div>}
  <p className={s.latestNote}>{en?`Design ${version}`:design.title} · {en && summariesEn[version] ? summary : en && version==='1.1.1' ? 'The 200 kg lift trials stopped at initial mechanical interference.' : en && version==='1.1.0'?'Floor pickup passed at all nine sites. Window trials compared the original assembly, glazing removal and window disassembly. Indoor transport, window transfer and position hold after full power loss remain unresolved.':design.description}</p>
@@ -82,7 +73,7 @@ export default function Evolution({lang, archived = false}:{lang:'ko'|'en'; arch
  <dt>{en ? 'Modeled robot mass' : '모델상 로봇 질량'}</dt><dd>{trialSummary.model_robot_mass_kg.toFixed(1)} kg</dd>
  <dt>{en ? 'Site pickup' : '단지 인양'}</dt><dd>{trialSummary.bed_pickup_pass} / 9</dd>
  <dt>{en ? 'Site power-loss hold' : '단지 정전 유지'}</dt><dd>{trialSummary.power_loss_pass} / 9</dd>
- <dt>{en ? 'Site route completed' : '단지 경로 완주'}</dt><dd>{trialSummary.full_route_pass} / 9</dd>
+ <dt>{en ? 'Sites with indoor drive records' : '실내 주행 기록이 있는 단지'}</dt><dd>{new Set(routeRecords.map(c=>c.site)).size} / 9</dd>
  <dt>{en ? 'Wardrobe pickup' : '장롱 취득'}</dt><dd>{trialSummary.wardrobe_pickup_pass} / 9</dd>
  <dt>{en ? 'Standalone ladder within reach' : '장비 도달 범위 내 사다리 단독 통과'}</dt><dd>{reachableLadderPasses} / 9</dd>
  <dt>{en ? 'Bench tilt and peak torque' : '단독 시험 기울임·최대 회전 토크'}</dt><dd>{trialSummary.bench_roll_deg.toFixed(1)}° · {trialSummary.bench_roll_peak_nm.toFixed(2)} N·m</dd>
@@ -92,11 +83,11 @@ export default function Evolution({lang, archived = false}:{lang:'ko'|'en'; arch
  <dt>{en ? 'Strength checks below target' : '강도 계산 기준 미달'}</dt><dd>{trialSummary.structureFailures}</dd>
  </dl>
  <p className={s.latestNote}>{en ? 'The standalone ladder test ends at vehicle transfer height. At Tower Palace, the available equipment cannot reach the modeled location.' : '사다리 단독 시험은 차량 인계 높이까지 진행했습니다. 타워팰리스는 선정 장비의 도달 범위를 벗어납니다.'}</p>
- </div>}<h3>{status}</h3><p>{en?stage.replaceAll('_',' '):stages[stage]??stage}</p>{current.result.failure&&<p className={s.latestNote}>{en?current.result.failure.replaceAll('_',' '):failures[current.result.failure]??`시험 중단 (${current.result.failure})`}</p>}
+ </div>}<h3>{status}</h3><p>{en?stage.replaceAll('_',' '):stages[stage]??stage}</p>{current.result.failure&&<p className={s.latestNote}>{en?"Recorded stop":"기록 종료"} · {en?current.result.failure.replaceAll('_',' '):failures[current.result.failure]??current.result.failure}</p>}
  <dl className={s.scenarioMetrics}><dt>{en?'Peak base tilt':'최대 기울기'}</dt><dd>{current.result.base_tilt_peak_deg?.toFixed(2)??'—'}°</dd><dt>{en?'Peak lift force':'최대 승강 구동력'}</dt><dd>{(current.result.lift_actuator_peak_n??current.result.lift_force_peak_n)?.toFixed(1)??'—'} N</dd><dt>{en?'Peak roll torque':'최대 회전 토크'}</dt><dd>{current.result.roll_torque_peak_nm?.toFixed(1)??'—'} N·m</dd><dt>{en?'Test duration':'시험 시간'}</dt><dd>{current.duration.toFixed(1)} s</dd></dl>
  <p className={s.latestNote}>{en?`${payload} kg load · Research simulation. Hardware and on-site validation remain incomplete.`:`${payload} kg 하중으로 진행한 시뮬레이션입니다. 실물 로봇은 아직 만들지 않았고, 현장에서 시험하지도 않았습니다.`}</p>
  {selectedMode==='power_loss'&&<p className={s.latestNote}>{version==='1.0.14'?(en?'Lift and rotation drives off · ':'승강·회전 구동 정전 · '):(version==='1.0.15'||version.startsWith('1.1.'))?(en?'All drives off · ':'전체 구동 정전 · '):''}{en?'Lift displacement':'승강 변위'}: {((current.result.power_loss_lift_deviation_m??0)*1000).toFixed(2)} mm · {en?'Rotation':'회전 변위'}: {(current.result.power_loss_roll_deviation_deg??0).toFixed(3)}°{'power_loss_base_translation_m' in current.result&&<> · {en?'Base displacement':'바닥 이동'}: {(Number(current.result.power_loss_base_translation_m)*1000).toFixed(2)} mm</>}</p>}
- {version==='1.0.11'&&<p className={s.latestNote}>{en?'Site trials: floor pickup 8/9; indoor travel, ground travel and window transfer 0/9 each. Continuous transport remains unresolved.':'인양은 아홉 단지 중 여덟 곳에서 성공했지만, 실내 이동·지상 이동·창문 인계는 한 곳도 성공하지 못했습니다. 처음부터 끝까지 이어서 옮기는 일은 아직 남은 과제입니다.'}</p>}
+ {version==='1.0.11'&&<p className={s.latestNote}>{en?'Site trials: floor pickup 8/9. Indoor and ground travel and window transfer are separate trial records; a continuous move is not confirmed.':'아홉 단지 중 여덟 곳에서 모형 인양을 확인했습니다. 실내 이동·지상 이동·창문 인계는 별도 기록이며, 전 과정 운반은 확인되지 않았습니다.'}</p>}
  {'actual_goal_error_m' in current.result&&<p className={s.latestNote}>{en?'Distance to goal':'목표까지 거리'}: {(Number(current.result.actual_goal_error_m)*1000).toFixed(1)} mm{'goal_tolerance_m' in current.result&&<> · {en?'Tolerance':'허용 범위'}: {(Number(current.result.goal_tolerance_m)*1000).toFixed(0)} mm</>}</p>}
  {'self_penetration_peak_m' in current.result && Number(current.result.self_penetration_peak_m) > 0 && <p className={s.latestNote}>{en ? 'Maximum mechanical overlap' : '최대 기구 간섭'} · {(Number(current.result.self_penetration_peak_m) * 1000).toFixed(2)} mm</p>}
  {'minimum_nonmating_clearance_m' in current.result && <p className={s.latestNote}>{en ? 'Minimum clearance' : '최소 이격'} · {(Number(current.result.minimum_nonmating_clearance_m) * 1000).toFixed(1)} mm</p>}
@@ -106,7 +97,7 @@ export default function Evolution({lang, archived = false}:{lang:'ko'|'en'; arch
 </>;
  const steps=<> <div className={s.filter} aria-label={en?'Jump to stage':'단계별 이동'}>{current.stageEvents.map((e,i)=><button key={`${e.to_stage}-${i}`} onClick={()=>{setPlaying(false);setTime(e.time_s)}}>{en?e.to_stage.replaceAll('_',' '):stages[e.to_stage]??e.to_stage}<small> {e.time_s.toFixed(1)} s</small></button>)}</div>
 </>;
- const table=<> <div className={s.tableScroll}><table className={s.latestTable}><thead><tr><th>{en?'Site':'단지'}</th><th>{en?'Trial':'조건'}</th><th>{en?'Result':'결과'}</th><th>{en?'Replay':'3D 기록'}</th></tr></thead><tbody>{data.cases.filter(c=>c.version===version).map(c=><tr key={c.id}><th>{en?c.site:sites[c.site]}</th><td>{trialLabel(c.mode,c.version,en)}</td><td><HistoricalStatus compact group={"evo-"+c.version} id={c.id} en={en}/> · {en?"Original":"당시"}: {resultLabel(c,en)}</td><td><button onClick={()=>{reset();setSite(c.site);setMode(c.mode)}}>{en?'Open':'열기'} · {'dynamic_executed' in c.result && c.result.dynamic_executed === false ? (en ? 'Clearance poses' : '이격 검토 자세') : c.frameCount > 1 ? `${c.duration.toFixed(1)} s` : (en ? 'Initial position' : '초기 자세')}</button></td></tr>)}</tbody></table></div></>;
+ const table=<> <div className={s.tableScroll}><table className={s.latestTable}><thead><tr><th>{en?'Site':'단지'}</th><th>{en?'Trial':'조건'}</th><th>{en?'Result':'결과'}</th><th>{en?'Replay':'3D 기록'}</th></tr></thead><tbody>{data.cases.filter(c=>c.version===version).map(c=><tr key={c.id}><th>{en?c.site:sites[c.site]}</th><td>{trialLabel(c.mode,c.version,en)}</td><td><HistoricalStatus compact group={"evo-"+c.version} id={c.id} en={en}/></td><td><button onClick={()=>{reset();setSite(c.site);setMode(c.mode)}}>{en?'Open':'열기'} · {'dynamic_executed' in c.result && c.result.dynamic_executed === false ? (en ? 'Clearance poses' : '이격 검토 자세') : c.frameCount > 1 ? `${c.duration.toFixed(1)} s` : (en ? 'Initial position' : '초기 자세')}</button></td></tr>)}</tbody></table></div></>;
  const isClearanceReview = 'dynamic_executed' in current.result && current.result.dynamic_executed === false;
 
  const about=<> <div className={s.resultIntro}><h3>{en ? 'Test scope' : '시험 범위'}</h3>{version === '1.1.2' && <p>{en ? 'The rotation axis was raised by 160 mm while keeping the drive torque limit at 350 N·m. The repeat tests used a 0.1 mm threshold for interference between non-mating parts.' : '회전축을 160 mm 높이고 구동 토크 한도는 350 N·m로 유지했습니다. 재시험에서는 맞물리지 않는 부품 사이의 간섭 판정 기준을 0.1 mm로 적용했습니다.'}</p>}<p>{en?'See what load each design carried and how its trials went. Lifting in the bedroom, moving to the lift lobby, passing out through the window and leaving by the ground exit were each run as separate trials. The ground-exit trial started on its own; it did not continue from a lift descent.':'설계마다 침대 무게와 시험 결과를 나란히 놓았습니다. 침실에서 들어 올리기, 승강기 앞까지 옮기기, 창문으로 내보내기, 지상 출구로 나가기는 각각 따로 진행한 시험입니다. 지상 출구 시험도 승강기로 내려온 뒤 이어서 한 것이 아니라 처음부터 따로 시작했습니다.'}</p></div></>;

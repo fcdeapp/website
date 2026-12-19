@@ -20,12 +20,12 @@ export default function Apartments({lang}:{lang:"ko"|"en"}) {
  return <section id="apartments" className={s.section}>
  <div className={s.sectionHeading}><span>09</span><h2>{en?"Nine environments, every outcome.":"아홉 단지, 조건별 운반 기록."}</h2><p>{index.date} · v1.0.3</p></div>
  <p className={s.latestNote}>{en?"Research environments based on public information, not surveyed digital twins. All 45 conditions use the same standardized furniture dimensions. Loads, friction and centres of mass are assumptions. Runs start already loaded in a living-area staging position, with ramps installed; loading, unloading and elevator operation are excluded.":"공개 자료로 구성한 연구용 합성 환경이며 실측 디지털 트윈이 아닙니다. 45개 조건에 동일한 표준 가구 치수를 사용했습니다. 하중·마찰·무게중심은 가정값이며, 거실 준비 위치에 적재된 상태에서 경사판을 설치하고 출발합니다. 적재·하역과 승강기 운행은 포함하지 않습니다."}</p>
- <div className={s.sitePicker} aria-label={en?"Choose environment":"단지 선택"}>{index.sites.map(site=><button key={site.id} aria-pressed={selected===site.id} onClick={()=>setSelected(site.id)}><span>{en?site.id.replaceAll('_',' '):site.name}</span><small>{site.passed} / {site.total}</small></button>)}</div>
+ <div className={s.sitePicker} aria-label={en?"Choose environment":"단지 선택"}>{index.sites.map(site=><button key={site.id} aria-pressed={selected===site.id} onClick={()=>setSelected(site.id)}><span>{en?site.id.replaceAll('_',' '):site.name}</span><small>{site.total}{en?" trial records":"건 기록"}</small></button>)}</div>
  {!data&&!error&&<p role="status">{en?"Loading recorded results…":"시험 기록을 불러오고 있습니다."}</p>}
  {error&&<div role="alert"><p>{en?"Unable to load results.":"시험 기록을 불러오지 못했습니다."}</p><button onClick={()=>setRetry(x=>x+1)}>{en?"Retry":"다시 불러오기"}</button></div>}
  {data&&<div className={s.apartmentDetail}>
  <h3>{en?selected.replaceAll('_',' '):data.name}</h3>
- <div className={s.filter}>{data.cases.map(c=><button key={c.furniture} aria-pressed={c.furniture===furniture} onClick={()=>choose(c.furniture)}>{names[c.furniture]} · <HistoricalStatus compact group={"apt-"+selected} id={c.furniture} en={lang==="en"}/> · {lang==="en"?"Original":"당시"}: {status(c.status)}</button>)}</div>
+ <div className={s.filter}>{data.cases.map(c=><button key={c.furniture} aria-pressed={c.furniture===furniture} onClick={()=>choose(c.furniture)}>{names[c.furniture]} · <HistoricalStatus compact group={"apt-"+selected} id={c.furniture} en={lang==="en"}/> </button>)}</div>
  {current&&<>
  <div className={s.apartmentLayout}>
  <div className={s.replayStage}>
@@ -39,9 +39,9 @@ export default function Apartments({lang}:{lang:"ko"|"en"}) {
  <div className={s.replayControls}><button disabled={!frames.length} aria-label={playing?(en?"Pause":"일시정지"):(en?"Play":"재생")} onClick={()=>{if(frame===frames.length-1)setFrame(0);setPlaying(!playing)}}>{playing?<Pause size={18}/>:<Play size={18}/>}</button><input type="range" min="0" max={Math.max(0,frames.length-1)} value={frame} disabled={!frames.length} aria-label={en?"Replay position":"재생 위치"} onChange={e=>{setPlaying(false);setFrame(Number(e.target.value))}}/><select aria-label={en?"Replay speed":"재생 속도"} value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value="1">1×</option><option value="3">3×</option><option value="10">10×</option></select><button aria-label={en?"Zoom out":"축소"} disabled={zoom<=1} onClick={()=>setZoom(z=>Math.max(1,z-.5))}><Minus size={16}/></button><button aria-label={en?"Zoom in":"확대"} disabled={zoom>=3} onClick={()=>setZoom(z=>Math.min(3,z+.5))}><Plus size={16}/></button><button aria-label={en?"Reset":"처음으로"} onClick={()=>{setPlaying(false);setFrame(0);setZoom(1)}}><RotateCcw size={16}/></button></div>
  {view==='plan'&&<p className={s.modelNote}>{en?'Blue: furniture · Grey: obstacles':'파란색: 가구 · 회색: 장애물'}</p>}
  </div>
- <div><h3>{status(current.status)}</h3><dl className={s.runFacts}>{[
+ <div><h3><HistoricalStatus compact group={"apt-"+selected} id={current.furniture} en={en}/></h3><dl className={s.runFacts}>{[
  [en?"Assumed load":"가정 하중",current.result.mass_kg==null?'—':`${current.result.mass_kg} kg`],
- [en?"Completion":"완료 시간",current.result.elapsed_sim_s==null?'—':`${current.result.elapsed_sim_s.toFixed(1)} s`],
+ [en?"Recorded time":"기록 시간",current.result.elapsed_sim_s==null?'—':`${current.result.elapsed_sim_s.toFixed(1)} s`],
  [en?"Peak tilt":"최대 기울기",current.result.peak_load_tilt_deg==null?'—':`${current.result.peak_load_tilt_deg.toFixed(3)}°`],
  [en?"Relative movement":"최대 상대 이동",current.result.max_load_slip_m==null?'—':`${(current.result.max_load_slip_m*1000).toFixed(2)} mm`],
  [en?"Peak module torque":"모듈 최대 토크",current.result.peak_shared_drive_torque_nm==null?'—':`${current.result.peak_shared_drive_torque_nm.toFixed(3)} N·m`],

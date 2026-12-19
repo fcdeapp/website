@@ -46,3 +46,42 @@ assert verdict(complete,{},set(),set(),181.98)==("pass","setdown",181.98)
 assert verdict(complete,{},set(),{"building_contact"},4.9)==("fail","collision",4.9)
 assert verdict({"phase_reached":"route"},{"kind":"TRACKING_STOP"},set(),set(),60.01)==("undecided","tracking_cutoff",60.01)
 print(f"PASS: {len(G)} groups; {sum(len(g['rows']) for g in G.values())} indexed rows; row IDs, scope, denominators and negative controls.")
+
+# v1.2.7: planner combinations share drives. Coverage, cutoffs, and
+# local entry/stop are distinct; they must never become end-to-end ratios.
+cases=json.loads((P/"public/modular-robot/journey/v127/cases.json").read_text())["cases"]
+for site, products in cases.items():
+    g=G["v127-"+site]
+    assert g["scope"]=="cabin127" and len(g["rows"])==93*5
+    for item, methods in products.items():
+        for method, decision in methods.items():
+            row=lookup("v127-"+site,f"F{int(item):03d}/{method}")
+            assert (row[3]!="not_run")==("uid" in decision)
+            assert row[3]!="setdown"
+one=[row for row in G["v127-onebailey"]["rows"] if row[0].endswith("/B5")]
+assert len(one)==93 and len([row for row in one if row[3]!="not_run"])==55
+assert collections.Counter((row[2],row[3]) for row in one)=={
+    ("pass","cabin127"):45,("unknown","not_run"):38,("unknown","initial_overlap"):5,
+    ("fail","hazard"):4,("fail","collision"):1,
+}
+assert lookup("v127-onebailey","F094/B5")[1:4]==["FAIL / TRACKING_STOP","fail","hazard"]
+assert lookup("v127-diagnostics","scenarios/ae8b22a4439f0ae25d4b")[2:]==["undecided","tracking_cutoff",61.892]
+assert len(G["v127-cold"]["rows"])==23 and len(G["v127-diagnostics"]["rows"])==51
+ns={"keep":ns["keep"]}
+exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="loaded127"],type_ignores=[]),"<lift-only outcome>", "exec"),ns)
+v127=ns["loaded127"]
+late={"outcome":"TRACKING_STOP","steps":400,"reasons":["end","stop","reserve","track"],"plane_mm":[-25,30,30,30,30],"tracking_mm":61.5}
+assert v127(late)==("undecided","tracking_cutoff",61.5)
+assert v127(dict(late, contacts=[(1,"wall","cargo")]))==("fail","collision",61.5)
+assert v127(dict(late, ground=20))==("fail","support",61.5)
+assert v127(dict(late, reasons=late["reasons"]+["slip"]))==("fail","hazard",61.5)
+assert v127(dict(late, outcome="ARRIVED",reasons=["track"],plane_mm=[20]*5))==("pass","cabin127",61.5)
+assert v127(dict(late, outcome="ARRIVED",reasons=["stop"],plane_mm=[20]*5))==("unknown","component_no_terminal",61.5)
+assert v127(dict(late, outcome="ARRIVED",reasons=["reserve"]))==("fail","clearance",61.5)
+print("PASS: all 4,185 v1.2.7 planner combinations link to source decisions; independent physical and tracking-only fixtures; no setdown claims.")
+# Public research-data island: a logged contact or physical clearance is not a missing exit.
+assert G["v1211-coBoarding"]["count"]=={"pass":14,"fail":5,"unknown":1}
+assert lookup("v1211-coBoarding","eunma_latency_03")[2:4]==["fail","clearance"]
+assert lookup("v1211-coBoarding","eunma_obs_H09_07")[2:4]==["fail","collision"]
+assert lookup("v1211-coBoarding","eunma_obs_D01_11")[2:4]==["unknown","stop_evidence"]
+assert lookup("v1211-drop","drop_f057_02")[2:4]==["fail","support"]

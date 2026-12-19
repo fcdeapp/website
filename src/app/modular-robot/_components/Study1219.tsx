@@ -6,7 +6,7 @@ import sites059 from "../_data/sites059.json";
 import {names as siteNames} from "../_data/siteNames";
 import {crossingPhase} from "./Study1216";
 import StudyView from "./StudyView";
-import {HistoricalStatus} from "./HistoricalReview";
+import {HistoricalStatus,historicalLabel,historicalReason,historicalRow,statusCounts} from "./HistoricalReview";
 import c from "./study.module.css";
 import f from "./study1218.module.css";
 import g from "./study1219.module.css";
@@ -75,9 +75,11 @@ const conditions=rig.suites.flatMap(x=>x.conditions);
 const retested:[string,string][]=[["h1","side_500"],["h1","turn_45"],["accel","step_032"],["sill","ramp_sill_25"],["sill","ramp_sill_30"],["sill","ramp_sill_35"],["level","ramp_car_high_30"],["level","ramp_car_low_30"]]; // side_500, turn_45, acc_step_032, sill_25/30/35, car_high_30, car_low_30
 const completed=["ROUND_TRIP_COMPLETE","OTHER_FLOOR_COMPLETE"];
 const groups:[string,string[]][]=[["pickup",["settle","lift","enter","lower","away"]],["route",["route","park"]],["car",["car"]],["exit",["exit","arrive","insert"]],["put",["handover","leave","setdown","clear","done"]]];
-const movePhase:Record<string,Name>={route:["실내 주행","Indoor drive"],arrive:["하차 후 접근","Approach after exit"],clear:["받침 분리","Toe release"],setdown:["하역·배치","Set-down"]};
-const moveCause:Record<string,Name>={tracking_stop:["추종 오차로 정지","Tracking error stop"],building_contact:["건물 부재 접촉","Building contact"],
-  toes_not_released:["받침발 미해제","Toes remained engaged"],frames_and_placement:["DF-1 닫힘·배치 기준 미달","DF-1 closure and placement checks failed"]};
+const indoorGroup="v1219-moves";
+const moveOutcome=(x:{key:string},en:boolean)=>historicalLabel(indoorGroup,x.key,en);
+const moveStatus=(x:{key:string})=>historicalRow(indoorGroup,x.key);
+const moveCount=(rows:{key:string}[])=>statusCounts(rows.map(moveStatus));
+
 const tone:Record<string,string>={pickup:"#9a6b2f",route:"#2f6b8e",car:"#7a4ea0",exit:"#2f8e6b",put:"#b0542a"};
 const groupOf=(p:string)=>groups.find(([,ps])=>ps.includes(p))?.[0]??"route";
 const lifts0=()=>[...release.lifts.sites].sort((a,b)=>order.indexOf(a.site)-order.indexOf(b.site));
@@ -114,10 +116,10 @@ function PlanTrace({trace,row,en}:{trace:Trace;row:MoveRow;en:boolean}){
       <span>{t("회색 실선 · 저장 경로, 회색 점선 · 계획한 하차 경로, 색 선 · 실제 짐 중심. 동그라미는 출발, 네모는 내려놓을 자리입니다. 두 층은 같은 평면에 겹쳐 그렸습니다.","Grey solid · stored route, grey dashed · planned exit, coloured · the item centre as simulated. Circle · pickup, square · put-down. Both floors are drawn on one plan.")}</span>
       <span><HistoricalStatus compact group="v1219-moves" id={row.key} en={en}/></span>
       <span>{t(
-        `당시 ${row.passed?"통과":"실패"} · 승강기 하강 ${of(row.dropM,"m",1)} · 운반 중 최대 기울기 ${of(row.tilt,"°",2)} · 최대 밀림 ${of(row.slip,"mm")}`,
-        `Original ${row.passed?"pass":"fail"} · car ride ${of(row.dropM,"m",1)} · max carried tilt ${of(row.tilt,"°",2)} · max slip ${of(row.slip,"mm")}`
+        `${moveOutcome(row,en)} · 승강기 하강 ${of(row.dropM,"m",1)} · 운반 중 최대 기울기 ${of(row.tilt,"°",2)} · 최대 밀림 ${of(row.slip,"mm")}`,
+        `${moveOutcome(row,en)} · car ride ${of(row.dropM,"m",1)} · max carried tilt ${of(row.tilt,"°",2)} · max slip ${of(row.slip,"mm")}`
       )}</span>
-      {row.stop?.error_mm!==undefined&&<span>{t(`정지 시 추종 오차 ${row.stop.error_mm.toFixed(2)} mm`,`Tracking error at stop ${row.stop.error_mm.toFixed(2)} mm`)}</span>}
+      {row.stop?.error_mm!==undefined&&<span>{t(`기록 종료 시 경로 편차 ${row.stop.error_mm.toFixed(2)} mm`,`Path deviation at record end ${row.stop.error_mm.toFixed(2)} mm`)}</span>}
     </figcaption>
     <div className={c.switcher}>
       <button type="button" onClick={()=>{if(frame===lastFrame)setFrame(0);setPlay(!playing);}}>{playing?t("일시 정지","Pause"):t("재생 ×4","Play ×4")}</button>
@@ -170,6 +172,7 @@ export default function Study1219({en}:{en:boolean}){
   const counts=useMemo(()=>conditions.reduce((sum,x)=>({...sum,[verdictOf(x)]:sum[verdictOf(x)]+1}),{passed:0,held:0,failed:0}),[]);
   const verdicts:Record<Verdict|"all",string>={all:t("전체","All"),passed:t("통과","Passed"),held:t("예정대로 멈춤","Stopped as planned"),failed:t("실패 포함","With failures")};
   const census=moves.rows.filter(x=>x.suite==="census"),repeat=moves.rows.filter(x=>x.suite==="repeat"),recheck=moves.rows.filter(x=>x.suite==="recheck_1210a");
+  const censusCount=moveCount(census),repeatCount=moveCount(repeat);
   const activeTrace=trace?.key===traceKey?trace:null;
   const move=traceKey?moveByKey.get(traceKey):undefined;
   const causes=(x:Condition)=>Object.entries(x.reasons).map(([k,n])=>`${completed.includes(k)&&x.expected&&!completed.includes(x.expected)?t("예상한 실패 없이 완료","Completed, expected failure absent"):pick(rig.reasons[k])??label(k)} ${n}${t("회","×")}`).join(", ");
@@ -183,8 +186,8 @@ export default function Study1219({en}:{en:boolean}){
     )}</p>
     <p className={f.notice}>{t("모든 결과는 MuJoCo 시뮬레이션입니다. 9개 단지 어느 승강기도 실측 자료가 없어, 단지 모형과 승강기 등록 정보로 판단했습니다. 목적지 승강장은 출발 층 승강장을 30 m 아래에 복사한 것입니다.","All results are MuJoCo simulations. No lift at the nine sites has been measured. The judgement rests on the site models and the lift registers. The destination landing is the origin landing copied 30 m down.")}</p>
     <dl className={c.metrics}>
-      <div><dt>{t("연속 이사 · 9개 단지 본시험","Continuous moves · nine-site census")}</dt><dd>{census.filter(x=>x.passed).length}/{census.length}</dd></div>
-      <div><dt>{t("같은 가구 다시 · 마모 바퀴","Same pairs again · worn tyres")}</dt><dd>{repeat.filter(x=>x.passed).length}/{repeat.length}</dd></div>
+      <div><dt>{t("실내 모형 운반 · 건조 본시험","Indoor model moves · dry trial set")}</dt><dd>{censusCount.pass} {t("안착 확인","setdowns")}</dd></div>
+      <div><dt>{t("같은 가구 다시 · 마모 바퀴","Same pairs again · worn tyres")}</dt><dd>{repeatCount.pass} {t("안착 확인","setdowns")}</dd></div>
       <div><dt>{t("크래들 정상 왕복 · 새 시드","Cradle round trips · new seeds")}</dt><dd>{main?.passed}/{main?.runs}</dd></div>
       <div><dt>{t("v1.2.18에서 실패한 조건 · 수정 후","Conditions that failed in v1.2.18 · after the fixes")}</dt><dd>{fixed.reduce((s,x)=>s+x.passed,0)}/{fixed.reduce((s,x)=>s+x.runs,0)}</dd></div>
     </dl>
@@ -220,17 +223,19 @@ export default function Study1219({en}:{en:boolean}){
           `All ${moves.pairs} rail pairs whose stored v1.2.6 route reaches into the car were planned. Pickup and put-down room, the stop in the car, the exit and the put-down spot are set before any simulation. Pairs that could not be planned were not run and are listed with the reason.`
         )}</p>
         <div className={f.table} tabIndex={0} role="region" aria-label={t("단지별 연속 이사","Continuous moves by site")}><table>
-          <thead><tr><th scope="col">{t("단지","Site")}</th><th scope="col">{t("조합","Pairs")}</th><th scope="col">{t("실행","Run")}</th><th scope="col">{t("본시험 통과","Census passed")}</th><th scope="col">{t("마모 바퀴 통과","Worn tyres passed")}</th><th scope="col">{t("실행하지 않은 이유","Not run because")}</th></tr></thead>
+          <thead><tr><th scope="col">{t("단지","Site")}</th><th scope="col">{t("조합","Pairs")}</th><th scope="col">{t("실행","Run")}</th><th scope="col">{t("본시험 · 안착 / 물리 미충족 / 미확인","Census · setdown / physical condition unmet / unconfirmed")}</th><th scope="col">{t("마모 바퀴 · 안착 / 물리 미충족 / 미확인","Worn tyres · setdown / physical condition unmet / unconfirmed")}</th><th scope="col">{t("실행하지 않은 이유","Not run because")}</th></tr></thead>
           <tbody>{order.map(s=>{const x=moves.sites[s];if(!x)return null;return <tr key={s}>
-            <th scope="row">{site(s)}</th><td>{x.pairs}</td><td>{x.planned}</td><td>{x.census[0]}/{x.census[1]}</td><td>{x.repeat[0]}/{x.repeat[1]}</td>
+            <th scope="row">{site(s)}</th><td>{x.pairs}</td><td>{x.planned}</td>{[census,repeat].map((runs,i)=>{
+              const local=runs.filter(r=>r.site===s), totals=moveCount(local);
+              return <td key={i}>{local.length?`${totals.pass} / ${totals.fail} / ${totals.unknown+totals.undecided+totals.safe}`:"—"}</td>;
+            })}
             <td>{Object.entries(x.notRun).map(([k,n])=>`${pick(notRun[k])??k} ${n}`).join(", ")||"–"}</td></tr>})}</tbody>
         </table></div>
-        <p>{t(`당시 ${moves.runs}건 중 통과 ${moves.passed}건, 실패 ${moves.runs-moves.passed}건으로 집계했습니다. 새 구간별 판정은 위 색상표에 있습니다.`,
-          `Originally, ${moves.passed} of ${moves.runs} passed and ${moves.runs-moves.passed} failed. Revised stage verdicts are in the colour matrix above.`)}</p>
-        <ul className={g.list}>{moves.failures.map(x=><li key={x.phase+x.cause}>{pick(movePhase[x.phase])??x.phase} · {pick(moveCause[x.cause])??x.cause} {x.keys.length}{t("건","")}</li>)}</ul>
+        <p>{t(`실내 모형 기록 ${moves.rows.length}건입니다. 바닥 지지와 받침 해제가 기록되면 안착으로 집계합니다. 경로 편차에서 끝난 기록은 그 뒤 도착이 확인되지 않습니다.`,
+          `${moves.rows.length} indoor-model records. A setdown requires recorded floor support and carrier release. A record ending at the path cutoff does not establish arrival.`)}</p>
         <label className={c.switcher}>{t("연속 이사 리플레이","Continuous move replay")}
           <select value={traceKey} onChange={event=>{setTrace(null);setTraceError(false);setTraceKey(event.currentTarget.value);}}>
-            {moves.traces.map(x=><option key={x.key} value={x.key}>{site(x.site)} · F{String(x.item).padStart(3,"0")} · {x.passed?t("통과","Passed"):t("실패","Failed")}{moveByKey.get(x.key)?.suite==="repeat"?t(" · 마모 바퀴"," · worn tyres"):""}</option>)}
+            {moves.traces.map(x=><option key={x.key} value={x.key}>{site(x.site)} · F{String(x.item).padStart(3,"0")} · {moveOutcome(x,en)}{moveByKey.get(x.key)?.suite==="repeat"?t(" · 마모 바퀴"," · worn tyres"):""}</option>)}
           </select>
         </label>
         {traceError?<p role="alert">{t("리플레이를 불러오지 못했습니다.","The replay could not be loaded.")}</p>
@@ -240,15 +245,15 @@ export default function Study1219({en}:{en:boolean}){
           <div className={f.table} tabIndex={0}><table>
             <thead><tr><th scope="col">{t("단지 · 가구","Site · item")}</th><th scope="col">{t("시험","Suite")}</th><th scope="col">{t("결과","Result")}</th><th scope="col">{t("승강기 안 최소 여유","Least room in the car")}</th>
               <th scope="col">{t("배치 오차","Placement error")}</th><th scope="col">{t("최대 기울기","Max tilt")}</th><th scope="col">{t("최대 밀림","Max slip")}</th></tr></thead>
-            <tbody>{moves.rows.map(r=><tr key={r.key} data-verdict={r.passed?"passed":"failed"}>
+            <tbody>{moves.rows.map(r=><tr key={r.key} data-verdict={moveStatus(r)?.[2]==="pass"?"passed":moveStatus(r)?.[2]==="fail"?"failed":moveStatus(r)?.[2]==="undecided"?"ended":"unknown"}>
               <th scope="row">{site(r.site)} · F{String(r.item).padStart(3,"0")} {r.name}</th><td>{r.suite==="census"?t("본시험","Census"):r.suite==="repeat"?t("마모 바퀴","Worn tyres"):t("v1.2.10-a 재확인","v1.2.10-a recheck")}</td>
-              <td>{r.passed?t("통과","Passed"):`${r.failure??r.failed.join(", ")} · ${r.phase}`}</td><td>{of(r.travelMm,"mm",0)}</td><td>{of(r.placeMm,"mm")}</td><td>{of(r.tilt,"°",2)}</td><td>{of(r.slip,"mm")}</td>
+              <td title={historicalReason(indoorGroup,r.key,en)}>{moveOutcome(r,en)}</td><td>{of(r.travelMm,"mm",0)}</td><td>{of(r.placeMm,"mm")}</td><td>{of(r.tilt,"°",2)}</td><td>{of(r.slip,"mm")}</td>
             </tr>)}</tbody>
           </table></div>
         </details>
         <p>{t(
-          `v1.2.10-a의 승강기 하강 모델에서 오류를 찾아 고쳤습니다. 10 ms 제어 주기 안의 1 ms 계산마다 카 높이를 주기 시작 값으로 되돌려, 바닥이 10 ms 동안 멈춰 있다가 한 번에 떨어졌습니다. 고친 모델로 v1.2.10-a의 시험 ${recheck.length}회를 다시 돌렸고, ${recheck.filter(x=>x.passed).length}회 통과했습니다.`,
-          `A fault in the car model of v1.2.10-a was found and fixed. Within each 10 ms control tick the car height was put back to the tick's start at every 1 ms step, so the floor held still for 10 ms and then dropped at once. The ${recheck.length} runs of v1.2.10-a were repeated with the fixed model, and ${recheck.filter(x=>x.passed).length} passed.`
+          `v1.2.10-a의 승강기 하강 모델에서 오류를 찾아 고쳤습니다. 10 ms 제어 주기 안의 1 ms 계산마다 카 높이를 주기 시작 값으로 되돌려, 바닥이 10 ms 동안 멈춰 있다가 한 번에 떨어졌습니다. 고친 모델로 v1.2.10-a의 시험 ${recheck.length}회를 다시 돌렸고, ${moveCount(recheck).pass}건에서 바닥 안착과 받침 해제를 확인했습니다.`,
+          `A fault in the car model of v1.2.10-a was found and fixed. Within each 10 ms control tick the car height was put back to the tick's start at every 1 ms step, so the floor held still for 10 ms and then dropped at once. The ${recheck.length} runs of v1.2.10-a were repeated with the fixed model, and ${moveCount(recheck).pass} records confirm floor setdown and carrier release.`
         )}</p>
 
         <h3>{t("3 · 크래들 · v1.2.18에서 나온 문제 네 가지","3 · Cradle · four problems found in v1.2.18")}</h3>
@@ -290,9 +295,9 @@ export default function Study1219({en}:{en:boolean}){
           "With plates the rig crossed 30 mm sills. From 35 mm the plate lifts it to within 25 mm of a 2.20 m door head, and it stopped safely before the door. With a 2.25 m door 40 mm also passed. The car wedge covered a car 40 mm low and 30 mm high. At 40 mm high it stopped for the same reason (it passed with a 2.25 m door)."
         )}</p>
         <div ref={stage} className={f.stage}>
-          <div className={c.info}><strong>{pick(condition.name)}</strong><span data-verdict={trial.passed?verdictOf({...condition,passed:condition.runs}):"failed"} className={f.verdict}>{t("당시","Original")}: {label(trial.status)}</span><HistoricalStatus compact group="v1219-fixture" id={trial.key} en={en}/>
+          <div className={c.info}><strong>{pick(condition.name)}</strong><span data-verdict={historicalRow("v1219-fixture",trial.key)?.[2]==="fail"?"failed":historicalRow("v1219-fixture",trial.key)?.[2]==="safe"?"held":historicalRow("v1219-fixture",trial.key)?.[2]==="pass"?"passed":"unknown"} className={f.verdict}><HistoricalStatus compact group="v1219-fixture" id={trial.key} en={en}/></span>
             {condition.replays.length>1&&condition.replays.map(k=>{const row=rig.replays.find(x=>x.key===k)!;
-              return <button type="button" key={k} className={f.seed} aria-pressed={k===trial.key} onClick={()=>select(k)}>{t("시드","Seed")} {row.seed} · {row.passed?t("통과","passed"):t("실패","failed")}</button>})}
+              return <button type="button" key={k} className={f.seed} aria-pressed={k===trial.key} onClick={()=>select(k)}>{t("시드","Seed")} {row.seed} · {historicalLabel("v1219-fixture",k,en)}</button>})}
           </div>
           {trial.metrics.failure&&<p className={f.failure}>{t("최초 실패","First failure")} · {trial.metrics.failure.time.toFixed(1)}{t("초","s")} · {label(trial.metrics.failure.phase)} · {pick(rig.reasons[trial.metrics.failure.reason])??label(trial.metrics.failure.reason)}
             {trial.metrics.first_contact&&<> · <code>{trial.metrics.first_contact.geoms.join(" / ")}</code></>}</p>}

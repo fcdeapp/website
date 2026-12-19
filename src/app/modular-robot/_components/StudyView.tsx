@@ -18,7 +18,7 @@ const stages:Record<string,string>={
   blocked_buckle:"버클 삽입 미완료",blocked_latch:"버클 잠금 미완료",blocked_route:"스트랩과 매트리스 간섭",
   blocked_tension:"장력 부족",lift_aborted:"바닥 복귀",lifted:"인양 완료",crossed:"무접촉 통과",
   blocked_door:"문 앞 정지",blocked_obstacle:"간섭 앞 정지",contact_retained:"접촉으로 이동 차단",
-  TRACKING_STOP:"출발 편차로 정지",ACQUIRE:"초기 위치 확인",ENTER:"승강기 진입",SETTLE:"정차 확인",ARRIVED:"진입 완료",REAR_CLEARANCE:"후방 확인",
+  TRACKING_STOP:"경로 편차에서 기록 종료",ACQUIRE:"초기 위치 확인",ENTER:"승강기 진입",SETTLE:"정차 확인",ARRIVED:"진입 완료",REAR_CLEARANCE:"후방 확인",
   REVERSE:"후진",YIELD_REAR:"후방 보행자 대기",EXIT_HOLD:"하차 후 대기",EXITED:"후진 완료",BLOCKED:"통로 막힘",
   YIELD:"통로 확보 대기",EXPLORE:"탐색",WAIT_HELP:"도움 대기",APPROACH:"접근",FOUND:"목표 확인",OBSERVE:"관찰",
   NO_FRONTIER:"탐색 경계 없음",REPLAN:"경로 재계산",HALT:"정지",RESCAN:"재탐색",TRACK:"경로 추종",

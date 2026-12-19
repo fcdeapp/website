@@ -50,14 +50,14 @@ export function Results({en}:{en:boolean}){
     <h2>{t("가구와 로봇이 승강기 안에 다 들어갈까요?","Does the whole load fit inside the lift?")}</h2>
     <dl className={c.metrics}>
       <div><dt>{t("경로 여유 15 mm 이상","Route clearance ≥ 15 mm")}</dt><dd>{summary.route} / 900</dd></div>
-      <div><dt>{t("건조 조건 목표점 정차","Dry runs stopped at target")}</dt><dd>{summary.dry_controller}</dd></div>
-      <div><dt>{t("승강기 전체 진입","Fully inside")}</dt><dd>{summary.dry}</dd></div>
+      <div><dt>{t("건조 조건 비교 기록","Dry comparison records")}</dt><dd>{summary.dry_controller.split("/").at(-1)}</dd></div>
+      <div><dt>{t("종료 자세 · 카 내부","Final pose · within car")}</dt><dd>{summary.dry}</dd></div>
       <div><dt>{t("정차 후 사방·상부 여유 15 mm 이상","15 mm to each side and ceiling")}</dt><dd>{summary.reserved}/60</dd></div>
     </dl>
     <p>{t("서울 9개 단지와 가구 100종을 조합했습니다. 선별한 건조 주행 60건 중 39건은 정차 후에도 가구나 모듈이 승강기 문 밖으로 나와 있었습니다.","Among 60 selected dry runs from 900 site and furniture combinations, the load or pods still protruded past the lift door in 39 cases.")}</p>
     <details><summary>{t("시험 범위와 미실행 항목","Coverage and outstanding trials")}</summary>
       <p>{t("연구 1.2.6은 가구 0.18, 단지 0.5.5, 트럭 0.6.0, 사다리차 0.8.0을 사용했습니다. 6곳은 이전 실내 모델을 연결했습니다. 각 구간은 시작 자세를 따로 정했으며 작업자의 준비 동작은 생략했습니다.","Revision 1.2.6 used furniture 0.18, sites 0.5.5, trucks 0.6.0 and ladders 0.8.0. Six sites used earlier interiors. Each stage starts independently, without manual preparation.")}</p>
-      <p>{t("창가 대기","Window approach")} {summary.window} · {t("평지와 제동","Driving and braking")} {summary.bench} · {t("이재","Transfer")} 108/150 · {t("상하차","Truck loading and unloading")} {summary.truck} · H1 {t("발끝 삽입","Toe insertion")} {summary.H1.insert}</p>
+      <p>{t("창가 대기·평지 제동·이재·상하차·H1 발끝 삽입은 독립 구간입니다. 각 기록은 해당 모형 구간만 보여줍니다.","Window approach, braking, load transfer, truck loading and H1 toe insertion are separate trial stages.")}</p>
       <p>{t("1.2.6에서 보류한 1,738건 · 1.2.7에서 별도 실행","1,738 deferred in 1.2.6 and run separately in 1.2.7")} · {t("평지·제동","Bench")} {summary.deferred.bench} · {t("문턱","Thresholds")} {summary.deferred.steps} · {t("상하차","Truck")} {summary.deferred.truck} · {t("건조 주행","Dry runs")} {summary.deferred.car} · {t("조건 비교","Condition tests")} {summary.deferred.conditions}</p>
       <table><thead><tr>{[t("단지","Site"),t("경로","Route"),t("전체 진입","Inside"),t("창가","Window"),"H1"].map(k=><th key={k}>{k}</th>)}</tr></thead>
         <tbody>{Object.entries(summary.sites).map(([key,x])=><tr key={key}><th>{names[key][en?3:2]}</th><td>{x.route}/100</td><td>{x.dry}</td><td>{x.windows==="0/0"?"—":x.windows}</td><td>{x.shared}</td></tr>)}</tbody>
@@ -109,7 +109,8 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const data=catalog.fleet[vehicle-1];
   const label=(v:number)=>en?vehicles[v-1]:catalog.fleet[v-1].name;
   const text=(key:string)=>labels[key]?.[lang]??key;
-  const outcome=(v:Run)=>v.passed?(v.end?t("전체 진입","Fully inside"):t("통과","Passed")):v.end&&v.end[0]<0?t("전면 돌출","Protruding"):t("미달","Failed");
+  const outcome=(v:Run)=>v.end&&v.end[0]<0?t("종료 자세 · 전면 돌출","Final pose · front protrudes"):
+    v.end&&v.end.every(x=>x>=0)?t("종료 자세 · 카 내부","Final pose · within car"):t("주행 기록 · 완료 미확인","Drive recorded · completion unconfirmed");
   const siteAsset=city?seoul1220.asset:siteDetail?.asset??siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":"")+(bangbaeEast?"-east":"");
   const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?siteAsset:topic==="hardware"?part:"";
   const title=run?stages[run.goal][lang]+" · "+pad(run.number):product&&item?name(item):fleet?label(vehicle):sites?city?t("서울 전역","Seoul"):names[site][lang]:hardware[part][lang];

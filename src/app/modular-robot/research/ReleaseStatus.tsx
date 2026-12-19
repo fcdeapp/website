@@ -5,6 +5,7 @@ import { Paperclip, Play } from "lucide-react";
 import bench from "../_data/research_bench.json";
 import v1210 from "../_data/v1210.json";
 import P0Trial from "../_components/P0Trial";
+import {historicalLabel,historicalReason,historicalRecords,historicalRow,statusCounts} from "../_components/HistoricalReview";
 import s from "./research.module.css";
 
 interface Props {
@@ -26,6 +27,14 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
   const dr = bench.v1211Drop;
   const a = bench.v1210a;
   const b = bench.v1210b;
+  const coGroup="v1211-coBoarding", pickGroup="v1211-pickup", dropGroup="v1211-drop";
+  const tally=(group:string)=>statusCounts(historicalRecords(group));
+  const badge=(group:string,id:string)=>{
+    const now=historicalRow(group,id)?.[2];
+    return <span className={now==="pass"?s.badgePass:now==="fail"?s.badgeFail:undefined} title={historicalReason(group,id,en)}>
+      {historicalLabel(group,id,en)}
+    </span>;
+  };
 
   const attachCurrentRelease = () => {
     if (tab === "obstacles") {
@@ -204,25 +213,25 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
 
       <div className={s.tabs} role="tablist">
         <button type="button" role="tab" aria-selected={tab === "v1213a"} className={tab === "v1213a" ? s.tabActive : s.tab} onClick={() => setTab("v1213a")}>
-          v1.2.13-a · {t("H1 자율 체결", "H1 Rigging")} ({v13a.passed}/{v13a.runs})
+          v1.2.13-a · {t("H1 자율 체결", "H1 Rigging")} ({v13a.runs})
         </button>
         <button type="button" role="tab" aria-selected={tab === "obstacles"} className={tab === "obstacles" ? s.tabActive : s.tab} onClick={() => setTab("obstacles")}>
           {t("장애물 P0–P4", "Obstacles P0–P4")}
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1211"} className={tab === "v1211" ? s.tabActive : s.tab} onClick={() => setTab("v1211")}>
-          v1.2.11 · {t("동반 탑승", "Co-boarding")} ({co.passed}/{co.total})
+          v1.2.11 · {t("동반 탑승", "Co-boarding")} ({co.total})
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1211Pickup"} className={tab === "v1211Pickup" ? s.tabActive : s.tab} onClick={() => setTab("v1211Pickup")}>
-          v1.2.11-pickup · {t("바닥 상차", "Pickup")} ({pu.passed}/{pu.total})
+          v1.2.11-pickup · {t("바닥 상차", "Pickup")} ({pu.total})
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1211Drop"} className={tab === "v1211Drop" ? s.tabActive : s.tab} onClick={() => setTab("v1211Drop")}>
-          v1.2.11-drop · {t("목적지 하차", "Set-down")} ({dr.passed}/{dr.total})
+          v1.2.11-drop · {t("목적지 하차", "Set-down")} ({dr.total})
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1210b"} className={tab === "v1210b" ? s.tabActive : s.tab} onClick={() => setTab("v1210b")}>
-          v1.2.10-b · {t("은마 F057", "Eunma F057")} ({b.passed}/{b.total})
+          v1.2.10-b · {t("은마 F057", "Eunma F057")} ({b.total})
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1210a"} className={tab === "v1210a" ? s.tabActive : s.tab} onClick={() => setTab("v1210a")}>
-          v1.2.10-a · {t("타워팰리스", "Tower Palace")} ({a.passed}/{a.total})
+          v1.2.10-a · {t("타워팰리스", "Tower Palace")} ({a.total})
         </button>
         <button type="button" role="tab" aria-selected={tab === "v1210"} className={tab === "v1210" ? s.tabActive : s.tab} onClick={() => setTab("v1210")}>
           v1.2.10 ({v1210.full})
@@ -242,7 +251,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       {tab === "v1213a" && (
         <div className={s.releaseBody}>
           <div className={s.kpiGrid}>
-            <div className={s.kpi}><small>{t("본실험 (해시 동결)", "Frozen matrix")}</small><strong>{v13a.passed}/{v13a.runs}</strong></div>
+            <div className={s.kpi}><small>{t("체결 지그 시험 기록", "Rigging fixture records")}</small><strong>{v13a.runs}</strong></div>
             <div className={s.kpi}><small>{t("0.5 ms 수치 안정성", "0.5 ms check")}</small><strong>{v13a.numericalCheck.filter(r => r.passed).length}/{v13a.numericalCheck.length}</strong></div>
             <div className={s.kpi}><small>{t("독립 감사 (불일치 0)", "Independent audit")}</small><strong>{v13a.verification.runs} · {v13a.verification.frames.toLocaleString("en-US")}f</strong></div>
           </div>
@@ -269,7 +278,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                   <tr key={r.id}>
                     <td><code>{r.id}</code></td>
                     <td>{r.suite} · {r.category}</td>
-                    <td><span className={r.passed === r.seeds ? s.badgePass : s.badgeFail}>{r.status} ({r.passed}/{r.seeds})</span></td>
+                    <td>{r.status} ({r.seeds} {t("기록","records")})</td>
                     <td>
                       {(() => {
                         const row = r as Record<string, unknown>;
@@ -312,15 +321,15 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       {tab === "v1211" && (
         <div className={s.releaseBody}>
           <div className={s.kpiGrid}>
-            <div className={s.kpi}><small>{t("동반 탑승·복귀", "Co-boarding pass")}</small><strong>{co.passed}/{co.total}</strong></div>
-            <div className={s.kpi}><small>{t("단지별 (타워 / 은마)", "By site (TP / Eunma)")}</small><strong>{co.siteBreakdown.towerpalace.passed}/{co.siteBreakdown.towerpalace.total} · {co.siteBreakdown.eunma.passed}/{co.siteBreakdown.eunma.total}</strong></div>
+            <div className={s.kpi}><small>{t("동반 탑승·복귀 확인", "Co-boarding and exit confirmed")}</small><strong>{tally(coGroup).pass}</strong></div>
+            <div className={s.kpi}><small>{t("단지별 기록 (타워 / 은마)", "Records by site (TP / Eunma)")}</small><strong>{co.siteBreakdown.towerpalace.total} · {co.siteBreakdown.eunma.total}</strong></div>
             <div className={s.kpi}><small>{t("포드 · H1 승강기 여유", "Min cabin (Pod / H1)")}</small><strong>{co.minCabinReserveMm} / {co.minH1CabinReserveMm} mm</strong></div>
             <div className={s.kpi}><small>{t("로봇 간 최소 · 밀림", "Inter-robot · Slip")}</small><strong>{co.minInterRobotMm} mm · {co.maxSlipMm} mm</strong></div>
           </div>
           <p className={s.noteText}>
             {t(
-              `MuJoCo 4.1.0 (${co.verifiedPackets.toLocaleString("en-US")} 패킷, zero reset). 미통과 6건은 은마 단지에서 발생했습니다(latency_03 15.45 mm·blackout_04 19.5 mm 로봇 간 < 20 mm 여유, H09/H11/H14 접촉, D01 대기).`,
-              `MuJoCo 4.1.0 (${co.verifiedPackets.toLocaleString("en-US")} packets, zero reset). All 6 failures occurred on Eunma (latency_03 15.45 mm & blackout_04 19.5 mm below 20 mm inter-robot gate; H09/H11/H14 contact; D01 blocked).`
+              `MuJoCo 4.1.0 (${co.verifiedPackets.toLocaleString("en-US")} 패킷, zero reset). 은마에서 로봇 간 여유 20 mm 미만 2건과 접촉 3건을 확인했습니다. D01은 대기에서 기록이 끝나 이후 하차를 확인할 수 없습니다.`,
+              `MuJoCo 4.1.0 (${co.verifiedPackets.toLocaleString("en-US")} packets, zero reset). Eunma recorded two inter-robot clearances below 20 mm and three contacts. D01 ends while waiting; exit is not documented.`
             )}
           </p>
           <div className={s.tableWrap}>
@@ -341,7 +350,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                   <tr key={r.trial}>
                     <td><code>{r.trial}</code></td>
                     <td>{[r.site, r.tyres, r.board_actor !== "none" ? `B:${r.board_actor}` : "", r.exit_actor !== "none" ? `E:${r.exit_actor}` : "", r.fault !== "none" ? r.fault : ""].filter(Boolean).join(" · ")}</td>
-                    <td><span className={r.passed ? s.badgePass : s.badgeFail}>{r.passed ? "PASS" : r.gates_failed || r.state}</span></td>
+                    <td>{badge(coGroup,r.trial)}</td>
                     <td>{r.total_s.toFixed(1)} s</td>
                     <td>{r.cabin_reserve_mm != null ? `${r.cabin_reserve_mm} mm` : "—"} · {r.h1_cabin_reserve_mm != null ? `${r.h1_cabin_reserve_mm} mm` : "—"}</td>
                     <td>{r.min_inter_robot_mm.toFixed(1)} mm</td>
@@ -384,7 +393,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       {tab === "v1211Pickup" && (
         <div className={s.releaseBody}>
           <div className={s.kpiGrid}>
-            <div className={s.kpi}><small>{t("무블록 상차 통과", "Floor pickup pass")}</small><strong>{pu.passed}/{pu.total}</strong></div>
+            <div className={s.kpi}><small>{t("바닥 인양·프레임 안착", "Floor pickup onto carrier")}</small><strong>{tally(pickGroup).pass}/{pu.total}</strong></div>
             <div className={s.kpi}><small>{t("벽 접촉 · 인입 충격", "Wall · Entry bumps")}</small><strong>{pu.wallContactsTotal} · {pu.entryBumpsTotal}</strong></div>
             <div className={s.kpi}><small>{t("최대 인양 하중", "Peak hoist force")}</small><strong>{pu.peakHoistN} N</strong></div>
             <div className={s.kpi}><small>{t("최대 기울기 · 최소 포드 하중", "Max tilt · Min pod")}</small><strong>{pu.maxTiltDeg}° · {pu.minPodLoadN} N</strong></div>
@@ -413,7 +422,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                   <tr key={r.trial}>
                     <td><code>{r.trial}</code></td>
                     <td>F0{r.item_id} · {r.tyres} · CoG {(r.cog_shift_frac * 100).toFixed(0)}%</td>
-                    <td><span className={r.passed ? s.badgePass : s.badgeFail}>{r.passed ? "PASS" : r.gates_failed}</span></td>
+                    <td>{badge(pickGroup,r.trial)}</td>
                     <td>{r.rear_gap_mm} / {r.side_gap_mm != null ? `${r.side_gap_mm} mm` : t("개방", "open")}</td>
                     <td>{r.lifted_mm.toFixed(1)} mm · {r.peak_hoist_N.toFixed(1)} N</td>
                     <td>{r.item_tilt_deg.toFixed(3)}° · {r.slip_mm.toFixed(2)} mm</td>
@@ -439,7 +448,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       {tab === "v1211Drop" && (
         <div className={s.releaseBody}>
           <div className={s.kpiGrid}>
-            <div className={s.kpi}><small>{t("목적지 하차 통과", "Set-down pass")}</small><strong>{dr.passed}/{dr.total}</strong></div>
+            <div className={s.kpi}><small>{t("바닥 안착과 받침 해제", "Floor setdown and support release")}</small><strong>{tally(dropGroup).pass}/{dr.total}</strong></div>
             <div className={s.kpi}><small>{t("벽 접촉 · 언독 충격", "Wall · Undock bump")}</small><strong>{dr.wallContactsTotal} · {dr.undockBumpsTotal}</strong></div>
             <div className={s.kpi}><small>{t("최대 착지 하중비", "Max touchdown")}</small><strong>{dr.maxTouchdownRatio.toFixed(2)}× mg</strong></div>
             <div className={s.kpi}><small>{t("후방 간격 최대 오차", "Max rear gap err")}</small><strong>{dr.maxRearGapErrMm} mm</strong></div>
@@ -468,7 +477,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                   <tr key={r.trial}>
                     <td><code>{r.trial}</code></td>
                     <td>F0{r.item_id} · {r.tyres} · yaw {r.err_yaw_deg.toFixed(1)}° · CoG {(r.cog_shift_frac * 100).toFixed(0)}%</td>
-                    <td><span className={r.passed ? s.badgePass : s.badgeFail}>{r.passed ? "PASS" : r.gates_failed}</span></td>
+                    <td>{badge(dropGroup,r.trial)}</td>
                     <td>{r.target_rear_gap_mm} → {r.final_rear_gap_mm.toFixed(1)} mm</td>
                     <td>{r.touchdown_force_ratio.toFixed(2)}× · {r.final_yaw_deg.toFixed(2)}°</td>
                     <td>{r.item_tilt_deg.toFixed(3)}°</td>
@@ -494,7 +503,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       {tab === "v1210b" && (
         <div className={s.releaseBody}>
           <div className={s.kpiGrid}>
-            <div className={s.kpi}><small>{t("연속 완주", "Continuous pass")}</small><strong>{b.passed}/{b.total}</strong></div>
+            <div className={s.kpi}><small>{t("승강기 하차 확인", "Lift exits confirmed")}</small><strong>{tally("v1210b").pass}</strong></div>
             <div className={s.kpi}><small>{t("스텝당 최대 변위", "Max step jump")}</small><strong>{(b.maxPosJumpM * 1000).toFixed(2)} mm</strong></div>
             <div className={s.kpi}><small>{t("최소 승강기 여유", "Min cabin reserve")}</small><strong>{b.minCabinReserveMm} mm</strong></div>
             <div className={s.kpi}><small>{t("하차 문 최소 여유", "Min exit door")}</small><strong>{b.minExitDoorClearMm} mm</strong></div>
@@ -517,7 +526,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                   <tr key={r.trial}>
                     <td><code>{r.trial}</code></td>
                     <td>{r.tyres} · {r.board_actor !== "none" ? `B:${r.board_actor} ` : ""}{r.exit_actor !== "none" ? `E:${r.exit_actor} ` : ""}{r.fault !== "none" ? r.fault : r.board_actor === "none" && r.exit_actor === "none" ? "clear" : ""}</td>
-                    <td><span className={r.passed ? s.badgePass : s.badgeFail}>{r.passed ? "PASS" : r.state}</span></td>
+                    <td>{badge("v1210b",r.trial)}</td>
                     <td>{r.total_s.toFixed(1)} s</td>
                     <td>{r.cabin_reserve_mm != null ? `${r.cabin_reserve_mm} mm` : "—"}</td>
                     <td>{r.exit_door_clear_mm.toFixed(0)} / {r.exit_wall_clear_mm.toFixed(0)} mm</td>
@@ -564,7 +573,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
       {tab === "v1210a" && (
         <div className={s.releaseBody}>
           <div className={s.kpiGrid}>
-            <div className={s.kpi}><small>{t("본시험 통과", "Full passes")}</small><strong>{a.passed}/{a.total}</strong></div>
+            <div className={s.kpi}><small>{t("타워팰리스 F038 실내 기록", "Tower Palace F038 indoor records")}</small><strong>{a.total}</strong></div>
             <div className={s.kpi}><small>{t("승강기 최소 여유", "Cabin margin")}</small><strong>{a.metrics.travelMinMarginRangeMm.join("–")} mm</strong></div>
             <div className={s.kpi}><small>{t("최종 배치 오차", "Set-down err")}</small><strong>{a.metrics.placementErrorRangeMm.join("–")} mm</strong></div>
             <div className={s.kpi}><small>{t("레일 밀림 · 기울기", "Slip · Tilt")}</small><strong>{a.metrics.slipCarryRangeMm[1]} mm · {a.metrics.tiltCarryRangeDeg[1]}°</strong></div>
@@ -593,7 +602,7 @@ export default function ReleaseStatus({ en, onLoadScenario, onAttachSummary }: P
                   <tr key={r.key}>
                     <td><code>{r.key}</code></td>
                     <td>{r.tyre} · {r.noise ? `seed ${r.seed}` : "exact"} · {r.carAccel} m/s²</td>
-                    <td><span className={r.passed ? s.badgePass : s.badgeFail}>{r.passed ? "PASS" : "FAIL"}</span></td>
+                    <td>{badge("v1210a",r.key)}</td>
                     <td>{r.carStopErrorMm} mm</td>
                     <td>{r.travelMinMarginMm} mm</td>
                     <td>{r.placementErrorMm} mm</td>
