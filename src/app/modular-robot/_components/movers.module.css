@@ -29,22 +29,38 @@
   line-height:1.72;
   text-wrap:pretty;
 }
-.introduction .primary {
+.brief .contact {
   display:inline-flex;
   align-items:center;
-  justify-content:center;
-  margin-top:27px;
-  padding:10px 19px;
-  min-height:46px;
-  border-radius:999px;
-  background:#202124;
-  color:#fff;
-  font-size:14px;
-  font-weight:570;
-  line-height:1.45;
+  gap:7px;
+  min-height:44px;
+  color:var(--ink);
+  font-size:15px;
+  font-weight:560;
+  text-underline-offset:.28em;
   scroll-margin-top:calc(var(--bar) + 22px);
 }
-.introduction .primary:hover {background:#383a3f}
+.brief .contact:hover {text-decoration:underline}
+.contact svg {flex:none;color:var(--muted)}
+.design {margin-top:20px}
+.brief .designTrigger {
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  min-height:44px;
+  padding:0;
+  background:transparent;
+  color:var(--muted);
+  text-align:left;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:560;
+}
+.brief .designTrigger:hover,.brief .designTrigger[aria-expanded=true] {color:var(--ink)}
+.designChevron {flex:none;margin-left:2px}
+.designTrigger[aria-expanded=true] .designChevron {transform:rotate(180deg)}
+.designReveal {overflow:hidden}
+.designReveal > .showcase {padding:24px 0 6px}
 .scene {
   margin:0;
   min-width:0;
@@ -63,7 +79,7 @@
   line-height:1.55;
 }
 .resources {
-  margin-top:clamp(34px,6vw,76px);
+  margin-top:14px;
   border-block:1px solid var(--rule);
 }
 .resources button {
@@ -119,7 +135,8 @@
 .resources li a:hover {color:#51545a}
 .resources li p {color:#51545a}
 @media(prefers-reduced-motion:no-preference) {
-  .introduction .primary {transition:background-color 200ms ease}
+  .designChevron {transition:transform .32s cubic-bezier(.22,1,.36,1)}
+  .brief .designTrigger {transition:color .24s ease}
   .resources button,.resources li a {transition:color 200ms ease}
   .resources button svg {transition:transform 340ms cubic-bezier(.22,1,.36,1)}
   .resourcesContent {transition:grid-template-rows 420ms cubic-bezier(.22,1,.36,1),opacity 240ms ease}
@@ -129,7 +146,7 @@
   .showcase {grid-template-columns:1fr;gap:31px}
   .introduction h2 {max-width:15em}
   .introduction h2+p {margin-top:15px}
-  .introduction .primary {margin-top:20px}
+  .designReveal > .showcase {padding-top:20px}
 }
 @media(max-width:540px) {
   .resources li {grid-template-columns:1fr}
@@ -170,4 +187,31 @@
   .study summary {font-size:15px}
   .study table {font-size:13px}
   .study thead th {font-size:12px}
+}
+
+.isaacGallery {
+  border-top:1px solid var(--rule);
+  margin:28px 0 6px;
+  padding-top:25px;
+}
+.isaacGallery h3 {font-size:clamp(18px,2vw,23px);font-weight:600;letter-spacing:-.04em}
+.isaacGroups {display:flex;gap:19px;flex-wrap:wrap;margin:10px 0 7px}
+.brief .isaacGroups button {
+  padding:0;min-height:38px;color:var(--muted);font-weight:450;font-size:14px;cursor:pointer;
+}
+.brief .isaacGroups button[aria-pressed=true] {color:var(--ink);font-weight:620}
+.isaacPicker {display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px}
+.isaacPicker select {min-height:42px;width:min(100%,26em);min-width:0;color:var(--ink);font:inherit;font-size:13px;padding:0 8px;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.isaacPager {display:flex;align-items:center;gap:4px;flex:none;color:#51545a;font-size:12px;font-variant-numeric:tabular-nums}
+.brief .isaacPager button {display:grid;place-items:center;width:34px;height:44px;padding:0;cursor:pointer}
+.brief .isaacPager button:disabled {opacity:.28;cursor:default}
+.isaacFrame {margin:12px 0 0;max-width:900px}
+.isaacFrame img {display:block;object-fit:contain;object-position:left center;width:auto;height:auto;max-width:100%;max-height:580px;border-radius:8px}
+.isaacFrame figcaption,.brief .isaacNote {margin-top:8px;color:#646871;line-height:1.6;font-size:12px}
+.brief .isaacNote {max-width:70ch}
+@media(max-width:540px) {
+  .isaacGroups {gap:15px}
+  .isaacPicker {gap:7px}
+  .isaacPicker select {flex:1;width:100%}
+  .isaacFrame img {max-height:70vh}
 }

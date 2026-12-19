@@ -1412,7 +1412,11 @@
 /* Inside an open record, the panel heading already names it: drop the first section's top gap and rule. */
 .archivePanel > :nth-child(2) { padding-top: 8px; }
 .archivePanel > :nth-child(2) .sectionHeading:first-child { border-top: 0; padding-top: 0; }
-.archiveShelf .archiveReveal > div { padding-top: 0; }
+.archiveShelf .archiveReveal > .archivePanel { padding-top: 36px; }
+@media (max-width: 767px) {
+  .archiveShelf .archiveReveal > .archivePanel { padding-top: 28px; }
+}
+.archiveShelf .archiveReveal { overflow-anchor: none; }
 @media (max-width: 767px) { .islandDock .roundTriggers { gap: 16px 8px; } .islandDock .roundTrigger { min-width: 58px; } }
 
 /* ── Hardware status ── */
@@ -1601,7 +1605,19 @@
 }
 .archiveToggle:hover {color:#56585c}
 .archiveToggle[aria-expanded=true] svg {transform:rotate(180deg)}
-.resources .archiveTray>.roundTriggers {margin:0;padding:18px 0 25px;border:0}
+.resources .archiveTray > .roundTriggers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
+  gap: 18px 0;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 18px 0 25px;
+  border: 0;
+}
+@media (max-width: 767px) {
+  .resources .archiveTray > .roundTriggers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media(prefers-reduced-motion:no-preference) {
   .archiveToggle {transition:color .24s ease}
   .archiveToggle svg {transition:transform .32s cubic-bezier(.22,1,.36,1)}

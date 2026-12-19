@@ -1,0 +1,33 @@
+.trials { padding-inline: 32px; padding-bottom: 24px; color: var(--ink, #1e2229); min-width: 0; }
+.header { margin: 0 0 16px; }
+.header h4 { margin: 0 0 4px; font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 640; }
+.header p, .status, .capture figcaption { margin: 0; color: #545c63; line-height: 1.55; font-size: .83rem; }
+.record { min-width: 0; }
+.record .toggle { width: 100%; text-align: left; border: 0; border-radius: 12px; color: inherit; background: none; font: inherit; cursor: pointer; padding: 13px 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center; }
+.toggle > span { min-width: 0; grid-column: 1; }
+.toggle:focus-visible, .shots button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.engine { font-size: .75rem; color: #626b74; }
+.name { font-size: .97rem; font-weight: 620; }
+.arrow { grid-column: 2; grid-row: 1 / span 3; color: #545c63; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.toggle[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+.expand { overflow: hidden; overflow-anchor: none; }
+.details { padding: 0 20px 16px 0; max-width: 72ch; font-size: .9rem; line-height: 1.7; }
+.details p { margin: 0 0 .65rem; }
+.facts { margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.facts dt { color: #545c63; font-size: .8rem; }
+.facts dd { margin: 0; font-weight: 620; }
+.shots { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-block: 8px; }
+.shots button { border: 0; background: none; color: #58616a; font: inherit; cursor: pointer; padding: 5px 0; }
+.shots button[aria-pressed="true"] { color: var(--ink, #1e2229); font-weight: 680; }
+.capture { margin: 0; max-width: 440px; }
+.capture img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.capture figcaption { margin-top: 5px; }
+.table { width: 100%; border-collapse: collapse; text-align: left; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.table th, .table td { padding: .4rem .45rem .4rem 0; vertical-align: top; }
+.table th { font-weight: 600; }
+.table thead { border-bottom: 1px solid #e1e4e6; }
+@media (max-width: 767px) {
+  .trials { padding-inline: 18px; padding-bottom: 18px; }
+  .details { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }

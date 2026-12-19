@@ -1,12 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import {Plus} from "lucide-react";
-import {useState} from "react";
+import {ArrowUpRight, ChevronDown, Plus} from "lucide-react";
+import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
+import {useRef, useState} from "react";
+import {popPanel} from "./Motion";
 import c from "./movers.module.css";
+import MoversIsaacGallery from "./MoversIsaacGallery";
 
 export default function ForMovers({en}:{en:boolean}) {
   const [resourcesOpen,setResourcesOpen]=useState(false);
+  const [designOpen,setDesignOpen]=useState(false);
+  const designToggle=useRef<HTMLButtonElement>(null);
+  const reduce=useReducedMotion();
   const t=(ko:string,english:string)=>en?english:ko;
   const subject=t("들소 현장 도입 상담","Deulso field adoption enquiry");
   const message=t(
@@ -16,22 +22,10 @@ export default function ForMovers({en}:{en:boolean}) {
   const contact="mailto:tommydoh@fcde.app?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
   const lang=en?"?lang=en":"";
 
-  return <section id="for-movers" className={c.brief} aria-labelledby="movers-title">
-    <div className={c.showcase}>
-      <figure className={c.scene}>
-        <Image unoptimized src="/modular-robot/journey/v125/renders/onebailey.webp" width={1320} height={742}
-          alt={t("노란 띠로 고정한 침대를 바퀴 달린 받침대가 아파트 방문 앞에서 기울여 받치는 모습","A wheeled frame supports a bed secured with yellow straps as it is tilted near an apartment doorway")} />
-        <figcaption>{t("침대 인양·운반 장치 설계 렌더","Design render of the bed lifting and transport setup")}</figcaption>
-      </figure>
-      <div className={c.introduction}>
-        <h2 id="movers-title">{t("무거운 가구를 받쳐 옮기는 모듈 로봇","A modular robot for moving heavy furniture")}</h2>
-        <p>{t(
-          "가구를 세우고 옮길 때 하중을 받치도록 설계했습니다. 이사업체와 함께할 현장 시험을 준비 중입니다.",
-          "Deulso is designed to support the load as your crew lifts and moves furniture. Field trials with moving companies are in preparation.",
-        )}</p>
-        <a id="crew-comparison" className={c.primary} href={contact}>{t("상담하기","Contact us")}</a>
-      </div>
-    </div>
+  return <section id="for-movers" className={c.brief} aria-label={t("이사업체 안내","For movers")}>
+    <a id="crew-comparison" className={c.contact} href={contact}>
+      {t("상담하기","Contact us")}<ArrowUpRight size={16} aria-hidden="true" />
+    </a>
 
     <div className={c.resources}>
       <button type="button" aria-expanded={resourcesOpen} aria-controls="movers-resources" onClick={()=>setResourcesOpen(open=>!open)}>
@@ -54,6 +48,39 @@ export default function ForMovers({en}:{en:boolean}) {
             </li>
           </ul>
         </div>
+      </div>
+    </div>
+
+    <div className={c.design} onKeyDown={e=>{
+      if(e.key!=="Escape"||!designOpen)return;
+      setDesignOpen(false);
+      designToggle.current?.focus({preventScroll:true});
+    }}>
+      <button ref={designToggle} type="button" className={c.designTrigger} aria-expanded={designOpen}
+        aria-controls="movers-design-panel" onClick={()=>setDesignOpen(open=>!open)}>
+        <span>{t("설계 이미지","Design image")}</span>
+        <ChevronDown size={16} strokeWidth={1.5} className={c.designChevron} aria-hidden="true" />
+      </button>
+      <div id="movers-design-panel" aria-hidden={!designOpen} inert={!designOpen}>
+        <AnimatePresence initial={false}>
+          {designOpen && <motion.div key="design" className={c.designReveal} {...popPanel(reduce)}>
+            <div className={c.showcase}>
+              <figure className={c.scene}>
+                <Image unoptimized src="/modular-robot/journey/v125/renders/onebailey.webp" width={1320} height={742}
+                  alt={t("노란 띠로 고정한 침대를 바퀴 달린 받침대가 아파트 방문 앞에서 기울여 받치는 모습","A wheeled frame supports a bed secured with yellow straps as it is tilted near an apartment doorway")} />
+                <figcaption>{t("침대 인양·운반 장치 설계 렌더","Design render of the bed lifting and transport setup")}</figcaption>
+              </figure>
+              <div className={c.introduction}>
+                <h2 id="movers-title">{t("무거운 가구를 받쳐 옮기는 모듈 로봇","A modular robot for moving heavy furniture")}</h2>
+                <p>{t(
+                  "가구를 세우고 옮길 때 하중을 받치도록 설계했습니다. 이사업체와 함께할 현장 시험을 준비 중입니다.",
+                  "Deulso is designed to support the load as your crew lifts and moves furniture. Field trials with moving companies are in preparation.",
+                )}</p>
+              </div>
+            </div>
+            <MoversIsaacGallery en={en} />
+          </motion.div>}
+        </AnimatePresence>
       </div>
     </div>
   </section>;
