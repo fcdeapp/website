@@ -2414,3 +2414,23 @@
 .driveHeading h2 { margin:0 0 7px; font-size:clamp(24px,2.3vw,36px); font-weight:560; letter-spacing:-.045em; line-height:1.25; }
 .driveHeading p + p { margin-top:4px; }
 .podHead [data-drive="true"] { border:0; padding-inline:0; }
+
+/* Material audit: simple typography inside the existing research island. */
+.materialReview { max-width:800px; }
+.materialFacts,.materialEngineRows { display:grid; gap:14px 28px; margin:0; }
+.materialFacts {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));
+  margin-block:22px;
+}
+.materialFacts dt,.materialEngineRows dt { color:var(--ink); font-weight:610; font-variant-numeric:tabular-nums; }
+.materialFacts dd,.materialEngineRows dd { margin:4px 0 0; color:var(--ink-2); font-size:14px; line-height:1.65; }
+.materialComparison { padding:16px 18px; background:var(--surface-subtle); border-radius:var(--radius-panel); }
+.materialComparison h3 { margin:0 0 11px; color:var(--ink); font-size:15px; font-weight:610; }
+.materialEngineRows > div { display:grid; grid-template-columns:7.3rem minmax(0,1fr); gap:2px 12px; }
+.materialEngineRows dt strong { margin-inline-start:5px; }
+.materialEngineRows dd { margin:0; }
+.materialMethod,.materialNext { margin:12px 0 0; color:var(--muted); font-size:13px; line-height:1.65; }
+.materialNext strong { color:var(--ink-2); font-weight:610; }
+@media (max-width:560px) {
+  .materialEngineRows > div { grid-template-columns:minmax(0,1fr); }
+}

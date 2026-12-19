@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BookOpen, ChevronDown, Database, Logs, PanelRightClose, PanelRightOpen, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { BookOpen, ChevronDown, Database, Layers, Logs, PanelRightClose, PanelRightOpen, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import bench from "../_data/research_bench.json";
@@ -19,6 +19,7 @@ import Study1217 from "../_components/Study1217";
 import AiCopilotPane, { type AttachedFileItem } from "./AiCopilotPane";
 import DecisionLogPanel from "./DecisionLogPanel";
 import FullMove3DLab, { type LiveLabState } from "./FullMove3DLab";
+import MaterialFrictionReview from "./MaterialFrictionReview";
 import ReleaseStatus from "./ReleaseStatus";
 import {
   DEFAULT_ROBOT_CONFIG,
@@ -40,6 +41,7 @@ const ISLANDS = [
   { id: "research-log", ko: "판단 로그", en: "Decision log", icon: Logs },
   { id: "research-controller", ko: "제어기 시험", en: "Controller test", icon: SlidersHorizontal },
   { id: "research-data", ko: "버전별 자료", en: "Release data", icon: Database },
+  { id: "research-materials", ko: "재질과 마찰", en: "Materials & friction", icon: Layers },
 ] as const;
 type IslandId = (typeof ISLANDS)[number]["id"];
 const RECORD_ANCHORS = new Set(["v1220", "v1219", "free-1218", "cabin-1217", "crossing-1216", "fastening-1215", "mission-1214a"]);
@@ -626,6 +628,7 @@ export default function ResearchWorkbench() {
             }}
           />)}
 
+          {renderIsland("research-materials", <MaterialFrictionReview en={en} />)}
         </div>
       </main>
       <div className={s.drawerShade} data-open={drawerOpen} aria-hidden="true" onClick={closeDrawer} />
