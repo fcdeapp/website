@@ -1,6 +1,6 @@
 "use client";
 
-import {createElement, useEffect, useRef, useState} from "react";
+import {createElement, useCallback, useEffect, useRef, useState} from "react";
 import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
 import {ChevronDown, Minus, Pause, Play, Plus, RotateCcw} from "lucide-react";
 import bench from "../../../../public/modular-robot/journey/bench-summary.json";
@@ -42,17 +42,71 @@ type Plan = {
 type Pose = {action:string; tilt:number; width?:number; height?:string; source?:"record"|"model"|"reverse"};
 const base = "/modular-robot/journey/";
 
+// Fold the copy without moving a frame the visitor is already looking at.
+// During the CSS layout transition ResizeObserver compensates before paint;
+// any intentional scrolling immediately hands the viewport back to the visitor.
+function pinDisplayedFrame(section:HTMLElement, intro:HTMLElement, frame:HTMLElement) {
+  const rect=frame.getBoundingClientRect();
+  if(rect.top<-20||rect.top>innerHeight*.75||rect.bottom<=0)return ()=>{};
+  const top=rect.top,oldAnchor=section.style.getPropertyValue("overflow-anchor"),oldPriority=section.style.getPropertyPriority("overflow-anchor");
+  let stopped=false, raf=0, timer=0;
+  section.style.setProperty("overflow-anchor","none");
+  const align=()=>{
+    if(stopped||!frame.isConnected)return;
+    const delta=frame.getBoundingClientRect().top-top;
+    if(Math.abs(delta)>.45)window.scrollBy({top:delta,behavior:"instant"});
+  };
+  const observer=new ResizeObserver(align);
+  const stop=()=>{
+    if(stopped)return;
+    stopped=true;observer.disconnect();cancelAnimationFrame(raf);clearTimeout(timer);
+    window.removeEventListener("wheel",stop,true);window.removeEventListener("touchmove",stop,true);
+    window.removeEventListener("keydown",key,true);intro.removeEventListener("transitionend",end);
+    if(oldAnchor)section.style.setProperty("overflow-anchor",oldAnchor,oldPriority);
+    else section.style.removeProperty("overflow-anchor");
+  };
+  const key=(event:KeyboardEvent)=>{
+    const onControl=event.target instanceof Element&&!!event.target.closest("button, input, select, textarea, summary, a[href], [contenteditable]");
+    if(!onControl&&["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(event.key))stop();
+  };
+  const end=(event:TransitionEvent)=>{
+    if(event.target===intro&&event.propertyName==="margin-bottom"){align();stop();}
+  };
+  window.addEventListener("wheel",stop,{capture:true,passive:true});
+  window.addEventListener("touchmove",stop,{capture:true,passive:true});
+  window.addEventListener("keydown",key,true);
+  intro.addEventListener("transitionend",end);
+  observer.observe(intro);
+  raf=requestAnimationFrame(align);
+  timer=window.setTimeout(()=>{align();stop();},window.matchMedia("(prefers-reduced-motion: reduce)").matches?180:2200);
+  return stop;
+}
+
+
 export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?:{site:string;frame:number};pair:Pair;onRoute:(pair:Pair)=>void}) {
   const en = lang === "en";
   const t = (ko:string, english:string) => en ? english : ko;
   const reduce = useReducedMotion();
   const [showcase,setShowcase] = useState<Topic|Showcase|"pickupDrop"|"live"|"legacy129"|"legacy128"|"legacy127"|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
+  const [replayVisible,setReplayVisible]=useState(false);
+  const introHidden=showcase==="move"&&replayVisible;
   const [hardware,setHardware] = useState(!!scene);
   const [recordSite,setRecordSite] = useState(scene?.site??"apgujeong");
   const [initialFrame,setInitialFrame] = useState(scene?.frame??1);
   const [vehicles,setVehicles]=useState({truck:2,ladder:"07"});
   const [preview,setPreview]=useState(3);
   const menu = useRef<HTMLDivElement>(null);
+  const journey=useRef<HTMLElement>(null);
+  const replayFlag=useRef(false),unpin=useRef<()=>void>(null);
+  const showReplay=useCallback((visible:boolean)=>{
+    if(replayFlag.current===visible)return;
+    replayFlag.current=visible;unpin.current?.();
+    const section=journey.current,intro=menu.current,frame=section?.querySelector<HTMLElement>("[data-move-phase]");
+    if(section&&intro&&frame)unpin.current=pinDisplayedFrame(section,intro,frame);
+    setReplayVisible(visible);
+  },[]);
+  useEffect(()=>()=>unpin.current?.(),[]);
+
   const modeMenu = useRef<HTMLDetailsElement>(null);
   const modeToggle = useRef<HTMLElement>(null);
   const modes = [
@@ -82,11 +136,21 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
     return ()=>{window.removeEventListener("hashchange",reveal);window.removeEventListener("robot-reveal",reveal)};
   },[scene]);
   useEffect(()=>{if (scene) menu.current?.scrollIntoView();},[scene]);
-  return <section id="moving-journey" className={c.journey} tabIndex={-1} aria-labelledby="journey-title">
-    <div className={c.stageTitle} ref={menu}>
-      <h2 id="journey-title">{t("이사 전 과정을","Follow the move")}<br/>{t("미리 살펴보세요","from door to door")}</h2>
+  useEffect(()=>{if(showcase!=="move"){unpin.current?.();replayFlag.current=false;setReplayVisible(false);}},[showcase]);
+  return <section id="moving-journey" ref={journey} className={c.journey} tabIndex={-1}
+    aria-labelledby={introHidden?undefined:"journey-title"} aria-label={introHidden?t("이사 전 과정","Full move"):undefined}>
+    <div className={c.stageTitle} ref={menu} data-move-intro-hidden={introHidden}>
+      <div className={c.stageHeading} data-move-intro-title aria-hidden={introHidden}>
+        <div className={c.stageCopyInner}>
+          <h2 id="journey-title">{t("이사 전 과정을","Follow the move")}<br/>{t("미리 살펴보세요","from door to door")}</h2>
+        </div>
+      </div>
       <div className={c.stageTools}>
-        <p>{t("출발지와 도착지를 고르면 장비 조립과 끈 체결부터 가구를 내려놓기까지의 장면을 볼 수 있습니다.","Choose the pickup and destination sites to see the move from assembly and strap fastening through to set-down.")}</p>
+        <div className={c.stageDescription} data-move-intro-copy aria-hidden={introHidden}>
+          <div className={c.stageCopyInner}>
+            <p>{t("출발지와 도착지를 고르면 장비 조립과 끈 체결부터 가구를 내려놓기까지의 장면을 볼 수 있습니다.","Choose the pickup and destination sites to see the move from assembly and strap fastening through to set-down.")}</p>
+          </div>
+        </div>
         <div className={c.stageControls}>
           <details className={c.modeMenu} ref={modeMenu}>
             <summary ref={modeToggle}>{t("시뮬레이션 선택","Choose a simulation")}<ChevronDown size={16} aria-hidden="true"/></summary>
@@ -111,7 +175,7 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
     <AnimatePresence initial={false} mode="wait">
     <motion.div key={showcase} initial={{opacity:0,y:reduce?0:5}} animate={{opacity:1,y:0}} exit={{opacity:0}}
       transition={{duration:reduce?0:.25,ease:[.25,.1,.25,1]}}>
-    {showcase==="move" ? <FullMove en={en} onRoute={onRoute} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
+    {showcase==="move" ? <FullMove en={en} onRoute={onRoute} onReplayVisible={showReplay} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
       inspect={id=>{setPreview(id);setShowcase("fleet");menu.current?.scrollIntoView({block:"start"})}}/> :
       showcase==="pickupDrop"?<Study1211 en={en} initialTab="pickup" /> :
       showcase==="runs"?<Study1210 en={en} initialSite={pair.from}/> :

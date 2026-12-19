@@ -56,7 +56,7 @@ html:has(.intro) {scroll-padding-top:0}
   line-height:1.12;word-break:keep-all;text-wrap:balance;
 }
 .stageTools {max-width:350px;padding-top:clamp(4px,1.1vw,16px);word-break:keep-all}
-.stageTools>p {font-size:clamp(15px,1.3vw,17px);line-height:1.68;color:#53555a}
+.stageDescription p {font-size:clamp(15px,1.3vw,17px);line-height:1.68;color:#53555a}
 .stageControls {position:relative;display:flex;align-items:flex-start;gap:6px;margin-top:15px}
 .stageControls .help[data-float=true] {position:static}
 .stageControls .help[data-float=true] .answer {left:0;right:auto;width:min(355px,88vw)}
@@ -167,3 +167,20 @@ html:has(.intro) {scroll-padding-top:0}
 .loads strong {grid-column:1/-1}
 .loads span {display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;font-size:13px}
 .loads meter {flex:1;min-width:55px;width:0}
+
+/* Fold only the two planning paragraphs, after replay is actually on screen.
+   Grid tracks keep the existing full-width canvas out of these transitions. */
+.stageHeading,.stageDescription {display:grid;grid-template-rows:1fr;min-width:0}
+.stageCopyInner {min-height:0;overflow:clip;opacity:1;transform:translateY(0)}
+.stageTitle[data-move-intro-hidden="true"] {margin-bottom:clamp(12px,1.65vw,22px);row-gap:0}
+.stageTitle[data-move-intro-hidden="true"] .stageTools {padding-top:0}
+.stageTitle[data-move-intro-hidden="true"] .stageControls {margin-top:0}
+.stageTitle[data-move-intro-hidden="true"] :is(.stageHeading,.stageDescription) {grid-template-rows:0fr}
+.stageTitle[data-move-intro-hidden="true"] .stageCopyInner {opacity:0;transform:translateY(-5px)}
+@media(prefers-reduced-motion:no-preference) {
+  .stageTitle {transition:margin-bottom .42s cubic-bezier(.22,1,.36,1),row-gap .42s cubic-bezier(.22,1,.36,1)}
+  .stageTitle .stageTools {transition:padding-top .42s cubic-bezier(.22,1,.36,1)}
+  .stageTitle .stageControls {transition:margin-top .42s cubic-bezier(.22,1,.36,1)}
+  .stageHeading,.stageDescription {transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}
+  .stageCopyInner {transition:opacity .26s ease,transform .38s cubic-bezier(.22,1,.36,1)}
+}

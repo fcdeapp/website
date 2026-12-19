@@ -2,8 +2,9 @@
 
 import {historicalRecords} from "./HistoricalReview";
 
-import {createElement, useEffect, useMemo, useRef, useState} from "react";
-import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
+import {createElement, Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode} from "react";
+import {createPortal} from "react-dom";
+import {useReducedMotion} from "framer-motion";
 import {englishNames,koreanNames} from "./Truck122";
 import {profile,approach} from "../_data/study127";
 import {type Capture} from "./SensorViews";
@@ -12,8 +13,9 @@ import {driveStatus,type Drive} from "./DriveReport";
 import {fasteningPhase} from "./Study1215";
 import {chapterAt,evidenceOf,isLiftChapter,unverifiedJoints,type Evidence} from "./fullMoveTimeline";
 import {roadMarker,routeFrame} from "./roadMarker";
+import {createSeoulLaunch,LAUNCH_SOURCE} from "./seoulLaunch";
 import Image from "next/image";
-import {Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
+import {ArrowLeftRight, Check, ChevronUp, Maximize2, Minus, PanelRightOpen, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
 import compact from "../../../../public/modular-robot/journey/v125/compact/replay.json";
 import data from "../_data/current";
 import ladderStudy from "../_data/v125.json";
@@ -122,7 +124,11 @@ function Line({route,a,b,progress}:{route:Route;a:Point;b:Point;progress?:number
   </>;
 }
 
-function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:string)=>void;progress?:number}&Pair) {
+function MapCredits({className}:{className:string}) {
+  return <div className={className}><a href="https://openfreemap.org/quick_start/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="/modular-robot/journey/v126/attribution.txt">Mapzen · USGS</a></div>;
+}
+
+function MapView({map,from,to,en,pick,progress,attribution=true}:{map:Seoul;en:boolean;pick?:(id:string)=>void;progress?:number;attribution?:boolean}&Pair) {
   const t=text(en),route=map.routes[from+"__"+to];
   const viewport=useRef<HTMLDivElement>(null);
   const [ratio,setRatio]=useState(.5);
@@ -142,7 +148,7 @@ function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:
     return {"--inverse":1/scale,transform:`translate(${shiftX/14}%,${shiftY/7}%) scale(${scale})`};
   },[road,ratio,route,map.points,from,to]);
   return <div ref={viewport} className={m.map} data-road={road} role="group" aria-label={t("서울 이사 경로","Moving route in Seoul")}>
-    <div className={m.tiles} style={zoom}>
+    <div className={m.tiles} style={zoom} data-move-map-tiles>
       {road&&<div className={m.relief} aria-hidden="true"/>}
       {route&&<Line key={from+to} route={route} a={map.points[from]} b={map.points[to]} progress={progress}/>}
       {Object.entries(map.points).map(([id,[x,y]])=>{
@@ -155,7 +161,7 @@ function MapView({map,from,to,en,pick,progress}:{map:Seoul;en:boolean;pick?:(id:
         </button>;
       })}
     </div>
-    <div className={m.credits}><a href="https://openfreemap.org/quick_start/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="/modular-robot/journey/v126/attribution.txt">Mapzen · USGS</a></div>
+    {attribution&&<MapCredits className={m.credits}/>}
   </div>;
 }
 
@@ -310,13 +316,141 @@ function VehiclePicker({en,vehicles,change,inspect}:{inspect:(id:number)=>void;e
   </div>;
 }
 
-function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()=>void}&Pair&Vehicles) {
+function MoveControls({en,open,change,children}:{en:boolean;open:boolean;change:(open:boolean)=>void;children:ReactNode}) {
+  const t=text(en),id=useId();
+  const trigger=useRef<HTMLButtonElement>(null);
+  const closeButton=useRef<HTMLButtonElement>(null);
+  const pane=useRef<HTMLElement>(null);
+  const [portal,setPortal]=useState<HTMLElement|null>(null);
+  useEffect(()=>{setPortal(trigger.current?.closest<HTMLElement>("."+s.site)??document.body);},[]);
+  function close(restore=true) {
+    change(false);
+    if(restore)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));
+  }
+  useEffect(()=>{
+    if(!open||!portal)return;
+    const frame=requestAnimationFrame(()=>closeButton.current?.focus({preventScroll:true}));
+    return ()=>cancelAnimationFrame(frame);
+  },[open,portal]);
+  return <>
+    <div className={m.controlRail}>
+      <button ref={trigger} type="button" className={m.controlTrigger} data-move-control-trigger
+        aria-expanded={open} aria-controls={id}
+        onClick={()=>open?close():change(true)}>
+        <PanelRightOpen size={16} strokeWidth={1.65} aria-hidden="true"/>{t("제어","Controls")}
+      </button>
+    </div>
+    {portal&&createPortal(<>
+      <div className={m.controlShade} data-open={open} aria-hidden="true" onClick={()=>close()}/>
+      <aside ref={pane} id={id} role="dialog" aria-labelledby={id+"-title"} aria-hidden={!open} inert={!open}
+        data-open={open} data-move-control-drawer className={m.move+" "+m.controlDrawer}
+        onKeyDown={event=>{
+          if(event.defaultPrevented)return;
+          if(event.key==="Escape"){event.preventDefault();event.stopPropagation();close();return;}
+          if(event.key!=="Tab"||!window.matchMedia("(max-width: 720px)").matches)return;
+          const visible=Array.from(pane.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], summary, input:not(:disabled), select:not(:disabled), [tabindex='0']")??[])
+            .filter(node=>node.tabIndex>=0&&node.getClientRects().length>0&&!node.closest("[hidden],[inert]"));
+          const first=visible.at(0),last=visible.at(-1);
+          if(event.shiftKey&&document.activeElement===first&&last){event.preventDefault();last.focus();}
+          else if(!event.shiftKey&&document.activeElement===last&&first){event.preventDefault();first.focus();}
+        }}
+        onClickCapture={event=>{
+          const link=(event.target as Element).closest?.("a[href]");
+          if(link?.getAttribute("href")?.match(/^(#|\/modular-robot\/research)/))close(false);
+        }}>
+        <div className={m.controlHead}>
+          <h3 id={id+"-title"}>{t("제어","Controls")}</h3>
+          <button ref={closeButton} type="button" className={m.controlClose} data-move-control-close
+            aria-label={t("제어 닫기","Close controls")} onClick={()=>close()}>
+            <X size={18} strokeWidth={1.7} aria-hidden="true"/>
+          </button>
+        </div>
+        <div className={m.controlBody}>{children}</div>
+      </aside>
+    </>,portal)}
+  </>;
+}
+
+const speeds=[.5,1,2,4] as const;
+function PlaybackSpeed({en,value,change}:{en:boolean;value:number;change:(value:number)=>void}) {
+  const t=text(en),id=useId();
+  const menuName=t("재생 속도","Playback speed");
+  const host=useRef<HTMLDivElement>(null),button=useRef<HTMLButtonElement>(null);
+  const items=useRef<Array<HTMLButtonElement|null>>([]);
+  const [open,setOpen]=useState(false);
+  const [focused,setFocused]=useState(1);
+  function close(restore:boolean){
+    setOpen(false);
+    if(restore)button.current?.focus({preventScroll:true});
+  }
+  function commit(speed:number){
+    change(speed);close(true);
+  }
+  function show(index=speeds.findIndex(speed=>speed===value)) {
+    setFocused(Math.max(0,index));setOpen(true);
+  }
+  useEffect(()=>{
+    if(!open)return;
+    const next=requestAnimationFrame(()=>items.current[focused]?.focus({preventScroll:true}));
+    return ()=>cancelAnimationFrame(next);
+  },[open,focused]);
+  useEffect(()=>{
+    if(!open)return;
+    const outside=(event:PointerEvent)=>{
+      if(event.target instanceof Node&&!host.current?.contains(event.target))setOpen(false);
+    };
+    document.addEventListener("pointerdown",outside,true);
+    return ()=>document.removeEventListener("pointerdown",outside,true);
+  },[open]);
+  return <div ref={host} className={m.speedControl} data-speed-open={open}
+    onBlur={event=>{
+      if(!event.currentTarget.contains(event.relatedTarget))setOpen(false);
+    }}
+    onKeyDown={event=>{
+      if(!open)return;
+      if(event.key==="Escape"){event.preventDefault();event.stopPropagation();close(true);return;}
+      if(event.key==="Enter"||event.key===" "||event.key==="Spacebar"){
+        event.preventDefault();event.stopPropagation();commit(speeds[focused]);return;
+      }
+      let next=focused;
+      if(event.key==="ArrowDown")next=(focused+1)%speeds.length;
+      else if(event.key==="ArrowUp")next=(focused+speeds.length-1)%speeds.length;
+      else if(event.key==="Home")next=0;
+      else if(event.key==="End")next=speeds.length-1;
+      else return;
+      event.preventDefault();setFocused(next);
+    }}>
+    <button ref={button} type="button" className={m.speedTrigger} data-playback-speed
+      aria-label={menuName+" "+value+"×"} aria-expanded={open} aria-haspopup="listbox" aria-controls={id}
+      onClick={()=>open?close(false):show()}
+      onKeyDown={event=>{
+        if(open||!["ArrowUp","ArrowDown"].includes(event.key))return;
+        event.preventDefault();event.stopPropagation();show();
+      }}>
+      <span>{value}×</span><ChevronUp size={13} strokeWidth={1.65} aria-hidden="true"/>
+    </button>
+    <div id={id} aria-label={menuName} role="listbox" className={m.speedChoices}
+      data-speed-choices aria-hidden={!open} inert={!open}>
+      {speeds.map((speed,index)=><button key={speed} ref={node=>{items.current[index]=node;}} type="button" role="option" tabIndex={-1}
+        aria-selected={value===speed} onClick={()=>commit(speed)}>
+        <span>{speed}×</span>{value===speed&&<Check size={13} strokeWidth={2.15} aria-hidden="true"/>}
+      </button>)}
+    </div>
+  </div>;
+}
+
+function Player({en,from,to,map,back,truck,ladder,routeNotes,slot,active,onState}:{en:boolean;map:Seoul;back:()=>void;routeNotes:ReactNode;
+  slot:HTMLElement;active:boolean;onState:(state:"ready"|"waiting"|"failed")=>void}&Pair&Vehicles) {
   const t=text(en);
   const [plan,setPlan]=useState<Plan>();
   const [playing,setPlaying]=useState(true);
   const [failed,setFailed]=useState(false);
   const [speed,setSpeed]=useState(1);
   const [readingsSnapshot,setReadingsSnapshot]=useState<{time:number;cameraUnavailable:boolean}|null>();
+  const [controlOpen,setControlOpen]=useState(false);
+  const [touchControls,setTouchControls]=useState(0);
+  const [scrubbing,setScrubbing]=useState(false);
+  const sensors=useRef<HTMLDetailsElement>(null);
   const [zoom,setZoom]=useState(1);
   const [detail,setDetail]=useState(false);
   const [detailZoom,setDetailZoom]=useState(1);
@@ -326,6 +460,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
   const current=useRef(0);
   const ready=!!plan;
   const duration=plan?.duration??0;
+  useEffect(()=>onState(failed?"failed":ready?"ready":"waiting"),[ready,failed,onState]);
   const joints=useMemo(()=>plan?unverifiedJoints(plan):[],[plan]);
   const route=map.routes[from+"__"+to];
   const alignment=useMemo(()=>{
@@ -352,12 +487,25 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     script.addEventListener("error",error,options);
     return ()=>controller.abort();
   },[attempt]);
+  useEffect(()=>{
+    if(!touchControls)return;
+    const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!host.current?.contains(e.target))setTouchControls(0);};
+    const fade=window.setTimeout(()=>setTouchControls(0),6200);
+    document.addEventListener("pointerdown",outside,true);
+    return ()=>{clearTimeout(fade);document.removeEventListener("pointerdown",outside,true);};
+  },[touchControls]);
+  useEffect(()=>{
+    if(!scrubbing)return;
+    const stop=()=>setScrubbing(false);
+    window.addEventListener("pointerup",stop,true);window.addEventListener("pointercancel",stop,true);
+    return ()=>{window.removeEventListener("pointerup",stop,true);window.removeEventListener("pointercancel",stop,true);};
+  },[scrubbing]);
   function seek(next:number) {
     current.current=next;
     setTime(next);
   }
   useEffect(()=>{
-    if (!ready || !duration || !playing || failed) return;
+    if (!active || !ready || !duration || !playing || failed) return;
     let frame:number,prev=performance.now();
     const tick=(now:number)=>{
       const next=Math.min(duration,current.current+speed*Math.max(0,Math.min(.1,(now-prev)/1000)));
@@ -368,7 +516,7 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     };
     frame=requestAnimationFrame(tick);
     return ()=>cancelAnimationFrame(frame);
-  },[ready,duration,playing,speed,failed]);
+  },[active,ready,duration,playing,speed,failed]);
   const chapters=plan?.chapters??[];
   const at=(action:string)=>chapters.find(c=>c.action===action)?.time??0;
   const reading=plan?.drive.sample(time);
@@ -440,40 +588,28 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
     chapter==="departure"||chapter==="approach"?entrances[chapter==="departure"?from:to][Number(en)]:
     ["walkway","lobbyTurn","entryGap","levelGap","entrance","lobby","waitLift"].includes(chapter)?landing:
     road?km(route)+" · "+t("도로 경로","Road trace"):t("인계 가정","Illustration");
+  function changeControls(next:boolean) {
+    setControlOpen(next);
+    if(sensors.current?.open)setReadingsSnapshot(next?null:{time:current.current,cameraUnavailable});
+  }
   return <>
+    <MoveControls en={en} open={controlOpen} change={changeControls}>
     <div className={m.playHeader}>
-      <button onClick={back}>{t("경로 변경","Edit route")}</button>
+      <button onClick={()=>{changeControls(false);back()}}>{t("경로 변경","Edit route")}</button>
       <strong>{label(from,en)} – {label(to,en)}</strong>
     </div>
-    <div className={s.journeyStage+" "+m.stage} ref={host} data-move-evidence={evidence} data-move-chapter={chapter}>
-      <div className={m.replayScene} data-active="true">
-        {!failed&&createElement("journey-viewer",{
-        key:attempt,"data-metres":route.m,"data-alignment":alignment,"data-height-conflict":route.heightLimit!==null&&route.heights[truck]>route.heightLimit?"true":"false",
-        "data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":magnification,"data-view":closeUp?"module":undefined,"aria-hidden":true,
-        })}
-      </div>
-      {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}
-        <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>:
-        <>
-        <div className={m.poster} data-ready={ready} aria-hidden={ready}>
-          <Image unoptimized src={renderPath+from+"-start.webp"} fill alt="" loading="eager" fetchPriority="high"/>
-          {!ready&&<p role="status">{t("침실과 이사 경로를 불러오는 중","Loading the bedroom and the route")}</p>}
-        </div>
-        {plan&&<>
-          {road&&<div className={m.road} style={{opacity}}>
-            <MapView {...{from,to,map,en}} progress={ease(f)}/>
-            <div className={m.mileage}>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>
-          </div>}
-          <div className={s.journeyStageLabel} data-stop={!!stop||gateStop||!!entryStop||liftHandoff||!!corridorStop} role="status">
+      {failed&&<p className={m.controlError} role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")} <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>}
+      {plan&&<div className={m.controlReadouts}>
+          <div className={m.controlStageLabel} data-control-stage data-stop={!!stop||gateStop||!!entryStop||liftHandoff||!!corridorStop} role="status">
             {rigStep??(reading?.event?(reading.event.id==="H01"?t("보행자 횡단","Pedestrian crossing"):t("반려견 횡단","Dog crossing"))+
               (reading.waiting?(time<reading.event.clear?t(" · 정지"," · stopped"):t(" · 통로 확인"," · clearance check")):time>=reading.event.resume?t(" · 주행 재개"," · resuming"):""):
               end?driveStatus(plan.drive,en):liftHandoff?t("H1 승강기 이동 · 크래들 별도 인계","H1 lift trip · separate cradle handoff"):entryStop?t("침실 반입 중단 · 별도 인계","Bedroom entry blocked · Separate handoff"):gateStop?t("진입 중단 · 외부 인계","Access blocked · External handoff"):stop?t("간섭 전 정지 · 별도 인계 가정","Blocked · Separate handoff"):actions[chapter][Number(en)])}
           </div>
-          <div className={s.journeySource}>{reading?.event?"P0 "+reading.event.id:evidence==="fastening"?sources.fastening[Number(en)]:caption}
+          <div className={m.controlSource} data-control-source>{reading?.event?"P0 "+reading.event.id:evidence==="fastening"?sources.fastening[Number(en)]:caption}
             {reading?.error!=null&&<span className={m.errorValue}>{t("추종 오차","Tracking error")} {reading.error.toFixed(1)} mm</span>}
           </div>
-          {jointText&&!road&&<div className={m.joint} role="note">{jointText}</div>}
-          {!road&&<div className={s.journeyCamera}>
+          {jointText&&!road&&<div className={m.controlJoint} data-control-joint role="note">{jointText}</div>}
+          {!road&&<div className={m.controlCamera} data-control-camera>
             {inRoom&&!rigged&&<button onClick={()=>setDetail(!detail)} title={detail?t("이사 장면 전체 보기","Show the whole room"):t("구동 모듈 가까이 보기","Inspect the drive module")}>
               {detail?t("전체 보기","Wide view"):t("모듈 보기","Close-up")}
             </button>}
@@ -481,36 +617,20 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
             <button onClick={()=>adjust(1)}>{Math.round(magnification*100)}%</button>
             <button aria-label={t("확대","Zoom in")} disabled={magnification>=2} onClick={()=>adjust(z=>Math.min(2,z+.2))}><Plus size={16}/></button>
           </div>}
-        </>}
-        </>}
-    </div>
-    <div className={s.replayControls}>
-      <button disabled={!ready||failed} aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(end) seek(0);setPlaying(!playing);}}>
-        {playing?<Pause size={17}/>:<Play size={17}/>}
-      </button>
-      <button disabled={!ready||failed} aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true);}}><RotateCcw size={16}/></button>
-      <span className={m.track}>
-        <input type="range" aria-label={t("이사 재생 위치","Move position")} min={0} max={duration} step="any" value={time}
-          disabled={!ready||failed} onChange={e=>{setPlaying(false);seek(Number(e.target.value));}}/>
-        {duration>0&&joints.map(item=><i key={item.action+item.time} aria-hidden="true" style={{left:100*item.time/duration+"%"}}/>)}
-      </span>
-      <span className={s.journeyTime}>{timeLabel(time)} / {timeLabel(duration)}</span>
-      <select aria-label={t("재생 속도","Speed")} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>
-        {[.5,1,2,4].map(v=><option value={v} key={v}>{v}×</option>)}
-      </select>
-    </div>
+        {road&&<div className={m.controlMileage} data-control-mileage>{(route.m*ease(f)/1000).toFixed(1)} / {km(route)}</div>}
+      </div>}
     {ready&&<div className={m.replayDetails}>
       <p className={m.replayBasis}>{t("시험 기록과 경로 예시를 연결한 모의 재생","Playback combines trial records and illustrated routes")}</p>
       <details className={m.disclosure}>
         <summary>{t("작업 단계 선택","Jump to a stage")}<Plus size={16} aria-hidden="true"/></summary>
-        <div className={s.journeyChapters}>
+        <div className={s.journeyChapters+" "+m.controlChapters}>
           {jumps.map((id,i)=><button key={id} aria-current={time>=at(id)&&(!jumps[i+1]||time<at(jumps[i+1]))?"step":undefined}
             onClick={()=>seek(at(id)+(id==='road'||id.endsWith("Terrain")?1.4:0))}>{actions[id][Number(en)]}</button>)}
         </div>
       </details>
     </div>}
-    {plan&&<details className={m.disclosure} onToggle={event=>{
-      if(event.currentTarget.open)setReadingsSnapshot(null);
+    {plan&&<details className={m.disclosure} ref={sensors} onToggle={event=>{
+      if(event.currentTarget.open&&controlOpen)setReadingsSnapshot(null);
       else if(readingsSnapshot!==undefined)setReadingsSnapshot({time:current.current,cameraUnavailable});
     }}>
       <summary>{t("센서와 주행 기록","Sensors and driving records")}<Plus size={16} aria-hidden="true"/></summary>
@@ -535,6 +655,50 @@ function Player({en,from,to,map,back,truck,ladder}:{en:boolean;map:Seoul;back:()
         </FullMoveAutonomy>
       </div>}
     </details>}
+      {routeNotes}
+    </MoveControls>
+    {createPortal(<div className={s.journeyStage+" "+m.stage} ref={host} data-full-move-frame data-move-evidence={evidence} data-move-chapter={chapter}
+      data-touch-controls={touchControls>0} data-scrubbing={scrubbing} onPointerDown={e=>{
+        if(active&&(e.pointerType==="touch"||e.pointerType==="pen"))setTouchControls(v=>v+1);
+      }}>
+      <div className={m.replayScene} data-active="true">
+        {!failed&&createElement("journey-viewer",{
+        key:attempt,"data-metres":route.m,"data-alignment":alignment,"data-height-conflict":route.heightLimit!==null&&route.heights[truck]>route.heightLimit?"true":"false",
+        "data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":magnification,"data-view":closeUp?"module":undefined,"aria-hidden":true,
+        })}
+      </div>
+      {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}</p>:
+        <>
+        <div className={m.poster} data-ready={ready} aria-hidden={ready}>
+          <Image unoptimized src={renderPath+from+"-start.webp"} fill alt="" loading="eager" fetchPriority="high"/>
+          {!ready&&<p role="status">{t("침실과 이사 경로를 불러오는 중","Loading the bedroom and the route")}</p>}
+        </div>
+        {plan&&<>
+          {road&&<div className={m.road} style={{opacity}}>
+            <MapView {...{from,to,map,en}} progress={ease(f)} attribution={false}/>
+          </div>}
+
+        </>}
+        </>}
+      {ready&&!failed&&active&&
+        <div className={m.transportOverlay} data-move-playback-controls>
+          <span className={m.transportTrack} style={{"--position":(duration?time*100/duration:0)+"%"} as CSSProperties}>
+            <input type="range" aria-label={t("이사 재생 위치","Move position")} aria-valuetext={timeLabel(time)+" / "+timeLabel(duration)}
+              min={0} max={duration} step="any" value={time} onPointerDown={()=>setScrubbing(true)} onPointerUp={()=>setScrubbing(false)} onPointerCancel={()=>setScrubbing(false)}
+              onChange={e=>{setPlaying(false);seek(Number(e.target.value));}}/>
+            {duration>0&&joints.map(item=><i key={item.action+item.time} aria-hidden="true" style={{left:100*item.time/duration+"%"}}/>)}
+          </span>
+          <div className={m.transportActions} data-move-playback-actions>
+            <button aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(end)seek(0);setPlaying(!playing);}}>
+              {playing?<Pause size={17}/>:<Play size={17}/>}
+            </button>
+            <button aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true);}}><RotateCcw size={16}/></button>
+            <span className={m.transportTime}>{timeLabel(time)} / {timeLabel(duration)}</span>
+            <PlaybackSpeed en={en} value={speed} change={setSpeed}/>
+          </div>
+        </div>}
+    </div>,slot)}
+    {road&&plan&&!failed&&<MapCredits className={m.controlMapCredits}/>}
   </>;
 }
 
@@ -564,7 +728,15 @@ function RouteBrief({from,to,en,vehicles}:Pair&{en:boolean;vehicles:Vehicles}) {
   </div>;
 }
 
-export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspect}:{vehicles:Vehicles;setVehicles:(v:Vehicles)=>void;inspect:(id:number)=>void;en:boolean;initial:Pair;onRoute:(pair:Pair)=>void}) {
+type LaunchPhase="idle"|"waiting"|"intro"|"revealing"|"playing"|"returning";
+function SeoulLaunch({site,center,reduced,ready,canFly,settled,unavailable}:{site:string;center:Point;reduced:boolean;ready:()=>void;canFly:()=>boolean;settled:()=>void;unavailable:()=>void}) {
+  const canvas=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{if(canvas.current)return createSeoulLaunch(canvas.current,site,center,reduced,ready,canFly,settled,unavailable);},
+    [site,center,reduced,ready,canFly,settled,unavailable]);
+  return <canvas className={m.launchCanvas} ref={canvas} aria-hidden="true" data-seoul-launch/>;
+}
+
+export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,setVehicles,inspect}:{vehicles:Vehicles;setVehicles:(v:Vehicles)=>void;inspect:(id:number)=>void;en:boolean;initial:Pair;onRoute:(pair:Pair)=>void;onReplayVisible:(visible:boolean)=>void}) {
   const t=text(en);
   const reduce=useReducedMotion();
   const [map,setMap]=useState<Seoul>();
@@ -573,7 +745,60 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
   const [from,setFrom]=useState(initial.from);
   const [to,setTo]=useState(initial.to);
   const [next,setNext]=useState<keyof Pair>("from");
-  const [started,setStarted]=useState(false);
+  const [phase,setPhase]=useState<LaunchPhase>("idle");
+  const [touchedRole,setTouchedRole]=useState<keyof Pair>();
+  const [hoveredRole,setHoveredRole]=useState<keyof Pair>();
+  const routeForm=useRef<HTMLDivElement>(null);
+  const swapTouch=useRef<{id:number;x:number;y:number}|null>(null);
+  const skipTouchClickUntil=useRef(0);
+  useEffect(()=>{
+    // Neither the map/3D handoff nor the replay-to-map blend should move the
+    // introductory copy. Playback has already drawn its first actual frame.
+    if(phase==="playing")onReplayVisible(true);
+    else if(phase==="idle")onReplayVisible(false);
+  },[phase,onReplayVisible]);
+  useEffect(()=>{
+    if(!touchedRole)return;
+    const off=(e:PointerEvent)=>{
+      if(e.target instanceof Node&&!routeForm.current?.contains(e.target))setTouchedRole(undefined);
+    };
+    document.addEventListener("pointerdown",off,true);
+    return ()=>document.removeEventListener("pointerdown",off,true);
+  },[touchedRole]);
+  const [slot,setSlot]=useState<HTMLDivElement|null>(null);
+  const [playerState,setPlayerState]=useState<"ready"|"waiting"|"failed">("waiting");
+  const [preparePlayer,setPreparePlayer]=useState(false);
+  const [cityReady,setCityReady]=useState(false);
+  const mapLayer=useRef<HTMLDivElement>(null);
+  const [cityUnavailable,setCityUnavailable]=useState(false);
+  const [cityFinished,setCityFinished]=useState(false);
+  const [retainReturningCity,setRetainReturningCity]=useState(false);
+  const starting=phase==="waiting"||phase==="intro";
+  const launching=starting||phase==="revealing";
+  const readyCity=useCallback(()=>{
+    setCityReady(true);
+    setPhase(v=>v==="waiting"?"intro":v);
+  },[]);
+  const canFly=useCallback(()=>!!mapLayer.current&&Number(getComputedStyle(mapLayer.current).opacity)<=.001,[]);
+  const missCity=useCallback(()=>{setCityUnavailable(true);},[]);
+  const settleCity=useCallback(()=>setCityFinished(true),[]);
+  // Keep the original room renderer from blocking the Map/WebGL intro on the main thread.
+  // Its network/geometry initialization starts only after the last intro view can be held.
+  useEffect(()=>{
+    if((phase==="waiting"||phase==="intro")&&(cityFinished||cityUnavailable))setPreparePlayer(true);
+  },[phase,cityFinished,cityUnavailable]);
+  useEffect(()=>{
+    if((phase==="waiting"||phase==="intro")&&playerState==="ready"&&(cityFinished||cityUnavailable)){
+      setPhase("revealing");
+    }
+  },[phase,playerState,cityFinished,cityUnavailable]);
+  useEffect(()=>{
+    if(phase!=="revealing"&&phase!=="returning")return;
+    const nextPhase=phase==="revealing"?"playing":"idle";
+    const timer=window.setTimeout(()=>setPhase(nextPhase),reduce?0:560);
+    return ()=>clearTimeout(timer);
+  },[phase,reduce]);
+  const [plannerControls,setPlannerControls]=useState(false);
   const panel=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(to)onRoute({from,to})},[from,to,onRoute]);
   useEffect(()=>{
@@ -589,8 +814,20 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
     if (next==="from") {setFrom(id);setTo("");setNext("to");}
     else if (id!==from) {setTo(id);setNext("from");}
   }
+  function swapSites() {
+    if(!to)return;
+    setFrom(to);setTo(from);setNext("from");setTouchedRole(undefined);
+  }
   function change(on:boolean) {
-    setStarted(on);
+    setPlannerControls(false);
+    if(on){
+      if(phase!=="idle")return;
+      setTouchedRole(undefined);setHoveredRole(undefined);setCityReady(false);setCityUnavailable(false);setCityFinished(false);setPlayerState("waiting");setRetainReturningCity(false);setPreparePlayer(false);
+      setPhase("waiting");
+    }else{
+      setRetainReturningCity((phase==="intro"||phase==="revealing")&&cityReady&&!cityUnavailable);
+      setPhase(phase==="waiting"?"idle":"returning");
+    }
     panel.current?.focus({preventScroll:true});
     panel.current?.scrollIntoView({block:"start",behavior:reduce?"instant":"smooth"});
   }
@@ -598,40 +835,7 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
   const condition=[from,to].filter(id=>id&&site(id).repositioned);
   const outside=[from,to].filter(id=>id&&(id==="apgujeong"||site(id).inbound[vehicles.truck]!=="clear"));
   const transfer=blocked.length>0||outside.length>0||vehicles.truck<2;
-  return <div className={m.move} ref={panel} role="region" aria-label={t("이사 전 과정","Full move")} tabIndex={-1}>
-    <AnimatePresence initial={false} mode="wait">
-    <motion.div key={started?"player":"planner"} initial={{opacity:0}} animate={{opacity:1,transition:{duration:reduce?0:.25}}}
-      exit={{opacity:0,transition:{duration:reduce?0:.15}}}>
-    {started&&map?<Player {...{en,map,from,to}} {...vehicles} back={()=>change(false)}/>:<>
-      <div className={m.planner}>
-        {map?<MapView {...{en,map,from,to,pick}}/>:<div className={m.loading} role="status">
-          {error?<button onClick={()=>{setError(false);retry(i=>i+1);}}>{t("지도를 다시 불러오기","Retry map")}</button>:t("서울 지도 불러오는 중","Loading Seoul map")}
-        </div>}
-        {map&&<VehiclePicker inspect={inspect} en={en} vehicles={vehicles} change={setVehicles}/>}
-        {map&&next==="to"&&<div className={m.tip} role="status">{t("도착지를 선택하세요","Choose your destination")}</div>}
-      </div>
-      <div className={m.form}>
-        {(["from","to"] as const).map((field,i)=><div key={field} className={m.field} data-side={field}>
-          {i===1&&<button className={m.swap} disabled={!to} aria-label={t("출발지와 도착지 바꾸기","Swap sites")} onClick={()=>{setFrom(to);setTo(from);setNext("from");}}>{t("바꾸기","Swap")}</button>}
-          <label><span>{i?t("도착지","To"):t("출발지","From")}</span>
-            <select value={i?to:from} onChange={e=>{
-              if(i) setTo(e.target.value);else setFrom(e.target.value);
-              setNext(!i&&!to?"to":"from");
-            }}>
-              {i===1&&!to&&<option disabled value="">{t("단지 선택","Select site")}</option>}
-              {Object.keys(names).map(id=><option key={id} value={id} disabled={id===(i?from:to)}>{label(id,en)}</option>)}
-            </select>
-          </label>
-        </div>)}
-        <div className={m.depart}>
-          <strong aria-live="polite">{route?km(route):"—"}</strong>
-          <button disabled={!route} onClick={()=>change(true)}>{t("출발하기","Start move")}</button>
-        </div>
-      </div>
-    </>}
-    </motion.div>
-    </AnimatePresence>
-    <details className={m.disclosure}>
+  const routeNotes=<details className={m.disclosure}>
       <summary>
         <span>{t("경로와 시험 조건","Route and trial notes")}</span>
         {route&&transfer&&<span className={m.transfer}>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
@@ -648,7 +852,7 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
         {blocked.length>0&&<p className={m.warning}>{blocked.map(id=>label(id,en)).join(" · ")} {t("침실 시험은 간섭 전에 멈췄습니다. 해당 구간은 마지막 허용 자세에서 별도 인계를 가정합니다.","The bedroom trial stopped before contact. A separate handoff at the last permitted pose is assumed.")}</p>}
         {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("기준 진입 시험에서 막혔거나 차단기가 닫힌 곳은 외부 인계를 가정합니다.","External handoff is assumed for a blocked trial or a closed barrier.")}</p>}
         <p>{vehicles.ladder==="06"?"HR250N-P25P0":"PE-450"} · {(en?englishNames:koreanNames)[vehicles.truck]}{vehicles.truck<2&&t(" · 세운 침대는 후문에 걸려 적재와 하차를 별도 인계로 처리합니다."," · Separate handoffs replace loading and unloading because the bed cannot clear the rear door.")}</p>
-        <p>{t("서울 지도는 0.1.0, 단지 지형과 출입구는 0.5.6 자료를 사용합니다. 출입구 주변 주행은 예시이며 실제 통과 여부는 현장 확인이 필요합니다.","The map uses Seoul 0.1.0 and the sites and entrances use 0.5.6. The drives illustrate the approaches. Actual clearance requires site verification.")}</p>
+        <p>{t("서울 도로 재생 지도는 0.1.0, 단지 지형과 출입구는 0.5.6 자료를 사용합니다. 출입구 주변 주행은 예시이며 실제 통과 여부는 현장 확인이 필요합니다.","The road replay map uses Seoul 0.1.0 and the sites and entrances use 0.5.6. The drives illustrate the approaches. Actual clearance requires site verification.")}</p>
         <p>{t("주행 높이","Travel height")} · {t("트럭","Truck")} {route.heights[vehicles.truck]} m · {t("사다리차","Ladder")} {route.heights[Number(vehicles.ladder)-1]} m</p>
         <p>{route.heightLimit===null?t("이 경로에는 도로 높이 제한 자료가 없습니다.","No tagged height limits along this route."):
         t("도로 높이 제한이 기록된 구간","Tagged height limits")+" "+route.heightCoverage+"% · "+t("최저 제한 높이","Lowest recorded limit")+" "+route.heightLimit+" m"} {t("도로 폭과 전 구간 차량 통행은 미확인입니다.","Road width and end-to-end passage are unverified.")}</p>
@@ -661,6 +865,87 @@ export default function FullMove({en,onRoute,initial,vehicles,setVehicles,inspec
         <p>{t("서울 도로망에서 계산한 1.2.7 후보 경로입니다. 점선은 출발지와 도착지에서 도로까지 연결이 확인되지 않은 거리입니다.","The 1.2.7 road candidate uses Seoul’s street network. Dotted links at pickup and delivery are unverified.")} {route.gaps.map(gap=>gap.toFixed(1)+" m").join(" · ")}</p>
         <p>{t("사다리차 하강은 원본 관절 기록에 가상 받침판과 승강대를 더한 예시입니다. 06·07의 창 정렬 시험은 48건 모두 기준을 충족하지 못했습니다. 별도 하강 기록은 사다리차 탭에서 볼 수 있습니다.","The ladder uses recorded joints with an illustrative deck and lift. None of the 48 window alignment trials met the target. See Ladder trucks for recorded descents.")}</p>
       </div>}
-    </details>
+    </details>;
+  return <div className={m.move} ref={panel} role="region" aria-label={t("이사 전 과정","Full move")} tabIndex={-1}>
+    <div className={m.moveSurface} data-move-phase={phase} data-player-state={playerState}
+      data-city-present={cityReady&&!cityUnavailable} data-city-unavailable={cityUnavailable}>
+      <div className={m.launchPlayerLayer} ref={setSlot} aria-hidden={phase!=="playing"} inert={phase!=="playing"}/>
+      {(launching||phase==="returning"&&retainReturningCity)&&map&&!cityUnavailable&&<div className={m.launchCityLayer} aria-hidden="true">
+        <SeoulLaunch site={from} center={map.points[from]} reduced={!!reduce} ready={readyCity} canFly={canFly} settled={settleCity} unavailable={missCity}/>
+      </div>}
+      <div className={m.planner+" "+m.launchMapLayer} ref={mapLayer} data-launch-map-layer inert={phase!=="idle"} aria-hidden={phase!=="idle"}>
+        {map?<MapView {...{en,map,from,to,pick}}/>:<div className={m.loading} role="status">
+          {error?<button onClick={()=>{setError(false);retry(i=>i+1);}}>{t("지도를 다시 불러오기","Retry map")}</button>:t("서울 지도 불러오는 중","Loading Seoul map")}
+        </div>}
+        {map&&<VehiclePicker inspect={inspect} en={en} vehicles={vehicles} change={setVehicles}/>}
+        {map&&next==="to"&&<div className={m.tip} role="status">{t("도착지를 선택하세요","Choose your destination")}</div>}
+      </div>
+    </div>
+    <div className={m.launchMeta}>
+      {launching&&cityReady&&!cityUnavailable&&<p data-launch-credit>{t("출발지 입체 지도","3D map at pickup")} · {t("서울","Seoul")} {LAUNCH_SOURCE} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="/modular-robot/journey/launch-seoul-v090/source.html">{t("지도 출처·다운로드","Map credits and downloads")}</a></p>}
+      {starting&&<span role="status">{playerState==="failed"?t("이사 장면을 불러오지 못했습니다.","Unable to load the move."):
+        cityUnavailable?t("이사 장면을 불러오는 중","Loading the move"):
+        phase==="waiting"?t("출발지 입체 지도를 불러오는 중","Loading the 3D map"):t("이사 시작","Starting the move")}</span>}
+      {starting&&playerState!=="failed"&&<button type="button" className={m.launchCancel} onClick={()=>change(false)}>{t("경로 변경","Edit route")}</button>}
+    </div>
+    {phase!=="idle"&&preparePlayer&&map&&slot&&
+      <div className={m.launchControlHost} data-controls-active={phase==="playing"||playerState==="failed"} inert={phase!=="playing"&&playerState!=="failed"}>
+        <Player {...{en,map,from,to,routeNotes,slot}} {...vehicles} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>
+      </div>}
+    {phase==="idle"&&<>
+      <div className={m.form} ref={routeForm} data-move-route-form>
+        <div className={m.routeMeta} data-move-route-meta>
+          <span className={m.routeDistance} data-move-route-distance aria-live="polite">{route?km(route):"—"}</span>
+          <MoveControls en={en} open={plannerControls} change={setPlannerControls}>{routeNotes}</MoveControls>
+        </div>
+        {(["from","to"] as const).map((field,i)=><Fragment key={field}>
+          {i===1&&<div className={m.swapWrap}>
+            <button type="button" className={m.swap} data-route-swap disabled={!to}
+              aria-label={t("출발지와 도착지 바꾸기","Swap pickup and destination")}
+              onPointerDown={e=>{
+                swapTouch.current=e.pointerType==="touch"?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+              }}
+              onPointerCancel={()=>{swapTouch.current=null;}}
+              onPointerUp={e=>{
+                const tap=swapTouch.current;swapTouch.current=null;
+                if(!tap||tap.id!==e.pointerId||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>13)return;
+                // A touch can end on this button but the delayed native click
+                // can be retargeted if the browser scrolls the planner.
+                e.preventDefault();skipTouchClickUntil.current=performance.now()+550;swapSites();
+              }}
+              onClick={e=>{
+                const pointer=e.nativeEvent as MouseEvent&{pointerType?:string};
+                if(e.detail>0&&performance.now()<skipTouchClickUntil.current&&(!pointer.pointerType||pointer.pointerType==="touch")){
+                  skipTouchClickUntil.current=0;return;
+                }
+                swapSites();
+              }}>
+              <ArrowLeftRight size={18} strokeWidth={1.65} aria-hidden="true"/>
+            </button>
+            <span className={m.swapHint} data-route-swap-tip aria-hidden="true">{t("출발지·도착지 바꾸기","Swap pickup and destination")}</span>
+          </div>}
+          <div className={m.field} data-side={field}>
+          <label className={m.routeField} data-role-touched={touchedRole===field} data-role-hovered={hoveredRole===field}
+            onPointerEnter={e=>{if(e.pointerType==="mouse")setHoveredRole(field);}}
+            onPointerLeave={()=>setHoveredRole(v=>v===field?undefined:v)}
+            onPointerDown={e=>{
+            if(e.pointerType==="touch"||e.pointerType==="pen")setTouchedRole(field);
+          }}><span className={m.roleCaption} data-route-label>{i?t("도착지","To"):t("출발지","From")}</span>
+            <select aria-label={i?t("도착지","Destination"):t("출발지","Pickup")} value={i?to:from} onChange={e=>{
+              if(i) setTo(e.target.value);else setFrom(e.target.value);
+              setNext(!i&&!to?"to":"from");
+            }}>
+              {i===1&&!to&&<option disabled value="">{t("단지 선택","Select site")}</option>}
+              {Object.keys(names).map(id=><option key={id} value={id} disabled={id===(i?from:to)}>{label(id,en)}</option>)}
+            </select>
+          </label>
+          </div>
+        </Fragment>)}
+        <div className={m.depart}>
+          <button disabled={!route||phase!=="idle"} onClick={()=>change(true)}>{t("출발하기","Start move")}</button>
+        </div>
+      </div>
+    </>}
+
   </div>;
 }
