@@ -7,8 +7,8 @@ const { gzipSync } = require('node:zlib');
 const SOURCE_ONLY = ['daewanggorae/bodyparts3d', 'daewanggorae/medicine'];
 const SUPERSEDED_SITE = /^modular-robot\/journey\/v126\/site-(apgujeong|bangbae_grand_xi|jamsil|mokdong|olympic|onebailey|towerpalace)\.bin$/;
 const MAX_FILE_BYTES = 100 * 1024 * 1024;
-// Temporary project-side publishing limit; does not change hosting limits.
-const MAX_SITE_BYTES = 3 * 1024 * 1024 * 1024;
+// Internal project safeguard, independent from GitHub Pages platform limits.
+const MAX_SITE_BYTES = 5 * 1024 ** 3;
 
 function excluded(relative) {
   return relative.split('/').some(part => part === '.DS_Store' || part === '.git') ||
@@ -102,7 +102,7 @@ function preparePages({ source, destination, maxFileBytes = MAX_FILE_BYTES, maxS
     }
   }
   if (totalBytes > maxSiteBytes) {
-    throw new Error(`Publishing site limit exceeded: ${(totalBytes / 1024 ** 3).toFixed(2)} GiB (maximum ${(maxSiteBytes / 1024 ** 3).toFixed(2)} GiB).`);
+    throw new Error(`Publishing site limit exceeded: ${(totalBytes / 1024 ** 3).toFixed(2)} GiB (project maximum ${(maxSiteBytes / 1024 ** 3).toFixed(2)} GiB; hosting limits still apply).`);
   }
 
   // Only the disposable publishing directory is rebuilt; source/out are untouched.
@@ -137,6 +137,7 @@ if (require.main === module) {
     }
     const result = preparePages({ source: path.join(root, 'out'), destination: path.join(root, 'out-pages') });
     console.log(`Publishing ${result.files} files, ${(result.totalBytes / 1024 / 1024).toFixed(2)} MiB.`);
+    console.log(`Publishing size: ${result.totalBytes} bytes. Project limit: ${MAX_SITE_BYTES} bytes (5 GiB); hosting limits are separate.`);
     console.log(`Excluded source-only / metadata paths: ${result.skipped.join(', ') || '(none)'}`);
   } catch (error) {
     console.error(error.message);

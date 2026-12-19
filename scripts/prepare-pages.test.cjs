@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { preparePages, MAX_FILE_BYTES } = require('./prepare-pages.cjs');
+const { preparePages, MAX_FILE_BYTES, MAX_SITE_BYTES } = require('./prepare-pages.cjs');
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'website-pages-'));
@@ -52,6 +52,11 @@ test('blocks unresolved LFS pointers for assets that will be published', t => {
   const f = fixture(t);
   f.write('videos/demo.mp4', 'version https://git-lfs.github.com/spec/v1\noid sha256:abc\nsize 12\n');
   assert.throws(() => preparePages(f), /Unresolved Git LFS pointer: videos\/demo.mp4/);
+});
+
+test('uses exactly 5 GiB for the internal cap without changing the per-file limit', () => {
+  assert.equal(MAX_SITE_BYTES, 5_368_709_120);
+  assert.equal(MAX_FILE_BYTES, 100 * 1024 ** 2);
 });
 
 test('checks total site size and refuses overlapping source/destination paths', t => {
