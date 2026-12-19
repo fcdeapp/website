@@ -111,3 +111,9 @@
  .expanded,.more[open]>p {animation:enter .36s ease-out}
  @keyframes enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 }
+
+.costEvidence {margin:6px 0 0;display:grid;gap:4px;max-width:375px;font-size:13px;color:#565758}
+.costEvidence div {display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.costEvidence dd {margin:0;color:#242525;font-weight:550;white-space:nowrap}
+.hero div>p.costWarning {margin:0 0 12px;font-size:13px;font-weight:600;color:#373839}
+.costLink {text-decoration:underline;text-underline-offset:2px}

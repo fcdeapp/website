@@ -1,31 +1,33 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-19",
   "items": [
     {
       "id": "P01",
       "name": "주행모터·감속기·인코더",
       "qty": 8,
-      "unit": 60.0,
-      "rate": 1500,
-      "base": 720000,
+      "unit": 60,
+      "rate": 1345.04858,
+      "base": 645623,
       "currency": "USD",
       "listed": true,
       "link": "https://precisionminidrives.com/product/42mm-planetary-gear-motor-with-encoder-model-nfp-42gp-775-en",
       "plans": "ABCDE",
-      "note": "24 V 92:1 옵션가·정격 운전시간 별도 확인"
+      "note": "24 V · i92(무부하 90 rpm), $60. 브래킷 $2 별도. 옵션 8개 재고·서울 배송·연속 운전 정격 확인.",
+      "priceStatus": "publicForeign"
     },
     {
       "id": "P02",
       "name": "GTHN 100/20H7",
       "qty": 8,
-      "unit": 72.59,
-      "rate": 1750,
-      "base": 1016260,
+      "unit": 76.06,
+      "rate": 1439.74,
+      "base": 876053,
       "currency": "EUR",
       "listed": true,
       "link": "https://www.profishop.de/p/blickle-gthn-100-20h7-rad-aus-blickle-extrathane-hellbraun-459784",
       "plans": "ABCDE",
-      "note": "독일 부가세 제외, 한국 배송 가능 여부 미정"
+      "note": "Blickle 459784 · 20H7 키홈 · Extrathane PU·회주철. €76.06 독일 VAT 제외(포함 €90.51). 제한 재고, 독일 3–5 영업일. 한국은 일반 배송국 목록에 없음.",
+      "priceStatus": "publicForeign"
     },
     {
       "id": "P03",
@@ -38,7 +40,8 @@
       "listed": false,
       "link": "https://www.nsk.com/am-en/engineering/calculation/calculate/index/sku/6004-APN/",
       "plans": "ABCD",
-      "note": "사양만 확인, 단가는 가정"
+      "note": "NSK 6004 개방형 20×42×12 mm. E안에 동일 규격 공개가 3,200원/개가 있으나 16개 재고·VAT 확인 전 기존 가정 유지.",
+      "priceStatus": "unconfirmed"
     },
     {
       "id": "P04",
@@ -51,7 +54,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "축계 1조, 조립 공차 검토"
+      "note": "축계 1조, 조립 공차 검토",
+      "priceStatus": "rfq"
     },
     {
       "id": "P05",
@@ -64,7 +68,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "가공비 포함 가정"
+      "note": "가공비 포함 가정",
+      "priceStatus": "rfq"
     },
     {
       "id": "P06",
@@ -77,7 +82,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "하중·행정 확인"
+      "note": "하중·행정 확인",
+      "priceStatus": "unconfirmed"
     },
     {
       "id": "P07",
@@ -90,7 +96,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "행정 20 mm, 반력 1050 N, 잠금 검토"
+      "note": "행정 20 mm, 반력 1050 N, 잠금 검토",
+      "priceStatus": "rfq"
     },
     {
       "id": "P08",
@@ -103,7 +110,8 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "C안만 보유 전지 제공, 용량·전류 확인"
+      "note": "C안만 보유 전지 제공, 용량·전류 확인",
+      "priceStatus": "rfq"
     },
     {
       "id": "P09",
@@ -116,7 +124,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "PCB 변경 없음, 드라이버 정격 미정"
+      "note": "PCB 변경 없음, 드라이버 정격 미정",
+      "priceStatus": "rfq"
     },
     {
       "id": "P10",
@@ -129,7 +138,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "시야·방진 검토"
+      "note": "시야·방진 검토",
+      "priceStatus": "unconfirmed"
     },
     {
       "id": "P11",
@@ -142,7 +152,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "3D 출력 비구조 커버, 재료·서포트 가정"
+      "note": "3D 출력 비구조 커버, 재료·서포트 가정",
+      "priceStatus": "rfq"
     },
     {
       "id": "F01",
@@ -155,7 +166,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "1500 N·150 mm·하중 시 15 mm/s 목표, 상품 미정"
+      "note": "1,500 N · 150 mm · 하중 시 15 mm/s와 하중 유지 필요. 규격 일치 제품 또는 제작 견적 미확정.",
+      "priceStatus": "rfq"
     },
     {
       "id": "F02",
@@ -168,7 +180,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "양쪽 마스트 각각 1식, 상품 미정"
+      "note": "양쪽 마스트 각각 1식, 상품 미정",
+      "priceStatus": "rfq"
     },
     {
       "id": "F03",
@@ -181,7 +194,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "가공품, 보강 추가비 미정"
+      "note": "가공품, 보강 추가비 미정",
+      "priceStatus": "rfq"
     },
     {
       "id": "F04",
@@ -194,7 +208,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "길이 조절부 체결 검토"
+      "note": "길이 조절부 체결 검토",
+      "priceStatus": "rfq"
     },
     {
       "id": "F05",
@@ -207,7 +222,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "고정 장치 검토"
+      "note": "고정 장치 검토",
+      "priceStatus": "rfq"
     },
     {
       "id": "F06",
@@ -220,7 +236,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "3쌍, 받침·미끄럼 방지 포함 가정"
+      "note": "3쌍, 받침·미끄럼 방지 포함 가정",
+      "priceStatus": "rfq"
     },
     {
       "id": "F07",
@@ -233,7 +250,8 @@
       "listed": false,
       "link": "",
       "plans": "ABCDE",
-      "note": "세트, 인증 제품과 체결 위치 미정"
+      "note": "세트, 인증 제품과 체결 위치 미정",
+      "priceStatus": "unconfirmed"
     },
     {
       "id": "H01",
@@ -246,7 +264,8 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "가공·출력비 포함 가정"
+      "note": "가공·출력비 포함 가정",
+      "priceStatus": "rfq"
     },
     {
       "id": "H02",
@@ -259,7 +278,8 @@
       "listed": true,
       "link": "https://precisionminidrives.com/product/42mm-planetary-gear-motor-with-encoder-model-nfp-42gp-775-en",
       "plans": "ABDE",
-      "note": "설치·기어비 검증 필요"
+      "note": "링크는 NFP 계열 참고가. H1 전압·감속비·장착·연속 정격 미확정. 기존 가정 유지.",
+      "priceStatus": "unconfirmed"
     },
     {
       "id": "H03",
@@ -272,7 +292,8 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "1240 mm 행정·중력보상·낙하 방지 미검증"
+      "note": "1240 mm 행정·중력보상·낙하 방지 미검증",
+      "priceStatus": "rfq"
     },
     {
       "id": "H04",
@@ -285,7 +306,8 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "연속 토크 확인"
+      "note": "연속 토크 확인",
+      "priceStatus": "rfq"
     },
     {
       "id": "H05",
@@ -298,20 +320,23 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "전지·BMS·충전 포함"
+      "note": "전지·BMS·충전 포함",
+      "priceStatus": "rfq"
     },
     {
       "id": "H06",
       "name": "RPLIDAR C1",
       "qty": 1,
-      "unit": 69.0,
-      "rate": 1500,
-      "base": 103500,
-      "currency": "USD",
+      "unit": 112000,
+      "rate": 1,
+      "base": 101818,
+      "currency": "KRW",
       "listed": true,
-      "link": "https://www.dfrobot.com/product-2803.html",
+      "link": "https://one-stop.co.kr/goods/view?no=26245",
       "plans": "ABDE",
-      "note": "옵션·공급 확인"
+      "note": "원스탑 DFRobot DFR1138 키트 112,000원(VAT 포함). 세금 예비비에 중복 산입하지 않음. 재고 수량·배송비 미확인.",
+      "priceStatus": "publicLocal",
+      "taxIncluded": true
     },
     {
       "id": "H07",
@@ -324,33 +349,36 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "세트"
+      "note": "세트",
+      "priceStatus": "rfq"
     },
     {
       "id": "H08",
       "name": "OAK-D Lite",
       "qty": 1,
-      "unit": 269.0,
-      "rate": 1500,
-      "base": 403500,
+      "unit": 269,
+      "rate": 1345.04858,
+      "base": 361818,
       "currency": "USD",
       "listed": true,
-      "link": "https://shop.luxonis.com/collections/all/products/oak-d-lite-1",
+      "link": "https://checkout.luxonis.com/products/oak-d-lite-1",
       "plans": "A",
-      "note": "B안 무상 조달 미정"
+      "note": "Luxonis 자동초점 A00483 또는 고정초점 A00532, 모두 $269. 공식 재고 표시, 서울 실배송가·옵션 선정 미확인. B안 무상 대여 미확인.",
+      "priceStatus": "publicForeign"
     },
     {
       "id": "H09",
       "name": "Jetson Orin Nano Super",
       "qty": 1,
-      "unit": 500000.0,
+      "unit": 720000,
       "rate": 1,
-      "base": 500000,
+      "base": 720000,
       "currency": "KRW",
-      "listed": false,
-      "link": "",
+      "listed": true,
+      "link": "https://www.devicemart.co.kr/goods/view?no=14990359",
       "plans": "A",
-      "note": "1차 세션 가격대에서 가정, B안 무상 조달 미정"
+      "note": "디바이스마트 국내 정품 표시 720,000원 세전 / 792,000원 VAT 포함, 최대 1대. 한국용 MPN 945-13766-0005-000 및 출고일 확인. B안 무상 대여 미확인.",
+      "priceStatus": "publicLocal"
     },
     {
       "id": "H10",
@@ -363,7 +391,8 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "중복 구매·인터페이스 미확인"
+      "note": "중복 구매·인터페이스 미확인",
+      "priceStatus": "rfq"
     },
     {
       "id": "H11",
@@ -376,33 +405,36 @@
       "listed": true,
       "link": "https://www.seeedstudio.com/Sipeed-MaixSense-A010-p-5562.html",
       "plans": "DE",
-      "note": "ToF 100×100, 근거리 사각 검증"
+      "note": "Seeed 공식 판매 단종. $29.90은 기존 예산에 남긴 과거 표시가. 대체 ToF의 사양과 공급, 재검증 비용 미확정.",
+      "priceStatus": "discontinued"
     },
     {
       "id": "H12",
       "name": "Grove Vision AI V2 Kit",
       "qty": 1,
       "unit": 28.79,
-      "rate": 1500,
-      "base": 43185,
+      "rate": 1345.04858,
+      "base": 38724,
       "currency": "USD",
       "listed": true,
       "link": "https://www.seeedstudio.com/Grove-Vision-AI-V2-Kit-p-5852.html",
       "plans": "DE",
-      "note": "OV5647 62°·XIAO 구성 옵션과 가격 재확인"
+      "note": "Grove 모듈·OV5647 62°·XIAO ESP32-C3 각 1개, $28.79. 묶음 재고·서울 배송 및 세금 미확인.",
+      "priceStatus": "publicForeign"
     },
     {
       "id": "H13",
       "name": "Pi Zero 2 W",
       "qty": 1,
-      "unit": 17.25,
-      "rate": 1500,
-      "base": 25875,
-      "currency": "USD",
+      "unit": 26000,
+      "rate": 1,
+      "base": 26000,
+      "currency": "KRW",
       "listed": true,
-      "link": "https://www.pishop.us/product/raspberry-pi-zero-2-w/",
+      "link": "https://www.devicemart.co.kr/goods/view?no=14253319",
       "plans": "DE",
-      "note": "RAM 512 MB, Linux·센서 처리 검증"
+      "note": "디바이스마트 무헤더 512 MB 기본형 26,000원 세전 / 28,600원 VAT 포함, 최대 1대. 기존 PiShop $17.25는 품절.",
+      "priceStatus": "publicLocal"
     },
     {
       "id": "H14",
@@ -415,7 +447,8 @@
       "listed": false,
       "link": "",
       "plans": "DE",
-      "note": "전원 보호·포트 수·장착 확인"
+      "note": "전원 보호·포트 수·장착 확인",
+      "priceStatus": "unconfirmed"
     },
     {
       "id": "S01",
@@ -428,7 +461,8 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "국내 5만·해외 20만 가정, 운송장 없음"
+      "note": "국내 5만·해외 20만 가정, 운송장 없음",
+      "priceStatus": "reserve"
     },
     {
       "id": "S02",
@@ -441,7 +475,8 @@
       "listed": false,
       "link": "",
       "plans": "ABDE",
-      "note": "품목 분류·원산지 확인 필요"
+      "note": "품목 분류·원산지 확인 필요",
+      "priceStatus": "reserve"
     },
     {
       "id": "S03",
@@ -454,7 +489,8 @@
       "listed": false,
       "link": "",
       "plans": "C",
-      "note": "H1 제외, 국내 4만·해외 12만 가정"
+      "note": "H1 제외, 국내 4만·해외 12만 가정",
+      "priceStatus": "reserve"
     },
     {
       "id": "S04",
@@ -467,7 +503,8 @@
       "listed": false,
       "link": "",
       "plans": "C",
-      "note": "품목 분류·원산지 확인 필요"
+      "note": "품목 분류·원산지 확인 필요",
+      "priceStatus": "reserve"
     },
     {
       "id": "P12",
@@ -480,7 +517,8 @@
       "listed": true,
       "link": "https://elecsolution.co.kr/product/nsk-6004-%EA%B9%8A%EC%9D%80%ED%99%88-%EB%B3%BC%EB%B2%A0%EC%96%B4%EB%A7%81-20%C3%9742%C3%9712mm-%EA%B0%9C%EB%B0%A9%ED%98%95/44733/",
       "plans": "E",
-      "note": "재고 불명, 판매 페이지 재확인 필요"
+      "note": "NSK 6004 개방형 20×42×12 mm. 판매 페이지 구매 활성, 16개 재고와 VAT 미확인. 표시가는 예산에만 사용.",
+      "priceStatus": "unconfirmed"
     },
     {
       "id": "S05",
@@ -493,7 +531,8 @@
       "listed": true,
       "link": "https://elecsolution.co.kr/product/nsk-6004-%EA%B9%8A%EC%9D%80%ED%99%88-%EB%B3%BC%EB%B2%A0%EC%96%B4%EB%A7%81-20%C3%9742%C3%9712mm-%EA%B0%9C%EB%B0%A9%ED%98%95/44733/",
       "plans": "E",
-      "note": "6만원 미만 주문, S01 예비비 별도 유지"
+      "note": "베어링 단독 51,200원에 적용 가능한 3,000원 배송 표시. S01 국내 운송 예비비와 중복 여부 및 배송료 확인.",
+      "priceStatus": "unconfirmed"
     }
   ],
   "plans": [
@@ -501,71 +540,71 @@
       "id": "A",
       "name": "기본 구성 전량 신규",
       "groups": [
-        3924260,
+        3709676,
         1600000,
-        2153500,
+        2330136,
         350000
       ],
-      "subtotal": 8027760,
-      "tax": 802776,
-      "total": 8830536,
-      "stress": 9097095
+      "subtotal": 7989812,
+      "tax": 798981,
+      "total": 8788793,
+      "stress": 9015778
     },
     {
       "id": "B",
       "name": "보유·무상대여 가정",
       "groups": [
-        3924260,
+        3709676,
         1600000,
-        1250000,
+        1248318,
         350000
       ],
-      "subtotal": 7124260,
-      "tax": 712426,
-      "total": 7836686,
-      "stress": 8058860
+      "subtotal": 6907994,
+      "tax": 690800,
+      "total": 7598794,
+      "stress": 7785978
     },
     {
       "id": "C",
       "name": "H1 제작 유보·전지 재사용",
       "groups": [
-        3604260,
+        3389676,
         1600000,
         0,
         230000
       ],
-      "subtotal": 5434260,
-      "tax": 543426,
-      "total": 5977686,
-      "stress": 6168675
+      "subtotal": 5219676,
+      "tax": 521968,
+      "total": 5741644,
+      "stress": 5909028
     },
     {
       "id": "D",
       "name": "경량 연산 대체품까지 신규",
       "groups": [
-        3924260,
+        3709676,
         1600000,
-        1393910,
+        1387892,
         350000
       ],
-      "subtotal": 7268170,
-      "tax": 726817,
-      "total": 7994987,
-      "stress": 8229692
+      "subtotal": 7047568,
+      "tax": 704757,
+      "total": 7752325,
+      "stress": 7948703
     },
     {
       "id": "E",
       "name": "D + 동일 베어링 국내 구매",
       "groups": [
-        3847460,
+        3632876,
         1600000,
-        1393910,
+        1387892,
         353000
       ],
-      "subtotal": 7194370,
-      "tax": 719437,
-      "total": 7913807,
-      "stress": 8148512
+      "subtotal": 6973768,
+      "tax": 697377,
+      "total": 7671145,
+      "stress": 7867523
     }
   ],
   "boards": {
@@ -913,5 +952,12 @@
     "PHR-4": 204,
     "PHR-8": 4
   },
-  "extra": "R_EXT1"
+  "extra": "R_EXT1",
+  "baselineDate": "2026-12-15",
+  "rates": {
+    "date": "2026-12-18",
+    "USD": 1345.04858,
+    "EUR": 1439.74,
+    "link": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+  }
 }
