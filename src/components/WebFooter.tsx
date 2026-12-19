@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "../styles/components/WebFooter.module.css";
+import { PUBLIC_BUSINESS, PUBLIC_BUSINESS_REGISTRY_URL } from "./publicBusiness";
 
 type TermsType = "service" | "privacy" | "community";
 
@@ -59,18 +60,11 @@ const socialLinks = [
  * An empty value is left out rather than shown blank; fill both numbers in when they are known.
  */
 const BUSINESS = {
-  company: { ko: "주식회사 파사드커넥트", en: "FacadeConnect Co., Ltd." },
-  representative: { ko: "도정민", en: "JungMin Doh" },
-  registrationNumber: "490-88-03095", // 사업자등록번호
+  ...PUBLIC_BUSINESS,
   mailOrderNumber: "", // 통신판매업 신고번호, e.g. "제2025-용인수지-0000호"
-  address: {
-    ko: "경기도 용인시 수지구 수지로342번길 34, 신촌빌딩 4층 A108호",
-    en: "4F A108, Sinchon Building, 34 Suji-ro 342beon-gil, Suji-gu, Yongin-si, Gyeonggi-do, Korea",
-  },
   phone: { display: "010-6854-9906", tel: "+821068549906" },
   email: "support@fcde.app",
   privacy: "dpo@fcde.app",
-  hosting: "GitHub, Inc.",
 };
 
 export default function WebFooter({ lang: providedLanguage }: { lang?: "en" | "ko" }) {
@@ -82,14 +76,13 @@ export default function WebFooter({ lang: providedLanguage }: { lang?: "en" | "k
       localStorage.setItem("termsType", type);
     }
   };
-  const digits = BUSINESS.registrationNumber.replace(/\D/g, "");
   const details: Array<{ label: string; value: React.ReactNode }> = [
     { label: isKorean ? "상호" : "Company", value: BUSINESS.company[lang] },
     { label: isKorean ? "대표" : "CEO", value: BUSINESS.representative[lang] },
     ...(BUSINESS.registrationNumber ? [{
       label: isKorean ? "사업자등록번호" : "Business registration no.",
       value: <>{BUSINESS.registrationNumber}
-        <a className={styles.verify} href={`https://www.ftc.go.kr/bizCommPop.do?wrkr_no=${digits}`} target="_blank" rel="noopener noreferrer">
+        <a className={styles.verify} href={PUBLIC_BUSINESS_REGISTRY_URL} target="_blank" rel="noopener noreferrer">
           {isKorean ? "사업자정보 확인" : "Verify"}
         </a></>,
     }] : []),

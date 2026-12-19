@@ -29,19 +29,6 @@
   line-height:1.72;
   text-wrap:pretty;
 }
-.brief .contact {
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  min-height:44px;
-  color:var(--ink);
-  font-size:15px;
-  font-weight:560;
-  text-underline-offset:.28em;
-  scroll-margin-top:calc(var(--bar) + 22px);
-}
-.brief .contact:hover {text-decoration:underline}
-.contact svg {flex:none;color:var(--muted)}
 .design {margin-top:20px}
 .brief .designTrigger {
   display:inline-flex;

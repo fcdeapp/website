@@ -21,6 +21,7 @@ import Journey from "./_components/Journey";
 import Latest from "./_components/Latest";
 import Intro from "./_components/Intro";
 import ForMovers from "./_components/ForMovers";
+import DeulsoFooter from "./_components/DeulsoFooter";
 import ResearchDock from "./_components/ResearchDock";
 import Evolution from "./_components/Evolution";
 import Scenarios104 from "./_components/Scenarios104";
@@ -460,21 +461,7 @@ export default function Page() {
           </a>
         </section>
       </main>
-      <footer className={s.footer}>
-        <a className={s.wordmark} aria-label="들소 · DEULSO ROBOTICS" href="/modular-robot/">
-          <img src="/modular-robot/deulso-logo.svg" width="48" height="30" alt="" />
-          <span className={s.brandName}>DEULSO<span>ROBOTICS</span></span>
-        </a>
-        <p>
-          주식회사 파사드커넥트
-          <br />
-          {lang === "ko" ? "가구 운반 로봇 연구" : "Furniture transport research"}
-        </p>
-        <small>
-          시뮬레이션 및 설계 검토 단계
-          <br />© {new Date().getFullYear()} FacadeConnect Co., Ltd.
-        </small>
-      </footer>
+      <DeulsoFooter lang={lang} />
     </div>
     </MotionConfig>,
     lang,

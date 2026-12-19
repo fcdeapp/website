@@ -697,21 +697,6 @@
   background: #efefef;
   transform: translateY(-5px);
 }
-.footer {
-  border-top: 1px solid var(--rule);
-  max-width: 1600px;
-  margin: auto;
-  padding: 40px 5%;
-  display: flex;
-  gap: 50px;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.footer p,
-.footer small {
-  font-size: 11px;
-  color: var(--muted);
-}
 .menuButton {
   width: 44px;
   height: 44px;
@@ -1172,18 +1157,6 @@
   .closing > a {
     width: 60px;
     height: 60px;
-  }
-  .footer {
-    padding: 30px 6%;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-  .footer .wordmark {
-    width: 100%;
-  }
-  .footer p,
-  .footer small {
-    font-size: 10px;
   }
   .details {
     padding: 20px 6% 50px;

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {ArrowUpRight, ChevronDown, Plus} from "lucide-react";
+import {ChevronDown, Plus} from "lucide-react";
 import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
 import {useRef, useState} from "react";
 import {popPanel} from "./Motion";
@@ -14,19 +14,9 @@ export default function ForMovers({en}:{en:boolean}) {
   const designToggle=useRef<HTMLButtonElement>(null);
   const reduce=useReducedMotion();
   const t=(ko:string,english:string)=>en?english:ko;
-  const subject=t("들소 현장 도입 상담","Deulso field adoption enquiry");
-  const message=t(
-    "업체명 및 담당자\n작업 지역\n주로 옮기는 가구\n도움이 필요한 작업 구간\n회신 방법",
-    "Company and contact\nService area\nFurniture you frequently move\nTasks you would like help with\nPreferred reply method",
-  );
-  const contact="mailto:tommydoh@fcde.app?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
   const lang=en?"?lang=en":"";
 
   return <section id="for-movers" className={c.brief} aria-label={t("이사업체 안내","For movers")}>
-    <a id="crew-comparison" className={c.contact} href={contact}>
-      {t("상담하기","Contact us")}<ArrowUpRight size={16} aria-hidden="true" />
-    </a>
-
     <div className={c.resources}>
       <button type="button" aria-expanded={resourcesOpen} aria-controls="movers-resources" onClick={()=>setResourcesOpen(open=>!open)}>
         {t("도입 검토 자료","Field trial resources")}<Plus size={18} aria-hidden="true" />
