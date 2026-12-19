@@ -1,5 +1,6 @@
 "use client";
 
+import {HistoricalStatus} from "./HistoricalReview";
 import {useEffect,useState} from "react";
 import data from "../_data/v1217.json";
 import {crossingPhase} from "./Study1216";
@@ -79,7 +80,7 @@ export default function Study1217({en}:{en:boolean}){
         <div className={c.inputs}><label>{t("시험 조건","Trial condition")} <select value={trial.id} onChange={e=>select(e.target.value)}>
           {data.rows.map(row=><option key={row.id} value={row.id}>{label(row.id)}</option>)}
         </select></label></div>
-        <div className={c.info}><strong>{label(trial.status)}</strong><span>{trial.passed?t("예상 결과 재현","Expected result reproduced"):t("예상 결과와 다름","Result differs from expectation")}</span></div>
+        <div className={c.info}><HistoricalStatus compact group="v1217-fixture" id={trial.id} en={en}/><strong>{t("당시","Original")}: {label(trial.status)}</strong><span>{trial.passed?t("예상 결과 재현","Expected result reproduced"):t("예상 결과와 다름","Result differs from expectation")}</span></div>
         <div className={c.info}>
           <span>{t("객실 깊이","Cabin depth")} {mm(depth)}</span>
           {envelope!==null&&<span>{t("기립한 조립체 길이","Upright assembly length")} {mm(envelope)}</span>}

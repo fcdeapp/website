@@ -71,7 +71,7 @@ export default function DriveReport({en,drive,clock,jump,pause,gaps,alignment,la
       <summary>{t("구간별 오차와 정지 기록","Stage errors and stops")} ({rows.length})</summary>
       <label className={s.limit}>{t("허용 위치 오차","Position tolerance")}
         <input type="number" min="0" step="any" inputMode="decimal" placeholder={t("직접 입력","Set limit")} value={limit} onChange={e=>edit(e.target.value)}/> mm
-        {Number.isFinite(tolerance)&&<span>{t("최대 오차 초과","Stages above limit")} {above.length}/{rows.filter(r=>r.rms!==null).length}</span>}
+        {Number.isFinite(tolerance)&&<span>{t("당시 추종 기준 초과 · 진단","Above original tracking threshold · diagnostic")} {above.length}/{rows.filter(r=>r.rms!==null).length}</span>}
       </label>
       <table>
         <thead><tr><th>{t("구간","Stage")}</th><th>RMS</th><th>{t("최대 위치 오차","Peak position")}</th><th>{t("최대 각도차","Peak angle")}</th></tr></thead>

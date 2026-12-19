@@ -6,6 +6,7 @@ import sites059 from "../_data/sites059.json";
 import {names as siteNames} from "../_data/siteNames";
 import {crossingPhase} from "./Study1216";
 import StudyView from "./StudyView";
+import {HistoricalStatus} from "./HistoricalReview";
 import c from "./study.module.css";
 import f from "./study1218.module.css";
 import g from "./study1219.module.css";
@@ -111,9 +112,10 @@ function PlanTrace({trace,row,en}:{trace:Trace;row:MoveRow;en:boolean}){
     </svg>
     <figcaption>{groups.map(([k])=><span key={k}><i style={{background:tone[k]}}/>{({pickup:t("바닥에서 들기","Pickup"),route:t("세대 → 승강기","Unit to lift"),car:t("승강기 하강","Car ride"),exit:t("하차·진입","Exit and approach"),put:t("내려놓기","Put-down")} as Record<string,string>)[k]}</span>)}
       <span>{t("회색 실선 · 저장 경로, 회색 점선 · 계획한 하차 경로, 색 선 · 실제 짐 중심. 동그라미는 출발, 네모는 내려놓을 자리입니다. 두 층은 같은 평면에 겹쳐 그렸습니다.","Grey solid · stored route, grey dashed · planned exit, coloured · the item centre as simulated. Circle · pickup, square · put-down. Both floors are drawn on one plan.")}</span>
+      <span><HistoricalStatus compact group="v1219-moves" id={row.key} en={en}/></span>
       <span>{t(
-        `${row.passed?"통과":"실패"} · 승강기 하강 ${of(row.dropM,"m",1)} · 운반 중 최대 기울기 ${of(row.tilt,"°",2)} · 최대 밀림 ${of(row.slip,"mm")}`,
-        `${row.passed?"Passed":"Failed"} · car ride ${of(row.dropM,"m",1)} · max carried tilt ${of(row.tilt,"°",2)} · max slip ${of(row.slip,"mm")}`
+        `당시 ${row.passed?"통과":"실패"} · 승강기 하강 ${of(row.dropM,"m",1)} · 운반 중 최대 기울기 ${of(row.tilt,"°",2)} · 최대 밀림 ${of(row.slip,"mm")}`,
+        `Original ${row.passed?"pass":"fail"} · car ride ${of(row.dropM,"m",1)} · max carried tilt ${of(row.tilt,"°",2)} · max slip ${of(row.slip,"mm")}`
       )}</span>
       {row.stop?.error_mm!==undefined&&<span>{t(`정지 시 추종 오차 ${row.stop.error_mm.toFixed(2)} mm`,`Tracking error at stop ${row.stop.error_mm.toFixed(2)} mm`)}</span>}
     </figcaption>
@@ -223,8 +225,8 @@ export default function Study1219({en}:{en:boolean}){
             <th scope="row">{site(s)}</th><td>{x.pairs}</td><td>{x.planned}</td><td>{x.census[0]}/{x.census[1]}</td><td>{x.repeat[0]}/{x.repeat[1]}</td>
             <td>{Object.entries(x.notRun).map(([k,n])=>`${pick(notRun[k])??k} ${n}`).join(", ")||"–"}</td></tr>})}</tbody>
         </table></div>
-        <p>{t(`${moves.runs}건 중 통과 ${moves.passed}건, 실패 ${moves.runs-moves.passed}건입니다. 실패 건수는 정지 또는 판정 기준이 충족되지 않은 단계로 집계했습니다.`,
-          `Of ${moves.runs} runs, ${moves.passed} passed and ${moves.runs-moves.passed} failed. Counts use the stop or the phase where a criterion was missed.`)}</p>
+        <p>{t(`당시 ${moves.runs}건 중 통과 ${moves.passed}건, 실패 ${moves.runs-moves.passed}건으로 집계했습니다. 새 구간별 판정은 위 색상표에 있습니다.`,
+          `Originally, ${moves.passed} of ${moves.runs} passed and ${moves.runs-moves.passed} failed. Revised stage verdicts are in the colour matrix above.`)}</p>
         <ul className={g.list}>{moves.failures.map(x=><li key={x.phase+x.cause}>{pick(movePhase[x.phase])??x.phase} · {pick(moveCause[x.cause])??x.cause} {x.keys.length}{t("건","")}</li>)}</ul>
         <label className={c.switcher}>{t("연속 이사 리플레이","Continuous move replay")}
           <select value={traceKey} onChange={event=>{setTrace(null);setTraceError(false);setTraceKey(event.currentTarget.value);}}>
@@ -288,7 +290,7 @@ export default function Study1219({en}:{en:boolean}){
           "With plates the rig crossed 30 mm sills. From 35 mm the plate lifts it to within 25 mm of a 2.20 m door head, and it stopped safely before the door. With a 2.25 m door 40 mm also passed. The car wedge covered a car 40 mm low and 30 mm high. At 40 mm high it stopped for the same reason (it passed with a 2.25 m door)."
         )}</p>
         <div ref={stage} className={f.stage}>
-          <div className={c.info}><strong>{pick(condition.name)}</strong><span data-verdict={trial.passed?verdictOf({...condition,passed:condition.runs}):"failed"} className={f.verdict}>{label(trial.status)}</span>
+          <div className={c.info}><strong>{pick(condition.name)}</strong><span data-verdict={trial.passed?verdictOf({...condition,passed:condition.runs}):"failed"} className={f.verdict}>{t("당시","Original")}: {label(trial.status)}</span><HistoricalStatus compact group="v1219-fixture" id={trial.key} en={en}/>
             {condition.replays.length>1&&condition.replays.map(k=>{const row=rig.replays.find(x=>x.key===k)!;
               return <button type="button" key={k} className={f.seed} aria-pressed={k===trial.key} onClick={()=>select(k)}>{t("시드","Seed")} {row.seed} · {row.passed?t("통과","passed"):t("실패","failed")}</button>})}
           </div>

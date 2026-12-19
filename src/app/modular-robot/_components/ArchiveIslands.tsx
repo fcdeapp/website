@@ -13,9 +13,10 @@ export function ArchiveItem(props: ArchiveItemProps) { return <>{props.children}
  * Past records, two layers deep: one quiet island opens a tray of record islands, and each of those
  * opens its panel. Menu links into a record open both layers, then scroll once the panel has settled.
  */
-export default function ArchiveIslands({ children, title, closeLabel }: { children: ReactNode; title: string; closeLabel: string }) {
+export default function ArchiveIslands({ children, title, closeLabel, nested=false }: { children: ReactNode; title: string; closeLabel: string; nested?: boolean }) {
   const items = Children.toArray(children).filter(isValidElement).map((c) => (c as ReactElement<ArchiveItemProps>).props);
-  const [open, setOpen] = useState(false);
+  const containerId=nested?"past-archive-details":"research-archive";
+  const [open, setOpen] = useState(nested);
   const [active, setActive] = useState<string | null>(null);
   const reduce = useReducedMotion();
   const buttons = useRef(new Map<string, HTMLButtonElement>());
@@ -31,7 +32,7 @@ export default function ArchiveIslands({ children, title, closeLabel }: { childr
   useEffect(() => {
     const reveal = () => {
       const target = location.hash.slice(1);
-      if (target === "research-archive") { setOpen(true); return; }
+      if (target === containerId) { setOpen(true); return; }
       const item = itemsRef.current.find((i) => i.id === target || i.targets?.includes(target));
       if (!item) return;
       setOpen(true);
@@ -45,30 +46,32 @@ export default function ArchiveIslands({ children, title, closeLabel }: { childr
     addEventListener("robot-reveal", reveal);
     reveal();
     return () => { removeEventListener("hashchange", reveal); removeEventListener("robot-reveal", reveal); };
-  }, [scrollToPending]);
+  }, [containerId,scrollToPending]);
   const selected = open ? items.find((i) => i.id === active) : undefined;
   const closeRecord = () => { const previous = active; setActive(null); if (previous) buttons.current.get(previous)?.focus(); };
   const toggleTray = () => { if (open) setActive(null); setOpen(!open); };
   return (
     <section
-      id="research-archive"
+      id={containerId}
       className={s.archiveShelf}
+      data-archive-nested={nested || undefined}
       aria-label={title}
       onKeyDown={(e) => {
         if (e.key !== "Escape") return;
-        if (active) closeRecord();
+        if (nested && !active) return;
+        if (active) { e.stopPropagation(); closeRecord(); }
         else if (open) { setOpen(false); opener.current?.focus(); }
       }}
     >
       <div className={s.archiveOpener}>
-        <button ref={opener} type="button" className={s.archiveToggle} aria-expanded={open} aria-controls="research-archive-tray" onClick={toggleTray}>
+        <button ref={opener} type="button" className={s.archiveToggle} aria-expanded={open} aria-controls={containerId+"-tray"} onClick={toggleTray}>
           {title}<ChevronDown size={19} aria-hidden="true" />
         </button>
       </div>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div key="tray" id="research-archive-tray" className={s.archiveTray} {...popTray(reduce)}>
-            <motion.div className={s.roundTriggers} variants={{ show: { transition: { staggerChildren: reduce ? 0 : 0.05, delayChildren: reduce ? 0 : 0.04 } } }} initial="hidden" animate="show">
+          <motion.div key="tray" id={containerId+"-tray"} className={s.archiveTray} {...popTray(reduce)}>
+            <motion.div className={s.roundTriggers} data-archive-count={items.length} variants={{ show: { transition: { staggerChildren: reduce ? 0 : 0.05, delayChildren: reduce ? 0 : 0.04 } } }} initial="hidden" animate="show">
               {items.map((item) => (
                 <motion.button
                   key={item.id}

@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { popPanel } from "./Motion";
 import s from "./SimulationTrials.module.css";
+import HistoricalReview, {HistoricalStatus} from "./HistoricalReview";
 
 function Record({ id, engine, title, status, children, active, onToggle }: {
   id: string; engine: string; title: string; status: string; children: ReactNode; active: boolean; onToggle: () => void;
@@ -38,27 +39,32 @@ export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
     ["arrival", t("도착층 반입", "Delivery floor"), 31],
   ] as const;
   const rows = [
-    [t("현재 모델", "Original port"), "1.18 s", "60.1 mm"],
-    [t("고정띠 접촉 복구", "Strap contact restored"), "1.33 s", "61.6 mm"],
-    [t("솔버 반복 255/32 · 마찰 2배", "Solver iterations 255/32 · 2× friction"), "0.69 s", "60 mm"],
-    [t("접촉 강성 10⁵ N/m", "Contact stiffness 10⁵ N/m"), "0.12 s", t("바퀴 접촉으로 중단", "Wheel contact stop")],
-    [t("접촉 강성 10⁶ / 10⁷ N/m", "Contact stiffness 10⁶ / 10⁷ N/m"), "1.15 / 1.16 s", "61 mm"],
+    ["drive-original",t("현재 모델", "Original port"), "1.18 s", "60.1 mm"],
+    ["drive-contact-fixed",t("고정띠 접촉 복구", "Strap contact restored"), "1.33 s", "61.6 mm"],
+    ["solver-friction",t("솔버 반복 255/32 · 마찰 2배", "Solver iterations 255/32 · 2× friction"), "0.69 s", "60 mm"],
+    ["stiffness-1e5",t("접촉 강성 10⁵ N/m", "Contact stiffness 10⁵ N/m"), "0.12 s", t("바퀴 접촉으로 중단", "Wheel contact stop")],
+    ["stiffness-1e6",t("접촉 강성 10⁶ N/m", "Contact stiffness 10⁶ N/m"), "1.15 s", "61 mm"],
+    ["stiffness-1e7",t("접촉 강성 10⁷ N/m", "Contact stiffness 10⁷ N/m"), "1.16 s", "61 mm"],
   ];
   return <article className={s.trials}>
     <header className={s.header}>
       <h4>{t("F038 세탁기 운반", "F038 washer transport")}</h4>
       <p>{t("방배그랑자이 → 한남더힐 · v1.2.22 · 2026.12.19", "Bangbae Grand Xi → Hannam The Hill · v1.2.22 · 19 Dec 2026")}</p>
     </header>
+    <HistoricalReview en={lang==="en"} defaultGroup="f038"/>
     <Record id="trial-mujoco" engine="MuJoCo" title={t("한남 승강기 반입", "Hannam elevator entry")}
       status={t("물리 시험 · 작업자 보조 조건 통과", "Physics run · passed with operator assistance")} {...choice("mujoco")}>
+      <p><HistoricalStatus group="f038" id="hannam-original" en={lang==="en"}/></p>
       <dl className={s.facts}><div><dt>{t("출입문 부재 최소 여유", "Minimum door clearance")}</dt><dd>51.2 mm</dd></div>
       <div><dt>{t("승강기 내부 바닥 지지", "Cabin floor support")}</dt><dd>{t("672 제어 주기", "672 control ticks")}</dd></div></dl>
       <p>{t("같은 경로에서 카문 쪽 벽을 60mm 안으로 옮기자 세탁기가 벽과 접촉했습니다. 제어기는 약 813N에서 정지했습니다.", "Moving the wall beside the cab door 60 mm inward led to a washer–wall contact. The controller stopped at about 813 N.")}</p>
       <p>{t("별도 상·하차 시험: 정차한 5톤 트럭에서 상차, 5초 정차, 하차를 이어서 계산했습니다.", "Separate loading test: a stationary 5-ton truck, followed through loading, a five-second stop, and unloading.")}</p>
+      <p>{t("벽 대조","Wall comparison")}: <HistoricalStatus compact group="f038" id="hannam-wall-minus60" en={lang==="en"}/> · {t("정차 트럭","Stationary truck")}: <HistoricalStatus compact group="f038" id="stationary-truck" en={lang==="en"}/></p>
     </Record>
     <Record id="trial-usd" engine="Isaac Sim · USD" title={t("방배→한남 자세 재생", "Bangbae–Hannam pose replay")}
       status={t("원본 6,591개 중 165개 자세 렌더링", "165 of 6,591 poses rendered")} {...choice("usd")}>
       <p>{t("MuJoCo 자세 기록을 USD로 옮긴 뒤 위치와 방향을 다시 읽었습니다. 위치 차이는 0mm, 각도 차이는 최대 0.004°였습니다.", "After transferring the MuJoCo poses to USD, readback showed 0 mm position error and at most 0.004° of angular error.")}</p>
+      <p><HistoricalStatus group="f038" id="usd-replay" en={lang==="en"}/></p>
       <div className={s.shots} aria-label={t("재생 장면 선택", "Replay frame selection")}>
         {captures.map(([key,label])=><button type="button" key={key} aria-pressed={key===captures[frame][0]} onClick={()=>setFrame(captures.findIndex(c=>c[0]===key))}>{label}</button>)}
       </div>
@@ -71,8 +77,8 @@ export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
     <Record id="trial-physx" engine="Isaac Sim · PhysX" title={t("한남 반입 주행: 고정띠 접촉 전후", "Hannam entry: strap contact A/B")}
       status={t("물리 시험 · 두 주행 모두 중단", "Physics run · both drives stopped")} {...choice("physx")}>
       <p>{t("고정띠로 묶인 부품 사이의 접촉을 복구하자 0.6초 정지 시험의 최대 추종 오차가 21.5→9.2mm로 줄었습니다. 주행 중에는 수정 전후 모두 오차가 60mm를 넘어 멈췄습니다.", "Restoring contact between strap-connected bodies reduced peak tracking error in the 0.6-second hold from 21.5 to 9.2 mm. Both drives stopped after tracking error exceeded 60 mm.")}</p>
-      <table className={s.table}><thead><tr><th scope="col">{t("시험 조건", "Trial condition")}</th><th scope="col">{t("중단 시점", "Time to stop")}</th><th scope="col">{t("오차·중단 사유", "Error or stop reason")}</th></tr></thead>
-        <tbody>{rows.map(([condition,time,result])=><tr key={condition}><th scope="row">{condition}</th><td>{time}</td><td>{result}</td></tr>)}</tbody>
+      <table className={s.table}><thead><tr><th scope="col">{t("시험 조건", "Trial condition")}</th><th scope="col">{t("중단 시점", "Time to stop")}</th><th scope="col">{t("당시 오차·중단 기록", "Original error or stop record")}</th></tr></thead>
+        <tbody>{rows.map(([id,condition,time,result])=><tr key={id}><th scope="row">{condition}</th><td>{time}</td><td>{result}</td></tr>)}</tbody>
       </table>
     </Record>
   </article>;

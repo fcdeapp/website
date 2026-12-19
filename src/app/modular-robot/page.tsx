@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import ArchiveIslands, { ArchiveItem } from "./_components/ArchiveIslands";
 import SimulationTrials from "./_components/SimulationTrials";
+import PastSiteResults from "./_components/PastSiteResults";
 import Apartments from "./_components/Apartments";
 import Journey from "./_components/Journey";
 import Latest from "./_components/Latest";
@@ -141,6 +142,12 @@ export default function Page() {
         <ResearchDock lang={lang} pair={pair} onScene={(site,frame)=>setScene(prev=>({site,frame,revision:(prev?.revision??0)+1}))}/>
         <ArchiveIslands title={lang === "ko" ? "개발 기록" : "Development log"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
         <ArchiveItem id="simulation-trials" icon={<FlaskConical size={21} strokeWidth={1.4} />} label={lang === "ko" ? "시뮬레이션 시험" : "Simulation trials"} caption="MuJoCo · Isaac Sim"><SimulationTrials lang={lang} /></ArchiveItem>
+        <ArchiveItem id="past-records"
+          targets={["version-history","archive104","archive103","site-records","apartments","archive102","system","motion-v102","evidence","development","collaboration"]}
+          icon={<History size={21} strokeWidth={1.4} />} label={lang === "ko" ? "과거 기록" : "Past records"}
+          caption={lang === "ko" ? "단지별 시험 · 설계" : "Site trials · designs"}>
+        <PastSiteResults en={lang === "en"} />
+        <ArchiveIslands title={lang === "ko" ? "이전 상세 기록" : "Archived trial details"} closeLabel={lang === "ko" ? "닫기" : "Close"} nested>
         <ArchiveItem id="version-history" icon={<History size={21} strokeWidth={1.4} />} label="1.0.5–1.1.5" caption={lang === "ko" ? "설계 변화와 3D 재생" : "Design changes and 3D replays"}><Evolution lang={lang} archived /></ArchiveItem>
         <ArchiveItem id="archive104" icon={<Route size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.4 시험" : "1.0.4 trials"} caption={lang === "ko" ? "창문 반출" : "Window exit"}><Scenarios104 lang={lang} /></ArchiveItem>
         <ArchiveItem id="archive103" icon={<Layers size={21} strokeWidth={1.4} />} label={lang === "ko" ? "1.0.3 운반" : "1.0.3 transport"} caption={lang === "ko" ? "건물 주행" : "Building runs"}><Latest lang={lang} /></ArchiveItem>
@@ -441,6 +448,8 @@ export default function Page() {
           </aside>
         </section>
         <Details lang={lang} />
+        </ArchiveItem>
+        </ArchiveIslands>
         </ArchiveItem>
         </ArchiveIslands>
         </section>

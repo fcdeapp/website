@@ -1,5 +1,6 @@
 "use client";
 
+import {HistoricalStatus} from "./HistoricalReview";
 import {useEffect,useState} from "react";
 import data from "../_data/v1216.json";
 import {fasteningPhase} from "./Study1215";
@@ -86,7 +87,7 @@ export default function Study1216({en}:{en:boolean}){
             {data.rows.map(row=><option key={row.id} value={row.id}>{label(row.id)}</option>)}
           </select></label>
         </div>
-        <div className={c.info}><strong>{label(trial.status)}</strong><span>{trial.passed?t("예상 결과 재현","Expected result reproduced"):t("예상 결과와 다름","Result differs from expectation")}</span></div>
+        <div className={c.info}><HistoricalStatus compact group="v1216-fixture" id={trial.id} en={en}/><strong>{t("당시","Original")}: {label(trial.status)}</strong><span>{trial.passed?t("예상 결과 재현","Expected result reproduced"):t("예상 결과와 다름","Result differs from expectation")}</span></div>
         {trial.id==="f003_crossing_r05"&&<p>{t("장애물의 최대 외곽 크기를 상자로 표현하고, 원본 이동을 시험대 좌표에 배치했습니다.","A box represents the obstacle's maximum dimensions and follows the source motion in the fixture's coordinate system.")} <a href={data.obstacle.drive_url}>{data.obstacle.dataset} {data.obstacle.version} · {data.obstacle.clip}</a></p>}
         <StudyView key={trial.asset} asset={trial.asset} en={en} label={t("H1과 침대의 승강기 통과 시험","H1 and bed lift crossing trial")}
           duration={trial.duration} compact phaseLabel={label}

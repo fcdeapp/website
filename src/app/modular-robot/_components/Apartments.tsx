@@ -1,4 +1,5 @@
 "use client";
+import {HistoricalStatus} from "./HistoricalReview";
 import {useEffect,useState} from "react";
 import Apartment3D from "./Apartment3D";
 import {Play,Pause,RotateCcw,Plus,Minus} from "lucide-react";
@@ -24,7 +25,7 @@ export default function Apartments({lang}:{lang:"ko"|"en"}) {
  {error&&<div role="alert"><p>{en?"Unable to load results.":"시험 기록을 불러오지 못했습니다."}</p><button onClick={()=>setRetry(x=>x+1)}>{en?"Retry":"다시 불러오기"}</button></div>}
  {data&&<div className={s.apartmentDetail}>
  <h3>{en?selected.replaceAll('_',' '):data.name}</h3>
- <div className={s.filter}>{data.cases.map(c=><button key={c.furniture} aria-pressed={c.furniture===furniture} onClick={()=>choose(c.furniture)}>{names[c.furniture]} · {status(c.status)}</button>)}</div>
+ <div className={s.filter}>{data.cases.map(c=><button key={c.furniture} aria-pressed={c.furniture===furniture} onClick={()=>choose(c.furniture)}>{names[c.furniture]} · <HistoricalStatus compact group={"apt-"+selected} id={c.furniture} en={lang==="en"}/> · {lang==="en"?"Original":"당시"}: {status(c.status)}</button>)}</div>
  {current&&<>
  <div className={s.apartmentLayout}>
  <div className={s.replayStage}>

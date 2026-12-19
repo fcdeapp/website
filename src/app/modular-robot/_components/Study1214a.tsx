@@ -1,5 +1,6 @@
 "use client";
 
+import {HistoricalStatus} from "./HistoricalReview";
 import {useEffect,useState} from "react";
 import data from "../_data/v1214a.json";
 import {names} from "../_data/siteNames";
@@ -107,7 +108,7 @@ export default function Study1214a({en,compact=false}:{en:boolean;compact?:boole
           {data.rows.map(trial=><option key={trial.id} value={trial.id}>{label(trial.id)}</option>)}
         </select></label>
         <div className={c.info}>
-          <strong>{label(row.status)}</strong>
+          <HistoricalStatus compact group="v1214a-fixture" id={row.id} en={en}/><strong>{t("당시","Original")}: {label(row.status)}</strong>
           <span>{row.passed?t("예상 결과 일치","Matched expected outcome"):t("예상 결과 미달","Missed expected outcome")}</span>
           <span>{row.frames.toLocaleString("en-US")} {t("기록 자세","recorded poses")}</span>
           {row.metrics.deck_x_m!=null&&<span>{t("시험대 이동","Platform travel")} {row.metrics.deck_x_m.toFixed(2)} m</span>}

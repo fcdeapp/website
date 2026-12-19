@@ -1,5 +1,6 @@
 "use client";
 
+import {HistoricalStatus} from "./HistoricalReview";
 import {useEffect,useState} from "react";
 import data from "../_data/v1215.json";
 import StudyView from "./StudyView";
@@ -81,7 +82,7 @@ export default function Study1215({en}:{en:boolean}){
         <label>{t("시험 조건","Trial condition")} <select value={trial.id} onChange={e=>select(e.target.value)}>
           {data.rows.map(row=><option key={row.id} value={row.id}>{label(row.id)}</option>)}
         </select></label>
-        <div className={c.info}><strong>{label(trial.status)}</strong><span>{trial.passed?t("시험 기준 충족","Expected result confirmed"):t("시험 기준 미달","Unmet trial criterion")}</span></div>
+        <div className={c.info}><HistoricalStatus compact group="v1215-fixture" id={trial.id} en={en}/><strong>{t("당시","Original")}: {label(trial.status)}</strong><span>{trial.passed?t("시험 기준 충족","Expected result confirmed"):t("시험 기준 미달","Unmet trial criterion")}</span></div>
         <p>{t("시험대를 사용한 연속 MuJoCo 시험입니다. 체결 단계는 부품 근접 화면으로 재생하며, 전체 경로 버튼으로 시험대 전체를 볼 수 있습니다.","One continuous MuJoCo fixture trial. Fastening phases open in close-up. Select Overview to see the full fixture.")}</p>
         <StudyView key={trial.asset} asset={trial.asset} en={en} label={t("H1과 웨빙 체결 장치","H1 and webbing fasteners")}
           duration={trial.duration} compact phaseLabel={label}

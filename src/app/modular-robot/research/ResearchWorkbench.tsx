@@ -13,6 +13,7 @@ import Study1215 from "../_components/Study1215";
 import Study1216 from "../_components/Study1216";
 import Study1218 from "../_components/Study1218";
 import Study1219 from "../_components/Study1219";
+import HistoricalReview from "../_components/HistoricalReview";
 import Study1220 from "../_components/Study1220";
 import Study1217 from "../_components/Study1217";
 import AiCopilotPane, { type AttachedFileItem } from "./AiCopilotPane";
@@ -479,6 +480,7 @@ export default function ResearchWorkbench() {
               <h2 id="research-records-heading">{t("시험 기록", "Test records")}</h2>
               <p>{t("최근 버전부터 정리했습니다. 각 기록에서 사용한 모형과 시험 조건을 확인할 수 있습니다.", "Most recent first, with the model and conditions used in each test.")}</p>
             </div>
+            <HistoricalReview en={en}/>
             <ul className={s.versionIndex} aria-label={t("버전으로 이동", "Jump to a release")}>
               <li><a href="#v1220">1.2.20</a></li>
               <li><a href="#v1219">1.2.19</a></li>

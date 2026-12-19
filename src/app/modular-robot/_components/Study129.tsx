@@ -4,6 +4,7 @@ import {useEffect,useState} from "react";
 import summary from "../_data/v129.json";
 import {names} from "../_data/siteNames";
 import StudyView from "./StudyView";
+import {HistoricalStatus,v129HistoryGroup} from "./HistoricalReview";
 import c from "./study.module.css";
 import z from "./study129.module.css";
 
@@ -83,7 +84,7 @@ export default function Study129({en,initialSite="towerpalace",scoutOnly=false}:
         {t("은마 보행자 접촉 사례","Eunma pedestrian contact")}
       </button>}
     </div>
-    <p className={z.outcome} aria-live="polite"><strong>{status(run)}</strong> · {run.seconds.toFixed(2)} s
+    <p className={z.outcome} aria-live="polite"><HistoricalStatus compact group={v129HistoryGroup(topic,run.method,run.distance)} id={run.asset} en={en}/> · {t("당시","Original")}: {status(run)} · {run.seconds.toFixed(2)} s
       {run.samples>1&&<> · {t("종료 시 목표 오차","Final target error")} {run.error.toLocaleString(en?"en-US":"ko-KR")} mm</>}
       {sweep&&<> · {t("같은 출발 조건에서","Same start")} {cell.filter(r=>r.passed).length}/{cell.length} {t("곳 통과","lifts passed")}</>}
       {transfer&&<> · {describe(run)}</>}
@@ -95,7 +96,7 @@ export default function Study129({en,initialSite="towerpalace",scoutOnly=false}:
       t("옷장 F057, 74.81 kg. 마른 바닥에서 열린 승강기로 진입합니다.","Wardrobe F057, 74.81 kg. Dry floor, open lift.")}</p>
     {transfer&&<p>{t("탐색에 성공한 7개 단지의 정지 위치만 이어 썼습니다. 잠실과 목동은 도착 기록이 없습니다. 정면 정렬은 시작 조건이며 회전하는 과정은 시험하지 않았습니다.","Only seven sites had arrivals to transfer. Jamsil and Mokdong had none. Alignment was an initial condition. The turn itself was not tested.")}</p>}
     {sweep?<details className={c.archive}>
-      <summary>{t("출발 위치와 각도별 통과 단지 수","Lifts passed by start position and yaw")} · {distance} m</summary>
+      <summary>{t("당시 출발 위치·각도별 통과 단지 수","Original lift counts by start position and yaw")} · {distance} m</summary>
       <p>{t("가로는 좌우 편차(mm), 세로는 각도(°)입니다. 숫자를 선택하면 해당 조건의 기록을 엽니다. 빈칸은 시험하지 않은 조합입니다.","Columns show lateral offset (mm) and rows show yaw (°). Select a count for that run. Blank cells were not tested.")}</p>
       <div className={c.scroll}><table className={z.matrix}>
         <thead><tr><th>° / mm</th>{offsets.map(x=><th key={x} scope="col">{x}</th>)}</tr></thead>

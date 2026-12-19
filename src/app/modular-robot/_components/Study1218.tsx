@@ -1,5 +1,6 @@
 "use client";
 
+import {HistoricalStatus} from "./HistoricalReview";
 import {useEffect,useMemo,useRef,useState} from "react";
 import data from "../_data/v1218.json";
 import {crossingPhase} from "./Study1216";
@@ -143,7 +144,7 @@ export default function Study1218({en}:{en:boolean}){
           {changed.length?t(`30 mm 기준으로 바꾸면 ${changed.map(x=>x.name[0]).join(", ")}의 판정이 달라집니다.`,`Under the 30 mm rule the verdict changes for: ${changed.map(x=>x.name[1]).join(", ")}.`)
             :t("30 mm 기준으로 바꿔도 달라지는 판정은 없습니다.","No verdict changes under the 30 mm rule.")}</p>
         <div ref={stage} className={f.stage}>
-          <div className={c.info}><strong>{pick(condition.name)}</strong><span data-verdict={trial.passed?verdictOf({...condition,passed:condition.runs}):"failed"} className={f.verdict}>{label(trial.status)}</span>
+          <div className={c.info}><strong>{pick(condition.name)}</strong><span data-verdict={trial.passed?verdictOf({...condition,passed:condition.runs}):"failed"} className={f.verdict}>{t("당시","Original")}: {label(trial.status)}</span><HistoricalStatus compact group={trial.key.startsWith("first__")?"v1218-display":"v1218-fixture"} id={trial.key} en={en}/>
             {condition.replays.length>1&&condition.replays.map(key=>{
               const row=release.replays.find(x=>x.key===key)!;
               return <button type="button" key={key} className={f.seed} aria-pressed={key===trial.key} onClick={()=>select(key)}>{t("시드","Seed")} {row.seed} · {row.passed?t("통과","passed"):t("실패","failed")}</button>;
