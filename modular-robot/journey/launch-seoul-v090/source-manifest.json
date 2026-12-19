@@ -1,0 +1,257 @@
+{
+  "source": "Seoul v0.9.0, OSM and HGT display-only subset",
+  "base_3d_glb_sha256": "e1142fa580e9eaeb0044c49f035ffbef732b5a25a378e8f9659e74c5fed9516e",
+  "existing_published_42m_ground_grid_sha256": "3fb4875927523855a4ecb69757e37eaaeb74fa1c66ae4c91495b0d5925b7db89",
+  "retained_layers": [
+    "01 | OSM height",
+    "02 | Floor-derived height",
+    "03 | Estimated massing",
+    "05 | OSM estimated height",
+    "Land use",
+    "Natural",
+    "Parks",
+    "Terrain",
+    "Transport",
+    "Water"
+  ],
+  "osm_licence": "ODbL 1.0",
+  "source_geometry_units": "Same local projected coordinates, 3D tile centers inherited; no quantization, original selected positions, triangulation and colors preserved.",
+  "scope": "No address records, building registry height enrichments, official road poles or independent canopy or terrain comparison layers.",
+  "compressed_bytes": 10913084,
+  "tiles": {
+    "apgujeong": {
+      "name": "apgujeong.dlsm.gz",
+      "bytes": 1126575,
+      "sha256": "71c4c3266ee96240070262d36606bc565b5ae18519ccd5b82695f218b4d280d0",
+      "uncompressed_sha256": "ff4b52c66a45543ae98f7b9b9dfb5806eac8a5ba4d97da1f297470046a10a413",
+      "center_map": [
+        801.75,
+        232.39
+      ],
+      "center_wgs84": [
+        127.02750418526784,
+        37.53314982196845
+      ],
+      "triangles": {
+        "terrain": 11868,
+        "water": 12639,
+        "detail": 3414,
+        "road": 52179,
+        "green": 6040,
+        "land": 9030,
+        "rail": 1655,
+        "building": 17700
+      },
+      "vertices": 78856,
+      "clip_radius_metres": 1050.0
+    },
+    "bangbae_grand_xi": {
+      "name": "bangbae_grand_xi.dlsm.gz",
+      "bytes": 789786,
+      "sha256": "34b7e1fed007568c537c6617cf873ad54035e3314c1fb17d37fefda6e6006eb1",
+      "uncompressed_sha256": "141de6505c08d48f5bf193cb99bf88fcb5c3bc11634ace4fdd08d38f4f5a45e4",
+      "center_map": [
+        691.3,
+        521.37
+      ],
+      "center_wgs84": [
+        126.99976841517861,
+        37.47558150720284
+      ],
+      "triangles": {
+        "terrain": 11657,
+        "water": 147,
+        "detail": 1283,
+        "green": 14377,
+        "land": 7123,
+        "road": 33620,
+        "building": 11312
+      },
+      "vertices": 53658,
+      "clip_radius_metres": 1050.0
+    },
+    "eunma": {
+      "name": "eunma.dlsm.gz",
+      "bytes": 1217099,
+      "sha256": "89f64d128be254719dd252a872cc6d0aa775eeef3114f453b8a9e438dea45bf8",
+      "uncompressed_sha256": "7d01eabb9b40e79c517929c8f27644255e123885b782c0ac38139d8576713ba3",
+      "center_map": [
+        951.35,
+        410.16
+      ],
+      "center_wgs84": [
+        127.0650711495536,
+        37.49774114003181
+      ],
+      "triangles": {
+        "terrain": 11941,
+        "water": 3773,
+        "detail": 2050,
+        "road": 56708,
+        "green": 6062,
+        "land": 16140,
+        "building": 22818
+      },
+      "vertices": 84203,
+      "clip_radius_metres": 1050.0
+    },
+    "hannam": {
+      "name": "hannam.dlsm.gz",
+      "bytes": 1175202,
+      "sha256": "70708b77ecccc88b295bb75b202fd9579c1cc80c6ae64636fb5d5e14b5cf42c9",
+      "uncompressed_sha256": "bffc917568db86207e8ede1d7321357fc87c76cc541e8f2589bb0eb525afe381",
+      "center_map": [
+        737.55,
+        215.79
+      ],
+      "center_wgs84": [
+        127.01138253348216,
+        37.53645539459446
+      ],
+      "triangles": {
+        "terrain": 11868,
+        "water": 7306,
+        "detail": 3066,
+        "road": 51863,
+        "green": 11097,
+        "land": 13432,
+        "rail": 1371,
+        "building": 14870
+      },
+      "vertices": 80009,
+      "clip_radius_metres": 1050.0
+    },
+    "jamsil": {
+      "name": "jamsil.dlsm.gz",
+      "bytes": 1431768,
+      "sha256": "3da5ea17033cd728c58b3a876d28cbfc06341e09f7081138e72fe6013c9e434a",
+      "uncompressed_sha256": "efad84e3d88cf412ab121be2161e1fcb242c5fde4b929e0515a28522d43faf13",
+      "center_map": [
+        1066.31,
+        319.71
+      ],
+      "center_wgs84": [
+        127.09393945312502,
+        37.515759301092835
+      ],
+      "triangles": {
+        "terrain": 11868,
+        "water": 9938,
+        "detail": 2617,
+        "green": 9465,
+        "land": 16347,
+        "road": 63263,
+        "rail": 1640,
+        "building": 29088
+      },
+      "vertices": 100557,
+      "clip_radius_metres": 1050.0
+    },
+    "mokdong": {
+      "name": "mokdong.dlsm.gz",
+      "bytes": 1232331,
+      "sha256": "eb016179404a098f99fb12984def078cb44598913b3695a4bf3ecc5bb49f8ba2",
+      "uncompressed_sha256": "aa50d22345338ff7125196f1f98e5ef97ec91551f913826604fd6cc2e8f40c2a",
+      "center_map": [
+        163.61,
+        258.66
+      ],
+      "center_wgs84": [
+        126.86725697544642,
+        37.52791835431981
+      ],
+      "triangles": {
+        "terrain": 11868,
+        "detail": 1076,
+        "green": 2752,
+        "land": 13285,
+        "road": 73962,
+        "building": 12076
+      },
+      "vertices": 84058,
+      "clip_radius_metres": 1050.0
+    },
+    "olympic": {
+      "name": "olympic.dlsm.gz",
+      "bytes": 928495,
+      "sha256": "31c84b4c7920478b63ac91fdea9431e2231a7c95b0ba4a658376c2994bdae046",
+      "uncompressed_sha256": "ca72cc50ae4c65ca0ec38bfac39b12936acd2ef17a5897965e43cdc8d087be35",
+      "center_map": [
+        1240.62,
+        315.03
+      ],
+      "center_wgs84": [
+        127.13771149553571,
+        37.5166914657179
+      ],
+      "triangles": {
+        "terrain": 9253,
+        "water": 1873,
+        "detail": 1222,
+        "road": 46765,
+        "green": 13561,
+        "land": 8704,
+        "building": 6776
+      },
+      "vertices": 62717,
+      "clip_radius_metres": 1050.0
+    },
+    "onebailey": {
+      "name": "onebailey.dlsm.gz",
+      "bytes": 1214707,
+      "sha256": "2d06b2591a28d0eb5e97e77676ae2fe288251f2ae02dad0911c259b303b34089",
+      "uncompressed_sha256": "2554cc643b79419746acb736110cfbc517b8f0b96b866a1a476a9405c3139000",
+      "center_map": [
+        685.0,
+        364.67
+      ],
+      "center_wgs84": [
+        126.99818638392861,
+        37.50680355368948
+      ],
+      "triangles": {
+        "terrain": 12006,
+        "water": 9965,
+        "detail": 2157,
+        "road": 55354,
+        "green": 11010,
+        "land": 15375,
+        "building": 15012
+      },
+      "vertices": 83906,
+      "clip_radius_metres": 1050.0
+    },
+    "overview": {
+      "name": "overview.dlsm.gz",
+      "bytes": 763009,
+      "sha256": "a464c1fa4cd905299f39ce3831a0f623ac5cef511e17aab7edabc46f018e590b",
+      "uncompressed_sha256": "c599e701a25e870758d340819283a4a62f9dc6adf66df8b8ecd60199d6b8cb34",
+      "triangles": 75750
+    },
+    "towerpalace": {
+      "name": "towerpalace.dlsm.gz",
+      "bytes": 1034112,
+      "sha256": "81211f09e51d20e0f4cac29869426737cfc5f28c0c528bed06f1980e475f3e51",
+      "uncompressed_sha256": "b293a56017e83feaa14a1b0ec3a3d918272e5ae2010abd1ce6042f5ac42f6e9e",
+      "center_map": [
+        909.92,
+        456.26
+      ],
+      "center_wgs84": [
+        127.05466741071427,
+        37.4885560814235
+      ],
+      "triangles": {
+        "terrain": 11868,
+        "water": 923,
+        "detail": 1414,
+        "green": 9137,
+        "land": 15785,
+        "road": 47049,
+        "building": 16542
+      },
+      "vertices": 71040,
+      "clip_radius_metres": 1050.0
+    }
+  }
+}
