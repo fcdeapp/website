@@ -1,0 +1,68 @@
+.study.study {
+  --line: #dde1e5;
+  --soft: #565f68;
+  color: var(--ink,#1b1b1b);
+  min-width:0;
+  margin: 6px 0 32px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 112px;
+}
+.study * { box-sizing: border-box; }
+.study .head { max-width: 74ch; padding-right: 28px; }
+.study .kicker, .study footer { font-size: 12px; color: var(--soft); letter-spacing:.02em; }
+.study .head h3 { margin: 6px 0 8px; font-weight: 660; font-size:clamp(21px, 2.2vw, 31px); letter-spacing:-.035em; line-height:1.3; }
+.study .head p, .study .readout p, .study .note { margin: 0; color:var(--soft); font-size:14px; }
+.study .views { display:flex; margin:18px 0 20px; gap:clamp(13px,3vw,32px); border-bottom:1px solid var(--line); }
+.study .views button { margin:0 0 -1px; padding:9px 0; cursor:pointer; background:none; border:0; border-bottom:2px solid transparent; font:inherit; font-size:14px; color:var(--soft); }
+.study .views button[aria-pressed="true"] { color:var(--ink); font-weight:660; border-color:currentColor; }
+.study :is(button,summary,select):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.study .pane { max-width: 875px; }
+.study .overview { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.study .overview div { color:var(--soft); font-size:13px; }
+.study .overview b { display:block; font-size:clamp(24px, 3vw, 36px); font-weight:620; letter-spacing:-.04em; line-height:1.25; margin-bottom:4px; color:var(--ink); }
+.study .overview small { color:var(--soft); font-size:.62em; font-weight:450; }
+.study .controls { display:grid; grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr); gap:10px; align-items:end; margin:22px 0 12px; }
+.study .selector { display:block; min-width:0; color:var(--soft); font-size:13px; }
+.study .selector span { position:relative; display:block; margin-top:5px; }
+.study .selector select { -webkit-appearance:none; appearance:none; width:100%; height:44px; padding:0 30px 0 12px; cursor:pointer; font:inherit; font-size:15px; color:var(--ink); border-radius:10px; background:white; border:1px solid #c9cfd5; text-overflow:ellipsis; }
+.study .selector svg { position:absolute; right:10px; top:calc(50% - 7px); pointer-events:none; }
+.study .controls button { display:grid; place-items:center; height:40px; margin-bottom:2px; border:0; background:#eceff1; border-radius:50%; cursor:pointer; }
+.study .controls button:hover { background:#e0e5e8; }
+.study .readout { padding:16px 18px; border-radius:12px; background:#f0f3f5; margin-bottom:10px; }
+.study .readout p { margin-top:4px; color:#343a41; }
+.study .note { font-size:13px; }
+.study h4 { margin:0 0 5px; font-size:17px; font-weight:640; }
+.study .rows { margin:0; }
+.study .rows div { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:14px 0; border-bottom:1px solid var(--line); }
+.study .rows dt,.study .rows dd { font-size:15px; font-weight:600; margin:0; }
+.study .rows dd:last-child { font-size:14px; font-weight:400; grid-column:1/-1; color:var(--soft); }
+.study .alert { color:#9a3b18; font-weight:620; }
+.study details { margin-top:12px; }
+.study summary { color:var(--ink); cursor:pointer; padding-block:5px; font-size:14px; }
+.study .table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; background:none; }
+.study .table :is(th,td) { padding:9px 4px; border-bottom:1px solid var(--line); text-align:right; line-height:1.4; }
+.study .table th:first-child { text-align:left; padding-left:0; }
+.study .table thead th, .study .table small { color:var(--soft); font-weight:450; font-size:13px; }
+.study .table small { display:block; }
+.study footer { margin-top:16px; }
+@media(max-width:600px) {
+  .study.study { scroll-margin-top:120px; }
+  .study .controls { grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr); gap:5px; }
+  .study .controls button { height:34px; margin-bottom:5px; }
+  .study .selector select { font-size:13px; padding:0 21px 0 7px; }
+  .study .selector svg { right:5px; }
+  .study .table :is(th,td), .study .table small { font-size:12px; padding-inline:2px; }
+  .study .overview { gap:9px; }
+  .study .overview div { font-size:12px; }
+  .study .views { gap:15px; }
+  .study .views button { font-size:13px; }
+  .study .readout { padding:13px; }
+  .study .head { padding-right:0; }
+  .study .head p,.study .rows dd:last-child,.study .readout p { font-size:13px; }
+}

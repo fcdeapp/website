@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { popPanel } from "./Motion";
 import s from "./SimulationTrials.module.css";
+import Study1223 from "./Study1223";
 import HistoricalReview, {HistoricalStatus} from "./HistoricalReview";
 
 function Record({ id, engine, title, status, children, active, onToggle }: {
@@ -39,7 +40,7 @@ export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
     ["arrival", t("도착층 반입", "Delivery floor"), 31],
   ] as const;
   const rows = [
-    ["drive-original",t("현재 모델", "Original port"), "1.18 s", "60.1 mm"],
+    ["drive-original",t("기존 모델", "Original port"), "1.18 s", "60.1 mm"],
     ["drive-contact-fixed",t("고정띠 접촉 복구", "Strap contact restored"), "1.33 s", "61.6 mm"],
     ["solver-friction",t("솔버 반복 255/32 · 마찰 2배", "Solver iterations 255/32 · 2× friction"), "0.69 s", "60 mm"],
     ["stiffness-1e5",t("접촉 강성 10⁵ N/m", "Contact stiffness 10⁵ N/m"), "0.12 s", t("바퀴 접촉으로 중단", "Wheel contact stop")],
@@ -47,6 +48,7 @@ export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
     ["stiffness-1e7",t("접촉 강성 10⁷ N/m", "Contact stiffness 10⁷ N/m"), "1.16 s", "61 mm"],
   ];
   return <article className={s.trials}>
+    <Study1223 en={lang==="en"} archive />
     <header className={s.header}>
       <h4>{t("F038 세탁기 운반", "F038 washer transport")}</h4>
       <p>{t("방배그랑자이 → 한남더힐 · v1.2.22 · 2026.12.19", "Bangbae Grand Xi → Hannam The Hill · v1.2.22 · 19 Dec 2026")}</p>

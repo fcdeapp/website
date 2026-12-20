@@ -1,0 +1,727 @@
+{
+  "version": "1.2.23",
+  "sites": [
+    "apgujeong",
+    "bangbae_grand_xi",
+    "eunma",
+    "hannam",
+    "jamsil",
+    "mokdong",
+    "olympic",
+    "onebailey",
+    "towerpalace"
+  ],
+  "directions": [
+    {
+      "from": "apgujeong",
+      "to": "bangbae_grand_xi",
+      "portal": 14,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "apgujeong",
+      "to": "eunma",
+      "portal": 5,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "apgujeong",
+      "to": "hannam",
+      "portal": 12,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "apgujeong",
+      "to": "jamsil",
+      "portal": 9,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "apgujeong",
+      "to": "mokdong",
+      "portal": 11,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "apgujeong",
+      "to": "olympic",
+      "portal": 10,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "apgujeong",
+      "to": "onebailey",
+      "portal": 10,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "apgujeong",
+      "to": "towerpalace",
+      "portal": 14,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "bangbae_grand_xi",
+      "to": "apgujeong",
+      "portal": 14,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "bangbae_grand_xi",
+      "to": "eunma",
+      "portal": 13,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "bangbae_grand_xi",
+      "to": "hannam",
+      "portal": 44,
+      "net": 6,
+      "staged": "PARTIAL_STAGES_ONLY",
+      "kit": true
+    },
+    {
+      "from": "bangbae_grand_xi",
+      "to": "jamsil",
+      "portal": 16,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "bangbae_grand_xi",
+      "to": "mokdong",
+      "portal": 21,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "bangbae_grand_xi",
+      "to": "olympic",
+      "portal": 21,
+      "net": 5,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "bangbae_grand_xi",
+      "to": "onebailey",
+      "portal": 36,
+      "net": 7,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "bangbae_grand_xi",
+      "to": "towerpalace",
+      "portal": 36,
+      "net": 6,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "eunma",
+      "to": "apgujeong",
+      "portal": 5,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "eunma",
+      "to": "bangbae_grand_xi",
+      "portal": 13,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "eunma",
+      "to": "hannam",
+      "portal": 13,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "eunma",
+      "to": "jamsil",
+      "portal": 10,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "eunma",
+      "to": "mokdong",
+      "portal": 10,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "eunma",
+      "to": "olympic",
+      "portal": 12,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "eunma",
+      "to": "onebailey",
+      "portal": 13,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "eunma",
+      "to": "towerpalace",
+      "portal": 11,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "hannam",
+      "to": "apgujeong",
+      "portal": 12,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "hannam",
+      "to": "bangbae_grand_xi",
+      "portal": 44,
+      "net": 6,
+      "staged": "PARTIAL_STAGES_ONLY",
+      "kit": true
+    },
+    {
+      "from": "hannam",
+      "to": "eunma",
+      "portal": 13,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "hannam",
+      "to": "jamsil",
+      "portal": 12,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "hannam",
+      "to": "mokdong",
+      "portal": 17,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "hannam",
+      "to": "olympic",
+      "portal": 17,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "hannam",
+      "to": "onebailey",
+      "portal": 35,
+      "net": 5,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "hannam",
+      "to": "towerpalace",
+      "portal": 39,
+      "net": 9,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "jamsil",
+      "to": "apgujeong",
+      "portal": 9,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "jamsil",
+      "to": "bangbae_grand_xi",
+      "portal": 16,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "jamsil",
+      "to": "eunma",
+      "portal": 10,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "jamsil",
+      "to": "hannam",
+      "portal": 12,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "jamsil",
+      "to": "mokdong",
+      "portal": 17,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "jamsil",
+      "to": "olympic",
+      "portal": 17,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "jamsil",
+      "to": "onebailey",
+      "portal": 13,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "jamsil",
+      "to": "towerpalace",
+      "portal": 13,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "mokdong",
+      "to": "apgujeong",
+      "portal": 11,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "mokdong",
+      "to": "bangbae_grand_xi",
+      "portal": 21,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "mokdong",
+      "to": "eunma",
+      "portal": 10,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "mokdong",
+      "to": "hannam",
+      "portal": 17,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "mokdong",
+      "to": "jamsil",
+      "portal": 17,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "mokdong",
+      "to": "olympic",
+      "portal": 18,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "mokdong",
+      "to": "onebailey",
+      "portal": 15,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "mokdong",
+      "to": "towerpalace",
+      "portal": 14,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "olympic",
+      "to": "apgujeong",
+      "portal": 10,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "olympic",
+      "to": "bangbae_grand_xi",
+      "portal": 21,
+      "net": 5,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "olympic",
+      "to": "eunma",
+      "portal": 12,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "olympic",
+      "to": "hannam",
+      "portal": 17,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "olympic",
+      "to": "jamsil",
+      "portal": 17,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "olympic",
+      "to": "mokdong",
+      "portal": 18,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "olympic",
+      "to": "onebailey",
+      "portal": 17,
+      "net": 4,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "olympic",
+      "to": "towerpalace",
+      "portal": 18,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "onebailey",
+      "to": "apgujeong",
+      "portal": 10,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "onebailey",
+      "to": "bangbae_grand_xi",
+      "portal": 36,
+      "net": 7,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "onebailey",
+      "to": "eunma",
+      "portal": 13,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "onebailey",
+      "to": "hannam",
+      "portal": 35,
+      "net": 5,
+      "staged": "STAGE_FAILURE",
+      "kit": false
+    },
+    {
+      "from": "onebailey",
+      "to": "jamsil",
+      "portal": 13,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "onebailey",
+      "to": "mokdong",
+      "portal": 15,
+      "net": 2,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "onebailey",
+      "to": "olympic",
+      "portal": 17,
+      "net": 4,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "onebailey",
+      "to": "towerpalace",
+      "portal": 29,
+      "net": 7,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "towerpalace",
+      "to": "apgujeong",
+      "portal": 14,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "towerpalace",
+      "to": "bangbae_grand_xi",
+      "portal": 36,
+      "net": 6,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "towerpalace",
+      "to": "eunma",
+      "portal": 11,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "towerpalace",
+      "to": "hannam",
+      "portal": 39,
+      "net": 9,
+      "staged": "PARTIAL_STAGES_ONLY",
+      "kit": false
+    },
+    {
+      "from": "towerpalace",
+      "to": "jamsil",
+      "portal": 13,
+      "net": 0,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "towerpalace",
+      "to": "mokdong",
+      "portal": 14,
+      "net": 1,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "towerpalace",
+      "to": "olympic",
+      "portal": 18,
+      "net": 3,
+      "staged": "UNTESTED",
+      "kit": null
+    },
+    {
+      "from": "towerpalace",
+      "to": "onebailey",
+      "portal": 29,
+      "net": 7,
+      "staged": "UNTESTED",
+      "kit": null
+    }
+  ],
+  "shuttle": [
+    {
+      "site": "apgujeong",
+      "before": true,
+      "after": true,
+      "frontMm": 50.946,
+      "tiltDeg": 0.078
+    },
+    {
+      "site": "bangbae_grand_xi",
+      "before": false,
+      "after": true,
+      "frontMm": 50.877,
+      "tiltDeg": 0.084
+    },
+    {
+      "site": "eunma",
+      "before": true,
+      "after": true,
+      "frontMm": 50.764,
+      "tiltDeg": 0.084
+    },
+    {
+      "site": "hannam",
+      "before": false,
+      "after": true,
+      "frontMm": 63.865,
+      "tiltDeg": 0.545
+    },
+    {
+      "site": "jamsil",
+      "before": true,
+      "after": true,
+      "frontMm": 51.923,
+      "tiltDeg": 2.181
+    },
+    {
+      "site": "mokdong",
+      "before": true,
+      "after": true,
+      "frontMm": 51.034,
+      "tiltDeg": 4.027
+    },
+    {
+      "site": "olympic",
+      "before": true,
+      "after": true,
+      "frontMm": 50.779,
+      "tiltDeg": 0.078
+    },
+    {
+      "site": "onebailey",
+      "before": false,
+      "after": true,
+      "frontMm": 63.937,
+      "tiltDeg": 0.544
+    },
+    {
+      "site": "towerpalace",
+      "before": false,
+      "after": true,
+      "frontMm": 63.911,
+      "tiltDeg": 0.544
+    }
+  ],
+  "summary": {
+    "screens": 7200,
+    "portal": 1264,
+    "net": 178,
+    "netDirections": 60,
+    "fullRuns": 0,
+    "shuttleBefore": 5,
+    "shuttleAfter": 9,
+    "dockPass": 6,
+    "dockTrials": 6,
+    "peakTilt": 1.997065,
+    "biasPass": 0,
+    "fusedPass": 0
+  },
+  "exit": [
+    {
+      "engine": "PhysX",
+      "case": "g07",
+      "ticks": 1040,
+      "peakMm": 28.67,
+      "frameMm": 24.655,
+      "itemMm": 23.468,
+      "passed": false
+    },
+    {
+      "engine": "PhysX",
+      "case": "g09",
+      "ticks": 1205,
+      "peakMm": 28.67,
+      "frameMm": 20.702,
+      "itemMm": 17.912,
+      "passed": false
+    },
+    {
+      "engine": "PhysX",
+      "case": "g10",
+      "ticks": 1245,
+      "peakMm": 21.0,
+      "frameMm": null,
+      "itemMm": null,
+      "passed": false
+    },
+    {
+      "engine": "MuJoCo",
+      "case": "nominal",
+      "ticks": 1040,
+      "peakMm": 8.325,
+      "frameMm": 3.441,
+      "itemMm": 0.213,
+      "passed": true
+    },
+    {
+      "engine": "MuJoCo",
+      "case": "extended",
+      "ticks": 1205,
+      "peakMm": 8.325,
+      "frameMm": 3.374,
+      "itemMm": 0.2,
+      "passed": true
+    },
+    {
+      "engine": "MuJoCo",
+      "case": "slow_hold",
+      "ticks": 1480,
+      "peakMm": 6.536,
+      "frameMm": 2.828,
+      "itemMm": 0.291,
+      "passed": true
+    }
+  ]
+}

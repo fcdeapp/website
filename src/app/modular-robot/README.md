@@ -548,3 +548,14 @@ Blender 3개 장면에서 추출한 렌더 5장과 모듈·기둥의 3D 장착 �
 ../../modular-robot/.venv/bin/python -B src/app/modular-robot/_scripts/export_electronics.py ../../modular-robot --version 1.2.1
 node --test src/app/modular-robot/_tests/electronics.test.cjs
 ```
+
+## v1.2.23 구간 시험과 단지별 후보
+
+홈과 연구 작업실의 #v1223에서 같은 집계 파일을 읽는다. 개발 기록의 시뮬레이션 시험에서는 엔진 비교를 먼저 보여 준다. 기존 과거 기록 표의 성공률과 합산하지 않는다. 7,200건은 100품목과 72방향의 정적 조건 대조다. 승강기, 하역, 트럭 도크의 구간 시험을 전 구간 이사 성공으로 세지 않는다. PhysX 감속 중단에는 종료 위치가 없어서 대시로 표시한다.
+
+공개 집계 재생성에는 로컬 로봇 연구본과 기존 형제 작업 폴더가 필요하다. SHA-256 검증 실패 시 새 파일을 내보내지 않는다. 웹 빌드는 아래 JSON만 사용한다.
+
+```sh
+python3 src/app/modular-robot/_scripts/export_v1223.py "$RESEARCH" src/app/modular-robot/_data/v1223.json
+node --test src/app/modular-robot/_tests/v1223.test.cjs
+```
