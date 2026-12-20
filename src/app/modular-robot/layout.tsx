@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 const title="들소 · DEULSO ROBOTICS | 이사업체를 위한 가구 운반 로봇 연구";
-const description="들소 v1.2.23의 9개 단지 운반 후보와 승강기·트럭 도크 모의시험, MuJoCo와 PhysX의 차이, 전 구간 자율 이사에 남은 과제를 확인하세요.";
+const description="들소 v1.2.24가 카메라와 LiDAR로 주변을 탐색하고 하차를 결정하는 과정을 살펴보세요. 9개 단지별 탐색 결과와 72방향 모의 운반 시험, 실패 원인을 공개합니다.";
 const image="/modular-robot/journey/v128/studio/00.webp";
 
 export const metadata: Metadata = {

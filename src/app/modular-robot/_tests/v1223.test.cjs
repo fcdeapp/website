@@ -51,8 +51,8 @@ test('Bilingual published results retain failed trials and never equate missing 
   assert.doesNotMatch(en,/[가-힣]/);
 });
 test('Direct links open current trials in both research and home, keeping the archive distinct',()=>{
-  assert.match(read('_components/ResearchDock.tsx'),/trialKeys=\["v1223"/);
-  assert.match(read('research/ResearchWorkbench.tsx'),/RECORD_ANCHORS = new Set\(\["v1223"/);
+  assert.match(read('_components/ResearchDock.tsx'),/trialKeys=\["v1224","v1223"/);
+  assert.match(read('research/ResearchWorkbench.tsx'),/RECORD_ANCHORS = new Set\(\["v1224", "v1223"/);
   assert.match(read('_components/SimulationTrials.tsx'),/Study1223 .* archive/);
   assert.notEqual(render({archive:true}).includes('id="v1223"'),true);
 });

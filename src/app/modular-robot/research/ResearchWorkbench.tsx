@@ -19,6 +19,7 @@ import Study1217 from "../_components/Study1217";
 import AiCopilotPane, { type AttachedFileItem } from "./AiCopilotPane";
 import DecisionLogPanel from "./DecisionLogPanel";
 import FullMove3DLab, { type LiveLabState } from "./FullMove3DLab";
+import Study1224 from "../_components/Study1224";
 import Study1223 from "../_components/Study1223";
 import MaterialFrictionReview from "./MaterialFrictionReview";
 import ReleaseStatus from "./ReleaseStatus";
@@ -45,7 +46,7 @@ const ISLANDS = [
   { id: "research-materials", ko: "재질과 마찰", en: "Materials & friction", icon: Layers },
 ] as const;
 type IslandId = (typeof ISLANDS)[number]["id"];
-const RECORD_ANCHORS = new Set(["v1223", "v1220", "v1219", "free-1218", "cabin-1217", "crossing-1216", "fastening-1215", "mission-1214a"]);
+const RECORD_ANCHORS = new Set(["v1224", "v1223", "v1220", "v1219", "free-1218", "cabin-1217", "crossing-1216", "fastening-1215", "mission-1214a"]);
 
 export default function ResearchWorkbench() {
   const [lang, setLang] = useState<"ko" | "en">("ko");
@@ -408,7 +409,7 @@ export default function ResearchWorkbench() {
             <Image src="/modular-robot/deulso-logo.svg" width={48} height={30} alt="" unoptimized />
             <span className={site.brandName}>DEULSO<span>ROBOTICS</span></span>
           </Link>
-          <a className={s.verTag} href="#v1223">v1.2.23</a>
+          <a className={s.verTag} href="#v1224">v1.2.24</a>
         </div>
         <nav className={s.navRow} aria-label={t("연구 페이지 메뉴", "Research navigation")}>
           <Link href="/modular-robot">{t("들소 홈", "Deulso home")}</Link>
@@ -484,6 +485,7 @@ export default function ResearchWorkbench() {
               <p>{t("최근 버전부터 정리했습니다. 각 기록에서 사용한 모형과 시험 조건을 확인할 수 있습니다.", "Most recent first, with the model and conditions used in each test.")}</p>
             </div>
             <ul className={s.versionIndex} aria-label={t("버전으로 이동", "Jump to a release")}>
+              <li><a href="#v1224">1.2.24</a></li>
               <li><a href="#v1223">1.2.23</a></li>
               <li><a href="#v1220">1.2.20</a></li>
               <li><a href="#v1219">1.2.19</a></li>
@@ -493,6 +495,7 @@ export default function ResearchWorkbench() {
               <li><a href="#fastening-1215">1.2.15</a></li>
               <li><a href="#mission-1214a">1.2.14-a</a></li>
             </ul>
+            <Study1224 en={en}/>
             <Study1223 en={en}/>
             <HistoricalReview en={en}/>
             <div className={s.changeNote}>

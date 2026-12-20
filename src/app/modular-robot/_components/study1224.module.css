@@ -1,0 +1,72 @@
+.study.study {
+  --line:#dedede; --soft:#565656; --strong:#222222;
+  color:var(--ink,#181818); border-bottom:1px solid var(--line);
+  min-width:0; margin:6px 0 32px; padding:0 0 24px; font-size:15px; line-height:1.6;
+  word-break:keep-all; overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
+  scroll-margin-top:112px; container-type:inline-size;
+}
+.study * {box-sizing:border-box}
+.study .heading {padding-right:25px}
+.heading>div,.study footer {font-size:12px; letter-spacing:.02em; color:var(--soft)}
+.study .heading h3 {margin:7px 0 10px; font-size:clamp(22px,3.2cqw,32px); font-weight:660; line-height:1.28; letter-spacing:-.04em; text-wrap:balance}
+.study p {margin:4px 0; font-size:14px; color:var(--soft); max-width:78ch}
+.study h4 {margin:0 0 6px; font-size:17px; font-weight:640; letter-spacing:-.022em}
+.study .views {display:flex; gap:clamp(12px,4cqw,34px); margin:14px 0 22px; border-bottom:1px solid var(--line)}
+.study .views button {font:inherit; font-size:14px; padding:10px 0; background:none; cursor:pointer; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; color:var(--soft)}
+.study .views button[aria-pressed="true"] {color:var(--strong); font-weight:660; border-color:currentColor}
+.study :is(button,select):focus-visible {outline:2px solid var(--strong); outline-offset:3px}
+.study .explore {display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); column-gap:6%; row-gap:18px; max-width:1000px; align-items:start}
+.story .score {font-size:clamp(44px,6cqw,64px); font-weight:625; color:var(--strong); letter-spacing:-.055em; line-height:1.1; margin:5px 0 12px}
+.score span {color:var(--soft); font-size:.5em; font-weight:460; letter-spacing:-.04em}
+.study dl,.study dd {margin:0}
+.study .bars {margin:22px 0}
+.bars>div,.comparison>div {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 10px; font-size:14px}
+.bars>div+div {margin-top:13px}
+.bars dd {font-weight:620}
+.bars dd:last-child {grid-column:1/-1; border-radius:5px; background:#e6e6e6; height:6px}
+.bars i {display:block; background:var(--strong); height:100%; border-radius:inherit}
+.study .table {width:100%; margin:0; border-collapse:collapse; color:inherit; background:none; font-size:14px; line-height:1.45}
+.table caption {font-size:14px; text-align:left; font-weight:600; padding:0 0 6px}
+.study .table :is(th,td) {background:none; padding:7px 4px; border:none; border-bottom:1px solid var(--line); text-align:right; font-size:inherit; font-weight:460}
+.study .table th:first-child {padding-left:0; text-align:left}
+.study .table thead th {font-size:12px; color:var(--soft)}
+.study .table td:last-child {font-weight:660; color:var(--strong)}
+.study .table .warn {color:#181818; font-weight:700}
+.study .note {grid-column:1/-1; max-width:98ch; font-size:13px; margin:0}
+.pane {max-width:820px}
+.study .pane p+h4 {margin-top:22px}
+.selectors {display:grid; grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr); gap:10px; align-items:end; margin:20px 0 12px}
+.selectors label {font-size:13px; color:var(--soft); min-width:0}
+.selectors span {position:relative; display:block; margin-top:5px}
+.selectors select {appearance:none; width:100%; min-width:0; border:1px solid #cecece; border-radius:9px; background:white; color:var(--ink,#181818); height:44px; padding:0 26px 0 12px; font-size:15px; text-overflow:ellipsis; cursor:pointer}
+.selectors span svg {position:absolute; right:8px; top:15px; pointer-events:none}
+.selectors button {height:38px; width:100%; border:0; background:#ededed; display:grid; place-items:center; border-radius:50%; margin-bottom:3px; cursor:pointer; color:var(--strong)}
+.selectors button:hover {background:#dedede}
+.route {border-radius:14px; padding:17px 19px; margin-bottom:12px; background:#f0f0f0}
+.route strong {color:#222222; font-size:15px}
+.study .metrics {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:16px 0; gap:8px}
+.metrics dt {font-size:13px; color:var(--soft)}
+.metrics dd {font-size:clamp(15px,3.1cqw,24px); font-weight:620; letter-spacing:-.03em}
+.study .comparison {margin:14px 0}
+.comparison>div {border-bottom:1px solid var(--line); padding:9px 0}
+.comparison dd {color:var(--strong); font-size:19px; font-weight:630}
+.study footer {margin-top:18px}
+@container (max-width:715px) {
+  .study .explore {grid-template-columns:minmax(0,1fr); row-gap:20px}
+  .study .bars {margin:15px 0}
+}
+@container (max-width:445px) {
+  .study .views {gap:0; justify-content:space-between; margin:10px 0 16px}
+  .study .views button,.study p,.bars>div,.comparison>div {font-size:13px}
+  .study .heading {padding-right:0}
+  .study .table,.study .table thead th {font-size:12px}
+  .study .table :is(th,td) {padding:7px 3px}
+  .study .metrics {display:flex; flex-direction:column; border-block:1px solid #d8d8d8; padding-block:10px; margin:12px 0; gap:4px}
+  .metrics div {display:flex; align-items:center; justify-content:space-between}
+  .selectors {grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr); gap:5px}
+  .selectors button {height:32px; margin-bottom:6px}
+  .selectors select {font-size:13px; padding:0 18px 0 6px}
+  .selectors span svg {right:4px}
+  .route {padding:12px}
+  .comparison dd {font-size:16px}
+}

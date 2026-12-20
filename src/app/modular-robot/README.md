@@ -559,3 +559,14 @@ node --test src/app/modular-robot/_tests/electronics.test.cjs
 python3 src/app/modular-robot/_scripts/export_v1223.py "$RESEARCH" src/app/modular-robot/_data/v1223.json
 node --test src/app/modular-robot/_tests/v1223.test.cjs
 ```
+
+## v1.2.24 센서 자율주행
+
+홈과 연구 작업실의 `#v1224`에 새 시드에서 시험한 H1의 9개 단지별 도착 횟수, 72개 방향의 모의 운반과 하차 허가 결과를 표시한다. 가구가 실린 상태로 시작한 시험대의 결과와 하차 직전부터 다시 계산한 결과를 구분한다. 전 구간 자율 이사 성공률은 산출하지 않는다. `#v1223`의 기존 시험과 과거 비교표는 그대로 보존한다.
+
+공개용 집계만 웹에 포함한다. 아래 명령은 로컬 연구 폴더의 무결성과 결과표를 검사한다. 센서 패킷, 좌표, 도면, 모델과 개인 경로는 공개 파일에 넣지 않는다.
+
+```sh
+python3 src/app/modular-robot/_scripts/export_v1224.py "$RESEARCH"
+node --test src/app/modular-robot/_tests/v1223.test.cjs src/app/modular-robot/_tests/v1224.test.cjs
+```

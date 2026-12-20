@@ -65,14 +65,32 @@ for (const version of ["v124", "v125"]) test(version + " Cycles stills match fra
 });
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
-  assert.ok(files.every((x) => x === "Deulso_IR_2026.12.pdf" ||
+  // The existing Seoul display tiles, map credits and gallery stills predate
+  // v1.2.24. Pin the exact set and contents instead of allowing arbitrary
+  // archives, images or HTML through the public asset guard.
+  const crypto = require("node:crypto");
+  const displays = files.filter(x =>
+    /^journey\/launch-seoul-v090\/(?:[a-z0-9_]+\.dlsm\.gz|source\.html)$/.test(x) ||
+    /^simulation-trials\/(?:isaac-gallery|f038)\/[a-z0-9-]+\.(?:jpg|png)$/.test(x));
+  assert.equal(displays.length, 35);
+  const manifest = crypto.createHash("sha256");
+  for (const x of displays.sort()) {
+    const src = fs.readFileSync(path.join(assets, x));
+    const digest = crypto.createHash("sha256").update(src).digest("hex");
+    manifest.update(x + " " + digest + "\n");
+    if (x.endsWith(".gz")) assert.equal(require("node:zlib").gunzipSync(src).toString("ascii",0,4), "DS3D");
+    if (x.endsWith(".png")) assert.equal(src.toString("hex",0,8), "89504e470d0a1a0a");
+    if (x.endsWith(".jpg")) assert.equal(src.toString("hex",0,3), "ffd8ff");
+  }
+  assert.equal(manifest.digest("hex"), "9c75a94e01c4d35115d35f1488511b33b07823f0c721262b7673b9e6e0d6509b");
+  assert.ok(files.every((x) => displays.includes(x) || x === "Deulso_IR_2026.12.pdf" ||
     x === path.join("journey", "sofa-35mm.mp4") ||
     x === path.join("journey", "v1219", "lift_measurement_sheet.csv") ||
     /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||
     x === path.join("journey", "v125", "renders", "onebailey.mp4") ||
     x === path.join("journey", "v124", "renders", "onebailey.mp4") ||
     /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
-  for (const file of files.filter((x) => /\.(json|js|txt|csv)$/.test(x))) {
+  for (const file of files.filter((x) => /\.(json|js|txt|csv|html)$/.test(x))) {
     const text = fs.readFileSync(path.join(assets, file), "utf8");
     assert.doesNotMatch(
       text,

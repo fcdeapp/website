@@ -99,7 +99,7 @@ export default function PastSiteResults({en}:{en:boolean}){
    <p className={s.note}>{t("비교할 수 있는 버전을 먼저 보여줍니다. 다른 시험이나 기록이 없는 칸은 0%로 계산하지 않습니다.","Comparable versions are shown first. Different tests and missing records do not count as 0%.")}
       {!!appendix.length&&<> {t("1.2.22-a/b/c의 색은 출발 모형에서 확인한 반출·정차 결과입니다. 독립 시험은 칸의 상세에 있으며, 아래 성공 비율에는 합치지 않습니다.","Colors for 1.2.22-a/b/c show pickup and stopping in the origin model. Separate tests are in each cell and are not pooled into the success chart.")}</>}
    </p>
-   <p className={s.note}><a href="#v1223"><u>{t("v1.2.23 단지별 후보와 구간 시험 보기","View v1.2.23 routes and stage tests")}</u></a></p>
+   <p className={s.note}><a href="#v1224"><u>{t("v1.2.24 단지별 자율 탐색 보기","View v1.2.24 autonomous exploration by site")}</u></a> · <a href="#v1223"><u>{t("v1.2.23 단지별 후보와 구간 시험 보기","View v1.2.23 routes and stage tests")}</u></a></p>
    <div className={s.filters}>
       <label htmlFor={uid+"-cohort"}>{t("비교할 시험","Comparable test")}</label>
       <select id={uid+"-cohort"} data-past-cohort value={group.id} onChange={e=>{change(data.cohorts.find(n=>n.id===e.currentTarget.value)||data.cohorts[0]);pick(null);}}>
