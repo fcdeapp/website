@@ -1,12 +1,12 @@
-import {inspectExterior} from './site-v060.js';
+import {inspectExterior,exteriorFile} from './site-v060.js?v=1226';
 import {loadAsset} from './scene-input-v1225.js';
 import {cameraRig} from './sight.js';
 import * as T from './three.module.min.js';
 import {entranceModel,gateData} from './entrance-v126.js';
 import {illuminate, loadSurfaces, surface, studioReflection} from './surfaces.js';
 
-import {loadFinishes,productFinish,catalogLight} from './catalog-finish.js';
-import {productGeometry} from './catalog-v123.js';
+import {loadFinishes,productFinish,catalogLight,coatingFor,productFile} from './catalog-finish.js?v=1226';
+import {productGeometry} from './catalog-v123.js?v=1226';
 import {material as grainMaterial} from './studio-rig.js';
 
 // Same linear material response as the Cycles studio. CAD colour codes are
@@ -213,7 +213,8 @@ async function productState(buffer,key,category,signal){
     return binary?response.arrayBuffer():response.json();
   };
   const named=[...new Set(index.finishes.map(row=>row[3]).filter(Boolean))];
-  const finishes=await loadFinishes(read,signal,named.map(name=>({name})));
+  const override=await coatingFor(buffer,{id:index.item,state:key,viewer:index.sha256});
+  const finishes=await loadFinishes(read,signal,named.map(name=>({name})),override);
   signal.throwIfAborted();
   const [n,count]=new Uint32Array(buffer,0,2);
   const source=new Int16Array(buffer,8,n*3),colors=new Uint8Array(buffer,8+n*6,n*4);
@@ -500,17 +501,17 @@ function replay(buffer,category) {
   return {root,pose,bodies,focus,height,duration,walls,center,mission,get detail(){return detail},item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
 }
 
-export async function productShell({id,origin,order=[0,1,2]},signal) {
+export async function productShell({id,sku,origin,order=[0,1,2]},signal) {
   const read=async path=>{
     const response=await fetch('/modular-robot/journey/'+path,{signal});
     if(!response.ok)throw Error('Catalog '+response.status);
     return response.arrayBuffer();
   };
-  const compressed=await read('v124/catalog/'+id+'.bin');
+  const compressed=await read(productFile(id));
   const bytes=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
   const n=new DataView(bytes).getUint32(12,true);
   const glb=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,n)));
-  const finishes=await loadFinishes(read,signal,glb.materials);
+  const finishes=await loadFinishes(read,signal,glb.materials,await coatingFor(bytes,{id,sku}));
   signal.throwIfAborted();
   const shell=productGeometry(bytes,origin,finishes,glb);
   const axes=new T.Matrix4();
@@ -643,9 +644,12 @@ export async function openView(host,key,category,signal) {
   }else if(key==='gate-bangbae_grand_xi-east'){
     // Photo-based east pedestrian gate from the 0.5.12 release (1.2.20).
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites1220/'+key+'.bin',signal),loadSurfaces()]);
-   }else if(/^site-v060-[a-z0-9_]+$/.test(key)){
-    buffer=await loadAsset(()=>compressed('/modular-robot/journey/sites060/'+key+'.bin',signal),signal);
-    return inspectExterior(host,buffer,{site:key.slice(10).replace(/_street$/,''),street:key.endsWith('_street')},signal);
+  }else if(/^site-v0[67]0-[a-z0-9_]+$/.test(key)){
+    const site=key.slice(10).replace(/_street$/,''),street=key.endsWith('_street');
+    const file=exteriorFile(site,street);
+    if(!file.endsWith('/'+key+'.bin'))throw Error('Exterior revision mismatch');
+    buffer=await loadAsset(()=>compressed('/modular-robot/journey/'+file,signal),signal);
+    return inspectExterior(host,buffer,{site,street},signal);
   }else if(/^site-v057-[a-z0-9_]+$/.test(key)){
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites057/'+key+'.bin',signal),loadSurfaces()]);
   }else if(hardware){

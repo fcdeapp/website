@@ -1,5 +1,5 @@
 import {architecturalMaterial,apartmentSurfaces} from './surfaces.js';
-import {loadFinishes,productFinish,catalogLight,panelJoints} from './catalog-finish.js';
+import {loadFinishes,productFinish,catalogLight,panelJoints,coatingFor,productFile} from './catalog-finish.js?v=1226';
 import * as T from './three.module.min.js';
 
 function documentOf(bytes) {
@@ -151,10 +151,10 @@ export async function prepareProduct(read,signal,{item,site,dimensions,profile})
     solo?null:truck?cargoBay(site,signal):Promise.all([
       read(path+site+'-opening.json',signal),read('v125/'+site+'-finishes.json',signal)
     ]).then(([door,finishes])=>({...door,finishes})),
-    read(path+item+'.bin',signal,true).then(async data=>{
+    read(productFile(item),signal,true).then(async data=>{
       const bytes=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
       const doc=documentOf(bytes);
-      const finishes=await loadFinishes(read,signal,doc.materials);
+      const finishes=await loadFinishes(read,signal,doc.materials,await coatingFor(bytes,{id:item}));
       return {bytes,doc,finishes};
     }),
   ]);

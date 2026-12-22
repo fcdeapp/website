@@ -25,8 +25,12 @@ export function decodeAssemblyMesh(buffer) {
 }
 
 async function fetchMesh(id, signal) {
-  if (!/^\d{2}$/.test(id)) throw new Error("Unknown assembly illustration");
-  const response = await fetch(`${meshPath}scene-${id}.bin.gz`, {signal});
+  const review = /^R1-(carrier|pod|joint|box|wiring|pickup|under)$/.exec(id);
+  if (!review && !/^\d{2}$/.test(id)) throw new Error("Unknown assembly illustration");
+  const url = review
+    ? `/modular-robot/journey/hardware1226/${review[1]}.bin`
+    : `${meshPath}scene-${id}.bin.gz`;
+  const response = await fetch(url, {signal});
   if (!response.ok) throw new Error("Assembly model unavailable");
   let data = await response.arrayBuffer();
   const prefix = new Uint8Array(data, 0, Math.min(data.byteLength, 2));

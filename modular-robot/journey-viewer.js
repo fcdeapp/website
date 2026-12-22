@@ -44,11 +44,11 @@ class JourneyViewer extends HTMLElement {
     if (['replay','through','move','product','shipment'].includes(mode)) {
       const prepare=async()=>{
         if(mode==='shipment'){
-          const {prepareShipment}=await loadScene('./cargo-v1225.js',signal);
+          const {prepareShipment}=await loadScene('./cargo-v1225.js?v=1226',signal);
           return prepareShipment(read,signal,this.dataset);
         }
         if (mode==='move') {
-          const {prepareMove} = await loadScene('./move-v123.js?v=1225&fix=arrival',signal);
+          const {prepareMove} = await loadScene('./move-v123.js?v=1226&fix=arrival',signal);
           const seedRaw=this.dataset.obstacleSeed;
           const obstacleSeed=seedRaw&&seedRaw!=='fixed'&&Number.isFinite(Number(seedRaw))?Number(seedRaw):null;
           const routeArg=this.dataset.metres
@@ -58,7 +58,7 @@ class JourneyViewer extends HTMLElement {
           return prepareMove(journeyReader(read,signal),signal,site,this.dataset.destination,this.dataset.truck,this.dataset.ladder,routeArg);
         }
         if (mode==='product') {
-          const {prepareProduct} = await import('./catalog-v123.js');
+          const {prepareProduct} = await import('./catalog-v123.js?v=1226');
           return prepareProduct(read,signal,this.dataset);
         }
         const {prepareTransport} = await import('./journey-v121.js');
