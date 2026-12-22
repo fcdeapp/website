@@ -172,7 +172,7 @@ test('a blocked modeled corridor stops or hands off the load before entering tha
   }
 });
 
-test('the kerb scene keeps H1 clear of the platform, ramp and truck and names its groups apart',()=>{
+test('the archived kerb scene preserves the H1 stand-off and separates equipment and room groups',()=>{
   const source=readFileSync(path.join(pub,'move-v123.js'),'utf8');
   assert.equal(source.match(/name='move-equipment'/g).length,1,'one equipment group');
   assert.equal(source.match(/name='move-room'/g).length,1,'rooms are not called equipment');
@@ -181,7 +181,7 @@ test('the kerb scene keeps H1 clear of the platform, ramp and truck and names it
   assert.doesNotMatch(source,/Math\.hypot\(initWdx,initWdy\)\|\|1/,'the zero-length fallback is gone');
   assert.match(source,/unloadSolids\(p\)/);
   assert.match(source,/reason:'truck'/);
-  assert.match(readFileSync(path.join(pub,'journey-viewer.js'),'utf8'),/move-v123\.js\?v=1226&fix=arrival/);
+  assert.match(readFileSync(path.join(pub,'journey-viewer.js'),'utf8'),/move-v123\.js\?v=r2/);
 });
 
 test('alternate product states take the finish names of their item',()=>{

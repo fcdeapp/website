@@ -134,7 +134,7 @@ test('Truck headroom is recomputed from the rear-only poses and the dock clears 
   const T=await js('three.module.min');
   const {buildTruck}=await js('truck-v122');
   const {fleet,rearMotion}=await js('move-v123');
-  const {roof,truckIDs,REAR,BERTH,TRAY_HALF,LINER,STAGE_GAP}=await js('transfer-v1225');
+  const {roof,truckIDs,REAR,BERTH,TRAY_HALF,SILL_DROP,STAGE_GAP,truckFits}=await js('transfer-v1225');
   for(const [j,id] of truckIDs.entries()){
     const spec=fleet[id],model=buildTruck(packed('v124/'+id));
     const move=rearMotion(model,spec.sill);
@@ -159,12 +159,14 @@ test('Truck headroom is recomputed from the rear-only poses and the dock clears 
           if(a.x<spec.sill-1.52&&c.x>=spec.sill-1.52&&c.z<spec.deck+.06)inset=Math.max(inset,c.z-spec.deck);
         }
       }
-      near(inset,STAGE_GAP-LINER,.0006,id);
+      near(inset,-SILL_DROP,.0006,id);
       if(k===20){
         near(ceiling,roof[j],.0006,id);
-        assert.ok(floor<STAGE_GAP-.018);
+        assert.ok(floor<.002 && floor<STAGE_GAP-.025);
       }
     }
+    assert.equal(truckFits({required:1.1},j),j!==1);
+    if(j===1)near(maxReach,1.885,.002,id);
     assert.ok(REAR+maxReach<BERTH-TRAY_HALF-.025,id+' reach '+maxReach);
   }
 });
@@ -244,10 +246,10 @@ test('The flat bay supports both ladder chassis and their stabilisers clear of t
   }
 });
 
-test('Each ladder overview frames the carriage, the load and the truck supports in both directions',async t=>{
+test('Each ladder overview frames the empty carriage and ground supports. The load stays indoors',async t=>{
   const T=await js('three.module.min');
   const {ladderStation,fleet}=await js('move-v123');
-  const {planTransfer,truckIDs}=await js('transfer-v1225');
+  const {planTransfer,truckIDs,TOP,BAY}=await js('transfer-v1225');
   const {transferShot}=await js('cargo-v1225');
   let views=0,points=0,minV=1,maxV=0,faces=0;
   for(const id of ['06','07']){
@@ -275,6 +277,8 @@ test('Each ladder overview frames the carriage, the load and the truck supports 
           const moving=plan.at(c.time+c.seconds*(.02+.96*i/20));
           const eye=transferShot(moving,plan);
           assert.equal(moving.special,'ladder');
+          near(moving.z,TOP);near(moving.x,BAY);near(moving.y,1.50);
+          assert.ok(moving.ladderFocus&&moving.ladderFocus.z>3);
           assert.ok(Math.abs(Math.cos(eye.az)*Math.cos(eye.el))>.47,'Load viewed edge on');
           assert.ok(Math.sin(eye.az)<-.7,'Boom must remain to the left');
           faces++;
@@ -289,9 +293,9 @@ test('Each ladder overview frames the carriage, the load and the truck supports 
           camera.lookAt(focus);
           camera.updateMatrixWorld();
           const sample=[...feet];
-          for(const dx of [-1.405,1.405])for(const dy of [-1.406,1.406]){
-            sample.push(new T.Vector3(p.x+dx,p.y+dy,p.z),
-                         new T.Vector3(p.x+dx,p.y+dy,p.z+plan.dims.z));
+          for(const dx of [-.5,.5])for(const dy of [-.7,.7]){
+            sample.push(new T.Vector3(p.ladderFocus.x+dx,p.ladderFocus.y+dy,p.ladderFocus.z),
+                        new T.Vector3(BAY+dx,p.y+dy,p.z+plan.dims.z));
           }
           for(const v of sample){
             const a=v.clone().project(camera),f=.5-.5*a.y;
@@ -348,14 +352,14 @@ test('Both moving ladder trays stay clear of native rails, handrails and wings a
   }
 });
 
-test('All 720 ordered choices work from pickup to release and the original stance is restored',async t=>{
+test('All 720 choices plus 72 bed cases use audited R2 cycles, explicit gaps and restored stances',async t=>{
   const {planTransfer,packageSize,truckIDs,TOP,ROOM,BAY,DOOR,HEADER,MARGIN,CARRY,REST,BERTH,
-    REAR,PARK,roof,STAGE_GAP}=await js('transfer-v1225');
+    REAR,PARK,roof,STAGE_GAP,truckFits,bedSet}=await js('transfer-v1225');
   const {ladderStation,fleet}=await js('move-v123');
   const stations=['06','07'].map(id=>ladderStation(packed('v125/ladder-'+id)));
   let combinations=0,nominal=0,skipped=0,frames=0;
   const modes=new Map(),stages=new Set();
-  for(const product of data.products){
+  for(const product of [...data.products,bedSet]){
     const d=packageSize(product);
     assert.ok(d.minimumTruck>=0);
     assert.ok(d.x<=2.81-2*MARGIN&&d.y<=DOOR-2*MARGIN&&d.z<=HEADER-MARGIN);
@@ -366,7 +370,7 @@ test('All 720 ordered choices work from pickup to release and the original stanc
       for(const [truckIndex,id] of truckIDs.entries()){
         const deck=fleet[id].deck;
         const run=station=>planTransfer({...args,truckIndex,deck,station});
-        if(truckIndex<d.minimumTruck){
+        if(!truckFits(d,truckIndex)){
           assert.throws(()=>run(stations[0]),/Truck headroom/);
           skipped++;continue;
         }
@@ -386,17 +390,17 @@ test('All 720 ordered choices work from pickup to release and the original stanc
           assert.equal(new Set(seq).size,seq.length);
           assert.equal(seq[0],'out_inspect');assert.equal(seq.at(-1),'in_finish');
           let j=-1;
-          for(const required of ['out_approach','out_strap','out_raise','out_door','out_hall','out_level',
-            'openTruck','bridgeOut','load','secure','closeTruck','depart','originStreet','originSite','road',
-            'destinationSite','destinationStreet','arrive','positionTable','reopenTruck','release','unload',
-            'bridgeIn','shutTruck','in_level','in_hall','in_door','in_support','in_place','in_unstrap','in_withdraw']){
+          for(const required of ['out_approach','out_strap','out_raise','out_door','out_hall','openTruck','deploy','out_dock',
+            'couple','raiseRig','nose','load','advance','rearSupport','park','secure','closeTruck','depart','originStreet','originSite','road',
+            'destinationSite','destinationStreet','arrive','reopenTruck','unload','legsBack','rollBack','legsFront',
+            'retreat','setDown','uncouple','in_dock','retrieve','shutTruck','in_hall','in_door','in_support','in_place','in_unstrap','in_withdraw']){
             const n=seq.indexOf(required);assert.ok(n>j,required);j=n;
           }
           for(const [idx,prefix] of ['out_','in_'].entries()){
             const e=plan.ends[idx],lift=e.method==='lift';
             assert.equal(lift,e.margin+1e-8>=MARGIN);
             for(const s of ['lift','request','board','leave'])assert.equal(seq.includes(prefix+s),lift);
-            for(const s of ['window','ladder','slide'])assert.equal(seq.includes(prefix+s),!lift);
+            for(const s of ['window','ladder','gap'])assert.equal(seq.includes(prefix+s),!lift);
             assert.equal(seq.includes(prefix+'tilt'),d.pitch||d.roll);
           }
           const start=at(0),finish=at(duration);
@@ -412,16 +416,16 @@ test('All 720 ordered choices work from pickup to release and the original stanc
             const now=at(time);
             assert.equal(now.action,action);
             const e=plan.ends[now.side];
-            // A map cut is the only change between local coordinate frames.
-            if(action!=='destinationSite'){
+            // Frame changes are declared cuts, never a driven vertical interpolation.
+            if(action!=='destinationSite'&&at(time-1e-6).special!=='break'){
               const prev=at(time-1e-6);
-              for(const k of ['x','y','z','tilt','yaw','rise','truckY','platform','strap','insert','doors','cabin'])
-                if(Math.abs(now[k]-prev[k])>.00002)assert.fail(action+'/'+k);
+              for(const k of ['x','y','z','tilt','yaw','rise','truckY','thread','strap','insert','doors','cabin'])
+                if(Math.abs(now[k]-prev[k])>.00002)assert.fail(action+'/'+k+' '+(now[k]-prev[k]));
             }
             let prevY=now.y;
             for(const f of [.04,.49,.96]){
               const p=at(time+seconds*f);frames++;
-              if(![p.x,p.y,p.z,p.yaw,p.rise,p.tilt,p.cabin,p.platform].every(Number.isFinite))assert.fail(action);
+              if(![p.x,p.y,p.z,p.yaw,p.rise,p.tilt,p.cabin,p.module.z,p.module.x].every(Number.isFinite))assert.fail(action);
               if(p.rise>REST+.001){assert.ok(p.insert===1&&p.strap===1);}
               if(/_(turn|hall|door|level|turnDock|request|window|ladder|lift|board|leave)$/.test(action)){
                 near(p.rise,CARRY);near(p.body.h,d.height);assert.ok(p.strap===1&&p.insert===1);
@@ -434,14 +438,18 @@ test('All 720 ordered choices work from pickup to release and the original stanc
                 near(p.cabin,p.z);near(p.y,-.12-e.lift.car[1]/2);near(p.doors,0);
               }
               if(action.endsWith('_ladder')){
-                const q=station.sample(p.sled);near(p.x,q.x);near(p.z,q.z);near(p.y,BERTH);
+                const q=station.sample(p.sled);
+                near(p.ladderFocus.x,q.x-1.62);near(p.ladderFocus.z,q.z-.142);
+                near(p.y,1.50);near(p.z,TOP);
               }
               if(['load','unload'].includes(action)){
-                near(p.rear,1);near(p.dock,1);near(p.z,plan.deck);near(p.platform,plan.deck);
-                assert.ok(action==='load'?p.y<prevY:p.y>prevY);
+                near(p.rear,1);assert.ok(p.attached);near(p.z,p.module.cz);near(p.y,REAR-p.module.cx);
+                assert.ok(Math.abs(p.z-plan.deck)<.004);
+                if(action==='unload')assert.ok(p.y>prevY);
+                assert.ok(p.module.ground+p.module.deck>1400);
               }
               if(['depart','arrive'].includes(action)){
-                near(p.rear,0);near(p.dock,0);near(p.secure,1);near(p.y-p.truckY,REAR-PARK);
+                near(p.rear,0);near(p.secure,1);near(p.y-p.truckY,REAR-p.module.cx);near(p.module.cx,PARK,.003);
                 assert.ok(p.y<prevY);
               }
               prevY=p.y;
@@ -451,7 +459,7 @@ test('All 720 ordered choices work from pickup to release and the original stanc
       }
     }
   }
-  assert.equal(combinations,720);
+  assert.equal(combinations,792);
   assert.equal(modes.size,4);assert.ok(skipped>0);
   t.diagnostic(combinations+' directions with items, '+nominal+' compatible vehicle combinations, '+skipped+' truck mismatches, '+frames+' samples, '+stages.size+' chapters');
 });

@@ -87,3 +87,44 @@
   border-radius:24px; background:#202124; color:white; font-size:14px; font-weight:560;
 }
 .recovery button:focus-visible { outline:2px solid #33343a; outline-offset:4px; }
+
+/* Local physics component records. Keep the scene readable at phone widths. */
+.model .compare {
+  border:0; background:none; color:#44464b; padding:3px 0; font:inherit;
+  text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+}
+.meter,.note {
+  position:absolute; z-index:3; bottom:84px; left:19px; pointer-events:none;
+  padding:11px 14px; border-radius:12px; color:#24262a;
+  background:rgba(255,255,255,.93); box-shadow:0 1px 12px #17171b0a;
+  font-size:12px; font-variant-numeric:tabular-nums;
+}
+.meter { min-width:233px; display:grid; gap:6px; }
+.meter>div { display:flex; justify-content:space-between; align-items:center; gap:18px; line-height:1.3; }
+.meter .pressure { padding-top:5px; border-top:1px solid #28282c21; }
+.meter b { font-weight:600; }
+.meter span { color:#45464b; white-space:nowrap; }
+.meter span i { display:inline-block; margin:0 6px 2px; height:2px; width:2px; border-radius:50%; background:#62636a; }
+.meter .rail { height:4px; overflow:hidden; background:#4f555a; border-radius:3px; justify-content:flex-end; }
+.meter .rail i { height:4px; background:#d57428; }
+.breakCard {
+  position:absolute; z-index:3; inset:0; display:flex; flex-direction:column; justify-content:center;
+  align-items:center; text-align:center; gap:12px; padding:25px;
+  pointer-events:none; font-size:14px; background:#f1f1f3; color:#55565b;
+}
+.breakCard b { color:#202226; font-size:clamp(17px,2.4vw,27px); letter-spacing:-.025em; }
+@media (max-width:660px) {
+  .meter,.note { font-size:10px; left:8px; bottom:58px; min-width:0; padding:7px 9px; border-radius:9px; }
+  .meter { gap:4px; }
+  .meter>div { gap:10px; }
+  .meter .rail,.meter .rail i { height:3px; }
+  .meter span i { margin-inline:3px; }
+  .model .compare { min-height:30px; }
+}
+
+.tools .inspect {display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tools .inspect span {display:none}
+@media (min-width:910px){
+ .tools .inspect {padding:5px 12px;font-weight:500;border-radius:18px}
+ .tools .inspect span {display:inline;white-space:nowrap}
+}

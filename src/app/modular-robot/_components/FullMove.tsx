@@ -1,7 +1,7 @@
 "use client";
 
 import {sceneModule} from "./sceneModule";
-import {CargoNotes,FurniturePicker,getProduct,minimumTruck,ShipmentPlayer,MoveRecovery,type Product} from "./Shipment";
+import {CargoNotes,FurniturePicker,getProduct,minimumTruck,canLoad,ShipmentPlayer,MoveRecovery,type Product} from "./Shipment";
 import {historicalRecords} from "./HistoricalReview";
 
 import {createElement, Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode} from "react";
@@ -32,7 +32,7 @@ type Chapter = {action:string;time:number};
 type Rigging = {stage:"connect"|"release"|null;phase:string|null;row:Record<string,number>;source:string};
 type Lift = {car:[number,number,number];door:[number,number];cradleFits:boolean;grade:string;cradle:{length:number;width:number;height:number}};
 type ArrivalRoute = {kind:"stored"|"grid";length:number;clearance:number|null;item:number|null;blocked:boolean;helperReached:boolean};
-type Plan = {capture:Capture;sense?:(clock:number)=>SenseReading;rigging:(clock:number)=>Rigging;duration:number;source:Chapter[];drive:Drive;chapters:Chapter[];entryBlocked:boolean;contours:number[];lift?:Lift|null;route?:ArrivalRoute|null};
+type Plan = {archivedGap?:(clock:number)=>boolean;capture:Capture;sense?:(clock:number)=>SenseReading;rigging:(clock:number)=>Rigging;duration:number;source:Chapter[];drive:Drive;chapters:Chapter[];entryBlocked:boolean;contours:number[];lift?:Lift|null;route?:ArrivalRoute|null};
 type Vehicles = {truck:number;ladder:string};
 type Pair = {from:string;to:string};
 const text=(en:boolean)=>(ko:string,english:string)=>en?english:ko;
@@ -174,14 +174,14 @@ const actions:Record<string,string[]> = {
   helperRigging:["체결 확인 · H1 물러남","Fastening checked · H1 steps back"],
   floorLift:["가구 들어올리기","Initial floor lift"],
   bedroom:["침실 반출","Bedroom exit"],handoff:["장비 인계","Handoff"],align:["위치 정렬","Aligning"],
-  level:["수평 복원","Levelling"],sill:["창턱 높이 맞춤","Raising the platform"],window:["창호 통과","Window transfer"],
-  ladder:["사다리차 하강","Ladder descent"],stand:["침대 세우기","Tilting upright"],turn:["방향 전환","Turning"],
-  load:["트럭 적재","Loading"],secure:["후문 닫기","Closing the truck"],road:["서울 도로 이동","In transit"],
+  level:["수평 복원","Levelling"],sill:["창턱 인계 미검증","Sill transfer gap"],window:["창 인계 미검증","Window gap"],
+  ladder:["빈 사다리차 동작","Unloaded ladder"],stand:["침대 세우기","Tilting upright"],turn:["방향 전환","Turning"],
+  load:["상차 미검증","Missing loading step"],secure:["후문 닫기","Closing the truck"],road:["서울 도로 이동","In transit"],
   originTerrain:["출발지 지형","Origin terrain"],destinationTerrain:["도착지 지형","Destination terrain"],
-  sideLift:["승강대로 이동","Transfer to lift"],lower:["승강대 하강","Lift descent"],
+  sideLift:["창과 지상 사이","Missing transfer"],lower:["지상 연결 미검증","No proven connection"],
   separate:["별도 인계","Separate handoff"],
   dispatch:["출차 준비","Departure"],departure:["단지 출차","Leaving the complex"],approach:["도착 단지 진입","Entering the complex"],arrive:["하역 위치 인계","Transfer to unloading area"],
-  open:["후문 열기","Opening the truck"],unload:["트럭 하차","Unloading"],platform:["승강대 하강","Lowering the platform"],
+  open:["후문 열기","Opening the truck"],unload:["하차 미검증","Unloading gap"],platform:["지상 인계 미검증","Ground gap"],
   walkway:["하차 후 이동","From the truck"],entrance:["공동현관 통과","Building entrance"],
   lobbyTurn:["통로 회전","Turning in the passage"],entryGap:["공동현관 앞 정지","Closed entry"],levelGap:["단차 앞 정지","Stop at level change"],
   lobby:["승강기 홀","Lift lobby"],waitLift:["탑승 대기","Waiting for the lift"],
@@ -302,7 +302,7 @@ function VehiclePicker({en,vehicles,change,inspect,product}:{product?:Product;in
           onClick={()=>change({...vehicles,ladder:id})}>{i?"PE-450":"HR250N-P25P0"}</button>)}
       </fieldset>
       <fieldset><legend>{t("이삿짐 트럭","Moving truck")}</legend>
-        {data.fleet.map(({id},i)=><button type="button" key={id} aria-pressed={i===truck} disabled={i<minimumTruck(product)}
+        {data.fleet.map(({id},i)=><button type="button" key={id} aria-pressed={i===truck} disabled={!canLoad(product,i)}
           onClick={()=>change({...vehicles,truck:i})}>{(en?englishNames:koreanNames)[i]}</button>)}
       </fieldset>
       <fieldset><legend>{t("최신 차량 형상","Current models")}</legend>
@@ -310,9 +310,7 @@ function VehiclePicker({en,vehicles,change,inspect,product}:{product?:Product;in
         <button type="button" onClick={()=>inspect(+ladder)}>{t("사다리차 3D","Ladder 3D")}</button>
       </fieldset>
       <p aria-live="polite">
-        {product?t("선택한 가구와 받침이 뒷문을 통과하는 차량만 선택할 수 있습니다. 창으로 옮길 때는 가상 확장판을 씁니다.","Select a truck with room for the load and tray. Window moves assume a tray extension."):ladder==="06"?t("침대가 적재판보다 넓어 가상 확장판을 씁니다.","The bed exceeds the tray width. A virtual extension is shown."):
-          t("힌지 간섭을 피하려고 가상 수평판을 씁니다.","A virtual level deck clears the hinge.")}
-        {!product&&truck<2&&t(" 이 트럭은 세운 침대가 후문에 걸려 별도 인계로 표시합니다."," An upright bed cannot clear this truck’s rear door. A separate handoff is shown.")}
+        {product?t("높이 여유가 부족하거나 순정 리프트가 다리와 겹치는 차량은 제외합니다. 창과 지상 사이의 인계는 검증 전입니다.","Insufficient headroom or an obstructing factory lift excludes the vehicle. Window transfer remains unverified."):t("이전 시험입니다. 트럭 상하차는 별도 R2 화면에서 확인하세요.","Earlier trial. Use R2 for self-loading and unloading.")}
       </p>
     </div>
   </div>;
@@ -668,6 +666,10 @@ function Player({en,from,to,map,back,truck,ladder,routeNotes,slot,active,onState
           {!ready&&<p role="status">{t("침실과 이사 경로를 불러오는 중","Loading the bedroom and the route")}</p>}
         </div>
         {plan&&<>
+          {!road&&plan.archivedGap?.(time)&&<div className={m.archivedGap}>
+            <b>{t("이전 침대 시험 · 이 구간의 운반은 미검증","Earlier bed trial · no supported transfer")}</b>
+            {t("창·트럭 인계는 생략했습니다. 자체 상하차는 R2에서 볼 수 있습니다.","Window and truck handoffs omitted. Select R2 for the self-loading test.")}
+          </div>}
           {road&&<div className={m.road} style={{opacity}}>
             <MapView {...{from,to,map,en}} progress={ease(f)} attribution={false}/>
           </div>}
@@ -730,7 +732,7 @@ function SeoulLaunch({site,center,reduced,ready,canFly,settled,unavailable}:{sit
   return <canvas className={m.launchCanvas} ref={canvas} aria-hidden="true" data-seoul-launch/>;
 }
 
-export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,setVehicles,inspect}:{vehicles:Vehicles;setVehicles:(v:Vehicles)=>void;inspect:(id:number)=>void;en:boolean;initial:Pair;onRoute:(pair:Pair)=>void;onReplayVisible:(visible:boolean)=>void}) {
+export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:selection,setVehicles,inspect}:{vehicles:Vehicles;setVehicles:(v:Vehicles)=>void;inspect:(id:number)=>void;en:boolean;initial:Pair;onRoute:(pair:Pair)=>void;onReplayVisible:(visible:boolean)=>void}) {
   const t=text(en);
   const reduce=useReducedMotion();
   const [map,setMap]=useState<Seoul>();
@@ -739,9 +741,10 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
   const [from,setFrom]=useState(initial.from);
   const [cargoId,setCargoId]=useState(0);
   const product=getProduct(cargoId);
+  const vehicles=canLoad(product,selection.truck)?selection:{...selection,truck:minimumTruck(product)};
   const selectCargo=(id:number)=>{
     const minimum=minimumTruck(getProduct(id));
-    if(vehicles.truck<minimum)setVehicles({...vehicles,truck:minimum});
+    if(!canLoad(getProduct(id),selection.truck))setVehicles({...selection,truck:minimum});
     setCargoId(id);
   };
   const [to,setTo]=useState(initial.to);
@@ -864,7 +867,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
         <p>{t("출차는 출구 쪽을 향해 정차한 트럭이 전진하는 경로입니다. 회차와 공도 연결은 검증 전입니다. 출발지 침실 반출은 시험 기록입니다. 침실 반입은 문 통과를 확인한 곳에서만 배치 예시를 보여 줍니다. 창호·사다리차·상하차·승강기 인계를 포함한 전 구간 연속 운반은 검증 전입니다.","The truck starts facing the exit and drives forward. Turning around and joining the public road are unverified. Bedroom pickup uses a recorded trial. Placement is illustrated only where the doorway trial passed. Equipment transfers and continuous transport remain unverified.")}</p>
         <p><a href="#v1213a">{t("v1.2.13-a H1 자율 체결 · 91.6° 침대 기립 · 기립 4모듈 운반 시험","H1 autonomous rigging, 91.6° upright lift & carry trials")} · v1.2.13-a</a></p>
         <p>{t("서울 도로망에서 계산한 1.2.7 후보 경로입니다. 점선은 출발지와 도착지에서 도로까지 연결이 확인되지 않은 거리입니다.","The 1.2.7 road candidate uses Seoul’s street network. Dotted links at pickup and delivery are unverified.")} {route.gaps.map(gap=>gap.toFixed(1)+" m").join(" · ")}</p>
-        <p>{t("사다리차 하강은 원본 관절 기록에 가상 받침판과 승강대를 더한 예시입니다. 06·07의 창 정렬 시험은 48건 모두 기준을 충족하지 못했습니다. 별도 하강 기록은 사다리차 탭에서 볼 수 있습니다.","The ladder uses recorded joints with an illustrative deck and lift. None of the 48 window alignment trials met the target. See Ladder trucks for recorded descents.")}</p>
+        <p>{t("이전 침대 시험은 보호 끈을 가이드에 미리 끼운 상태로 시작합니다. 창 정렬 48건은 모두 기준을 충족하지 못했습니다. 기존의 가상 승강대와 연결판을 제거해 창과 트럭 사이의 운반 장면은 비워 두었습니다.","This earlier bed test starts with pre-threaded restraints. None of the 48 window alignment checks passed. The unsupported window and truck transfers are omitted.")}</p>
       </div>}
     </details>;
   return <div className={m.move} ref={panel} role="region" aria-label={t("이사 전 과정","Full move")} tabIndex={-1}>

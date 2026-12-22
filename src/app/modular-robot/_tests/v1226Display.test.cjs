@@ -10,7 +10,7 @@ const raw=f=>read(join(root,"journey",f));
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const catalogue=JSON.parse(raw("v1225/items.json"));
 
-test("Paved yard, access lobby, apron and both lift wells are a partition with no shared surface area",async()=>{
+test("Paved yard, access lobby, apron and lift well are a partition with no shared surface area",async()=>{
   const {yardOpenings,tileYard,transferBuilding}=await code("cargo-v1225");
   const {BAY,BERTH,TRAY_HALF}=await code("transfer-v1225");
   const {ladderStation}=await code("move-v123");
@@ -31,7 +31,8 @@ test("Paved yard, access lobby, apron and both lift wells are a partition with n
       for(const b of bounds.slice(i+1))assert.ok(!overlaps(a,b),site);
     }
     const pit=holes.find(h=>h.name==="table-pit");
-    assert.deepEqual(pit.bounds,[x-1.4025,x+1.4025,BERTH-TRAY_HALF,BERTH+TRAY_HALF]);
+    assert.equal(pit,undefined);
+    assert.ok(tiles.some(([a,b,c,d])=>a<x&&b>x&&c<BERTH&&d>BERTH),'intact ground where the table pit used to be');
     if(method!=="lift")continue;
     assert.ok(holes.some(h=>h.name==="shaft-pit"&&h.bounds[0]<BAY&&h.bounds[1]>BAY));
     const scene=new T.Scene();

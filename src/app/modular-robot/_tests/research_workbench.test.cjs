@@ -320,7 +320,8 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
       mesh.updateWorldMatrix(true, true);
       return new T.Box3().setFromObject(mesh);
     };
-    const topOf = mesh => boxOf(mesh).max.z;
+    assert.equal(plate, undefined, 'No fixed lift at the origin');
+    assert.equal(tray, undefined, 'No synthetic extension to the native ladder');
     const chapterAt = action => info.source.find(c => c.action === action).time;
     const sideLiftStart = chapterAt('sideLift'), loadStart = chapterAt('load');
     const liftOff = chapterAt('floorLift'), lowered = liftOff + 49;
@@ -330,22 +331,21 @@ test('move-v123 includes initial floor pickup/lift and final set-down/undock wit
       const pose = info.helperAt(time).pose;
       const footprint = boxOf(helper);
       const surface = boxOf(apron);
-      const plateBox = boxOf(plate);
+      assert.ok(info.archivedGap(time),'No bed transfer without physical support');
       assert.equal(helper.visible, true);
       assert.equal(pose.reason, 'origin-apron');
       assert.ok(Math.abs(footprint.min.z - surface.max.z) < 1e-6, `H1 wheels contact the apron at ${time}s`);
-      assert.ok(footprint.min.x > plateBox.max.x && footprint.max.x < surface.max.x);
+      assert.ok(footprint.min.x > info.reservedBayX && footprint.max.x < surface.max.x);
       assert.ok(footprint.min.y > surface.min.y && footprint.max.y < surface.max.y);
       if (held) assert.ok(helper.position.distanceTo(held) < 1e-6);
       held = helper.position.clone();
     }
     draw(sideLiftStart + .2);
-    const upperPlate = topOf(plate);
-    assert.ok(Math.abs(topOf(tray) - upperPlate) < 1e-6, 'Ladder tray and side-lift plate align at lateral transfer');
-    draw(sideLiftStart + 2);
-    assert.ok(Math.abs(topOf(plate) - upperPlate) < 1e-6, 'Side lift is a horizontal transfer at fixed support height');
-    draw(lowered);
-    assert.ok(Math.abs(topOf(plate) - 1.04) < 1e-6, 'Lower plate stays at Mighty truck deck height until loading');
+    for(const clock of [sideLiftStart+.2,sideLiftStart+2,lowered]){
+      draw(clock);
+      assert.equal(info.archivedGap(clock),true);
+      assert.equal(view.scene.children.find(c=>c.children.length===15).visible,false);
+    }
     const cargo = view.scene.children.find(c => c.children.length === 15);
     assert.ok(cargo, 'Rig 15 bodies present');
     const carrier = cargo.children[0];

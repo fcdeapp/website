@@ -573,3 +573,11 @@
   .transportOverlay::before,.transportActions,.transportTrack i,
   .transportTrack input::-webkit-slider-thumb,.transportTrack input::-moz-range-thumb {transition:none}
 }
+
+.archivedGap {
+  position:absolute; z-index:2; top:12px; left:50%; transform:translateX(-50%);
+  background:rgba(255,255,255,.94); color:#515156; padding:9px 15px;
+  border-radius:10px; max-width:calc(100% - 24px); width:max-content; pointer-events:none;
+  font-size:12px; line-height:1.52; text-align:center;
+}
+.archivedGap b { display:block; font-weight:640; color:#232326; }

@@ -62,7 +62,7 @@ test('The 422 CAD parts retain geometry, winding and finish across three rigid g
   t.diagnostic(JSON.stringify({n,error,radius,wheel,draws,original:a.children.length}));
 });
 
-test('The eight displayed wheel contacts roll through steering, rotations, pickup and sliding transfers',async t=>{
+test('The eight displayed wheel contacts roll through steering, rotations, pickup and measured transfers',async t=>{
   const {planTransfer,truckIDs,RADIUS,HALF_TRACK,INSERT_STROKE}=await load('transfer-v1225');
   const {ladderStation,fleet}=await load('move-v123');
   const station=ladderStation(bytes(read('v125/ladder-06.bin')));
@@ -100,7 +100,7 @@ test('The eight displayed wheel contacts roll through steering, rotations, picku
           for(const sign of [-1,1]){
             const axle=sign>0?'left':'right';
             const omega=(h[j][axle]-l[j][axle])/(2*dt);
-            if(p.special==='ladder'||p.special==='truck'){
+            if(p.special==='ladder'||p.special==='truck'||p.special==='handling'){
               assert.ok(Math.abs(omega)<1e-7);
               continue;
             }
@@ -124,7 +124,7 @@ test('The eight displayed wheel contacts roll through steering, rotations, picku
 });
 
 
-test('Both H1 fingers reach both fitted buckles without the restraint passing through the steel tray',async t=>{
+test('Both driven pilots seat in the two real receiver spaces without the restraint passing through the steel tray',async t=>{
   const T=await load('three.module.min');
   const {planTransfer,truckIDs}=await load('transfer-v1225');
   const {shipmentPayload}=await load('cargo-v1225');
@@ -140,7 +140,8 @@ test('Both H1 fingers reach both fitted buckles without the restraint passing th
   const bound=o=>new T.Box3().setFromObject(o,true);
   const tests=new Set();
   const measure={hits:0,poses:0,closed:0,under:0,over:0,cross:0,skin:0,adjacent:0,hinges:0,hingeGap:0};
-  for(const product of data.products){
+  const {bedSet}=await load('fit-r2');
+  for(const product of [bedSet,...data.products]){
     const plan=planTransfer({from:'onebailey',to:'towerpalace',station,product,lifts:data.lifts,
       truckIndex:4,deck:fleet[truckIDs[4]].deck,roadMetres:8150});
     const scene=new T.Scene(),box=new T.Mesh(cube,mat);
@@ -166,6 +167,7 @@ test('Both H1 fingers reach both fitted buckles without the restraint passing th
           const r=bound(q);
           if(surface-r.min.z>measure.under)measure.worst=[product.id,ch.action,f,q.parent.name,q.name,p.tilt,surface,r.min.z];
           measure.under=Math.max(measure.under,surface-r.min.z);
+          if(r.max.z-(surface+p.body.h+plan.dims.wrap)>measure.over)measure.high=[product.id,ch.action,f,q.parent.name,q.name,p.tilt,surface,r.max.z];
           measure.over=Math.max(measure.over,r.max.z-(surface+p.body.h+plan.dims.wrap));
         });
         if(ch.action.endsWith("_tilt")){
@@ -197,46 +199,37 @@ test('Both H1 fingers reach both fitted buckles without the restraint passing th
           if(!upper.intersectsBox(r))return;
           measure.cross=Math.max(measure.cross,r.max.y-upper.min.y);
         });
-        // Check the target pose after the gripper closes. A 62 mm clasp
-        // must fit between the pads and share their y and z span.
-        const u=ch.action==='out_strap'?f:1-f;
-        if(![.18,.86].some(k=>Math.abs(k-u)<1e-6))continue;
-        const idx=u<.5?0:1;
-        const buckle=root.getObjectByName("buckle-"+idx);
-        assert.ok(buckle.visible&&buckle.parent.visible);
-        const lock=bound(buckle);
-        // A backing rib is behind each finger face and is 0.8 mm wider.
-        // Test the active jaw and the rib independently.
-        const [left,right]=grip.map(q=>{
-          for(const rib of q.children)assert.ok(!bound(rib).intersectsBox(lock));
-          return new T.Box3().setFromBufferAttribute(q.geometry.attributes.position).applyMatrix4(q.matrixWorld);
-        }).sort((a,b)=>a.min.x-b.min.x);
-        const tag=[product.id,ch.action,idx].join('/');
-        assert.ok(Math.abs(left.max.x-lock.min.x)<.0001&&Math.abs(right.min.x-lock.max.x)<.0001,tag+JSON.stringify({left,right,lock}));
-        for(const tip of [left,right]){
-          for(const axis of ['y','z']){
-            const depth=Math.min(tip.max[axis],lock.max[axis])-Math.max(tip.min[axis],lock.min[axis]);
-            assert.ok(depth>.012,tag+' '+axis+' '+depth);
+        // Only the chain carriages operate the locks. H1 does not contact
+        // either clasp. Inspect real pin alignment during measured proof.
+        if(![.995,.005].some(k=>Math.abs(k-f)<1e-6))continue;
+        if((ch.action==='out_strap')!==(f>.5))continue;
+        for(const idx of [0,1]){
+          const state=p.straps[idx];
+          const buckle=root.getObjectByName('buckle-'+idx),tip=root.getObjectByName('pilot-'+idx);
+          const pin=buckle.getObjectByName('cross-pin');
+          const lock=bound(buckle);
+          for(const finger of grip)assert.equal(bound(finger).intersectsBox(lock),false);
+          const delta=tip.getWorldPosition(new T.Vector3()).sub(pin.getWorldPosition(new T.Vector3()));
+          assert.ok(state.locked&&state.reaction>5&&state.tension>5);
+          assert.ok(Math.abs(delta.x)<.0006&&Math.abs(delta.y)<.0006&&Math.abs(delta.z)<.0017);
+          tests.add([product.id,ch.action,idx].join('/'));measure.hits++;
+          if(plan.dims.roll){
+            const slide=root.getObjectByName('tilt-bearing');
+            const q=slide.quaternion.clone(),z=slide.position.z;
+            slide.rotation.x=Math.PI/2;slide.position.z=plan.dims.across/2;
+            scene.updateMatrixWorld();
+            if(bound(root.getObjectByName('take-up-'+idx)).min.z<surface-.017)measure.closed++;
+            slide.quaternion.copy(q);slide.position.z=z;scene.updateMatrixWorld();
           }
-        }
-        tests.add(tag);
-        measure.hits++;
-        if(plan.dims.roll){
-          // Negative control with the original roll direction and no padding.
-          const slide=root.getObjectByName("tilt-bearing");
-          slide.rotation.x=Math.PI/2;
-          slide.position.z=plan.dims.across/2;
-          scene.updateMatrixWorld();
-          if(bound(buckle).min.z<surface-.017)measure.closed++;
         }
       }
     }
   }
   t.diagnostic(JSON.stringify(measure));
-  assert.equal(tests.size,40);
-  assert.equal(measure.closed,4);
+  assert.equal(tests.size,44);
+  assert.equal(measure.closed,8);
   assert.ok(measure.skin<1e-6&&measure.under<1e-6&&measure.over<1e-6);
-  assert.equal(measure.hinges,480);
+  assert.equal(measure.hinges,720);
   assert.ok(measure.hingeGap<1e-7);
   assert.equal(measure.adjacent,0);
   assert.ok(measure.cross<1e-6);

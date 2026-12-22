@@ -7,9 +7,10 @@ import desk from "../_data/desk1225.json";
 import {createElement, useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {createPortal} from "react-dom";
 import Image from "next/image";
-import {ArrowLeft,ArrowRight,ArrowUpDown,ChevronDown,Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
+import {ArrowLeft,ArrowRight,ScanSearch,ChevronDown,Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
+import review from "../../../../public/modular-robot/journey/handling-r2/review.json";
 import items from "../../../../public/modular-robot/journey/v1225/items.json";
-import {packageSize,liftFit,truckIDs,roof,STAGE_GAP} from "../../../../public/modular-robot/transfer-v1225.js";
+import {packageSize,liftFit,truckIDs,roof,STAGE_GAP,bedSet,truckFits} from "../../../../public/modular-robot/fit-r2.js";
 import {englishNames,koreanNames} from "./Truck122";
 import {names} from "../_data/siteNames";
 import s from "../robot.module.css";
@@ -21,24 +22,25 @@ type Trial=(typeof items.trials)[keyof typeof items.trials];
 type Pair={from:string;to:string};
 const exteriorVersion=(site:string)=>siteDisplay.sites[site as keyof typeof siteDisplay.sites].version;
 type Chapter={action:string;time:number;seconds:number;side:0|1};
-type Info={chapters:Chapter[];product:Product;duration:number;autonomousClaim:false};
+type Reading={stage:string;bands:{state:string;pulley:number;torque:number;pin:number;payout:number;tension:number;reaction:number;sag:number;locked:boolean;compression:number;reactionFloor:number;deflection:number}[];
+  ground:number;deck:number;stroke:number;left:number;right:number;active:boolean};
+type Info={statusAt:(time:number)=>Reading;chapters:Chapter[];product:Product;duration:number;autonomousClaim:false};
 const products=[{id:0,en:"Bed",ko:"침대"},...items.products];
 const path="/modular-robot/journey/v1225/";
 const clock=(v:number)=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
 const labels:Record<string,[string,string]>={
   inspect:["H1 인수 위치 확인","H1 checks pickup"],
   approach:["네 모듈 진입","Four modules approach"],
-  strap:["보호 끈 체결","Fasten restraints"],
+  strap:["가이드 이송과 핀 체결","Thread and latch"],
   raise:["받침대에서 인양","Lift off the support"],
   unlock:["인수 받침 내리기","Lower the pickup stand"],
   tilt:["운반 자세로 기울이기","Tilt into carrying position"],
   door:["방문 통과","Room doorway"],
   turn:["통로에 맞춰 회전","Turn for the passage"],
   hall:["층 복도","Upper corridor"],
-  window:["개방한 창 통과","Prepared window"],
-  ladder:["사다리차로 내리기","Ladder descent"],
-  slide:["승강대로 인계","Transfer to the lift table"],
-  level:["적재함 높이 맞추기","Match the truck deck"],
+  window:["창 앞에서 정지","Stop at the window"],
+  ladder:["사다리차 빈 적재판","Empty ladder tray"],
+  gap:["미연결 구간","Missing handoff"],
   request:["승강기 대기와 문 열림","Wait for the car to open"],
   board:["승강기 탑승","Board the lift"],
   close:["승강기 문 닫힘","Car doors close"],
@@ -50,9 +52,15 @@ const labels:Record<string,[string,string]>={
   turnDock:["통로 정렬","Line up with the exit"],
   dock:["공동현관 통과","Building entrance"],
   openTruck:["트럭 뒷문 열기","Open the rear doors"],
-  bridgeOut:["연결판 펼치기","Extend the bridge"],
-  load:["트럭 상차","Load the truck"],
-  secure:["적재 위치 고정","Secure the carrier"],
+  deploy:["빈 모듈 전개","Deploy empty loader"],
+  couple:["운반틀과 결합","Engage four sockets"],
+  raiseRig:["기둥 네 개로 인양","Raise on four columns"],
+  nose:["앞 롤러 진입","Position front rollers"],
+  load:["상차 · 앞다리 회수","Transfer onto front rollers"],
+  advance:["적재함 안으로 이동","Advance into truck"],
+  rearSupport:["뒷다리 회수","Retract rear legs"],
+  park:["적재함 안에 정차","Park on the truck floor"],
+  secure:["정지 하중 확인","Verify resting load"],
   closeTruck:["트럭 뒷문 닫기","Close the rear doors"],
   depart:["출발지에서 출차","Depart the loading bay"],
   originStreet:["출발지 입구와 조경","Pickup approach"],
@@ -61,20 +69,22 @@ const labels:Record<string,[string,string]>={
   destinationSite:["도착 단지 전경","Delivery estate"],
   destinationStreet:["도착지 입구와 조경","Delivery approach"],
   arrive:["도착지 하역장 진입","Approach the unloading bay"],
-  positionTable:["하역 승강대 준비","Raise the receiving table"],
   reopenTruck:["하차 준비","Open for unloading"],
-  release:["적재 고정 해제","Release the carrier"],
-  unload:["트럭 하차","Unload the truck"],
-  bridgeIn:["연결판 접기","Retract the bridge"],
-  shutTruck:["하차 후 뒷문 닫기","Close the empty truck"],
-  in_level:["반입 높이 맞추기","Match the receiving level"],
-  in_slide:["사다리차로 인계","Move onto the ladder tray"],
-  in_ladder:["사다리차로 올리기","Ladder ascent"],
+  unload:["트럭 하차","Back out of truck"],
+  legsBack:["뒷다리 접지 확인","Rear ground contact"],
+  rollBack:["앞 롤러로 후진","Roll back"],
+  legsFront:["앞다리 접지 확인","Front ground contact"],
+  retreat:["트럭에서 분리","Clear the truck"],
+  setDown:["지상으로 하강","Lower to the ground"],
+  uncouple:["체결턱 해제","Withdraw the keys"],
+  retrieve:["빈 모듈 자체 회수","Retrieve empty loader"],
+  shutTruck:["회수 후 뒷문 닫기","Close after retrieval"],
+  in_ladder:["사다리차 빈 적재판","Empty ladder tray"],
   in_lift:["목표층으로 상승","Ascend to the delivery floor"],
   in_tilt:["원래 자세로 세우기","Restore the original orientation"],
   support:["수령대 올리기","Raise the delivery stand"],
   place:["가구 내려놓기","Set down the load"],
-  unstrap:["보호 끈 해제","Remove restraints"],
+  unstrap:["장력 해제와 되감기","Release and rewind"],
   withdraw:["운반 모듈 회수","Withdraw all four modules"],
   finish:["배치와 회수 확인","Check placement"]
 };
@@ -83,9 +93,40 @@ const caption=(a:string,en:boolean,id:number)=>{
   const pair=labels[a]??labels[a.replace(/^(in|out)_/,"")];
   return pair?.[en?1:0]??a;
 };
+const steps:Record<string,[string,string]>={
+  ready:["대기","Waiting"],feed:["끝쇠 이송","Feeding"],seat:["끝쇠 정렬","Aligning"],pin:["핀 삽입","Pin travel"],
+  prove:["잠금 확인","Checking lock"],tension:["장력 조절","Tensioning"],hold:["핀 지지","Pin holding"],
+  ease:["장력 해제","Detensioning"],capture:["끝쇠 인수","Recapture"],unpin:["핀 해제","Unlocking"],
+  wind:["되감기","Rewinding"],home:["회수 완료","Stowed"]
+};
+function MechanismReadout({en,r}:{en:boolean;r:Reading}){
+  const t=(ko:string,english:string)=>en?english:ko;
+  if(r.stage==="webbing")return <div className={v.meter} data-r2-band="">
+    {r.bands.map((b,i)=><div key={i}><b>{t("끈","Belt")} {i+1} · {steps[b.state]?.[+en]}</b>
+      <span>{b.tension.toFixed(1)} N <i/> {b.locked?t("핀 반력","Pin load")+" "+b.reaction.toFixed(1)+" N":t("풀린 길이","Payout")+" "+Math.max(0,b.payout).toFixed(2)+" m"}</span></div>)}
+    <div data-r2-torque=""><b>{t("풀리 토크","Drive torque")}</b>
+      <span>{r.bands.map(b=>(Math.abs(b.torque)<.0005?0:b.torque).toFixed(3)).join(" / ")} N·m</span></div>
+    <div className={v.pressure}>
+      <b>{t("받침 추가 하중","Added pad load")}</b>
+      <span>{r.bands[0].compression.toFixed(1)} N</span>
+    </div>
+  </div>;
+  if(r.stage==="handling"||r.stage==="standby"){
+    const portion=(r.ground+r.deck)>1?100*r.deck/(r.ground+r.deck):0;
+    return <div className={v.meter} data-r2-transfer="">
+      <div><b>{t("지면","Ground")} {Math.round(r.ground)} N</b><span>{t("적재함","Truck floor")} {Math.round(r.deck)} N</span></div>
+      <div className={v.rail}><i style={{width:portion+"%"}}/></div>
+      <div><b>{r.stage==="standby"?t("빈 모듈 · 4배속","Empty · 4×"):t("적재함 지지 비율","Truck share")+" "+portion.toFixed(0)+"%"}</b>
+      <span>{t("기둥","Stroke")} {Math.max(0,Math.round(1000*r.stroke))} mm</span></div>
+    </div>;
+  }
+  return null;
+}
+
 const getEnd=(item:Product,key:string)=>liftFit(packageSize(item),items.lifts[key as keyof typeof items.lifts]);
 export const minimumTruck=(product?:Product)=>product?packageSize(product).minimumTruck:0;
-export const getProduct=(value:number)=>items.products.find(i=>i.id===value);
+export const canLoad=(product:Product|undefined,index:number)=>!product||truckFits(packageSize(product),index);
+export const getProduct=(value:number):Product|undefined=>value===0||value===3?bedSet:items.products.find(i=>i.id===value);
 const label=(key:string,en:boolean)=>names[key]?.[en?1:0]??"";
 
 export function FurniturePicker({en,selected,change,truck,from,to}:Pair&{en:boolean;selected?:Product;change:(id:number)=>void;truck:number}){
@@ -106,7 +147,7 @@ export function FurniturePicker({en,selected,change,truck,from,to}:Pair&{en:bool
     if(btn)el.scrollLeft=btn.offsetLeft+(btn.offsetWidth-el.clientWidth)/2;
     return ()=>observer.disconnect();
   },[measure]);
-  const step=(key:string)=>!key?t("단지 선택","Select site"):selected&&getEnd(selected,key).method==="window"?t("창·사다리차","Window"):t("승강기","Lift");
+  const step=(key:string)=>!key?t("단지 선택","Select site"):selected&&getEnd(selected,key).method==="window"?t("창 앞 인계 필요","Window handoff needed"):t("승강기","Lift");
   return <div className={v.inventory} data-product-picker>
     <div className={v.pickerTitle}>
       <div><strong>{t("옮길 가구","Choose a load")}</strong><span>{t("침대 외 10종","Bed + 10 items")}</span></div>
@@ -117,7 +158,7 @@ export function FurniturePicker({en,selected,change,truck,from,to}:Pair&{en:bool
       </div>}
     </div>
     <div ref={strip} className={v.items} role="group" aria-label={t("가구 종류","Furniture type")} onScroll={measure}>
-      {products.map((i,n)=><button type="button" key={i.id} data-item-choice={i.id} aria-pressed={(selected?.id??0)===i.id} onClick={ev=>{
+      {products.map((i,n)=><button type="button" key={i.id} data-item-choice={i.id} aria-pressed={(selected?.id===3?0:selected?.id)===i.id} onClick={ev=>{
         change(i.id);
         const el=strip.current,b=ev.currentTarget;
         if(el&&(b.offsetLeft<el.scrollLeft||b.offsetLeft+b.offsetWidth>el.scrollLeft+el.clientWidth))
@@ -130,7 +171,9 @@ export function FurniturePicker({en,selected,change,truck,from,to}:Pair&{en:bool
     </div>
     <div className={v.model} aria-live="polite">
       <span>{selected?<><b>{en?selected.en:selected.ko}</b> · {selected.kg} kg · {selected.mm.join(" × ")} mm</>:<><b>{t("침대와 매트리스","Bed and mattress")}</b> · 68.96 kg</>}</span>
-      <span>{selected?<>{step(from)} → {step(to)} · {(en?englishNames:koreanNames)[truck]}</>:t("체결·인양 기록과 이송 예시","Recorded rigging and lift with an illustrated transfer")}</span>
+      <span>{selected?<>{step(from)} → {step(to)} · {(en?englishNames:koreanNames)[truck]}</>:t("이전 침대 실험 · 미리 끼운 끈","Earlier bed trial · pre-threaded straps")}</span>
+      <button type="button" data-bed-history className={v.compare} onClick={()=>change(selected?-1:0)}>
+        {selected?t("이전 침대 시험 보기","Earlier bed trial"):t("R2 모듈로 보기","View R2")}</button>
     </div>
   </div>;
 }
@@ -138,24 +181,32 @@ export function FurniturePicker({en,selected,change,truck,from,to}:Pair&{en:bool
 export function CargoNotes({from,to,en,product,truck,ladder}:Pair&{en:boolean;product:Product;truck:number;ladder:string}){
   const t=(ko:string,english:string)=>en?english:ko;
   const dims=packageSize(product);
+  const result=review.lines[String(product.id) as keyof typeof review.lines];
   const pilot=product.code==="F076"?desk.rows.find(v=>v.src===from&&v.dst===to):undefined;
   const previous:Trial|undefined=items.trials[(from+"__"+to+"__"+product.code) as keyof typeof items.trials];
   const oldStop:Record<string,string>={origin:t("출발 세대","pickup"),bring_in:t("장비 반입","bringing in the equipment"),truck:t("트럭","truck")};
   return <details className={m.disclosure}>
     <summary><span>{t("경로와 시험 조건","Route and trial notes")}</span><Plus size={18} aria-hidden="true"/></summary>
     <div className={m.notes}>
-    <p><b>{t("동작 예시","Motion illustration")}</b> · {product.code} · {product.sku} · {product.kg} kg</p>
-    <p>{t("가구 모델과 네 모듈로 준비된 받침에서 인수해 수령대에 놓는 과정을 보여줍니다. 실내와 하역장은 설명용 공간입니다. 트럭에는 두께 40 mm의 탈착식 작업판을 가정합니다. H1의 단지 간 이동은 생략했습니다. 이 재생은 자율주행 성공 집계에 포함되지 않습니다.","Four modules pick up the model from a prepared stand and place it on a receiving stand. Rooms and bays illustrate the transfer. The truck uses an assumed 40 mm removable deck liner. H1 travel between sites is omitted. Playback contributes no autonomous successes.")}</p>
-    <p>{t("운반 외곽","Carrier envelope")} · {[dims.x,dims.y,dims.z].map(f=>Math.round(f*1000)).join(" × ")} mm. {t("문과 승강기에는 면당 25 mm의 여유를 둡니다. 맞지 않으면 창짝과 난간을 미리 분리한 창, 사다리차와 확장판을 가정합니다.","A 25 mm margin per side is used for openings and lift cars. If space is insufficient, the example assumes a cleared window, a ladder truck and an extension tray.")}</p>
+    <p><b>{t("들소 R2 · 체결과 자체 상하차","Deulso R2 · restraints and self-loading")}</b> · {product.code} · {product.kg} kg</p>
+    {result&&<p data-r2-stats={product.id}>
+      {t("유지 장력 한 줄","Holding tension per band")} {result.tension.toFixed(1)} N · {t("핀 반력","Pin load")} {result.pin.toFixed(1)} N · {t("받침 추가 하중","Added pad load")} {result.padDelta.toFixed(1)} N<br/>
+      <a href={`/modular-robot/detail/${en?"?lang=en":""}#handling`}>{t("R2 구조와 고장 시험 보기","R2 design and fault tests")} ↗</a></p>}
+    <p>{t("보호틀과 가이드를 미리 장착합니다. 풀리와 구동선이 끝쇠를 밀고 당기며, 잠금핀이 힘을 받는지 확인한 뒤 조입니다. 바닥에 내려놓은 다음 장력을 풀고 회수합니다. H1은 인수 위치를 확인합니다.","The protective frame and guides are fitted first. A pulley drives the tongue through a separate cord. The reel tensions the band after the latch carries load. Rewinding starts after set-down. H1 checks pickup alignment.")}</p>
+    <p>{t("두 줄을 0.38초 간격으로 구동했습니다. 받침 추가 하중은 체결 전보다 가구가 받침을 더 누르는 힘입니다. 끈은 가이드를 따르는 탄성 띠로, 처짐은 자중과 장력으로 계산했습니다. 상하차는 고정된 장력에서 시작하는 별도 시험입니다. 실제 제품의 허용 압력은 확인 전입니다.","The two drives start 0.38 s apart. Added pad load measures the extra compression relative to the untensioned case. The guided elastic bands sag under their own weight. A separate transfer test starts with the straps under preload. Product pressure limits remain unknown.")}</p>
+    <p>{t("U자 모듈은 차체를 감싸 네 곳에 결합합니다. 적재함에 닿은 좌우 롤러에 하중이 실리면 앞다리부터 차례로 회수합니다. 빈 모듈과 적재 시험은 각각 평탄한 지면과 정차한 차량에서 수행했습니다. 빈 모듈은 4배속입니다.","The U-shaped loader engages four sockets. It lifts each wheel pair only after the cargo-floor rollers take load. Empty and loaded runs use separate flat-ground tests and a stationary vehicle. Empty motion plays at 4×.")}</p>
+    <p>{t("트럭 문을 미리 열고 작업 공간을 비워 둔다고 가정합니다. 문 개폐와 실내 이동은 설명용이며 운송 중 화물 고정과 도로 주행은 이 시험에 포함하지 않았습니다. 전 구간 자율주행 성공 수에는 포함되지 않습니다.","The doors are opened and the work zone is cleared in advance. Door motion and indoor movement are illustrations. Road restraint and driving were not tested. No complete autonomous trip is claimed.")}</p>
+    <p>{t("운반 외곽","Carrier envelope")} · {[dims.x,dims.y,dims.z].map(f=>Math.ceil(f*1000)).join(" × ")} mm. {t("문과 승강기에 면당 25 mm의 여유를 둡니다. 창 인계가 필요한 곳은 검증 구간을 나눠 보여줍니다.","We allow 25 mm on each side of the door and car. A window handoff separates the upper and ground segments.")}</p>
     {[from,to].map((site,i)=>{
       if(!site)return null;
       const end=getEnd(product,site);
-      return <p key={site}>{i?t("도착","Arrival"):t("출발","Departure")} · {label(site,en)} · {t("외관","Exterior")} {exteriorVersion(site)} · <b>{end.method==="lift"?t("승강기","Lift"):t("창과 사다리차","Window and ladder truck")}</b><br/>
+      return <p key={site}>{i?t("도착","Arrival"):t("출발","Departure")} · {label(site,en)} · {t("외관","Exterior")} {exteriorVersion(site)} · <b>{end.method==="lift"?t("승강기","Lift"):t("창 인계 미검증","Window transfer unverified")}</b><br/>
         {t("승강기 문","Lift opening")} {end.lift.door.map((x:number)=>Math.round(x*1000)).join(" × ")} mm · {t("카 내부","Cabin")} {end.lift.car.map((x:number)=>Math.round(x*1000)).join(" × ")} mm<br/>
         {t("승강기 최소 여유","Minimum lift margin")} {Math.round(end.margin*1000)} mm<br/>
         <span data-move-evidence-site={site}>{routeLimits[site as keyof typeof routeLimits][Number(en)]}</span></p>;
     })}
-    <p>{(en?englishNames:koreanNames)[truck]} · {t("뒷문 유효높이","Rear headroom")} {Math.round((roof[truck]-STAGE_GAP)*1000)} mm {t("(작업판 포함)","(with deck liner)")}{[from,to].some(site=>site&&getEnd(product,site).method==="window")&&<> · {ladder==="06"?"HR250N-P25P0":"PE-450"}</>}</p>
+    <p>{(en?englishNames:koreanNames)[truck]} · {t("문턱 위 75 mm를 띄운 후 남는 높이","Headroom after 75 mm sill clearance")} {Math.round((roof[truck]-STAGE_GAP)*1000)} mm. {t("봉고는 순정 리프트와 다리 경로가 겹쳐 제외했습니다.","The Bongo's OEM lift obstructs the legs.")}</p>
+    {[from,to].some(k=>k&&getEnd(product,k).method==="window")&&<p>{ladder==="06"?"HR250N-P25P0":"PE-450"} · {t("사다리차 적재판에서 지면으로 넘기는 경로가 없습니다. 가구는 창 안쪽에 멈추고 빈 적재판만 움직입니다. 별도 장면에서 다시 시작합니다.","No route connects the ladder tray to grade. The load remains indoors and the empty tray moves alone. Playback resumes in a separate scene.")}</p>}
     <p>{t("접근 경로의 주의점은 0.6.0 자료 기준입니다. 승강기 치수는 1.2.20의 기존 모형, 도로 지도는 서울 0.1.0 자료입니다. 실측 경로와 차량 접근, 사다리차 설치, 하중 안전성은 별도 확인이 필요합니다.","Access notes use 0.6.0 data. Car dimensions come from the 1.2.20 model and the road map from Seoul 0.1.0. Routes, vehicle access, ladder placement and load capacity require separate verification.")}</p>
     {product.id===42&&<p>{t("LG W17KTA는 스페이스 블랙 모델입니다. 0.20.0의 매끄러운 도장 재질을 적용했습니다. 빛 반사와 색은 화면용 추정값입니다.","LG W17KTA is a Space Black model. Version 0.20.0 uses smooth coated panels. Colour and reflections are visual estimates.")}</p>}
     {product.id===38&&<p>{t("삼성 WF21T6001KP의 외장은 이녹스입니다. 조명과 시점에 따라 금속의 반사가 달라집니다.","The Samsung WF21T6001KP has an Inox finish. Reflections vary with lighting and viewpoint.")}</p>}
@@ -240,7 +291,7 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
   const isSite=/(Site|Street)$/.test(id);
   const strip=useRef<HTMLDivElement>(null);
   const highlights=useMemo(()=>plan?.chapters.filter(c=>
-    /^(?:out_(inspect|raise|tilt|door|ladder|lift)|load|originStreet|originSite|road|destinationSite|destinationStreet|unload|in_(lift|ladder|tilt|place|finish))$/.test(c.action)
+    /^(?:out_(inspect|strap|raise|tilt|door|ladder|lift)|deploy|couple|raiseRig|load|rearSupport|originStreet|originSite|road|destinationSite|destinationStreet|unload|legsBack|legsFront|setDown|retrieve|in_(lift|ladder|tilt|place|unstrap|finish))$/.test(c.action)
   ),[plan]);
   const milestone=highlights?.findLast(c=>c.time<=time+.00001)?.action;
   useEffect(()=>{
@@ -257,6 +308,11 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
   },[active,milestone,en]);
   const shown=stage?.side?to:from;
   const currentLabel=caption(id,en,product.id);
+  const reading=plan?.statusAt(time);
+  const physical=["webbing","handling","standby"].includes(reading?.stage||"");
+  const inspection=near?t("전체 보기","Wide view"):reading?.stage==="webbing"?t("체결 확대","Inspect strap"):physical?t("장치 확대","Inspect loader"):t("받침 확대","Inspect support");
+  const interrupted=reading?.stage==="break";
+  const ladderShot=reading?.stage==="ladder";
   const fraction=stage?Math.max(0,Math.min(1,(time-stage.time)/stage.seconds)):0;
   const seekChapter=(key:string)=>{
     const c=plan?.chapters.find(i=>i.action===key);
@@ -275,7 +331,7 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
         </select>
       </label>}
       <div className={v.tools} inert={!stage}>
-        <button onClick={()=>setNear(!near)} disabled={isMap||isSite} aria-label={t("받침 확대","Inspect support")} aria-pressed={near}><ArrowUpDown size={15}/></button>
+        <button className={v.inspect} data-r2-close onClick={()=>setNear(!near)} disabled={isMap||isSite} aria-label={inspection} title={inspection} aria-pressed={near}><ScanSearch size={16}/><span>{inspection}</span></button>
         <button onClick={()=>setZoom(z=>Math.max(.6,z-.2))} aria-label={t("축소","Zoom out")} disabled={zoom<=.61||isMap}><Minus size={15}/></button>
         <button onClick={()=>{setNear(false);setZoom(1)}} aria-label={t("배율 초기화","Reset zoom")}>{Math.round(zoom*100)}%</button>
         <button onClick={()=>setZoom(z=>Math.min(2.2,z+.2))} aria-label={t("확대","Zoom in")} disabled={zoom>=2.19||isMap}><Plus size={15}/></button>
@@ -287,7 +343,7 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
         <button key={c.action} onClick={()=>seekChapter(c.action)} data-seek={c.action} aria-current={milestone===c.action?"step":undefined}>{caption(c.action,en,product.id)}</button>)}
     </div>}
     {notes}
-    {createPortal(<div ref={host} className={s.journeyStage+" "+m.stage+" "+v.scene} data-full-move-frame data-move-evidence={isSite||isMap?"map":"illustration"} data-move-chapter={id}>
+    {createPortal(<div ref={host} className={s.journeyStage+" "+m.stage+" "+v.scene} data-full-move-frame data-move-evidence={isSite||isMap?"map":physical?"component-trial":interrupted?"handoff-gap":"illustration"} data-move-chapter={id}>
       <div className={m.replayScene} data-active="true">
         {!failed&&createElement("journey-viewer",{key:attempt,"aria-hidden":true,"data-mode":"shipment","data-truck":truckIDs[truck],
           "data-site":from,"data-destination":to,"data-ladder":ladder,"data-metres":metres,
@@ -301,7 +357,13 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
           <div>{en?product.en:product.ko} <i/> {product.kg} kg</div>
           <b>{isMap?label(from,en)+" → "+label(to,en):label(shown,en)} · {currentLabel}</b>
         </div>
-        <div className={v.badge}>{isSite?t("외관","Exterior")+" "+exteriorVersion(shown):isMap?t("서울 경로","Seoul route"):t("동작 예시","Illustration")}</div>
+        <div className={v.badge}>{isSite?t("외관","Exterior")+" "+exteriorVersion(shown):isMap?t("서울 경로","Seoul route"):physical?t("R2 물리 모형","R2 physics"):ladderShot?t("빈 적재판","Empty tray"):t("동작 예시","Illustration")}</div>
+        {reading&&<MechanismReadout en={en} r={reading}/>}
+        {interrupted&&<div className={v.breakCard} role="status">
+          <b>{t("창과 지상 사이 인계 미검증","No verified window transfer")}</b>
+          <span>{stage.side?t("이후는 실내 반입 예시입니다.","Next is a separate indoor illustration."):t("이후는 별도 지상 상하차 시험입니다.","Next is a separate ground-level test.")}</span>
+        </div>}
+        {ladderShot&&<div className={v.note}>{t("가구는 실내에 정지 · 사다리차만 작동","Load indoors · empty tray motion only")}</div>}
         <div className={v.controller} data-move-playback-controls>
           <button aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(time>=duration)seek(0);setPlaying(!playing)}}>{playing?<Pause size={17}/>:<Play size={17}/>}</button>
           <button aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true)}}><RotateCcw size={16}/></button>

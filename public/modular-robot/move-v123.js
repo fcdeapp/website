@@ -634,7 +634,7 @@ function room(view,record,bodies) {
 
 // Recover each hinge axis from the two measured poses. Bongo also has
 // a horizontal power gate, which lowers before its doors swing open.
-export function rearMotion(model,sill=6.469) {
+export function rearMotion(model,sill=6.469,accessFlaps=true) {
   const closed=new T.Matrix4(),open=new T.Matrix4(),changes=[],bridges=[];
   model.setMode('closed');
   const stowed=model.truck.children.map(m=>m.count);
@@ -664,13 +664,18 @@ export function rearMotion(model,sill=6.469) {
     const local=new T.Matrix4().makeTranslation(-pivot.x,-pivot.y,-pivot.z).multiply(closed);
     leaves.push({...part,closed:closed.clone(),local,pivot,angle,horizontal});
   }
+  // Only mark batches in which every instance is a moving leaf.
+  // Mixed hinge batches still use the normal floor-preserving cut.
+  const movingCount=new Map();
+  for(const {mesh} of leaves)movingCount.set(mesh,(movingCount.get(mesh)||0)+1);
+  for(const [mesh,count] of movingCount)mesh.userData.wholeLeaf=count===mesh.count;
   const lift=leaves.some(v=>v.horizontal);
   let last=0;
   return fraction=>{
     if(fraction===last)return;
     last=fraction;
     for(const {mesh,count} of bridges) {
-      const deployment=smooth(clamp((fraction-.78)/.22));
+      const deployment=accessFlaps?smooth(clamp((fraction-.78)/.22)):0;
       mesh.count=deployment>0?count:0;
       mesh.scale.x=deployment;
       mesh.position.x=sill*(1-deployment);
@@ -690,7 +695,7 @@ export function rearMotion(model,sill=6.469) {
 }
 
 // Turn the original boom parallel to the facade so the window transfer
-// clears the rails. The extension and scissor lift are illustrative.
+// clears the rails. The former tray datum is retained for historic clocks only.
 // Sample the GLB's joints at the same fractional frame as the virtual deck.
 export function ladderStation(data) {
   const group=new T.Group(),drive=ladder(data,group);
@@ -785,20 +790,17 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
     return mesh;
   }
   function unit() { const u=new T.Group();group.add(u);return u; }
-  const table=unit(),sled=unit(),platform=unit(),cabin=unit(),hall=unit(),front=unit();
-  const support=block(group,[1.86,1.86,1],[bx,by,0],trim);
+  const cabin=unit(),hall=unit(),front=unit();
+
   block(group,[138,132,.18],[0,-40,grade-.12],'#bac7c6');
   if(grade<0)block(group,[38,42,-grade],[0,-9,grade/2-.03],'#bac7c6');
   const originSurface=block(group,originApron.size,originApron.center,'#8e9a9d');
   originSurface.name='origin-apron';
   for (let i=0;i<7;i++) block(group,[.12,2,.004],[xBay-2.65,-4-4*i,-.003],'#f2e7bd');
   // Removable sash, open span 4 m, sill 359 mm and head 2247 mm.
-  // The table is flush with the finish floor at rest. Leave a real opening
-  // through the slab and a small expansion joint around its moving deck.
-  for(const side of [-1,1]) {
-    block(group,[3.58,6.91,.2],[xBay+side*3.21,3.545,11.9],floor);
-  }
-  block(group,[2.84,3.93,.2],[xBay,5.035,11.9],floor);
+  // The historic archive retains the measured bedroom and approach.
+  // There is no installed transfer equipment at the window or loading bay.
+  block(group,[10,6.91,.2],[xBay,3.545,11.9],floor);
   const facade=unit();
   for (const side of [-1,1]) block(facade,[3,.18,2.75],[xBay+3.5*side,0,13.375],wall);
   block(group,[4,.18,.359],[xBay,0,12+.359/2],wall);
@@ -823,32 +825,10 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
     block(group,[10,.1,1.95],[xBay,.04,z+2.025],'#658998');
     for (let j=-2;j<=2;j++) block(group,[.22,.22,1.95],[xBay+2.4*j,0,z+2.025],trim);
   }
-  block(table,[2.82,2.96,.08],[xBay,1.58,-.04],steel);
-  block(table,[2.5,2.6,.44],[xBay,1.58,-.30],honey);
-  block(group,[2.76,.2,.04],[xBay,0,top-.02],honey);
   finishLadder(station.group);
   group.add(station.group);
-  // A removable bridge joins the sill and the side of the extension.
-  block(group,[2.8,-berth-1.52,.055],[xBay,(berth+1.32)/2,top-.0275],steel);
-  const ladderTray=block(sled,[2.8,2.84,.068],[0,0,-.034],steel);
-  for(const sign of [-1,1])block(sled,[.756,.08,.072],[-1.014,sign*.412,-.104],trim);
-  ladderTray.name='ladder-transfer-tray';
-  const lift=unit();
-  const liftPlate=block(lift,originPlateSize,[0,0,-originPlateSize[2]/2],steel);
-  liftPlate.name='origin-transfer-plate';
-  block(group,[2.6,2.5,.1],[loadX,berth,.05],steel);
-  const braces=[];
-  for(const side of [-1,1])for(const sign of [-1,1])for(let level=0;level<2;level++) {
-    const arm=block(group,[1,.085,.11],[loadX,berth+side*(1+sign*.05),0],trim);
-    braces.push({arm,level,sign});
-  }
-  block(platform,[2.8,2.84,.14],[0,0,-.07],steel);
-  for (const p of [platform,lift]) {
-    for (const s of [-1,1]) block(p,[.09,2.84,.005],[s*1.34,0,.0025],honey);
-  }
-  const ramps=[berth,by].map((y,i)=>block(group,[1.38,1,.024],[i?bx:loadX,y,deck-.012+(i?grade:0)],honey));
   const model=buildTruck(data,surface('enamel'));
-  const rear=rearMotion(model,sill);
+  const rear=rearMotion(model,sill,false);
   const truck=model.truck;
   finishTruck(truck);
   const drive=truckDrive(truck,runs,runs[0].wheels,spec.axle);
@@ -958,8 +938,8 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
   }
   view.scene.add(hall);
   const show=fade(group),floorCut=fade(hall),doorCut=fade(front);
-  // Solids H1 must keep clear of at the destination kerb: the raised platform
-  // and its column, the ramp while it bridges the truck, and the parked truck.
+  // Keep the archived H1 obstacle envelopes for reproducibility. They
+  // do not create equipment, carry a load or imply a feasible transfer.
   function unloadSolids(p){
     const out=[];
     if(p.platform>.02){
@@ -999,25 +979,8 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
     incoming(p.inbound,p.approach,truck);
     if (!group.visible) return;
     doorCut(opacity*(.17+.83*Math.pow(Math.abs(1-2*p.cabin/upper),4)));
-    support.scale.z=Math.max(.001,p.platform-.14);
-    support.position.z=grade+support.scale.z*.5;
-    table.position.z=12+p.table;
-    const tray=station.sample(p.sled);
-    sled.position.set(tray.x,tray.y,tray.z);
-    lift.position.set(loadX,berth,p.lower);
-    const rise=(p.lower-.24)/2;
-    for(const {arm,sign,level} of braces){
-      arm.scale.x=Math.hypot(2.3,rise);
-      arm.rotation.y=sign*Math.atan2(rise,2.3);
-      arm.position.z=.1+(level+.5)*rise;
-    }
-    platform.position.set(bx,by,p.platform+grade);
+    station.sample(p.sled);
     slide(p.portal);
-    ramps.forEach((mesh,i)=>{
-      mesh.visible=p.bridge>0 && (i ? p.truck===endY : p.truck===startY);
-      mesh.scale.y=.88*p.bridge;
-      mesh.position.y=(i?by:berth)-(i?heading:1)*(1.42+mesh.scale.y/2);
-    });
     cabin.position.set(liftX,liftY,p.cabin);
     for (const {side,h,leaf} of leaves) {
       leaf.position.x=landingDoorX(side,h,p,g);
@@ -1638,8 +1601,8 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
         summaryKo='침대가 바닥에 놓인 뒤 전동 너트가 웨빙을 풀고 잠금핀을 뺍니다. 순서와 시간은 v1.2.18 기록입니다.';
         summaryEn='With the bed on the floor, the nuts pay out the webbing and the pins withdraw, as recorded in v1.2.18.';
       }else if(isOriginStaging(time,action)){
-        summaryKo='화물의 이송을 재생하는 동안 H1은 하부 판 옆 지면에 대기합니다.';
-        summaryEn='H1 waits on the apron beside the lift plate during the illustrated cargo transfer.';
+        summaryKo='이전 시험에서 H1은 차량 근처의 지면에 대기합니다. 이 구간의 상하차는 확인되지 않았습니다.';
+        summaryEn='In this earlier study H1 waits on the ground near the truck. The transfer is unverified.';
       }else if(isLiftAction(action)){
         summaryKo='모형에서 H1이 빈 승강기로 먼저 이동합니다. 크래들은 별도로 이동하거나 인계합니다.';
         summaryEn='In the model H1 goes first in the empty car. The cradle travels separately or uses a handoff.';
@@ -1667,6 +1630,12 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     }
     function siteBlocked(rec){return !rec.info.passed}
     function siteInboundBlocked(r){return r.track.exterior}
+    // Keep time indices and the archived score intact. The old bed
+    // made an unsupported vertical transition. Do not draw that load
+    // between the bedroom and its independent ground-level continuation.
+    const gapBegin=path.segments.find(x=>x.action==='sill').time;
+    const gapEnd=path.segments.filter(x=>x.action==='platform').at(-1);
+    const missing=t=>t>=gapBegin&&t<gapEnd.time+gapEnd.seconds;
     function draw(clock) {
       onboard=null;
       const time=drive?drive.sample(clock).time:clock;
@@ -1679,7 +1648,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       const opacity=distance>=-1.38?smooth(clamp((4.5-distance)/1.35)):0;
       relief(left?0:1,(left?4.5+r:1.38+end)/5.88,opacity);
       if(opacity===1||(r>=1.35&&end<=-1.35)){helper.setPose({visible:false});return;}
-      showLoad(p.showLoad);
+      showLoad(missing(t)?0:p.showLoad);
       from(p.source);
       to(p.destination);
       update(p);
@@ -1739,7 +1708,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       if(shot)drawShot(view,roomFrame(view,aim,angle,range,offset),bodies[15],rigSide,shot);
       else camera(view,aim,angle,range,offset);
     }
-    return {info:{capture,sense,rigging:clock=>{
+    return {info:{capture,sense,archivedGap:clock=>missing((drive?drive.sample(clock).time:clock)-originEnd),reservedBayX:station.loadX+originPlateSize[0]/2,rigging:clock=>{
       const state=riggingState(drive?drive.sample(clock).time:clock);
       return {stage:state.stage,phase:state.stage==='connect'?rigging.phase(state.clock):state.stage==='release'?rigging.releasePhase(Math.max(0,state.clock)):null,row:state.row,source:rigging.data.source};
     },helperAt:clock=>helperAt(drive?drive.sample(clock).time:clock),duration:drive?.duration??duration,chapters:drive?.chapters??chapters,source:chapters,drive,entryBlocked:entry.blocked,contours:runs.map(r=>r.info.step),truckId,ladderId,obstacleSeed:useRandomSeed?route.obstacleSeed:null,

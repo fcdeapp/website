@@ -26,7 +26,8 @@
 .more{border-bottom:1px solid #e2e4e5;border-top:1px solid #e2e4e5}
 .more summary{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:520;min-height:62px;list-style:none;letter-spacing:-.025em}
 .more summary::-webkit-details-marker{display:none}
-.more[open] summary svg{transform:rotate(180deg)}
+.review[id] .more summary svg{margin:0 5px 0 12px}
+.review[id] .more[open]>summary svg{transform:rotate(180deg)}
 .boardRow{display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);align-items:center;gap:5%;margin:6px 0 28px}
 .boardRow .choices{margin:0 0 18px}
 .boardImage{background:#f5f6f7;border-radius:16px;overflow:hidden}
@@ -61,3 +62,18 @@
   .boardImage img{height:290px}
 }
 @media(max-width:385px){.choices button{padding:7px 10px}.mode{font-size:11px;padding:6px 9px;bottom:8px;left:8px}.value{align-items:flex-start;flex-direction:column;gap:2px}}
+
+.dropPlot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%;align-items:center;margin:10px 0 18px;padding:clamp(18px,3vw,36px);background:#f6f7f8;border-radius:16px}
+.dropPlot h3{font-size:clamp(18px,1.5vw,22px);font-weight:560;line-height:1.4;letter-spacing:-.03em}
+.dropPlot p{font-size:14px;line-height:1.75;color:#525960;margin-top:12px}
+.dropPlot .choices{margin:18px 0 14px}
+.dropValue{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:6px;padding:8px 0}
+.dropValue strong{font-variant-numeric:tabular-nums;font-weight:550;white-space:nowrap}
+.dropValue span{display:inline-flex;align-items:center;gap:8px}
+.dropValue i{display:inline-block;flex-shrink:0;width:23px;border-top-width:3px}
+.traceColumn svg{display:block;width:100%;font-size:11px;fill:#4e555b;font-variant-numeric:tabular-nums}
+.traceColumn label{display:flex;align-items:center;gap:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.traceColumn input{min-width:0;flex:1;height:42px;accent-color:#303943;cursor:pointer}
+.traceColumn span{width:60px;text-align:right}
+.traceColumn small{font-size:12px;display:block;color:#555c63;margin:7px 0 0;line-height:1.6}
+@media(max-width:775px){.dropPlot{grid-template-columns:1fr;gap:22px}.dropValue{font-size:13px}.traceColumn svg{font-size:12px}}

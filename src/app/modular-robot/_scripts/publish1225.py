@@ -176,7 +176,7 @@ def assemble():
     others=read(DATA/"otherOrders1225.json")
     raw=rows(tv,desk,others)
     assets={}
-    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/furniture020',ROOT/'journey/hardware1226'):
+    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/furniture020',ROOT/'journey/hardware1226',ROOT/'journey/handling-r2'):
         for p in sorted(sub.rglob('*')):
             if p.is_file() and p not in (path,receipt,grid) and not p.name.startswith('.'):
                 assert p.suffix in ('.webp','.json','.bin','.txt')
@@ -197,13 +197,20 @@ def assemble():
             assert len(assets[file])==entry['bytes'] and sha(assets[file])==entry['assetSha256']
     assert read(DATA/'hardware-r1.json')==read(ROOT/'journey/hardware1226/review.json')
     for n in ('assembly-viewer','exteriors-1226','catalog-finish','catalog-v123','furniture-020','journey-viewer','site-v060','site-cameras-v060','move-v123','study-v126','district-v125',
-              'transfer-v1225','cargo-v1225','rig-v1225','trial-v1225','scene-input-v1225','surfaces'):
+              'fit-r2','records-r2','key-r2','mechanism-r2','handling-r2','transfer-v1225','cargo-v1225','rig-v1225','trial-v1225','scene-input-v1225','surfaces'):
         assets[n+'.js']=(ROOT/(n+'.js')).read_bytes()
+    handling=read(ROOT/'journey/handling-r2/review.json')
+    assert sha(assets['records-r2.js'])==handling['recordSHA256']
+    assert sha(assets['key-r2.js'])==handling['keysSHA256']
+    assert all(len(a['downEvery5ms'])==51 for a in handling['gravity'])
+    assert not handling['autonomousJourney'] and not handling['hardwareTest']
     for svg in ('v123/seoul.svg','v124/seoul-north.svg','v124/seoul-south.svg'):
         assets['journey/'+svg]=(ROOT/'journey'/svg).read_bytes()
     assets[str(path.relative_to(ROOT))]=raw
     assets[str(grid.relative_to(ROOT))]=overview
-    note=dict(version=tv['version'],hardwareReview=read(DATA/'hardware-r1.json')['revision'],exteriors=estates['version'],displayExteriors={k:v['version']for k,v in display.items()},furnitureFinish='F042 W17KTA 0.20.0',sites=tv['sites'],registeredRoads=tv['registered'],
+    note=dict(version=tv['version'],handlingReview=dict(revision=handling['revision'],coverage=handling['matrix'],
+                  file='journey/handling-r2/review.json',record='records-r2.js',
+                  scope='Separate simulation of guided fastening and loader transfer at an open stationary truck. Never pool with autonomous journey results.'),hardwareReview=read(DATA/'hardware-r1.json')['revision'],exteriors=estates['version'],displayExteriors={k:v['version']for k,v in display.items()},furnitureFinish='F042 W17KTA 0.20.0',sites=tv['sites'],registeredRoads=tv['registered'],
               coverage=dict(file='coverage.csv',fixture='U0/U1',screened=diag['coverage']['grid'],observed=diag['coverage']['measured'],
                             trials=diag['coverage']['trials'],passed=diag['coverage']['passed'],
                             note='Single receiving bay. Untested and out-of-envelope slots are not failed moves. F076 uses a different fixture in orders.csv. Do not pool the two files.'),

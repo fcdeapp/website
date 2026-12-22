@@ -102,12 +102,15 @@ async function run(){
   const speed=one("[data-move-playback-controls] input[type=range]");
   const frame=one("[data-full-move-frame]");
   async function play(id,i){
-    const from=estates[i%9],to=estates[(i+3+Math.floor(i/9))%9];
+    const [from,to]=cfg.pair||[estates[i%9],estates[(i+3+Math.floor(i/9))%9]];
+    assert(estates.includes(from)&&estates.includes(to)&&from!==to,"Invalid test direction");
     const record={from,to,id};
     report.plays.push(record);
     await choose("[data-move-route-form] select",from,to);
     await one('[data-item-choice="'+id+'"]').click();
     assert.equal(await one('[data-item-choice][aria-pressed=true]').getAttribute('data-item-choice'),String(id));
+    const history=!id&&cfg.archive;
+    if(history)await one("[data-bed-history]").click();
     await one("button[aria-controls=move-vehicles]").click();
     const selectors=page.locator("#move-vehicles fieldset");
     const ladders=selectors.nth(0).locator("button"),trucks=selectors.nth(1).locator("button");
@@ -124,7 +127,7 @@ async function run(){
     await frame.getByRole("button",exact("일시 정지","Pause")).first().click();
     const player=frame.locator("journey-viewer");
     const prop=(k)=>player.getAttribute("data-"+k);
-    assert.equal(await prop("mode"),id?"shipment":"move");
+    assert.equal(await prop("mode"),history?"move":"shipment");
     assert.equal(await prop("site"),from);
     assert.equal(await prop("destination"),to);
     assert.equal(await prop("ladder"),record.ladder);
@@ -136,8 +139,9 @@ async function run(){
     record.scenes=scenes.length;record.duration=meta.duration;
     const ref=meta.chapters.map(v=>v[0]);
     assert(meta.duration>0);
+    assert(!ref.some(name=>['positionTable','bridgeOut','bridgeIn','out_level','in_level'].includes(name)));
     await fit("player "+id);
-    if(!id){
+    if(history){
       const road=scenes.find(x=>x[0]==="road");
       assert(road);
       const after=scenes[ref.indexOf("road")+1];
@@ -155,8 +159,8 @@ async function run(){
       await range(speed,meta.duration);
       return;
     }
-    const sku=inventory.products.find(p=>p.id===id).code;
-    assert.equal(await prop("item"),String(id));
+    const sku=id?inventory.products.find(p=>p.id===id).code:"F003+F010";
+    assert.equal(await prop("item"),String(id||3));
     assert.equal(meta.code,sku);
     assert.equal(meta.autonomousClaim,false);
     const chooser=page.getByRole("combobox",exact("장면 이동","Jump to scene"));
@@ -166,7 +170,7 @@ async function run(){
     assert(!opts.some(([a,label])=>label.endsWith(" "+a)),"Untranslated action");
     const ends=[ref.includes("out_ladder")?"out_ladder":"out_lift",ref.includes("in_ladder")?"in_ladder":"in_lift"];
     record.ends=ends;
-    const important=["out_raise",ends[0],"load","originStreet","originSite","road","destinationSite","destinationStreet","unload",ends[1],"in_place","in_finish"];
+    const important=["out_strap","out_raise",ends[0],"deploy","couple","raiseRig","load","rearSupport","originStreet","originSite","road","destinationSite","destinationStreet","unload","legsBack","legsFront","setDown","retrieve",ends[1],"in_place","in_unstrap","in_finish"];
     let latest=-1;
     for(const name of important){
       assert(ref.indexOf(name)>latest,"missing or unordered "+name);
@@ -200,6 +204,16 @@ async function run(){
         const [fg,bg]=palette.map(lum);
         assert((Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)>=4.5,"low contrast "+name);
       }
+      if(/^(out_strap|in_unstrap)$/.test(name)){
+        assert.equal(await frame.locator('[data-r2-band]').count(),1);
+        const torque=await frame.locator('[data-r2-torque]').innerText();
+        assert.match(torque,/-?\d[.]\d{3} \/ -?\d[.]\d{3} N·m/);
+        assert(!/undefined|NaN/.test(await frame.locator('[data-r2-band]').innerText()));
+        record[name]=torque;
+      }
+      if(/^(deploy|couple|raiseRig|load|rearSupport|unload|legsBack|legsFront|setDown|retrieve)$/.test(name)){
+        assert.equal(await frame.locator('[data-r2-transfer]').count(),1);
+      }
       if(name==="road"){
         const credits=page.locator("[data-move-credits]");
         assert.equal(await credits.locator("a").count(),4);
@@ -214,13 +228,19 @@ async function run(){
       if((i===0||cfg.shots)&&important.includes(name))await snapshot(sku+"_"+name,"[data-move-phase]");
     }
     if(cfg.gear){
-      for(const [k,f] of [["out_approach",.5],["out_strap",.18],["out_strap",.86],["out_tilt",.5],["out_turn",.5],["in_unstrap",.14]]){
+      const detail=one("[data-r2-close]");
+      await chooser.selectOption("out_strap");
+      await page.waitForFunction(()=>document.querySelector("journey-viewer[data-mode=shipment]")?.dataset.action==="out_strap");
+      await detail.click();
+      assert.equal(await prop("view"),"detail");
+      for(const [k,f] of [["out_approach",.5],["out_strap",.18],["out_strap",.67],["out_strap",.86],["couple",.8],["load",.6],["rearSupport",.75],["out_tilt",.5],["out_turn",.5],["in_unstrap",.14]]){
         if(!ref.includes(k))continue;
         const [,begin,duration]=scenes[ref.indexOf(k)],when=begin+duration*f;
         await range(speed,when);
         await page.waitForFunction(t=>Math.abs(+(document.querySelector("journey-viewer[data-mode=shipment]")?.dataset.time??-1)-t)<.001,when);
         await snapshot(sku+"_gear_"+k+"_"+Math.round(100*f),"[data-move-phase]");
       }
+      if(await detail.getAttribute("aria-pressed")==="true")await detail.click();
     }
     if(cfg.play){
       await range(speed,0);
@@ -244,7 +264,7 @@ async function run(){
       await page.waitForFunction(()=>{const el=document.querySelector("journey-viewer[data-mode=shipment]");
         return el.dataset.action==="in_finish"&&el.transport.info.duration-Number(el.dataset.time)<.0001;
       },null,{timeout:Math.ceil(meta.duration/cfg.play*3500+95000)});
-      record.movie=await player.evaluate((el,source)=>{
+      record.movie=await player.evaluate(el=>{
         const r=el.timingQA;
         r.observer.disconnect();delete r.observer;
         return r;
