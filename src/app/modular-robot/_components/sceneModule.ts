@@ -1,8 +1,8 @@
 // Keep a single request across viewers. A failed import may stay cached by URL.
 const modules={
-  journey:"/modular-robot/journey-viewer.js?v=1225&fix=arrival",
+  journey:"/modular-robot/journey-viewer.js?v=1226&fix=arrival",
   trace:"/modular-robot/trial-v1225.js",
-  study:"/modular-robot/study-v126.js?v=1225",
+  study:"/modular-robot/study-v126.js?v=1226",
 } as const;
 
 type Scene=keyof typeof modules;

@@ -12,15 +12,15 @@ const sha=file=>createHash('sha256').update(file).digest('hex');
 const bytes=file=>new Uint8Array(unzipSync(file)).buffer;
 const packed=name=>bytes(read(name+'.bin'));
 const data=JSON.parse(read('v1225/items.json'));
-const refs=require('../_data/sites060.json');
-const sources=require('../_scripts/sources_sites060.json');
+const refs=require('../_data/sites-display.json');
+const sources={...require('../_scripts/sources_sites060.json'),...require('../_scripts/sources_sites070.json')};
 const names=Object.keys(refs.sites).sort();
 const near=(a,b,eps=1e-5,msg='')=>assert.ok(Math.abs(a-b)<eps,msg+' '+a+' vs '+b);
 
-test('Each 0.6.0 overview and entrance uses its own pinned source, drawable mesh and camera',async()=>{
+test('Each 0.6/0.7 overview and entrance uses its own pinned source, drawable mesh and camera',async()=>{
   const {exteriorFile,exteriorData,exteriorScene,exteriorPose,exteriorMesh}=await js('site-v060');
-  const {closeViews}=await js('site-cameras-v060');
-  assert.equal(refs.version,'0.6.0');
+  const {closeViews}=await js('site-v060');
+  assert.deepEqual(Object.values(refs.sites).map(s=>s.version).sort(),[...Array(4).fill('0.6.0'),...Array(5).fill('0.7.0')]);
   assert.equal(refs.surveyed,false);
   assert.equal(names.length,9);
   for(const group of [closeViews,sources,data.lifts])assert.deepEqual(Object.keys(group).sort(),names);
@@ -34,7 +34,7 @@ test('Each 0.6.0 overview and entrance uses its own pinned source, drawable mesh
       const file=exteriorFile(site,street);
       const raw=read(file);
       const r=street?root.street:root;
-      assert.equal(file,'sites060/'+r.asset+'.bin');
+      assert.equal(file,'sites'+root.version.replaceAll('.','')+'/'+r.asset+'.bin');
       assert.equal(r.bytes,raw.length);
       assert.equal(r.assetSha256,sha(raw));
       assert.ok(!seen.has(r.assetSha256));
@@ -45,6 +45,7 @@ test('Each 0.6.0 overview and entrance uses its own pinned source, drawable mesh
       const scene=exteriorScene(prepared,{site,street});
       const {geometry:g,userData:m}=scene.model;
       assert.equal(m.sha256,source.modelSHA256);
+      assert.equal(m.version,root.version);
       assert.equal(m.triangles,r.triangles);
       assert.ok(r.triangles>1000&&r.triangles<=root.sourceTriangles);
       const p=g.attributes.position;

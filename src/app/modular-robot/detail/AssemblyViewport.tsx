@@ -16,7 +16,7 @@ type Viewer = {
   dispose: () => void;
 };
 
-const viewerModule = "/modular-robot/assembly-viewer.js";
+const viewerModule = "/modular-robot/assembly-viewer.js?v=1225r1";
 const zoomStep = 1.23;
 
 export default function AssemblyViewport({
@@ -95,7 +95,7 @@ export default function AssemblyViewport({
       <Image
         className={styles.poster}
         unoptimized
-        src={`/modular-robot/assembly-guide/${id}.webp`}
+        src={id.startsWith("R1-") ? `/modular-robot/journey/hardware1226/${id.slice(3)}.webp` : `/modular-robot/assembly-guide/${id}.webp`}
         height={780}
         width={1200}
         alt={failed ? t("3D 모델의 조립도", "Assembly diagram for this 3D model") : ""}

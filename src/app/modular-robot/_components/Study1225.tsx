@@ -293,8 +293,8 @@ export default function Study1225({en,initial,archive=false}:Props){
         "The "+desk.net+" kg desk used a separate U2 fixture. The pilot is reported separately from the TV. Two orders share each initial condition.")}</p>}
       {view!==4&&!pilot&&<p>{t("시험 대상은 순중량 "+sample.net+" kg의 43인치 TV F050입니다. 운반 장구를 합친 하중은 "+loaded+" kg입니다. 준비한 받침과 시각 표지, 승강기 호출 장치를 사용했습니다. 사람과 개는 합성 동작입니다.",
         "Tests use the "+sample.net+" kg F050 TV, "+loaded+" kg with fixtures, prepared stands, visual signs and a lift call interface. People and dogs are simulated.")}</p>}
-      <p>{t("단지 0.6.0 외관과 가구별 이사 재생은 시각 자료입니다. 실제 도로나 가정에서의 안전성은 검증하지 않았습니다.",
-        "The 0.6.0 exteriors and furniture animations are visual references. Operation on actual roads and in homes remains unverified.")}</p>
+      <p>{t("단지별 0.6.0·0.7.0 외관과 가구별 이사 재생은 시각 자료입니다. 실제 도로나 가정에서의 안전성은 검증하지 않았습니다.",
+        "The 0.6.0 and 0.7.0 exteriors and furniture animations are visual references. Operation on actual roads and in homes remains unverified.")}</p>
     </div>
   </section>;
 }

@@ -12,7 +12,7 @@ import {truckDrive} from './truck-drive.js';
 import {landingPlan,walkToLift,buildLobby} from './lobby-v129.js';
 import {planBedroomEntry} from './bedroom-entry.js?fix=arrival';
 import {districtPass} from './district-v125.js?v=1225';
-import {exteriorScene,exteriorData,exteriorPose} from './site-v060.js';
+import {exteriorScene,exteriorData,exteriorPose} from './site-v060.js?v=1226';
 import {aerialData} from './aerial-v126.js';
 import {cameraRig} from './sight.js';
 import {simulate,crossing,planRealisticObstacles} from './autonomy.js?v=1218&fix=arrival';

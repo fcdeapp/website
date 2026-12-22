@@ -2,14 +2,15 @@
 // chapters. The two presentations never share a payload mesh or recorded poses.
 import * as T from './three.module.min.js';
 import {surface} from './surfaces.js';
+import {lightPayload} from './catalog-finish.js?v=1226';
 import {createHelperH1} from './helper-h1.js?v=1218';
-import {assembly,productShell} from './study-v126.js?v=1225';
+import {assembly,productShell} from './study-v126.js?v=1226';
 import {buildTruck,loadModel} from './truck-v122.js';
 import {finishTruck,finishLadder} from './vehicle-finish.js';
-import {fleet,ladderStation,rearMotion} from './move-v123.js?v=1225&fix=arrival';
+import {fleet,ladderStation,rearMotion} from './move-v123.js?v=1226&fix=arrival';
 import {unpack} from './mechanics-v125.js';
 import {loadAsset,sceneFiles} from './scene-input-v1225.js';
-import {exteriorData,exteriorPose,exteriorScene} from './site-v060.js';
+import {exteriorData,exteriorPose,exteriorScene,exteriorVersion} from './site-v060.js?v=1226';
 import {PAD,RADIUS,HALF_TRACK,INSERT_STROKE,TOP,BAY,BERTH,REAR,MID,ROOM,HEADER,DOOR,SETBACK,PARK,TRAY_HALF,LINER,truckIDs,packageSize,liftFit,planTransfer} from './transfer-v1225.js';
 
 const {clamp,lerp,smoothstep}=T.MathUtils;
@@ -29,6 +30,7 @@ function workshop(view){
     const id=key+'_'+color+'_'+clip;
     if(!mats.has(id)){
       const m=key?surface(key,color):new T.MeshStandardMaterial({color,roughness:.69,metalness:.08,side:T.DoubleSide});
+      m.shadowSide=T.BackSide;
       if(clip==='wall'){m.clippingPlanes=[cut,floor];m.clipIntersection=true;}
       if(clip)m.clipShadows=true;
       mats.set(id,m);
@@ -381,8 +383,8 @@ export function transferBuilding(view,kit,plan,index){
   }
   const pedestal=group(upper,'retractable-pickup-support');
   pedestal.position.set(room,ROOM,0);
-  box(pedestal,[0,0,.071],[.28,plan.dims.y-.08,.142],steelPlate);
-  box(pedestal,[0,0,.14],[.294,plan.dims.y-.07,.004],amber);
+  box(pedestal,[0,0,.069],[.28,plan.dims.y-.08,.138],steelPlate,'cradle-core');
+  box(pedestal,[0,0,.14],[.294,plan.dims.y-.07,.004],amber,'cradle-cap');
   if(windowRoute){
     portal(box,upper,wall,edge,BAY,0,0,0,3.23,2.36,4.45,2.69);
     box(upper,[BAY+s*4.74,0,1.345],[5.04,.13,2.69],wall);
@@ -418,9 +420,9 @@ export function transferBuilding(view,kit,plan,index){
         box(root,[x,cy-d/2,z+.36],[.255,.12,.605],glass);
       }
     }
-    box(ground,[(x+BAY)/2,MID-.45,-.071],[x-BAY+4.52,5.27,.143],concrete);
-    const dockApron=-BERTH-TRAY_HALF;
-    box(ground,[x,-dockApron/2,-.068],[2.9,dockApron,.136],concrete);
+    for(const {name,bounds} of yardOpenings(x,plan.ends[index])){
+      if(name==='lobby-floor'||name==='dock-apron')tile(box,ground,concrete,bounds,0,.2,name);
+    }
     box(ground,[(x+BAY)/2,5.2,1.43],[x-BAY+4.55,.14,2.86],wall);
     box(ground,[BAY-2.18,2.52,1.43],[.113,5.22,2.86],wall);
     portal(box,ground,wall,edge,x,0,0,0,1.53,2.46,3.93,2.83);
@@ -436,7 +438,7 @@ export function transferBuilding(view,kit,plan,index){
       panels.push({panel:box(portalRoot,[px,.119,1.06],[.065,.016,.066],amber),k});
     }
     box(upper,[BAY+s*4.7,0,1.345],[5,.13,2.69],wall);
-    box(car,[BAY,cy,-.059],[w,d,.118],paint('metal',0xb3b2ae));
+    box(car,[BAY,cy,-.059],[w,d,.118],paint('metal',0xb3b2ae),'cabin-floor');
     box(car,[BAY,cy-d/2-.032,h/2],[w,.064,h],edge);
     for(const sign of [-1,1]){
       const cx=BAY+sign*(w/2+.036);
@@ -470,10 +472,52 @@ export function transferBuilding(view,kit,plan,index){
 
 // Roadside staging area for illustration only. Leave a flush second bay
 // on the boom side. Its outriggers extend beyond the native truck body.
-export function loadingApron(view,kit,x){
+// The lobby, walkway, cabin and platform all meet finished grade at z=0.
+// Partition the paving instead of drawing a second coplanar face below them.
+// Rectangles are [west,east,south,north] in the same metre frame as the lifts.
+export function yardOpenings(x,end){
+  if(!end)return [];
+  const openings=[{name:'table-pit',bounds:[x-1.4025,x+1.4025,BERTH-TRAY_HALF,BERTH+TRAY_HALF]}];
+  if(end.method==='lift'){
+    const [w,d]=end.lift.car;
+    openings.push({name:'dock-apron',bounds:[x-1.45,x+1.45,BERTH+TRAY_HALF,0]},
+      {name:'lobby-floor',bounds:[BAY-2.26,x+2.26,0,MID-.45+2.635]},
+      {name:'shaft-pit',bounds:[BAY-w/2-.105,BAY+w/2+.105,-.12-d-.13,0]});
+  }
+  return openings;
+}
+
+export function tileYard(x,openings){
+  const left=x-16,right=x+16,front=-34.24,back=15.76;
+  const rows=[...new Set([front,back,...openings.flatMap(r=>r.bounds.slice(2))])].sort((a,b)=>a-b);
+  const tiles=[];
+  for(let i=1;i<rows.length;i++){
+    const a=rows[i-1],b=rows[i];
+    let edge=left;
+    const spans=openings.map(r=>r.bounds).filter(r=>r[2]<b&&r[3]>a).sort((m,n)=>m[0]-n[0]);
+    for(const [u,v] of spans){
+      if(u<edge-1e-8||v>right||a<front||b>back)throw Error('Overlapping yard cutouts');
+      if(u>edge)tiles.push([edge,u,a,b]);
+      edge=v;
+    }
+    if(edge<right)tiles.push([edge,right,a,b]);
+  }
+  return tiles;
+}
+
+function tile(box,parent,material,[west,east,south,north],top,depth,name){
+  return box(parent,[(west+east)/2,(south+north)/2,top-depth/2],[east-west,north-south,depth],material,name);
+}
+
+export function loadingApron(view,kit,x,end=null){
   const {box,paint}=kit;
   const road=group(view.scene,'yard');
-  box(road,[x,-9.24,-.10],[32,50,.2],paint('asphalt',0xededee),'service-pad');
+  const holes=yardOpenings(x,end);
+  const surface=paint('asphalt',0xededee);
+  for(const r of tileYard(x,holes))tile(box,road,surface,r,0,.2,'service-pad');
+  for(const {name,bounds} of holes){
+    if(name.endsWith('-pit'))tile(box,road,paint('',0x80786f),bounds,-.18,.02,name);
+  }
   const stripe=paint('enamel',cream);
   for(const sign of [-1,1]){
     for(let j=0;j<13;j++){
@@ -494,6 +538,8 @@ function loading(view,kit,plan,station){
   box(platform,[0,0,-.068],[2.805,2.81,.136],steelMat,'transfer-deck');
   const arm=[];
   for(const sy of [-1,1]){
+    // Low profile guides sit entirely inside the recess under the table.
+    box(base,[x,BERTH+sy*1.04,-.159],[2.51,.245,.042],edge,'scissor-base');
     for(const k of [0,1]){
       for(const sign of [-1,1]){
         const m=box(base,[x,BERTH+sy*(1.04+sign*.058),0],[2.4,.098,.124],sign>0?edge:steelMat);
@@ -516,18 +562,21 @@ function loading(view,kit,plan,station){
     finishLadder(station.group);
     base.add(station.group);
   }
-  const road=loadingApron(view,kit,x);
+  // Parked vehicle shots hide the building. Never leave a missing slab
+  // or a duplicate raised deck when the illustration cuts to the other end.
+  const roads=[...plan.ends,null,{method:'open'}].map(end=>loadingApron(view,kit,x,end));
   return (p,isTruck)=>{
     const ladder=p.surface==='window';
-    road.visible=ladder||p.z<3||isTruck;
     base.visible=(!isTruck||p.action==='depart')&&(p.z<3||ladder);
+    const yard=isTruck?(base.visible?3:2):p.side;
+    roads.forEach((road,i)=>{road.visible=i===yard&&(ladder||p.z<3||isTruck);});
     platform.position.set(x,BERTH,p.platform);
     arm.forEach(({m,k,sign})=>{
       m.visible=p.platform>.28;
-      const rise=(p.platform-.16)/2;
+      const rise=(p.platform-.097)/2;
       m.scale.x=Math.hypot(2.28,rise);
       m.rotation.y=sign*Math.atan2(rise,2.28);
-      m.position.z=.009+(k+.5)*rise;
+      m.position.z=-.08+(k+.5)*rise;
     });
     if(station?.group)station.group.visible=p.surface==='window';
     carriage.visible=p.surface==='window';
@@ -597,6 +646,15 @@ export function transferShot(p,plan){
     // View both end stops from the open side, clear of the raised ladder tray.
     distance=7.85;el=.47;az=out?.57:.68;
     y=lerp(y,REAR,.50);
+    // Keep the appliance face in view as the two rear doors open. Interpolate
+    // using travel along the table so reverse handling keeps a continuous shot.
+    if(p.surface==='lift'){
+      const face=1-smoothstep(Math.abs(p.y-BERTH),.07,1.38);
+      const raised=smoothstep(p.platform,0,plan.deck);
+      const reveal=face*raised;
+      az=lerp(az,-.42,reveal);
+      el=lerp(el,.265,reveal);
+    }
     if(p.action==='positionTable'){
       y=REAR+.85;
       z=plan.deck*.81;
@@ -637,6 +695,10 @@ function cameraPose(view,plan,p,kit){
   el=clamp(view.elevation-.66+el,.065,1.52);
   distance/=Math.min(1,.17+.9*ratio)*(Number(view.dataset.zoom)||1);
   const dir=new T.Vector3(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el));
+  // Use the local shot's depth budget. Long exterior shots use their own camera.
+  view.camera.near=clamp(distance*.024,.045,.23);
+  view.camera.far=Math.max(78,distance+46);
+  view.camera.updateProjectionMatrix();
   view.camera.position.copy(target).addScaledVector(dir,distance);
   const away=new T.Vector3(-dir.x,-dir.y,0).normalize();
   kit.cut.set(away,.34-away.dot(target));
@@ -658,7 +720,7 @@ export async function prepareShipment(read,signal,ds){
   if(!product||truckIndex<0||!['06','07'].includes(ladder)||from===to)throw Error('Invalid selection');
   const dims=packageSize(product),needsLadder=[from,to].some(k=>liftFit(dims,items.lifts[k]).method==='window');
   const [visual,pod,vehicleFile,ladderFile,departures,...districts]=await sceneFiles([
-    ()=>productShell({id:product.id,origin:product.origin},signal),
+    ()=>productShell({id:product.id,sku:product.sku,origin:product.origin},signal),
     ()=>read('v126/POD.bin',signal,true).then(bytes=>new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
     ()=>loadModel(truck,signal,'v124'),()=>needsLadder?unpack('ladder-'+ladder,signal):null,
     ()=>read('v125/departures.json',signal),
@@ -670,6 +732,7 @@ export async function prepareShipment(read,signal,ds){
     station,roadMetres:Number(ds.metres)});
   return view=>{
     const kit=workshop(view);
+    lightPayload(view,signal,visual);
     const cargo=shipmentPayload(view,kit,visual,pod,plan);
     const truckUpdate=vehicle(view,kit,plan,vehicleFile,departures.wheels[truck]);
     const rooms=[0,1].map(k=>transferBuilding(view,kit,plan,k));
@@ -679,6 +742,8 @@ export async function prepareShipment(read,signal,ds){
     cam.up.set(0,0,1);
     view.scene.environmentRotation.x=half;
     view.scene.environmentIntensity=.67;
+    view.sun.shadow.normalBias=.014;
+    view.sun.shadow.bias=-.00028;
     view.renderer.toneMappingExposure=.89;
     view.renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));
     signal.addEventListener('abort',()=>{
@@ -696,7 +761,7 @@ export async function prepareShipment(read,signal,ds){
       view.dataset.activeProduct=product.code;
       view.dataset.action=p.action;
       view.dataset.activeSite=site;
-      view.dataset.geometry=aerial?'0.6.0':'reference';
+      view.dataset.geometry=aerial?exteriorVersion(site):'reference';
       if(aerial){
         const i=p.side*2+Number(st);
         const a=scenes[i]??=exteriorScene(districts[i],{site,street:st});

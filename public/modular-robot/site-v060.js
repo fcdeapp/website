@@ -1,10 +1,15 @@
 // One local metre frame per estate, kept separate from the road and handling trials.
 import * as T from './three.module.min.js';
-import {closeViews} from './site-cameras-v060.js';
+import {exteriors} from './exteriors-1226.js';
+export const closeViews=Object.fromEntries(Object.entries(exteriors).map(([k,r])=>[k,r.camera]));
+export function exteriorVersion(site){
+  if(!Object.hasOwn(exteriors,site))throw new Error('Unknown site exterior');
+  return exteriors[site].version;
+}
 
 export function exteriorFile(site,street=false){
-  if(!Object.hasOwn(closeViews,site))throw new Error('Unknown site exterior');
-  return 'sites060/site-v060-'+site+(street?'_street':'')+'.bin';
+  const code=exteriorVersion(site).replaceAll('.','');
+  return 'sites'+code+'/site-v'+code+'-'+site+(street?'_street':'')+'.bin';
 }
 
 export async function exteriorData(read,site,signal,street=false){
@@ -19,7 +24,7 @@ function checkHeader(data,site,street){
   const count=new DataView(data).getUint32(0,true);
   if(count>4096||count%4)throw new Error('Bad exterior header');
   const h=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,count)));
-  if(h.version!=='0.6.0'||h.units!=='m'||h.site!==site||h.view!==(street?'street':'overview')||
+  if(h.version!==exteriorVersion(site)||h.source!==exteriors[site].source||h.units!=='m'||h.site!==site||h.view!==(street?'street':'overview')||
      !/^[0-9a-f]{64}$/.test(h.source)||h.draws?.length!==1)throw new Error('Wrong site exterior');
   const [copies,n,k,norm,color]=h.draws[0],start=count+4+64;
   if(copies!==1||norm||!color||k%3||n<3||k<3||start+16*n+4*k!==data.byteLength)
@@ -40,7 +45,7 @@ export function exteriorMesh(data,site,street=false){
   const mesh=new T.Mesh(geo,mat);
   mesh.rotation.x=Math.PI/2;
   mesh.castShadow=mesh.receiveShadow=true;
-  mesh.name='v060-'+site+'-'+h.view;
+  mesh.name='v'+h.version.replaceAll('.','')+'-'+site+'-'+h.view;
   mesh.userData={...mesh.userData,site,street,version:h.version,sha256:h.source,triangles:k/3};
   geo.computeBoundingBox();
   mesh.userData.bounds=geo.boundingBox.clone().applyMatrix4(new T.Matrix4().makeRotationX(Math.PI/2));

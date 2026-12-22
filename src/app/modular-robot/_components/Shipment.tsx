@@ -2,6 +2,7 @@
 
 import {sceneModule} from "./sceneModule";
 import routeLimits from "../_data/routes060.json";
+import siteDisplay from "../_data/sites-display.json";
 import desk from "../_data/desk1225.json";
 import {createElement, useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
 import {createPortal} from "react-dom";
@@ -18,6 +19,7 @@ import v from "./shipment.module.css";
 export type Product=(typeof items.products)[number];
 type Trial=(typeof items.trials)[keyof typeof items.trials];
 type Pair={from:string;to:string};
+const exteriorVersion=(site:string)=>siteDisplay.sites[site as keyof typeof siteDisplay.sites].version;
 type Chapter={action:string;time:number;seconds:number;side:0|1};
 type Info={chapters:Chapter[];product:Product;duration:number;autonomousClaim:false};
 const products=[{id:0,en:"Bed",ko:"침대"},...items.products];
@@ -148,13 +150,15 @@ export function CargoNotes({from,to,en,product,truck,ladder}:Pair&{en:boolean;pr
     {[from,to].map((site,i)=>{
       if(!site)return null;
       const end=getEnd(product,site);
-      return <p key={site}>{i?t("도착","Arrival"):t("출발","Departure")} · {label(site,en)} · <b>{end.method==="lift"?t("승강기","Lift"):t("창과 사다리차","Window and ladder truck")}</b><br/>
+      return <p key={site}>{i?t("도착","Arrival"):t("출발","Departure")} · {label(site,en)} · {t("외관","Exterior")} {exteriorVersion(site)} · <b>{end.method==="lift"?t("승강기","Lift"):t("창과 사다리차","Window and ladder truck")}</b><br/>
         {t("승강기 문","Lift opening")} {end.lift.door.map((x:number)=>Math.round(x*1000)).join(" × ")} mm · {t("카 내부","Cabin")} {end.lift.car.map((x:number)=>Math.round(x*1000)).join(" × ")} mm<br/>
         {t("승강기 최소 여유","Minimum lift margin")} {Math.round(end.margin*1000)} mm<br/>
         <span data-move-evidence-site={site}>{routeLimits[site as keyof typeof routeLimits][Number(en)]}</span></p>;
     })}
     <p>{(en?englishNames:koreanNames)[truck]} · {t("뒷문 유효높이","Rear headroom")} {Math.round((roof[truck]-STAGE_GAP)*1000)} mm {t("(작업판 포함)","(with deck liner)")}{[from,to].some(site=>site&&getEnd(product,site).method==="window")&&<> · {ladder==="06"?"HR250N-P25P0":"PE-450"}</>}</p>
-    <p>{t("웹 외관은 단지 0.6.0, 승강기 치수는 1.2.20의 기존 모형, 도로 지도는 서울 0.1.0 자료입니다. 실측 경로와 차량 접근, 사다리차 설치, 하중 안전성은 별도 확인이 필요합니다.","Exteriors use 0.6.0. Car dimensions come from the 1.2.20 model and the road map from Seoul 0.1.0. Routes, vehicle access, ladder placement and load capacity require separate verification.")}</p>
+    <p>{t("접근 경로의 주의점은 0.6.0 자료 기준입니다. 승강기 치수는 1.2.20의 기존 모형, 도로 지도는 서울 0.1.0 자료입니다. 실측 경로와 차량 접근, 사다리차 설치, 하중 안전성은 별도 확인이 필요합니다.","Access notes use 0.6.0 data. Car dimensions come from the 1.2.20 model and the road map from Seoul 0.1.0. Routes, vehicle access, ladder placement and load capacity require separate verification.")}</p>
+    {product.id===42&&<p>{t("LG W17KTA는 스페이스 블랙 모델입니다. 0.20.0의 매끄러운 도장 재질을 적용했습니다. 빛 반사와 색은 화면용 추정값입니다.","LG W17KTA is a Space Black model. Version 0.20.0 uses smooth coated panels. Colour and reflections are visual estimates.")}</p>}
+    {product.id===38&&<p>{t("삼성 WF21T6001KP의 외장은 이녹스입니다. 조명과 시점에 따라 금속의 반사가 달라집니다.","The Samsung WF21T6001KP has an Inox finish. Reflections vary with lighting and viewpoint.")}</p>}
     <p>{previous?t("이전 1.2.22 시험","Earlier 1.2.22 test")+" · "+(previous.partial?t("일부 구간 통과, 작업자 개입","Partial pass with operator steps"):t("중단 구간","Stopped during")+" · "+oldStop[previous.failure??""]):t("이 방향과 제품에 일치하는 1.2.22 구간 시험은 없습니다.","No matching 1.2.22 trial exists for this item and direction.")}</p>
     {product.code==="F076"&&<p data-desk-route={pilot?pilot.ok?"pass":"fail":"untested"}>
       <b>{t("같은 책상을 사용한 별도 시험","Separate desk pilot")}</b> · {pilot?
@@ -167,7 +171,7 @@ export function CargoNotes({from,to,en,product,truck,ladder}:Pair&{en:boolean;pr
         {t("압구정 → 방배 센서 기록","Apgujeong to Bangbae sensor record")}</a>
     </p>}
     <p><a href="#v1225" onClick={()=>window.dispatchEvent(new Event("deulso-show-order"))}>{t("이 방향의 TV 자율 운반 시험 보기","View the separate TV autonomy trial for this direction")}</a></p>
-    <p><a href="/modular-robot/journey/sites060/credits.txt">{t("단지 자료 출처","Exterior credits")}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+    <p><a href="/modular-robot/journey/sites070/credits.txt">{t("단지 자료 출처","Exterior credits")}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
     </div>
   </details>;
 }
@@ -297,7 +301,7 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
           <div>{en?product.en:product.ko} <i/> {product.kg} kg</div>
           <b>{isMap?label(from,en)+" → "+label(to,en):label(shown,en)} · {currentLabel}</b>
         </div>
-        <div className={v.badge}>{isSite?t("외관","Exterior")+" 0.6.0":isMap?t("서울 경로","Seoul route"):t("동작 예시","Illustration")}</div>
+        <div className={v.badge}>{isSite?t("외관","Exterior")+" "+exteriorVersion(shown):isMap?t("서울 경로","Seoul route"):t("동작 예시","Illustration")}</div>
         <div className={v.controller} data-move-playback-controls>
           <button aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(time>=duration)seek(0);setPlaying(!playing)}}>{playing?<Pause size={17}/>:<Play size={17}/>}</button>
           <button aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true)}}><RotateCcw size={16}/></button>

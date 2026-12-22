@@ -10,6 +10,7 @@ const saved=cfg.out?path.resolve(cfg.out):null;
 const base=cfg.live?"https://website.fcde.app":"http://127.0.0.1:"+Number(cfg.port||46327);
 if(cfg.live)assert(cfg.release&&!cfg.cut&&!cfg.scripts&&!cfg.badAtlas,"live is read-only without test faults");
 const estates=Object.keys(inventory.lifts);
+const display=require("../_data/sites-display.json").sites;
 const productIDs=inventory.products.map(p=>p.id);
 const en=!!cfg.en;
 async function run(){
@@ -149,8 +150,8 @@ async function run(){
         await snapshot("bed_"+exteriors.length,"[data-move-phase]");
       }
       record.exteriors=exteriors;
-      assert(exteriors.some(v=>v[0].endsWith("-"+from)&&v[1]==="0.6.0"));
-      assert(exteriors.some(v=>v[0].endsWith("-"+to)&&v[1]==="0.6.0"));
+      assert(exteriors.some(v=>v[0].endsWith("-"+from)&&v[1]===display[from].version));
+      assert(exteriors.some(v=>v[0].endsWith("-"+to)&&v[1]===display[to].version));
       await range(speed,meta.duration);
       return;
     }
@@ -180,7 +181,7 @@ async function run(){
       assert.equal(await prop("active-product"),sku);
       assert.equal(await prop("active-site"),side?to:from);
       assert.equal(await prop("action"),name);
-      assert.equal(await prop("geometry"),/(Site|Street)$/.test(name)?"0.6.0":"reference");
+      assert.equal(await prop("geometry"),/(Site|Street)$/.test(name)?display[side?to:from].version:"reference");
       if(important.includes(name)){
         await page.waitForFunction(key=>{
           const a=document.querySelector('[data-seek][aria-current="step"]');
@@ -226,24 +227,24 @@ async function run(){
       await page.waitForFunction(()=>document.querySelector("journey-viewer[data-mode=shipment]")?.dataset.action==="out_inspect");
       await frame.scrollIntoViewIfNeeded();
       await frame.getByRole("combobox",exact("재생 속도","Playback speed")).selectOption(String(cfg.play));
-      await player.evaluate(el=>{
+      await player.evaluate((el,source)=>{
         const r=el.timingQA={t:0,phases:[],draws:0,maxStep:0,invalid:false};
         r.observer=new MutationObserver(()=>{
           const a=el.dataset.action,t=+el.dataset.time;
           if(t<r.t||t>el.transport.info.duration+1e-5||!Number.isFinite(t)||!a)r.invalid=true;
           if(el.dataset.activeProduct!==el.transport.info.product.code)r.invalid=true;
-          if((a.endsWith("Street")||a.endsWith("Site"))&&el.dataset.geometry!=="0.6.0")r.invalid=true;
+          if((a.endsWith("Street")||a.endsWith("Site"))&&el.dataset.geometry!==source[el.dataset.activeSite].version)r.invalid=true;
           if(t>r.t)r.draws++;
           r.maxStep=Math.max(r.maxStep,t-r.t);r.t=t;
           if(r.phases.at(-1)!==a)r.phases.push(a);
         });
         r.observer.observe(el,{attributes:true,attributeFilter:["data-action","data-time"]});
-      });
+      },display);
       await frame.getByRole("button",exact("재생","Play")).click();
       await page.waitForFunction(()=>{const el=document.querySelector("journey-viewer[data-mode=shipment]");
         return el.dataset.action==="in_finish"&&el.transport.info.duration-Number(el.dataset.time)<.0001;
       },null,{timeout:Math.ceil(meta.duration/cfg.play*3500+95000)});
-      record.movie=await player.evaluate(el=>{
+      record.movie=await player.evaluate((el,source)=>{
         const r=el.timingQA;
         r.observer.disconnect();delete r.observer;
         return r;

@@ -1,0 +1,84 @@
+{
+  "revision": "1.2.25-R1",
+  "scope": "static CAD and electrical checks",
+  "motionTest": false,
+  "orderReleased": false,
+  "views": {
+    "carrier": {
+      "bytes": 3346223,
+      "sha256": "464ef52c75b6400f1c58c5ead43fa0ef4ea721827dee4d870a1cadd24bc6ebba",
+      "parts": 185,
+      "poster": "38cab8421c3bb2fbae9fd1f466698c7046530ea8f00bf73722d443bac9c5bcbc"
+    },
+    "pod": {
+      "bytes": 1650918,
+      "sha256": "cd40a05962c3f1106afe9c52504ac639cae363008dd2f7ed78e7656a42fda947",
+      "parts": 261,
+      "poster": "ee1e9af57049e9d9f1de7e41acac3cf9291a0e810dfe098474e000d214c4560c"
+    },
+    "joint": {
+      "bytes": 51275,
+      "sha256": "ba28c96e57bfd8b949c3fe691666dd91516eeaf276aa95239c054c6536beacbd",
+      "parts": 4,
+      "poster": "beffb0ce2f0af7036178bef53003429895654fbb443d0293b68b1dd8fa3679a7"
+    },
+    "box": {
+      "bytes": 356613,
+      "sha256": "5d2e5f502cfd8366ffa18d47da7baabd14397f4e2e173d28468c527573a069d8",
+      "parts": 150,
+      "poster": "2d299576288c83279390715a739f769cea8ebbb02d057f6cf55be6c35b465566"
+    },
+    "wiring": {
+      "bytes": 1103631,
+      "sha256": "d7a83ab8d7f2a40bae3c3e64ee91e77cff93a1f064df7f49be003a002eef9ad6",
+      "parts": 191,
+      "poster": "781d1b4821fa83c44124e504e06e86c7a0dc4ad2bd7cd67de7c6058985ba0599"
+    },
+    "pickup": {
+      "bytes": 3353158,
+      "sha256": "4edec2d4e86cabb2ceaf85ea1cd2dbc1aeb6060428cc9519311684ee178733eb",
+      "parts": 209,
+      "poster": "222d1bc32fe71e8f409ad6bdbac0468d7705752280d85dea69986bff871aca10"
+    },
+    "under": {
+      "bytes": 1052009,
+      "sha256": "7c0e183eea3c0ec393f0e06e1c77b01cf03beda6f839d5f21cb38f0715db80c3",
+      "parts": 113,
+      "poster": "eee4a9f5fe647caf9324a4587461281ffeffa5e8cf3c26a3f4770c6b2e747eb8"
+    }
+  },
+  "electronics": {
+    "boards": [
+      "HOLD_IO",
+      "FRAME_IO"
+    ],
+    "channels": 36,
+    "sizeMm": [
+      38,
+      82
+    ],
+    "kicad": "10.0.8",
+    "bends": 24
+  },
+  "fit": {
+    "paired": 22,
+    "before": 14,
+    "after": 0,
+    "extra": 4,
+    "pickupGap": 7.0,
+    "lift": 19.5,
+    "clearance": 12.5
+  },
+  "visibility": {
+    "empty": 0,
+    "emptyN": 7446,
+    "loaded": 430,
+    "baseN": 1920,
+    "base": 172,
+    "fanN": 2880
+  },
+  "structural": {
+    "assumedSupportN": 1103,
+    "jackLimitN": 1050
+  }
+}

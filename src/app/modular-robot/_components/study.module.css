@@ -97,3 +97,9 @@
   .links{gap:6px}
   .links button,.links a,.switcher button{font-size:13px;padding:8px 12px}
 }
+
+.currentDesign{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#202225;border-bottom:1px solid #d4d6d8;padding:4px 0 18px;margin-bottom:24px;text-decoration:none}
+.currentDesign strong{font-weight:580;font-size:19px;letter-spacing:-.045em}
+.currentDesign small{display:block;margin-top:3px;font-size:13px;color:#65676a}
+.currentDesign span:last-child{font-size:13px;white-space:nowrap}
+.currentDesign:hover span:last-child{text-decoration:underline;text-underline-offset:4px}

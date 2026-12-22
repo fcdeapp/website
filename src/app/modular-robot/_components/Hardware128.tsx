@@ -41,7 +41,12 @@ export default function Hardware128({en,initial="enclosure"}:{en:boolean;initial
     ["ID",t("장치","Unit"),t("출발","From"),t("도착","To"),t("기능","Function"),t("적용","Applies"),t("경로","Route")];
   const src=path+(panel==="board"?board+(diagram?".svg":".png"):"view-"+view+".webp");
   return <div className={c.electrical}>
-    <h3 className={c.hardwareHeading}>{t("들소의 구조와 배선","Inside Deulso")}</h3>
+    <a className={c.currentDesign} href={`/modular-robot/detail/${en?"?lang=en":""}#design`}>
+      <span><strong>{t("운반체와 전장 설계","Carrier and electronics")}</strong>
+      <small>{t("1.2.25-R1 · 구동 모듈, 받침과 외피 3D","1.2.25-R1 · Pods, support and enclosure in 3D")}</small></span>
+      <span>{t("검토 보기","View review")} ↗</span>
+    </a>
+    <h3 className={c.hardwareHeading}>{t("기존 구조와 배선 · 1.2.8","Earlier hardware and wiring · 1.2.8")}</h3>
     <div className={c.switcher+" "+c.hardwareTabs} role="group" aria-label={t("기구와 배선 보기","Hardware and wiring views")}>{Object.entries(tabs).map(([key,name])=>
       <button key={key} type="button" aria-pressed={panel===key} onClick={()=>{select(key);search("")}}>{name}</button>)}</div>
     {panel==="sound"?<>

@@ -17,10 +17,14 @@ test("Release includes only the audited direction lists. Preserve stopped trips 
   const proof=JSON.parse(read("release.json"));
   assert.equal(proof.version,"1.2.25");
   assert.equal(proof.registeredRoads,0);
-  assert.equal(proof.exteriors,"0.6.0");
+  assert.equal(proof.exteriors,"0.6.0"); // original route evidence
+  const current=require("../_data/sites-display.json").sites;
+  assert.deepEqual(proof.displayExteriors,Object.fromEntries(Object.entries(current).map(([k,v])=>[k,v.version])));
+  assert.equal(proof.furnitureFinish,"F042 W17KTA 0.20.0");
   assert.deepEqual(proof.sites,tv.sites);
   const keys=Object.keys(proof.files);
   assert.equal(keys.filter(k=>k.startsWith("journey/sites060/")&&k.endsWith(".bin")).length,18);
+  assert.equal(keys.filter(k=>k.startsWith("journey/sites070/")&&k.endsWith(".bin")).length,10);
   assert.equal(keys.filter(k=>k.endsWith("/motion.bin")||k.endsWith("/atlas.bin")||k.endsWith("/observations.bin")).length,6);
   for(const asset of ['surfaces.js','journey/v123/seoul.svg','journey/v124/seoul-north.svg','journey/v124/seoul-south.svg']){
     assert.ok(keys.includes(asset),asset);

@@ -7,7 +7,7 @@ const crypto = require("node:crypto");
 const summary = require("../_data/electronics-v121.json");
 const sources = require("../_data/electronics-sources-v121.json");
 const assets = path.resolve(__dirname,"../../../../public/modular-robot");
-const sourceDir = path.resolve(assets,"../../../../modular-robot/electronics/v1.2.1");
+const sourceDir = path.resolve(process.env.DEULSO_SOURCE||path.resolve(assets,"../../../../modular-robot"),"electronics/v1.2.1");
 const read = name => fs.readFileSync(path.join(assets,"electronics/v121",name));
 const json = name => JSON.parse(read(name));
 

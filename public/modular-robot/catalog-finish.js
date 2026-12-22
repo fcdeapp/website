@@ -1,4 +1,20 @@
 import * as T from './three.module.min.js';
+import {coating} from './furniture-020.js';
+
+// Data 0.20.0 is one scoped override on the 0.19 catalogue. Bind it to the
+// requested product AND the verified GLB (or that exact viewer-state mesh).
+export function productFile(id){
+  return Number(id)===coating.id?'furniture020/'+coating.sku+'.bin':'v124/catalog/'+id+'.bin';
+}
+export async function coatingFor(bytes,{id,sku=coating.sku,state,viewer}){
+  if(Number(id)!==coating.id)return null;
+  const target=coating.states[state??'F042'];
+  if(sku!==coating.sku||!target||(state&&target.viewer!==viewer))throw Error('Unregistered product variant');
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  const actual=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  if(actual!==(state?target.decoded:target.corrected))throw Error('Unverified product finish');
+  return {...coating.finish,name:coating.slot,revision:coating.version};
+}
 
 // Only fetch packs used by the selected GLB. The index is the material
 // table from v0.17, followed by the original sRGB PNG files it references.
@@ -16,13 +32,17 @@ export function unpackFinishes(buffer) {
   return index;
 }
 
-export async function loadFinishes(read,signal,materials) {
+export async function loadFinishes(read,signal,materials,override=null) {
   const keys=new Set(materials.map(m=>packName(m.name)));
   const packs=await Promise.all([...keys].map(async key=>
     unpackFinishes(await read('v124/catalog/finish-'+key+'.bin',signal,true))));
   const table=Object.assign({},...packs),loader=new T.TextureLoader();
   const finishes=new Map();
   await Promise.all(materials.map(async ({name})=>{
+    if(override&&name===override.name){
+      finishes.set(name,{...override});
+      return;
+    }
     const entry=table[name];
     if(!entry)throw Error('No catalog finish for '+name);
     const {png,...finish}=entry;
@@ -139,7 +159,13 @@ export function productFinish({name,pbrMetallicRoughness:pbr},entry) {
   }):new T.MeshStandardMaterial(params);
   // A transmissive surface takes its colour from the attenuation above.
   if(clear)mat.color.set(1,1,1);
-  mat.envMapIntensity=glass||polished?.8:dark?.86:metalness>.1?.68:.28;
+  if(entry?.revision){
+    mat.userData.coatingRevision=entry.revision;
+    // Smooth coated sheet. Keep the supplied visual RGB estimate.
+    mat.clearcoat=.32;
+    mat.clearcoatRoughness=.27;
+  }
+  mat.envMapIntensity=entry?.revision ? .72 : glass||polished?.8:dark?.86:metalness>.1?.68:.28;
   mat.userData.finish=clear?'glazing':dark?'dark-lacquer':glass?'opaque-glass':coated?'coated':metal?'metal':cloth?'textile':wood?'wood':'other';
   mat.defaultAttributeValues={jointBounds:[10000,10000,10000,10000],lid:[0]};
   if(map) {
@@ -149,9 +175,9 @@ export function productFinish({name,pbrMetallicRoughness:pbr},entry) {
   return mat;
 }
 
-// A photographic softbox rig for the catalog only. The panels are invisible
+// A softbox rig for product finishes. The panels are invisible
 // in the product view. Three.js prefilters their radiance per roughness.
-export function catalogLight(view,signal) {
+function productEnvironment(view,signal) {
   const studio=new T.Scene();
   studio.background=new T.Color(.18,.19,.2);
   const plane=new T.PlaneGeometry(1,1);
@@ -173,10 +199,32 @@ export function catalogLight(view,signal) {
   panel(1,4,1,1,6,3.5);
   const generator=new T.PMREMGenerator(view.renderer);
   const env=generator.fromScene(studio,.035,.1,30);
-  view.scene.environment=env.texture;
-  view.scene.environmentIntensity=.26;
   plane.dispose();
   for(const light of studio.children)light.material.dispose();
   generator.dispose();
   signal.addEventListener('abort',()=>env.dispose(),{once:true});
+  return env.texture;
+}
+
+export function catalogLight(view,signal) {
+  view.scene.environment=productEnvironment(view,signal);
+  view.scene.environmentIntensity=.26;
+}
+
+// Use the same radiance source specifically on reflective payload surfaces.
+// Room, vehicle, tyres, clear glass and the rest of the scene retain their lighting.
+export function lightPayload(view,signal,object){
+  const reflective=new Set();
+  object.traverse(node=>{
+    const m=node.material;
+    if(m&&m.isMeshStandardMaterial&&!m.transmission&&
+       (m.userData.coatingRevision||m.metalness>.25||m.userData.finish==='dark-lacquer'))reflective.add(m);
+  });
+  if(!reflective.size)return;
+  const env=productEnvironment(view,signal);
+  for(const mat of reflective){
+    mat.envMap=env;
+    mat.envMapIntensity=mat.name==='la_inox' ? .94 : mat.userData.coatingRevision ? .8 : .66;
+    mat.needsUpdate=true;
+  }
 }

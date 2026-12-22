@@ -5,10 +5,11 @@ const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const {chromium}=require(process.env.PW_MODULE||'playwright-core');
 const sharp=require('sharp');
-const data=require('../_data/sites060.json');
+const data=require('../_data/sites-display.json');
 const evidence=require('../_data/routes060.json');
 const cfg=JSON.parse(process.argv[2]||'{}');
-const base='http://127.0.0.1:'+Number(cfg.port||46327);
+const base=cfg.live?'https://website.fcde.app':'http://127.0.0.1:'+Number(cfg.port||46327);
+if(cfg.live)assert(!cfg.cut,'No fault injection on the live site');
 const out=cfg.out&&path.resolve(cfg.out);
 const report={views:[],errors:[],requests:[],ok:false};
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -21,10 +22,10 @@ async function run(){
  const page=await browser.newPage({viewport:{width:cfg.width||1260,height:cfg.height||856},locale:'ko-KR',reducedMotion:'reduce'});
  page.setDefaultTimeout(42000);
  let cut=0,restored=0;
- const dropped=base+'/modular-robot/study-v126.js?v=1225';
+ const dropped=base+'/modular-robot/study-v126.js?v=1226';
  await page.route(/^https?:/,r=>{
    const url=new URL(r.request().url());
-   if(url.origin!==base)return r.abort();
+   if(url.origin!==base)return cfg.live?r.continue():r.abort();
    if(cfg.cut&&url.href===dropped&&!cut){cut++;return r.abort('connectionreset')}
    return r.continue();
  });
@@ -39,7 +40,7 @@ async function run(){
    const url=new URL(r.url());
    if(cut&&r.ok()&&r.url().startsWith(dropped+'&retry='))restored++;
    if(r.status()>=400)report.errors.push(url.pathname+' '+r.status());
-   if(url.pathname.includes('/journey/sites060/')){
+   if(/\/journey\/sites0[67]0\//.test(url.pathname)){
      const key=url.pathname.split('/').at(-1).split('.')[0];
      received.set(key,r);
      report.requests.push(key);
@@ -67,13 +68,13 @@ async function run(){
      for(const id of queue){
        const d=data.sites[id],expect=mode==='exterior'?d:d.street;
        if(id!==await picker.inputValue())await picker.selectOption(id);
-       const url='/modular-robot/journey/sites060/'+expect.asset+'.bin';
+       const url='/modular-robot/journey/sites'+d.version.replaceAll('.','')+'/'+expect.asset+'.bin';
        const resp=received.get(expect.asset)||await page.waitForResponse(r=>new URL(r.url()).pathname===url);
        const bytes=await resp.body();
        assert.equal(bytes.length,expect.bytes);
        assert.equal(sha(bytes),expect.assetSha256);
        await box.waitFor();
-       assert.equal(await box.getAttribute('data-geometry'),'0.6.0');
+       assert.equal(await box.getAttribute('data-geometry'),d.version);
        assert.equal(await box.getAttribute('data-extent'),mode);
        assert.equal(await box.getAttribute('data-exterior'),id);
        assert.equal(await box.getAttribute('data-state'),'drawn');

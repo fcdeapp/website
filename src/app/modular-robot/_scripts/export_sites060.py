@@ -187,7 +187,7 @@ class MeshBatch:
         assert x.shape == (self.n, 3) and np.isfinite(x).all() and len(f) and f.max() < self.n
         draws = [[1, self.n, len(f), False, True, [1, 1, 1, 1], .04, .82, ""]]
         codec.binary(asset, dict(draws=draws, lo=x.min(0).tolist(), hi=x.max(0).tolist(),
-                                 version="0.6.0", site=slug, view=view, source=src, units="m"),
+                                 version="0.7.0" if asset.startswith("site-v070-") else "0.6.0", site=slug, view=view, source=src, units="m"),
                      np.eye(4, dtype="<f4").tobytes(), x.tobytes(), f.tobytes(), c.tobytes())
         path = OUT / (asset + ".bin")
         print(asset, len(f)//3, path.stat().st_size, flush=True)
@@ -235,7 +235,7 @@ def export(key, src, files):
                 if len(ix) > 6000 and span.max() > 90 and span[1] < .27 * span.max():
                     spacing *= 1.45
                 wide.add(x, ix, rgb, spacing)
-    base = "site-v060-" + key
+    base = ("site-v070-" if src.get("version") == "0.7.0" else "site-v060-") + key
     info = wide.write(base, key, "overview", src["modelSHA256"])
     detail = street.write(base + "_street", key, "street", src["modelSHA256"])
     return {**info, **dict(sourceSha256=src['modelSHA256'], sourceTriangles=original),

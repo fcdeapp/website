@@ -8,6 +8,7 @@ import {options,parts,channels,boards} from "./sources";
 import {estimate,energy,type Edits} from "./math";
 import HeaderNav from "../_components/HeaderNav";
 import AssemblyGuide from "./AssemblyGuide";
+import DesignReview from "./DesignReview";
 import s from "../robot.module.css";
 import c from "./detail.module.css";
 
@@ -25,6 +26,20 @@ export default function Detail(){
   useEffect(()=>{
     const choice=new URLSearchParams(location.search).get("lang")??localStorage.getItem("modular-robot.language");
     set(choice==="en");
+    // The translated price panel above the deep link has a different height.
+    if(location.hash!=="#design")return;
+    const pending=new AbortController();
+    const cancel=()=>pending.abort();
+    for(const event of ["pointerdown","wheel","touchstart","keydown"]){
+      window.addEventListener(event,cancel,{once:true,passive:true,signal:pending.signal});
+    }
+    void document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+      if(!pending.signal.aborted&&location.hash==="#design"){
+        document.getElementById("design")?.scrollIntoView({block:"start",behavior:"instant"});
+      }
+      cancel();
+    }));
+    return cancel;
   },[]);
   useEffect(()=>{document.documentElement.lang=en?"en":"ko"},[en]);
   function lang(value:boolean){
@@ -106,10 +121,11 @@ export default function Detail(){
               {sheet.plans.map(p=><option key={p.id} value={p.id}>{p.id} · {options[p.id][+en]}</option>)}
             </select>
           </label>
-          <small>{sheet.date} · {t("v1.2.6 기준 · 서울 도착 실구매액 미확정","v1.2.6 base · Delivered price to Seoul unconfirmed")}</small>
+          <small>{sheet.date} · {t("v1.2.6 기준 · R1 변경분 별도 · 도착가 미확정","v1.2.6 base · R1 excluded · Delivery total unconfirmed")}</small>
         </div>
         <Image priority unoptimized src={images+"view-set_S.webp"} alt={t("레일 두 개를 받치는 구동 모듈 네 대","Four drive pods under two load rails")} width={1500} height={1000}/>
       </section>
+      <DesignReview en={en}/>
       <section id="parts">
         <div className={c.heading}>
           <h2>{t("부품별 견적","Parts and sourcing")}</h2>

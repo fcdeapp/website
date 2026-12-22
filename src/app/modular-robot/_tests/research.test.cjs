@@ -114,7 +114,7 @@ test("source evidence is still identical to read-only extraction inputs", () => 
   const crypto = require("node:crypto");
   const provenance = require("../_data/provenance.json");
   for (const src of provenance.sources) {
-    const file = path.join(path.resolve(root, "../../modular-robot"), src.path);
+    const file = path.join(process.env.DEULSO_SOURCE||path.resolve(root, "../../modular-robot"), src.path);
     assert.equal(
       crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
       src.sha256,

@@ -26,6 +26,7 @@ async function joinThumbs(){
   await p.goto(base+'/stage');
   const ids=await p.evaluate(async()=>{
     const T=await import('/modular-robot/three.module.min.js');
+    const {lightPayload}=await import('/modular-robot/catalog-finish.js?v=1226');
     const {productShell}=await import('/modular-robot/study-v126.js');
     const {loadSurfaces,illuminate}=await import('/modular-robot/surfaces.js');
     await loadSurfaces();
@@ -44,7 +45,9 @@ async function joinThumbs(){
     const records=items.concat({id:3,origin:[780,1035,135]});
     window.studio=async id=>{
       const {origin}=records.find(s=>s.id===id);
-      const subject=await productShell({id,origin},new AbortController().signal);
+      const ctrl=new AbortController();
+      const subject=await productShell({id,origin},ctrl.signal);
+      lightPayload({renderer:r},ctrl.signal,subject);
       scene.add(subject);subject.updateMatrixWorld();
       const bounds=new T.Box3().setFromObject(subject);
       const size=bounds.clone().applyMatrix4(camera.matrixWorldInverse).getSize(new T.Vector3());
@@ -54,6 +57,7 @@ async function joinThumbs(){
       if(r.getContext().getError())throw Error('WebGL draw failed');
       const img=r.domElement.toDataURL('image/png');
       scene.remove(subject);subject.traverse(m=>{m.geometry?.dispose();m.material?.dispose();if(m.isInstancedMesh)m.dispose()});
+      ctrl.abort();
       return img.split(',')[1];
     };
     return records.map(o=>o.id);

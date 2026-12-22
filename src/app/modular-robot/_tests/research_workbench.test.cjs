@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const WEBSITE = path.resolve(__dirname, '../../../..');
-const BACKEND = path.resolve(WEBSITE, '../backend');
+const BACKEND = process.env.DEULSO_BACKEND||path.resolve(WEBSITE, '../backend');
 const BENCH_PATH = path.join(WEBSITE, 'src/app/modular-robot/_data/research_bench.json');
 const SIM_ENGINE_PATH = path.join(WEBSITE, 'src/app/modular-robot/research/simEngine.ts');
 const JOURNEY_PUBLIC = path.join(WEBSITE, 'public/modular-robot/journey');

@@ -1,4 +1,4 @@
-"""Build a public receipt for the paired-order campaigns and the v0.6 exteriors.
+"""Build a public receipt for the paired-order campaigns and per-site display assets.
 
 No access to any private scene, seed list, trajectory archive or raw solver file.
 The deployment checker only GETs files named in the locally computed receipt.
@@ -163,6 +163,8 @@ def assemble():
     assert len(tv['routes'])==72 and desk['total']==72 and desk['code']=='F076'
     assert len(read(PUB/'items.json')['products'])==10
     estates=read(DATA/'sites060.json')
+    display=read(DATA/'sites-display.json')['sites']
+    current=read(Path(__file__).with_name('sources_sites070.json'))
     assert estates['version']=='0.6.0' and set(estates['sites'])==set(tv['sites'])
     assert [read(p/'rig.json')['set'] for p in (PUB,PUB/'desk')]==['contour_recheck','joint_desk']
     for p in (PUB,PUB/'desk'):
@@ -174,7 +176,7 @@ def assemble():
     others=read(DATA/"otherOrders1225.json")
     raw=rows(tv,desk,others)
     assets={}
-    for sub in (PUB,ROOT/'journey/sites060'):
+    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/furniture020',ROOT/'journey/hardware1226'):
         for p in sorted(sub.rglob('*')):
             if p.is_file() and p not in (path,receipt,grid) and not p.name.startswith('.'):
                 assert p.suffix in ('.webp','.json','.bin','.txt')
@@ -184,14 +186,24 @@ def assemble():
         for entry,post in ((row,''),(row['street'],'_street')):
             value=assets['journey/sites060/site-v060-'+key+post+'.bin']
             assert len(value)==entry['bytes'] and sha(value)==entry['assetSha256']
-    for n in ('journey-viewer','site-v060','site-cameras-v060','move-v123','study-v126','district-v125',
+    assert set(display)==set(estates['sites']) and len(current)==5
+    for key,row in display.items():
+        ver='0.7.0' if key in current else '0.6.0'
+        assert row['version']==ver
+        original=current[key]['modelSHA256'] if key in current else estates['sites'][key]['sourceSha256']
+        assert original==row['sourceSha256']
+        for entry in (row,row['street']):
+            file='journey/sites'+ver.replace('.','')+'/'+entry['asset']+'.bin'
+            assert len(assets[file])==entry['bytes'] and sha(assets[file])==entry['assetSha256']
+    assert read(DATA/'hardware-r1.json')==read(ROOT/'journey/hardware1226/review.json')
+    for n in ('assembly-viewer','exteriors-1226','catalog-finish','catalog-v123','furniture-020','journey-viewer','site-v060','site-cameras-v060','move-v123','study-v126','district-v125',
               'transfer-v1225','cargo-v1225','rig-v1225','trial-v1225','scene-input-v1225','surfaces'):
         assets[n+'.js']=(ROOT/(n+'.js')).read_bytes()
     for svg in ('v123/seoul.svg','v124/seoul-north.svg','v124/seoul-south.svg'):
         assets['journey/'+svg]=(ROOT/'journey'/svg).read_bytes()
     assets[str(path.relative_to(ROOT))]=raw
     assets[str(grid.relative_to(ROOT))]=overview
-    note=dict(version=tv['version'],exteriors=estates['version'],sites=tv['sites'],registeredRoads=tv['registered'],
+    note=dict(version=tv['version'],hardwareReview=read(DATA/'hardware-r1.json')['revision'],exteriors=estates['version'],displayExteriors={k:v['version']for k,v in display.items()},furnitureFinish='F042 W17KTA 0.20.0',sites=tv['sites'],registeredRoads=tv['registered'],
               coverage=dict(file='coverage.csv',fixture='U0/U1',screened=diag['coverage']['grid'],observed=diag['coverage']['measured'],
                             trials=diag['coverage']['trials'],passed=diag['coverage']['passed'],
                             note='Single receiving bay. Untested and out-of-envelope slots are not failed moves. F076 uses a different fixture in orders.csv. Do not pool the two files.'),

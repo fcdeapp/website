@@ -163,9 +163,17 @@ export default function HeaderNav({
       id: "hardware",
       labelKo: "하드웨어",
       labelEn: "Hardware",
-      href: detailHref("#parts"),
+      href: detailHref("#design"),
       samePageHash: currentPage === "detail",
       items: [
+        {
+          href: detailHref("#design"),
+          labelKo: "운반체·전장 설계",
+          labelEn: "Carrier design",
+          descKo: "구동 모듈과 외피 3D · 기판 검토",
+          descEn: "Drive modules, enclosure and PCB review",
+          samePageHash: currentPage === "detail",
+        },
         {
           href: detailHref("#parts"),
           labelKo: "부품·견적",
