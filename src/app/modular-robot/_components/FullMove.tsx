@@ -241,7 +241,7 @@ export function BedroomRenders({en,from,to}:{en:boolean}&Pair) {
   const [video,showVideo]=useState(false);
   return <div className={m.move+" "+m.renders}>
     <div className={m.heading}>
-      <h3>{t("침대가 일어서는 순간","Raising the bed")}</h3>
+      <h3>{t("이전 시험 · 침대 기립","Earlier trial · Raising the bed")}</h3>
       <span>Blender Cycles · 27.81 s · 50.82°</span>
     </div>
     <div className={m.pair}>

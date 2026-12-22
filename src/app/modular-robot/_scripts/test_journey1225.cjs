@@ -170,7 +170,16 @@ async function run(){
     assert(!opts.some(([a,label])=>label.endsWith(" "+a)),"Untranslated action");
     const ends=[ref.includes("out_ladder")?"out_ladder":"out_lift",ref.includes("in_ladder")?"in_ladder":"in_lift"];
     record.ends=ends;
-    const important=["out_strap","out_raise",ends[0],"deploy","couple","raiseRig","load","rearSupport","originStreet","originSite","road","destinationSite","destinationStreet","unload","legsBack","legsFront","setDown","retrieve",ends[1],"in_place","in_unstrap","in_finish"];
+    assert.equal(await prop("handoff"),"manual_both_ends");
+    assert.equal(ref[0],"out_inspect");
+    assert.equal(ref.at(-1),"in_finish");
+    const beltNotes=one('[data-controls-active=true] [data-belt-span]');
+    record.longerBelt=Number(await beltNotes.getAttribute('data-belt-span'));
+    assert(record.longerBelt>0&&record.longerBelt<6,"missing handoff fit");
+    if(!id)assert(Math.abs(record.longerBelt-3.463)<.001);
+    if(id===34)assert(Math.abs(record.longerBelt-4.494)<.001);
+    assert(!ref.some(n=>/_(strap|tilt|raise|place|unstrap|support|unlock|withdraw|approach)$/.test(n)));
+    const important=["out_inspect","out_door",ends[0],"deploy","couple","raiseRig","load","rearSupport","originStreet","originSite","road","destinationSite","destinationStreet","unload","legsBack","legsFront","setDown","retrieve",ends[1],"in_finish"];
     let latest=-1;
     for(const name of important){
       assert(ref.indexOf(name)>latest,"missing or unordered "+name);
@@ -204,13 +213,7 @@ async function run(){
         const [fg,bg]=palette.map(lum);
         assert((Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)>=4.5,"low contrast "+name);
       }
-      if(/^(out_strap|in_unstrap)$/.test(name)){
-        assert.equal(await frame.locator('[data-r2-band]').count(),1);
-        const torque=await frame.locator('[data-r2-torque]').innerText();
-        assert.match(torque,/-?\d[.]\d{3} \/ -?\d[.]\d{3} N·m/);
-        assert(!/undefined|NaN/.test(await frame.locator('[data-r2-band]').innerText()));
-        record[name]=torque;
-      }
+      assert.equal(await frame.locator('[data-r2-band],[data-r2-torque]').count(),0);
       if(/^(deploy|couple|raiseRig|load|rearSupport|unload|legsBack|legsFront|setDown|retrieve)$/.test(name)){
         assert.equal(await frame.locator('[data-r2-transfer]').count(),1);
         const pads=frame.locator('[data-r2-pad]');
@@ -236,11 +239,11 @@ async function run(){
     }
     if(cfg.gear){
       const detail=one("[data-r2-close]");
-      await chooser.selectOption("out_strap");
-      await page.waitForFunction(()=>document.querySelector("journey-viewer[data-mode=shipment]")?.dataset.action==="out_strap");
+      await chooser.selectOption("out_inspect");
+      await page.waitForFunction(()=>document.querySelector("journey-viewer[data-mode=shipment]")?.dataset.action==="out_inspect");
       await detail.click();
       assert.equal(await prop("view"),"detail");
-      for(const [k,f] of [["out_approach",.5],["out_strap",.18],["out_strap",.67],["out_strap",.86],["couple",.8],["load",.6],["rearSupport",.75],["out_tilt",.5],["out_turn",.5],["in_unstrap",.14]]){
+      for(const [k,f] of [["out_inspect",.5],["out_door",.18],["couple",.8],["load",.6],["rearSupport",.75],["out_turn",.5],["in_finish",.14]]){
         if(!ref.includes(k))continue;
         const [,begin,duration]=scenes[ref.indexOf(k)],when=begin+duration*f;
         await range(speed,when);
@@ -578,7 +581,7 @@ async function run(){
     assert.deepEqual(report.errors,[]);
     assert.deepEqual(report.http,[]);
     report.ok=true;
-    console.log("pass",report.plays.length,report.batches,report.width,report.language);
+    console.log("pass",report.plays.length,report.batches??"journey",report.width,report.language);
   }catch(e){
     report.cause=String(e).slice(0,400);report.url=page.url().slice(-110);report.mounts=await page.locator("#v1225").count();
     await snapshot("error").catch(()=>{});

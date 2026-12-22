@@ -31,16 +31,23 @@ function run(src){
   }};
 }
 
-export function handling(item,truck){
-  const pair=recorded.feed[item];
-  if(!pair?.q?.length||!pair.split||pair.r?.[0]?.length!==20)throw Error('Twin lock trace required');
-  const line=[1e5,1e5,1e5,1e2,1e6,1e2];
-  const web=reader(pair,[4000,...line,...line,100,100,1e7,1e4,1e4,1e5,1e5]);
+// The transport-only viewer uses the original preloaded truck traces.
+// No feeding or powered restraint signal is read by its timeline.
+export function transferCycles(item,truck){
   const loaded=run(recorded.van[item+'-'+truck]);
   const capture=recorded.van[item+'-'+truck];
   const count=[3,10,89].includes(item)?28:23;
   if(!(capture?.minN>0)||capture.r[0]?.length!==count)throw Error('Missing loaded contact readings');
   const empty=run(recorded.van['0-'+truck]);
+  return {loaded,empty};
+}
+
+export function handling(item,truck){
+  const pair=recorded.feed[item];
+  if(!pair?.q?.length||!pair.split||pair.r?.[0]?.length!==20)throw Error('Twin lock trace required');
+  const line=[1e5,1e5,1e5,1e2,1e6,1e2];
+  const web=reader(pair,[4000,...line,...line,100,100,1e7,1e4,1e4,1e5,1e5]);
+  const {loaded,empty}=transferCycles(item,truck);
   // Both drives, their two pin contacts and the compressible shoes were
   // simulated in one world. Pause at the measured common hold until set-down.
   const feed=pair.split/4000,release=web.end-feed;

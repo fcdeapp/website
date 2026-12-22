@@ -1,0 +1,94 @@
+{
+  "cadUnits": "mm",
+  "scope": "assembly views only",
+  "units": "m",
+  "views": {
+    "aboard": {
+      "meshSha256": "1ced5284494bb615a9a19f8219c88c86b4858db5c0d63aad2ecd36282ccfecf4",
+      "parts": 201,
+      "source": {
+        "R2_aboard.json": "ac4ca3c9da1eb305cf9e3f257d5a7bd953b2c0f5b333b80881eaf49e02a87a7b"
+      }
+    },
+    "axle": {
+      "meshSha256": "f79df5680f0b3e8d97f10fe12a6c7674eb8efc147119b96c725d5ceedbeba93d",
+      "parts": 11,
+      "source": {
+        "U0_pod.json": "c5e76a1f820db9a72e9c78fd68436adef7dfb13cd78606b5475aaabb4cc22d50",
+        "views.json": "0c9123c371135dc8c3b4213c3be596a7f29ba947bcf0099570fecf5050cda490"
+      }
+    },
+    "cover": {
+      "meshSha256": "80e55c1cbcb699967470dec2d517dd4c27f0f6743bf458d6992621ef41162516",
+      "parts": 61,
+      "source": {
+        "U0_pod.json": "c5e76a1f820db9a72e9c78fd68436adef7dfb13cd78606b5475aaabb4cc22d50",
+        "views.json": "0c9123c371135dc8c3b4213c3be596a7f29ba947bcf0099570fecf5050cda490"
+      }
+    },
+    "dock": {
+      "meshSha256": "c0df0dec5f3fcd012630922dbdcc1d9b0e20908447fd8a81a76f5722f578a9f5",
+      "parts": 201,
+      "source": {
+        "R2_dock.json": "3913c8fb7b477af695794a301c74e5aed63c0d52b1af9a7466a815d7152665b0"
+      }
+    },
+    "drives": {
+      "meshSha256": "52fa6eb50b012a55d524dfab3c4e72d9ac254b12578cfe4832a1179f01a8cfa8",
+      "parts": 55,
+      "source": {
+        "U0_pod.json": "c5e76a1f820db9a72e9c78fd68436adef7dfb13cd78606b5475aaabb4cc22d50",
+        "views.json": "0c9123c371135dc8c3b4213c3be596a7f29ba947bcf0099570fecf5050cda490"
+      }
+    },
+    "frame": {
+      "meshSha256": "40a51605bb83f5f023c29400adc5c3e8bbbe8ef896dfcf0c5f5b3a57bcbeaf4e",
+      "parts": 15,
+      "source": {
+        "R2_travel.json": "52922520bd722448ac314bbb8f151733fb6326b906880f378fb87679c11be74f"
+      }
+    },
+    "ground": {
+      "meshSha256": "192667d5d69501a99ced28132604a2f9b1b4593ce25067a80b53ddf66de6ed6b",
+      "parts": 13,
+      "source": {
+        "R2_ground_long.json": "cfd20d8068684ff7d124abc18dc8c0b613624dc511215e82ce35e6838e45e3de"
+      }
+    },
+    "key": {
+      "meshSha256": "6cddbdef7491892647db371f0c5ddc29522ccb9cb88e62e0700a670734be7582",
+      "parts": 23,
+      "source": {
+        "R2_key_182.json": "1519e91ce2d5a760b4428b8723f3afefc819db3ec883267a1426827425669b7e"
+      }
+    },
+    "pad": {
+      "meshSha256": "4966753467f2d6de25973420537831eec88cb0f9ee189fd35a4f08a6130b2185",
+      "parts": 16,
+      "source": {
+        "R2_pad_free.json": "a9f65830c7113a0d04cf7031f72b3de55e2df3f97c2125712c7024589f8a50e1"
+      }
+    },
+    "roller": {
+      "meshSha256": "3976f242f961d448d7ffd96f02af035a1ead10fd5345dd582e23f3a0c4b57131",
+      "parts": 13,
+      "source": {
+        "R2_roller_long.json": "871844fdc6eebf5a12368e3f9ac4f9d194062cb9b93457a4d62ddbd3fe51ea43"
+      }
+    },
+    "transfer": {
+      "meshSha256": "e4162fa840d1352cc83bdd2d7df7f81a4f255956b4b74f8182b5b9924a82a133",
+      "parts": 201,
+      "source": {
+        "R2_transfer.json": "ac60ae1ac118911fc9bc027c4bafcfa1e19701150a2ca89bde543d8a7d9fb8db"
+      }
+    },
+    "travel": {
+      "meshSha256": "832abdf98c64c301e6346291b39dcb5515c97d4e5f2d492e553bada6dc411426",
+      "parts": 185,
+      "source": {
+        "R2_travel.json": "52922520bd722448ac314bbb8f151733fb6326b906880f378fb87679c11be74f"
+      }
+    }
+  }
+}

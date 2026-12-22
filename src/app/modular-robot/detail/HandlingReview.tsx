@@ -100,9 +100,10 @@ export default function HandlingReview({en}:{en:boolean}){
   return <section id="handling" data-r2-review={data.revision} className={s.review} aria-labelledby="handling-title">
     <div className={s.heading}>
       <div><p>DEULSO &nbsp; / &nbsp; U0 &nbsp; / &nbsp; {data.revision}</p>
-        <h2 id="handling-title">{t("가구 체결과 자체 상하차","Restraints and self-loading")}</h2></div>
+        <h2 id="handling-title">{t("R2 자체 상하차와 이전 체결 시험","R2 self-loading and past restraint trials")}</h2></div>
       <span>{t("구간별 물리 모형 · 실물 검증 전","Segment simulations · Hardware untested")}</span>
     </div>
+    <p>{t("현행 구성은 모든 가구를 사람이 고정해 인계합니다. 아래 이송부·모서리·잠금핀은 과거 전동 체결 시험 자료로만 남겨 두었습니다. 상하차 시험은 고정된 대체 하중으로 진행했습니다.","The crew secures all loads. The band drive, guide and latch views document earlier studies. Loader tests used a preloaded proxy.")}</p>
     <div className={s.choices} role="group" aria-label={t("상하차와 체결 구조","Loading and restraint views")}>
       {order.map(k=><button type="button" key={k} data-r2-part={k} aria-pressed={k===view} onClick={()=>select(k)}>{tabs[k][0]}</button>)}
     </div>
@@ -165,7 +166,7 @@ export default function HandlingReview({en}:{en:boolean}){
           <p>{t("핀을 끼운 뒤 이송 모터의 힘을 빼고 핀 반력이 5 N 이상인지 확인합니다. 확인이 끝나야 끈을 조입니다. 구동선 걸림과 풀리 마찰 저하를 넣은 네 건은 시험을 중단했습니다. 중단 이후의 하중 유지 여부는 미확인입니다.",
           "The feed drive switches off after insertion. A pin reaction of at least 5 N permits tensioning. All four jam or low-traction checks tripped. Retention after a trip remains unverified.")}</p></div>
         <div><h3>{t("남은 검증","Open work")}</h3>
-          <p>{t("준비된 보호틀과 정렬된 차량을 썼습니다. 보호틀 장착과 문 조작, 운송 중 고정, 연속 자율 이사와 실물 안전성은 검증 전입니다. R2 비용은 이 페이지의 예산에 포함되지 않았습니다.","Trials start with fitted guides and aligned vehicles. Fitting, door operation, road restraints, complete autonomous moves and physical safety remain unverified. R2 costs are excluded above.")}</p>
+          <p>{t("준비된 보호틀과 정렬된 차량을 썼습니다. 보호틀 장착과 문 조작, 운송 중 고정, 연속 자율 이사와 실물 안전성은 검증 전입니다. R2 부품은 위 견적표 R01~R09에 표시했으며 공급가는 미확정입니다.","Trials start with fitted guides and aligned vehicles. Fitting, door operation, road restraints, complete autonomous moves and physical safety remain unverified. R2 appears under R01–R09 above. Supplier prices are pending.")}</p>
           <p><a href={base+"review.json"} download>{t("시험 요약 내려받기","Download test summary")} (JSON)</a></p></div>
       </div>
     </details>

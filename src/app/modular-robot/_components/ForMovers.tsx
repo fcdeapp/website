@@ -30,7 +30,7 @@ export default function ForMovers({en}:{en:boolean}) {
             </li>
             <li>
               <a href={"/modular-robot/detail/"+lang}>{t("부품 견적과 조립 순서 보기","View parts and assembly")}</a>
-              <p>{t("구동 모듈, 레일, 인양기 구성을 살펴볼 수 있습니다.","Review the drive pods, rails and lifting attachments.")}</p>
+              <p>{t("포드 4대와 운반틀, H1, R2 상하차 장치의 구성과 판매가를 확인하세요.","See prices and parts for the four pods, frame, H1 and R2 loader.")}</p>
             </li>
             <li>
               <a href={"/modular-robot/research"+lang+"#free-1218"}>{t("승강기 모의시험 기록 보기","View the simulated lift trial")}</a>
@@ -58,13 +58,13 @@ export default function ForMovers({en}:{en:boolean}) {
               <figure className={c.scene}>
                 <Image unoptimized src="/modular-robot/journey/v125/renders/onebailey.webp" width={1320} height={742}
                   alt={t("노란 띠로 고정한 침대를 바퀴 달린 받침대가 아파트 방문 앞에서 기울여 받치는 모습","A wheeled frame supports a bed secured with yellow straps as it is tilted near an apartment doorway")} />
-                <figcaption>{t("침대 인양·운반 장치 설계 렌더","Design render of the bed lifting and transport setup")}</figcaption>
+                <figcaption>{t("이전 기립 시험 렌더 · 현재는 사람이 침대를 세워 고정합니다","Past tilt study · The crew now secures the upright bed")}</figcaption>
               </figure>
               <div className={c.introduction}>
                 <h2 id="movers-title">{t("무거운 가구를 받쳐 옮기는 모듈 로봇","A modular robot for moving heavy furniture")}</h2>
                 <p>{t(
-                  "가구를 세우고 옮길 때 하중을 받치도록 설계했습니다. 이사업체와 함께할 현장 시험을 준비 중입니다.",
-                  "Deulso is designed to support the load as your crew lifts and moves furniture. Field trials with moving companies are in preparation.",
+                  "작업자가 가구를 운반 자세로 고정하면 포드 4대가 운반하고 탈착식 R2가 트럭 상하차를 맡는 설계입니다. 실물 검증은 남아 있습니다.",
+                  "In this design, the crew secures each item, four pods carry it and the detachable R2 handles truck loading and unloading. Hardware validation is pending.",
                 )}</p>
               </div>
             </div>

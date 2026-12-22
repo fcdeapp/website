@@ -1,5 +1,5 @@
 // Indoor motion is an illustration. Measured R2 bench segments drive the
-// guided webbing and a detachable four-column loader on stock vehicles.
+// detachable four-column loader on stock vehicles.
 import * as T from './three.module.min.js';
 import {surface} from './surfaces.js';
 import {lightPayload} from './catalog-finish.js?v=1226';
@@ -11,8 +11,9 @@ import {fleet,ladderStation,rearMotion} from './move-v123.js?v=r2';
 import {unpack} from './mechanics-v125.js';
 import {loadAsset,sceneFiles} from './scene-input-v1225.js';
 import {exteriorData,exteriorPose,exteriorScene,exteriorVersion} from './site-v060.js?v=1226';
-import {PAD,RADIUS,HALF_TRACK,INSERT_STROKE,TOP,BAY,BERTH,REAR,MID,ROOM,HEADER,DOOR,TRAY_HALF,bedSet,truckIDs,packageSize,liftFit,planTransfer} from './transfer-v1225.js?v=r2b';
-import {receiverTray,poweredStraps,carrierModule} from './mechanism-r2.js?v=r2b';
+import {PAD,CARRY,RADIUS,HALF_TRACK,TOP,BAY,BERTH,REAR,MID,ROOM,HEADER,DOOR,TRAY_HALF,bedSet,truckIDs,packageSize,liftFit,planTransfer} from './transfer-v1225.js?v=carry1';
+import {profiles} from './manual-profiles.js?v=carry1';
+import {receiverTray,carrierModule} from './mechanism-r2.js?v=r2b';
 
 const {clamp,lerp,smoothstep}=T.MathUtils;
 const half=Math.PI/2;
@@ -68,7 +69,8 @@ export function rollingPod(bytes){
     const target=templates[i<79?1:i>=129&&i<208?2:0];
     mesh.getMatrixAt(0,part);
     combined.multiplyMatrices(mesh.matrixWorld,part).premultiply(target.reference);
-    const geom=mesh.geometry.applyMatrix4(combined);
+    // Keep the decoded CAD buffer reusable across item changes.
+    const geom=mesh.geometry.clone().applyMatrix4(combined);
     if(!target.byFinish.has(mesh.material))target.byFinish.set(mesh.material,[]);
     target.byFinish.get(mesh.material).push({i,geom});
   });
@@ -99,156 +101,98 @@ export function rollingPod(bytes){
   return root;
 }
 
-// Two side cheeks with a guided hinge on the low edge. Each pin belongs to
-// the rotating rail. Its mating slide belongs to the translating tray.
-// The mechanism is illustrative. No motor torque is inferred from these poses.
-function tiltGuides(kit,support,tilt,d,metal,dark,accent){
-  if(!(d.roll||d.pitch))return ()=>{};
-  const {box}=kit;
-  const halfSpan=(d.roll?d.across:d.along)*.5;
-  const halfDepth=(d.roll?d.along:d.across)*.5;
-  const run=halfSpan-.059;
-  const up=.034;
-  const offset=d.h/2-up;
-  const axis=(u,v,z)=>d.roll?[v,u,z]:[u,v,z];
-  const shifts=[];
-  for(const sign of [-1,1]){
-    const tag=sign>0?'A':'B';
-    const arm=group(tilt,'rotary-cheek-'+tag);
-    // On the pitched bookcase the drive lives on the long side. Offset
-    // both yokes beyond the reel motor and mount the pads at the ends.
-    const extra=d.pitch?.059:0;
-    const cheek=sign*(halfDepth+.009+extra);
-    const pin=sign*(halfDepth+.019+extra);
-    box(arm,axis(0,cheek,-offset),axis(2*run+(d.pitch?.114:.075),.014,.052),metal,'drive-rail');
-    box(arm,axis(0,cheek+sign*.0075,-offset),axis(2*run-.06,.001,.012),dark);
-    // Pads locate both contact points just outside the unmodified GLB.
-    for(const k of [-1,1]){
-      box(arm,axis(k*(run+(d.pitch?.043:0)),sign*(halfDepth+.001+extra/2),-offset),axis(d.pitch?.024:.080,.002+extra,.054),dark,'side-pad');
-      box(arm,axis(k*run,cheek,-offset+.034),axis(.056,.014,.016),accent);
+// Each pair is already secured when the operator hands the tray over.
+// Points come from hulls of 25 mm slices of the actual oriented catalogue
+// meshes. This is a static visual fit, not a simulated tension measurement.
+function manualBands(kit,support,d,profile) {
+  const {box,paint}=kit;
+  const hold=group(support,'manual-restraints');
+  const steel=paint('metal',0x555b60),edge=paint('belt',0x553922);
+  const amber=paint('belt',0xd68a38);
+  for(const {x,path} of profile.bands) {
+    const line=group(hold,'tied-band');
+    for(const [y] of [path[0],path.at(-1)]){
+      box(line,[x,y,.004],[.046,.023,.008],steel,'tray-anchor');
+      box(line,[x,y,.010],[.033,.008,.004],edge,'fixed-clasp');
     }
-    const bracket=group(support,'moving-housing-'+tag);
-    const stand=box(bracket,axis(0,pin,0),axis(.055,.012,.04),dark,'bearing-block');
-    box(bracket,axis(0,pin,.005),axis(.084,.018,.010),metal,'slide-sole');
-    const shaft=group(arm,'bearing-pin-'+tag);
-    shaft.position.fromArray(axis(run,pin,-offset));
-    const face=(r,length,v,material)=>{
-      const part=new T.Mesh(new T.CylinderGeometry(r,r,length,24),material);
-      if(d.roll)part.rotation.z=half;
-      part.position.fromArray(axis(0,sign*v,0));
-      part.castShadow=part.receiveShadow=true;
-      shaft.add(part);
-    };
-    face(.025,.012,0,accent);
-    face(.016,.004,.008,metal);
-    face(.008,.002,.011,dark);
-    shifts.push({bracket,stand});
+    for(let k=1;k<path.length;k++){
+      const [y,z]=path[k-1],[y1,z1]=path[k];
+      const dy=y1-y,dz=z1-z,L=Math.hypot(dy,dz);
+      const angle=Math.atan2(dz,dy);
+      const piece=(width,height,offset,mat,name)=>{
+        const band=box(line,[x,(y+y1)/2-dz/L*offset,(z+z1)/2+dy/L*offset],
+          [width,L+.00025,height],mat,name);
+        band.rotation.x=angle;
+      };
+      piece(.025,.0016,.0008,edge,'strap-web');
+      piece(.021,.0005,.00185,amber,'strap-stripe');
+    }
   }
-  return angle=>{
-    const v=run*Math.cos(angle)-offset*Math.sin(angle);
-    const z=PAD+(.059+(d.roll?.036:0))*Math.sin(angle)+up*Math.cos(angle);
-    for(const {bracket,stand} of shifts){
-      bracket.position.fromArray(axis(v,0,0));
-      stand.scale.z=z;
-      stand.position.z=z/2;
-    }
-  };
 }
 
 export function shipmentPayload(view,kit,visual,podFile,plan){
   const {box,paint}=kit,d=plan.dims;
+  const profile=profiles[d.id];
+  if(!profile)throw Error('Unverified cargo presentation');
   const root=group(view.scene,'loaded-equipment');
   const support=group(root,'tray');
-  const tilt=group(support,'tilt-bearing');
+  const load=group(support,'manual-orientation');
   visual.name='product-'+d.id;
   visual.rotation.z=d.turn?half:0;
-  tilt.add(visual);
+  load.add(visual);
+  load.rotation.set(d.roll?-half:0,d.pitch?half:0,0);
   const deck=paint('metal',0x666b6e),rail=paint('metal',0x2c3236),pad=paint('belt',black);
   const amber=paint('belt',orange);
   receiverTray(kit,support,d);
-  const rests=[];
   const cushion=group(support,'protective-pad');
-  const shoes=[];
-  // Four separate contact heads. Strokes in the transfer are logged in
-  // mm. The folding cradle between room poses remains illustrative.
-  for(const sx of [-1,1])for(const sy of [-1,1]){
-    const x=sx*(d.roll?.19:.338)*d.length,y=sy*.32*d.width;
-    const lift=d.roll?box(cushion,[x,y,0],[.132,.073,.036],rail,'rising-support'):null;
-    const body=d.roll||d.pitch?box(cushion,[x,y,.003],[.123,.065,.0048],deck,'pad-head'):null;
-    const surface=box(cushion,[x,y,.0054],[.127,.069,body?.0012:PAD],pad,'support-liner');
-    shoes.push({sx,sy,lift,surface,body});
+  const [left,right,front,back]=profile.pads;
+  const seat=d.roll?.036:0;
+  const top=seat+PAD;
+  load.position.z=d.height/2+top;
+  // Fixed display seats follow the observed foot locations. Do not animate
+  // a catalogue foot with the displacement of an unrelated box-model pad.
+  for(const x of [left,right])for(const y of [front,back]){
+    const contact=top+(y===back?profile.rearChord:0);
+    box(cushion,[x,y,(contact-.0012)/2],[.123,.065,contact-.0012],deck,'pad-head');
+    box(cushion,[x,y,contact-.0006],[.127,.069,.0012],pad,'support-liner');
   }
+  manualBands(kit,support,d,profile);
   const template=rollingPod(podFile);
-  const span=plan.layout[2].x;
-  const pods=[],pairs=[];
+  const pods=[];
   for(const sx of [-1,1]){
     const beam=group(root,'rail-'+sx);
-    const lift=box(beam,[0,0,.14],[.192,d.y-.035,.024],deck,'jack-beam');
-    const band=box(beam,[0,0,.136],[.196,d.y-.03,.009],rail);
-    pairs.push({beam,sx,lift,band});
+    beam.position.x=sx*plan.layout[2].x;
+    const topBeam=CARRY-.024,topJack=topBeam-.014-.009;
+    box(beam,[0,0,topBeam-.007],[.192,d.y-.035,.014],deck,'jack-beam');
+    box(beam,[0,0,topJack+.0045],[.196,d.y-.03,.009],rail,'beam-seat');
     for(const sy of [-1,1]){
       const chassis=group(beam,'mobile-pod-'+pods.length);
       chassis.position.y=plan.layout[pods.length].y;
       const pod=template.clone();
       chassis.add(pod);
       box(pod,[sx*axleMarker.offset,0,.094],[axleMarker.depth,axleMarker.span,.012],amber);
-      const jack=box(chassis,[0,0,.129],[.131,.125,.01],rail);
-      pods.push({chassis,jack,pod,left:pod.getObjectByName('left'),right:pod.getObjectByName('right')});
+      box(chassis,[0,0,(.126+topJack)/2],[.131,.125,topJack-.126],rail,'loaded-jack');
+      pods.push({pod,left:pod.getObjectByName('left'),right:pod.getObjectByName('right')});
     }
-    if(d.roll)rests.push(box(support,[0,sx*.49,-.014],[d.x-.006,.54,.023],deck));
   }
-  const guides=tiltGuides(kit,support,tilt,d,deck,rail,amber);
-  const belts=poweredStraps(kit,tilt,d);
   const helper=createHelperH1();
   view.scene.add(helper.root);
   function update(p){
     root.position.set(p.x,p.y,p.z);
     root.rotation.set(0,p.attached?p.module.cp:0,p.yaw,'ZYX');
     support.position.z=p.rise;
-    const compression=p.special==='webbing'?-p.straps[0].deflection:0;
-    tilt.position.z=p.body.h/2+PAD+p.toe+(p.attached?p.module.caseMm*.001:compression);
-    shoes.forEach(({body,sx,sy,lift,surface},i)=>{
-      const u=sx*(d.roll?.19:.338)*p.body.l,v=sy*.32*p.body.w;
-      if(lift){
-        lift.visible=p.toe>.000001;
-        lift.scale.z=Math.max(p.toe,.000001);
-        lift.position.set(u,v,p.toe/2);
-      }
-      const delta=p.attached?(p.module.capMm[i]??0)*.001:compression;
-      const top=p.toe+PAD+delta;
-      surface.position.set(u,v,top-(body?.0006:PAD/2));
-      if(body)body.position.set(u,v,top-.0036);
-    });
-    // Keep the clasp on the upper side of the mattress after rolling.
-    tilt.rotation.set(d.roll?-p.tilt:0,d.pitch?p.tilt:0,0);
-    guides(p.tilt);
-    const h=p.rise-.024-.126;
     const axles=plan.axlesAt(p.t);
     for(const [i,j] of pods.entries()){
       j.pod.rotation.z=axles[i].pivot;
       j.left.rotation.y=axles[i].left;
       j.right.rotation.y=axles[i].right;
-      j.jack.position.z=.126+Math.max(.002,h-.013)/2;
-      j.jack.scale.z=Math.max(.002,h-.013);
     }
-    for(const r of pairs){
-      r.beam.position.x=r.sx*(span+INSERT_STROKE*(1-p.insert));
-      const level=lerp(.136,p.rise-.031,p.insert);
-      r.lift.scale.z=.014;r.lift.position.z=level;
-      r.band.position.z=level-.008;
-    }
-    rests.forEach((m,i)=>{
-      const extra=.5*Math.max(0,p.body.w+.116-d.y);
-      m.visible=extra>.0001;
-      m.scale.y=extra; m.position.y=(i?1:-1)*(.5*d.y+.5*extra);
-    });
-    belts(p);
     const anchor=p.side?BAY+4.8:BAY-4.8;
     const gap=.625+(1-p.assistant)*.77;
     // H1 monitors the pickup. It does not push an invisible hook or move the web.
     helper.setPose({visible:p.z>=TOP-.01&&Math.abs(p.x-anchor)<7.5,
-      x:anchor-.12,y:ROOM-d.across/2-gap,z:TOP,yaw:half,slideZ:.61,
-      target:{x:anchor,y:ROOM-d.across/2-.13,z:TOP+p.rise+PAD+.15},
+      x:anchor-.12,y:ROOM-d.width/2-gap,z:TOP,yaw:half,slideZ:.61,
+      target:{x:anchor,y:ROOM-d.width/2-.13,z:TOP+p.rise+PAD+.15},
       targetBlend:0,gripOpen:.8,
       scanAngle:.47*Math.sin(p.scan*Math.PI*2),wheelAngle:(1.395-gap)/.05});
   }
@@ -365,10 +309,6 @@ export function transferBuilding(view,kit,plan,index){
     box(upper,[room+s*1.97,ROOM-2.15+py,.39],[.45,.934,.78],white);
     box(upper,[room+s*1.97,ROOM-2.15+py,.79],[.48,.94,.04],chair);
   }
-  const pedestal=group(upper,'retractable-pickup-support');
-  pedestal.position.set(room,ROOM,0);
-  box(pedestal,[0,0,.069],[.28,plan.dims.y-.08,.138],steelPlate,'cradle-core');
-  box(pedestal,[0,0,.14],[.294,plan.dims.y-.07,.004],amber,'cradle-cap');
   if(windowRoute){
     portal(box,upper,wall,edge,BAY,0,0,0,3.23,2.36,4.45,2.69);
     box(upper,[BAY+s*4.74,0,1.345],[5.04,.13,2.69],wall);
@@ -443,8 +383,6 @@ export function transferBuilding(view,kit,plan,index){
     if(!root.visible)return;
     upper.visible=p.z>TOP-3.3||(windowRoute&&p.z>3);
     ground.visible=p.z<3.24;
-    const idleHome=index?p.x>BAY+3:p.x<BAY-3;
-    pedestal.scale.z=Math.max(.001,idleHome?p.cradle:0);
     car.position.z=p.cabin;
     for(const {m,k,sign} of doors){
       const ratio=k===null||Math.abs(p.cabin-k)<.001?p.doors:0;
@@ -536,24 +474,6 @@ export function transferShot(p,plan){
   const h=Math.min(1.12,.15+p.body.h*.49),out=p.side===0;
   let x=p.x,y=p.y,z=p.z+h;
   let distance=Math.max(4.22,p.body.h*2.4),az=out?-1.07:-2.14,el=.43;
-  if(p.special==='webbing'){
-    const state=p.straps[p.action==='out_strap'?0:1];
-    const active=state.state==='feed'||state.state==='wind';
-    const b=plan.dims,passing=T.MathUtils.smoothstep(state.s-b.h+.07,0,Math.max(.15,b.across));
-    const zz=active?Math.min(b.h+.02,Math.max(.08,state.s+.079),Math.max(.08,2*b.h+b.across-.065-state.s)):.115;
-    const near=T.MathUtils.smoothstep(p.progress,0,.12)*(1-T.MathUtils.smoothstep(p.progress,.9,1));
-    const bay=out?1:-1;
-    const side=lerp(-1,1,passing);
-    const aim=new T.Vector3(p.x+bay*.11*b.along,p.y+side*b.across*.34,p.z+p.rise+zz);
-    // Always include the return track in the wide shot, then move in on the pin.
-    const far=Math.max(2.7,2.1*b.along,2*b.h);
-    const wide=new T.Vector3(p.x,p.y,p.z+p.rise+b.h/2);
-    const focus=wide.lerp(aim,(active?.43:.84)*near);
-    const endYaw=out?-.98:-2.16;
-    const normal=out?0:-Math.PI;
-    return {focus,distance:lerp(far,Math.max(1.22,far*.52),near*(active?.15:1)),
-      az:lerp(endYaw,normal+bay*side*1.06,near),el:active?.34+.33*Math.sin(Math.PI*passing):.23};
-  }
   if(p.special==='handling'||p.special==='standby'||['openTruck','reopenTruck','shutTruck','closeTruck'].includes(p.action)){
     const empty=p.special==='standby',car=p.module;
     const nose=T.MathUtils.smoothstep(car.x,-2.6,-.72);
@@ -564,14 +484,11 @@ export function transferShot(p,plan){
     const az=lerp(.93,.40,nose);
     return {focus,distance:range+(!p.attached&&!empty?2.9:0),az,el:lerp(.34,.215,nose)};
   }
-  if(p.action.endsWith('_inspect')||p.action.endsWith('_approach')){
-    const a=p.action==='out_inspect'?0:smoothstep(p.progress,0,1);
-    distance=lerp(6.72,distance,a);
-    el+=.105*(1-a);
-  }
-  if(p.action.endsWith('_finish')||p.action.endsWith('_withdraw')){
-    const a=p.action==='in_finish'?1:smoothstep(p.progress,0,1);
-    distance=lerp(distance,6.45,a);
+  if(p.action==='out_inspect'||p.action==='in_finish'){
+    // Stay low enough to see wheel contact and the already occupied tray.
+    el=.22;
+    distance=Math.max(4.1,2.25*plan.dims.x,2.15*p.body.h);
+    az=out?-.95:-2.19;
   }
   if(Math.abs(p.y-ROOM)<.05&&p.z>TOP-.02){
     const turning=smoothstep(3.26-Math.abs(p.x-BAY),.42,3);
@@ -655,14 +572,7 @@ function cameraPose(view,plan,p,kit){
     target.addScaledVector(s.focus,w);az+=previous*w;el+=s.el*w;distance+=s.distance*w;
   }
   const close=view.dataset.view==='detail';
-  if(close&&p.special==='webbing'){
-    const d=plan.dims,st=p.straps[1],enter=d.h-.054;
-    const f=clamp((st.s-enter)/d.across,0,1);
-    const tipH=clamp(Math.min(st.s+.079,2*d.h+d.across-.065-st.s),.079,d.h+.025);
-    target.set(p.x+.312*d.along,p.y+(f-.5)*(d.across+.036),p.z+p.rise+PAD+tipH);
-    az=.42+(f-.5)*2.08;el=.29+Math.sin(f*Math.PI)*.79;
-    distance=1.05;
-  }else if(close&&(p.special==='handling'||p.special==='standby')){
+  if(close&&(p.special==='handling'||p.special==='standby')){
     const car=p.module;
     const front=['load','nose','legsFront','retreat'].includes(p.action);
     const fore=p.action==='couple'||p.action==='uncouple'?0:(front?.75:-.74);
@@ -712,7 +622,7 @@ export async function prepareShipment(read,signal,ds){
       // Preserve the bed frame and mattress as separate native meshes.
       const both=new T.Group();
       const a=group(both,'bed-frame'),b=group(both,'mattress');
-      a.add(frame);b.add(second);a.position.z=-.12;b.position.z=.135;
+      a.add(frame);b.add(second);a.position.z=-.12;b.position.set(.030,0,.135); // both low edges rest on the tray
       return both;
     },
     ()=>read('v126/POD.bin',signal,true).then(bytes=>new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
@@ -748,16 +658,17 @@ export async function prepareShipment(read,signal,ds){
     },{once:true});
     const statusAt=t=>{
       const p=plan.at(t),r=p.module;
-      return {stage:p.special,bands:p.straps,ground:r.ground,deck:r.deck,stroke:Math.max(...r.legs.slice(0,2)),
+      return {stage:p.special,ground:r.ground,deck:r.deck,stroke:Math.max(...r.legs.slice(0,2)),
         left:r.left,right:r.right,padMin:r.padMin,active:p.attached};
     };
-    const info={statusAt,chapters:plan.chapters,duration:plan.duration,product,scope:plan.scope,ends:plan.ends,autonomousClaim:false};
+    const info={statusAt,handoff:plan.handoff,chapters:plan.chapters,duration:plan.duration,product,scope:plan.scope,ends:plan.ends,autonomousClaim:false};
     let last=null;
     return {info,draw(time){
       const p=plan.at(time||0);
       const st=p.special==='street',aerial=p.special==='exterior'||st;
       const site=plan.ends[p.side].site;
       view.dataset.activeProduct=product.code;
+      view.dataset.handoff=plan.handoff;
       view.dataset.action=p.action;
       view.dataset.r2=p.special;
       view.dataset.attached=p.attached?'true':'false';

@@ -52,7 +52,7 @@
   "orders": "orders.csv",
   "clock": "10 Hz decisions, 1 ms MuJoCo simulation step",
   "events": "Distance is clipped at 650 mm. An empty field has no measurement. reached_release requires all 13 stages and the release signal. accepted also requires the mechanical, sensing and order checks. Placement error is shown only for accepted trips.",
-  "products": "10 illustrative furniture transfers plus bed. Playback does not count towards the paired-order results.",
+  "products": "10 items plus bed. All are secured by crew before motion and returned strapped. R2 truck traces used preloaded proxies. No manual restraint validation or extra autonomous journeys.",
   "pairedTV": [
     {
       "id": "autonomous",
@@ -177,12 +177,12 @@
   },
   "files": {
     "assembly-viewer.js": {
-      "sha256": "ad01a34caeb8cd36cf4a1e88b9953bc5e09091283513eb274479b43b2d6c59e0",
-      "bytes": 12417
+      "sha256": "c407c81818520d59df83214d7969eb56efd5d7f2770df55ce88c349667885d02",
+      "bytes": 12602
     },
     "cargo-v1225.js": {
-      "sha256": "00259750a966b6cca8702fe5783ed29fc45f3266fcb84476c818d79a331ef803",
-      "bytes": 35821
+      "sha256": "87c30cb8a6382c171c7446f2d94ac2f648492f53c1511369955d7f5fede0651f",
+      "bytes": 31422
     },
     "catalog-finish.js": {
       "sha256": "4b7e5b8bd6d527814edace70486066fef8bad0f244f172b91171d12c87c46076",
@@ -201,20 +201,120 @@
       "bytes": 2713
     },
     "fit-r2.js": {
-      "sha256": "15de5cb12127cd98563ff7627d0927f3389dfe4179014bdcba6f6c66d75b21d4",
-      "bytes": 2606
+      "sha256": "846e18c48a5f2268a5adf79e116e352b762ed20be30c79723da2ed138be78f88",
+      "bytes": 2683
     },
     "furniture-020.js": {
       "sha256": "52b549cb20f530c0bf38434f0897d622103fc8ce8a1c5b50b4ec68c470ebe8b5",
       "bytes": 2025
     },
     "handling-r2.js": {
-      "sha256": "5a42beb8ee995dd64c7bbc31316e8a7ba3497bf8d0eb4176079b1c509902f1c1",
-      "bytes": 2612
+      "sha256": "ae6bebd37f6ad39e58ce76e918d5f7ba98e5b3e00e699e91377f652bf192967c",
+      "bytes": 2873
     },
     "journey-viewer.js": {
-      "sha256": "0cab02162912a552626ad5d451bc2ab9f649d2701cf67ee0defdfe86293f540a",
-      "bytes": 20310
+      "sha256": "f2db45a17367510a972fabfd90abb0cbb042db0860541b7dcdfbbba7cac72af3",
+      "bytes": 20313
+    },
+    "journey/assembly-r2/aboard.bin": {
+      "sha256": "a729cd52adfe6db6d498b4402ddfe3187903f571b656430f0ec1172b8418a0c3",
+      "bytes": 930878
+    },
+    "journey/assembly-r2/aboard.webp": {
+      "sha256": "707d8343b2a38b43e03bb09fcba169a68037a2d8a6b766ab60126e1b43d14ff4",
+      "bytes": 26566
+    },
+    "journey/assembly-r2/axle.bin": {
+      "sha256": "c698b38e73ca0eb64d76fd94450ef5f255f86db65d9ae8d40f16ff6174630859",
+      "bytes": 260192
+    },
+    "journey/assembly-r2/axle.webp": {
+      "sha256": "e69898cf4200205893d6754f26b21190d822b8c5f07d9ad19f629fea9f51a84b",
+      "bytes": 24326
+    },
+    "journey/assembly-r2/cover.bin": {
+      "sha256": "0c28cbf956ae87f6f21a8d0e1069a9dec36c59120787be5f59b5c556ae82be6a",
+      "bytes": 813775
+    },
+    "journey/assembly-r2/cover.webp": {
+      "sha256": "bdd22091872a7765a012307aee0c5ec90cf511f959a6f471581a45b0539e2bcd",
+      "bytes": 30602
+    },
+    "journey/assembly-r2/dock.bin": {
+      "sha256": "1fccffbddd1968fed2e940ef3fe12936fe9167de2addd36b5a23d52e315b2dff",
+      "bytes": 936134
+    },
+    "journey/assembly-r2/dock.webp": {
+      "sha256": "89b021a829c015eb5cffc323b7c422939e6b2592ba40a99ee7178212260fe7e9",
+      "bytes": 26826
+    },
+    "journey/assembly-r2/drives.bin": {
+      "sha256": "2f933b125abce14152bf0e5822e8da83d2a3fc8a1280a2f45ac1bc54e6d8287b",
+      "bytes": 704040
+    },
+    "journey/assembly-r2/drives.webp": {
+      "sha256": "07729c4d721412aed7dc77cd0e9577b9cba28fa6e3b0ebe62d00ea6d9943c245",
+      "bytes": 29134
+    },
+    "journey/assembly-r2/frame.bin": {
+      "sha256": "1abdcf32c737e9705603305f8c4a857adf83cf225e287c9f72d3c828935bd89e",
+      "bytes": 119624
+    },
+    "journey/assembly-r2/frame.webp": {
+      "sha256": "dbae5b925de495d8a8cf451f07d87429b3a4f0822bfc0e4008ba794722d4f3f6",
+      "bytes": 19554
+    },
+    "journey/assembly-r2/ground.bin": {
+      "sha256": "55980203a1ee43ebb6e1105955db35643037b310dccd7192e0789d2c81740cd3",
+      "bytes": 77789
+    },
+    "journey/assembly-r2/ground.webp": {
+      "sha256": "bff66e2747011a31c2987a31e8afae025c32dd8b214c2dd1c43ba734ceac16b0",
+      "bytes": 7884
+    },
+    "journey/assembly-r2/key.bin": {
+      "sha256": "d1d0393056dd8ab6a24844b103eed46da65cf347a8aa663c7736274bce674399",
+      "bytes": 101711
+    },
+    "journey/assembly-r2/key.webp": {
+      "sha256": "3be9b5f217a83d045b8486e2533462bc1b202a5bd115e8bfde5954f3c7f269d7",
+      "bytes": 13038
+    },
+    "journey/assembly-r2/pad.bin": {
+      "sha256": "a07d9db3e3c92ef08dfa338c702864db27b30ba3bf3fc5e368098b15b08de65f",
+      "bytes": 30121
+    },
+    "journey/assembly-r2/pad.webp": {
+      "sha256": "e60e2f0364ab73e6b4a0fe95b17fa4494c23418ca1f7c9a77148d8cbf6c2267c",
+      "bytes": 21744
+    },
+    "journey/assembly-r2/roller.bin": {
+      "sha256": "b153c98c750b600b5a6a23596140d28dc4459ad6562e1d4c2a8c17ac4287016c",
+      "bytes": 56605
+    },
+    "journey/assembly-r2/roller.webp": {
+      "sha256": "b4307a07f6aa759fa504641260f5565aa94a7f58d1d216eafd5b077df7d2c2b6",
+      "bytes": 12052
+    },
+    "journey/assembly-r2/transfer.bin": {
+      "sha256": "3807963fafe748cd8005fb47fcdf68b52ee234d5e592c85b478e657fc7b99e1c",
+      "bytes": 931157
+    },
+    "journey/assembly-r2/transfer.webp": {
+      "sha256": "eb3bdcd5c2a4e3d8b8ffd23f1688a31f5d4c806b8d1e3fbbc1b688ff369de32a",
+      "bytes": 21768
+    },
+    "journey/assembly-r2/travel.bin": {
+      "sha256": "085467e59f7692901430d9d41df012f28491d00eb58608bade72e14eaa1926a6",
+      "bytes": 930109
+    },
+    "journey/assembly-r2/travel.webp": {
+      "sha256": "91a6731ff2faeb7322e5512e0cbaacdb4ca4c2a6f6018d5aef6215e56621782c",
+      "bytes": 25648
+    },
+    "journey/assembly-r2/views.json": {
+      "sha256": "b2a175682df954d69b03d67c1ba8dd88427b6b72faca244f6e54b9e3c4e896be",
+      "bytes": 3346
     },
     "journey/furniture020/W17KTA.bin": {
       "sha256": "a9d0633cdde2c2902a51d22f23b5f8615356c9d37e342c16f9c75281dcb62b3a",
@@ -556,6 +656,10 @@
       "sha256": "f57fd553a7545400931d2ce6be38cb8e43bb7ea427abc14718dbe91c111cafa7",
       "bytes": 359574
     },
+    "manual-profiles.js": {
+      "sha256": "8ec0bee2a2c282b5ba7f1be2f699cc48a7dc4ccb51c166146b01bf8754486ab7",
+      "bytes": 6277
+    },
     "mechanism-r2.js": {
       "sha256": "da2e4f7be439b43008886a0057e567c0fa7daf2f4458f5921e99e158c54fc225",
       "bytes": 22904
@@ -593,8 +697,8 @@
       "bytes": 11538
     },
     "transfer-v1225.js": {
-      "sha256": "277de235564d0cbfabda540b0be20826b47bb4075eb7a2a27f433802c3f5123d",
-      "bytes": 11126
+      "sha256": "c746de2322cb791a1d2b8efd0bbb373e4c72060a67390395f5dad84087ee380a",
+      "bytes": 10483
     },
     "trial-v1225.js": {
       "sha256": "337a48a2657259a62cfa18205a353b77150a8f9504abf47ab91c2027f67bb432",

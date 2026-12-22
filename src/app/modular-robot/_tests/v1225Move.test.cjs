@@ -352,7 +352,7 @@ test('Both moving ladder trays stay clear of native rails, handrails and wings a
   }
 });
 
-test('All 720 choices plus 72 bed cases use audited R2 cycles, explicit gaps and restored stances',async t=>{
+test('All 720 choices plus 72 bed cases use audited R2 cycles, explicit gaps and crew-secured stances',async t=>{
   const {planTransfer,packageSize,truckIDs,TOP,ROOM,BAY,DOOR,HEADER,MARGIN,CARRY,REST,BERTH,
     REAR,PARK,roof,STAGE_GAP,truckFits,bedSet}=await js('transfer-v1225');
   const {ladderStation,fleet}=await js('move-v123');
@@ -390,10 +390,10 @@ test('All 720 choices plus 72 bed cases use audited R2 cycles, explicit gaps and
           assert.equal(new Set(seq).size,seq.length);
           assert.equal(seq[0],'out_inspect');assert.equal(seq.at(-1),'in_finish');
           let j=-1;
-          for(const required of ['out_approach','out_strap','out_raise','out_door','out_hall','openTruck','deploy','out_dock',
+          for(const required of ['out_door','out_hall','openTruck','deploy','out_dock',
             'couple','raiseRig','nose','load','advance','rearSupport','park','secure','closeTruck','depart','originStreet','originSite','road',
             'destinationSite','destinationStreet','arrive','reopenTruck','unload','legsBack','rollBack','legsFront',
-            'retreat','setDown','uncouple','in_dock','retrieve','shutTruck','in_hall','in_door','in_support','in_place','in_unstrap','in_withdraw']){
+            'retreat','setDown','uncouple','in_dock','retrieve','shutTruck','in_hall','in_door','in_finish']){
             const n=seq.indexOf(required);assert.ok(n>j,required);j=n;
           }
           for(const [idx,prefix] of ['out_','in_'].entries()){
@@ -401,13 +401,14 @@ test('All 720 choices plus 72 bed cases use audited R2 cycles, explicit gaps and
             assert.equal(lift,e.margin+1e-8>=MARGIN);
             for(const s of ['lift','request','board','leave'])assert.equal(seq.includes(prefix+s),lift);
             for(const s of ['window','ladder','gap'])assert.equal(seq.includes(prefix+s),!lift);
-            assert.equal(seq.includes(prefix+'tilt'),d.pitch||d.roll);
+            assert(!seq.some(a=>/_(approach|strap|raise|unlock|tilt|support|place|unstrap|withdraw)$/.test(a)));
+            assert.equal(plan.handoff,'manual_both_ends');
           }
           const start=at(0),finish=at(duration);
           near(start.x,BAY-4.8);near(finish.x,BAY+4.8);
           for(const p of [start,finish]){
-            near(p.y,ROOM);near(p.z,TOP);near(p.yaw,0);near(p.rise,REST);near(p.cradle,1);
-            near(p.strap,0);near(p.insert,0);near(p.tilt,0);near(p.body.h,d.h);
+            near(p.y,ROOM);near(p.z,TOP);near(p.yaw,0);near(p.rise,CARRY);near(p.cradle,0);
+            near(p.strap,1);near(p.insert,1);near(p.tilt,d.pitch||d.roll?Math.PI/2:0);near(p.body.h,d.height);
           }
           for(const s of c){
             const {action,time,seconds}=s;
@@ -419,14 +420,16 @@ test('All 720 choices plus 72 bed cases use audited R2 cycles, explicit gaps and
             // Frame changes are declared cuts, never a driven vertical interpolation.
             if(action!=='destinationSite'&&at(time-1e-6).special!=='break'){
               const prev=at(time-1e-6);
-              for(const k of ['x','y','z','tilt','yaw','rise','truckY','thread','strap','insert','doors','cabin'])
+              for(const k of ['x','y','z','tilt','yaw','rise','truckY','strap','insert','doors','cabin'])
                 if(Math.abs(now[k]-prev[k])>.00002)assert.fail(action+'/'+k+' '+(now[k]-prev[k]));
             }
             let prevY=now.y;
             for(const f of [.04,.49,.96]){
               const p=at(time+seconds*f);frames++;
               if(![p.x,p.y,p.z,p.yaw,p.rise,p.tilt,p.cabin,p.module.z,p.module.x].every(Number.isFinite))assert.fail(action);
-              if(p.rise>REST+.001){assert.ok(p.insert===1&&p.strap===1);}
+              near(p.rise,CARRY);near(p.tilt,start.tilt);near(p.body.h,d.height);
+              assert.ok(p.insert===1&&p.strap===1&&p.cradle===0);
+              assert(!p.straps&&!p.thread&&p.special!=='webbing');
               if(/_(turn|hall|door|level|turnDock|request|window|ladder|lift|board|leave)$/.test(action)){
                 near(p.rise,CARRY);near(p.body.h,d.height);assert.ok(p.strap===1&&p.insert===1);
               }

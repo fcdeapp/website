@@ -102,8 +102,8 @@ export default function DesignReview({en}:{en:boolean}) {
             "Checks arrival timing for 18 groups including base, lid and rim sensors. Measurements travel separately. Missing or stale data cannot establish clearance.")}</p>
           <p>{t(`KiCad ${electronics.kicad}에서 두 기판의 전기 규칙과 배선 규칙, 미연결, 회로도 일치 검사를 통과했습니다. 총 ${electronics.channels}개 입력은 신호 조정 후 3.3V를 전제로 합니다.`,
             `Both boards passed configured electrical, layout, connectivity and schematic parity checks in KiCad ${electronics.kicad}. All ${electronics.channels} inputs require conditioned 3.3 V signals.`)}</p>
-          <p>{t("모터 드라이버와 전원, 물리 브레이크, 잭의 하중 유지, 회전 배선, 실제 카메라와 충돌 방지는 실물 검증이 필요합니다. 아래 견적과 조립 안내는 이전 설계 기준입니다.",
-            "Drivers, power, brakes, jack retention, rotary wiring, physical cameras and collision prevention need hardware tests. The cost and assembly sections use earlier designs.")}</p>
+          <p>{t("모터 드라이버와 전원, 물리 브레이크, 잭의 하중 유지, 회전 배선, 실제 카메라와 충돌 방지는 실물 검증이 필요합니다. 견적표에서 미확정 사양과 공급가를 구분했습니다.",
+            "Drivers, power, brakes, jack retention, rotary wiring, physical cameras and collision prevention need hardware tests. The parts table distinguishes open specifications from listed prices.")}</p>
           <a href="https://www.promoco-motors.com/products/BLDC/42BLF%20PAG%20Series.pdf" target="_blank" rel="noreferrer">{t("모터 후보 치수 도면 ↗","Candidate motor datasheet ↗")}</a>
         </div>
       </div>

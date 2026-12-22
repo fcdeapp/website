@@ -128,3 +128,7 @@
  .tools .inspect {padding:5px 12px;font-weight:500;border-radius:18px}
  .tools .inspect span {display:inline;white-space:nowrap}
 }
+
+.handoff {margin:10px 0 5px;color:#55565a;font-size:13px;line-height:1.55;word-break:keep-all;text-wrap:pretty}
+.handoff b {font-weight:600;color:#252628}
+@media(max-width:680px){.handoff {font-size:12px}}

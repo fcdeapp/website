@@ -70,8 +70,8 @@ fs.mkdirSync(out,{recursive:true});
      await p.waitForFunction(()=>Number(document.querySelector('journey-viewer[data-mode=move]')?.dataset.time)===12.8);
    }else{
      await frame.getByRole("button",{name:"일시 정지",exact:true}).tap();
-     await chapter.selectOption('out_tilt');
-     await p.waitForFunction(()=>document.querySelector('journey-viewer[data-mode=shipment]')?.dataset.action==="out_tilt");
+     await chapter.selectOption('out_turn');
+     await p.waitForFunction(()=>document.querySelector('journey-viewer[data-mode=shipment]')?.dataset.action==="out_turn");
    }
    const state=()=>player.evaluate(e=>[e.dataset.time,e.dataset.action,e.dataset.item,e.dataset.site,e.dataset.destination,e.dataset.zoom]);
    if(!bed)await first('[data-controls-active=true] button[aria-label="확대"]').tap();

@@ -176,7 +176,7 @@ def assemble():
     others=read(DATA/"otherOrders1225.json")
     raw=rows(tv,desk,others)
     assets={}
-    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/furniture020',ROOT/'journey/hardware1226',ROOT/'journey/handling-r2'):
+    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/furniture020',ROOT/'journey/hardware1226',ROOT/'journey/handling-r2',ROOT/'journey/assembly-r2'):
         for p in sorted(sub.rglob('*')):
             if p.is_file() and p not in (path,receipt,grid) and not p.name.startswith('.'):
                 assert p.suffix in ('.webp','.json','.bin','.txt')
@@ -197,7 +197,7 @@ def assemble():
             assert len(assets[file])==entry['bytes'] and sha(assets[file])==entry['assetSha256']
     assert read(DATA/'hardware-r1.json')==read(ROOT/'journey/hardware1226/review.json')
     for n in ('assembly-viewer','exteriors-1226','catalog-finish','catalog-v123','furniture-020','journey-viewer','site-v060','site-cameras-v060','move-v123','study-v126','district-v125',
-              'fit-r2','records-r2','key-r2','mechanism-r2','handling-r2','transfer-v1225','cargo-v1225','rig-v1225','trial-v1225','scene-input-v1225','surfaces'):
+              'manual-profiles','fit-r2','records-r2','key-r2','mechanism-r2','handling-r2','transfer-v1225','cargo-v1225','rig-v1225','trial-v1225','scene-input-v1225','surfaces'):
         assets[n+'.js']=(ROOT/(n+'.js')).read_bytes()
     handling=read(ROOT/'journey/handling-r2/review.json')
     assert sha(assets['records-r2.js'])==handling['recordSHA256']
@@ -219,7 +219,7 @@ def assemble():
                             note='Single receiving bay. Untested and out-of-envelope slots are not failed moves. F076 uses a different fixture in orders.csv. Do not pool the two files.'),
               interpretation=NOTE,orders='orders.csv',clock='10 Hz decisions, 1 ms MuJoCo simulation step',
               events='Distance is clipped at 650 mm. An empty field has no measurement. reached_release requires all 13 stages and the release signal. accepted also requires the mechanical, sensing and order checks. Placement error is shown only for accepted trips.',
-              products='10 illustrative furniture transfers plus bed. Playback does not count towards the paired-order results.',
+              products='10 items plus bed. All are secured by crew before motion and returned strapped. R2 truck traces used preloaded proxies. No manual restraint validation or extra autonomous journeys.',
               pairedTV=[{k:b[k] for k in ('id','count','passed','pairs','proved','frames','contacts','protocol','controller')} for b in tv['batches']],
               additional=[{k:g[k] for k in ('batch','code','net','passed','pairs','frames','protocol','controller')} for g in others],
               pairedDesk={k:desk[k] for k in ('code','fixture','total','passed','pairs','sets','contacts','pilot','extended','solver')},

@@ -25,7 +25,7 @@ function intrusion(p,w,h,length,width,bottom,top){
 test("Real displayed room boxes and moving doors clear the cargo and the four modules",async t=>{
   const T=await dep("three.module.min");
   const {transferBuilding,transferShot}=await dep("cargo-v1225");
-  const {planTransfer,truckIDs,INSERT_STROKE}=await dep("transfer-v1225");
+  const {planTransfer,truckIDs,bedSet}=await dep("transfer-v1225");
   const {ladderStation,fleet}=await dep("move-v123");
   const ladders=["06","07"].map(id=>ladderStation(new Uint8Array(unzipSync(read("v125/ladder-"+id+".bin"))).buffer));
   const scenes=new Set(),problems=new Map();
@@ -40,7 +40,7 @@ test("Real displayed room boxes and moving doors clear the cargo and the four mo
     return mesh;
   }};
   const sites=Object.keys(data.lifts).sort();
-  for(const product of data.products)for(const a of sites)for(const b of sites)if(a!==b){
+  for(const product of [bedSet,...data.products])for(const a of sites)for(const b of sites)if(a!==b){
     const make=station=>planTransfer({from:a,to:b,product,lifts:data.lifts,station,truckIndex:4,
       deck:fleet[truckIDs[4]].deck,roadMetres:41000});
     const primary=make(ladders[0]);
@@ -67,18 +67,18 @@ test("Real displayed room boxes and moving doors clear the cargo and the four mo
           // During steering include the full swept disc of every CAD pod.
           // The former width bound held for wheels aligned with the tray only.
           const swivel=plan.axlesAt(p.t).some(a=>Math.abs(a.pivot)>1e-8);
-          const lowerX=d.x+2*INSERT_STROKE*(1-p.insert)+(swivel?.010:0);
+          const lowerX=d.x+(swivel?.010:0);
           const lowerY=d.y+(swivel?.048:.009);
           scene.updateMatrixWorld();
           poses++;
           const inspect=o=>{
-            // The product, plate and rail chassis are separate prisms. The
-            // centre support is intentional, between the two approaching pairs.
-            if(!o.visible||o.name==="retractable-pickup-support")return;
+            // No pickup pedestal or hidden geometry exemption.
+            assert.notEqual(o.name,"retractable-pickup-support");
+            if(!o.visible)return;
             if(o.material){
               comparisons++;
               const lower=intrusion(p,o,h,lowerX,lowerY,p.z+.0065,p.z+p.rise);
-              const upper=intrusion(p,o,h,p.body.l+(d.roll?.062:.014),p.body.w+(d.pitch?.062:.038),p.z+p.rise,p.z+p.rise+p.body.h+d.wrap);
+              const upper=intrusion(p,o,h,d.x,d.y,p.z+p.rise,p.z+p.rise+p.body.h+d.wrap);
               const amount=Math.max(lower,upper);
               if(amount>1e-5){
                 const label=[product.id,site,ch.action,o.parent.name,o.name,lower>upper?"pods":"load"].join("/");

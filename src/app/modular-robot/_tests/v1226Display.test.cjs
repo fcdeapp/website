@@ -11,8 +11,8 @@ const sha=b=>createHash("sha256").update(b).digest("hex");
 const catalogue=JSON.parse(raw("v1225/items.json"));
 
 test("Paved yard, access lobby, apron and lift well are a partition with no shared surface area",async()=>{
-  const {yardOpenings,tileYard,transferBuilding}=await code("cargo-v1225");
-  const {BAY,BERTH,TRAY_HALF}=await code("transfer-v1225");
+  const {yardOpenings,tileYard,loadingApron,transferBuilding}=await code("cargo-v1225");
+  const {BAY,BERTH}=await code("transfer-v1225");
   const {ladderStation}=await code("move-v123");
   const T=await code("three.module.min");
   const xs=[7.70,...["06","07"].map(id=>ladderStation(new Uint8Array(inflateSync(raw("v125/ladder-"+id+".bin"))).buffer).loadX)];
@@ -36,17 +36,25 @@ test("Paved yard, access lobby, apron and lift well are a partition with no shar
     if(method!=="lift")continue;
     assert.ok(holes.some(h=>h.name==="shaft-pit"&&h.bounds[0]<BAY&&h.bounds[1]>BAY));
     const scene=new T.Scene();
+    loadingApron({scene},kit,x,end);
     const move=transferBuilding({scene},kit,{ends:[end,end],x,dims:{y:.91}},0);
-    move({side:0,z:0,cabin:0,x,cradle:1,doors:.2},false);scene.updateMatrixWorld(true);
+    move({side:0,z:0,cabin:0,x,doors:.2},false);scene.updateMatrixWorld(true);
     const floors=["cabin-floor","dock-apron","lobby-floor"].map(name=>{
       const b=new T.Box3().setFromObject(scene.getObjectByName(name));
       assert.ok(Math.abs(b.max.z)<1e-7,name+" top");
       return [b.min.x,b.max.x,b.min.y,b.max.y];
     });
     for(const [i,a] of floors.entries())for(const b of [...tiles,...floors.slice(i+1)])assert.equal(overlaps(a,b),false,site);
-    const core=new T.Box3().setFromObject(scene.getObjectByName("cradle-core"));
-    const cap=new T.Box3().setFromObject(scene.getObjectByName("cradle-cap"));
-    assert.ok(Math.abs(core.max.z-cap.min.z)<1e-7);
+    // No room-mounted staging cradle under the crew-secured carrier.
+    // v1225Wheels checks each moving cap, tray and liner interface on the actual load.
+    for (const name of ["cradle-core","cradle-cap","table-pit"]) {
+      assert.equal(scene.getObjectByName(name),undefined,name);
+    }
+    for(const name of ["service-pad","lobby-floor","dock-apron","cabin-floor"]){
+      const surfaces=scene.getObjectsByProperty("name",name);
+      assert.ok(surfaces.length>0,name);
+      for(const m of surfaces)assert.ok(Math.abs(new T.Box3().setFromObject(m).max.z)<1e-7,name+" grade");
+    }
   }
 });
 
