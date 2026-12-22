@@ -11,8 +11,8 @@ import {fleet,ladderStation,rearMotion} from './move-v123.js?v=r2';
 import {unpack} from './mechanics-v125.js';
 import {loadAsset,sceneFiles} from './scene-input-v1225.js';
 import {exteriorData,exteriorPose,exteriorScene,exteriorVersion} from './site-v060.js?v=1226';
-import {PAD,RADIUS,HALF_TRACK,INSERT_STROKE,TOP,BAY,BERTH,REAR,MID,ROOM,HEADER,DOOR,TRAY_HALF,bedSet,truckIDs,packageSize,liftFit,planTransfer} from './transfer-v1225.js?v=r2';
-import {receiverTray,poweredStraps,carrierModule} from './mechanism-r2.js?v=r2';
+import {PAD,RADIUS,HALF_TRACK,INSERT_STROKE,TOP,BAY,BERTH,REAR,MID,ROOM,HEADER,DOOR,TRAY_HALF,bedSet,truckIDs,packageSize,liftFit,planTransfer} from './transfer-v1225.js?v=r2b';
+import {receiverTray,poweredStraps,carrierModule} from './mechanism-r2.js?v=r2b';
 
 const {clamp,lerp,smoothstep}=T.MathUtils;
 const half=Math.PI/2;
@@ -169,19 +169,14 @@ export function shipmentPayload(view,kit,visual,podFile,plan){
   const rests=[];
   const cushion=group(support,'protective-pad');
   const shoes=[];
-  // Leave the buckle and both drive lanes clear. The roll cradle uses a
-  // distinct 36 mm rising support below a fixed 6 mm pad. The two runners
-  // span the pickup width while tilted. The contact model uses four pads.
-  for(const sx of [-1,1]){
-    if(d.roll){
-      const x=sx*d.length*.19;
-      shoes.push({lift:box(cushion,[x,0,0],[.123,.25,.036],rail,'rising-support'),
-        surface:box(cushion,[x,0,PAD/2],[.127,.26,PAD],pad,'support-liner')});
-    }else if(d.pitch){
-      for(const sy of [-1,1])shoes.push({sx,sy,surface:box(cushion,[sx*.338*d.along,sy*.32*d.width,PAD/2],[.127,.069,PAD],pad,'support-liner')});
-    }else{
-      for(const sy of [-1,1])box(cushion,[sx*.338*d.length,sy*.32*d.width,PAD/2],[.127,.069,PAD],pad,'support-liner');
-    }
+  // Four separate contact heads. Strokes in the transfer are logged in
+  // mm. The folding cradle between room poses remains illustrative.
+  for(const sx of [-1,1])for(const sy of [-1,1]){
+    const x=sx*(d.roll?.19:.338)*d.length,y=sy*.32*d.width;
+    const lift=d.roll?box(cushion,[x,y,0],[.132,.073,.036],rail,'rising-support'):null;
+    const body=d.roll||d.pitch?box(cushion,[x,y,.003],[.123,.065,.0048],deck,'pad-head'):null;
+    const surface=box(cushion,[x,y,.0054],[.127,.069,body?.0012:PAD],pad,'support-liner');
+    shoes.push({sx,sy,lift,surface,body});
   }
   const template=rollingPod(podFile);
   const span=plan.layout[2].x;
@@ -210,16 +205,20 @@ export function shipmentPayload(view,kit,visual,podFile,plan){
     root.position.set(p.x,p.y,p.z);
     root.rotation.set(0,p.attached?p.module.cp:0,p.yaw,'ZYX');
     support.position.z=p.rise;
-    tilt.position.z=p.body.h/2+PAD+p.toe;
-    for(const shoe of shoes){
-      if(d.roll){
-        shoe.lift.visible=p.toe>.000001;
-        shoe.lift.scale.z=Math.max(p.toe,.000001);
-        shoe.lift.position.z=p.toe/2;shoe.surface.position.z=p.toe+PAD/2;
-        shoe.lift.scale.y=p.body.w-.015;
-        shoe.surface.scale.y=p.body.w-.01;
-      }else if(d.pitch)shoe.surface.position.x=shoe.sx*.338*p.body.l;
-    }
+    const compression=p.special==='webbing'?-p.straps[0].deflection:0;
+    tilt.position.z=p.body.h/2+PAD+p.toe+(p.attached?p.module.caseMm*.001:compression);
+    shoes.forEach(({body,sx,sy,lift,surface},i)=>{
+      const u=sx*(d.roll?.19:.338)*p.body.l,v=sy*.32*p.body.w;
+      if(lift){
+        lift.visible=p.toe>.000001;
+        lift.scale.z=Math.max(p.toe,.000001);
+        lift.position.set(u,v,p.toe/2);
+      }
+      const delta=p.attached?(p.module.capMm[i]??0)*.001:compression;
+      const top=p.toe+PAD+delta;
+      surface.position.set(u,v,top-(body?.0006:PAD/2));
+      if(body)body.position.set(u,v,top-.0036);
+    });
     // Keep the clasp on the upper side of the mattress after rolling.
     tilt.rotation.set(d.roll?-p.tilt:0,d.pitch?p.tilt:0,0);
     guides(p.tilt);
@@ -750,7 +749,7 @@ export async function prepareShipment(read,signal,ds){
     const statusAt=t=>{
       const p=plan.at(t),r=p.module;
       return {stage:p.special,bands:p.straps,ground:r.ground,deck:r.deck,stroke:Math.max(...r.legs.slice(0,2)),
-        left:r.left,right:r.right,active:p.attached};
+        left:r.left,right:r.right,padMin:r.padMin,active:p.attached};
     };
     const info={statusAt,chapters:plan.chapters,duration:plan.duration,product,scope:plan.scope,ends:plan.ends,autonomousClaim:false};
     let last=null;

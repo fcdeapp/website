@@ -268,10 +268,11 @@
     "total_kg": 327.06
   },
   "stopped": {
-    "noContact": 34,
+    "noContact": 40,
     "probeContact": 4,
     "bypassCrash": 2,
-    "observedSeconds": 1.8
+    "observedSeconds": 1.8,
+    "includesGrade": true
   },
   "feeler": {
     "probe_N": 27.953,
@@ -686,8 +687,162 @@
     "eligibleFixedFloorCases": 32,
     "settlingPadN": 7213.55,
     "movementPadN": 1996.86,
-    "model": "Total normal pad force. Settling includes a 0.12 mm initial drop in the loader model. Do not treat it as a measured pressure rating."
+    "model": "Combined contact normals, including lateral guides. See seats for independent vertical pad contacts. Initial 0.12 mm model settling. No product pressure rating."
   },
   "keysSHA256": "f57fd553a7545400931d2ce6be38cb8e43bb7ea427abc14718dbe91c111cafa7",
-  "recordSHA256": "df0f1db2eb53b7cde120c52064e0ff2c1d7a7bfebda4dadeff2d5b52b2019fa8"
+  "recordSHA256": "04ad487d82b7c10946484a8eceea2364c4818123ecdc441afc7a3e86e2de3fd6",
+  "axis": {
+    "comparisons": [
+      {
+        "id": 47,
+        "lagMs": 0.5,
+        "prior": "OK",
+        "local": "OK"
+      },
+      {
+        "id": 47,
+        "lagMs": 2,
+        "prior": "CAPSTAN_LIMIT",
+        "local": "OK"
+      },
+      {
+        "id": 47,
+        "lagMs": 4,
+        "prior": "TRACTION",
+        "local": "OK"
+      },
+      {
+        "id": 47,
+        "lagMs": 12,
+        "prior": "CAPSTAN_LIMIT",
+        "local": "CAPSTAN_LIMIT"
+      },
+      {
+        "id": 42,
+        "lagMs": 0.5,
+        "prior": "OK",
+        "local": "OK"
+      },
+      {
+        "id": 42,
+        "lagMs": 2,
+        "prior": "CAPSTAN_LIMIT",
+        "local": "OK"
+      },
+      {
+        "id": 42,
+        "lagMs": 4,
+        "prior": "CAPSTAN_LIMIT",
+        "local": "PAYOUT"
+      },
+      {
+        "id": 42,
+        "lagMs": 12,
+        "prior": "CAPSTAN_LIMIT",
+        "local": "CAPSTAN_LIMIT"
+      }
+    ],
+    "local2ms": 11,
+    "peakTorqueNm": 0.09266,
+    "peakTravelErrorMm": 0.11288,
+    "faultTrips": 4,
+    "assumption": "17-bit shaft encoder, 250 us sampling, delayed command excluding local speed feedback. Preloaded clock and local torque inhibit during proof. No whole-network or power-off claim."
+  },
+  "freeSpan": {
+    "rows": [
+      {
+        "id": 47,
+        "lengthM": 0.23,
+        "tensionN": 2.895,
+        "settledMm": 0.381,
+        "transientMaxMm": 0.657,
+        "touchesAtLowTension": false
+      },
+      {
+        "id": 42,
+        "lengthM": 0.7,
+        "tensionN": 2.895,
+        "settledMm": 3.528,
+        "transientMaxMm": 4.804,
+        "touchesAtLowTension": true
+      },
+      {
+        "id": 3,
+        "lengthM": 1.56,
+        "tensionN": 2.895,
+        "settledMm": 17.518,
+        "transientMaxMm": 18.467,
+        "touchesAtLowTension": true
+      }
+    ],
+    "trials": 15,
+    "lostTensionN": 0.1,
+    "scope": "Separate straight, fixed-height guide-eye test, 16 or 32 axial elements in one plane. No 3D winding or tangling prediction."
+  },
+  "seats": {
+    "swappedPairs": 11,
+    "nominal": 9,
+    "priorLost": 4,
+    "priorLossMs": 5371,
+    "mattressMinN": 97.373,
+    "maxStrokeMm": 1.063,
+    "allLoaded": 46,
+    "minimumN": 50.768,
+    "settling": [
+      {
+        "arm": 0,
+        "total": 36,
+        "fourInContact": 32,
+        "baseAt250N": 402.5299,
+        "guideUpwardAt250N": -1.1029
+      },
+      {
+        "arm": 1,
+        "total": 36,
+        "fourInContact": 36,
+        "baseAt250N": 391.8286,
+        "guideUpwardAt250N": 9.4513
+      }
+    ],
+    "initialPeakStudy": [
+      {
+        "gapUm": 120,
+        "dtUs": 1000,
+        "peakN": 7213.5528,
+        "lateMeanN": 1766.7622
+      },
+      {
+        "gapUm": 120,
+        "dtUs": 500,
+        "peakN": 7014.3984,
+        "lateMeanN": 1766.7622
+      },
+      {
+        "gapUm": 120,
+        "dtUs": 250,
+        "peakN": 6913.2916,
+        "lateMeanN": 1766.7622
+      },
+      {
+        "gapUm": 0,
+        "dtUs": 1000,
+        "peakN": 3040.8519,
+        "lateMeanN": 1766.7622
+      },
+      {
+        "gapUm": 0,
+        "dtUs": 500,
+        "peakN": 2328.1521,
+        "lateMeanN": 1766.7622
+      },
+      {
+        "gapUm": 0,
+        "dtUs": 250,
+        "peakN": 2006.2625,
+        "lateMeanN": 1766.7622
+      }
+    ],
+    "insertCADStates": 3,
+    "scope": "4 individual bottom contact normals, no side guide forces. Strictly positive every 1 ms after 250 ms. 32 nominal, 4 perturbations and 10 loaded heave cases. Two additional heave cases use the empty loader. Spring and damper coefficients unmeasured."
+  }
 }

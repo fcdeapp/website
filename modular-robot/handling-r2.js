@@ -1,6 +1,6 @@
 // Aligned, straight, level laboratory trials. Only compressed samples from
 // completed local cycles. No generated fallback if a trial is missing.
-import {recorded} from './records-r2.js?v=r2';
+import {recorded} from './records-r2.js?v=r2b';
 function reader(source,units){
   if(!source?.r?.length||!source?.p?.length)throw Error('Missing physical trial');
   const {r,p}=source;
@@ -20,13 +20,14 @@ function reader(source,units){
   };
   return {read,phase,start,end};
 }
-const scales=[1e3,...Array(11).fill(1e4),...Array(4).fill(1e3),1,1,10,10,1e5,1e5];
+const scales=[1e3,...Array(11).fill(1e4),...Array(4).fill(1e3),1,1,10,10,1e5,1e5,10,1e3,1e3,1e3,1e3,1e3];
 function run(src){
   const {read,...keys}=reader(src,scales);
   return {...keys,at(time){
     const v=read(time);
     return {x:v[1],z:v[2],pitch:v[3],cx:v[4],cz:v[5],cp:v[6],legs:v.slice(7,11),jaw:v[11],
-      wheels:v.slice(12,16),ground:v[16],deck:v[17],left:v[18],right:v[19],compliance:v[20],drop:v[21]};
+      wheels:v.slice(12,16),ground:v[16],deck:v[17],left:v[18],right:v[19],compliance:v[20],drop:v[21],
+      padMin:v[22]??null,capMm:v.slice(23,27),caseMm:v[27]??0};
   }};
 }
 
@@ -36,6 +37,9 @@ export function handling(item,truck){
   const line=[1e5,1e5,1e5,1e2,1e6,1e2];
   const web=reader(pair,[4000,...line,...line,100,100,1e7,1e4,1e4,1e5,1e5]);
   const loaded=run(recorded.van[item+'-'+truck]);
+  const capture=recorded.van[item+'-'+truck];
+  const count=[3,10,89].includes(item)?28:23;
+  if(!(capture?.minN>0)||capture.r[0]?.length!==count)throw Error('Missing loaded contact readings');
   const empty=run(recorded.van['0-'+truck]);
   // Both drives, their two pin contacts and the compressible shoes were
   // simulated in one world. Pause at the measured common hold until set-down.
