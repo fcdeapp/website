@@ -1,7 +1,7 @@
-// Room motion remains illustrative. Only the designated bench segments
-// below read motor, contact and strap traces. These are not route trials.
-import {TOP,BAY,BERTH,REAR,ROOM,REST,CARRY,STAGE_GAP,MID,PARK,packageSize,truckFits,liftFit} from './fit-r2.js?v=r2';
-import {handling} from './handling-r2.js?v=r2b';
+// Room motion remains illustrative. Only the designated truck segments
+// use separate R2 loader traces with a preloaded proxy. These are not route trials.
+import {TOP,BAY,BERTH,REAR,ROOM,CARRY,STAGE_GAP,MID,PARK,packageSize,truckFits,liftFit} from './fit-r2.js?v=r2';
+import {transferCycles} from './handling-r2.js?v=carry1';
 export * from './fit-r2.js?v=r2';
 const LIFT_DOCK=7.70;
 const half=Math.PI/2;
@@ -9,8 +9,8 @@ const saturate=v=>Math.max(0,Math.min(1,v));
 const ease=v=>v*v*v*(10+v*(-15+v*6));
 const lerp=(a,b,f)=>a+(b-a)*f;
 
-// Exact projected housing during tilt. The moving vertical coordinate keeps its
-// lower edge on the tilting support, including between horizontal and upright.
+// Projection of the catalogue body. The transport plan has a single, constant
+// roll/pitch per product, set before the robot starts moving.
 export function footprint(dims,angle){
   const c=Math.cos(angle),s=Math.sin(angle);
   return {l:dims.pitch?dims.along*c+dims.h*s:dims.along,
@@ -33,11 +33,11 @@ function steering(corners,p,q,special,previous){
   const lifted=['ladder','truck','handling','standby','break'].includes(special);
   const turn=q.yaw-p.yaw;
   const dx=lifted?0:q.x-p.x,dy=lifted?0:q.y-p.y;
-  const approach=INSERT_STROKE*(p.insert-q.insert);
-  if(turn&&(dx||dy||approach))throw Error('Separate rotation from translation');
+
+  if(turn&&(dx||dy))throw Error('Separate rotation from translation');
   const c=Math.cos(p.yaw),s=Math.sin(p.yaw);
-  const drive=corners.map(({x,y,sx},i)=>{
-    const vx=dx*c+dy*s+sx*approach-y*turn;
+  const drive=corners.map(({x,y},i)=>{
+    const vx=dx*c+dy*s-y*turn;
     const vy=dy*c-dx*s+x*turn;
     // Both wheels are reversible. Avoid the unnecessary half turn on backing up.
     const angle=Math.abs(vy)<1e-10?0:Math.abs(vx)<1e-10?half:Math.atan(vy/vx);
@@ -66,8 +66,7 @@ export function planTransfer({from,to,product,lifts,truckIndex,deck,station,road
   const ends=[from,to].map(site=>({site,...liftFit(dims,lifts[site])}));
   const needsStation=ends.some(q=>q.method==='window');
   const deckZ=deck+STAGE_GAP;
-  const bench=handling(product.id,truckIndex);
-  const {loaded,empty}=bench;
+  const {loaded,empty}=transferCycles(product.id,truckIndex);
   const l=loaded.phase;
   const x=needsStation?station?.loadX:LIFT_DOCK;
   const low=needsStation?station?.bottom.z:0;
@@ -80,8 +79,11 @@ export function planTransfer({from,to,product,lifts,truckIndex,deck,station,road
   const layers=[],chapters=[],layout=moduleLayout(dims);
   let accum=layout.map(()=>[0,0]);
   let clock=0,side=0;
-  let p={x:BAY-4.8,y:ROOM,z:TOP,yaw:0,rise:REST,tilt:0,insert:0,strap:0,cradle:1,
-    cabin:TOP,doors:0,sled:0,thread:0,loader:loaded.start,idle:empty.phase.exit,
+  // The handoff is after manual orientation and lashing, on all four pods.
+  // No pickup support, self-threading, horizontal tilt drive or autonomous release.
+  const loadAngle=dims.roll||dims.pitch?half:0;
+  let p={x:BAY-4.8,y:ROOM,z:TOP,yaw:0,rise:CARRY,tilt:loadAngle,insert:1,strap:1,cradle:0,
+    cabin:TOP,doors:0,sled:0,loader:loaded.start,idle:empty.phase.exit,
     rear:0,truckY:0,secure:0,assistant:0,scan:0};
   function run(action,seconds,values={},special=''){
     if(!Object.keys(values).every(k=>k in p&&Number.isFinite(values[k])))throw Error('Unknown or nonfinite coordinate for '+action);
@@ -100,12 +102,7 @@ export function planTransfer({from,to,product,lifts,truckIndex,deck,station,road
     const action=(id,seconds,v,kind)=>run((out?'out_':'in_')+id,seconds,v,kind);
     if(out){
       action('inspect',2.2,{assistant:1,scan:1});
-      action('approach',3.1,{insert:1});
-      action('strap',bench.feed,{strap:1,thread:bench.feed},'webbing');
-      action('raise',2,{rise:CARRY});
-      action('unlock',1,{cradle:0,assistant:0});
-      if(dims.roll||dims.pitch)action('tilt',3.8,{tilt:half});
-      action('door',5.5,{x:BAY});
+      action('door',5.5,{x:BAY,assistant:0});
       action('turn',2.6,{yaw:-half});
       action('hall',3.8,{y:MID});
       if(windowRoute){
@@ -152,11 +149,6 @@ export function planTransfer({from,to,product,lifts,truckIndex,deck,station,road
       action('hall',4.2,{y:ROOM,doors:0});
       action('turn',2.9,{yaw:0});
       action('door',5.7,{x:BAY+4.8});
-      if(dims.roll||dims.pitch)action('tilt',3.9,{tilt:0});
-      action('support',1.8,{cradle:1,assistant:1});
-      action('place',2.2,{rise:REST});
-      action('unstrap',bench.release,{strap:0,scan:1,thread:bench.feed+bench.release},'webbing');
-      action('withdraw',3.3,{insert:0});
       action('finish',2.6,{assistant:0,scan:0});
     }
   }
@@ -225,7 +217,6 @@ export function planTransfer({from,to,product,lifts,truckIndex,deck,station,road
       pose.loader=lerp(seg.base.loader,seg.end.loader,progress);
     }
     if(seg.special==='standby')pose.idle=lerp(seg.base.idle,seg.end.idle,progress);
-    if(seg.special==='webbing')pose.thread=lerp(seg.base.thread,seg.end.thread,progress);
     // Hide the unloaded vehicle during the ladder cutaway. The camera may
     // target the actual ladder, but the parcel never rides an invented deck.
     const module=attached?loaded.at(pose.loader):empty.at(pose.idle);
@@ -235,11 +226,6 @@ export function planTransfer({from,to,product,lifts,truckIndex,deck,station,road
     }
     pose.module=module;
     pose.attached=attached;
-    pose.straps=bench.straps(pose.thread);
-    if(attached){
-      pose.straps[0].tension=module.left;
-      pose.straps[1].tension=module.right;
-    }
     const sample=seg.special==='ladder'?station.sample(pose.sled):null;
     pose.ladderFocus=sample?{x:sample.x-1.62,y:sample.y,z:sample.z-.142}:null;
     const footprintNow=footprint(dims,pose.tilt);
@@ -248,5 +234,5 @@ export function planTransfer({from,to,product,lifts,truckIndex,deck,station,road
       surface:ends[seg.side].method,progress,t,body:footprintNow};
   }
   return {chapters,ends,at,axlesAt,layout,duration:clock,dims,deck:deckZ,x,truckIndex,version:'1.2.25',
-    scope:'kinematic_reference',bench:'R2',autonomousClaim:false};
+    scope:'kinematic_reference',handoff:'manual_both_ends',bench:'R2',autonomousClaim:false};
 }

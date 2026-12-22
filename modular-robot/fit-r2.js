@@ -19,8 +19,9 @@ export function packageSize(product){
   const turn=v>u;
   const along=turn?v:u, across=turn?u:v;
   const length=bookcase?h:along,width=mattress?h:across,height=mattress?across:bookcase?along:h;
-  // The take-up cartridge rolls to the top of the bed or mattress.
-  // Include the outer swing of the pilot around the corner during threading.
+  // Preserve the previous R2 test envelope and vehicle exclusions. The extra
+  // headroom is a conservative clearance reserve after removing the tilt and
+  // threading hardware. It is not the thickness of a manual belt.
   const wrap=mattress?.100:.056;
   const x=Math.max(1.04,length+.07),y=Math.max(.668,width+.116),z=CARRY+height+wrap;
   const required=Math.max(z,RACK)+STAGE_GAP+MARGIN;

@@ -26,8 +26,9 @@ export function decodeAssemblyMesh(buffer) {
 
 async function fetchMesh(id, signal) {
   const review = /^R1-(carrier|pod|joint|box|wiring|pickup|under)$/.exec(id);
-  if (!review && !/^\d{2}$/.test(id)) throw new Error("Unknown assembly illustration");
-  const url = review
+  const dryFit = /^T-(axle|drives|cover|pad|frame|ground|roller|key|dock|travel|transfer|aboard)$/.exec(id);
+  if (!review && !dryFit && !/^\d{2}$/.test(id)) throw new Error("Unknown assembly illustration");
+  const url = dryFit ? `/modular-robot/journey/assembly-r2/${dryFit[1]}.bin` : review
     ? `/modular-robot/journey/hardware1226/${review[1]}.bin`
     : `${meshPath}scene-${id}.bin.gz`;
   const response = await fetch(url, {signal});
