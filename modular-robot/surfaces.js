@@ -1,4 +1,5 @@
 import * as T from './three.module.min.js';
+import {sceneFiles} from './scene-input-v1225.js';
 
 // All images are local. The dimensional mapping follows each solid, so
 // neither the grain nor the upholstery slides when the carrier rolls.
@@ -39,7 +40,8 @@ export function loadSurfaces() {
       files.add(file+'_rough');
     }
   }
-  ready=Promise.all([...files].map(async file=>{
+  ready=sceneFiles([...files].map(file=>async()=>{
+    if(textures.has(file))return;
     const texture=await loader.loadAsync(directory+file+'.webp');
     if (!file.endsWith('_nor_gl')&&!file.endsWith('_rough')) texture.colorSpace=T.SRGBColorSpace;
     if (file==='studio') texture.mapping=T.EquirectangularReflectionMapping;

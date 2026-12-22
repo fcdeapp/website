@@ -1,0 +1,390 @@
+{
+  "version": "1.2.25",
+  "exteriors": "0.6.0",
+  "sites": [
+    "apgujeong",
+    "bangbae_grand_xi",
+    "eunma",
+    "hannam",
+    "jamsil",
+    "mokdong",
+    "olympic",
+    "onebailey",
+    "towerpalace"
+  ],
+  "registeredRoads": 0,
+  "coverage": {
+    "file": "coverage.csv",
+    "fixture": "U0/U1",
+    "screened": 7200,
+    "observed": 225,
+    "trials": 369,
+    "passed": 366,
+    "note": "Single receiving bay. Untested and out-of-envelope slots are not failed moves. F076 uses a different fixture in orders.csv. Do not pool the two files."
+  },
+  "interpretation": "This is simulation evidence. Two orders share each initial condition. The six TV batches are separate controller and layout comparisons. The last three are the guarded TV campaign. The gateleg table and dishwasher use the floor-observation policy. The desk is a separate exploratory study. No additional trip is counted for a playback, sensor audit, alternative solver, or the first 18 desk rows.",
+  "orders": "orders.csv",
+  "clock": "10 Hz decisions, 1 ms MuJoCo simulation step",
+  "events": "Distance is clipped at 650 mm. An empty field has no measurement. reached_release requires all 13 stages and the release signal. accepted also requires the mechanical, sensing and order checks. Placement error is shown only for accepted trips.",
+  "products": "10 illustrative furniture transfers plus bed. Playback does not count towards the paired-order results.",
+  "pairedTV": [
+    {
+      "id": "autonomous",
+      "count": 72,
+      "passed": 61,
+      "pairs": 36,
+      "proved": 29,
+      "frames": 665497,
+      "contacts": 0,
+      "protocol": "709e17b466c3c0e6879b66c604ea4f245321dd8e89a723b1d5f3b5193dfea8c1",
+      "controller": "6e2c5d239610e55a639c19ee7896b6e443d1d56abe5eeff7387f9729ef5fd69f"
+    },
+    {
+      "id": "survey_repeat",
+      "count": 72,
+      "passed": 72,
+      "pairs": 36,
+      "proved": 36,
+      "frames": 714640,
+      "contacts": 0,
+      "protocol": "e7ec3fbf87f8fe3d36ce62b2e678b41915bf9657e3be29da7a3ec62b3a5d9e0a",
+      "controller": "077e9bc325adef7e6edaad73fb0b03ded6cb0f967a69e032bfe99e7c821e2ad5"
+    },
+    {
+      "id": "survey_unseen",
+      "count": 72,
+      "passed": 70,
+      "pairs": 36,
+      "proved": 35,
+      "frames": 717656,
+      "contacts": 0,
+      "protocol": "8fd3e7331994c0b6f01ba9c4a978912985ef6203061ea812229b8ee1bce170b5",
+      "controller": "077e9bc325adef7e6edaad73fb0b03ded6cb0f967a69e032bfe99e7c821e2ad5"
+    },
+    {
+      "id": "contour_preserve",
+      "count": 72,
+      "passed": 72,
+      "pairs": 36,
+      "proved": 36,
+      "frames": 716235,
+      "contacts": 0,
+      "protocol": "d969e57def88c3e42fadd39a70d57367e2948d764f4e1881a9b3ea20bb119c8a",
+      "controller": "9b76c5d5927b815f8c4d122ef06672c1f87dd5056bf8fa09cf39fdf3a88c46d8"
+    },
+    {
+      "id": "contour_recheck",
+      "count": 72,
+      "passed": 72,
+      "pairs": 36,
+      "proved": 36,
+      "frames": 716812,
+      "contacts": 0,
+      "protocol": "71ae9bcf8577aeb2ff899737d1f8edb2f7748f5339ef03d16a15605d5f5b32e6",
+      "controller": "9b76c5d5927b815f8c4d122ef06672c1f87dd5056bf8fa09cf39fdf3a88c46d8"
+    },
+    {
+      "id": "contour_fresh",
+      "count": 72,
+      "passed": 72,
+      "pairs": 36,
+      "proved": 36,
+      "frames": 715973,
+      "contacts": 0,
+      "protocol": "2517302fac9cc511a09d3676d2b26c30078440165c520fadbe69f49d3bb99c25",
+      "controller": "9b76c5d5927b815f8c4d122ef06672c1f87dd5056bf8fa09cf39fdf3a88c46d8"
+    }
+  ],
+  "additional": [
+    {
+      "batch": "survey_table",
+      "code": "F072",
+      "net": 48.97,
+      "passed": 72,
+      "pairs": 36,
+      "frames": 716650,
+      "protocol": "61ed5ecabe721ca5aba4bede975a74f4d2512e0aea12b9ca426bf6fa53a9fd8e",
+      "controller": "e99ec11999b6f5adde2683331258231026c28c244e7a36ecb95e3b8bf1f63c33"
+    },
+    {
+      "batch": "survey_dish",
+      "code": "F097",
+      "net": 45.0,
+      "passed": 72,
+      "pairs": 36,
+      "frames": 716294,
+      "protocol": "bc5515a6ed88dbb51d934933f9be28098780dbea0686ca21679f206ef3c21c5b",
+      "controller": "4eaa08d5aa5f9e37b8274540120e82e05f883a83df9da237eea732b8b976771e"
+    }
+  ],
+  "pairedDesk": {
+    "code": "F076",
+    "fixture": "U2",
+    "total": 72,
+    "passed": 70,
+    "pairs": 35,
+    "sets": 36,
+    "contacts": 0,
+    "pilot": {
+      "cases": 18,
+      "passed": 18,
+      "commands": 177254,
+      "pairs": 9,
+      "contacts": 0
+    },
+    "extended": {
+      "cases": 54,
+      "passed": 52,
+      "commands": 542005,
+      "pairs": 26,
+      "contacts": 0
+    },
+    "solver": {
+      "key": "gpu_desk",
+      "tested": 2,
+      "aligned": 2,
+      "gpu": 2,
+      "steps": 390222,
+      "mass": 32.86,
+      "simulated": 19511
+    }
+  },
+  "files": {
+    "cargo-v1225.js": {
+      "sha256": "2ec457ebd669a66ad619d4994d1ec38eade48a69b33b6391019435d68f684ce3",
+      "bytes": 32703
+    },
+    "district-v125.js": {
+      "sha256": "57716d4bae2948b13ee334840cfd348156df9ed4a8debc97761310c675860e44",
+      "bytes": 9873
+    },
+    "journey-viewer.js": {
+      "sha256": "5f5367eba19633344e9f78b0418bab9909ab632778d1bc0187311164af9cd510",
+      "bytes": 20311
+    },
+    "journey/sites060/credits.txt": {
+      "sha256": "2d204ac4854c3c9de739dea5c2513f56d5a2829f3531c34a66459556b7d02e11",
+      "bytes": 2738
+    },
+    "journey/sites060/site-v060-apgujeong.bin": {
+      "sha256": "67e9450c4c3189a40e69ae9bd2748ecd86f3516434bd7e5d735e4b5d47dba13b",
+      "bytes": 1619095
+    },
+    "journey/sites060/site-v060-apgujeong_street.bin": {
+      "sha256": "5be0e93fa83123182eaf1af18ec4a15897af3028a425a5190aad05a3ca6c73df",
+      "bytes": 1434818
+    },
+    "journey/sites060/site-v060-bangbae_grand_xi.bin": {
+      "sha256": "3f28c824c76d012b3d7b432c689de8fceccfd67e4df76e5741895b782386fbb7",
+      "bytes": 2483152
+    },
+    "journey/sites060/site-v060-bangbae_grand_xi_street.bin": {
+      "sha256": "b9a9b13a7b464fa1c29e01f1f48db3e8d971feb57d6eeaec43231645a64b0ba6",
+      "bytes": 4340956
+    },
+    "journey/sites060/site-v060-eunma.bin": {
+      "sha256": "707c7138e67c2146b922fbe3d80beed3b2a2845097ee7045745457c8790e4397",
+      "bytes": 4246896
+    },
+    "journey/sites060/site-v060-eunma_street.bin": {
+      "sha256": "8441b51fe114d29e2960a543f92dfba9de71eb387e19633845cd9108bb94892f",
+      "bytes": 1443363
+    },
+    "journey/sites060/site-v060-hannam.bin": {
+      "sha256": "0a2cfbccdfd4fc19e3864f3a0dd22496b0a08c461b847761f16043adb1cfa71c",
+      "bytes": 1915241
+    },
+    "journey/sites060/site-v060-hannam_street.bin": {
+      "sha256": "083741983939a67f42680ee2ed05f38cf8349a15e47b4e3b69dbf0b45651b2c9",
+      "bytes": 2750412
+    },
+    "journey/sites060/site-v060-jamsil.bin": {
+      "sha256": "c78cc1d4ac93a21a8e5e55c11313561eeec3786cdc223c4b476e6e671adb4dd1",
+      "bytes": 669684
+    },
+    "journey/sites060/site-v060-jamsil_street.bin": {
+      "sha256": "160a2a3cee8238d297e44767bcafb60b118d3e77a8d746a21211fe5ef7ea6a7c",
+      "bytes": 533981
+    },
+    "journey/sites060/site-v060-mokdong.bin": {
+      "sha256": "90516488d6d45617a9db2b8c417089c25d27f1bc4e3d588574f473ad65ac9c38",
+      "bytes": 679013
+    },
+    "journey/sites060/site-v060-mokdong_street.bin": {
+      "sha256": "9156c5df030094ca130b8882921ae914438f7882edd6a45373d7a2efe723b185",
+      "bytes": 2495088
+    },
+    "journey/sites060/site-v060-olympic.bin": {
+      "sha256": "28cf81e4b55e8bda8e7d787d9b6bdd75fe1ac6d43dc1533a756d5cc5bf35d25c",
+      "bytes": 2871060
+    },
+    "journey/sites060/site-v060-olympic_street.bin": {
+      "sha256": "f1453654e3e5a02530a12efce7bb8cdf18b8d3ee50642dab155abb8e3454e732",
+      "bytes": 3654685
+    },
+    "journey/sites060/site-v060-onebailey.bin": {
+      "sha256": "1ca9d4b328d9b9de98ff68b82268f5db7dc28de29c854aadb9ea7a3cdb49d687",
+      "bytes": 2679163
+    },
+    "journey/sites060/site-v060-onebailey_street.bin": {
+      "sha256": "abced800d83fb8df741cba62afac97ab5978e9c0eb62e668f759ecd278104750",
+      "bytes": 1581858
+    },
+    "journey/sites060/site-v060-towerpalace.bin": {
+      "sha256": "6836965e3e4aaf5f8f48d07fe57c80b7b90cdac27583a3a0206d9ed205060d95",
+      "bytes": 1320987
+    },
+    "journey/sites060/site-v060-towerpalace_street.bin": {
+      "sha256": "f89e1e255b8b2a0b7887e5643b3dee428e46a12ea4b24a1dff89f1cc7e48e9b8",
+      "bytes": 2741361
+    },
+    "journey/v1225/10.webp": {
+      "sha256": "79d9457417d8c807485d3aa4c4b4627588497fab9bdb8d30fec11e37ef2d8c7e",
+      "bytes": 6194
+    },
+    "journey/v1225/34.webp": {
+      "sha256": "bd3061747c8dfda156ea079e24e43ba5a364d3cbcf2b1ee298c01625c120c15c",
+      "bytes": 2870
+    },
+    "journey/v1225/38.webp": {
+      "sha256": "9696ad74f2cd60cc4066b66f767fb796aed34f07601c5968cc249b47bc37a4ee",
+      "bytes": 4356
+    },
+    "journey/v1225/42.webp": {
+      "sha256": "fce14fc11d9316c69414ade4cc22b5379c67a1ac69228ae922e7759ec1fbe961",
+      "bytes": 2850
+    },
+    "journey/v1225/47.webp": {
+      "sha256": "2d4c04f002c728bd6fc6c9d33d2ca2d40f29e360b54f69a6535904c94dd25617",
+      "bytes": 2088
+    },
+    "journey/v1225/57.webp": {
+      "sha256": "9dc41ccd6a439af29d80beea424c07349205ba9dc10f5bd8d58bd9673254e80e",
+      "bytes": 2582
+    },
+    "journey/v1225/63.webp": {
+      "sha256": "7928a60a9a1e18a752108aa08bb91c49840b1d262a752eb980a02b8b72485807",
+      "bytes": 5670
+    },
+    "journey/v1225/76.webp": {
+      "sha256": "62db2d594044d12b3672c537f217878aee48c514c63cac0b357e89692b1b2135",
+      "bytes": 7294
+    },
+    "journey/v1225/89.webp": {
+      "sha256": "dec2c94a3ca0de7c2908f9d7960e38996bf3d941e039519083e8883adeca9b06",
+      "bytes": 2414
+    },
+    "journey/v1225/96.webp": {
+      "sha256": "9c92e6b1b6aa3704680203ba9e70f3ad62c86a6f94c5f9e46207f6c5c9b9f3de",
+      "bytes": 6826
+    },
+    "journey/v1225/atlas.bin": {
+      "sha256": "ca13f08fa7efe13474f069a8fb1d80791556e4aec694df2e16cca37353c7f0b4",
+      "bytes": 1159740
+    },
+    "journey/v1225/bed.webp": {
+      "sha256": "70f16a5cf52413f97597ed3279fb46986e956ace1dbb983bdf880954cc1ced57",
+      "bytes": 13182
+    },
+    "journey/v1225/coverage.csv": {
+      "sha256": "bb67fc6ec883e349054ca1a4fb0e86594b86233ea76df8e4e39f8d0af5f9d39d",
+      "bytes": 581860
+    },
+    "journey/v1225/desk/atlas.bin": {
+      "sha256": "1d4b3a745b597fd698f46d6e682c79f444e723e2ecb581b7f4aa8524e586fc7b",
+      "bytes": 1400367
+    },
+    "journey/v1225/desk/motion.bin": {
+      "sha256": "4903eaaa05714b23d40a2d8d67de4a0e107464f1b04ff53b1759176b54048f8e",
+      "bytes": 3042560
+    },
+    "journey/v1225/desk/observations.bin": {
+      "sha256": "34ac3d2067c4592faa1c605451a4597cf2e2e340c305e07c8b2b1ad8eb4cb3c7",
+      "bytes": 1184030
+    },
+    "journey/v1225/desk/observations.json": {
+      "sha256": "554736b9e670e5096f310b7205bf06a4d214dc0a537b44fcaffab858b9ae891d",
+      "bytes": 801022
+    },
+    "journey/v1225/desk/rig.json": {
+      "sha256": "05f592132abfd7f6cd5c1f6161237cdeb6dd8054dda0e0f92b49d39328217d22",
+      "bytes": 261751
+    },
+    "journey/v1225/items.json": {
+      "sha256": "d7d816981a0237b3d4405bacfd742718a71202f1967758949ad310d6455c7f31",
+      "bytes": 7687
+    },
+    "journey/v1225/motion.bin": {
+      "sha256": "ff2cb2466ac29343e3a6b0c7bfef96a5b7e89ee53bddeef3f2450b5a79d289a2",
+      "bytes": 3522560
+    },
+    "journey/v1225/observations.bin": {
+      "sha256": "2af2cccb07d4d807a9b4dbcbe72913462ac8a227b22c119542e18bb68fd4b76e",
+      "bytes": 1379559
+    },
+    "journey/v1225/observations.json": {
+      "sha256": "350bf24a5f7f25bc2c09c5eac2fda9132af72e72ff547a71562c29c961815938",
+      "bytes": 937837
+    },
+    "journey/v1225/orders.csv": {
+      "sha256": "c5c8b44d4147dc32424d0921134d1392154ae371d081b9ca32bfa19bdfa90b50",
+      "bytes": 62731
+    },
+    "journey/v1225/rig.json": {
+      "sha256": "619fdf479fae8255829c736bbbfdc036136e97a09fa0a0f0f26af5559d942282",
+      "bytes": 272173
+    },
+    "journey/v1225/selector.webp": {
+      "sha256": "1625abffc1a72a8709091314bd4cc2cc49a33d3eb776d9b58f64c993d27eebb3",
+      "bytes": 111382
+    },
+    "journey/v123/seoul.svg": {
+      "sha256": "3fa398e073a26b0ee49294c4319f7911c86470266df54a7ae3222e3057bf37ad",
+      "bytes": 1152082
+    },
+    "journey/v124/seoul-north.svg": {
+      "sha256": "3b61d25f841ac7e84b5bdc71f4f11d4fd2442a77cf4ad1f42275893b80200460",
+      "bytes": 874396
+    },
+    "journey/v124/seoul-south.svg": {
+      "sha256": "2fca667bbceea5f3815f1d93c16861d882664b49802b5c5510a58731138b5476",
+      "bytes": 648013
+    },
+    "move-v123.js": {
+      "sha256": "5b6433f3273e79eba4b9d29b91c405dd8963253fd04afba3d6a59d43eefd5adc",
+      "bytes": 88144
+    },
+    "rig-v1225.js": {
+      "sha256": "9b54ca209d89a423013d7601b773fbfb928ee41642f804fd81c518ca6c73da83",
+      "bytes": 3388
+    },
+    "scene-input-v1225.js": {
+      "sha256": "6992180b3d1cc45b36e88fad9daed7a25eb3dd14275d3495629c80f3c28e5837",
+      "bytes": 2407
+    },
+    "site-cameras-v060.js": {
+      "sha256": "2b0265003f33c5c4cc01619c4a3e7fd53ac0bf97b7ee5c8d0d1c359dedb4647c",
+      "bytes": 1421
+    },
+    "site-v060.js": {
+      "sha256": "53c9412653465c17b5a94b76eeeabd9b32d180fd3c1acb66a7c734c3d6f6b99e",
+      "bytes": 8799
+    },
+    "study-v126.js": {
+      "sha256": "ca10ca2ae4fd173ac3e240f9da4c05617cc43d5b22265308c27f2fab445184c8",
+      "bytes": 39757
+    },
+    "surfaces.js": {
+      "sha256": "d0583a35237efebe0669559bd3016ac2e664e7ddf818f2cb3b3e5ad963420956",
+      "bytes": 11538
+    },
+    "transfer-v1225.js": {
+      "sha256": "ee436ffbd1f7ea2224784e16acf79aa67d7b942193fd7d581c02fc12de08b12a",
+      "bytes": 11257
+    },
+    "trial-v1225.js": {
+      "sha256": "337a48a2657259a62cfa18205a353b77150a8f9504abf47ab91c2027f67bb432",
+      "bytes": 12302
+    }
+  }
+}

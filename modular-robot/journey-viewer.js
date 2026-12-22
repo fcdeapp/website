@@ -1,4 +1,17 @@
 import * as T from './three.module.min.js';
+import {loadAsset,journeyReader} from './scene-input-v1225.js';
+
+// Failed module URLs can stay in the browser's module map after a network reset.
+const failures=new Map();
+function loadScene(path,signal){
+  return loadAsset(async()=>{
+    const count=failures.get(path)||0;
+    const url=new URL(path,import.meta.url);
+    if(count)url.searchParams.set('retry',String(count));
+    try{return await import(url.href)}
+    catch(error){failures.set(path,count+1);throw error}
+  },signal);
+}
 import {apartmentSurfaces,batches,illuminate,loadSurfaces,roomMaterial} from './surfaces.js';
 import {bounds, cargoSize, envelope, planJourney, poseAt, rail, post} from './journey-motion.js';
 
@@ -6,7 +19,7 @@ const base = '/modular-robot/journey/';
 const smooth = t => t * t * (3 - 2 * t);
 const read = async (path, signal, binary = false) => {
   const response = await fetch(base + path, {signal});
-  if (!response.ok) throw new Error('Journey data unavailable');
+  if (!response.ok) throw Object.assign(new Error('Journey data unavailable'),{status:response.status});
   return binary ? response.arrayBuffer() : response.json();
 };
 
@@ -18,7 +31,7 @@ class JourneyViewer extends HTMLElement {
   connectedCallback() {
     this.abort = new AbortController();
     this.load(this.abort.signal).catch(error => {
-      if (error.name !== 'AbortError') this.fail();
+      if (error.name !== 'AbortError'&&!this.abort?.signal.aborted) this.fail();
     });
   }
 
@@ -28,17 +41,21 @@ class JourneyViewer extends HTMLElement {
 
   async load(signal) {
     const {item, site, door, mode, direction, inbound} = this.dataset;
-    if (['replay','through','move','product'].includes(mode)) {
+    if (['replay','through','move','product','shipment'].includes(mode)) {
       const prepare=async()=>{
+        if(mode==='shipment'){
+          const {prepareShipment}=await loadScene('./cargo-v1225.js',signal);
+          return prepareShipment(read,signal,this.dataset);
+        }
         if (mode==='move') {
-          const {prepareMove} = await import('./move-v123.js?v=1220&fix=arrival');
+          const {prepareMove} = await loadScene('./move-v123.js?v=1225&fix=arrival',signal);
           const seedRaw=this.dataset.obstacleSeed;
           const obstacleSeed=seedRaw&&seedRaw!=='fixed'&&Number.isFinite(Number(seedRaw))?Number(seedRaw):null;
           const routeArg=this.dataset.metres
             ?{metres:Number(this.dataset.metres),alignment:Number(this.dataset.alignment),heightConflict:this.dataset.heightConflict==='true',
               referenceCorridor:this.dataset.referenceCorridor==='true',obstacleSeed}
             :obstacleSeed!==null?{obstacleSeed}:null;
-          return prepareMove(read,signal,site,this.dataset.destination,this.dataset.truck,this.dataset.ladder,routeArg);
+          return prepareMove(journeyReader(read,signal),signal,site,this.dataset.destination,this.dataset.truck,this.dataset.ladder,routeArg);
         }
         if (mode==='product') {
           const {prepareProduct} = await import('./catalog-v123.js');
@@ -447,4 +464,4 @@ class JourneyViewer extends HTMLElement {
     this.replaceChildren();
   }
 }
-customElements.define('journey-viewer',JourneyViewer);
+if(!customElements.get('journey-viewer'))customElements.define('journey-viewer',JourneyViewer);

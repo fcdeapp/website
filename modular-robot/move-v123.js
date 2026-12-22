@@ -11,11 +11,13 @@ import {entranceModel,gateData,entranceTrack,entranceShot} from './entrance-v126
 import {truckDrive} from './truck-drive.js';
 import {landingPlan,walkToLift,buildLobby} from './lobby-v129.js';
 import {planBedroomEntry} from './bedroom-entry.js?fix=arrival';
-import {districtPass} from './district-v125.js';
-import {aerialData,aerialModel} from './aerial-v126.js';
+import {districtPass} from './district-v125.js?v=1225';
+import {exteriorScene,exteriorData,exteriorPose} from './site-v060.js';
+import {aerialData} from './aerial-v126.js';
 import {cameraRig} from './sight.js';
 import {simulate,crossing,planRealisticObstacles} from './autonomy.js?v=1218&fix=arrival';
 import {p0Index,loadP0} from './p0.js';
+import {journeyReader} from './scene-input-v1225.js';
 import {obstacleIndex,loadDriveObstacle} from './obstacles.js';
 import {ladder,unpack} from './mechanics-v125.js';
 import {createHelperH1} from './helper-h1.js?v=1218';
@@ -726,16 +728,16 @@ export function ladderStation(data) {
 }
 
 async function approach(read,signal,id,truckId,outgoing,wheelData) {
-  const [index,district,buffer,paths]=await Promise.all([
-    read('v124/'+id+'-routes.json',signal),aerialData(read,id,signal),
-    aerialData(read,id,signal,'gate'),wheelData,
+  const [index,district,buffer,paths,street]=await Promise.all([
+    read('v124/'+id+'-routes.json',signal),exteriorData(read,id,signal),
+    aerialData(read,id,signal,'gate'),wheelData,exteriorData(read,id,signal,true),
   ]);
   const trial=index.trials.find(t=>t.approach==='inbound'&&t.truck===truckId);
   const entrance=gateData(buffer,id);
   const wheels=paths.wheels[truckId];
   const track=entranceTrack(entrance,fleet[truckId],outgoing,trial.status!=='clear',wheels[0].center[0]);
-  const info={step:['bangbae_grand_xi','hannam'].includes(id)?5:2};
-  return {track,entrance,district,info,wheels};
+  const info={site:id,step:['bangbae_grand_xi','hannam'].includes(id)?5:2};
+  return {track,entrance,district,street,info,wheels};
 }
 
 function surroundings(view,{track,entrance},name) {
@@ -828,7 +830,8 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
   group.add(station.group);
   // A removable bridge joins the sill and the side of the extension.
   block(group,[2.8,-berth-1.52,.055],[xBay,(berth+1.32)/2,top-.0275],steel);
-  const ladderTray=block(sled,[2.8,2.84,.08],[0,0,-.04],steel);
+  const ladderTray=block(sled,[2.8,2.84,.068],[0,0,-.034],steel);
+  for(const sign of [-1,1])block(sled,[.756,.08,.072],[-1.014,sign*.412,-.104],trim);
   ladderTray.name='ladder-transfer-tray';
   const lift=unit();
   const liftPlate=block(lift,originPlateSize,[0,0,-originPlateSize[2]/2],steel);
@@ -904,7 +907,7 @@ function equipment(view,data,runs,station,spec,source,target,destination,liftPro
       [(Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2,-.045],'landing');
     slab.receiveShadow=true;
     const trace=new T.Line(new T.BufferGeometry().setFromPoints(arrivalRoute.path.map(([x,y])=>new T.Vector3(x,y,.026))),
-      new T.LineDashedMaterial({color:'#077f76',dashSize:.16,gapSize:.10}));
+      new T.LineDashedMaterial({color:'#45484e',dashSize:.16,gapSize:.10}));
     trace.name='arrival-route';
     trace.computeLineDistances();
     floor.add(trace);
@@ -1045,6 +1048,9 @@ export function moduleCamera(view,bodies) {
 
 export async function prepareMove(read,signal,origin,destination,truckId=defaultTruck,ladderId='07',route) {
   if(!Object.hasOwn(fleet,truckId)||!['06','07'].includes(ladderId))throw Error('Unknown vehicle');
+  // The P0, rig and vehicle decoders fetch data themselves. Limit these reads
+  // separately from the room queue. No slot waits for a nested job on itself.
+  const asset=journeyReader(task=>task(),signal,2);
   const wheelData=read('v125/departures.json',signal);
   const useRandomSeed=Boolean(route&&route.obstacleSeed!=null&&Number.isFinite(route.obstacleSeed));
   // Per-site lift profiles (v1.2.20). Without the file the earlier illustrative car is drawn.
@@ -1054,15 +1060,16 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
   // the same reference obstacles even when the destination model changes.
   const arrivalFile=route?.referenceCorridor?null:read('v1220/routes/'+destination+'.json',signal)
     .catch(error=>{if(error.name==='AbortError')throw error;return null});
-  const [rigging,fixedActors,meta,studio,truck,boom,runs,...files]=await Promise.all([
-    loadRigging(read,signal),
-    route&&!useRandomSeed?p0Index(signal).then(index=>Promise.all(['H01','D02'].map(id=>loadP0(index,id,signal)))):[],
-    read('v125/replay.json',signal),unpack('studio-rig',signal),loadModel(truckId,signal,'v124'),
-    unpack('ladder-'+ladderId,signal),
+  // Attach handlers to optional reads immediately. Cancelling a failed scene
+  // must not leave a second rejection for a profile or a route in flight.
+  const [lifts,candidate,rigging,fixedActors,meta,studio,truck,boom,runs,...files]=await Promise.all([
+    liftProfiles,arrivalFile,loadRigging(read,signal),
+    route&&!useRandomSeed?asset(()=>p0Index(signal)).then(index=>Promise.all(['H01','D02'].map(id=>asset(()=>loadP0(index,id,signal))))):[],
+    read('v125/replay.json',signal),asset(()=>unpack('studio-rig',signal)),asset(()=>loadModel(truckId,signal,'v124')),
+    asset(()=>unpack('ladder-'+ladderId,signal)),
     Promise.all([origin,destination].map((id,i)=>approach(read,signal,id,truckId,i===0,wheelData))),
     ...[origin,destination].map(id=>Promise.all([read('v125/'+id+'.bin',signal,true),readRoom(read,signal,'v125/',id)])),
   ]);
-  const lifts=await liftProfiles,candidate=await arrivalFile;
   const arrivalRoute=candidate?.site===destination&&['stored','grid'].includes(candidate.source?.kind)&&
     candidate.path?.length>1&&candidate.path.every(p=>p.length===2&&p.every(Number.isFinite))&&
     candidate.anchor?.length===2&&candidate.anchor.every(Number.isFinite)&&Number.isFinite(candidate.yaw)&&
@@ -1215,15 +1222,15 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
     }]:[]);
     const neededSets=new Set(specs.map(sp=>sp.dataset||'p0'));
     const [p0Idx,p1Idx,p2Idx]=await Promise.all([
-      neededSets.has('p0')?p0Index(signal):null,
-      neededSets.has('p1')?obstacleIndex('p1',signal):null,
-      neededSets.has('p2')?obstacleIndex('p2',signal):null,
+      neededSets.has('p0')?asset(()=>p0Index(signal)):null,
+      neededSets.has('p1')?asset(()=>obstacleIndex('p1',signal)):null,
+      neededSets.has('p2')?asset(()=>obstacleIndex('p2',signal)):null,
     ]);
     const loadedActors=useRandomSeed?await Promise.all(specs.map(sp=>{
       const ds=sp.dataset||'p0';
-      if(ds==='p1')return loadDriveObstacle('p1',sp.id,signal,p1Idx);
-      if(ds==='p2')return loadDriveObstacle('p2',sp.id,signal,p2Idx);
-      return loadP0(p0Idx,sp.id,signal);
+      if(ds==='p1')return asset(()=>loadDriveObstacle('p1',sp.id,signal,p1Idx));
+      if(ds==='p2')return asset(()=>loadDriveObstacle('p2',sp.id,signal,p2Idx));
+      return asset(()=>loadP0(p0Idx,sp.id,signal));
     })):fixedActors;
     signal.throwIfAborted();
     const resolved=[];
@@ -1375,7 +1382,7 @@ export async function prepareMove(read,signal,origin,destination,truckId=default
       first.location.surfaces.finishes,last.location.surfaces.finishes,destination,lift,arrivalRoute,arrivalPlace);
     unloadSolids=update.unloadSolids;
     lobbySolids=update.lobbySolids;
-    const relief=districtPass(view,runs,signal,aerialModel);
+    const relief=districtPass(view,runs,signal,exteriorScene,exteriorPose);
     const cargo=new T.Group();
     cargo.name='move-load';
     view.scene.add(cargo);

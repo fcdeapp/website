@@ -1,3 +1,5 @@
+import {inspectExterior} from './site-v060.js';
+import {loadAsset} from './scene-input-v1225.js';
 import {cameraRig} from './sight.js';
 import * as T from './three.module.min.js';
 import {entranceModel,gateData} from './entrance-v126.js';
@@ -498,7 +500,7 @@ function replay(buffer,category) {
   return {root,pose,bodies,focus,height,duration,walls,center,mission,get detail(){return detail},item:bodies[h.item],cargo:h.cargo,helper:h.helper,props:h.props,overview:Math.max(5,span.length()+3.5)};
 }
 
-async function productShell({id,origin,order=[0,1,2]},signal) {
+export async function productShell({id,origin,order=[0,1,2]},signal) {
   const read=async path=>{
     const response=await fetch('/modular-robot/journey/'+path,{signal});
     if(!response.ok)throw Error('Catalog '+response.status);
@@ -641,6 +643,9 @@ export async function openView(host,key,category,signal) {
   }else if(key==='gate-bangbae_grand_xi-east'){
     // Photo-based east pedestrian gate from the 0.5.12 release (1.2.20).
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites1220/'+key+'.bin',signal),loadSurfaces()]);
+   }else if(/^site-v060-[a-z0-9_]+$/.test(key)){
+    buffer=await loadAsset(()=>compressed('/modular-robot/journey/sites060/'+key+'.bin',signal),signal);
+    return inspectExterior(host,buffer,{site:key.slice(10).replace(/_street$/,''),street:key.endsWith('_street')},signal);
   }else if(/^site-v057-[a-z0-9_]+$/.test(key)){
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites057/'+key+'.bin',signal),loadSurfaces()]);
   }else if(hardware){
