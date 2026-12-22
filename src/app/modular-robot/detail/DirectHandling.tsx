@@ -4,6 +4,7 @@ import Image from "next/image";
 import {useState} from "react";
 import {ArrowUpRight, Box, ChevronDown} from "lucide-react";
 import data from "../../../../public/modular-robot/journey/handling-r3/review.json";
+import strip from "./floorStrip.json";
 import s from "./designReview.module.css";
 import p from "./directHandling.module.css";
 
@@ -17,6 +18,8 @@ const count=(name:string)=>matrix.filter(r=>r.result===name).length;
 const proof=cutoff.find(c=>c.key==="truck_042_5_to_front")!;
 const reserve=(n:number)=>cutoff.filter(t=>t.spring[n].lost===0&&!t.spring[n].floor&&!t.spring[n].other).length;
 const n=(x:number,k=1)=>x.toFixed(k);
+const bumps=strip.rows.filter(r=>r.rise>0);
+const smooth=strip.rows.filter(r=>!r.rise&&r.name!=="lost_strip");
 const views=["grip","stand","handover","stowed"] as const;
 type Tab=(typeof views)[number];
 
@@ -32,8 +35,8 @@ export default function DirectHandling({en}:{en:boolean}){
         "The robot spreads the rails and approaches from both sides. It checks the gap, inserts four blades and closes the pads. Travel requires a load reading on every blade."),
       t("워시타워를 든 로봇의 폭","Robot width carrying a WashTower"),n(data.carry.dims[0],0)+" mm","floor_042"],
     stand:[t("TV 스탠드","TV stand"),t("화면을 피해서 잡기","Keep clear of the screen"),
-      t("스탠드 밑으로 얇은 받침 끝을 넣고 위 패드로 누릅니다. 화면에 닿으면 실패입니다. 모델에서 틈은 1.4 mm에 불과해 실제 바닥의 요철과 받침 휨을 확인해야 합니다.",
-        "The thin leading edge slides under the stand and a pad closes above. Contact with the display fails the test. The modeled gap is only 1.4 mm. Floor variation and blade bending remain open issues."),
+      t("스탠드 밑으로 얇은 받침 끝을 넣고 위 패드로 누릅니다. 화면에 닿으면 실패입니다. 모델에서 틈은 1.4 mm입니다. 평지에서는 통과했지만 0.4 mm 높이의 돌기를 놓쳐 받침이 부딪혔습니다.",
+        "The thin leading edge slides under the stand and a pad closes above. Contact with the display fails the test. The modeled gap is 1.4 mm. The blade cleared a flat floor but struck a 0.4 mm bump."),
       t("받침 맨 앞쪽 설계 두께","Leading edge thickness"),"0.75 mm","floor_047"],
     handover:[t("자체 상하차","Self-loading"),t("로봇 안에서 지지점 바꾸기","Transfer support on the robot"),
       t("네 다리로 올라가 앞 롤러부터 적재함을 짚습니다. 새 지지점에 힘이 실리고 이전 지지점의 힘이 줄어야 다리를 접습니다. 내릴 때는 순서가 반대입니다. 트럭에는 부품을 붙이지 않습니다.",
@@ -51,6 +54,7 @@ export default function DirectHandling({en}:{en:boolean}){
     floor_096_gap_test:t("피아노 · 받침 전","Piano · pads only"),floor_096_verify:t("피아노 · 받침 후","Piano · supported"),
     truck_042_5_to_front:t("워시타워 · 상차 높이","WashTower · elevated"),truck_042_5_aboard:t("워시타워 · 적재함","WashTower · aboard")
   };
+  const action=(k:string)=>k==="OK"?t("완료","Delivered"):k==="UNEXPECTED_CONTACT"?t("접촉","Hit"):t("삽입 전 정지","Stopped");
   const testCounts=[
     [t("초기 위치·질량·마찰·센서 오차","Initial pose, mass, friction and sensor variations"),a.vary,a.varyN],
     [t("물리 계산 간격 0.25 ms","0.25 ms time step"),a.fine,a.fineN],
@@ -133,6 +137,24 @@ export default function DirectHandling({en}:{en:boolean}){
       </div>
       <p className={p.note}>{t(`바닥을 확인하지 못하거나 상승 상태에서 후진까지 막힌 추가 ${guard.length}건 중 ${guard.filter(x=>!x.restored).length}건은 짐을 내려놓지 못했습니다. 사람이 없어도 항상 복구할 수 있는 상태는 아닙니다.`,
         `In ${guard.filter(x=>!x.restored).length} of ${guard.length} additional trials with no floor reading or blocked elevated retreat, the load remained raised. Unassisted recovery remains incomplete.`)}</p>
+    </details>
+    <details className={s.more} data-r3-strip="">
+      <summary>{t("TV 받침이 바닥에 걸리는 조건","When the TV blade hits the floor")}<ChevronDown size={17}/></summary>
+      <p className={p.note}>{t(`평지 재생과 별도로 같은 TV와 바닥을 두 방식으로 시험했습니다. 기존 센서 검사에 받침이 지나갈 바닥을 ${strip.pitch_mm} mm 간격으로 읽는 단계를 추가했습니다. 각 쌍은 같은 위치에서 시작했습니다.`,
+        `In a separate paired TV test, we added a floor scan at ${strip.pitch_mm} mm intervals along the blade path. Both methods started in the same pose on the same surface.`)}</p>
+      <div className={p.checks}>
+        <div><span>{t("돌기가 있을 때 접촉 · 기존","Bump contacts · original")}</span><b>{bumps.filter(r=>r.hitA).length} / {bumps.length}</b></div>
+        <div><span>{t("돌기가 있을 때 접촉 · 추가 검사","Bump contacts · extra scan")}</span><b>{bumps.filter(r=>r.hitB).length} / {bumps.length}</b></div>
+        <div><span>{t("평지에서 두 방식 모두 배치와 회수 완료","Flat trials completed by both")}</span><b>{smooth.filter(r=>r.previous==="OK"&&r.extra==="OK").length} / {smooth.length}</b></div>
+      </div>
+      <div className={p.scroll+" "+p.drop} tabIndex={0} role="region" aria-label={t("돌기별 결과","Bump trials")}><table>
+        <thead><tr><th scope="col">{t("높이 × 폭 × 길이","H × W × L")} (mm)</th><th scope="col">{t("기존","Original")}</th><th scope="col">{t("추가 검사","Extra scan")}</th></tr></thead>
+        <tbody>{bumps.map(q=><tr key={q.name}><th scope="row">{q.rise} × {q.width} × {q.length}</th><td>{action(q.previous)}</td><td>{action(q.extra)}</td></tr>)}</tbody>
+      </table></div>
+      <p className={p.note}>{t("추가 검사는 0.2 mm 돌기 앞에서도 멈췄습니다. 폭 0.45 mm의 작은 돌기는 측정선 사이에 있어 두 방식 모두 놓쳤습니다. 정지는 운반 성공에 포함하지 않았습니다.",
+        "The extra scan also stopped at a 0.2 mm bump. Both methods missed a 0.45 mm wide spot between rays. Stops do not count as deliveries.")}</p>
+      <p className={p.note}>{t(`추가 센서값 한 개를 누락한 별도 조건에서는 삽입 전에 멈췄습니다. 높이 차이 기준 ${strip.threshold_mm} mm, 거리 오차 ±${strip.range_error_um} μm는 시험 가정입니다. 실제 센서와 바닥에서 확인해야 합니다.`,
+        `One missing return also stopped insertion in a separate test. The ${strip.threshold_mm} mm threshold and ±${strip.range_error_um} μm range error are simulation assumptions awaiting physical tests.`)}</p>
     </details>
     <details className={s.more} data-r3-limits="">
       <summary>{t("추가 시험과 실패 조건","Additional trials and failures")}<ChevronDown size={17}/></summary>

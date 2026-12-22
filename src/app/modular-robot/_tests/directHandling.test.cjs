@@ -145,3 +145,25 @@ test("the powered fallback and first invalid wall control remain outside the tra
   assert.ok(review.seat.some(t=>t.outcome!=="OK"));
   for(const d of [review.seatDigest,review.wallDigest,review.cancelDigest])assert.match(d,/^[a-f0-9]{64}$/);
 });
+
+test("F047 paired floor scans preserve contact failures, missed returns and early stops separately",()=>{
+  const d=JSON.parse(fs.readFileSync(path.join(__dirname,"../detail/floorStrip.json"),"utf8"));
+  assert.equal(d.tests,"F047");
+  assert.equal(d.threshold_mm,.18);
+  assert.match(d.protocol,/^[0-9a-f]{64}$/);
+  assert.equal(new Set(d.rows.map(x=>x.name)).size,13);
+  const bumps=d.rows.filter(x=>x.rise>0);
+  assert.deepEqual([bumps.length,bumps.filter(x=>x.hitA).length,bumps.filter(x=>x.hitB).length],[8,5,1]);
+  assert.equal(d.rows.filter(x=>x.previous==="OK"&&x.extra==="OK").length,4);
+  const lookup=k=>d.rows.find(x=>x.name===k);
+  assert.equal(lookup("near_0200").previous,"OK");
+  assert.equal(lookup("near_0200").extra,"UNEVEN_FLOOR");
+  assert.equal(lookup("near_0400").previous,"UNEXPECTED_CONTACT");
+  assert.equal(lookup("lost_strip").extra,"NO_FLOOR_STRIP");
+  assert.equal(lookup("subgrid").width,.45);
+  assert.ok(lookup("subgrid").hitA&&lookup("subgrid").hitB);
+  for(const r of d.rows) {
+    assert.equal(r.previous==="UNEXPECTED_CONTACT",r.hitA);
+    assert.equal(r.extra==="UNEXPECTED_CONTACT",r.hitB);
+  }
+});

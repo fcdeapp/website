@@ -98,6 +98,7 @@ export function SelfPickup({en,onArchive}:{en:boolean;onArchive:()=>void}){
       <div>
         <h3>{t("시험 조건과 한계","Test conditions")}</h3>
         <p>{t("배관이나 벽에 연결되지 않은 가구와 로봇이 평지에서 떨어져 출발합니다. 모델별 잡을 위치를 미리 정해 두고 센서로 정렬합니다. 실물 안전성, 단지 간 연속 이사, 배관 분리와 운송 중 고박은 검증 전입니다.","The robot starts apart from the freestanding load on a clear floor. It aligns model-specific grasp presets with range sensors. No validation of hardware safety, end-to-end moves, disconnecting services or securing cargo for road travel.")}</p>
+        {item===47&&<p data-r3-tv-warning="">{t("TV 스탠드 아래의 틈은 1.4 mm입니다. 이 장면은 평지 시험입니다. 별도 시험에서는 0.4 mm 높이의 돌기에 받침이 부딪혔습니다.","The stand has a 1.4 mm gap. This replay uses a flat floor. In a separate test the blade struck a 0.4 mm bump.")}</p>}
         {([3,10].includes(item))&&<p>{t("매트리스는 강체로 계산해 눌림과 손상을 평가하지 못했습니다.","The mattress is rigid in the simulation. Compression and damage are unknown.")}</p>}
         {run.truck>0&&<p>{t("정전 시 낙하 위험이 확인돼 실물 상하차에는 사용할 수 없습니다.","A power-cut test exposed a drop hazard. This is not cleared for physical loading.")}</p>}
         <a href={"/modular-robot/detail/"+(en?"?lang=en":"")+"#handling"}>{t("구조와 시험 결과","Design and test evidence")} <ArrowUpRight size={15}/></a>
