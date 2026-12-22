@@ -7,6 +7,7 @@ import bench from "../../../../public/modular-robot/journey/bench-summary.json";
 import sites from "../../../../public/modular-robot/apartments/index.json";
 import s from "../robot.module.css";
 import Truck122 from "./Truck122";
+import {SelfPickup} from "./SelfPickup";
 import FullMove, {RenderPreview} from "./FullMove";
 import release from "../_data/current";
 import Hardware128 from "./Hardware128";
@@ -87,7 +88,7 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
   const en = lang === "en";
   const t = (ko:string, english:string) => en ? english : ko;
   const reduce = useReducedMotion();
-  const [showcase,setShowcase] = useState<Topic|Showcase|"pickupDrop"|"live"|"legacy129"|"legacy128"|"legacy127"|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"move");
+  const [showcase,setShowcase] = useState<Topic|Showcase|"hands"|"pickupDrop"|"live"|"legacy129"|"legacy128"|"legacy127"|"legacy"|"legacyProducts"|"truck"|"move"|"previous"|"ladder"|"wheel">(scene?"replay":"hands");
   const [replayVisible,setReplayVisible]=useState(false);
   const introHidden=showcase==="move"&&replayVisible;
   const [hardware,setHardware] = useState(!!scene);
@@ -110,7 +111,8 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
   const modeMenu = useRef<HTMLDetailsElement>(null);
   const modeToggle = useRef<HTMLElement>(null);
   const modes = [
-    ["move",t("이사 전 과정","Full move")],
+    ["hands",t("자동 인수와 배치","Automatic pickup")],
+    ["move",t("단지 간 이사 예시 · 이전 설계","Site-to-site example · earlier design")],
     ["pickupDrop",t("상·하차 3D","Pickup & Drop 3D")],
     ["live",t("실시간 시험","Live trial")],
     ["runs",t("구간별 시험","Trial replays")],
@@ -122,6 +124,11 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
   useEffect(()=>{
     const reveal=()=>{
       if(scene)return;
+      if(location.hash==="#auto-pickup"){
+        setShowcase("hands");
+        requestAnimationFrame(()=>journey.current?.scrollIntoView({block:"start"}));
+        return;
+      }
       if(location.hash==="#moving-journey"){
         setShowcase("move");
         return;
@@ -139,16 +146,17 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
   useEffect(()=>{if(showcase!=="move"){unpin.current?.();replayFlag.current=false;setReplayVisible(false);}},[showcase]);
   return <section id="moving-journey" ref={journey} className={c.journey} tabIndex={-1}
     aria-labelledby={introHidden?undefined:"journey-title"} aria-label={introHidden?t("이사 전 과정","Full move"):undefined}>
+    <span id="auto-pickup" className={c.pickupAnchor} aria-hidden="true"/>
     <div className={c.stageTitle} ref={menu} data-move-intro-hidden={introHidden}>
       <div className={c.stageHeading} data-move-intro-title aria-hidden={introHidden}>
         <div className={c.stageCopyInner}>
-          <h2 id="journey-title">{t("이사 전 과정을","Follow the move")}<br/>{t("미리 살펴보세요","from door to door")}</h2>
+          <h2 id="journey-title">{showcase==="hands"?<>{t("가구를 잡고","From first grip")}<br/>{t("내려놓기까지","to final release")}</>:<>{t("이사 전 과정을","Follow the move")}<br/>{t("미리 살펴보세요","from door to door")}</>}</h2>
         </div>
       </div>
       <div className={c.stageTools}>
         <div className={c.stageDescription} data-move-intro-copy aria-hidden={introHidden}>
           <div className={c.stageCopyInner}>
-            <p>{t("가구와 두 단지를 고르세요. 인양부터 차량 이동과 도착지 배치까지 장면별로 살펴볼 수 있습니다.","Pick a load and two sites to follow each step from lifting to placement.")}</p>
+            <p>{showcase==="hands"?t("사람은 물건과 놓을 곳만 지정합니다. 들소가 직접 가구를 잡아 옮기고 받침까지 회수하는 시뮬레이션입니다.","Choose the item and its destination. In the simulation Deulso grips, carries, releases and retrieves its own tools."):t("가구와 두 단지를 고르세요. 인양부터 차량 이동과 도착지 배치까지 장면별로 살펴볼 수 있습니다.","Pick a load and two sites to follow each step from lifting to placement.")}</p>
           </div>
         </div>
         <div className={c.stageControls}>
@@ -157,7 +165,8 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
             <div className={c.tabs} role="group" aria-label={t("시뮬레이션 선택","Simulation")}>
               {modes.map(([value,label])=>
                 <button key={value} type="button" aria-pressed={showcase===value} onClick={()=>{
-                  if(value==="live"||location.hash==="#live-trial")history.replaceState(null,"",value==="live"?"#live-trial":"#moving-journey");
+                  if(value==="live"||value==="move"||value==="hands"||["#auto-pickup","#live-trial","#moving-journey"].includes(location.hash))
+                    history.replaceState(null,"",value==="live"?"#live-trial":value==="move"?"#moving-journey":value==="hands"?"#auto-pickup":location.pathname+location.search);
                   setHardware(false);setInitialFrame(1);setPreview(vehicles.truck+1);setShowcase(value);
                   if(modeMenu.current)modeMenu.current.open=false;
                   modeToggle.current?.focus({preventScroll:true});
@@ -165,8 +174,9 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
             </div>
           </details>
           <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
+            {showcase==="hands"?<p>{t("물건과 놓을 곳을 선택하세요. 평지 운반은 세 거리 중 하나를, 트럭 왕복은 1 m를 시험했습니다. 시간 막대와 구간 이름으로 시점을 고르고 집게 단면에서 받침과 패드가 닿는 부분을 살펴보세요. 재생 속도를 바꿔도 물리 기록은 같습니다.","Choose an item and placement distance. The floor tests cover three distances, truck trials use 1 m. Seek by time or chapter, then use Grip section to see the support surfaces. Playback speed does not affect the physics record.")}</p>:<>
             <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-            <p>{t("침대는 체결과 인양 기록을 사용합니다. 다른 10종은 가구 치수에 따라 승강기와 창을 선택하는 동작 예시입니다. 기록과 예시의 적용 범위는 ‘경로와 시험 조건’에 나옵니다. 상·하차 3D와 실시간 시험에서는 개별 작업을 더 자세히 살펴볼 수 있습니다.","Bed playback includes fastening and lifting records. The other ten items illustrate lift or window transfers based on dimensions. Route and trial notes describe which records and illustrations the replay uses. Pickup & Drop 3D and Live trial give a closer look at individual tasks.")}</p>
+            <p>{t("침대는 체결과 인양 기록을 사용합니다. 다른 10종은 가구 치수에 따라 승강기와 창을 선택하는 동작 예시입니다. 기록과 예시의 적용 범위는 ‘경로와 시험 조건’에 나옵니다. 상·하차 3D와 실시간 시험에서는 개별 작업을 더 자세히 살펴볼 수 있습니다.","Bed playback includes fastening and lifting records. The other ten items illustrate lift or window transfers based on dimensions. Route and trial notes describe which records and illustrations the replay uses. Pickup & Drop 3D and Live trial give a closer look at individual tasks.")}</p></>}
             <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("워시타워 외장","WashTower finish")} 0.20.0 · {t("단지 외관과 조경","Site exteriors and landscaping")} 0.6.0 / 0.7.0 · {t("이전 진입로","Legacy driveways")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
           </Help>
         </div>
@@ -175,7 +185,9 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
     <AnimatePresence initial={false} mode="wait">
     <motion.div key={showcase} initial={{opacity:0,y:reduce?0:5}} animate={{opacity:1,y:0}} exit={{opacity:0}}
       transition={{duration:reduce?0:.25,ease:[.25,.1,.25,1]}}>
-    {showcase==="move" ? <FullMove en={en} onRoute={onRoute} onReplayVisible={showReplay} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
+    {showcase==="hands"?<SelfPickup en={en} onArchive={()=>{
+        history.replaceState(null,"","#moving-journey");setShowcase("move");journey.current?.scrollIntoView({block:"start"});
+    }}/>:showcase==="move" ? <FullMove en={en} onRoute={onRoute} onReplayVisible={showReplay} initial={pair} vehicles={vehicles} setVehicles={setVehicles}
       inspect={id=>{setPreview(id);setShowcase("fleet");menu.current?.scrollIntoView({block:"start"})}}/> :
       showcase==="pickupDrop"?<Study1211 en={en} initialTab="pickup" /> :
       showcase==="runs"?<Study1210 en={en} initialSite={pair.from}/> :
