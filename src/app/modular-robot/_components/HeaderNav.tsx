@@ -80,23 +80,15 @@ export default function HeaderNav({
       id: "simulation",
       labelKo: "시뮬레이션",
       labelEn: "Simulation",
-      href: homeHref("#auto-pickup"),
+      href: homeHref("#moving-journey"),
       samePageHash: currentPage === "home",
       items: [
         {
-          href: homeHref("#auto-pickup"),
-          labelKo: "자동 인수와 배치",
-          labelEn: "Automatic pickup",
-          descKo: "가구 고정, 트럭 왕복과 장치 회수",
-          descEn: "Grip, truck transfer and retrieval",
-          samePageHash: currentPage === "home",
-        },
-        {
           href: homeHref("#moving-journey"),
-          labelKo: "단지 간 이사 예시",
-          labelEn: "Site-to-site example",
-          descKo: "이전 설계로 살펴보는 이사 경로",
-          descEn: "Route replay with earlier hardware",
+          labelKo: "가구 운반",
+          labelEn: "Furniture transport",
+          descKo: "출발지 상차부터 도착지 하차까지 전 과정 3D",
+          descEn: "End-to-end 3D moving with pickup & set-down",
           samePageHash: currentPage === "home",
         },
         {
@@ -171,17 +163,9 @@ export default function HeaderNav({
       id: "hardware",
       labelKo: "하드웨어",
       labelEn: "Hardware",
-      href: detailHref("#handling"),
+      href: detailHref("#design"),
       samePageHash: currentPage === "detail",
       items: [
-        {
-          href: detailHref("#handling"),
-          labelKo: "무설치 인수와 자체 상하차",
-          labelEn: "Pickup and self-loading",
-          descKo: "가구별 트럭 조합과 정전 시험",
-          descEn: "Truck fit and power-loss tests",
-          samePageHash: currentPage === "detail",
-        },
         {
           href: detailHref("#design"),
           labelKo: "운반체·전장 설계",
@@ -194,8 +178,8 @@ export default function HeaderNav({
           href: detailHref("#parts"),
           labelKo: "부품·견적",
           labelEn: "Parts & cost",
-          descKo: "이전 구성의 조달 단가표 · R3 제외",
-          descEn: "Earlier bill of materials, excluding R3",
+          descKo: "들소 1세트 BOM 구성 및 조달 단가표",
+          descEn: "Per-set BOM parts breakdown & cost table",
           samePageHash: currentPage === "detail",
         },
         {

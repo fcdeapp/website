@@ -871,10 +871,6 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
       </div>}
     </details>;
   return <div className={m.move} ref={panel} role="region" aria-label={t("이사 전 과정","Full move")} tabIndex={-1}>
-    <div className={m.oldConfig} data-old-config="">
-      <span>{t("이전 설계 예시입니다. 보호틀이나 끈을 미리 장착한 조건이 포함됩니다.","Earlier design. These routes include pre-fitted frames or restraints.")}</span>
-      <a href="#auto-pickup">{t("사전 장착 없는 인수 시험 보기","See pickup without preparation")} ↗</a>
-    </div>
     {phase==="idle"&&<FurniturePicker {...{from,to,en}} selected={product} truck={vehicles.truck} change={selectCargo}/>}
     <div className={m.moveSurface} data-move-phase={phase} data-player-state={playerState}
       data-city-present={cityReady&&!cityUnavailable} data-city-unavailable={cityUnavailable}>

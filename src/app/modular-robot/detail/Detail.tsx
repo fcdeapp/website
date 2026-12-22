@@ -8,7 +8,6 @@ import {options,parts,channels,boards} from "./sources";
 import {estimate,energy,type Edits} from "./math";
 import HeaderNav from "../_components/HeaderNav";
 import AssemblyGuide from "./AssemblyGuide";
-import DirectHandling from "./DirectHandling";
 import HandlingReview from "./HandlingReview";
 import DesignReview from "./DesignReview";
 import s from "../robot.module.css";
@@ -85,7 +84,7 @@ export default function Detail(){
       ].map(([label,v])=>[plan,"",label,"","","KRW","",v]),
       [sheet.rates.date,"",t("ECB 비교환율","ECB reference rates"),"","","","",t("서울 도착 실구매액 미확정","Delivered price to Seoul unconfirmed"),"","",sheet.rates.link],
       ...(lightweight?[[sheet.date,"H11",t("판매처 단종: 대체품·성능 미확정","Discontinued at supplier; replacement and performance unconfirmed")]]:[]),
-      [sheet.date,t("1.2.6 가격표 기준 · 1.2.8 추가 전장과 DF-1 독립 전원, 1.2.10 가드 센서·카메라 추가분, 1.2.13-a H1 자율 체결 기구·스트랩·소켓, R1 변경과 R2·R3 모듈, 가공 변경, 외주 조립, 시험과 인증 비용 별도","1.2.6 estimate. Excludes 1.2.8 electronics, DF-1 power, 1.2.10 guard sensor/camera additions, 1.2.13-a H1 autonomous rigging hardware, R1 revisions and R2 and R3 modules, machining changes, outsourced assembly, testing and certification.")],
+      [sheet.date,t("1.2.6 가격표 기준 · 1.2.8 추가 전장과 DF-1 독립 전원, 1.2.10 가드 센서·카메라 추가분, 1.2.13-a H1 자율 체결 기구·스트랩·소켓, R1 변경과 R2 모듈, 가공 변경, 외주 조립, 시험과 인증 비용 별도","1.2.6 estimate. Excludes 1.2.8 electronics, DF-1 power, 1.2.10 guard sensor/camera additions, 1.2.13-a H1 autonomous rigging hardware, R1 revisions and R2 modules, machining changes, outsourced assembly, testing and certification.")],
     ];
     const content=fields.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(",")).join("\r\n");
     const a=document.createElement("a");
@@ -124,13 +123,12 @@ export default function Detail(){
               {sheet.plans.map(p=><option key={p.id} value={p.id}>{p.id} · {options[p.id][+en]}</option>)}
             </select>
           </label>
-          <small>{sheet.date} · {t("v1.2.6 기준 · R1 변경분과 R2·R3 모듈 별도 · 도착가 미확정","v1.2.6 base · R1, R2 and R3 excluded · Delivery total unconfirmed")}</small>
+          <small>{sheet.date} · {t("v1.2.6 기준 · R1 변경분과 R2 모듈 별도 · 도착가 미확정","v1.2.6 base · R1 and R2 excluded · Delivery total unconfirmed")}</small>
         </div>
         <Image priority unoptimized src={images+"view-set_S.webp"} alt={t("레일 두 개를 받치는 구동 모듈 네 대","Four drive pods under two load rails")} width={1500} height={1000}/>
       </section>
-      <DirectHandling en={en}/>
-      <HandlingReview en={en}/>
       <DesignReview en={en}/>
+      <HandlingReview en={en}/>
       <section id="parts">
         <div className={c.heading}>
           <h2>{t("부품별 견적","Parts and sourcing")}</h2>

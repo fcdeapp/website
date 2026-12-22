@@ -191,11 +191,11 @@ export function CargoNotes({from,to,en,product,truck,ladder}:Pair&{en:boolean;pr
   return <details className={m.disclosure}>
     <summary><span>{t("경로와 시험 조건","Route and trial notes")}</span><Plus size={18} aria-hidden="true"/></summary>
     <div className={m.notes}>
-    <p><b>{t("이전 설계 R2 · 체결과 자체 상하차","Earlier R2 · restraints and self-loading")}</b> · {product.code} · {product.kg} kg</p>
+    <p><b>{t("들소 R2 · 체결과 자체 상하차","Deulso R2 · restraints and self-loading")}</b> · {product.code} · {product.kg} kg</p>
     {result&&<p data-r2-stats={product.id}>
       {t("유지 장력 한 줄","Holding tension per band")} {result.tension.toFixed(1)} N · {t("핀 반력","Pin load")} {result.pin.toFixed(1)} N · {t("받침 추가 하중","Added pad load")} {result.padDelta.toFixed(1)} N<br/>
-      <a href={`/modular-robot/detail/${en?"?lang=en":""}#handling-r2`}>{t("R2 구조와 고장 시험 보기","R2 design and fault tests")} ↗</a></p>}
-    <p>{t("이전 R2 시험은 보호틀과 가이드가 이미 장착된 상태에서 시작했습니다. 풀리와 구동선이 끝쇠를 밀고 당기며, 잠금핀이 힘을 받는지 확인한 뒤 조입니다. 바닥에 내려놓은 다음 장력을 풀고 회수합니다. H1은 인수 위치를 확인합니다.","This earlier R2 trial started with the protective frame and guides already attached. A pulley drives the tongue through a separate cord. The reel tensions the band after the latch carries load. Rewinding starts after set-down. H1 checks pickup alignment.")}</p>
+      <a href={`/modular-robot/detail/${en?"?lang=en":""}#handling`}>{t("R2 구조와 고장 시험 보기","R2 design and fault tests")} ↗</a></p>}
+    <p>{t("보호틀과 가이드를 미리 장착합니다. 풀리와 구동선이 끝쇠를 밀고 당기며, 잠금핀이 힘을 받는지 확인한 뒤 조입니다. 바닥에 내려놓은 다음 장력을 풀고 회수합니다. H1은 인수 위치를 확인합니다.","The protective frame and guides are fitted first. A pulley drives the tongue through a separate cord. The reel tensions the band after the latch carries load. Rewinding starts after set-down. H1 checks pickup alignment.")}</p>
     <p>{t("두 줄을 0.38초 간격으로 구동했습니다. 받침 추가 하중은 체결 전보다 가구가 받침을 더 누르는 힘입니다. 끈은 가이드를 따르는 탄성 띠로, 처짐은 자중과 장력으로 계산했습니다. 상하차는 고정된 장력에서 시작하는 별도 시험입니다. 실제 제품의 허용 압력은 확인 전입니다.","The two drives start 0.38 s apart. Added pad load measures the extra compression relative to the untensioned case. The guided elastic bands sag under their own weight. A separate transfer test starts with the straps under preload. Product pressure limits remain unknown.")}</p>
     <p>{t("U자 모듈은 차체를 감싸 네 곳에 결합합니다. 적재함에 닿은 좌우 롤러에 하중이 실리면 앞다리부터 차례로 회수합니다. 빈 모듈과 적재 시험은 각각 평탄한 지면과 정차한 차량에서 수행했습니다. 빈 모듈은 4배속입니다.","The U-shaped loader engages four sockets. It lifts each wheel pair only after the cargo-floor rollers take load. Empty and loaded runs use separate flat-ground tests and a stationary vehicle. Empty motion plays at 4×.")}</p>
     <p>{t("받침 힘은 옆 가이드를 뺀 네 곳의 접촉력 중 최솟값입니다. 트럭 문을 미리 열고 작업 공간을 비워 둔다고 가정합니다. 문 개폐와 실내 이동은 설명용이며 운송 중 화물 고정과 도로 주행은 이 시험에 포함하지 않았습니다. 전 구간 자율주행 성공 수에는 포함되지 않습니다.","The minimum is taken across the four bottom pads, excluding side guides. The doors are opened and the work zone is cleared in advance. Door motion and indoor movement are illustrations. Road restraint and driving were not tested. No complete autonomous trip is claimed.")}</p>
@@ -360,7 +360,7 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
           <div>{en?product.en:product.ko} <i/> {product.kg} kg</div>
           <b>{isMap?label(from,en)+" → "+label(to,en):label(shown,en)} · {currentLabel}</b>
         </div>
-        <div className={v.badge}>{isSite?t("외관","Exterior")+" "+exteriorVersion(shown):isMap?t("서울 경로","Seoul route"):physical?t("R2 · 사전 장착","R2 · pre-fitted"):ladderShot?t("빈 적재판","Empty tray"):t("이전 동작 예시","Earlier illustration")}</div>
+        <div className={v.badge}>{isSite?t("외관","Exterior")+" "+exteriorVersion(shown):isMap?t("서울 경로","Seoul route"):physical?t("R2 물리 모형","R2 physics"):ladderShot?t("빈 적재판","Empty tray"):t("동작 예시","Illustration")}</div>
         {reading&&<MechanismReadout en={en} r={reading}/>}
         {interrupted&&<div className={v.breakCard} role="status">
           <b>{t("창과 지상 사이 인계 미검증","No verified window transfer")}</b>

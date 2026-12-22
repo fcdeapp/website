@@ -1,6 +1,5 @@
 // Keep a single request across viewers. A failed import may stay cached by URL.
 const modules={
-  pickup:"/modular-robot/handling-r3.js?v=3d2",
   journey:"/modular-robot/journey-viewer.js?v=r2b",
   trace:"/modular-robot/trial-v1225.js",
   study:"/modular-robot/study-v126.js?v=1226",

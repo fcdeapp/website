@@ -184,4 +184,3 @@ html:has(.intro) {scroll-padding-top:0}
   .stageHeading,.stageDescription {transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1)}
   .stageCopyInner {transition:opacity .26s ease,transform .38s cubic-bezier(.22,1,.36,1)}
 }
-.pickupAnchor{display:block;position:absolute;top:0;scroll-margin-top:var(--bar)}

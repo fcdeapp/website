@@ -84,8 +84,8 @@ export default function HandlingReview({en}:{en:boolean}){
         "The rollers support the loader inside. During unloading, it extends its legs and checks ground support before reversing farther. We also ran empty deployment and retrieval tests."),
       t("빈 모듈 왕복 시험","Empty round trips"),data.empty+" / "+(5-1)],
     cartridge:[t("이송부","Band drive"),t("모터가 끈의 끝쇠를 보냅니다","A driven tongue pays out the band"),
-      t("이전 R2 시험에서는 보호틀과 가이드가 이미 달려 있었습니다. 두 모터가 0.38초 간격으로 끝쇠를 보내고 권취기가 장력을 유지합니다. 끝쇠를 끌어 올리는 도중 동력이 끊기면 아래로 떨어질 수 있습니다.",
-        "In R2 the protective frames and guides were already fitted. Two drives start 0.38 s apart, with reel tension during feed. A rising tongue can fall if power is lost."),
+      t("보호틀과 가이드를 미리 장착합니다. 두 모터가 0.38초 간격으로 끝쇠를 보내고 권취기가 장력을 유지합니다. 끝쇠를 끌어 올리는 도중 동력이 끊기면 아래로 떨어질 수 있습니다.",
+        "Protective frames and guides are fitted in advance. Two drives start 0.38 s apart, with reel tension during feed. A rising tongue can fall if power is lost."),
       t("TV용 끝쇠 낙하량 · 무제동 0.25초","TV tongue drop · 0.25 s unbraked"),drop(47,"free")+" mm"],
     track:[t("모서리","Guide"),t("보호틀을 따라 위를 건넙니다","A guided path over the load"),
       t("모서리 받침이 끈을 가구에서 띄웁니다. 위쪽 자유 구간은 끈의 무게와 장력으로 처짐을 계산합니다. 가이드 이탈, 꼬임과 실제 표면의 마찰은 추가 검증이 필요합니다.",
@@ -97,13 +97,12 @@ export default function HandlingReview({en}:{en:boolean}){
       t("65형 TV · 핀 한 곳의 유지 반력","65-inch TV · Holding force per pin"),n(v.pin)+" N"]
   };
   const [label,title,caption,measure,value]=tabs[view];
-  return <section id="handling-r2" data-r2-review={data.revision} className={s.review} aria-labelledby="handling-r2-title">
+  return <section id="handling" data-r2-review={data.revision} className={s.review} aria-labelledby="handling-title">
     <div className={s.heading}>
       <div><p>DEULSO &nbsp; / &nbsp; U0 &nbsp; / &nbsp; {data.revision}</p>
-        <h2 id="handling-r2-title">{t("이전 설계 · 보호틀을 붙인 체결 시험","Earlier design · pre-fitted restraints")}</h2></div>
-      <span>{t("사전 장착 조건 · 과거 기록","Archive · pre-fitted hardware")}</span>
+        <h2 id="handling-title">{t("가구 체결과 자체 상하차","Restraints and self-loading")}</h2></div>
+      <span>{t("구간별 물리 모형 · 실물 검증 전","Segment simulations · Hardware untested")}</span>
     </div>
-    <p className={s.archive}>{t("이 기록은 사람이 보호틀과 끈을 준비하는 과정을 제외했습니다. 새 자동 인수 설계에는 이 장치를 사용하지 않습니다.","These older tests omitted the work of fitting frames and preparing bands. The new pickup system uses neither.")} <a href="#handling">{t("현재 설계 보기","Current design")} ↑</a></p>
     <div className={s.choices} role="group" aria-label={t("상하차와 체결 구조","Loading and restraint views")}>
       {order.map(k=><button type="button" key={k} data-r2-part={k} aria-pressed={k===view} onClick={()=>select(k)}>{tabs[k][0]}</button>)}
     </div>

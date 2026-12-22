@@ -77,5 +77,3 @@
 .traceColumn span{width:60px;text-align:right}
 .traceColumn small{font-size:12px;display:block;color:#555c63;margin:7px 0 0;line-height:1.6}
 @media(max-width:775px){.dropPlot{grid-template-columns:1fr;gap:22px}.dropValue{font-size:13px}.traceColumn svg{font-size:12px}}
-.review .archive{font-size:15px;line-height:1.75;margin:18px 0;color:#535860;word-break:keep-all}
-.review .archive a{font-weight:550;color:#23272c;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
