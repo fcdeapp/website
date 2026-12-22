@@ -177,3 +177,44 @@ test("Support and fault evidence stays separated from full journey claims",()=>{
    if(arm.arm==="free")assert(Math.min(...values)<0&&values[50]>150);
  }
 });
+
+test("Four bottom readings exclude the back guides, including every tilted case",async()=>{
+ const {loads,truckFits,packageSize,handling,recorded}=await entries();
+ let sealed=0,flex=0;
+ for(const product of loads)for(let j=0;j<5;j++){
+   if(!truckFits(packageSize(product),j))continue;
+   const tilted=[3,10,89].includes(product.id);
+   const {loaded,empty}=handling(product.id,j),source=recorded.van[product.id+"-"+j];
+   assert.equal(empty.at(empty.start).padMin,null);
+   assert(source.minN>0);
+   for(const key of ["approach","front_fold","advance","park_hold","rear_return","unmate"]){
+     const t=loaded.at(loaded.phase[key]+.02);
+     assert(t.padMin>=source.minN-1.06&&t.padMin>0);
+     assert.equal(t.capMm.length,tilted?4:0);
+     assert(Number.isFinite(t.caseMm)&&Math.abs(t.caseMm)<1.5);
+     if(tilted)assert(t.capMm.every(q=>q<0&&q>-1.5));
+   }
+   if(tilted)flex++;
+   sealed++;
+ }
+ assert.equal(flex,9);assert.equal(sealed,32);
+ const {seats,stopped}=review;
+ assert.equal(seats.swappedPairs,11);assert.equal(seats.priorLost,4);
+ assert.equal(seats.allLoaded,46);assert(seats.minimumN>0&&seats.maxStrokeMm<1.5);
+ assert.deepEqual(seats.settling.map(s=>s.fourInContact),[32,36]);
+ assert.equal(stopped.noContact+stopped.probeContact+stopped.bypassCrash,46);
+ assert(stopped.includesGrade);
+});
+test("Local shaft feedback and unsupported spans have independent denominators",()=>{
+ const {axis,freeSpan}=review;
+ assert.equal(axis.local2ms,11);assert(axis.peakTorqueNm<.145&&axis.peakTravelErrorMm<.2);
+ for(const [lag,ok] of [[.5,2],[2,2],[4,1],[12,0]]){
+   const rows=axis.comparisons.filter(s=>s.lagMs===lag);
+   assert.equal(rows.length,2);
+   assert.equal(rows.filter(s=>s.prior==="OK").length,lag===.5?2:0);
+   assert.equal(rows.filter(s=>s.local==="OK").length,ok);
+ }
+ assert.equal(freeSpan.trials,15);
+ assert.deepEqual(freeSpan.rows.map(s=>s.touchesAtLowTension),[false,true,true]);
+ assert(freeSpan.rows.every(a=>a.transientMaxMm>a.settledMm&&a.settledMm>0));
+});

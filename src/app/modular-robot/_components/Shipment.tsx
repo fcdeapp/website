@@ -23,7 +23,7 @@ type Pair={from:string;to:string};
 const exteriorVersion=(site:string)=>siteDisplay.sites[site as keyof typeof siteDisplay.sites].version;
 type Chapter={action:string;time:number;seconds:number;side:0|1};
 type Reading={stage:string;bands:{state:string;pulley:number;torque:number;pin:number;payout:number;tension:number;reaction:number;sag:number;locked:boolean;compression:number;reactionFloor:number;deflection:number}[];
-  ground:number;deck:number;stroke:number;left:number;right:number;active:boolean};
+  ground:number;deck:number;stroke:number;padMin:number|null;left:number;right:number;active:boolean};
 type Info={statusAt:(time:number)=>Reading;chapters:Chapter[];product:Product;duration:number;autonomousClaim:false};
 const products=[{id:0,en:"Bed",ko:"침대"},...items.products];
 const path="/modular-robot/journey/v1225/";
@@ -118,6 +118,9 @@ function MechanismReadout({en,r}:{en:boolean;r:Reading}){
       <div className={v.rail}><i style={{width:portion+"%"}}/></div>
       <div><b>{r.stage==="standby"?t("빈 모듈 · 4배속","Empty · 4×"):t("적재함 지지 비율","Truck share")+" "+portion.toFixed(0)+"%"}</b>
       <span>{t("기둥","Stroke")} {Math.max(0,Math.round(1000*r.stroke))} mm</span></div>
+      {r.stage==="handling"&&r.padMin!==null&&<div className={v.pressure} data-r2-pad="">
+        <b>{t("받침 4곳 중 최소","Lightest of 4 pads")}</b><span>{r.padMin.toFixed(1)} N</span>
+      </div>}
     </div>;
   }
   return null;
@@ -195,7 +198,7 @@ export function CargoNotes({from,to,en,product,truck,ladder}:Pair&{en:boolean;pr
     <p>{t("보호틀과 가이드를 미리 장착합니다. 풀리와 구동선이 끝쇠를 밀고 당기며, 잠금핀이 힘을 받는지 확인한 뒤 조입니다. 바닥에 내려놓은 다음 장력을 풀고 회수합니다. H1은 인수 위치를 확인합니다.","The protective frame and guides are fitted first. A pulley drives the tongue through a separate cord. The reel tensions the band after the latch carries load. Rewinding starts after set-down. H1 checks pickup alignment.")}</p>
     <p>{t("두 줄을 0.38초 간격으로 구동했습니다. 받침 추가 하중은 체결 전보다 가구가 받침을 더 누르는 힘입니다. 끈은 가이드를 따르는 탄성 띠로, 처짐은 자중과 장력으로 계산했습니다. 상하차는 고정된 장력에서 시작하는 별도 시험입니다. 실제 제품의 허용 압력은 확인 전입니다.","The two drives start 0.38 s apart. Added pad load measures the extra compression relative to the untensioned case. The guided elastic bands sag under their own weight. A separate transfer test starts with the straps under preload. Product pressure limits remain unknown.")}</p>
     <p>{t("U자 모듈은 차체를 감싸 네 곳에 결합합니다. 적재함에 닿은 좌우 롤러에 하중이 실리면 앞다리부터 차례로 회수합니다. 빈 모듈과 적재 시험은 각각 평탄한 지면과 정차한 차량에서 수행했습니다. 빈 모듈은 4배속입니다.","The U-shaped loader engages four sockets. It lifts each wheel pair only after the cargo-floor rollers take load. Empty and loaded runs use separate flat-ground tests and a stationary vehicle. Empty motion plays at 4×.")}</p>
-    <p>{t("트럭 문을 미리 열고 작업 공간을 비워 둔다고 가정합니다. 문 개폐와 실내 이동은 설명용이며 운송 중 화물 고정과 도로 주행은 이 시험에 포함하지 않았습니다. 전 구간 자율주행 성공 수에는 포함되지 않습니다.","The doors are opened and the work zone is cleared in advance. Door motion and indoor movement are illustrations. Road restraint and driving were not tested. No complete autonomous trip is claimed.")}</p>
+    <p>{t("받침 힘은 옆 가이드를 뺀 네 곳의 접촉력 중 최솟값입니다. 트럭 문을 미리 열고 작업 공간을 비워 둔다고 가정합니다. 문 개폐와 실내 이동은 설명용이며 운송 중 화물 고정과 도로 주행은 이 시험에 포함하지 않았습니다. 전 구간 자율주행 성공 수에는 포함되지 않습니다.","The minimum is taken across the four bottom pads, excluding side guides. The doors are opened and the work zone is cleared in advance. Door motion and indoor movement are illustrations. Road restraint and driving were not tested. No complete autonomous trip is claimed.")}</p>
     <p>{t("운반 외곽","Carrier envelope")} · {[dims.x,dims.y,dims.z].map(f=>Math.ceil(f*1000)).join(" × ")} mm. {t("문과 승강기에 면당 25 mm의 여유를 둡니다. 창 인계가 필요한 곳은 검증 구간을 나눠 보여줍니다.","We allow 25 mm on each side of the door and car. A window handoff separates the upper and ground segments.")}</p>
     {[from,to].map((site,i)=>{
       if(!site)return null;

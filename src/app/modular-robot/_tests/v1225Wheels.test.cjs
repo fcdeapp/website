@@ -190,6 +190,18 @@ test('Both driven pilots seat in the two real receiver spaces without the restra
         const lower=bound(root.getObjectByName("portable-tray"));
         const upper=bound(box);
         const pad=bound(root.getObjectByName('protective-pad'));
+        if(bands){
+          // Both feed units and the two pin receivers must stay on the
+          // carrier. Merely raising the entire harness would also hide a clash.
+          for(const part of ["drive-base","catch-base"]){
+            const bases=straps.getObjectsByProperty("name",part);
+            assert.equal(bases.length,2);
+            for(const m of bases)assert.ok(Math.abs(bound(m).min.z-surface)<1e-6);
+          }
+          const guards=straps.getObjectsByProperty("name","edge-guard");
+          assert.equal(guards.length,4);
+          for(const g of guards)assert.ok(Math.abs(bound(g).min.z-upper.max.z)<1e-6);
+        }
         measure.skin=Math.max(measure.skin,Math.abs(upper.min.z-pad.max.z));
         if(!helper.visible||!bands)continue;
         if(bound(base).intersectsBox(lower))measure.adjacent++;

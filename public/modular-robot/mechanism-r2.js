@@ -80,14 +80,26 @@ function webbing(p,path,mat){
   const band=new T.Mesh(g,mat);
   band.castShadow=band.receiveShadow=true;band.frustumCulled=false;band.name='woven-web';p.add(band);
   let prev=null;
-  return (s,sag)=>{
-    if(prev&&prev.s===s&&prev.sag===sag)return;
-    prev={s,sag};let count=0;
+  return (s,sag,shift)=>{
+    if(prev&&prev.s===s&&prev.sag===sag&&prev.shift===shift)return;
+    prev={s,sag,shift};let count=0;
     for(let i=0;i<N;i++){
       const k=path.knots[i];
-      const [y,z]=path.at(Math.min(k,s),s,sag);
+      const at=Math.min(k,s);
+      const [y,z]=path.at(at,s,sag);
+      // The carriage runs on the unloaded rails. The protective saddles
+      // settle with the article. Both lower tangencies stay on the tray.
+      const leg=path.enter-.018*half;
+      const seated=Math.min(1,at/leg,(path.length-at)/leg);
+      const span=Math.min(path.leave-path.enter,Math.max(.00005,s-path.enter));
+      const u=Math.min(1,Math.max(0,(at-path.enter)/span));
+      const turn=Math.min(1,Math.max(0,(s-path.leave)/(.018*half)));
+      const front=s<=path.enter?Math.min(1,Math.max(0,(s-at)/.015)):
+        s<=path.leave?1-u:
+        s<path.leave+.018*half?1-u*(1-turn):1;
+      const fit=Math.min(1,Math.max(0,(s-at)/.01));
       if(i&&path.knots[i-1]<s)count+=18;
-      for(let j=0;j<4;j++){const a=12*i+j*3;v[a+1]=y;v[a+2]=z;}
+      for(let j=0;j<4;j++){const a=12*i+j*3;v[a+1]=y;v[a+2]=z+shift*seated*front*fit;}
     }
     g.setDrawRange(0,count);band.visible=count>0;
     g.attributes.position.needsUpdate=true;
@@ -164,6 +176,7 @@ export function poweredStraps(kit,tilt,d){
   const {metal,edge,black,enamel,orange,box,disk}=tools(kit);
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.84,side:T.DoubleSide});
   const frame=sub(tilt,'restraints'),path=strapPath(d);
+  const protector=sub(frame,'pressure-bridges');
   const belts=signs.map((sign,i)=>{
     const g=sub(frame,'strap-'+i,[sign*.312*d.along,0,0]);
     const h=d.h,b=d.across/2;
@@ -256,7 +269,10 @@ export function poweredStraps(kit,tilt,d){
     }
     box(grip,[0,.0085,0],[.022,.00277,.005],orange,'band-anchor');
     const belt=webbing(g,path,mat),haul=pullLoop(g,grip,path,d,{box,disk,metal,edge,black,enamel,orange});
-    return state=>{
+    const moving=new Set(['edge-guard','guard-cheek','contact-saddle','saddle-seat','shoe-rib','saddle-liner']);
+    const shoulders=g.children.filter(m=>moving.has(m.name)).map(m=>[m,m.position.z]);
+    return (state,shift)=>{
+      for(const [m,z0] of shoulders)m.position.z=z0+shift;
       const {s,pin,payout,sag}=state;
       const [y,zz,alpha]=path.at(s,s,sag);
       grip.position.set(0,y-.010*Math.cos(alpha),zz+.010*Math.sin(alpha));grip.rotation.x=-alpha;
@@ -267,20 +283,27 @@ export function poweredStraps(kit,tilt,d){
       const full=Math.sqrt(.008**2+.00023*(path.length+.19)/(.91*Math.PI));
       rewind(radius);
       reel.rotation.x=2*Math.PI*(full-radius)*.91/.00023;
-      haul(state.pulley);belt(s,sag);
+      haul(state.pulley);belt(s,sag,shift);
       g.userData.readout=state;
     };
   });
   if(d.id===47){
     // Spreader ends rest on the case rails, away from the OLED face.
     for(const sx of signs)for(const sy of signs){
-      box(frame,[sx*(d.along/2+.006),sy*(d.across/2-.014),0],
+      box(protector,[sx*(d.along/2+.006),sy*(d.across/2-.014),0],
         [.012,.026,d.h],edge,'case-upright');
     }
-    for(const sy of signs)box(frame,[0,sy*(d.across/2-.017),d.h/2+.003],
+    for(const sy of signs)box(protector,[0,sy*(d.across/2-.017),d.h/2+.003],
       [d.along+.024,.028,.006],edge,'case-bridge');
   }
-  return p=>belts.forEach((set,i)=>set(p.straps[i]));
+  return p=>{
+    // Webbing station translation is measured relative to the braked tray.
+    // Locked transport uses the incline pose of the already secured package.
+    const shift=p.special==='webbing'?-p.straps[0].deflection:0;
+    frame.position.z=-shift;
+    protector.position.z=shift;
+    belts.forEach((set,i)=>set(p.straps[i],shift));
+  };
 }
 
 

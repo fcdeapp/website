@@ -1,7 +1,7 @@
 // Room motion remains illustrative. Only the designated bench segments
 // below read motor, contact and strap traces. These are not route trials.
 import {TOP,BAY,BERTH,REAR,ROOM,REST,CARRY,STAGE_GAP,MID,PARK,packageSize,truckFits,liftFit} from './fit-r2.js?v=r2';
-import {handling} from './handling-r2.js?v=r2';
+import {handling} from './handling-r2.js?v=r2b';
 export * from './fit-r2.js?v=r2';
 const LIFT_DOCK=7.70;
 const half=Math.PI/2;

@@ -203,6 +203,9 @@ def assemble():
     assert sha(assets['records-r2.js'])==handling['recordSHA256']
     assert sha(assets['key-r2.js'])==handling['keysSHA256']
     assert all(len(a['downEvery5ms'])==51 for a in handling['gravity'])
+    assert handling['seats']['allLoaded']==46 and handling['seats']['minimumN']>0
+    assert len(handling['axis']['comparisons'])==8 and handling['axis']['local2ms']==11
+    assert handling['freeSpan']['trials']==15
     assert not handling['autonomousJourney'] and not handling['hardwareTest']
     for svg in ('v123/seoul.svg','v124/seoul-north.svg','v124/seoul-south.svg'):
         assets['journey/'+svg]=(ROOT/'journey'/svg).read_bytes()

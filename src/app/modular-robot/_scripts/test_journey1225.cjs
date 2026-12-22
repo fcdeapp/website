@@ -213,6 +213,13 @@ async function run(){
       }
       if(/^(deploy|couple|raiseRig|load|rearSupport|unload|legsBack|legsFront|setDown|retrieve)$/.test(name)){
         assert.equal(await frame.locator('[data-r2-transfer]').count(),1);
+        const pads=frame.locator('[data-r2-pad]');
+        if(name==="deploy"||name==="retrieve")assert.equal(await pads.count(),0);
+        else{
+          const force=await pads.locator("span").innerText();
+          assert(/^\d+[.]\d N$/.test(force)&&parseFloat(force)>0,"invalid contact minimum "+force);
+          record[name+"_padN"]=parseFloat(force);
+        }
       }
       if(name==="road"){
         const credits=page.locator("[data-move-credits]");

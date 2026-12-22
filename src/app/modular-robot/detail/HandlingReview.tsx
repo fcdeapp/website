@@ -8,10 +8,13 @@ import s from "./designReview.module.css";
 
 const base="/modular-robot/journey/handling-r2/";
 const order=["travel","key","transfer","aboard","cartridge","track","pin"] as const;
-const {matrix,nominalPeaks,stopped,lines}=data;
+const {matrix,nominalPeaks,stopped,lines,axis,seats,freeSpan}=data;
 const n=(x:number)=>x.toFixed(1);
 const drop=(id:number,arm:string)=>n(data.gravity.find(r=>r.pid===id&&r.arm===arm)!.downMm);
 const v=lines["47"],w=lines["42"];
+const sag=(id:number)=>freeSpan.rows.find(r=>r.id===id)!;
+const response=(lag:number)=>axis.comparisons.filter(x=>x.lagMs===lag&&x.local==="OK").length;
+const transient=(dt:number,gap=120)=>n(seats.initialPeakStudy.find(a=>a.gapUm===gap&&a.dtUs===dt)!.peakN);
 type View=typeof order[number];
 
 function TipDrop({en}:{en:boolean}){
@@ -129,8 +132,8 @@ export default function HandlingReview({en}:{en:boolean}){
       <TipDrop en={en}/>
       <div className={s.findings}>
         <div><h3>{t("두 풀리의 응답 지연","Drive latency")}</h3>
-          <p>{t(`기본 조건에서 풀리 한 곳의 최대 요구 토크는 ${data.cord.maxDemandNm.toFixed(3)} N·m였습니다. TV와 워시타워에서 명령을 0.5 ms 늦추면 두 건 모두 완료했지만 2·4·12 ms로 늦추면 여섯 건 모두 중단됐습니다.`,
-             `Peak nominal demand was ${data.cord.maxDemandNm.toFixed(3)} N·m per pulley. Both the TV and WashTower finished with a 0.5 ms delay. All six runs at 2, 4 and 12 ms stopped.`)}</p></div>
+          <p>{t(`기존 제어에서 풀리 한 곳의 최대 요구 토크는 ${data.cord.maxDemandNm.toFixed(3)} N·m였습니다. TV와 워시타워에서 명령을 0.5 ms 늦추면 두 건 모두 완료했지만 2·4·12 ms로 늦추면 여섯 건 모두 중단됐습니다.`,
+             `Original peak nominal demand was ${data.cord.maxDemandNm.toFixed(3)} N·m per pulley. Both the TV and WashTower finished with a 0.5 ms delay. All six runs at 2, 4 and 12 ms stopped.`)}</p></div>
         <div><h3>{t("적재함 높이 변화","Truck suspension")}</h3>
           <p>{t(`적재함이 아래위로 움직이는 모형에서 기존 제어는 ${data.heave.before} / ${data.heave.pairs}건을 마쳤습니다. 거리 센서 두 개로 수평을 맞추고 하중을 서서히 넘기자 ${data.heave.after} / ${data.heave.pairs}건이 완료됐습니다. TV와 워시타워에 각각 세 가지 강성을 가정했습니다. 실제 차량의 강성은 모릅니다.`,
              `On a vertically compliant floor, ${data.heave.before} of ${data.heave.pairs} trials finished before the change and ${data.heave.after} after adding two range gauges and gradual load transfer. We assumed three stiffnesses each for the TV and WashTower. The truck was not measured.`)}</p></div>
@@ -143,6 +146,24 @@ export default function HandlingReview({en}:{en:boolean}){
         <div><h3>{t("승강축 정지 유지","Post retention")}</h3>
           <p>{t("같은 여섯 상태에서 승강축 제동 지연을 바꿨습니다. 1.8초 관찰 기준을 충족한 횟수입니다.","We varied brake delay from six matched states. Counts show retention over 1.8 s.")}</p>
           {data.brakeLoss.map(a=><p key={a.brake}>{a.brake==="free"?t("제동 없음","Unbraked"):a.brake} · {a.retained} / {a.total}</p>)}</div>
+        <div data-r2-encoder=""><h3>{t("모터 축에서 속도 보정","Local shaft control")}</h3>
+          <p>{t(`모터 축에서 직접 속도를 보정하자 외부 명령이 2 ms 늦어져도 ${axis.local2ms}개 구성이 체결과 해제를 마쳤습니다. TV와 워시타워 중 4 ms에선 ${response(4)}개, 12 ms에선 ${response(12)}개가 완료했습니다. 17비트 회전 센서와 0.25 ms 제어 주기를 가정했습니다.`,
+            `With local shaft feedback, all ${axis.local2ms} configurations finished at 2 ms command delay. Of the TV and WashTower, ${response(4)} finished at 4 ms and ${response(12)} at 12 ms. This assumes a 17-bit encoder and a 0.25 ms local loop.`)}</p></div>
+        <div data-r2-support=""><h3>{t("매트리스 하중 분산","Uneven mattress support")}</h3>
+          <p>{t(`매트리스를 세운 ${seats.priorLost}건에서 고정 받침 두 곳이 약 ${(seats.priorLossMs/1000).toFixed(2)}초 동안 뜨면서 힘이 나머지 두 곳에 쏠렸습니다. 네 곳을 독립적으로 눌리게 바꾸자 같은 시험에서 최소 ${n(seats.mattressMinN)} N이 유지됐습니다. 받침 강성은 가정값입니다.`,
+            `In ${seats.priorLost} trials, two rigid pads lost contact with the upright mattress for ${(seats.priorLossMs/1000).toFixed(2)} s. Independent spring supports kept all four loaded with a minimum of ${n(seats.mattressMinN)} N in the matched runs. Stiffness is assumed.`)}</p></div>
+        <div><h3>{t("바닥에 닿는 순간","The first floor contact")}</h3>
+          <p>{t(`워시타워를 실은 장치가 바닥 위 0.12 mm에서 내려앉을 때 받침 합력의 최고값은 계산 간격 1 ms에서 ${transient(1000)} N, 0.25 ms에서 ${transient(250)} N이었습니다. 바닥에서 바로 시작하면 0.25 ms에서 ${transient(250,0)} N으로 줄었습니다. 허용 하중은 따로 측정해야 합니다.`,
+            `Starting the loaded WashTower rig 0.12 mm off the floor produced an initial pad peak of ${transient(1000)} N at 1 ms and ${transient(250)} N at 0.25 ms. With zero initial gap at 0.25 ms the peak dropped to ${transient(250,0)} N. Hardware limits require measurements.`)}</p></div>
+        <div data-r2-span=""><h3>{t("윗면에서 늘어지는 끈","Unsupported band span")}</h3>
+          <p>{t(`끈 윗부분을 32구간으로 나눠 중력에 따른 처짐을 따로 계산했습니다. 멈춘 뒤 TV는 ${sag(47).settledMm.toFixed(2)} mm, 워시타워는 ${sag(42).settledMm.toFixed(2)} mm, 침대 세트는 ${sag(3).settledMm.toFixed(2)} mm 처졌습니다. 장력이 0.1 N으로 낮아지자 뒤의 두 구성은 보호틀에 닿았습니다.`,
+            `A separate 32-element gravity test gave settled sag of ${sag(47).settledMm.toFixed(2)} mm for the TV, ${sag(42).settledMm.toFixed(2)} mm for the WashTower and ${sag(3).settledMm.toFixed(2)} mm for the bed set. At 0.1 N, the last two touched the protective plate.`)}</p></div>
+        <div><h3>{t("접촉을 확인한 범위","Checking four contacts")}</h3>
+          <p>{t(`왕복 ${seats.allLoaded}건에서 첫 0.25초가 지난 뒤 1 ms마다 네 곳의 힘을 각각 확인했습니다. 기본 32건과 편심·저마찰 4건, 적재함 처짐 10건을 포함합니다. 빈 장치는 제외했습니다. 영상은 25 ms 간격 기록과 동작 전환점 사이를 보간합니다.`,
+            `We checked each bottom contact every 1 ms from 0.25 s on in ${seats.allLoaded} loaded cycles. These cover 32 standard, four stress and 10 loaded suspension cases. Playback interpolates 25 ms snapshots and phase changes.`)}</p></div>
+        <div><h3>{t("센서와 핀을 점검하는 순서","Checking engagement")}</h3>
+          <p>{t("핀을 끼운 뒤 이송 모터의 힘을 빼고 핀 반력이 5 N 이상인지 확인합니다. 확인이 끝나야 끈을 조입니다. 구동선 걸림과 풀리 마찰 저하를 넣은 네 건은 시험을 중단했습니다. 중단 이후의 하중 유지 여부는 미확인입니다.",
+          "The feed drive switches off after insertion. A pin reaction of at least 5 N permits tensioning. All four jam or low-traction checks tripped. Retention after a trip remains unverified.")}</p></div>
         <div><h3>{t("남은 검증","Open work")}</h3>
           <p>{t("준비된 보호틀과 정렬된 차량을 썼습니다. 보호틀 장착과 문 조작, 운송 중 고정, 연속 자율 이사와 실물 안전성은 검증 전입니다. R2 비용은 이 페이지의 예산에 포함되지 않았습니다.","Trials start with fitted guides and aligned vehicles. Fitting, door operation, road restraints, complete autonomous moves and physical safety remain unverified. R2 costs are excluded above.")}</p>
           <p><a href={base+"review.json"} download>{t("시험 요약 내려받기","Download test summary")} (JSON)</a></p></div>
