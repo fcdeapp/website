@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { popPanel } from "./Motion";
 import s from "./SimulationTrials.module.css";
+import Study1225 from "./Study1225";
 import Study1224 from "./Study1224";
 import Study1223 from "./Study1223";
 import HistoricalReview, {HistoricalStatus} from "./HistoricalReview";
@@ -49,6 +50,7 @@ export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
     ["stiffness-1e7",t("접촉 강성 10⁷ N/m", "Contact stiffness 10⁷ N/m"), "1.16 s", "61 mm"],
   ];
   return <article className={s.trials}>
+    <Study1225 en={lang==="en"} archive />
     <Study1224 en={lang==="en"} archive />
     <Study1223 en={lang==="en"} archive />
     <header className={s.header}>

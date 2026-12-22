@@ -129,8 +129,8 @@ if args.tiles:
 
     svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700">',
          '<title>Seoul · OpenFreeMap © OpenMapTiles · © OpenStreetMap contributors (ODbL)</title>',
-         '<rect width="1400" height="700" fill="#eef0ea"/>']
-    for layer,color in [("forest","#d5e4d2"),("park","#c5ddc9"),("street","#fff"),("river","#a7d2e1"),("avenue","#fff")]:
+         '<rect width="1400" height="700" fill="#eeeef0"/>']
+    for layer,color in [("forest","#dbdce1"),("park","#c8cdd5"),("street","#fff"),("river","#b6ccde"),("avenue","#fff")]:
         geoms=layers[layer]
         if layer in ("street","avenue"):
             g=linemerge([line for p in geoms for line in getattr(p,"geoms",[p])

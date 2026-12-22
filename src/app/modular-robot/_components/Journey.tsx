@@ -148,7 +148,7 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
       <div className={c.stageTools}>
         <div className={c.stageDescription} data-move-intro-copy aria-hidden={introHidden}>
           <div className={c.stageCopyInner}>
-            <p>{t("출발지와 도착지를 고르면 장비 조립과 끈 체결부터 가구를 내려놓기까지의 장면을 볼 수 있습니다.","Choose the pickup and destination sites to see the move from assembly and strap fastening through to set-down.")}</p>
+            <p>{t("가구와 두 단지를 고르세요. 인양부터 차량 이동과 도착지 배치까지 장면별로 살펴볼 수 있습니다.","Pick a load and two sites to follow each step from lifting to placement.")}</p>
           </div>
         </div>
         <div className={c.stageControls}>
@@ -166,8 +166,8 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
           </details>
           <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
             <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-            <p>{t("전 과정에서 조립과 끈 체결, 침대 반출, 차량 이동, 도착지 배치 장면을 볼 수 있습니다. 기록과 예시의 적용 범위는 ‘경로와 시험 조건’에 나옵니다. 상·하차 3D와 실시간 시험에서는 개별 작업을 더 자세히 살펴볼 수 있습니다.","Full move shows assembly, strap fastening, bed pickup, road transport and placement. Route and trial notes describe which records and illustrations the replay uses. Pickup & Drop 3D and Live trial give a closer look at individual tasks.")}</p>
-            <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지 입체도","Site overviews")} 0.5.7 · {t("출입구","Entrances")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
+            <p>{t("침대는 체결과 인양 기록을 사용합니다. 다른 10종은 가구 치수에 따라 승강기와 창을 선택하는 동작 예시입니다. 기록과 예시의 적용 범위는 ‘경로와 시험 조건’에 나옵니다. 상·하차 3D와 실시간 시험에서는 개별 작업을 더 자세히 살펴볼 수 있습니다.","Bed playback includes fastening and lifting records. The other ten items illustrate lift or window transfers based on dimensions. Route and trial notes describe which records and illustrations the replay uses. Pickup & Drop 3D and Live trial give a closer look at individual tasks.")}</p>
+            <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("단지 외관과 조경","Site exteriors and landscaping")} 0.6.0 · {t("이전 진입로","Legacy driveways")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
           </Help>
         </div>
       </div>
@@ -294,7 +294,7 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
     if (!script) {
       script = document.createElement("script");
       script.type = "module";
-      script.src = "/modular-robot/journey-viewer.js?v=1220&fix=arrival";
+      script.src = "/modular-robot/journey-viewer.js?v=1225&fix=arrival";
       script.dataset.journeyViewer = "true";
       script.onerror = () => {script?.remove();failed();};
       document.body.append(script);

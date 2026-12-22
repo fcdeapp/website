@@ -1,0 +1,316 @@
+"use client";
+
+import {sceneModule} from "./sceneModule";
+import routeLimits from "../_data/routes060.json";
+import desk from "../_data/desk1225.json";
+import {createElement, useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
+import {createPortal} from "react-dom";
+import Image from "next/image";
+import {ArrowLeft,ArrowRight,ArrowUpDown,ChevronDown,Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
+import items from "../../../../public/modular-robot/journey/v1225/items.json";
+import {packageSize,liftFit,truckIDs,roof,STAGE_GAP} from "../../../../public/modular-robot/transfer-v1225.js";
+import {englishNames,koreanNames} from "./Truck122";
+import {names} from "../_data/siteNames";
+import s from "../robot.module.css";
+import m from "./move.module.css";
+import v from "./shipment.module.css";
+
+export type Product=(typeof items.products)[number];
+type Trial=(typeof items.trials)[keyof typeof items.trials];
+type Pair={from:string;to:string};
+type Chapter={action:string;time:number;seconds:number;side:0|1};
+type Info={chapters:Chapter[];product:Product;duration:number;autonomousClaim:false};
+const products=[{id:0,en:"Bed",ko:"침대"},...items.products];
+const path="/modular-robot/journey/v1225/";
+const clock=(v:number)=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0");
+const labels:Record<string,[string,string]>={
+  inspect:["H1 인수 위치 확인","H1 checks pickup"],
+  approach:["네 모듈 진입","Four modules approach"],
+  strap:["보호 끈 체결","Fasten restraints"],
+  raise:["받침대에서 인양","Lift off the support"],
+  unlock:["인수 받침 내리기","Lower the pickup stand"],
+  tilt:["운반 자세로 기울이기","Tilt into carrying position"],
+  door:["방문 통과","Room doorway"],
+  turn:["통로에 맞춰 회전","Turn for the passage"],
+  hall:["층 복도","Upper corridor"],
+  window:["개방한 창 통과","Prepared window"],
+  ladder:["사다리차로 내리기","Ladder descent"],
+  slide:["승강대로 인계","Transfer to the lift table"],
+  level:["적재함 높이 맞추기","Match the truck deck"],
+  request:["승강기 대기와 문 열림","Wait for the car to open"],
+  board:["승강기 탑승","Board the lift"],
+  close:["승강기 문 닫힘","Car doors close"],
+  lift:["지상층으로 하강","Descend to the lobby"],
+  open:["도착층 문 열림","Doors open at the landing"],
+  leave:["승강기 하차","Leave the lift"],
+  turnLobby:["승강장 회전","Turn on the landing"],
+  lobby:["로비 이동","Cross the lobby"],
+  turnDock:["통로 정렬","Line up with the exit"],
+  dock:["공동현관 통과","Building entrance"],
+  openTruck:["트럭 뒷문 열기","Open the rear doors"],
+  bridgeOut:["연결판 펼치기","Extend the bridge"],
+  load:["트럭 상차","Load the truck"],
+  secure:["적재 위치 고정","Secure the carrier"],
+  closeTruck:["트럭 뒷문 닫기","Close the rear doors"],
+  depart:["출발지에서 출차","Depart the loading bay"],
+  originStreet:["출발지 입구와 조경","Pickup approach"],
+  originSite:["출발 단지 전경","Pickup estate"],
+  road:["서울 도로 이동","Across Seoul"],
+  destinationSite:["도착 단지 전경","Delivery estate"],
+  destinationStreet:["도착지 입구와 조경","Delivery approach"],
+  arrive:["도착지 하역장 진입","Approach the unloading bay"],
+  positionTable:["하역 승강대 준비","Raise the receiving table"],
+  reopenTruck:["하차 준비","Open for unloading"],
+  release:["적재 고정 해제","Release the carrier"],
+  unload:["트럭 하차","Unload the truck"],
+  bridgeIn:["연결판 접기","Retract the bridge"],
+  shutTruck:["하차 후 뒷문 닫기","Close the empty truck"],
+  in_level:["반입 높이 맞추기","Match the receiving level"],
+  in_slide:["사다리차로 인계","Move onto the ladder tray"],
+  in_ladder:["사다리차로 올리기","Ladder ascent"],
+  in_lift:["목표층으로 상승","Ascend to the delivery floor"],
+  in_tilt:["원래 자세로 세우기","Restore the original orientation"],
+  support:["수령대 올리기","Raise the delivery stand"],
+  place:["가구 내려놓기","Set down the load"],
+  unstrap:["보호 끈 해제","Remove restraints"],
+  withdraw:["운반 모듈 회수","Withdraw all four modules"],
+  finish:["배치와 회수 확인","Check placement"]
+};
+const caption=(a:string,en:boolean,id:number)=>{
+  if(a==="in_tilt"&&id===10)return en?"Lay the mattress flat":"매트리스 눕히기";
+  const pair=labels[a]??labels[a.replace(/^(in|out)_/,"")];
+  return pair?.[en?1:0]??a;
+};
+const getEnd=(item:Product,key:string)=>liftFit(packageSize(item),items.lifts[key as keyof typeof items.lifts]);
+export const minimumTruck=(product?:Product)=>product?packageSize(product).minimumTruck:0;
+export const getProduct=(value:number)=>items.products.find(i=>i.id===value);
+const label=(key:string,en:boolean)=>names[key]?.[en?1:0]??"";
+
+export function FurniturePicker({en,selected,change,truck,from,to}:Pair&{en:boolean;selected?:Product;change:(id:number)=>void;truck:number}){
+  const strip=useRef<HTMLDivElement>(null);
+  const [reload,retry]=useState(false);
+  const t=(ko:string,english:string)=>en?english:ko;
+  const [more,setMore]=useState([false,false]);
+  const measure=useCallback(()=>{
+    const el=strip.current;
+    if(el)setMore([el.scrollLeft>3,el.scrollLeft+el.clientWidth<el.scrollWidth-3]);
+  },[]);
+  useEffect(()=>{
+    const el=strip.current;
+    if(!el)return;
+    const observer=new ResizeObserver(measure);
+    observer.observe(el);
+    const btn=el.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if(btn)el.scrollLeft=btn.offsetLeft+(btn.offsetWidth-el.clientWidth)/2;
+    return ()=>observer.disconnect();
+  },[measure]);
+  const step=(key:string)=>!key?t("단지 선택","Select site"):selected&&getEnd(selected,key).method==="window"?t("창·사다리차","Window"):t("승강기","Lift");
+  return <div className={v.inventory} data-product-picker>
+    <div className={v.pickerTitle}>
+      <div><strong>{t("옮길 가구","Choose a load")}</strong><span>{t("침대 외 10종","Bed + 10 items")}</span></div>
+      {(more[0]||more[1])&&<div>
+        {[0,1].map(i=><button key={i} type="button" disabled={!more[i]} aria-label={i?t("다음 가구","Next items"):t("이전 가구","Previous items")} onClick={()=>{
+          const el=strip.current;if(el)el.scrollBy({left:(i?1:-1)*el.clientWidth*.82,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
+        }}>{i?<ArrowRight size={16}/>:<ArrowLeft size={16}/>}</button>)}
+      </div>}
+    </div>
+    <div ref={strip} className={v.items} role="group" aria-label={t("가구 종류","Furniture type")} onScroll={measure}>
+      {products.map((i,n)=><button type="button" key={i.id} data-item-choice={i.id} aria-pressed={(selected?.id??0)===i.id} onClick={ev=>{
+        change(i.id);
+        const el=strip.current,b=ev.currentTarget;
+        if(el&&(b.offsetLeft<el.scrollLeft||b.offsetLeft+b.offsetWidth>el.scrollLeft+el.clientWidth))
+          el.scrollLeft=b.offsetLeft+(b.offsetWidth-el.clientWidth)/2;
+      }}>
+        <Image unoptimized alt="" loading="eager" src={path+"selector.webp"+(reload?"?retry=1":"")}
+          width={104} height={80} onError={()=>retry(true)} style={{objectPosition:(100*n/(products.length-1))+"% 50%"}}/>
+        <span>{en?i.en:i.ko}</span>
+      </button>)}
+    </div>
+    <div className={v.model} aria-live="polite">
+      <span>{selected?<><b>{en?selected.en:selected.ko}</b> · {selected.kg} kg · {selected.mm.join(" × ")} mm</>:<><b>{t("침대와 매트리스","Bed and mattress")}</b> · 68.96 kg</>}</span>
+      <span>{selected?<>{step(from)} → {step(to)} · {(en?englishNames:koreanNames)[truck]}</>:t("체결·인양 기록과 이송 예시","Recorded rigging and lift with an illustrated transfer")}</span>
+    </div>
+  </div>;
+}
+
+export function CargoNotes({from,to,en,product,truck,ladder}:Pair&{en:boolean;product:Product;truck:number;ladder:string}){
+  const t=(ko:string,english:string)=>en?english:ko;
+  const dims=packageSize(product);
+  const pilot=product.code==="F076"?desk.rows.find(v=>v.src===from&&v.dst===to):undefined;
+  const previous:Trial|undefined=items.trials[(from+"__"+to+"__"+product.code) as keyof typeof items.trials];
+  const oldStop:Record<string,string>={origin:t("출발 세대","pickup"),bring_in:t("장비 반입","bringing in the equipment"),truck:t("트럭","truck")};
+  return <details className={m.disclosure}>
+    <summary><span>{t("경로와 시험 조건","Route and trial notes")}</span><Plus size={18} aria-hidden="true"/></summary>
+    <div className={m.notes}>
+    <p><b>{t("동작 예시","Motion illustration")}</b> · {product.code} · {product.sku} · {product.kg} kg</p>
+    <p>{t("가구 모델과 네 모듈로 준비된 받침에서 인수해 수령대에 놓는 과정을 보여줍니다. 실내와 하역장은 설명용 공간입니다. 트럭에는 두께 40 mm의 탈착식 작업판을 가정합니다. H1의 단지 간 이동은 생략했습니다. 이 재생은 자율주행 성공 집계에 포함되지 않습니다.","Four modules pick up the model from a prepared stand and place it on a receiving stand. Rooms and bays illustrate the transfer. The truck uses an assumed 40 mm removable deck liner. H1 travel between sites is omitted. Playback contributes no autonomous successes.")}</p>
+    <p>{t("운반 외곽","Carrier envelope")} · {[dims.x,dims.y,dims.z].map(f=>Math.round(f*1000)).join(" × ")} mm. {t("문과 승강기에는 면당 25 mm의 여유를 둡니다. 맞지 않으면 창짝과 난간을 미리 분리한 창, 사다리차와 확장판을 가정합니다.","A 25 mm margin per side is used for openings and lift cars. If space is insufficient, the example assumes a cleared window, a ladder truck and an extension tray.")}</p>
+    {[from,to].map((site,i)=>{
+      if(!site)return null;
+      const end=getEnd(product,site);
+      return <p key={site}>{i?t("도착","Arrival"):t("출발","Departure")} · {label(site,en)} · <b>{end.method==="lift"?t("승강기","Lift"):t("창과 사다리차","Window and ladder truck")}</b><br/>
+        {t("승강기 문","Lift opening")} {end.lift.door.map((x:number)=>Math.round(x*1000)).join(" × ")} mm · {t("카 내부","Cabin")} {end.lift.car.map((x:number)=>Math.round(x*1000)).join(" × ")} mm<br/>
+        {t("승강기 최소 여유","Minimum lift margin")} {Math.round(end.margin*1000)} mm<br/>
+        <span data-move-evidence-site={site}>{routeLimits[site as keyof typeof routeLimits][Number(en)]}</span></p>;
+    })}
+    <p>{(en?englishNames:koreanNames)[truck]} · {t("뒷문 유효높이","Rear headroom")} {Math.round((roof[truck]-STAGE_GAP)*1000)} mm {t("(작업판 포함)","(with deck liner)")}{[from,to].some(site=>site&&getEnd(product,site).method==="window")&&<> · {ladder==="06"?"HR250N-P25P0":"PE-450"}</>}</p>
+    <p>{t("웹 외관은 단지 0.6.0, 승강기 치수는 1.2.20의 기존 모형, 도로 지도는 서울 0.1.0 자료입니다. 실측 경로와 차량 접근, 사다리차 설치, 하중 안전성은 별도 확인이 필요합니다.","Exteriors use 0.6.0. Car dimensions come from the 1.2.20 model and the road map from Seoul 0.1.0. Routes, vehicle access, ladder placement and load capacity require separate verification.")}</p>
+    <p>{previous?t("이전 1.2.22 시험","Earlier 1.2.22 test")+" · "+(previous.partial?t("일부 구간 통과, 작업자 개입","Partial pass with operator steps"):t("중단 구간","Stopped during")+" · "+oldStop[previous.failure??""]):t("이 방향과 제품에 일치하는 1.2.22 구간 시험은 없습니다.","No matching 1.2.22 trial exists for this item and direction.")}</p>
+    {product.code==="F076"&&<p data-desk-route={pilot?pilot.ok?"pass":"fail":"untested"}>
+      <b>{t("같은 책상을 사용한 별도 시험","Separate desk pilot")}</b> · {pilot?
+        <>{!pilot.originOk&&t("초기 수평 거리 "+pilot.startXY.toFixed(2)+" mm입니다. 기준은 750 mm 초과입니다. ","Starting separation was "+pilot.startXY.toFixed(2)+" mm. The rule requires more than 750 mm. ")}
+        {pilot.ok?t("완주했습니다. ","Passed. "):pilot.finished?t("하역했으나 완주 기준을 충족하지 못했습니다. ","Reached release but failed the checks. "):t("운반을 마치지 못했습니다. ","The trip stopped before release. ")}
+        {t(pilot.time.toFixed(1)+"초, 금지 접촉 "+pilot.contacts+"건입니다.",pilot.time.toFixed(1)+" s with "+pilot.contacts+" prohibited contacts.")}</>:
+        t("이 방향의 책상 시험 기록은 없습니다.","This direction was not tested with the desk.")}{" "}
+      {t("시험에는 U2 운반틀과 시험용 승강기, 하역장을 사용했습니다.","The trial used the U2 fixture, test lifts and bays.")}{" "}
+      <a href="#v1225-desk" onClick={()=>window.setTimeout(()=>window.dispatchEvent(new Event("robot-reveal")),0)}>
+        {t("압구정 → 방배 센서 기록","Apgujeong to Bangbae sensor record")}</a>
+    </p>}
+    <p><a href="#v1225" onClick={()=>window.dispatchEvent(new Event("deulso-show-order"))}>{t("이 방향의 TV 자율 운반 시험 보기","View the separate TV autonomy trial for this direction")}</a></p>
+    <p><a href="/modular-robot/journey/sites060/credits.txt">{t("단지 자료 출처","Exterior credits")}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+    </div>
+  </details>;
+}
+
+
+type Props=Pair&{en:boolean;truck:number;ladder:string;product:Product;slot:HTMLElement;metres:number;
+  active:boolean;back:()=>void;notes:ReactNode;route:(fraction:number)=>ReactNode;
+  onState:(s:"ready"|"failed"|"waiting")=>void};
+
+export function MoveRecovery({en,time,reload}:{en:boolean;time:number;reload:()=>void}){
+  const message=time>0
+    ?en?"The 3D view stopped at "+clock(time)+".":clock(time)+"에 3D 재생이 멈췄습니다."
+    :en?"Unable to load the move.":"이사 장면을 불러오지 못했습니다.";
+  return <div role="alert" className={v.recovery} data-move-recovery>
+    <span>{message}</span>
+    <button type="button" onClick={reload}><RotateCcw size={15} aria-hidden="true"/>{en?"Reload scene":"다시 불러오기"}</button>
+  </div>;
+}
+
+export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,active,back,notes,route,onState}:Props){
+  const t=(ko:string,english:string)=>en?english:ko;
+  const host=useRef<HTMLDivElement>(null);
+  const [plan,setPlan]=useState<Info>();
+  const [playing,setPlaying]=useState(true);
+  const [speed,setSpeed]=useState(1);
+  const [zoom,setZoom]=useState(1);
+  const [near,setNear]=useState(false);
+  const [failed,setFailed]=useState(false);
+  const [attempt,retry]=useState(0);
+  const [time,setTime]=useState(0);
+  const current=useRef(0);
+  const duration=plan?.duration??0;
+  const seek=useCallback((t:number)=>{current.current=t;setTime(t)},[]);
+  useEffect(()=>{
+    const el=host.current;
+    if(!el)return;
+    const controller=new AbortController();
+    const options={signal:controller.signal};
+    // The failed scene cannot advance. Keep the play intent and the last
+    // frame so a paused audit or a running transfer can resume in place.
+    const error=()=>{setFailed(true);setPlan(undefined);onState("failed")};
+    el.addEventListener("journey-ready",event=>{
+      const detail=(event as CustomEvent<Info>).detail;
+      if(detail.product?.id!==product.id||!detail.duration||detail.autonomousClaim!==false)return error();
+      setPlan(detail);onState("ready");
+    },options);
+    el.addEventListener("journey-error",error,options);
+    sceneModule("journey",controller.signal).catch(()=>{if(!controller.signal.aborted)error()});
+    return ()=>controller.abort();
+  },[attempt,product.id,onState]);
+  useEffect(()=>{
+    if(!active||!playing||failed||!duration)return;
+    let frame:number,last=performance.now();
+    const tick=(now:number)=>{
+      const next=Math.min(duration,current.current+speed*Math.max(0,Math.min(.1,(now-last)/1000)));
+      last=now;seek(next);
+      if(next>=duration)setPlaying(false);
+      else frame=requestAnimationFrame(tick);
+    };
+    frame=requestAnimationFrame(tick);
+    return ()=>cancelAnimationFrame(frame);
+  },[seek,duration,active,playing,speed,failed]);
+  const stage=plan?.chapters.findLast(c=>c.time<=time+.00001);
+  const id=stage?.action??"";
+  const isMap=id==="road";
+  const isSite=/(Site|Street)$/.test(id);
+  const strip=useRef<HTMLDivElement>(null);
+  const highlights=useMemo(()=>plan?.chapters.filter(c=>
+    /^(?:out_(inspect|raise|tilt|door|ladder|lift)|load|originStreet|originSite|road|destinationSite|destinationStreet|unload|in_(lift|ladder|tilt|place|finish))$/.test(c.action)
+  ),[plan]);
+  const milestone=highlights?.findLast(c=>c.time<=time+.00001)?.action;
+  useEffect(()=>{
+    const list=strip.current;
+    if(!active||!list||!milestone)return;
+    const step=list.querySelector<HTMLElement>('[aria-current="step"]');
+    // Keep the playback chapter in view without scrolling the page or
+    // moving a keyboard user away from a different scene they are choosing.
+    if(!step||(list.contains(document.activeElement)&&document.activeElement!==step))return;
+    const bounds=list.getBoundingClientRect(),button=step.getBoundingClientRect();
+    if(button.left<bounds.left||button.right>bounds.right){
+      list.scrollLeft+=button.left-bounds.left-(bounds.width-button.width)/2;
+    }
+  },[active,milestone,en]);
+  const shown=stage?.side?to:from;
+  const currentLabel=caption(id,en,product.id);
+  const fraction=stage?Math.max(0,Math.min(1,(time-stage.time)/stage.seconds)):0;
+  const seekChapter=(key:string)=>{
+    const c=plan?.chapters.find(i=>i.action===key);
+    if(c){setNear(false);setZoom(1);seek(c.time)}
+  };
+  const recovery=failed&&<MoveRecovery en={en} time={time} reload={()=>{
+    onState("waiting");setFailed(false);retry(v=>v+1);
+  }}/>;
+  return <div className={v.playback}>
+    <div className={v.bar}>
+      <button type="button" onClick={back} data-change-move><ArrowLeft size={16}/>{t("가구·경로 변경","Edit move")}</button>
+      {stage&&<label className={v.chapter}>
+        <span>{currentLabel}</span><ChevronDown size={15}/>
+        <select aria-label={t("장면 이동","Jump to scene")} value={id} onChange={e=>seekChapter(e.target.value)}>
+          {plan?.chapters.map((a,i)=><option key={a.action} value={a.action}>{String(i+1).padStart(2,"0")} · {clock(a.time)} · {a.action==="road"?t("운송","Transit"):a.side?t("도착","Delivery"):t("출발","Pickup")} · {caption(a.action,en,product.id)}</option>)}
+        </select>
+      </label>}
+      <div className={v.tools} inert={!stage}>
+        <button onClick={()=>setNear(!near)} disabled={isMap||isSite} aria-label={t("받침 확대","Inspect support")} aria-pressed={near}><ArrowUpDown size={15}/></button>
+        <button onClick={()=>setZoom(z=>Math.max(.6,z-.2))} aria-label={t("축소","Zoom out")} disabled={zoom<=.61||isMap}><Minus size={15}/></button>
+        <button onClick={()=>{setNear(false);setZoom(1)}} aria-label={t("배율 초기화","Reset zoom")}>{Math.round(zoom*100)}%</button>
+        <button onClick={()=>setZoom(z=>Math.min(2.2,z+.2))} aria-label={t("확대","Zoom in")} disabled={zoom>=2.19||isMap}><Plus size={15}/></button>
+      </div>
+    </div>
+    {!active&&recovery}
+    {stage&&<div ref={strip} className={v.strip} role="group" aria-label={t("주요 장면","Key scenes")}>
+      {highlights?.map(c=>
+        <button key={c.action} onClick={()=>seekChapter(c.action)} data-seek={c.action} aria-current={milestone===c.action?"step":undefined}>{caption(c.action,en,product.id)}</button>)}
+    </div>}
+    {notes}
+    {createPortal(<div ref={host} className={s.journeyStage+" "+m.stage+" "+v.scene} data-full-move-frame data-move-evidence={isSite||isMap?"map":"illustration"} data-move-chapter={id}>
+      <div className={m.replayScene} data-active="true">
+        {!failed&&createElement("journey-viewer",{key:attempt,"aria-hidden":true,"data-mode":"shipment","data-truck":truckIDs[truck],
+          "data-site":from,"data-destination":to,"data-ladder":ladder,"data-metres":metres,
+          "data-item":product.id,"data-time":time,"data-zoom":zoom,"data-view":near?"detail":undefined})}
+      </div>
+      {active&&recovery}
+      {active&&!failed&&!stage&&<p role="status">{t("이사 장면을 다시 불러오는 중","Reloading the move")}</p>}
+      {stage&&<>
+        {isMap&&<div className={m.road+" "+v.road} style={{opacity:1}}>{route(fraction*fraction*(3-2*fraction))}</div>}
+        <div className={v.tag}>
+          <div>{en?product.en:product.ko} <i/> {product.kg} kg</div>
+          <b>{isMap?label(from,en)+" → "+label(to,en):label(shown,en)} · {currentLabel}</b>
+        </div>
+        <div className={v.badge}>{isSite?t("외관","Exterior")+" 0.6.0":isMap?t("서울 경로","Seoul route"):t("동작 예시","Illustration")}</div>
+        <div className={v.controller} data-move-playback-controls>
+          <button aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(time>=duration)seek(0);setPlaying(!playing)}}>{playing?<Pause size={17}/>:<Play size={17}/>}</button>
+          <button aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true)}}><RotateCcw size={16}/></button>
+          <time>{clock(time)} <span>/ {clock(duration)}</span></time>
+          <input type="range" aria-label={t("이사 재생 위치","Move position")} aria-valuetext={clock(time)+" / "+clock(duration)} min={0} max={duration} step="any" value={time}
+            style={{background:"linear-gradient(to right,#fff "+time/duration*100+"%,#fff5 0)"}} onChange={e=>{setPlaying(false);seek(+e.target.value)}}/>
+          <label>{speed}×<ChevronDown size={14}/>
+            <select aria-label={t("재생 속도","Playback speed")} value={speed} onChange={e=>setSpeed(+e.target.value)}>
+              {[.5,1,2,4].map(o=><option key={o} value={o}>{o}×</option>)}
+            </select>
+          </label>
+        </div>
+      </>}
+    </div>,slot)}
+  </div>;
+}

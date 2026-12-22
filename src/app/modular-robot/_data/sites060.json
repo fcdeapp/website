@@ -1,0 +1,205 @@
+{
+  "version": "0.6.0",
+  "geometry": "exterior",
+  "surveyed": false,
+  "sites": {
+    "eunma": {
+      "asset": "site-v060-eunma",
+      "assetSha256": "707c7138e67c2146b922fbe3d80beed3b2a2845097ee7045745457c8790e4397",
+      "triangles": 575824,
+      "bytes": 4246896,
+      "sourceSha256": "d3c65dc28523ddb04c77c5a1ea444cc27e9d16a2b772614dc7e65c709f3514b0",
+      "sourceTriangles": 5996949,
+      "street": {
+        "asset": "site-v060-eunma_street",
+        "assetSha256": "8441b51fe114d29e2960a543f92dfba9de71eb387e19633845cd9108bb94892f",
+        "triangles": 113283,
+        "bytes": 1443363,
+        "target": [
+          -197.2,
+          -139.0,
+          16.65
+        ],
+        "azimuth": -1.99,
+        "elevation": 0.165,
+        "distance": 14.2
+      }
+    },
+    "onebailey": {
+      "asset": "site-v060-onebailey",
+      "assetSha256": "1ca9d4b328d9b9de98ff68b82268f5db7dc28de29c854aadb9ea7a3cdb49d687",
+      "triangles": 406046,
+      "bytes": 2679163,
+      "sourceSha256": "03f695b2a7d4108ef203508f08756090efb27d8971d4dcbeba16817b5e2e5e2f",
+      "sourceTriangles": 1310485,
+      "street": {
+        "asset": "site-v060-onebailey_street",
+        "assetSha256": "abced800d83fb8df741cba62afac97ab5978e9c0eb62e668f759ecd278104750",
+        "triangles": 130022,
+        "bytes": 1581858,
+        "target": [
+          -95.0,
+          -125.0,
+          2.5
+        ],
+        "azimuth": -2.19,
+        "elevation": 0.24,
+        "distance": 37
+      }
+    },
+    "olympic": {
+      "asset": "site-v060-olympic",
+      "assetSha256": "28cf81e4b55e8bda8e7d787d9b6bdd75fe1ac6d43dc1533a756d5cc5bf35d25c",
+      "triangles": 327436,
+      "bytes": 2871060,
+      "sourceSha256": "f7cc1fe6646ef02525363e62e88c42cae492e6a7a2494393b393423033bd2129",
+      "sourceTriangles": 5221557,
+      "street": {
+        "asset": "site-v060-olympic_street",
+        "assetSha256": "f1453654e3e5a02530a12efce7bb8cdf18b8d3ee50642dab155abb8e3454e732",
+        "triangles": 220111,
+        "bytes": 3654685,
+        "target": [
+          -152.0,
+          -65.0,
+          21.7
+        ],
+        "azimuth": -2.81,
+        "elevation": 0.25,
+        "distance": 47
+      }
+    },
+    "towerpalace": {
+      "asset": "site-v060-towerpalace",
+      "assetSha256": "6836965e3e4aaf5f8f48d07fe57c80b7b90cdac27583a3a0206d9ed205060d95",
+      "triangles": 191207,
+      "bytes": 1320987,
+      "sourceSha256": "1c230b7d26dbb6e9e45399c0ad6ee30eaeedebff0c3fee1dec4065004b41fa0b",
+      "sourceTriangles": 1425010,
+      "street": {
+        "asset": "site-v060-towerpalace_street",
+        "assetSha256": "f89e1e255b8b2a0b7887e5643b3dee428e46a12ea4b24a1dff89f1cc7e48e9b8",
+        "triangles": 201446,
+        "bytes": 2741361,
+        "target": [
+          -73.0,
+          56.0,
+          4.1
+        ],
+        "azimuth": 1.94,
+        "elevation": 0.21,
+        "distance": 46
+      }
+    },
+    "hannam": {
+      "asset": "site-v060-hannam",
+      "assetSha256": "0a2cfbccdfd4fc19e3864f3a0dd22496b0a08c461b847761f16043adb1cfa71c",
+      "triangles": 212570,
+      "bytes": 1915241,
+      "sourceSha256": "4151dcd6407550fc63a484e1d8f22221ebab920a61a567d833f6c6f269eef043",
+      "sourceTriangles": 1201023,
+      "street": {
+        "asset": "site-v060-hannam_street",
+        "assetSha256": "083741983939a67f42680ee2ed05f38cf8349a15e47b4e3b69dbf0b45651b2c9",
+        "triangles": 207047,
+        "bytes": 2750412,
+        "target": [
+          241.0,
+          -10.0,
+          44.0
+        ],
+        "azimuth": -0.62,
+        "elevation": 0.16,
+        "distance": 29
+      }
+    },
+    "apgujeong": {
+      "asset": "site-v060-apgujeong",
+      "assetSha256": "67e9450c4c3189a40e69ae9bd2748ecd86f3516434bd7e5d735e4b5d47dba13b",
+      "triangles": 276632,
+      "bytes": 1619095,
+      "sourceSha256": "74bf33c3fa1ebe20fbe5421d2484e799822f979190fa4e89fa0fc2bccf8f8edf",
+      "sourceTriangles": 3362145,
+      "street": {
+        "asset": "site-v060-apgujeong_street",
+        "assetSha256": "5be0e93fa83123182eaf1af18ec4a15897af3028a425a5190aad05a3ca6c73df",
+        "triangles": 245950,
+        "bytes": 1434818,
+        "target": [
+          161.0,
+          -58.0,
+          3.0
+        ],
+        "azimuth": 0.55,
+        "elevation": 0.17,
+        "distance": 26
+      }
+    },
+    "mokdong": {
+      "asset": "site-v060-mokdong",
+      "assetSha256": "90516488d6d45617a9db2b8c417089c25d27f1bc4e3d588574f473ad65ac9c38",
+      "triangles": 69545,
+      "bytes": 679013,
+      "sourceSha256": "2a02c1bc8e280526fdc8a5d12410235f197ebb6be3bb9dfcbdb78ac5c9c6d161",
+      "sourceTriangles": 695516,
+      "street": {
+        "asset": "site-v060-mokdong_street",
+        "assetSha256": "9156c5df030094ca130b8882921ae914438f7882edd6a45373d7a2efe723b185",
+        "triangles": 195638,
+        "bytes": 2495088,
+        "target": [
+          237.0,
+          -13.0,
+          10.5
+        ],
+        "azimuth": -0.12,
+        "elevation": 0.18,
+        "distance": 33
+      }
+    },
+    "jamsil": {
+      "asset": "site-v060-jamsil",
+      "assetSha256": "c78cc1d4ac93a21a8e5e55c11313561eeec3786cdc223c4b476e6e671adb4dd1",
+      "triangles": 89009,
+      "bytes": 669684,
+      "sourceSha256": "d9b54e9c4e74793e32b7deef487a2fcc4a495f72d88fce2dccc65158e7614c1a",
+      "sourceTriangles": 194062,
+      "street": {
+        "asset": "site-v060-jamsil_street",
+        "assetSha256": "160a2a3cee8238d297e44767bcafb60b118d3e77a8d746a21211fe5ef7ea6a7c",
+        "triangles": 43180,
+        "bytes": 533981,
+        "target": [
+          363.0,
+          -44.0,
+          16.6
+        ],
+        "azimuth": 1.11,
+        "elevation": 0.158,
+        "distance": 19.4
+      }
+    },
+    "bangbae_grand_xi": {
+      "asset": "site-v060-bangbae_grand_xi",
+      "assetSha256": "3f28c824c76d012b3d7b432c689de8fceccfd67e4df76e5741895b782386fbb7",
+      "triangles": 314246,
+      "bytes": 2483152,
+      "sourceSha256": "a83c4e3bd9d92413e17c6233ec70f92d33d54f87913b9cebd7cca1f8b97db956",
+      "sourceTriangles": 4519931,
+      "street": {
+        "asset": "site-v060-bangbae_grand_xi_street",
+        "assetSha256": "b9a9b13a7b464fa1c29e01f1f48db3e8d971feb57d6eeaec43231645a64b0ba6",
+        "triangles": 362266,
+        "bytes": 4340956,
+        "target": [
+          86.0,
+          68.0,
+          55.85
+        ],
+        "azimuth": 0.21,
+        "elevation": 0.17,
+        "distance": 22
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 "use client";
 
+import {sceneModule} from "./sceneModule";
+import {CargoNotes,FurniturePicker,getProduct,minimumTruck,ShipmentPlayer,MoveRecovery,type Product} from "./Shipment";
 import {historicalRecords} from "./HistoricalReview";
 
 import {createElement, Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode} from "react";
@@ -267,7 +269,7 @@ export function BedroomRenders({en,from,to}:{en:boolean}&Pair) {
   </div>;
 }
 
-function VehiclePicker({en,vehicles,change,inspect}:{inspect:(id:number)=>void;en:boolean;vehicles:Vehicles;change:(value:Vehicles)=>void}) {
+function VehiclePicker({en,vehicles,change,inspect,product}:{product?:Product;inspect:(id:number)=>void;en:boolean;vehicles:Vehicles;change:(value:Vehicles)=>void}) {
   const t=text(en);
   const [open,setOpen]=useState(false);
   const island=useRef<HTMLDivElement>(null);
@@ -300,7 +302,7 @@ function VehiclePicker({en,vehicles,change,inspect}:{inspect:(id:number)=>void;e
           onClick={()=>change({...vehicles,ladder:id})}>{i?"PE-450":"HR250N-P25P0"}</button>)}
       </fieldset>
       <fieldset><legend>{t("이삿짐 트럭","Moving truck")}</legend>
-        {data.fleet.map(({id},i)=><button type="button" key={id} aria-pressed={i===truck}
+        {data.fleet.map(({id},i)=><button type="button" key={id} aria-pressed={i===truck} disabled={i<minimumTruck(product)}
           onClick={()=>change({...vehicles,truck:i})}>{(en?englishNames:koreanNames)[i]}</button>)}
       </fieldset>
       <fieldset><legend>{t("최신 차량 형상","Current models")}</legend>
@@ -308,9 +310,9 @@ function VehiclePicker({en,vehicles,change,inspect}:{inspect:(id:number)=>void;e
         <button type="button" onClick={()=>inspect(+ladder)}>{t("사다리차 3D","Ladder 3D")}</button>
       </fieldset>
       <p aria-live="polite">
-        {ladder==="06"?t("침대가 적재판보다 넓어 가상 확장판을 씁니다.","The bed exceeds the tray width. A virtual extension is shown."):
+        {product?t("선택한 가구와 받침이 뒷문을 통과하는 차량만 선택할 수 있습니다. 창으로 옮길 때는 가상 확장판을 씁니다.","Select a truck with room for the load and tray. Window moves assume a tray extension."):ladder==="06"?t("침대가 적재판보다 넓어 가상 확장판을 씁니다.","The bed exceeds the tray width. A virtual extension is shown."):
           t("힌지 간섭을 피하려고 가상 수평판을 씁니다.","A virtual level deck clears the hinge.")}
-        {truck<2&&t(" 이 트럭은 세운 침대가 후문에 걸려 별도 인계로 표시합니다."," An upright bed cannot clear this truck’s rear door. A separate handoff is shown.")}
+        {!product&&truck<2&&t(" 이 트럭은 세운 침대가 후문에 걸려 별도 인계로 표시합니다."," An upright bed cannot clear this truck’s rear door. A separate handoff is shown.")}
       </p>
     </div>
   </div>;
@@ -472,19 +474,10 @@ function Player({en,from,to,map,back,truck,ladder,routeNotes,slot,active,onState
     const node=host.current!;
     const controller=new AbortController();
     const options={signal:controller.signal};
-    const error=()=>{setFailed(true);setPlaying(false);};
+    const error=()=>{setFailed(true);setPlan(undefined);setControlOpen(false);setScrubbing(false);};
     node.addEventListener("journey-ready",e=>setPlan((e as CustomEvent<Plan>).detail),options);
     node.addEventListener("journey-error",error,options);
-    let script=document.querySelector<HTMLScriptElement>("script[data-journey-viewer]");
-    if (!script) {
-      script=document.createElement("script");
-      script.type="module";
-      script.dataset.journeyViewer="true";
-      script.src="/modular-robot/journey-viewer.js?v=1220&fix=arrival";
-      script.onerror=()=>script?.remove();
-      document.body.append(script);
-    }
-    script.addEventListener("error",error,options);
+    sceneModule("journey",controller.signal).catch(()=>{if(!controller.signal.aborted)error()});
     return ()=>controller.abort();
   },[attempt]);
   useEffect(()=>{
@@ -592,13 +585,14 @@ function Player({en,from,to,map,back,truck,ladder,routeNotes,slot,active,onState
     setControlOpen(next);
     if(sensors.current?.open)setReadingsSnapshot(next?null:{time:current.current,cameraUnavailable});
   }
+  const recovery=failed&&<MoveRecovery en={en} time={time} reload={()=>{setFailed(false);retry(n=>n+1);}}/>;
   return <>
+    {!active&&recovery}
     <MoveControls en={en} open={controlOpen} change={changeControls}>
     <div className={m.playHeader}>
       <button onClick={()=>{changeControls(false);back()}}>{t("경로 변경","Edit route")}</button>
       <strong>{label(from,en)} – {label(to,en)}</strong>
     </div>
-      {failed&&<p className={m.controlError} role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")} <button onClick={()=>{setFailed(false);setPlan(undefined);seek(0);setPlaying(true);retry(n=>n+1);}}>{t("다시 시도","Retry")}</button></p>}
       {plan&&<div className={m.controlReadouts}>
           <div className={m.controlStageLabel} data-control-stage data-stop={!!stop||gateStop||!!entryStop||liftHandoff||!!corridorStop} role="status">
             {rigStep??(reading?.event?(reading.event.id==="H01"?t("보행자 횡단","Pedestrian crossing"):t("반려견 횡단","Dog crossing"))+
@@ -667,7 +661,7 @@ function Player({en,from,to,map,back,truck,ladder,routeNotes,slot,active,onState
         "data-truck":data.fleet[truck].id,"data-ladder":ladder,"data-mode":"move","data-site":from,"data-destination":to,"data-time":time,"data-zoom":magnification,"data-view":closeUp?"module":undefined,"aria-hidden":true,
         })}
       </div>
-      {failed?<p role="alert">{t("이사 장면을 불러오지 못했습니다.","Unable to load the move.")}</p>:
+      {failed?active&&recovery:
         <>
         <div className={m.poster} data-ready={ready} aria-hidden={ready}>
           <Image unoptimized src={renderPath+from+"-start.webp"} fill alt="" loading="eager" fetchPriority="high"/>
@@ -743,6 +737,13 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
   const [attempt,retry]=useState(0);
   const [error,setError]=useState(false);
   const [from,setFrom]=useState(initial.from);
+  const [cargoId,setCargoId]=useState(0);
+  const product=getProduct(cargoId);
+  const selectCargo=(id:number)=>{
+    const minimum=minimumTruck(getProduct(id));
+    if(vehicles.truck<minimum)setVehicles({...vehicles,truck:minimum});
+    setCargoId(id);
+  };
   const [to,setTo]=useState(initial.to);
   const [next,setNext]=useState<keyof Pair>("from");
   const [phase,setPhase]=useState<LaunchPhase>("idle");
@@ -835,7 +836,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
   const condition=[from,to].filter(id=>id&&site(id).repositioned);
   const outside=[from,to].filter(id=>id&&(id==="apgujeong"||site(id).inbound[vehicles.truck]!=="clear"));
   const transfer=blocked.length>0||outside.length>0||vehicles.truck<2;
-  const routeNotes=<details className={m.disclosure}>
+  const routeNotes=product?<CargoNotes {...{from,to,en,product}} {...vehicles}/>:<details className={m.disclosure}>
       <summary>
         <span>{t("경로와 시험 조건","Route and trial notes")}</span>
         {route&&transfer&&<span className={m.transfer}>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
@@ -852,7 +853,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
         {blocked.length>0&&<p className={m.warning}>{blocked.map(id=>label(id,en)).join(" · ")} {t("침실 시험은 간섭 전에 멈췄습니다. 해당 구간은 마지막 허용 자세에서 별도 인계를 가정합니다.","The bedroom trial stopped before contact. A separate handoff at the last permitted pose is assumed.")}</p>}
         {outside.length>0&&<p className={m.warning}>{outside.map(id=>label(id,en)).join(" · ")} {t("기준 진입 시험에서 막혔거나 차단기가 닫힌 곳은 외부 인계를 가정합니다.","External handoff is assumed for a blocked trial or a closed barrier.")}</p>}
         <p>{vehicles.ladder==="06"?"HR250N-P25P0":"PE-450"} · {(en?englishNames:koreanNames)[vehicles.truck]}{vehicles.truck<2&&t(" · 세운 침대는 후문에 걸려 적재와 하차를 별도 인계로 처리합니다."," · Separate handoffs replace loading and unloading because the bed cannot clear the rear door.")}</p>
-        <p>{t("서울 도로 재생 지도는 0.1.0, 단지 지형과 출입구는 0.5.6 자료를 사용합니다. 출입구 주변 주행은 예시이며 실제 통과 여부는 현장 확인이 필요합니다.","The road replay map uses Seoul 0.1.0 and the sites and entrances use 0.5.6. The drives illustrate the approaches. Actual clearance requires site verification.")}</p>
+        <p>{t("서울 도로 지도는 0.1.0, 단지 전경과 입구 외관은 0.6.0입니다. 침대 편의 차량 출입구 근접 주행은 0.5.6 자료입니다. 출입구 주변 주행은 예시이며 실제 통과 여부는 현장 확인이 필요합니다.","The map uses Seoul 0.1.0. The estate and entrance views use 0.6.0. Close-up truck movements in the bed sequence use the earlier 0.5.6 approach geometry. Actual clearance requires site verification.")}</p>
         <p>{t("주행 높이","Travel height")} · {t("트럭","Truck")} {route.heights[vehicles.truck]} m · {t("사다리차","Ladder")} {route.heights[Number(vehicles.ladder)-1]} m</p>
         <p>{route.heightLimit===null?t("이 경로에는 도로 높이 제한 자료가 없습니다.","No tagged height limits along this route."):
         t("도로 높이 제한이 기록된 구간","Tagged height limits")+" "+route.heightCoverage+"% · "+t("최저 제한 높이","Lowest recorded limit")+" "+route.heightLimit+" m"} {t("도로 폭과 전 구간 차량 통행은 미확인입니다.","Road width and end-to-end passage are unverified.")}</p>
@@ -867,6 +868,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
       </div>}
     </details>;
   return <div className={m.move} ref={panel} role="region" aria-label={t("이사 전 과정","Full move")} tabIndex={-1}>
+    {phase==="idle"&&<FurniturePicker {...{from,to,en}} selected={product} truck={vehicles.truck} change={selectCargo}/>}
     <div className={m.moveSurface} data-move-phase={phase} data-player-state={playerState}
       data-city-present={cityReady&&!cityUnavailable} data-city-unavailable={cityUnavailable}>
       <div className={m.launchPlayerLayer} ref={setSlot} aria-hidden={phase!=="playing"} inert={phase!=="playing"}/>
@@ -877,11 +879,12 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
         {map?<MapView {...{en,map,from,to,pick}}/>:<div className={m.loading} role="status">
           {error?<button onClick={()=>{setError(false);retry(i=>i+1);}}>{t("지도를 다시 불러오기","Retry map")}</button>:t("서울 지도 불러오는 중","Loading Seoul map")}
         </div>}
-        {map&&<VehiclePicker inspect={inspect} en={en} vehicles={vehicles} change={setVehicles}/>}
+        {map&&<VehiclePicker product={product} inspect={inspect} en={en} vehicles={vehicles} change={setVehicles}/>}
         {map&&next==="to"&&<div className={m.tip} role="status">{t("도착지를 선택하세요","Choose your destination")}</div>}
       </div>
     </div>
     <div className={m.launchMeta}>
+      {product&&phase==="playing"&&<div className={m.routeSource} data-move-credits><MapCredits className={m.controlMapCredits}/></div>}
       {launching&&cityReady&&!cityUnavailable&&<p data-launch-credit>{t("출발지 입체 지도","3D map at pickup")} · {t("서울","Seoul")} {LAUNCH_SOURCE} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="/modular-robot/journey/launch-seoul-v090/source.html">{t("지도 출처·다운로드","Map credits and downloads")}</a></p>}
       {starting&&<span role="status">{playerState==="failed"?t("이사 장면을 불러오지 못했습니다.","Unable to load the move."):
         cityUnavailable?t("이사 장면을 불러오는 중","Loading the move"):
@@ -890,7 +893,10 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
     </div>
     {phase!=="idle"&&preparePlayer&&map&&slot&&
       <div className={m.launchControlHost} data-controls-active={phase==="playing"||playerState==="failed"} inert={phase!=="playing"&&playerState!=="failed"}>
-        <Player {...{en,map,from,to,routeNotes,slot}} {...vehicles} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>
+        {product?<ShipmentPlayer key={product.code+from+to} {...{en,from,to,slot,product}} {...vehicles} notes={routeNotes} metres={map.routes[from+"__"+to].m}
+          active={phase==="playing"} onState={setPlayerState} back={()=>change(false)} route={progress=><MapView {...{from,to,map,en,progress}} attribution={false}/>}/>:
+          <Player {...{en,map,from,to,routeNotes,slot}} {...vehicles} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>}
+
       </div>}
     {phase==="idle"&&<>
       <div className={m.form} ref={routeForm} data-move-route-form>
@@ -945,6 +951,12 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles,se
           <button disabled={!route||phase!=="idle"} onClick={()=>change(true)}>{t("출발하기","Start move")}</button>
         </div>
       </div>
+      <a className={m.recordLink} data-show-trace href={product?.code==="F076"?"#v1225-desk":"#v1225-trace"}
+        onClick={()=>window.setTimeout(()=>window.dispatchEvent(new Event("robot-reveal")),0)}>
+        <span>MuJoCo · v1.2.25</span>
+        <b>{product?.code==="F076"?t("책상 자율 운반 시험을 3D로 보기","View the autonomous desk trial in 3D"):t("43형 TV 자율운반 기록을 3D로 보기","Replay the 43-inch TV autonomy trial in 3D")}</b>
+        <span>{product?.code==="F076"?t("압구정 현대 → 방배그랑자이","Apgujeong Hyundai → Bangbae Grand Xi"):t("원베일리 → 타워팰리스","One Bailey → Tower Palace")}</span>
+      </a>
     </>}
 
   </div>;

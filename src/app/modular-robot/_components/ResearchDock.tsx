@@ -11,6 +11,7 @@ import Study1217 from "./Study1217";
 import Study1218 from "./Study1218";
 import Study1219 from "./Study1219";
 import HistoricalReview from "./HistoricalReview";
+import Study1225 from "./Study1225";
 import Study1224 from "./Study1224";
 import Study1223 from "./Study1223";
 import Study1220 from "./Study1220";
@@ -28,7 +29,7 @@ import Engineering from "./Engineering";
 import c from "./experience.module.css";
 
 const keys=["bed-lift","latest","engineering","previous-design"];
-const trialKeys=["v1224","v1223","motion","v1212a","v1213a","mission-1214a","fastening-1215","crossing-1216","cabin-1217","free-1218"];
+const trialKeys=["v1224","v1223","v1225","v1225-trace","v1225-desk","motion","v1212a","v1213a","mission-1214a","fastening-1215","crossing-1216","cabin-1217","free-1218"];
 export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{from:string;to:string};onScene:(id:string,frame:number)=>void}){
   const en=lang==="en",reduce=useReducedMotion();
   const labels=en?["Bed lift","Trial results","Field FAQ","Past designs"]:["침대 기립","시험 결과","현장 질문","이전 설계"];
@@ -57,7 +58,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
       if(disclosure.current)disclosure.current.open=true;
       if(hash==="v1212a")showPrior12a(true);
       if(hash==="motion")showPrior11(true);
-      target.current=isTrial?hash:"research-panel";
+      target.current=(hash==="v1225-trace"||hash==="v1225-desk")?"v1225":isTrial?hash:"research-panel";
       open(idx);
       if(active===idx)requestAnimationFrame(scroll);
     };
@@ -99,6 +100,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
           <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
           {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
             active===1?<section id="latest">
+              <Study1225 en={en} initial={pair} key={pair.from+"-"+pair.to}/>
               <Study1224 en={en} initial={pair}/>
               <Study1223 en={en} initial={pair}/>
               <HistoricalReview en={en}/>

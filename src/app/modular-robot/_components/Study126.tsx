@@ -5,6 +5,8 @@ import catalog from "../../../../public/modular-robot/journey/v126/catalog.json"
 import trials from "../../../../public/modular-robot/journey/v126/trials.json";
 import summary from "../_data/v126.json";
 import current from "../_data/v127.json";
+import sites060 from "../_data/sites060.json";
+import routeLimits from "../_data/routes060.json";
 import sites057 from "../_data/sites057.json";
 import sites059 from "../_data/sites059.json";
 import seoul1220 from "../_data/seoul1220.json";
@@ -73,11 +75,13 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const [deploy,setDeploy]=useState(false),[part,setPart]=useState("SET_S");
   const [goal,setGoal]=useState("car"),[query,search]=useState("");
   const [id,pick]=useState(57),[state,configure]=useState(""),[chosen,choose]=useState(-1);
-  const [extent,setExtent]=useState("site");
+  const [extent,setExtent]=useState("exterior");
   const [north,setNorth]=useState(false);
   const [eastGate,setEastGate]=useState(true);
   const [eunmaBuildings,showEunmaBuildings]=useState(false);
   const [hannamView,showHannamView]=useState("east");
+  const fresh=extent==="exterior"||extent==="street";
+  const exterior=sites060.sites[site as keyof typeof sites060.sites];
   const city=extent==="city",gate=extent==="gate";
   const westGate=gate&&site==="onebailey";
   // Bangbae: the photo-based east pedestrian gate of 0.5.12, or the estimated north vehicle gate of 0.5.6.
@@ -111,7 +115,7 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   const text=(key:string)=>labels[key]?.[lang]??key;
   const outcome=(v:Run)=>v.end&&v.end[0]<0?t("종료 자세 · 전면 돌출","Final pose · front protrudes"):
     v.end&&v.end.every(x=>x>=0)?t("종료 자세 · 카 내부","Final pose · within car"):t("주행 기록 · 완료 미확인","Drive recorded · completion unconfirmed");
-  const siteAsset=city?seoul1220.asset:siteDetail?.asset??siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":"")+(bangbaeEast?"-east":"");
+  const siteAsset=fresh?(extent==="street"?exterior.street.asset:exterior.asset):city?seoul1220.asset:siteDetail?.asset??siteModel?.asset??extent+"-"+site+(westGate&&north?"-north":"")+(bangbaeEast?"-east":"");
   const asset=run?"run-"+run.index:product?config?.key:fleet?pose+vehicle:sites?siteAsset:topic==="hardware"?part:"";
   const title=run?stages[run.goal][lang]+" · "+pad(run.number):product&&item?name(item):fleet?label(vehicle):sites?city?t("서울 전역","Seoul"):names[site][lang]:hardware[part][lang];
   const reset=()=>choose(-1);
@@ -119,7 +123,9 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
   return <div className={c.study} data-study={topic}>
     <div className={c.inputs}>
       {isRun&&<label>{t("시험 구간","Trial")}<select value={goal} onChange={e=>{setGoal(e.target.value);reset()}}>{Object.entries(stages).map(([k,v])=><option key={k} value={k}>{v[lang]}</option>)}</select></label>}
-      {sites&&<label>{t("지도 범위","Extent")}<select value={extent} onChange={e=>setExtent(e.target.value)}><option value="site">{t("단지 입체도","Site model")}</option><option value="gate">{t("출입구와 진입로","Entrances and approaches")}</option><option value="city">{t("서울 전역","All Seoul")}</option></select></label>}
+      {sites&&<label>{t("지도 범위","Extent")}<select value={extent} onChange={e=>setExtent(e.target.value)}><option value="exterior">{t("단지 전경","Estate overview")} · 0.6.0</option>
+        <option value="street">{t("입구와 조경","Entry and landscape")} · 0.6.0</option>
+        <option value="site">{t("이전 단지 모델","Previous site model")}</option><option value="gate">{t("이전 진입로 시험","Earlier access study")}</option><option value="city">{t("서울 전역","All Seoul")}</option></select></label>}
       {((sites&&!city)||product||(isRun&&indoor)||fleet)&&<label>{t("단지","Site")}<select value={site} onChange={e=>{setSite(e.target.value);reset()}}>
         {Object.keys(names).map(k=><option key={k} value={k}>{names[k][lang]}</option>)}
       </select></label>}
@@ -168,7 +174,7 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         {product&&<p>{t("치수와 질량은 선택한 조립 상태의 값입니다. 경로와 주행 판정은 시험 당시의 가구와 준비 상태에만 해당합니다.","Dimensions and mass follow the displayed configuration. Route and drive results refer to the original trial configuration only.")}</p>}
         <p>{t("재생은 저장된 위치와 회전을 보간한 단면도입니다. 세 축 치수가 맞는 가구에는 시험 원본의 외형을 입히고 나머지는 충돌 검사 형상으로 표시합니다. 벽 전체를 켜면 원래 높이를 볼 수 있습니다.","Playback interpolates recorded poses in cutaway. Original product meshes are shown only when all three dimensions match. Other cases show collision solids. Choose Full walls to restore their height.")}</p></>}
         {sites&&<>
-          <p>{t(`단지 자료 최신판은 ${latestSites[0]}–${latestSites.at(-1)}입니다. 0.5.10 이후 판은 세대·문 상세, 충돌 검산, 도면과 참고층을 더한 것이라 단지 입체도는 0.5.7 외부 모델을 그대로 표시합니다. 은마는 0.5.7 릴리스의 모델을 씁니다. 출입구 상세는 0.5.6이고, 방배 동측 보행문은 0.5.12입니다. 서울 전역은 0.15.0(0.9.0 개요에 0.13·0.14 건물 높이 보정 5동)입니다.`,`The latest site releases are ${latestSites[0]} to ${latestSites.at(-1)}. Releases after 0.5.9 add unit and door details, collision checks, plans and reference layers, so the site overview keeps the 0.5.7 exterior models. Eunma shows its 0.5.7 release model. Entrance details use 0.5.6; the Bangbae east pedestrian gate uses 0.5.12. The Seoul overview uses 0.15.0 (the 0.9.0 overview with the 0.13 and 0.14 height corrections of five buildings).`)}</p>
+          <p>{t(`전경과 접근부는 9개 단지의 0.6.0 외부 모델입니다. 사진과 공개 자료를 토대로 추정한 부분이 있습니다. 이전 모델은 ${latestSites[0]}–${latestSites.at(-1)} 자료에 포함된 외관 0.5.7과 진입로 0.5.6, 방배 동측 보행문 0.5.12입니다. 서울 지도는 0.15.0입니다.`,`Overview and entrance views use the nine 0.6.0 exterior models. Some dimensions are inferred from public images and maps. Earlier ${latestSites[0]}–${latestSites.at(-1)} archives include the 0.5.7 exterior, 0.5.6 access views and the 0.5.12 Bangbae east gate. Seoul is 0.15.0.`)}</p>
           <p>{t("차량 진입, 시설 치수와 건물 내부 동선은 현장 확인이 필요합니다.","Vehicle access, facility clearances and indoor routes require on-site verification.")}</p>
           {bangbaeGate&&<p>{t("방배 북측 차량 출입구는 위치가 GIS 추정이고, 기둥·차단기·초소는 자료에 가정 형상으로 들어 있습니다. 0.5.12까지 현장 사진이나 측량이 없습니다. 동측 보행문은 2025년 3월 공개 사진 1장으로 만든 문틀·유리·철제 펜스·상부 글자를 표시하며, 아치형 지지대와 띠는 가정 형상입니다. 치수는 실측이 아닙니다. 옅은 파란 면은 서울시 T-GIS 공식 횡단보도 면(0.5.11)으로 위치 참고용입니다.","At Bangbae the north vehicle gate is placed from GIS and its pillars, barriers and booth are assumed shapes in the data; up to 0.5.12 there is no site photo or survey. The east pedestrian gate shows the frame, glazing, wrought fence and fascia letters modelled from one public photo of March 2025; the arched supports and band are assumed. Dimensions are not measured. The pale blue area is the official Seoul T-GIS crossing (0.5.11), for location only.")}</p>}
           {siteModel&&<p>{"release" in siteModel?siteModel.release:siteModel.archive}{"overviewCellM" in siteModel&&` · ${t("웹 표시용 단순화","Simplified for web display")}`}</p>}
@@ -194,12 +200,13 @@ export default function Study126({en,topic,initialSite="bangbae_grand_xi",initia
         {access.gap!=null&&<span>{t("직선 도로 폭과 차폭 차이","Road width minus vehicle width")} {access.gap} m</span>}
         <span>{t("현장 확인 전","Unverified on site")}</span></>:
       sites?city?<span>{t(`서울 전역 ${seoul1220.version} · 지형과 건물 높이를 42 m 간격으로 요약했습니다.`,`Seoul ${seoul1220.version} · Terrain and roof heights sampled at 42 m intervals.`)}</span>:
-        <><strong>{names[site][lang]} · {siteModel?("overviewFrom" in siteModel?`${sites057.version} ${siteModel.revision}`:`${sites059.version} · ${t("외부 모델","exterior")} ${sites057.version} ${siteModel.revision}`):bangbaeEast?"0.5.12":"0.5.6"}</strong><span>{siteDetail?siteDetail.note[lang]:siteModel?siteModel.note[lang]:bangbaeEast?t("동측 보행문 · 공개 사진 1장 기반 · 치수 미실측","East pedestrian gate · From one public photo · Not measured"):westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:hannamOverview?t("동별 외피와 지형을 포함한 이전 단지 전경입니다.","Earlier whole-site overview with building exteriors and terrain."):t("이전 주거동 배치 검토용 형상입니다.","Earlier schematic residential building layout.")}</span></>:
+        <><strong>{names[site][lang]} · {fresh?sites060.version:siteModel?("overviewFrom" in siteModel?`${sites057.version} ${siteModel.revision}`:`${sites059.version} · ${t("외부 모델","exterior")} ${sites057.version} ${siteModel.revision}`):bangbaeEast?"0.5.12":"0.5.6"}</strong><span>{fresh?t(extent==="street"?"보행 접근부와 식재 · 외부 참고 형상":"단지 외관과 지형 · 웹용 경량 모델",extent==="street"?"Approach and planting · exterior reference":"Exteriors and terrain · web model"):siteDetail?siteDetail.note[lang]:siteModel?siteModel.note[lang]:bangbaeEast?t("동측 보행문 · 공개 사진 1장 기반 · 치수 미실측","East pedestrian gate · From one public photo · Not measured"):westGate&&north?t("서북측 문주 · 사진 기반","Northwest gate · Photo model"):gate?entrances[site][lang]:hannamOverview?t("동별 외피와 지형을 포함한 이전 단지 전경입니다.","Earlier whole-site overview with building exteriors and terrain."):t("이전 주거동 배치 검토용 형상입니다.","Earlier schematic residential building layout.")}</span></>:
       <><strong>{title}</strong><span>{t("기구 설계 1.2.6 · 실물 제작 전","Mechanical design 1.2.6 · Pre-prototype")}</span></>}
     </div>
     {asset&&<StudyView key={asset} asset={asset} en={en} category={run?primary(run.number).category:product?config.category:""} duration={run?.duration} label={title}/>}
+    {sites&&fresh&&<p data-site-evidence={site}><strong>{t("현장 경로","Site access")}</strong> · {routeLimits[site as keyof typeof routeLimits][Number(en)]}</p>}
     {run?.end&&<p>{t("정차 시 후면","Rear gap at stop")} {run.end[1]} mm · {t("측면","Side")} {run.end[2]} mm · {t("상부","Top")} {run.end[3]} mm</p>}
     {run?.goal==="window"&&<p>{t("창가 대기점까지의 기록입니다. 창 통과와 적재대 인계는 시험하지 않았습니다.","The recording ends at the staging point. Window passage and platform handoff were not tested.")}</p>}
-    {sites&&<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · Mapzen Terrain Tiles · USGS · S-Map · <a href="/modular-robot/journey/v126/attribution.txt">{t("지형 출처","Terrain credits")}</a> · <a href={sites059.drive}>{t("단지 원본 자료","Site data archives")}</a></p>}
+    {sites&&<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL · Mapzen Terrain Tiles · USGS · S-Map · <a href="/modular-robot/journey/v126/attribution.txt">{t("지형 출처","Terrain credits")}</a> · <a href="/modular-robot/journey/sites060/credits.txt">{t("단지 외관 출처","Exterior credits")}</a></p>}
   </div>;
 }

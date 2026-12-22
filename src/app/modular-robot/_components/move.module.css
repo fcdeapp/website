@@ -18,6 +18,13 @@
 }
 .move button {cursor:pointer;font:inherit}
 .move button:disabled {opacity:.46;cursor:default}
+.move .recordLink {display:flex;gap:5px 15px;align-items:baseline;flex-wrap:wrap;text-decoration:none;
+  padding:14px 0 3px;color:#24262a;line-height:1.5;border-top:1px solid #e3e3e3}
+.move .recordLink span {font-size:12px;color:#686b70}
+.move .recordLink b {font-size:14px;font-weight:550;text-decoration:underline;text-underline-offset:3px}
+.move .recordLink span:last-child {margin-left:auto}
+.move .recordLink:hover b {color:#39566e}
+@container (max-width:680px){.move .recordLink {display:grid;justify-content:start}.move .recordLink span:last-child {margin:0}}
 .heading,.playHeader,.move .playHeader button,.depart button {
   display:flex;align-items:center;gap:14px
 }
@@ -30,7 +37,7 @@
 .planner,.road,.map,.line,.loading {position:relative;width:100%;height:100%;overflow:hidden}
 .planner {height:clamp(375px,48cqw,595px);border-radius:24px;background:#f5f5f5;isolation:isolate}
 .line,.road {position:absolute;inset:0}
-.map {background:#eef0ea;container-type:size}
+.map {background:#eeeef0;container-type:size}
 /* The viewport crops a centred, uniformly scaled map. Roads, labels and
    vehicle all share this coordinate frame, regardless of viewport shape. */
 .tiles {
@@ -425,7 +432,7 @@
   position:relative;isolation:isolate;overflow:hidden;
   width:var(--move-frame-width);
   margin-inline-start:calc((100% - var(--move-frame-width))/2);
-  height:clamp(340px,48vw,680px);border-radius:20px;background:#eef0ea;
+  height:clamp(340px,48vw,680px);border-radius:20px;background:#eeeef0;
 }
 .moveSurface :is(.launchMapLayer,.launchCityLayer,.launchPlayerLayer) {
   position:absolute;inset:0;width:100%;height:100%;max-height:none;min-height:0;border-radius:inherit;
@@ -435,7 +442,7 @@
 }
 .launchCanvas {display:block;width:100%;height:100%;pointer-events:none}
 .launchMapLayer {z-index:3;opacity:1;transition:opacity .52s cubic-bezier(.35,0,.2,1)}
-.launchCityLayer {z-index:2;opacity:0;pointer-events:none;transition:opacity .54s ease}
+.launchCityLayer {z-index:2;opacity:0;filter:grayscale(1);pointer-events:none;transition:opacity .54s ease}
 .launchPlayerLayer {z-index:1;opacity:1}
 .moveSurface[data-move-phase="intro"][data-city-present="true"] .launchCityLayer {opacity:1;transition:none}
 .moveSurface[data-move-phase="intro"][data-city-present="true"] .launchMapLayer {
@@ -447,6 +454,13 @@
 .moveSurface[data-move-phase="intro"] .launchMapLayer .credits {opacity:1}
 .launchMeta {min-height:24px;margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:2px 12px;flex-wrap:wrap;color:#59645b;font-size:11px;line-height:1.4}
 .launchMeta p{margin:0}
+.launchMeta .routeSource {margin-inline-start:auto}
+.routeSource .controlMapCredits {margin:0;color:#4b4b51;line-height:1.25;text-wrap:balance}
+.routeSource a {white-space:nowrap}
+@media(max-width:372px){.routeSource .controlMapCredits {font-size:9px}}
+@supports selector(:has(*)) {
+  .moveSurface:not(:has([data-move-chapter="road"]))+.launchMeta .routeSource {display:none}
+}
 .launchMeta a:hover{text-decoration:underline;text-underline-offset:2px}
 .launchControlHost[data-controls-active="false"] {height:0;overflow:hidden;visibility:hidden}
 @media(max-width:720px) {

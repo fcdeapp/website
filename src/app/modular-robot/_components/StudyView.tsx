@@ -1,5 +1,6 @@
 "use client";
 
+import {sceneModule} from "./sceneModule";
 import {useEffect,useRef,useState} from "react";
 import {Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
 import RecordedSensors from "./RecordedSensors";
@@ -95,8 +96,7 @@ export default function StudyView({asset,en,label,category="",duration=0,contact
   const t=(ko:string,eng:string)=>en?eng:ko;
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=1220";
-    import(/* webpackIgnore: true */ path).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
+    sceneModule("study",ctrl.signal).then(m=>m.openView(el,asset,category,ctrl.signal)).then((v:Viewer)=>{
       if(ctrl.signal.aborted)return;
       setView(v);
       if(duration)setPhase(v.seek(0));

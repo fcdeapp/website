@@ -112,8 +112,8 @@ export default function HeaderNav({
           href: homeHref("#latest"),
           labelKo: "최신 시험",
           labelEn: "Latest trials",
-          descKo: "v1.2.24 카메라·LiDAR 자율주행 시험",
-          descEn: "v1.2.24 camera and LiDAR navigation tests",
+          descKo: "v1.2.25 카메라·LiDAR 자율 운반 시험",
+          descEn: "v1.2.25 camera and LiDAR transport tests",
           samePageHash: currentPage === "home",
         },
         {

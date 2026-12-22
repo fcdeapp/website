@@ -1,0 +1,727 @@
+// Kinematic exhibit for the ten catalogue products. The bed has its own measured
+// chapters. The two presentations never share a payload mesh or recorded poses.
+import * as T from './three.module.min.js';
+import {surface} from './surfaces.js';
+import {createHelperH1} from './helper-h1.js?v=1218';
+import {assembly,productShell} from './study-v126.js?v=1225';
+import {buildTruck,loadModel} from './truck-v122.js';
+import {finishTruck,finishLadder} from './vehicle-finish.js';
+import {fleet,ladderStation,rearMotion} from './move-v123.js?v=1225&fix=arrival';
+import {unpack} from './mechanics-v125.js';
+import {loadAsset,sceneFiles} from './scene-input-v1225.js';
+import {exteriorData,exteriorPose,exteriorScene} from './site-v060.js';
+import {PAD,RADIUS,HALF_TRACK,INSERT_STROKE,TOP,BAY,BERTH,REAR,MID,ROOM,HEADER,DOOR,SETBACK,PARK,TRAY_HALF,LINER,truckIDs,packageSize,liftFit,planTransfer} from './transfer-v1225.js';
+
+const {clamp,lerp,smoothstep}=T.MathUtils;
+const half=Math.PI/2;
+const grey=0x454b50,steel=0xa1a5a5,black=0x252727,cream=0xf1ece3,orange=0xd38336;
+const sat=x=>clamp(x,0,1);
+function group(parent,name){
+  const g=new T.Group();
+  parent.add(g);g.name=name;return g;
+}
+
+function workshop(view){
+  const mats=new Map();
+  const cut=new T.Plane(new T.Vector3(0,0,-1),100);
+  const floor=new T.Plane(new T.Vector3(0,0,1),100);
+  function paint(key,color,clip=''){
+    const id=key+'_'+color+'_'+clip;
+    if(!mats.has(id)){
+      const m=key?surface(key,color):new T.MeshStandardMaterial({color,roughness:.69,metalness:.08,side:T.DoubleSide});
+      if(clip==='wall'){m.clippingPlanes=[cut,floor];m.clipIntersection=true;}
+      if(clip)m.clipShadows=true;
+      mats.set(id,m);
+    }
+    return mats.get(id);
+  }
+  function box(parent,pos,size,mat,name=''){
+    const m=new T.Mesh(view.box,mat);
+    m.position.fromArray(pos);m.scale.fromArray(size);
+    m.castShadow=m.receiveShadow=true;m.name=name;parent.add(m);return m;
+  }
+  return {box,paint,cut,floor};
+}
+
+// Rigid partition of the pinned 422-draw POD CAD. Bake the original instance
+// matrices once and share the same positions, normals and finishes across four
+// bases. Rotate the actual tyre, hub, central axle and retaining hardware only.
+export const axleMarker=Object.freeze({offset:.161,depth:.008,span:.084});
+export function rollingPod(bytes){
+  const cad=assembly(bytes,false,true);
+  if(cad.children.length!==422)throw Error('Unrecognised POD revision');
+  cad.updateMatrixWorld(true);
+  const templates=[];
+  const root=new T.Group();
+  const anchor=new T.Matrix4(),part=new T.Matrix4(),combined=new T.Matrix4();
+  for(const [label,axis] of [['frame',0],['left',1],['right',-1]]){
+    const body=group(root,label);
+    body.position.set(0,axis*HALF_TRACK,axis?RADIUS:0);
+    anchor.makeTranslation(0,-body.position.y,-body.position.z);
+    templates.push({body,byFinish:new Map(),reference:anchor.clone()});
+  }
+  cad.children.forEach((mesh,i)=>{
+    if(mesh.count!==1||!mesh.geometry.index||mesh.geometry.attributes.color)throw Error('POD geometry '+i);
+    const target=templates[i<79?1:i>=129&&i<208?2:0];
+    mesh.getMatrixAt(0,part);
+    combined.multiplyMatrices(mesh.matrixWorld,part).premultiply(target.reference);
+    const geom=mesh.geometry.applyMatrix4(combined);
+    if(!target.byFinish.has(mesh.material))target.byFinish.set(mesh.material,[]);
+    target.byFinish.get(mesh.material).push({i,geom});
+  });
+  for(const {body,byFinish} of templates){
+    for(const [mat,parts] of byFinish){
+      const n=parts.reduce((s,a)=>s+a.geom.attributes.position.count,0);
+      const count=parts.reduce((s,a)=>s+a.geom.index.count,0);
+      const positions=new Float32Array(n*3),normals=new Float32Array(n*3);
+      const indices=n<=65535?new Uint16Array(count):new Uint32Array(count);
+      let v=0,k=0;
+      for(const {geom} of parts){
+        positions.set(geom.attributes.position.array,v*3);
+        normals.set(geom.attributes.normal.array,v*3);
+        for(const index of geom.index.array)indices[k++]=index+v;
+        v+=geom.attributes.position.count;
+      }
+      const geometry=new T.BufferGeometry();
+      geometry.setAttribute('position',new T.BufferAttribute(positions,3));
+      geometry.setAttribute('normal',new T.BufferAttribute(normals,3));
+      geometry.setIndex(new T.BufferAttribute(indices,1));
+      geometry.userData.partIDs=parts.map(a=>a.i);
+      const mesh=new T.Mesh(geometry,mat);
+      mesh.castShadow=mesh.receiveShadow=true;
+      body.add(mesh);
+    }
+  }
+  for(const mesh of cad.children){mesh.geometry.dispose();mesh.dispose()}
+  return root;
+}
+
+// Two side cheeks with a guided hinge on the low edge. Each pin belongs to
+// the rotating rail. Its mating slide belongs to the translating tray.
+// The mechanism is illustrative. No motor torque is inferred from these poses.
+function tiltGuides(kit,support,tilt,d,metal,dark,accent){
+  if(!(d.roll||d.pitch))return ()=>{};
+  const {box}=kit;
+  const halfSpan=(d.roll?d.across:d.along)*.5;
+  const halfDepth=(d.roll?d.along:d.across)*.5;
+  const run=halfSpan-.059;
+  const up=.034;
+  const offset=d.h/2-up;
+  const axis=(u,v,z)=>d.roll?[v,u,z]:[u,v,z];
+  const shifts=[];
+  for(const sign of [-1,1]){
+    const tag=sign>0?'A':'B';
+    const arm=group(tilt,'rotary-cheek-'+tag);
+    const cheek=sign*(halfDepth+.009);
+    const pin=sign*(halfDepth+.019);
+    box(arm,axis(0,cheek,-offset),axis(2*run+.075,.014,.052),metal,'drive-rail');
+    box(arm,axis(0,cheek+sign*.0075,-offset),axis(2*run-.06,.001,.012),dark);
+    // Pads locate both contact points just outside the unmodified GLB.
+    for(const k of [-1,1]){
+      box(arm,axis(k*run,sign*(halfDepth+.001),-offset),axis(.080,.002,.054),dark,'side-pad');
+      box(arm,axis(k*run,cheek,-offset+.034),axis(.056,.014,.016),accent);
+    }
+    const bracket=group(support,'moving-housing-'+tag);
+    const stand=box(bracket,axis(0,pin,0),axis(.055,.012,.04),dark,'bearing-block');
+    box(bracket,axis(0,pin,.005),axis(.084,.018,.010),metal,'slide-sole');
+    const shaft=group(arm,'bearing-pin-'+tag);
+    shaft.position.fromArray(axis(run,pin,-offset));
+    const face=(r,length,v,material)=>{
+      const part=new T.Mesh(new T.CylinderGeometry(r,r,length,24),material);
+      if(d.roll)part.rotation.z=half;
+      part.position.fromArray(axis(0,sign*v,0));
+      part.castShadow=part.receiveShadow=true;
+      shaft.add(part);
+    };
+    face(.025,.012,0,accent);
+    face(.016,.004,.008,metal);
+    face(.008,.002,.011,dark);
+    shifts.push({bracket,stand});
+  }
+  return angle=>{
+    const v=run*Math.cos(angle)-offset*Math.sin(angle);
+    const z=PAD+.059*Math.sin(angle)+up*Math.cos(angle);
+    for(const {bracket,stand} of shifts){
+      bracket.position.fromArray(axis(v,0,0));
+      stand.scale.z=z;
+      stand.position.z=z/2;
+    }
+  };
+}
+
+export function shipmentPayload(view,kit,visual,podFile,plan){
+  const {box,paint}=kit,d=plan.dims;
+  const root=group(view.scene,'loaded-equipment');
+  const support=group(root,'tray');
+  const tilt=group(support,'tilt-bearing');
+  visual.name='product-'+d.id;
+  visual.rotation.z=d.turn?half:0;
+  tilt.add(visual);
+  const deck=paint('metal',0x666b6e),rail=paint('metal',0x2c3236),pad=paint('belt',black);
+  const amber=paint('belt',orange),strap=paint('belt',0x45515b);
+  box(support,[0,0,-.012],[d.x,d.y,.024],deck,'portable-tray');
+  for(const sy of [-1,1]){
+    box(support,[0,sy*(d.y/2-.02),-.008],[d.x,.023,.017],rail);
+    for(const sx of [-1,1])box(support,[sx*(d.x/2-.085),sy*(d.y/2+.002),-.012],[.122,.005,.018],amber);
+  }
+  const rests=[];
+  const cushion=box(support,[0,0,PAD/2],[d.x-.05,d.y-.015,PAD],pad,'protective-pad');
+  const template=rollingPod(podFile);
+  const span=plan.layout[2].x;
+  const pods=[],pairs=[];
+  for(const sx of [-1,1]){
+    const beam=group(root,'rail-'+sx);
+    const lift=box(beam,[0,0,.14],[.192,d.y-.035,.024],deck,'jack-beam');
+    const band=box(beam,[0,0,.136],[.196,d.y-.03,.009],rail);
+    pairs.push({beam,sx,lift,band});
+    for(const sy of [-1,1]){
+      const chassis=group(beam,'mobile-pod-'+pods.length);
+      chassis.position.y=plan.layout[pods.length].y;
+      const pod=template.clone();
+      chassis.add(pod);
+      box(pod,[sx*axleMarker.offset,0,.094],[axleMarker.depth,axleMarker.span,.012],amber);
+      const jack=box(chassis,[0,0,.129],[.131,.125,.01],rail);
+      pods.push({chassis,jack,pod,left:pod.getObjectByName('left'),right:pod.getObjectByName('right')});
+    }
+    if(d.roll)rests.push(box(support,[0,sx*.49,-.014],[d.x-.006,.54,.023],deck));
+  }
+  // The belt wraps the product, with two separately tensioned loops. On the
+  // mattress and bookcase the belt frame rotates with the product.
+  const guides=tiltGuides(kit,support,tilt,d,deck,rail,amber);
+  const bands=[];
+  const short=d.along;
+  const beltFrame=group(tilt,'restraints');
+  const width=d.across,height=d.h;
+  for(let i=0;i<2;i++){
+    const g=group(beltFrame,'strap-'+i);
+    g.position.x=(i?1:-1)*short*.312;
+    const left=box(g,[0,0,0],[.037,.006,height],strap);
+    const right=box(g,[0,0,0],[.037,.006,height],strap);
+    const top=box(g,[0,0,0],[.037,width,.005],strap);
+    box(g,[0,0,-height/2-.002],[.037,width,.004],strap,'under-band');
+    const fastener=box(g,[0,-width/2-.01,-height*.245],[.062,.017,.069],amber,'buckle-'+i);
+    bands.push({g,top,left,right,fastener});
+  }
+  const helper=createHelperH1();
+  view.scene.add(helper.root);
+  function update(p){
+    root.position.set(p.x,p.y,p.z);root.rotation.z=p.yaw;
+    support.position.z=p.rise;
+    tilt.position.z=p.body.h/2+PAD;
+    // Keep the clasp on the upper side of the mattress after rolling.
+    tilt.rotation.set(d.roll?-p.tilt:0,d.pitch?p.tilt:0,0);
+    guides(p.tilt);
+    cushion.scale.x=Math.min(d.x-.05,Math.max(.15,p.body.l-.042));
+    cushion.scale.y=Math.max(.17,p.body.w-.016);
+    const h=p.rise-.024-.126;
+    const axles=plan.axlesAt(p.t);
+    for(const [i,j] of pods.entries()){
+      j.pod.rotation.z=axles[i].pivot;
+      j.left.rotation.y=axles[i].left;
+      j.right.rotation.y=axles[i].right;
+      j.jack.position.z=.126+Math.max(.002,h-.013)/2;
+      j.jack.scale.z=Math.max(.002,h-.013);
+    }
+    for(const r of pairs){
+      r.beam.position.x=r.sx*(span+INSERT_STROKE*(1-p.insert));
+      const level=lerp(.136,p.rise-.031,p.insert);
+      r.lift.scale.z=.014;r.lift.position.z=level;
+      r.band.position.z=level-.008;
+    }
+    rests.forEach((m,i)=>{
+      const extra=.5*Math.max(0,p.body.w-d.y);
+      m.visible=extra>.0001;
+      m.scale.y=extra; m.position.y=(i?1:-1)*(.5*d.y+.5*extra);
+    });
+    // Two pre-threaded straps. H1 seats each exposed buckle in turn.
+    // The reverse service visits them in the reverse order.
+    const u=p.action==='out_strap'?p.progress:p.action==='in_unstrap'?1-p.progress:p.strap;
+    bands.forEach(({g,top,left,right,fastener},i)=>{
+      const f=smoothstep(u,i*.68,i*.68+.145);
+      g.visible=f>0;
+      const reached=height*Math.max(sat(f/.84),.001);
+      left.position.set(0,-width/2-.003,(reached-height)/2);
+      right.position.set(0,width/2+.003,(reached-height)/2);
+      left.scale.z=right.scale.z=reached;
+      top.visible=f>.84;
+      top.scale.y=(width+.012)*Math.max(.001,sat((f-.84)/.16));
+      top.position.set(0,-(width+.012-top.scale.y)/2,height/2+.003);
+      fastener.visible=f>.92;
+    });
+    const anchor=p.side?BAY+4.8:BAY-4.8;
+    const transit=smoothstep(u,.415,.585);
+    const a=.312*d.along*(2*transit-1);
+    const turn=smoothstep(u,.345,.415)-smoothstep(u,.585,.655);
+    const back=smoothstep(u,.29,.345)-smoothstep(u,.655,.71);
+    const extend=z=>smoothstep(z,.032,.165)-smoothstep(z,.202,.29);
+    const grasp=z=>smoothstep(z,.14,.17)-smoothstep(z,.195,.215);
+    const blend=extend(u)+extend(u-.68),clampAt=grasp(u)+grasp(u-.68);
+    const gap=.545+(1-p.assistant)*.77+back*.17;
+    // H1 attends the prepared stations. Its independent repositioning between
+    // buildings isn't in the playback and isn't inferred from a carrier pose.
+    helper.setPose({visible:p.z>=TOP-.01&&Math.abs(p.x-anchor)<7.5,
+      x:anchor+a,
+      y:ROOM-d.across/2-gap,z:TOP,yaw:half*(1-turn),slideZ:.61,
+      target:{x:anchor+a,y:ROOM-d.across/2-.037,z:TOP+p.rise+PAD+d.h*.255},
+      targetBlend:blend,gripOpen:.86-clampAt*(.86-.019/.036),
+      scanAngle:.47*Math.sin(p.scan*Math.PI*2),wheelAngle:((1.315-gap)+.624*d.along*transit)/.05});
+  }
+  return {root,update};
+}
+
+function wheelAnimation(truck,wheels){
+  const part=new T.Matrix4(),temp=new T.Matrix4(),rot=new T.Matrix4();
+  const sets=wheels.map(({center,parts})=>{
+    const [x,y,z]=center;
+    const grouped=parts.map(([index,j])=>{
+      const m=truck.children[index];
+      m.getMatrixAt(j,part);
+      return [m,j,part.clone().premultiply(new T.Matrix4().makeTranslation(-x,-y,-z))];
+    });
+    return {x,y,z,grouped};
+  });
+  return distance=>{
+    for(const {x,y,z,grouped} of sets){
+      rot.makeRotationY(-distance/z).setPosition(x,y,z);
+      for(const [mesh,j,matrix] of grouped){
+        mesh.setMatrixAt(j,temp.multiplyMatrices(rot,matrix));mesh.instanceMatrix.needsUpdate=true;
+      }
+    }
+  };
+}
+
+function vehicle(view,kit,plan,bytes,wheels){
+  const {box,paint}=kit;
+  const spec=fleet[truckIDs[plan.truckIndex]];
+  const data=buildTruck(bytes,surface('enamel')),truck=data.truck;
+  const doors=rearMotion(data,spec.sill);
+  finishTruck(truck);
+  const rolling=wheelAnimation(truck,wheels);
+  truck.name='truck-with-payload';truck.rotation.z=half;
+  view.scene.add(truck);
+  const restraints=group(view.scene,'load-lock');
+  for(const sy of [-1,1])for(const sx of [-1,1]){
+    box(restraints,[sx*plan.dims.y*.36,sy*(plan.dims.x*.5+.025),.05],
+       [.14,.06,.10],paint('metal',orange));
+  }
+  const cut=new T.Plane();
+  // This removable work surface is separate from the truck CAD. It spans the parking position
+  // but ends before the moving door hardware and bridge leaves.
+  const linerLength=2.70-SETBACK;
+  const liner=box(view.scene,[0,0,0],[1.28,linerLength,LINER],paint('metal',0x7c858a),'deck-liner');
+  truck.traverse(q=>{
+    if(q.material){q.material.clippingPlanes=[cut];q.material.clipShadows=true;}
+  });
+  return function update(p,direction){
+    doors(p.rear);
+    truck.position.set(plan.x,REAR-spec.sill+p.truckY,0);
+    rolling(-p.truckY);
+    const inBay=p.surface==='window'||p.z<3||p.special==='truck'||p.special==='road';
+    truck.visible=liner.visible=inBay;
+    liner.position.set(plan.x,REAR-SETBACK-linerLength/2+p.truckY,plan.deck-LINER/2);
+    restraints.position.set(plan.x,REAR-PARK+p.truckY,plan.deck);
+    restraints.visible=p.secure>0;
+    restraints.scale.z=Math.max(.001,p.secure);
+    const cross=p.rear>.88&&p.y<BERTH+.25&&p.z<plan.deck+.45;
+    if(cross){
+      const normal=direction.clone().negate().normalize();
+      const point=new T.Vector3(p.x,p.y,p.z+plan.dims.z/2);
+      cut.set(normal,-normal.dot(point)+lerp(8,.64,smoothstep(p.rear,.88,1)));
+    }else cut.set(new T.Vector3(0,0,1),5);
+  };
+}
+
+
+function portal(box,parent,mat,edge,x,y,z,yaw,opening,height,span,top){
+  const g=group(parent,'portal');
+  g.position.set(x,y,z);g.rotation.z=yaw;
+  for(const sign of [-1,1]){
+    const w=(span-opening)/2-.04;
+    box(g,[sign*(opening/2+.04+w/2),0,top/2],[w,.13,top],mat);
+    box(g,[sign*(opening/2+.02),0,height/2],[.04,.158,height],edge);
+    box(g,[sign*(opening/2+.04+w/2),0,.037],[w,.145,.074],edge);
+  }
+  box(g,[0,0,height+.021],[opening+.08,.167,.042],edge);
+  if(top>height+.042)box(g,[0,0,(height+.042+top)/2],[opening+.08,.13,top-height-.042],mat);
+  return g;
+}
+
+export function transferBuilding(view,kit,plan,index){
+  const {box,paint}=kit;
+  const root=group(view.scene,'demonstration-'+plan.ends[index].site);
+  const upper=group(root,'upper-floor'),ground=group(root,'access'),car=group(root,'car');
+  const {lift,method}=plan.ends[index],windowRoute=method==='window';
+  const x=plan.x;
+  const wall=paint('wall',0xf4eee6,'wall'),trim=paint('walnut',0xb69578,'wall'),
+    oak=paint('oak',0xf2e2d2),edge=paint('metal',steel,'wall'),
+    glass=paint('enamel',0x84949d,'wall'),concrete=paint('paving',0xdbd7cd),
+    amber=paint('enamel',orange),steelPlate=paint('metal',grey);
+  upper.position.z=TOP;
+  const s=index?1:-1,room=BAY+s*4.8,door=BAY+s*2.18;
+  // Only the ready work area is drawn. It is not a reconstructed dwelling.
+  box(upper,[BAY+s*2.49,4.55,-.091],[9.48,9.1,.182],oak);
+  box(upper,[BAY+s*2.49,9.1,1.345],[9.48,.125,2.69],wall);
+  box(upper,[BAY+s*2.49,9.026,.046],[9.48,.038,.092],trim);
+  box(upper,[BAY-s*2.19,4.55,1.345],[.112,9.1,2.69],wall);
+  box(upper,[BAY+s*7.18,4.55,1.345],[.121,9.1,2.69],wall);
+  portal(box,upper,wall,trim,door,ROOM,0,half,DOOR,HEADER,4.24,2.69);
+  box(upper,[door,2.4,1.345],[.13,4.8,2.69],wall);
+  // Furniture on the margins of the example room makes the clear working area legible.
+  const chair=paint('oak',0xc69564,'wall'),white=paint('enamel',0xece6d8,'wall');
+  for(let i=0;i<4;i++){
+    const nx=room+(i-1.5)*.835;
+    box(upper,[nx,.45,1.255],[.825,.64,2.51],white);
+    box(upper,[nx,.801,2.12],[.822,.049,.773],chair);
+    box(upper,[nx+.31,.791,1.05],[.02,.063,.35],steelPlate);
+  }
+  for(const px of [-1.65,0,1.65])box(upper,[room+px,9.016,1.55],[1.56,.018,1.15],paint('wall',index?0xc2c3c2:0xc4b7a8,'wall'));
+  for(const py of [-.48,.48]){
+    box(upper,[room+s*1.97,ROOM-2.15+py,.39],[.45,.934,.78],white);
+    box(upper,[room+s*1.97,ROOM-2.15+py,.79],[.48,.94,.04],chair);
+  }
+  const pedestal=group(upper,'retractable-pickup-support');
+  pedestal.position.set(room,ROOM,0);
+  box(pedestal,[0,0,.071],[.28,plan.dims.y-.08,.142],steelPlate);
+  box(pedestal,[0,0,.14],[.294,plan.dims.y-.07,.004],amber);
+  if(windowRoute){
+    portal(box,upper,wall,edge,BAY,0,0,0,3.23,2.36,4.45,2.69);
+    box(upper,[BAY+s*4.74,0,1.345],[5.04,.13,2.69],wall);
+    const ledge=-BERTH-1.406;
+    box(upper,[BAY,-ledge/2,-.028],[2.8,ledge,.056],steelPlate);
+    for(const sign of [-1,1])box(upper,[BAY+sign*1.32,-ledge/2,.002],[.054,ledge,.003],amber);
+    const sideWall=paint('wall',0xe6dfd4);
+    for(const dir of [-1,1]){
+      const px=BAY+s*2.49+dir*4.68;
+      box(upper,[px,4.6,-TOP/2-.091],[.12,9,TOP-.182],sideWall);
+      for(let k=1;k<4;k++)box(upper,[px+dir*.067,4.59,-TOP+k*3.11],[.02,9.02,.07],edge);
+    }
+    for(let k=0;k<4;k++){
+      const z=-TOP+k*3.11;
+      box(upper,[BAY+s*2.49,.09,z+.58],[9.48,.18,1.16],wall);
+      box(upper,[BAY+s*2.49,.112,z+2.125],[9.48,.113,1.95],glass);
+      for(let i=-3;i<=3;i++)box(upper,[BAY+s*2.49+i*1.45,.04,z+2.125],[.064,.09,1.95],edge);
+    }
+  }
+  const doors=[],panels=[];
+  if(!windowRoute){
+    const [w,d,h]=lift.car,[dw,dh]=lift.door,cy=-.12-d/2;
+    // Cutaway shaft. Intermediate slabs sit outside the moving cabin.
+    const shaft=paint('wall',0xe2ded7,'wall');
+    box(root,[BAY,cy-d/2-.54,TOP/2+1],[w+2.03,.15,TOP+2],shaft);
+    for(const dir of [-1,1])box(root,[BAY+dir*(w/2+.68),cy,TOP/2+1],[.13,d+.97,TOP+2],shaft);
+    for(let floor=1;floor<4;floor++){
+      const z=floor*TOP/4;
+      box(root,[BAY,cy-d/2-.317,z],[w+1.24,.41,.13],edge);
+      for(const sign of [-1,1]){
+        const x=BAY+sign*(w/2+.41);
+        box(root,[x,cy-.05,z],[.44,d+.105,.13],edge);
+        box(root,[x,cy-d/2,z+.36],[.255,.12,.605],glass);
+      }
+    }
+    box(ground,[(x+BAY)/2,MID-.45,-.071],[x-BAY+4.52,5.27,.143],concrete);
+    const dockApron=-BERTH-TRAY_HALF;
+    box(ground,[x,-dockApron/2,-.068],[2.9,dockApron,.136],concrete);
+    box(ground,[(x+BAY)/2,5.2,1.43],[x-BAY+4.55,.14,2.86],wall);
+    box(ground,[BAY-2.18,2.52,1.43],[.113,5.22,2.86],wall);
+    portal(box,ground,wall,edge,x,0,0,0,1.53,2.46,3.93,2.83);
+    for(const k of [0,TOP]){
+      const portalRoot=portal(box,k?upper:ground,wall,edge,BAY,0,0,0,dw,dh,4.32,2.69);
+      for(const sign of [-1,1]){
+        const m=box(portalRoot,[0,-.026,dh/2],[dw*.5,.046,dh],edge,'landing-leaf');
+        doors.push({m,sign,k});
+      }
+      box(portalRoot,[0,-.06,-.008],[dw,.135,.013],steelPlate);
+      const px=dw/2+.264;
+      box(portalRoot,[px,.09,1.06],[.16,.04,.4],steelPlate);
+      panels.push({panel:box(portalRoot,[px,.119,1.06],[.065,.016,.066],amber),k});
+    }
+    box(upper,[BAY+s*4.7,0,1.345],[5,.13,2.69],wall);
+    box(car,[BAY,cy,-.059],[w,d,.118],paint('metal',0xb3b2ae));
+    box(car,[BAY,cy-d/2-.032,h/2],[w,.064,h],edge);
+    for(const sign of [-1,1]){
+      const cx=BAY+sign*(w/2+.036);
+      box(car,[cx,cy,h/2],[.072,d,h],edge);
+      box(car,[cx,cy,.027],[.076,d,.054],glass);
+      box(car,[BAY+sign*(w+dw)/4,-.115,h/2],[(w-dw)/2,.066,h],glass);
+      const a=box(car,[0,-.104,dh/2],[dw*.5,.035,dh],edge,'cabin-leaf');
+      doors.push({m:a,sign,k:null});
+      box(root,[cx+sign*.1,cy,TOP/2+1.13],[.065,.065,TOP+2.32],steelPlate);
+    }
+    box(car,[BAY,-.12,.5*(dh+h)],[dw,.04,h-dh],glass);
+    box(car,[BAY,cy,h+.029],[w+.14,d,.058],edge);
+    box(car,[BAY,cy-d/2+.002,h*.48],[w-.17,.017,.056],paint('metal',0xdde0e2,'wall'));
+    for(const sign of [-1,1])box(car,[BAY+sign*(w/2-.14),cy,h-.012],[.031,d-.26,.013],paint('enamel',0xf5f2ed,'wall'));
+  }
+  return (p,isTruck)=>{
+    root.visible=index===p.side&&!isTruck;
+    if(!root.visible)return;
+    upper.visible=p.z>TOP-3.3||windowRoute;
+    ground.visible=p.z<3.24;
+    const idleHome=index?p.x>BAY+3:p.x<BAY-3;
+    pedestal.scale.z=Math.max(.001,idleHome?p.cradle:0);
+    car.position.z=p.cabin;
+    for(const {m,k,sign} of doors){
+      const ratio=k===null||Math.abs(p.cabin-k)<.001?p.doors:0;
+      m.position.x=(k===null?BAY:0)+sign*lift.door[0]*(.25+.5*ratio);
+    }
+    for(const {panel,k} of panels)panel.material=Math.abs(p.cabin-k)<.001?amber:steelPlate;
+  };
+}
+
+// Roadside staging area for illustration only. Leave a flush second bay
+// on the boom side. Its outriggers extend beyond the native truck body.
+export function loadingApron(view,kit,x){
+  const {box,paint}=kit;
+  const road=group(view.scene,'yard');
+  box(road,[x,-9.24,-.10],[32,50,.2],paint('asphalt',0xededee),'service-pad');
+  const stripe=paint('enamel',cream);
+  for(const sign of [-1,1]){
+    for(let j=0;j<13;j++){
+      box(road,[x+sign*1.69,-1.3-2.65*j,.0009],[.061,1.32,.0018],stripe);
+    }
+    const edge=sign===-1?-1.88:x+6.34;
+    box(road,[edge,-17.18,.064],[2.1,33.98,.128],paint('paving',0xf4eee5),'service-curb');
+  }
+  return road;
+}
+
+function loading(view,kit,plan,station){
+  const {box,paint}=kit,x=plan.x;
+  const base=group(view.scene,'handling-facilities');
+  const steelMat=paint('metal',steel),edge=paint('metal',grey),accent=paint('enamel',orange);
+  const platform=group(base,'loading-table');
+  const rampLength=BERTH-TRAY_HALF-REAR+SETBACK;
+  box(platform,[0,0,-.068],[2.805,2.81,.136],steelMat,'transfer-deck');
+  const arm=[];
+  for(const sy of [-1,1]){
+    for(const k of [0,1]){
+      for(const sign of [-1,1]){
+        const m=box(base,[x,BERTH+sy*(1.04+sign*.058),0],[2.4,.098,.124],sign>0?edge:steelMat);
+        arm.push({m,k,sign});
+      }
+    }
+    box(platform,[sy*1.35,0,.002],[.055,2.81,.004],accent);
+  }
+  const reversible=group(base,'rear-bridge');
+  reversible.position.set(x,BERTH-TRAY_HALF,plan.deck);
+  box(reversible,[0,-rampLength/2,-.009],[1.28,rampLength,.018],steelMat);
+  for(const sign of [-1,1])box(reversible,[sign*.6,-rampLength/2,.002],[.052,rampLength,.003],accent);
+  const carriage=group(base,'ladder-trolley');
+  box(carriage,[0,0,-.034],[2.81,2.812,.068],steelMat,'ladder-extension');
+  for(const sign of [-1,1]){
+    box(carriage,[0,sign*1.34,.003],[2.81,.062,.006],accent);
+    box(carriage,[-1.014,sign*.412,-.104],[.756,.08,.072],edge);
+  }
+  if(station?.group){
+    finishLadder(station.group);
+    base.add(station.group);
+  }
+  const road=loadingApron(view,kit,x);
+  return (p,isTruck)=>{
+    const ladder=p.surface==='window';
+    road.visible=ladder||p.z<3||isTruck;
+    base.visible=(!isTruck||p.action==='depart')&&(p.z<3||ladder);
+    platform.position.set(x,BERTH,p.platform);
+    arm.forEach(({m,k,sign})=>{
+      m.visible=p.platform>.28;
+      const rise=(p.platform-.16)/2;
+      m.scale.x=Math.hypot(2.28,rise);
+      m.rotation.y=sign*Math.atan2(rise,2.28);
+      m.position.z=.009+(k+.5)*rise;
+    });
+    if(station?.group)station.group.visible=p.surface==='window';
+    carriage.visible=p.surface==='window';
+    if(carriage.visible){
+      const q=station.sample(p.sled);
+      carriage.position.set(q.x,q.y,q.z);
+    }
+    reversible.visible=p.dock>.0001;
+    reversible.scale.y=Math.max(.001,p.dock);
+  };
+}
+
+
+export function transferShot(p,plan){
+  const h=Math.min(1.12,.15+p.body.h*.49),out=p.side===0;
+  let x=p.x,y=p.y,z=p.z+h;
+  let distance=Math.max(4.22,p.body.h*2.4),az=out?-1.07:-2.14,el=.43;
+  if(p.action.endsWith('_inspect')||p.action.endsWith('_approach')){
+    const a=p.action==='out_inspect'?0:smoothstep(p.progress,0,1);
+    distance=lerp(6.72,distance,a);
+    el+=.105*(1-a);
+  }
+  if(p.action.endsWith('_finish')||p.action.endsWith('_withdraw')){
+    const a=p.action==='in_finish'?1:smoothstep(p.progress,0,1);
+    distance=lerp(distance,6.45,a);
+  }
+  if(Math.abs(p.y-ROOM)<.05&&p.z>TOP-.02){
+    const turning=smoothstep(3.26-Math.abs(p.x-BAY),.42,3);
+    el=lerp(el,.81,turning);
+    distance=lerp(distance,5.43,turning);
+    az+=turning*(out?.48:-.48);
+  }else if(p.surface==='lift'&&Math.abs(p.x-BAY)<.03){
+    const transit=1-smoothstep(Math.abs(p.z-TOP/2),TOP/2-3,TOP/2);
+    az=out?.97:2.09;
+    el=lerp(.56,.24,transit);
+    distance=5.35+3*transit;
+    if(p.y>MID-.1)el=.82;
+    if(p.action.endsWith('request')||p.action.endsWith('board')||p.action.endsWith('leave')){
+      y=lerp(p.y,-.16,.4);distance=6.65;
+    }
+  }else if(p.surface==='window'&&(p.z>TOP-.1||p.special==='ladder'||p.action.endsWith('slide'))){
+    const descent=1-smoothstep(p.y,BERTH,2.1);
+    distance=lerp(6.15,8.1,descent);
+    // Keep the boom on the left of the tray in BOTH directions. The camera
+    // shows its support down to the base truck during the middle of travel.
+    const riding=p.special==='ladder'?Math.sin(Math.PI*p.progress)**2:0;
+    const slide=p.action.endsWith('slide');
+    const nearTable=slide?(out?p.progress:1-p.progress):0;
+    const wide=smoothstep(riding,0,.94);
+    distance=lerp(distance,27.85,wide)+nearTable;
+    y-=1.37*wide;
+    z=lerp(z,4.92,wide);
+    const handoff=out?-1.04:-1.17;
+    // Turn while still beside the stop. Keep the narrow mattress and the
+    // bookcase broadside through the main part of the lift, even on mobile.
+    const oblique=smoothstep(2.8-p.y,0,4.8);
+    az=lerp(lerp(handoff,out?-2.24:-2.16,oblique),-.42,smoothstep(nearTable,0,1));
+    el=lerp(.47,.108,wide);
+    if(p.action.endsWith('window'))y=lerp(p.y,0,.35);
+  }else if(p.special==='truck'||p.special==='road'){
+    const l=fleet[truckIDs[plan.truckIndex]].length;
+    distance=7.6+l*.69;
+    y=REAR+p.truckY-l*.49;z=1.38;el=.31;
+    // Keep the vehicle's nose to the left as it approaches the receiving bay.
+    az=(out?-.42:.36)+(p.progress-.5)*.26;
+  }else if(p.y<BERTH+.13){
+    // View both end stops from the open side, clear of the raised ladder tray.
+    distance=7.85;el=.47;az=out?.57:.68;
+    y=lerp(y,REAR,.50);
+    if(p.action==='positionTable'){
+      y=REAR+.85;
+      z=plan.deck*.81;
+      distance=9.25;
+      el=.52;
+    }
+  }else{
+    el=.57;distance=6.42;az=out?-.92:-2.20;
+  }
+  return {focus:new T.Vector3(x,y,z),distance,az,el};
+}
+
+function cameraPose(view,plan,p,kit){
+  const t=p.t;
+  // A short time window rather than prior browser frames makes seeking reversible
+  // and independent of display rate. Don't blend across the two reference frames.
+  const shots=[-.6,-.3,0,.3,.6].map(dt=>{
+    const q=plan.at(t+dt);
+    return transferShot(q.side===p.side&&!['street','exterior','road'].includes(q.special)?q:p,plan);
+  });
+  const target=new T.Vector3();
+  let az=0,el=0,distance=0;
+  const weights=[.06,.24,.40,.24,.06];
+  let previous=shots[0].az;
+  for(const [i,s] of shots.entries()){
+    const w=weights[i];
+    previous+=Math.atan2(Math.sin(s.az-previous),Math.cos(s.az-previous));
+    target.addScaledVector(s.focus,w);az+=previous*w;el+=s.el*w;distance+=s.distance*w;
+  }
+  const close=view.dataset.view==='detail';
+  if(close){
+    distance= Math.min(distance,3.15);
+    target.set(p.x,p.y,p.z+(p.y<BERTH?.59:.31));
+    el=.27;
+  }
+  const ratio=view.clientWidth/view.clientHeight;
+  az+=view.azimuth;
+  el=clamp(view.elevation-.66+el,.065,1.52);
+  distance/=Math.min(1,.17+.9*ratio)*(Number(view.dataset.zoom)||1);
+  const dir=new T.Vector3(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el));
+  view.camera.position.copy(target).addScaledVector(dir,distance);
+  const away=new T.Vector3(-dir.x,-dir.y,0).normalize();
+  kit.cut.set(away,.34-away.dot(target));
+  kit.floor.set(new T.Vector3(0,0,-1),p.z+.14);
+  view.sun.target.position.copy(target);
+  view.sun.position.copy(target).add(new T.Vector3(3.85,-4.2,9.8));
+  const span=clamp(distance*.86,3.1,13);
+  const cam=view.sun.shadow.camera;
+  Object.assign(cam,{left:-span,right:span,top:span,bottom:-span});
+  cam.updateProjectionMatrix();
+  return {target,dir};
+}
+
+export async function prepareShipment(read,signal,ds){
+  const {site:from,destination:to,truck,ladder}=ds;
+  const items=await loadAsset(()=>read('v1225/items.json',signal),signal);
+  const product=items.products.find(q=>q.id===Number(ds.item));
+  const truckIndex=truckIDs.indexOf(truck);
+  if(!product||truckIndex<0||!['06','07'].includes(ladder)||from===to)throw Error('Invalid selection');
+  const dims=packageSize(product),needsLadder=[from,to].some(k=>liftFit(dims,items.lifts[k]).method==='window');
+  const [visual,pod,vehicleFile,ladderFile,departures,...districts]=await sceneFiles([
+    ()=>productShell({id:product.id,origin:product.origin},signal),
+    ()=>read('v126/POD.bin',signal,true).then(bytes=>new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
+    ()=>loadModel(truck,signal,'v124'),()=>needsLadder?unpack('ladder-'+ladder,signal):null,
+    ()=>read('v125/departures.json',signal),
+    ...[from,to].flatMap(k=>[false,true].map(near=>()=>exteriorData(read,k,signal,near)))
+  ],signal);
+  signal.throwIfAborted();
+  const station=needsLadder?ladderStation(ladderFile):null;
+  const plan=planTransfer({from,to,product,lifts:items.lifts,truckIndex,deck:fleet[truck].deck,
+    station,roadMetres:Number(ds.metres)});
+  return view=>{
+    const kit=workshop(view);
+    const cargo=shipmentPayload(view,kit,visual,pod,plan);
+    const truckUpdate=vehicle(view,kit,plan,vehicleFile,departures.wheels[truck]);
+    const rooms=[0,1].map(k=>transferBuilding(view,kit,plan,k));
+    const dock=loading(view,kit,plan,station);
+    const scenes=[];
+    const cam=new T.PerspectiveCamera(40,1,.12,6500);
+    cam.up.set(0,0,1);
+    view.scene.environmentRotation.x=half;
+    view.scene.environmentIntensity=.67;
+    view.renderer.toneMappingExposure=.89;
+    view.renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));
+    signal.addEventListener('abort',()=>{
+      for(const a of scenes)if(a){
+        a.model.geometry.dispose();a.model.material.dispose();
+        a.scene.traverse(obj=>obj.shadow?.dispose());
+      }
+    },{once:true});
+    const info={chapters:plan.chapters,duration:plan.duration,product,scope:plan.scope,ends:plan.ends,autonomousClaim:false};
+    let last=null;
+    return {info,draw(time){
+      const p=plan.at(time||0);
+      const st=p.special==='street',aerial=p.special==='exterior'||st;
+      const site=plan.ends[p.side].site;
+      view.dataset.activeProduct=product.code;
+      view.dataset.action=p.action;
+      view.dataset.activeSite=site;
+      view.dataset.geometry=aerial?'0.6.0':'reference';
+      if(aerial){
+        const i=p.side*2+Number(st);
+        const a=scenes[i]??=exteriorScene(districts[i],{site,street:st});
+        cam.aspect=view.clientWidth/view.clientHeight;cam.updateProjectionMatrix();
+        const {eye,center}=exteriorPose(a,p.progress,p.side,cam.aspect,view.azimuth,view.elevation-.66,Number(view.dataset.zoom)||1);
+        cam.position.copy(eye);cam.lookAt(center);
+        view.renderer.shadowMap.autoUpdate=false;
+        if(last!==i)view.renderer.shadowMap.needsUpdate=true;
+        if(view.width!==view.clientWidth||view.height!==view.clientHeight){
+          view.width=view.clientWidth;view.height=view.clientHeight;
+          view.renderer.setSize(view.width,view.height,false);
+        }
+        last=i;
+        view.renderer.render(a.scene,cam);
+        return;
+      }
+      last=null;
+      view.renderer.shadowMap.autoUpdate=true;
+      cargo.update(p);
+      const onRoad=p.special==='road'||p.special==='truck';
+      rooms.forEach(r=>r(p,onRoad));
+      const {target,dir}=cameraPose(view,plan,p,kit);
+      dock(p,onRoad);
+      truckUpdate(p,dir);
+      view.renderFrame(target);
+    }};
+  };
+}

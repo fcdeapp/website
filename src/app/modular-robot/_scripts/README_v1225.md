@@ -1,0 +1,117 @@
+# 들소 v1.2.25 웹 자료 재생성
+
+웹 플레이어에서 이사 **동작 예시**와 실제로 계산한 **센서 주행 기록**을 따로 표시한다. 아래 표의 세 자료는 서로 다른 실험 단위를 사용한다.
+
+| 화면 | 데이터 | 범위 |
+|---|---|---|
+| 이사 전 과정 | `Shipment.tsx`, `transfer-v1225.js`, `cargo-v1225.js` | 10종 × 72방향의 기구학 예시. 기존 침대 편은 별도 유지 |
+| 연구 자료의 자율 운반 | `Study1225.tsx`, `Audit1225.tsx` | 두 수령지 중 하나를 고른 시험, 초기 단일 하역장 시험, 센서 교란과 그 밖의 재시험을 구분 |
+| 센서 관측 | `Observation1225.tsx`, `trial-v1225.js` | TV와 책상 각각 한 주문의 10 Hz 관측 요약과 동기화된 MuJoCo 자세. 플레이어는 모터를 제어하지 않는다 |
+
+## 다운로드와 해석
+
+- `journey/v1225/orders.csv`는 각 시험 묶음의 72방향을 실패까지 모두 기록한다. TV는 초기 3묶음과 이격 보완 뒤 3묶음, 식탁·식기세척기·책상은 한 묶음씩으로 648행이다. 한 장면에서 목적지만 바꾼 두 주문은 `paired_destination`으로 연결한다. 동결 후 새 시드와 개발 중의 재시험을 독립 표본으로 합산하지 않는다. `reached_release`는 13단계를 모두 거쳐 하역 종료 신호를 냈는지, `accepted`는 기계 조건과 센서·주문 판정까지 통과했는지 나타낸다. 11건은 하역 전에 멈췄다. TV 2건과 책상 2건은 하역했어도 각각 이동체 이격과 초기 거리 기준에서 탈락했다. 방문자 이격은 650 mm로 상한을 둔다. 측정값이 없으면 빈칸이다.
+- `coverage.csv`는 단일 하역장 U0·U1 분기의 100종 × 72방향 전체 목록이다. 반복은 같은 행에 넣고 미시험·순중량 누락·규격 범위 밖을 따로 표시한다. `F076`은 여기서는 범위 밖이고 `orders.csv`에서는 별도 U2 운반틀로 시험했다. 두 표의 건수는 합산하지 않는다.
+- `release.json`에는 공개 자료의 크기와 SHA-256, 제어기 및 시험 계획 식별값이 있다. 시험 영상 재생, 두 번째 물리 엔진, 같은 조건에서의 재계산은 운반 수에 더하지 않는다. ALEX 책상의 초기 18건과 이후 54건은 72건에 한 번씩만 포함된다.
+- U2 시험은 높이가 달라도 기체 중심과 짐 중심이 수평으로 750 mm를 초과해 떨어져 있어야 한다. 연구 폴더에서 `python report/desk_start.py --check`와 `python report/desk_start.py --matrix --check`로 처음 18건과 전체 시험의 0초 기록을 대조한다. 기록을 처음 만들 때만 `--check`를 생략한다. 하역한 뒤 시작 조건 미달로 불합격한 경우를 주행 중단으로 쓰지 않는다.
+- 구동 편향 비교는 13단계별 두 건씩이다. 편향 뒤 센서로 다시 결정한 명령과 원래 명령을 그대로 준 경우를 같은 시각의 기준 궤적과 대조한다. 26건의 0.1초 간격 6초 구간만 표시한다. 운반 완료 여부와 6초째 편차의 감소는 별도 판정이다.
+
+## 모듈과 보호 끈
+
+- 가구 10종의 작업 장면은 시간 압축한 기구학 예시다. 기존 POD의 반지름 50 mm, 좌우 중심 간격 230 mm와 제품별 운반대 배치로 모듈 4개가 먼저 조향한다. 좌우 바퀴의 이동량은 모듈 중심 진행량에서 기체와 모듈의 합산 회전각에 115 mm를 곱한 값을 각각 빼고 더한다. 차에 실리거나 사다리차 받침대에 이끌릴 때는 적재물 바퀴를 구동하지 않는다. 타이어 힘이나 미끄럼을 이 수식으로 평가하지 않는다.
+- `v1225Wheels.test.cjs`는 422개 CAD 부품의 총 30,310개 정점을 합치기 전후에 대조하고 삼각형 인덱스와 재질을 확인한다. 한 모듈을 그리는 형상 묶음은 422개에서 11개가 된다. 제품과 양쪽 반출입 수단이 같은 경우를 묶은 29개 구성에서 접점 270,800개를 수치 미분으로 검사한다. 회전할 때 기저는 반지름 172 mm인 원을 쓸고 지나간다고 보수적으로 처리한다. `v1225Clearances.test.cjs`의 348개 장면은 네 모듈과 짐의 범위를 문틀·벽·승강기 문에 대조한다.
+- 끈은 아래에 미리 걸어 둔 두 가닥이 감기는 것으로 표현했다. H1은 두 잠금쇠에 순서대로 접근한다. 체결과 해제 40개 자세에서 두 집게 끝과 잠금쇠의 위치를 확인했다. 매트리스를 세울 때 잠금쇠가 바닥과 만나는 방향으로 회전시키면 받침판과 간섭한다. 반대로 회전시켜 잠금쇠를 위로 보내고, 6 mm 보호 패드와 잠금쇠까지 높이에 반영했다. 매트리스와 책장에는 양옆의 회전축과 받침 위에서 이동하는 하우징을 함께 표시한다. 480개 회전축 자세에서 축 중심과 하우징 위치가 일치하고 바닥이 받침 안에 놓이는지 검사한다. 재질 변형, 장력, 힌지 강도, 권상 능력 및 H1이 건물 사이를 이동하는 동작은 검증 범위 밖이다.
+
+## 사다리차와 지도 표시 확인
+
+사다리차를 놓는 설명용 작업장에 있던 128 mm 보도 턱이 차체와 지지발 일부를 가렸다. `v1225Move.test.cjs`는 같은 높이와 위치의 턱을 따로 놓고 실제 차종별 정점으로 침범을 재현한다. 행정 중간에서 HR250N-P25P0 63개, PE-450 17개 부품이 해당한다. 공개 장면은 턱을 작업 공간 밖으로 옮겼다. 차종별 11개 위치에서 지면 위 128 mm 이내 형상과 턱 사이의 수평 여유 및 장면 중앙의 카메라 구도를 검사한다. 이 수치는 가상 조립 배치에서 계산한 값이다. 지반 강도와 지지발의 실제 반력은 평가하지 않았다.
+
+도로 장면의 지도 제공자 링크는 재생 막대와 분리했다. `test_journey1225.cjs`에서 네 링크가 화면 안에 있는지 확인한다.
+
+## 형상과 장면
+
+- 가구별로 순중량과 세 치수, 품번이 일치해야 한다. 65형 TV F047과 시험 대상 43형 F050은 별개다. 1.2.22의 기존 20개 기록에는 작업자 개입과 실패가 포함된다. 기존 궤적을 다른 가구에 대입하지 않는다.
+- 단지 0.6.0 GLB에서 공개용 전경 9개와 근접 외관 9개를 만든다. 원본의 같은 좌표계 안에서 두 시점을 설정한다. 측량한 트럭 경로나 실내 정합으로 해석하지 않는다. 침대 편의 차량 출입구 근접 주행은 바퀴 좌표가 있는 기존 자료를 유지한다. 가구별 작업 공간과 하역장은 설명용이다.
+- 가구를 고정하고 들어 올린 후 책장과 매트리스를 돌려 운반한다. 승강기 유효 폭·깊이·높이와 출입문 유효 치수 중 최소 여유가 25 mm보다 작으면 준비한 창과 사다리차를 쓴다. 출발과 도착은 독립 판정한다. 적재함에는 탈착식 40 mm 작업판을 가정하고 높이가 맞지 않는 트럭을 비활성화한다. 승강기와 창의 현장 사용 가능성, 지지대 강도, 운반 안전은 판단하지 않는다.
+- 서울 지도와 두 단지의 로컬 좌표는 독립적이다. 지도에서 이동할 때 실내 모형을 이어 붙여 연속 운전으로 간주하지 않는다. 실제 13단계 연속 물리 시험은 단지 실내 충돌체 및 시험용 시설·전용도로를 사용한다.
+
+## 다시 만들기
+
+사이트 루트에서 실행한다. `RESEARCH`는 연구 저장소, `SITE_ZIPS`는 사용 허가를 받은 원본 ZIP 폴더, `OLD_INDEX`는 1.2.22 제품 시험의 기존 `journey/v1222/index.json` 경로다. 원본은 이 사이트에 올리지 않는다. 변환에 필요한 Python은 연구 환경의 MuJoCo 4.1.0, NumPy, Pillow가 갖춰진 3.12를 사용한다. 전 과정 예시만 보려면 변환이나 연구 저장소가 필요 없다.
+
+```sh
+A=src/app/modular-robot/_scripts
+P="$RESEARCH/.venv/bin/python"
+Y="$RESEARCH/study1225"
+"$P" "$Y/report/site060.py" "$SITE_ZIPS" --pins "$A/sources_sites060.json"
+"$P" "$A/export_sites060.py" "$RESEARCH" "$SITE_ZIPS"
+"$P" "$A/export_routes060.py" "$Y/results"
+"$P" "$A/export_move1225.py" "$Y/results" "$OLD_INDEX"
+"$P" "$A/export_v1225.py" "$Y/results"
+"$P" "$A/export_diagnostics1225.py" "$Y/results"
+"$P" "$A/export_controls1225.py" "$Y/results"
+"$P" "$A/export_variants1225.py" "$Y/results"
+"$P" "$A/export_desk1225.py" "$Y/results"
+for name in observations motion atlas; do
+  "$P" "$A/export_${name}1225.py" "$Y"
+  "$P" "$A/export_${name}1225.py" "$Y" --desk
+done
+"$P" "$A/publish1225.py"
+```
+
+`sources_sites060.json`에 압축본·분할본·모델 해시를 고정했다. 압구정현대는 두 분할본을 순서대로 연결하고 완전본과 GLB 해시까지 확인한다. `items.json`의 다섯 번째 입력 해시는 이전 1.2.22 목록에 대응한다. 기존 목록은 필수 원본이고 10종의 영상 프레임을 담고 있지 않다.
+
+관측과 운동 자료를 다시 만들려면 TV는 원베일리에서 타워팰리스로 간 회피 재시험의 `dev/look4`, 책상은 압구정현대에서 방배그랑자이로 간 `dev/desk2`의 동결 소스·원시 기록·원래 입력이 필요하다. `record1225.py`에서 주문과 기준 시험 계획을 확인한다. 책상 자료는 `desk/`에 따로 쓴다. 공개용 장면은 주거 충돌체를 제외한다. `motion.bin`은 32비트 실수로 된 상태 표시 파일이다. `observations.bin`은 gzip으로 압축한 전체 10 Hz 요약이고 `observations.json`은 호환용 표본이다. 썸네일이 필요하면 `public/`을 127.0.0.1의 포트 46325에 로컬 서비스하고 아래 브라우저 환경을 설정한 뒤 `node "$A/render_move1225.cjs" 46325`를 실행한다. 썸네일을 갱신한 뒤에는 `publish1225.py`를 다시 실행한다.
+
+지도를 펼칠 때만 `atlas.bin`을 내려받는다. `export_atlas1225.py`는 센서 입력을 동결한 제어기에 한 번씩 전달하고, 모든 판단을 기존 명령과 바이트 단위로 대조한다. TV에서는 11,007주기 중 상대 위치 추정이 있는 6,776주기의 지도와 당시 계획을 표시한다. 독립 주행 6구간의 탐색은 합계 136회다. 관측에 없는 지도는 직전 화면으로 채우지 않는다. 책상은 9,507주기 가운데 5,305개의 지도와 탐색 95회를 표시한다. TV는 기체 중심 가로세로 4 m, 책상은 6 m 범위다. 가로세로 2 cm인 셀을 네 개씩 묶어 점유가 하나라도 있으면 점유, 모두 비었다고 관측되면 빈 공간으로 표시한다. 서로 떨어진 계획 조각을 직선으로 잇지 않는다. 이 과정은 주행 성적을 추가하지 않는다.
+
+## 배포 전 검사
+
+```sh
+"$P" "$A/export_v1225.py" "$Y/results" --check
+"$P" "$A/export_diagnostics1225.py" "$Y/results" --check
+"$P" "$Y/report/site060.py" "$SITE_ZIPS" --pins "$A/sources_sites060.json" --check
+"$P" "$A/export_routes060.py" "$Y/results" --check
+"$P" "$A/export_controls1225.py" "$Y/results" --check
+"$P" "$A/export_variants1225.py" "$Y/results" --check
+"$P" "$A/export_desk1225.py" "$Y/results" --check
+for name in observations motion atlas; do
+  "$P" "$A/export_${name}1225.py" "$Y" --check
+  "$P" "$A/export_${name}1225.py" "$Y" --desk --check
+done
+"$P" "$A/publish1225.py" --check --ledger "$Y/results/portfolio/missions.csv"
+node --test --test-concurrency=1 src/app/modular-robot/_tests/v1225*.test.cjs
+node_modules/.bin/tsc --noEmit
+npm run test:pages
+npm run build
+npm run prepare:pages
+"$P" "$A/publish1225.py" --pages out-pages
+```
+
+공개 반영이 끝난 뒤 `"$P" "$A/publish1225.py" --live`로 내려받은 공개 자료의 해시와 크기를 각각 대조한다. 이 검사는 파일을 올리지 않는다.
+
+사이트 테스트는 Node 22에서 실행했다. 전체 회귀 검사는 `modular-robot`과 `fcde-app`이 나란히 있고 `fcde-app/website` 옆에 `backend`가 있는 원래 환경에서 실행한다. 이웃 폴더는 과거 시험의 입력 확인에만 사용한다. 로컬 개발 중 `--preview`를 사용하면 완료된 검증만 표시한다. 공개본 검사는 검수본을 거부한다.
+
+`out-pages`를 127.0.0.1의 포트 46327에서 제공한다. `BROWSER_BIN`은 Chromium 실행 파일 경로, `PW_MODULE`은 설치된 playwright-core의 경로다. 기본 설정에서는 로컬 요청만 허용한다. 공개된 화면을 확인할 때만 `live`를 켠다. 지정한 사이트로 향하는 GET 요청만 허용하며, 공개 사이트에서는 고장 주입을 거부한다. 결과와 캡처는 게시 디렉터리 바깥에 둔다.
+
+```sh
+node "$A/test_journey1225.cjs" '{"port":46327,"width":1280,"height":940,"all":true,"play":4,"release":true,"out":"../qa-deulso-web"}'
+node "$A/test_journey1225.cjs" '{"port":46327,"width":390,"height":844,"en":true,"release":true,"scripts":true,"cut":true,"badAtlas":true,"gear":true,"out":"../qa-deulso-mobile"}'
+node "$A/test_exteriors1225.cjs" '{"port":46327,"cut":true,"out":"../qa-deulso-sites"}'
+node "$A/test_recovery1225.cjs" '{"port":46327,"out":"../qa-touch-mattress"}'
+node "$A/test_recovery1225.cjs" '{"port":46327,"running":true,"out":"../qa-touch-moving"}'
+node "$A/test_recovery1225.cjs" '{"port":46327,"bed":true,"cut":true,"out":"../qa-touch-bed"}'
+node "$A/test_recovery1225.cjs" '{"port":46327,"bed":true,"running":true,"exhaust":true,"out":"../qa-touch-bed-retry"}'
+```
+
+터치 시험은 Chromium의 장치 모의 기능으로 화면 너비를 320, 760, 412픽셀로 바꾼 뒤 WebGL 컨텍스트를 해제한다. 복구 뒤에는 같은 장면에서 이전 일시정지 상태 또는 연속 재생을 확인한다. 침대 사례에서는 사람과 개, 장비와 차량 리소스 6개의 첫 요청을 끊는다. `exhaust` 조건은 장애물 목록 요청을 3번 끊어 자동 재시도가 끝난 뒤 사용자가 누르는 복구 버튼도 검사한다. 실물 휴대폰 시험과 구분한다.
+
+두 CSV의 바이트를 검수해 `_tests/research.test.cjs`에 각각 해시를 고정한다. CSV 작성에는 LF와 UTF-8 BOM을 쓴다. 향후 표가 바뀌면 배포 전 `publish1225.py --check --ledger`로 7,200행과 648행을 각각 검증하고 공개 범위를 검토한 뒤 고정값을 갱신한다.
+
+공개 후에는 대표 두 가구와 연구 자료의 연결을 별도로 확인할 수 있다.
+
+```sh
+node "$A/test_journey1225.cjs" '{"live":true,"release":true,"width":390,"height":844,"items":[89,76],"out":"../qa-live-deulso"}'
+```
+
+모든 재생 단계와 배속 진행을 확인한다. 저장한 그림과 재생 횟수는 자율 완주에 더하지 않는다. 테스트는 출발지와 도착지, 도착한 제품, 모델 변환 버전, 단계 순서, 도움말, 센서 시각과 3D 시각 일치, 가구별 시험표의 키보드 조작, 로드 실패와 페이지 폭을 함께 검사한다.

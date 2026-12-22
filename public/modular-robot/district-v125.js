@@ -136,12 +136,12 @@ export function districtShot(index,progress) {
   return {span:.75-.30*t,height:2.34-.38*t,az:-1.46+.37*t,el:.32-.35*t};
 }
 
-export function districtPass(view,runs,signal,build=districtModel) {
+export function districtPass(view,runs,signal,build=districtModel,viewpoint=null) {
   const camera=new T.PerspectiveCamera(40,1,1,3500);
   camera.up.set(0,0,1);
   let renderer,active,lastW,lastH;
   signal.addEventListener('abort',()=>{
-    for(const run of runs)run.land?.scene.traverse(o=>{
+    for(const run of runs)for(const m of [run.land,run.frontage])m?.scene.traverse(o=>{
       o.geometry?.dispose();
       o.material?.dispose();
       if(o.isInstancedMesh)o.dispose();
@@ -167,15 +167,20 @@ export function districtPass(view,runs,signal,build=districtModel) {
       view.append(renderer.domElement);
     }
     const run=runs[index];
-    run.land??=build(run.district,run.info);
-    const {scene,width,center,rise}=run.land;
-    if(active!==run){
+    // Keep gate geometry and road coordinates separate. The approach view is
+    // a cut, never a transform guessed between two independently sourced scenes.
+    const split=index?.58:.42;
+    const near=!!(viewpoint&&run.street&&(index?progress>=split:progress<split));
+    const land=near?(run.frontage??=build(run.street,{...run.info,street:true}))
+                   :(run.land??=build(run.district,run.info));
+    const {scene,width,center,rise}=land;
+    if(active!==land){
       illuminate(scene,renderer);
       scene.environmentIntensity=.26;
       renderer.toneMappingExposure=.98;
       renderer.shadowMap.needsUpdate=true;
     }
-    active=run;
+    active=land;
     const w=view.clientWidth,h=view.clientHeight;
     if(!w||!h)return;
     if(w!==lastW||h!==lastH) {
@@ -184,12 +189,21 @@ export function districtPass(view,runs,signal,build=districtModel) {
     }
     camera.aspect=w/h;
     camera.updateProjectionMatrix();
-    const shot=districtShot(index,progress);
-    const d=Math.max(width*shot.span,rise*shot.height)/Math.min(1.22,camera.aspect+.28)/(Number(view.dataset.zoom)||1);
-    const az=shot.az+view.azimuth;
-    const el=T.MathUtils.clamp(view.elevation+shot.el,.34,1.48);
-    camera.position.set(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el)).multiplyScalar(d).add(center);
-    camera.lookAt(center);
+    if(viewpoint){
+      const f=progress<split?progress/split:(progress-split)/(1-split);
+      const {eye,center:aim}=viewpoint(land,f,index,camera.aspect,view.azimuth,view.elevation-.66,Number(view.dataset.zoom)||1);
+      camera.position.copy(eye);
+      camera.lookAt(aim);
+      renderer.domElement.dataset.exterior=(near?'street-':'overview-')+run.info.site;
+      renderer.domElement.dataset.geometry=land.model.userData.version;
+    }else{
+      const shot=districtShot(index,progress);
+      const d=Math.max(width*shot.span,rise*shot.height)/Math.min(1.22,camera.aspect+.28)/(Number(view.dataset.zoom)||1);
+      const az=shot.az+view.azimuth;
+      const el=T.MathUtils.clamp(view.elevation+shot.el,.34,1.48);
+      camera.position.set(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el)).multiplyScalar(d).add(center);
+      camera.lookAt(center);
+    }
     renderer.domElement.style.display="block";
     renderer.domElement.style.opacity=opacity;
     renderer.render(scene,camera);

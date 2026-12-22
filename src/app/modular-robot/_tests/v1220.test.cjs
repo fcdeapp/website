@@ -181,7 +181,7 @@ test('the kerb scene keeps H1 clear of the platform, ramp and truck and names it
   assert.doesNotMatch(source,/Math\.hypot\(initWdx,initWdy\)\|\|1/,'the zero-length fallback is gone');
   assert.match(source,/unloadSolids\(p\)/);
   assert.match(source,/reason:'truck'/);
-  assert.match(readFileSync(path.join(pub,'journey-viewer.js'),'utf8'),/move-v123\.js\?v=1220/);
+  assert.match(readFileSync(path.join(pub,'journey-viewer.js'),'utf8'),/move-v123\.js\?v=1225&fix=arrival/);
 });
 
 test('alternate product states take the finish names of their item',()=>{

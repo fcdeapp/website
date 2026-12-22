@@ -83,7 +83,18 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     if (x.endsWith(".jpg")) assert.equal(src.toString("hex",0,3), "ffd8ff");
   }
   assert.equal(manifest.digest("hex"), "9c75a94e01c4d35115d35f1488511b33b07823f0c721262b7673b9e6e0d6509b");
-  assert.ok(files.every((x) => displays.includes(x) || x === "Deulso_IR_2026.12.pdf" ||
+  // Only the two reviewed CSV exports. Adding another table, even in the same
+  // folder, must fail. v1225Publish checks every row against the study data.
+  const tables = new Map([
+    ["journey/v1225/coverage.csv", "bb67fc6ec883e349054ca1a4fb0e86594b86233ea76df8e4e39f8d0af5f9d39d"],
+    ["journey/v1225/orders.csv", "c5c8b44d4147dc32424d0921134d1392154ae371d081b9ca32bfa19bdfa90b50"],
+  ]);
+  for (const [key,expected] of tables) {
+    const content = fs.readFileSync(path.join(assets,key));
+    assert.equal(crypto.createHash("sha256").update(content).digest("hex"),expected,key);
+    assert.doesNotMatch(content.toString("utf8"), /@|https?:|\.(?:npz|zip)|qvel|drive\.google|\/Volumes\//i);
+  }
+  assert.ok(files.every((x) => displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
     x === path.join("journey", "sofa-35mm.mp4") ||
     x === path.join("journey", "v1219", "lift_measurement_sheet.csv") ||
     /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||
