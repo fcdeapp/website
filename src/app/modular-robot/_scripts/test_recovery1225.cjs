@@ -4,9 +4,12 @@ const fs=require("node:fs");
 const assert=require("node:assert/strict");
 const cfg=JSON.parse(process.argv[2]||"{}");
 const out=cfg.out||"qa-touch";
+// The legacy tilt experiment has a separate player and requires an explicit opt-in.
+// Preserve the old bed fault checks and exercise the new upright load with crewBed.
 const bed=!!cfg.bed;
+assert(!(cfg.crewBed&&bed));
 const mode=bed?"move":"shipment";
-const id=bed?0:10;
+const id=bed||cfg.crewBed?0:10;
 const base="http://127.0.0.1:"+Number(cfg.port||46328);
 const report={errors:[],views:[]};
 fs.mkdirSync(out,{recursive:true});
@@ -43,7 +46,16 @@ fs.mkdirSync(out,{recursive:true});
    await p.goto(base+"/modular-robot?lang=ko#moving-journey",{waitUntil:"domcontentloaded"});
    await first("[data-product-picker]").waitFor();
    await first('[data-item-choice="'+id+'"]').tap();
+   if(bed)await first("[data-bed-history]").tap();
    await first("[data-move-map-tiles]").waitFor();
+   if(bed){
+     // Pin both historical vehicle assets that the interrupted load checks below.
+     await first('button[aria-controls="move-vehicles"]').tap();
+     const fields=p.locator("#move-vehicles fieldset");
+     await fields.nth(0).locator("button").nth(1).tap();
+     await fields.nth(1).locator("button").nth(2).tap();
+     await p.keyboard.press("Escape");
+   }
    const go=p.getByRole("button",{name:"출발하기",exact:true}).first();
    await go.tap();
    await first('[data-move-phase=playing],[data-move-phase][data-player-state=failed]').waitFor({timeout:95000});
@@ -76,6 +88,7 @@ fs.mkdirSync(out,{recursive:true});
    const state=()=>player.evaluate(e=>[e.dataset.time,e.dataset.action,e.dataset.item,e.dataset.site,e.dataset.destination,e.dataset.zoom]);
    if(!bed)await first('[data-controls-active=true] button[aria-label="확대"]').tap();
    report.before=await state();
+   if(cfg.crewBed)assert.equal(report.before[2],"3");
    for(const [width,height] of [[320,690],[760,390],[412,822]]){
      await p.setViewportSize({width,height});
      await p.waitForTimeout(350);

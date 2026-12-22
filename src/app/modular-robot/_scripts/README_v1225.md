@@ -135,11 +135,12 @@ node "$A/test_journey1225.cjs" '{"port":46327,"width":390,"height":844,"en":true
 node "$A/test_exteriors1225.cjs" '{"port":46327,"cut":true,"out":"../qa-deulso-sites"}'
 node "$A/test_recovery1225.cjs" '{"port":46327,"out":"../qa-touch-mattress"}'
 node "$A/test_recovery1225.cjs" '{"port":46327,"running":true,"out":"../qa-touch-moving"}'
+node "$A/test_recovery1225.cjs" '{"port":46327,"crewBed":true,"running":true,"out":"../qa-touch-secured-bed"}'
 node "$A/test_recovery1225.cjs" '{"port":46327,"bed":true,"cut":true,"out":"../qa-touch-bed"}'
 node "$A/test_recovery1225.cjs" '{"port":46327,"bed":true,"running":true,"exhaust":true,"out":"../qa-touch-bed-retry"}'
 ```
 
-터치 시험은 Chromium의 장치 모의 기능으로 화면 너비를 320, 760, 412픽셀로 바꾼 뒤 WebGL 컨텍스트를 해제한다. 복구 뒤에는 같은 장면에서 이전 일시정지 상태 또는 연속 재생을 확인한다. 침대 사례에서는 사람과 개, 장비와 차량 리소스 6개의 첫 요청을 끊는다. `exhaust` 조건은 장애물 목록 요청을 3번 끊어 자동 재시도가 끝난 뒤 사용자가 누르는 복구 버튼도 검사한다. 실물 휴대폰 시험과 구분한다.
+터치 시험은 Chromium의 장치 모의 기능으로 화면 너비를 320, 760, 412픽셀로 바꾼 뒤 WebGL 컨텍스트를 해제한다. 복구 뒤에는 같은 장면에서 이전 일시정지 상태 또는 연속 재생을 확인한다. `crewBed`는 작업자가 미리 고정한 현재 침대 재생을 확인한다. `bed`는 과거 기립 시험과 PE-450, 03번 트럭을 직접 선택한다. 이때 `cut`은 사람과 개, 장비와 차량 리소스 6개의 첫 요청을 끊는다. `exhaust`는 장애물 목록 요청을 3번 끊어 자동 재시도가 끝난 뒤 사용자가 누르는 복구 버튼도 검사한다. 실물 휴대폰 시험과 구분한다.
 
 두 CSV의 바이트를 검수해 `_tests/research.test.cjs`에 각각 해시를 고정한다. CSV 작성에는 LF와 UTF-8 BOM을 쓴다. 향후 표가 바뀌면 배포 전 `publish1225.py --check --ledger`로 7,200행과 648행을 각각 검증하고 공개 범위를 검토한 뒤 고정값을 갱신한다.
 
