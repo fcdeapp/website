@@ -1,5 +1,5 @@
-// Kinematic exhibit for the ten catalogue products. The bed has its own measured
-// chapters. The two presentations never share a payload mesh or recorded poses.
+// Indoor motion is an illustration. Measured R2 bench segments drive the
+// guided webbing and a detachable four-column loader on stock vehicles.
 import * as T from './three.module.min.js';
 import {surface} from './surfaces.js';
 import {lightPayload} from './catalog-finish.js?v=1226';
@@ -7,11 +7,12 @@ import {createHelperH1} from './helper-h1.js?v=1218';
 import {assembly,productShell} from './study-v126.js?v=1226';
 import {buildTruck,loadModel} from './truck-v122.js';
 import {finishTruck,finishLadder} from './vehicle-finish.js';
-import {fleet,ladderStation,rearMotion} from './move-v123.js?v=1226&fix=arrival';
+import {fleet,ladderStation,rearMotion} from './move-v123.js?v=r2';
 import {unpack} from './mechanics-v125.js';
 import {loadAsset,sceneFiles} from './scene-input-v1225.js';
 import {exteriorData,exteriorPose,exteriorScene,exteriorVersion} from './site-v060.js?v=1226';
-import {PAD,RADIUS,HALF_TRACK,INSERT_STROKE,TOP,BAY,BERTH,REAR,MID,ROOM,HEADER,DOOR,SETBACK,PARK,TRAY_HALF,LINER,truckIDs,packageSize,liftFit,planTransfer} from './transfer-v1225.js';
+import {PAD,RADIUS,HALF_TRACK,INSERT_STROKE,TOP,BAY,BERTH,REAR,MID,ROOM,HEADER,DOOR,TRAY_HALF,bedSet,truckIDs,packageSize,liftFit,planTransfer} from './transfer-v1225.js?v=r2';
+import {receiverTray,poweredStraps,carrierModule} from './mechanism-r2.js?v=r2';
 
 const {clamp,lerp,smoothstep}=T.MathUtils;
 const half=Math.PI/2;
@@ -114,13 +115,16 @@ function tiltGuides(kit,support,tilt,d,metal,dark,accent){
   for(const sign of [-1,1]){
     const tag=sign>0?'A':'B';
     const arm=group(tilt,'rotary-cheek-'+tag);
-    const cheek=sign*(halfDepth+.009);
-    const pin=sign*(halfDepth+.019);
-    box(arm,axis(0,cheek,-offset),axis(2*run+.075,.014,.052),metal,'drive-rail');
+    // On the pitched bookcase the drive lives on the long side. Offset
+    // both yokes beyond the reel motor and mount the pads at the ends.
+    const extra=d.pitch?.059:0;
+    const cheek=sign*(halfDepth+.009+extra);
+    const pin=sign*(halfDepth+.019+extra);
+    box(arm,axis(0,cheek,-offset),axis(2*run+(d.pitch?.114:.075),.014,.052),metal,'drive-rail');
     box(arm,axis(0,cheek+sign*.0075,-offset),axis(2*run-.06,.001,.012),dark);
     // Pads locate both contact points just outside the unmodified GLB.
     for(const k of [-1,1]){
-      box(arm,axis(k*run,sign*(halfDepth+.001),-offset),axis(.080,.002,.054),dark,'side-pad');
+      box(arm,axis(k*(run+(d.pitch?.043:0)),sign*(halfDepth+.001+extra/2),-offset),axis(d.pitch?.024:.080,.002+extra,.054),dark,'side-pad');
       box(arm,axis(k*run,cheek,-offset+.034),axis(.056,.014,.016),accent);
     }
     const bracket=group(support,'moving-housing-'+tag);
@@ -142,7 +146,7 @@ function tiltGuides(kit,support,tilt,d,metal,dark,accent){
   }
   return angle=>{
     const v=run*Math.cos(angle)-offset*Math.sin(angle);
-    const z=PAD+.059*Math.sin(angle)+up*Math.cos(angle);
+    const z=PAD+(.059+(d.roll?.036:0))*Math.sin(angle)+up*Math.cos(angle);
     for(const {bracket,stand} of shifts){
       bracket.position.fromArray(axis(v,0,0));
       stand.scale.z=z;
@@ -160,14 +164,25 @@ export function shipmentPayload(view,kit,visual,podFile,plan){
   visual.rotation.z=d.turn?half:0;
   tilt.add(visual);
   const deck=paint('metal',0x666b6e),rail=paint('metal',0x2c3236),pad=paint('belt',black);
-  const amber=paint('belt',orange),strap=paint('belt',0x45515b);
-  box(support,[0,0,-.012],[d.x,d.y,.024],deck,'portable-tray');
-  for(const sy of [-1,1]){
-    box(support,[0,sy*(d.y/2-.02),-.008],[d.x,.023,.017],rail);
-    for(const sx of [-1,1])box(support,[sx*(d.x/2-.085),sy*(d.y/2+.002),-.012],[.122,.005,.018],amber);
-  }
+  const amber=paint('belt',orange);
+  receiverTray(kit,support,d);
   const rests=[];
-  const cushion=box(support,[0,0,PAD/2],[d.x-.05,d.y-.015,PAD],pad,'protective-pad');
+  const cushion=group(support,'protective-pad');
+  const shoes=[];
+  // Leave the buckle and both drive lanes clear. The roll cradle uses a
+  // distinct 36 mm rising support below a fixed 6 mm pad. The two runners
+  // span the pickup width while tilted. The contact model uses four pads.
+  for(const sx of [-1,1]){
+    if(d.roll){
+      const x=sx*d.length*.19;
+      shoes.push({lift:box(cushion,[x,0,0],[.123,.25,.036],rail,'rising-support'),
+        surface:box(cushion,[x,0,PAD/2],[.127,.26,PAD],pad,'support-liner')});
+    }else if(d.pitch){
+      for(const sy of [-1,1])shoes.push({sx,sy,surface:box(cushion,[sx*.338*d.along,sy*.32*d.width,PAD/2],[.127,.069,PAD],pad,'support-liner')});
+    }else{
+      for(const sy of [-1,1])box(cushion,[sx*.338*d.length,sy*.32*d.width,PAD/2],[.127,.069,PAD],pad,'support-liner');
+    }
+  }
   const template=rollingPod(podFile);
   const span=plan.layout[2].x;
   const pods=[],pairs=[];
@@ -187,34 +202,27 @@ export function shipmentPayload(view,kit,visual,podFile,plan){
     }
     if(d.roll)rests.push(box(support,[0,sx*.49,-.014],[d.x-.006,.54,.023],deck));
   }
-  // The belt wraps the product, with two separately tensioned loops. On the
-  // mattress and bookcase the belt frame rotates with the product.
   const guides=tiltGuides(kit,support,tilt,d,deck,rail,amber);
-  const bands=[];
-  const short=d.along;
-  const beltFrame=group(tilt,'restraints');
-  const width=d.across,height=d.h;
-  for(let i=0;i<2;i++){
-    const g=group(beltFrame,'strap-'+i);
-    g.position.x=(i?1:-1)*short*.312;
-    const left=box(g,[0,0,0],[.037,.006,height],strap);
-    const right=box(g,[0,0,0],[.037,.006,height],strap);
-    const top=box(g,[0,0,0],[.037,width,.005],strap);
-    box(g,[0,0,-height/2-.002],[.037,width,.004],strap,'under-band');
-    const fastener=box(g,[0,-width/2-.01,-height*.245],[.062,.017,.069],amber,'buckle-'+i);
-    bands.push({g,top,left,right,fastener});
-  }
+  const belts=poweredStraps(kit,tilt,d);
   const helper=createHelperH1();
   view.scene.add(helper.root);
   function update(p){
-    root.position.set(p.x,p.y,p.z);root.rotation.z=p.yaw;
+    root.position.set(p.x,p.y,p.z);
+    root.rotation.set(0,p.attached?p.module.cp:0,p.yaw,'ZYX');
     support.position.z=p.rise;
-    tilt.position.z=p.body.h/2+PAD;
+    tilt.position.z=p.body.h/2+PAD+p.toe;
+    for(const shoe of shoes){
+      if(d.roll){
+        shoe.lift.visible=p.toe>.000001;
+        shoe.lift.scale.z=Math.max(p.toe,.000001);
+        shoe.lift.position.z=p.toe/2;shoe.surface.position.z=p.toe+PAD/2;
+        shoe.lift.scale.y=p.body.w-.015;
+        shoe.surface.scale.y=p.body.w-.01;
+      }else if(d.pitch)shoe.surface.position.x=shoe.sx*.338*p.body.l;
+    }
     // Keep the clasp on the upper side of the mattress after rolling.
     tilt.rotation.set(d.roll?-p.tilt:0,d.pitch?p.tilt:0,0);
     guides(p.tilt);
-    cushion.scale.x=Math.min(d.x-.05,Math.max(.15,p.body.l-.042));
-    cushion.scale.y=Math.max(.17,p.body.w-.016);
     const h=p.rise-.024-.126;
     const axles=plan.axlesAt(p.t);
     for(const [i,j] of pods.entries()){
@@ -231,42 +239,19 @@ export function shipmentPayload(view,kit,visual,podFile,plan){
       r.band.position.z=level-.008;
     }
     rests.forEach((m,i)=>{
-      const extra=.5*Math.max(0,p.body.w-d.y);
+      const extra=.5*Math.max(0,p.body.w+.116-d.y);
       m.visible=extra>.0001;
       m.scale.y=extra; m.position.y=(i?1:-1)*(.5*d.y+.5*extra);
     });
-    // Two pre-threaded straps. H1 seats each exposed buckle in turn.
-    // The reverse service visits them in the reverse order.
-    const u=p.action==='out_strap'?p.progress:p.action==='in_unstrap'?1-p.progress:p.strap;
-    bands.forEach(({g,top,left,right,fastener},i)=>{
-      const f=smoothstep(u,i*.68,i*.68+.145);
-      g.visible=f>0;
-      const reached=height*Math.max(sat(f/.84),.001);
-      left.position.set(0,-width/2-.003,(reached-height)/2);
-      right.position.set(0,width/2+.003,(reached-height)/2);
-      left.scale.z=right.scale.z=reached;
-      top.visible=f>.84;
-      top.scale.y=(width+.012)*Math.max(.001,sat((f-.84)/.16));
-      top.position.set(0,-(width+.012-top.scale.y)/2,height/2+.003);
-      fastener.visible=f>.92;
-    });
+    belts(p);
     const anchor=p.side?BAY+4.8:BAY-4.8;
-    const transit=smoothstep(u,.415,.585);
-    const a=.312*d.along*(2*transit-1);
-    const turn=smoothstep(u,.345,.415)-smoothstep(u,.585,.655);
-    const back=smoothstep(u,.29,.345)-smoothstep(u,.655,.71);
-    const extend=z=>smoothstep(z,.032,.165)-smoothstep(z,.202,.29);
-    const grasp=z=>smoothstep(z,.14,.17)-smoothstep(z,.195,.215);
-    const blend=extend(u)+extend(u-.68),clampAt=grasp(u)+grasp(u-.68);
-    const gap=.545+(1-p.assistant)*.77+back*.17;
-    // H1 attends the prepared stations. Its independent repositioning between
-    // buildings isn't in the playback and isn't inferred from a carrier pose.
+    const gap=.625+(1-p.assistant)*.77;
+    // H1 monitors the pickup. It does not push an invisible hook or move the web.
     helper.setPose({visible:p.z>=TOP-.01&&Math.abs(p.x-anchor)<7.5,
-      x:anchor+a,
-      y:ROOM-d.across/2-gap,z:TOP,yaw:half*(1-turn),slideZ:.61,
-      target:{x:anchor+a,y:ROOM-d.across/2-.037,z:TOP+p.rise+PAD+d.h*.255},
-      targetBlend:blend,gripOpen:.86-clampAt*(.86-.019/.036),
-      scanAngle:.47*Math.sin(p.scan*Math.PI*2),wheelAngle:((1.315-gap)+.624*d.along*transit)/.05});
+      x:anchor-.12,y:ROOM-d.across/2-gap,z:TOP,yaw:half,slideZ:.61,
+      target:{x:anchor,y:ROOM-d.across/2-.13,z:TOP+p.rise+PAD+.15},
+      targetBlend:0,gripOpen:.8,
+      scanAngle:.47*Math.sin(p.scan*Math.PI*2),wheelAngle:(1.395-gap)/.05});
   }
   return {root,update};
 }
@@ -296,39 +281,39 @@ function vehicle(view,kit,plan,bytes,wheels){
   const {box,paint}=kit;
   const spec=fleet[truckIDs[plan.truckIndex]];
   const data=buildTruck(bytes,surface('enamel')),truck=data.truck;
-  const doors=rearMotion(data,spec.sill);
+  const doors=rearMotion(data,spec.sill,false);
   finishTruck(truck);
   const rolling=wheelAnimation(truck,wheels);
   truck.name='truck-with-payload';truck.rotation.z=half;
   view.scene.add(truck);
-  const restraints=group(view.scene,'load-lock');
-  for(const sy of [-1,1])for(const sx of [-1,1]){
-    box(restraints,[sx*plan.dims.y*.36,sy*(plan.dims.x*.5+.025),.05],
-       [.14,.06,.10],paint('metal',orange));
-  }
-  const cut=new T.Plane();
-  // This removable work surface is separate from the truck CAD. It spans the parking position
-  // but ends before the moving door hardware and bridge leaves.
-  const linerLength=2.70-SETBACK;
-  const liner=box(view.scene,[0,0,0],[1.28,linerLength,LINER],paint('metal',0x7c858a),'deck-liner');
+  const cut=new T.Plane(),lip=new T.Plane(new T.Vector3(0,0,-1),spec.deck+.006);
+  const boxEnd=new T.Plane(new T.Vector3(0,-1,0),REAR-3.02);
+  // Moving doors have a lower seal beneath the cargo datum. The wall
+  // cut used to leave that seal hanging in the air across the camera.
+  // Clip complete leaf batches together and keep the actual deck visible.
+  const leafFinishes=new Map();
   truck.traverse(q=>{
-    if(q.material){q.material.clippingPlanes=[cut];q.material.clipShadows=true;}
+    if(!q.material)return;
+    if(q.userData.wholeLeaf){
+      if(!leafFinishes.has(q.material))leafFinishes.set(q.material,q.material.clone());
+      q.material=leafFinishes.get(q.material);
+      q.material.clippingPlanes=[cut,boxEnd];
+    }else q.material.clippingPlanes=[cut,lip,boxEnd];
+    q.material.clipIntersection=true;
+    q.material.clipShadows=true;
   });
   return function update(p,direction){
     doors(p.rear);
     truck.position.set(plan.x,REAR-spec.sill+p.truckY,0);
     rolling(-p.truckY);
     const inBay=p.surface==='window'||p.z<3||p.special==='truck'||p.special==='road';
-    truck.visible=liner.visible=inBay;
-    liner.position.set(plan.x,REAR-SETBACK-linerLength/2+p.truckY,plan.deck-LINER/2);
-    restraints.position.set(plan.x,REAR-PARK+p.truckY,plan.deck);
-    restraints.visible=p.secure>0;
-    restraints.scale.z=Math.max(.001,p.secure);
-    const cross=p.rear>.88&&p.y<BERTH+.25&&p.z<plan.deck+.45;
+    truck.visible=inBay;
+    const cross=p.rear>.88&&(p.attached||p.special==='standby');
     if(cross){
-      const normal=direction.clone().negate().normalize();
-      const point=new T.Vector3(p.x,p.y,p.z+plan.dims.z/2);
-      cut.set(normal,-normal.dot(point)+lerp(8,.64,smoothstep(p.rear,.88,1)));
+      // Only the near wall above the floor is cut. Keep the sill, tyres,
+      // contact patch, bumper and ground visible during every load change.
+      const side=Math.sign(direction.x)||1;
+      cut.set(new T.Vector3(-side,0,0),side*plan.x+lerp(4,.33,smoothstep(p.rear,.88,1)));
     }else cut.set(new T.Vector3(0,0,1),5);
   };
 }
@@ -457,7 +442,7 @@ export function transferBuilding(view,kit,plan,index){
   return (p,isTruck)=>{
     root.visible=index===p.side&&!isTruck;
     if(!root.visible)return;
-    upper.visible=p.z>TOP-3.3||windowRoute;
+    upper.visible=p.z>TOP-3.3||(windowRoute&&p.z>3);
     ground.visible=p.z<3.24;
     const idleHome=index?p.x>BAY+3:p.x<BAY-3;
     pedestal.scale.z=Math.max(.001,idleHome?p.cradle:0);
@@ -472,12 +457,12 @@ export function transferBuilding(view,kit,plan,index){
 
 // Roadside staging area for illustration only. Leave a flush second bay
 // on the boom side. Its outriggers extend beyond the native truck body.
-// The lobby, walkway, cabin and platform all meet finished grade at z=0.
+// The lobby, walkway and cabin meet finished grade at z=0.
 // Partition the paving instead of drawing a second coplanar face below them.
 // Rectangles are [west,east,south,north] in the same metre frame as the lifts.
 export function yardOpenings(x,end){
   if(!end)return [];
-  const openings=[{name:'table-pit',bounds:[x-1.4025,x+1.4025,BERTH-TRAY_HALF,BERTH+TRAY_HALF]}];
+  const openings=[];
   if(end.method==='lift'){
     const [w,d]=end.lift.car;
     openings.push({name:'dock-apron',bounds:[x-1.45,x+1.45,BERTH+TRAY_HALF,0]},
@@ -530,70 +515,56 @@ export function loadingApron(view,kit,x,end=null){
 }
 
 function loading(view,kit,plan,station){
-  const {box,paint}=kit,x=plan.x;
-  const base=group(view.scene,'handling-facilities');
-  const steelMat=paint('metal',steel),edge=paint('metal',grey),accent=paint('enamel',orange);
-  const platform=group(base,'loading-table');
-  const rampLength=BERTH-TRAY_HALF-REAR+SETBACK;
-  box(platform,[0,0,-.068],[2.805,2.81,.136],steelMat,'transfer-deck');
-  const arm=[];
-  for(const sy of [-1,1]){
-    // Low profile guides sit entirely inside the recess under the table.
-    box(base,[x,BERTH+sy*1.04,-.159],[2.51,.245,.042],edge,'scissor-base');
-    for(const k of [0,1]){
-      for(const sign of [-1,1]){
-        const m=box(base,[x,BERTH+sy*(1.04+sign*.058),0],[2.4,.098,.124],sign>0?edge:steelMat);
-        arm.push({m,k,sign});
-      }
-    }
-    box(platform,[sy*1.35,0,.002],[.055,2.81,.004],accent);
-  }
-  const reversible=group(base,'rear-bridge');
-  reversible.position.set(x,BERTH-TRAY_HALF,plan.deck);
-  box(reversible,[0,-rampLength/2,-.009],[1.28,rampLength,.018],steelMat);
-  for(const sign of [-1,1])box(reversible,[sign*.6,-rampLength/2,.002],[.052,rampLength,.003],accent);
-  const carriage=group(base,'ladder-trolley');
-  box(carriage,[0,0,-.034],[2.81,2.812,.068],steelMat,'ladder-extension');
-  for(const sign of [-1,1]){
-    box(carriage,[0,sign*1.34,.003],[2.81,.062,.006],accent);
-    box(carriage,[-1.014,sign*.412,-.104],[.756,.08,.072],edge);
-  }
+  const x=plan.x;
+  const rig=carrierModule(view,kit,plan);
   if(station?.group){
     finishLadder(station.group);
-    base.add(station.group);
+    view.scene.add(station.group);
   }
-  // Parked vehicle shots hide the building. Never leave a missing slab
-  // or a duplicate raised deck when the illustration cuts to the other end.
-  const roads=[...plan.ends,null,{method:'open'}].map(end=>loadingApron(view,kit,x,end));
+  const roads=[...plan.ends,null].map(end=>loadingApron(view,kit,x,end));
   return (p,isTruck)=>{
-    const ladder=p.surface==='window';
-    base.visible=(!isTruck||p.action==='depart')&&(p.z<3||ladder);
-    const yard=isTruck?(base.visible?3:2):p.side;
-    roads.forEach((road,i)=>{road.visible=i===yard&&(ladder||p.z<3||isTruck);});
-    platform.position.set(x,BERTH,p.platform);
-    arm.forEach(({m,k,sign})=>{
-      m.visible=p.platform>.28;
-      const rise=(p.platform-.097)/2;
-      m.scale.x=Math.hypot(2.28,rise);
-      m.rotation.y=sign*Math.atan2(rise,2.28);
-      m.position.z=-.08+(k+.5)*rise;
-    });
-    if(station?.group)station.group.visible=p.surface==='window';
-    carriage.visible=p.surface==='window';
-    if(carriage.visible){
-      const q=station.sample(p.sled);
-      carriage.position.set(q.x,q.y,q.z);
+    const ladder=p.surface==='window'&&p.z>3&&!isTruck;
+    roads.forEach((road,i)=>{road.visible=i===(isTruck?2:p.side)&&(ladder||p.z<3||isTruck);});
+    if(station?.group){
+      station.group.visible=ladder;
+      if(ladder)station.sample(p.sled);
     }
-    reversible.visible=p.dock>.0001;
-    reversible.scale.y=Math.max(.001,p.dock);
+    rig(p);
   };
 }
-
 
 export function transferShot(p,plan){
   const h=Math.min(1.12,.15+p.body.h*.49),out=p.side===0;
   let x=p.x,y=p.y,z=p.z+h;
   let distance=Math.max(4.22,p.body.h*2.4),az=out?-1.07:-2.14,el=.43;
+  if(p.special==='webbing'){
+    const state=p.straps[p.action==='out_strap'?0:1];
+    const active=state.state==='feed'||state.state==='wind';
+    const b=plan.dims,passing=T.MathUtils.smoothstep(state.s-b.h+.07,0,Math.max(.15,b.across));
+    const zz=active?Math.min(b.h+.02,Math.max(.08,state.s+.079),Math.max(.08,2*b.h+b.across-.065-state.s)):.115;
+    const near=T.MathUtils.smoothstep(p.progress,0,.12)*(1-T.MathUtils.smoothstep(p.progress,.9,1));
+    const bay=out?1:-1;
+    const side=lerp(-1,1,passing);
+    const aim=new T.Vector3(p.x+bay*.11*b.along,p.y+side*b.across*.34,p.z+p.rise+zz);
+    // Always include the return track in the wide shot, then move in on the pin.
+    const far=Math.max(2.7,2.1*b.along,2*b.h);
+    const wide=new T.Vector3(p.x,p.y,p.z+p.rise+b.h/2);
+    const focus=wide.lerp(aim,(active?.43:.84)*near);
+    const endYaw=out?-.98:-2.16;
+    const normal=out?0:-Math.PI;
+    return {focus,distance:lerp(far,Math.max(1.22,far*.52),near*(active?.15:1)),
+      az:lerp(endYaw,normal+bay*side*1.06,near),el:active?.34+.33*Math.sin(Math.PI*passing):.23};
+  }
+  if(p.special==='handling'||p.special==='standby'||['openTruck','reopenTruck','shutTruck','closeTruck'].includes(p.action)){
+    const empty=p.special==='standby',car=p.module;
+    const nose=T.MathUtils.smoothstep(car.x,-2.6,-.72);
+    const aimY=REAR-car.x;
+    const range=empty?6.4:Math.max(5.15,4.42+plan.dims.z*.61);
+    const focus=new T.Vector3(plan.x,aimY+Math.max(-.70,Math.min(.55,(REAR-aimY)*.35)),
+                              car.z*.68+(empty?.58:Math.max(.48,plan.dims.z*.42)));
+    const az=lerp(.93,.40,nose);
+    return {focus,distance:range+(!p.attached&&!empty?2.9:0),az,el:lerp(.34,.215,nose)};
+  }
   if(p.action.endsWith('_inspect')||p.action.endsWith('_approach')){
     const a=p.action==='out_inspect'?0:smoothstep(p.progress,0,1);
     distance=lerp(6.72,distance,a);
@@ -617,25 +588,14 @@ export function transferShot(p,plan){
     if(p.action.endsWith('request')||p.action.endsWith('board')||p.action.endsWith('leave')){
       y=lerp(p.y,-.16,.4);distance=6.65;
     }
-  }else if(p.surface==='window'&&(p.z>TOP-.1||p.special==='ladder'||p.action.endsWith('slide'))){
-    const descent=1-smoothstep(p.y,BERTH,2.1);
-    distance=lerp(6.15,8.1,descent);
-    // Keep the boom on the left of the tray in BOTH directions. The camera
-    // shows its support down to the base truck during the middle of travel.
-    const riding=p.special==='ladder'?Math.sin(Math.PI*p.progress)**2:0;
-    const slide=p.action.endsWith('slide');
-    const nearTable=slide?(out?p.progress:1-p.progress):0;
-    const wide=smoothstep(riding,0,.94);
-    distance=lerp(distance,27.85,wide)+nearTable;
-    y-=1.37*wide;
-    z=lerp(z,4.92,wide);
-    const handoff=out?-1.04:-1.17;
-    // Turn while still beside the stop. Keep the narrow mattress and the
-    // bookcase broadside through the main part of the lift, even on mobile.
-    const oblique=smoothstep(2.8-p.y,0,4.8);
-    az=lerp(lerp(handoff,out?-2.24:-2.16,oblique),-.42,smoothstep(nearTable,0,1));
-    el=lerp(.47,.108,wide);
-    if(p.action.endsWith('window'))y=lerp(p.y,0,.35);
+  }else if(p.surface==='window'&&p.z>TOP-.1){
+    const dest=p.ladderFocus;
+    if(dest){
+      return {focus:new T.Vector3(dest.x-.84,BERTH,5.6),
+        distance:39.4,az:-1.01,el:.24};
+    }
+    el=.51;az=-1.15;distance=7.7;
+    if(p.action.endsWith('window'))y=lerp(p.y,0,.23);
   }else if(p.special==='truck'||p.special==='road'){
     const l=fleet[truckIDs[plan.truckIndex]].length;
     distance=7.6+l*.69;
@@ -643,37 +603,48 @@ export function transferShot(p,plan){
     // Keep the vehicle's nose to the left as it approaches the receiving bay.
     az=(out?-.42:.36)+(p.progress-.5)*.26;
   }else if(p.y<BERTH+.13){
-    // View both end stops from the open side, clear of the raised ladder tray.
-    distance=7.85;el=.47;az=out?.57:.68;
-    y=lerp(y,REAR,.50);
-    // Keep the appliance face in view as the two rear doors open. Interpolate
-    // using travel along the table so reverse handling keeps a continuous shot.
-    if(p.surface==='lift'){
-      const face=1-smoothstep(Math.abs(p.y-BERTH),.07,1.38);
-      const raised=smoothstep(p.platform,0,plan.deck);
-      const reveal=face*raised;
-      az=lerp(az,-.42,reveal);
-      el=lerp(el,.265,reveal);
-    }
-    if(p.action==='positionTable'){
-      y=REAR+.85;
-      z=plan.deck*.81;
-      distance=9.25;
-      el=.52;
-    }
+    distance=6.4;el=.4;az=.85;
+    y=lerp(y,REAR,.28);
   }else{
     el=.57;distance=6.42;az=out?-.92:-2.20;
   }
   return {focus:new T.Vector3(x,y,z),distance,az,el};
 }
 
+// Project swept support points onto the current camera axes. Reserve safe
+// bands for controls and the overlay, especially for a mast at full stroke.
+export function fitRig(dims,p,focus,az,el,aspect){
+  const m=p.module;
+  const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+  const tan=Math.tan(19*Math.PI/180);
+  const dx=p.x-focus.x,dy=REAR-m.x+p.truckY-focus.y;
+  let range=0;
+  function point(x,y,z){
+    const u=x*ca+y*sa,v=-x*sa+y*ca;
+    const wz=z-focus.z;
+    const height=wz*ce-u*se,depth=u*ce+wz*se;
+    range=Math.max(range,depth+Math.max(Math.abs(v)/(.82*aspect),height/.81,-height/.62)/tan);
+  }
+  for(const s of [-1,1]){
+    for(const [k,x] of [.370,-1.120].entries()){
+      const low=m.z-m.legs[k];
+      point(dx+s*.634,dy-x,low);
+      point(dx+s*.634,dy-x,low+1.578);
+    }
+    for(const x of [-1.24,1.33])point(dx+s*.634,dy-x,m.z+.22);
+    if(p.attached)for(const x of [-1,1]){
+      point(dx+s*dims.y/2,p.y-focus.y+x*dims.x/2,p.z+dims.z);
+    }
+  }
+  return range+.065;
+}
 function cameraPose(view,plan,p,kit){
   const t=p.t;
   // A short time window rather than prior browser frames makes seeking reversible
   // and independent of display rate. Don't blend across the two reference frames.
   const shots=[-.6,-.3,0,.3,.6].map(dt=>{
     const q=plan.at(t+dt);
-    return transferShot(q.side===p.side&&!['street','exterior','road'].includes(q.special)?q:p,plan);
+    return transferShot(q.side===p.side&&q.special!=='break'&&p.special!=='break'&&Math.abs(q.z-p.z)<3&&!['street','exterior','road'].includes(q.special)?q:p,plan);
   });
   const target=new T.Vector3();
   let az=0,el=0,distance=0;
@@ -685,7 +656,20 @@ function cameraPose(view,plan,p,kit){
     target.addScaledVector(s.focus,w);az+=previous*w;el+=s.el*w;distance+=s.distance*w;
   }
   const close=view.dataset.view==='detail';
-  if(close){
+  if(close&&p.special==='webbing'){
+    const d=plan.dims,st=p.straps[1],enter=d.h-.054;
+    const f=clamp((st.s-enter)/d.across,0,1);
+    const tipH=clamp(Math.min(st.s+.079,2*d.h+d.across-.065-st.s),.079,d.h+.025);
+    target.set(p.x+.312*d.along,p.y+(f-.5)*(d.across+.036),p.z+p.rise+PAD+tipH);
+    az=.42+(f-.5)*2.08;el=.29+Math.sin(f*Math.PI)*.79;
+    distance=1.05;
+  }else if(close&&(p.special==='handling'||p.special==='standby')){
+    const car=p.module;
+    const front=['load','nose','legsFront','retreat'].includes(p.action);
+    const fore=p.action==='couple'||p.action==='uncouple'?0:(front?.75:-.74);
+    target.set(plan.x+.39,REAR-car.x-fore,car.z+.15);
+    distance=2.86;el=.215;az=.34;
+  }else if(close&&p.special!=='ladder'){
     distance= Math.min(distance,3.15);
     target.set(p.x,p.y,p.z+(p.y<BERTH?.59:.31));
     el=.27;
@@ -693,7 +677,9 @@ function cameraPose(view,plan,p,kit){
   const ratio=view.clientWidth/view.clientHeight;
   az+=view.azimuth;
   el=clamp(view.elevation-.66+el,.065,1.52);
-  distance/=Math.min(1,.17+.9*ratio)*(Number(view.dataset.zoom)||1);
+  distance/=Math.min(1,.17+.9*ratio);
+  if(!close&&(p.special==='handling'||p.special==='standby'))distance=Math.max(distance,fitRig(plan.dims,p,target,az,el,ratio));
+  distance/=Number(view.dataset.zoom)||1;
   const dir=new T.Vector3(Math.cos(az)*Math.cos(el),Math.sin(az)*Math.cos(el),Math.sin(el));
   // Use the local shot's depth budget. Long exterior shots use their own camera.
   view.camera.near=clamp(distance*.024,.045,.23);
@@ -715,12 +701,21 @@ function cameraPose(view,plan,p,kit){
 export async function prepareShipment(read,signal,ds){
   const {site:from,destination:to,truck,ladder}=ds;
   const items=await loadAsset(()=>read('v1225/items.json',signal),signal);
-  const product=items.products.find(q=>q.id===Number(ds.item));
+  const product=[bedSet,...items.products].find(q=>q.id===Number(ds.item));
   const truckIndex=truckIDs.indexOf(truck);
   if(!product||truckIndex<0||!['06','07'].includes(ladder)||from===to)throw Error('Invalid selection');
   const dims=packageSize(product),needsLadder=[from,to].some(k=>liftFit(dims,items.lifts[k]).method==='window');
   const [visual,pod,vehicleFile,ladderFile,departures,...districts]=await sceneFiles([
-    ()=>productShell({id:product.id,sku:product.sku,origin:product.origin},signal),
+    async()=>{
+      const frame=await productShell({id:product.id,sku:product.sku,origin:product.origin},signal);
+      if(product.id!==3)return frame;
+      const second=await productShell({id:10,origin:[750,1000,120]},signal);
+      // Preserve the bed frame and mattress as separate native meshes.
+      const both=new T.Group();
+      const a=group(both,'bed-frame'),b=group(both,'mattress');
+      a.add(frame);b.add(second);a.position.z=-.12;b.position.z=.135;
+      return both;
+    },
     ()=>read('v126/POD.bin',signal,true).then(bytes=>new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
     ()=>loadModel(truck,signal,'v124'),()=>needsLadder?unpack('ladder-'+ladder,signal):null,
     ()=>read('v125/departures.json',signal),
@@ -752,7 +747,12 @@ export async function prepareShipment(read,signal,ds){
         a.scene.traverse(obj=>obj.shadow?.dispose());
       }
     },{once:true});
-    const info={chapters:plan.chapters,duration:plan.duration,product,scope:plan.scope,ends:plan.ends,autonomousClaim:false};
+    const statusAt=t=>{
+      const p=plan.at(t),r=p.module;
+      return {stage:p.special,bands:p.straps,ground:r.ground,deck:r.deck,stroke:Math.max(...r.legs.slice(0,2)),
+        left:r.left,right:r.right,active:p.attached};
+    };
+    const info={statusAt,chapters:plan.chapters,duration:plan.duration,product,scope:plan.scope,ends:plan.ends,autonomousClaim:false};
     let last=null;
     return {info,draw(time){
       const p=plan.at(time||0);
@@ -760,6 +760,8 @@ export async function prepareShipment(read,signal,ds){
       const site=plan.ends[p.side].site;
       view.dataset.activeProduct=product.code;
       view.dataset.action=p.action;
+      view.dataset.r2=p.special;
+      view.dataset.attached=p.attached?'true':'false';
       view.dataset.activeSite=site;
       view.dataset.geometry=aerial?exteriorVersion(site):'reference';
       if(aerial){

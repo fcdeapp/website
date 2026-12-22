@@ -1,5 +1,18 @@
 {
   "version": "1.2.25",
+  "handlingReview": {
+    "revision": "R2",
+    "coverage": {
+      "pairs": 55,
+      "eligible": 32,
+      "complete": 32,
+      "gate": 11,
+      "header": 12
+    },
+    "file": "journey/handling-r2/review.json",
+    "record": "records-r2.js",
+    "scope": "Separate simulation of guided fastening and loader transfer at an open stationary truck. Never pool with autonomous journey results."
+  },
   "hardwareReview": "1.2.25-R1",
   "exteriors": "0.6.0",
   "displayExteriors": {
@@ -168,8 +181,8 @@
       "bytes": 12417
     },
     "cargo-v1225.js": {
-      "sha256": "f0bed74dec7bb5dfb378a84f44bae135250bb6c4787995e433cb1f44a2a5c885",
-      "bytes": 35776
+      "sha256": "611dcc6875b158d0c8d71c1c5fdf0579b6e9c7faa226d53971afbeed43729142",
+      "bytes": 35781
     },
     "catalog-finish.js": {
       "sha256": "4b7e5b8bd6d527814edace70486066fef8bad0f244f172b91171d12c87c46076",
@@ -187,17 +200,57 @@
       "sha256": "c61b3596a378525696399f37a4e81481a7babb1b55b96f6f23a12ca68b5cc4e2",
       "bytes": 2713
     },
+    "fit-r2.js": {
+      "sha256": "15de5cb12127cd98563ff7627d0927f3389dfe4179014bdcba6f6c66d75b21d4",
+      "bytes": 2606
+    },
     "furniture-020.js": {
       "sha256": "52b549cb20f530c0bf38434f0897d622103fc8ce8a1c5b50b4ec68c470ebe8b5",
       "bytes": 2025
     },
+    "handling-r2.js": {
+      "sha256": "ea4c6ea091b2ffadc4f67845b51aa0ac21e3e73ef8724f4c1c55094c0c7bd0a5",
+      "bytes": 2331
+    },
     "journey-viewer.js": {
-      "sha256": "666ebcace42ceee7b7f206dc663c5e4f392f2f3f5bdb14e49aa5ec0e65b6a98d",
-      "bytes": 20325
+      "sha256": "6fa1eb6d9a8f4f38695a183d969affc8705836739856ffe0f2ac10ad7aad0f55",
+      "bytes": 20309
     },
     "journey/furniture020/W17KTA.bin": {
       "sha256": "a9d0633cdde2c2902a51d22f23b5f8615356c9d37e342c16f9c75281dcb62b3a",
       "bytes": 5027014
+    },
+    "journey/handling-r2/aboard.webp": {
+      "sha256": "2ec3d3a0e03e0967387cf7d84a2fdb5e29361660cb0fded8bafaadd35bdcd6d5",
+      "bytes": 29908
+    },
+    "journey/handling-r2/cartridge.webp": {
+      "sha256": "a0d5b05615f2b6ce709a25aea770833f45a394a415207798f8ba38bbbae8a893",
+      "bytes": 36388
+    },
+    "journey/handling-r2/key.webp": {
+      "sha256": "682be217dcf376354744cf219c25989a8548d95331da9789add93582783841d2",
+      "bytes": 30302
+    },
+    "journey/handling-r2/pin.webp": {
+      "sha256": "c69b17a951a40bf942a4a7e5d9e53d0c60a0ebb00c03cba613307c59c1222ae2",
+      "bytes": 34628
+    },
+    "journey/handling-r2/review.json": {
+      "sha256": "cab102a8b8f3b051c088026a2d40bb651120b0cbb9d543d3a7a3de9937de6d9e",
+      "bytes": 12631
+    },
+    "journey/handling-r2/track.webp": {
+      "sha256": "3dee3f16ca6d8568d3d23dc153cc123c2b2f76fdaa60c513f64458712087785b",
+      "bytes": 35168
+    },
+    "journey/handling-r2/transfer.webp": {
+      "sha256": "a984693a127c59d0489baf1b4c403d0821c6b1eda0ebcc4477ddeb30426f104f",
+      "bytes": 45344
+    },
+    "journey/handling-r2/travel.webp": {
+      "sha256": "aecb12991da26a0083b2c24a8ef58d939e47594a9469ae36e6868c897eb12b7f",
+      "bytes": 30242
     },
     "journey/hardware1226/box.bin": {
       "sha256": "5d2e5f502cfd8366ffa18d47da7baabd14397f4e2e173d28468c527573a069d8",
@@ -499,9 +552,21 @@
       "sha256": "2fca667bbceea5f3815f1d93c16861d882664b49802b5c5510a58731138b5476",
       "bytes": 648013
     },
+    "key-r2.js": {
+      "sha256": "f57fd553a7545400931d2ce6be38cb8e43bb7ea427abc14718dbe91c111cafa7",
+      "bytes": 359574
+    },
+    "mechanism-r2.js": {
+      "sha256": "0239bbdfa389e5559ea2239f9b9a7e0ad86967dea6b841d42e9709ad04e846b7",
+      "bytes": 21554
+    },
     "move-v123.js": {
-      "sha256": "530ec72a5438f2458a1c6324f8447629369b19f7318d8ec64f2662b39b635977",
-      "bytes": 88151
+      "sha256": "a4254d97edc3eb5018014b78de91269165ef025ba8f986fbae9cb5efa4f9f352",
+      "bytes": 86991
+    },
+    "records-r2.js": {
+      "sha256": "df0f1db2eb53b7cde120c52064e0ff2c1d7a7bfebda4dadeff2d5b52b2019fa8",
+      "bytes": 3222120
     },
     "rig-v1225.js": {
       "sha256": "9b54ca209d89a423013d7601b773fbfb928ee41642f804fd81c518ca6c73da83",
@@ -528,8 +593,8 @@
       "bytes": 11538
     },
     "transfer-v1225.js": {
-      "sha256": "ee436ffbd1f7ea2224784e16acf79aa67d7b942193fd7d581c02fc12de08b12a",
-      "bytes": 11257
+      "sha256": "edc0163428cba8fdb515843ad864459d66d237e9785d5e9842ffc8c2097b8b4a",
+      "bytes": 11125
     },
     "trial-v1225.js": {
       "sha256": "337a48a2657259a62cfa18205a353b77150a8f9504abf47ab91c2027f67bb432",
