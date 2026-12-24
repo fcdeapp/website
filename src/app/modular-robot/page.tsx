@@ -143,7 +143,7 @@ export default function Page() {
         <h2 id="home-research-title" data-reveal>{lang === "ko" ? "연구 자료" : "Research"}</h2>
         <ResearchDock lang={lang} pair={pair} onScene={(site,frame)=>setScene(prev=>({site,frame,revision:(prev?.revision??0)+1}))}/>
         <ArchiveIslands title={lang === "ko" ? "개발 기록" : "Development log"} closeLabel={lang === "ko" ? "닫기" : "Close"}>
-        <ArchiveItem id="simulation-trials" icon={<FlaskConical size={21} strokeWidth={1.4} />} label={lang === "ko" ? "시뮬레이션 시험" : "Simulation trials"} caption="v1.2.25 · MuJoCo · PhysX"><SimulationTrials lang={lang} /></ArchiveItem>
+        <ArchiveItem id="simulation-trials" icon={<FlaskConical size={21} strokeWidth={1.4} />} label={lang === "ko" ? "시뮬레이션 시험" : "Simulation trials"} caption="v1.2.30 · MuJoCo · PhysX"><SimulationTrials lang={lang} /></ArchiveItem>
         <ArchiveItem id="past-records"
           targets={["version-history","archive104","archive103","site-records","apartments","archive102","system","motion-v102","evidence","development","collaboration"]}
           icon={<History size={21} strokeWidth={1.4} />} label={lang === "ko" ? "과거 기록" : "Past records"}

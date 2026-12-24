@@ -63,8 +63,8 @@ export default function ForMovers({en}:{en:boolean}) {
               <div className={c.introduction}>
                 <h2 id="movers-title">{t("무거운 가구를 받쳐 옮기는 모듈 로봇","A modular robot for moving heavy furniture")}</h2>
                 <p>{t(
-                  "작업자가 가구를 운반 자세로 고정하면 포드 4대가 운반하고 탈착식 R2가 트럭 상하차를 맡는 설계입니다. 실물 검증은 남아 있습니다.",
-                  "In this design, the crew secures each item, four pods carry it and the detachable R2 handles truck loading and unloading. Hardware validation is pending.",
+                  "운반틀에 고정한 가구를 포드 4대가 옮기고, 트럭에는 파워게이트로 싣고 내리는 설계입니다. 실물 검증은 남아 있습니다.",
+                  "In this design, four pods carry the item secured on its frame, and a power gate lifts it onto and off the truck. Hardware validation is pending.",
                 )}</p>
               </div>
             </div>

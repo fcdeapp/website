@@ -132,3 +132,6 @@
 .handoff {margin:10px 0 5px;color:#55565a;font-size:13px;line-height:1.55;word-break:keep-all;text-wrap:pretty}
 .handoff b {font-weight:600;color:#252628}
 @media(max-width:680px){.handoff {font-size:12px}}
+
+.items button[data-refused=true] img { opacity:.42; }
+.tried { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; }

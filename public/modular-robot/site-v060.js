@@ -7,9 +7,11 @@ export function exteriorVersion(site){
   return exteriors[site].version;
 }
 
+// street: false for the whole estate, true for the street view, 'work' for the ground around a recorded run.
+const viewOf=street=>street==='work'?'work':street?'street':'overview';
 export function exteriorFile(site,street=false){
   const code=exteriorVersion(site).replaceAll('.','');
-  return 'sites'+code+'/site-v'+code+'-'+site+(street?'_street':'')+'.bin';
+  return 'sites'+code+'/site-v'+code+'-'+site+(street?'_'+viewOf(street):'')+'.bin';
 }
 
 export async function exteriorData(read,site,signal,street=false){
@@ -24,7 +26,7 @@ function checkHeader(data,site,street){
   const count=new DataView(data).getUint32(0,true);
   if(count>4096||count%4)throw new Error('Bad exterior header');
   const h=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,count)));
-  if(h.version!==exteriorVersion(site)||h.source!==exteriors[site].source||h.units!=='m'||h.site!==site||h.view!==(street?'street':'overview')||
+  if(h.version!==exteriorVersion(site)||h.source!==exteriors[site].source||h.units!=='m'||h.site!==site||h.view!==viewOf(street)||
      !/^[0-9a-f]{64}$/.test(h.source)||h.draws?.length!==1)throw new Error('Wrong site exterior');
   const [copies,n,k,norm,color]=h.draws[0],start=count+4+64;
   if(copies!==1||norm||!color||k%3||n<3||k<3||start+16*n+4*k!==data.byteLength)

@@ -105,7 +105,7 @@ export const canLoad=(product:Product|undefined,index:number)=>!product||truckFi
 export const getProduct=(value:number):Product|undefined=>value===0||value===3?bedSet:items.products.find(i=>i.id===value);
 const label=(key:string,en:boolean)=>names[key]?.[en?1:0]??"";
 
-export function FurniturePicker({en,selected,change,truck,from,to}:Pair&{en:boolean;selected?:Product;change:(id:number)=>void;truck:number}){
+export function FurniturePicker({en,selected,change,truck,from,to,current}:Pair&{current:()=>void;en:boolean;selected?:Product;change:(id:number)=>void;truck:number}){
   const strip=useRef<HTMLDivElement>(null);
   const [reload,retry]=useState(false);
   const t=(ko:string,english:string)=>en?english:ko;
@@ -154,7 +154,8 @@ export function FurniturePicker({en,selected,change,truck,from,to}:Pair&{en:bool
       <span>{selected?<><b>{en?selected.en:selected.ko}</b> · {selected.kg} kg · {cargo&&<>{t("운반 자세","In transit")} {[cargo.length,cargo.width,cargo.height].map(m=>Math.round(m*1000)).join(" × ")} mm</>}</>:<><b>{t("침대와 매트리스","Bed and mattress")}</b> · 68.96 kg</>}</span>
       <span>{selected?<>{step(from)} → {step(to)} · {(en?englishNames:koreanNames)[truck]}</>:t("이전 침대 실험 · 미리 끼운 끈","Earlier bed trial · pre-threaded straps")}</span>
       <button type="button" data-bed-history className={v.compare} onClick={()=>change(selected?-1:0)}>
-        {selected?t("과거 자동 기립 시험","Past tilt trial"):t("현재 운반 방식 보기","Current transport")}</button>
+        {selected?t("과거 자동 기립 시험","Past tilt trial"):t("1.2.25 방식 보기","1.2.25 method")}</button>
+      <button type="button" data-current-method className={v.compare} onClick={current}>{t("현재 파워게이트 방식 보기","Current power gate method")}</button>
     </div>
   </div>;
 }
@@ -205,7 +206,7 @@ export function CargoNotes({from,to,en,product,truck,ladder}:Pair&{en:boolean;pr
         {t("압구정 → 방배 센서 기록","Apgujeong to Bangbae sensor record")}</a>
     </p>}
     <p><a href="#v1225" onClick={()=>window.dispatchEvent(new Event("deulso-show-order"))}>{t("이 방향의 TV 자율 운반 시험 보기","View the separate TV autonomy trial for this direction")}</a></p>
-    <p><a href="/modular-robot/journey/sites070/credits.txt">{t("단지 자료 출처","Exterior credits")}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+    <p><a href="/modular-robot/journey/sites071/credits.txt">{t("단지 자료 출처","Exterior credits")}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
     </div>
   </details>;
 }

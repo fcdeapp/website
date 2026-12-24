@@ -1,6 +1,6 @@
 # Modular Robot 연구 웹사이트
 
-[R2 체결·상하차 물리 기록과 화면 검증](_scripts/README_handling_r2.md) · [1.2.25 실험 및 R1 설계 자료](_scripts/README_v1225.md)
+[v1.2.30 파워게이트와 이사 전 과정 기록](_scripts/README_v1230.md) · [R2 체결·상하차 물리 기록과 화면 검증](_scripts/README_handling_r2.md) · [1.2.25 실험 및 R1 설계 자료](_scripts/README_v1225.md)
 
 `/modular-robot/`는 파사드커넥트의 협력 인양 로봇 연구를 소개하는 독립 페이지입니다. 한국어와 영어, 기록 자세 기반 3D 탐색, 검증 결과 및 미해결 과제를 제공합니다.
 

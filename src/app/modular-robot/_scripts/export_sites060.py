@@ -67,10 +67,16 @@ def exterior(key, src, files):
         bad = z.testzip()
         if bad:
             raise ValueError(f"Failed CRC for {key}")
-        glb = max((f for f in z.infolist() if f.filename.endswith(".glb")), key=lambda f: f.file_size)
-        raw = z.read(glb)
-        assert hashlib.sha256(raw).hexdigest() == src["modelSHA256"]
+        # An archive may still hold the previous model, and that one can be the larger file.
+        for glb in sorted((f for f in z.infolist() if f.filename.endswith(".glb")), key=lambda f: -f.file_size)[:4]:
+            raw = z.read(glb)
+            if hashlib.sha256(raw).hexdigest() == src["modelSHA256"]:
+                break
+        else:
+            raise SystemExit(f"Model of {key} not found")
     m = codec.Model(raw)
+    # Some archives keep the previous view as the default scene. The pin then names the current one.
+    m.g["scene"] = src.get("scene", m.g["scene"])
     scene, nodes = m.g["scenes"][m.g["scene"]], m.g["nodes"]
     if key == "bangbae_grand_xi":
         scene["nodes"] = [i for i in scene["nodes"]
@@ -187,7 +193,7 @@ class MeshBatch:
         assert x.shape == (self.n, 3) and np.isfinite(x).all() and len(f) and f.max() < self.n
         draws = [[1, self.n, len(f), False, True, [1, 1, 1, 1], .04, .82, ""]]
         codec.binary(asset, dict(draws=draws, lo=x.min(0).tolist(), hi=x.max(0).tolist(),
-                                 version="0.7.0" if asset.startswith("site-v070-") else "0.6.0", site=slug, view=view, source=src, units="m"),
+                                 version=".".join(asset[6:9]), site=slug, view=view, source=src, units="m"),
                      np.eye(4, dtype="<f4").tobytes(), x.tobytes(), f.tobytes(), c.tobytes())
         path = OUT / (asset + ".bin")
         print(asset, len(f)//3, path.stat().st_size, flush=True)
@@ -196,7 +202,7 @@ class MeshBatch:
 
 def export(key, src, files):
     m = exterior(key, src, files)
-    east, north, z, az, el, distance, cell, radius = ANGLES[key]
+    east, north, z, az, el, distance, cell, radius = src.get("view", ANGLES[key])
     center = np.array([east, z, -north])
     wide, street = MeshBatch(), MeshBatch()
     layers = collections.defaultdict(list)
@@ -235,7 +241,7 @@ def export(key, src, files):
                 if len(ix) > 6000 and span.max() > 90 and span[1] < .27 * span.max():
                     spacing *= 1.45
                 wide.add(x, ix, rgb, spacing)
-    base = ("site-v070-" if src.get("version") == "0.7.0" else "site-v060-") + key
+    base = "site-v" + src.get("version", "0.6.0").replace(".", "") + "-" + key
     info = wide.write(base, key, "overview", src["modelSHA256"])
     detail = street.write(base + "_street", key, "street", src["modelSHA256"])
     return {**info, **dict(sourceSha256=src['modelSHA256'], sourceTriangles=original),

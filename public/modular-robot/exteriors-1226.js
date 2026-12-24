@@ -1,8 +1,8 @@
-// export_sites070.py. Exterior geometry only, source identifiers are SHA-256.
+// export_sites071.py. Exterior geometry only, source identifiers are SHA-256.
 export const exteriors={
   "eunma": {
-    "version": "0.7.0",
-    "source": "dcd995c262bd2a34643af2647e1f07ead255a2c279680deeae22e2941cf776bd",
+    "version": "0.7.1",
+    "source": "a498c8fc9ce9bc9a105ed44b1cffbad6e04680be569c6a3eecf78e24dbf4696e",
     "camera": {
       "target": [
         -197.2,
@@ -15,8 +15,8 @@ export const exteriors={
     }
   },
   "onebailey": {
-    "version": "0.7.0",
-    "source": "41d35e03a0c54e42871326dc57e44bd783b3ccf526fe37123b11ac894a056462",
+    "version": "0.7.1",
+    "source": "fd695fc3c9b815b8e1291df3075fa47394b8306e16d221530e1169a18a03fa64",
     "camera": {
       "target": [
         -95.0,
@@ -29,8 +29,8 @@ export const exteriors={
     }
   },
   "olympic": {
-    "version": "0.6.0",
-    "source": "f7cc1fe6646ef02525363e62e88c42cae492e6a7a2494393b393423033bd2129",
+    "version": "0.7.1",
+    "source": "defd59274dd80f9ed4691b927927100e839e47c3a930918efe552d84211078b2",
     "camera": {
       "target": [
         -152.0,
@@ -43,8 +43,8 @@ export const exteriors={
     }
   },
   "towerpalace": {
-    "version": "0.7.0",
-    "source": "3af5a9b38bfa9a90bea0cfb16901d08a73665ad608fd1889a974e5d676b014d4",
+    "version": "0.7.1",
+    "source": "4f8c7d031c9971d8d7c9c6210a61e8cffa1a1b95c3cb0687eddf91b81e033182",
     "camera": {
       "target": [
         -73.0,
@@ -57,22 +57,22 @@ export const exteriors={
     }
   },
   "hannam": {
-    "version": "0.6.0",
-    "source": "4151dcd6407550fc63a484e1d8f22221ebab920a61a567d833f6c6f269eef043",
+    "version": "0.7.1",
+    "source": "a76d6e45763ac7dd32b85461f7d066a20875fa269e6e9f2771c4180442e0c0db",
     "camera": {
       "target": [
-        241.0,
-        -10.0,
-        44.0
+        230,
+        -10,
+        46.5
       ],
-      "azimuth": -0.62,
-      "elevation": 0.16,
-      "distance": 29
+      "azimuth": -0.32,
+      "elevation": 0.22,
+      "distance": 50
     }
   },
   "apgujeong": {
-    "version": "0.7.0",
-    "source": "cd1f480096421eae046137f8bf41b5e3e51b0edffd4c78099bf9d4e5eef8847b",
+    "version": "0.7.1",
+    "source": "0e39148340e5bcb1a66bf5724cfecf4d39c494a8d9ae6047008f226ed011d7c9",
     "camera": {
       "target": [
         161.0,
@@ -85,8 +85,8 @@ export const exteriors={
     }
   },
   "mokdong": {
-    "version": "0.6.0",
-    "source": "2a02c1bc8e280526fdc8a5d12410235f197ebb6be3bb9dfcbdb78ac5c9c6d161",
+    "version": "0.7.1",
+    "source": "2213e1b889ed27818f2a7669ef8035bfca6d324a645c30ec586ef2cfb187c8de",
     "camera": {
       "target": [
         237.0,
@@ -99,8 +99,8 @@ export const exteriors={
     }
   },
   "jamsil": {
-    "version": "0.6.0",
-    "source": "d9b54e9c4e74793e32b7deef487a2fcc4a495f72d88fce2dccc65158e7614c1a",
+    "version": "0.7.1",
+    "source": "cd8fc17f8b252a844084dc3b969f7e8d8e4842d34a0def75953f81fb3e6bace2",
     "camera": {
       "target": [
         363.0,
@@ -113,8 +113,8 @@ export const exteriors={
     }
   },
   "bangbae_grand_xi": {
-    "version": "0.7.0",
-    "source": "888faa0e1541a605a47ffed3ea3878db98187873029b79d817b08a2c8a751aa2",
+    "version": "0.7.1",
+    "source": "65d31fdf7dead565c2f1b95fd8e93363a389d54b5eaee47a65bb72bd5b838b7f",
     "camera": {
       "target": [
         86.0,

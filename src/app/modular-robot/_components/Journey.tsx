@@ -166,8 +166,8 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
           </details>
           <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
             <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-            <p>{t("침대는 체결과 인양 기록을 사용합니다. 다른 10종은 가구 치수에 따라 승강기와 창을 선택하는 동작 예시입니다. 기록과 예시의 적용 범위는 ‘경로와 시험 조건’에 나옵니다. 상·하차 3D와 실시간 시험에서는 개별 작업을 더 자세히 살펴볼 수 있습니다.","Bed playback includes fastening and lifting records. The other ten items illustrate lift or window transfers based on dimensions. Route and trial notes describe which records and illustrations the replay uses. Pickup & Drop 3D and Live trial give a closer look at individual tasks.")}</p>
-            <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("워시타워 외장","WashTower finish")} 0.20.0 · {t("단지 외관과 조경","Site exteriors and landscaping")} 0.6.0 / 0.7.0 · {t("이전 진입로","Legacy driveways")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
+            <p>{t("고른 가구의 시뮬레이션 기록을 출발 세대부터 도착 세대까지 이어서 재생합니다. 로봇이 멈추거나 실패한 기록은 그 지점에서 끝납니다. 기록이 없는 경로와 가구는 출발할 수 없습니다. ‘이전 방식 보기’에서는 이전 버전의 체결 기록과 동작 예시를 볼 수 있습니다.","The page plays one simulation record of the chosen item, from the first home to the last. A record in which the robot stopped or failed ends there. Routes and items without a record cannot be started. Earlier methods shows the fastening records and illustrations of past versions.")}</p>
+            <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("워시타워 외장","WashTower finish")} 0.20.0 · {t("단지 외관과 조경","Site exteriors and landscaping")} 0.7.1 · {t("이전 진입로","Legacy driveways")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
           </Help>
         </div>
       </div>

@@ -164,7 +164,7 @@ def assemble():
     assert len(read(PUB/'items.json')['products'])==10
     estates=read(DATA/'sites060.json')
     display=read(DATA/'sites-display.json')['sites']
-    current=read(Path(__file__).with_name('sources_sites070.json'))
+    current={**read(Path(__file__).with_name('sources_sites070.json')),**read(Path(__file__).with_name('sources_sites071.json'))}
     assert estates['version']=='0.6.0' and set(estates['sites'])==set(tv['sites'])
     assert [read(p/'rig.json')['set'] for p in (PUB,PUB/'desk')]==['contour_recheck','joint_desk']
     for p in (PUB,PUB/'desk'):
@@ -176,7 +176,7 @@ def assemble():
     others=read(DATA/"otherOrders1225.json")
     raw=rows(tv,desk,others)
     assets={}
-    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/furniture020',ROOT/'journey/hardware1226',ROOT/'journey/handling-r2',ROOT/'journey/assembly-r2'):
+    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/sites071',ROOT/'journey/furniture020',ROOT/'journey/hardware1226',ROOT/'journey/handling-r2',ROOT/'journey/assembly-r2'):
         for p in sorted(sub.rglob('*')):
             if p.is_file() and p not in (path,receipt,grid) and not p.name.startswith('.'):
                 assert p.suffix in ('.webp','.json','.bin','.txt')
@@ -186,9 +186,9 @@ def assemble():
         for entry,post in ((row,''),(row['street'],'_street')):
             value=assets['journey/sites060/site-v060-'+key+post+'.bin']
             assert len(value)==entry['bytes'] and sha(value)==entry['assetSha256']
-    assert set(display)==set(estates['sites']) and len(current)==5
+    assert set(display)==set(estates['sites']) and len(current)==9
     for key,row in display.items():
-        ver='0.7.0' if key in current else '0.6.0'
+        ver=current[key]['version'] if key in current else '0.6.0'
         assert row['version']==ver
         original=current[key]['modelSHA256'] if key in current else estates['sites'][key]['sourceSha256']
         assert original==row['sourceSha256']
