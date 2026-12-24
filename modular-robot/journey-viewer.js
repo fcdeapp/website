@@ -41,8 +41,12 @@ class JourneyViewer extends HTMLElement {
 
   async load(signal) {
     const {item, site, door, mode, direction, inbound} = this.dataset;
-    if (['replay','through','move','product','shipment'].includes(mode)) {
+    if (['replay','through','move','product','shipment','record'].includes(mode)) {
       const prepare=async()=>{
+        if(mode==='record'){
+          const {prepareRecord}=await loadScene('./move-v1230.js?v=1230',signal);
+          return prepareRecord(read,signal,this.dataset);
+        }
         if(mode==='shipment'){
           const {prepareShipment}=await loadScene('./cargo-v1225.js?v=carry1',signal);
           return prepareShipment(read,signal,this.dataset);
