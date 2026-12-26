@@ -43,6 +43,8 @@ const products = [
   {
     name: "DEULSO ROBOTICS",
     preview: "/videos/business/deulso.mp4",
+    // The card is flatter than the video: keep the robot and the map credit at the bottom in view.
+    previewPosition: "50% 80%",
     logo: "/modular-robot/deulso-logo.svg",
     motionLabel: "Four DEULSO modules lifting and carrying a cabinet",
     kind: "Robotics research",
@@ -121,7 +123,7 @@ export default function Company() {
                     <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.985 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       className={styles.productPreview} style={{ height: preview.height - 8 }} aria-hidden="true">
-                      <video src={p.preview} autoPlay loop muted playsInline />
+                      <video src={p.preview} style={{ objectPosition: p.previewPosition }} autoPlay loop muted playsInline />
                     </motion.div>
                   )}
                 </AnimatePresence>
