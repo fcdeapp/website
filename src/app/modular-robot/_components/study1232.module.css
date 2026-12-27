@@ -182,6 +182,12 @@
 .orders {margin-bottom:28px;border-bottom:1px solid var(--rail);padding-bottom:28px}
 .study .methods+.methods {margin-top:0;border-top:0}
 .study .orders [data-app-playback] {margin-bottom:0}
+/* Research opens outside the home page's button reset. Keep player rules more specific. */
+.study :where([data-app-playback] button) {
+  appearance:none;border:0;background:transparent;color:inherit;cursor:pointer;
+  font:inherit;letter-spacing:inherit;padding:0;margin:0;
+}
+.study [data-app-playback] [data-move-playback-controls] button:focus-visible {outline-color:white}
 @container (max-width:540px) {
   .study .comparison .toggle {display:grid;grid-template-columns:1fr}
   .study .comparison .toggle button {text-align:left;padding-inline:16px}
