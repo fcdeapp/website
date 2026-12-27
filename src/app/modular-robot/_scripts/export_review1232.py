@@ -3,6 +3,7 @@ checkout using ./study1232a/py. No raw logs, building coordinates or internal fi
 names are part of this summary.
 """
 import csv
+from hashlib import sha256
 import json
 import sys
 from collections import Counter
@@ -121,18 +122,80 @@ def walk(site, arm, sample, clock='beam'):
 def coupled():
     path = B/'active_crossing/by_condition.csv'
     rows = table(path)
+    observations = table(path.with_name('observations.csv'))
+    if len(observations) != len({r['tag'] for r in observations}):
+        raise ValueError('Duplicate driver observations')
     if len(rows)!=8 or len({(r['scene'],r['mode'],r['controller']) for r in rows})!=8:
         raise ValueError('Incomplete set of conditions')
     values = []
     for r in rows:
         got, n, ok, touch = (int(r[k]) for k in ('received','expected','observed_clear','contact'))
+        matches = [v for v in observations if all(r[k] == v[k] for k in ('scene','mode','controller'))]
+        if (got, ok, touch) != (len(matches),sum(int(v['observed_clear']) for v in matches),
+                                sum(int(v['contact']) for v in matches)):
+            raise ValueError('Observation totals changed')
         if not 0 <= ok <= got <= n or not 0 <= touch <= got:
             raise ValueError('Invalid count')
         values.append(dict(scene=int(r['scene']),mode=r['mode'],arm=r['controller'].upper(),
                            received=got, planned=n, passed=ok, contact=touch))
     date = datetime.fromtimestamp(path.stat().st_mtime, timezone(timedelta(hours=9)))
+    if sum(r['received'] for r in values) != len(observations):
+        raise ValueError('Unclassified driver records')
     # Keep the driver-inclusive check distinct from the shortened replays.
     return dict(asOf=date.strftime('%Y-%m-%d %H:%M'), conditions=values)
+
+
+def brake_window():
+    # One branch point is not an independent delivery. Keep all seven offsets
+    # tied to their source and cross-check the report against the row evidence.
+    folder = B/'brake_window'
+    report = run.read(folder/'summary.json')
+    for name in ('original.csv', 'branches.csv'):
+        if sha256((folder/name).read_bytes()).hexdigest() != report['files'][name]:
+            raise ValueError('Brake-window report and data mismatch')
+    original = table(folder/'original.csv')
+    rows = table(folder/'branches.csv')
+    ids = {f'{arm}_{scene}_clock_{profile}' for arm in ('b13','b15')
+           for scene in (0,9) for profile in (29,50)}
+    offsets = [150,100,60,30,10,2,0]
+    if ({r['id'] for r in original} != ids or len(original) != len(ids) or report['missing']
+            or len(original) != report['sources'] or len(rows) != report['branches']
+            or len(rows) != len(ids)*len(offsets)):
+        raise ValueError('Incomplete brake-window set')
+    index = {(r['id'],int(r['lead_ticks'])):r for r in rows}
+    if len(index) != len(rows):
+        raise ValueError('Repeated brake-window case')
+    groups = []
+    for scene in (0,9):
+        for profile in (50,29):
+            group = dict(scene=scene,profile=profile)
+            for arm in ('b13','b15'):
+                key = f'{arm}_{scene}_clock_{profile}'
+                values = []
+                for tick in offsets:
+                    row = index[key,tick]
+                    if (row['controller'] != arm or int(row['scene']) != scene or row['clock'] != 'clock'
+                            or int(row['profile']) != profile or round(float(row['actor_time_s'])*10)-int(row['at']) != tick):
+                        raise ValueError('Wrong brake offset or condition')
+                    gap = float(row['gap_ms_mm'])
+                    capped = bool(int(row['capped_only']))
+                    contact = bool(int(row['full_contact']))
+                    clear = (bool(int(row['complete'])) and not contact and not int(row['prior_violation'])
+                             and gap >= 250 and float(row['gap_10hz_mm']) >= 250
+                             and not int(row['wheel_loss_ms']) and not int(row['tilt_over_ms']))
+                    if (int(clear) != int(row['continuous_clear']) or capped != (gap >= 650)
+                            or contact != (row['status']=='contact')):
+                        raise ValueError('Brake outcome mismatch')
+                    values.append(dict(gap=round(gap,1),capped=capped,contact=contact,ok=clear))
+                group[arm] = values
+            groups.append(group)
+    all_values = [v for g in groups for k in ('b13','b15') for v in g[k]]
+    passed = sum(v['ok'] for v in all_values)
+    contacts = sum(v['contact'] for v in all_values)
+    if (passed,contacts) != (report['clear'],report['contacts']):
+        raise ValueError('Incorrect brake totals')
+    return dict(sources=len(ids), total=len(rows), passed=passed, contacts=contacts,
+                seconds=[i/10 for i in offsets], groups=groups)
 
 
 def screening():
@@ -146,7 +209,11 @@ def screening():
     if (row['before'],row['after'],row['old_stop'],row['new_stop'],row['new_checks'])!=(
             '0','0','finish_signal','finish_signal','crossing_exercised'):
         raise ValueError('Revisit the first pedestrian screening result')
-    return dict(seen=int(row['actors']),required=int(row['required']))
+    if (sha256(path.read_bytes()).hexdigest()!=report['files']['screen.csv']
+            or any(sum(int(r[k]) for r in rows)!=report[k] for k in ('before','after'))):
+        raise ValueError('Unverified screening results')
+    return dict(seen=int(row['actors']),required=int(row['required']),compared=len(rows),
+                before=report['before'],after=report['after'],onHold=not report['gate'])
 
 
 def paired():
@@ -200,7 +267,7 @@ if __name__ == '__main__':
         raise ValueError('Frozen edition required')
     groups, actual = coverage()
     study = dict(version='1.2.32-a', preflight=preflight(), groups=groups, actual=actual,
-                 bench=bench(), coupled=coupled(), controllers=controllers(), screening=screening(), crossings=[dict(
+                 bench=bench(), braking=brake_window(), coupled=coupled(), controllers=controllers(), screening=screening(), crossings=[dict(
                      all=walk(k,'b13','all'), revised=walk(k,'b15','all'), clock=walk(k,'b15','all','clock'),
                      first=walk(k,'b13','pilot'), later=walk(k,'b15','pilot'))
                      for k in (0,9)])

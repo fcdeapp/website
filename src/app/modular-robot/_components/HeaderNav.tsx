@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import s from "../robot.module.css";
 
 type NavItem = {
@@ -51,6 +51,18 @@ export default function HeaderNav({
   const [activeGroup, setActiveGroup] = useState<{id: string; source: "pointer" | "button"} | null>(null);
   const nav = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useLayoutEffect(() => {
+    // A native link can be followed while Next is loading. Its initial history
+    // update restores the old URL, but :target still marks the selected section.
+    // Restore only our static anchors before the page reads its initial hash.
+    const id = document.querySelector(":target")?.id;
+    const anchors = home
+      ? ["moving-journey", "for-movers", "latest"]
+      : ["design", "assembly", "parts", "sensors", "power"];
+    if (id && anchors.includes(id) && location.hash !== "#" + id) {
+      history.replaceState(history.state, "", "#" + id);
+    }
+  }, [home]);
   useEffect(() => {
     if (!menuOpen) setActiveGroup(null);
   }, [menuOpen]);

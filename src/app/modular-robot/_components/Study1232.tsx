@@ -195,6 +195,43 @@ function Coverage({en}:{en:boolean}){
   </details>;
 }
 
+function BrakeWindow({en,scene}:{en:boolean;scene:number}){
+  const t=local(en);
+  const data=review.braking;
+  const [choice,select]=useState(scene===0?0:2);
+  const selected=data.groups[choice];
+  const cell=(v:typeof selected.b13[number])=>
+    <td data-diff={!v.ok} data-brake-outcome={v.contact?"contact":v.ok?"clear":"short"}>
+      {v.contact?t("접촉","Contact"):v.capped?"≥650":v.gap.toFixed(1)}{!v.ok&&!v.contact?" ×":""}
+    </td>;
+  return <details className={s.methods} data-brake-window>
+    <summary>{t("보행자 등장 전 제동 시점별 최소 간격","Minimum gap by braking time")} · {data.total}{t("건"," tests")}<ChevronDown size={16}/></summary>
+    <p>{t("모의시험에서 평가자는 보행자의 출발 시각을 미리 알고 주차 제동을 요청했습니다. 로봇이 사람을 스스로 감지하거나 멈출 시점을 판단하는 능력은 이 시험에서 평가하지 않았습니다.",
+      "The evaluator knew when the pedestrian would move and requested the parking brake. The test did not assess the robot’s ability to detect a person or decide when to stop.")}</p>
+    <p>{t("주행 기록 "+data.sources+"개에 각각 일곱 가지 제동 시점을 적용했습니다. "+data.total+"건 중 "+data.passed+"건이 관찰 기준을 충족했고 "+data.contacts+"건에서 접촉했습니다. 나머지 "+(data.total-data.passed-data.contacts)+"건은 접촉 없이 250 mm 미만으로 가까워졌습니다.",
+      "Seven timings were tested on each of "+data.sources+" recordings. Of "+data.total+" variations, "+data.passed+" passed, "+data.contacts+" ended in contact and "+(data.total-data.passed-data.contacts)+" came within 250 mm without contact.")}</p>
+    <div className={s.toggle} role="group" aria-label={t("제동 시험 장면","Braking scenario")}>
+      {data.groups.map((g,i)=><button type="button" key={i} onClick={()=>select(i)} aria-pressed={choice===i}>
+        {g.scene?t("원베일리","One Bailey"):t("압구정","Apgujeong")} #{g.profile}
+      </button>)}
+    </div>
+    <div className={s.tableWrap} aria-live="polite">
+      <table aria-label={t("제동 요청 시점과 요청 후 최소 간격","Brake request time and subsequent minimum gap")}>
+        <thead><tr>
+          <th scope="col">{t("등장 전","Lead time")}</th><th scope="col">B13 (mm)</th><th scope="col">B15 (mm)</th>
+        </tr></thead>
+        <tbody>{data.seconds.map((lead,i)=><tr key={lead} data-brake-lead={lead}>
+          <th scope="row">{lead} s</th>{cell(selected.b13[i])}{cell(selected.b15[i])}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>{t("표는 제동 요청 뒤 1 ms마다 계산한 최소 간격입니다. ×는 기준 미달, ≥650은 측정 상한입니다. 0 s는 보행자가 움직이기 시작한 시점입니다.",
+      "The table shows the minimum gap measured every millisecond after the request. × indicates a missed limit. Readings are capped at 650 mm. At 0 s the pedestrian starts moving.")}</p>
+    <p>{t("등장 15초 전부터 사람과 개가 모두 움직임을 마친 뒤 2초까지 검사했습니다. 1 ms와 100 ms 간격 모두 250 mm 이상을 유지하고 접촉, 바퀴 지지 이탈, 기울기 초과가 없어야 합니다. 같은 기록을 반복한 결과로, 실물의 제동 설정이나 이사 성공률로 사용할 수 없습니다.",
+      "Checks ran from 15 s before pedestrian motion until 2 s after both the person and dog stopped. Passing required a complete run with at least 250 mm at both 1 ms and 100 ms intervals, no contact, wheel lift or excess tilt. Repeated recordings cannot establish field brake settings or delivery rates.")}</p>
+  </details>;
+}
+
 function Crossings({en}:{en:boolean}){
   const t=local(en);
   const [scene,setScene]=useState(0);
@@ -273,10 +310,12 @@ function Crossings({en}:{en:boolean}){
         "In Apgujeong fixed-time case 50, B13 made contact and lost wheel support for 54 ms. B15 still fell short at about 183 mm. These runs also simulated the driver’s actions.")}</p>
     </div>
     <p className={s.hint} data-screening-b16>
-      <b>{t("후속 감속 후보 B16 · 첫 선별 시험","B16 slowdown candidate · first screening trial")}</b>{" "}
-      {t("B15와 B16 모두 운반 종료 신호를 냈지만 횡단 과제는 통과하지 못했습니다. B16에서는 지정한 대상 "+review.screening.required+"개 중 "+review.screening.seen+"개만 등장해 나머지 대상에 대한 반응을 확인할 수 없었습니다.",
-        "Both B15 and B16 reached the end of the move but missed the crossing objective. Only "+review.screening.seen+" of "+review.screening.required+" required actors appeared in B16, so its response to the others could not be assessed.")}
+      <b>{t("후속 감속 후보 B16 · 선별 시험","B16 slowdown candidate · screening")}</b>{" "}
+      {t("두 제어기를 모두 시험한 "+review.screening.compared+"조건 중 B15는 "+review.screening.before+"건, B16은 "+review.screening.after+"건이 기준을 충족했습니다. 압구정 횡단 시험에서는 두 버전 모두 운반 종료 신호가 나왔지만 과제를 통과하지 못했습니다. B16에서 지정 대상 "+review.screening.required+"개 중 "+review.screening.seen+"개만 등장했습니다.",
+        "Of "+review.screening.compared+" matched cases, B15 passed "+review.screening.before+" and B16 passed "+review.screening.after+". Both signalled the end of the move in the Apgujeong crossing test but missed the objective. Only "+review.screening.seen+" of "+review.screening.required+" required actors appeared in B16.")}
+      {review.screening.onHold&&t(" 후속 시험은 보류 중입니다."," Further tests are on hold.")}
     </p>
+    <BrakeWindow en={en} scene={scene} key={scene}/>
     <details className={s.methods} data-coupled>
       <summary>{t("운전자와 로봇을 함께 작동한 재검사","Recheck with driver and robot active")} · {sum("received")}/{sum("planned")}<ChevronDown size={16}/></summary>
       <p>{review.coupled.asOf} KST · {t("두 장면을 처음부터 다시 작동했습니다. 이 표는 집계 시각까지 수신한 결과만 담고 있어 후속 개별 기록과 차이가 있을 수 있습니다. 등장 시각을 고정한 경우와 감지선에서 시작한 경우를 나눴습니다.",

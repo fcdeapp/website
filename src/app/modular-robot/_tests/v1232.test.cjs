@@ -128,7 +128,7 @@ test('crossing pilots and driver rechecks have their own denominators, as do bot
     assert.ok(r.all[0]<=r.all[1]&&r.all[1]<=r.all[2]);
     assert.equal(r.all[2],168);
   }
-  assert.deepEqual(study.screening,{seen:2,required:4});
+  assert.deepEqual(study.screening,{seen:2,required:4,compared:4,before:3,after:3,onHold:true});
   const rows=study.coupled.conditions;
   assert.equal(rows.length,8);
   assert.ok(rows.every(c=>c.received<=c.planned&&c.passed<=c.received&&c.contact<=c.received));
@@ -267,4 +267,32 @@ test('paired controller trials count only matched conditions, independently of L
     assert.ok(check.ok>=0&&check.ok<=pair.done);
     assert.ok(check.contact>=0&&check.contact<=pair.done-check.ok);
   }
+});
+
+test('braking offsets stay tied to eight original tracks and separate from driver and route totals',()=>{
+  const b=study.braking;
+  assert.deepEqual(b.seconds,[15,10,6,3,1,.2,0]);
+  assert.deepEqual(b.groups.map(g=>[g.scene,g.profile]),[[0,50],[0,29],[9,50],[9,29]]);
+  const tracks=b.groups.flatMap(g=>[g.b13,g.b15]);
+  assert.equal(tracks.length,b.sources);
+  assert.equal(b.sources,8);
+  assert.ok(tracks.every(t=>t.length===b.seconds.length));
+  const cells=tracks.flat();
+  assert.equal(cells.length,b.total);
+  assert.equal(b.total,56);
+  for(const v of cells){
+    assert.equal(v.capped,v.gap===650);
+    assert.ok(Number.isFinite(v.gap)&&v.gap<=650);
+    assert.ok(!v.ok||(!v.contact&&v.gap>=250));
+    assert.ok(v.ok||v.contact||v.gap<250);
+  }
+  assert.deepEqual([cells.filter(v=>v.ok).length,cells.filter(v=>v.contact).length],[b.passed,b.contacts]);
+  assert.deepEqual([b.passed,b.contacts],[49,4]);
+  assert.deepEqual(b.groups[0].b15.slice(-3).map(v=>[v.gap,v.ok]),[[257.8,true],[218.1,false],[208,false]]);
+  assert.equal(study.groups.whole.recorded,72);
+  const paired=study.coupled.conditions;
+  assert.equal(paired.reduce((n,c)=>n+c.planned,0),56);
+  assert.equal(paired.reduce((n,c)=>n+c.received,0),39);
+  assert.equal(paired.reduce((n,c)=>n+c.passed,0),36);
+  assert.equal(paired.reduce((n,c)=>n+c.contact,0),1);
 });

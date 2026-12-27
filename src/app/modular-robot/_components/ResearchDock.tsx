@@ -74,7 +74,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
     open(-1);target.current="";
     if([...keys,...trialKeys].includes(location.hash.slice(1)))history.replaceState(null,"",location.pathname+location.search);
   };
-  return <details className={c.dock} ref={disclosure} onKeyDown={e=>{
+  return <details id="latest" className={c.dock} ref={disclosure} onKeyDown={e=>{
     if(e.key!=="Escape"||e.defaultPrevented||!e.currentTarget.open)return;
     if(active!==-1&&e.target!==disclosureToggle.current)close();
     else {
@@ -101,7 +101,7 @@ export default function ResearchDock({lang,pair,onScene}:{lang:"ko"|"en";pair:{f
         <div>
           <button type="button" className={c.close} onClick={close} aria-label={en?"Close research":"연구 자료 닫기"}><X size={19}/></button>
           {active===0?<div id="bed-lift"><BedroomRenders key={pair.from+pair.to} en={en} {...pair}/></div>:
-            active===1?<section id="latest">
+            active===1?<section>
               <Study1232 en={en} initial={pair} key={pair.from+pair.to}/>
               <HardwareLink en={en} anchor/>
               <TrialArchive1230 en={en}/>
