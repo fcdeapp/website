@@ -5,8 +5,9 @@ import routeLimits from "../_data/routes060.json";
 import {getSeries,latest,routeData,runOf,type Edition,type Place} from "../_data/moveSeries";
 import {createElement,useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import {createPortal} from "react-dom";
-import Image from "next/image";
-import {ArrowLeft,ArrowRight,ScanSearch,ChevronDown,Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
+import {LoadOptions,ModelDetails} from "./LoadCatalog";
+import type {Choice} from "../_data/furniture";
+import {ArrowLeft,ScanSearch,ChevronDown,Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
 import {names} from "../_data/siteNames";
 import {MoveRecovery} from "./Shipment";
 import s from "../robot.module.css";
@@ -25,7 +26,6 @@ type Info={duration:number;chapters:Chapter[];cautions:[number,string][];statusA
   record:{name:string;success:boolean;halted:boolean;termination:string;road:number;engine:string;frames:number}};
 // These labels belong to the archived Study1230 results.
 export const loads=getSeries("1.2.30").loads;
-const thumbs="/modular-robot/journey/v1230/loads/";
 const label=(key:string,en:boolean)=>names[key]?.[en?1:0]??"";
 const clock=(n:number)=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
 const span=(n:number,en:boolean)=>en?Math.floor(n/60)+" min "+Math.round(n%60)+" s":Math.floor(n/60)+"분 "+Math.round(n%60)+"초";
@@ -103,63 +103,44 @@ export function refusalsOf(load:Load,from:string,to:string){
   return [from,to].filter(Boolean).flatMap(site=>(load.refused[site]??[]).map(code=>({site,code})));
 }
 
-export function LoadPicker({en,selected,change,from,to,choose}:Pair&{en:boolean;selected:Load;change:(id:string)=>void;choose:(pair:Pair)=>void}){
-  const strip=useRef<HTMLDivElement>(null);
+type PickerProps=Pair & {
+  en:boolean; selected:Choice; change:(choice:Choice)=>void; reset:()=>void; choose:(pair:Pair)=>void;
+};
+
+export function LoadPicker({en,selected,change,reset,from,to,choose}:PickerProps) {
   const t=(ko:string,english:string)=>en?english:ko;
-  const [more,setMore]=useState([false,false]);
-  const measure=useCallback(()=>{
-    const el=strip.current;
-    if(el)setMore([el.scrollLeft>3,el.scrollLeft+el.clientWidth<el.scrollWidth-3]);
-  },[]);
-  useEffect(()=>{
-    const el=strip.current;
-    if(!el)return;
-    const observer=new ResizeObserver(measure);observer.observe(el);
-    return ()=>observer.disconnect();
-  },[measure]);
-  useEffect(()=>{
-    const el=strip.current,b=el?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
-    if(el&&b&&(b.offsetLeft<el.scrollLeft||b.offsetLeft+b.offsetWidth>el.scrollLeft+el.clientWidth))el.scrollLeft=b.offsetLeft+(b.offsetWidth-el.clientWidth)/2;
-  },[selected.id]);
-  const {loads,runs,estates}=getSeries(latest);
-  const run=runOf(from,to,selected.id),refused=refusalsOf(selected,from,to);
-  const check=to?routeData(from,to,selected.id):undefined;
+  const {runs,estates}=getSeries(latest);
+  const {load}=selected;
+  const run=load && runOf(from,to,load.id);
+  const refused=load ? refusalsOf(load,from,to) : [];
+  const check=to&&load ? routeData(from,to,load.id) : undefined;
   const stepped=check?.status==="x"&&!refused.length;
-  const others=runs.filter(r=>r.load===selected.id);
-  const state=!to?"open":run?run.verdict:(refused.length||stepped)?"refused":"untested";
+  const others=load ? runs.filter(r=>r.load===load.id) : [];
+  const state=!load?"untested":!to?"open":run?run.verdict:(refused.length||stepped)?"refused":"untested";
   return <div className={v.inventory} data-product-picker data-load-state={state} data-move-edition={latest}>
     <div className={v.edition}>
       <span>v{latest}</span>
       {t("72방향에서 한 번에 한 종류의 짐을 시험했습니다.","72 routes, one load tested per route.")}
     </div>
-    <div className={v.pickerTitle}>
-      <div><strong>{t("옮길 짐","Choose a load")}</strong><span>{t("가구·가전 11종, 상자 2종","11 items and 2 box sets")}</span></div>
-      {(more[0]||more[1])&&<div>
-        {[0,1].map(i=><button key={i} type="button" disabled={!more[i]} aria-label={i?t("다음 짐","Next items"):t("이전 짐","Previous items")} onClick={()=>{
-          const el=strip.current;if(el)el.scrollBy({left:(i?1:-1)*el.clientWidth*.82,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
-        }}>{i?<ArrowRight size={16}/>:<ArrowLeft size={16}/>}</button>)}
-      </div>}
-    </div>
-    <div ref={strip} className={v.items} role="group" aria-label={t("짐 종류","Load")} onScroll={measure}>
-      {loads.map(i=><button type="button" key={i.id} data-item-choice={i.id} aria-pressed={i.id===selected.id} data-refused={to?routeData(from,to,i.id).status==="x":refusalsOf(i,from,to).length>0} onClick={()=>change(i.id)}>
-        <Image unoptimized alt="" loading="eager" src={thumbs+i.id+".webp"} width={104} height={80}/>
-        <span>{en?i.en:i.ko}</span>
-      </button>)}
-    </div>
-    <p className={v.handoff} data-handoff="self">
-      <b>{t("사람이 짐을 운반 자세로 준비하고 고정합니다.","A person positions and secures the load.")}</b>{" "}
-      {t("시뮬레이션에서 들소는 세대와 트럭 사이를 이동하고 파워게이트로 상하차합니다. 트럭은 별도 운전자가 운전합니다.","In simulation Deulso moves between the home and truck via the power gate. A separate driver operates the truck.")}
-    </p>
-    <div className={v.model} aria-live="polite">
-      <span><b>{en?selected.en:selected.ko}</b> · {selected.kg} kg{selected.assumed&&t(" (가정)"," (assumed)")} · {t("사전 점검 총중량","Preflight mass")} {selected.total} kg · {selected.frame.join(" × ")} mm</span>
-    </div>
-    <div className={v.model} data-load-status>
-      {state==="open"?<span>{t("도착지를 고르면 시험 결과가 나옵니다.","Choose a destination to see the test result.")}</span>:
+    <LoadOptions {...{en,selected,change}} refused={item=>to?routeData(from,to,item.id).status==="x":refusalsOf(item,from,to).length>0}/>
+    <ModelDetails {...{en,selected,change}}/>
+    {load&&<>
+      <p className={v.handoff} data-handoff="self">
+        <b>{t("사람이 짐을 운반 자세로 준비하고 고정합니다.","A person positions and secures the load.")}</b>{" "}
+        {t("시뮬레이션에서 들소는 세대와 트럭 사이를 이동하고 파워게이트로 상하차합니다. 트럭은 별도 운전자가 운전합니다.","In simulation Deulso moves between the home and truck via the power gate. A separate driver operates the truck.")}
+      </p>
+      <div className={v.model} aria-live="polite" data-preflight-summary>
+        <span>{!selected.model&&<><b>{en?load.en:load.ko}</b> · {load.kg} kg{load.assumed&&t(" (가정)"," (assumed)")} · </>}{t("사전 점검 총중량","Preflight mass")} {load.total} kg · {t("운반틀 포함","With frame")} {load.frame.join(" × ")} mm</span>
+      </div>
+    </>}
+    <div className={v.model} data-load-status aria-live="polite">
+      {!load?<span>{t("이 상태의 짐은 사전 점검표와 운반 기록이 없어 재생할 수 없습니다.","No preflight data or replay is available for this configuration.")}</span>:
+      state==="open"?<span>{t("도착지를 고르면 시험 결과가 나옵니다.","Choose a destination to see the test result.")}</span>:
       run?<span><b>{run.verdict==="delivered"?t("시뮬레이션 완주","Completed in simulation"):run.expected==="stop"&&run.matched?t("계단 앞 정지 · 목표 충족","Stopped at steps as planned"):t("시뮬레이션 중단","Stopped in simulation")}</b> · {span(run.seconds,en)}{run.verdict!=="delivered"&&" · "+said(ending,run.reason,en)}{run.verdict==="failed"&&" · "+missed(run,en)}{!run.place&&" · "+t("대표 건물 모형","representative building model")}{run.verdict==="delivered"&&check?.status==="x"&&<strong className={v.conflict}>{t("계단이 있는 실제 출입구를 반영한 사전 점검에서는 보류됩니다.","Preflight blocks this route because of steps at the estate entrance.")}</strong>}{entrances(estates,from,to,en).length>0&&<span data-entrance-note> · {entrances(estates,from,to,en).join(" · ")}</span>}</span>:
       stepped?<span><b>{t("출입구 계단으로 운반 보류","Blocked by entrance steps")}</b></span>:
       refused.length?<span><b>{t("모형 치수 기준 미충족","Outside model limits")}</b> · {[...new Set(refused.map(r=>label(r.site,en)+" "+said(refusal,r.code,en)))].join(" · ")}</span>:
       <span><b>{t("이 경로는 시험하지 않았습니다","Not tested on this route")}</b></span>}
-      {!run&&to&&<button className={v.compare} type="button" data-reset-tested onClick={()=>{const tested=runOf(from,to);if(tested)change(tested.load)}}>{t("이 방향에서 시험한 짐 선택","Select the tested load")}</button>}
+      {!run&&runOf(from,to)&&<button className={v.compare} type="button" data-reset-tested onClick={reset}>{t("이 방향에서 시험한 짐 선택","Select the tested load")}</button>}
       {!run&&to&&others.length>0&&<span className={v.tried}>{t("시험한 경로","Tested routes")}{others.slice(0,3).map(r=>
         <button type="button" key={r.record} className={v.compare} data-tested-route onClick={()=>choose({from:r.src,to:r.dst})}>{label(r.src,en)} → {label(r.dst,en)}</button>)}</span>}
     </div>

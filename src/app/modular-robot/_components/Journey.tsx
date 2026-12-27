@@ -148,7 +148,7 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
       <div className={c.stageTools}>
         <div className={c.stageDescription} data-move-intro-copy aria-hidden={introHidden}>
           <div className={c.stageCopyInner}>
-            <p>{t("두 단지를 고르면 그 방향에서 시험한 짐이 선택됩니다. v1.2.32-a의 배치 완료 50건과 계단 앞 정지 22건을 재생할 수 있습니다.","Choose two sites to select the load tested on that route. Replay all 50 deliveries and 22 stops at steps in v1.2.32-a.")}</p>
+            <p>{t("두 단지를 먼저 고르면 해당 경로에서 시험한 짐이 선택됩니다. ‘전체 보기’에서 다른 짐도 찾아보세요.","Choose two sites first to see the load tested on that route. Open “View all” to find other items.")}</p>
           </div>
         </div>
         <div className={c.stageControls}>
@@ -165,9 +165,10 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
             </div>
           </details>
           <Help floating label={t("시뮬레이션 이용 안내","Simulation guide")}>
-            <p>{t("서울 지도에서 출발지와 도착지를 차례로 누른 뒤 출발하세요. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Choose two sites in Seoul, then start the move. Drag to rotate a 3D view.")}</p>
-            <p>{t("고른 가구의 시뮬레이션 기록을 출발 세대부터 도착 세대까지 이어서 재생합니다. 로봇이 멈추거나 실패한 기록은 그 지점에서 끝납니다. 기록이 없는 경로와 가구는 출발할 수 없습니다. ‘이전 방식 보기’에서는 이전 버전의 체결 기록과 동작 예시를 볼 수 있습니다.","The page plays one simulation record of the chosen item, from the first home to the last. A record in which the robot stopped or failed ends there. Routes and items without a record cannot be started. Earlier methods shows the fastening records and illustrations of past versions.")}</p>
-            <p>{t("형상 자료","Model sources")} · {t("가구","Furniture")} 0.19 · {t("워시타워 외장","WashTower finish")} 0.20.0 · {t("단지 외관과 조경","Site exteriors and landscaping")} 0.7.1 · {t("이전 진입로","Legacy driveways")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
+            <p>{t("‘전체 보기’에서 가구·가전 100종과 침대 세트, 상자 2종을 고를 수 있습니다. 제품명이나 품번을 검색하고 ‘크게 보기’로 형상을 확인하세요. 제품 상태를 바꾸면 이미지와 치수도 바뀝니다.","Choose from 100 products, a bed set and two box sets in “View all”. Search by name or SKU, then use “Enlarge” to inspect the model. The image and dimensions follow the chosen configuration.")}</p>
+            <p>{t("짐을 직접 고르면 경로를 바꿔도 그대로 유지됩니다. ‘이 방향에서 시험한 짐 선택’을 누르면 해당 경로의 기록으로 돌아갑니다. 치수와 무게만으로 실제 운반 가능 여부를 판단할 수 없습니다.","A manual selection stays in place when you change the route. “Select the tested load” restores the recorded item. Dimensions and mass alone cannot establish whether the item can be moved.")}</p>
+            <p>{t("출발지와 도착지, 짐이 기록과 일치할 때만 ‘출발하기’로 재생할 수 있습니다. v1.2.32-a 시뮬레이션에서 50건은 배치를 마쳤고 22건은 계단 앞에서 멈췄습니다. 3D 화면은 드래그해 돌려 볼 수 있습니다.","Start a replay when both sites and the load match a recording. In v1.2.32-a, 50 simulated moves ended in delivery and 22 stopped at steps. Drag the 3D view to rotate it.")}</p>
+            <p>{t("제품 목록과 미리보기","Catalogue and previews")} 0.27.0 · {t("기록 속 가구","Furniture in replays")} 0.19 · {t("워시타워 외장","WashTower finish")} 0.20.0 · {t("단지 외관과 조경","Site exteriors and landscaping")} 0.7.1 · {t("이전 진입로","Legacy driveways")} 0.5.6 · {t("차량","Fleet")} 0.9.0 · {t("서울","Seoul")} 0.1.0</p>
           </Help>
         </div>
       </div>

@@ -3,7 +3,8 @@
 import {sceneModule} from "./sceneModule";
 import {CargoNotes,FurniturePicker,getProduct,minimumTruck,canLoad,ShipmentPlayer,MoveRecovery,type Product} from "./Shipment";
 import {LoadPicker,RecordNotes,RecordPlayer} from "./Move1230";
-import {getSeries,latest,runOf} from "../_data/moveSeries";
+import {latest,runOf} from "../_data/moveSeries";
+import {defaultChoice,type Choice} from "../_data/furniture";
 import {historicalRecords} from "./HistoricalReview";
 
 import {createElement, Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode} from "react";
@@ -743,9 +744,9 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   const [from,setFrom]=useState(initial.from);
   const [cargoId,setCargoId]=useState(0);
   const edition=latest;
-  const {loads}=getSeries(edition);
   const [earlier,setEarlier]=useState(false);
-  const [loadId,setLoadId]=useState<string>();
+  // A manual choice stays selected while the user changes sites. Reset restores the route's actual load.
+  const [manual,setManual]=useState<Choice>();
   const product=getProduct(cargoId);
   const vehicles=canLoad(product,selection.truck)?selection:{...selection,truck:minimumTruck(product)};
   const selectCargo=(id:number)=>{
@@ -755,8 +756,9 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   };
   const [to,setTo]=useState(initial.to);
   const [next,setNext]=useState<keyof Pair>("from");
-  const load=loads.find(i=>i.id===(loadId??runOf(from,to,undefined,edition)?.load))??loads[0];
-  const run=earlier?undefined:runOf(from,to,load.id,edition);
+  const selected=manual??defaultChoice(from,to);
+  const {load}=selected;
+  const run=!earlier&&load?runOf(from,to,load.id,edition):undefined;
   useEffect(()=>{
     const params=new URLSearchParams(location.search);
     // Older loading methods remain available from the development log.
@@ -831,18 +833,17 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   const route=map?.routes[from+"__"+to];
   function choosePair(pair:Pair) {setFrom(pair.from);setTo(pair.to);setNext("from");}
   function pick(id:string) {
-    setLoadId(undefined);
     if (next==="from") {setFrom(id);setTo("");setNext("to");}
     else if (id!==from) {setTo(id);setNext("from");}
   }
   function swapSites() {
     if(!to)return;
-    setLoadId(undefined);setFrom(to);setTo(from);setNext("from");setTouchedRole(undefined);
+    setFrom(to);setTo(from);setNext("from");setTouchedRole(undefined);
   }
   function change(on:boolean) {
     setPlannerControls(false);
     if(on){
-      if(phase!=="idle")return;
+      if(phase!=="idle"||!route||(!earlier&&!run))return;
       setTouchedRole(undefined);setHoveredRole(undefined);setCityReady(false);setCityUnavailable(false);setCityFinished(false);setPlayerState("waiting");setRetainReturningCity(false);setPreparePlayer(false);
       setPhase("waiting");
     }else{
@@ -856,7 +857,11 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   const condition=[from,to].filter(id=>id&&site(id).repositioned);
   const outside=[from,to].filter(id=>id&&(id==="apgujeong"||site(id).inbound[vehicles.truck]!=="clear"));
   const transfer=blocked.length>0||outside.length>0||vehicles.truck<2;
-  const routeNotes=!earlier?<RecordNotes {...{from,to,en,load,edition}}/>:product?<CargoNotes {...{from,to,en,product}} {...vehicles}/>:<details className={m.disclosure}>
+  const routeNotes=!earlier?(load?<RecordNotes {...{from,to,en,load,edition}}/>:
+    <div className={m.notes}>
+      <b>{en?selected.en:selected.ko} · {selected.code}</b>
+      <p>{t("이 제품 상태의 사전 점검 자료와 경로별 운반 기록은 없습니다. 제품 치수만으로 운반 가능 여부를 판단할 수 없습니다.","No preflight or route replay is available for this configuration. Product dimensions alone cannot establish clearance.")}</p>
+    </div>):product?<CargoNotes {...{from,to,en,product}} {...vehicles}/>:<details className={m.disclosure}>
       <summary>
         <span>{t("경로와 시험 조건","Route and trial notes")}</span>
         {route&&transfer&&<span className={m.transfer}>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
@@ -894,7 +899,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
         history.replaceState(history.state,"",url);
         setEarlier(false);
       }}/>:
-      <LoadPicker {...{from,to,en}} selected={load} change={setLoadId} choose={choosePair}/>)}
+      <LoadPicker {...{from,to,en,selected}} change={setManual} reset={()=>setManual(undefined)} choose={choosePair}/>)}
     <div className={m.moveSurface} data-move-phase={phase} data-player-state={playerState}
       data-city-present={cityReady&&!cityUnavailable} data-city-unavailable={cityUnavailable}>
       <div className={m.launchPlayerLayer} ref={setSlot} aria-hidden={phase!=="playing"} inert={phase!=="playing"}/>
@@ -917,9 +922,9 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
         phase==="waiting"?t("출발지 입체 지도를 불러오는 중","Loading the 3D map"):t("이사 시작","Starting the move")}</span>}
       {starting&&playerState!=="failed"&&<button type="button" className={m.launchCancel} onClick={()=>change(false)}>{t("경로 변경","Edit route")}</button>}
     </div>
-    {phase!=="idle"&&preparePlayer&&map&&slot&&
+    {phase!=="idle"&&preparePlayer&&map&&slot&&(earlier||run)&&
       <div className={m.launchControlHost} data-controls-active={phase==="playing"||playerState==="failed"} inert={phase!=="playing"&&playerState!=="failed"}>
-        {run?<RecordPlayer key={edition+run.record} {...{en,from,to,slot,run,load,edition}} notes={routeNotes} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>:product?<ShipmentPlayer key={product.code+from+to} {...{en,from,to,slot,product}} {...vehicles} notes={routeNotes} metres={map.routes[from+"__"+to].m}
+        {run&&load?<RecordPlayer key={edition+run.record} {...{en,from,to,slot,run,load,edition}} notes={routeNotes} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>:product?<ShipmentPlayer key={product.code+from+to} {...{en,from,to,slot,product}} {...vehicles} notes={routeNotes} metres={map.routes[from+"__"+to].m}
           active={phase==="playing"} onState={setPlayerState} back={()=>change(false)} route={progress=><MapView {...{from,to,map,en,progress}} attribution={false}/>}/>:
           <Player {...{en,map,from,to,routeNotes,slot}} {...vehicles} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>}
 
@@ -964,7 +969,6 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
             if(e.pointerType==="touch"||e.pointerType==="pen")setTouchedRole(field);
           }}><span className={m.roleCaption} data-route-label>{i?t("도착지","To"):t("출발지","From")}</span>
             <select aria-label={i?t("도착지","Destination"):t("출발지","Pickup")} value={i?to:from} onChange={e=>{
-              setLoadId(undefined);
               if(i) setTo(e.target.value);else setFrom(e.target.value);
               setNext(!i&&!to?"to":"from");
             }}>
@@ -978,12 +982,12 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
           <button disabled={!route||phase!=="idle"||!earlier&&!run} onClick={()=>change(true)}>{t("출발하기","Start move")}</button>
         </div>
       </div>
-      <a className={m.recordLink} data-show-trace href={product?.code==="F076"?"#v1225-desk":"#v1225-trace"}
+      {(earlier||load)&&<a className={m.recordLink} data-show-trace href={product?.code==="F076"?"#v1225-desk":"#v1225-trace"}
         onClick={()=>window.setTimeout(()=>window.dispatchEvent(new Event("robot-reveal")),0)}>
         <span>MuJoCo · v1.2.25</span>
         <b>{product?.code==="F076"?t("책상 자율 운반 시험을 3D로 보기","View the autonomous desk trial in 3D"):t("43형 TV 자율운반 기록을 3D로 보기","Replay the 43-inch TV autonomy trial in 3D")}</b>
         <span>{product?.code==="F076"?t("압구정 현대 → 방배그랑자이","Apgujeong Hyundai → Bangbae Grand Xi"):t("원베일리 → 타워팰리스","One Bailey → Tower Palace")}</span>
-      </a>
+      </a>}
     </>}
 
   </div>;
