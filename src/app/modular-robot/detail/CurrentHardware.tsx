@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState} from "react";
 import Image from "next/image";
-import {ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,Expand,X} from "lucide-react";
+import {ArrowDown,ArrowUpRight,ChevronDown,ChevronLeft,ChevronRight,Expand,X} from "lucide-react";
 import report from "../_data/hardware1231.json";
 import s from "./currentHardware.module.css";
 
@@ -51,12 +51,12 @@ function Gallery({en}:{en:boolean}){
   },[motion,poses.length]);
   const arrows=<div className={s.arrows}>
     <button type="button" aria-label={t("이전 그림","Previous view")} onClick={()=>step(-1)}><ChevronLeft size={18}/></button>
-    <span>{motion?String(pose+1).padStart(2,"0")+" / "+poses.length:"0"+(index+1)+" / 0"+slides.length}</span>
+    <span>{motion?pose+1:index+1} / {motion?poses.length:slides.length}</span>
     <button type="button" aria-label={t("다음 그림","Next view")} onClick={()=>step(1)}><ChevronRight size={18}/></button>
   </div>;
   return <figure className={s.gallery} aria-label={t("외피 설계 그림","Enclosure gallery")} data-hardware-view={motion?"motion":slide[0]}>
     <div className={s.modes} role="group" aria-label={t("설계 보기","Design view")}>
-      <button type="button" aria-pressed={!motion} data-gallery="views" onClick={()=>animate(false)}>{t("설계 그림 6장","Six design views")}</button>
+      <button type="button" aria-pressed={!motion} data-gallery="views" onClick={()=>animate(false)}>{t("조립도","Assembly")}</button>
       <button type="button" aria-pressed={motion} data-gallery="motion" onClick={()=>animate(true)}>{t("승강·조향·주행","Lift, steer and roll")}</button>
     </div>
     <button type="button" className={s.picture} aria-label={t("크게 보기","Expand view")+" · "+caption} onClick={()=>dialog.current?.showModal()}>
@@ -96,27 +96,25 @@ export function CurrentHardware({en}:{en:boolean}){
   return <div className={s.current} data-hardware-version={report.version}>
     <section id="design" className={s.hero}>
       <div>
-        <div className={s.tag}>DEULSO · v{report.version} · {t("시제품 설계","Prototype design")}</div>
-        <h1>{t("네 모듈로 움직이는 운반체","A carrier with four drive modules")}</h1>
-        <p>{t("모듈마다 바퀴 두 개와 잭, 브레이크를 제어하는 기판이 있습니다. 중앙 허브는 배터리 전원을 나누고 로봇 컴퓨터와 각 모듈을 잇습니다.",
-          "Each module has its own board for two wheels, a jack and brakes. A central hub distributes battery power and links the robot computer to all four modules.")}</p>
+        <h1>{t("들소 운반체","Deulso carrier")}</h1>
+        <p>{t("네 모서리에 구동 모듈을 하나씩 배치한 설계입니다. 각 모듈의 기판은 바퀴 두 개와 잭, 브레이크를 제어합니다. 중앙 허브는 모듈에 전원을 공급하고 컴퓨터와 신호를 주고받습니다.",
+          "Each corner has a drive module. Its board controls two wheels, a jack and the brakes. The central hub distributes battery power and connects all four modules to the computer.")}</p>
         <dl className={s.key}>
-          <div><dt>{t("시험용 외피 모형","Test assembly")}</dt><dd>{report.envelope.join(" × ")} mm</dd></div>
+          <div><dt>{t("시험틀 외형","Test frame")}</dt><dd>{report.envelope.join(" × ")} mm</dd></div>
           <div><dt>{t("구동 휠 8개","Eight drive wheels")}</dt><dd><a href="https://www.blickle.com/product/gthn-100-20h7-459784" target="_blank" rel="noopener noreferrer">Blickle GTHN 100/20H7</a></dd></div>
-          <div><dt>{t("검증 범위","Checks")}</dt><dd>{t("회로·외피·가상 보드","CAD and virtual boards")}</dd></div>
+          <div><dt>{t("설계 검토","Design checks")}</dt><dd>{t("회로·외피·가상 보드","CAD and virtual boards")}</dd></div>
         </dl>
-        <div className={s.links}><a href="#parts">{t("원가 추정","Estimated cost")}<ArrowRight size={16}/></a>
-          <a href="#assembly">{t("기판과 배선","Boards and wiring")}<ArrowRight size={16}/></a></div>
+        <div className={s.links}><a href="#parts">{t("부품 원가","Parts cost")}<ArrowDown size={15} aria-hidden/></a>
+          <a href="#assembly">{t("기판과 배선","Boards and wiring")}<ArrowDown size={15} aria-hidden/></a></div>
       </div>
       <Gallery en={en}/>
     </section>
-    <aside className={s.caution}>{t("렌더는 조립을 검토하기 위한 짧은 시험틀입니다. 화물별 운반틀과의 통합, 실물 조립 및 주행, 안전 인증은 아직 확인되지 않았습니다.",
-      "Renders show the short assembly frame. Integration with cargo-specific frames, a physical build, field operation and safety certification remain unverified.")}</aside>
+    <p className={s.caution}>{t("렌더는 조립을 검토하기 위한 짧은 시험틀입니다. 화물별 운반틀과의 통합, 실물 조립 및 주행, 안전 인증은 아직 확인되지 않았습니다.",
+      "Renders show the short assembly frame. Integration with cargo-specific frames, a physical build, field operation and safety certification remain unverified.")}</p>
 
     <section id="assembly" className={s.section}>
-      <div className={s.tag}>01 · {t("구동과 전원","Drive and power")}</div>
-      <h2>{t("전원과 신호가 흐르는 경로","Power and signal paths")}</h2>
-      <p>{t("기판을 선택해 각 부분의 역할과 검사 결과를 확인하세요. 아래는 연결 구조를 요약한 그림입니다.",
+      <h2>{t("기판과 배선","Boards and wiring")}</h2>
+      <p>{t("아래 배선도에서 기판을 선택하면 연결된 장치와 회로 검사 결과를 볼 수 있습니다.",
         "Select a board for its role and design checks. The diagram shows the connections at system level.")}</p>
       <div className={s.split}>
         <div className={s.diagram}>
@@ -151,8 +149,7 @@ export function CurrentHardware({en}:{en:boolean}){
     </section>
 
     <section id="sensors" className={s.section}>
-      <div className={s.tag}>02 · {t("감지와 제어","Sensing and control")}</div>
-      <h2>{t("센서에서 주행 판단까지","From sensors to motion commands")}</h2>
+      <h2>{t("주행 센서","Navigation sensors")}</h2>
       <div className={s.sensors}>
         <Image unoptimized src={asset("eyes")} width={1567} height={1292} alt={t("운반틀 센서 받침 조립도","Sensor bracket assembly")}/>
         <div>
@@ -168,16 +165,26 @@ export function CurrentHardware({en}:{en:boolean}){
         </div>
       </div>
       <div className={s.validation}>
-        <h3>{t("제어 프로그램의 가상 시험","Virtual tests of the control software")}</h3>
+        <div>
+          <h3>{t("제어 프로그램의 가상 시험","Virtual tests of the control software")}</h3>
+          <p>{t("압구정–방배 모의 이사에서 짐 6개를 배치했고 접촉은 0건이었습니다. 당시 조건은 모터 풀리 20치와 구름 저항 1%입니다. 현재 설계는 16치와 3%를 사용해 같은 조건의 전체 시험이 남아 있습니다.",
+            "A simulated Apgujeong–Bangbae move placed six items with zero contacts. It used a 20-tooth motor pulley and 1% rolling resistance. The current 16-tooth, 3% design still needs an end-to-end test.")}</p>
+          <a href={"/modular-robot/research"+(en?"?lang=en":"")+"#v1232"}>{t("운반과 정지 시험 보기","View route and stop trials")} <ArrowUpRight size={16}/></a>
+        </div>
         <dl>{([["faults",t("펌웨어 고장 대응","Firmware faults")],["bench",t("가상 작업대","Virtual bench")],
           ["control",t("서버·로봇·보드 연결","Server to board")],["route",t("경로 제어","Route control")]] as const).map(([k,label])=>
           <div key={k}><dt>{label}</dt><dd>{checks[k].join(" / ")}</dd></div>)}</dl>
-        <p>{t("압구정–방배 모의 이사에서 짐 6개를 배치했고 접촉은 0건이었습니다. 당시 조건은 모터 풀리 20치와 구름 저항 1%입니다. 현재 설계는 16치와 3%를 사용해 같은 조건의 전체 시험이 남아 있습니다.",
-          "A simulated Apgujeong–Bangbae move placed six items with zero contacts. It used a 20-tooth motor pulley and 1% rolling resistance. The current 16-tooth, 3% design still needs an end-to-end test.")}</p>
-        <a href={"/modular-robot/research"+(en?"?lang=en":"")+"#v1232"}>{t("운반과 정지 시험 보기","View route and stop trials")} <ArrowUpRight size={16}/></a>
       </div>
     </section>
   </div>;
+}
+
+// The study only provides a rounded carrier-only figure. Round once after options.
+export function partsEstimate(helper:boolean, laser:boolean) {
+  const c=report.cost;
+  const withHelper=c.base-c.removed+c.added;
+  const subtotal=(helper?withHelper:c.withoutHelperApprox)+(laser?c.laser:0);
+  return {subtotal,rounded:Math.round(subtotal/10000)*10000};
 }
 
 export function CurrentCost({en}:{en:boolean}){
@@ -185,37 +192,43 @@ export function CurrentCost({en}:{en:boolean}){
   const [helper,include]=useState(true);
   const [laser,add]=useState(false);
   const c=report.cost;
-  const base=c.base-c.removed+c.added;
-  const approx=(helper?base:c.withoutHelperApprox)+(laser?c.laser:0);
+  const {subtotal,rounded}=partsEstimate(helper,laser);
   const money=(x:number)=>en?"₩"+num(x):num(x)+"원";
-  return <section id="parts" className={s.cost} data-cost-edition={report.date}>
-    <div className={s.tag}>03 · {t("본체 세트 원가","Base set estimate")} · {report.date}</div>
-    <div className={s.costBody}>
-      <div>
-        <h2>{t("구성별 예상 비용","Estimated set cost")}</h2>
-        <strong className={s.amount} aria-live="polite" data-estimate-won={Math.round(approx/10000)*10000}>
-          {en?"≈ ₩"+(Math.round(approx/10000)/100).toFixed(2)+"M":"약 "+num(Math.round(approx/10000))+"만 원"}
-        </strong>
-        <p>{t("보조 로봇 H1의 포함 여부와 선 레이저 옵션을 바꿔 비교할 수 있습니다.",
-          "Adjust the H1 helper and optional line laser system to compare the estimates.")}</p>
-        <div className={s.options}>
-          <label><input type="checkbox" checked={helper} onChange={e=>include(e.target.checked)}/>{t("보조 로봇 H1 포함","Include H1 helper")}</label>
-          <label><input type="checkbox" checked={laser} onChange={e=>add(e.target.checked)}/>{t("선 레이저와 카메라 추가","Add line lasers and cameras")} <span>+{money(c.laser)}</span></label>
-        </div>
+  const estimate=(x:number)=>en?"≈ ₩"+(x/1000000).toFixed(2)+"M":"약 "+num(x/10000)+"만 원";
+  return <section id="parts" className={s.cost} data-cost-edition={report.date} aria-labelledby="parts-title">
+    <div className={s.sheet}>
+      <h2 id="parts-title">{t("예상 부품 원가","Estimated parts cost")}</h2>
+      <output className={s.amount} aria-live="polite" aria-atomic="true" data-estimate-won={rounded}>
+        {en?<><span>≈ ₩</span>{(rounded/1000000).toFixed(2)}<span>M</span></>:
+          <><span>약 </span>{num(rounded/10000)}<span>만 원</span></>}
+      </output>
+      <div className={s.options} role="group" aria-label={t("원가에 포함할 부품","Parts to include")}>
+        <div><span>{t("운반체 1대","One carrier")}</span><span>{estimate(c.withoutHelperApprox)}</span></div>
+        <label>
+          <input type="checkbox" checked={helper} onChange={e=>include(e.target.checked)}/>
+          {t("보조 로봇 H1","H1 helper robot")}<span>+ {estimate(c.withHelperApprox-c.withoutHelperApprox)}</span>
+        </label>
+        <label>
+          <input type="checkbox" checked={laser} onChange={e=>add(e.target.checked)}/>
+          {t("선 레이저와 카메라","Line lasers and cameras")}<span>+ {money(c.laser)}</span>
+        </label>
       </div>
-      <div>
-        <h3>{t("H1 포함 기본 원가 산출","Base estimate including H1")}</h3>
-        <dl className={s.key}>
-          <div><dt>{t("12월 23일 기준 세트","23 Dec baseline")}</dt><dd>{money(c.base)}</dd></div>
-          <div><dt>{t("제외한 이전 부품","Removed parts")}</dt><dd>−{money(c.removed)}</dd></div>
-          <div><dt>{t("교체·추가 부품","Replacements and additions")}</dt><dd>+{money(c.added)}</dd></div>
-          <div><dt>{t("12월 27일 산출액","27 Dec estimate")}</dt><dd>{money(base)}</dd></div>
-        </dl>
-        <p>{t("Blickle GTHN 100/20H7 8개 "+money(c.wheels)+"은 기준 세트에 포함됩니다. 교체·추가 부품 중 "+money(c.assumptions)+"은 가정값이며 기판 5장 "+money(c.boards)+"도 여기에 포함됩니다.",
-          "The baseline includes eight Blickle GTHN 100/20H7 wheels at "+money(c.wheels)+". New items include "+money(c.assumptions)+" in assumptions, including "+money(c.boards)+" for five boards.")}</p>
-      </div>
+      <p className={s.caution}>{t("제작 견적은 아직 확정되지 않았습니다. 화물별 운반틀, 진입판, 짐에 붙이는 거리 센서와 신규 수입 부품의 관세·운임은 제외했습니다.",
+        "Supplier quotes are pending. Estimates exclude cargo-specific frames, entry plates, load-mounted range sensors, and duties and freight on new imports.")}</p>
+      <details className={s.basis}>
+        <summary>{t("원가 산정 근거","How costs are estimated")}<ChevronDown size={16} aria-hidden/></summary>
+        <p>{t("운반체에는 Blickle GTHN 100/20H7 바퀴 8개("+money(c.wheels)+")와 기판 5장("+money(c.boards)+")이 포함됩니다. 부품 가격 중 "+money(c.assumptions)+"은 기판을 포함한 추정값입니다.",
+          "The carrier includes eight Blickle GTHN 100/20H7 wheels ("+money(c.wheels)+") and five boards ("+money(c.boards)+"). Assumed prices total "+money(c.assumptions)+", including the boards.")}</p>
+        <p>{helper?t("선택한 구성의 산출액은 "+money(subtotal)+"입니다. H1 추가 비용은 원가표의 반올림 금액을 비교해 추정했습니다.",
+          "The selected parts total "+money(subtotal)+". The H1 increment is estimated from rounded totals."):
+          t("운반체 단독 원가는 원가표에서 만 원 단위로 반올림한 값입니다.",
+            "The carrier-only figure is rounded to the nearest ₩10,000 in the cost study.")}</p>
+      </details>
     </div>
-    <aside className={s.caution}>{t("제작 견적은 아직 확정되지 않았습니다. 화물별 운반틀과 진입판, 짐에 부착하는 거리 센서, 신규 수입품의 관세·운임 등은 제외했습니다. H1 제외 금액은 원가표의 반올림 추정치를 사용합니다.",
-      "This estimate excludes cargo-specific frames, entry plates, load-mounted sensors, and duties and freight for new imports. The H1-free figure uses the study’s rounded estimate. Supplier quotations are pending.")}</aside>
+    <figure className={s.module}>
+      <Image unoptimized src={asset("module")} width={1400} height={900} alt={t("덮개를 연 구동 모듈의 바퀴와 벨트, 구동 기판","Wheels, belts and circuit board in an open drive module")}/>
+      <figcaption>{t("구동 모듈 내부. 운반체 한 대에 모듈 4개와 중앙 허브 1개가 들어갑니다.",
+        "Inside a drive module. Each carrier uses four modules and one central hub.")}</figcaption>
+    </figure>
   </section>;
 }

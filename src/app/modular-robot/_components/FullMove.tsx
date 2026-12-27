@@ -3,7 +3,7 @@
 import {sceneModule} from "./sceneModule";
 import {CargoNotes,FurniturePicker,getProduct,minimumTruck,canLoad,ShipmentPlayer,MoveRecovery,type Product} from "./Shipment";
 import {LoadPicker,RecordNotes,RecordPlayer} from "./Move1230";
-import {getSeries,latest,runOf,type Edition} from "../_data/moveSeries";
+import {getSeries,latest,runOf} from "../_data/moveSeries";
 import {historicalRecords} from "./HistoricalReview";
 
 import {createElement, Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode} from "react";
@@ -742,7 +742,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   const [error,setError]=useState(false);
   const [from,setFrom]=useState(initial.from);
   const [cargoId,setCargoId]=useState(0);
-  const [edition,setEdition]=useState<Edition>(latest);
+  const edition=latest;
   const {loads}=getSeries(edition);
   const [earlier,setEarlier]=useState(false);
   const [loadId,setLoadId]=useState<string>();
@@ -759,6 +759,8 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   const run=earlier?undefined:runOf(from,to,load.id,edition);
   useEffect(()=>{
     const params=new URLSearchParams(location.search);
+    // Older loading methods remain available from the development log.
+    if(params.get("replay")==="archive"&&location.hash==="#moving-journey")setEarlier(true);
     const src=params.get("from"),dst=params.get("to");
     if(src&&dst&&runOf(src,dst)){setFrom(src);setTo(dst)}
   },[]);
@@ -886,8 +888,13 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
       </div>}
     </details>;
   return <div className={m.move} ref={panel} role="region" aria-label={t("이사 전 과정","Full move")} tabIndex={-1}>
-    {phase==="idle"&&(earlier?<FurniturePicker {...{from,to,en}} selected={product} truck={vehicles.truck} change={selectCargo} current={()=>setEarlier(false)}/>:
-      <LoadPicker {...{from,to,en,edition}} onEdition={e=>{if(e!==edition){setLoadId(undefined);setEdition(e)}}} selected={load} change={setLoadId} choose={choosePair} previous={()=>setEarlier(true)}/>)}
+    {phase==="idle"&&(earlier?<FurniturePicker {...{from,to,en}} selected={product} truck={vehicles.truck} change={selectCargo} current={()=>{
+        const url=new URL(location.href);
+        url.searchParams.delete("replay");
+        history.replaceState(history.state,"",url);
+        setEarlier(false);
+      }}/>:
+      <LoadPicker {...{from,to,en}} selected={load} change={setLoadId} choose={choosePair}/>)}
     <div className={m.moveSurface} data-move-phase={phase} data-player-state={playerState}
       data-city-present={cityReady&&!cityUnavailable} data-city-unavailable={cityUnavailable}>
       <div className={m.launchPlayerLayer} ref={setSlot} aria-hidden={phase!=="playing"} inert={phase!=="playing"}/>

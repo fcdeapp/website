@@ -80,7 +80,7 @@ export default function Detail(){
       <CurrentCost en={en}/>
       <Power en={en}/>
       <details id="archive-1225" className={a.archive+" "+h.archive} open={previous} onToggle={e=>expand(e.currentTarget.open)}>
-        <summary>{t("이전 설계 · 12월 22일 부품 소계, R1·R2 체결과 조립도","Earlier design · 22 Dec subtotal, R1 and R2 assembly")}<Plus size={18}/></summary>
+        <summary>{t("이전 설계와 조립도 (R1·R2)","Earlier designs and assembly drawings (R1 and R2)")}<Plus size={18}/></summary>
         {previous&&<>
           <p>{t("이하 금액은 당시 판매가와 배송비를 확인한 일부 품목의 합계입니다. 위의 v1.2.31 원가와 산정 범위가 다릅니다.","The figures below cover only parts and shipping verified at the time. The scope differs from the v1.2.31 estimate above.")}</p>
           <LiveQuote en={en}/>
@@ -102,8 +102,8 @@ export default function Detail(){
           </section>
         </>}
       </details>
-      <details className={a.archive} onToggle={e=>open(e.currentTarget.open)}>
-        <summary>{t("과거 자료 · v1.2.6 가정 예산과 이전 조립도·센서 구성","Archive · v1.2.6 assumed budget, earlier assembly and sensor layouts")}<Plus size={18}/></summary>
+      <details className={a.archive+" "+h.archive} onToggle={e=>open(e.currentTarget.open)}>
+        <summary>{t("초기 조립도와 센서 구성 (v1.2.6)","Early assembly and sensor layouts (v1.2.6)")}<Plus size={18}/></summary>
         {archive&&<LegacyEstimate en={en} home={home}/>}
       </details>
     </main>
@@ -117,28 +117,37 @@ function Power({en}:{en:boolean}){
   const {run,refill}=energy(wh,w,rate,reserve);
   const time=(minutes:number|null)=>minutes==null?"—":minutes===0?t("1분 미만","<1 min"):(minutes>=60?Math.floor(minutes/60)+t("시간 "," h "):"")+minutes%60+t("분"," min");
   const fields=[t("팩 용량 (Wh)","Capacity (Wh)"),t("평균 소비전력 (W)","Average draw (W)"),t("평균 순충전 전력 (W)","Net charge power (W)"),t("남길 잔량 (%)","Reserve (%)")];
-  return <section id="power" className={h.section}>
-    <div className={h.tag}>04 · {t("전원","Power")} · v1.2.31</div>
-    <h2>{t("충전과 구동시간","Charging and runtime")}</h2>
-      <p>{t("실제 운용 시간은 아직 측정하지 않았습니다. 각 장치의 사양과 소비전력을 확인한 뒤 전원별로 따로 계산하세요.","Runtime is unmeasured. Enter the capacity and measured power for one supply at a time.")}</p>
-    <dl className={c.power}>
-      <div><dt>8S3P · LiFePO₄</dt><dd>{t("25.6 V × 10.2 Ah = 261.12 Wh. 중앙 팩이 허브를 통해 모듈에 전원을 보냅니다.","25.6 V × 10.2 Ah = 261.12 Wh. One central pack serves the modules through the hub.")}</dd></div>
-      <div><dt>{t("가상 보드의 전류","Simulated current")}</dt><dd>{t("전체 질량 310 kg, 0.35 m/s에서 평지 4.1 A, 5° 경사 10.9 A로 계산했습니다. 로봇 컴퓨터의 전류는 제외한 수치입니다.","At 310 kg and 0.35 m/s the virtual boards drew 4.1 A on level ground and 10.9 A on a 5° grade, excluding the robot computer.")}</dd></div>
-    </dl>
-    <div className={c.calculator}>
-      <div><h3>{t("전지 한 팩으로 계산하기","Estimate for one pack")}</h3>
-        <p>{t("설계 용량 261.12 Wh를 먼저 넣었습니다. 소비전력은 구동부와 센서, 컴퓨터 등 같은 팩에 연결된 장치를 모두 포함하세요.","The design capacity is prefilled at 261.12 Wh. Enter the total draw of all devices on that pack, including motors, sensors and computer.")}</p>
-        <div className={c.fields}>{fields.map((label,i)=><label key={i}>{label}
-          <input type="number" inputMode="decimal" min={0} max={i===3?99.99:undefined} step="any" placeholder="—" value={values[i]}
-            onChange={e=>set(values.map((v,j)=>j===i?e.target.value:v))}/>
-        </label>)}</div>
-        <button className={c.soft} onClick={()=>set(["","","",""])}>{t("입력 지우기","Clear")}</button>
-      </div>
-      <dl aria-live="polite">
-        <div><dt>{t("완충에서 잔량 기준까지","Full to reserve")}</dt><dd>{time(run)}</dd></div>
-        <div><dt>{t("잔량 기준에서 완충까지","Reserve to full")}</dt><dd>{time(refill)}</dd></div>
+  return <section id="power" className={h.power}>
+    <div>
+      <h2>{t("충전과 구동 시간","Charging and runtime")}</h2>
+      <p>{t("중앙 배터리 한 팩이 허브를 통해 구동 모듈 네 개에 전원을 공급합니다. 실제 운용 시간은 아직 측정하지 않았습니다.",
+        "One central battery pack supplies all four drive modules through the hub. Runtime has yet to be measured.")}</p>
+      <dl className={h.key}>
+        <div><dt>{t("배터리 구성","Battery pack")}</dt><dd>8S3P · LiFePO₄</dd></div>
+        <div><dt>{t("설계 용량","Design capacity")}</dt><dd>25.6 V × 10.2 Ah = 261.12 Wh</dd></div>
+        <div><dt>{t("평지 주행 전류","Level ground")}</dt><dd>4.1 A</dd></div>
+        <div><dt>{t("5° 경사 주행 전류","5° slope")}</dt><dd>10.9 A</dd></div>
       </dl>
+      <p className={h.caution}>{t("전체 질량 310 kg, 속도 0.35 m/s로 가상 보드에서 계산한 전류입니다. 로봇 컴퓨터의 소비 전류는 제외했습니다.",
+        "Simulated current at a total mass of 310 kg and a speed of 0.35 m/s, excluding the robot computer.")}</p>
     </div>
-    <p>{t("사용 가능 에너지는 팩 용량에 사용할 비율을 곱한 값입니다. 이 값을 평균 소비전력 또는 팩에 실제로 저장되는 평균 전력으로 나눕니다. 온도, 열화, 충전 말기의 전력 변화에 따라 실제 시간은 달라집니다.","Divide usable energy by average draw or net power stored in the battery. Actual times depend on temperature, ageing and charging taper.")}</p>
+    <div className={h.calc}>
+      <h3>{t("배터리 한 팩으로 계산하기","Estimate for one pack")}</h3>
+      <p>{t("평균 소비전력에는 같은 팩에 연결한 구동부, 센서, 컴퓨터의 전력을 모두 더해 주세요.",
+        "Add up the average draw of all devices on this pack, including motors, sensors and computer.")}</p>
+      <div className={h.fields}>{fields.map((label,i)=><label key={i}>{label}
+        <input type="number" inputMode="decimal" min={0} max={i===3?99.99:undefined} step="any" placeholder="—" value={values[i]}
+          onChange={e=>set(values.map((v,j)=>j===i?e.target.value:v))}/>
+      </label>)}</div>
+      <div className={h.readout}>
+        <dl aria-live="polite" className={h.key}>
+          <div><dt>{t("완충에서 잔량 기준까지","Full to reserve")}</dt><dd>{time(run)}</dd></div>
+          <div><dt>{t("잔량 기준에서 완충까지","Reserve to full")}</dt><dd>{time(refill)}</dd></div>
+        </dl>
+        <button type="button" onClick={()=>set(["","","",""])}>{t("입력 지우기","Clear")}</button>
+      </div>
+      <p className={h.caution}>{t("사용 가능한 용량을 평균 소비전력 또는 순충전 전력으로 나눈 값입니다. 온도, 배터리 열화, 충전 말기의 전력 변화에 따라 실제 시간은 달라집니다.",
+        "Usable capacity is divided by average draw or net charging power. Temperature, battery age and charging taper affect actual times.")}</p>
+    </div>
   </section>;
 }

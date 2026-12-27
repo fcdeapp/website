@@ -136,16 +136,8 @@
 .items button[data-refused=true] img { opacity:.42; }
 .tried { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; }
 
-.editions {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 16px;color:#55585c;font-size:13px;line-height:1.5}
-.editions>div {display:flex;gap:3px;padding:3px;background:#f1f2f2;border-radius:30px}
-.editions button {min-height:36px;padding:6px 16px;letter-spacing:-.02em;border-radius:24px;color:#535558;background:transparent}
-.editions button[aria-pressed="true"] {background:#212326;color:white;font-weight:600}
-.editions button:focus-visible {outline:2px solid #007969;outline-offset:2px}
-@media (max-width:600px) {
-  .editions {font-size:12px;margin-bottom:12px}
-  .editions button {min-height:38px}
-  .editions span {max-width:32ch}
-}
+.edition {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;color:#606264;font-size:13px;line-height:1.55}
+.edition span {font-weight:560;color:#262828;white-space:nowrap}
 
 .inventory .conflict,.conflict {display:block;color:#8a4813;font-size:13px;margin-top:5px;line-height:1.55}
 

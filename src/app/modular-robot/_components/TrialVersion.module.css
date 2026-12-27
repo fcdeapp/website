@@ -1,0 +1,48 @@
+.version {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  width: min(100%, 416px);
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 24px;
+  color: #606368;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  position: relative;
+}
+
+.version select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 30px 9px 1px;
+  border: 0;
+  border-bottom: 1px solid #969a9d;
+  border-radius: 0;
+  color: #222427;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+}
+
+.version select:hover { border-color: currentColor }
+.version select:focus-visible { outline: 2px solid #202325; outline-offset: 3px }
+.version svg { position: absolute; right: 3px; bottom: 13px; pointer-events: none }
+/* Some older replays use the full trial name in the native phase selector. */
+.version + [data-active-trial] :is(label,select) { min-width: 0; max-width: 100% }
+.version + [data-active-trial] label>select { text-overflow: ellipsis }
+.version + [data-active-trial] :is(h2,h3) { word-break: keep-all; overflow-wrap: anywhere }
+@media (max-width: 620px) {
+  .version + [data-active-trial] dl dd { margin-inline-start: 0 }
+  .version { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 13px; margin-bottom: 16px }
+}
+@media (forced-colors: active) {
+  .version select { appearance: auto; padding-right: 0 }
+  .version svg { display: none }
+}

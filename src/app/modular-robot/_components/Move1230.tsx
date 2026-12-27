@@ -103,7 +103,7 @@ export function refusalsOf(load:Load,from:string,to:string){
   return [from,to].filter(Boolean).flatMap(site=>(load.refused[site]??[]).map(code=>({site,code})));
 }
 
-export function LoadPicker({en,selected,change,from,to,choose,previous,edition,onEdition}:Pair&{edition:Edition;onEdition:(e:Edition)=>void;en:boolean;selected:Load;change:(id:string)=>void;choose:(pair:Pair)=>void;previous:()=>void}){
+export function LoadPicker({en,selected,change,from,to,choose}:Pair&{en:boolean;selected:Load;change:(id:string)=>void;choose:(pair:Pair)=>void}){
   const strip=useRef<HTMLDivElement>(null);
   const t=(ko:string,english:string)=>en?english:ko;
   const [more,setMore]=useState([false,false]);
@@ -121,19 +121,16 @@ export function LoadPicker({en,selected,change,from,to,choose,previous,edition,o
     const el=strip.current,b=el?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
     if(el&&b&&(b.offsetLeft<el.scrollLeft||b.offsetLeft+b.offsetWidth>el.scrollLeft+el.clientWidth))el.scrollLeft=b.offsetLeft+(b.offsetWidth-el.clientWidth)/2;
   },[selected.id]);
-  const {loads,runs,estates}=getSeries(edition);
-  const run=runOf(from,to,selected.id,edition),refused=refusalsOf(selected,from,to);
-  const check=edition===latest&&to?routeData(from,to,selected.id):undefined;
+  const {loads,runs,estates}=getSeries(latest);
+  const run=runOf(from,to,selected.id),refused=refusalsOf(selected,from,to);
+  const check=to?routeData(from,to,selected.id):undefined;
   const stepped=check?.status==="x"&&!refused.length;
   const others=runs.filter(r=>r.load===selected.id);
   const state=!to?"open":run?run.verdict:(refused.length||stepped)?"refused":"untested";
-  return <div className={v.inventory} data-product-picker data-load-state={state} data-move-edition={edition}>
-    <div className={v.editions}>
-      <div role="group" aria-label={t("재생 기록 버전","Replay edition")}>
-        {([latest,"1.2.30"] as Edition[]).map(e=>
-          <button type="button" key={e} data-choose-edition={e} aria-pressed={edition===e} onClick={()=>onEdition(e)}>v{e}</button>)}
-      </div>
-      <span>{edition===latest?t("72방향 · 방향마다 한 가지 짐을 시험했습니다.","72 routes · one load tested per route."):t("이전 시험 기록","Earlier trials")}</span>
+  return <div className={v.inventory} data-product-picker data-load-state={state} data-move-edition={latest}>
+    <div className={v.edition}>
+      <span>v{latest}</span>
+      {t("72방향에서 한 번에 한 종류의 짐을 시험했습니다.","72 routes, one load tested per route.")}
     </div>
     <div className={v.pickerTitle}>
       <div><strong>{t("옮길 짐","Choose a load")}</strong><span>{t("가구·가전 11종, 상자 2종","11 items and 2 box sets")}</span></div>
@@ -144,7 +141,7 @@ export function LoadPicker({en,selected,change,from,to,choose,previous,edition,o
       </div>}
     </div>
     <div ref={strip} className={v.items} role="group" aria-label={t("짐 종류","Load")} onScroll={measure}>
-      {loads.map(i=><button type="button" key={i.id} data-item-choice={i.id} aria-pressed={i.id===selected.id} data-refused={edition===latest&&to?routeData(from,to,i.id).status==="x":refusalsOf(i,from,to).length>0} onClick={()=>change(i.id)}>
+      {loads.map(i=><button type="button" key={i.id} data-item-choice={i.id} aria-pressed={i.id===selected.id} data-refused={to?routeData(from,to,i.id).status==="x":refusalsOf(i,from,to).length>0} onClick={()=>change(i.id)}>
         <Image unoptimized alt="" loading="eager" src={thumbs+i.id+".webp"} width={104} height={80}/>
         <span>{en?i.en:i.ko}</span>
       </button>)}
@@ -154,8 +151,7 @@ export function LoadPicker({en,selected,change,from,to,choose,previous,edition,o
       {t("시뮬레이션에서 들소는 세대와 트럭 사이를 이동하고 파워게이트로 상하차합니다. 트럭은 별도 운전자가 운전합니다.","In simulation Deulso moves between the home and truck via the power gate. A separate driver operates the truck.")}
     </p>
     <div className={v.model} aria-live="polite">
-      <span><b>{en?selected.en:selected.ko}</b> · {selected.kg} kg{selected.assumed&&t(" (가정)"," (assumed)")} · {edition===latest?t("사전 점검 총중량","Preflight mass"):t("운반틀 포함","With frame")} {selected.total} kg · {selected.frame.join(" × ")} mm</span>
-      <button type="button" data-previous-method className={v.compare} onClick={previous}>{t("이전 방식 보기","Earlier methods")}</button>
+      <span><b>{en?selected.en:selected.ko}</b> · {selected.kg} kg{selected.assumed&&t(" (가정)"," (assumed)")} · {t("사전 점검 총중량","Preflight mass")} {selected.total} kg · {selected.frame.join(" × ")} mm</span>
     </div>
     <div className={v.model} data-load-status>
       {state==="open"?<span>{t("도착지를 고르면 시험 결과가 나옵니다.","Choose a destination to see the test result.")}</span>:
@@ -163,7 +159,7 @@ export function LoadPicker({en,selected,change,from,to,choose,previous,edition,o
       stepped?<span><b>{t("출입구 계단으로 운반 보류","Blocked by entrance steps")}</b></span>:
       refused.length?<span><b>{t("모형 치수 기준 미충족","Outside model limits")}</b> · {[...new Set(refused.map(r=>label(r.site,en)+" "+said(refusal,r.code,en)))].join(" · ")}</span>:
       <span><b>{t("이 경로는 시험하지 않았습니다","Not tested on this route")}</b></span>}
-      {!run&&to&&edition===latest&&<button className={v.compare} type="button" data-reset-tested onClick={()=>{const tested=runOf(from,to);if(tested)change(tested.load)}}>{t("이 방향에서 시험한 짐 선택","Select the tested load")}</button>}
+      {!run&&to&&<button className={v.compare} type="button" data-reset-tested onClick={()=>{const tested=runOf(from,to);if(tested)change(tested.load)}}>{t("이 방향에서 시험한 짐 선택","Select the tested load")}</button>}
       {!run&&to&&others.length>0&&<span className={v.tried}>{t("시험한 경로","Tested routes")}{others.slice(0,3).map(r=>
         <button type="button" key={r.record} className={v.compare} data-tested-route onClick={()=>choose({from:r.src,to:r.dst})}>{label(r.src,en)} → {label(r.dst,en)}</button>)}</span>}
     </div>

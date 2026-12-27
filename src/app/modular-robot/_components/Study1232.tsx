@@ -455,18 +455,21 @@ function Response({en}:{en:boolean}){
 }
 
 const testKeys=["routes","walk","gate","app"];
-const isStudyHash=()=>location.hash==="#latest"||location.hash==="#v1232";
-export default function Study1232({en,initial={from:"onebailey",to:"hannam"},anchor=true}:{
-  en:boolean;initial?:Pair;anchor?:boolean;
+const isStudyHash=()=>["#latest","#v1232","#v1232-b"].includes(location.hash);
+const topics={a:[0,3],b:[1,2],both:[0,1,2,3]};
+export default function Study1232({en,initial={from:"onebailey",to:"hannam"},anchor=true,edition="both"}:{
+  en:boolean;initial?:Pair;anchor?:boolean;edition?:keyof typeof topics;
 }){
   const t=local(en);
-  const [tab,setTab]=useState(0);
+  const available=topics[edition];
+  const [tab,setTab]=useState(available[0]);
   useEffect(()=>{
     if(!anchor)return;
     function restore(){
       if(!isStudyHash())return;
       const key=new URLSearchParams(location.search).get("trial");
-      setTab(Math.max(0,testKeys.indexOf(key??"routes")));
+      const requested=testKeys.indexOf(key??"routes");
+      setTab(available.includes(requested)?requested:available[0]);
     }
     restore();
     window.addEventListener("popstate",restore);
@@ -475,20 +478,20 @@ export default function Study1232({en,initial={from:"onebailey",to:"hannam"},anc
       window.removeEventListener("popstate",restore);
       window.removeEventListener("hashchange",restore);
     };
-  },[anchor]);
+  },[anchor,available]);
   function chooseTab(index:number){
     setTab(index);
     if(!anchor||!isStudyHash())return;
     const url=new URL(location.href);
-    if(index===0)url.searchParams.delete("trial");
+    if(index===0||(index===1&&location.hash==="#v1232-b"))url.searchParams.delete("trial");
     else url.searchParams.set("trial",testKeys[index]);
     history.replaceState(history.state,"",url);
   }
   const labels=[t("운반 72방향","72 routes"),t("보행자","Pedestrians"),t("상하차","Truck gate"),t("앱·통신","App & link")];
   const pair=runOf(initial.from,initial.to)?initial:{from:"onebailey",to:"hannam"};
-  return <section className={s.study} id={anchor?"v1232":undefined} data-study="1232" aria-label={t("최신 모의시험","Latest model tests")}>
+  return <section className={s.study} id={anchor?(edition==="b"?"v1232-b":"v1232"):undefined} data-study="1232" aria-label={t("최신 모의시험","Latest model tests")}>
     <header>
-      <span>{tab===1||tab===2?"v1.2.32-b":"v1.2.32-a"} · {t("모의시험","Simulation")} · 2026.12.27</span>
+      {edition==="both"&&<span>{tab===1||tab===2?"v1.2.32-b":"v1.2.32-a"} · {t("모의시험","Simulation")} · 2026.12.27</span>}
       {tab===1?<><h3>{t("보행자가 지나갈 공간을 확보했나","Was there room for a pedestrian?")}</h3>
         <p>{t("압구정 단축 재생에서 기준을 충족한 조건은 B13의 49건에서 B15의 60건으로 늘었습니다. 운전자를 포함한 재검사에서는 B15도 250 mm보다 가까워진 사례가 있습니다.",
           "In the short Apgujeong replay, passes rose from 49 of 60 for B13 to 60 of 60 for B15. A separate run with the driver active still fell below 250 mm for B15.")}</p></>:
@@ -503,13 +506,17 @@ export default function Study1232({en,initial={from:"onebailey",to:"hannam"},anc
         "Across nine estates, the carrier placed its load on 50 routes and stopped before steps on 22. People positioned and secured the load before each run. A separate driver operated the truck.")}</p></>}
     </header>
     <div className={s.tabs} role="group" aria-label={t("시험 선택","Select test")}>
-      {labels.map((name,i)=><button type="button" key={i} aria-pressed={tab===i} onClick={()=>chooseTab(i)}>{name}</button>)}
+      {available.map(i=><button type="button" key={i} aria-pressed={tab===i} onClick={()=>chooseTab(i)}>{labels[i]}</button>)}
     </div>
     <div data-study-view={tab}>
       {tab===0?<><Routes en={en} initial={pair}/><Coverage en={en}/><Controllers en={en}/></>:
         tab===1?<Crossings en={en}/>:tab===2?<Bench en={en}/>:<Response en={en}/>}
     </div>
-    <p className={s.scope}>{t("운반 기록은 v1.2.32-a 최초 시험입니다. v1.2.32-b의 보행자·시험대 결과와 v1.2.31 전장 검사는 각각 별도 조건입니다. 현장 통과와 실물 안전성은 확인 전입니다.",
+    <p className={s.scope}>{edition==="a"?t("최초 운반 시험의 재생 기록입니다. 현장 통과와 실물 안전성은 확인 전입니다.",
+      "These replays show the initial route trials. Field clearance and physical safety are unverified."):
+      edition==="b"?t("보행자 시험과 상하차 시험은 서로 다른 조건에서 진행했습니다. 실물 안전성은 확인 전입니다.",
+      "Pedestrian and loading trials used different conditions. Physical safety is unverified."):
+      t("운반 기록은 v1.2.32-a 최초 시험입니다. v1.2.32-b의 보행자·시험대 결과와 v1.2.31 전장 검사는 각각 별도 조건입니다. 현장 통과와 실물 안전성은 확인 전입니다.",
       "Route replays are from the initial v1.2.32-a study. The v1.2.32-b pedestrian and bench tests and v1.2.31 electronics checks use separate conditions. Field clearance and physical safety are unverified.")}</p>
   </section>;
 }

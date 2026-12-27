@@ -87,8 +87,17 @@ export function v129HistoryGroup(kind:"sweep"|"transfer"|"scout",method:string,d
 }
 
 const ROWS=12;
-export default function HistoricalReview({en,defaultGroup="v1219-moves"}:{en:boolean;defaultGroup?:string}){
-  const first=byId.get(defaultGroup)||groups[0];
+export default function HistoricalReview({en,defaultGroup="v1219-moves",groupPrefix}:{
+  en:boolean;defaultGroup?:string;groupPrefix?:string;
+}){
+  const available=groupPrefix?groups.filter(g=>g.id===groupPrefix||g.id.startsWith(groupPrefix+"-")||
+    (groupPrefix==="v1210"&&(g.id==="v1210a"||g.id==="v1210b"))):groups;
+  if(!available.length)return null;
+  return <ReviewTable key={groupPrefix} en={en} choices={available} initial={defaultGroup}/>;
+}
+
+function ReviewTable({en,choices,initial}:{en:boolean;choices:Group[];initial:string}){
+  const first=choices.find(g=>g.id===initial)??choices[0];
   const [group,setGroup]=useState(first);
   const [search,setSearch]=useState("");
   const [filter,setFilter]=useState<Code|"all">("all");
@@ -107,7 +116,7 @@ export default function HistoricalReview({en,defaultGroup="v1219-moves"}:{en:boo
   const selectedCell=selected&&selected.col!==null?group.cells?.[selected.row[0]]?.[selected.col]:null;
   const detail:Cell|undefined = selectedCell || (selected ? [selected.row[2],selected.row[3],selected.row[4]] : undefined);
   const choose=(next:string)=>{
-    setGroup(byId.get(next)||first);setSearch("");setFilter("all");setPage(0);setSelected(null);
+    setGroup(choices.find(g=>g.id===next)??first);setSearch("");setFilter("all");setPage(0);setSelected(null);
   };
   return <details className={s.panel} data-historical-review>
     <summary>{en?"Trial records and outcomes":"시험 기록과 결과"}</summary>
@@ -118,7 +127,7 @@ export default function HistoricalReview({en,defaultGroup="v1219-moves"}:{en:boo
       <div className={s.legend} aria-label={en?"Verdict legend":"상태 범례"}>{codes.map(code=><span key={code}><i className={s[code]} aria-hidden="true"/>{currentLabel(code,en)}</span>)}</div>
       <div className={s.controls}>
         <label htmlFor={uid+"-group"}>{en?"Test group":"시험 묶음"}</label>
-        <select id={uid+"-group"} data-review-group value={group.id} onChange={e=>choose(e.currentTarget.value)}>{groups.map(g=><option value={g.id} key={g.id}>{en?g.en:g.ko}</option>)}</select>
+        <select id={uid+"-group"} data-review-group value={group.id} onChange={e=>choose(e.currentTarget.value)}>{choices.map(g=><option value={g.id} key={g.id}>{en?g.en:g.ko}</option>)}</select>
         <div className={s.searchRow}>
           <input type="search" aria-label={en?"Find test ID or recorded code":"시험 ID 또는 기록 코드 검색"} placeholder={en?"Find test ID or recorded code":"시험 ID 또는 기록 코드 검색"} value={search} onChange={e=>{setSearch(e.currentTarget.value);setSelected(null);setPage(0);}}/>
           <select aria-label={en?"Filter trial or stage outcomes":"시험·구간 상태 필터"} value={filter} onChange={e=>{setFilter(e.currentTarget.value as Code|"all");setPage(0);setSelected(null);}}>
