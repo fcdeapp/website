@@ -69,11 +69,11 @@ export default function HeaderNav({
   const query = en ? "?lang=en" : "";
 
   const homeHref = (hash: string) =>
-    currentPage === "home" ? hash : `/modular-robot${query}${hash}`;
+    currentPage === "home" ? hash : `/modular-robot/${query}${hash}`;
   const detailHref = (hash: string) =>
     currentPage === "detail"
       ? hash
-      : `/modular-robot/detail${query}${hash === "#parts" ? "" : hash}`;
+      : `/modular-robot/detail/${query}${hash}`;
 
   const groups: NavGroup[] = [
     {
@@ -112,8 +112,8 @@ export default function HeaderNav({
           href: homeHref("#latest"),
           labelKo: "최신 시험",
           labelEn: "Latest trials",
-          descKo: "v1.2.25 카메라·LiDAR 자율 운반 시험",
-          descEn: "v1.2.25 camera and LiDAR transport tests",
+          descKo: "v1.2.32-a / b 운반·정지·보행자 시험",
+          descEn: "v1.2.32-a / b routes, stops and pedestrian trials",
           samePageHash: currentPage === "home",
         },
         {
@@ -178,24 +178,24 @@ export default function HeaderNav({
           href: detailHref("#parts"),
           labelKo: "부품·견적",
           labelEn: "Parts & cost",
-          descKo: "4포드·H1·R2 판매가와 별도 견적 항목",
-          descEn: "Pod, H1 and R2 prices and open costs",
+          descKo: "v1.2.31 원가 추정과 추가 비용",
+          descEn: "v1.2.31 cost estimate and exclusions",
           samePageHash: currentPage === "detail",
         },
         {
           href: detailHref("#sensors"),
           labelKo: "센서·카메라",
           labelEn: "Sensors & wiring",
-          descKo: "LiDAR·카메라·전장 및 독립 전원 배선",
-          descEn: "LiDAR, cameras & independent power wiring",
+          descKo: "센서 14개와 모듈·허브 배선",
+          descEn: "14 floor sensors, drive boards and hub",
           samePageHash: currentPage === "detail",
         },
         {
           href: detailHref("#assembly"),
           labelKo: "조립·충전",
           labelEn: "Assembly & power",
-          descKo: "4포드·H1·R2 3D 조립 순서와 전원별 시간 계산",
-          descEn: "Assembly guide & battery runtime calculator",
+          descKo: "v1.2.31 외피·전원·가상 보드 시험",
+          descEn: "v1.2.31 enclosure, power and board tests",
           samePageHash: currentPage === "detail",
         },
       ],

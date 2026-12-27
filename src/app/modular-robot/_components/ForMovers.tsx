@@ -29,12 +29,12 @@ export default function ForMovers({en}:{en:boolean}) {
               <p>{t("방문에서 승강기를 거쳐 트럭에 싣기까지 동선을 살펴볼 수 있습니다.","Explore the route from the bedroom door to the lift and truck.")}</p>
             </li>
             <li>
-              <a href={"/modular-robot/detail/"+lang}>{t("부품 견적과 조립 순서 보기","View parts and assembly")}</a>
-              <p>{t("포드 4대와 운반틀, H1, R2 상하차 장치의 구성과 판매가를 확인하세요.","See prices and parts for the four pods, frame, H1 and R2 loader.")}</p>
+              <a href={"/modular-robot/detail/"+lang}>{t("기판과 부품 원가 보기","View boards and costs")}</a>
+              <p>{t("v1.2.31 모듈 기판 4장과 중앙 허브, 센서, 외피 설계와 원가 추정을 확인하세요.","Explore v1.2.31 drive boards, hub, sensors, enclosure and estimated costs.")}</p>
             </li>
             <li>
-              <a href={"/modular-robot/research"+lang+"#free-1218"}>{t("승강기 모의시험 기록 보기","View the simulated lift trial")}</a>
-              <p>{t("v1.2.18에서 약 69 kg 침대를 고정하고, 비뚤게 선 자세에서 출발해 모형 승강기에 타고 내리는 과정을 시험했습니다.","Study v1.2.18 simulated securing a roughly 69 kg bed, starting askew, and moving it into and out of a model lift.")}</p>
+              <a href={"/modular-robot/research"+lang+"#v1232"}>{t("시험 결과와 사전 점검표 보기","View test results and screening criteria")}</a>
+              <p>{t("가구·상자 13종과 단지 간 72방향의 점검 조건을 확인하세요. 실제 통과 여부는 현장에서 측정해야 합니다.","Check 13 load types on 72 routes. On-site measurements are still required.")}</p>
             </li>
           </ul>
         </div>

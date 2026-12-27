@@ -22,7 +22,7 @@ export default function TransportAssembly({en,home}:{en:boolean;home:string}){
     observer.observe(el);
     return ()=>observer.disconnect();
   },[]);
-  return <section id="assembly" aria-labelledby="assembly-heading" className={a.guide}>
+  return <section id="assembly-1225" aria-labelledby="assembly-heading" className={a.guide}>
     <h2 id="assembly-heading">{t("조립 순서","Assembly sequence")}</h2>
     <p>{t("현재 모듈의 CAD 가조립 순서입니다. 부품의 위치와 조립 전 확인할 점을 보여 줍니다. 체결 공차, 하중 유지, 제동과 전원 설계가 미확정이라 제작·통전 지침으로 사용할 수 없습니다.",
       "These CAD dry-fit views locate the parts and identify open checks. Fits, holding, brakes and power remain unresolved. This is not a fabrication or power-up procedure.")}</p>

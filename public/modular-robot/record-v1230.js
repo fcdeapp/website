@@ -1,4 +1,4 @@
-// Reader for one recorded v1.2.30 simulation run. It unpacks joint coordinates, commands and
+// Reader for one recorded v1.2.30 or v1.2.32-a simulation run. It unpacks joint coordinates, commands and
 // readings. It has no planner and no physics.
 import {Vector3,Quaternion} from './three.module.min.js';
 
@@ -12,7 +12,7 @@ export async function unpack(bytes){
 export function decode(buffer){
   const length=new DataView(buffer).getUint32(0,true),start=4+length;
   const info=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,length)));
-  if(info.version!=='1.2.30'||!(info.count>1))throw Error('Unknown record');
+  if(!['1.2.30','1.2.32-a'].includes(info.version)||!(info.count>1))throw Error('Unknown record');
   const part={};
   for(const [name,type,shape,at] of info.blocks){
     const n=shape[0]*shape[1],Kind=types[type],raw=new Uint8Array(buffer,start+at,n*Kind.BYTES_PER_ELEMENT);

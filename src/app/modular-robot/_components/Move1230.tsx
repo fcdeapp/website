@@ -2,7 +2,7 @@
 
 import {sceneModule} from "./sceneModule";
 import routeLimits from "../_data/routes060.json";
-import data from "../_data/move1230.json";
+import {getSeries,latest,routeData,runOf,type Edition,type Place} from "../_data/moveSeries";
 import {createElement,useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from "react";
 import {createPortal} from "react-dom";
 import Image from "next/image";
@@ -16,25 +16,20 @@ import v from "./shipment.module.css";
 type Pair={from:string;to:string};
 type Shift={seconds:number;sill_margin_mm:number;end_margin_mm:number;side_margin_mm:number;drift_mm:number;hoist_n:number;min_wheel_n:number;travel_m:number};
 export type Load={id:string;ko:string;en:string;kg:number;total:number;assumed:boolean;size:number[];frame:number[];refused:Record<string,string[]>};
-export type Run={src:string;dst:string;load:string;place?:[string,string];record:string;digest:string;bytes:number;seconds:number;verdict:"delivered"|"stopped"|"failed";reason:string;stage:string;
+export type Run={expected?:"stop"|"deliver"|"operator";matched?:boolean;src:string;dst:string;load:string;place?:[string,string];record:string;digest:string;bytes:number;seconds:number;verdict:"delivered"|"stopped"|"failed";reason:string;stage:string;
   bad_contacts:number|null;wheel_loss_ms:number|null;slip_mm:number|null;tilt_relative_deg:number|null;drive_peak_nm:number|null;placement_mm:number|null;placement_deg:number|null;
   actor_gap_mm:number|null;replans:number|null;lift_margins_mm:Record<string,number[]>|null;gate:{raise:Shift|null;lower:Shift|null};holds:Record<string,number>};
 type Chapter={action:string;time:number;seconds:number};
 type Status={speed:number;travel:number;turn:number;load:number;wheel:number;hoist:number;force:number;torque:number};
 type Info={duration:number;chapters:Chapter[];cautions:[number,string][];statusAt:(time:number)=>Status;
   record:{name:string;success:boolean;halted:boolean;termination:string;road:number;engine:string;frames:number}};
-type Lift={door:number;head:number;depth:number;width:number;registered?:boolean};
-type Place={building:string;open?:boolean;stepped?:boolean;detail?:string|null;detail_en?:string|null;notes?:string[]|null};
-
-export const loads=data.loads as unknown as Load[];
-export const runs=data.runs as unknown as Run[];
-const lifts=data.lifts as Record<string,Lift>;
-const estates=(data as {estates?:Record<string,Place>}).estates??{};
+// These labels belong to the archived Study1230 results.
+export const loads=getSeries("1.2.30").loads;
 const thumbs="/modular-robot/journey/v1230/loads/";
 const label=(key:string,en:boolean)=>names[key]?.[en?1:0]??"";
 const clock=(n:number)=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
 const span=(n:number,en:boolean)=>en?Math.floor(n/60)+" min "+Math.round(n%60)+" s":Math.floor(n/60)+"분 "+Math.round(n%60)+"초";
-export const runOf=(from:string,to:string,load?:string)=>runs.find(r=>r.src===from&&r.dst===to&&(!load||r.load===load));
+
 
 const labels:Record<string,[string,string]>={
   prepare:["운반틀 상승 · 하중 확인","Raise frame · check load"],
@@ -83,6 +78,7 @@ const refusal:Record<string,[string,string]>={
   lift_depth:["승강기 깊이 부족","the lift car is too short"],lift_width:["승강기 폭 부족","the lift car is too narrow"],
 };
 const ending:Record<string,[string,string]>={
+  stopped_from_app:["앱에서 작업자가 정지를 요청했습니다","Stop requested by the operator in the app"],
   finish_signal:["목적지에 내려놓았습니다","Set down at the destination"],
   path_obstructed:["통과할 길을 찾지 못해 멈췄습니다","Stopped: no passable way"],
   frontier_empty:["살펴볼 곳이 남지 않아 멈췄습니다","Stopped: nothing left to explore"],
@@ -96,10 +92,10 @@ const ending:Record<string,[string,string]>={
   time_limit:["제한 시간이 지났습니다","Time limit reached"],
 };
 const missed=(r:Run,en:boolean)=>(en?"Test failed":"시험 불합격")+(r.wheel_loss_ms?en?`: wheel load lost for ${r.wheel_loss_ms} ms`:`: 바퀴 하중 ${r.wheel_loss_ms} ms 끊김`:"")+(r.bad_contacts?en?": contact":": 접촉":"");
-const said=(table:Record<string,[string,string]>,key:string,en:boolean)=>table[key]?.[en?1:0]??(en?"Safe stop":"안전 정지")+" · "+key;
+const said=(table:Record<string,[string,string]>,key:string,en:boolean)=>table[key]?.[en?1:0]??(en?"Stop":"정지")+" · "+key;
 
 /** What keeps the frame out of, or is not known about, the entrance of an estate on this route. */
-const entrances=(from:string,to:string,en:boolean)=>[from,to].filter(q=>estates[q]&&!estates[q].open).map(q=>
+const entrances=(estates:Record<string,Place>,from:string,to:string,en:boolean)=>[from,to].filter(q=>estates[q]&&!estates[q].open).map(q=>
   names[q][en?1:0]+" "+(en?"Bldg "+estates[q].building.replace("동",""):estates[q].building)+": "+(en?estates[q].detail_en:estates[q].detail));
 
 /** Why a load cannot use a route, taken from the same limits as the app. */
@@ -107,7 +103,7 @@ export function refusalsOf(load:Load,from:string,to:string){
   return [from,to].filter(Boolean).flatMap(site=>(load.refused[site]??[]).map(code=>({site,code})));
 }
 
-export function LoadPicker({en,selected,change,from,to,choose,previous}:Pair&{en:boolean;selected:Load;change:(id:string)=>void;choose:(pair:Pair)=>void;previous:()=>void}){
+export function LoadPicker({en,selected,change,from,to,choose,previous,edition,onEdition}:Pair&{edition:Edition;onEdition:(e:Edition)=>void;en:boolean;selected:Load;change:(id:string)=>void;choose:(pair:Pair)=>void;previous:()=>void}){
   const strip=useRef<HTMLDivElement>(null);
   const t=(ko:string,english:string)=>en?english:ko;
   const [more,setMore]=useState([false,false]);
@@ -125,10 +121,20 @@ export function LoadPicker({en,selected,change,from,to,choose,previous}:Pair&{en
     const el=strip.current,b=el?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
     if(el&&b&&(b.offsetLeft<el.scrollLeft||b.offsetLeft+b.offsetWidth>el.scrollLeft+el.clientWidth))el.scrollLeft=b.offsetLeft+(b.offsetWidth-el.clientWidth)/2;
   },[selected.id]);
-  const run=runOf(from,to,selected.id),refused=refusalsOf(selected,from,to);
+  const {loads,runs,estates}=getSeries(edition);
+  const run=runOf(from,to,selected.id,edition),refused=refusalsOf(selected,from,to);
+  const check=edition===latest&&to?routeData(from,to,selected.id):undefined;
+  const stepped=check?.status==="x"&&!refused.length;
   const others=runs.filter(r=>r.load===selected.id);
-  const state=!to?"open":run?run.verdict:refused.length?"refused":"untested";
-  return <div className={v.inventory} data-product-picker data-load-state={state}>
+  const state=!to?"open":run?run.verdict:(refused.length||stepped)?"refused":"untested";
+  return <div className={v.inventory} data-product-picker data-load-state={state} data-move-edition={edition}>
+    <div className={v.editions}>
+      <div role="group" aria-label={t("재생 기록 버전","Replay edition")}>
+        {([latest,"1.2.30"] as Edition[]).map(e=>
+          <button type="button" key={e} data-choose-edition={e} aria-pressed={edition===e} onClick={()=>onEdition(e)}>v{e}</button>)}
+      </div>
+      <span>{edition===latest?t("72방향 · 방향마다 한 가지 짐을 시험했습니다.","72 routes · one load tested per route."):t("이전 시험 기록","Earlier trials")}</span>
+    </div>
     <div className={v.pickerTitle}>
       <div><strong>{t("옮길 짐","Choose a load")}</strong><span>{t("가구·가전 11종, 상자 2종","11 items and 2 box sets")}</span></div>
       {(more[0]||more[1])&&<div>
@@ -138,50 +144,57 @@ export function LoadPicker({en,selected,change,from,to,choose,previous}:Pair&{en
       </div>}
     </div>
     <div ref={strip} className={v.items} role="group" aria-label={t("짐 종류","Load")} onScroll={measure}>
-      {loads.map(i=><button type="button" key={i.id} data-item-choice={i.id} aria-pressed={i.id===selected.id} data-refused={refusalsOf(i,from,to).length>0} onClick={()=>change(i.id)}>
+      {loads.map(i=><button type="button" key={i.id} data-item-choice={i.id} aria-pressed={i.id===selected.id} data-refused={edition===latest&&to?routeData(from,to,i.id).status==="x":refusalsOf(i,from,to).length>0} onClick={()=>change(i.id)}>
         <Image unoptimized alt="" loading="eager" src={thumbs+i.id+".webp"} width={104} height={80}/>
         <span>{en?i.en:i.ko}</span>
       </button>)}
     </div>
     <p className={v.handoff} data-handoff="self">
-      <b>{t("포장과 고정은 이용자가 앱을 보며 합니다.","You pack and secure the load with the app.")}</b>{" "}
-      {t("들소가 세대에서 트럭까지, 트럭에서 새집까지 옮깁니다. 상하차는 트럭 파워게이트로 합니다.","Deulso carries it from your home to the truck and into the new home. The truck’s power gate handles loading.")}
+      <b>{t("사람이 짐을 운반 자세로 준비하고 고정합니다.","A person positions and secures the load.")}</b>{" "}
+      {t("시뮬레이션에서 들소는 세대와 트럭 사이를 이동하고 파워게이트로 상하차합니다. 트럭은 별도 운전자가 운전합니다.","In simulation Deulso moves between the home and truck via the power gate. A separate driver operates the truck.")}
     </p>
     <div className={v.model} aria-live="polite">
-      <span><b>{en?selected.en:selected.ko}</b> · {selected.kg} kg{selected.assumed&&t(" (가정)"," (assumed)")} · {t("운반틀 포함","With frame")} {selected.total} kg · {selected.frame.join(" × ")} mm</span>
+      <span><b>{en?selected.en:selected.ko}</b> · {selected.kg} kg{selected.assumed&&t(" (가정)"," (assumed)")} · {edition===latest?t("사전 점검 총중량","Preflight mass"):t("운반틀 포함","With frame")} {selected.total} kg · {selected.frame.join(" × ")} mm</span>
       <button type="button" data-previous-method className={v.compare} onClick={previous}>{t("이전 방식 보기","Earlier methods")}</button>
     </div>
     <div className={v.model} data-load-status>
       {state==="open"?<span>{t("도착지를 고르면 시험 결과가 나옵니다.","Choose a destination to see the test result.")}</span>:
-      run?<span><b>{run.verdict==="delivered"?t("시뮬레이션 완주","Completed in simulation"):t("시뮬레이션 중단","Stopped in simulation")}</b> · {span(run.seconds,en)}{run.verdict!=="delivered"&&" · "+said(ending,run.reason,en)}{run.verdict==="failed"&&" · "+missed(run,en)}{!run.place&&" · "+t("대표 건물 모형","representative building model")}{entrances(from,to,en).length>0&&<span data-entrance-note> · {entrances(from,to,en).join(" · ")}</span>}</span>:
-      refused.length?<span><b>{t("이 경로로 운반할 수 없습니다","Cannot be carried on this route")}</b> · {[...new Set(refused.map(r=>label(r.site,en)+" "+said(refusal,r.code,en)))].join(" · ")}</span>:
+      run?<span><b>{run.verdict==="delivered"?t("시뮬레이션 완주","Completed in simulation"):run.expected==="stop"&&run.matched?t("계단 앞 정지 · 목표 충족","Stopped at steps as planned"):t("시뮬레이션 중단","Stopped in simulation")}</b> · {span(run.seconds,en)}{run.verdict!=="delivered"&&" · "+said(ending,run.reason,en)}{run.verdict==="failed"&&" · "+missed(run,en)}{!run.place&&" · "+t("대표 건물 모형","representative building model")}{run.verdict==="delivered"&&check?.status==="x"&&<strong className={v.conflict}>{t("계단이 있는 실제 출입구를 반영한 사전 점검에서는 보류됩니다.","Preflight blocks this route because of steps at the estate entrance.")}</strong>}{entrances(estates,from,to,en).length>0&&<span data-entrance-note> · {entrances(estates,from,to,en).join(" · ")}</span>}</span>:
+      stepped?<span><b>{t("출입구 계단으로 운반 보류","Blocked by entrance steps")}</b></span>:
+      refused.length?<span><b>{t("모형 치수 기준 미충족","Outside model limits")}</b> · {[...new Set(refused.map(r=>label(r.site,en)+" "+said(refusal,r.code,en)))].join(" · ")}</span>:
       <span><b>{t("이 경로는 시험하지 않았습니다","Not tested on this route")}</b></span>}
+      {!run&&to&&edition===latest&&<button className={v.compare} type="button" data-reset-tested onClick={()=>{const tested=runOf(from,to);if(tested)change(tested.load)}}>{t("이 방향에서 시험한 짐 선택","Select the tested load")}</button>}
       {!run&&to&&others.length>0&&<span className={v.tried}>{t("시험한 경로","Tested routes")}{others.slice(0,3).map(r=>
         <button type="button" key={r.record} className={v.compare} data-tested-route onClick={()=>choose({from:r.src,to:r.dst})}>{label(r.src,en)} → {label(r.dst,en)}</button>)}</span>}
     </div>
   </div>;
 }
 
-export function RecordNotes({en,from,to,load}:Pair&{en:boolean;load:Load}){
+export function RecordNotes({en,from,to,load,edition}:Pair&{en:boolean;load:Load;edition:Edition}){
   const t=(ko:string,english:string)=>en?english:ko;
-  const run=runOf(from,to,load.id);
+  const {lifts,estates}=getSeries(edition);
+  const run=runOf(from,to,load.id,edition);
+  const trial=run&&edition===latest?routeData(from,to,load.id).actual:undefined;
   const value=(n:number|null|undefined,unit:string,digits=1)=>n===null||n===undefined?"—":n.toFixed(digits)+" "+unit;
   return <details className={m.disclosure}>
     <summary><span>{t("경로와 시험 조건","Route and trial notes")}</span><Plus size={18} aria-hidden="true"/></summary>
     <div className={m.notes}>
-      <p><b>{t("MuJoCo 물리 시뮬레이션 기록입니다","MuJoCo physics simulation record")}</b> · v{data.version}. {t("로봇은 카메라와 LiDAR 측정값만으로 길을 정했습니다. 실물 로봇으로 운반한 기록은 아직 없습니다.","The robot chose its way from camera and LiDAR readings alone. No physical robot has carried a load yet.")}</p>
+      <p><b>{t("MuJoCo 물리 시뮬레이션 기록입니다","MuJoCo physics simulation record")}</b> · v{edition}. {t("모의 센서 입력과 출발 전 설정을 바탕으로 경로를 정했습니다. 실물 로봇으로 운반한 기록은 아직 없습니다.","Navigation used simulated sensor observations and pre-trip settings. No physical robot has carried a load yet.")}</p>
       <p>{t("출발은 이용자가 짐을 운반틀에 싣고 묶은 상태입니다. 무거운 가구를 운반틀에 올리고 내리는 작업은 시험에 포함하지 않았습니다. 적재함 고정끈과 차량 운전은 사람이 맡습니다.","Each run starts with the load already strapped to the frame. Lifting heavy furniture onto or off the frame was not tested. A person drives and straps the load in the truck.")}</p>
       <p>{t("파워게이트는 1톤 트럭용 수직형(허용 600 kg, 발판 810 + 730 mm)을 기준으로 했습니다. 로봇이 알맞게 타도록 진입 발판과 적재함 끝 경사판을 더했습니다. 두 부품은 실물 제작 전입니다.","The gate follows a vertical 1-ton truck gate rated 600 kg with an 810 + 730 mm platform. An entry plate and a bevelled sill plate were added. Neither part has been built.")}</p>
       {run&&<p data-run-metrics>{t("총 시간","Total")} {span(run.seconds,en)} · {t("의도하지 않은 접촉","Unintended contacts")} {run.bad_contacts??"—"} · {t("짐 미끄러짐","Load slip")} {value(run.slip_mm,"mm",2)} · {t("최대 바퀴 토크","Peak wheel torque")} {value(run.drive_peak_nm,"N·m",2)} · {t("경로 재계산","Replans")} {run.replans??"—"}
         {run.gate.raise&&<><br/>{t("파워게이트 상승","Gate up")} {run.gate.raise.seconds} s, {run.gate.raise.hoist_n.toFixed(0)} N{run.gate.lower&&<> · {t("하강","down")} {run.gate.lower.seconds} s, {run.gate.lower.hoist_n.toFixed(0)} N</>}</>}
         {run.placement_mm!==null&&<><br/>{t("내려놓은 위치 오차","Placement error")} {value(run.placement_mm,"mm")}</>}
       </p>}
+      {trial&&run&&!run.place&&routeData(from,to,load.id).status==="x"&&<p className={v.conflict}>{t("대표 출입구가 적용돼 계단이 생략된 방향입니다. 이 기록으로 현장 통과를 판단할 수 없습니다.","The representative entrance omits the steps. This run cannot establish on-site clearance.")}</p>}
+      {trial&&<p>{t("이 기록의 운반틀과 짐","Simulated carrier and load")} {trial.kg} kg. {t("아래 치수는 사전 점검표 기준입니다. 대표 출입구를 쓴 구간은 실제 시험 모형의 승강기와 다를 수 있습니다.","The dimensions below are for preflight. Lifts on routes with representative entrances may differ in the recorded scene.")}</p>}
       {[from,to].map((site,i)=>site&&lifts[site]?<p key={site}>{i?t("도착","Arrival"):t("출발","Departure")} · {label(site,en)} · {t("승강기 문","Lift door")} {lifts[site].door} × {lifts[site].head} mm · {t("카 내부","Cabin")} {lifts[site].width} × {lifts[site].depth} mm<br/>
+        {trial&&<>{t("재생 모형의 문 폭 · 내부 폭 × 깊이","Replay door width · cab width × depth")} {trial.lifts[i][0]} · {trial.lifts[i][2]} × {trial.lifts[i][1]} mm<br/></>}
         <span data-move-evidence-site={site}>{routeLimits[site as keyof typeof routeLimits][Number(en)]}</span></p>:null)}
       {run?.place?<>
         <p>{t("건물 위치, 현관 앞 지면과 장애물은 단지 3D 모델에서, 승강기 문과 카 크기는 한국승강기안전공단 등록 자료에서, 세대 안은 평면도에서 가져왔습니다. 두 단지 사이의 도로는 100 m 안팎의 시험 도로입니다. 현장에서 잰 값은 없습니다.","Building position, the ground and obstacles in front of the entrance come from the estate’s 3D model, lift door and car sizes from the Korea Elevator Safety Agency register, and the home from its floor plan. The road between the two estates is a test road of about 100 m. Nothing was measured on site.")}</p>
         {!en&&run.place.map((building,i)=>{const site=i?run.dst:run.src;return <p key={site} data-estate-notes={site}>{label(site,en)} {building} · {(estates[site]?.notes??[]).join(". ")}</p>})}
-      </>:<p>{t("실내와 공용부는 단지 자료로 만든 대표 모형입니다. 건물 밖 보행로는 평평한 시험 구간이고, 차량이 달리는 도로는 100 m 안팎의 시험 도로입니다. 실제 단지의 경사와 단차, 차량 진입, 승강기 치수는 확인하지 않았습니다.","Homes and shared areas are representative models built from site data. The outdoor path is a level test section, and the truck drives a test road of about 100 m. Slopes and steps at the real estates, vehicle access and lift dimensions are unconfirmed.")}{run&&entrances(from,to,en).map(q=><span key={q}><br/>{q}</span>)}</p>}
+      </>:<p>{t("실내와 공용부는 단지 자료로 만든 대표 모형입니다. 건물 밖 보행로는 평평한 시험 구간이고, 차량이 달리는 도로는 100 m 안팎의 시험 도로입니다. 실제 단지의 경사와 단차, 차량 진입, 승강기 치수는 확인하지 않았습니다.","Homes and shared areas are representative models built from site data. The outdoor path is a level test section, and the truck drives a test road of about 100 m. Slopes and steps at the real estates, vehicle access and lift dimensions are unconfirmed.")}{run&&entrances(estates,from,to,en).map(q=><span key={q}><br/>{q}</span>)}</p>}
       {load.assumed&&<p>{t("상자 무게는 가정한 값입니다.","Box weights are assumed.")}</p>}
       <p><a href="#simulation-trials" onClick={()=>window.setTimeout(()=>window.dispatchEvent(new Event("robot-reveal")),0)}>{t("전체 시험 결과와 이전 방식 비교","All results and comparison with the earlier method")}</a></p>
     </div>
@@ -200,8 +213,8 @@ function Readout({en,status,action,caution}:{en:boolean;status:Status;action:str
   </div>;
 }
 
-type Props=Pair&{en:boolean;run:Run;load:Load;slot:HTMLElement;active:boolean;back:()=>void;notes:ReactNode;onState:(s:"ready"|"failed"|"waiting")=>void};
-export function RecordPlayer({en,from,to,run,load,slot,active,back,notes,onState}:Props){
+type Props=Pair&{en:boolean;edition:Edition;run:Run;load:Load;slot:HTMLElement;active:boolean;back:()=>void;notes:ReactNode;onState:(s:"ready"|"failed"|"waiting")=>void};
+export function RecordPlayer({en,from,to,run,edition,load,slot,active,back,notes,onState}:Props){
   const t=(ko:string,english:string)=>en?english:ko;
   const host=useRef<HTMLDivElement>(null);
   const [plan,setPlan]=useState<Info>();
@@ -260,7 +273,7 @@ export function RecordPlayer({en,from,to,run,load,slot,active,back,notes,onState
   const recovery=failed&&<MoveRecovery en={en} time={time} reload={()=>{onState("waiting");setFailed(false);retry(n=>n+1)}}/>;
   return <div className={v.playback}>
     <div className={v.bar}>
-      <button type="button" onClick={back} data-change-move><ArrowLeft size={16}/>{t("짐·경로 변경","Edit move")}</button>
+      <button type="button" onClick={back} data-change-move><ArrowLeft size={16}/>{run.record.startsWith("order-")?t("기록 닫기","Close replay"):t("짐·경로 변경","Edit move")}</button>
       {stage&&<label className={v.chapter}>
         <span>{caption(id,en)}</span><ChevronDown size={15}/>
         <select aria-label={t("장면 이동","Jump to scene")} value={id} onChange={e=>jump(e.target.value)}>
@@ -281,7 +294,7 @@ export function RecordPlayer({en,from,to,run,load,slot,active,back,notes,onState
     {notes}
     {createPortal(<div ref={host} className={s.journeyStage+" "+m.stage+" "+v.scene} data-full-move-frame data-move-evidence="physics-record" data-move-chapter={id} data-record={run.record}>
       <div className={m.replayScene} data-active="true">
-        {!failed&&createElement("journey-viewer",{key:attempt,"aria-hidden":true,"data-mode":"record","data-record":run.record,"data-digest":run.digest,
+        {!failed&&createElement("journey-viewer",{key:attempt,"aria-hidden":true,"data-mode":"record","data-edition":edition,"data-record":run.record,"data-digest":run.digest,
           "data-item":load.id,"data-time":time,"data-zoom":zoom,"data-view":near?"detail":undefined})}
       </div>
       {active&&recovery}
@@ -291,10 +304,10 @@ export function RecordPlayer({en,from,to,run,load,slot,active,back,notes,onState
           <div>{en?load.en:load.ko} <i/> {load.kg} kg</div>
           <b>{id==="road"?label(from,en)+" → "+label(to,en):where} · {caption(id,en)}</b>
         </div>
-        <div className={v.badge}>{t("MuJoCo 시뮬레이션 기록","MuJoCo simulation record")}</div>
+        <div className={v.badge}><span className={v.fullBadge}>{t("MuJoCo 시뮬레이션 기록","MuJoCo simulation record")}</span><span className={v.shortBadge}>{t("모의","Sim")}</span> · v{edition}</div>
         {status&&!over&&<Readout en={en} status={status} action={id} caution={caution}/>}
         {over&&<div className={v.note} role="status" data-record-verdict={run.verdict}><b>{said(ending,plan!.record.termination,en)}</b><br/>
-          {run.verdict==="delivered"?t("시뮬레이션 완주","Completed in simulation"):t("시뮬레이션 중단 · 이후 구간은 기록이 없습니다","Stopped in simulation · nothing was recorded after this")} · {span(run.seconds,en)}{run.verdict==="failed"&&" · "+missed(run,en)}</div>}
+          {run.verdict==="delivered"?t("시뮬레이션 완주","Completed in simulation"):run.expected==="stop"&&run.matched?t("계단 앞 정지 · 목표 충족","Stopped at steps as planned"):run.expected==="operator"&&run.matched?t("정지 요청에 따라 운반 종료","Move stopped on request"):t("시뮬레이션 중단 · 이후 구간은 기록이 없습니다","Stopped in simulation · nothing was recorded after this")} · {span(run.seconds,en)}{run.verdict==="failed"&&" · "+missed(run,en)}</div>}
         <div className={v.controller} data-move-playback-controls>
           <button aria-label={playing?t("일시 정지","Pause"):t("재생","Play")} onClick={()=>{if(time>=duration)seek(0);setPlaying(!playing)}}>{playing?<Pause size={17}/>:<Play size={17}/>}</button>
           <button aria-label={t("처음부터","Restart")} onClick={()=>{seek(0);setPlaying(true)}}><RotateCcw size={16}/></button>

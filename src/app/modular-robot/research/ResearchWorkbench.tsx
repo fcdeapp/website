@@ -20,6 +20,8 @@ import AiCopilotPane, { type AttachedFileItem } from "./AiCopilotPane";
 import DecisionLogPanel from "./DecisionLogPanel";
 import FullMove3DLab, { type LiveLabState } from "./FullMove3DLab";
 import Study1225 from "../_components/Study1225";
+import Study1232,{HardwareLink} from "../_components/Study1232";
+import {TrialArchive1230} from "../_components/SimulationTrials";
 import Study1224 from "../_components/Study1224";
 import Study1223 from "../_components/Study1223";
 import MaterialFrictionReview from "./MaterialFrictionReview";
@@ -47,7 +49,7 @@ const ISLANDS = [
   { id: "research-materials", ko: "재질과 마찰", en: "Materials & friction", icon: Layers },
 ] as const;
 type IslandId = (typeof ISLANDS)[number]["id"];
-const RECORD_ANCHORS = new Set(["v1224", "v1223", "v1225", "v1220", "v1219", "free-1218", "cabin-1217", "crossing-1216", "fastening-1215", "mission-1214a"]);
+const RECORD_ANCHORS = new Set(["v1224", "v1223", "v1225", "v1232", "v1231", "v1230", "v1220", "v1219", "free-1218", "cabin-1217", "crossing-1216", "fastening-1215", "mission-1214a"]);
 
 export default function ResearchWorkbench() {
   const [lang, setLang] = useState<"ko" | "en">("ko");
@@ -60,9 +62,16 @@ export default function ResearchWorkbench() {
     if (q === "en" || (!q && saved === "en")) setLang("en");
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const changeLanguage = (next: "ko" | "en") => {
     setLang(next);
     localStorage.setItem("modular-robot.language", next);
+    const url = new URL(location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(history.state, "", url);
   };
 
   const [config, setConfig] = useState<RobotConfig>(DEFAULT_ROBOT_CONFIG);
@@ -410,7 +419,7 @@ export default function ResearchWorkbench() {
             <Image src="/modular-robot/deulso-logo.svg" width={48} height={30} alt="" unoptimized />
             <span className={site.brandName}>DEULSO<span>ROBOTICS</span></span>
           </Link>
-          <a className={s.verTag} href="#v1225">v1.2.25</a>
+          <a className={s.verTag} href="#v1232">v1.2.32</a>
         </div>
         <nav className={s.navRow} aria-label={t("연구 페이지 메뉴", "Research navigation")}>
           <Link href="/modular-robot">{t("들소 홈", "Deulso home")}</Link>
@@ -451,8 +460,8 @@ export default function ResearchWorkbench() {
           <div className={s.fieldnoteText}>
             <h1 id="research-title">{t("들소 연구 기록", "Deulso research notes")}</h1>
             <p>{t(
-              "가구를 들어 올리고, 문과 승강기를 지나, 다시 바닥에 놓기까지. 어느 구간에서 장비가 걸리는지 시험하고 기록합니다.",
-              "We test where the equipment catches as it lifts furniture, moves through doors and lifts, and sets the load back on the floor."
+              "v1.2.32-a에서는 72방향 중 50방향에서 짐을 내려놓고 22방향에서 계단 앞에 멈췄습니다. v1.2.32-b에서는 보행자 횡단과 트럭 상하차 조건을 살펴봅니다.",
+              "In v1.2.32-a the carrier delivered on 50 of 72 routes and stopped before steps on 22. The v1.2.32-b work examines pedestrian crossings and truck loading."
             )}</p>
             <p className={s.scopeNote}>{t(
               "이 페이지의 수치는 모형 시험에서 얻었습니다. 실제 현장에서의 통과 여부나 안전성을 확인한 결과는 아닙니다.",
@@ -486,6 +495,9 @@ export default function ResearchWorkbench() {
               <p>{t("최근 버전부터 정리했습니다. 각 기록에서 사용한 모형과 시험 조건을 확인할 수 있습니다.", "Most recent first, with the model and conditions used in each test.")}</p>
             </div>
             <ul className={s.versionIndex} aria-label={t("버전으로 이동", "Jump to a release")}>
+              <li><a href="#v1232">1.2.32-a / b</a></li>
+              <li><a href="#v1231">1.2.31</a></li>
+              <li><a href="#v1230">1.2.30</a></li>
               <li><a href="#v1225">1.2.25</a></li>
               <li><a href="#v1224">1.2.24</a></li>
               <li><a href="#v1223">1.2.23</a></li>
@@ -497,6 +509,9 @@ export default function ResearchWorkbench() {
               <li><a href="#fastening-1215">1.2.15</a></li>
               <li><a href="#mission-1214a">1.2.14-a</a></li>
             </ul>
+            <Study1232 en={en}/>
+            <HardwareLink en={en} anchor/>
+            <TrialArchive1230 en={en}/>
             <Study1225 en={en}/>
           <Study1224 en={en}/>
             <Study1223 en={en}/>

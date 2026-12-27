@@ -36,11 +36,11 @@ export default function LiveQuote({en}:{en:boolean}){
   function view(basis:string,group=-1){
     filter(group); choose(basis); search("");
   }
-  return <section id="parts" className={a.quote} data-transport-bom="">
+  return <section id="parts-1225" className={a.quote} data-transport-bom="">
     <div className={c.hero}>
       <div>
         <div className={a.eyebrow}>{t("한 세트 기준","One set")} · {checked}</div>
-        <h1>{t("부품·배송비 확인분 소계","Partial parts and delivery cost")}</h1>
+        <h2>{t("부품·배송비 확인분 소계","Partial parts and delivery cost")}</h2>
         <div className={c.total} data-listed={q.published}>{en&&<small>₩</small>}{num(q.published)}{!en&&<small>원</small>}</div>
         <p>{t("사람이 모든 가구를 운반 자세로 고정해 넘깁니다. 포드 4대와 운반틀, H1, 탈착식 R2를 기준으로 자동 기립·체결 장치는 뺐습니다.",
           "The crew secures every item in transport position. This set covers four pods, the frame, H1 and detachable R2. Automated tilting and fastening are excluded.")}</p>
@@ -48,7 +48,7 @@ export default function LiveQuote({en}:{en:boolean}){
           `${q.open} lines still need quotes. Machining, R2 lifting and braking, international freight and other costs remain open. The delivered total is unknown.`)}</div>
         <div className={a.jump}>
           <a href="#price-rows">{t("부품별 견적","Parts list")} <ArrowDown size={14}/></a>
-          <a href="#assembly">{t("조립 순서","Assembly sequence")} <ArrowDown size={14}/></a>
+          <a href="#assembly-1225">{t("조립 순서","Assembly sequence")} <ArrowDown size={14}/></a>
         </div>
       </div>
       <Image priority unoptimized src="/modular-robot/journey/hardware1226/carrier.webp" alt={t("운반 레일 두 개를 지지하는 R1 포드 4대","Four R1 pods supporting the two carrier rails")} width={1200} height={780}/>

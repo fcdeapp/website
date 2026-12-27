@@ -5,8 +5,8 @@ import Help from "./Help";
 import {introMotion} from "./introMotion";
 import c from "./experience.module.css";
 
-const studio="/modular-robot/journey/v128/studio/";
-const last=60;
+const studio="/modular-robot/hardware-v1231/studio/";
+const last=36;
 
 // All views are Cycles renders of the same rig. Prefetch a sparse set first
 // so the departure can start before the in-between frames arrive.
@@ -23,6 +23,8 @@ function sequence(canvas:HTMLCanvasElement,signal:AbortSignal) {
     let best=requested;
     while(best>shown&&!frames[best])best--;
     if(best===shown)return;
+    ctx.fillStyle="#fff";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(frames[best],0,0,canvas.width,canvas.height);
     shown=best;
     canvas.hidden=false;
@@ -138,30 +140,27 @@ export default function Intro({en}:{en:boolean}) {
   return <section className={c.intro} ref={wrap} aria-label={t("들소 소개","Introducing Deulso")}>
     <div className={c.stage}>
       <div className={c.copy}>
+        <a href="#latest" className={c.latestLink}>{t("최신 모의시험","Latest simulations")} · v1.2.32-a / b <span aria-hidden>↗</span></a>
         <h1>{t("이 가구, 승강기에","Will it fit")}<br/>{t("들어갈까요?","in the lift?")}</h1>
-        <p>{t("이삿날 들고 나가기 전에, 우리 팀이 옮길 가구와 단지를 골라 경로를 확인해 보세요.","Check the route for your crew’s furniture and building before moving day.")}</p>
+        <p>{t("두 단지와 짐을 고르고, 시뮬레이션에서 어디까지 옮겼는지 살펴보세요.","Choose two estates and a load to see how far the carrier travelled in simulation.")}</p>
         <div className={c.actions}>
           <a onClick={start} href="#moving-journey">{t("이사 경로 선택","Choose a route")}</a>
           <a className={c.compare} href="#for-movers">{t("도입 안내","Explore a pilot")}</a>
           <Help floating label={t("들소 소개","About Deulso")}>
-            <p>{t("들소는 이사업체 작업팀이 침대를 직접 들어 세우는 부담을 줄이기 위해 개발 중인 운반 로봇입니다.","Deulso is a modular carrier in development to reduce the manual work of lifting and moving beds.")}</p>
-            <p>{t(
-              "v1.2.18 가이드 없이 승강기에 맞춰 타고 내리는 모의시험 · 장애물 P0–P4",
-              "v1.2.18 lift boarding without guides · P0–P4 obstacles"
-            )}</p>
-            <p>{t(
-              "v1.2.18은 F003 침대를 체결해 세운 크래들이 비뚤게 선 자세에서 출발해 모형 승강기에 맞춰 타고, 문을 닫고, 다시 나와 내려놓는 과정을 재생합니다. 연구실에서 통과한 조건과 실패한 조건을 모두 볼 수 있습니다.",
-              "Study v1.2.18 follows cradles that fasten and raise the F003 bed, start askew, line themselves up with a model lift, board, leave again and set the bed down. The lab shows the conditions that passed and those that failed."
-            )}</p>
-            <p>{t("1.2.8 벨트 구동 모듈의 외피를 렌더링했습니다. 표면 마감과 동작은 예시이며 실물 조립 전입니다.","This render shows the 1.2.8 belt-driven pod. Finishes and movement are illustrative, pending assembly.")}</p>
+            <p>{t("들소는 이삿짐 운반을 돕기 위해 개발 중인 로봇입니다. 사람이 짐을 세우고 고정한 뒤, 들소는 세대에서 트럭까지 이동합니다. 트럭은 별도 운전자가 운전합니다.",
+              "Deulso is a carrier in development. People position and secure the load. Deulso then moves it between the home and the truck. A separate driver handles the truck.")}</p>
+            <p>{t("v1.2.32-a의 기록 72건은 단지 간 방향마다 짐 한 종류를 시험한 모의 결과입니다. v1.2.32-b에서는 보행자와 상하차 조건을 따로 확인합니다.",
+              "The 72 v1.2.32-a simulations test one load per direction. The v1.2.32-b study examines pedestrian crossings and truck loading separately.")}</p>
+            <p>{t("이 화면은 전장 v1.2.31의 짧은 시험용 프레임과 승강·조향 동작을 보여주는 설계 렌더입니다. 현장 운용은 검증 전입니다.",
+              "The design render shows lifting and steering on the short v1.2.31 test frame. On-site operation is unverified.")}</p>
           </Help>
         </div>
       </div>
-      <div className={c.pod}>
+      <div className={c.pod}><div className={c.frames}>
         {/* eslint-disable-next-line @next/next/no-img-element -- Fixed studio sequence with an immediate, unanimated first frame. */}
-        <img src={studio+"00.webp"} alt={t("들소의 벨트 구동 모듈과 접촉 패드","Belt-driven Deulso module and contact pad")} width={2100} height={1400} fetchPriority="high"/>
+        <img src={studio+"00.webp"} alt={t("들소 v1.2.31 구동 모듈 네 개와 시험용 프레임","Four Deulso v1.2.31 drive modules on the test frame")} width={2100} height={1400} fetchPriority="high"/>
         <canvas ref={model} width={1152} height={768} aria-hidden="true" hidden/>
-      </div>
+      </div></div>
     </div>
   </section>;
 }

@@ -2,7 +2,8 @@
 
 import {sceneModule} from "./sceneModule";
 import {CargoNotes,FurniturePicker,getProduct,minimumTruck,canLoad,ShipmentPlayer,MoveRecovery,type Product} from "./Shipment";
-import {LoadPicker,RecordNotes,RecordPlayer,loads,runOf} from "./Move1230";
+import {LoadPicker,RecordNotes,RecordPlayer} from "./Move1230";
+import {getSeries,latest,runOf,type Edition} from "../_data/moveSeries";
 import {historicalRecords} from "./HistoricalReview";
 
 import {createElement, Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode} from "react";
@@ -741,7 +742,8 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   const [error,setError]=useState(false);
   const [from,setFrom]=useState(initial.from);
   const [cargoId,setCargoId]=useState(0);
-  // The current screen replays v1.2.30 records. Earlier methods keep their own picker and player.
+  const [edition,setEdition]=useState<Edition>(latest);
+  const {loads}=getSeries(edition);
   const [earlier,setEarlier]=useState(false);
   const [loadId,setLoadId]=useState<string>();
   const product=getProduct(cargoId);
@@ -753,8 +755,13 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   };
   const [to,setTo]=useState(initial.to);
   const [next,setNext]=useState<keyof Pair>("from");
-  const load=loads.find(i=>i.id===(loadId??runOf(from,to)?.load))??loads[0];
-  const run=earlier?undefined:runOf(from,to,load.id);
+  const load=loads.find(i=>i.id===(loadId??runOf(from,to,undefined,edition)?.load))??loads[0];
+  const run=earlier?undefined:runOf(from,to,load.id,edition);
+  useEffect(()=>{
+    const params=new URLSearchParams(location.search);
+    const src=params.get("from"),dst=params.get("to");
+    if(src&&dst&&runOf(src,dst)){setFrom(src);setTo(dst)}
+  },[]);
   const [phase,setPhase]=useState<LaunchPhase>("idle");
   const [touchedRole,setTouchedRole]=useState<keyof Pair>();
   const [hoveredRole,setHoveredRole]=useState<keyof Pair>();
@@ -847,7 +854,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
   const condition=[from,to].filter(id=>id&&site(id).repositioned);
   const outside=[from,to].filter(id=>id&&(id==="apgujeong"||site(id).inbound[vehicles.truck]!=="clear"));
   const transfer=blocked.length>0||outside.length>0||vehicles.truck<2;
-  const routeNotes=!earlier?<RecordNotes {...{from,to,en,load}}/>:product?<CargoNotes {...{from,to,en,product}} {...vehicles}/>:<details className={m.disclosure}>
+  const routeNotes=!earlier?<RecordNotes {...{from,to,en,load,edition}}/>:product?<CargoNotes {...{from,to,en,product}} {...vehicles}/>:<details className={m.disclosure}>
       <summary>
         <span>{t("경로와 시험 조건","Route and trial notes")}</span>
         {route&&transfer&&<span className={m.transfer}>{t("일부 구간 별도 인계","Separate handoff required")}</span>}
@@ -880,7 +887,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
     </details>;
   return <div className={m.move} ref={panel} role="region" aria-label={t("이사 전 과정","Full move")} tabIndex={-1}>
     {phase==="idle"&&(earlier?<FurniturePicker {...{from,to,en}} selected={product} truck={vehicles.truck} change={selectCargo} current={()=>setEarlier(false)}/>:
-      <LoadPicker {...{from,to,en}} selected={load} change={setLoadId} choose={choosePair} previous={()=>setEarlier(true)}/>)}
+      <LoadPicker {...{from,to,en,edition}} onEdition={e=>{if(e!==edition){setLoadId(undefined);setEdition(e)}}} selected={load} change={setLoadId} choose={choosePair} previous={()=>setEarlier(true)}/>)}
     <div className={m.moveSurface} data-move-phase={phase} data-player-state={playerState}
       data-city-present={cityReady&&!cityUnavailable} data-city-unavailable={cityUnavailable}>
       <div className={m.launchPlayerLayer} ref={setSlot} aria-hidden={phase!=="playing"} inert={phase!=="playing"}/>
@@ -905,7 +912,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
     </div>
     {phase!=="idle"&&preparePlayer&&map&&slot&&
       <div className={m.launchControlHost} data-controls-active={phase==="playing"||playerState==="failed"} inert={phase!=="playing"&&playerState!=="failed"}>
-        {run?<RecordPlayer key={run.record} {...{en,from,to,slot,run,load}} notes={routeNotes} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>:product?<ShipmentPlayer key={product.code+from+to} {...{en,from,to,slot,product}} {...vehicles} notes={routeNotes} metres={map.routes[from+"__"+to].m}
+        {run?<RecordPlayer key={edition+run.record} {...{en,from,to,slot,run,load,edition}} notes={routeNotes} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>:product?<ShipmentPlayer key={product.code+from+to} {...{en,from,to,slot,product}} {...vehicles} notes={routeNotes} metres={map.routes[from+"__"+to].m}
           active={phase==="playing"} onState={setPlayerState} back={()=>change(false)} route={progress=><MapView {...{from,to,map,en,progress}} attribution={false}/>}/>:
           <Player {...{en,map,from,to,routeNotes,slot}} {...vehicles} active={phase==="playing"} onState={setPlayerState} back={()=>change(false)}/>}
 

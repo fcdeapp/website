@@ -1,0 +1,276 @@
+{
+  "version": "1.2.31",
+  "date": "2026-12-27",
+  "cost": {
+    "base": 10544947,
+    "removed": 5021601,
+    "added": 5227585,
+    "laser": 448073,
+    "assumptions": 1613679,
+    "boards": 800000,
+    "wheels": 864068,
+    "withHelperApprox": 10750000,
+    "withoutHelperApprox": 8350000
+  },
+  "poses": [
+    {
+      "frame": 1,
+      "lift": 0.0,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 14,
+      "lift": 1.6,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 28,
+      "lift": 3.3,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 41,
+      "lift": 4.9,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 54,
+      "lift": 6.5,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 67,
+      "lift": 8.1,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 80,
+      "lift": 9.7,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 94,
+      "lift": 11.4,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 107,
+      "lift": 13.0,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 120,
+      "lift": 14.6,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 134,
+      "lift": 16.3,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 147,
+      "lift": 17.9,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 160,
+      "lift": 19.5,
+      "angle": 0.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 164,
+      "lift": 19.5,
+      "angle": 3.6,
+      "distance": 0.0
+    },
+    {
+      "frame": 168,
+      "lift": 19.5,
+      "angle": 7.2,
+      "distance": 0.0
+    },
+    {
+      "frame": 172,
+      "lift": 19.5,
+      "angle": 10.8,
+      "distance": 0.0
+    },
+    {
+      "frame": 177,
+      "lift": 19.5,
+      "angle": 15.3,
+      "distance": 0.0
+    },
+    {
+      "frame": 181,
+      "lift": 19.5,
+      "angle": 18.9,
+      "distance": 0.0
+    },
+    {
+      "frame": 185,
+      "lift": 19.5,
+      "angle": 22.5,
+      "distance": 0.0
+    },
+    {
+      "frame": 189,
+      "lift": 19.5,
+      "angle": 26.1,
+      "distance": 0.0
+    },
+    {
+      "frame": 193,
+      "lift": 19.5,
+      "angle": 29.7,
+      "distance": 0.0
+    },
+    {
+      "frame": 198,
+      "lift": 19.5,
+      "angle": 34.2,
+      "distance": 0.0
+    },
+    {
+      "frame": 202,
+      "lift": 19.5,
+      "angle": 37.8,
+      "distance": 0.0
+    },
+    {
+      "frame": 206,
+      "lift": 19.5,
+      "angle": 41.4,
+      "distance": 0.0
+    },
+    {
+      "frame": 210,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 0.0
+    },
+    {
+      "frame": 213,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 28.0
+    },
+    {
+      "frame": 217,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 65.3
+    },
+    {
+      "frame": 220,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 93.3
+    },
+    {
+      "frame": 223,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 121.3
+    },
+    {
+      "frame": 227,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 158.7
+    },
+    {
+      "frame": 230,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 186.7
+    },
+    {
+      "frame": 233,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 214.7
+    },
+    {
+      "frame": 237,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 252.0
+    },
+    {
+      "frame": 240,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 280.0
+    },
+    {
+      "frame": 243,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 308.0
+    },
+    {
+      "frame": 247,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 345.3
+    },
+    {
+      "frame": 250,
+      "lift": 19.5,
+      "angle": 45.0,
+      "distance": 373.3
+    }
+  ],
+  "envelope": [
+    774.1,
+    648.1,
+    141.0
+  ],
+  "boards": {
+    "pod_drive": {
+      "erc": 0,
+      "drc": 0,
+      "open": 0,
+      "mismatch": 0
+    },
+    "carrier_hub": {
+      "erc": 0,
+      "drc": 0,
+      "open": 0,
+      "mismatch": 0
+    }
+  },
+  "checks": {
+    "faults": [
+      32,
+      32
+    ],
+    "bench": [
+      32,
+      32
+    ],
+    "control": [
+      18,
+      18
+    ],
+    "route": [
+      51,
+      51
+    ]
+  }
+}

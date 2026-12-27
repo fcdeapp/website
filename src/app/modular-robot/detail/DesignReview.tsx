@@ -49,7 +49,7 @@ export default function DesignReview({en}:{en:boolean}) {
   };
   const [label,title,caption,metric,value]=tabs[view];
   const idx=order.indexOf(view);
-  return <section id="design" className={s.review} aria-labelledby="design-title" data-review={r.revision}>
+  return <section id="design-1225" className={s.review} aria-labelledby="design-title" data-review={r.revision}>
     <div className={s.heading}>
       <div><p>DEULSO &nbsp; / &nbsp; U0 &nbsp; / &nbsp; {r.revision}</p>
         <h2 id="design-title">{t("운반체와 전장 설계","Carrier and electronics")}</h2></div>

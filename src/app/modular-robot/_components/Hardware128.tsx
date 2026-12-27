@@ -43,7 +43,7 @@ export default function Hardware128({en,initial="enclosure"}:{en:boolean;initial
   return <div className={c.electrical}>
     <a className={c.currentDesign} href={`/modular-robot/detail/${en?"?lang=en":""}#design`}>
       <span><strong>{t("운반체와 전장 설계","Carrier and electronics")}</strong>
-      <small>{t("1.2.25-R1 · 구동 모듈, 받침과 외피 3D","1.2.25-R1 · Pods, support and enclosure in 3D")}</small></span>
+      <small>{t("v1.2.31 · 구동 기판과 허브, 외피와 부품 원가","v1.2.31 · Drive boards, hub, enclosure and costs")}</small></span>
       <span>{t("검토 보기","View review")} ↗</span>
     </a>
     <h3 className={c.hardwareHeading}>{t("기존 구조와 배선 · 1.2.8","Earlier hardware and wiring · 1.2.8")}</h3>

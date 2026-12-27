@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { popPanel } from "./Motion";
 import s from "./SimulationTrials.module.css";
 import Study1230 from "./Study1230";
+import Study1232,{HardwareLink} from "./Study1232";
 import Study1225 from "./Study1225";
 import Study1224 from "./Study1224";
 import Study1223 from "./Study1223";
@@ -31,6 +32,14 @@ function Record({ id, engine, title, status, children, active, onToggle }: {
   </section>;
 }
 
+function ArchiveEntry(props:Parameters<typeof Record>[0]){
+  return <Record {...props} id={"archive-"+props.id}/>;
+}
+
+export function TrialArchive1230({en}:{en:boolean}){
+  return <div id="v1230" className={s.trials}><Study1230 en={en} record={Record}/></div>;
+}
+
 export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
   const t = (ko: string, en: string) => lang === "ko" ? ko : en;
   const [active, setActive] = useState<string | null>("mujoco");
@@ -51,7 +60,9 @@ export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
     ["stiffness-1e7",t("접촉 강성 10⁷ N/m", "Contact stiffness 10⁷ N/m"), "1.16 s", "61 mm"],
   ];
   return <article className={s.trials}>
-    <Study1230 en={lang==="en"} record={Record} />
+    <Study1232 en={lang==="en"} anchor={false}/>
+    <HardwareLink en={lang==="en"}/>
+    <Study1230 en={lang==="en"} record={ArchiveEntry} />
     <Study1225 en={lang==="en"} archive />
     <Study1224 en={lang==="en"} archive />
     <Study1223 en={lang==="en"} archive />

@@ -1,0 +1,221 @@
+"use client";
+
+import {useEffect,useRef,useState} from "react";
+import Image from "next/image";
+import {ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,Expand,X} from "lucide-react";
+import report from "../_data/hardware1231.json";
+import s from "./currentHardware.module.css";
+
+const asset=(name:string)=>"/modular-robot/hardware-v1231/"+name+".webp";
+const local=(en:boolean)=>(ko:string,english:string)=>en?english:ko;
+const slides=[
+  ["robot","운반체","Carrier","짧은 시험용 프레임에 구동 모듈 네 개를 연결한 모습","Four drive modules on the short test frame"],
+  ["module","구동 모듈","Drive","덮개를 걷어낸 구동 기판과 두 바퀴의 벨트 구동부","Drive board and twin belt drives with the cover removed"],
+  ["centre","허브","Hub","중앙 허브 기판과 배터리 배치","Central hub board and battery arrangement"],
+  ["below","하부","Underside","아래에서 본 네 모듈과 프레임","Four modules and frame viewed from below"],
+  ["turned","조향","Steering","승강 후 네 모듈의 조향 위치를 보여 주는 설계 자세","Steering position of all four modules after lifting"],
+  ["eyes","센서 받침","Sensor mount","별도 운반틀의 거리 센서와 선 레이저·카메라 받침 조립도","Range sensor and laser camera mounts on the separate transport frame"],
+];
+const num=(value:number)=>value.toLocaleString("en-US");
+
+function Gallery({en}:{en:boolean}){
+  const t=local(en);
+  const [index,show]=useState(0);
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [motion,animate]=useState(false);
+  const [pose,set]=useState(0);
+  const poses=report.poses;
+  const current=poses[pose];
+  const slide=slides[index];
+  const height=t("승강","Lift")+" "+current.lift.toFixed(1)+" mm";
+  const steer=t("조향","Steer")+" "+current.angle.toFixed(1)+"°";
+  const travel=t("이동","Travel")+" "+current.distance.toFixed(1)+" mm";
+  const caption=motion?[height,steer,travel].join(" · "):slide[en?4:3];
+  const step=(offset:number)=>motion?set(n=>(n+poses.length+offset)%poses.length):show(n=>(n+slides.length+offset)%slides.length);
+  const src=motion?"studio/"+String(pose).padStart(2,"0"):slide[0];
+  const picture=motion?<Image unoptimized src={asset(src)} alt={caption} width={1152} height={768} loading="eager"/>:
+    <Image unoptimized priority src={asset(slide[0])} alt={caption} width={slide[0]==="eyes"?1567:1400} height={slide[0]==="eyes"?1292:900}/>;
+  useEffect(()=>{
+    if(!motion)return;
+    let cancelled=false;
+    async function preload(){
+      for(let i=1;i<poses.length&&!cancelled;i++){
+        const img=new window.Image();
+        img.fetchPriority="low";
+        img.src=asset("studio/"+String(i).padStart(2,"0"));
+        try{await img.decode()}catch{ /* The selected frame can retry when displayed. */ }
+      }
+    }
+    void preload();
+    return ()=>{cancelled=true};
+  },[motion,poses.length]);
+  const arrows=<div className={s.arrows}>
+    <button type="button" aria-label={t("이전 그림","Previous view")} onClick={()=>step(-1)}><ChevronLeft size={18}/></button>
+    <span>{motion?String(pose+1).padStart(2,"0")+" / "+poses.length:"0"+(index+1)+" / 0"+slides.length}</span>
+    <button type="button" aria-label={t("다음 그림","Next view")} onClick={()=>step(1)}><ChevronRight size={18}/></button>
+  </div>;
+  return <figure className={s.gallery} aria-label={t("외피 설계 그림","Enclosure gallery")} data-hardware-view={motion?"motion":slide[0]}>
+    <div className={s.modes} role="group" aria-label={t("설계 보기","Design view")}>
+      <button type="button" aria-pressed={!motion} data-gallery="views" onClick={()=>animate(false)}>{t("설계 그림 6장","Six design views")}</button>
+      <button type="button" aria-pressed={motion} data-gallery="motion" onClick={()=>animate(true)}>{t("승강·조향·주행","Lift, steer and roll")}</button>
+    </div>
+    <button type="button" className={s.picture} aria-label={t("크게 보기","Expand view")+" · "+caption} onClick={()=>dialog.current?.showModal()}>
+      {picture}<span><Expand size={17}/></span>
+    </button>
+    <figcaption><span aria-live="polite">{caption}</span>{arrows}</figcaption>
+    {motion?<div className={s.poses} data-pose-frame={current.frame}>
+      <input type="range" aria-label={t("외피 모형 동작 보기","Inspect the model in motion")} aria-valuetext={caption}
+        min="0" max={poses.length-1} step="1" value={pose} onChange={e=>set(Number(e.target.value))}/>
+      <div>{[t("처음","Start"),t("들기","Lift"),t("조향","Steer"),t("주행","Roll")].map((label,i)=>
+        <button type="button" key={i} data-jump-frame={i*12} aria-pressed={pose===i*12} onClick={()=>set(i*12)}>{label}</button>)}</div>
+      <small>{t("Blender 모형의 37개 자세입니다. 카메라가 프레임을 따라가며, 수치는 모형에 입력한 동작값입니다.",
+        "37 poses from Blender. The camera follows the frame. Values come from the model’s keyframes.")}</small>
+    </div>:<div className={s.thumbs} role="group" aria-label={t("설계 보기 선택","Choose a view")}>
+      {slides.map(([key,ko,english],i)=><button type="button" key={key} data-view={key} aria-pressed={i===index} onClick={()=>show(i)}>
+        <Image unoptimized alt="" src={asset(key)} width={112} height={72}/><span>{en?english:ko}</span>
+      </button>)}
+    </div>}
+    <dialog ref={dialog} aria-label={t("그림 확대","Enlarged view")} className={s.zoom}
+      onKeyDown={e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)}}
+      onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+      <div>
+        <button className={s.close} type="button" onClick={()=>dialog.current?.close()} aria-label={t("닫기","Close")}><X size={22}/></button>
+        {picture}<div className={s.zoomFooter}><span aria-live="polite">{caption}</span>{arrows}</div>
+      </div>
+    </dialog>
+  </figure>;
+}
+
+export function CurrentHardware({en}:{en:boolean}){
+  const t=local(en);
+  const b=report.boards;
+  const checks=report.checks;
+  const [board,setBoard]=useState<keyof typeof b>("pod_drive");
+  const selected=b[board];
+  const pod=board==="pod_drive";
+  return <div className={s.current} data-hardware-version={report.version}>
+    <section id="design" className={s.hero}>
+      <div>
+        <div className={s.tag}>DEULSO · v{report.version} · {t("시제품 설계","Prototype design")}</div>
+        <h1>{t("네 모듈로 움직이는 운반체","A carrier with four drive modules")}</h1>
+        <p>{t("모듈마다 바퀴 두 개와 잭, 브레이크를 제어하는 기판이 있습니다. 중앙 허브는 배터리 전원을 나누고 로봇 컴퓨터와 각 모듈을 잇습니다.",
+          "Each module has its own board for two wheels, a jack and brakes. A central hub distributes battery power and links the robot computer to all four modules.")}</p>
+        <dl className={s.key}>
+          <div><dt>{t("시험용 외피 모형","Test assembly")}</dt><dd>{report.envelope.join(" × ")} mm</dd></div>
+          <div><dt>{t("구동 휠 8개","Eight drive wheels")}</dt><dd><a href="https://www.blickle.com/product/gthn-100-20h7-459784" target="_blank" rel="noopener noreferrer">Blickle GTHN 100/20H7</a></dd></div>
+          <div><dt>{t("검증 범위","Checks")}</dt><dd>{t("회로·외피·가상 보드","CAD and virtual boards")}</dd></div>
+        </dl>
+        <div className={s.links}><a href="#parts">{t("원가 추정","Estimated cost")}<ArrowRight size={16}/></a>
+          <a href="#assembly">{t("기판과 배선","Boards and wiring")}<ArrowRight size={16}/></a></div>
+      </div>
+      <Gallery en={en}/>
+    </section>
+    <aside className={s.caution}>{t("렌더는 조립을 검토하기 위한 짧은 시험틀입니다. 화물별 운반틀과의 통합, 실물 조립 및 주행, 안전 인증은 아직 확인되지 않았습니다.",
+      "Renders show the short assembly frame. Integration with cargo-specific frames, a physical build, field operation and safety certification remain unverified.")}</aside>
+
+    <section id="assembly" className={s.section}>
+      <div className={s.tag}>01 · {t("구동과 전원","Drive and power")}</div>
+      <h2>{t("전원과 신호가 흐르는 경로","Power and signal paths")}</h2>
+      <p>{t("기판을 선택해 각 부분의 역할과 검사 결과를 확인하세요. 아래는 연결 구조를 요약한 그림입니다.",
+        "Select a board for its role and design checks. The diagram shows the connections at system level.")}</p>
+      <div className={s.split}>
+        <div className={s.diagram}>
+          <div className={s.feeds}>
+            <span>{t("배터리","Battery")}<b>25.6 V · 10.2 Ah</b></span>
+            <span>{t("로봇 컴퓨터","Robot computer")}<b>N100 · USB</b></span>
+          </div>
+          <button type="button" aria-pressed={!pod} onClick={()=>setBoard("carrier_hub")}><span>CARRIER_HUB</span><small>× 1</small></button>
+          <div className={s.bus}>{t("모듈 전원","Module power")} + CAN</div>
+          <button type="button" aria-pressed={pod} onClick={()=>setBoard("pod_drive")}><span>POD_DRIVE</span><small>× 4</small></button>
+          <div className={s.devices}>{[t("휠 모터","Wheel motors"),t("잭","Jacks"),t("브레이크","Brakes"),t("하중 센서","Load cells")].map((name,i)=>
+            <span key={name}>{name}<b>× {[8,4,8,12][i]}</b></span>)}</div>
+        </div>
+        <div className={s.board} aria-live="polite" data-active-board={board}>
+          <h3>{pod?"POD_DRIVE":"CARRIER_HUB"}</h3>
+          <strong>{pod?"110 × 86 mm":"160 × 110 mm"} · {t("4층","4 layers")} · ESP32-S3</strong>
+          <p>{pod?t("바퀴 모터 2개와 잭 모터 1개, 스프링 브레이크를 맡습니다. 조향각과 원점 신호를 읽고 모듈마다 하중 센서 3개를 분배 기판으로 연결합니다.",
+            "Handles two wheel motors, one jack motor and the spring brakes. Steering and homing inputs are local. Three load cells per module share a multiplexer."):
+            t("배터리와 충전기, 직렬 릴레이 2개, 퓨즈를 거친 모듈 전원과 비상정지 입력을 담당합니다. 컴퓨터와 모듈 사이에 명령과 상태를 전달합니다.",
+              "Manages battery and charger connections, two relays in series, fused module power and emergency stop inputs. Relays commands and status between the computer and modules.")}</p>
+          {pod&&<p>{t("선정한 구동 휠은 주철 중심에 92 Shore A 폴리우레탄을 입힌 구조입니다. 공기압을 측정할 공기실이 없습니다. 시험 기록에서는 바퀴 지지 이탈과 모터 토크를 별도로 확인합니다.",
+            "The selected wheels have a 92 Shore A polyurethane tread on cast iron. There is no air chamber to monitor. The simulation tracks wheel support and motor torque separately.")}</p>}
+          <dl className={s.checks}>
+            {[[t("회로 검사","Electrical rules")+" · ERC",selected.erc],[t("배치 검사","Layout rules")+" · DRC",selected.drc],
+              [t("미연결","Unconnected"),selected.open],[t("회로도 불일치","Schematic mismatch"),selected.mismatch]].map(([label,value])=>
+              <div key={label}><dt>{label}</dt><dd>{value}{t("건","")}</dd></div>)}
+          </dl>
+          <small>{t("KiCad에 설정된 검사 기준입니다. 발열과 전류, 실제 비상정지 성능은 별도 측정이 필요합니다.",
+            "Results use the configured KiCad rules. Thermal, current and emergency stop performance need physical testing.")}</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="sensors" className={s.section}>
+      <div className={s.tag}>02 · {t("감지와 제어","Sensing and control")}</div>
+      <h2>{t("센서에서 주행 판단까지","From sensors to motion commands")}</h2>
+      <div className={s.sensors}>
+        <Image unoptimized src={asset("eyes")} width={1567} height={1292} alt={t("운반틀 센서 받침 조립도","Sensor bracket assembly")}/>
+        <div>
+          <h3>{t("바닥 거리 센서 14개","Fourteen downward range sensors")}</h3>
+          <p>{t("VL53L8CX마다 XIAO ESP32C3 한 장을 두고 USB로 컴퓨터에 연결합니다. 이 14장은 구동·허브 기판 5장과 별도입니다. 운반체용 LiDAR는 4대입니다.",
+            "Each VL53L8CX has a XIAO ESP32C3 reader connected over USB. These 14 readers are separate from the five drive and hub boards. The carrier has four LiDAR units.")}</p>
+          <h3>{t("낮은 장애물과 사각지대","Low obstacles and blind spots")}</h3>
+          <p>{t("얇은 전선과 낮은 문턱은 거리 센서만으로 놓칠 수 있습니다. 선 레이저와 카메라를 추가하는 설계도 검토 중입니다. 1,040 × 668 mm 운반틀 4종에서 받침 배치를 검토했고 실물 출력과 광학 시험이 남았습니다.",
+            "Thin cables and low sills can escape the range sensors. Optional line lasers and cameras are under study. Brackets were checked on four 1,040 × 668 mm frames. Fabrication and optical tests are pending.")}</p>
+          <h3>{t("자율주행 모형과 전장 설계","Navigation model and electronics")}</h3>
+          <p>{t("v1.2.32 운반 연구는 깊이 카메라 4대와 짐에 붙인 거리 센서 24개를 사용합니다. v1.2.31 보드용 프로그램은 가르친 경로를 따라가는 방식으로, 센서를 실물에 연결한 자율 운반은 검증 전입니다.",
+            "The v1.2.32 study uses four depth cameras and 24 sensors on the load. The v1.2.31 board software follows a taught route. Autonomous transport with physical sensors remains unverified.")}</p>
+        </div>
+      </div>
+      <div className={s.validation}>
+        <h3>{t("제어 프로그램의 가상 시험","Virtual tests of the control software")}</h3>
+        <dl>{([["faults",t("펌웨어 고장 대응","Firmware faults")],["bench",t("가상 작업대","Virtual bench")],
+          ["control",t("서버·로봇·보드 연결","Server to board")],["route",t("경로 제어","Route control")]] as const).map(([k,label])=>
+          <div key={k}><dt>{label}</dt><dd>{checks[k].join(" / ")}</dd></div>)}</dl>
+        <p>{t("압구정–방배 모의 이사에서 짐 6개를 배치했고 접촉은 0건이었습니다. 당시 조건은 모터 풀리 20치와 구름 저항 1%입니다. 현재 설계는 16치와 3%를 사용해 같은 조건의 전체 시험이 남아 있습니다.",
+          "A simulated Apgujeong–Bangbae move placed six items with zero contacts. It used a 20-tooth motor pulley and 1% rolling resistance. The current 16-tooth, 3% design still needs an end-to-end test.")}</p>
+        <a href={"/modular-robot/research"+(en?"?lang=en":"")+"#v1232"}>{t("운반과 정지 시험 보기","View route and stop trials")} <ArrowUpRight size={16}/></a>
+      </div>
+    </section>
+  </div>;
+}
+
+export function CurrentCost({en}:{en:boolean}){
+  const t=local(en);
+  const [helper,include]=useState(true);
+  const [laser,add]=useState(false);
+  const c=report.cost;
+  const base=c.base-c.removed+c.added;
+  const approx=(helper?base:c.withoutHelperApprox)+(laser?c.laser:0);
+  const money=(x:number)=>en?"₩"+num(x):num(x)+"원";
+  return <section id="parts" className={s.cost} data-cost-edition={report.date}>
+    <div className={s.tag}>03 · {t("본체 세트 원가","Base set estimate")} · {report.date}</div>
+    <div className={s.costBody}>
+      <div>
+        <h2>{t("구성별 예상 비용","Estimated set cost")}</h2>
+        <strong className={s.amount} aria-live="polite" data-estimate-won={Math.round(approx/10000)*10000}>
+          {en?"≈ ₩"+(Math.round(approx/10000)/100).toFixed(2)+"M":"약 "+num(Math.round(approx/10000))+"만 원"}
+        </strong>
+        <p>{t("보조 로봇 H1의 포함 여부와 선 레이저 옵션을 바꿔 비교할 수 있습니다.",
+          "Adjust the H1 helper and optional line laser system to compare the estimates.")}</p>
+        <div className={s.options}>
+          <label><input type="checkbox" checked={helper} onChange={e=>include(e.target.checked)}/>{t("보조 로봇 H1 포함","Include H1 helper")}</label>
+          <label><input type="checkbox" checked={laser} onChange={e=>add(e.target.checked)}/>{t("선 레이저와 카메라 추가","Add line lasers and cameras")} <span>+{money(c.laser)}</span></label>
+        </div>
+      </div>
+      <div>
+        <h3>{t("H1 포함 기본 원가 산출","Base estimate including H1")}</h3>
+        <dl className={s.key}>
+          <div><dt>{t("12월 23일 기준 세트","23 Dec baseline")}</dt><dd>{money(c.base)}</dd></div>
+          <div><dt>{t("제외한 이전 부품","Removed parts")}</dt><dd>−{money(c.removed)}</dd></div>
+          <div><dt>{t("교체·추가 부품","Replacements and additions")}</dt><dd>+{money(c.added)}</dd></div>
+          <div><dt>{t("12월 27일 산출액","27 Dec estimate")}</dt><dd>{money(base)}</dd></div>
+        </dl>
+        <p>{t("Blickle GTHN 100/20H7 8개 "+money(c.wheels)+"은 기준 세트에 포함됩니다. 교체·추가 부품 중 "+money(c.assumptions)+"은 가정값이며 기판 5장 "+money(c.boards)+"도 여기에 포함됩니다.",
+          "The baseline includes eight Blickle GTHN 100/20H7 wheels at "+money(c.wheels)+". New items include "+money(c.assumptions)+" in assumptions, including "+money(c.boards)+" for five boards.")}</p>
+      </div>
+    </div>
+    <aside className={s.caution}>{t("제작 견적은 아직 확정되지 않았습니다. 화물별 운반틀과 진입판, 짐에 부착하는 거리 센서, 신규 수입품의 관세·운임 등은 제외했습니다. H1 제외 금액은 원가표의 반올림 추정치를 사용합니다.",
+      "This estimate excludes cargo-specific frames, entry plates, load-mounted sensors, and duties and freight for new imports. The H1-free figure uses the study’s rounded estimate. Supplier quotations are pending.")}</aside>
+  </section>;
+}

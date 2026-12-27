@@ -1,4 +1,4 @@
-// Replays one recorded v1.2.30 run. Every position is a joint coordinate MuJoCo wrote.
+// Replays one recorded v1.2.30 or v1.2.32-a run. Every position is a joint coordinate MuJoCo wrote.
 // Furniture, wheel modules and the truck cab are existing models placed on those bodies.
 import * as T from './three.module.min.js';
 import {surface} from './surfaces.js';
@@ -8,7 +8,7 @@ import {buildTruck,loadModel} from './truck-v122.js';
 import {finishTruck} from './vehicle-finish.js';
 import {rollingPod} from './cargo-v1225.js?v=carry1';
 import {sceneFiles} from './scene-input-v1225.js';
-import {unpack,sha256,bindRig,verifyRig} from './record-v1230.js?v=1230';
+import {unpack,sha256,bindRig,verifyRig} from './record-v1230.js?v=1232a';
 import {exteriorData} from './site-v060.js';
 import {estateLayer} from './estate-v1230.js?v=1230';
 
@@ -45,21 +45,29 @@ export function chaptersOf(info){
   }
   return list.map((c,i)=>({...c,seconds:(list[i+1]?.time??info.seconds)-c.time}));
 }
-async function load(name,digest,signal){
-  const response=await fetch(base+name+'.bin',{signal});
+async function load(name,digest,signal,edition='1.2.30'){
+  if(!['1.2.30','1.2.32-a'].includes(edition)||!/^[\w-]+$/.test(name))throw Error('Unknown record');
+  const app=/^order-(complete|moving)$/.test(name);
+  const folder=edition==='1.2.32-a'?(app?'/modular-robot/journey/orders-v1232a/':'/modular-robot/journey/v1232a/'):base;
+  const response=await fetch(folder+name+'.bin',{signal});
   if(!response.ok)throw Object.assign(Error('Record unavailable'),{status:response.status});
   const bytes=await response.arrayBuffer();
   if(digest&&await sha256(bytes)!==digest)throw Error('Record differs from its index');
-  const record=await unpack(bytes);verifyRig(record);
+  const record=await unpack(bytes);
+  if(record.info.version!==edition||record.info.name!==name)throw Error('Unexpected record edition or route');
+  verifyRig(record);
   return record;
 }
 export function cartons({size:[L,W,H]},cells){
   const g=new T.Group(),card=surface('walnut',0xc79a68),tape=new T.MeshStandardMaterial({color:0xd8b98c,roughness:.55}),cube=new T.BoxGeometry();
   card.map=null;card.color.set(0xb98a57);
+  // Small variations in kraft colour keep adjacent cartons legible at mobile scale.
+  const tones=[card,card.clone(),card.clone()];
+  tones[1].color.set(0xa77646);tones[2].color.set(0xc99967);
   const [nx,ny,nz]=cells,s=[L/nx,W/ny,H/nz];
   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)for(let k=0;k<nz;k++){
     const at=[(i+.5)*s[0]-L/2,(j+.5)*s[1]-W/2,(k+.5)*s[2]];
-    const body=new T.Mesh(cube,card);body.position.fromArray(at);body.scale.set(s[0]-.004,s[1]-.004,s[2]-.003);
+    const body=new T.Mesh(cube,tones[(i+2*k+j)%3]);body.position.fromArray(at);body.scale.set(s[0]-.004,s[1]-.004,s[2]-.003);
     const strip=new T.Mesh(cube,tape);strip.position.fromArray(at);strip.scale.set(s[0]-.002,.05,s[2]-.001);
     for(const m of [body,strip]){m.castShadow=m.receiveShadow=true;g.add(m)}
   }
@@ -77,7 +85,7 @@ function seated(shell,[L,W,H]){
 }
 export async function prepareRecord(read,signal,ds){
   const [record,pod,vehicle,departures,shell]=await sceneFiles([
-    ()=>load(ds.record,ds.digest,signal),
+    ()=>load(ds.record,ds.digest,signal,ds.edition),
     ()=>read('v126/POD.bin',signal,true).then(bytes=>new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
     ()=>loadModel(truckID,signal,'v124'),()=>read('v125/departures.json',signal),
     ()=>/^\d+$/.test(ds.item)?productShell({id:Number(ds.item),sku:ds.sku,origin:[0,0,0]},signal):null,
@@ -124,7 +132,7 @@ function build(view,signal,record,{pod,vehicle,wheels,shell,info,places,lands}){
   }
   // ---- load, frame, modules --------------------------------------------------
   const cargo=new T.Group();scene.add(cargo);
-  const kind=boxes[info.kit]?.cells,size=info.load.size;
+  const kind=(info.kit==='SCAN-960x400x1020-54'?boxes.BOX_M:boxes[info.kit])?.cells,size=info.load.size;
   let visual=kind?cartons(info.load,kind):shell?seated(shell,size):null;
   if(!visual){
     visual=cartons({size},[1,1,1]);

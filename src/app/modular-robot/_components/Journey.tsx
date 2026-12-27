@@ -148,7 +148,7 @@ export default function Journey({lang,scene,pair,onRoute}:{lang:"ko"|"en";scene?
       <div className={c.stageTools}>
         <div className={c.stageDescription} data-move-intro-copy aria-hidden={introHidden}>
           <div className={c.stageCopyInner}>
-            <p>{t("가구와 두 단지를 고르세요. 인양부터 차량 이동과 도착지 배치까지 장면별로 살펴볼 수 있습니다.","Pick a load and two sites to follow each step from lifting to placement.")}</p>
+            <p>{t("두 단지를 고르면 그 방향에서 시험한 짐이 선택됩니다. v1.2.32-a의 배치 완료 50건과 계단 앞 정지 22건을 재생할 수 있습니다.","Choose two sites to select the load tested on that route. Replay all 50 deliveries and 22 stops at steps in v1.2.32-a.")}</p>
           </div>
         </div>
         <div className={c.stageControls}>
@@ -294,7 +294,7 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
     if (!script) {
       script = document.createElement("script");
       script.type = "module";
-      script.src = "/modular-robot/journey-viewer.js?v=1226&fix=arrival";
+      script.src = "/modular-robot/journey-viewer.js?v=1232a";
       script.dataset.journeyViewer = "true";
       script.onerror = () => {script?.remove();failed();};
       document.body.append(script);
