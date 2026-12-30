@@ -39,7 +39,9 @@ test("Both pickers include C. The existing A and B fragment behavior stays intac
     assert.match(html,/value="v1232-c" selected=""/);
     assert.match(html,/v1\.2\.32-c/);
   }
-  assert.equal(picker.latestTrial,"v1232");
+  assert.equal(picker.latestTrial,"v1233");
+  assert.equal(picker.trialFromLink("latest",null),"v1233");
+  assert.equal(picker.trialFromLink("v1232",null),"v1232");
   for(const trial of [null,"app","gate","walk"])assert.equal(picker.trialFromLink("v1232-c",trial),"v1232-c");
   assert.equal(picker.trialFromLink("latest","app"),"v1232");
   assert.equal(picker.trialFromLink("v1232","walk"),"v1232-b");

@@ -421,10 +421,11 @@ export default function ResearchWorkbench() {
             <Image src="/modular-robot/deulso-logo.svg" width={48} height={30} alt="" unoptimized />
             <span className={site.brandName}>DEULSO<span>ROBOTICS</span></span>
           </Link>
-          <a className={s.verTag} href="#v1232">v1.2.32</a>
+          <a className={s.verTag} href="#v1233">v1.2.33</a>
         </div>
         <nav className={s.navRow} aria-label={t("연구 페이지 메뉴", "Research navigation")}>
           <Link href="/modular-robot">{t("들소 홈", "Deulso home")}</Link>
+          <a href={"/modular-robot/lab"+(en?"?lang=en":"")}>{t("들소 연구실", "Deulso Lab")}</a>
           <Link href="/modular-robot/detail">{t("부품과 센서", "Parts and sensors")}</Link>
           <button
             ref={drawerTriggerRef}
@@ -500,7 +501,7 @@ export default function ResearchWorkbench() {
               <li><a href="#v1232">1.2.32-a / b</a></li>
               <li><a href="#v1232-c">1.2.32-c</a></li>
               <li><a href="#v1232-d">1.2.32-d</a></li>
-              <li><a href="#v1233">1.2.33 · {t("시험 중","In progress")}</a></li>
+              <li><a href="#v1233">1.2.33 · {t("A–D 결과","A–D results")}</a></li>
               <li><a href="#v1231">1.2.31</a></li>
               <li><a href="#v1230">1.2.30</a></li>
               <li><a href="#v1225">1.2.25</a></li>

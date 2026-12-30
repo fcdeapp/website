@@ -149,6 +149,8 @@ export function CurrentHardware({en}:{en:boolean}){
       <div className={s.validation} id="w1g" data-w1g="hold">
         <div>
           <h3>{t("v1.2.33-d · W1G 시험 기판","v1.2.33-d · W1G bench board")}</h3>
+          <p>{t("후속 설계 W1H-Q는 감시, T8b는 결속선 8개 장력 계측, F8e는 장력 이탈 표시, K4는 거리계 수신을 다룹니다. 모두 벤치 신호 검토용이며 실제 제작과 전력 연결은 보류 중입니다.",
+            "Later bench designs cover monitoring (W1H-Q), eight restraint tensions (T8b), tension alarms (F8e) and ranging inputs (K4). Fabrication and power connection remain on hold.")} <a href={"/modular-robot/lab"+(en?"?lang=en":"")+"#v1233"}>{t("전장 시험 결과","Electronics trials")} ↗</a></p>
           <p>{t("위 구동 계통과 분리된 3.3 V 신호 시험용입니다. 차량·배터리·24 V 전원이나 모터를 연결하지 않습니다. 실물 측정과 제조 승인은 보류 중입니다.",
             "This 3.3 V logic fixture is separate from the drive system above. No vehicle, battery, 24 V supply or motors. Physical testing and manufacturing approval are pending.")}</p>
           <p>{t("개선안은 W1G 배선을 유지하고 회로도에서 겹친 접지선과 라벨을 정리했습니다. J1과 J2는 같은 규격이라 서로 바꿔 꽂을 수 있습니다. 뒷면에 채널과 핀 번호를 표시했습니다.",

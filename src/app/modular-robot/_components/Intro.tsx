@@ -140,7 +140,7 @@ export default function Intro({en}:{en:boolean}) {
   return <section className={c.intro} ref={wrap} aria-label={t("들소 소개","Introducing Deulso")}>
     <div className={c.stage}>
       <div className={c.copy}>
-        <a href="#latest" className={c.latestLink}>{t("최신 모의시험","Latest simulations")} · v1.2.32-a–d <span aria-hidden>↗</span></a>
+        <a href="#latest" className={c.latestLink}>{t("최신 모의시험","Latest simulations")} · v1.2.33 A–D <span aria-hidden>↗</span></a>
         <h1>{t("이 가구, 승강기에","Will it fit")}<br/>{t("들어갈까요?","in the lift?")}</h1>
         <p>{t("두 단지와 짐을 고르고, 시뮬레이션에서 어디까지 옮겼는지 살펴보세요.","Choose two estates and a load to see how far the carrier travelled in simulation.")}</p>
         <div className={c.actions}>
@@ -149,8 +149,8 @@ export default function Intro({en}:{en:boolean}) {
           <Help floating label={t("들소 소개","About Deulso")}>
             <p>{t("들소는 이삿짐 운반을 돕기 위해 개발 중인 로봇입니다. 사람이 짐을 세우고 고정한 뒤, 들소는 세대에서 트럭까지 이동합니다. 트럭은 별도 운전자가 운전합니다.",
               "Deulso is a carrier in development. People position and secure the load. Deulso then moves it between the home and the truck. A separate driver handles the truck.")}</p>
-            <p>{t("v1.2.32-a의 기록 72건은 단지 간 방향마다 짐 한 종류를 시험한 모의 결과입니다. 결속·고장·전원 시험은 별도 조건에서 진행했습니다. v1.2.33은 시험 중입니다.",
-              "The 72 v1.2.32-a simulations test one load per direction. Restraints, faults and power were tested separately. Work on v1.2.33 is ongoing.")}</p>
+            <p>{t("v1.2.32-a의 기록 72건은 단지 간 방향마다 짐 한 종류를 시험한 모의 결과입니다. 결속·고장·전원 시험은 별도 조건에서 진행했습니다. v1.2.33의 판별 결과는 들소 연구실에서 비교할 수 있습니다.",
+              "The 72 v1.2.32-a simulations test one load per direction. Restraints, faults and power were tested separately. Compare v1.2.33 results in Deulso Lab.")}</p>
             <p>{t("이 화면은 전장 v1.2.31의 짧은 시험용 프레임과 승강·조향 동작을 보여주는 설계 렌더입니다. 현장 운용은 검증 전입니다.",
               "The design render shows lifting and steering on the short v1.2.31 test frame. On-site operation is unverified.")}</p>
           </Help>

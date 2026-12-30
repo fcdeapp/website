@@ -3,11 +3,11 @@ import s from "./TrialVersion.module.css";
 
 // The keys are public fragments. Keep the original links to individual experiments valid.
 const versions={
+  v1233: ["1.2.33","A–D 운반과 안전","A–D transport and safety"],
   v1232: ["1.2.32-a","72방향 운반과 앱 제어","72 routes and app control"],
   "v1232-b": ["1.2.32-b","보행자와 상하차","Pedestrians and loading"],
   "v1232-c": ["1.2.32-c","운반과 제동","Transport and stopping"],
   "v1232-d": ["1.2.32-d","전원과 승강판 제어","Power and gate control"],
-  v1233: ["1.2.33","진행 중 · 결속과 조향","In progress · restraints and steering"],
   v1231: ["1.2.31","구동 기판과 외피","Drive boards and enclosure"],
   v1230: ["1.2.30","파워게이트 이사","Power-gate moves"],
   v1225: ["1.2.25","자율 운반","Autonomous moves"],
@@ -32,12 +32,15 @@ const versions={
   "bed-trials-125": ["1.2.5","침실 반출","Bedroom exit"],
 } as const;
 export type TrialKey=keyof typeof versions;
-export const latestTrial:TrialKey="v1232";
+export const latestTrial:TrialKey="v1233";
 const all=Object.keys(versions) as TrialKey[];
 const simulation=all.slice(0,all.indexOf("v1222")+1);
 
 export function trialFromLink(hash:string,tab:string|null):TrialKey|undefined {
-  if(hash==="latest"||hash==="v1232")return tab==="walk"||tab==="gate"?"v1232-b":latestTrial;
+  if(hash==="latest"||hash==="v1232"){
+    if(tab==="walk"||tab==="gate")return "v1232-b";
+    return hash==="v1232"||tab==="app"?"v1232":latestTrial;
+  }
   if(hash==="v1225-trace"||hash==="v1225-desk")return "v1225";
   return all.find(key=>key===hash);
 }

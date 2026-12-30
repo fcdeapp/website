@@ -31,9 +31,9 @@ export function LatestLink({en}:{en:boolean}){
   const t=local(en);
   return <div className={s.summary}>
     <a href="#latest">
-      <span>v1.2.32-a–d</span>
-      <strong>{t("72방향 운반과 고장 대응","72 routes and fault response")}</strong>
-      <small>{t("모의 운반 50건 완료 · 계단 앞 22건 정지","50 simulated deliveries · 22 stops at steps")}</small>
+      <span>v1.2.33 A–D</span>
+      <strong>{t("운반과 고장 대응","Transport and fault response")}</strong>
+      <small>{t("운반 인계 · 결속 · 조향 오류 · 제동","Handover, restraints, steering and braking")}</small>
       <ArrowRight aria-hidden size={19}/>
     </a>
     <a href={"/modular-robot/detail/"+language(en)}>

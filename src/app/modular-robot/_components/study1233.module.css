@@ -1,0 +1,14 @@
+.results {container-type:inline-size;text-align:left;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.018em}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5%;border-bottom:1px solid #dce3e2}
+.grid article {border-top:1px solid #cdd7d6;padding:28px 0;color:#182324}
+.grid article h4 {display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:-.04em;font-weight:650;line-height:1.4;margin:0}
+.grid h4 span {display:inline-grid;place-items:center;font:600 14px Arial;width:29px;height:29px;border-radius:8px;background:#e2f2ee;color:#05685e}
+.grid strong {display:block;font-weight:600;font-size:34px;letter-spacing:-.048em;line-height:1.25;margin-top:22px;font-variant-numeric:tabular-nums}
+.grid small {display:block;font-size:14px;color:#05685e;margin:2px 0 16px;font-weight:560}
+.results .grid article p,.results .caution {font-size:15px;letter-spacing:-.015em;color:#525c5e;line-height:1.68;margin:10px 0 0}
+.results .grid summary {display:list-item;font-size:14px;cursor:pointer;color:#05685e;font-weight:600;margin:14px 0 0}
+.results .grid details {padding:0;margin:0;border:0;background:transparent}
+.results .caution {font-size:14px;margin:20px 0}
+.results a.link {display:inline-flex;align-items:center;gap:8px;color:#05685e;font-weight:650}
+.results a.link:hover {text-decoration:underline}
+@container(max-width:620px){.grid {grid-template-columns:1fr}.grid article {padding:24px 0}.grid strong {margin-top:14px}}

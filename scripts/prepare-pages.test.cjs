@@ -106,3 +106,12 @@ test('publishes support HTML and a directory index for direct trailing-slash vis
   assert.equal(result.totalBytes, Buffer.byteLength('<html>website</html>') + Buffer.byteLength(html) * 2);
   assert.throws(() => preparePages({ ...f, maxSiteBytes: result.totalBytes - 1 }), /site limit exceeded/);
 });
+
+test('the Deulso lab is identical at the static export and directory URLs', t => {
+  const f = fixture(t);
+  f.write('modular-robot/lab.html', '<h1>들소 연구실</h1>');
+  preparePages(f);
+  for (const file of ['lab.html', 'lab/index.html']) {
+    assert.equal(fs.readFileSync(path.join(f.destination, 'modular-robot', file), 'utf8'), '<h1>들소 연구실</h1>');
+  }
+});
