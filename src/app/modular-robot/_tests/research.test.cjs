@@ -101,8 +101,13 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,file))).digest("hex");
     checksum.update(file + " " + digest + "\n");
   }
+  for(const name of ["index.html","orders.html"]){
+    const html=fs.readFileSync(path.join(assets,"study1232c",name),"utf8");
+    const brand=html.match(/<a class="brand"[^>]*>([\s\S]*?)<\/a>/)?.[1];
+    assert.ok(brand && !/<svg|<img/i.test(brand),name);
+  }
   assert.equal(bundle.length,227);
-  assert.equal(checksum.digest("hex"),"d002dd29a2382aa32eaa1c9d94e8566419b35409cd7b2634b08aa14d29f397f7");
+  assert.equal(checksum.digest("hex"),"934b32fac49adac9788b8c2349e28c0a048fe8152360637f1ac433b69bfc6845");
   const rear="hardware-v1233/w1g-rear.png";
   assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,rear))).digest("hex"),"020ef0ec2142840302dd96acb48c37fc76acf3fd60e780932e9f216ddbb355ae");
   assert.ok(files.every((x) => x===rear || bundle.includes(x) || displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
