@@ -1,0 +1,9 @@
+﻿comparison,dt_s,first_action_ms,first_cmd_ms,first_tx_ms,index,left,right,support_delta_ms,xml_equal,xy_at_turn_mm,xy_max_mm
+rate,7.0,47700,47700,47700,19,Darwin_r19_245,Darwin_r19_200,0,True,0.0,243.2388521
+rate,1.2,48000,48000,48000,19,Linux_r19_245,Linux_r19_200,-1,True,0.0,244.405448
+system,-5.7,9000,9000,19700,19,Linux_r19_245,Darwin_r19_245,0,False,28.0012512,65.576938
+system,0.1,9000,9000,19700,19,Linux_r19_200,Darwin_r19_200,1,False,28.0012512,65.576938
+rate,1.2,46500,46500,46500,16,Darwin_r16_245,Darwin_r16_200,-2,True,0.0,219.2923795
+rate,1.4,46500,46500,46500,16,Linux_r16_245,Linux_r16_200,-1,True,0.0,245.8649177
+system,0.2,8800,8800,47800,16,Linux_r16_245,Darwin_r16_245,1,False,0.0021048,56.9543614
+system,0.0,8800,8800,55100,16,Linux_r16_200,Darwin_r16_200,0,False,0.0021048,1.0261362

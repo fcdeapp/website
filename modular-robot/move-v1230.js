@@ -3,14 +3,14 @@
 import * as T from './three.module.min.js';
 import {surface} from './surfaces.js';
 import {lightPayload} from './catalog-finish.js?v=1226';
-import {productShell} from './study-v126.js?v=1226';
+import {productShell} from './study-v126.js?v=1230final';
 import {buildTruck,loadModel} from './truck-v122.js';
 import {finishTruck} from './vehicle-finish.js';
-import {rollingPod} from './cargo-v1225.js?v=carry1';
+import {rollingPod} from './cargo-v1225.js?v=1230final';
 import {sceneFiles} from './scene-input-v1225.js';
 import {unpack,sha256,bindRig,verifyRig} from './record-v1230.js?v=1232a';
-import {exteriorData} from './site-v060.js';
-import {estateLayer} from './estate-v1230.js?v=1230';
+import {exteriorData} from './site-v060.js?v=1230final';
+import {estateLayer} from './estate-v1230.js?v=1230final';
 
 const base='/modular-robot/journey/v1230/',truckID='01_porter2_high',cabEnd=2.20;
 const {clamp,lerp}=T.MathUtils;
@@ -27,8 +27,8 @@ const sections={
   boarding:'gate_up',travel:'truck',alighting:'gate_down',apron_in:'to_entrance',ascent:'lift_up',destination:'home_in',release:'place',
 };
 // Finer steps inside the lift, the gate and the truck.
-const finer={descent:{ride:'ride_down',exit:'leave_down'},ascent:{ride:'ride_up',exit:'leave_up'},
-  boarding:{climb:'climb',raise:'raise',cross:'cross'},alighting:{leave:'leave_bed',lower:'lower',descend:'descend'},release:{}};
+const finer={descent:{ride:'ride_down',exit:'leave_down'},ascent:{board:'board_up',ride:'ride_up',exit:'leave_up'},
+  boarding:{climb:'climb',raise:'raise',cross:'cross'},alighting:{leave:'leave_bed',lower:'lower',descend:'descend'},release:{deposit:"deposit",unseat:"unseat"}};
 const drive={strap:'strap',close:'fold',to_destination:'road',open_destination:'unfold',unstrap:'unstrap'};
 export function chaptersOf(info){
   const list=[];
@@ -49,7 +49,7 @@ async function load(name,digest,signal,edition='1.2.30'){
   if(!['1.2.30','1.2.32-a'].includes(edition)||!/^[\w-]+$/.test(name))throw Error('Unknown record');
   const app=/^order-(complete|moving)$/.test(name);
   const folder=edition==='1.2.32-a'?(app?'/modular-robot/journey/orders-v1232a/':'/modular-robot/journey/v1232a/'):base;
-  const response=await fetch(folder+name+'.bin',{signal});
+  const response=await fetch(folder+name+'.bin'+(digest?'?v='+digest:''),{signal});
   if(!response.ok)throw Object.assign(Error('Record unavailable'),{status:response.status});
   const bytes=await response.arrayBuffer();
   if(digest&&await sha256(bytes)!==digest)throw Error('Record differs from its index');
@@ -281,6 +281,7 @@ function build(view,signal,record,{pod,vehicle,wheels,shell,info,places,lands}){
     // ---- sensors
     const tick=time*10;let lo=0,hi=cloud.frame.length;while(lo<hi){const mid=lo+hi>>1;if(cloud.frame[mid]<=tick)lo=mid+1;else hi=mid}
     dots.count=lo;dots.visible=upper;
+    if(record.sector.samples){
     const sample=Math.min(record.sector.samples-1,Math.floor(tick/info.scan)),{sectors}=info,line=rays.attributes.position;
     // Drawn where the frame stood when the scan was taken.
     const at=Math.min(info.count-1,Math.round(sample*info.scan*.1/info.period));
@@ -290,6 +291,7 @@ function build(view,signal,record,{pod,vehicle,wheels,shell,info,places,lands}){
       line.setXYZ(2*k,va.x,va.y,va.z+.108);line.setXYZ(2*k+1,va.x+Math.cos(a)*d,va.y+Math.sin(a)*d,va.z+.108);
     }
     line.needsUpdate=true;beams.visible=!inTruck;rig.set(f);
+    }else{beams.visible=false;dots.visible=false}
     const path=trail.attributes.position,end=Math.floor(f),step=2,start=Math.max(0,end-1190);let n=0;
     for(let i=start;i<=end&&n<600;i+=step)path.setXYZ(n++,track[0][i],track[1][i],track[2][i]+.012);
     path.needsUpdate=true;trail.setDrawRange(0,n);wake.visible=!inTruck;

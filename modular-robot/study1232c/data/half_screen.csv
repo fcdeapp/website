@@ -1,0 +1,261 @@
+﻿arm,delay_ms,expect,first_ms,guard_held,guard_loss,guard_met,half_held,half_loss,half_met,half_ms,half_reason,index,initial,key,kit,met,name,old_ms,original_loss,original_reason,phase,same,slots,target
+factorial_200,,deliver,,,,,,,,,,2,False,factorial_200_r02,42,True,G7J135 (200),,0,pass,,,80495,False
+factorial_200,,deliver,,,,,,,,,,4,False,factorial_200_r04,38,True,G7J135 (200),,0,pass,,,72545,False
+factorial_200,,deliver,,,,,,,,,,6,True,factorial_200_r06,57,False,G7J135 (200),,0,request_assistance,,,98710,False
+factorial_200,,deliver,,,,,,,,,,9,True,factorial_200_r09,57,False,G7J135 (200),,0,request_assistance,,,88350,False
+factorial_200,,deliver,,,,,,,,,,12,False,factorial_200_r12,50,True,G7J135 (200),,0,pass,,,74175,False
+factorial_200,,deliver,,True,0,False,False,0,True,,pass,13,True,factorial_200_r13,76,True,G7J135 (200),464080,0,pass,,,73255,True
+factorial_200,,deliver,,,,,,,,,,14,True,factorial_200_r14,50,True,G7J135 (200),,0,pass,,,73430,False
+factorial_200,,deliver,54193,False,2,False,,,,,,16,True,factorial_200_r16,BOX_M,False,G7J135 (200),54240,2,drive_wheels,,,75595,False
+factorial_200,,deliver,,,,,,,,,,17,True,factorial_200_r17,BOX_L,True,G7J135 (200),,0,pass,,,74980,False
+factorial_200,,deliver,,,,,,,,,,19,True,factorial_200_r19,BOX_L,False,G7J135 (200),,0,no_drop_mark,,,70460,False
+factorial_200,,deliver,,,,,,,,,,20,False,factorial_200_r20,42,True,G7J135 (200),,0,pass,,,83130,False
+factorial_200,,stop,,,,,,,,,,21,True,factorial_200_r21,50,True,G7J135 (200),,0,search_timeout,,,78550,False
+factorial_200,,stop,,,,,,,,,,32,True,factorial_200_r32,BOX_L,True,G7J135 (200),,0,search_timeout,,,78320,False
+factorial_200,,stop,,,,,,,,,,41,True,factorial_200_r41,50,True,G7J135 (200),,0,search_timeout,,,82065,False
+factorial_200,,deliver,505208,,,,,,,,,50,False,factorial_200_r50,57,False,G7J135 (200),,1,frontier_empty,,,30265,False
+factorial_200,,deliver,,,,,,,,,,55,False,factorial_200_r55,57,False,G7J135 (200),,0,frontier_empty,,,27125,False
+factorial_245,,deliver,,,,,,,,,,2,True,factorial_245_r02,42,True,G7J135 (245),,0,pass,,,80435,False
+factorial_245,,deliver,,,,,,,,,,4,True,factorial_245_r04,38,True,G7J135 (245),,0,pass,,,73435,False
+factorial_245,,deliver,,,,,,,,,,9,True,factorial_245_r09,57,False,G7J135 (245),,0,request_assistance,,,87155,False
+factorial_245,,deliver,,,,,,,,,,12,True,factorial_245_r12,50,True,G7J135 (245),,0,pass,,,75005,False
+factorial_245,,deliver,,,,,,,,,,14,True,factorial_245_r14,50,True,G7J135 (245),,0,pass,,,73685,False
+factorial_245,,deliver,52791,False,6,False,,,,,,16,True,factorial_245_r16,BOX_M,False,G7J135 (245),1430760,6,drive_wheels,,,74900,False
+factorial_245,,deliver,,,,,,,,,,17,True,factorial_245_r17,BOX_L,True,G7J135 (245),,0,pass,,,70940,False
+factorial_245,,deliver,,,,,,,,,,20,True,factorial_245_r20,42,True,G7J135 (245),,0,pass,,,84520,False
+factorial_245,,stop,,,,,,,,,,32,True,factorial_245_r32,BOX_L,True,G7J135 (245),,0,search_timeout,,,78435,False
+factorial_245,,stop,,,,,,,,,,41,True,factorial_245_r41,50,True,G7J135 (245),,0,search_timeout,,,81945,False
+factorial_245,,deliver,,,,,,,,,,50,False,factorial_245_r50,57,False,G7J135 (245),,0,frontier_empty,,,22190,False
+factorial_245,,deliver,,,,,,,,,,55,False,factorial_245_r55,57,False,G7J135 (245),,0,frontier_empty,,,26070,False
+jack_g7j135,0,deliver,1169276,False,5,False,False,5,False,1168960,load_interlock,6,True,jack_g7j135_r06,57,False,G7J135,1168960,35,load_shifted,apron_in | align,True,58660,True
+jack_g7j135,,deliver,,,,,,,,,,13,True,jack_g7j135_r13,76,True,G7J135,,0,pass,,,73395,False
+jack_g7j135,20,deliver,53990,False,2,False,False,2,False,54060,load_interlock,19,True,jack_g7j135_r19,BOX_L,False,G7J135,54040,2,drive_wheels,origin | align,,70495,True
+jack_g7j135,,stop,,,,,,,,,,21,True,jack_g7j135_r21,50,True,G7J135,,0,search_timeout,,,79400,False
+jack_g7j,,deliver,,,,,,,,,,2,True,jack_g7j_r02,42,True,G7J,,0,pass,,,79400,False
+jack_g7j,,deliver,,,,,,,,,,6,True,jack_g7j_r06,57,False,G7J,,0,no_drop_mark,,,101115,False
+jack_g7j,,deliver,,,,,,,,,,9,True,jack_g7j_r09,57,False,G7J,,0,request_assistance,,,77805,False
+jack_g7j,,deliver,,,,,,,,,,11,True,jack_g7j_r11,57,True,G7J,,0,pass,,,79310,False
+jack_g7j,,deliver,,,,,,,,,,13,True,jack_g7j_r13,76,True,G7J,,0,pass,,,74165,False
+jack_g7j,,deliver,,,,,,,,,,14,True,jack_g7j_r14,50,True,G7J,,0,pass,,,73685,False
+jack_g7j,,deliver,,,,,,,,,,17,True,jack_g7j_r17,BOX_L,True,G7J,,0,pass,,,74285,False
+jack_g7j,,deliver,53261,False,2,False,,,,,,19,True,jack_g7j_r19,BOX_L,False,G7J,53320,2,drive_wheels,,,71250,False
+jack_g7j,,deliver,,,,,,,,,,20,True,jack_g7j_r20,42,True,G7J,,0,pass,,,84010,False
+jack_g7j,,stop,,,,,,,,,,21,True,jack_g7j_r21,50,True,G7J,,0,search_timeout,,,78680,False
+jack_g7j,,stop,,,,,,,,,,22,True,jack_g7j_r22,76,True,G7J,,0,frontier_empty,,,39310,False
+jack_g7j,,stop,,,,,,,,,,41,True,jack_g7j_r41,50,True,G7J,,0,search_timeout,,,81460,False
+release_200,,deliver,,,,,,,,,,1,True,release_200_r01,50,True,G7F200,,0,pass,,,69780,False
+release_200,,deliver,,,,,,,,,,2,True,release_200_r02,42,True,G7F200,,0,pass,,,80710,False
+release_200,,deliver,,,,,,,,,,3,True,release_200_r03,76,True,G7F200,,0,pass,,,77785,False
+release_200,,deliver,,,,,,,,,,4,True,release_200_r04,38,True,G7F200,,0,pass,,,72540,False
+release_200,,deliver,,,,,,,,,,5,True,release_200_r05,BOX_M,True,G7F200,,0,pass,,,72745,False
+release_200,0,deliver,1163467,True,0,False,True,0,False,1163420,load_interlock,6,True,release_200_r06,57,False,G7F200,1163420,3191,load_shifted,apron_in | align,True,58380,True
+release_200,,deliver,,,,,,,,,,7,True,release_200_r07,BOX_L,True,G7F200,,0,pass,,,73485,False
+release_200,,deliver,,,,,,,,,,8,True,release_200_r08,38,True,G7F200,,0,pass,,,72460,False
+release_200,,deliver,,,,,,,,,,9,True,release_200_r09,57,False,G7F200,,0,request_assistance,,,88165,False
+release_200,,deliver,,,,,,,,,,10,True,release_200_r10,38,True,G7F200,,0,pass,,,81765,False
+release_200,,deliver,,,,,,,,,,11,True,release_200_r11,57,True,G7F200,,0,pass,,,78675,False
+release_200,,deliver,,,,,,,,,,12,True,release_200_r12,50,True,G7F200,,0,pass,,,75690,False
+release_200,266240,deliver,,True,0,False,True,0,False,473200,load_interlock,13,True,release_200_r13,76,False,G7F200,206960,0,load_shifted,apron_out | align,,23865,True
+release_200,,deliver,,,,,,,,,,14,True,release_200_r14,50,True,G7F200,,0,pass,,,74315,False
+release_200,,deliver,,,,,,,,,,15,True,release_200_r15,76,True,G7F200,,0,pass,,,74090,False
+release_200,396760,deliver,,True,0,False,True,0,False,449360,load_interlock,16,True,release_200_r16,BOX_M,False,G7F200,52600,0,load_shifted,apron_out | align,,22690,True
+release_200,,deliver,,False,0,True,,,,,,17,True,release_200_r17,BOX_L,True,G7F200,,0,pass,,,71320,False
+release_200,,deliver,,,,,,,,,,18,True,release_200_r18,BOX_M,True,G7F200,,0,pass,,,77675,False
+release_200,260,deliver,,True,0,False,True,0,False,467320,load_interlock,19,True,release_200_r19,BOX_L,False,G7F200,467060,0,load_shifted,apron_out | align,,23585,True
+release_200,,deliver,,,,,,,,,,20,True,release_200_r20,42,True,G7F200,,0,pass,,,84175,False
+release_200,820,stop,,True,0,False,True,0,False,473640,load_interlock,21,True,release_200_r21,50,False,G7F200,472820,0,load_shifted,apron_out | align,,23910,True
+release_200,,stop,588510,,,,,,,,,22,True,release_200_r22,76,False,G7F200,,3,frontier_empty,,,40690,False
+release_200,,stop,,,,,,,,,,23,True,release_200_r23,BOX_M,True,G7F200,,0,frontier_empty,,,25880,False
+release_200,,stop,,,,,,,,,,24,True,release_200_r24,BOX_L,True,G7F200,,0,search_timeout,,,79445,False
+release_200,,stop,,,,,,,,,,25,True,release_200_r25,50,True,G7F200,,0,frontier_empty,,,39890,False
+release_200,,stop,,,,,,,,,,26,True,release_200_r26,76,True,G7F200,,0,search_timeout,,,81610,False
+release_200,,stop,,,,,,,,,,27,True,release_200_r27,BOX_M,True,G7F200,,0,search_timeout,,,40685,False
+release_200,,stop,,,,,,,,,,28,True,release_200_r28,BOX_L,True,G7F200,,0,search_timeout,,,87065,False
+release_200,,stop,414787,,,,,,,,,29,False,release_200_r29,50,False,G7F200,,4,frontier_empty,,,39890,False
+release_200,,stop,,,,,,,,,,30,True,release_200_r30,76,True,G7F200,,0,search_timeout,,,41690,False
+release_200,,stop,,,,,,,,,,31,True,release_200_r31,BOX_M,True,G7F200,,0,search_timeout,,,79805,False
+release_200,260,stop,,True,0,False,True,0,False,458160,load_interlock,32,True,release_200_r32,BOX_L,False,G7F200,457900,0,load_shifted,apron_out | align,,23125,True
+release_200,,stop,,,,,,,,,,33,True,release_200_r33,50,True,G7F200,,0,frontier_empty,,,38870,False
+release_200,,stop,,,,,,,,,,34,False,release_200_r34,76,True,G7F200,,0,search_timeout,,,40840,False
+release_200,,stop,,,,,,,,,,35,True,release_200_r35,BOX_M,True,G7F200,,0,search_timeout,,,79920,False
+release_200,,stop,,,,,,,,,,36,True,release_200_r36,BOX_L,True,G7F200,,0,frontier_empty,,,37985,False
+release_200,,stop,465201,,,,,,,,,37,True,release_200_r37,50,False,G7F200,,1,frontier_empty,,,39055,False
+release_200,,stop,98787,,,,,,,,,38,False,release_200_r38,76,False,G7F200,,2,frontier_empty,,,40590,False
+release_200,,stop,,,,,,,,,,39,True,release_200_r39,BOX_M,True,G7F200,,0,search_timeout,,,88420,False
+release_200,,stop,,,,,,,,,,40,True,release_200_r40,BOX_L,True,G7F200,,0,frontier_empty,,,38160,False
+release_200,,stop,,,,,,,,,,41,True,release_200_r41,50,True,G7F200,,0,search_timeout,,,81810,False
+release_200,,stop,,,,,,,,,,42,False,release_200_r42,76,True,G7F200,,0,search_timeout,,,81075,False
+release_200,,deliver,,,,,,,,,,43,True,release_200_r43,57,True,G7F200,,0,pass,,,61865,False
+release_200,,deliver,,,,,,,,,,44,False,release_200_r44,57,False,G7F200,,0,portal_blocked,,,3955,False
+release_200,,deliver,,,,,,,,,,45,True,release_200_r45,BOX_M,False,G7F200,,0,portal_blocked,,,7830,False
+release_200,,deliver,,,,,,,,,,46,True,release_200_r46,BOX_L,True,G7F200,,0,pass,,,61330,False
+release_200,,deliver,,,,,,,,,,47,False,release_200_r47,57,False,G7F200,,0,portal_blocked,,,63755,False
+release_200,,deliver,,,,,,,,,,48,False,release_200_r48,50,False,G7F200,,0,portal_blocked,,,5320,False
+release_200,,deliver,,,,,,,,,,49,True,release_200_r49,57,False,G7F200,,0,portal_blocked,,,4415,False
+release_200,,deliver,505208,,,,,,,,,50,True,release_200_r50,57,False,G7F200,,1,frontier_empty,,,30265,False
+release_200,,deliver,,True,0,False,,,,,,51,True,release_200_r51,76,False,G7F200,,0,portal_blocked,,,59815,False
+release_200,,deliver,,,,,,,,,,52,True,release_200_r52,57,False,G7F200,,0,request_assistance,,,73490,False
+release_200,,deliver,,,,,,,,,,53,True,release_200_r53,57,False,G7F200,,0,portal_blocked,,,4085,False
+release_200,,deliver,,,,,,,,,,54,False,release_200_r54,BOX_M,True,G7F200,,0,pass,,,60120,False
+release_200,,deliver,,,,,,,,,,55,True,release_200_r55,57,False,G7F200,,0,frontier_empty,,,27125,False
+release_200,,deliver,,,,,,,,,,56,False,release_200_r56,57,True,G7F200,,0,pass,,,66555,False
+release_200,,deliver,,,,,,,,,,57,True,release_200_r57,BOX_L,False,G7F200,,0,portal_blocked,,,4290,False
+release_200,,deliver,,,,,,,,,,58,True,release_200_r58,50,False,G7F200,,0,portal_blocked,,,55660,False
+release_200,,deliver,,,,,,,,,,59,False,release_200_r59,76,False,G7F200,,0,portal_blocked,,,5565,False
+release_200,,deliver,,,,,,,,,,60,False,release_200_r60,BOX_M,False,G7F200,,0,portal_blocked,,,4275,False
+release_200,,deliver,85210,,,,,,,,,61,True,release_200_r61,BOX_L,False,G7F200,,2,drive_wheels,,,62880,False
+release_200,,deliver,,,,,,,,,,62,False,release_200_r62,57,False,G7F200,,0,no_drop_mark,,,82995,False
+release_200,,deliver,,,,,,,,,,63,False,release_200_r63,BOX_M,False,G7F200,,0,portal_blocked,,,5510,False
+release_200,,deliver,,,,,,,,,,64,False,release_200_r64,50,True,G7F200,,0,pass,,,59565,False
+release_200,,deliver,,,,,,,,,,65,False,release_200_r65,76,False,G7F200,,0,portal_blocked,,,57835,False
+release_200,,deliver,,,,,,,,,,66,False,release_200_r66,BOX_L,False,G7F200,,0,portal_blocked,,,5480,False
+release_200,,deliver,,,,,,,,,,67,False,release_200_r67,BOX_M,False,G7F200,,0,portal_blocked,,,5380,False
+release_200,,deliver,29756,,,,,,,,,68,False,release_200_r68,50,False,G7F200,,2,drive_wheels,,,56630,False
+release_200,,deliver,,,,,,,,,,69,False,release_200_r69,BOX_L,False,G7F200,,0,portal_blocked,,,58630,False
+release_200,,deliver,,,,,,,,,,70,False,release_200_r70,57,True,G7F200,,0,pass,,,63200,False
+release_200,,deliver,,,,,,,,,,71,False,release_200_r71,50,False,G7F200,,0,portal_blocked,,,4545,False
+release_200,,deliver,,,,,,,,,,72,False,release_200_r72,76,False,G7F200,,0,portal_blocked,,,54840,False
+release_245,,deliver,,,,,,,,,,1,True,release_245_r01,50,True,G7F,,0,pass,,,68710,False
+release_245,,deliver,,,,,,,,,,2,True,release_245_r02,42,True,G7F,,0,pass,,,80210,False
+release_245,,deliver,655383,,,,,,,,,3,True,release_245_r03,76,False,G7F,,1,drive_wheels,,,79045,False
+release_245,,deliver,,,,,,,,,,4,True,release_245_r04,38,True,G7F,,0,pass,,,73485,False
+release_245,,deliver,,,,,,,,,,5,True,release_245_r05,BOX_M,True,G7F,,0,pass,,,71640,False
+release_245,,deliver,,True,0,False,,,,,,6,True,release_245_r06,57,False,G7F,,0,no_drop_mark,,,101105,False
+release_245,,deliver,,,,,,,,,,7,True,release_245_r07,BOX_L,True,G7F,,0,pass,,,72945,False
+release_245,,deliver,,,,,,,,,,8,True,release_245_r08,38,True,G7F,,0,pass,,,71330,False
+release_245,,deliver,,,,,,,,,,9,True,release_245_r09,57,False,G7F,,0,request_assistance,,,83160,False
+release_245,,deliver,,,,,,,,,,10,True,release_245_r10,38,True,G7F,,0,pass,,,82540,False
+release_245,,deliver,,,,,,,,,,11,True,release_245_r11,57,True,G7F,,0,pass,,,79635,False
+release_245,,deliver,,,,,,,,,,12,True,release_245_r12,50,True,G7F,,0,pass,,,74595,False
+release_245,259480,deliver,465035,True,0,False,True,0,False,464580,load_interlock,13,True,release_245_r13,76,False,G7F,205100,1,load_shifted,apron_out | align,,23450,True
+release_245,,deliver,,,,,,,,,,14,True,release_245_r14,50,True,G7F,,0,pass,,,74410,False
+release_245,,deliver,,,,,,,,,,15,False,release_245_r15,76,False,G7F,,0,no_drop_mark,,,80250,False
+release_245,,deliver,52804,True,0,False,False,1,False,,drive_wheels,16,True,release_245_r16,BOX_M,False,G7F,51860,1,drive_wheels,,,75105,True
+release_245,,deliver,,True,0,False,,,,,,17,True,release_245_r17,BOX_L,False,G7F,,0,pod_interlock,,,26275,False
+release_245,,deliver,,,,,,,,,,18,True,release_245_r18,BOX_M,True,G7F,,0,pass,,,77275,False
+release_245,411080,deliver,53978,True,0,False,False,1,False,464260,load_interlock,19,True,release_245_r19,BOX_L,False,G7F,53180,1,load_shifted,apron_out | align,,23435,True
+release_245,,deliver,,,,,,,,,,20,True,release_245_r20,42,True,G7F,,0,pass,,,83955,False
+release_245,1320,stop,472390,True,0,False,True,0,False,472000,load_interlock,21,True,release_245_r21,50,False,G7F,470680,1,load_shifted,apron_out | align,,23800,True
+release_245,,stop,319897,,,,,,,,,22,True,release_245_r22,76,False,G7F,,2,frontier_empty,,,38510,False
+release_245,,stop,,,,,,,,,,23,True,release_245_r23,BOX_M,True,G7F,,0,frontier_empty,,,32475,False
+release_245,,stop,,,,,,,,,,24,True,release_245_r24,BOX_L,True,G7F,,0,search_timeout,,,79120,False
+release_245,,stop,,,,,,,,,,25,True,release_245_r25,50,True,G7F,,0,frontier_empty,,,24015,False
+release_245,,stop,,,,,,,,,,26,True,release_245_r26,76,True,G7F,,0,search_timeout,,,82145,False
+release_245,,stop,,,,,,,,,,27,True,release_245_r27,BOX_M,True,G7F,,0,search_timeout,,,40705,False
+release_245,,stop,,,,,,,,,,28,True,release_245_r28,BOX_L,True,G7F,,0,search_timeout,,,86635,False
+release_245,,stop,334618,,,,,,,,,29,True,release_245_r29,50,False,G7F,,6,frontier_empty,,,39740,False
+release_245,,stop,,,,,,,,,,30,True,release_245_r30,76,True,G7F,,0,search_timeout,,,41770,False
+release_245,,stop,,,,,,,,,,31,True,release_245_r31,BOX_M,True,G7F,,0,search_timeout,,,79650,False
+release_245,200,stop,,True,0,False,True,0,False,460740,load_interlock,32,True,release_245_r32,BOX_L,False,G7F,460540,0,load_shifted,apron_out | align,,23255,True
+release_245,0,stop,408893,True,0,False,True,0,False,260380,load_interlock,33,True,release_245_r33,50,False,G7F,260380,3,frontier_empty,descent | exit,True,39320,True
+release_245,,stop,312103,,,,,,,,,34,False,release_245_r34,76,False,G7F,,1,search_timeout,,,40765,False
+release_245,,stop,,,,,,,,,,35,True,release_245_r35,BOX_M,True,G7F,,0,search_timeout,,,79420,False
+release_245,,stop,397406,,,,,,,,,36,True,release_245_r36,BOX_L,False,G7F,,2,frontier_empty,,,37730,False
+release_245,,stop,229434,,,,,,,,,37,True,release_245_r37,50,False,G7F,,2,frontier_empty,,,23670,False
+release_245,,stop,332087,,,,,,,,,38,False,release_245_r38,76,False,G7F,,3,frontier_empty,,,39685,False
+release_245,,stop,,,,,,,,,,39,True,release_245_r39,BOX_M,True,G7F,,0,search_timeout,,,88030,False
+release_245,,stop,,,,,,,,,,40,True,release_245_r40,BOX_L,True,G7F,,0,frontier_empty,,,37675,False
+release_245,,stop,,,,,,,,,,41,True,release_245_r41,50,True,G7F,,0,search_timeout,,,82035,False
+release_245,,stop,,,,,,,,,,42,False,release_245_r42,76,True,G7F,,0,search_timeout,,,80750,False
+release_245,,deliver,,,,,,,,,,43,True,release_245_r43,57,False,G7F,,0,no_drop_mark,,,59750,False
+release_245,,deliver,,,,,,,,,,44,False,release_245_r44,57,False,G7F,,0,portal_blocked,,,3955,False
+release_245,,deliver,,,,,,,,,,45,True,release_245_r45,BOX_M,False,G7F,,0,portal_blocked,,,7830,False
+release_245,,deliver,,,,,,,,,,46,True,release_245_r46,BOX_L,True,G7F,,0,pass,,,61990,False
+release_245,,deliver,,,,,,,,,,47,False,release_245_r47,57,False,G7F,,0,portal_blocked,,,59755,False
+release_245,,deliver,,,,,,,,,,48,False,release_245_r48,50,False,G7F,,0,portal_blocked,,,5320,False
+release_245,,deliver,,,,,,,,,,49,True,release_245_r49,57,False,G7F,,0,portal_blocked,,,4415,False
+release_245,,deliver,,,,,,,,,,50,True,release_245_r50,57,False,G7F,,0,frontier_empty,,,22190,False
+release_245,,deliver,,False,0,True,,,,,,51,True,release_245_r51,76,True,G7F,,0,pass,,,63110,False
+release_245,,deliver,,,,,,,,,,52,True,release_245_r52,57,False,G7F,,0,request_assistance,,,72825,False
+release_245,,deliver,,,,,,,,,,53,True,release_245_r53,57,False,G7F,,0,portal_blocked,,,4085,False
+release_245,,deliver,,,,,,,,,,54,False,release_245_r54,BOX_M,True,G7F,,0,pass,,,59405,False
+release_245,,deliver,,,,,,,,,,55,True,release_245_r55,57,False,G7F,,0,frontier_empty,,,26070,False
+release_245,,deliver,,,,,,,,,,56,False,release_245_r56,57,True,G7F,,0,pass,,,64325,False
+release_245,,deliver,,,,,,,,,,57,True,release_245_r57,BOX_L,False,G7F,,0,portal_blocked,,,4290,False
+release_245,,deliver,,,,,,,,,,58,True,release_245_r58,50,True,G7F,,0,pass,,,62485,False
+release_245,,deliver,,,,,,,,,,59,False,release_245_r59,76,False,G7F,,0,portal_blocked,,,5565,False
+release_245,,deliver,,,,,,,,,,60,False,release_245_r60,BOX_M,False,G7F,,0,portal_blocked,,,4275,False
+release_245,,deliver,,,,,,,,,,61,True,release_245_r61,BOX_L,True,G7F,,0,pass,,,63010,False
+release_245,,deliver,,,,,,,,,,62,False,release_245_r62,57,False,G7F,,0,no_drop_mark,,,82565,False
+release_245,,deliver,,,,,,,,,,63,False,release_245_r63,BOX_M,False,G7F,,0,portal_blocked,,,5510,False
+release_245,,deliver,,,,,,,,,,64,False,release_245_r64,50,True,G7F,,0,pass,,,59405,False
+release_245,,deliver,,,,,,,,,,65,False,release_245_r65,76,False,G7F,,0,portal_blocked,,,57745,False
+release_245,,deliver,,,,,,,,,,66,False,release_245_r66,BOX_L,False,G7F,,0,portal_blocked,,,5480,False
+release_245,,deliver,,,,,,,,,,67,False,release_245_r67,BOX_M,False,G7F,,0,portal_blocked,,,5380,False
+release_245,,deliver,29756,,,,,,,,,68,False,release_245_r68,50,False,G7F,,2,drive_wheels,,,57170,False
+release_245,,deliver,,,,,,,,,,69,False,release_245_r69,BOX_L,False,G7F,,0,portal_blocked,,,55590,False
+release_245,,deliver,,,,,,,,,,70,False,release_245_r70,57,True,G7F,,0,pass,,,62535,False
+release_245,,deliver,,,,,,,,,,71,False,release_245_r71,50,False,G7F,,0,portal_blocked,,,4545,False
+release_245,,deliver,,,,,,,,,,72,False,release_245_r72,76,False,G7F,,0,portal_blocked,,,55580,False
+steering72,,deliver,,,,,,,,,,1,True,steering72_r01,50,True,G7S,,0,pass,,,68515,False
+steering72,,deliver,,,,,,,,,,2,True,steering72_r02,42,True,G7S,,0,pass,,,79390,False
+steering72,,deliver,,,,,,,,,,3,True,steering72_r03,76,True,G7S,,0,pass,,,77060,False
+steering72,,deliver,,,,,,,,,,4,True,steering72_r04,38,True,G7S,,0,pass,,,74180,False
+steering72,,deliver,,,,,,,,,,5,True,steering72_r05,BOX_M,True,G7S,,0,pass,,,72285,False
+steering72,0,deliver,1159787,True,0,False,True,0,False,1159560,load_interlock,6,True,steering72_r06,57,False,G7S,1159560,3335,load_shifted,apron_in | align,True,58180,True
+steering72,,deliver,,,,,,,,,,7,True,steering72_r07,BOX_L,True,G7S,,0,pass,,,73375,False
+steering72,,deliver,,,,,,,,,,8,True,steering72_r08,38,True,G7S,,0,pass,,,71670,False
+steering72,,deliver,,,,,,,,,,9,True,steering72_r09,57,False,G7S,,0,request_assistance,,,87805,False
+steering72,,deliver,,,,,,,,,,10,True,steering72_r10,38,True,G7S,,0,pass,,,82695,False
+steering72,,deliver,,,,,,,,,,11,True,steering72_r11,57,True,G7S,,0,pass,,,78815,False
+steering72,,deliver,138398,,,,,,,,,12,True,steering72_r12,50,False,G7S,,6,drive_wheels,,,74905,False
+steering72,279240,deliver,484672,True,0,False,True,0,False,484340,load_interlock,13,True,steering72_r13,76,False,G7S,205100,33,load_shifted,apron_out | align,,24425,True
+steering72,,deliver,,,,,,,,,,14,True,steering72_r14,50,True,G7S,,0,pass,,,72945,False
+steering72,,deliver,,,,,,,,,,15,True,steering72_r15,76,True,G7S,,0,pass,,,73575,False
+steering72,428160,deliver,52804,True,0,False,False,1,False,480020,load_interlock,16,True,steering72_r16,BOX_M,False,G7S,51860,1,drive_wheels,apron_out | align,,75870,True
+steering72,,deliver,,,,,,,,,,17,True,steering72_r17,BOX_L,True,G7S,,0,pass,,,74480,False
+steering72,,deliver,,,,,,,,,,18,True,steering72_r18,BOX_M,True,G7S,,0,pass,,,77690,False
+steering72,,deliver,53250,True,0,False,,,,,,19,True,steering72_r19,BOX_L,False,G7S,52640,1,drive_wheels,,,70955,False
+steering72,,deliver,,,,,,,,,,20,True,steering72_r20,42,False,G7S,,0,no_drop_mark,,,85065,False
+steering72,80,stop,,True,0,False,True,0,False,492180,load_interlock,21,True,steering72_r21,50,False,G7S,492100,0,load_shifted,apron_out | align,,24815,True
+steering72,,stop,313584,,,,,,,,,22,True,steering72_r22,76,False,G7S,,1,frontier_empty,,,41685,False
+steering72,,stop,,,,,,,,,,23,True,steering72_r23,BOX_M,True,G7S,,0,frontier_empty,,,23795,False
+steering72,,stop,,,,,,,,,,24,True,steering72_r24,BOX_L,True,G7S,,0,search_timeout,,,78720,False
+steering72,,stop,237256,,,,,,,,,25,True,steering72_r25,50,False,G7S,,3,frontier_empty,,,39250,False
+steering72,,stop,,,,,,,,,,26,True,steering72_r26,76,True,G7S,,0,search_timeout,,,81170,False
+steering72,,stop,,,,,,,,,,27,True,steering72_r27,BOX_M,True,G7S,,0,search_timeout,,,40380,False
+steering72,,stop,81150,,,,,,,,,28,True,steering72_r28,BOX_L,False,G7S,,2,search_timeout,,,87035,False
+steering72,,stop,39549,,,,,,,,,29,True,steering72_r29,50,False,G7S,,5,frontier_empty,,,41230,False
+steering72,,stop,242823,,,,,,,,,30,True,steering72_r30,76,False,G7S,,1,search_timeout,,,41205,False
+steering72,,stop,,,,,,,,,,31,True,steering72_r31,BOX_M,True,G7S,,0,search_timeout,,,79810,False
+steering72,,stop,,,,,,,,,,32,True,steering72_r32,BOX_L,True,G7S,,0,search_timeout,,,78565,False
+steering72,,stop,,,,,,,,,,33,True,steering72_r33,50,True,G7S,,0,frontier_empty,,,38495,False
+steering72,,stop,,,,,,,,,,34,True,steering72_r34,76,True,G7S,,0,path_obstructed,,,26140,False
+steering72,,stop,,,,,,,,,,35,True,steering72_r35,BOX_M,True,G7S,,0,search_timeout,,,79000,False
+steering72,,stop,,,,,,,,,,36,True,steering72_r36,BOX_L,True,G7S,,0,frontier_empty,,,38610,False
+steering72,,stop,429464,True,0,False,,,,,,37,True,steering72_r37,50,False,G7S,269000,2,frontier_empty,,,29920,False
+steering72,,stop,510038,,,,,,,,,38,True,steering72_r38,76,False,G7S,,3,frontier_empty,,,41030,False
+steering72,,stop,,,,,,,,,,39,True,steering72_r39,BOX_M,True,G7S,,0,search_timeout,,,88250,False
+steering72,,stop,,,,,,,,,,40,True,steering72_r40,BOX_L,True,G7S,,0,frontier_empty,,,39060,False
+steering72,,stop,,,,,,,,,,41,True,steering72_r41,50,True,G7S,,0,search_timeout,,,81685,False
+steering72,,stop,139077,,,,,,,,,42,True,steering72_r42,76,False,G7S,,1,search_timeout,,,80760,False
+steering72,,deliver,,,,,,,,,,43,True,steering72_r43,57,False,G7S,,0,no_drop_mark,,,57640,False
+steering72,,deliver,,,,,,,,,,44,True,steering72_r44,57,False,G7S,,0,portal_blocked,,,3955,False
+steering72,,deliver,,,,,,,,,,45,True,steering72_r45,BOX_M,False,G7S,,0,portal_blocked,,,7830,False
+steering72,,deliver,233801,,,,,,,,,46,True,steering72_r46,BOX_L,False,G7S,,2,drive_wheels,,,75075,False
+steering72,,deliver,,,,,,,,,,47,True,steering72_r47,57,False,G7S,,0,portal_blocked,,,59230,False
+steering72,,deliver,,,,,,,,,,48,True,steering72_r48,50,False,G7S,,0,portal_blocked,,,5320,False
+steering72,,deliver,,,,,,,,,,49,True,steering72_r49,57,False,G7S,,0,portal_blocked,,,4415,False
+steering72,,deliver,,,,,,,,,,50,True,steering72_r50,57,False,G7S,,0,frontier_empty,,,23865,False
+steering72,,deliver,,,,,,,,,,51,True,steering72_r51,76,False,G7S,,0,portal_blocked,,,56880,False
+steering72,,deliver,,,,,,,,,,52,True,steering72_r52,57,False,G7S,,0,request_assistance,,,72670,False
+steering72,,deliver,,,,,,,,,,53,True,steering72_r53,57,False,G7S,,0,portal_blocked,,,4085,False
+steering72,,deliver,,,,,,,,,,54,True,steering72_r54,BOX_M,True,G7S,,0,pass,,,59495,False
+steering72,,deliver,,,,,,,,,,55,True,steering72_r55,57,False,G7S,,0,frontier_empty,,,26600,False
+steering72,,deliver,,,,,,,,,,56,True,steering72_r56,57,True,G7S,,0,pass,,,63030,False
+steering72,,deliver,,,,,,,,,,57,True,steering72_r57,BOX_L,False,G7S,,0,portal_blocked,,,4290,False
+steering72,,deliver,,,,,,,,,,58,True,steering72_r58,50,False,G7S,,0,portal_blocked,,,55365,False
+steering72,,deliver,,,,,,,,,,59,True,steering72_r59,76,False,G7S,,0,portal_blocked,,,5565,False
+steering72,,deliver,,,,,,,,,,60,True,steering72_r60,BOX_M,False,G7S,,0,portal_blocked,,,4275,False
+steering72,,deliver,,,,,,,,,,61,True,steering72_r61,BOX_L,True,G7S,,0,pass,,,66135,False
+steering72,,deliver,,,,,,,,,,62,True,steering72_r62,57,False,G7S,,0,no_drop_mark,,,82540,False
+steering72,,deliver,,,,,,,,,,63,True,steering72_r63,BOX_M,False,G7S,,0,portal_blocked,,,5510,False
+steering72,,deliver,,True,0,False,False,0,True,,pass,64,True,steering72_r64,50,True,G7S,414800,0,pass,,,58375,True
+steering72,,deliver,,,,,,,,,,65,True,steering72_r65,76,False,G7S,,0,portal_blocked,,,56300,False
+steering72,,deliver,,,,,,,,,,66,True,steering72_r66,BOX_L,False,G7S,,0,portal_blocked,,,5480,False
+steering72,,deliver,,,,,,,,,,67,True,steering72_r67,BOX_M,False,G7S,,0,portal_blocked,,,5380,False
+steering72,,deliver,,,,,,,,,,68,True,steering72_r68,50,True,G7S,,0,pass,,,56100,False
+steering72,,deliver,,,,,,,,,,69,True,steering72_r69,BOX_L,False,G7S,,0,portal_blocked,,,55750,False
+steering72,,deliver,,,,,,,,,,70,True,steering72_r70,57,True,G7S,,0,pass,,,62345,False
+steering72,,deliver,,,,,,,,,,71,True,steering72_r71,50,False,G7S,,0,portal_blocked,,,4545,False
+steering72,,deliver,,,,,,,,,,72,True,steering72_r72,76,False,G7S,,0,portal_blocked,,,61355,False

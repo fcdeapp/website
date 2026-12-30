@@ -1,0 +1,17 @@
+﻿after_ms,before_ms,cleared,gaps,left,new,platform,resolved,right,still
+18.0,60.0,6,6,tape,0,mujoco,0,earlier,6
+0.0,0.0,6,6,tape,0,isaac,0,earlier,6
+0.0,0.0,6,6,axial,0,mujoco,0,early_axial,6
+0.0,0.0,6,6,axial,0,isaac,0,early_axial,6
+0.0,60.0,6,6,tape,0,mujoco,6,axial,6
+0.0,0.0,6,6,tape,0,isaac,0,axial,6
+0.0,18.0,6,6,earlier,0,mujoco,6,early_axial,6
+0.0,0.0,6,6,earlier,0,isaac,0,early_axial,6
+129.0,60.0,6,6,tape,0,mujoco,0,no_side,6
+0.0,0.0,6,6,tape,0,isaac,0,no_side,6
+0.0,60.0,6,6,tape,0,mujoco,6,no_yaw,6
+0.0,0.0,6,6,tape,0,isaac,0,no_yaw,6
+0.0,129.0,6,6,no_side,0,mujoco,6,axial,6
+0.0,0.0,6,6,no_side,0,isaac,0,axial,6
+0.0,0.0,6,6,no_yaw,0,mujoco,0,axial,6
+0.0,0.0,6,6,no_yaw,0,isaac,0,axial,6

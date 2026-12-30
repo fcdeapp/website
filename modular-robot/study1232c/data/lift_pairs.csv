@@ -1,0 +1,13 @@
+﻿board_ms,changed,cm_ms,common,driver_ms,driver_output_ms,factor,fields,first_u_delta,identical,left,max_mm,message_ms,mm_ms,motion_ms,phase_ms,right,rx_ms,sensor_ms,step_ms,tx_ms,u_ms
+,False,,1160,,,scene,,,True,Darwin-G7F-Darwin,0.0,,,,,Darwin-G7F-Linux,,,,,
+,False,,1160,,,controller,,,True,Darwin-G7F-Darwin,0.0,,,,,Darwin-W80-Darwin,,,,,
+12450,True,40324,791,200,,host,range | support | load,0.0,False,Darwin-G7F-Darwin,96.827535,8300,27785,8538,71000,Linux-G7F-Darwin,19020,19000,59800,20000,8400
+,False,,1160,,,controller,,,True,Darwin-G7F-Linux,0.0,,,,,Darwin-W80-Linux,,,,,
+12450,True,40324,791,200,,host,range | support | load,0.0,False,Darwin-G7F-Linux,96.827535,8300,27785,8538,71000,Linux-G7F-Linux,19020,19000,59800,20000,8400
+,False,,1160,,,scene,,,True,Darwin-W80-Darwin,0.0,,,,,Darwin-W80-Linux,,,,,
+12450,False,40324,1160,200,,host,range | support | load,0.0,False,Darwin-W80-Darwin,96.827535,8300,27785,8538,71000,Linux-W80-Darwin,19020,19000,59800,20000,8400
+12450,False,40324,1160,200,,host,range | support | load,0.0,False,Darwin-W80-Linux,96.827535,8300,27785,8538,71000,Linux-W80-Linux,19020,19000,59800,20000,8400
+,False,,791,,,scene,,,True,Linux-G7F-Darwin,0.0,,,,,Linux-G7F-Linux,,,,,
+71800,True,72441,791,73800,,controller,range | rgb | fan | rim | support | reflect | load | spin | swing,1.0,False,Linux-G7F-Darwin,27.566944,71800,72092,71811,,Linux-W80-Darwin,71820,72000,73700,71800,71800
+71800,True,72441,791,73800,,controller,range | rgb | fan | rim | support | reflect | load | spin | swing,1.0,False,Linux-G7F-Linux,27.566944,71800,72092,71811,,Linux-W80-Linux,71820,72000,73700,71800,71800
+,False,,1160,,,scene,,,True,Linux-W80-Darwin,0.0,,,,,Linux-W80-Linux,,,,,

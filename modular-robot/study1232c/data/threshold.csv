@@ -1,0 +1,29 @@
+﻿attack_rad,case,controller,end_m,failures,fault,gap_mm,id,load,loss_ms,margin_mm,met,panel,run_ms,sill_mm,slip_mm,speed,speed_measured
+0.0218,specified,firmware,1.6365625,,park,35,42_firmware_specified,42,0,249.3736581,True,threshold,28000,4.5,0.0200027,0.06,0.0596943
+0,straight,firmware,0.5188168,no_approach | not_across,park,35,42_firmware_straight,42,0,-863.1880645,False,threshold,28000,4.5,0.0109067,0.06,4.44e-05
+-0.0218,mirror,firmware,1.6333725,,park,35,42_firmware_mirror,42,0,246.0321073,True,threshold,28000,4.5,0.0199924,0.06,0.0596922
+0.0218,fast_diagonal,firmware,1.6085401,,park,35,42_firmware_fast_diagonal,42,0,220.9868212,True,threshold,16500,4.5,0.0131302,0.1,0.0995033
+0.0,down,firmware,1.6660242,,park,35,42_firmware_down,42,0,283.9886582,True,threshold,28000,-3.5,0.0176864,0.06,0.0597018
+0.0,flat,firmware,1.665702,,park,35,42_firmware_flat,42,0,283.4451145,True,threshold,28000,0.0,0.0035962,0.06,0.059694
+0.0218,lower_step,firmware,1.6485503,,park,35,42_firmware_lower_step,42,0,261.4107877,True,threshold,28000,3.0,0.0135456,0.06,0.0596883
+0.0218,specified,base,1.5068895,,park,35,42_base_specified,42,0,119.4511365,True,threshold,28000,4.5,0.0214147,0.06,0.0558422
+0,straight,base,0.5193997,no_approach | not_across,park,35,42_base_straight,42,0,-862.5425841,False,threshold,28000,4.5,0.0082722,0.06,0.0002177
+-0.0218,mirror,base,1.5072618,,park,35,42_base_mirror,42,0,119.7062244,True,threshold,28000,4.5,0.0214884,0.06,0.055838
+0.0218,fast_diagonal,base,1.5291584,,park,35,42_base_fast_diagonal,42,0,141.6820693,True,threshold,16500,4.5,0.0137843,0.1,0.0955366
+0.0,down,base,1.5476298,,park,35,42_base_down,42,0,165.628858,True,threshold,28000,-3.5,0.0187949,0.06,0.0558399
+0.0,flat,base,1.5292838,,park,35,42_base_flat,42,0,147.2797272,True,threshold,28000,0.0,0.0035378,0.06,0.0558418
+0.0218,lower_step,base,1.5221679,,park,35,42_base_lower_step,42,0,134.7820191,True,threshold,28000,3.0,0.0142965,0.06,0.0558234
+0.0218,specified,firmware,1.6481227,,park,35,34_firmware_specified,34,0,260.3202362,True,threshold,28000,4.5,0.0211683,0.06,0.0596787
+0,straight,firmware,1.2257,no_approach | not_across,park,35,34_firmware_straight,34,0,-156.3926917,False,threshold,28000,4.5,0.0364144,0.06,0.0001015
+-0.0218,mirror,firmware,1.6456153,,park,35,34_firmware_mirror,34,0,258.149463,True,threshold,28000,4.5,0.0215995,0.06,0.0604089
+0.0218,fast_diagonal,firmware,1.6115154,,park,35,34_firmware_fast_diagonal,34,0,223.1239736,True,threshold,16500,4.5,0.0138941,0.1,0.0976232
+0.0,down,firmware,1.6658647,,park,35,34_firmware_down,34,0,283.4976152,True,threshold,28000,-3.5,0.0156092,0.06,0.0597084
+0.0,flat,firmware,1.6656793,,park,35,34_firmware_flat,34,0,283.6670953,True,threshold,28000,0.0,0.0042921,0.06,0.0596984
+0.0218,lower_step,firmware,1.6522341,,park,35,34_firmware_lower_step,34,0,264.0534897,True,threshold,28000,3.0,0.0149182,0.06,0.0596927
+0.0218,specified,base,1.5083594,,park,35,34_base_specified,34,0,120.1855482,True,threshold,28000,4.5,0.0226156,0.06,0.0558129
+0,straight,base,1.225849,no_approach | not_across,park,35,34_base_straight,34,0,-156.2044233,False,threshold,28000,4.5,0.0339291,0.06,0.0001646
+-0.0218,mirror,base,1.5029261,,park,35,34_base_mirror,34,0,114.6450772,True,threshold,28000,4.5,0.0234013,0.06,0.0558047
+0.0218,fast_diagonal,base,1.5274328,,park,35,34_base_fast_diagonal,34,0,139.1139523,True,threshold,16500,4.5,0.0144379,0.1,0.0957853
+0.0,down,base,1.5466932,,park,35,34_base_down,34,0,164.6692695,True,threshold,28000,-3.5,0.0168651,0.06,0.0558302
+0.0,flat,base,1.5277736,,park,35,34_base_flat,34,0,145.7380835,True,threshold,28000,0.0,0.0043485,0.06,0.0558245
+0.0218,lower_step,base,1.5207465,,park,35,34_base_lower_step,34,0,132.3982295,True,threshold,28000,3.0,0.0158556,0.06,0.0558123

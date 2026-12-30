@@ -1,0 +1,21 @@
+﻿order,arm,src,dst,cargo,met,checks,total,time_s,stage,reason,placement_mm,bad_contacts,wheel_loss_ms,late,missed,first,common,points,tests,accepted,lateral,rides
+4,G7F,bangbae_grand_xi,hannam,세탁기,True,47,47,1469.7,release/released,pass,0.861,0,0,0,,,,,,,,
+4,P8,bangbae_grand_xi,hannam,세탁기,True,47,47,1469.7,release/released,pass,0.861,0,0,0,,,,,,,,
+4,WE245,bangbae_grand_xi,hannam,세탁기,True,47,47,1469.7,release/released,pass,0.861,0,0,0,,,,,,,,
+4,WEP245,bangbae_grand_xi,hannam,세탁기,True,47,47,1469.7,release/released,pass,0.861,0,0,0,,,14697,0,0,0,0,1641 | 12248
+48,G7F,jamsil,olympic,43형 TV,False,19,40,106.4,descent/board,portal_blocked,,0,0,0,phase_order | issued_complete | gate_out | travel_out | width_descent_exit | support_descent_exit | entry_in | gate_in | travel_in | width_ascent_entry | width_ascent_exit | support_ascent_board | support_ascent_exit | gate_raise | gate_lower | floor_profiles | ground_truth_bed | road_to_bed | traversal | placed | crossing_exercised,,,,,,,
+48,P8,jamsil,olympic,43형 TV,True,47,47,1148.8,release/released,pass,1.668,0,0,0,,,,,,,,
+48,WE245,jamsil,olympic,43형 TV,False,19,40,106.4,descent/board,portal_blocked,,0,0,0,phase_order | issued_complete | gate_out | travel_out | width_descent_exit | support_descent_exit | entry_in | gate_in | travel_in | width_ascent_entry | width_ascent_exit | support_ascent_board | support_ascent_exit | gate_raise | gate_lower | floor_profiles | ground_truth_bed | road_to_bed | traversal | placed | crossing_exercised,,,,,,,
+48,WEP245,jamsil,olympic,43형 TV,True,47,47,1148.8,release/released,pass,1.668,0,0,0,,990,990,27058,5,5,0,1158 | 10001
+66,G7F,jamsil,eunma,이사 상자 대 2단,False,19,40,109.6,descent/board,portal_blocked,,0,0,0,phase_order | issued_complete | gate_out | travel_out | width_descent_exit | support_descent_exit | entry_in | gate_in | travel_in | width_ascent_entry | width_ascent_exit | support_ascent_board | support_ascent_exit | gate_raise | gate_lower | floor_profiles | ground_truth_bed | road_to_bed | traversal | placed | crossing_exercised,,,,,,,
+66,P8,jamsil,eunma,이사 상자 대 2단,True,47,47,1225.9,release/released,pass,0.949,0,0,0,,,,,,,,
+66,WE245,jamsil,eunma,이사 상자 대 2단,False,19,40,109.6,descent/board,portal_blocked,,0,0,0,phase_order | issued_complete | gate_out | travel_out | width_descent_exit | support_descent_exit | entry_in | gate_in | travel_in | width_ascent_entry | width_ascent_exit | support_ascent_board | support_ascent_exit | gate_raise | gate_lower | floor_profiles | ground_truth_bed | road_to_bed | traversal | placed | crossing_exercised,,,,,,,
+66,WEP245,jamsil,eunma,이사 상자 대 2단,True,47,47,1225.9,release/released,pass,0.949,0,0,0,,1023,1023,45997,13,11,1,1598 | 10332
+59,G7F,jamsil,apgujeong,책상,False,19,40,111.3,descent/board,portal_blocked,,0,0,0,phase_order | issued_complete | gate_out | travel_out | width_descent_exit | support_descent_exit | entry_in | gate_in | travel_in | width_ascent_entry | width_ascent_exit | support_ascent_board | support_ascent_exit | gate_raise | gate_lower | floor_profiles | ground_truth_bed | road_to_bed | traversal | placed | crossing_exercised,,,,,,,
+59,P8,jamsil,apgujeong,책상,False,43,47,1129.8,destination/no_drop_mark,no_drop_mark,,0,0,0,phase_order | issued_complete | entry_in | placed,,,,,,,
+59,WE245,jamsil,apgujeong,책상,True,47,47,1172.4,release/released,pass,0.975,0,0,0,,,,,,,,
+59,WEP245,jamsil,apgujeong,책상,True,47,47,1172.4,release/released,pass,0.975,0,0,0,,,11724,0,0,0,0,1179 | 9760
+10,G7F,towerpalace,hannam,세탁기,True,47,47,1650.8,release/released,pass,0.814,0,0,0,,,,,,,,
+10,P8,towerpalace,hannam,세탁기,True,47,47,1650.8,release/released,pass,0.814,0,0,0,,,,,,,,
+10,WE245,towerpalace,hannam,세탁기,True,47,47,1650.8,release/released,pass,0.814,0,0,0,,,,,,,,
+10,WEP245,towerpalace,hannam,세탁기,True,47,47,1650.8,release/released,pass,0.814,0,0,0,,,16508,0,0,0,0,2814 | 14091
