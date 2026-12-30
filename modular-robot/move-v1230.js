@@ -1,3 +1,4 @@
+import {separateFloors} from './record-surfaces.js?v=1230surface2';
 // Replays one recorded v1.2.30 or v1.2.32-a run. Every position is a joint coordinate MuJoCo wrote.
 // Furniture, wheel modules and the truck cab are existing models placed on those bodies.
 import * as T from './three.module.min.js';
@@ -10,7 +11,7 @@ import {rollingPod} from './cargo-v1225.js?v=1230final';
 import {sceneFiles} from './scene-input-v1225.js';
 import {unpack,sha256,bindRig,verifyRig} from './record-v1230.js?v=1232a';
 import {exteriorData} from './site-v060.js?v=1230final';
-import {estateLayer} from './estate-v1230.js?v=1230final';
+import {estateLayer} from './estate-v1230.js?v=1230surface2';
 
 const base='/modular-robot/journey/v1230/',truckID='01_porter2_high',cabEnd=2.20;
 const {clamp,lerp}=T.MathUtils;
@@ -113,7 +114,7 @@ function build(view,signal,record,{pod,vehicle,wheels,shell,info,places,lands}){
   // ---- the two estates -------------------------------------------------------
   const estates=places.map((e,i)=>{const land=estateLayer(lands[i],e,e.rooms,[cut,sill]);scene.add(land);return {...e,land}});
   const REACH=18,ends=[new T.Plane(new T.Vector3(0,1,0),1e4),new T.Plane(new T.Vector3(0,-1,0),1e4)],haze=new T.Fog(scene.background,48,125);
-  for(const [body,tag,kind,size,at,turn] of info.shapes){
+  for(const [body,tag,kind,size,at,turn] of separateFloors(info.shapes)){
     if(visible.has(tag))continue;
     const pose={body,at:new T.Vector3(...at),turn:new T.Quaternion(turn[1],turn[2],turn[3],turn[0])};
     if(kind==='mesh'){
