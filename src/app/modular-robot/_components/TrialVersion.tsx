@@ -5,6 +5,9 @@ import s from "./TrialVersion.module.css";
 const versions={
   v1232: ["1.2.32-a","72방향 운반과 앱 제어","72 routes and app control"],
   "v1232-b": ["1.2.32-b","보행자와 상하차","Pedestrians and loading"],
+  "v1232-c": ["1.2.32-c","운반과 제동","Transport and stopping"],
+  "v1232-d": ["1.2.32-d","전원과 승강판 제어","Power and gate control"],
+  v1233: ["1.2.33","진행 중 · 결속과 조향","In progress · restraints and steering"],
   v1231: ["1.2.31","구동 기판과 외피","Drive boards and enclosure"],
   v1230: ["1.2.30","파워게이트 이사","Power-gate moves"],
   v1225: ["1.2.25","자율 운반","Autonomous moves"],

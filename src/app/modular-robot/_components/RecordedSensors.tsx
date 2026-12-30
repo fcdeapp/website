@@ -70,7 +70,7 @@ export default function RecordedSensors({asset,time,en}:{asset:string;time:numbe
   const [data,set]=useState<ReturnType<typeof decode>>(),[error,fail]=useState(false);
   useEffect(()=>{
     const ctrl=new AbortController();
-    const path="/modular-robot/study-v126.js?v=1210";
+    const path="/modular-robot/study-v126.js?v=1230final";
     const [study,name,slot]=asset.split("/");
     const url=study==="study1210"
       ?`/modular-robot/journey/v1210/obs-${name}.bin`

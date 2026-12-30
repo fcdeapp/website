@@ -70,7 +70,7 @@ test('every published replay is one intact MuJoCo recording with the correct sou
   console.log('Replay checks', {count,maxMetres,maxRadians});
 });
 
-test('all 936 preflight combinations and original lift sizes are kept distinct from replay outcomes',()=>{
+test('all 936 preflight combinations and final lift sizes are kept distinct from replay outcomes',()=>{
   const {limits,status,counts}=study.preflight;
   const rows=Object.values(status).flatMap(row=>Object.values(row));
   assert.equal(rows.length,936);
@@ -99,7 +99,7 @@ test('all 936 preflight combinations and original lift sizes are kept distinct f
       if(door!==expected.door||depth!==expected.depth||width!==expected.width)differences++;
     });
   }
-  assert.equal(differences,28);
+  assert.equal(differences,0);
 });
 
 test('crossing pilots and driver rechecks have their own denominators, as do both physics engines',()=>{
@@ -165,11 +165,11 @@ test('v1.2.31 displays a cost estimate, project renders and virtual checks only'
   assert.equal(hashes.size,files.length+frames.length);
 });
 
-test('the final app orders play independently of the original 72 routes',async()=>{
+test('the final app orders play independently of the final 72 routes',async()=>{
   const {decode,verifyRig}=await import(path.join(pub,'record-v1230.js'));
   const dir=path.join(pub,'journey/orders-v1232a');
   const orders=require('../_data/orders1232a.json');
-  assert.notEqual(orders.source,release.source);
+  assert.equal(orders.source,release.source);
   assert.deepEqual(fs.readdirSync(dir).filter(n=>!n.startsWith('.')).sort(),['order-complete.bin','order-moving.bin']);
   for(const id of ['moving','complete']){
     const {run,events,requests,missed,kg,units}=orders[id];
@@ -249,13 +249,13 @@ test('the lift, steer and drive readouts match 37 distinct keyed Blender poses',
 test('all 3D entry points use the same edition-aware recording viewer',()=>{
   for(const file of ['_components/Journey.tsx','_components/Products.tsx','_components/sceneModule.ts','research/FullMove3DLab.tsx']){
     const code=fs.readFileSync(path.resolve(__dirname,'..',file),'utf8');
-    assert.ok(code.includes('/modular-robot/journey-viewer.js?v=1232a'),file);
+    assert.ok(code.includes('/modular-robot/journey-viewer.js?v=1230final'),file);
   }
   const manifest=require(path.join(pub,'journey/v1225/release.json'));
   const file=fs.readFileSync(path.join(pub,'journey-viewer.js'));
   assert.equal(manifest.files['journey-viewer.js'].sha256,hash(file));
   assert.equal(manifest.files['journey-viewer.js'].bytes,file.length);
-  assert.ok(file.includes('move-v1230.js?v=1232a'));
+  assert.ok(file.includes('move-v1230.js?v=1230final'));
 });
 
 test('paired controller trials count only matched conditions, independently of Linux reruns',()=>{
@@ -292,7 +292,53 @@ test('braking offsets stay tied to eight original tracks and separate from drive
   assert.equal(study.groups.whole.recorded,72);
   const paired=study.coupled.conditions;
   assert.equal(paired.reduce((n,c)=>n+c.planned,0),56);
-  assert.equal(paired.reduce((n,c)=>n+c.received,0),39);
-  assert.equal(paired.reduce((n,c)=>n+c.passed,0),36);
-  assert.equal(paired.reduce((n,c)=>n+c.contact,0),1);
+  assert.equal(paired.reduce((n,c)=>n+c.received,0),56);
+  assert.equal(paired.reduce((n,c)=>n+c.passed,0),51);
+  assert.equal(paired.reduce((n,c)=>n+c.contact,0),2);
+});
+
+test('qualification uses one timeline per order and never fills in a missing stage or range observation',async()=>{
+  const {chaptersOf}=await import(path.join(pub,'move-v1230.js'));
+  const {decode}=await import(path.join(pub,'record-v1230.js'));
+  assert.equal(release.source,'0426fe5d4ddc358eb58ecd3456cfeb780536cce5e83c63ba6d8c6ae485a42f1d');
+  const endings={};
+  let ranges=0;
+  for(const r of release.runs){
+    const raw=zlib.gunzipSync(fs.readFileSync(path.join(assets,r.record+'.bin')));
+    const {info,sector,cloud}=decode(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength));
+    assert.equal(info.count,info.frames+1);
+    assert.equal(info.period,.1);
+    assert.equal(r.rangeSamples,sector.samples);
+    if(r.rangeSamples){
+      ranges++;
+      assert.equal(r.rangeSamples,Math.ceil(info.frames/info.scan));
+    }else assert.equal(cloud.frame.length,0);
+    const timeline=chaptersOf(info);
+    const actions=timeline.map(c=>c.action);
+    assert.equal(new Set(actions).size,actions.length);
+    assert.ok(timeline.every(c=>c.seconds>0&&c.time>=0&&c.time<info.seconds));
+    const end=actions.at(-1);
+    endings[end]=(endings[end]||0)+1;
+    if(r.verdict==='delivered'){
+      assert.deepEqual(actions.slice(-13),['gate_down','leave_bed','lower','descend','to_entrance','lift_up','board_up','ride_up','leave_up','home_in','place','deposit','unseat']);
+    }else{
+      assert.ok(!actions.includes('deposit'));
+      assert.equal(end,r.stage.startsWith('staging/')?'to_staging':'to_entrance');
+    }
+  }
+  assert.deepEqual(endings,{unseat:50,to_entrance:10,to_staging:12});
+  assert.equal(ranges,7);
+});
+
+test('additional screening is load-specific and only matched records enter the comparison',()=>{
+  const e=require('../_data/progress1233.json');
+  assert.deepEqual(Object.keys(e.eligible).sort(),release.runs.map(key).sort());
+  assert.equal(Object.values(e.eligible).flat().length,62);
+  const accepted=release.runs.filter(r=>e.eligible[key(r)].includes(r.load));
+  assert.equal(accepted.length,9);
+  assert.deepEqual(e.desk,{g7f:"drive_wheels",window:"pass",limit:"load_check_interrupted"});
+  assert.equal(e.normal,accepted.length);
+  assert.equal(e.face,accepted.length);
+  assert.ok(Object.keys(e.paired).every(k=>accepted.some(r=>r.record===k)));
+  assert.equal(Object.keys(e.paired).length,6);
 });

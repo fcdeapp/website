@@ -1,6 +1,7 @@
 "use client";
 
 import {sceneModule} from "./sceneModule";
+import siteDisplay from "../_data/sites-display.json";
 import routeLimits from "../_data/routes060.json";
 import {getSeries,latest,routeData,runOf,type Edition,type Place} from "../_data/moveSeries";
 import {createElement,useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from "react";
@@ -17,7 +18,7 @@ import v from "./shipment.module.css";
 type Pair={from:string;to:string};
 type Shift={seconds:number;sill_margin_mm:number;end_margin_mm:number;side_margin_mm:number;drift_mm:number;hoist_n:number;min_wheel_n:number;travel_m:number};
 export type Load={id:string;ko:string;en:string;kg:number;total:number;assumed:boolean;size:number[];frame:number[];refused:Record<string,string[]>};
-export type Run={expected?:"stop"|"deliver"|"operator";matched?:boolean;src:string;dst:string;load:string;place?:[string,string];record:string;digest:string;bytes:number;seconds:number;verdict:"delivered"|"stopped"|"failed";reason:string;stage:string;
+export type Run={rangeSamples?:number;expected?:"stop"|"deliver"|"operator";matched?:boolean;src:string;dst:string;load:string;place?:[string,string];record:string;digest:string;bytes:number;seconds:number;verdict:"delivered"|"stopped"|"failed";reason:string;stage:string;
   bad_contacts:number|null;wheel_loss_ms:number|null;slip_mm:number|null;tilt_relative_deg:number|null;drive_peak_nm:number|null;placement_mm:number|null;placement_deg:number|null;
   actor_gap_mm:number|null;replans:number|null;lift_margins_mm:Record<string,number[]>|null;gate:{raise:Shift|null;lower:Shift|null};holds:Record<string,number>};
 type Chapter={action:string;time:number;seconds:number};
@@ -28,7 +29,7 @@ type Info={duration:number;chapters:Chapter[];cautions:[number,string][];statusA
 export const loads=getSeries("1.2.30").loads;
 const label=(key:string,en:boolean)=>names[key]?.[en?1:0]??"";
 const clock=(n:number)=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
-const span=(n:number,en:boolean)=>en?Math.floor(n/60)+" min "+Math.round(n%60)+" s":Math.floor(n/60)+"분 "+Math.round(n%60)+"초";
+const span=(n:number,en:boolean)=>en?Math.floor(n/60)+" min "+Math.floor(n%60)+" s":Math.floor(n/60)+"분 "+Math.floor(n%60)+"초";
 
 
 const labels:Record<string,[string,string]>={
@@ -53,15 +54,18 @@ const labels:Record<string,[string,string]>={
   leave_bed:["적재함에서 플랫폼으로","Bed to platform"],
   lower:["플랫폼 하강","Platform lowers"],
   descend:["지면으로 내려오기","Down to the ground"],
-  to_entrance:["공동현관으로 이동","To the entrance"],
-  lift_up:["승강기 탑승","Board the lift"],
+  to_entrance:["단지 진입 · 공동현관 접근","Arrival grounds · approach entrance"],
+  lift_up:["승강기 호출 준비","Approach the lift"],
+  board_up:["승강기 탑승","Board the lift"],
   ride_up:["목적층으로 상승","Ride up"],
   leave_up:["승강기 하차","Leave the lift"],
   home_in:["도착 세대 안 주행","Into the new home"],
-  place:["내려놓기","Set down"],
+  place:["배치 방향 맞추기","Align for placement"],
+  deposit:["짐 내려놓기","Set down"],
+  unseat:["받침 분리","Release supports"],
 };
 const caption=(a:string,en:boolean)=>labels[a]?.[en?1:0]??a;
-const arrival=new Set(["unfold","unstrap","gate_down","leave_bed","lower","descend","to_entrance","lift_up","ride_up","leave_up","home_in","place"]);
+const arrival=new Set(["unfold","unstrap","gate_down","leave_bed","lower","descend","to_entrance","lift_up","board_up","ride_up","leave_up","home_in","place","deposit","unseat"]);
 const gateSteps=new Set(["gate_up","climb","raise","cross","gate_down","leave_bed","lower","descend"]);
 const cautionText:Record<string,[string,string]>={
   vulnerable_user:["사람 감지 · 정지","Person detected · stopped"],
@@ -159,6 +163,8 @@ export function RecordNotes({en,from,to,load,edition}:Pair&{en:boolean;load:Load
       <p><b>{t("MuJoCo 물리 시뮬레이션 기록입니다","MuJoCo physics simulation record")}</b> · v{edition}. {t("모의 센서 입력과 출발 전 설정을 바탕으로 경로를 정했습니다. 실물 로봇으로 운반한 기록은 아직 없습니다.","Navigation used simulated sensor observations and pre-trip settings. No physical robot has carried a load yet.")}</p>
       <p>{t("출발은 이용자가 짐을 운반틀에 싣고 묶은 상태입니다. 무거운 가구를 운반틀에 올리고 내리는 작업은 시험에 포함하지 않았습니다. 적재함 고정끈과 차량 운전은 사람이 맡습니다.","Each run starts with the load already strapped to the frame. Lifting heavy furniture onto or off the frame was not tested. A person drives and straps the load in the truck.")}</p>
       <p>{t("파워게이트는 1톤 트럭용 수직형(허용 600 kg, 발판 810 + 730 mm)을 기준으로 했습니다. 로봇이 알맞게 타도록 진입 발판과 적재함 끝 경사판을 더했습니다. 두 부품은 실물 제작 전입니다.","The gate follows a vertical 1-ton truck gate rated 600 kg with an 810 + 730 mm platform. An entry plate and a bevelled sill plate were added. Neither part has been built.")}</p>
+      {run&&edition===latest&&<p>{t("최종판의 한 운행에서 기록한 자세와 명령을 재생합니다. 단지 외관은 배경이며 충돌 판정에는 당시 시험 모형을 썼습니다.","Poses and commands come from one final run. The estate exterior is a backdrop. Collision checks used the original trial geometry.")}
+        {run.rangeSamples===0&&t(" 이 운행은 거리 센서 원본이 없어 감지선을 표시하지 않습니다."," This run has no archived range packets, so its sensor rays are hidden.")}</p>}
       {run&&<p data-run-metrics>{t("총 시간","Total")} {span(run.seconds,en)} · {t("의도하지 않은 접촉","Unintended contacts")} {run.bad_contacts??"—"} · {t("짐 미끄러짐","Load slip")} {value(run.slip_mm,"mm",2)} · {t("최대 바퀴 토크","Peak wheel torque")} {value(run.drive_peak_nm,"N·m",2)} · {t("경로 재계산","Replans")} {run.replans??"—"}
         {run.gate.raise&&<><br/>{t("파워게이트 상승","Gate up")} {run.gate.raise.seconds} s, {run.gate.raise.hoist_n.toFixed(0)} N{run.gate.lower&&<> · {t("하강","down")} {run.gate.lower.seconds} s, {run.gate.lower.hoist_n.toFixed(0)} N</>}</>}
         {run.placement_mm!==null&&<><br/>{t("내려놓은 위치 오차","Placement error")} {value(run.placement_mm,"mm")}</>}
@@ -167,6 +173,7 @@ export function RecordNotes({en,from,to,load,edition}:Pair&{en:boolean;load:Load
       {trial&&<p>{t("이 기록의 운반틀과 짐","Simulated carrier and load")} {trial.kg} kg. {t("아래 치수는 사전 점검표 기준입니다. 대표 출입구를 쓴 구간은 실제 시험 모형의 승강기와 다를 수 있습니다.","The dimensions below are for preflight. Lifts on routes with representative entrances may differ in the recorded scene.")}</p>}
       {[from,to].map((site,i)=>site&&lifts[site]?<p key={site}>{i?t("도착","Arrival"):t("출발","Departure")} · {label(site,en)} · {t("승강기 문","Lift door")} {lifts[site].door} × {lifts[site].head} mm · {t("카 내부","Cabin")} {lifts[site].width} × {lifts[site].depth} mm<br/>
         {trial&&<>{t("재생 모형의 문 폭 · 내부 폭 × 깊이","Replay door width · cab width × depth")} {trial.lifts[i][0]} · {trial.lifts[i][2]} × {trial.lifts[i][1]} mm<br/></>}
+        {trial&&<>{t("단지 외관","Exterior")} v{siteDisplay.sites[site as keyof typeof siteDisplay.sites].version}<br/></>}
         <span data-move-evidence-site={site}>{routeLimits[site as keyof typeof routeLimits][Number(en)]}</span></p>:null)}
       {run?.place?<>
         <p>{t("건물 위치, 현관 앞 지면과 장애물은 단지 3D 모델에서, 승강기 문과 카 크기는 한국승강기안전공단 등록 자료에서, 세대 안은 평면도에서 가져왔습니다. 두 단지 사이의 도로는 100 m 안팎의 시험 도로입니다. 현장에서 잰 값은 없습니다.","Building position, the ground and obstacles in front of the entrance come from the estate’s 3D model, lift door and car sizes from the Korea Elevator Safety Agency register, and the home from its floor plan. The road between the two estates is a test road of about 100 m. Nothing was measured on site.")}</p>

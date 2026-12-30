@@ -3,17 +3,17 @@
   "surveyed": false,
   "sites": {
     "eunma": {
-      "asset": "site-v071-eunma",
-      "assetSha256": "cf013b843b571e9e4a815d3534f33307be594989baa553d6cc313c338e7880f3",
-      "triangles": 610317,
-      "bytes": 4604220,
-      "sourceSha256": "a498c8fc9ce9bc9a105ed44b1cffbad6e04680be569c6a3eecf78e24dbf4696e",
-      "sourceTriangles": 9324467,
+      "asset": "site-v0711-eunma",
+      "assetSha256": "20436f820d05c1ae94b2caf34673a1b12af507cf8f9bbe99f6426edcdfa237c4",
+      "triangles": 610553,
+      "bytes": 4607464,
+      "sourceSha256": "e62b2d42eea0aa85ff97d70289cde6c3d5ef81cb634158758dfdc25ac30930ce",
+      "sourceTriangles": 9337676,
       "street": {
-        "asset": "site-v071-eunma_street",
-        "assetSha256": "bd438e69542e74c97f60a563f05df711695ce44ddee6f21e08ada8810cf4c684",
+        "asset": "site-v0711-eunma_street",
+        "assetSha256": "e3d28d406ea4bb143e0b9eba6ffd613b35cdbd7be642965336c8403effbe3ddc",
         "triangles": 180704,
-        "bytes": 2318729,
+        "bytes": 2318733,
         "target": [
           -197.2,
           -139.0,
@@ -23,20 +23,20 @@
         "elevation": 0.165,
         "distance": 14.2
       },
-      "version": "0.7.1"
+      "version": "0.7.11"
     },
     "onebailey": {
-      "asset": "site-v071-onebailey",
-      "assetSha256": "1bd032c0f9a5571eb990ab64ddc4bac222bef4b2f361fff5d6f5fdbe6f4f7fb6",
-      "triangles": 425884,
-      "bytes": 2958862,
-      "sourceSha256": "fd695fc3c9b815b8e1291df3075fa47394b8306e16d221530e1169a18a03fa64",
-      "sourceTriangles": 2682673,
+      "asset": "site-v0711-onebailey",
+      "assetSha256": "83d8fe5e6d6eaef57516393462d38920208d461a05e785670a420c8640bc4529",
+      "triangles": 428454,
+      "bytes": 2982074,
+      "sourceSha256": "92ce18a0dff287ddf337bdb568e5e73f54816e964d6b9e378bda50866b04ae8d",
+      "sourceTriangles": 2683687,
       "street": {
-        "asset": "site-v071-onebailey_street",
-        "assetSha256": "8d218fcc71b710a922a6b06d12b98f28ec4f7a59ca94d1b3e47258af3c244639",
-        "triangles": 245973,
-        "bytes": 2527146,
+        "asset": "site-v0711-onebailey_street",
+        "assetSha256": "dea62ffeae27e09d86b4cc3865da4eef1fae1bd379f8aa8aebb0eede04d1591b",
+        "triangles": 245923,
+        "bytes": 2526109,
         "target": [
           -95.0,
           -125.0,
@@ -46,20 +46,20 @@
         "elevation": 0.24,
         "distance": 37
       },
-      "version": "0.7.1"
+      "version": "0.7.11"
     },
     "olympic": {
-      "asset": "site-v071-olympic",
-      "assetSha256": "01e0011f876e9decf970ed809d889e315682070d1cce9d23b2b75838de3abdb5",
-      "triangles": 370985,
-      "bytes": 3455557,
-      "sourceSha256": "defd59274dd80f9ed4691b927927100e839e47c3a930918efe552d84211078b2",
-      "sourceTriangles": 5694253,
+      "asset": "site-v0711-olympic",
+      "assetSha256": "11da62ffe8399ca45fdb5fe658a30e87fa60a83da76e81ffc88e6a89faf7d9ac",
+      "triangles": 327461,
+      "bytes": 2877414,
+      "sourceSha256": "d008bdaca821f1b22eb3bc3c97f266e9347095303efb57e2298447b83ba2fc4c",
+      "sourceTriangles": 5255363,
       "street": {
-        "asset": "site-v071-olympic_street",
-        "assetSha256": "3988430ef7bb3edde33236ded530cf07d2c1b8f83fe96dccffc03fa1cf38dea9",
-        "triangles": 226970,
-        "bytes": 3786829,
+        "asset": "site-v0711-olympic_street",
+        "assetSha256": "9075f043e522b8b9da47eb808a5537991d28aeebe69a79a0ae16d754c9641235",
+        "triangles": 225301,
+        "bytes": 3780599,
         "target": [
           -152.0,
           -65.0,
@@ -69,20 +69,20 @@
         "elevation": 0.25,
         "distance": 47
       },
-      "version": "0.7.1"
+      "version": "0.7.11"
     },
     "towerpalace": {
-      "asset": "site-v071-towerpalace",
-      "assetSha256": "62a09a484e7582ea81bfe8c141297dd481bda2d1304a0f47c6706670a0f36f29",
-      "triangles": 225007,
-      "bytes": 1767455,
-      "sourceSha256": "4f8c7d031c9971d8d7c9c6210a61e8cffa1a1b95c3cb0687eddf91b81e033182",
-      "sourceTriangles": 2580003,
+      "asset": "site-v0711-towerpalace",
+      "assetSha256": "01c943e394c94ad1bd935e1491a70c79136fa31877443784245581cc177040ce",
+      "triangles": 229765,
+      "bytes": 1829294,
+      "sourceSha256": "c69003d91fe8a0742abd5c244b4512398a8bf03de5f002040c74181bffe6f17c",
+      "sourceTriangles": 2584066,
       "street": {
-        "asset": "site-v071-towerpalace_street",
-        "assetSha256": "6748fa1cad3cba7ef43d3a65a168cf0fbd169bcfcff7c4946699a666fc529ac1",
-        "triangles": 411537,
-        "bytes": 5210806,
+        "asset": "site-v0711-towerpalace_street",
+        "assetSha256": "127c46549c9729ae630d289cdc53a3b68d66d2ce74f5bc6c23ca9ad793dc0a54",
+        "triangles": 422493,
+        "bytes": 5459875,
         "target": [
           -73.0,
           56.0,
@@ -92,20 +92,20 @@
         "elevation": 0.21,
         "distance": 46
       },
-      "version": "0.7.1"
+      "version": "0.7.11"
     },
     "hannam": {
-      "asset": "site-v071-hannam",
-      "assetSha256": "a3fef537d475a7c6dbd8fa3509777c59adbca5272a5ff86de3138673e7943790",
-      "triangles": 214446,
-      "bytes": 1952041,
-      "sourceSha256": "a76d6e45763ac7dd32b85461f7d066a20875fa269e6e9f2771c4180442e0c0db",
-      "sourceTriangles": 1024458,
+      "asset": "site-v0711-hannam",
+      "assetSha256": "9b52d22f75dc375d9bc26be56f4002767546f73074e66898156cf1c111061365",
+      "triangles": 212704,
+      "bytes": 1920129,
+      "sourceSha256": "fa561a46f1122eccd677baac9a97d5412d5c1afa96075374ed0621ae1729f2a2",
+      "sourceTriangles": 1235692,
       "street": {
-        "asset": "site-v071-hannam_street",
-        "assetSha256": "5ae415a6e3caafbc273a20cebea23812508df322ca9b680fe298e569e1242876",
-        "triangles": 50398,
-        "bytes": 496062,
+        "asset": "site-v0711-hannam_street",
+        "assetSha256": "efb35cf683aa03ed7dbf63741107306d5a3b1e2852ebd2c9df0f605beac43cf3",
+        "triangles": 212552,
+        "bytes": 2798345,
         "target": [
           230,
           -10,
@@ -115,20 +115,20 @@
         "elevation": 0.22,
         "distance": 50
       },
-      "version": "0.7.1"
+      "version": "0.7.11"
     },
     "apgujeong": {
-      "asset": "site-v071-apgujeong",
-      "assetSha256": "987e25d9513ea2cd5afcb0d435f3fd70fbc1cb123c3a42d518555650aa13bb44",
-      "triangles": 272449,
-      "bytes": 1667122,
-      "sourceSha256": "0e39148340e5bcb1a66bf5724cfecf4d39c494a8d9ae6047008f226ed011d7c9",
-      "sourceTriangles": 4333253,
+      "asset": "site-v0711-apgujeong",
+      "assetSha256": "ed00c5758489456419450a9d86d034d8d68ebed84d542425463abeba945f7149",
+      "triangles": 259721,
+      "bytes": 1637290,
+      "sourceSha256": "8a80e8981d0d14af1b2859928f70ca043ea20edfd9723049aaf88cf4653d4b8d",
+      "sourceTriangles": 6362783,
       "street": {
-        "asset": "site-v071-apgujeong_street",
-        "assetSha256": "22417dfc1c4609f91e796d4c9a69c6bc3262d3081ec2366abfc074b61bd5b9f0",
-        "triangles": 288955,
-        "bytes": 2210896,
+        "asset": "site-v0711-apgujeong_street",
+        "assetSha256": "baf7dc959fecf19c88b6f3d7f3104cfba35612e682b8f146c2d1e218197143e2",
+        "triangles": 378358,
+        "bytes": 3867831,
         "target": [
           161.0,
           -58.0,
@@ -138,20 +138,20 @@
         "elevation": 0.17,
         "distance": 26
       },
-      "version": "0.7.1"
+      "version": "0.7.11"
     },
     "mokdong": {
-      "asset": "site-v071-mokdong",
-      "assetSha256": "a30d41ee0e5b97dcb2681cc5fbbdc15f47a0c825c0ad3adb2df23764d19fabc0",
-      "triangles": 128342,
-      "bytes": 1361898,
-      "sourceSha256": "2213e1b889ed27818f2a7669ef8035bfca6d324a645c30ec586ef2cfb187c8de",
-      "sourceTriangles": 1253945,
+      "asset": "site-v0711-mokdong",
+      "assetSha256": "18ea3af584f52a639eb08116071bc594780c146bbe07ac3f6335d5e45b9b5055",
+      "triangles": 129698,
+      "bytes": 1397515,
+      "sourceSha256": "84c071b28303d04cd4ffca0bc388f0c4ddb8e3763715402459c591addc5c58d8",
+      "sourceTriangles": 1264538,
       "street": {
-        "asset": "site-v071-mokdong_street",
-        "assetSha256": "29167e39edccdeec0bbd50f732854926c8860c5f094cbf2a9aa9e2beb85852a0",
-        "triangles": 200794,
-        "bytes": 2539215,
+        "asset": "site-v0711-mokdong_street",
+        "assetSha256": "0b79b1b9b3924959cc0fed6e87c11d9ac4929dcea90b7494a2e9d60741d04664",
+        "triangles": 201653,
+        "bytes": 2547934,
         "target": [
           237.0,
           -13.0,
@@ -161,20 +161,20 @@
         "elevation": 0.18,
         "distance": 33
       },
-      "version": "0.7.1"
+      "version": "0.7.11"
     },
     "jamsil": {
-      "asset": "site-v071-jamsil",
-      "assetSha256": "de90177bed791525aecf277497a370989bc96c82b618deb607c4bef8b199b39d",
-      "triangles": 119365,
-      "bytes": 1084498,
-      "sourceSha256": "cd8fc17f8b252a844084dc3b969f7e8d8e4842d34a0def75953f81fb3e6bace2",
-      "sourceTriangles": 1027035,
+      "asset": "site-v0711-jamsil",
+      "assetSha256": "62433cc3627d139ae639e7702e60ab36854d92ad9616f62029f00bc68f822c99",
+      "triangles": 119411,
+      "bytes": 1087364,
+      "sourceSha256": "3febbf3efe1c16a1574ef12b7cf6c16352657cf813b6549445eb6d99b9e1caa8",
+      "sourceTriangles": 1027683,
       "street": {
-        "asset": "site-v071-jamsil_street",
-        "assetSha256": "100300d855637c81cdedbf2de9ef73619aefdc02dd06953c9fa8faa43a792d02",
+        "asset": "site-v0711-jamsil_street",
+        "assetSha256": "6b1bde0bc3bddf865e8e5077a232c7d6b4a67f74af1e09a9fd8b306cc3b5a820",
         "triangles": 54351,
-        "bytes": 656756,
+        "bytes": 657031,
         "target": [
           363.0,
           -44.0,
@@ -184,20 +184,20 @@
         "elevation": 0.158,
         "distance": 19.4
       },
-      "version": "0.7.1"
+      "version": "0.7.11"
     },
     "bangbae_grand_xi": {
-      "asset": "site-v071-bangbae_grand_xi",
-      "assetSha256": "f9e503de91223ce3da9f7fe38f8cc13416cd0ad58c8a0f548dd3836ac7441ff0",
-      "triangles": 333612,
-      "bytes": 2694246,
-      "sourceSha256": "65d31fdf7dead565c2f1b95fd8e93363a389d54b5eaee47a65bb72bd5b838b7f",
-      "sourceTriangles": 7512199,
+      "asset": "site-v0714-bangbae_grand_xi",
+      "assetSha256": "a729232523bb5a1b48e9be548bcca3858e3588845e6984017ca99b2d8964baf5",
+      "triangles": 333604,
+      "bytes": 2696917,
+      "sourceSha256": "37c14c257df23db72f9060a0a305fe115340503b37a40c40a9542741d063e0a5",
+      "sourceTriangles": 7548646,
       "street": {
-        "asset": "site-v071-bangbae_grand_xi_street",
-        "assetSha256": "ce4e45a8a6af069aa63e3a6f0977c272aab2a0637b68c572c689ff50ad9d5744",
-        "triangles": 399997,
-        "bytes": 4795999,
+        "asset": "site-v0714-bangbae_grand_xi_street",
+        "assetSha256": "db17129ec765fd56ad0e4fc23bceccfcadace9d1652048fcfa51e86bb575c9e3",
+        "triangles": 404842,
+        "bytes": 4842550,
         "target": [
           86.0,
           68.0,
@@ -207,7 +207,7 @@
         "elevation": 0.17,
         "distance": 22
       },
-      "version": "0.7.1"
+      "version": "0.7.14"
     }
   }
 }

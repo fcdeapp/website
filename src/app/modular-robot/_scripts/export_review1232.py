@@ -13,7 +13,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parents[1]/'_data'
 A = Path('study1232a').resolve()
 B = Path('study1232b/artifacts').resolve()
-sys.path.insert(0, str(A))
+sys.path.insert(0, str(A/'final'))
 import run
 
 
@@ -52,7 +52,7 @@ def coverage():
     result = {}
     actual = {}
     for group in ('whole','people','rough','link','stops','gate_faults'):
-        root = A/'runs/coverage'/group
+        root = A/'runs/qualification'/group
         spec = run.load(root, False)
         if spec['version'] != '1.2.32-a' or spec['source_sha256'] != SOURCE:
             raise ValueError('Mixed coverage')
@@ -261,7 +261,7 @@ def controllers():
     return dict(asOf=date.strftime('%Y-%m-%d %H:%M'), rows=data, paired=paired())
 
 
-SOURCE = 'dd26bb2fc8e83d78b92d10b7efef8e27d9c98e01266edbd5a057e4dd2553f5b9'
+SOURCE = '0426fe5d4ddc358eb58ecd3456cfeb780536cce5e83c63ba6d8c6ae485a42f1d'
 if __name__ == '__main__':
     if not __debug__ or run.stamp() != SOURCE:
         raise ValueError('Frozen edition required')

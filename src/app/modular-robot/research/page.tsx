@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ResearchWorkbench from "./ResearchWorkbench";
 
 const title = "들소 연구 기록 | DEULSO ROBOTICS";
-const description = "들소 v1.2.32-a와 v1.2.32-b의 72방향 운반 기록, 보행자 횡단, 파워게이트와 통신 중단 시험 결과를 살펴보세요. 수치는 모형에서 얻은 값입니다.";
+const description = "들소 v1.2.32-a 최종판의 9개 단지 72방향 운반 기록과 앱 주문을 재생하고 B·C·D의 결속·고장·전원 시험 및 v1.2.33 진행 상황을 확인하세요. 모두 모의시험 결과입니다.";
 const url = "https://website.fcde.app/modular-robot/research";
 const image = "/modular-robot/hardware-v1231/robot.webp";
 

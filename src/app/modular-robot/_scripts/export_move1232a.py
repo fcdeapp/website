@@ -13,9 +13,6 @@ import sys
 import tempfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from contextlib import contextmanager
-from unittest.mock import patch
-import numpy as np
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -23,13 +20,13 @@ DATA = HERE.parents[1] / '_data'
 OUT = HERE.parents[4] / 'public/modular-robot/journey/v1232a'
 ROOT = Path.cwd().resolve()
 STUDY = ROOT / 'study1232a'
-BATCH = STUDY / 'runs/coverage/whole'
+BATCH = STUDY / 'runs/qualification/whole'
 VERSION = '1.2.32-a'
-SOURCE = 'dd26bb2fc8e83d78b92d10b7efef8e27d9c98e01266edbd5a057e4dd2553f5b9'
+SOURCE = '0426fe5d4ddc358eb58ecd3456cfeb780536cce5e83c63ba6d8c6ae485a42f1d'
 
 # Import the scene from the recorded edition. The encoder in the parent study
 # prepends its own world/nav paths; do not let those reach lazy scene imports.
-sys.path[:0] = [str(STUDY), str(STUDY/'nav'), str(ROOT/'study1232/report')]
+sys.path[:0] = [str(STUDY/'final'), str(STUDY/'final/nav'), str(ROOT/'study1232/report')]
 import run
 from world import estate, kit, truck, actors
 from verify import fit
@@ -50,42 +47,17 @@ def scene(sensors, **kwargs):
 web.build = scene
 
 
-@contextmanager
-def recorded_geometry(meta):
-    # For one Linux route the seeded road bend differs from the arm64 draw
-    # by 7e-15 m. Replay the scalar from its own run metadata. Still require
-    # a byte-exact match of the reconstructed XML in web.export.
-    if meta['case']['name'] != 'olympic--hannam--1486573445--ticket--50' or meta['runtime']['os'] != 'Linux':
-        yield
-        return
-    original = np.random.default_rng
-    bend = meta['world']['bend']
-    length = bend['end'] - bend['start']
-
-    class RecordedRoad:
-        def __init__(self, seed):
-            self.stream = original(seed)
-
-        def __getattr__(self, name):
-            return getattr(self.stream, name)
-
-        def uniform(self, *args, **kwargs):
-            value = self.stream.uniform(*args, **kwargs)
-            if args != (27.,30.) or kwargs:
-                return value
-            if abs(value-length) > 1e-13:
-                raise ValueError('Unexpected change to road geometry')
-            return length
-
-    def generator(seed=None):
-        return RecordedRoad(seed) if seed == meta['init']['seed'] else original(seed)
-
-    with patch.object(np.random, 'default_rng', generator):
-        yield
 KEEP = ('bad_contacts', 'wheel_loss_ms', 'slip_mm', 'tilt_relative_deg',
         'drive_peak_nm', 'lift_margins_mm', 'placement_mm', 'placement_deg',
         'actor_gap_mm', 'replans')
 
+
+from qualification_record import export_record
+
+audit = run.read(STUDY/'results/qualification/records.json')
+if audit['source'] != SOURCE or audit['audit'] != 'raw_and_rescored':
+    raise ValueError('Missing final audit')
+RECEIPTS = {r['name']:r for r in audit['groups']['whole']['trials']}
 
 def encode(case):
     name = case['name']
@@ -95,8 +67,13 @@ def encode(case):
     if not score['simulated'] or score['partial'] or score['name'] != name:
         raise ValueError(name)
     dest = OUT/(name+'.bin')
-    with tempfile.TemporaryDirectory() as tmp, recorded_geometry(meta):
-        result = web.export(folder, Path(tmp))  # also checks regenerated scene SHA
+    receipt = RECEIPTS[name]
+    if (web.digest(folder/'files.sha256.json') != receipt['manifest_sha256'] or
+            meta['model_sha256'] != receipt['model_sha256'] or
+            web.digest(folder/'score.json') != receipt['score_sha256']):
+        raise ValueError('Different qualification record: '+name)
+    with tempfile.TemporaryDirectory() as tmp:
+        result = export_record(folder, Path(tmp))  # also checks regenerated scene SHA
         raw = gzip.decompress((Path(tmp)/result['file']).read_bytes())
     n, = struct.unpack_from('<I', raw)
     head = json.loads(raw[4:4+n])
@@ -109,7 +86,7 @@ def encode(case):
     text += b' ' * (-len(text) % 4)
     data = struct.pack('<I', len(text)) + text + raw[4+n:]
     dest.write_bytes(gzip.compress(data, compresslevel=9, mtime=0))
-    return overview(case, score, dest)
+    return dict(overview(case, score, dest),rangeSamples=head['rangeSamples'])
 
 
 def overview(case, score, dest):

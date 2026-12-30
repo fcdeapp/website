@@ -74,6 +74,10 @@ def exterior(key, src, files):
                 break
         else:
             raise SystemExit(f"Model of {key} not found")
+    return active_model(key, src, raw)
+
+
+def active_model(key, src, raw):
     m = codec.Model(raw)
     # Some archives keep the previous view as the default scene. The pin then names the current one.
     m.g["scene"] = src.get("scene", m.g["scene"])
@@ -193,7 +197,7 @@ class MeshBatch:
         assert x.shape == (self.n, 3) and np.isfinite(x).all() and len(f) and f.max() < self.n
         draws = [[1, self.n, len(f), False, True, [1, 1, 1, 1], .04, .82, ""]]
         codec.binary(asset, dict(draws=draws, lo=x.min(0).tolist(), hi=x.max(0).tolist(),
-                                 version=".".join(asset[6:9]), site=slug, view=view, source=src, units="m"),
+                                 version=".".join((asset[6], asset[7], asset[8:].split("-")[0])), site=slug, view=view, source=src, units="m"),
                      np.eye(4, dtype="<f4").tobytes(), x.tobytes(), f.tobytes(), c.tobytes())
         path = OUT / (asset + ".bin")
         print(asset, len(f)//3, path.stat().st_size, flush=True)

@@ -12,6 +12,8 @@ import Study1218 from "./Study1218";
 import Study1219 from "./Study1219";
 import HistoricalReview from "./HistoricalReview";
 import Study1225 from "./Study1225";
+import FollowUp from "./FollowUp";
+import Study1232C from "./Study1232C";
 import Study1232,{HardwareLink} from "./Study1232";
 import {TrialArchive1230,WasherTrial} from "./SimulationTrials";
 import TrialVersion,{latestTrial,trialFromLink,type TrialKey} from "./TrialVersion";
@@ -44,7 +46,10 @@ function ResultsForVersion({version,en,pair}:{version:TrialKey;en:boolean;pair:{
   const lang=en?"en":"ko";
   switch(version){
     case "v1232":return <Study1232 en={en} initial={pair} edition="a"/>;
+    case "v1232-c":return <Study1232C en={en}/>;
     case "v1232-b":return <Study1232 en={en} edition="b"/>;
+    case "v1232-d":
+    case "v1233":return <FollowUp en={en} version={version}/>;
     case "v1231":return <HardwareLink en={en} anchor/>;
     case "v1230":return <TrialArchive1230 en={en}/>;
     case "v1225":return <Study1225 en={en} initial={pair}/>;

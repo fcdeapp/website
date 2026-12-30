@@ -164,7 +164,7 @@ def assemble():
     assert len(read(PUB/'items.json')['products'])==10
     estates=read(DATA/'sites060.json')
     display=read(DATA/'sites-display.json')['sites']
-    current={**read(Path(__file__).with_name('sources_sites070.json')),**read(Path(__file__).with_name('sources_sites071.json'))}
+    current=read(Path(__file__).with_name('sources_sites1230.json'))
     assert estates['version']=='0.6.0' and set(estates['sites'])==set(tv['sites'])
     assert [read(p/'rig.json')['set'] for p in (PUB,PUB/'desk')]==['contour_recheck','joint_desk']
     for p in (PUB,PUB/'desk'):
@@ -176,7 +176,7 @@ def assemble():
     others=read(DATA/"otherOrders1225.json")
     raw=rows(tv,desk,others)
     assets={}
-    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/sites071',ROOT/'journey/furniture020',ROOT/'journey/hardware1226',ROOT/'journey/handling-r2',ROOT/'journey/assembly-r2'):
+    for sub in (PUB,ROOT/'journey/sites060',ROOT/'journey/sites070',ROOT/'journey/sites071',ROOT/'journey/sites0711',ROOT/'journey/sites0714',ROOT/'journey/furniture020',ROOT/'journey/hardware1226',ROOT/'journey/handling-r2',ROOT/'journey/assembly-r2'):
         for p in sorted(sub.rglob('*')):
             if p.is_file() and p not in (path,receipt,grid) and not p.name.startswith('.'):
                 assert p.suffix in ('.webp','.json','.bin','.txt')
@@ -192,11 +192,11 @@ def assemble():
         assert row['version']==ver
         original=current[key]['modelSHA256'] if key in current else estates['sites'][key]['sourceSha256']
         assert original==row['sourceSha256']
-        for entry in (row,row['street']):
+        for entry in (row,row['street'],read(DATA/'worksites.json')[key]):
             file='journey/sites'+ver.replace('.','')+'/'+entry['asset']+'.bin'
             assert len(assets[file])==entry['bytes'] and sha(assets[file])==entry['assetSha256']
     assert read(DATA/'hardware-r1.json')==read(ROOT/'journey/hardware1226/review.json')
-    for n in ('assembly-viewer','exteriors-1226','catalog-finish','catalog-v123','furniture-020','journey-viewer','site-v060','site-cameras-v060','move-v123','study-v126','district-v125',
+    for n in ('assembly-viewer','exteriors-1226','exteriors-1230','catalog-finish','catalog-v123','furniture-020','journey-viewer','site-v060','site-cameras-v060','move-v123','study-v126','district-v125',
               'manual-profiles','fit-r2','records-r2','key-r2','mechanism-r2','handling-r2','transfer-v1225','cargo-v1225','rig-v1225','trial-v1225','scene-input-v1225','surfaces'):
         assets[n+'.js']=(ROOT/(n+'.js')).read_bytes()
     handling=read(ROOT/'journey/handling-r2/review.json')

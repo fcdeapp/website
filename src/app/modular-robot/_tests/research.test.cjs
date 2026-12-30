@@ -94,7 +94,16 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     assert.equal(crypto.createHash("sha256").update(content).digest("hex"),expected,key);
     assert.doesNotMatch(content.toString("utf8"), /@|https?:|\.(?:npz|zip)|qvel|drive\.google|\/Volumes\//i);
   }
-  assert.ok(files.every((x) => displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
+  // Pin the reviewed C replay bundle, including HTML, videos and captions.
+  const bundle = files.filter(file => file.startsWith("study1232c/")).sort();
+  const checksum = crypto.createHash("sha256");
+  for (const file of bundle) {
+    const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,file))).digest("hex");
+    checksum.update(file + " " + digest + "\n");
+  }
+  assert.equal(bundle.length,233);
+  assert.equal(checksum.digest("hex"),"70bffa773bba016aa5fbdec872879e475ef9c62563194c19c117b4773178eca9");
+  assert.ok(files.every((x) => bundle.includes(x) || displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
     x === path.join("journey", "sofa-35mm.mp4") ||
     x === path.join("journey", "v1219", "lift_measurement_sheet.csv") ||
     /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||
@@ -102,11 +111,14 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     x === path.join("journey", "v124", "renders", "onebailey.mp4") ||
     /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
   for (const file of files.filter((x) => /\.(json|js|txt|csv|html)$/.test(x))) {
-    const text = fs.readFileSync(path.join(assets, file), "utf8");
-    assert.doesNotMatch(
-      text,
-      /\/Users\/|model_xml|qpos|PRIVATE KEY|secret_access_key/,
-    );
+    let text = fs.readFileSync(path.join(assets, file), "utf8");
+    if (bundle.includes(file)) {
+      // The pinned C bundle includes field names, pass flags and SHA-256 strings, plus
+      // base64 display buffers that can coincidentally contain these letters.
+      if (file === "study1232c/data/study.json") text = text.replace(/"qpos":(?:true|false|"[a-f0-9]{64}")/g, "").replaceAll('"qpos","qvel","sample"', "");
+      if (text.includes("qpos")) text = text.replace(/(?<=[a-zA-Z0-9+/]{16})qpos(?=[a-zA-Z0-9+/]{16})/g, "");
+    }
+    assert.equal(/\/Users\/|model_xml|qpos|PRIVATE KEY|secret_access_key/.test(text), false, file);
   }
   assert.ok(fs.statSync(path.join(assets, "scene.json")).size < 500000);
 });

@@ -4,6 +4,27 @@
 
 `/modular-robot/`는 파사드커넥트의 협력 인양 로봇 연구를 소개하는 독립 페이지입니다. 한국어와 영어, 기록 자세 기반 3D 탐색, 검증 결과 및 미해결 과제를 제공합니다.
 
+## 2026-12-30 웹 재생판
+
+- `/modular-robot/#moving-journey`와 연구 화면은 A 최종판의 72방향을 사용합니다. 원본은 `study1232a/runs/qualification/whole`입니다. 각 파일은 100 ms 간격의 자세와 명령을 담고 있습니다. 50건은 배치까지, 12건은 출발지 계단 앞까지, 10건은 도착지 계단 앞까지 재생합니다. 거리 관측 원본이 있는 7건에서만 감지선을 표시합니다.
+- `?trial=app#v1232`의 상자 주문 2건은 별도 기록입니다. 앱의 수동 입력 예시 8 km, 지도상 경로 길이, 모의 운반 도로 길이는 서로 다릅니다. 주문·결제·실제 배차 요청을 보내지 않습니다.
+- `#v1232-b`의 상하차와 보행자, `#v1232-c`의 제어·제동, `#v1232-d`의 전원·하강 차단 결과를 구분합니다. C는 검증된 웹 묶음의 내용과 파일 수를 고정했습니다. `#v1233`은 B와 C의 별도 후보 시험입니다. B는 `release_metrics/verified.json`과 대조하고 C의 단일 책상 후속 시험을 정상 9건과 구별합니다.
+- 외관 원본은 방배그랑자이 0.7.14, 나머지 8곳 0.7.11입니다. `_scripts/sources_sites1230.json`에 공개 압축본과 GLB의 SHA-256, 선택 장면을 기록했습니다. 외관 3종의 버전과 출처를 로드할 때 확인합니다. 충돌 형상과 승강기 치수는 해당 운행 당시 자료입니다. 과거 재생의 차량 진입로와 배경 버전도 구분합니다.
+
+A2의 전용 작업 사본에서만 빌드와 검사를 실행합니다. 임시 폴더와 캐시는 같은 볼륨에 지정하고 원본 연구 디렉터리는 읽기 전용 입력으로 사용합니다. 웹 사본 루트에서 아래 순서로 확인합니다. `DEULSO_SOURCE`는 modular-robot 경로, `APP_COPY`는 deulso와 backend 사본을 포함한 상위 경로입니다. 앱과 웹 의존성이 필요합니다.
+
+```sh
+node --test --test-concurrency=2 src/app/modular-robot/_tests/*.test.cjs
+node src/app/modular-robot/_scripts/check_app_order.cjs "$APP_COPY"
+npm run build
+cp CNAME out/CNAME
+npm run test:pages
+npm run prepare:pages
+python3 -B src/app/modular-robot/_scripts/publish1225.py --pages out-pages
+```
+
+앱의 기존 내장본은 웹 배포로 교체되지 않습니다. 같은 소스로 내장본을 검사할 때는 A2에서 website와 deulso 사본을 나란히 두고 앱 사본의 `src/features/simulation/build.cjs`를 사용합니다. 공식 리소스 주소를 사용하므로 공개 전에는 요청을 검증용 서버로 연결합니다.
+
 ## v1.2.20 이사 화면의 하차·제품 재질·정문·도착 장면
 
 메인 **이사 전 과정**에서 보이던 네 가지 문제를 원인별로 고쳤습니다. 연구 화면의 `#v1220`에 원인과 확인 결과가 있습니다.

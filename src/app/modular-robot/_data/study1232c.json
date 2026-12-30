@@ -1,0 +1,511 @@
+{
+  "clocks": {
+    "after": 186,
+    "before": 72,
+    "total": 240
+  },
+  "compare66": true,
+  "control": {
+    "after": 0,
+    "before": 29145,
+    "complete": true,
+    "faults": 1,
+    "feedback": 72,
+    "gain": 7,
+    "lost": 3,
+    "paired": 72,
+    "speed": 245,
+    "support": 3
+  },
+  "cuda": {
+    "after": 0,
+    "before": 26702,
+    "n": 208,
+    "poses": 208,
+    "stopped": 204
+  },
+  "elevatorVideo": true,
+  "episodes": 16,
+  "extra": [
+    {
+      "focus": "portalIntro",
+      "tab": "release",
+      "values": [
+        34,
+        1666,
+        104
+      ]
+    },
+    {
+      "focus": "waitIntro",
+      "tab": "release",
+      "values": [
+        6,
+        6,
+        4
+      ]
+    },
+    {
+      "focus": "exitIntro",
+      "tab": "release",
+      "values": [
+        1082.1,
+        47,
+        47,
+        2.41
+      ]
+    },
+    {
+      "focus": "liftRoutesIntro",
+      "tab": "release",
+      "values": [
+        72,
+        20,
+        33,
+        13,
+        13,
+        0
+      ]
+    },
+    {
+      "focus": "liftPanelIntro",
+      "tab": "release",
+      "values": [
+        14,
+        1,
+        2,
+        6,
+        6,
+        11
+      ]
+    },
+    {
+      "focus": "boardingIntro",
+      "tab": "release",
+      "values": [
+        5,
+        2,
+        0,
+        5,
+        2,
+        0
+      ]
+    },
+    {
+      "focus": "movingD26x",
+      "tab": "timing",
+      "values": [
+        78,
+        78,
+        78
+      ]
+    },
+    {
+      "focus": "supplyD27",
+      "tab": "timing",
+      "values": [
+        208,
+        0,
+        208,
+        0,
+        0,
+        208
+      ]
+    },
+    {
+      "focus": "approachIntro",
+      "tab": "release",
+      "values": [
+        624,
+        588,
+        624,
+        36,
+        0
+      ]
+    },
+    {
+      "focus": "foyerIntro",
+      "tab": "release",
+      "values": [
+        7,
+        197,
+        3,
+        7,
+        202,
+        0
+      ]
+    },
+    {
+      "focus": "rangeIntro",
+      "tab": "release",
+      "values": [
+        12,
+        4,
+        144,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "focus": "straightIntro",
+      "tab": "release",
+      "values": [
+        72,
+        2,
+        6,
+        3,
+        5,
+        0
+      ]
+    },
+    {
+      "focus": "powerMotion",
+      "tab": "timing",
+      "values": [
+        104,
+        104,
+        78,
+        78,
+        78,
+        104,
+        14,
+        0
+      ]
+    },
+    {
+      "focus": "faultClock",
+      "tab": "timing",
+      "values": [
+        390,
+        49,
+        69,
+        182,
+        0,
+        390,
+        130,
+        130
+      ]
+    },
+    {
+      "focus": "encoderSpan",
+      "tab": "timing",
+      "values": [
+        520,
+        312,
+        0,
+        0,
+        312,
+        104,
+        104,
+        0
+      ]
+    },
+    {
+      "focus": "retryIntro",
+      "tab": "release",
+      "values": [
+        9,
+        71,
+        8,
+        7,
+        15,
+        0
+      ]
+    },
+    {
+      "focus": "coverageIntro",
+      "tab": "release",
+      "values": [
+        72,
+        6,
+        48,
+        72,
+        15,
+        42
+      ]
+    },
+    {
+      "focus": "redrawIntro",
+      "tab": "release",
+      "values": [
+        20,
+        5,
+        11,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "focus": "lastWaitIntro",
+      "tab": "release",
+      "values": [
+        11,
+        3,
+        1,
+        3,
+        1,
+        12
+      ]
+    },
+    {
+      "focus": "shiftIntro",
+      "tab": "release",
+      "values": [
+        3,
+        68,
+        64526,
+        54,
+        49,
+        49
+      ]
+    },
+    {
+      "focus": "callIntro",
+      "tab": "release",
+      "values": [
+        5,
+        3,
+        147,
+        98,
+        49
+      ]
+    },
+    {
+      "focus": "confirmationIntro",
+      "tab": "release",
+      "values": [
+        12,
+        1,
+        7,
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "focus": "followWheelIntro",
+      "tab": "release",
+      "values": [
+        4,
+        13,
+        6,
+        13,
+        0
+      ]
+    },
+    {
+      "focus": "contactStepIntro",
+      "tab": "release",
+      "values": [
+        32,
+        24,
+        24,
+        33000,
+        8,
+        8,
+        15000
+      ]
+    },
+    {
+      "focus": "matrixIntro",
+      "tab": "release",
+      "values": [
+        72,
+        33,
+        40,
+        38,
+        46,
+        115
+      ]
+    },
+    {
+      "focus": "exitRetryIntro",
+      "tab": "release",
+      "values": [
+        20,
+        27,
+        50,
+        5,
+        9,
+        11,
+        11,
+        34
+      ]
+    },
+    {
+      "focus": "retryOnlyIntro",
+      "tab": "release",
+      "values": [
+        38,
+        36,
+        23,
+        27,
+        5,
+        0,
+        35,
+        257
+      ]
+    },
+    {
+      "focus": "retryPathIntro",
+      "tab": "release",
+      "values": [
+        14,
+        78,
+        40638,
+        35,
+        35,
+        0,
+        1,
+        2028
+      ]
+    }
+  ],
+  "follow": {
+    "chain": 480,
+    "delivery": [
+      20,
+      50
+    ],
+    "fired": 25,
+    "flips": 4,
+    "groups": 52,
+    "host": [
+      40,
+      60
+    ],
+    "interrupted": 2,
+    "lead": 47,
+    "loss": 0,
+    "motion": 200,
+    "scenes": 208,
+    "stops": [
+      13,
+      22
+    ]
+  },
+  "loss": 3191,
+  "pairs": {
+    "all": 72,
+    "delivery": {
+      "after": 19,
+      "before": 20,
+      "total": 50
+    },
+    "gain": 8,
+    "regression": 9,
+    "stop": {
+      "after": 13,
+      "before": 13,
+      "total": 22
+    }
+  },
+  "physics": {
+    "both": 95,
+    "differ": 107,
+    "total": 364
+  },
+  "preview": false,
+  "provenance": "82542785615bb83e40fd1d39eb5dda755875ea1295a6a52447f4b8c4673358c8",
+  "runs": [
+    {
+      "done": true,
+      "frame": 14837,
+      "id": "carton_g7",
+      "itemEn": "Large cartons",
+      "itemKo": "대형 상자",
+      "kind": "complete",
+      "loss": 0,
+      "met": true,
+      "mm": 1.286,
+      "reason": "pass",
+      "routeEn": "Hannam → Bangbae Grand Xi",
+      "routeKo": "한남 → 방배그랑자이",
+      "seconds": 1483.7
+    },
+    {
+      "done": false,
+      "frame": 14780,
+      "id": "tv_g7",
+      "itemEn": "43-inch TV",
+      "itemKo": "43형 TV",
+      "kind": "placed",
+      "loss": 4,
+      "met": false,
+      "mm": 1.478,
+      "reason": "drive_wheels",
+      "routeEn": "Hannam → Apgujeong",
+      "routeKo": "한남 → 압구정",
+      "seconds": 1478.0
+    },
+    {
+      "done": false,
+      "frame": 16397,
+      "id": "steps_g7",
+      "itemEn": "43-inch TV · Entry steps",
+      "itemKo": "43형 TV · 입구 계단",
+      "kind": "anticipated",
+      "loss": 0,
+      "met": true,
+      "mm": null,
+      "reason": "search_timeout",
+      "routeEn": "Hannam → Eunma",
+      "routeKo": "한남 → 은마",
+      "seconds": 1639.7
+    },
+    {
+      "done": true,
+      "frame": 16111,
+      "id": "tower_g7",
+      "itemEn": "Stacked washer and dryer",
+      "itemKo": "워시타워",
+      "kind": "complete",
+      "loss": 0,
+      "met": true,
+      "mm": 3.785,
+      "reason": "pass",
+      "routeEn": "One Bailey → Tower Palace",
+      "routeKo": "원베일리 → 타워팰리스",
+      "seconds": 1611.1
+    },
+    {
+      "done": true,
+      "frame": 17085,
+      "id": "returning_g7",
+      "itemEn": "Stacked washer and dryer",
+      "itemKo": "워시타워",
+      "kind": "complete",
+      "loss": 0,
+      "met": true,
+      "mm": 1.922,
+      "reason": "pass",
+      "routeEn": "Tower Palace → One Bailey",
+      "routeKo": "타워팰리스 → 원베일리",
+      "seconds": 1708.5
+    },
+    {
+      "done": false,
+      "frame": 17927,
+      "id": "closet_g7",
+      "itemEn": "Three-door wardrobe",
+      "itemKo": "3도어 옷장",
+      "kind": "stopped",
+      "loss": 0,
+      "met": false,
+      "mm": null,
+      "reason": "request_assistance",
+      "routeEn": "Hannam → One Bailey",
+      "routeKo": "한남 → 원베일리",
+      "seconds": 1792.7
+    }
+  ],
+  "stops": {
+    "all": 24,
+    "hold": 15,
+    "max": 76.9892616
+  },
+  "version": "1.2.32-c",
+  "video": true
+}

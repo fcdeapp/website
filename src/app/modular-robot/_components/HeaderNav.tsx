@@ -124,8 +124,8 @@ export default function HeaderNav({
           href: homeHref("#latest"),
           labelKo: "최신 시험",
           labelEn: "Latest trials",
-          descKo: "v1.2.32-a / b 운반·정지·보행자 시험",
-          descEn: "v1.2.32-a / b routes, stops and pedestrian trials",
+          descKo: "v1.2.32-a–d 운반·정지·보행자 시험",
+          descEn: "v1.2.32-a–d routes, stops and pedestrian trials",
           samePageHash: currentPage === "home",
         },
         {

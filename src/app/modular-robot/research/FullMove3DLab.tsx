@@ -203,7 +203,7 @@ export default function FullMove3DLab({ active, en, activeOverride, onClearOverr
       script = document.createElement("script");
       script.type = "module";
       script.dataset.journeyViewer = "true";
-      script.src = "/modular-robot/journey-viewer.js?v=1232a";
+      script.src = "/modular-robot/journey-viewer.js?v=1230final";
       script.onerror = () => script?.remove();
       document.body.append(script);
     }

@@ -1,4 +1,4 @@
-import {inspectExterior,exteriorFile} from './site-v060.js?v=1226';
+import {inspectExterior,exteriorFile} from './site-v060.js?v=1230final';
 import {loadAsset} from './scene-input-v1225.js';
 import {cameraRig} from './sight.js';
 import * as T from './three.module.min.js';
@@ -644,8 +644,8 @@ export async function openView(host,key,category,signal) {
   }else if(key==='gate-bangbae_grand_xi-east'){
     // Photo-based east pedestrian gate from the 0.5.12 release (1.2.20).
     [buffer]=await Promise.all([compressed('/modular-robot/journey/sites1220/'+key+'.bin',signal),loadSurfaces()]);
-  }else if(/^site-v0[67]0-[a-z0-9_]+$/.test(key)){
-    const site=key.slice(10).replace(/_street$/,''),street=key.endsWith('_street');
+  }else if(/^site-v0(?:60|70|71[14])-[a-z0-9_]+$/.test(key)){
+    const site=key.replace(/^site-v\d+-/,'').replace(/_street$/,''),street=key.endsWith('_street');
     const file=exteriorFile(site,street);
     if(!file.endsWith('/'+key+'.bin'))throw Error('Exterior revision mismatch');
     buffer=await loadAsset(()=>compressed('/modular-robot/journey/'+file,signal),signal);

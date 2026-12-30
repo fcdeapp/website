@@ -5,6 +5,7 @@ import {ArrowRight,ArrowRightLeft,Check,Pause,ChevronDown} from "lucide-react";
 import Image from "next/image";
 import {names} from "../_data/siteNames";
 import {getSeries,latest,routeData,runOf,trialUrl} from "../_data/moveSeries";
+import progress from "../_data/progress1233.json";
 import review from "../_data/review1232.json";
 import CrossingTrace from "./CrossingTrace";
 import {RecordPlayer,type Run} from "./Move1230";
@@ -30,8 +31,8 @@ export function LatestLink({en}:{en:boolean}){
   const t=local(en);
   return <div className={s.summary}>
     <a href="#latest">
-      <span>v1.2.32-a · v1.2.32-b</span>
-      <strong>{t("72방향 운반 기록과 보행자 시험","72 route replays and pedestrian trials")}</strong>
+      <span>v1.2.32-a–d</span>
+      <strong>{t("72방향 운반과 고장 대응","72 routes and fault response")}</strong>
       <small>{t("모의 운반 50건 완료 · 계단 앞 22건 정지","50 simulated deliveries · 22 stops at steps")}</small>
       <ArrowRight aria-hidden size={19}/>
     </a>
@@ -64,6 +65,8 @@ function Routes({en,initial}:{en:boolean;initial:Pair}){
   const [selected,select]=useState("");
   const load=selected||run.load;
   const tested=load===run.load;
+  const eligible:Record<string,string[]>=progress.eligible;
+  const screened=eligible[from+"/"+to]?.includes(load);
   const {limit,actual,status}=routeData(from,to,load);
   const counts=review.preflight.counts;
   const title=(a:string,b:string)=>{
@@ -160,6 +163,7 @@ function Routes({en,initial}:{en:boolean;initial:Pair}){
       </label>
       <div className={s.screening} aria-live="polite" data-preflight-state={status}>
         <strong>{preflight}</strong> · {tested?t("위 시험과 같은 짐","Load in the replay"):t("이 조합의 운반 기록 없음","No replay for this combination")}
+        <p data-d-screen={screened?"candidate":"hold"}>{screened?t("전장 D의 추가 형상 검사도 통과한 모의시험 후보입니다. 실제 배차에는 현장 확인이 필요합니다.","Also passed the D geometry screen for simulation. A site check is still required."):t("전장 D의 추가 조건까지 적용하면 모의 운반 대상에서 제외됩니다.","Outside the transport cohort after the additional D screening.")}</p>
         {blockers.length>0&&<p>{blockers.join(" / ")}</p>}
       </div>
       <dl className={s.metrics}>
@@ -168,8 +172,8 @@ function Routes({en,initial}:{en:boolean;initial:Pair}){
         <div><dt>{t("승강기 내부 폭 × 깊이","Cabin W × D")}</dt><dd>{limit.liftWidthMm} × {limit.liftDepthMm} mm</dd></div>
         <div><dt>{t("승강기 가용 하중","Available capacity")}</dt><dd>{limit.liftCapacityAvailableKg} kg</dd></div>
       </dl>
-      <p className={s.hint}>{t("표시한 하한은 모형의 여유를 더한 사전 점검값입니다. 936개 조합 중 "+counts.blocked+"개가 보류, "+counts.survey_entrance+"개가 출입구 조사 대상, "+counts.measure_first+"개가 실측 대상입니다. 승강기 치수를 대조해 후속 모형의 출발·도착 지점 28곳을 수정했습니다. 위 기록은 수정 전 시험입니다.",
-        "Screening minima include model allowances. Of 936 combinations, "+counts.blocked+" were blocked, "+counts.survey_entrance+" need entrance surveys and "+counts.measure_first+" need measurements. These replays precede corrections to lift dimensions at 28 route endpoints.")}</p>
+      <p className={s.hint}>{t("표시한 하한은 모형의 여유를 더한 사전 점검값입니다. 936개 조합 중 "+counts.blocked+"개가 보류, "+counts.survey_entrance+"개가 출입구 조사 대상, "+counts.measure_first+"개가 실측 대상입니다. 최종판은 출발·도착 지점 28곳의 승강기 치수를 바로잡았습니다.",
+        "Screening minima include model allowances. Of 936 combinations, "+counts.blocked+" were blocked, "+counts.survey_entrance+" need entrance surveys and "+counts.measure_first+" need measurements. The final replays include corrected lift dimensions at 28 route endpoints.")}</p>
     </div>
   </>;
 }
@@ -180,7 +184,7 @@ function Coverage({en}:{en:boolean}){
     whole:t("단지 간 운반","Estate routes"),people:t("보행자 등장","Pedestrians"),rough:t("센서·환경 변화","Sensor and scene changes"),
     link:t("통신 중단·일시정지","Link loss and pauses"),stops:t("이상 감지 후 정지","Fault stops"),gate_faults:t("게이트 이상·진입","Gate interruptions")};
   return <details className={s.methods}>
-    <summary>{t("최초 시험 계획과 공개 집계 범위","Original protocol and reporting coverage")} · {trials}/{planned}<ChevronDown size={16}/></summary>
+    <summary>{t("최종판 시험 내역","Final trial coverage")} · {trials}/{planned}<ChevronDown size={16}/></summary>
     <p>{t("6개 그룹에서 계획·점수·종료 기록이 일치하는 자료를 집계했습니다. 목표는 장면별로 운반 또는 정지입니다. 확인되지 않은 기록은 미집계로 남겼습니다.",
       "Counts include matching plans, scores and end records across six groups. A scenario can require delivery or a stop. Missing records stay uncounted.")}</p>
     <div className={s.tableWrap}><table>
@@ -190,8 +194,8 @@ function Coverage({en}:{en:boolean}){
         return <tr key={k}><th scope="row">{labels[k]}</th><td>{g.recorded} / {g.planned}</td><td>{g.delivered}</td><td>{g.stopped}</td><td>{g.failed}</td><td>{g.matched}</td></tr>;
       })}</tbody>
     </table></div>
-    <p>{t("보행자 그룹의 실패 1건은 하차 중 게이트가 지면에 닿기 전에 정지한 상황을 착지로 잘못 판단한 사례입니다. 후속 제어 시험은 별도로 관리합니다.",
-      "The failure in the pedestrian group occurred during unloading. A stationary gate above ground was mistaken for a landing. Follow-up controller trials are separate.")}</p>
+    <p>{t("원베일리 출구 차단 시험 한 건은 접촉 없이 멈췄지만 탐색 시간이 만료돼 요구한 정지 사유와 달랐습니다. 배치 107건 중 3건은 상차 지점에서 시작했습니다.",
+      "One blocked exit at One Bailey ended without contact, but a search timeout did not meet the required stop reason. Three of the 107 placements started at loading.")}</p>
   </details>;
 }
 
@@ -337,7 +341,7 @@ function Controllers({en}:{en:boolean}){
   const sections={all:t("전체","All"),full:t("인수부터 배치","Pickup to placement"),
     partial:t("게이트 단독","Gate only"),stop:t("정지 요구","Required stops")};
   return <details className={s.methods} data-controller-progress>
-    <summary>{t("v1.2.32-b 제어기별 시험 진행 상황","v1.2.32-b controller tests in progress")}<ChevronDown size={16}/></summary>
+    <summary>{t("v1.2.32-b 초기 제어기 대조","Early v1.2.32-b comparisons")}<ChevronDown size={16}/></summary>
     <strong>{t("같은 조건을 비교한 최초 배정분","Matched trials in the original assignment")}</strong>
     <p>{paired.asOf} KST · {t("최초 배정된 168조건 중 두 제어기 모두 확인한 "+paired.done+"조건입니다. 엄격 기준을 충족한 건수는 B2 "+paired.b2.ok+"건에서 B8 "+paired.b8.ok+"건으로 변했습니다. 금지 접촉이 발생한 시험은 각각 "+paired.b2.contact+"건과 "+paired.b8.contact+"건이었습니다.",
       "Both controllers have results for "+paired.done+" of 168 assigned cases. B2 met strict criteria in "+paired.b2.ok+" and B8 in "+paired.b8.ok+". Prohibited contact occurred in "+paired.b2.contact+" B2 trials and "+paired.b8.contact+" B8 trials.")}</p>
@@ -403,6 +407,8 @@ function AppOrders({en}:{en:boolean}){
     <h4>{t("앱과 운전자를 연결한 모의 주문","Simulated orders with the app and driver connected")}</h4>
     <p>{t("압구정 현대에서 방배그랑자이로 상자 6개를 보내는 별도 시험 두 건입니다. 같은 짐으로 작업자의 정지 요청과 목적지 배치를 각각 확인했습니다. 위 72방향 시험에는 포함하지 않았습니다.",
       "Two separate trials used six boxes from Apgujeong to Bangbae Grand Xi. One tested an operator stop and the other a delivery. These runs are separate from the 72 routes.")}</p>
+    <p data-order-quote>{t("압구정 현대 10동 → 방배그랑자이 101동 · 48 × 40 × 34 cm 상자 6개, 개당 9 kg입니다. 앱의 개발 서버에 같은 짐과 예시 거리 8 km를 입력한 연습 견적은 192,000~257,000원입니다. 견적 거리는 모의 주행 거리와 별개입니다. 웹 재생은 주문·결제·배차를 실행하지 않습니다.",
+      "Apgujeong Hyundai 10 → Bangbae Grand Xi 101. Six boxes measure 48 × 40 × 34 cm each and weigh 9 kg each. The app’s development server estimated KRW 192,000–257,000 for this inventory and an example distance of 8 km. The simulation uses a separate test road. Playback sends no order, payment or dispatch.")}</p>
     <div className={s.toggle} role="group" aria-label={t("모의 주문","Simulated order")}>
       {(["complete","moving"] as const).map(key=><button type="button" data-choose-order={key} key={key} aria-pressed={current===key}
         onClick={()=>{if(current!==key){change(key);setState("waiting")}}}>
@@ -491,7 +497,7 @@ export default function Study1232({en,initial={from:"onebailey",to:"hannam"},anc
   const pair=runOf(initial.from,initial.to)?initial:{from:"onebailey",to:"hannam"};
   return <section className={s.study} id={anchor?(edition==="b"?"v1232-b":"v1232"):undefined} data-study="1232" aria-label={t("최신 모의시험","Latest model tests")}>
     <header>
-      {edition==="both"&&<span>{tab===1||tab===2?"v1.2.32-b":"v1.2.32-a"} · {t("모의시험","Simulation")} · 2026.12.27</span>}
+      {edition==="both"&&<span>{tab===1||tab===2?"v1.2.32-b":"v1.2.32-a"} · {t("모의시험","Simulation")} · 2026.12.30</span>}
       {tab===1?<><h3>{t("보행자가 지나갈 공간을 확보했나","Was there room for a pedestrian?")}</h3>
         <p>{t("압구정 단축 재생에서 기준을 충족한 조건은 B13의 49건에서 B15의 60건으로 늘었습니다. 운전자를 포함한 재검사에서는 B15도 250 mm보다 가까워진 사례가 있습니다.",
           "In the short Apgujeong replay, passes rose from 49 of 60 for B13 to 60 of 60 for B15. A separate run with the driver active still fell below 250 mm for B15.")}</p></>:
@@ -509,14 +515,20 @@ export default function Study1232({en,initial={from:"onebailey",to:"hannam"},anc
       {available.map(i=><button type="button" key={i} aria-pressed={tab===i} onClick={()=>chooseTab(i)}>{labels[i]}</button>)}
     </div>
     <div data-study-view={tab}>
-      {tab===0?<><Routes en={en} initial={pair}/><Coverage en={en}/><Controllers en={en}/></>:
-        tab===1?<Crossings en={en}/>:tab===2?<Bench en={en}/>:<Response en={en}/>}
+      {(tab===1||tab===2)&&<div className={s.callout} data-b41>
+        <strong>{t("B41의 엄격 기준 충족은 147건에서 156건으로 늘었습니다.","B41 met the strict criteria in 156 trials, up from 147.")}</strong>
+        <p>{t("168건 중 배치 104건, 보호 정지 49건, 게이트 검사 3건입니다. 167건은 기존 기록의 명령을 대조했고 1건은 새로 주행했습니다. 배치 104건 모두 결속선이 적재함 앞벽을 관통했습니다. 이 문제는 당시 채점에 없었습니다.",
+          "Of 168 trials, 104 placements, 49 protective stops and 3 gate checks met the criteria. Commands were compared on 167 archived runs and one route was rerun. Restraint lines crossed the truck front wall in all 104 placements, outside the original scoring checks.")}</p>
+      </div>}
+      {tab===0?<><p>{t("A 최종판은 회전 시 구동부가 차지하는 폭과 게이트 착지, 통신 중단 시 제동을 보완했습니다. 168건 중 배치 107건과 요구한 정지 60건이 목표를 충족했습니다. 나머지 1건은 정지 사유가 달랐습니다. 아래 72방향은 이 중 단지 간 운반 시험입니다.",
+        "The final A controller accounts for wheel sweep in turns, checks gate landing and brakes on link loss. Of 168 trials, 107 placements and 60 required stops met their goals. One stop had the wrong reason. The 72 estate routes below form one subset.")}</p><Routes en={en} initial={pair}/><Coverage en={en}/></>:
+        tab===1?<><Crossings en={en}/><Controllers en={en}/></>:tab===2?<Bench en={en}/>:<Response en={en}/>}
     </div>
-    <p className={s.scope}>{edition==="a"?t("최초 운반 시험의 재생 기록입니다. 현장 통과와 실물 안전성은 확인 전입니다.",
-      "These replays show the initial route trials. Field clearance and physical safety are unverified."):
+    <p className={s.scope}>{edition==="a"?t("최종 운반 시험의 재생 기록입니다. 현장 통과와 실물 안전성은 확인 전입니다.",
+      "These replays show the final route trials. Field clearance and physical safety are unverified."):
       edition==="b"?t("보행자 시험과 상하차 시험은 서로 다른 조건에서 진행했습니다. 실물 안전성은 확인 전입니다.",
       "Pedestrian and loading trials used different conditions. Physical safety is unverified."):
-      t("운반 기록은 v1.2.32-a 최초 시험입니다. v1.2.32-b의 보행자·시험대 결과와 v1.2.31 전장 검사는 각각 별도 조건입니다. 현장 통과와 실물 안전성은 확인 전입니다.",
-      "Route replays are from the initial v1.2.32-a study. The v1.2.32-b pedestrian and bench tests and v1.2.31 electronics checks use separate conditions. Field clearance and physical safety are unverified.")}</p>
+      t("운반 기록은 v1.2.32-a 최종 시험입니다. v1.2.32-b의 보행자·시험대 결과와 v1.2.31 전장 검사는 각각 별도 조건입니다. 현장 통과와 실물 안전성은 확인 전입니다.",
+      "Route replays are from the final v1.2.32-a study. The v1.2.32-b pedestrian and bench tests and v1.2.31 electronics checks use separate conditions. Field clearance and physical safety are unverified.")}</p>
   </section>;
 }

@@ -72,7 +72,7 @@ function LiveTrial({en,run,context}:Props){
   const x=useRef(-2);
   useEffect(()=>{
     const ctrl=new AbortController(),el=host.current!;
-    const path="/modular-robot/study-v126.js?v=1210";
+    const path="/modular-robot/study-v126.js?v=1230final";
     import(/* webpackIgnore: true */ path).then(m=>m.openView(el,"live/"+run.asset,"",ctrl.signal)).then((v:View)=>{
       if(!ctrl.signal.aborted)setView(v);
     }).catch(()=>{if(!ctrl.signal.aborted)fail(true)});

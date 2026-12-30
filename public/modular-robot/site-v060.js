@@ -1,6 +1,6 @@
 // One local metre frame per estate, kept separate from the road and handling trials.
 import * as T from './three.module.min.js';
-import {exteriors} from './exteriors-1226.js';
+import {exteriors} from './exteriors-1230.js';
 export const closeViews=Object.fromEntries(Object.entries(exteriors).map(([k,r])=>[k,r.camera]));
 export function exteriorVersion(site){
   if(!Object.hasOwn(exteriors,site))throw new Error('Unknown site exterior');

@@ -1,0 +1,11 @@
+﻿run,reference,control,completed,base_completed,delta_time_s,delta_path_m,delta_placement_mm,delta_gap_mm,delta_body_side_mm,delta_cargo_side_mm,delta_other_gap_mm,delta_slip_mm,delta_wheel_loss_ms,model
+carton_g7,carton_base,G7,True,True,46.0,7.43,0.256,-0.029,4.2681455,-0.9599391,-0.0093929,0.094,0,c8391459bdf1175f199643d9d5dbd3d774a9e9bc40f55e74cb6da1d07ed386fa
+carton_g4,carton_base,G4,True,True,36.7,7.58,1.295,-0.008,-5.0500517,-3.4632885,-0.0100505,0.033,0,c8391459bdf1175f199643d9d5dbd3d774a9e9bc40f55e74cb6da1d07ed386fa
+carton_board,carton_base,G3,True,True,36.7,7.58,1.295,-0.008,-5.0500517,-3.4632885,-0.0100505,0.033,0,c8391459bdf1175f199643d9d5dbd3d774a9e9bc40f55e74cb6da1d07ed386fa
+tv_g7,tv_base,G7,False,True,,,,-0.012,0.3893803,3.341814,-0.0112645,-0.065,4,9420c5ca59733cbb06f5010841db3be0f927bab8fe79e9850c381e13d8b113fa
+tv_board,tv_base,G3,True,True,-1.3,0.14,0.485,0.0,1.9371057,0.7953934,-0.0902795,0.046,0,9420c5ca59733cbb06f5010841db3be0f927bab8fe79e9850c381e13d8b113fa
+steps_g7,steps_base,G7,False,False,,,,0.002,12.3244819,-35.9905328,-0.0095758,-0.12,0,fc524076e8ec8530102927189ed2bbc1566654266d98e65a2309ac69c61598ac
+steps_board,steps_base,G3,False,False,,,,0.0,1.3222953,-0.5411604,-0.0054342,-0.121,0,fc524076e8ec8530102927189ed2bbc1566654266d98e65a2309ac69c61598ac
+tower_g7,tower_base,G7,True,True,-21.2,0.49,0.09,-0.035,1.8617507,1.5949293,0.0183691,-0.039,0,821a92e8cae88c86d299f3626f004d7b355a98cdf130c1edb0c370ef7d855fe8
+returning_g7,returning_base,G7,True,True,-29.6,-0.04,-0.142,-0.125,-2.1277745,5.5343851,0.0005196,1.613,0,ad731b10937bbce0af7e667fc0c3881a4b49147f39f59dccf6ffd68ced23e5d8
+closet_g7,closet_base,G7,False,False,,,,-0.023,-6.7453297,2.7169187,-0.0091294,-0.042,0,c04f51cf279ca0d852a6644d00ac586cb80d4bfa58aa27f48eec308314adc03c

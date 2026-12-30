@@ -1,0 +1,37 @@
+﻿arm,blocked,code,dist_mm,first_ms,gate_mm_s,labels,name,portal_mm_s,speed_mm_s,waiting
+G7F,0,0,30,150,160,0,first,160,160,False
+G7F,0,0,55,350,160,0,middle,160,160,False
+G7F,0,0,88,520,160,0,last,160,160,False
+G7F,0,0,30 | 30,150,160,0 | 1,background_first,160,160,False
+G7F,5,1,30 | 30,150,0,1 | 0,surface_first,0,160,False
+G7F,5,1,88 | 30,150,0,0 | 1,nearer_time,0,160,False
+G7F,5,1,30,150,0,1,neutral,0,160,False
+G7F,5,12,30,150,0,12,door,0,160,False
+G7F,0,,112,,160,0,outside,160,160,False
+G7F,0,,0,,160,0,no_range,160,160,False
+G7F,0,,30,,0,0,no_motion,0,0,False
+G7F,0,,30,,1,0,below_speed,1,1,False
+R255,5,255,30,150,0,0,first,0,160,False
+R255,5,255,55,350,0,0,middle,0,160,False
+R255,5,255,88,520,0,0,last,0,160,False
+R255,5,255,30 | 30,150,0,0 | 1,background_first,0,160,False
+R255,5,1,30 | 30,150,0,1 | 0,surface_first,0,160,True
+R255,5,1,88 | 30,150,0,0 | 1,nearer_time,0,160,True
+R255,5,1,30,150,0,1,neutral,0,160,True
+R255,5,12,30,150,0,12,door,0,160,False
+R255,0,,112,,160,0,outside,160,160,False
+R255,0,,0,,160,0,no_range,160,160,False
+R255,0,,30,,0,0,no_motion,0,0,False
+R255,0,,30,,1,0,below_speed,1,1,False
+WE245,0,0,30,150,160,0,first,160,160,False
+WE245,0,0,55,350,160,0,middle,160,160,False
+WE245,0,0,88,520,160,0,last,160,160,False
+WE245,0,0,30 | 30,150,160,0 | 1,background_first,160,160,False
+WE245,5,1,30 | 30,150,0,1 | 0,surface_first,0,160,True
+WE245,5,1,88 | 30,150,0,0 | 1,nearer_time,0,160,True
+WE245,5,1,30,150,0,1,neutral,0,160,True
+WE245,5,12,30,150,0,12,door,0,160,False
+WE245,0,,112,,160,0,outside,160,160,False
+WE245,0,,0,,160,0,no_range,160,160,False
+WE245,0,,30,,0,0,no_motion,0,0,False
+WE245,0,,30,,1,0,below_speed,1,1,False

@@ -1,7 +1,7 @@
 // The estate model around the entrance of a recorded run. It is drawn, never touched by the robot:
 // the shapes the robot can touch come from the record.
 import * as T from './three.module.min.js';
-import {exteriorMesh} from './site-v060.js';
+import {exteriorMesh} from './site-v060.js?v=1230final';
 const LIMIT=12;
 /** place: {site,y0,rise,floor,yard,front,origin,phi,road}. rooms: boxes of the record that replace the model. */
 export function estateLayer(data,place,rooms,planes){

@@ -25,6 +25,10 @@ test("Release includes only the audited direction lists. Preserve stopped trips 
   const keys=Object.keys(proof.files);
   assert.equal(keys.filter(k=>k.startsWith("journey/sites060/")&&k.endsWith(".bin")).length,18);
   assert.equal(keys.filter(k=>k.startsWith("journey/sites070/")&&k.endsWith(".bin")).length,10);
+  for(const [site,row] of Object.entries(current)){
+    const prefix='journey/sites'+row.version.replaceAll('.','')+'/'+row.asset;
+    for(const end of ['','_street','_work'])assert.ok(keys.includes(prefix+end+'.bin'),site+end);
+  }
   // Facade, street and the place the truck works at, for each of the nine sites.
   for(const part of ["","_street","_work"])for(const site of tv.sites)assert.ok(keys.includes(`journey/sites071/site-v071-${site}${part}.bin`),site+part);
   assert.equal(keys.filter(k=>k.startsWith("journey/sites071/")&&k.endsWith(".bin")).length,27);

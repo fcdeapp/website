@@ -206,7 +206,7 @@ export function CargoNotes({from,to,en,product,truck,ladder}:Pair&{en:boolean;pr
         {t("압구정 → 방배 센서 기록","Apgujeong to Bangbae sensor record")}</a>
     </p>}
     <p><a href="#v1225" onClick={()=>window.dispatchEvent(new Event("deulso-show-order"))}>{t("이 방향의 TV 자율 운반 시험 보기","View the separate TV autonomy trial for this direction")}</a></p>
-    <p><a href="/modular-robot/journey/sites071/credits.txt">{t("단지 자료 출처","Exterior credits")}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+    <p><a href="/modular-robot/journey/sites0711/credits.txt">{t("단지 자료 출처","Exterior credits")}</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
     </div>
   </details>;
 }

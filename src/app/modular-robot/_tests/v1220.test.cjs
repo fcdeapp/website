@@ -181,7 +181,7 @@ test('the archived kerb scene preserves the H1 stand-off and separates equipment
   assert.doesNotMatch(source,/Math\.hypot\(initWdx,initWdy\)\|\|1/,'the zero-length fallback is gone');
   assert.match(source,/unloadSolids\(p\)/);
   assert.match(source,/reason:'truck'/);
-  assert.match(readFileSync(path.join(pub,'journey-viewer.js'),'utf8'),/move-v123\.js\?v=r2/);
+  assert.match(readFileSync(path.join(pub,'journey-viewer.js'),'utf8'),/move-v123\.js\?v=1230final/);
 });
 
 test('alternate product states take the finish names of their item',()=>{
