@@ -94,16 +94,18 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     assert.equal(crypto.createHash("sha256").update(content).digest("hex"),expected,key);
     assert.doesNotMatch(content.toString("utf8"), /@|https?:|\.(?:npz|zip)|qvel|drive\.google|\/Volumes\//i);
   }
-  // Pin the reviewed C replay bundle, including HTML, videos and captions.
+  // Pin the reviewed C replay bundle, including the order table and 3D data only.
   const bundle = files.filter(file => file.startsWith("study1232c/")).sort();
   const checksum = crypto.createHash("sha256");
   for (const file of bundle) {
     const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,file))).digest("hex");
     checksum.update(file + " " + digest + "\n");
   }
-  assert.equal(bundle.length,233);
-  assert.equal(checksum.digest("hex"),"70bffa773bba016aa5fbdec872879e475ef9c62563194c19c117b4773178eca9");
-  assert.ok(files.every((x) => bundle.includes(x) || displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
+  assert.equal(bundle.length,227);
+  assert.equal(checksum.digest("hex"),"d002dd29a2382aa32eaa1c9d94e8566419b35409cd7b2634b08aa14d29f397f7");
+  const rear="hardware-v1233/w1g-rear.png";
+  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,rear))).digest("hex"),"020ef0ec2142840302dd96acb48c37fc76acf3fd60e780932e9f216ddbb355ae");
+  assert.ok(files.every((x) => x===rear || bundle.includes(x) || displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
     x === path.join("journey", "sofa-35mm.mp4") ||
     x === path.join("journey", "v1219", "lift_measurement_sheet.csv") ||
     /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||

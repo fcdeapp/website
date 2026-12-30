@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import evidence from "../_data/study1232c.json";
+import shared from "./study1232.module.css";
 import s from "./Study1232C.module.css";
 
 const base = "/modular-robot/study1232c/";
@@ -175,34 +176,18 @@ export default function Study1232C({en,anchor=true}:{en:boolean;anchor?:boolean}
              `The two engines returned different verdicts on matched braking cases. Wheel support also differed in ${physics.both} of those cases.`)
     }
   ];
-  return <section id={anchor?"v1232-c":undefined} className={s.study} data-study="1232-c"
+  return <section id={anchor?"v1232-c":undefined} className={[shared.study,s.study].join(" ")} data-study="1232-c"
     aria-label={t("들소 운반과 제동 시험","Deulso transport and stopping tests")}>
-    <div className={s.kicker}>
-      <span>v1.2.32-c</span><span>{t("모의 시험","Simulation")}</span>
-      {evidence.preview&&<span>{t("검산 중","In review")}</span>}
-    </div>
-    <div className={s.lead}>
-      <div>
-        <h3>{t("운반 중 신호가 끊기면","When the signal drops in transit")}</h3>
-        <p>{t("명령이 도착했는지 20 ms마다 확인하고 회신이 끊기면 정지를 요청하는 G7을 시험했습니다. 실물의 제동거리와 바퀴별 하중은 아직 측정하지 않았습니다.",
-          "G7 checks for replies every 20 ms and requests a stop when acknowledgements lapse. Physical stopping distance and wheel loads still need measurement.")}</p>
-        <div className={s.actions}>
-          <a className={s.view} href={report+"#mission"} target="_blank" rel="noopener">
-            {t("3D 운반 기록 보기","Explore 3D runs in Korean")}<ArrowUpRight size={18} aria-hidden/>
-          </a>
-          <a className={s.orderView} data-c-orders href={base+"orders.html"} target="_blank" rel="noopener">
-            {t("72개 주문표","72 orders in Korean")}<ArrowUpRight size={17} aria-hidden/>
-          </a>
-        </div>
-      </div>
-      {evidence.video&&<figure className={s.film}>
-        <video controls playsInline muted preload="none" poster={base+"cover.jpg"}
-          src={base+"journey.mp4"} width={1280} height={720}
-          aria-label={t("저장된 자세로 다시 그린 운반 장면","Transport scenes rendered from recorded poses")}>
-          <track kind="descriptions" src={base+"description.vtt"} srcLang="ko" label="한국어 장면 설명"/>
-        </video>
-        <figcaption>{t("모의 자세 기록 10 Hz · 구간 발췌 · 무음","Selected moments from 10 Hz pose data · Silent · Korean titles")}</figcaption>
-      </figure>}
+    <header>
+      <span>v1.2.32-c · {t("운반과 제동 모의시험","Transport and braking simulation")}{evidence.preview&&t(" · 검산 중"," · In review")}</span>
+      <h3>{t("운반 중 신호가 끊기면","When the signal drops in transit")}</h3>
+      <p>{t("20 ms마다 명령 회신을 확인하고 통신이 끊기면 정지를 요청하는 G7을 시험했습니다. 실물 제동거리와 바퀴별 하중은 측정 전입니다.",
+        "G7 checks replies every 20 ms and requests a stop if communication fails. Physical braking distance and wheel loads are unmeasured.")}</p>
+    </header>
+    <div className={s.links}>
+      <a data-c-orders href={base+"orders.html"} target="_blank" rel="noopener">{t("72개 주문별 결과","Results for 72 orders")}<ArrowUpRight size={15} aria-hidden/></a>
+      <a href={report+"#mission"} target="_blank" rel="noopener">{t("3D 운반 기록 재생","Replay 3D records")}<ArrowUpRight size={15} aria-hidden/></a>
+      <a href={report+"?pair=44#release"} target="_blank" rel="noopener" data-c-lift="44">{t("44번 옷장 · 승강기 3회 비교","Wardrobe 44 · Three lift runs")}<ArrowUpRight size={15} aria-hidden/></a>
     </div>
     <a className={s.release} href={report+"#release"} target="_blank" rel="noopener" data-c-panel="release">
       <div>
@@ -278,27 +263,6 @@ export default function Study1232C({en,anchor=true}:{en:boolean;anchor?:boolean}
         </details>;
       })}
     </div>
-    {evidence.elevatorVideo&&<details className={s.elevator} data-c-film="44">
-      <summary>{t("44번 옷장과 두 승강기 · 비교 영상 44.8초","Order 44 · A wardrobe and two lifts · 44.8 s")}</summary>
-      <div className={s.lead}>
-        <div>
-          <h4>{t("세 번의 모의 운반","Three simulated runs")}</h4>
-          <p>{t("같은 옷장을 싣고 잠실에서 목동으로 이동합니다. 대기 위치 조정으로 첫 승강기에 탔고, 하차층 문 폭을 적용한 주행에서 배치를 마쳤습니다.",
-            "The same wardrobe travels from Jamsil to Mokdong. Changing the waiting position enabled boarding. Using the measured width on the exit floor also enabled placement.")}</p>
-          <a className={s.view} href={report+"?pair=44#release"} target="_blank" rel="noopener" data-c-lift="44">
-            {t("두 주행 3D 비교","Compare two runs in 3D")}<ArrowUpRight size={18} aria-hidden/>
-          </a>
-        </div>
-        <figure className={s.film}>
-          <video controls playsInline muted preload="none" poster={base+"lift44/cover.jpg"}
-            src={base+"lift44/journey.mp4"} width={1280} height={720}
-            aria-label={t("44번 승강기 정렬과 하차 비교","Order 44 lift approach and exit comparison")}>
-            <track kind="descriptions" src={base+"lift44/description.vtt"} srcLang="ko" label="한국어 장면 설명"/>
-          </video>
-          <figcaption>{t("Linux 모의 시험 · 구간 발췌 · 무음","Linux simulation excerpts · Silent · Korean titles")}</figcaption>
-        </figure>
-      </div>
-    </details>}
     <div className={s.findings}>
       {findings.map(f=><a key={f.id} data-c-panel={f.id} href={report+"#"+f.id} target="_blank" rel="noopener">
         <span>{f.label}<ArrowUpRight size={17} aria-hidden/></span>
@@ -324,15 +288,15 @@ export default function Study1232C({en,anchor=true}:{en:boolean;anchor?:boolean}
       <h4>{t("G7 연속 운반 · Mac","End-to-end G7 runs · Mac")}</h4>
       <span>{t(`${runs.length}개 노선 중 운반 완료 ${done}건 · 시험 목표 충족 ${met}건`,`${done} deliveries · ${met} test goals met on ${runs.length} selected routes`)}</span>
     </div>
-    <div className={s.lines}>
-      {runs.map(r=><a key={r.id} href={report+"?run="+r.id+"&frame="+r.frame+"#mission"}
-         data-c-run={r.id} data-c-outcome={r.kind} target="_blank" rel="noopener">
-        <div><b>{t(r.routeKo,r.routeEn)}</b><small>{t(r.itemKo,r.itemEn)}</small></div>
-        <div><b>{clock(r.seconds)}</b><small>{t("모의 시간","Simulated time")}</small></div>
-        <div><span className={r.met?s.ok:s.stop}>{labels[r.kind]}</span>
-          <small>{outcome(r)}</small></div>
-        <ArrowUpRight size={18} aria-hidden/>
-      </a>)}
+    <div className={shared.tableWrap}>
+      <table>
+        <thead><tr>{[t("경로 · 3D 기록","Route · 3D replay"),t("짐","Load"),t("모의 시간","Time"),t("결과","Result"),t("종료 시점","Final state")].map(h=><th key={h}>{h}</th>)}</tr></thead>
+        <tbody>{runs.map(r=><tr key={r.id}><th scope="row">
+          <a href={report+"?run="+r.id+"&frame="+r.frame+"#mission"} data-c-run={r.id} data-c-outcome={r.kind} target="_blank" rel="noopener">
+            {t(r.routeKo,r.routeEn)} <ArrowUpRight size={14} aria-hidden/>
+          </a></th><td>{t(r.itemKo,r.itemEn)}</td><td>{clock(r.seconds)}</td>
+          <td data-diff={!r.met}>{labels[r.kind]}</td><td>{outcome(r)}</td></tr>)}</tbody>
+      </table>
     </div>
     <p className={s.note}>{t(`각 행은 해당 기록의 마지막 시점으로 이어집니다. 도로 길이를 줄인 연구 모형입니다. ${fmt(evidence.episodes)}건의 비교 기록을 실제 배송 성공률로 해석할 수 없습니다.`,
       `Each link opens the last pose in that run. The model uses shortened roads. These ${fmt(evidence.episodes)} comparative runs do not establish a delivery success rate.`)}</p>

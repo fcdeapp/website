@@ -1,3 +1,4 @@
+import D27Results from "./D27Results";
 import evidence from "../_data/progress1233.json";
 import s from "./study1232.module.css";
 
@@ -28,6 +29,10 @@ export default function FollowUp({en,version,anchor=true}:{
         `${evidence.normal} fault-free transports matched D27U. In a separate straight-line Isaac Sim test with four consecutive invalid readings, travel increased in all ${evidence.longer} pairs against the previous C controller. The median increase in peak horizontal displacement was ${evidence.medianMm} mm.`)}</p>
       <p data-desk-trial={evidence.desk.limit}>{t("별도로 고른 13번 책상 주문에서 조향각 오류를 한 번 넣었습니다. G7F는 바퀴 지지가 3 ms 끊겨 기준을 충족하지 못했습니다. 각도 유지 후보는 배치를 마쳤고, 속도 제한을 더한 후보는 이동 중 하중 확인이 끊겨 멈췄습니다. 한 주문의 결과입니다.",
         "A separate follow-up injected one bad steering reading on desk order 13. G7F missed the wheel support criterion by losing support for 3 ms. Holding the last valid angle passed placement. Adding a speed limit led to a stop when the load check was interrupted. This was one selected order.")}</p>
+      <h4>{t("D · W1G 회로와 시험 배선","D · W1G circuit and bench wiring")}</h4>
+      <p>{t("W1E와 W1F의 접지 연결 오류는 W1G에서 해소됐습니다. 개선안은 회로·배치 검사와 GPIO 21개 대조를 통과했습니다. 기판 127쌍과 케이블 34핀의 도통 실측은 남아 있습니다. 들소 앱의 주문 재생과 실물 로봇 제어는 별도입니다.",
+        "W1G resolved ground-plane issues seen on W1E and W1F. The revision passed circuit and layout checks and matched 21 GPIO assignments. The 127 board pairs and 34 loom pins await measurement. App order playback does not operate hardware.")}</p>
+      <a href={"/modular-robot/detail/"+(en?"?lang=en":"")+"#w1g"}>{t("시험 기판과 배선 확인","Review the board and wiring")}</a>
     </div>:<>
       <p>{t(`13종의 짐과 72방향을 조합한 936건 중 ${combinations}건이 형상 검사를 통과했습니다. 방향마다 짐을 하나씩 정한 기준 주문 72건에서는 9건만 선별했습니다.`,
         `The geometry screen admitted ${combinations} of 936 combinations across 13 loads and 72 directions. Only nine of the 72 assigned orders qualified.`)}</p>
@@ -38,6 +43,7 @@ export default function FollowUp({en,version,anchor=true}:{
       </table></div>
       <p>{t("기존 기록에 새 제어기를 적용해 응답을 대조하고 일부 조건을 다시 실행했습니다. 고장 시험에는 출발 거부와 제동 유지가 포함됩니다. 별도 접근 시험에서는 보행자가 미리 보이지 않아 2,232건 중 18건에서 정지 시한을 넘겼습니다.",
         "Archived inputs were replayed and selected conditions rerun. Fault objectives include refusing to start and holding the brakes. In a separate approach test, late pedestrian visibility led to 18 missed stop deadlines in 2,232 cases.")}</p>
+      <D27Results en={en}/>
     </>}
     <p className={s.scope}>{t("모의시험 결과입니다. 결속 강도, 실물 제동과 현장 통행은 확인 전입니다. 각 시험의 결과를 합산하지 않습니다.",
       "Simulation only. Restraint strength, physical braking and on-site access remain unverified. Each study has a separate denominator.")}</p>

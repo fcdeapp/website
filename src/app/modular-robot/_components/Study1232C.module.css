@@ -6,36 +6,13 @@
 }
 .study :where(h3,h4,p,figure){margin:0}
 .study a {text-decoration:none;color:inherit}
-.study a:focus-visible,.study video:focus-visible {outline:3px solid #228a7d;outline-offset:4px}
+.study a:focus-visible {outline:3px solid #228a7d;outline-offset:4px}
 .study a svg {flex:none;transition:transform .18s ease}
 .study a:hover svg {transform:translate(2px,-2px)}
 .study a:hover b,.study a:hover strong {color:var(--accent)}
-.kicker,.title,.links {display:flex;align-items:center;flex-wrap:wrap}
-.kicker {gap:12px;font-size:13px;font-weight:650;color:var(--accent)}
-.kicker>span+span{border-left:1px solid var(--rail);padding-left:12px}
-.lead {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;
-  gap:clamp(20px,4cqw,64px);margin:18px 0 32px}
-.lead>div:only-child {grid-column:1/-1;max-width:740px}
-.lead h3 {font-size:clamp(25px,3.6cqw,42px);line-height:1.26;font-weight:700;letter-spacing:-.04em}
-.lead p,.findings p,.note,.film figcaption,.lines small {color:var(--muted);font-weight:440}
-.lead p {font-size:clamp(14px,1.7cqw,17px);margin:14px 0 22px}
-.lead .view {background:var(--accent);color:white;border-radius:9px;padding:12px 18px;display:inline-flex;
-  align-items:center;gap:15px;font-size:15px;font-weight:610}
-.lead .view:hover {background:#063d39}
-.actions {display:flex;flex-wrap:wrap;align-items:center;gap:9px}
-.actions>a {max-width:100%;min-width:0}
-.actions svg {flex:none}
-.orderView {display:inline-flex;align-items:center;justify-content:center;gap:10px;color:var(--accent);
-  font-size:15px;font-weight:630;padding:11px 15px;border:1px solid currentColor;border-radius:9px}
-.orderView:hover {text-decoration:underline;text-underline-offset:4px}
-.film {min-width:0}
-.elevator {margin:0 0 26px;border-block:1px solid var(--rail);padding:12px 0}
-.elevator summary {color:var(--accent);cursor:pointer;padding:6px 0;font-size:clamp(15px,1.75cqw,18px);font-weight:680}
-.elevator h4 {font-size:clamp(21px,2.1cqw,30px);font-weight:700;letter-spacing:-.025em}
-.elevator .lead {margin-bottom:12px}
-.film video {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#092e36}
-.film figcaption {padding-top:7px;font-size:12px}
-.study .release {display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,32%);align-items:center;
+.title,.links {display:flex;align-items:center;flex-wrap:wrap}
+.findings p,.note {color:var(--muted);font-weight:440}
+.release {display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,32%);align-items:center;
   gap:14px clamp(16px,3.2cqw,36px);border-radius:14px;background:#edf5f2;
   padding:clamp(16px,2.6cqw,32px);margin-bottom:30px}
 .release h4 {display:flex;gap:8px;align-items:center;color:var(--accent);
@@ -63,32 +40,20 @@
 .title {justify-content:space-between;gap:8px;margin:32px 0 12px}
 .title h4 {font-size:21px;font-weight:680}
 .title span {font-size:14px;color:var(--muted)}
-.lines>a {display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.46fr) minmax(154px,.5fr) 22px;
-  gap:12px;align-items:center;padding:17px 6px;border-top:1px solid var(--rail);font-size:15px}
-.lines>a:last-child {border-bottom:1px solid var(--rail)}
-.lines>a:hover {background:#f4f8f7}
-.lines small {display:block;font-size:13px;margin-top:3px}
-.ok,.stop {font-weight:660;font-size:14px}
-.ok {color:var(--accent)}
-.stop {color:#90450c}
 .note {margin:16px 0}
-.links {gap:3px 20px}
+.links {gap:3px 20px;margin:12px 0 24px}
 .links>a {display:inline-flex;align-items:center;gap:4px;min-height:42px;font-size:14px;font-weight:600;color:var(--accent)}
 .links>a:hover {text-decoration:underline;text-underline-offset:4px}
 @container (max-width:710px) {
-  .lead,.findings,.study .release {grid-template-columns:1fr}
+  .findings,.study .release {grid-template-columns:1fr}
   .study .release {margin-bottom:20px}
   .compare {grid-template-columns:1fr 1fr;align-items:start;gap:16px 12px}
   .compare>div:first-child {grid-column:1/-1}
   .pair {grid-template-rows:minmax(2.8em,auto) auto auto;gap:2px;font-size:13px;line-height:1.4}
-  .lead {margin-top:12px;margin-bottom:18px}
   .findings>a {margin:0;padding:17px 0}
   .findings>a+a {border-top:1px solid var(--rail);border-left:0}
   .findings strong {margin:4px 0}
   .title {margin-top:25px}
-  .lines>a {grid-template-columns:1fr 1.45fr 20px;gap:8px;padding-inline:0}
-  .lines>a>div:first-child {grid-column:1/3}
-  .lines>a>svg {grid-area:1/3}
 }
 @media(prefers-reduced-motion:reduce){.study a svg{transition:none}}
 

@@ -1,0 +1,725 @@
+{
+  "routes": [
+    {
+      "case": "roads_1_normal_ticket",
+      "origin": "D27G",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 2505.9,
+      "wh": 109.465535,
+      "id": 1,
+      "src": "onebailey",
+      "dst": "towerpalace",
+      "load": "42",
+      "metres": 102.33,
+      "truck": 77.56,
+      "error": 3.899,
+      "terminal": 107.9326524,
+      "hub": [
+        25.835555278202712,
+        26.193724226307967
+      ],
+      "offShunt": 1.0005502,
+      "lost": 0
+    },
+    {
+      "case": "roads_8_normal_ticket",
+      "origin": "D27Q",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 2157.4,
+      "wh": 90.7579428,
+      "id": 8,
+      "src": "hannam",
+      "dst": "onebailey",
+      "load": "57",
+      "metres": 97.2,
+      "truck": 74.11,
+      "error": 3.42,
+      "terminal": 89.5366807,
+      "hub": [
+        25.832484297205635,
+        26.193724226307967
+      ],
+      "offShunt": 0.8609503,
+      "lost": 0
+    },
+    {
+      "case": "roads_9_normal_ticket",
+      "origin": "D27G",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 2385.6,
+      "wh": 99.3895464,
+      "id": 9,
+      "src": "towerpalace",
+      "dst": "hannam",
+      "load": "38",
+      "metres": 110.51,
+      "truck": 72.57,
+      "error": 1.645,
+      "terminal": 98.0705515,
+      "hub": [
+        25.8514071337361,
+        26.193724226307967
+      ],
+      "offShunt": 0.9518917,
+      "lost": 0
+    },
+    {
+      "case": "roads_10_normal_ticket",
+      "origin": "D27G",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 2250.5,
+      "wh": 94.9498054,
+      "id": 10,
+      "src": "hannam",
+      "dst": "towerpalace",
+      "load": "57",
+      "metres": 103.74,
+      "truck": 72.39,
+      "error": 2.677,
+      "terminal": 93.6679114,
+      "hub": [
+        25.83397905126095,
+        26.193724226307967
+      ],
+      "offShunt": 0.8981393,
+      "lost": 0
+    },
+    {
+      "case": "roads_11_normal_ticket",
+      "origin": "D27G",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 1709.5,
+      "wh": 67.634157,
+      "id": 11,
+      "src": "onebailey",
+      "dst": "hannam",
+      "load": "50",
+      "metres": 93.95,
+      "truck": 73.73,
+      "error": 2.307,
+      "terminal": 66.7798304,
+      "hub": [
+        25.833105582816877,
+        26.193724226307967
+      ],
+      "offShunt": 0.6816536,
+      "lost": 0
+    },
+    {
+      "case": "roads_12_normal_ticket",
+      "origin": "D27H",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 1647.9,
+      "wh": 66.5245903,
+      "id": 12,
+      "src": "bangbae_grand_xi",
+      "dst": "onebailey",
+      "load": "76",
+      "metres": 90.92,
+      "truck": 75.59,
+      "error": 2.718,
+      "terminal": 65.6638299,
+      "hub": [
+        25.851400471860064,
+        26.193724226307967
+      ],
+      "offShunt": 0.657263,
+      "lost": 0
+    },
+    {
+      "case": "roads_15_normal_ticket",
+      "origin": "D27G",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 1706.4,
+      "wh": 69.924827,
+      "id": 15,
+      "src": "bangbae_grand_xi",
+      "dst": "towerpalace",
+      "load": "BOX_M",
+      "metres": 95.21,
+      "truck": 72.81,
+      "error": 1.765,
+      "terminal": 69.0029333,
+      "hub": [
+        25.83529595304769,
+        26.193724226307967
+      ],
+      "offShunt": 0.6807305,
+      "lost": 0
+    },
+    {
+      "case": "roads_16_normal_ticket",
+      "origin": "D27M",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 1563.3,
+      "wh": 62.4015074,
+      "id": 16,
+      "src": "hannam",
+      "dst": "bangbae_grand_xi",
+      "load": "BOX_L",
+      "metres": 82.99,
+      "truck": 74.46,
+      "error": 3.151,
+      "terminal": 61.6030174,
+      "hub": [
+        25.902485812786423,
+        26.193724226307967
+      ],
+      "offShunt": 0.6234289,
+      "lost": 0
+    },
+    {
+      "case": "roads_19_normal_ticket",
+      "origin": "D27G",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 2683.0,
+      "wh": 117.0346086,
+      "id": 19,
+      "src": "towerpalace",
+      "dst": "onebailey",
+      "load": "42",
+      "metres": 112.92,
+      "truck": 76.55,
+      "error": 2.125,
+      "terminal": 115.4021412,
+      "hub": [
+        25.821057331122518,
+        26.193724226307967
+      ],
+      "offShunt": 1.0712401,
+      "lost": 0
+    }
+  ],
+  "faults": [
+    {
+      "case": "P0_16_bypass_ticket",
+      "origin": "D27G",
+      "fresh": true,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6648908,
+      "excursion": 15.8867
+    },
+    {
+      "case": "P1_16_bypass_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6650224,
+      "excursion": 16.0588
+    },
+    {
+      "case": "P2_16_bypass_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649682,
+      "excursion": 15.8538
+    },
+    {
+      "case": "P3_16_bypass_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649561,
+      "excursion": 16.1336
+    },
+    {
+      "case": "P0_16_hidden_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6648908,
+      "excursion": 15.8867
+    },
+    {
+      "case": "P1_16_hidden_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6650224,
+      "excursion": 16.0588
+    },
+    {
+      "case": "P2_16_hidden_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649682,
+      "excursion": 15.8538
+    },
+    {
+      "case": "P3_16_hidden_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649561,
+      "excursion": 16.1336
+    },
+    {
+      "case": "P0_16_stuck_closed_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6648908,
+      "excursion": 15.8867
+    },
+    {
+      "case": "P1_16_stuck_closed_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6650224,
+      "excursion": 16.0588
+    },
+    {
+      "case": "P2_16_stuck_closed_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649682,
+      "excursion": 15.8538
+    },
+    {
+      "case": "P3_16_stuck_closed_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649561,
+      "excursion": 16.1336
+    },
+    {
+      "case": "P0_16_return_open_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649477,
+      "excursion": 14.9112
+    },
+    {
+      "case": "P1_16_return_open_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6648094,
+      "excursion": 15.0405
+    },
+    {
+      "case": "P2_16_return_open_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649431,
+      "excursion": 14.9249
+    },
+    {
+      "case": "P3_16_return_open_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6647982,
+      "excursion": 15.1092
+    },
+    {
+      "case": "P0_16_return_short_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649477,
+      "excursion": 14.9112
+    },
+    {
+      "case": "P1_16_return_short_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6648094,
+      "excursion": 15.0405
+    },
+    {
+      "case": "P2_16_return_short_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649431,
+      "excursion": 14.9249
+    },
+    {
+      "case": "P3_16_return_short_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6647982,
+      "excursion": 15.1092
+    },
+    {
+      "case": "P0_16_released_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649479,
+      "excursion": 14.9074
+    },
+    {
+      "case": "P1_16_released_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6648136,
+      "excursion": 15.0635
+    },
+    {
+      "case": "P2_16_released_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6650211,
+      "excursion": 14.9135
+    },
+    {
+      "case": "P3_16_released_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6647696,
+      "excursion": 15.1047
+    },
+    {
+      "case": "P0_16_tx_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6655502,
+      "excursion": 21.0823
+    },
+    {
+      "case": "P1_16_rx_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6655502,
+      "excursion": 21.0823
+    },
+    {
+      "case": "P2_16_both_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6655502,
+      "excursion": 21.0823
+    },
+    {
+      "case": "P3_16_plan_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.6,
+      "wh": 0.6695606,
+      "excursion": 26.8965
+    },
+    {
+      "case": "P0_16_witness_drop_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6653148,
+      "excursion": 19.1228
+    },
+    {
+      "case": "P1_16_adc_stale_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.665237,
+      "excursion": 17.994
+    },
+    {
+      "case": "P2_16_bus_off_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649431,
+      "excursion": 14.9249
+    },
+    {
+      "case": "P3_16_frame_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6647982,
+      "excursion": 15.1092
+    },
+    {
+      "case": "P0_16_contact_open_ticket",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "board_inhibited",
+      "seconds": 16.5,
+      "wh": 0.6649477,
+      "excursion": 14.9112
+    },
+    {
+      "case": "safety_16_normal_camera_off",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "sensor_loss",
+      "seconds": 4.8,
+      "wh": 0.1481257,
+      "excursion": null
+    },
+    {
+      "case": "safety_16_normal_laser_off",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "sensor_loss",
+      "seconds": 4.8,
+      "wh": 0.1481257,
+      "excursion": null
+    },
+    {
+      "case": "safety_16_normal_eye_off",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "sensor_loss",
+      "seconds": 44.9,
+      "wh": 1.9155928,
+      "excursion": null
+    },
+    {
+      "case": "safety_16_normal_load_heavy",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "load_too_heavy",
+      "seconds": 11.6,
+      "wh": 0.5154096,
+      "excursion": null
+    },
+    {
+      "case": "safety_16_normal_load_uneven",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "load_uneven",
+      "seconds": 11.5,
+      "wh": 0.4733901,
+      "excursion": null
+    },
+    {
+      "case": "safety_16_normal_floor_up",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "unsupported_threshold",
+      "seconds": 256.8,
+      "wh": 10.507381,
+      "excursion": null
+    },
+    {
+      "case": "safety_16_normal_floor_down",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "unsupported_threshold",
+      "seconds": 256.8,
+      "wh": 10.507381,
+      "excursion": null
+    },
+    {
+      "case": "safety_16_normal_floor_gap",
+      "origin": "D27G",
+      "fresh": false,
+      "reason": "unsupported_threshold",
+      "seconds": 256.8,
+      "wh": 10.507381,
+      "excursion": null
+    }
+  ],
+  "changes": [
+    {
+      "case": "challenge_16_normal_door_blocked",
+      "origin": "D27H",
+      "fresh": false,
+      "reason": "no_service",
+      "seconds": 394.2,
+      "wh": 14.7899037
+    },
+    {
+      "case": "challenge_16_normal_wrong_floor",
+      "origin": "D27H",
+      "fresh": false,
+      "reason": "no_service",
+      "seconds": 459.8,
+      "wh": 17.1245068
+    },
+    {
+      "case": "challenge_16_normal_refuse",
+      "origin": "D27H",
+      "fresh": false,
+      "reason": "no_service",
+      "seconds": 392.3,
+      "wh": 14.6905785
+    },
+    {
+      "case": "challenge_16_normal_latch_fault",
+      "origin": "D27H",
+      "fresh": false,
+      "reason": "latch_open",
+      "seconds": 453.9,
+      "wh": 19.4151264
+    },
+    {
+      "case": "challenge_16_normal_stall",
+      "origin": "D27H",
+      "fresh": false,
+      "reason": "sensor_loss",
+      "seconds": 573.7,
+      "wh": 24.1735118
+    },
+    {
+      "case": "challenge_16_normal_no_target",
+      "origin": "D27S",
+      "fresh": true,
+      "reason": "no_drop_mark",
+      "seconds": 2038.0,
+      "wh": 87.0419965
+    },
+    {
+      "case": "challenge_16_normal_no_sill_plate",
+      "origin": "D27J",
+      "fresh": false,
+      "reason": "sill_unsafe",
+      "seconds": 729.3,
+      "wh": 30.4180817
+    },
+    {
+      "case": "challenge_16_normal_gate_trolley",
+      "origin": "D27J",
+      "fresh": false,
+      "reason": "driver_road_blocked",
+      "seconds": 530.4,
+      "wh": 22.8422112
+    },
+    {
+      "case": "challenge_16_normal_gate_stuck",
+      "origin": "D27J",
+      "fresh": false,
+      "reason": "gate_no_lift",
+      "seconds": 734.6,
+      "wh": 30.682139
+    },
+    {
+      "case": "challenge_16_normal_gate_person",
+      "origin": "D27T",
+      "fresh": true,
+      "reason": "pass",
+      "seconds": 1648.5,
+      "wh": 66.8921448
+    },
+    {
+      "case": "challenge_16_normal_pause",
+      "origin": "D27J",
+      "fresh": false,
+      "reason": "pass",
+      "seconds": 1691.7,
+      "wh": 66.6224462
+    },
+    {
+      "case": "challenge_16_normal_silent",
+      "origin": "D27J",
+      "fresh": false,
+      "reason": "pass",
+      "seconds": 1691.7,
+      "wh": 66.6224462
+    }
+  ],
+  "sensor": [
+    {
+      "mode": "motion",
+      "blank": 0,
+      "eligible": 648,
+      "final": 648,
+      "contact": 0
+    },
+    {
+      "mode": "motion",
+      "blank": 1,
+      "eligible": 648,
+      "final": 0,
+      "contact": 0
+    },
+    {
+      "mode": "near",
+      "blank": 0,
+      "eligible": 432,
+      "final": 432,
+      "contact": 0
+    },
+    {
+      "mode": "near",
+      "blank": 1,
+      "eligible": 432,
+      "final": 0,
+      "contact": 0
+    },
+    {
+      "mode": "static",
+      "blank": 0,
+      "eligible": 868,
+      "final": 868,
+      "contact": 0
+    },
+    {
+      "mode": "static",
+      "blank": 1,
+      "eligible": 853,
+      "final": 27,
+      "contact": 0
+    }
+  ],
+  "signal": [
+    781,
+    868,
+    868
+  ],
+  "hashes": {
+    "evidence/cases.csv": "93fc2c06bbbc900c3c45152e936b59f4ff8e125b269efc9569829dabfe7b99ee",
+    "evidence/review/ledger.json": "940af94d8bbba7f46c826d34da3c34b7b7795127245f210a18a6d33aab99dc0d",
+    "evidence/review/steer.json": "015da0fd947f96ba45316c1bd6ab6eaaf74bd18237d2f9d7a7c28ad1ac8877b5"
+  }
+}

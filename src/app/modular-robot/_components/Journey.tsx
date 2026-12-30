@@ -295,7 +295,7 @@ export function ReplayPanel({lang,showcase,recordSite,setRecordSite,initialFrame
     if (!script) {
       script = document.createElement("script");
       script.type = "module";
-      script.src = "/modular-robot/journey-viewer.js?v=1230final";
+      script.src = "/modular-robot/journey-viewer.js?v=1230surface2";
       script.dataset.journeyViewer = "true";
       script.onerror = () => {script?.remove();failed();};
       document.body.append(script);

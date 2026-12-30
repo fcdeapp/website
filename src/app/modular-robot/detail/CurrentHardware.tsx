@@ -146,6 +146,28 @@ export function CurrentHardware({en}:{en:boolean}){
             "Results use the configured KiCad rules. Thermal, current and emergency stop performance need physical testing.")}</small>
         </div>
       </div>
+      <div className={s.validation} id="w1g" data-w1g="hold">
+        <div>
+          <h3>{t("v1.2.33-d · W1G 시험 기판","v1.2.33-d · W1G bench board")}</h3>
+          <p>{t("위 구동 계통과 분리된 3.3 V 신호 시험용입니다. 차량·배터리·24 V 전원이나 모터를 연결하지 않습니다. 실물 측정과 제조 승인은 보류 중입니다.",
+            "This 3.3 V logic fixture is separate from the drive system above. No vehicle, battery, 24 V supply or motors. Physical testing and manufacturing approval are pending.")}</p>
+          <p>{t("개선안은 W1G 배선을 유지하고 회로도에서 겹친 접지선과 라벨을 정리했습니다. J1과 J2는 같은 규격이라 서로 바꿔 꽂을 수 있습니다. 뒷면에 채널과 핀 번호를 표시했습니다.",
+            "The revision keeps W1G routing and removes overlapping ground wires and labels in the schematic. J1 and J2 can still be interchanged, so the back identifies channels and pins.")}</p>
+          <dl>
+            {[[t("개선안 · ERC / DRC 위반","Revision · ERC / DRC violations"),"0 / 0"],
+              [t("대조한 논리 핀 · GPIO","Logical pins · GPIO checked"),"185 · 21"],
+              [t("기판 도통 실측","Board pairs measured"),"0 / 127"],
+              [t("시험 케이블 실측","Loom pins measured"),"0 / 34"]].map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+          </dl>
+        </div>
+        <figure>
+          <Image unoptimized src="/modular-robot/hardware-v1233/w1g-rear.png" alt={t("W1G 납땜면의 J1 HEAD, J2 AUX, J3 HOST, J4 TEST 핀 번호와 신호","W1G solder-side pin numbers and signals for J1 HEAD, J2 AUX, J3 HOST and J4 TEST")} width={848} height={640} style={{width:"100%",height:"auto",borderRadius:12}}/>
+          <figcaption>{t("개선안 납땜면 · G는 접지입니다. J4 TEST와 SCOPE는 같은 포트입니다.",
+            "Revised solder side · G denotes ground. TEST and SCOPE refer to the same J4 port.")}</figcaption>
+        </figure>
+      </div>
+      <p>{t("v1.2.32-d 기준 기판 17종에서 패드 2,223개와 플렉스 배선 144개를 대조했습니다. 하네스 348구간 중 기판 양쪽을 확인한 구간은 96개입니다. 센서 키트 13종의 10,998구간은 도면과 검사표가 일치하며 실측값은 모두 비어 있습니다.",
+        "We checked 2,223 pads and 144 flex tracks across 17 baseline v1.2.32-d designs. Of 348 harness spans, 96 had board pins at both ends. All 10,998 spans across 13 sensor kits match the plans, with no physical readings.")}</p>
     </section>
 
     <section id="sensors" className={s.section}>

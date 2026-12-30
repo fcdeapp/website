@@ -61,12 +61,12 @@ test("New language views link only to supplied sections and the last recorded G7
     assert.match(html,en?/When the signal drops/:/운반 중 신호가 끊기면/);
     assert.equal((html.match(/data-c-run=/g)||[]).length,g7.length);
     const all=Array.from(html.matchAll(/href="([^"]+)"/g),r=>r[1]);
-    const videos=Number(data.elevatorVideo)+Number(data.compare66);
-    assert.equal(all.length,17+g7.length+data.extra.length+videos);
+    const comparisons=1+Number(data.compare66);
+    assert.equal(all.length,17+g7.length+data.extra.length+comparisons);
     assert.equal(all.filter(h=>h==="/modular-robot/study1232c/orders.html").length,1);
     assert.equal(data.compare66,Boolean(report.release.retryPlayer));
     assert.equal(all.filter(url=>url.endsWith("?pair=66#release")).length,Number(data.compare66));
-    assert.equal(all.filter(url=>url.endsWith("#release")).length,5+data.extra.filter(x=>x.tab==="release").length+videos);
+    assert.equal(all.filter(url=>url.endsWith("#release")).length,5+data.extra.filter(x=>x.tab==="release").length+comparisons);
     for(const [id,tab] of [["loadIntro","release"],["orderIntro","release"],["linkStudy","timing"],...data.extra.map(x=>[x.focus,x.tab])]) {
       assert.equal(all.filter(url=>url.endsWith("?focus="+id+"#"+tab)).length,1);
       assert(html.includes('data-c-focus="'+id+'"'));
@@ -101,23 +101,11 @@ test("New language views link only to supplied sections and the last recorded G7
         if(!page.includes('id="p-'+asset+'"'))assert(statSync(join(root,"records",asset+".js")).size>1024);
       }
     }
-    assert.equal(html.includes("<video"),data.video);
-    if(data.elevatorVideo){
-      assert.equal(all.filter(url=>url.endsWith("?pair=44#release")).length,1);
-      assert.equal((html.match(/<video/g)||[]).length,2);
-      for(const name of ["cover.jpg","journey.mp4","description.vtt"]){
-        assert(html.includes('lift44/'+name));
-        assert(statSync(join(root,'lift44',name)).size>250);
-      }
-      assert.equal(readFileSync(join(root,'lift44/description.vtt'),'utf8').match(/ --> /g).length,9);
-    }
-    if(data.video) {
-      for(const asset of ["cover.jpg","journey.mp4"])assert(statSync(join(root,asset)).size>10000);
-      const vtt=readFileSync(join(root,"description.vtt"),"utf8");
-      assert.equal(vtt.match(/ --> /g).length,14);
-      assert(html.includes('kind="descriptions"')&&html.includes('description.vtt'));
-      assert.doesNotMatch(html,/auto[Pp]lay/);
-    }
+    assert.doesNotMatch(html,/<video|journey\.mp4|cover\.jpg|description\.vtt|data-c-film/);
+    assert.match(html,/<table>/);
+    assert.equal(all.filter(url=>url.endsWith("?pair=44#release")).length,1);
+    for(const folder of ["","lift44"])for(const name of ["cover.jpg","journey.mp4","description.vtt"])
+      assert.throws(()=>statSync(join(root,folder,name)),{code:"ENOENT"});
   }
 });
 

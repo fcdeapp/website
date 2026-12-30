@@ -1,3 +1,4 @@
+import {uniqueHorizontalFaces} from './record-surfaces.js?v=1230surface2';
 // The estate model around the entrance of a recorded run. It is drawn, never touched by the robot:
 // the shapes the robot can touch come from the record.
 import * as T from './three.module.min.js';
@@ -6,6 +7,11 @@ const LIMIT=12;
 /** place: {site,y0,rise,floor,yard,front,origin,phi,road}. rooms: boxes of the record that replace the model. */
 export function estateLayer(data,place,rooms,planes){
   const mesh=exteriorMesh(data,place.site,'work'),group=new T.Group();
+  // An estate mesh is local to this view. Do not change the source index buffer.
+  mesh.geometry.setIndex(mesh.geometry.index.clone());
+  mesh.userData.duplicateFaces=uniqueHorizontalFaces(mesh.geometry);
+  // Prefer the recorded road, threshold and slab at the boundary of the estate cutout.
+  Object.assign(mesh.material,{polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2});
   const a=-place.phi*Math.PI/180,[x,y]=place.origin,c=Math.cos(a),s=Math.sin(a);
   group.rotation.z=a;group.position.set(-(c*x-s*y),-(s*x+c*y)+place.y0,-place.road);group.add(mesh);
   const low=Array.from({length:LIMIT},()=>new T.Vector4()),high=Array.from({length:LIMIT},()=>new T.Vector4());
