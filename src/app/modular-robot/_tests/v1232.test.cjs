@@ -249,13 +249,13 @@ test('the lift, steer and drive readouts match 37 distinct keyed Blender poses',
 test('all 3D entry points use the same edition-aware recording viewer',()=>{
   for(const file of ['_components/Journey.tsx','_components/Products.tsx','_components/sceneModule.ts','research/FullMove3DLab.tsx']){
     const code=fs.readFileSync(path.resolve(__dirname,'..',file),'utf8');
-    assert.ok(code.includes('/modular-robot/journey-viewer.js?v=1230surface2'),file);
+    assert.ok(code.includes('/modular-robot/journey-viewer.js?v=dock1'),file);
   }
   const manifest=require(path.join(pub,'journey/v1225/release.json'));
   const file=fs.readFileSync(path.join(pub,'journey-viewer.js'));
   assert.equal(manifest.files['journey-viewer.js'].sha256,hash(file));
   assert.equal(manifest.files['journey-viewer.js'].bytes,file.length);
-  assert.ok(file.includes('move-v1230.js?v=1230surface2'));
+  assert.ok(file.includes('move-v1230.js?v=dock1'));
 });
 
 test('paired controller trials count only matched conditions, independently of Linux reruns',()=>{

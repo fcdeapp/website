@@ -110,9 +110,9 @@
 }
 
 /* Inside the move controls the panel width, not the viewport, determines the feed grid. */
-@container moveControl (max-width: 480px) {
+@container (max-width: 480px) {
  .feeds:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
- .feeds figure{grid-column:span 2}
+ .feeds figure{grid-column:span 2;width:min(100%,260px);margin:auto}
  .layerGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px}
  .layerCard{padding:7px}
 }

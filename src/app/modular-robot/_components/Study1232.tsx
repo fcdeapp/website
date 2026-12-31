@@ -429,7 +429,7 @@ function AppOrders({en}:{en:boolean}){
     {!open?<button type="button" className={s.action} data-open-order onClick={()=>{setOpen(true);setState("waiting")}}>
       {t("주문 3D 기록 보기","Play order in 3D")}<ArrowRight size={17} aria-hidden/></button>:
       <div className={m.move} data-app-playback={state}>
-        <div ref={setSlot}/>
+        <div className={m.orderViewport} ref={setSlot}/>
         {slot&&<RecordPlayer key={run.record} en={en} from={run.src} to={run.dst} run={run} load={load}
           edition={latest} slot={slot} active back={()=>setOpen(false)} onState={setState} notes={null}/>}
       </div>}

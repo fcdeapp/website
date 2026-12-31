@@ -8,6 +8,7 @@ import {defaultChoice,type Choice} from "../_data/furniture";
 import {historicalRecords} from "./HistoricalReview";
 
 import {createElement, Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode} from "react";
+import MoveControls from "./MoveControls";
 import {createPortal} from "react-dom";
 import {useReducedMotion} from "framer-motion";
 import {englishNames,koreanNames} from "./Truck122";
@@ -20,7 +21,7 @@ import {chapterAt,evidenceOf,isLiftChapter,unverifiedJoints,type Evidence} from 
 import {roadMarker,routeFrame} from "./roadMarker";
 import {createSeoulLaunch,LAUNCH_SOURCE} from "./seoulLaunch";
 import Image from "next/image";
-import {ArrowLeftRight, Check, ChevronUp, Maximize2, Minus, PanelRightOpen, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
+import {ArrowLeftRight, Check, ChevronUp, Maximize2, Minus, Pause, Play, Plus, RotateCcw, Truck, X} from "lucide-react";
 import compact from "../../../../public/modular-robot/journey/v125/compact/replay.json";
 import data from "../_data/current";
 import ladderStudy from "../_data/v125.json";
@@ -319,61 +320,6 @@ function VehiclePicker({en,vehicles,change,inspect,product,recorded}:{recorded:b
   </div>;
 }
 
-function MoveControls({en,open,change,children}:{en:boolean;open:boolean;change:(open:boolean)=>void;children:ReactNode}) {
-  const t=text(en),id=useId();
-  const trigger=useRef<HTMLButtonElement>(null);
-  const closeButton=useRef<HTMLButtonElement>(null);
-  const pane=useRef<HTMLElement>(null);
-  const [portal,setPortal]=useState<HTMLElement|null>(null);
-  useEffect(()=>{setPortal(trigger.current?.closest<HTMLElement>("."+s.site)??document.body);},[]);
-  function close(restore=true) {
-    change(false);
-    if(restore)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));
-  }
-  useEffect(()=>{
-    if(!open||!portal)return;
-    const frame=requestAnimationFrame(()=>closeButton.current?.focus({preventScroll:true}));
-    return ()=>cancelAnimationFrame(frame);
-  },[open,portal]);
-  return <>
-    <div className={m.controlRail}>
-      <button ref={trigger} type="button" className={m.controlTrigger} data-move-control-trigger
-        aria-expanded={open} aria-controls={id}
-        onClick={()=>open?close():change(true)}>
-        <PanelRightOpen size={16} strokeWidth={1.65} aria-hidden="true"/>{t("제어","Controls")}
-      </button>
-    </div>
-    {portal&&createPortal(<>
-      <div className={m.controlShade} data-open={open} aria-hidden="true" onClick={()=>close()}/>
-      <aside ref={pane} id={id} role="dialog" aria-labelledby={id+"-title"} aria-hidden={!open} inert={!open}
-        data-open={open} data-move-control-drawer className={m.move+" "+m.controlDrawer}
-        onKeyDown={event=>{
-          if(event.defaultPrevented)return;
-          if(event.key==="Escape"){event.preventDefault();event.stopPropagation();close();return;}
-          if(event.key!=="Tab"||!window.matchMedia("(max-width: 720px)").matches)return;
-          const visible=Array.from(pane.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], summary, input:not(:disabled), select:not(:disabled), [tabindex='0']")??[])
-            .filter(node=>node.tabIndex>=0&&node.getClientRects().length>0&&!node.closest("[hidden],[inert]"));
-          const first=visible.at(0),last=visible.at(-1);
-          if(event.shiftKey&&document.activeElement===first&&last){event.preventDefault();last.focus();}
-          else if(!event.shiftKey&&document.activeElement===last&&first){event.preventDefault();first.focus();}
-        }}
-        onClickCapture={event=>{
-          const link=(event.target as Element).closest?.("a[href]");
-          if(link?.getAttribute("href")?.match(/^(#|\/modular-robot\/research)/))close(false);
-        }}>
-        <div className={m.controlHead}>
-          <h3 id={id+"-title"}>{t("제어","Controls")}</h3>
-          <button ref={closeButton} type="button" className={m.controlClose} data-move-control-close
-            aria-label={t("제어 닫기","Close controls")} onClick={()=>close()}>
-            <X size={18} strokeWidth={1.7} aria-hidden="true"/>
-          </button>
-        </div>
-        <div className={m.controlBody}>{children}</div>
-      </aside>
-    </>,portal)}
-  </>;
-}
-
 const speeds=[.5,1,2,4] as const;
 function PlaybackSpeed({en,value,change}:{en:boolean;value:number;change:(value:number)=>void}) {
   const t=text(en),id=useId();
@@ -589,7 +535,7 @@ function Player({en,from,to,map,back,truck,ladder,routeNotes,slot,active,onState
   const recovery=failed&&<MoveRecovery en={en} time={time} reload={()=>{setFailed(false);retry(n=>n+1);}}/>;
   return <>
     {!active&&recovery}
-    <MoveControls en={en} open={controlOpen} change={changeControls}>
+    <MoveControls en={en} slot={slot} open={controlOpen} change={changeControls}>
     <div className={m.playHeader}>
       <button onClick={()=>{changeControls(false);back()}}>{t("경로 변경","Edit route")}</button>
       <strong>{label(from,en)} – {label(to,en)}</strong>
@@ -819,6 +765,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
     const timer=window.setTimeout(()=>setPhase(nextPhase),reduce?0:560);
     return ()=>clearTimeout(timer);
   },[phase,reduce]);
+  const [surface,setSurface]=useState<HTMLDivElement|null>(null);
   const [plannerControls,setPlannerControls]=useState(false);
   const panel=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(to)onRoute({from,to})},[from,to,onRoute]);
@@ -900,7 +847,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
         setEarlier(false);
       }}/>:
       <LoadPicker {...{from,to,en,selected}} change={setManual} reset={()=>setManual(undefined)} choose={choosePair}/>)}
-    <div className={m.moveSurface} data-move-phase={phase} data-player-state={playerState}
+    <div className={m.moveSurface} ref={setSurface} data-move-phase={phase} data-player-state={playerState}
       data-city-present={cityReady&&!cityUnavailable} data-city-unavailable={cityUnavailable}>
       <div className={m.launchPlayerLayer} ref={setSlot} aria-hidden={phase!=="playing"} inert={phase!=="playing"}/>
       {(launching||phase==="returning"&&retainReturningCity)&&map&&!cityUnavailable&&<div className={m.launchCityLayer} aria-hidden="true">
@@ -933,7 +880,7 @@ export default function FullMove({en,onRoute,onReplayVisible,initial,vehicles:se
       <div className={m.form} ref={routeForm} data-move-route-form>
         <div className={m.routeMeta} data-move-route-meta>
           <span className={m.routeDistance} data-move-route-distance aria-live="polite">{route?km(route):"—"}</span>
-          <MoveControls en={en} open={plannerControls} change={setPlannerControls}>{routeNotes}</MoveControls>
+          <MoveControls en={en} slot={surface} planner open={plannerControls} change={setPlannerControls}>{routeNotes}</MoveControls>
         </div>
         {(["from","to"] as const).map((field,i)=><Fragment key={field}>
           {i===1&&<div className={m.swapWrap}>

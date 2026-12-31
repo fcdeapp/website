@@ -57,7 +57,7 @@ const catalog=compile("_components/LoadCatalog.tsx",{
 });
 const {LoadPicker}=compile("_components/Move1230.tsx",{
   "../_data/moveSeries":series,"../_data/siteNames":compile("_data/siteNames.ts"),
-  "./Shipment":{},"./sceneModule":{},"./LoadCatalog":catalog,
+  "./Shipment":{},"./MoveControls":{},"./RecordSensors":{},"./sceneModule":{},"./LoadCatalog":catalog,
 });
 const {runs,loads}=series.getSeries(series.latest);
 

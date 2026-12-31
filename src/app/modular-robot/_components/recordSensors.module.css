@@ -1,0 +1,21 @@
+.sensors {min-width:0;color:#202a2b;font-size:13px;letter-spacing:-.015em;line-height:1.45;font-variant-numeric:tabular-nums}
+.sensors h4 {font-size:15px;font-weight:590;line-height:1.45;margin:16px 0 6px;letter-spacing:-.025em}
+.sensors p {font-size:13px;line-height:1.6;text-align:left;color:#525f61;margin:6px 0 10px}
+.sensors .switch {display:flex;align-items:stretch;gap:clamp(8px,5cqw,25px);border-bottom:1px solid #e2e6e5;margin-bottom:14px}
+.sensors .switch button {padding:0 0 10px;border-radius:0;background:transparent;text-align:left;border:none;border-bottom:2px solid transparent;font-size:14px;font-weight:540;color:#616967;cursor:pointer;letter-spacing:-.025em}
+.sensors .switch button[aria-pressed=true] {color:#142121;border-bottom-color:currentColor}
+.sensors .stamp {display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:#4e5656;font-size:13px}
+.stamp time {font-weight:620;color:#151918}
+.sensors dl {margin:14px 0;display:block}
+.sensors dl>div {display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid #e6eaea}
+.sensors dd {margin:0;font-weight:580}
+.sensors dt {color:#555d5e}
+.sensors .radar {display:block;width:min(100%,275px);height:auto;margin:15px auto 8px}
+.source {font-size:12px;text-align:center;color:#53615e}
+@container (max-width:235px) {
+ .sensors .switch {gap:6px;justify-content:space-between}
+ .sensors .switch button {font-size:12px;overflow-wrap:anywhere}
+ .sensors .stamp {display:grid;gap:3px}
+ .sensors dl>div {display:grid;gap:2px}
+ .sensors p,.sensors .stamp {font-size:12px}
+}

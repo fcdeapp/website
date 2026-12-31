@@ -1,3 +1,5 @@
+import {cameraRig} from './sight.js';
+import {bearing,recordedScan,virtualScanner} from './record-sensors.js?v=dock1';
 import {separateFloors} from './record-surfaces.js?v=1230surface2';
 // Replays one recorded v1.2.30 or v1.2.32-a run. Every position is a joint coordinate MuJoCo wrote.
 // Furniture, wheel modules and the truck cab are existing models placed on those bodies.
@@ -303,7 +305,29 @@ function build(view,signal,record,{pod,vehicle,wheels,shell,info,places,lands}){
     view.dataset.chapter=chapter;view.dataset.recordFrame=String(Math.round(f));
     view.renderFrame(target);
   }
-  const detail={duration:info.seconds,chapters,statusAt,record:{name:info.name,src:info.src,dst:info.dst,kit:info.kit,success:info.success,halted:info.halted,termination:info.termination,
+  // Share the displayed pose and GL context. Allocate sensor resources only on demand.
+  let lenses,scanner,hidden;
+  const sizeOfFrame=info.load.frame;
+  function capture(canvases,index){
+    if(signal.aborted)return null;
+    lenses??=cameraRig(view.renderer,scene,()=>({
+      ...carrier.position,yaw:bearing(carrier.rotation),z:carrier.position.z+.28,
+      along:sizeOfFrame[0]/2+.04,across:sizeOfFrame[1]/2+.04
+    }),signal,hide=>{
+      // The trajectory, point cloud, range rays and diagnostic overlays are not obstacles.
+      if(hide){
+        hidden=[dots,beams,wake,...people.map(p=>p.edge)].filter(o=>o.visible);
+        hidden.forEach(o=>{o.visible=false});
+      }else hidden.forEach(o=>{o.visible=true});
+    });
+    return lenses(canvases,index);
+  }
+  function scanAt(time,virtual){
+    if(!virtual)return recordedScan(record,time);
+    scanner??=virtualScanner(info.shapes,bodies,carrier);
+    return scanner(Number(view.dataset.time));
+  }
+  const detail={capture,scanAt,rangeSamples:record.sector.samples,duration:info.seconds,chapters,statusAt,record:{name:info.name,src:info.src,dst:info.dst,kit:info.kit,success:info.success,halted:info.halted,termination:info.termination,
     stage:info.stage,engine:info.engine,seconds:info.seconds,load:info.load,metrics:info.metrics,road:info.road},cautions:info.cautions};
   return {info:detail,draw};
 }

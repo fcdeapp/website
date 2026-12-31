@@ -5,6 +5,7 @@ import routeLimits from "../_data/routes060.json";
 import siteDisplay from "../_data/sites-display.json";
 import desk from "../_data/desk1225.json";
 import {createElement, useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from "react";
+import MoveControls from "./MoveControls";
 import {createPortal} from "react-dom";
 import Image from "next/image";
 import {ArrowLeft,ArrowRight,ScanSearch,ChevronDown,Minus,Pause,Play,Plus,RotateCcw} from "lucide-react";
@@ -292,6 +293,7 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
   },[active,milestone,en]);
   const shown=stage?.side?to:from;
   const currentLabel=caption(id,en);
+  const [controls,setControls]=useState(false);
   const reading=plan?.statusAt(time);
   const physical=["handling","standby"].includes(reading?.stage||"");
   const inspection=near?t("전체 보기","Wide view"):physical?t("장치 확대","Inspect loader"):t("받침 확대","Inspect support");
@@ -327,6 +329,17 @@ export function ShipmentPlayer({en,from,to,truck,ladder,product,slot,metres,acti
         <button key={c.action} onClick={()=>seekChapter(c.action)} data-seek={c.action} aria-current={milestone===c.action?"step":undefined}>{caption(c.action,en)}</button>)}
     </div>}
     {notes}
+    {active&&stage&&!failed&&<MoveControls en={en} slot={slot} open={controls} change={setControls}>
+      <div className={m.controlReadouts}>
+        <strong>{currentLabel} · {clock(time)}</strong>
+        <p>{t("이전 방식의 장면별 재생입니다. 이 재생기에는 동기화된 카메라와 LiDAR 기록이 없습니다.",
+          "This older sequence combines separate scenes. Synchronized camera and LiDAR records are unavailable.")}</p>
+        <div className={m.controlChapters}>
+          {plan?.chapters.map(c=><button type="button" key={c.action} aria-current={id===c.action?"step":undefined} onClick={()=>seekChapter(c.action)}>{caption(c.action,en)}</button>)}
+        </div>
+      </div>
+      {notes}
+    </MoveControls>}
     {createPortal(<div ref={host} className={s.journeyStage+" "+m.stage+" "+v.scene} data-full-move-frame data-move-evidence={isSite||isMap?"map":physical?"component-trial":interrupted?"handoff-gap":"illustration"} data-move-chapter={id}>
       <div className={m.replayScene} data-active="true">
         {!failed&&createElement("journey-viewer",{key:attempt,"aria-hidden":true,"data-mode":"shipment","data-truck":truckIDs[truck],

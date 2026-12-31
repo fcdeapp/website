@@ -346,7 +346,7 @@
   .stage .road~div:has(.errorValue){border-radius:12px;max-width:calc(100% - 28px);line-height:1.55}
 }
 
-/* Full move: the control drawer overlays the viewport without sizing the canvas. */
+/* Full move replay and inline controls */
 .move .stage[data-full-move-frame] {
   --move-frame-gutter:clamp(10px,2vw,36px);
   --move-frame-width:max(100%,min(1760px,calc(100vw - 2 * var(--move-frame-gutter))));
@@ -360,20 +360,25 @@
   font-size:13px;font-weight:570;min-height:38px;border-radius:999px;
 }
 .move .controlTrigger:is(:hover,[aria-expanded="true"]) {background:#eaecef}
-.controlDrawer,.controlShade {opacity:0;visibility:hidden;pointer-events:none}
-.move.controlDrawer {
-  position:fixed;z-index:41;inset:max(calc(var(--bar,68px) + 18px),env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;
-  display:flex;flex-direction:column;container-type:normal;margin:0;width:min(448px,calc(100dvw - 40px));min-width:0;
-  border-radius:22px;overflow:hidden;background:#fff;color:#242629;box-shadow:0 14px 48px #151b271f;
-  transform:translateX(calc(100% + 36px));
-  transition:transform .30s cubic-bezier(.22,1,.36,1),opacity .19s ease,visibility 0s .30s;
-  overscroll-behavior:contain;
+/* The canvas and the inside edge of the dock share the same travel and easing. */
+.moveSurface,.orderViewport {
+  --dock-width:min(408px,max(324px,34%));
+  --dock-motion:340ms cubic-bezier(.22,.72,.23,1);
 }
-.move.controlDrawer[data-open="true"] {
-  opacity:1;visibility:visible;pointer-events:auto;transform:none;
-  transition:transform .30s cubic-bezier(.22,1,.36,1),opacity .20s ease,visibility 0s;
+.orderViewport {position:relative;overflow:hidden;border-radius:16px;isolation:isolate}
+.move .stageTrigger {position:absolute;top:14px;right:16px;z-index:6;transition:opacity .16s ease}
+.stageTrigger[inert] {opacity:0;pointer-events:none;visibility:hidden}
+.move .stageTrigger .controlTrigger {color:#182222;background:rgb(255 255 255/.95);border-radius:9px;box-shadow:0 1px 4px #16222219}
+.move .controlDrawer {
+  position:absolute;inset:0 0 0 auto;z-index:7;display:flex;flex-direction:column;
+  margin:0;width:var(--dock-width);min-width:0;box-sizing:border-box;overflow:hidden;
+  background:#fff;color:#242629;border-left:1px solid #dce3e1;
+  transform:translateX(100%);visibility:hidden;pointer-events:none;
+  transition:transform var(--dock-motion),visibility 0s 340ms;
 }
-.controlShade {display:none}
+.move .controlDrawer[data-open="true"] {
+  transform:translateX(0);visibility:visible;pointer-events:auto;transition:transform var(--dock-motion);
+}
 .controlHead {
   flex:none;display:flex;align-items:center;justify-content:space-between;min-width:0;
   gap:12px;min-height:58px;padding:10px 18px 10px 21px;background:#fff;border-bottom:1px solid #f0f1f2;
@@ -413,16 +418,11 @@
 .controlMapCredits {color:#6a706e;text-align:right;font-size:10px;line-height:1.6;margin:6px 0 0}
 .controlMapCredits a:hover {text-decoration:underline}
 @media(max-width:720px) {
-  .move.controlDrawer {inset:max(calc(var(--bar,68px) + 10px),env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) auto;width:min(438px,calc(100dvw - 20px));border-radius:19px}
-  .controlShade {display:block;position:fixed;inset:0;z-index:40;background:#171b2422;transition:opacity .22s ease,visibility 0s .30s}
-  .controlShade[data-open="true"] {opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease}
   .controlHead {padding-inline:15px}
   .controlBody {padding-inline:15px}
   .move .stage[data-full-move-frame] {height:clamp(284px,86vw,430px);border-radius:16px}
 }
-@media(prefers-reduced-motion:reduce) {
-  .move.controlDrawer,.move.controlDrawer[data-open="true"],.controlShade,.controlShade[data-open="true"] {transition:none}
-}
+
 
 /* One physical pixel box for the map, the registered launch view and replay.
    Contrast comes from the actual render layers, never a black transition. */
@@ -581,3 +581,31 @@
   font-size:12px; line-height:1.52; text-align:center;
 }
 .archivedGap b { display:block; font-weight:640; color:#232326; }
+
+.move .stage[data-full-move-frame] {transition:width var(--dock-motion);border-radius:0}
+.moveSurface .launchMapLayer {transition:opacity .52s cubic-bezier(.35,0,.2,1),width var(--dock-motion)}
+.move .moveSurface:has(>.controlDrawer[data-open=true])>.launchMapLayer,
+.move :is(.launchPlayerLayer,.orderViewport):has(>.controlDrawer[data-open=true])>.stage[data-full-move-frame] {
+  width:calc(100% - var(--dock-width));border-top-right-radius:0;border-bottom-right-radius:0;
+}
+.move .controlHead h3 {font-size:16px;line-height:1.35;font-weight:620;letter-spacing:-.025em;margin:0}
+.move .controlBody {text-align:left;line-height:1.5;font-size:14px}
+@container(max-width:780px) {
+  .moveSurface,.orderViewport {--dock-width:46%}
+  .move .stageTrigger {top:8px;right:8px}
+  .move .stageTrigger .controlTrigger {min-height:34px;padding:5px 10px;font-size:12px}
+  .controlHead {min-height:45px;padding:4px 8px 4px 13px}
+  .controlBody {padding:12px}
+}
+@container(max-width:520px) {
+  .moveSurface,.orderViewport {--dock-width:53%}
+  .move .controlHead h3 {font-size:14px}
+  .controlHead {min-height:40px;padding:1px 4px 1px 10px}
+  .controlBody {padding:8px 10px 16px}
+  .move .controlBody .notes {font-size:12px}
+  .controlBody .controlChapters {display:grid}
+}
+@media(prefers-reduced-motion:reduce) {
+  .move .stage[data-full-move-frame],.moveSurface .launchMapLayer,.move .stageTrigger,
+  .move .controlDrawer,.move .controlDrawer[data-open=true] {transition:none}
+}

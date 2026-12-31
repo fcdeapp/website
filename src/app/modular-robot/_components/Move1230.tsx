@@ -1,5 +1,7 @@
 "use client";
 
+import MoveControls from "./MoveControls";
+import RecordSensors,{type ReplaySensors} from "./RecordSensors";
 import {sceneModule} from "./sceneModule";
 import siteDisplay from "../_data/sites-display.json";
 import routeLimits from "../_data/routes060.json";
@@ -23,7 +25,7 @@ export type Run={rangeSamples?:number;expected?:"stop"|"deliver"|"operator";matc
   actor_gap_mm:number|null;replans:number|null;lift_margins_mm:Record<string,number[]>|null;gate:{raise:Shift|null;lower:Shift|null};holds:Record<string,number>};
 type Chapter={action:string;time:number;seconds:number};
 type Status={speed:number;travel:number;turn:number;load:number;wheel:number;hoist:number;force:number;torque:number};
-type Info={duration:number;chapters:Chapter[];cautions:[number,string][];statusAt:(time:number)=>Status;
+type Info=ReplaySensors&{duration:number;chapters:Chapter[];cautions:[number,string][];statusAt:(time:number)=>Status;
   record:{name:string;success:boolean;halted:boolean;termination:string;road:number;engine:string;frames:number}};
 // These labels belong to the archived Study1230 results.
 export const loads=getSeries("1.2.30").loads;
@@ -202,6 +204,7 @@ export function RecordPlayer({en,from,to,run,edition,load,slot,active,back,notes
   const t=(ko:string,english:string)=>en?english:ko;
   const host=useRef<HTMLDivElement>(null);
   const [plan,setPlan]=useState<Info>();
+  const [open,setOpen]=useState(false);
   const [playing,setPlaying]=useState(true);
   const [speed,setSpeed]=useState(8);
   const [zoom,setZoom]=useState(1);
@@ -216,7 +219,7 @@ export function RecordPlayer({en,from,to,run,edition,load,slot,active,back,notes
     const el=host.current;
     if(!el)return;
     const controller=new AbortController(),options={signal:controller.signal};
-    const error=()=>{setFailed(true);setPlan(undefined);onState("failed")};
+    const error=()=>{setOpen(false);setFailed(true);setPlan(undefined);onState("failed")};
     el.addEventListener("journey-ready",event=>{
       const detail=(event as CustomEvent<Info>).detail;
       if(detail.record?.name!==run.record||!detail.duration||!detail.chapters.length)return error();
@@ -276,6 +279,9 @@ export function RecordPlayer({en,from,to,run,edition,load,slot,active,back,notes
       {plan?.chapters.map(c=><button key={c.action} onClick={()=>jump(c.action)} data-seek={c.action} aria-current={id===c.action?"step":undefined}>{caption(c.action,en)}</button>)}
     </div>}
     {notes}
+    {active&&stage&&plan&&status&&!failed&&<MoveControls en={en} slot={slot} open={open} change={setOpen}>
+      <RecordSensors {...{en,plan,status,time,open}} phase={caption(id,en)} warning={cautionText[caution]?.[+en]}/>
+    </MoveControls>}
     {createPortal(<div ref={host} className={s.journeyStage+" "+m.stage+" "+v.scene} data-full-move-frame data-move-evidence="physics-record" data-move-chapter={id} data-record={run.record}>
       <div className={m.replayScene} data-active="true">
         {!failed&&createElement("journey-viewer",{key:attempt,"aria-hidden":true,"data-mode":"record","data-edition":edition,"data-record":run.record,"data-digest":run.digest,

@@ -149,3 +149,30 @@
   .badge .shortBadge {display:inline}
   .badge .fullBadge {display:none}
 }
+
+/* Breakpoints follow the actual video width as the sensor panel opens. */
+.scene[data-full-move-frame] {container:replay / inline-size}
+.scene .badge {right:130px;top:19px}
+.scene .tag {max-width:calc(100% - 334px)}
+@container replay (max-width:740px) {
+ .scene .badge {right:10px;top:57px;max-width:115px;text-align:right}
+ .scene .shortBadge {display:inline}
+ .scene .fullBadge {display:none}
+ .scene .tag {max-width:calc(100% - 145px);top:10px;left:10px}
+ .scene .controller {width:calc(100% - 18px);font-size:12px;gap:3px;bottom:9px;padding:3px 7px}
+ .scene .meter {min-width:0;bottom:62px;left:10px;font-size:11px;padding:8px 10px}
+}
+@container replay (max-width:390px) {
+ .scene .controller time span {display:none}
+ .scene .controller button {min-width:29px}
+ .scene .controller input {min-width:22px;margin:0 5px}
+ .scene .controller label {min-width:37px}
+ .scene .note {max-width:calc(100% - 14px);left:7px;font-size:11px;padding:6px}
+}
+@container replay (max-width:280px) {
+ .scene .controller {display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:3px 5px 7px;border-radius:12px}
+ .scene .controller time {display:none}
+ .scene .controller button,.scene .controller label {height:29px;min-width:0}
+ .scene .controller input {grid-column:1/-1;grid-row:2;width:calc(100% - 12px);margin:7px 6px 6px}
+ .scene .tag,.scene .meter,.scene .badge {display:none}
+}
