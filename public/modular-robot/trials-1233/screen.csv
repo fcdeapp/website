@@ -1,0 +1,937 @@
+﻿src,dst,load,label,decision,margin_mm
+apgujeong,bangbae_grand_xi,50,43형 TV,blocked_D,45.0
+apgujeong,eunma,50,43형 TV,stop_step,45.0
+apgujeong,hannam,50,43형 TV,blocked_D,45.0
+apgujeong,jamsil,50,43형 TV,survey_only,45.0
+apgujeong,mokdong,50,43형 TV,survey_only,45.0
+apgujeong,olympic,50,43형 TV,stop_step,45.0
+apgujeong,onebailey,50,43형 TV,blocked_D,45.0
+apgujeong,towerpalace,50,43형 TV,blocked_D,45.0
+bangbae_grand_xi,apgujeong,50,43형 TV,blocked_D,45.0
+bangbae_grand_xi,eunma,50,43형 TV,stop_step,76.0
+bangbae_grand_xi,hannam,50,43형 TV,simulation_only,176.0
+bangbae_grand_xi,jamsil,50,43형 TV,survey_only,176.0
+bangbae_grand_xi,mokdong,50,43형 TV,survey_only,176.0
+bangbae_grand_xi,olympic,50,43형 TV,stop_step,76.0
+bangbae_grand_xi,onebailey,50,43형 TV,simulation_only,276.0
+bangbae_grand_xi,towerpalace,50,43형 TV,simulation_only,276.0
+eunma,apgujeong,50,43형 TV,stop_step,45.0
+eunma,bangbae_grand_xi,50,43형 TV,stop_step,76.0
+eunma,hannam,50,43형 TV,stop_step,76.0
+eunma,jamsil,50,43형 TV,stop_step,76.0
+eunma,mokdong,50,43형 TV,stop_step,76.0
+eunma,olympic,50,43형 TV,stop_step,76.0
+eunma,onebailey,50,43형 TV,stop_step,76.0
+eunma,towerpalace,50,43형 TV,stop_step,76.0
+hannam,apgujeong,50,43형 TV,blocked_D,45.0
+hannam,bangbae_grand_xi,50,43형 TV,simulation_only,176.0
+hannam,eunma,50,43형 TV,stop_step,76.0
+hannam,jamsil,50,43형 TV,survey_only,176.0
+hannam,mokdong,50,43형 TV,survey_only,176.0
+hannam,olympic,50,43형 TV,stop_step,76.0
+hannam,onebailey,50,43형 TV,simulation_only,176.0
+hannam,towerpalace,50,43형 TV,simulation_only,176.0
+jamsil,apgujeong,50,43형 TV,survey_only,45.0
+jamsil,bangbae_grand_xi,50,43형 TV,survey_only,176.0
+jamsil,eunma,50,43형 TV,stop_step,76.0
+jamsil,hannam,50,43형 TV,survey_only,176.0
+jamsil,mokdong,50,43형 TV,survey_only,176.0
+jamsil,olympic,50,43형 TV,stop_step,76.0
+jamsil,onebailey,50,43형 TV,survey_only,176.0
+jamsil,towerpalace,50,43형 TV,survey_only,176.0
+mokdong,apgujeong,50,43형 TV,survey_only,45.0
+mokdong,bangbae_grand_xi,50,43형 TV,survey_only,176.0
+mokdong,eunma,50,43형 TV,stop_step,76.0
+mokdong,hannam,50,43형 TV,survey_only,176.0
+mokdong,jamsil,50,43형 TV,survey_only,176.0
+mokdong,olympic,50,43형 TV,stop_step,76.0
+mokdong,onebailey,50,43형 TV,survey_only,176.0
+mokdong,towerpalace,50,43형 TV,survey_only,176.0
+olympic,apgujeong,50,43형 TV,stop_step,45.0
+olympic,bangbae_grand_xi,50,43형 TV,stop_step,76.0
+olympic,eunma,50,43형 TV,stop_step,76.0
+olympic,hannam,50,43형 TV,stop_step,76.0
+olympic,jamsil,50,43형 TV,stop_step,76.0
+olympic,mokdong,50,43형 TV,stop_step,76.0
+olympic,onebailey,50,43형 TV,stop_step,76.0
+olympic,towerpalace,50,43형 TV,stop_step,76.0
+onebailey,apgujeong,50,43형 TV,blocked_D,45.0
+onebailey,bangbae_grand_xi,50,43형 TV,simulation_only,276.0
+onebailey,eunma,50,43형 TV,stop_step,76.0
+onebailey,hannam,50,43형 TV,simulation_only,176.0
+onebailey,jamsil,50,43형 TV,survey_only,176.0
+onebailey,mokdong,50,43형 TV,survey_only,176.0
+onebailey,olympic,50,43형 TV,stop_step,76.0
+onebailey,towerpalace,50,43형 TV,simulation_only,276.0
+towerpalace,apgujeong,50,43형 TV,blocked_D,45.0
+towerpalace,bangbae_grand_xi,50,43형 TV,simulation_only,276.0
+towerpalace,eunma,50,43형 TV,stop_step,76.0
+towerpalace,hannam,50,43형 TV,simulation_only,176.0
+towerpalace,jamsil,50,43형 TV,survey_only,176.0
+towerpalace,mokdong,50,43형 TV,survey_only,176.0
+towerpalace,olympic,50,43형 TV,stop_step,76.0
+towerpalace,onebailey,50,43형 TV,simulation_only,276.0
+apgujeong,bangbae_grand_xi,BOX_L,이사 상자 대 2단,blocked_D,45.0
+apgujeong,eunma,BOX_L,이사 상자 대 2단,stop_step,45.0
+apgujeong,hannam,BOX_L,이사 상자 대 2단,blocked_D,45.0
+apgujeong,jamsil,BOX_L,이사 상자 대 2단,survey_only,45.0
+apgujeong,mokdong,BOX_L,이사 상자 대 2단,survey_only,45.0
+apgujeong,olympic,BOX_L,이사 상자 대 2단,stop_step,45.0
+apgujeong,onebailey,BOX_L,이사 상자 대 2단,blocked_D,45.0
+apgujeong,towerpalace,BOX_L,이사 상자 대 2단,blocked_D,45.0
+bangbae_grand_xi,apgujeong,BOX_L,이사 상자 대 2단,blocked_D,45.0
+bangbae_grand_xi,eunma,BOX_L,이사 상자 대 2단,stop_step,76.0
+bangbae_grand_xi,hannam,BOX_L,이사 상자 대 2단,simulation_only,176.0
+bangbae_grand_xi,jamsil,BOX_L,이사 상자 대 2단,survey_only,176.0
+bangbae_grand_xi,mokdong,BOX_L,이사 상자 대 2단,survey_only,176.0
+bangbae_grand_xi,olympic,BOX_L,이사 상자 대 2단,stop_step,76.0
+bangbae_grand_xi,onebailey,BOX_L,이사 상자 대 2단,simulation_only,276.0
+bangbae_grand_xi,towerpalace,BOX_L,이사 상자 대 2단,simulation_only,276.0
+eunma,apgujeong,BOX_L,이사 상자 대 2단,stop_step,45.0
+eunma,bangbae_grand_xi,BOX_L,이사 상자 대 2단,stop_step,76.0
+eunma,hannam,BOX_L,이사 상자 대 2단,stop_step,76.0
+eunma,jamsil,BOX_L,이사 상자 대 2단,stop_step,76.0
+eunma,mokdong,BOX_L,이사 상자 대 2단,stop_step,76.0
+eunma,olympic,BOX_L,이사 상자 대 2단,stop_step,76.0
+eunma,onebailey,BOX_L,이사 상자 대 2단,stop_step,76.0
+eunma,towerpalace,BOX_L,이사 상자 대 2단,stop_step,76.0
+hannam,apgujeong,BOX_L,이사 상자 대 2단,blocked_D,45.0
+hannam,bangbae_grand_xi,BOX_L,이사 상자 대 2단,simulation_only,176.0
+hannam,eunma,BOX_L,이사 상자 대 2단,stop_step,76.0
+hannam,jamsil,BOX_L,이사 상자 대 2단,survey_only,176.0
+hannam,mokdong,BOX_L,이사 상자 대 2단,survey_only,176.0
+hannam,olympic,BOX_L,이사 상자 대 2단,stop_step,76.0
+hannam,onebailey,BOX_L,이사 상자 대 2단,simulation_only,176.0
+hannam,towerpalace,BOX_L,이사 상자 대 2단,simulation_only,176.0
+jamsil,apgujeong,BOX_L,이사 상자 대 2단,survey_only,45.0
+jamsil,bangbae_grand_xi,BOX_L,이사 상자 대 2단,survey_only,176.0
+jamsil,eunma,BOX_L,이사 상자 대 2단,stop_step,76.0
+jamsil,hannam,BOX_L,이사 상자 대 2단,survey_only,176.0
+jamsil,mokdong,BOX_L,이사 상자 대 2단,survey_only,176.0
+jamsil,olympic,BOX_L,이사 상자 대 2단,stop_step,76.0
+jamsil,onebailey,BOX_L,이사 상자 대 2단,survey_only,176.0
+jamsil,towerpalace,BOX_L,이사 상자 대 2단,survey_only,176.0
+mokdong,apgujeong,BOX_L,이사 상자 대 2단,survey_only,45.0
+mokdong,bangbae_grand_xi,BOX_L,이사 상자 대 2단,survey_only,176.0
+mokdong,eunma,BOX_L,이사 상자 대 2단,stop_step,76.0
+mokdong,hannam,BOX_L,이사 상자 대 2단,survey_only,176.0
+mokdong,jamsil,BOX_L,이사 상자 대 2단,survey_only,176.0
+mokdong,olympic,BOX_L,이사 상자 대 2단,stop_step,76.0
+mokdong,onebailey,BOX_L,이사 상자 대 2단,survey_only,176.0
+mokdong,towerpalace,BOX_L,이사 상자 대 2단,survey_only,176.0
+olympic,apgujeong,BOX_L,이사 상자 대 2단,stop_step,45.0
+olympic,bangbae_grand_xi,BOX_L,이사 상자 대 2단,stop_step,76.0
+olympic,eunma,BOX_L,이사 상자 대 2단,stop_step,76.0
+olympic,hannam,BOX_L,이사 상자 대 2단,stop_step,76.0
+olympic,jamsil,BOX_L,이사 상자 대 2단,stop_step,76.0
+olympic,mokdong,BOX_L,이사 상자 대 2단,stop_step,76.0
+olympic,onebailey,BOX_L,이사 상자 대 2단,stop_step,76.0
+olympic,towerpalace,BOX_L,이사 상자 대 2단,stop_step,76.0
+onebailey,apgujeong,BOX_L,이사 상자 대 2단,blocked_D,45.0
+onebailey,bangbae_grand_xi,BOX_L,이사 상자 대 2단,simulation_only,276.0
+onebailey,eunma,BOX_L,이사 상자 대 2단,stop_step,76.0
+onebailey,hannam,BOX_L,이사 상자 대 2단,simulation_only,176.0
+onebailey,jamsil,BOX_L,이사 상자 대 2단,survey_only,176.0
+onebailey,mokdong,BOX_L,이사 상자 대 2단,survey_only,176.0
+onebailey,olympic,BOX_L,이사 상자 대 2단,stop_step,76.0
+onebailey,towerpalace,BOX_L,이사 상자 대 2단,simulation_only,276.0
+towerpalace,apgujeong,BOX_L,이사 상자 대 2단,blocked_D,45.0
+towerpalace,bangbae_grand_xi,BOX_L,이사 상자 대 2단,simulation_only,276.0
+towerpalace,eunma,BOX_L,이사 상자 대 2단,stop_step,76.0
+towerpalace,hannam,BOX_L,이사 상자 대 2단,simulation_only,176.0
+towerpalace,jamsil,BOX_L,이사 상자 대 2단,survey_only,176.0
+towerpalace,mokdong,BOX_L,이사 상자 대 2단,survey_only,176.0
+towerpalace,olympic,BOX_L,이사 상자 대 2단,stop_step,76.0
+towerpalace,onebailey,BOX_L,이사 상자 대 2단,simulation_only,276.0
+apgujeong,bangbae_grand_xi,BOX_M,이사 상자 중 2열 3단,blocked_D,45.0
+apgujeong,eunma,BOX_M,이사 상자 중 2열 3단,stop_step,45.0
+apgujeong,hannam,BOX_M,이사 상자 중 2열 3단,blocked_D,45.0
+apgujeong,jamsil,BOX_M,이사 상자 중 2열 3단,survey_only,45.0
+apgujeong,mokdong,BOX_M,이사 상자 중 2열 3단,survey_only,45.0
+apgujeong,olympic,BOX_M,이사 상자 중 2열 3단,stop_step,45.0
+apgujeong,onebailey,BOX_M,이사 상자 중 2열 3단,blocked_D,45.0
+apgujeong,towerpalace,BOX_M,이사 상자 중 2열 3단,blocked_D,45.0
+bangbae_grand_xi,apgujeong,BOX_M,이사 상자 중 2열 3단,blocked_D,45.0
+bangbae_grand_xi,eunma,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+bangbae_grand_xi,hannam,BOX_M,이사 상자 중 2열 3단,simulation_only,176.0
+bangbae_grand_xi,jamsil,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+bangbae_grand_xi,mokdong,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+bangbae_grand_xi,olympic,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+bangbae_grand_xi,onebailey,BOX_M,이사 상자 중 2열 3단,simulation_only,276.0
+bangbae_grand_xi,towerpalace,BOX_M,이사 상자 중 2열 3단,simulation_only,276.0
+eunma,apgujeong,BOX_M,이사 상자 중 2열 3단,stop_step,45.0
+eunma,bangbae_grand_xi,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+eunma,hannam,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+eunma,jamsil,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+eunma,mokdong,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+eunma,olympic,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+eunma,onebailey,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+eunma,towerpalace,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+hannam,apgujeong,BOX_M,이사 상자 중 2열 3단,blocked_D,45.0
+hannam,bangbae_grand_xi,BOX_M,이사 상자 중 2열 3단,simulation_only,176.0
+hannam,eunma,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+hannam,jamsil,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+hannam,mokdong,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+hannam,olympic,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+hannam,onebailey,BOX_M,이사 상자 중 2열 3단,simulation_only,176.0
+hannam,towerpalace,BOX_M,이사 상자 중 2열 3단,simulation_only,176.0
+jamsil,apgujeong,BOX_M,이사 상자 중 2열 3단,survey_only,45.0
+jamsil,bangbae_grand_xi,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+jamsil,eunma,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+jamsil,hannam,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+jamsil,mokdong,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+jamsil,olympic,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+jamsil,onebailey,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+jamsil,towerpalace,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+mokdong,apgujeong,BOX_M,이사 상자 중 2열 3단,survey_only,45.0
+mokdong,bangbae_grand_xi,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+mokdong,eunma,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+mokdong,hannam,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+mokdong,jamsil,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+mokdong,olympic,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+mokdong,onebailey,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+mokdong,towerpalace,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+olympic,apgujeong,BOX_M,이사 상자 중 2열 3단,stop_step,45.0
+olympic,bangbae_grand_xi,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+olympic,eunma,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+olympic,hannam,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+olympic,jamsil,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+olympic,mokdong,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+olympic,onebailey,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+olympic,towerpalace,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+onebailey,apgujeong,BOX_M,이사 상자 중 2열 3단,blocked_D,45.0
+onebailey,bangbae_grand_xi,BOX_M,이사 상자 중 2열 3단,simulation_only,276.0
+onebailey,eunma,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+onebailey,hannam,BOX_M,이사 상자 중 2열 3단,simulation_only,176.0
+onebailey,jamsil,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+onebailey,mokdong,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+onebailey,olympic,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+onebailey,towerpalace,BOX_M,이사 상자 중 2열 3단,simulation_only,276.0
+towerpalace,apgujeong,BOX_M,이사 상자 중 2열 3단,blocked_D,45.0
+towerpalace,bangbae_grand_xi,BOX_M,이사 상자 중 2열 3단,simulation_only,276.0
+towerpalace,eunma,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+towerpalace,hannam,BOX_M,이사 상자 중 2열 3단,simulation_only,176.0
+towerpalace,jamsil,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+towerpalace,mokdong,BOX_M,이사 상자 중 2열 3단,survey_only,176.0
+towerpalace,olympic,BOX_M,이사 상자 중 2열 3단,stop_step,76.0
+towerpalace,onebailey,BOX_M,이사 상자 중 2열 3단,simulation_only,276.0
+apgujeong,bangbae_grand_xi,76,책상,blocked_D,15.0
+apgujeong,eunma,76,책상,stop_step,15.0
+apgujeong,hannam,76,책상,blocked_D,15.0
+apgujeong,jamsil,76,책상,survey_only,15.0
+apgujeong,mokdong,76,책상,survey_only,15.0
+apgujeong,olympic,76,책상,stop_step,15.0
+apgujeong,onebailey,76,책상,blocked_D,15.0
+apgujeong,towerpalace,76,책상,blocked_D,15.0
+bangbae_grand_xi,apgujeong,76,책상,blocked_D,15.0
+bangbae_grand_xi,eunma,76,책상,stop_step,76.0
+bangbae_grand_xi,hannam,76,책상,simulation_only,176.0
+bangbae_grand_xi,jamsil,76,책상,survey_only,176.0
+bangbae_grand_xi,mokdong,76,책상,survey_only,176.0
+bangbae_grand_xi,olympic,76,책상,stop_step,76.0
+bangbae_grand_xi,onebailey,76,책상,simulation_only,250.0
+bangbae_grand_xi,towerpalace,76,책상,simulation_only,250.0
+eunma,apgujeong,76,책상,stop_step,15.0
+eunma,bangbae_grand_xi,76,책상,stop_step,76.0
+eunma,hannam,76,책상,stop_step,76.0
+eunma,jamsil,76,책상,stop_step,76.0
+eunma,mokdong,76,책상,stop_step,76.0
+eunma,olympic,76,책상,stop_step,76.0
+eunma,onebailey,76,책상,stop_step,76.0
+eunma,towerpalace,76,책상,stop_step,76.0
+hannam,apgujeong,76,책상,blocked_D,15.0
+hannam,bangbae_grand_xi,76,책상,simulation_only,176.0
+hannam,eunma,76,책상,stop_step,76.0
+hannam,jamsil,76,책상,survey_only,176.0
+hannam,mokdong,76,책상,survey_only,176.0
+hannam,olympic,76,책상,stop_step,76.0
+hannam,onebailey,76,책상,simulation_only,176.0
+hannam,towerpalace,76,책상,simulation_only,176.0
+jamsil,apgujeong,76,책상,survey_only,15.0
+jamsil,bangbae_grand_xi,76,책상,survey_only,176.0
+jamsil,eunma,76,책상,stop_step,76.0
+jamsil,hannam,76,책상,survey_only,176.0
+jamsil,mokdong,76,책상,survey_only,176.0
+jamsil,olympic,76,책상,stop_step,76.0
+jamsil,onebailey,76,책상,survey_only,176.0
+jamsil,towerpalace,76,책상,survey_only,176.0
+mokdong,apgujeong,76,책상,survey_only,15.0
+mokdong,bangbae_grand_xi,76,책상,survey_only,176.0
+mokdong,eunma,76,책상,stop_step,76.0
+mokdong,hannam,76,책상,survey_only,176.0
+mokdong,jamsil,76,책상,survey_only,176.0
+mokdong,olympic,76,책상,stop_step,76.0
+mokdong,onebailey,76,책상,survey_only,176.0
+mokdong,towerpalace,76,책상,survey_only,176.0
+olympic,apgujeong,76,책상,stop_step,15.0
+olympic,bangbae_grand_xi,76,책상,stop_step,76.0
+olympic,eunma,76,책상,stop_step,76.0
+olympic,hannam,76,책상,stop_step,76.0
+olympic,jamsil,76,책상,stop_step,76.0
+olympic,mokdong,76,책상,stop_step,76.0
+olympic,onebailey,76,책상,stop_step,76.0
+olympic,towerpalace,76,책상,stop_step,76.0
+onebailey,apgujeong,76,책상,blocked_D,15.0
+onebailey,bangbae_grand_xi,76,책상,simulation_only,250.0
+onebailey,eunma,76,책상,stop_step,76.0
+onebailey,hannam,76,책상,simulation_only,176.0
+onebailey,jamsil,76,책상,survey_only,176.0
+onebailey,mokdong,76,책상,survey_only,176.0
+onebailey,olympic,76,책상,stop_step,76.0
+onebailey,towerpalace,76,책상,simulation_only,276.0
+towerpalace,apgujeong,76,책상,blocked_D,15.0
+towerpalace,bangbae_grand_xi,76,책상,simulation_only,250.0
+towerpalace,eunma,76,책상,stop_step,76.0
+towerpalace,hannam,76,책상,simulation_only,176.0
+towerpalace,jamsil,76,책상,survey_only,176.0
+towerpalace,mokdong,76,책상,survey_only,176.0
+towerpalace,olympic,76,책상,stop_step,76.0
+towerpalace,onebailey,76,책상,simulation_only,276.0
+apgujeong,bangbae_grand_xi,38,세탁기,blocked_A,-58.0
+apgujeong,eunma,38,세탁기,stop_step,-58.0
+apgujeong,hannam,38,세탁기,blocked_A,-58.0
+apgujeong,jamsil,38,세탁기,survey_only,-58.0
+apgujeong,mokdong,38,세탁기,survey_only,-58.0
+apgujeong,olympic,38,세탁기,stop_step,-58.0
+apgujeong,onebailey,38,세탁기,blocked_A,-58.0
+apgujeong,towerpalace,38,세탁기,blocked_A,-58.0
+bangbae_grand_xi,apgujeong,38,세탁기,blocked_A,-58.0
+bangbae_grand_xi,eunma,38,세탁기,stop_step,-58.0
+bangbae_grand_xi,hannam,38,세탁기,blocked_D,42.0
+bangbae_grand_xi,jamsil,38,세탁기,survey_only,42.0
+bangbae_grand_xi,mokdong,38,세탁기,survey_only,42.0
+bangbae_grand_xi,olympic,38,세탁기,stop_step,-58.0
+bangbae_grand_xi,onebailey,38,세탁기,blocked_D,142.0
+bangbae_grand_xi,towerpalace,38,세탁기,blocked_D,142.0
+eunma,apgujeong,38,세탁기,stop_step,-58.0
+eunma,bangbae_grand_xi,38,세탁기,stop_step,-58.0
+eunma,hannam,38,세탁기,stop_step,-58.0
+eunma,jamsil,38,세탁기,stop_step,-58.0
+eunma,mokdong,38,세탁기,stop_step,-58.0
+eunma,olympic,38,세탁기,stop_step,-58.0
+eunma,onebailey,38,세탁기,stop_step,-58.0
+eunma,towerpalace,38,세탁기,stop_step,-58.0
+hannam,apgujeong,38,세탁기,blocked_A,-58.0
+hannam,bangbae_grand_xi,38,세탁기,blocked_D,42.0
+hannam,eunma,38,세탁기,stop_step,-58.0
+hannam,jamsil,38,세탁기,survey_only,42.0
+hannam,mokdong,38,세탁기,survey_only,42.0
+hannam,olympic,38,세탁기,stop_step,-58.0
+hannam,onebailey,38,세탁기,simulation_only,42.0
+hannam,towerpalace,38,세탁기,simulation_only,42.0
+jamsil,apgujeong,38,세탁기,survey_only,-58.0
+jamsil,bangbae_grand_xi,38,세탁기,survey_only,42.0
+jamsil,eunma,38,세탁기,stop_step,-58.0
+jamsil,hannam,38,세탁기,survey_only,42.0
+jamsil,mokdong,38,세탁기,survey_only,42.0
+jamsil,olympic,38,세탁기,stop_step,-58.0
+jamsil,onebailey,38,세탁기,survey_only,42.0
+jamsil,towerpalace,38,세탁기,survey_only,42.0
+mokdong,apgujeong,38,세탁기,survey_only,-58.0
+mokdong,bangbae_grand_xi,38,세탁기,survey_only,42.0
+mokdong,eunma,38,세탁기,stop_step,-58.0
+mokdong,hannam,38,세탁기,survey_only,42.0
+mokdong,jamsil,38,세탁기,survey_only,42.0
+mokdong,olympic,38,세탁기,stop_step,-58.0
+mokdong,onebailey,38,세탁기,survey_only,42.0
+mokdong,towerpalace,38,세탁기,survey_only,42.0
+olympic,apgujeong,38,세탁기,stop_step,-58.0
+olympic,bangbae_grand_xi,38,세탁기,stop_step,-58.0
+olympic,eunma,38,세탁기,stop_step,-58.0
+olympic,hannam,38,세탁기,stop_step,-58.0
+olympic,jamsil,38,세탁기,stop_step,-58.0
+olympic,mokdong,38,세탁기,stop_step,-58.0
+olympic,onebailey,38,세탁기,stop_step,-58.0
+olympic,towerpalace,38,세탁기,stop_step,-58.0
+onebailey,apgujeong,38,세탁기,blocked_A,-58.0
+onebailey,bangbae_grand_xi,38,세탁기,blocked_D,142.0
+onebailey,eunma,38,세탁기,stop_step,-58.0
+onebailey,hannam,38,세탁기,simulation_only,42.0
+onebailey,jamsil,38,세탁기,survey_only,42.0
+onebailey,mokdong,38,세탁기,survey_only,42.0
+onebailey,olympic,38,세탁기,stop_step,-58.0
+onebailey,towerpalace,38,세탁기,simulation_only,142.0
+towerpalace,apgujeong,38,세탁기,blocked_A,-58.0
+towerpalace,bangbae_grand_xi,38,세탁기,blocked_D,142.0
+towerpalace,eunma,38,세탁기,stop_step,-58.0
+towerpalace,hannam,38,세탁기,simulation_only,42.0
+towerpalace,jamsil,38,세탁기,survey_only,42.0
+towerpalace,mokdong,38,세탁기,survey_only,42.0
+towerpalace,olympic,38,세탁기,stop_step,-58.0
+towerpalace,onebailey,38,세탁기,simulation_only,142.0
+apgujeong,bangbae_grand_xi,42,워시타워,blocked_A,-72.0
+apgujeong,eunma,42,워시타워,stop_step,-72.0
+apgujeong,hannam,42,워시타워,blocked_A,-72.0
+apgujeong,jamsil,42,워시타워,survey_only,-72.0
+apgujeong,mokdong,42,워시타워,survey_only,-72.0
+apgujeong,olympic,42,워시타워,stop_step,-72.0
+apgujeong,onebailey,42,워시타워,blocked_A,-72.0
+apgujeong,towerpalace,42,워시타워,blocked_A,-72.0
+bangbae_grand_xi,apgujeong,42,워시타워,blocked_A,-72.0
+bangbae_grand_xi,eunma,42,워시타워,stop_step,-72.0
+bangbae_grand_xi,hannam,42,워시타워,blocked_A,-1.5
+bangbae_grand_xi,jamsil,42,워시타워,survey_only,-51.5
+bangbae_grand_xi,mokdong,42,워시타워,survey_only,-51.5
+bangbae_grand_xi,olympic,42,워시타워,stop_step,-72.0
+bangbae_grand_xi,onebailey,42,워시타워,blocked_A,-1.5
+bangbae_grand_xi,towerpalace,42,워시타워,blocked_A,-1.5
+eunma,apgujeong,42,워시타워,stop_step,-72.0
+eunma,bangbae_grand_xi,42,워시타워,stop_step,-72.0
+eunma,hannam,42,워시타워,stop_step,-72.0
+eunma,jamsil,42,워시타워,stop_step,-72.0
+eunma,mokdong,42,워시타워,stop_step,-72.0
+eunma,olympic,42,워시타워,stop_step,-72.0
+eunma,onebailey,42,워시타워,stop_step,-72.0
+eunma,towerpalace,42,워시타워,stop_step,-72.0
+hannam,apgujeong,42,워시타워,blocked_A,-72.0
+hannam,bangbae_grand_xi,42,워시타워,blocked_A,-1.5
+hannam,eunma,42,워시타워,stop_step,-72.0
+hannam,jamsil,42,워시타워,survey_only,-51.5
+hannam,mokdong,42,워시타워,survey_only,-51.5
+hannam,olympic,42,워시타워,stop_step,-72.0
+hannam,onebailey,42,워시타워,blocked_A,-1.5
+hannam,towerpalace,42,워시타워,blocked_A,-1.5
+jamsil,apgujeong,42,워시타워,survey_only,-72.0
+jamsil,bangbae_grand_xi,42,워시타워,survey_only,-51.5
+jamsil,eunma,42,워시타워,stop_step,-72.0
+jamsil,hannam,42,워시타워,survey_only,-51.5
+jamsil,mokdong,42,워시타워,survey_only,-51.5
+jamsil,olympic,42,워시타워,stop_step,-72.0
+jamsil,onebailey,42,워시타워,survey_only,-51.5
+jamsil,towerpalace,42,워시타워,survey_only,-51.5
+mokdong,apgujeong,42,워시타워,survey_only,-72.0
+mokdong,bangbae_grand_xi,42,워시타워,survey_only,-51.5
+mokdong,eunma,42,워시타워,stop_step,-72.0
+mokdong,hannam,42,워시타워,survey_only,-51.5
+mokdong,jamsil,42,워시타워,survey_only,-51.5
+mokdong,olympic,42,워시타워,stop_step,-72.0
+mokdong,onebailey,42,워시타워,survey_only,-51.5
+mokdong,towerpalace,42,워시타워,survey_only,-51.5
+olympic,apgujeong,42,워시타워,stop_step,-72.0
+olympic,bangbae_grand_xi,42,워시타워,stop_step,-72.0
+olympic,eunma,42,워시타워,stop_step,-72.0
+olympic,hannam,42,워시타워,stop_step,-72.0
+olympic,jamsil,42,워시타워,stop_step,-72.0
+olympic,mokdong,42,워시타워,stop_step,-72.0
+olympic,onebailey,42,워시타워,stop_step,-72.0
+olympic,towerpalace,42,워시타워,stop_step,-72.0
+onebailey,apgujeong,42,워시타워,blocked_A,-72.0
+onebailey,bangbae_grand_xi,42,워시타워,blocked_A,-1.5
+onebailey,eunma,42,워시타워,stop_step,-72.0
+onebailey,hannam,42,워시타워,blocked_A,-1.5
+onebailey,jamsil,42,워시타워,survey_only,-51.5
+onebailey,mokdong,42,워시타워,survey_only,-51.5
+onebailey,olympic,42,워시타워,stop_step,-72.0
+onebailey,towerpalace,42,워시타워,simulation_only,98.5
+towerpalace,apgujeong,42,워시타워,blocked_A,-72.0
+towerpalace,bangbae_grand_xi,42,워시타워,blocked_A,-1.5
+towerpalace,eunma,42,워시타워,stop_step,-72.0
+towerpalace,hannam,42,워시타워,blocked_A,-1.5
+towerpalace,jamsil,42,워시타워,survey_only,-51.5
+towerpalace,mokdong,42,워시타워,survey_only,-51.5
+towerpalace,olympic,42,워시타워,stop_step,-72.0
+towerpalace,onebailey,42,워시타워,simulation_only,98.5
+apgujeong,bangbae_grand_xi,34,김치냉장고,blocked_A,-166.0
+apgujeong,eunma,34,김치냉장고,stop_step,-166.0
+apgujeong,hannam,34,김치냉장고,blocked_A,-166.0
+apgujeong,jamsil,34,김치냉장고,survey_only,-166.0
+apgujeong,mokdong,34,김치냉장고,survey_only,-166.0
+apgujeong,olympic,34,김치냉장고,stop_step,-166.0
+apgujeong,onebailey,34,김치냉장고,blocked_A,-166.0
+apgujeong,towerpalace,34,김치냉장고,blocked_A,-166.0
+bangbae_grand_xi,apgujeong,34,김치냉장고,blocked_A,-166.0
+bangbae_grand_xi,eunma,34,김치냉장고,stop_step,-166.0
+bangbae_grand_xi,hannam,34,김치냉장고,blocked_A,-66.0
+bangbae_grand_xi,jamsil,34,김치냉장고,survey_only,-66.0
+bangbae_grand_xi,mokdong,34,김치냉장고,survey_only,-66.0
+bangbae_grand_xi,olympic,34,김치냉장고,stop_step,-166.0
+bangbae_grand_xi,onebailey,34,김치냉장고,blocked_A,34.0
+bangbae_grand_xi,towerpalace,34,김치냉장고,blocked_A,34.0
+eunma,apgujeong,34,김치냉장고,stop_step,-166.0
+eunma,bangbae_grand_xi,34,김치냉장고,stop_step,-166.0
+eunma,hannam,34,김치냉장고,stop_step,-166.0
+eunma,jamsil,34,김치냉장고,stop_step,-166.0
+eunma,mokdong,34,김치냉장고,stop_step,-166.0
+eunma,olympic,34,김치냉장고,stop_step,-166.0
+eunma,onebailey,34,김치냉장고,stop_step,-166.0
+eunma,towerpalace,34,김치냉장고,stop_step,-166.0
+hannam,apgujeong,34,김치냉장고,blocked_A,-166.0
+hannam,bangbae_grand_xi,34,김치냉장고,blocked_A,-66.0
+hannam,eunma,34,김치냉장고,stop_step,-166.0
+hannam,jamsil,34,김치냉장고,survey_only,-66.0
+hannam,mokdong,34,김치냉장고,survey_only,-66.0
+hannam,olympic,34,김치냉장고,stop_step,-166.0
+hannam,onebailey,34,김치냉장고,blocked_A,-66.0
+hannam,towerpalace,34,김치냉장고,blocked_A,-66.0
+jamsil,apgujeong,34,김치냉장고,survey_only,-166.0
+jamsil,bangbae_grand_xi,34,김치냉장고,survey_only,-66.0
+jamsil,eunma,34,김치냉장고,stop_step,-166.0
+jamsil,hannam,34,김치냉장고,survey_only,-66.0
+jamsil,mokdong,34,김치냉장고,survey_only,-66.0
+jamsil,olympic,34,김치냉장고,stop_step,-166.0
+jamsil,onebailey,34,김치냉장고,survey_only,-66.0
+jamsil,towerpalace,34,김치냉장고,survey_only,-66.0
+mokdong,apgujeong,34,김치냉장고,survey_only,-166.0
+mokdong,bangbae_grand_xi,34,김치냉장고,survey_only,-66.0
+mokdong,eunma,34,김치냉장고,stop_step,-166.0
+mokdong,hannam,34,김치냉장고,survey_only,-66.0
+mokdong,jamsil,34,김치냉장고,survey_only,-66.0
+mokdong,olympic,34,김치냉장고,stop_step,-166.0
+mokdong,onebailey,34,김치냉장고,survey_only,-66.0
+mokdong,towerpalace,34,김치냉장고,survey_only,-66.0
+olympic,apgujeong,34,김치냉장고,stop_step,-166.0
+olympic,bangbae_grand_xi,34,김치냉장고,stop_step,-166.0
+olympic,eunma,34,김치냉장고,stop_step,-166.0
+olympic,hannam,34,김치냉장고,stop_step,-166.0
+olympic,jamsil,34,김치냉장고,stop_step,-166.0
+olympic,mokdong,34,김치냉장고,stop_step,-166.0
+olympic,onebailey,34,김치냉장고,stop_step,-166.0
+olympic,towerpalace,34,김치냉장고,stop_step,-166.0
+onebailey,apgujeong,34,김치냉장고,blocked_A,-166.0
+onebailey,bangbae_grand_xi,34,김치냉장고,blocked_A,34.0
+onebailey,eunma,34,김치냉장고,stop_step,-166.0
+onebailey,hannam,34,김치냉장고,blocked_A,-66.0
+onebailey,jamsil,34,김치냉장고,survey_only,-66.0
+onebailey,mokdong,34,김치냉장고,survey_only,-66.0
+onebailey,olympic,34,김치냉장고,stop_step,-166.0
+onebailey,towerpalace,34,김치냉장고,blocked_A,34.0
+towerpalace,apgujeong,34,김치냉장고,blocked_A,-166.0
+towerpalace,bangbae_grand_xi,34,김치냉장고,blocked_A,34.0
+towerpalace,eunma,34,김치냉장고,stop_step,-166.0
+towerpalace,hannam,34,김치냉장고,blocked_A,-66.0
+towerpalace,jamsil,34,김치냉장고,survey_only,-66.0
+towerpalace,mokdong,34,김치냉장고,survey_only,-66.0
+towerpalace,olympic,34,김치냉장고,stop_step,-166.0
+towerpalace,onebailey,34,김치냉장고,blocked_A,34.0
+apgujeong,bangbae_grand_xi,57,3도어 옷장,blocked_A,-155.0
+apgujeong,eunma,57,3도어 옷장,stop_step,-155.0
+apgujeong,hannam,57,3도어 옷장,blocked_A,-155.0
+apgujeong,jamsil,57,3도어 옷장,survey_only,-155.0
+apgujeong,mokdong,57,3도어 옷장,survey_only,-155.0
+apgujeong,olympic,57,3도어 옷장,stop_step,-155.0
+apgujeong,onebailey,57,3도어 옷장,blocked_A,-155.0
+apgujeong,towerpalace,57,3도어 옷장,blocked_A,-155.0
+bangbae_grand_xi,apgujeong,57,3도어 옷장,blocked_A,-155.0
+bangbae_grand_xi,eunma,57,3도어 옷장,stop_step,-5.0
+bangbae_grand_xi,hannam,57,3도어 옷장,blocked_D,80.0
+bangbae_grand_xi,jamsil,57,3도어 옷장,survey_only,42.0
+bangbae_grand_xi,mokdong,57,3도어 옷장,survey_only,78.5
+bangbae_grand_xi,olympic,57,3도어 옷장,stop_step,-5.0
+bangbae_grand_xi,onebailey,57,3도어 옷장,blocked_D,80.0
+bangbae_grand_xi,towerpalace,57,3도어 옷장,blocked_D,80.0
+eunma,apgujeong,57,3도어 옷장,stop_step,-155.0
+eunma,bangbae_grand_xi,57,3도어 옷장,stop_step,-5.0
+eunma,hannam,57,3도어 옷장,stop_step,-5.0
+eunma,jamsil,57,3도어 옷장,stop_step,-5.0
+eunma,mokdong,57,3도어 옷장,stop_step,-5.0
+eunma,olympic,57,3도어 옷장,stop_step,-5.0
+eunma,onebailey,57,3도어 옷장,stop_step,-5.0
+eunma,towerpalace,57,3도어 옷장,stop_step,-5.0
+hannam,apgujeong,57,3도어 옷장,blocked_A,-155.0
+hannam,bangbae_grand_xi,57,3도어 옷장,blocked_D,80.0
+hannam,eunma,57,3도어 옷장,stop_step,-5.0
+hannam,jamsil,57,3도어 옷장,survey_only,42.0
+hannam,mokdong,57,3도어 옷장,survey_only,78.5
+hannam,olympic,57,3도어 옷장,stop_step,-5.0
+hannam,onebailey,57,3도어 옷장,simulation_only,95.0
+hannam,towerpalace,57,3도어 옷장,simulation_only,95.0
+jamsil,apgujeong,57,3도어 옷장,survey_only,-155.0
+jamsil,bangbae_grand_xi,57,3도어 옷장,survey_only,42.0
+jamsil,eunma,57,3도어 옷장,stop_step,-5.0
+jamsil,hannam,57,3도어 옷장,survey_only,42.0
+jamsil,mokdong,57,3도어 옷장,survey_only,42.0
+jamsil,olympic,57,3도어 옷장,stop_step,-5.0
+jamsil,onebailey,57,3도어 옷장,survey_only,42.0
+jamsil,towerpalace,57,3도어 옷장,survey_only,42.0
+mokdong,apgujeong,57,3도어 옷장,survey_only,-155.0
+mokdong,bangbae_grand_xi,57,3도어 옷장,survey_only,78.5
+mokdong,eunma,57,3도어 옷장,stop_step,-5.0
+mokdong,hannam,57,3도어 옷장,survey_only,78.5
+mokdong,jamsil,57,3도어 옷장,survey_only,42.0
+mokdong,olympic,57,3도어 옷장,stop_step,-5.0
+mokdong,onebailey,57,3도어 옷장,survey_only,78.5
+mokdong,towerpalace,57,3도어 옷장,survey_only,78.5
+olympic,apgujeong,57,3도어 옷장,stop_step,-155.0
+olympic,bangbae_grand_xi,57,3도어 옷장,stop_step,-5.0
+olympic,eunma,57,3도어 옷장,stop_step,-5.0
+olympic,hannam,57,3도어 옷장,stop_step,-5.0
+olympic,jamsil,57,3도어 옷장,stop_step,-5.0
+olympic,mokdong,57,3도어 옷장,stop_step,-5.0
+olympic,onebailey,57,3도어 옷장,stop_step,-5.0
+olympic,towerpalace,57,3도어 옷장,stop_step,-5.0
+onebailey,apgujeong,57,3도어 옷장,blocked_A,-155.0
+onebailey,bangbae_grand_xi,57,3도어 옷장,blocked_D,80.0
+onebailey,eunma,57,3도어 옷장,stop_step,-5.0
+onebailey,hannam,57,3도어 옷장,simulation_only,95.0
+onebailey,jamsil,57,3도어 옷장,survey_only,42.0
+onebailey,mokdong,57,3도어 옷장,survey_only,78.5
+onebailey,olympic,57,3도어 옷장,stop_step,-5.0
+onebailey,towerpalace,57,3도어 옷장,simulation_only,145.0
+towerpalace,apgujeong,57,3도어 옷장,blocked_A,-155.0
+towerpalace,bangbae_grand_xi,57,3도어 옷장,blocked_D,80.0
+towerpalace,eunma,57,3도어 옷장,stop_step,-5.0
+towerpalace,hannam,57,3도어 옷장,simulation_only,95.0
+towerpalace,jamsil,57,3도어 옷장,survey_only,42.0
+towerpalace,mokdong,57,3도어 옷장,survey_only,78.5
+towerpalace,olympic,57,3도어 옷장,stop_step,-5.0
+towerpalace,onebailey,57,3도어 옷장,simulation_only,145.0
+apgujeong,bangbae_grand_xi,63,6칸 서랍장,blocked_A,-385.0
+apgujeong,eunma,63,6칸 서랍장,stop_step,-385.0
+apgujeong,hannam,63,6칸 서랍장,blocked_A,-385.0
+apgujeong,jamsil,63,6칸 서랍장,survey_only,-385.0
+apgujeong,mokdong,63,6칸 서랍장,survey_only,-385.0
+apgujeong,olympic,63,6칸 서랍장,stop_step,-385.0
+apgujeong,onebailey,63,6칸 서랍장,blocked_A,-385.0
+apgujeong,towerpalace,63,6칸 서랍장,blocked_A,-385.0
+bangbae_grand_xi,apgujeong,63,6칸 서랍장,blocked_A,-385.0
+bangbae_grand_xi,eunma,63,6칸 서랍장,stop_step,-235.0
+bangbae_grand_xi,hannam,63,6칸 서랍장,blocked_A,-150.0
+bangbae_grand_xi,jamsil,63,6칸 서랍장,survey_only,-188.0
+bangbae_grand_xi,mokdong,63,6칸 서랍장,survey_only,-150.0
+bangbae_grand_xi,olympic,63,6칸 서랍장,stop_step,-235.0
+bangbae_grand_xi,onebailey,63,6칸 서랍장,blocked_A,-150.0
+bangbae_grand_xi,towerpalace,63,6칸 서랍장,blocked_A,-150.0
+eunma,apgujeong,63,6칸 서랍장,stop_step,-385.0
+eunma,bangbae_grand_xi,63,6칸 서랍장,stop_step,-235.0
+eunma,hannam,63,6칸 서랍장,stop_step,-235.0
+eunma,jamsil,63,6칸 서랍장,stop_step,-235.0
+eunma,mokdong,63,6칸 서랍장,stop_step,-235.0
+eunma,olympic,63,6칸 서랍장,stop_step,-235.0
+eunma,onebailey,63,6칸 서랍장,stop_step,-235.0
+eunma,towerpalace,63,6칸 서랍장,stop_step,-235.0
+hannam,apgujeong,63,6칸 서랍장,blocked_A,-385.0
+hannam,bangbae_grand_xi,63,6칸 서랍장,blocked_A,-150.0
+hannam,eunma,63,6칸 서랍장,stop_step,-235.0
+hannam,jamsil,63,6칸 서랍장,survey_only,-188.0
+hannam,mokdong,63,6칸 서랍장,survey_only,-135.0
+hannam,olympic,63,6칸 서랍장,stop_step,-235.0
+hannam,onebailey,63,6칸 서랍장,blocked_A,-135.0
+hannam,towerpalace,63,6칸 서랍장,blocked_A,-135.0
+jamsil,apgujeong,63,6칸 서랍장,survey_only,-385.0
+jamsil,bangbae_grand_xi,63,6칸 서랍장,survey_only,-188.0
+jamsil,eunma,63,6칸 서랍장,stop_step,-235.0
+jamsil,hannam,63,6칸 서랍장,survey_only,-188.0
+jamsil,mokdong,63,6칸 서랍장,survey_only,-188.0
+jamsil,olympic,63,6칸 서랍장,stop_step,-235.0
+jamsil,onebailey,63,6칸 서랍장,survey_only,-188.0
+jamsil,towerpalace,63,6칸 서랍장,survey_only,-188.0
+mokdong,apgujeong,63,6칸 서랍장,survey_only,-385.0
+mokdong,bangbae_grand_xi,63,6칸 서랍장,survey_only,-150.0
+mokdong,eunma,63,6칸 서랍장,stop_step,-235.0
+mokdong,hannam,63,6칸 서랍장,survey_only,-135.0
+mokdong,jamsil,63,6칸 서랍장,survey_only,-188.0
+mokdong,olympic,63,6칸 서랍장,stop_step,-235.0
+mokdong,onebailey,63,6칸 서랍장,survey_only,-123.0
+mokdong,towerpalace,63,6칸 서랍장,survey_only,-123.0
+olympic,apgujeong,63,6칸 서랍장,stop_step,-385.0
+olympic,bangbae_grand_xi,63,6칸 서랍장,stop_step,-235.0
+olympic,eunma,63,6칸 서랍장,stop_step,-235.0
+olympic,hannam,63,6칸 서랍장,stop_step,-235.0
+olympic,jamsil,63,6칸 서랍장,stop_step,-235.0
+olympic,mokdong,63,6칸 서랍장,stop_step,-235.0
+olympic,onebailey,63,6칸 서랍장,stop_step,-235.0
+olympic,towerpalace,63,6칸 서랍장,stop_step,-235.0
+onebailey,apgujeong,63,6칸 서랍장,blocked_A,-385.0
+onebailey,bangbae_grand_xi,63,6칸 서랍장,blocked_A,-150.0
+onebailey,eunma,63,6칸 서랍장,stop_step,-235.0
+onebailey,hannam,63,6칸 서랍장,blocked_A,-135.0
+onebailey,jamsil,63,6칸 서랍장,survey_only,-188.0
+onebailey,mokdong,63,6칸 서랍장,survey_only,-123.0
+onebailey,olympic,63,6칸 서랍장,stop_step,-235.0
+onebailey,towerpalace,63,6칸 서랍장,blocked_A,-85.0
+towerpalace,apgujeong,63,6칸 서랍장,blocked_A,-385.0
+towerpalace,bangbae_grand_xi,63,6칸 서랍장,blocked_A,-150.0
+towerpalace,eunma,63,6칸 서랍장,stop_step,-235.0
+towerpalace,hannam,63,6칸 서랍장,blocked_A,-135.0
+towerpalace,jamsil,63,6칸 서랍장,survey_only,-188.0
+towerpalace,mokdong,63,6칸 서랍장,survey_only,-123.0
+towerpalace,olympic,63,6칸 서랍장,stop_step,-235.0
+towerpalace,onebailey,63,6칸 서랍장,blocked_A,-85.0
+apgujeong,bangbae_grand_xi,89,책장,blocked_A,-131.5
+apgujeong,eunma,89,책장,stop_step,-131.5
+apgujeong,hannam,89,책장,blocked_A,-131.5
+apgujeong,jamsil,89,책장,survey_only,-181.5
+apgujeong,mokdong,89,책장,survey_only,-181.5
+apgujeong,olympic,89,책장,stop_step,-131.5
+apgujeong,onebailey,89,책장,blocked_A,-131.5
+apgujeong,towerpalace,89,책장,blocked_A,-131.5
+bangbae_grand_xi,apgujeong,89,책장,blocked_A,-131.5
+bangbae_grand_xi,eunma,89,책장,stop_step,-131.5
+bangbae_grand_xi,hannam,89,책장,blocked_A,-131.5
+bangbae_grand_xi,jamsil,89,책장,survey_only,-181.5
+bangbae_grand_xi,mokdong,89,책장,survey_only,-181.5
+bangbae_grand_xi,olympic,89,책장,stop_step,-131.5
+bangbae_grand_xi,onebailey,89,책장,blocked_A,-131.5
+bangbae_grand_xi,towerpalace,89,책장,blocked_A,-131.5
+eunma,apgujeong,89,책장,stop_step,-131.5
+eunma,bangbae_grand_xi,89,책장,stop_step,-131.5
+eunma,hannam,89,책장,stop_step,-131.5
+eunma,jamsil,89,책장,stop_step,-181.5
+eunma,mokdong,89,책장,stop_step,-181.5
+eunma,olympic,89,책장,stop_step,-131.5
+eunma,onebailey,89,책장,stop_step,-131.5
+eunma,towerpalace,89,책장,stop_step,-131.5
+hannam,apgujeong,89,책장,blocked_A,-131.5
+hannam,bangbae_grand_xi,89,책장,blocked_A,-131.5
+hannam,eunma,89,책장,stop_step,-131.5
+hannam,jamsil,89,책장,survey_only,-181.5
+hannam,mokdong,89,책장,survey_only,-181.5
+hannam,olympic,89,책장,stop_step,-131.5
+hannam,onebailey,89,책장,blocked_A,-131.5
+hannam,towerpalace,89,책장,blocked_A,-131.5
+jamsil,apgujeong,89,책장,survey_only,-181.5
+jamsil,bangbae_grand_xi,89,책장,survey_only,-181.5
+jamsil,eunma,89,책장,stop_step,-181.5
+jamsil,hannam,89,책장,survey_only,-181.5
+jamsil,mokdong,89,책장,survey_only,-181.5
+jamsil,olympic,89,책장,stop_step,-181.5
+jamsil,onebailey,89,책장,survey_only,-181.5
+jamsil,towerpalace,89,책장,survey_only,-181.5
+mokdong,apgujeong,89,책장,survey_only,-181.5
+mokdong,bangbae_grand_xi,89,책장,survey_only,-181.5
+mokdong,eunma,89,책장,stop_step,-181.5
+mokdong,hannam,89,책장,survey_only,-181.5
+mokdong,jamsil,89,책장,survey_only,-181.5
+mokdong,olympic,89,책장,stop_step,-181.5
+mokdong,onebailey,89,책장,survey_only,-181.5
+mokdong,towerpalace,89,책장,survey_only,-181.5
+olympic,apgujeong,89,책장,stop_step,-131.5
+olympic,bangbae_grand_xi,89,책장,stop_step,-131.5
+olympic,eunma,89,책장,stop_step,-131.5
+olympic,hannam,89,책장,stop_step,-131.5
+olympic,jamsil,89,책장,stop_step,-181.5
+olympic,mokdong,89,책장,stop_step,-181.5
+olympic,onebailey,89,책장,stop_step,-131.5
+olympic,towerpalace,89,책장,stop_step,-131.5
+onebailey,apgujeong,89,책장,blocked_A,-131.5
+onebailey,bangbae_grand_xi,89,책장,blocked_A,-131.5
+onebailey,eunma,89,책장,stop_step,-131.5
+onebailey,hannam,89,책장,blocked_A,-131.5
+onebailey,jamsil,89,책장,survey_only,-181.5
+onebailey,mokdong,89,책장,survey_only,-181.5
+onebailey,olympic,89,책장,stop_step,-131.5
+onebailey,towerpalace,89,책장,blocked_A,-31.5
+towerpalace,apgujeong,89,책장,blocked_A,-131.5
+towerpalace,bangbae_grand_xi,89,책장,blocked_A,-131.5
+towerpalace,eunma,89,책장,stop_step,-131.5
+towerpalace,hannam,89,책장,blocked_A,-131.5
+towerpalace,jamsil,89,책장,survey_only,-181.5
+towerpalace,mokdong,89,책장,survey_only,-181.5
+towerpalace,olympic,89,책장,stop_step,-131.5
+towerpalace,onebailey,89,책장,blocked_A,-31.5
+apgujeong,bangbae_grand_xi,47,65형 TV,blocked_A,-426.0
+apgujeong,eunma,47,65형 TV,stop_step,-426.0
+apgujeong,hannam,47,65형 TV,blocked_A,-426.0
+apgujeong,jamsil,47,65형 TV,survey_only,-426.0
+apgujeong,mokdong,47,65형 TV,survey_only,-426.0
+apgujeong,olympic,47,65형 TV,stop_step,-426.0
+apgujeong,onebailey,47,65형 TV,blocked_A,-426.0
+apgujeong,towerpalace,47,65형 TV,blocked_A,-426.0
+bangbae_grand_xi,apgujeong,47,65형 TV,blocked_A,-426.0
+bangbae_grand_xi,eunma,47,65형 TV,stop_step,-276.0
+bangbae_grand_xi,hannam,47,65형 TV,blocked_A,-191.0
+bangbae_grand_xi,jamsil,47,65형 TV,survey_only,-229.0
+bangbae_grand_xi,mokdong,47,65형 TV,survey_only,-191.0
+bangbae_grand_xi,olympic,47,65형 TV,stop_step,-276.0
+bangbae_grand_xi,onebailey,47,65형 TV,blocked_A,-191.0
+bangbae_grand_xi,towerpalace,47,65형 TV,blocked_A,-191.0
+eunma,apgujeong,47,65형 TV,stop_step,-426.0
+eunma,bangbae_grand_xi,47,65형 TV,stop_step,-276.0
+eunma,hannam,47,65형 TV,stop_step,-276.0
+eunma,jamsil,47,65형 TV,stop_step,-276.0
+eunma,mokdong,47,65형 TV,stop_step,-276.0
+eunma,olympic,47,65형 TV,stop_step,-276.0
+eunma,onebailey,47,65형 TV,stop_step,-276.0
+eunma,towerpalace,47,65형 TV,stop_step,-276.0
+hannam,apgujeong,47,65형 TV,blocked_A,-426.0
+hannam,bangbae_grand_xi,47,65형 TV,blocked_A,-191.0
+hannam,eunma,47,65형 TV,stop_step,-276.0
+hannam,jamsil,47,65형 TV,survey_only,-229.0
+hannam,mokdong,47,65형 TV,survey_only,-176.0
+hannam,olympic,47,65형 TV,stop_step,-276.0
+hannam,onebailey,47,65형 TV,blocked_A,-176.0
+hannam,towerpalace,47,65형 TV,blocked_A,-176.0
+jamsil,apgujeong,47,65형 TV,survey_only,-426.0
+jamsil,bangbae_grand_xi,47,65형 TV,survey_only,-229.0
+jamsil,eunma,47,65형 TV,stop_step,-276.0
+jamsil,hannam,47,65형 TV,survey_only,-229.0
+jamsil,mokdong,47,65형 TV,survey_only,-229.0
+jamsil,olympic,47,65형 TV,stop_step,-276.0
+jamsil,onebailey,47,65형 TV,survey_only,-229.0
+jamsil,towerpalace,47,65형 TV,survey_only,-229.0
+mokdong,apgujeong,47,65형 TV,survey_only,-426.0
+mokdong,bangbae_grand_xi,47,65형 TV,survey_only,-191.0
+mokdong,eunma,47,65형 TV,stop_step,-276.0
+mokdong,hannam,47,65형 TV,survey_only,-176.0
+mokdong,jamsil,47,65형 TV,survey_only,-229.0
+mokdong,olympic,47,65형 TV,stop_step,-276.0
+mokdong,onebailey,47,65형 TV,survey_only,-164.0
+mokdong,towerpalace,47,65형 TV,survey_only,-164.0
+olympic,apgujeong,47,65형 TV,stop_step,-426.0
+olympic,bangbae_grand_xi,47,65형 TV,stop_step,-276.0
+olympic,eunma,47,65형 TV,stop_step,-276.0
+olympic,hannam,47,65형 TV,stop_step,-276.0
+olympic,jamsil,47,65형 TV,stop_step,-276.0
+olympic,mokdong,47,65형 TV,stop_step,-276.0
+olympic,onebailey,47,65형 TV,stop_step,-276.0
+olympic,towerpalace,47,65형 TV,stop_step,-276.0
+onebailey,apgujeong,47,65형 TV,blocked_A,-426.0
+onebailey,bangbae_grand_xi,47,65형 TV,blocked_A,-191.0
+onebailey,eunma,47,65형 TV,stop_step,-276.0
+onebailey,hannam,47,65형 TV,blocked_A,-176.0
+onebailey,jamsil,47,65형 TV,survey_only,-229.0
+onebailey,mokdong,47,65형 TV,survey_only,-164.0
+onebailey,olympic,47,65형 TV,stop_step,-276.0
+onebailey,towerpalace,47,65형 TV,blocked_A,-126.0
+towerpalace,apgujeong,47,65형 TV,blocked_A,-426.0
+towerpalace,bangbae_grand_xi,47,65형 TV,blocked_A,-191.0
+towerpalace,eunma,47,65형 TV,stop_step,-276.0
+towerpalace,hannam,47,65형 TV,blocked_A,-176.0
+towerpalace,jamsil,47,65형 TV,survey_only,-229.0
+towerpalace,mokdong,47,65형 TV,survey_only,-164.0
+towerpalace,olympic,47,65형 TV,stop_step,-276.0
+towerpalace,onebailey,47,65형 TV,blocked_A,-126.0
+apgujeong,bangbae_grand_xi,10,매트리스,blocked_A,-985.0
+apgujeong,eunma,10,매트리스,stop_step,-985.0
+apgujeong,hannam,10,매트리스,blocked_A,-985.0
+apgujeong,jamsil,10,매트리스,survey_only,-985.0
+apgujeong,mokdong,10,매트리스,survey_only,-985.0
+apgujeong,olympic,10,매트리스,stop_step,-985.0
+apgujeong,onebailey,10,매트리스,blocked_A,-985.0
+apgujeong,towerpalace,10,매트리스,blocked_A,-985.0
+bangbae_grand_xi,apgujeong,10,매트리스,blocked_A,-985.0
+bangbae_grand_xi,eunma,10,매트리스,stop_step,-835.0
+bangbae_grand_xi,hannam,10,매트리스,blocked_A,-750.0
+bangbae_grand_xi,jamsil,10,매트리스,survey_only,-788.0
+bangbae_grand_xi,mokdong,10,매트리스,survey_only,-750.0
+bangbae_grand_xi,olympic,10,매트리스,stop_step,-835.0
+bangbae_grand_xi,onebailey,10,매트리스,blocked_A,-750.0
+bangbae_grand_xi,towerpalace,10,매트리스,blocked_A,-750.0
+eunma,apgujeong,10,매트리스,stop_step,-985.0
+eunma,bangbae_grand_xi,10,매트리스,stop_step,-835.0
+eunma,hannam,10,매트리스,stop_step,-835.0
+eunma,jamsil,10,매트리스,stop_step,-835.0
+eunma,mokdong,10,매트리스,stop_step,-835.0
+eunma,olympic,10,매트리스,stop_step,-835.0
+eunma,onebailey,10,매트리스,stop_step,-835.0
+eunma,towerpalace,10,매트리스,stop_step,-835.0
+hannam,apgujeong,10,매트리스,blocked_A,-985.0
+hannam,bangbae_grand_xi,10,매트리스,blocked_A,-750.0
+hannam,eunma,10,매트리스,stop_step,-835.0
+hannam,jamsil,10,매트리스,survey_only,-788.0
+hannam,mokdong,10,매트리스,survey_only,-735.0
+hannam,olympic,10,매트리스,stop_step,-835.0
+hannam,onebailey,10,매트리스,blocked_A,-735.0
+hannam,towerpalace,10,매트리스,blocked_A,-735.0
+jamsil,apgujeong,10,매트리스,survey_only,-985.0
+jamsil,bangbae_grand_xi,10,매트리스,survey_only,-788.0
+jamsil,eunma,10,매트리스,stop_step,-835.0
+jamsil,hannam,10,매트리스,survey_only,-788.0
+jamsil,mokdong,10,매트리스,survey_only,-788.0
+jamsil,olympic,10,매트리스,stop_step,-835.0
+jamsil,onebailey,10,매트리스,survey_only,-788.0
+jamsil,towerpalace,10,매트리스,survey_only,-788.0
+mokdong,apgujeong,10,매트리스,survey_only,-985.0
+mokdong,bangbae_grand_xi,10,매트리스,survey_only,-750.0
+mokdong,eunma,10,매트리스,stop_step,-835.0
+mokdong,hannam,10,매트리스,survey_only,-735.0
+mokdong,jamsil,10,매트리스,survey_only,-788.0
+mokdong,olympic,10,매트리스,stop_step,-835.0
+mokdong,onebailey,10,매트리스,survey_only,-723.0
+mokdong,towerpalace,10,매트리스,survey_only,-723.0
+olympic,apgujeong,10,매트리스,stop_step,-985.0
+olympic,bangbae_grand_xi,10,매트리스,stop_step,-835.0
+olympic,eunma,10,매트리스,stop_step,-835.0
+olympic,hannam,10,매트리스,stop_step,-835.0
+olympic,jamsil,10,매트리스,stop_step,-835.0
+olympic,mokdong,10,매트리스,stop_step,-835.0
+olympic,onebailey,10,매트리스,stop_step,-835.0
+olympic,towerpalace,10,매트리스,stop_step,-835.0
+onebailey,apgujeong,10,매트리스,blocked_A,-985.0
+onebailey,bangbae_grand_xi,10,매트리스,blocked_A,-750.0
+onebailey,eunma,10,매트리스,stop_step,-835.0
+onebailey,hannam,10,매트리스,blocked_A,-735.0
+onebailey,jamsil,10,매트리스,survey_only,-788.0
+onebailey,mokdong,10,매트리스,survey_only,-723.0
+onebailey,olympic,10,매트리스,stop_step,-835.0
+onebailey,towerpalace,10,매트리스,blocked_A,-685.0
+towerpalace,apgujeong,10,매트리스,blocked_A,-985.0
+towerpalace,bangbae_grand_xi,10,매트리스,blocked_A,-750.0
+towerpalace,eunma,10,매트리스,stop_step,-835.0
+towerpalace,hannam,10,매트리스,blocked_A,-735.0
+towerpalace,jamsil,10,매트리스,survey_only,-788.0
+towerpalace,mokdong,10,매트리스,survey_only,-723.0
+towerpalace,olympic,10,매트리스,stop_step,-835.0
+towerpalace,onebailey,10,매트리스,blocked_A,-685.0
+apgujeong,bangbae_grand_xi,3,침대 세트,blocked_A,-1055.0
+apgujeong,eunma,3,침대 세트,stop_step,-1055.0
+apgujeong,hannam,3,침대 세트,blocked_A,-1055.0
+apgujeong,jamsil,3,침대 세트,survey_only,-1055.0
+apgujeong,mokdong,3,침대 세트,survey_only,-1055.0
+apgujeong,olympic,3,침대 세트,stop_step,-1055.0
+apgujeong,onebailey,3,침대 세트,blocked_A,-1055.0
+apgujeong,towerpalace,3,침대 세트,blocked_A,-1055.0
+bangbae_grand_xi,apgujeong,3,침대 세트,blocked_A,-1055.0
+bangbae_grand_xi,eunma,3,침대 세트,stop_step,-905.0
+bangbae_grand_xi,hannam,3,침대 세트,blocked_A,-820.0
+bangbae_grand_xi,jamsil,3,침대 세트,survey_only,-858.0
+bangbae_grand_xi,mokdong,3,침대 세트,survey_only,-820.0
+bangbae_grand_xi,olympic,3,침대 세트,stop_step,-905.0
+bangbae_grand_xi,onebailey,3,침대 세트,blocked_A,-820.0
+bangbae_grand_xi,towerpalace,3,침대 세트,blocked_A,-820.0
+eunma,apgujeong,3,침대 세트,stop_step,-1055.0
+eunma,bangbae_grand_xi,3,침대 세트,stop_step,-905.0
+eunma,hannam,3,침대 세트,stop_step,-905.0
+eunma,jamsil,3,침대 세트,stop_step,-905.0
+eunma,mokdong,3,침대 세트,stop_step,-905.0
+eunma,olympic,3,침대 세트,stop_step,-905.0
+eunma,onebailey,3,침대 세트,stop_step,-905.0
+eunma,towerpalace,3,침대 세트,stop_step,-905.0
+hannam,apgujeong,3,침대 세트,blocked_A,-1055.0
+hannam,bangbae_grand_xi,3,침대 세트,blocked_A,-820.0
+hannam,eunma,3,침대 세트,stop_step,-905.0
+hannam,jamsil,3,침대 세트,survey_only,-858.0
+hannam,mokdong,3,침대 세트,survey_only,-805.0
+hannam,olympic,3,침대 세트,stop_step,-905.0
+hannam,onebailey,3,침대 세트,blocked_A,-805.0
+hannam,towerpalace,3,침대 세트,blocked_A,-805.0
+jamsil,apgujeong,3,침대 세트,survey_only,-1055.0
+jamsil,bangbae_grand_xi,3,침대 세트,survey_only,-858.0
+jamsil,eunma,3,침대 세트,stop_step,-905.0
+jamsil,hannam,3,침대 세트,survey_only,-858.0
+jamsil,mokdong,3,침대 세트,survey_only,-858.0
+jamsil,olympic,3,침대 세트,stop_step,-905.0
+jamsil,onebailey,3,침대 세트,survey_only,-858.0
+jamsil,towerpalace,3,침대 세트,survey_only,-858.0
+mokdong,apgujeong,3,침대 세트,survey_only,-1055.0
+mokdong,bangbae_grand_xi,3,침대 세트,survey_only,-820.0
+mokdong,eunma,3,침대 세트,stop_step,-905.0
+mokdong,hannam,3,침대 세트,survey_only,-805.0
+mokdong,jamsil,3,침대 세트,survey_only,-858.0
+mokdong,olympic,3,침대 세트,stop_step,-905.0
+mokdong,onebailey,3,침대 세트,survey_only,-793.0
+mokdong,towerpalace,3,침대 세트,survey_only,-793.0
+olympic,apgujeong,3,침대 세트,stop_step,-1055.0
+olympic,bangbae_grand_xi,3,침대 세트,stop_step,-905.0
+olympic,eunma,3,침대 세트,stop_step,-905.0
+olympic,hannam,3,침대 세트,stop_step,-905.0
+olympic,jamsil,3,침대 세트,stop_step,-905.0
+olympic,mokdong,3,침대 세트,stop_step,-905.0
+olympic,onebailey,3,침대 세트,stop_step,-905.0
+olympic,towerpalace,3,침대 세트,stop_step,-905.0
+onebailey,apgujeong,3,침대 세트,blocked_A,-1055.0
+onebailey,bangbae_grand_xi,3,침대 세트,blocked_A,-820.0
+onebailey,eunma,3,침대 세트,stop_step,-905.0
+onebailey,hannam,3,침대 세트,blocked_A,-805.0
+onebailey,jamsil,3,침대 세트,survey_only,-858.0
+onebailey,mokdong,3,침대 세트,survey_only,-793.0
+onebailey,olympic,3,침대 세트,stop_step,-905.0
+onebailey,towerpalace,3,침대 세트,blocked_A,-755.0
+towerpalace,apgujeong,3,침대 세트,blocked_A,-1055.0
+towerpalace,bangbae_grand_xi,3,침대 세트,blocked_A,-820.0
+towerpalace,eunma,3,침대 세트,stop_step,-905.0
+towerpalace,hannam,3,침대 세트,blocked_A,-805.0
+towerpalace,jamsil,3,침대 세트,survey_only,-858.0
+towerpalace,mokdong,3,침대 세트,survey_only,-793.0
+towerpalace,olympic,3,침대 세트,stop_step,-905.0
+towerpalace,onebailey,3,침대 세트,blocked_A,-755.0

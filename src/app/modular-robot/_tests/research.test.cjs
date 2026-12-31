@@ -83,9 +83,16 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     if (x.endsWith(".jpg")) assert.equal(src.toString("hex",0,3), "ffd8ff");
   }
   assert.equal(manifest.digest("hex"), "9c75a94e01c4d35115d35f1488511b33b07823f0c721262b7673b9e6e0d6509b");
-  // Only the two reviewed CSV exports. Adding another table, even in the same
+  // Pin the reviewed route, phase, fault and braking tables. Adding another table, even in the same
   // folder, must fail. v1225Publish checks every row against the study data.
   const tables = new Map([
+    ["trials-1233/a.csv", "28171fdd2231cc3c4b168d4a8f2b58867d359678dfde0471b1534b1f2529f631"],
+    ["trials-1233/b-phases.csv", "431711074a86f3bba6c558069284986c6341be9d80879cb9e1a2f20ef2deebcf"],
+    ["trials-1233/c-stops.csv", "8fb6ac39ca92a4fba8f9e623f2496cfe367fe00b4fb12c6539abc8cc649d121a"],
+    ["trials-1233/d-braking.csv", "5c6054e38142d9f0811b4c437904a16e89e91ba7d267e8220755665cdf9c5d16"],
+    ["trials-1233/d-incidents.csv", "44e7dce80b8098691e4046794b4a81cfc3a8164c221bf12ef7256817087bd2ae"],
+    ["trials-1233/orders.csv", "823266cbd5a3e827060bcf626aa1363c508efc38376f880d472a0b55a509b77a"],
+    ["trials-1233/screen.csv", "fc536707e62a2330b9d68fc4a17f9036b5612bf6989fc4d9290f4f147539b9ec"],
     ["journey/v1225/coverage.csv", "bb67fc6ec883e349054ca1a4fb0e86594b86233ea76df8e4e39f8d0af5f9d39d"],
     ["journey/v1225/orders.csv", "c5c8b44d4147dc32424d0921134d1392154ae371d081b9ca32bfa19bdfa90b50"],
   ]);

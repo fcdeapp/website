@@ -12,11 +12,11 @@ export default function FollowUp({en,version,anchor=true}:{
   const progress=version==="v1233";
   return <section className={s.study} id={anchor?version:undefined} data-study={version.slice(1)}>
     <header>
-      <span>{progress?t("v1.2.33 A–D · 모의시험","v1.2.33 A–D · Simulation"):t("v1.2.32-d · 전원 연동 모의시험","v1.2.32-d · Power simulation")} · 2026.12.30</span>
+      <span>{progress?t("v1.2.33 A–D · 모의시험","v1.2.33 A–D · Simulation"):t("v1.2.32-d · 전원 연동 모의시험","v1.2.32-d · Power simulation")} · {progress?"2026.12.31":"2026.12.30"}</span>
       <h3>{progress?t("운반부터 제동까지, 네 가지 시험","Four studies from transport to braking"):
         t("승강판 주변이 보이지 않을 때","When the area around the liftgate is obscured")}</h3>
-      <p>{progress?t("A는 전체 운반의 중간 집계입니다. B·C·D는 같은 주문 9건을 바탕으로 결속과 조향 오류, 전장을 각각 검토했습니다.",
-        "A reports interim transport results. B, C and D examine restraints, steering faults and electronics on nine shared orders."):
+      <p>{progress?t("A는 기본 운행 62건을 검산했습니다. B·C·D는 그중 같은 주문 9건에서 결속과 조향 오류, 전장을 검토했습니다. 아래에서 시험을 선택하세요.",
+        "A covers 62 verified runs. B, C and D examine restraints, steering faults and electronics on nine shared orders. Select a study below."):
         t("D27U는 승강판 바깥을 먼저 확인하고 접근 중 관측이 끊기면 하강을 막습니다. 이 제어와 전원 모형을 함께 시험했습니다.",
         "D27U checks beyond the platform and inhibits lowering if observations drop out during approach. Trials combined this control with the power model.")}</p>
     </header>
@@ -32,7 +32,7 @@ export default function FollowUp({en,version,anchor=true}:{
         "Archived inputs were replayed and selected conditions rerun. Fault objectives include refusing to start and holding the brakes. In a separate approach test, late pedestrian visibility led to 18 missed stop deadlines in 2,232 cases.")}</p>
       <D27Results en={en}/>
     </>}
-    <p className={s.scope}>{t("모의시험 결과입니다. 결속 강도, 실물 제동과 현장 통행은 확인 전입니다. 각 시험의 결과를 합산하지 않습니다.",
-      "Simulation only. Restraint strength, physical braking and on-site access remain unverified. Each study has a separate denominator.")}</p>
+    {!progress&&<p className={s.scope}>{t("모의시험 결과입니다. 결속 강도, 실물 제동과 현장 통행은 확인 전입니다. 각 시험의 결과를 합산하지 않습니다.",
+      "Simulation only. Restraint strength, physical braking and on-site access remain unverified. Each study has a separate denominator.")}</p>}
   </section>;
 }

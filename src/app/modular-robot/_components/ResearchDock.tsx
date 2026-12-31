@@ -12,6 +12,7 @@ import Study1218 from "./Study1218";
 import Study1219 from "./Study1219";
 import HistoricalReview from "./HistoricalReview";
 import Study1225 from "./Study1225";
+import Study1233 from "./Study1233";
 import FollowUp from "./FollowUp";
 import Study1232C from "./Study1232C";
 import Study1232,{HardwareLink} from "./Study1232";
@@ -45,6 +46,10 @@ const groups:Partial<Record<TrialKey,string>>={
 function ResultsForVersion({version,en,pair}:{version:TrialKey;en:boolean;pair:{from:string;to:string}}){
   const lang=en?"en":"ko";
   switch(version){
+    case "v1233-a":return <Study1233 en={en} edition="a" anchor/>;
+    case "v1233-b":return <Study1233 en={en} edition="b" anchor/>;
+    case "v1233-c":return <Study1233 en={en} edition="c" anchor/>;
+    case "v1233-d":return <Study1233 en={en} edition="d" anchor/>;
     case "v1232":return <Study1232 en={en} initial={pair} edition="a"/>;
     case "v1232-c":return <Study1232C en={en}/>;
     case "v1232-b":return <Study1232 en={en} edition="b"/>;

@@ -7,6 +7,7 @@ import { popPanel } from "./Motion";
 import s from "./SimulationTrials.module.css";
 import TrialVersion,{latestTrial,type TrialKey} from "./TrialVersion";
 import Study1230 from "./Study1230";
+import Study1233 from "./Study1233";
 import FollowUp from "./FollowUp";
 import Study1232C from "./Study1232C";
 import Study1232,{HardwareLink} from "./Study1232";
@@ -49,6 +50,10 @@ export default function SimulationTrials({ lang }: { lang: "ko" | "en" }) {
   return <article className={s.trials}>
     <TrialVersion en={en} value={version} onChange={select} archive/>
     <div key={version} data-active-trial={version}>
+      {version==="v1233-a"&&<Study1233 en={en} edition="a"/>}
+      {version==="v1233-b"&&<Study1233 en={en} edition="b"/>}
+      {version==="v1233-c"&&<Study1233 en={en} edition="c"/>}
+      {version==="v1233-d"&&<Study1233 en={en} edition="d"/>}
       {version==="v1232"&&<Study1232 en={en} anchor={false} edition="a"/>}
       {version==="v1232-c"&&<Study1232C en={en} anchor={false}/>}
       {version==="v1232-b"&&<Study1232 en={en} anchor={false} edition="b"/>}

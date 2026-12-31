@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import HeaderNav from "../_components/HeaderNav";
 import DeulsoFooter from "../_components/DeulsoFooter";
 import Study1233 from "../_components/Study1233";
+import {loads} from "../_components/Route1233";
 import { names } from "../_data/siteNames";
 import orders from "../_data/orders1233.json";
 import site from "../robot.module.css";
@@ -13,17 +14,13 @@ import s from "./lab.module.css";
 import Research from "./Research";
 
 const translate = (en:boolean) => (ko:string, english:string) => en ? english : ko;
-const loads:Record<string,[string,string]> = {
-  "42":["워시타워","Laundry tower"],"38":["세탁기","Washer"],"50":["43형 TV","43″ TV"],
-  "57":["3도어 옷장","Wardrobe"],"76":["책상","Desk"],
-  BOX_M:["중형 상자 6개","6 medium boxes"],BOX_L:["대형 상자 2개","2 large boxes"]
-};
-
 function Orders({en}:{en:boolean}) {
   const t=translate(en);
   const [issues, setIssues]=useState(false);
   const [metric,setMetric]=useState(false);
-  const subset=orders.filter(r=>!issues || r.pad<0 || r.mm.includes(null));
+  const [revision,revise]=useState(0);
+  const values=(r:typeof orders[number])=>[...r.mm.slice(0,3),revision?r.earlier[revision-1]:r.mm[3]];
+  const subset=orders.filter(r=>!issues || r.pad<0 || values(r).includes(null));
   return <section id="orders" className={s.orders}>
     <div className={s.toolbar}>
       <h3>{t("공통 주문 9건 비교","Nine shared orders")}</h3>
@@ -32,15 +29,18 @@ function Orders({en}:{en:boolean}) {
         <button type="button" onClick={()=>setMetric(true)} aria-pressed={metric}>{t("위치 오차","Position error")}</button>
       </div>
     </div>
-    <p>{t("같은 짐과 경로, 같은 시드로 시험했습니다. D는 R18 기준판입니다. 위치 오차는 인계 시점에만 측정했습니다.",
-      "Runs share load, route and seed. D uses R18. Position error is measured only at handover.")}</p>
-    <label className={s.filter}><input type="checkbox" checked={issues} onChange={e=>setIssues(e.target.checked)}/>{t("중단·받침 이탈만 보기","Stops and pad overhang only")} · {subset.length}</label>
+    <p>{t("같은 짐과 경로, 같은 시드로 시험했습니다. D의 최종판은 R19c입니다. 이전 판과 비교할 수 있습니다. 중단한 운행에는 인계 오차가 없습니다.",
+      "Runs share load, route and seed. Compare final revision R19c with earlier D runs. Interrupted runs have no handover error.")}</p>
+    <label className={s.revision}>{t("D 제어기 버전","D revision")}<select value={revision} onChange={e=>revise(+e.target.value)}>
+      <option value={0}>R19c · {t("최종","Final")}</option><option value={1}>R18</option><option value={2}>R19b</option>
+    </select></label>
+    <label className={s.filter}><input type="checkbox" checked={issues} onChange={e=>setIssues(e.target.checked)}/>{t("중단·받침 이탈만 보기","Stops and pad overhang only")} · {orders.filter(r=>r.pad<0 || values(r).includes(null)).length}</label>
     <table>
       <caption className={s.sr}>{metric?t("인계 위치 오차, mm","Handover error, mm"):t("운반 결과","Run status")}</caption>
       <thead><tr><th scope="col">{t("주문 · 경로","Order · Route")}</th>{["A","B","C","D"].map(k=><th key={k} scope="col">{k}{metric?<small>mm</small>:null}</th>)}</tr></thead>
       <tbody>{subset.map(r=><tr key={r.id}>
         <th scope="row"><b>{String(r.id).padStart(2,"0")}</b> {loads[r.load][+en]}<small>{names[r.origin][en?3:2]} → {names[r.destination][en?3:2]}</small></th>
-        {r.mm.map((mm,i)=>{
+        {values(r).map((mm,i)=>{
           const flag=i===2 && r.pad<0;
           return <td key={i} data-condition={mm===null?"stop":flag?"flag":"ok"}>
             {mm===null?t("중단","Stop"):metric?mm.toFixed(3):t("완료","Done")}{flag?"*":""}
@@ -48,8 +48,9 @@ function Orders({en}:{en:boolean}) {
         })}
       </tr>)}</tbody>
     </table>
-    <p className={s.foot}>{t("* 10번은 C에서 인계했지만 받침이 세탁기 바깥으로 1.331 mm 나갔습니다. 12번은 A에서 탐색할 경로를 찾지 못했고 17번은 D에서 하역 전 확인이 끊겼습니다.",
-      "* C handed over order 10 with 1.331 mm of pad overhang. A ran out of exploration targets on 12. D lost pre-unloading confirmation on 17.")}</p>
+    <p className={s.foot}>{t("* 10번은 C에서 인계했지만 받침이 세탁기 바깥으로 1.331 mm 나갔습니다. A는 12번에서 탐색을 중단했습니다. D는 R18에서 17번, R19b에서 12번이 중단됐고 R19c에서는 모두 배치했습니다.",
+      "* C handed over order 10 with 1.331 mm of pad overhang. A ran out of exploration targets on 12. D halted on 17 with R18 and on 12 with R19b. All nine finished on R19c.")}</p>
+    <a className={s.csv} href="/modular-robot/trials-1233/orders.csv" download>{t("공통 주문 측정값 내려받기","Download matched measurements")} · CSV</a>
   </section>;
 }
 
@@ -109,7 +110,7 @@ export default function Lab(){
     <main className={s.lab} id="content">
       <div className={s.hero}>
         <div className={s.headline}>
-          <div className={s.kicker}>DEULSO LAB <span/> 2026.12.30</div>
+          <div className={s.kicker}>DEULSO LAB <span/> 2026.12.31</div>
           <h1>{t("들소 연구실","Deulso Lab")}</h1>
           <p>{t("네 모듈이 가구를 어떻게 받치고, 어디까지 옮기고, 언제 멈추는지 시뮬레이션으로 확인합니다.",
             "We test how four modules support a load, where they can take it and when they need to stop.")}</p>
@@ -126,8 +127,8 @@ export default function Lab(){
       <section id="v1233" className={s.chapter}>
         <div className={s.kicker}>01 / PRODUCT TRIALS</div>
         <h2>{t("운반 시험","Transport trials")} <span>v1.2.33</span></h2>
-        <p>{t("2026년 12월 30일 검산 기준입니다. A는 중간 집계이며, B·C·D는 선별한 모의 주문 9건을 각각 검토했습니다.",
-          "Reviewed on December 30, 2026. A is an interim count. B, C and D each cover nine selected simulated orders.")}</p>
+        <p>{t("12월 31일 기준으로 A의 기본 운행 62건을 모두 검산했습니다. B·C·D는 그중 같은 주문 9건을 시험했습니다. 아래에서 시험을 선택하면 상세 기록을 볼 수 있습니다.",
+          "All 62 baseline runs in A were verified by December 31, 2026. B, C and D cover nine shared orders from that set. Choose a study to explore the measurements.")}</p>
         <Study1233 en={en} lab/>
         <Orders en={en}/>
       </section>

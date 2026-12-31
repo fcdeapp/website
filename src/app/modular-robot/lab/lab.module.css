@@ -93,3 +93,6 @@
   .plot {margin:26px 0}
 }
 @media(max-width:400px){.index {font-size:12px}.orders table {font-size:12px}.rig figcaption b {display:none}.switch button {font-size:13px;padding:7px 12px}}
+.orders .revision {display:flex;align-items:center;gap:12px;color:var(--dim);margin:18px 0 0;font-size:14px}
+.orders .revision select {border:1px solid #c6cecb;background:white;border-radius:5px;padding:7px 10px;color:var(--ink)}
+.orders .csv {display:inline-block;color:var(--green);font-size:14px;font-weight:540;margin-top:12px}

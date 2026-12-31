@@ -4,6 +4,10 @@ import s from "./TrialVersion.module.css";
 // The keys are public fragments. Keep the original links to individual experiments valid.
 const versions={
   v1233: ["1.2.33","A–D 운반과 안전","A–D transport and safety"],
+  "v1233-a": ["1.2.33-a","운반 경로와 인계","Transport and handover"],
+  "v1233-b": ["1.2.33-b","결속과 상하차","Restraints and loading"],
+  "v1233-c": ["1.2.33-c","조향 오류와 받침","Steering and support"],
+  "v1233-d": ["1.2.33-d","전장과 제동","Electronics and braking"],
   v1232: ["1.2.32-a","72방향 운반과 앱 제어","72 routes and app control"],
   "v1232-b": ["1.2.32-b","보행자와 상하차","Pedestrians and loading"],
   "v1232-c": ["1.2.32-c","운반과 제동","Transport and stopping"],

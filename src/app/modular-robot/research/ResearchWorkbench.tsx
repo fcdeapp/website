@@ -463,8 +463,8 @@ export default function ResearchWorkbench() {
           <div className={s.fieldnoteText}>
             <h1 id="research-title">{t("들소 연구 기록", "Deulso research notes")}</h1>
             <p>{t(
-              "v1.2.32-a에서는 72방향 중 50방향에서 짐을 내려놓고 22방향에서 계단 앞에 멈췄습니다. B·C·D는 결속과 조향 고장, 전원을 각각 검토했습니다. v1.2.33의 중간 결과는 별도로 표시합니다.",
-              "In v1.2.32-a the carrier delivered on 50 of 72 routes and stopped before steps on 22. B, C and D examined restraints, steering faults and power. Interim v1.2.33 results appear separately."
+              "v1.2.32-a에서는 72방향 중 50방향에서 짐을 내려놓고 22방향에서 계단 앞에 멈췄습니다. B·C·D는 결속과 조향 고장, 전원을 각각 검토했습니다. v1.2.33-a에서는 사전 조건을 충족한 62건을 검산해 61건을 인계했습니다.",
+              "In v1.2.32-a the carrier delivered on 50 of 72 routes and stopped before steps on 22. B, C and D examined restraints, steering faults and power. In v1.2.33-a, 61 of 62 screened runs reached handover."
             )}</p>
             <p className={s.scopeNote}>{t(
               "이 페이지의 수치는 모형 시험에서 얻었습니다. 실제 현장에서의 통과 여부나 안전성을 확인한 결과는 아닙니다.",
