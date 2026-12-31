@@ -1,0 +1,106 @@
+{
+ "format": "deulso-scenario/1",
+ "config": {
+  "from": "apgujeong",
+  "to": "bangbae_grand_xi",
+  "seed": 45,
+  "start": [
+   -4.538,
+   -8.583,
+   -1.545
+  ],
+  "end": [
+   -6.444,
+   6.918,
+   -1.557
+  ],
+  "mode": "full",
+  "hold": false,
+  "error": 2,
+  "load": {
+   "id": "50"
+  },
+  "items": [],
+  "schedule": [
+   {
+    "tick": 28,
+    "op": "fault",
+    "lidarOff": false,
+    "cameraOff": true
+   },
+   {
+    "tick": 87,
+    "op": "fault",
+    "lidarOff": false,
+    "cameraOff": false
+   },
+   {
+    "tick": 105,
+    "op": "add",
+    "item": {
+     "id": 0,
+     "zone": "toHome",
+     "kind": "carton",
+     "x": -6.54,
+     "y": 6.803,
+     "angle": 0,
+     "length": 0.6,
+     "width": 0.42,
+     "height": 0.52,
+     "speed": 0,
+     "range": 0
+    }
+   },
+   {
+    "tick": 821,
+    "op": "add",
+    "item": {
+     "id": 0,
+     "zone": "fromGround",
+     "kind": "carton",
+     "x": 15.367,
+     "y": -0.303,
+     "angle": 0,
+     "length": 0.6,
+     "width": 0.42,
+     "height": 0.52,
+     "speed": 0,
+     "range": 0
+    }
+   },
+   {
+    "tick": 907,
+    "op": "clear",
+    "zone": "fromGround"
+   },
+   {
+    "tick": 1454,
+    "op": "add",
+    "item": {
+     "id": 0,
+     "zone": "road",
+     "kind": "carton",
+     "x": 16.409,
+     "y": 0,
+     "angle": 0,
+     "length": 0.6,
+     "width": 0.42,
+     "height": 0.52,
+     "speed": 0,
+     "range": 0
+    }
+   },
+   {
+    "tick": 1518,
+    "op": "clear",
+    "zone": "road"
+   },
+   {
+    "tick": 2755,
+    "op": "clear",
+    "zone": "toHome"
+   }
+  ],
+  "repeat": true
+ }
+}

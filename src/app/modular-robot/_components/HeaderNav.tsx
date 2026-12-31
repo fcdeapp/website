@@ -34,7 +34,7 @@ type NavGroup = {
 
 type HeaderNavProps = {
   lang: "ko" | "en";
-  currentPage: "home" | "detail" | "lab";
+  currentPage: "home" | "detail" | "lab" | "app";
   menuOpen: boolean;
   onCloseMenu: () => void;
   onHashNavigate?: () => void;
@@ -102,6 +102,13 @@ export default function HeaderNav({
           descKo: "출발지 상차부터 도착지 하차까지 전 과정 3D",
           descEn: "End-to-end 3D moving with pickup & set-down",
           samePageHash: currentPage === "home",
+        },
+        {
+          href: `/modular-robot/app/${query}`,
+          labelKo: "이사 운반 시험",
+          labelEn: "Moving simulator",
+          descKo: "가구 선택, 장애물 배치와 휴대폰 앱 연동",
+          descEn: "Choose cargo, add obstacles and pair your phone",
         },
         {
           href: homeHref("#live-trial"),

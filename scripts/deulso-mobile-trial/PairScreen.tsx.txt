@@ -1,0 +1,105 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {Alert,AppState,Pressable,ScrollView,StyleSheet,Text,View} from 'react-native';
+import {CameraView,useCameraPermissions} from 'expo-camera';
+import {mobile,type Order,type Peer} from './trialLink';
+
+const labels:Record<string,string>={
+  secured:'결속 확인',packing:'포장 대기',moving_to_staging:'출발지에서 집결 중',staged:'집결 완료',
+  requested:'트럭 요청',truck_at_origin:'집결지 상차 중',loaded:'상차 완료',in_transit:'트럭 운송 중',
+  arrived:'도착지 하차 중',unloaded:'도착 세대로 이동 중',placed:'배치 완료',completed:'이사 완료',
+  paused:'운반 일시정지',stopped:'운반 중단'
+};
+function title(s:Order){
+  return labels[s.control!=='active'?s.control:['requested','truck_at_origin','completed'].includes(s.trip)?s.trip:s.unit]||'단계 확인 중';
+}
+function Action({label,press,disabled,soft}:{label:string;press:()=>void;disabled?:boolean;soft?:boolean}){
+  return <Pressable accessibilityRole="button" disabled={disabled} onPress={press}
+    style={({pressed})=>[ui.button,soft&&ui.soft,(pressed||disabled)&&ui.dim]}>
+    <Text style={[ui.label,soft&&ui.dark]}>{label}</Text>
+  </Pressable>;
+}
+export function PairScreen({leave}:{leave:()=>void}){
+  const [permission,request]=useCameraPermissions();
+  const [scan,scanning]=useState(false),[busy,working]=useState(false);
+  const [state,set]=useState<Order|null>(null),[error,notify]=useState('');
+  const peer=useRef<Peer|null>(null),reading=useRef(false),receiving=useRef(false);
+  const current=useRef(true),active=useRef(AppState.currentState==='active');
+  useEffect(()=>{
+    current.current=true;
+    const poll=async()=>{
+      const p=peer.current;
+      if(!active.current||!p||reading.current||receiving.current)return;
+      reading.current=true;
+      try{
+        const next=await p.read();
+        if(peer.current===p){set(next);notify('')}
+      }catch{if(peer.current===p)notify('서버에 연결할 수 없습니다. 컴퓨터에서 운반 상태를 확인하세요.')}
+      finally{reading.current=false}
+    };
+    const subscription=AppState.addEventListener('change',s=>{
+      active.current=s==='active';if(!active.current)scanning(false);else void poll();
+    });
+    const timer=setInterval(poll,2500);
+    return ()=>{current.current=false;clearInterval(timer);subscription.remove();peer.current?.close();peer.current=null};
+  },[]);
+  async function camera(){
+    try{
+      if(!permission?.granted&&!(await request()).granted){notify('설정에서 카메라 권한을 허용해 주세요.');return}
+      if(current.current){notify('');scanning(true)}
+    }catch{notify('카메라를 열 수 없습니다.')}
+  }
+  async function pair(value:string){
+    if(!active.current||receiving.current||peer.current||!value.startsWith('DEULSO-SIM-1|'))return;
+    receiving.current=true;working(true);scanning(false);
+    try{
+      const p=mobile(value);
+      peer.current=p;
+      const next=await p.read();
+      if(!next.confirmed||!next.robot)throw Error('invalid_ticket');
+      if(peer.current===p)set(next);
+    }catch{
+      peer.current?.close();peer.current=null;
+      if(current.current)notify('모의 주문을 확인하지 못했습니다. 컴퓨터에서 연결용 QR을 다시 표시해 주세요.');
+    }finally{receiving.current=false;if(current.current)working(false)}
+  }
+  async function send(action:'pause'|'resume'|'stop'){
+    const p=peer.current;
+    if(!active.current||!p||receiving.current)return;
+    receiving.current=true;working(true);
+    try{const next=await p.control(action);if(peer.current===p){set(next);notify('')}}
+    catch{if(peer.current===p)notify('요청 확인에 실패했습니다. 컴퓨터에서 운반 상태를 확인하세요.')}
+    finally{receiving.current=false;if(current.current)working(false)}
+  }
+  function confirm(action:'resume'|'stop'){
+    Alert.alert(action==='stop'?'모의 주문을 종료할까요?':'시험 화면에서 통로를 확인했나요?',
+      action==='stop'?'종료한 시험은 이어서 진행할 수 없습니다.':'모의 운반을 다시 시작합니다.',
+      [{text:'취소',style:'cancel'},{text:action==='stop'?'종료':'재개',onPress:()=>void send(action)}]);
+  }
+  const paused=state?.control==='paused',ended=state?.control==='stopped'||state?.trip==='completed';
+  return <ScrollView contentContainerStyle={ui.body}>
+    <Text style={ui.eyebrow}>들소 모의 주문</Text>
+    <Text style={ui.title} accessibilityLiveRegion="polite">{state?title(state):'운반 시험 연결'}</Text>
+    {error!==''&&<Text style={ui.error} accessibilityRole="alert">{error}</Text>}
+    {state?<View style={ui.group}>
+        <Text style={ui.detail}>시험 로봇 · {state.robot}　{state.count}개 · {state.kg} kg</Text>
+        <Text style={ui.detail}>들소 서버에 등록된 시험 단계입니다. 통신 지연이 있으니 컴퓨터에서 움직임을 확인하세요. 실물 장비는 제어하지 않습니다.</Text>
+        {!ended&&<><Action label={paused?'운반 재개':'운반 일시정지'} disabled={busy} press={()=>paused?confirm('resume'):void send('pause')}/>
+          <Action soft label="주문 중단" disabled={busy} press={()=>confirm('stop')}/></>}
+      </View>:<>
+        <Text style={ui.detail}>컴퓨터의 이사 운반 시험에서 ‘휴대폰 연결’을 연 뒤 ‘연결용 QR 표시’를 눌러 주세요. 카메라 영상은 전송하지 않습니다.</Text>
+        {scan&&<CameraView style={ui.camera} facing="back" mode="picture" barcodeScannerSettings={{barcodeTypes:['qr']}}
+          onBarcodeScanned={({data})=>void pair(data)}
+          onMountError={()=>{scanning(false);notify('카메라를 열 수 없습니다.')}}/>}
+        <Action label={scan?'스캔 취소':busy?'연결 확인 중':'연결 QR 스캔'} disabled={busy} press={()=>scan?scanning(false):void camera()}/>
+      </>}
+    <Action soft label={state?'휴대폰 연결 끊기':'닫기'} press={leave}/>
+  </ScrollView>;
+}
+const ui=StyleSheet.create({
+  body:{paddingHorizontal:24,paddingTop:60,paddingBottom:50,gap:18},group:{gap:18},
+  eyebrow:{fontSize:13,fontWeight:'600',color:'#086B58'},title:{fontSize:28,fontWeight:'700',color:'#202523'},
+  detail:{fontSize:15,color:'#525B58',lineHeight:24},error:{fontSize:14,color:'#88410F',lineHeight:21},
+  button:{minHeight:50,alignItems:'center',justifyContent:'center',backgroundColor:'#202523',borderRadius:10,paddingHorizontal:15},
+  label:{fontSize:16,fontWeight:'600',color:'white'},dim:{opacity:.48},soft:{backgroundColor:'#F2F5F3'},
+  dark:{color:'#202523'},camera:{width:'100%',aspectRatio:1}
+});

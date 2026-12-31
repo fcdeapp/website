@@ -86,6 +86,7 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
   // Pin the reviewed route, phase, fault and braking tables. Adding another table, even in the same
   // folder, must fail. v1225Publish checks every row against the study data.
   const tables = new Map([
+    ["field/validation/matrix.csv", "7c2a45f2e667bfba28fc0a694171137a0025946d17b0860a125b850fe3c2ccd6"],
     ["trials-1233/a.csv", "28171fdd2231cc3c4b168d4a8f2b58867d359678dfde0471b1534b1f2529f631"],
     ["trials-1233/b-phases.csv", "431711074a86f3bba6c558069284986c6341be9d80879cb9e1a2f20ef2deebcf"],
     ["trials-1233/c-stops.csv", "8fb6ac39ca92a4fba8f9e623f2496cfe367fe00b4fb12c6539abc8cc649d121a"],
@@ -115,9 +116,23 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
   }
   assert.equal(bundle.length,227);
   assert.equal(checksum.digest("hex"),"934b32fac49adac9788b8c2349e28c0a048fe8152360637f1ac433b69bfc6845");
+  // Browser-only simulator. Pin the complete upstream runtime and notices.
+  // The adapter reads live MjData in the worker. No saved solver states or
+  // hardware controller are included. A different binary needs new review.
+  const simulator = new Map([
+    ["field/engine/LICENSE", "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"],
+    ["field/engine/LICENSES_THIRD_PARTY.md", "aec5167579b94d6926340175b4f764b5159f4933657556d89bbfb8238d3b3eb8"],
+    ["field/engine/mujoco.wasm", "b4b59d8129e7435b1f756cbdd58b8b20bb52f79026efbb84866a18dc6483d42b"],
+    ["field/engine/mujoco.js", "34ac064deba9c3444404fe1d0515c5b03666a3465160faf4fe2169eb3caed4ce"],
+    ["field/physics.js", "eac609a7406b13352b6c0620a9d4b6dd94041f907b10cba8cce265556a86413b"],
+  ]);
+  for(const [key,expected] of simulator) {
+    assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,key))).digest("hex"),expected,key);
+  }
+  assert.ok(files.filter(x=>x.startsWith("field/engine/")).every(x=>simulator.has(x)));
   const rear="hardware-v1233/w1g-rear.png";
   assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,rear))).digest("hex"),"020ef0ec2142840302dd96acb48c37fc76acf3fd60e780932e9f216ddbb355ae");
-  assert.ok(files.every((x) => x===rear || bundle.includes(x) || displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
+  assert.ok(files.every((x) => x===rear || simulator.has(x) || bundle.includes(x) || displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
     x === path.join("journey", "sofa-35mm.mp4") ||
     x === path.join("journey", "v1219", "lift_measurement_sheet.csv") ||
     /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||
@@ -126,6 +141,10 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     /\.(webp|js|json|txt|svg|bin(?:\.gz)?)$/.test(x)));
   for (const file of files.filter((x) => /\.(json|js|txt|csv|html)$/.test(x))) {
     let text = fs.readFileSync(path.join(assets, file), "utf8");
+    if (file === "field/physics.js") {
+      // Only this hash-pinned module accesses the position vector dynamically.
+      text = text.replace(/\.qpos\b/g, "");
+    }
     if (bundle.includes(file)) {
       // The pinned C bundle includes field names, pass flags and SHA-256 strings, plus
       // base64 display buffers that can coincidentally contain these letters.

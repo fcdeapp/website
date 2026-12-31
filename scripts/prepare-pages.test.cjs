@@ -107,6 +107,15 @@ test('publishes support HTML and a directory index for direct trailing-slash vis
   assert.throws(() => preparePages({ ...f, maxSiteBytes: result.totalBytes - 1 }), /site limit exceeded/);
 });
 
+test('the interactive Deulso app works under both public URL forms', t => {
+  const f = fixture(t);
+  f.write('modular-robot/app.html', '<h1>이사 운반 시험</h1>');
+  preparePages(f);
+  for (const file of ['app.html', 'app/index.html']) {
+    assert.equal(fs.readFileSync(path.join(f.destination, 'modular-robot', file), 'utf8'), '<h1>이사 운반 시험</h1>');
+  }
+});
+
 test('the Deulso lab is identical at the static export and directory URLs', t => {
   const f = fixture(t);
   f.write('modular-robot/lab.html', '<h1>들소 연구실</h1>');

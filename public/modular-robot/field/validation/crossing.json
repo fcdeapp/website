@@ -1,0 +1,50 @@
+{
+ "format": "deulso-scenario/1",
+ "config": {
+  "from": "apgujeong",
+  "to": "bangbae_grand_xi",
+  "seed": 45,
+  "start": [
+   -4.538,
+   -8.583,
+   -1.545
+  ],
+  "end": [
+   -6.444,
+   6.918,
+   -1.557
+  ],
+  "mode": "full",
+  "hold": false,
+  "error": 2,
+  "load": {
+   "id": "50"
+  },
+  "items": [],
+  "schedule": [
+   {
+    "tick": 920,
+    "op": "add",
+    "item": {
+     "id": 0,
+     "zone": "fromGround",
+     "kind": "person",
+     "x": 10,
+     "y": -3,
+     "angle": 1.5707963267948966,
+     "length": 0.46,
+     "width": 0.46,
+     "height": 1.72,
+     "speed": 0.8,
+     "range": 6
+    }
+   },
+   {
+    "tick": 1120,
+    "op": "clear",
+    "zone": "fromGround"
+   }
+  ],
+  "repeat": true
+ }
+}
