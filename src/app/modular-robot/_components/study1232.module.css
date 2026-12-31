@@ -5,7 +5,7 @@
   word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.018em;text-align:left;
   scroll-margin-top:100px;min-width:0;
 }
-.summary {display:grid;grid-template-columns:1.2fr 1fr;width:min(88%,1220px);margin:32px auto 0;border-block:1px solid var(--rail)}
+.summary {display:grid;grid-template-columns:1.2fr 1fr;width:min(88%,1220px);margin:32px auto 0}
 .summary a {position:relative;display:grid;padding:24px 46px 24px 0;gap:4px;text-decoration:none;color:inherit}
 .summary a+a {padding-left:clamp(24px,4vw,62px);border-left:1px solid var(--rail)}
 .summary a svg {position:absolute;right:24px;top:calc(50% - 10px);transition:transform .2s}
