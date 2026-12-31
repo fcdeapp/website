@@ -10,15 +10,20 @@ import {configuration,worlds,furnish} from '../../../../public/modular-robot/fie
 import {engine} from '../../../../public/modular-robot/field/physics.js';
 import {Mission} from '../../../../public/modular-robot/field/mission.js';
 const root=fileURLToPath(new URL('../../../../public/modular-robot/field/',import.meta.url));
-const [out,collect,which]=process.argv.slice(2);
-if(!out||collect&&!['--collect','--case'].includes(collect))throw Error('check_field.mjs <new-directory> [--case 0-1 | --collect]');
+const args=process.argv.slice(2);
+const suite=['--loads','--heavy'].includes(args[0])?args.shift().slice(2):'matrix';
+const [out,collect,which]=args;
+if(!out||collect&&!['--collect','--case'].includes(collect)||(collect==='--case'&&(!which||suite!=='matrix')))
+  throw Error('check_field.mjs [--loads | --heavy] <new-directory> [--case 0-1 | --collect]');
 const get=f=>JSON.parse(readFileSync(f,'utf-8'));
 const hash=f=>createHash('sha256').update(readFileSync(path.join(root,f))).digest('hex');
 const data=k=>get(path.join(root,'sites',k+'.json'));
 const manifest=data('index'),catalog=manifest.cargo.concat(data('catalog'));
 const keys=Object.keys(manifest.sites);
 const limits=['step','blocked','stuck','uncertain','fit','handoff'];
-const load=catalog.find(o=>o.id==='50');
+const study=suite==='loads'?catalog:catalog.filter(o=>suite==='heavy'?['57','38'].includes(o.id):o.id==='50');
+const largePairs=['1-7','7-1','7-3','3-7','8-7','7-8'];
+const purpose={matrix:'one technical trial per directed pair',loads:'one furnished route with each load configuration',heavy:'two loads on six directed routes'}[suite];
 const source=['geom.js','mission.js','navigator.js','search.js','mapping.js','sensors.js','physics.js',
   'engine/mujoco.js','engine/mujoco.wasm','sites/index.json','sites/catalog.json'];
 const inputs=Object.fromEntries(source.map(f=>[f,hash(f)]));
@@ -30,9 +35,11 @@ if(run)mkdirSync(out);
 const mj=run?await engine():null;
 const rows=[];
 const rounded=(n,scale=1)=>Number.isFinite(n)?Number((n*scale).toFixed(4)):null;
-for(const [i,a] of keys.entries())for(const [j,b] of keys.entries()){
+for(const [i,a] of keys.entries())for(const [j,b] of keys.entries())for(const load of study){
   if(i===j||which&&which!==i+'-'+j)continue;
-  const seed=1772+12*i+j,key=[i,j,seed].join('-');
+  if(suite==='loads'&&(i!==0||j!==1))continue;
+  if(suite==='heavy'&&!largePairs.includes(i+'-'+j))continue;
+  const seed=1772+12*i+j,key=[i,j,seed].join('-')+(suite==='matrix'?'':'-'+load.id);
   const from=data(a),to=data(b),w=worlds(from,to,seed);
   const start=configuration(from,load,seed,'from'),end=configuration(to,load,seed,'to');
   let items=furnish(w.fromHome,catalog,start,load,[],seed);
@@ -67,12 +74,12 @@ for(const [i,a] of keys.entries())for(const [j,b] of keys.entries()){
   rows.push(row);
   if(run)console.log(key,status,stage,time);
 }
-assert.equal(rows.length,which?1:keys.length*(keys.length-1));
+assert.equal(rows.length,which?1:suite==='loads'?103:suite==='heavy'?12:keys.length*(keys.length-1));
 const outcomes={};
 for(const q of rows)outcomes[q.status]=(outcomes[q.status]||0)+1;
-const validation={format:'deulso-field-check/1',purpose:'one technical trial per directed pair',
-  assumptions:{engine:'MuJoCo 4.1.0',step_ms:5,decision_ms:100,range_error_mm:2,load:'50',manual_gate:false,
+const validation={format:'deulso-field-check/1',purpose,
+  assumptions:{engine:'MuJoCo 4.1.0',step_ms:5,decision_ms:100,range_error_mm:2,load:suite==='matrix'?'50':study.map(q=>q.id),manual_gate:false,
     cut_after_consecutive_ticks:101,cut_reasons:limits,limit_s:500},inputs,outcomes,rows};
-write('matrix.json',JSON.stringify(validation,null,1)+'\n');
-write('matrix.csv',[Object.keys(rows[0]),...rows.map(q=>Object.values(q))].map(r=>r.join(',')).join('\n')+'\n');
+write(suite+'.json',JSON.stringify(validation,null,1)+'\n');
+write(suite+'.csv',[Object.keys(rows[0]),...rows.map(q=>Object.values(q))].map(r=>r.join(',')).join('\n')+'\n');
 console.log(outcomes);

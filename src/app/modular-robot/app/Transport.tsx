@@ -1,7 +1,7 @@
 import {useRef,useEffect} from "react";
 import {ArrowRight,Check,Download,Pause,Play,RotateCcw,Smartphone,Square,StepForward,Hand,Shuffle} from "lucide-react";
 import {orderText} from "./Phone";
-import {changeText,label,clock,describe,phaseLabel,stages,zoneLabel,type Frame,type Translate,type Plan} from "./contract";
+import {changeText,sites,label,clock,describe,phaseLabel,stages,zoneLabel,type Frame,type Translate,type Plan} from "./contract";
 import type {useTrial} from "./useTrial";
 import {names} from "../_data/siteNames";
 import s from "./studio.module.css";
@@ -9,6 +9,25 @@ type Trial=ReturnType<typeof useTrial>;
 type Common={trial:Trial;f:Frame;t:Translate;plan:Plan};
 const complete=(f:Frame)=>["done","arrivalDone","originDone"].includes(f.result||"");
 const issue=(f:Frame)=>f.result||(!f.network?"connection":f.operator?"operator":!["moving","arrived","working","scan"].includes(f.reason)?f.reason:"");
+export function LiftCheck({plan,site,t,en}:{plan:Plan;site:string;t:Translate;en:boolean}){
+  const car=sites[site].lift,[length,width,height]=plan.load.frame;
+  // Match the axial boarding envelope in geom.fitsLift. These clearances
+  // represent the simulator's margins, not building standards.
+  const checks=[
+    [t("문 너비","Opening"),width,car.door,.030],
+    [t("내부 깊이","Depth"),length,car.depth,.035],
+    [t("유효 높이","Headroom"),height,car.head,.014],
+  ] as const;
+  const mm=(m:number)=>Math.round(m*10000)/10;
+  return <div className={s.measure} data-fit={site}>
+    <b>{names[site][2+Number(en)]} · {t("승강기 탑승 조건","Lift boarding")}</b>
+    <small>{t("운반틀 치수 + 모의 여유 / 사용 가능 치수 (mm)","Frame + test margin / available (mm)")}</small>
+    {checks.map(([name,actual,limit,pad])=><div key={name} data-short={actual+pad>limit}>
+      <span>{name}{actual+pad>limit?t(" 부족"," short"):""}</span>
+      <span>{mm(actual)} + {mm(pad)} / {mm(limit)}</span>
+    </div>)}
+  </div>;
+}
 function Hold({trial,t}:{trial:Trial;t:Translate}){
   const {post}=trial;
   const timer=useRef<ReturnType<typeof setInterval>|null>(null);
@@ -86,6 +105,8 @@ export function Progress({trial,f,t,plan,en,again,tab}:{en:boolean;again:(differ
       {status&&(!f.goal||!f.readings||f.wait)&&<p className={s.alert}>{describe(status,t)}{f.wait&&" "+zoneLabel(f.wait,t)}</p>}
       <div className={s.switch}><button onClick={()=>tab("objects")}>{t("장애물 놓기","Add obstacle")}</button><button onClick={()=>tab("sensors")}>{t("센서 확인","View sensors")}</button></div>
     </>}
+    {!f.result&&["boardDown","boardUp","up","down"].includes(f.stage)&&
+      <LiftCheck plan={plan} site={f.zone.startsWith("from")?plan.from:plan.to} t={t} en={en}/>}
     {order&&<div className={s.stack}>
       <div className={s.line}><b>{t("모의 주문","Test order")}</b><span>{orderText(order,t)}</span></div>
       {!!problem&&<p className={s.alert}>{describe(problem,t)} <button className={s.text} onClick={trial.retry}>{t("다시 연결","Retry")}</button></p>}

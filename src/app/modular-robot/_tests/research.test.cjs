@@ -87,6 +87,8 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
   // folder, must fail. v1225Publish checks every row against the study data.
   const tables = new Map([
     ["field/validation/matrix.csv", "7c2a45f2e667bfba28fc0a694171137a0025946d17b0860a125b850fe3c2ccd6"],
+    ["field/validation/loads.csv", "c0c7fdb93d27ce2ee17e1a0b0189ee08b9cdfc326e1de2c4e3546ac0eb3ad6dc"],
+    ["field/validation/heavy.csv", "d1f122a709af3ae282496cdf6e56efb592d93eda70f9b854bef1056baecdb8a5"],
     ["trials-1233/a.csv", "28171fdd2231cc3c4b168d4a8f2b58867d359678dfde0471b1534b1f2529f631"],
     ["trials-1233/b-phases.csv", "431711074a86f3bba6c558069284986c6341be9d80879cb9e1a2f20ef2deebcf"],
     ["trials-1233/c-stops.csv", "8fb6ac39ca92a4fba8f9e623f2496cfe367fe00b4fb12c6539abc8cc649d121a"],

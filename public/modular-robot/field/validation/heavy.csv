@@ -1,0 +1,13 @@
+from,to,seed,load,furniture,status,phase,elapsed_s,contacts,replans,robot_m,road_m,wheel_min_N,pad_min_N,slip_max_mm,tilt_max_deg,placement_mm,stable_s
+bangbae_grand_xi,onebailey,1791,38,5,done,place,286.2,0,4,69.9957,64.3391,309.5198,859.0251,0.2381,0.0139,4.3602,0.91
+bangbae_grand_xi,onebailey,1791,57,5,done,place,269.4,0,2,70.0445,64.3391,196.2086,771.8025,0.3319,0.0395,1.8651,0.915
+hannam,onebailey,1815,38,5,done,place,300.9,0,3,82.8227,64.4258,310.0352,858.0025,0.2369,0.0141,5.0388,0.91
+hannam,onebailey,1815,57,5,done,place,284.1,0,3,82.9306,64.4258,195.744,770.752,0.4502,0.039,1.9549,0.915
+onebailey,bangbae_grand_xi,1857,38,5,done,place,297.9,0,4,74.1604,64.569,309.7002,858.9316,0.2105,0.0137,3.4701,0.91
+onebailey,bangbae_grand_xi,1857,57,6,done,place,265.3,0,3,69.9774,64.569,205.8503,772.8102,0.3727,0.0388,1.0929,0.915
+onebailey,hannam,1859,38,6,done,place,295.1,0,3,83.0308,64.576,314.6405,859.0661,0.2184,0.0143,1.8748,0.91
+onebailey,hannam,1859,57,6,done,place,276.3,0,3,82.8647,64.5761,195.9096,770.9487,0.4539,0.0386,2.5989,0.915
+onebailey,towerpalace,1864,38,5,done,place,322.2,0,6,90.741,64.5933,311.1174,857.5579,0.3354,0.0139,5.3658,0.91
+onebailey,towerpalace,1864,57,5,done,place,304.2,0,5,90.1848,64.5933,191.7116,771.6643,0.4259,0.0407,7.2888,0.915
+towerpalace,onebailey,1875,38,5,done,place,357.6,0,6,96.9864,64.6371,310.7145,857.169,0.2394,0.0143,1.925,0.91
+towerpalace,onebailey,1875,57,5,uncertain,out,28.6,0,3,6.241,0,195.134,776.0816,0.3063,0.0397,,

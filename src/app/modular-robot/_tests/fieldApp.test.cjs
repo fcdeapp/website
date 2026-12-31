@@ -182,3 +182,33 @@ test('a transverse synthetic pedestrian triggers braking and replanning on the p
     assert.equal(m.stage,'dispatch');assert.equal(m.stats.collisions,0);
   }finally{m.dispose()}
 });
+test('published lift decisions and alternate runs cover the actual selected cargo',async()=>{
+  const {fitsLift}=await source('geom');
+  const loads=get('validation/loads.json'),heavy=get('validation/heavy.json'),matrix=get('validation/matrix.json');
+  const catalog=[...idx.cargo,...extra];
+  for(const [name,report] of [['loads',loads],['heavy',heavy]]){
+    for(const file of Object.keys(report.inputs))assert.equal(sha(file),report.inputs[file],file);
+    assert.equal(read('validation/'+name+'.csv').toString(),[Object.keys(report.rows[0]),
+      ...report.rows.map(q=>Object.values(q))].map(v=>v.join(',')).join('\n')+'\n');
+    const counts={};
+    for(const r of report.rows){
+      const cargo=catalog.find(v=>v.id===r.load);
+      const fits=key=>fitsLift(cargo,idx.sites[key].lift);
+      assert.equal(r.seed,1772+12*sites.indexOf(r.from)+sites.indexOf(r.to));
+      assert.equal(r.contacts,0);counts[r.status]=(counts[r.status]||0)+1;
+      if(r.status==='fit')assert.equal(fits(r.phase==='boardDown'?r.from:r.to),false);
+      if(r.status==='done')assert.ok(fits(r.from)&&fits(r.to)&&r.placement_mm<=60&&r.stable_s>=.5);
+    }
+    assert.deepEqual(counts,report.outcomes);
+  }
+  assert.equal(loads.rows.length,103);
+  assert.ok(loads.rows.every(r=>r.seed===1773&&r.from==='apgujeong'&&r.to==='bangbae_grand_xi'));
+  assert.deepEqual(loads.rows.map(r=>r.load).sort(),catalog.map(c=>c.id).sort());
+  assert.deepEqual(loads.rows.find(r=>r.load==='50'),matrix.rows.find(r=>r.seed===1773));
+  const stopped=loads.rows.find(r=>r.load==='57');
+  assert.equal(stopped.status,'fit');assert.equal(stopped.phase,'boardDown');
+  assert.equal(heavy.rows.length,12);
+  const pairs=new Set(heavy.rows.map(r=>r.from+'-'+r.to));assert.equal(pairs.size,6);
+  for(const pair of pairs)assert.deepEqual(heavy.rows.filter(r=>r.from+'-'+r.to===pair).map(r=>r.load).sort(),['38','57']);
+  assert.equal(heavy.rows.filter(r=>r.seed===1791&&r.status==='done').length,2);
+});

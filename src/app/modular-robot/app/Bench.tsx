@@ -6,7 +6,7 @@ import {names} from "../_data/siteNames";
 import {initial,positions,parse,checkItem,scatter,blank,fresh,matches,type Data} from "./setup";
 import {useTrial} from "./useTrial";
 import {CargoPicker,SelectSite,LinkPanel,Tuning,Obstacles} from "./Editor";
-import {Controls,Progress} from "./Transport";
+import {Controls,LiftCheck,Progress} from "./Transport";
 import {Pair} from "./Phone";
 import {fixture,Trials} from "./Trials";
 import {Sensors,Readout} from "./Readout";
@@ -41,8 +41,8 @@ export default function Bench({t,en,seed,renderNotes}:{t:Translate;en:boolean;se
   const progress=vertical?Math.max(0,Math.min(1,(vertical.elapsed-1.3)/(vertical.dwell-1.3))):0;
   const altitude=(vertical?.stage==="down"?1-progress:progress)*(rise??0);
   const info=zone==="road"?null:zone.startsWith("from")?from:to;
-  const fit=!!data&&(plan.mode==="arrival"||data.geo.fitsLift(load,sites[from].lift))&&
-    (plan.mode==="origin"||data.geo.fitsLift(load,sites[to].lift));
+  const tight=[...(plan.mode==="arrival"?[]:[from]),...(plan.mode==="origin"?[]:[to])]
+    .filter(key=>data&&!data.geo.fitsLift(load,sites[key].lift));
   useEffect(()=>{
     const a=new AbortController();
     fail("");
@@ -313,7 +313,7 @@ export default function Bench({t,en,seed,renderNotes}:{t:Translate;en:boolean;se
                   <button className={s.text} onClick={()=>move(null)}>{t("적용","Done")}</button>
                 </div>
               </div>}
-              {viewReady&&!fit&&<p className={s.alert}>{t("운반틀이 승강기 제원을 초과합니다. 시험 중 정지할 수 있습니다.","Frame exceeds lift dimensions. Expect a stop.")}</p>}
+              {viewReady&&tight.map(key=><LiftCheck key={key} site={key} plan={plan} t={t} en={en}/>)}
               {(plan.mode!=="arrival"&&sites[from].stepped||plan.mode!=="origin"&&sites[to].stepped)&&<p className={s.note}>{t("계단이 있는 단지입니다. 평면 우회로가 없으면 정지합니다.","Site includes steps. Motion stops without a level detour.")}</p>}
             </div>
             {!!plan.schedule?.length&&<label className={s.check}>
