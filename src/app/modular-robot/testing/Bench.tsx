@@ -7,7 +7,8 @@ import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown, D
 import HeaderNav from "../_components/HeaderNav";
 import DeulsoFooter from "../_components/DeulsoFooter";
 import site from "../robot.module.css";
-import { type Copy, groups, parts, referencePrice } from "./parts";
+import type { Copy } from "./parts";
+import Estimate from "./Estimate";
 import { assembly, measurement } from "./guide";
 import s from "./testing.module.css";
 
@@ -75,74 +76,6 @@ function Paper({en}: Locale) {
       </div>
       <div ref={pane} className={s.reading} data-zoom={zoom} tabIndex={0}>{sheet}</div>
     </dialog>
-  </section>;
-}
-
-function exportCSV(name:string, rows:(string|number)[][]) {
-  const csv=rows.map(row=>row.map(val=>'"'+String(val).replaceAll('"','""')+'"').join(",")).join("\r\n");
-  const url=URL.createObjectURL(new Blob(["\ufeff",csv,"\r\n"],{type:"text/csv;charset=utf-8"}));
-  const a=document.createElement("a");
-  a.href=url; a.download=name+".csv"; a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-
-function Parts({en}: Locale) {
-  const t=tr(en);
-  const [owned,setOwned]=useState<string[]>([]);
-  const won=(n:number)=>en?"₩"+n.toLocaleString("en-US"):n.toLocaleString("en-US")+"원";
-  const left=(id:string)=>!owned.includes(id);
-  const cost = (list:typeof parts)=> list.reduce((n,p)=>n+(left(p.id)?(p.price??0)*p.qty:0),0);
-  const download=()=>exportCSV("deulso-bench-bom",[
-    [t("구분","Group"),"ID",t("품목","Item"),t("사양","Spec"),t("필요 수량","Qty"),t("단가 KRW","Unit KRW"),t("보유","Owned"),t("구매 소계 KRW","Subtotal KRW"),t("견적 구분","Basis"),t("출처","Source"),"URL"],
-    ...groups.flatMap(g=>g.items.map(p=>[t(...g.name),p.id,t(...p.label),t(...p.spec),p.qty,p.price??"",left(p.id)?"":"Y",
-      p.price===null?"":cost([p]),p.price===null?t("별도 견적","RFQ"):t("공개가 2027-01-01","Listed 2027-01-01"),p.source??"",p.url??""])),
-    ["", "",t("공개가 구매 소계 · 배송 및 견적품 제외","Priced items only, excluding shipping and RFQs"),"","","","",cost(parts)],
-  ]);
-  return <section id="parts" className={s.chapter}>
-    <div className={s.eyebrow}>02 &nbsp; / &nbsp; PARTS</div>
-    <h2>{t("부품 목록과 견적","Parts and estimate")}</h2>
-    <p className={s.lead}>{t("2 kg과 4 kg은 상판과 고정추를 합친 질량입니다. 먼저 정지 상태의 하중을 재고, 제동 중 측정은 독립 기준 장비를 갖춘 뒤에 진행합니다.",
-      "The 2 and 4 kg loads include the deck and captive weights. Begin with static weighing. Braking tests require independent reference instruments.")}</p>
-    <div className={s.quote}>
-      <div>
-        <small>{t("공개가 기준 구매 소계","Remaining priced items")}</small>
-        <strong aria-live="polite">{won(cost(parts))}</strong>
-        <p>{t("배송비와 별도 견적 9개 항목 제외","Excludes shipping and nine unpriced items")}</p>
-      </div>
-      <div>
-        <p>{t("이미 갖춘 품목에 ‘보유’를 표시하면 해당 수량 전부를 뺀 금액을 계산합니다.","Mark a row as owned to remove its full quantity from the estimate.")}</p>
-        <div className={s.actions}>
-          <button className={s.pill} onClick={download}>{t("견적표 저장","Save estimate")} · CSV <Download size={16}/></button>
-          <button className={s.link} disabled={!owned.length} onClick={()=>setOwned([])}>{t("초기화","Reset")}</button>
-        </div>
-      </div>
-    </div>
-    {groups.map((group,i)=>{
-      const quoted=group.items[0].price===null;
-      return <details className={s.group} key={group.name[0]} open={i===0}>
-        <summary><span>{t(...group.name)} <small>{group.items.length}</small></span>
-          <span>{quoted?t("견적 요청","Request quote"):won(cost(group.items))}<ChevronDown size={17}/></span>
-        </summary>
-        <div className={s.tableWrap}>
-        <table className={s.table} data-quote={quoted} aria-label={t(...group.name)}>
-          <thead><tr><th>{t("품목과 규격","Item and specification")}</th><th>{t("수량","Qty")}</th>
-            {!quoted&&<><th>{t("단가","Unit")}</th><th>{t("금액","Total")}</th><th>{t("보유","Owned")}</th></>}
-          </tr></thead>
-          <tbody>{group.items.map(p=><tr key={p.id} data-owned={!left(p.id)}>
-            <th scope="row"><span className={s.id}>{p.id}</span>{p.url?<a href={p.url} target="_blank" rel="noreferrer">{t(...p.label)} <ArrowUpRight size={14}/></a>:t(...p.label)}
-              <small>{t(...p.spec)}{p.source?" · "+p.source:""}</small></th>
-            <td>{p.qty}{p.id==="F1"?" m":""}</td>
-            {p.price!==null&&<><td data-label={t("단가","Unit")}>{won(p.price)}</td><td data-label={t("금액","Total")}>{won(cost([p]))}</td>
-              <td><label><input type="checkbox" checked={!left(p.id)} aria-label={t(...p.label)+t(" 보유"," owned")}
-                onChange={e=>setOwned(e.target.checked?[...owned,p.id]:owned.filter(id=>id!==p.id))}/><span>{t("보유","Owned")}</span></label></td></>}
-          </tr>)}</tbody>
-        </table></div>
-      </details>;
-    })}
-    <p className={s.note}>{t("2027.01.01 공개가 17종 기준 ","17 listed items on 1 Jan 2027 · ")}{won(referencePrice)}. {t("품목명을 누르면 판매처나 제조사로 이동합니다. 부가세 포함가가 표시된 경우 그 가격을 사용했습니다. 할인·배송·옵션 및 재고는 주문 전에 확인하세요. 보유 표시는 이 페이지를 보는 동안만 유지됩니다.",
-      "Item links open vendor pages. VAT-inclusive prices are used where shown. Confirm stock, shipping, options and discounts before ordering. Selections last until the page is reloaded.")}</p>
-    <p className={s.note}>{t("가공 의뢰 시 셀 도면, 결합부 치수, 허용 편심과 최대 예상 하중을 함께 보냅니다. D3는 제동 시험에서 E2를 대체하며 D1의 전용 수집기는 별도로 필요합니다. 모델명은 검토 후보입니다.",
-      "Send cell drawings, mounting dimensions, offset limits and maximum loads with a quote request. D3 replaces E2 for dynamic tests. D1 still needs its own interface. Models are candidates pending review.")}</p>
   </section>;
 }
 
@@ -255,7 +188,7 @@ export default function Bench(){
         {["paper","parts","assembly","measurement"].map((id,i)=><a key={id} href={"#"+id}><span>0{i+1}</span>{[t("연구 논문","Paper"),t("부품과 견적","Parts"),t("조립 순서","Assembly"),t("측정 방법","Measurement")][i]}</a>)}
       </nav>
       <Paper en={en}/>
-      <Parts en={en}/>
+      <Estimate en={en}/>
       <Guide en={en}/>
       <div className={s.end}><a href={"/modular-robot/lab"+query}>{t("들소 연구실","Deulso Lab")} <ArrowUpRight size={16}/></a><a href="#content">{t("맨 위로","Back to top")} <ArrowUp size={16}/></a></div>
     </main>

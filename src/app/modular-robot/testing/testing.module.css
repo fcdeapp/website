@@ -80,9 +80,16 @@
 .quote small {font-weight:570;font-size:15px}
 .quote strong {display:block;letter-spacing:-.045em;font-size:clamp(29px,3vw,42px);line-height:1.3;margin:5px 0}
 .quote p {font-size:14px}
-.quote>div:last-child {max-width:51%;text-align:right}
-.quote .actions {margin-top:13px;justify-content:flex-end}
-.quote .pill {padding:10px 19px;font-size:14px}
+.quote>div {width:50%}
+.quote>div+div {border-left:1px solid var(--line);padding-left:6%}
+.orderTools {margin-bottom:28px}
+.orderTools .actions {margin:0}
+.orderTools .pill {padding:10px 19px;font-size:14px}
+.orderTools .note+.note {margin-top:4px}
+.inlineLink {text-decoration:underline;text-underline-offset:3px}
+.sum {text-align:right}
+.sum span,.tax {display:block;font-size:12px;font-weight:470;color:var(--small)}
+.main .compare {font-size:14px;margin-bottom:16px}
 .group {border-bottom:1px solid var(--line)}
 .group:first-of-type {border-top:1px solid var(--line)}
 .main .group summary {justify-content:space-between;list-style:none;gap:14px;cursor:pointer;font-size:clamp(17px,1.6vw,22px);font-weight:610;line-height:1.4;letter-spacing:-.035em;padding:24px 0}
@@ -100,12 +107,17 @@
 .table thead th,.pins thead th {color:var(--small);font-size:13px;padding-block:9px}
 .table tbody th {font-size:16px;font-weight:580}
 .table td {white-space:nowrap}
-.id {display:inline-block;width:38px}
-.table th small {display:block;margin:4px 0 0 38px;font-size:14px;color:var(--small);font-weight:410}
+.id {display:inline-block;width:44px}
+.table th small {display:block;margin:4px 0 0 44px;font-size:14px;color:var(--small);font-weight:410}
 .table th a svg {display:inline;vertical-align:middle}
 .table label {display:inline-flex;align-items:center;justify-content:center;width:34px;height:38px}
-.table input {accent-color:var(--ink);width:18px;height:18px;cursor:pointer}
+.table input[type=checkbox] {accent-color:var(--ink);width:18px;height:18px;cursor:pointer}
 .table label span {display:none}
+.table th .seller {display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:7px;color:var(--ink);font-weight:530}
+.seller a {display:inline-flex;align-items:center;gap:3px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a6aaa8}
+.table .amount {font-size:15px;width:8.5em;max-width:100%;padding:7px 9px;text-align:right;background:white;border:1px solid #b6baba;border-radius:6px}
+.amount:disabled {opacity:.45}
+.amount::placeholder {color:var(--small);font-size:14px}
 .table tr[data-owned=true] {background:var(--paper);color:#565e5d}
 .drawing {display:grid;grid-template-columns:54% 1fr;align-items:center;gap:6%;margin-bottom:32px}
 .drawing p {font-size:16px}
@@ -159,8 +171,10 @@
   .reading{padding:8px}
   .reading[data-zoom=true] img{width:1050px}
   .quote{padding:22px;display:block}
-  .quote>div:last-child{max-width:none;text-align:left;margin-top:18px}
-  .quote .actions{justify-content:flex-start}
+  .quote>div{width:100%}
+  .quote>div+div{border-left:0;border-top:1px solid var(--line);margin-top:15px;padding:15px 0 0}
+  .orderTools .actions{gap:14px 20px}
+  .orderTools .pill{padding:10px 14px}
   .group summary>span{gap:7px}
   .group summary>span+span{font-size:15px;gap:8px}
   .group summary small{display:none}
@@ -179,7 +193,13 @@
   .table label{display:flex;gap:6px;width:auto}
   .table label span{display:inline}
   .table td[data-label]:before{content:attr(data-label);display:block;color:var(--small);font-size:12px}
-  .id{width:30px}
+  .id{width:39px}
+  .table .amount{width:min(8em,32vw);padding:6px 5px;font-size:16px}
+  .table [data-label]{white-space:normal;overflow-wrap:anywhere}
+  .table .seller{gap:4px 12px}
+  .table tbody td:last-child{min-width:0}
+  .table label{white-space:nowrap}
+  .group summary .sum{max-width:37vw}
   .drawing{margin:0 0 20px}
   .drawing dl>div{font-size:14px}
   .sources a{font-size:14px}
