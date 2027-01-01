@@ -124,3 +124,14 @@ test('the Deulso lab is identical at the static export and directory URLs', t =>
     assert.equal(fs.readFileSync(path.join(f.destination, 'modular-robot', file), 'utf8'), '<h1>들소 연구실</h1>');
   }
 });
+
+test('the bench serves the same paper and guide at both URL forms', t => {
+  const f = fixture(t);
+  const dir = 'modular-robot/testing';
+  f.write(dir + '.html', '<a href="/modular-robot/testing/nominal-speed.pdf">PDF</a>');
+  f.write(dir + '/nominal-speed.pdf', '%PDF-test');
+  preparePages(f);
+  const read = suffix => fs.readFileSync(path.join(f.destination, dir + suffix), 'utf8');
+  assert.equal(read('.html'), read('/index.html'));
+  assert.equal(read('/nominal-speed.pdf'), '%PDF-test');
+});

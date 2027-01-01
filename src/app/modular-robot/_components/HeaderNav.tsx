@@ -34,7 +34,7 @@ type NavGroup = {
 
 type HeaderNavProps = {
   lang: "ko" | "en";
-  currentPage: "home" | "detail" | "lab" | "app";
+  currentPage: "home" | "detail" | "lab" | "app" | "testing";
   menuOpen: boolean;
   onCloseMenu: () => void;
   onHashNavigate?: () => void;
@@ -141,6 +141,13 @@ export default function HeaderNav({
           labelEn: "Deulso Lab",
           descKo: "주문별 결과와 하중 예측·진입 안전 연구",
           descEn: "Order data, load prediction and entry safety",
+        },
+        {
+          href: `/modular-robot/testing${query}`,
+          labelKo: "실측 벤치",
+          labelEn: "Test bench",
+          descKo: "지지반력 논문과 부품·조립·측정 안내",
+          descEn: "Paper, parts, assembly and measurements",
         },
         {
           href: `/modular-robot/research${query}`,
