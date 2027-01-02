@@ -64,24 +64,24 @@ for (const version of ["v124", "v125"]) test(version + " Cycles stills match fra
   assert.ok(film.indexOf("moov") > 0 && film.indexOf("moov") < film.indexOf("mdat"));
 });
 const irFiles = new Map([
-  ["ir/2027.01/DEULSO_IR_2027.01_KO.pdf", "1ce0441e6fcea10a707527d5be1836a35ae7a324b780f8ad6d0774304eaa9aa8"],
-  ["ir/2027.01/DEULSO_IR_2027.01_EN.pdf", "f2e4f6a55b8855de08d3b8411b59710f05b04c80f246fa230bc57dbc9c25e61a"],
+  ["ir/2027.01/DEULSO_IR_2027.01_KO.pdf", "eb04e82f44447b9ded3099a3ccbbe52838c80aee7f82f3d5ce961d9efcc9e30c"],
+  ["ir/2027.01/DEULSO_IR_2027.01_EN.pdf", "2385f66acfb5f11b9bdbaa7480d6c456f9762d22d558175712414546ee07c27a"],
 ]);
-test("both IR downloads are original PDFs and each has 16 preview slides", () => {
+test("both IR downloads are original PDFs and each has 17 preview slides", () => {
   const crypto = require("node:crypto");
   const slides = new Set();
   for (const [file, expected] of irFiles) {
     const source = fs.readFileSync(path.join(assets, file));
     assert.equal(crypto.createHash("sha256").update(source).digest("hex"), expected, file);
     const lang = path.basename(file, ".pdf").slice(-2).toLowerCase();
-    for (let page = 1; page <= 16; page++) {
+    for (let page = 1; page <= 17; page++) {
       const preview = fs.readFileSync(path.join(assets, path.dirname(file), `${lang}-${page}.webp`));
       assert.equal(preview.toString("ascii", 8, 12), "WEBP");
       assert.equal(preview.readUInt32LE(4) + 8, preview.length);
       slides.add(crypto.createHash("sha256").update(preview).digest("hex"));
     }
   }
-  assert.equal(slides.size, 32);
+  assert.equal(slides.size, 34);
 });
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());

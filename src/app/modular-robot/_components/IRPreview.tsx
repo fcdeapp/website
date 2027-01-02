@@ -11,10 +11,10 @@ const edition = "2027.01";
 const folder = `/modular-robot/ir/${edition}/`;
 const fileName = (lang: Language) => `DEULSO_IR_${edition}_${lang.toUpperCase()}.pdf`;
 const sections = {
-  ko: ["투자 제안서", "작업 환경", "제품", "기술", "시뮬레이션", "경쟁 환경", "하중 목표", "시장",
+  ko: ["투자 제안서", "작업 환경", "제품", "기술", "시뮬레이션", "연구 원고", "경쟁 환경", "하중 목표", "시장",
     "사업 모델", "이사업체의 비용 절감", "팀", "개발 일정", "투자 요청", "비전", "참고 자료", "참고 자료"],
   en: ["Investor presentation", "Working conditions", "Product", "Engineering", "Simulation",
-    "Competition", "Payload targets", "Market", "Business model", "Savings for moving companies",
+    "Research manuscript", "Competition", "Payload targets", "Market", "Business model", "Savings for moving companies",
     "Team", "Roadmap", "Funding", "Vision", "References", "References"],
 };
 
