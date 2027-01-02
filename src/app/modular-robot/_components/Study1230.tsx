@@ -5,6 +5,7 @@ import data from "../_data/v1230.json";
 import {loads} from "./Move1230";
 import {names} from "../_data/siteNames";
 import s from "./SimulationTrials.module.css";
+import {inDollars,useRate} from "./exchange";
 
 type Span={min:number;median:number;max:number}|null;
 type Case={src:string;dst:string;load:string;scene:string;model:string;verdict:string;ok:boolean;end:string;s:number;contacts:number|null;loss:number|null;person:number|null};
@@ -53,6 +54,7 @@ const most=(x:Span,digits:number)=>x?x.max.toFixed(digits):"—";
 
 export default function Study1230({en,record:Record}:{en:boolean;record:(p:RecordProps)=>ReactNode}){
   const t=(ko:string,us:string)=>en?us:ko;
+  const rate=useRate(en);
   const [active,setActive]=useState<string|null>(null);
   const [from,setFrom]=useState(sites[0]);
   const item=(id:string)=>({id:"v1230-"+id,active:active===id,onToggle:()=>setActive(active===id?null:id)});
@@ -128,7 +130,7 @@ export default function Study1230({en,record:Record}:{en:boolean;record:(p:Recor
           const all=data.r2.filter(r=>"F"+r.load.padStart(3,"0")===c.case),r=all.find(q=>q.truck==="1톤")??all[0];
           return <tr key={c.case}><th scope="row">{loadName(r.load,en)}</th><td>{r.truck==="1톤"?t("1톤","1-ton"):t("5톤만 가능","5-ton only")} · {r.s.toFixed(0)}{t("초","s")} · {Math.round(r.kg)} kg · {r.torque.toFixed(2)} N·m</td>
             <td>{c.ok?t("1톤","1-ton")+" · "+Math.round(c.s??0)+t("초","s")+" · ":t("실패 · ","Failed · ")}{Math.round(c.kg)} kg · {c.torque.toFixed(2)} N·m</td></tr>})}</tbody></table>
-      <p>{t("R2 방식은 짐을 싣기 전후에 R2를 따로 내리고 싣는 76초가 더 필요합니다. R2의 부품 견적은 받지 않아 제작비를 비교할 수 없습니다. 파워게이트 제작·장착비는 240만~330만 원입니다.","The R2 method needs another 76 s to deploy and stow the loader. R2 parts were never quoted, so build costs cannot be compared. Building and fitting the power gate costs KRW 2.4–3.3 million.")}</p>
+      <p>{t("R2 방식은 짐을 싣기 전후에 R2를 따로 내리고 싣는 76초가 더 필요합니다. R2의 부품 견적은 받지 않아 제작비를 비교할 수 없습니다. 파워게이트 제작·장착비는 240만~330만 원입니다.",inDollars("The R2 method needs another 76 s to deploy and stow the loader. R2 parts were never quoted, so build costs cannot be compared. Building and fitting the power gate costs ₩2,400,000–₩3,300,000.",rate))}</p>
     </Record>
     {server.length>0&&<Record {...item("server")} engine={t("앱 서버 · MuJoCo","App server · MuJoCo")} title={t("앱에서 시작한 이사","Moves started from the app")} status={t(`로봇 ${server.reduce((n,o)=>n+o.robots.length,0)}대 · 주문 ${server.length}건`,`${server.reduce((n,o)=>n+o.robots.length,0)} robots · ${server.length} orders`)}>
       <p>{t("앱이 쓰는 서버 요청으로 시뮬레이터 로봇을 등록하고 출발시켰습니다. 로봇마다 자기 주문의 단계와 짐 정보만 보고했는지 확인했습니다. 실물 로봇은 연결하지 않았습니다.","Simulated robots were paired and started through the same server requests the app uses. Each robot had to report only the steps and load of its own order. No physical robot was connected.")}</p>

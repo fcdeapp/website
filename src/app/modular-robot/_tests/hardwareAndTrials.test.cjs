@@ -27,7 +27,9 @@ function compile(file, imports = {}) {
 }
 
 const render = (component,props) => renderToStaticMarkup(React.createElement(component,props));
-const {CurrentHardware,CurrentCost,partsEstimate} = compile("detail/CurrentHardware.tsx");
+const {CurrentHardware,CurrentCost,partsEstimate} = compile("detail/CurrentHardware.tsx",{
+  "../_components/exchange":compile("_components/exchange.tsx"),
+});
 const {default:Picker,trialFromLink,latestTrial} = compile("_components/TrialVersion.tsx");
 
 test("the hardware view keeps the scope note and the current estimate without historical amounts",()=>{

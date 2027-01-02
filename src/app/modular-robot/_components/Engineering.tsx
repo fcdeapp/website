@@ -5,6 +5,7 @@ import IslandDock from "./IslandDock";
 import dynamic from "next/dynamic";
 import Hardware128 from "./Hardware128";
 import Electronics122 from "./Electronics122";
+import { RateNote, roughly, useRate } from "./exchange";
 import e from "../_data/engineering.json";
 import s from "../robot.module.css";
 import c from "./movers.module.css";
@@ -40,7 +41,8 @@ const Hardware126=dynamic(()=>import("./Hardware126"));
 export default function Engineering({ lang, onScene, earlier=false }: { earlier?:boolean;lang: "ko" | "en"; onScene:(site:string,frame:number)=>void }) {
   const en = lang === "en";
   const t = (ko: string, eng: string) => (en ? eng : ko);
-  const won = (v: number) => (en ? `KRW ${v.toLocaleString("en-US")}` : `${v.toLocaleString("ko-KR")}원`);
+  const rate = useRate(en);
+  const won = (v: number) => (en ? roughly(v / rate.krw) : `${v.toLocaleString("ko-KR")}원`);
   const { pcb, exterior, materials, cost, requirements: req } = e;
   const [archive,showArchive]=useState(false);
   const [exteriorView, setExteriorView] = useState("folded");
@@ -178,6 +180,7 @@ export default function Engineering({ lang, onScene, earlier=false }: { earlier?
       <p className={s.latestNote}>{t(
         "드라이버, 배터리, 바퀴, 센서, 제어 컴퓨터, 금속 가공, 외피 출력, 조립비는 아직 가격을 확인하지 못했습니다. 예산 안에 들어올지, 30일 안에 조달할 수 있을지도 확인 전입니다.",
         "Drivers, battery, wheels, sensors, the control computer, metalwork, exterior printing and assembly are not priced yet. Whether the build fits the budget, or can be sourced within 30 days, is still unconfirmed.")}</p>
+      {en && <p className={s.latestNote}><RateNote rate={rate} /></p>}
     </div>
   );
 

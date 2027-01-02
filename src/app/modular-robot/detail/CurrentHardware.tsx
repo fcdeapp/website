@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import Image from "next/image";
 import {ArrowDown,ArrowUpRight,ChevronDown,ChevronLeft,ChevronRight,Expand,X} from "lucide-react";
 import report from "../_data/hardware1231.json";
+import {RateNote,dollars,roughly,useRate} from "../_components/exchange";
 import s from "./currentHardware.module.css";
 
 const asset=(name:string)=>"/modular-robot/hardware-v1231/"+name+".webp";
@@ -217,20 +218,24 @@ export function CurrentCost({en}:{en:boolean}){
   const [laser,add]=useState(false);
   const c=report.cost;
   const {subtotal,rounded}=partsEstimate(helper,laser);
-  const money=(x:number)=>en?"₩"+num(x):num(x)+"원";
-  const estimate=(x:number)=>en?"≈ ₩"+(x/1000000).toFixed(2)+"M":"약 "+num(x/10000)+"만 원";
+  const rate=useRate(en);
+  const money=(x:number)=>en?dollars(x/rate.krw,0):num(x)+"원";
+  const estimate=(x:number)=>en?"≈ "+roughly(x/rate.krw):"약 "+num(x/10000)+"만 원";
+  // Take the H1 step between the rounded dollar totals so the lines on screen add up.
+  const tens=(x:number)=>Math.round(x/rate.krw/10)*10;
+  const helperCost=en?"≈ "+dollars(tens(c.withHelperApprox)-tens(c.withoutHelperApprox),0):estimate(c.withHelperApprox-c.withoutHelperApprox);
   return <section id="parts" className={s.cost} data-cost-edition={report.date} aria-labelledby="parts-title">
     <div className={s.sheet}>
       <h2 id="parts-title">{t("예상 부품 원가","Estimated parts cost")}</h2>
       <output className={s.amount} aria-live="polite" aria-atomic="true" data-estimate-won={rounded}>
-        {en?<><span>≈ ₩</span>{(rounded/1000000).toFixed(2)}<span>M</span></>:
+        {en?<><span>≈ </span>{roughly(rounded/rate.krw)}</>:
           <><span>약 </span>{num(rounded/10000)}<span>만 원</span></>}
       </output>
       <div className={s.options} role="group" aria-label={t("원가에 포함할 부품","Parts to include")}>
         <div><span>{t("운반체 1대","One carrier")}</span><span>{estimate(c.withoutHelperApprox)}</span></div>
         <label>
           <input type="checkbox" checked={helper} onChange={e=>include(e.target.checked)}/>
-          {t("보조 로봇 H1","H1 helper robot")}<span>+ {estimate(c.withHelperApprox-c.withoutHelperApprox)}</span>
+          {t("보조 로봇 H1","H1 helper robot")}<span>+ {helperCost}</span>
         </label>
         <label>
           <input type="checkbox" checked={laser} onChange={e=>add(e.target.checked)}/>
@@ -239,6 +244,7 @@ export function CurrentCost({en}:{en:boolean}){
       </div>
       <p className={s.caution}>{t("제작 견적은 아직 확정되지 않았습니다. 화물별 운반틀, 진입판, 짐에 붙이는 거리 센서와 신규 수입 부품의 관세·운임은 제외했습니다.",
         "Supplier quotes are pending. Estimates exclude cargo-specific frames, entry plates, load-mounted range sensors, and duties and freight on new imports.")}</p>
+      {en&&<p className={s.caution}><RateNote rate={rate}/></p>}
       <details className={s.basis}>
         <summary>{t("원가 산정 근거","How costs are estimated")}<ChevronDown size={16} aria-hidden/></summary>
         <p>{t("운반체에는 Blickle GTHN 100/20H7 바퀴 8개("+money(c.wheels)+")와 기판 5장("+money(c.boards)+")이 포함됩니다. 부품 가격 중 "+money(c.assumptions)+"은 기판을 포함한 추정값입니다.",
@@ -246,7 +252,7 @@ export function CurrentCost({en}:{en:boolean}){
         <p>{helper?t("선택한 구성의 산출액은 "+money(subtotal)+"입니다. H1 추가 비용은 원가표의 반올림 금액을 비교해 추정했습니다.",
           "The selected parts total "+money(subtotal)+". The H1 increment is estimated from rounded totals."):
           t("운반체 단독 원가는 원가표에서 만 원 단위로 반올림한 값입니다.",
-            "The carrier-only figure is rounded to the nearest ₩10,000 in the cost study.")}</p>
+            "The carrier-only figure was already rounded in the cost study.")}</p>
       </details>
     </div>
     <figure className={s.module}>

@@ -4,13 +4,14 @@ import Image from "next/image";
 import {Download,Plus,Search} from "lucide-react";
 import sheet from "../_data/detail.json";
 import {options,parts,channels,boards} from "./sources";
-import {estimate,type Edits} from "./math";
+import {estimate,inCents,type Edits} from "./math";
+import {MoneyInput,RateNote,dollars,inDollars,unitDollars,useRate} from "../_components/exchange";
 import AssemblyGuide from "./AssemblyGuide";
 import c from "./detail.module.css";
 
 const images="/modular-robot/journey/v128/hardware/";
 const number=(v:number)=>v.toLocaleString("ko-KR",{maximumFractionDigits:2});
-const won=(v:number,en:boolean)=>en?"₩"+number(v):number(v)+"원";
+const usdPerEur=sheet.rates.EUR/sheet.rates.USD;
 const groupNames=[["구동 모듈","Pods"],["운반 프레임","Frames"],["보조 로봇 H1","Helper H1"],["운송·통관","Logistics"]];
 const digits=(v:string)=>v.replace(/[^0-9]/g,"").slice(0,9);
 
@@ -18,7 +19,12 @@ export default function LegacyEstimate({en,home}:{en:boolean;home:string}){
   const [plan,select]=useState("A"),[group,filter]=useState(-1),[query,search]=useState("");
   const [fx,adjust]=useState(false),[prices,edit]=useState<Edits>({});
   const t=(ko:string,eng:string)=>en?eng:ko;
-  const {lines,groups,net,tax,paid,reserve,publicSubtotal,remaining,total}=estimate(sheet.items,plan,prices,fx);
+  const rate=useRate(en);
+  const centPrices=Object.fromEntries(Object.entries(prices).map(([id,v])=>[id,v&&String(Number(v)/rate.krw*100)]));
+  const {lines,groups,net,tax,paid,reserve,publicSubtotal,remaining,total}=
+    en?estimate(inCents(sheet.items,rate.krw,usdPerEur),plan,centPrices,fx):estimate(sheet.items,plan,prices,fx);
+  // Amounts are whole won in Korean and whole US cents in English.
+  const money=(v:number)=>en?dollars(v/100):number(v)+"원";
   const changed=lines.some(i=>i.revised)||fx;
   const rows=lines.filter(i=>(group<0||i.id[0]==="PFHS"[group])&&
     [i.name,i.id,parts[i.id][0],parts[i.id][3],...channels[parts[i.id][2]]].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
@@ -36,18 +42,22 @@ export default function LegacyEstimate({en,home}:{en:boolean;home:string}){
   };
   const priceTax=(i:typeof lines[number])=>i.revised?t("세전 입력","Pre-tax input"):i.taxIncluded?t("VAT 포함 표시가","Price includes VAT"):i.id==="P12"||i.id==="S05"?t("VAT 미확인 · 예산 가정","VAT unconfirmed · budget basis"):t("예산 산입 기준","Budget input");
   const lightweight=plan==="D"||plan==="E";
-  const price=(i:typeof lines[number])=>i.revised?won(Number(prices[i.id]),en):i.currency==="KRW"?won(i.unit,en):(i.currency==="USD"?"$":"€")+i.unit.toFixed(2);
+  const unit=(i:typeof lines[number])=>i.revised?Number(prices[i.id])/(en?rate.krw:1):en?i.unit*i.rate/100:i.unit;
+  const price=(i:typeof lines[number])=>en?unitDollars(unit(i)):i.revised||i.currency==="KRW"?number(unit(i))+"원":(i.currency==="USD"?"$":"€")+i.unit.toFixed(2);
+  const note=(i:typeof lines[number])=>en?inDollars(parts[i.id][1],rate):i.note;
   const vendor=(i:typeof lines[number])=>parts[i.id][3]??channels[parts[i.id][2]][+en];
   const link=(i:typeof lines[number])=>i.link||channels[parts[i.id][2]][2];
   function csv(){
+    const minor=en?100:1,currency=en?"USD":"KRW";
     const fields=[
-      [t("구성","Plan"),"ID",t("품명","Part"),t("수량","Qty"),t("단가","Unit"),t("통화","Currency"),t("적용 환율","Rate"),t("세전 소계(원)","Line net KRW"),t("단가 근거","Basis"),t("조달 후보","Source"),"URL",t("확인 사항","Check"),t("표시가 기준","Unit price basis"),t("포함 VAT(원)","Included VAT (KRW)")],
-      ...lines.map(i=>[plan,i.id,title(i),i.qty,i.revised?Number(prices[i.id]):i.unit,i.revised?"KRW":i.currency,i.revised?1:i.rate*(fx&&i.currency!=="KRW"?1.1:1),i.total,basis(i),vendor(i),link(i),en?parts[i.id][1]:i.note,priceTax(i),i.includedTax]),
+      [t("구성","Plan"),"ID",t("품명","Part"),t("수량","Qty"),t("단가","Unit"),t("통화","Currency"),t("적용 환율","Rate"),t("세전 소계(원)","Line net USD"),t("단가 근거","Basis"),t("조달 후보","Source"),"URL",t("확인 사항","Check"),t("표시가 기준","Unit price basis"),t("포함 VAT(원)","Included VAT (USD)")],
+      ...lines.map(i=>[plan,i.id,title(i),i.qty,i.revised?unit(i):i.unit,i.revised?currency:i.currency,i.revised?1:i.rate/minor*(fx&&i.currency!=="KRW"?1.1:1),i.total/minor,basis(i),vendor(i),link(i),note(i),priceTax(i),i.includedTax/minor]),
       ...[
         [t("공개가 반영 소계","Published price subtotal"),publicSubtotal],[t("나머지 예산","Remaining budget"),remaining],
         [t("세전","Net"),net],[t("표시가에 포함된 VAT","VAT included in listings"),paid],[t("세금 예비비","Tax reserve"),reserve],
         [t("잠정 합계","Planning total"),total],
-      ].map(([label,v])=>[plan,"",label,"","","KRW","",v]),
+      ].map(([label,v])=>[plan,"",label,"","",currency,"",Number(v)/minor]),
+      ...(en?[[rate.date,"","KRW per USD","","","",rate.krw,"","","","https://frankfurter.dev"]]:[]),
       [sheet.rates.date,"",t("ECB 비교환율","ECB reference rates"),"","","","",t("서울 도착 실구매액 미확정","Delivered price to Seoul unconfirmed"),"","",sheet.rates.link],
       ...(lightweight?[[sheet.date,"H11",t("판매처 단종: 대체품·성능 미확정","Discontinued at supplier; replacement and performance unconfirmed")]]:[]),
       [sheet.date,t("1.2.6 가격표 기준 · 1.2.8 추가 전장과 DF-1 독립 전원, 1.2.10 가드 센서·카메라 추가분, 1.2.13-a H1 자율 체결 기구·스트랩·소켓, R1 변경과 R2 모듈, 가공 변경, 외주 조립, 시험과 인증 비용 별도","1.2.6 estimate. Excludes 1.2.8 electronics, DF-1 power, 1.2.10 guard sensor/camera additions, 1.2.13-a H1 autonomous rigging hardware, R1 revisions and R2 modules, machining changes, outsourced assembly, testing and certification.")],
@@ -62,10 +72,11 @@ export default function LegacyEstimate({en,home}:{en:boolean;home:string}){
       <section className={c.hero}>
         <div>
           <h3>{t("과거 v1.2.6 예산 가정","Past v1.2.6 budget assumptions")}</h3>
-          <div className={c.total} aria-live="polite">{en&&<small>₩</small>}{number(total)}{!en&&<small>원</small>}</div>
+          <div className={c.total} aria-live="polite">{en?money(total):<>{number(total)}<small>원</small></>}</div>
+          {en&&<RateNote rate={rate}/>}
           <dl className={c.costEvidence}>
-            <div><dt>{t("공개가 반영","Published prices")}</dt><dd>{won(publicSubtotal,en)}</dd></div>
-            <div><dt>{t("나머지 세전 예산","Remaining before tax")}</dt><dd>{won(remaining,en)}</dd></div>
+            <div><dt>{t("공개가 반영","Published prices")}</dt><dd>{money(publicSubtotal)}</dd></div>
+            <div><dt>{t("나머지 세전 예산","Remaining before tax")}</dt><dd>{money(remaining)}</dd></div>
           </dl>
           <p>{options[plan][2+Number(en)]}</p>
           {lightweight&&<p className={c.costWarning}>{t("A010은 Seeed 판매 단종입니다. 대체품 조달과 성능은 미확정입니다.","Seeed discontinued A010. Replacement supply and performance remain unconfirmed.")}</p>}
@@ -86,7 +97,7 @@ export default function LegacyEstimate({en,home}:{en:boolean;home:string}){
         <p>{t("품목을 열어 조달처와 확인 사항을 보고, 받은 견적을 입력해 총액을 다시 계산하세요.","Open a part for sourcing notes. Enter a quote to recalculate the price of the set.")}</p>
         <div className={c.breakdown}>
           {[...groups,tax].map((amount,i)=>{
-            const content=<><span>{i===4?t("VAT·세금 예비비","VAT and tax reserve"):groupNames[i][+en]}</span><strong>{won(amount,en)}</strong>
+            const content=<><span>{i===4?t("VAT·세금 예비비","VAT and tax reserve"):groupNames[i][+en]}</span><strong>{money(amount)}</strong>
               <i><span style={{width:amount/Math.max(1,...groups)*100+"%"}}/></i></>;
             return i===4?<div key={i}>{content}</div>:<button disabled={!amount&&!lines.some(r=>r.id.startsWith("PFHS"[i]))} key={i} aria-pressed={group===i} onClick={()=>{filter(group===i?-1:i);search("")}}>{content}</button>;
           })}
@@ -104,17 +115,18 @@ export default function LegacyEstimate({en,home}:{en:boolean;home:string}){
               <span className={c.name}><small>{i.id}</small>{title(i)}</span>
               <span>{i.qty}</span>
               <span className={c.unit}>{price(i)}<small>{basis(i)}</small></span>
-              <span>{won(i.total,en)}</span><Plus size={16} strokeWidth={1.45}/>
+              <span>{money(i.total)}</span><Plus size={16} strokeWidth={1.45}/>
             </summary>
             <div className={c.expanded}>
               <div><small>{i.link?t("확인한 페이지","Source page"):t("조달 문의 후보","Sourcing lead")}</small>
                 {link(i)?<a href={link(i)} target="_blank" rel="noreferrer" className={c.soft}>{vendor(i)}</a>:<strong>{vendor(i)}</strong>}
               </div>
-              <div><small>{t("견적 전 확인","Before requesting a quote")}</small>{en?parts[i.id][1]:i.note}
-                <small>{i.revised?"KRW":i.currency} {number(i.revised?Number(prices[i.id]):i.unit)} × {i.qty}{!i.revised&&i.rate>1&&" × "+number(i.rate*(fx?1.1:1))} · {priceTax(i)}</small>
+              <div><small>{t("견적 전 확인","Before requesting a quote")}</small>{note(i)}
+                <small>{en?price(i):(i.revised?"KRW":i.currency)+" "+number(unit(i))} × {i.qty}{!i.revised&&i.currency!=="KRW"&&(en?fx&&" × 1.1":" × "+number(i.rate*(fx?1.1:1)))} · {priceTax(i)}</small>
               </div>
-              <label>{t("받은 단가 · 세전 원화","Quoted unit price · KRW before tax")}
-                <input inputMode="numeric" maxLength={9} placeholder={number(Math.round(i.total/i.qty))} value={prices[i.id]??""} onChange={e=>edit({...prices,[i.id]:digits(e.target.value)})}/>
+              <label>{t("받은 단가 · 세전 원화","Quoted unit price · USD before tax")}
+                <MoneyInput placeholder={en?(i.total/i.qty/100).toFixed(2):number(Math.round(i.total/i.qty))} en={en} rate={rate}
+                  won={prices[i.id]??""} readWon={digits} onWon={v=>edit({...prices,[i.id]:v})}/>
                 <small>{t("비우면 원래 단가가 적용됩니다.","Clear to restore the base price.")}</small>
               </label>
             </div>
@@ -122,15 +134,15 @@ export default function LegacyEstimate({en,home}:{en:boolean;home:string}){
           {!rows.length&&<p>{t("조건에 맞는 품목이 없습니다.","No matching items.")}</p>}
         </div>
         <div className={c.sum}>
-          <div><span>{t("조회 품목","Filtered items")} · {rows.length}</span>{won(rows.reduce((a,i)=>a+i.total,0),en)}</div>
-          <div><span>{t("구성 전체 세전 소계","Set before tax")}</span>{won(net,en)}</div>
-          {paid>0&&<div><span>{t("표시가에 포함된 VAT","VAT included in listings")}</span>{won(paid,en)}</div>}
-          <div><span>{t("나머지 금액의 세금 예비비 10%","10% reserve on remaining amounts")}</span>{won(reserve,en)}</div>
-          <div><span>{t("한 세트 잠정 합계","Planning total per set")}</span><strong>{won(total,en)}</strong></div>
+          <div><span>{t("조회 품목","Filtered items")} · {rows.length}</span>{money(rows.reduce((a,i)=>a+i.total,0))}</div>
+          <div><span>{t("구성 전체 세전 소계","Set before tax")}</span>{money(net)}</div>
+          {paid>0&&<div><span>{t("표시가에 포함된 VAT","VAT included in listings")}</span>{money(paid)}</div>}
+          <div><span>{t("나머지 금액의 세금 예비비 10%","10% reserve on remaining amounts")}</span>{money(reserve)}</div>
+          <div><span>{t("한 세트 잠정 합계","Planning total per set")}</span><strong>{money(total)}</strong></div>
         </div>
         <p>{t("v1.2.6 기준 예산입니다. v1.2.8 추가 전장·DF-1 독립 전원, v1.2.10 가드 센서·4방향 RGB-D, v1.2.13-a H1 자율 체결 기구 및 후속 설계 변경은 별도입니다. 외주 조립·재가공·시험·인증 비용도 포함하지 않았습니다.","This budget covers v1.2.6. Later electronics, independent DF-1 power, guard sensors, four-way RGB-D and H1 rigging hardware are separate, as are subsequent design changes. Outsourced assembly, rework, testing and certification are excluded.")}</p>
         <details className={c.more}><summary>{t("가격 기준과 발주 전 확인 사항","Cost assumptions and procurement checks")}<Plus size={18}/></summary>
-          <p><a href={sheet.rates.link} target="_blank" rel="noreferrer" className={c.costLink}>{sheet.rates.date} · {t("ECB 기준환율","ECB reference rates")}</a> · {t("공개 외화 가격은 USD 1 ≈ 1,345.05원, EUR 1 = 1,439.74원으로 줄마다 반올림했습니다. 재확인하지 못한 외화 항목은 원래 가정을 유지합니다. 직접 입력한 세전 원화는 같은 품번에 적용되며 페이지를 닫으면 사라집니다. 표시가에 포함된 VAT에는 10%를 다시 더하지 않습니다.","Checked listings use USD 1 ≈ KRW 1,345.05 and EUR 1 = KRW 1,439.74, rounded per line. Unconfirmed foreign prices keep their earlier assumptions. Pre-tax edits stay with the part ID until the page closes. The 10% reserve excludes VAT-inclusive prices.")}</p>
+          <p><a href={sheet.rates.link} target="_blank" rel="noreferrer" className={c.costLink}>{sheet.rates.date} · {t("ECB 기준환율","ECB reference rates")}</a> · {t("공개 외화 가격은 USD 1 ≈ 1,345.05원, EUR 1 = 1,439.74원으로 줄마다 반올림했습니다. 재확인하지 못한 외화 항목은 원래 가정을 유지합니다. 직접 입력한 세전 원화는 같은 품번에 적용되며 페이지를 닫으면 사라집니다. 표시가에 포함된 VAT에는 10%를 다시 더하지 않습니다.","Dollar listings are unchanged. Euro listings use EUR 1 = USD 1.0704, and won prices use the rate shown above. Each line is rounded to the cent. Pre-tax edits stay with the part ID until the page closes. The 10% reserve excludes VAT-inclusive prices.")}</p>
           <p>{t("가정 단가는 공급사 견적을 받기 전의 예산입니다. 특히 F01 인양 구동기와 P07 승강 장치의 하중 조건과 단가를 먼저 확인하세요. 재고, 국내 배송, 납기와 조립 적합성은 미확인입니다.","Allowances are provisional. Verify loaded performance and pricing for F01 and P07 first. Stock, delivery, lead time and fit are unconfirmed.")}</p>
         </details>
       </section>

@@ -95,7 +95,8 @@ test('the simulation record leads with the outcome and labels engines and open p
   };
   const sites = load('_data/siteNames.ts', () => undefined);
   const page = load('_components/Study1230.tsx', n => n.endsWith('.module.css') ? {default: {}} : n.endsWith('v1230.json') ? study :
-    n.endsWith('Move1230') ? {loads: move.loads} : n.endsWith('siteNames') ? sites : undefined);
+    n.endsWith('Move1230') ? {loads: move.loads} : n.endsWith('siteNames') ? sites :
+    n.endsWith('/exchange') ? load('_components/exchange.tsx', () => undefined) : undefined);
   const seen = [];
   const Record = p => { seen.push(p); return React.createElement('section', null, p.engine, p.title, p.status, p.children); };
   for (const en of [false, true]) {
@@ -103,6 +104,7 @@ test('the simulation record leads with the outcome and labels engines and open p
     assert.equal(html.includes(en ? study.groups.whole.delivered + ' of 72 directions' : '72개 방향 중 ' + study.groups.whole.delivered + '개'), move.complete);
     assert.equal(html.includes(en ? 'still running' : '진행 중'), !move.complete);
     assert.doesNotMatch(html, /undefined|NaN|\[object/);
+    assert.ok(html.includes(en ? 'power gate costs $1,800–$2,480.' : '240만~330만 원'));
     if (study.server.length) assert.ok(html.includes(en ? 'No physical robot was connected' : '실물 로봇은 연결하지 않았습니다'));
   }
   assert.equal(seen.length, 2 * (6 + (move.complete ? 1 : 0) + (study.server.length ? 1 : 0)));

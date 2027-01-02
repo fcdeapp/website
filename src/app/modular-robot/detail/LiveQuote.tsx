@@ -3,20 +3,23 @@
 import {useState} from "react";
 import Image from "next/image";
 import {ArrowDown,ArrowUpRight,Download,Plus,Search} from "lucide-react";
-import {checked,fx,groups,labels,priceList,quoteCsv,type Edits} from "./currentQuote";
+import {checked,dollarList,fx,groups,labels,priceList,quoteCsv,type Edits} from "./currentQuote";
+import {MoneyInput,RateNote,dollars,inDollars,unitDollars,useRate} from "../_components/exchange";
 import c from "./detail.module.css";
 import a from "./transport.module.css";
 
 const num=(n:number)=>n.toLocaleString("ko-KR",{maximumFractionDigits:2});
-const price=(n:number,code:string,en:boolean)=>code==="EUR"?"€"+n.toFixed(2):code==="USD"?"$"+n.toFixed(2):en?"₩"+num(n):num(n)+"원";
+const price=(n:number,code:string)=>code==="EUR"?"€"+n.toFixed(2):code==="USD"?"$"+n.toFixed(2):num(n)+"원";
 const currencyCount=(n:number)=>n.toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2});
 
 export default function LiveQuote({en}:{en:boolean}){
   const t=(ko:string,english:string)=>en?english:ko;
   const [query,search]=useState(""),[category,filter]=useState(-1),[show,choose]=useState("priced");
   const [edits,update]=useState<Edits>({});
-  const q=priceList(edits);
-  const won=(n:number)=>price(n,"KRW",en);
+  const rate=useRate(en);
+  const korean=priceList(edits),q=en?dollarList(edits,rate.krw):korean;
+  const money=(n:number)=>en?dollars(n):price(n,"KRW");
+  const unit=(r:typeof q.lines[number])=>en?unitDollars(r.amount!*r.rate):price(r.amount!,r.currency);
   const rows=q.lines.filter(r=>(category===-1||category===r.group)&&
     (show==="all" || (show==="priced"?r.krw!==null:show==="edited"?r.edited:r.basis===show))&&
     [r.id,r.model,r.vendor,...r.title,...groups[r.group]].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
@@ -28,7 +31,7 @@ export default function LiveQuote({en}:{en:boolean}){
   ] as const;
   function download(){
     const link=document.createElement("a");
-    link.href=URL.createObjectURL(new Blob([quoteCsv(en,edits)],{type:"text/csv;charset=utf-8"}));
+    link.href=URL.createObjectURL(new Blob([quoteCsv(en,edits,rate)],{type:"text/csv;charset=utf-8"}));
     link.download="deulso-transport-"+checked+(en?"-en":"-ko")+".csv";
     link.click();
     window.setTimeout(()=>URL.revokeObjectURL(link.href),2000);
@@ -41,7 +44,8 @@ export default function LiveQuote({en}:{en:boolean}){
       <div>
         <div className={a.eyebrow}>{t("한 세트 기준","One set")} · {checked}</div>
         <h2>{t("부품·배송비 확인분 소계","Partial parts and delivery cost")}</h2>
-        <div className={c.total} data-listed={q.published}>{en&&<small>₩</small>}{num(q.published)}{!en&&<small>원</small>}</div>
+        <div className={c.total} data-listed={korean.published}>{en?dollars(q.published):<>{num(q.published)}<small>원</small></>}</div>
+        {en&&<RateNote rate={rate}/>}
         <p>{t("사람이 모든 가구를 운반 자세로 고정해 넘깁니다. 포드 4대와 운반틀, H1, 탈착식 R2를 기준으로 자동 기립·체결 장치는 뺐습니다.",
           "The crew secures every item in transport position. This set covers four pods, the frame, H1 and detachable R2. Automated tilting and fastening are excluded.")}</p>
         <div className={a.limit}>{t(`별도 견적 ${q.open}개 항목이 남아 있습니다. 가공비, R2 승강·제동 장치, 해외 운송 등은 소계에서 빠져 완성품 도착가는 미정입니다.`,
@@ -57,7 +61,7 @@ export default function LiveQuote({en}:{en:boolean}){
       {breakdown.map(([name,value,basis])=><button key={basis} type="button" aria-pressed={show===basis&&category===-1&&!query}
         onClick={()=>{view(show===basis?"all":basis);document.getElementById("price-rows")?.scrollIntoView({block:"start"});}}>
         <span>{name} {basis!=="open"&&<small>· {q.lines.filter(i=>i.basis===basis).length}</small>}</span>
-        <strong>{basis==="open"?t(value+"개 항목",value+" lines"):won(value)}</strong>
+        <strong>{basis==="open"?t(value+"개 항목",value+" lines"):money(value)}</strong>
       </button>)}
     </div>
     <div id="price-rows" className={c.heading}>
@@ -72,8 +76,8 @@ export default function LiveQuote({en}:{en:boolean}){
         <p>{t(`${checked} 판매 페이지에 나온 수량별 단가를 썼습니다. 6개 수동 소자는 DigiKey 공개 검색 자료에 나온 컷테이프 가격입니다. 검색 자료는 과거 시점일 수 있어 결제 전 단가와 재고를 다시 확인해야 합니다.`,
           `Seller price tiers checked ${checked}. Six passives use indexed DigiKey cut-tape prices. These snapshots may be older. Recheck all prices and stock at checkout.`)}</p>
         <p><a href={fx.link} rel="noopener noreferrer" target="_blank">ECB · {fx.asOf}<ArrowUpRight size={14}/></a>
-          <br/>€1 = ₩{currencyCount(fx.eur)} = ${fx.usdPerEur}. {t("구매 수량과 단가를 먼저 곱한 뒤 행별로 원 단위 반올림했습니다. 카드 수수료와 환율 변동은 제외했습니다.",
-            "Each extended line is rounded to whole won after conversion. Card spreads and exchange movements are excluded.")}</p>
+          <br/>€1 = {!en&&<>₩{currencyCount(fx.eur)} = </>}${fx.usdPerEur}. {t("구매 수량과 단가를 먼저 곱한 뒤 행별로 원 단위 반올림했습니다. 카드 수수료와 환율 변동은 제외했습니다.",
+            "Quantities are multiplied first, then each line is converted and rounded to the cent. Dollar listings are unchanged. Card spreads are excluded.")}</p>
         <p>{t("서울 일반 배송 기준입니다. 판매가에 포함된 세금은 다시 더하지 않았습니다. 기판 부품 묶음 배송, 베어링, 카메라 요금만 반영했습니다. 해외 배송·세금과 맞춤 가공품 배송은 견적이 필요합니다.",
           "Standard Seoul delivery. Listed taxes are counted once. Shipping covers the passives, bearings and camera only. Overseas freight, taxes and custom-part delivery need quotes.")}</p>
         <p>{t("이 표는 주문서나 성능 보증서가 아닙니다. 부품 적합성, 가구별 보호재, 선적 조건과 30일 안의 조달은 미확정입니다. 인력 작업비, 트럭 운임과 인증비는 범위 밖입니다.",
@@ -105,20 +109,21 @@ export default function LiveQuote({en}:{en:boolean}){
         <summary className={a.priceRow}>
           <span className={a.name}><small>{r.id}</small><span>{r.title[+en]}<small>{r.model}</small></span></span>
           <span>{r.need} / {r.buy}</span>
-          <span className={a.unit}>{r.amount!==null?price(r.amount,r.currency,en):"—"}<small>{labels[r.basis][+en]}</small></span>
-          <span className={a.sub}>{r.total===null?<span className={a.pending}>{t("미확정","Open")}</span>:won(r.total)}
+          <span className={a.unit}>{r.amount!==null?unit(r):"—"}<small>{labels[r.basis][+en]}</small></span>
+          <span className={a.sub}>{r.total===null?<span className={a.pending}>{t("미확정","Open")}</span>:money(r.total)}
             {r.edited&&<small>{t("입력값","Entered")}</small>}</span><Plus size={16}/>
         </summary>
         <div className={a.expand}>
           <div><small>{groups[r.group][+en]}</small>
             {r.url?<a href={r.url} target="_blank" rel="noopener noreferrer">{r.vendor}{r.basis==="open"&&t(" 사양서"," spec")}<ArrowUpRight size={15}/></a>:<span>{t("제작·조달 견적 필요","Supplier quote needed")}</span>}
-            {r.source!==null&&<span>{r.buy} × {price(r.amount!,r.currency,en)} = {price(r.source,r.currency,en)}</span>}
-            {r.krw!==null&&r.edited&&<small>{t("기준 소계 ","Listed ")}{won(r.krw)}</small>}
+            {r.source!==null&&<span>{r.buy} × {en?dollars(r.amount!*r.rate,r.currency==="USD"?2:4):price(r.amount!,r.currency)} = {en?dollars(r.listed!):price(r.source,r.currency)}</span>}
+            {r.listed!==null&&r.edited&&<small>{t("기준 소계 ","Listed ")}{money(r.listed)}</small>}
           </div>
-          <p>{r.note[+en]}{r.basis==="index"&&t(" 검색 참고가이며 세금 별도입니다."," Indexed price before taxes.")}</p>
-          <label>{t("이 줄 전체 견적 (원)","Entire line quote (KRW)")}
-            <input aria-label={r.id+t(" 합계 입력"," line total")} inputMode="numeric" placeholder={r.krw===null?t("견적 입력","Enter quote"):String(r.krw)}
-              value={edits[r.id]??""} onChange={e=>{const value=e.target.value.replace(/[ ,₩원]/g,"");if(/^\d{0,10}$/.test(value)) update({...edits,[r.id]:value});}}/>
+          <p>{en?inDollars(r.note[1],rate):r.note[0]}{r.basis==="index"&&t(" 검색 참고가이며 세금 별도입니다."," Indexed price before taxes.")}</p>
+          <label>{t("이 줄 전체 견적 (원)","Entire line quote (USD)")}
+            <MoneyInput aria-label={r.id+t(" 합계 입력"," line total")} placeholder={r.listed===null?t("견적 입력","Enter quote"):en?r.listed.toFixed(2):String(r.listed)}
+              en={en} rate={rate} whole won={edits[r.id]??""} onWon={value=>update({...edits,[r.id]:value})}
+              readWon={text=>{const value=text.replace(/[ ,₩원]/g,"");return /^\d{0,10}$/.test(value)?value:null}}/>
           </label>
         </div>
       </details>)}
@@ -129,8 +134,8 @@ export default function LiveQuote({en}:{en:boolean}){
         "Subtotals include all rows regardless of filters. Edits last for this page only. Update delivery lines if terms change, then save a CSV.")}</p>
       <div className={c.sum} aria-live="polite">
         <div><span>{t("금액 미확정","Unpriced lines")}</span><strong>{q.unfilled} / {q.lines.length}</strong></div>
-        {q.changed&&<div><button className={a.link} onClick={()=>update({})}>{t("직접 입력 초기화","Reset entries")}</button><span>{t("기준 소계 ","Original ")}{won(q.published)}</span></div>}
-        <div><span>{q.changed?t("입력 반영 소계","Adjusted subtotal"):t("확인분 소계","Partial subtotal")}</span><strong data-applied={q.total}>{won(q.total)}</strong></div>
+        {q.changed&&<div><button className={a.link} onClick={()=>update({})}>{t("직접 입력 초기화","Reset entries")}</button><span>{t("기준 소계 ","Original ")}{money(q.published)}</span></div>}
+        <div><span>{q.changed?t("입력 반영 소계","Adjusted subtotal"):t("확인분 소계","Partial subtotal")}</span><strong data-applied={korean.total}>{money(q.total)}</strong></div>
       </div>
     </div>
   </section>;

@@ -54,14 +54,15 @@ test("The dated sheet separates listed, indexed, shipping and missing amounts ac
   assert.equal(priceList({R03:"0"}).unfilled,27);
   assert.equal(priceList().total,q.total);
   for(const english of [true,false]){
-    const csv=quoteCsv(english,edits);
+    const csv=quoteCsv(english,edits,{date:"2027-01-02",krw:1331.45});
     assert.equal(csv.charCodeAt(0),65279);
     const lines=csv.split("\r\n");
     assert.equal(lines.length,q.lines.length+5);
     const row=id=>lines.find(s=>s.includes('","'+id+'","')).slice(1,-1).split('","');
-    assert.deepEqual(row("R01").slice(13,16),["","90000","90000"]);
-    assert.deepEqual(row("P02").slice(13,16),["51200","54000","54000"]);
+    assert.deepEqual(row("R01").slice(13,16),english?["","67.6","67.6"]:["","90000","90000"]);
+    assert.deepEqual(row("P02").slice(13,16),english?["38.45","40.56","40.56"]:["51200","54000","54000"]);
     assert.deepEqual(row("P03").slice(13,16),["","",""]);
+    assert.equal(/KRW"|KRW,/.test(lines[0]),false);
   }
 });
 

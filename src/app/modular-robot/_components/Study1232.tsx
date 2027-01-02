@@ -10,6 +10,7 @@ import review from "../_data/review1232.json";
 import CrossingTrace from "./CrossingTrace";
 import {RecordPlayer,type Run} from "./Move1230";
 import orders from "../_data/orders1232a.json";
+import {inDollars,useRate} from "./exchange";
 import m from "./move.module.css";
 import s from "./study1232.module.css";
 
@@ -395,6 +396,8 @@ function Bench({en}:{en:boolean}){
 
 function AppOrders({en}:{en:boolean}){
   const t=local(en);
+  const rate=useRate(en);
+  const price=(ko:string,us:string)=>en?inDollars(us,rate):ko;
   const [current,change]=useState<"complete"|"moving">("complete");
   const [open,setOpen]=useState(false);
   const [state,setState]=useState<"waiting"|"ready"|"failed">("waiting");
@@ -407,8 +410,8 @@ function AppOrders({en}:{en:boolean}){
     <h4>{t("앱과 운전자를 연결한 모의 주문","Simulated orders with the app and driver connected")}</h4>
     <p>{t("압구정 현대에서 방배그랑자이로 상자 6개를 보내는 별도 시험 두 건입니다. 같은 짐으로 작업자의 정지 요청과 목적지 배치를 각각 확인했습니다. 위 72방향 시험에는 포함하지 않았습니다.",
       "Two separate trials used six boxes from Apgujeong to Bangbae Grand Xi. One tested an operator stop and the other a delivery. These runs are separate from the 72 routes.")}</p>
-    <p data-order-quote>{t("압구정 현대 10동 → 방배그랑자이 101동 · 48 × 40 × 34 cm 상자 6개, 개당 9 kg입니다. 앱의 개발 서버에 같은 짐과 예시 거리 8 km를 입력한 연습 견적은 192,000~257,000원입니다. 견적 거리는 모의 주행 거리와 별개입니다. 웹 재생은 주문·결제·배차를 실행하지 않습니다.",
-      "Apgujeong Hyundai 10 → Bangbae Grand Xi 101. Six boxes measure 48 × 40 × 34 cm each and weigh 9 kg each. The app’s development server estimated KRW 192,000–257,000 for this inventory and an example distance of 8 km. The simulation uses a separate test road. Playback sends no order, payment or dispatch.")}</p>
+    <p data-order-quote>{price("압구정 현대 10동 → 방배그랑자이 101동 · 48 × 40 × 34 cm 상자 6개, 개당 9 kg입니다. 앱의 개발 서버에 같은 짐과 예시 거리 8 km를 입력한 연습 견적은 192,000~257,000원입니다. 견적 거리는 모의 주행 거리와 별개입니다. 웹 재생은 주문·결제·배차를 실행하지 않습니다.",
+      "Apgujeong Hyundai 10 → Bangbae Grand Xi 101. Six boxes measure 48 × 40 × 34 cm each and weigh 9 kg each. The app’s development server estimated ₩192,000–₩257,000 for this inventory and an example distance of 8 km. The simulation uses a separate test road. Playback sends no order, payment or dispatch.")}</p>
     <div className={s.toggle} role="group" aria-label={t("모의 주문","Simulated order")}>
       {(["complete","moving"] as const).map(key=><button type="button" data-choose-order={key} key={key} aria-pressed={current===key}
         onClick={()=>{if(current!==key){change(key);setState("waiting")}}}>

@@ -153,32 +153,45 @@ export function priceList(edits:Edits={}) {
     const krw=source===null ? null : Math.round(source*rate);
     const override=edits[item.id];
     const edited=typeof override==="string"&&/^[0-9]{1,10}$/.test(override);
-    return {...item,currency,buy,rate,source,krw,edited,total:edited?Number(override):krw};
+    return {...item,currency,buy,rate,source,krw,listed:krw,edited,total:edited?Number(override):krw};
   });
-  const subtotal=(basis?:Basis)=>lines.reduce((sum,row)=>
-    (!basis||basis===row.basis)&&row.krw!==null?sum+row.krw:sum,0);
-  const total=lines.reduce((sum,row)=>row.total===null?sum:sum+row.total,0);
-  return {lines,listing:subtotal("listing"),index:subtotal("index"),shipping:subtotal("shipping"),
+  return {lines,...totals(lines)};
+}
+// The English sheet is in dollars. Dollar listings stay exact, euros use the dated ECB rate and won uses the given rate.
+export function dollarList(edits:Edits,krwPerUsd:number) {
+  const lines=priceList(edits).lines.map(row=>{
+    const rate=row.currency==="USD"?1:row.currency==="EUR"?fx.usdPerEur:1/krwPerUsd;
+    const listed=row.source===null ? null : cents(row.source*rate);
+    return {...row,rate,listed,total:row.edited?cents(row.total!/krwPerUsd):listed};
+  });
+  return {lines,...totals(lines)};
+}
+const cents=(n:number)=>Math.round(n*100)/100;
+function totals(lines:{basis:Basis;listed:number|null;total:number|null;edited:boolean}[]) {
+  const subtotal=(basis?:Basis)=>cents(lines.reduce((sum,row)=>
+    !basis||basis===row.basis?sum+(row.listed??0):sum,0));
+  return {listing:subtotal("listing"),index:subtotal("index"),shipping:subtotal("shipping"),
     open:lines.filter(r=>r.basis==="open").length,unfilled:lines.filter(r=>r.total===null).length,
-    changed:lines.some(r=>r.edited),published:subtotal(),total};
+    changed:lines.some(r=>r.edited),published:subtotal(),total:cents(lines.reduce((sum,row)=>sum+(row.total??0),0))};
 }
 export const labels:Record<Basis,TextPair>={
   listing:["판매처 표시가","Seller listing"],index:["검색 참고가","Indexed price"],
   shipping:["배송 요율","Delivery rate"],open:["견적 필요","Quote needed"],
 };
-export function quoteCsv(en:boolean,edits:Edits={}) {
-  const q=priceList(edits);
+export function quoteCsv(en:boolean,edits:Edits,usd:{date:string;krw:number}) {
+  const q=en?dollarList(edits,usd.krw):priceList(edits);
   const t=(ko:string,english:string)=>en?english:ko;
   const rows:(string|number|null)[][]=[
     [t("확인일","Checked"),"ID",t("분류","Group"),t("품명","Part"),t("규격","Model"),t("필요","Needed"),t("구매","Buy"),
      t("가격 구분","Source type"),t("판매처","Supplier"),"URL",t("통화","Currency"),t("표시 단가","Published unit"),
-     t("환산율","FX"),t("판매가 소계(원)","Listed KRW"),t("직접 입력(행 합계 원)","Entered line KRW"),
-     t("적용 소계(원)","Applied KRW"),t("조건","Notes")],
+     t("환산율","FX"),t("판매가 소계(원)","Listed USD"),t("직접 입력(행 합계 원)","Entered line USD"),
+     t("적용 소계(원)","Applied USD"),t("조건","Notes")],
     ...q.lines.map(i=>[checked,i.id,groups[i.group][+en],i.title[+en],i.model,i.need,i.buy,labels[i.basis][+en],
-      i.vendor??"",i.url??"",i.krw===null?"":i.currency,i.amount,i.krw===null?"":i.rate,i.krw,i.edited?i.total:null,i.total,i.note[+en]]),
-    [checked,"",t("입력 반영 소계(원)","Applied subtotal KRW"),q.total,t("미입력 행","Missing lines"),q.unfilled],
-    [checked,"",t("판매처 표시가 합(원)","Seller listings KRW"),q.listing,t("검색 참고가 합(원)","Indexed KRW"),q.index,t("배송 요율 합(원)","Shipping KRW"),q.shipping],
-    [fx.asOf,"ECB","KRW/EUR",fx.eur,"USD/EUR",fx.usdPerEur,fx.link],
+      i.vendor??"",i.url??"",i.krw===null?"":i.currency,i.amount,i.krw===null?"":i.rate,i.listed,i.edited?i.total:null,i.total,i.note[+en]]),
+    [checked,"",t("입력 반영 소계(원)","Applied subtotal USD"),q.total,t("미입력 행","Missing lines"),q.unfilled],
+    [checked,"",t("판매처 표시가 합(원)","Seller listings USD"),q.listing,t("검색 참고가 합(원)","Indexed USD"),q.index,t("배송 요율 합(원)","Shipping USD"),q.shipping],
+    en?[fx.asOf,"ECB","USD/EUR",fx.usdPerEur,"KRW/USD "+usd.date,usd.krw,fx.link]:
+      [fx.asOf,"ECB","KRW/EUR",fx.eur,"USD/EUR",fx.usdPerEur,fx.link],
     [checked,t("수동 고정 · 4포드 · H1 · R2. 빈 금액은 미확정. 검색 참고가는 세금 별도. 완성품 도착가 미확정.",
       "Manual rigging, four pods, H1 and R2. Blank costs unknown. Indexed prices exclude taxes. Delivered total unconfirmed.")],
   ];
