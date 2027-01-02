@@ -1,42 +1,67 @@
 # FacadeConnect 웹사이트
 
-Abrody와 대왕고래의 서비스 소개 및 웹 기능을 제공하는 Next.js 웹사이트입니다.
-
-Abrody는 일상에서 만난 장면을 외국어로 수집하는 경험을 소개합니다. 대왕고래는 의학 교과서, 문제풀이, 3D 해부학을 웹에서 이어가는 학습 공간입니다. 두 서비스는 콘텐츠와 화면 구조를 구분하여 관리합니다.
-
-운영 주소: https://website.fcde.app
+[FacadeConnect 웹사이트](https://website.fcde.app/)의 Next.js 저장소입니다. [프로젝트 소개](https://website.fcde.app/business)에서 어브로디, 실모, 들소, 대왕고래의 소개 영상을 볼 수 있습니다.
 
 ## 서비스와 페이지
 
 | 영역 | 주요 경로 | 내용 |
 | --- | --- | --- |
-| Abrody 소개 | `/`, `/about`, `/about-kr` | 이미지 단어장과 일상 수집 경험, 서비스 영상 |
+| 프로젝트 소개 | `/business` | 네 프로젝트의 소개 영상과 서비스 링크 |
+| 어브로디(Abrody) | `/`, `/about`, `/about-kr` | 일상에서 찍은 사진으로 만드는 외국어 단어장과 회화 연습 |
 | Abrody 웹 기능 | 계정·프로필·게시물·검색·채팅 관련 페이지 | 계정과 커뮤니티 기능 |
 | 고객 안내 | `/faq`, `/terms` 등 | FAQ, 이용약관과 서비스 안내 |
-| 대왕고래 | `/daewanggorae` | 의학·MDEET 교과서, 문제풀이와 개인 학습 |
-| 대왕고래 해부학 | `/daewanggorae` 하위 학습 화면 | 구조 탐색과 3D 모델 |
+| 실모 | [`/silmo`](https://website.fcde.app/silmo) | 통합사회·통합과학 교과서, 모의고사 풀이와 시험지 PDF |
+| 들소(DEULSO ROBOTICS) | [`/modular-robot/`](https://website.fcde.app/modular-robot/) | 이사업체를 위한 가구 운반 로봇 연구, 3D 시뮬레이션과 설계 자료 |
+| 대왕고래 | [`/daewanggorae`](https://website.fcde.app/daewanggorae) | 의학·MDEET 교과서, 문제풀이와 개인 학습 |
+| 대왕고래 해부학 | `/daewanggorae/anatomy` | 해부 구조 검색과 3D 모델 탐색 |
+| 대왕고래 시험지 | `/daewanggorae/exam` | 의학·MDEET 문항 선택, 시험지 미리보기와 인쇄 |
 | 대왕고래 고객지원 | `/daewanggorae/support` | 서비스 지원 안내 |
-| MDEET | `/mdeet` | 별도 MDEET 학습 영역 |
+
+## 들소 가구 운반 로봇
+
+들소는 이사업체를 위해 개발 중인 가구 운반 로봇입니다. 모의시험에서는 작업자가 가구를 운반틀에 고정하면 로봇 모듈 네 개가 함께 들어 세대와 트럭 사이를 이동합니다. 도로 주행은 운전자가 맡습니다.
+
+[가구 운반 시뮬레이션](https://website.fcde.app/modular-robot/#moving-journey)에서 서울 9개 단지 중 출발지와 도착지를 고르면 해당 구간의 모의 운반 기록을 3D로 재생할 수 있습니다. [v1.2.32-a의 72개 기록](src/app/modular-robot/_data/move1232a.json) 중 50건은 가구 배치까지 진행했고, 22건은 계단 앞에서 멈췄습니다.
+
+| 화면 | 주요 기능 |
+| --- | --- |
+| [이사 운반 시험](https://website.fcde.app/modular-robot/app) | 가구와 장애물을 직접 배치하고 가상 LiDAR와 카메라의 관측값을 보며 로봇이 감속하거나 멈춘 이유를 확인합니다. |
+| [연구 기록](https://website.fcde.app/modular-robot/research) | 운반 기록을 구간별로 재생하고 결속, 조향 오류, 전원 차단 시험 결과를 비교합니다. |
+| [들소 연구실](https://website.fcde.app/modular-robot/lab) | v1.2.33 A–D의 주문별 인계 오차, 하중 예측과 제동·복구 시험 결과를 살펴봅니다. |
+| [설계와 부품](https://website.fcde.app/modular-robot/detail) | 구동 모듈, 기판, 센서 배선과 외피 설계를 보고 부품별 예상 원가를 확인합니다. |
+| [실측 벤치](https://website.fcde.app/modular-robot/testing) | 운반 속도 연구 원고를 읽고 2 kg·4 kg 시험대의 부품 견적, 조립 순서와 지지반력 측정법을 확인합니다. |
+
+이사 운반 시험은 브라우저에서 단독으로 실행할 수 있습니다. 모의 주문 서버에 연결하면 [휴대폰 웹 화면](https://website.fcde.app/modular-robot/app/?phone=1)이나 들소 시험 앱에서도 운반을 일시정지하고 재개할 수 있습니다. 실제 결제, 배차, 장비 제어는 이루어지지 않습니다.
+
+들소의 **시험·연구** 메뉴에서 한국어·영어 IR 자료(PDF)와 소개 영상(MP4)을 미리 보거나 내려받을 수 있습니다.
+
+[들소 웹 문서](src/app/modular-robot/README.md) · [운반 시험 사용법](src/app/modular-robot/_scripts/field-app.md) · [휴대폰 연결 방법](scripts/deulso-mobile-trial/README.md)
 
 ## 프로젝트 구성
 
 | 경로 | 역할 |
 | --- | --- |
 | `src/app/` | App Router 페이지와 레이아웃 |
+| `src/app/business/` · `public/videos/business/` | 프로젝트 소개 화면과 미리보기 영상 |
+| [`src/app/modular-robot/`](src/app/modular-robot/) | 들소 화면과 컴포넌트, 연구 데이터(`_data`), 웹용 변환 도구(`_scripts`)와 검증 코드(`_tests`) |
+| [`public/modular-robot/`](public/modular-robot/) | 들소 3D 모델, 단지 형상, 운반 기록, 브라우저 시뮬레이터와 연구 자료 |
+| [`src/app/silmo/`](src/app/silmo/README.md) · `public/silmo/` | 실모 학습 화면, 교과서·문항과 시험지 자료 |
 | `src/app/daewanggorae/` | 대왕고래 전용 페이지, 컴포넌트와 학습 기능 |
-| `src/app/mdeet/` | MDEET 학습 페이지 |
 | `src/config/` | API 등 실행 설정 |
 | `public/` | 이미지, 폰트와 공개 자산 |
 | `public/videos/abrody/` | Abrody 서비스 영상 |
 | `public/daewanggorae/` | 대왕고래 공개 학습 콘텐츠와 실행 자산 |
 | `scripts/` | 정적 배포 파일 준비 및 검사 |
 
-대왕고래의 스타일과 학습 UI는 전용 경로 안에서 관리합니다. 앱의 원본 데이터로 웹용 콘텐츠를 생성하되, 웹 화면은 브라우저 크기와 입력 방식에 맞춰 구성합니다.
+프로젝트별 화면과 스타일은 각 프로젝트의 경로 안에서 관리합니다. 들소의 로봇 제어 코드와 원본 실험 데이터, 모바일 앱은 별도로 관리하며 이 저장소에는 웹에서 사용하는 자료와 실행 코드를 둡니다.
 
 ## 로컬 실행
 
+프로젝트 소개 영상은 Git LFS로 관리합니다. Node.js, npm과 Git LFS가 설치된 환경에서 실행합니다.
+
 ```bash
 cd website
+git lfs pull
 npm ci
 npm run dev -- --port 3001
 ```
@@ -82,7 +107,14 @@ npm run prepare:pages
 npx tsc --noEmit --incremental false
 npm run test:pages
 node --test src/app/daewanggorae/_tests/*.test.cjs
+node --test src/app/silmo/_tests/*.test.cjs
 npx eslint src/app/daewanggorae
+```
+
+들소의 공개 운반 기록, 장애물 대응과 연구실 결과는 웹사이트 저장소만으로 검사할 수 있습니다. 전체 시험 중 일부는 원본 연구 자료가 필요하므로 [들소 웹 문서](src/app/modular-robot/README.md)를 참고하세요.
+
+```bash
+node --test --test-concurrency=2 src/app/modular-robot/_tests/{v1232,fieldApp,lab}.test.cjs
 ```
 
 콘텐츠 검사와 별도로 모바일·태블릿·데스크톱의 레이아웃, 영상 재생, 표와 도표, 키보드 접근 및 인쇄 화면을 확인합니다.
