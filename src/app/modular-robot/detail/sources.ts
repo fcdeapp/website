@@ -48,9 +48,9 @@ export const parts:Record<string,Source>={
  H12:["Grove Vision AI V2 Kit","$28.79 for one board, one 62° OV5647 and one XIAO ESP32-C3. Joint stock, shipping and taxes in Korea unconfirmed.","sensor","Seeed Studio"],
  H13:["Pi Zero 2 W","DeviceMart unheadered 512 MB board ₩26,000 before VAT / ₩28,600 incl., max. one. The $17.25 PiShop listing is out of stock.","sensor","DeviceMart"],
  H14:["Powered hub, supply, wiring and microSD","Check power, ports and mounting.","pcb"],
- S01:["Shipping to Seoul and packing","Budgeted KRW 50,000 domestic and 200,000 overseas.","freight"],
+ S01:["Shipping to Seoul and packing","Budgeted ₩50,000 domestic and ₩200,000 overseas.","freight"],
  S02:["Customs allowance","Check tariff classification and origin.","customs"],
- S03:["Shipping to Seoul and packing","Without H1. KRW 40,000 domestic and 120,000 overseas.","freight"],
+ S03:["Shipping to Seoul and packing","Without H1. ₩40,000 domestic and ₩120,000 overseas.","freight"],
  S04:["Customs allowance","Excludes H1.","customs"],
  S05:["Domestic bearing shipment","₩3,000 listed for a separate bearing order below ₩60,000. Confirm shipping and avoid overlap with S01.","freight","Elecsolution"],
 };

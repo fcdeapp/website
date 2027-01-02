@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import {itemName,kinds,label,loads,research,catalog,photo,sites,describe,type Item,type Load,type Maps,type Plan,type Translate,type Change} from "./contract";
 import {orderText} from "./Phone";
 import type {useTrial} from "./useTrial";
+import {RateNote,dollars,useRate} from "../_components/exchange";
 import s from "./studio.module.css";
 import {categories} from "../_data/furnitureLabels";
 import {names} from "../_data/siteNames";
@@ -57,9 +58,10 @@ export function SelectSite({k,title,en,change,disabled}:{k:string;title:string;e
   </select><ChevronDown size={15}/></label>;
 }
 
-export function LinkPanel({trial,t,plan,go,cancel}:{trial:Trial;t:Translate;plan:Plan;go:()=>void;cancel:()=>void}){
+export function LinkPanel({trial,en,t,plan,go,cancel}:{trial:Trial;en:boolean;t:Translate;plan:Plan;go:()=>void;cancel:()=>void}){
   const {order,working,problem}=trial;
   const [ok,tick]=useState(false);
+  const rate=useRate(en);
   return <div className={s.stack}>
     <div className={s.line}><b>{t("들소 앱 연동","Deulso app")}</b><button disabled={working} className={s.text} onClick={cancel}><ChevronLeft size={14}/>{t("설정으로","Settings")}</button></div>
     {problem&&<p role="alert" className={s.alert}>{describe(problem,t)}</p>}
@@ -68,7 +70,7 @@ export function LinkPanel({trial,t,plan,go,cancel}:{trial:Trial;t:Translate;plan
       <button data-quote className={s.primary} disabled={working} onClick={()=>trial.quote(plan)}>{working?t("서버 확인 중","Connecting"):t("모의 견적 요청","Request test quote")}<ArrowRight size={17}/></button></>:
       <>
         <div className={s.quote}><small>{t("참고 거리","Reference trip")} {order.distance} km · {order.count} {t("개","items")} · {order.kg} kg</small>
-          <strong>{order.estimate?.map(v=>v.toLocaleString("en-US")).join(" – ")} {t("원","KRW")}</strong><small>{t("모의 금액 · 결제 및 실제 배차 없음","Example only. No payment or actual dispatch.")}</small></div>
+          <strong>{order.estimate?.map(v=>en?dollars(v/rate.krw,0):v.toLocaleString("en-US")).join(" – ")}{!en&&" 원"}</strong>{en&&<RateNote rate={rate}/>}<small>{t("모의 금액 · 결제 및 실제 배차 없음","Example only. No payment or actual dispatch.")}</small></div>
         {order.review?<><p className={s.alert}>{describe("manual_review_required",t)}</p>
           <button className={s.secondary} onClick={cancel}>{t("기기 단독 시험으로 돌아가기","Return to standalone test")}</button></>:
           !order.confirmed?<><label className={s.check}><input type="checkbox" checked={ok} onChange={e=>tick(e.target.checked)}/>{t("모의 주문의 포장·결속과 집결지·공용부 사용 확인을 시험 조건으로 설정합니다.","Simulate packing, restraint and approval of the staging and shared areas.")}</label>

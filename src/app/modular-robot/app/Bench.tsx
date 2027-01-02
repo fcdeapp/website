@@ -283,7 +283,7 @@ export default function Bench({t,en,seed,renderNotes}:{t:Translate;en:boolean;se
             onClick={()=>panel(k)} aria-pressed={tab===k}>{t([f?"운반 현황":"이사 설정","장애물","센서","기록"][i],[f?"Progress":"Setup","Obstacles","Sensors","Log"][i])}</button>)}
         </div>
         <div ref={side} className={s.panelBody}>
-          {tab==="setup"&&(!f?plan.linked?<LinkPanel plan={plan} t={t} trial={trial} go={startRun} cancel={()=>toggleLink(false)}/>:<>
+          {tab==="setup"&&(!f?plan.linked?<LinkPanel plan={plan} en={en} t={t} trial={trial} go={startRun} cancel={()=>toggleLink(false)}/>:<>
             <div className={s.locations}>
               <SelectSite title={t("출발","From")} k={from} en={en} change={v=>assign("from",v)} disabled={locked}/>
               <SelectSite title={t("도착","To")} k={to} en={en} change={v=>assign("to",v)} disabled={locked}/>

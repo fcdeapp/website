@@ -1,5 +1,8 @@
 export type Item={id:string;qty:number;unit:number;rate:number;plans:string;currency:string;priceStatus?:string;taxIncluded?:boolean};
 export type Edits=Record<string,string>;
+// The English estimate runs in whole US cents. Dollar listings stay exact and other currencies use the given rates.
+export const inCents=<T extends Item>(items:T[],krwPerUsd:number,usdPerEur:number)=>items.map(i=>
+  ({...i,rate:100*(i.currency==="USD"?1:i.currency==="EUR"?usdPerEur:1/krwPerUsd)}));
 export function estimate<T extends Item>(items:T[],plan:string,edits:Edits,fx:boolean){
   const lines=items.filter(i=>i.plans.includes(plan)).map(i=>{
     const revised=!!edits[i.id]?.trim();
@@ -7,7 +10,7 @@ export function estimate<T extends Item>(items:T[],plan:string,edits:Edits,fx:bo
     const amount=Math.round(i.unit*100)*i.qty*i.rate*factor/10000;
     // A domestic VAT-inclusive price contributes its VAT only once. An edited quote is pre-tax.
     const includesVat=i.taxIncluded&&!revised;
-    const total=revised?Number(edits[i.id])*i.qty:Math.round(includesVat?amount/1.1:amount);
+    const total=revised?Math.round(Number(edits[i.id])*i.qty):Math.round(includesVat?amount/1.1:amount);
     const includedTax=includesVat?Math.round(amount)-total:0;
     const fromPublicPrice=!revised&&(i.priceStatus==="publicLocal"||i.priceStatus==="publicForeign");
     return {...i,total,revised,includedTax,fromPublicPrice};
