@@ -63,6 +63,26 @@ for (const version of ["v124", "v125"]) test(version + " Cycles stills match fra
   assert.equal(film.toString("ascii", 4, 8), "ftyp");
   assert.ok(film.indexOf("moov") > 0 && film.indexOf("moov") < film.indexOf("mdat"));
 });
+const irFiles = new Map([
+  ["ir/2027.01/DEULSO_IR_2027.01_KO.pdf", "1ce0441e6fcea10a707527d5be1836a35ae7a324b780f8ad6d0774304eaa9aa8"],
+  ["ir/2027.01/DEULSO_IR_2027.01_EN.pdf", "f2e4f6a55b8855de08d3b8411b59710f05b04c80f246fa230bc57dbc9c25e61a"],
+]);
+test("both IR downloads are original PDFs and each has 16 preview slides", () => {
+  const crypto = require("node:crypto");
+  const slides = new Set();
+  for (const [file, expected] of irFiles) {
+    const source = fs.readFileSync(path.join(assets, file));
+    assert.equal(crypto.createHash("sha256").update(source).digest("hex"), expected, file);
+    const lang = path.basename(file, ".pdf").slice(-2).toLowerCase();
+    for (let page = 1; page <= 16; page++) {
+      const preview = fs.readFileSync(path.join(assets, path.dirname(file), `${lang}-${page}.webp`));
+      assert.equal(preview.toString("ascii", 8, 12), "WEBP");
+      assert.equal(preview.readUInt32LE(4) + 8, preview.length);
+      slides.add(crypto.createHash("sha256").update(preview).digest("hex"));
+    }
+  }
+  assert.equal(slides.size, 32);
+});
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
   // The existing Seoul display tiles, map credits and gallery stills predate
@@ -86,6 +106,8 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
   // Pin the reviewed route, phase, fault and braking tables. Adding another table, even in the same
   // folder, must fail. v1225Publish checks every row against the study data.
   const tables = new Map([
+    ["testing/measurement-log.csv", "b56e97e31fe662cdfbf7e3cc39b8778af96d4eb81e7fb2e4e1e8c063590f0c89"],
+    ["testing/samples.csv", "5e5db77fa48621058eb791c331e1cd4ad5a4d9804c113811e36bd013514b0525"],
     ["field/validation/matrix.csv", "7c2a45f2e667bfba28fc0a694171137a0025946d17b0860a125b850fe3c2ccd6"],
     ["field/validation/loads.csv", "c0c7fdb93d27ce2ee17e1a0b0189ee08b9cdfc326e1de2c4e3546ac0eb3ad6dc"],
     ["field/validation/heavy.csv", "d1f122a709af3ae282496cdf6e56efb592d93eda70f9b854bef1056baecdb8a5"],
@@ -132,9 +154,12 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,key))).digest("hex"),expected,key);
   }
   assert.ok(files.filter(x=>x.startsWith("field/engine/")).every(x=>simulator.has(x)));
+  const paper = "testing/nominal-speed.pdf";
+  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(assets, paper))).digest("hex"),
+    "b0c89ea0d343601186ddd06dd364c2fdefca49c2f08dea3fed51048db47193ea");
   const rear="hardware-v1233/w1g-rear.png";
   assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,rear))).digest("hex"),"020ef0ec2142840302dd96acb48c37fc76acf3fd60e780932e9f216ddbb355ae");
-  assert.ok(files.every((x) => x===rear || simulator.has(x) || bundle.includes(x) || displays.includes(x) || tables.has(x) || x === "Deulso_IR_2026.12.pdf" ||
+  assert.ok(files.every((x) => x === paper || x===rear || simulator.has(x) || bundle.includes(x) || displays.includes(x) || tables.has(x) || irFiles.has(x) || x === "Deulso_IR_2026.12.pdf" ||
     x === path.join("journey", "sofa-35mm.mp4") ||
     x === path.join("journey", "v1219", "lift_measurement_sheet.csv") ||
     /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||

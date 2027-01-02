@@ -7,7 +7,7 @@ import Image from "next/image";
 import bench from "../_data/research_bench.json";
 import v1210 from "../_data/v1210.json";
 import detailJson from "../_data/detail.json";
-import { irDownload } from "../_components/HeaderNav";
+import IRLink from "../_components/IRPreview";
 import Study1214a from "../_components/Study1214a";
 import Study1215 from "../_components/Study1215";
 import Study1216 from "../_components/Study1216";
@@ -450,10 +450,13 @@ export default function ResearchWorkbench() {
           </button>
           <details className={s.resources}>
             <summary className={s.langBtn}>{t("자료", "Resources")} <ChevronDown size={12} aria-hidden="true" /></summary>
-            <a href={irDownload.href} download={irDownload.download}
-              onClick={event => event.currentTarget.parentElement?.removeAttribute("open")}>
-              {t(irDownload.labelKo, irDownload.labelEn)} <small>PDF</small>
-            </a>
+            <IRLink lang={lang} onOpen={link => {
+              const resources = link.closest("details");
+              resources?.removeAttribute("open");
+              resources?.querySelector("summary")?.focus({ preventScroll: true });
+            }}>
+              {t("IR 자료", "IR deck")} <small>PDF</small>
+            </IRLink>
           </details>
         </nav>
       </header>

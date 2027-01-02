@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import IRLink from "./IRPreview";
 import s from "../robot.module.css";
 
 type NavItem = {
@@ -11,16 +12,6 @@ type NavItem = {
   descKo: string;
   descEn: string;
   samePageHash?: boolean;
-  download?: string;
-};
-
-export const irDownload = {
-  href: "/modular-robot/Deulso_IR_2026.12.pdf",
-  download: "DEULSO_IR_2026.12.pdf",
-  labelKo: "IR 자료",
-  labelEn: "IR deck",
-  descKo: "PDF 다운로드",
-  descEn: "Download PDF",
 };
 
 type NavGroup = {
@@ -164,7 +155,6 @@ export default function HeaderNav({
           descEn: "Version history and experiment archive",
           samePageHash: currentPage === "home",
         },
-        irDownload,
       ],
     },
     {
@@ -290,7 +280,6 @@ export default function HeaderNav({
                 <a
                   key={item.href + item.labelEn}
                   href={item.href}
-                  download={item.download}
                   className={s.navItem}
                   onClick={() => handleNavigate(item.samePageHash)}
                 >
@@ -298,6 +287,20 @@ export default function HeaderNav({
                   <span className={s.navItemDesc}>{t(item.descKo, item.descEn)}</span>
                 </a>
               ))}
+              {group.id === "trials" && (
+                <IRLink className={s.navItem} lang={lang} onOpen={() => {
+                  // Return keyboard focus to a visible control when the reader closes.
+                  const header = nav.current?.closest("header");
+                  const menu = header?.querySelector<HTMLButtonElement>(`.${s.menuButton}`);
+                  const trigger = menu?.getClientRects().length ? menu
+                    : nav.current?.querySelector<HTMLButtonElement>('[aria-controls="header-menu-trials"]');
+                  handleNavigate();
+                  trigger?.focus({ preventScroll: true });
+                }}>
+                  <span className={s.navItemTitle}>{t("IR 자료", "IR deck")}</span>
+                  <span className={s.navItemDesc}>{t("미리보기 및 PDF 다운로드", "Preview and download PDF")}</span>
+                </IRLink>
+              )}
             </div>
           </div>
         </div>;
