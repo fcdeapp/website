@@ -1,12 +1,11 @@
 "use client";
 
-import { ArrowUpRight, ChevronLeft, ChevronRight, Download, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { useRef, useState } from "react";
+import PreviewDialog, { PreviewLink, type Language, type PreviewLinkProps } from "./PreviewDialog";
 import s from "./irPreview.module.css";
 
-type Language = "ko" | "en";
 const edition = "2027.01";
 const folder = `/modular-robot/ir/${edition}/`;
 const fileName = (lang: Language) => `DEULSO_IR_${edition}_${lang.toUpperCase()}.pdf`;
@@ -18,27 +17,9 @@ const sections = {
     "Team", "Roadmap", "Funding", "Vision", "References", "References"],
 };
 
-type LinkProps = {
-  lang: Language;
-  className?: string;
-  children: ReactNode;
-  onOpen: (link: HTMLAnchorElement) => void;
-};
-
-export default function IRLink({ lang, className, children, onOpen }: LinkProps) {
-  const [open, setOpen] = useState(false);
-  // Keep a real PDF link for new tabs and browsers without modal dialog support.
-  return <>
-    <a className={className} href={folder + fileName(lang)} aria-haspopup="dialog"
-      onClick={event => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-            !window.HTMLDialogElement?.prototype.showModal) return;
-        event.preventDefault();
-        onOpen(event.currentTarget);
-        setOpen(true);
-      }}>{children}</a>
-    {open && createPortal(<Reader lang={lang} onClose={() => setOpen(false)} />, document.body)}
-  </>;
+export default function IRLink({ lang, ...link }: PreviewLinkProps) {
+  return <PreviewLink {...link} href={folder + fileName(lang)}
+    preview={close => <Reader lang={lang} onClose={close} />} />;
 }
 
 function Reader({lang, onClose}: {lang: Language; onClose: () => void}) {
@@ -47,7 +28,6 @@ function Reader({lang, onClose}: {lang: Language; onClose: () => void}) {
   const [page, setPage] = useState(1);
   const [zoomed, setZoomed] = useState(false);
   const [failed, setFailed] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
   const pane = useRef<HTMLDivElement>(null);
   const touch = useRef<{x: number; y: number} | null>(null);
   const file = fileName(language);
@@ -56,10 +36,6 @@ function Reader({lang, onClose}: {lang: Language; onClose: () => void}) {
   const slide = `${folder}${language}-${page}.webp`;
   const sheetLabel = language === "ko" ? `${page}쪽` : `Page ${page}`;
 
-  useLayoutEffect(() => {
-    dialog.current?.showModal();
-  }, []);
-
   const go = (number: number) => {
     if (number < 1 || number > max || number === page) return;
     setFailed(false);
@@ -67,12 +43,17 @@ function Reader({lang, onClose}: {lang: Language; onClose: () => void}) {
     pane.current?.scrollTo(0, 0);
   };
 
-  return <dialog ref={dialog} className={s.reader} lang={lang}
-    aria-label={t("IR 자료 미리보기", "IR deck preview")}
-    onClose={onClose}
-    onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+  return <PreviewDialog lang={lang} onClose={onClose}
+    label={t("IR 자료 미리보기", "IR deck preview")}
+    title={t("IR 자료", "IR deck")}
+    detail={<time dateTime="2027-01">{t("2027년 1월", "January 2027")}</time>}
+    language={language} languageLabel={t("자료 언어", "Deck language")}
+    onLanguage={code => {
+      setFailed(false);
+      setLanguage(code);
+    }}
+    href={src} file={file} format="PDF"
     onKeyDown={event => {
-      if (event.key === "Escape") event.stopPropagation();
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       if (zoomed && !failed && event.target === pane.current) return;
       const target = { ArrowLeft: page - 1, ArrowRight: page + 1, Home: 1, End: max }[event.key];
@@ -82,28 +63,6 @@ function Reader({lang, onClose}: {lang: Language; onClose: () => void}) {
         go(target);
       }
     }}>
-    <div className={s.bar}>
-      <div className={s.title}>
-        <strong>{t("IR 자료", "IR deck")}</strong>
-        <time dateTime="2027-01">{t("2027년 1월", "January 2027")}</time>
-      </div>
-      <div className={s.languages} role="group" aria-label={t("자료 언어", "Deck language")}>
-        {(["ko", "en"] as const).map(code =>
-          <button type="button" key={code} lang={code} aria-label={code === "ko" ? "한국어" : "English"}
-            aria-pressed={code === language} onClick={() => {
-              setFailed(false);
-              setLanguage(code);
-            }}>{code.toUpperCase()}</button>)}
-      </div>
-      <a className={s.download} href={src} download={file}>
-        <Download size={16} aria-hidden="true" />
-        {lang === "ko"
-          ? <span><span className={s.format}>PDF </span>다운로드</span>
-          : <span>Download<span className={s.format}> PDF</span></span>}
-      </a>
-      <button type="button" aria-label={t("닫기", "Close")}
-        onClick={() => dialog.current?.close()}><X size={21} aria-hidden="true" /></button>
-    </div>
     <div ref={pane} className={s.pane} data-zoom={zoomed && !failed} tabIndex={zoomed && !failed ? 0 : -1}
       onTouchStart={event => {
         const first = event.touches[0];
@@ -147,5 +106,5 @@ function Reader({lang, onClose}: {lang: Language; onClose: () => void}) {
         {zoomed ? t("축소", "Zoom out") : t("확대", "Zoom in")}
       </button>
     </div>
-  </dialog>;
+  </PreviewDialog>;
 }

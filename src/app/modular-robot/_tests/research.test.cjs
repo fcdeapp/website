@@ -83,6 +83,37 @@ test("both IR downloads are original PDFs and each has 17 preview slides", () =>
   }
   assert.equal(slides.size, 34);
 });
+const videoFiles = new Map([
+  ["video/2027.01/DEULSO_VIDEO_2027.01_KO.mp4", "5e0a05cb10f0abfd967cebc660f3f221f3da982779c88142e4f46cae816abc8b"],
+  ["video/2027.01/DEULSO_VIDEO_2027.01_EN.mp4", "e6cce233f6e95d138f18015665429772ac35eb509651b859d0bd0c8e1fa7c59b"],
+  ["video/2027.01/ko.mp4", "477c8cfa1b4b83f005336db9cc6eccb6d45cdfc0fdaa19d3a716ce8d9e817978"],
+  ["video/2027.01/en.mp4", "601f31b73b90c37fb44a14db27a00358f93d449f29ce3a1aea9b9d90fd41feea"],
+]);
+test("both intro videos stream, download at full size and fit the publishing limit", () => {
+  const crypto = require("node:crypto");
+  const { MAX_FILE_BYTES } = require("../../../../scripts/prepare-pages.cjs");
+  const component = fs.readFileSync(path.join(__dirname, "../_components/VideoPreview.tsx"), "utf8");
+  const sizes = component.match(/megabytes = \{ ko: (\d+), en: (\d+) \}/).slice(1).map(Number);
+  for (const [file, expected] of videoFiles) {
+    const film = fs.readFileSync(path.join(assets, file));
+    assert.equal(crypto.createHash("sha256").update(film).digest("hex"), expected, file);
+    assert.ok(film.length < MAX_FILE_BYTES, file);
+    assert.equal(film.toString("ascii", 4, 8), "ftyp");
+    // The index comes first so playback starts before the whole file arrives.
+    assert.ok(film.indexOf("moov") > 0 && film.indexOf("moov") < film.indexOf("mdat"), file);
+    // The visual sample entry stores width and height 24 bytes after its type.
+    const at = film.indexOf("avc1", film.indexOf("stsd"));
+    const size = [film.readUInt16BE(at + 28), film.readUInt16BE(at + 30)];
+    assert.deepEqual(size, file.includes("DEULSO") ? [3840, 1646] : [1920, 824], file);
+  }
+  assert.deepEqual(["KO", "EN"].map(lang => Math.round(
+    fs.statSync(path.join(assets, `video/2027.01/DEULSO_VIDEO_2027.01_${lang}.mp4`)).size / 1e6)), sizes);
+  for (const lang of ["ko", "en"]) {
+    const poster = fs.readFileSync(path.join(assets, `video/2027.01/${lang}.webp`));
+    assert.equal(poster.toString("ascii", 8, 12), "WEBP");
+    assert.equal(poster.readUInt32LE(4) + 8, poster.length);
+  }
+});
 test("public assets contain no controller, CAD, archive or local paths", () => {
   const files = fs.readdirSync(assets, { recursive: true }).filter(x => fs.statSync(path.join(assets, x)).isFile());
   // The existing Seoul display tiles, map credits and gallery stills predate
@@ -159,7 +190,7 @@ test("public assets contain no controller, CAD, archive or local paths", () => {
     "b0c89ea0d343601186ddd06dd364c2fdefca49c2f08dea3fed51048db47193ea");
   const rear="hardware-v1233/w1g-rear.png";
   assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(assets,rear))).digest("hex"),"020ef0ec2142840302dd96acb48c37fc76acf3fd60e780932e9f216ddbb355ae");
-  assert.ok(files.every((x) => x === paper || x===rear || simulator.has(x) || bundle.includes(x) || displays.includes(x) || tables.has(x) || irFiles.has(x) || x === "Deulso_IR_2026.12.pdf" ||
+  assert.ok(files.every((x) => x === paper || x===rear || simulator.has(x) || bundle.includes(x) || displays.includes(x) || tables.has(x) || irFiles.has(x) || videoFiles.has(x) || x === "Deulso_IR_2026.12.pdf" ||
     x === path.join("journey", "sofa-35mm.mp4") ||
     x === path.join("journey", "v1219", "lift_measurement_sheet.csv") ||
     /^journey\/v128\/hardware\/(?:[a-z0-9_]+\.png|[A-Z0-9_]+\.wav)$/.test(x) ||

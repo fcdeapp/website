@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import IRLink from "./IRPreview";
+import VideoLink from "./VideoPreview";
 import s from "../robot.module.css";
 
 type NavItem = {
@@ -236,6 +237,16 @@ export default function HeaderNav({
     }
   };
 
+  const openPreview = () => {
+    // Return keyboard focus to a visible control when the preview closes.
+    const header = nav.current?.closest("header");
+    const menu = header?.querySelector<HTMLButtonElement>(`.${s.menuButton}`);
+    const trigger = menu?.getClientRects().length ? menu
+      : nav.current?.querySelector<HTMLButtonElement>('[aria-controls="header-menu-trials"]');
+    handleNavigate();
+    trigger?.focus({ preventScroll: true });
+  };
+
   return (
     <nav ref={nav} id={home ? "modular-robot-home-navigation" : undefined}
       aria-label={t("주요 메뉴", "Main menu")}
@@ -287,20 +298,16 @@ export default function HeaderNav({
                   <span className={s.navItemDesc}>{t(item.descKo, item.descEn)}</span>
                 </a>
               ))}
-              {group.id === "trials" && (
-                <IRLink className={s.navItem} lang={lang} onOpen={() => {
-                  // Return keyboard focus to a visible control when the reader closes.
-                  const header = nav.current?.closest("header");
-                  const menu = header?.querySelector<HTMLButtonElement>(`.${s.menuButton}`);
-                  const trigger = menu?.getClientRects().length ? menu
-                    : nav.current?.querySelector<HTMLButtonElement>('[aria-controls="header-menu-trials"]');
-                  handleNavigate();
-                  trigger?.focus({ preventScroll: true });
-                }}>
+              {group.id === "trials" && <>
+                <IRLink className={s.navItem} lang={lang} onOpen={openPreview}>
                   <span className={s.navItemTitle}>{t("IR 자료", "IR deck")}</span>
                   <span className={s.navItemDesc}>{t("미리보기 및 PDF 다운로드", "Preview and download PDF")}</span>
                 </IRLink>
-              )}
+                <VideoLink className={s.navItem} lang={lang} onOpen={openPreview}>
+                  <span className={s.navItemTitle}>{t("소개 영상", "Intro video")}</span>
+                  <span className={s.navItemDesc}>{t("미리보기 및 MP4 다운로드", "Preview and download MP4")}</span>
+                </VideoLink>
+              </>}
             </div>
           </div>
         </div>;

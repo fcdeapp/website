@@ -8,6 +8,7 @@ import bench from "../_data/research_bench.json";
 import v1210 from "../_data/v1210.json";
 import detailJson from "../_data/detail.json";
 import IRLink from "../_components/IRPreview";
+import VideoLink from "../_components/VideoPreview";
 import Study1214a from "../_components/Study1214a";
 import Study1215 from "../_components/Study1215";
 import Study1216 from "../_components/Study1216";
@@ -51,6 +52,13 @@ const ISLANDS = [
   { id: "research-materials", ko: "재질과 마찰", en: "Materials & friction", icon: Layers },
 ] as const;
 type IslandId = (typeof ISLANDS)[number]["id"];
+
+function closeResources(link: HTMLAnchorElement) {
+  const resources = link.closest("details");
+  resources?.removeAttribute("open");
+  resources?.querySelector("summary")?.focus({ preventScroll: true });
+}
+
 const RECORD_ANCHORS = new Set(["v1224", "v1223", "v1225", "v1232", "v1232-c", "v1232-d", "v1233", "v1231", "v1230", "v1220", "v1219", "free-1218", "cabin-1217", "crossing-1216", "fastening-1215", "mission-1214a"]);
 
 export default function ResearchWorkbench() {
@@ -450,13 +458,14 @@ export default function ResearchWorkbench() {
           </button>
           <details className={s.resources}>
             <summary className={s.langBtn}>{t("자료", "Resources")} <ChevronDown size={12} aria-hidden="true" /></summary>
-            <IRLink lang={lang} onOpen={link => {
-              const resources = link.closest("details");
-              resources?.removeAttribute("open");
-              resources?.querySelector("summary")?.focus({ preventScroll: true });
-            }}>
-              {t("IR 자료", "IR deck")} <small>PDF</small>
-            </IRLink>
+            <div className={s.resourceMenu}>
+              <IRLink lang={lang} onOpen={closeResources}>
+                {t("IR 자료", "IR deck")} <small>PDF</small>
+              </IRLink>
+              <VideoLink lang={lang} onOpen={closeResources}>
+                {t("소개 영상", "Intro video")} <small>MP4</small>
+              </VideoLink>
+            </div>
           </details>
         </nav>
       </header>

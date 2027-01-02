@@ -8,7 +8,8 @@ html:has(.reader[open]) {
   --foot: 54px;
   --space: calc(100dvh - 2 * var(--gap) - var(--bar) - var(--foot));
   --width: calc(100vw - 2 * var(--gap));
-  --slide: min(1184px, var(--width), var(--space) * 16 / 9);
+  --ratio: 16 / 9;
+  --slide: min(1184px, var(--width), var(--space) * var(--ratio));
   position: fixed;
   inset: 0;
   width: min(var(--width), max(540px, var(--slide)));
@@ -66,7 +67,7 @@ html:has(.reader[open]) {
 .languages button[aria-pressed="true"] { background: #efefef; color: #161616; font-weight: 650; }
 .reader .download { background: #1b1b1b; color: white; padding-inline: 15px; font-size: 13px; }
 .pane {
-  height: calc(var(--slide) * 9 / 16);
+  height: calc(var(--slide) / (var(--ratio)));
   background: #ededed;
   touch-action: pan-y pinch-zoom;
   overscroll-behavior: contain;
@@ -86,6 +87,10 @@ html:has(.reader[open]) {
   touch-action: auto;
 }
 .pane[data-zoom="true"] img { width: max(175%, min(320%, 1160px)); }
+.film { --ratio: 3840 / 1646; }
+.film .pane { background: black; color: white; }
+.film .pane .error a:hover { background: #2b2b2b; }
+.pane video { display: block; width: 100%; height: 100%; }
 .error {
   display: flex;
   flex-direction: column;
@@ -105,6 +110,8 @@ html:has(.reader[open]) {
 }
 .controls > a { justify-self: start; }
 .controls > button { justify-self: end; }
+.film .controls { grid-template-columns: 1fr auto; }
+.film .controls > span { padding-inline: 8px; color: #707070; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pages { display: flex; align-items: center; gap: 6px; }
 .pages > span { text-align: center; min-width: 54px; font-variant-numeric: tabular-nums; }
 .pages span span { color: #707070; }

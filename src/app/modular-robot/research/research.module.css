@@ -93,19 +93,24 @@
   display: none;
 }
 
-.resources:not([open]) a {
+.resources:not([open]) .resourceMenu {
   display: none;
 }
 
-.resources a {
+.resourceMenu {
   position: absolute;
   z-index: 1;
   top: calc(100% + 8px);
   right: 0;
-  padding: 8px 12px;
+  display: grid;
   border: 1px solid var(--rule);
   border-radius:var(--radius-control);
   background: var(--surface);
+}
+
+.resources a {
+  padding: 8px 12px;
+  border-radius:var(--radius-control);
   white-space: nowrap;
 }
 
@@ -2036,8 +2041,8 @@
 }
 .langBtn,.collapseToggleBtn,.chipBtn,.primaryBtn,.playBtn,.captureNowBtn { min-height:36px; padding-inline:13px; }
 .langBtn,.collapseToggleBtn,.chipBtn { background:var(--surface-subtle); border-color:transparent; }
-.resources a { border-radius:var(--radius-control); box-shadow:0 8px 28px #16182014; }
-.resources[open] a { animation:researchSlideIn 135ms ease-out both; }
+.resourceMenu { box-shadow:0 8px 28px #16182014; }
+.resources[open] .resourceMenu { animation:researchSlideIn 135ms ease-out both; }
 @media (hover:hover) {
   .langBtn:hover,.collapseToggleBtn:hover,.chipBtn:hover,.miniBtn:hover { background:#eceef1; }
   .primaryBtn:not(:disabled):hover,.captureNowBtn:not(:disabled):hover { transform:translateY(-1px); }
@@ -2104,7 +2109,7 @@
     transition:none !important;
   }
   .shell :is(button,a,summary) { transition:none !important; }
-  .resources[open] a,.leftPane:not(.hiddenMobile),.rightPane:not(.hiddenMobile),
+  .resources[open] .resourceMenu,.leftPane:not(.hiddenMobile),.rightPane:not(.hiddenMobile),
   .journalEntry details[open] > :nth-child(2) { animation:none !important; }
 }
 
